@@ -1,0 +1,122 @@
+export interface Team {
+  team_id: string
+  team_name: string
+  created_at: string
+}
+
+export interface Deck {
+  deck_id: string
+  team_id: string
+  version: 'before' | 'after'
+  file_url: string
+  status: 'uploaded' | 'assigned' | 'evaluating' | 'completed' | 'failed'
+  extracted_text?: string
+  created_at: string
+}
+
+export interface Judge {
+  judge_id: string
+  name: string
+  gender?: string
+  age?: number
+  years_in_vc?: number
+  education?: string
+  corporate_exp?: boolean
+  founder_exp?: boolean
+  family_status?: string
+  personality?: string
+  title?: string
+  firm?: string
+  expertise?: string
+  investment_strategy?: string
+  strictness_sd?: number
+  variability_sd_multiplier?: number
+  novelty_usefulness_bias_sd?: number
+  design_sensitivity_persd?: number
+  jargon_penalty_persd?: number
+  fatigue_rate_per50decks?: number
+  speed_mean_min_per_deck?: number
+  speed_sd_min?: number
+  expertise_match_bonus_sd?: number
+  expertise_mismatch_penalty_sd?: number
+  current_workload: number
+  traits: {
+    strictness: number
+    risk_tolerance: number
+    industry_focus: string[]
+    experience_level: number
+  }
+}
+
+export type LLMProvider =
+  | 'openai-gpt4'
+  | 'openai-gpt3.5'
+  | 'deepseek'
+  | 'grok-beta'
+  | 'openai-gpt-oss-120b'
+  | 'openai-gpt-oss-20b'
+  | 'qwen-qwen3-32b'
+  | 'moonshot-kimi-k2-instruct'
+  | 'meta-llama-guard-4-12b'
+
+export interface LLMConfig {
+  provider: LLMProvider
+  model: string
+  description: string
+}
+
+export interface Assignment {
+  assignment_id: string
+  deck_id: string
+  judge_id: string
+  status: 'pending' | 'evaluating' | 'completed' | 'failed'
+  created_at: string
+}
+
+export interface Evaluation {
+  evaluation_id: string
+  assignment_id: string
+  score_novelty?: number
+  score_usefulness?: number
+  score_team?: number
+  score_market?: number
+  score_traction?: number
+  score_financials?: number
+  score_story_design?: number
+  overall_score: number
+  feedback_pros: string
+  feedback_cons: string
+  feedback_recommendations: string
+  pass_fail: boolean
+  duration_sec?: number
+  created_at: string
+}
+
+export interface Rubric {
+  rubric_id: string
+  name: string
+  criteria: {
+    [key: string]: {
+      weight: number
+      description: string
+    }
+  }
+  is_active: boolean
+  created_at: string
+}
+
+export interface DetailedEvaluationResult {
+  score_novelty: number
+  score_usefulness: number
+  score_team: number
+  score_market: number
+  score_traction: number
+  score_financials: number
+  score_story_design: number
+  overall_score: number
+  feedback_pros: string
+  feedback_cons: string
+  feedback_recommendations: string
+  pass_fail: boolean
+  duration_sec?: number
+}

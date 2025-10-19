@@ -1,0 +1,57 @@
+[
+  {
+    "judge_id": "J001",
+    "name": "Sarah Chen",
+    "traits": {
+      "strictness": 4,
+      "risk_tolerance": 3,
+      "industry_focus": ["Fintech", "B2B SaaS"],
+      "experience_level": 5
+    },
+    "current_workload": 0
+  },
+  {
+    "judge_id": "J002",
+    "name": "Michael Rodriguez",
+    "traits": {
+      "strictness": 3,
+      "risk_tolerance": 4,
+      "industry_focus": ["AI", "Healthcare"],
+      "experience_level": 4
+    },
+    "current_workload": 0
+  },
+  {
+    "judge_id": "J003",
+    "name": "Emily Watson",
+    "traits": {
+      "strictness": 5,
+      "risk_tolerance": 2,
+      "industry_focus": ["Consumer", "E-commerce"],
+      "experience_level": 5
+    },
+    "current_workload": 0
+  },
+  {
+    "judge_id": "J004",
+    "name": "David Park",
+    "traits": {
+      "strictness": 2,
+      "risk_tolerance": 5,
+      "industry_focus": ["Crypto", "Gaming"],
+      "experience_level": 3
+    },
+    "current_workload": 0
+  },
+  {
+    "judge_id": "J005",
+    "name": "Lisa Thompson",
+    "traits": {
+      "strictness": 4,
+      "risk_tolerance": 3,
+      "industry_focus": ["Enterprise", "B2B SaaS"],
+      "experience_level": 4
+    },
+    "current_workload": 0
+  }
+]

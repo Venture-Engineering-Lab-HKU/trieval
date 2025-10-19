@@ -1,0 +1,90 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { supabase } from '@/lib/supabase'
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
+import pdfParse from 'pdf-parse-fork'
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const resolvedParams = await params
+    const deckId = resolvedParams.id
+
+    // Get deck information
+    const { data: deck, error: deckError } = await supabase
+      .from('decks')
+      .select('file_url, extracted_text')
+      .eq('deck_id', deckId)
+      .single()
+
+    if (deckError || !deck) {
+      return NextResponse.json({ error: 'Deck not found' }, { status: 404 })
+    }
+
+    // If text already extracted, return it
+    if (deck.extracted_text) {
+      return NextResponse.json({
+        text: deck.extracted_text,
+        cached: true
+      })
+    }
+
+    // Download PDF from Supabase storage
+    const pdfResponse = await fetch(deck.file_url)
+    if (!pdfResponse.ok) {
+      return NextResponse.json({ error: 'Failed to download PDF' }, { status: 500 })
+    }
+
+    const pdfBuffer = await pdfResponse.arrayBuffer()
+    const uint8Array = new Uint8Array(pdfBuffer)
+
+    // Extract text from PDF
+    const pdfData = await pdfParse(uint8Array)
+    const extractedText = pdfData.text
+
+    if (!extractedText || extractedText.trim().length === 0) {
+      return NextResponse.json({ error: 'No text found in PDF' }, { status: 400 })
+    }
+
+    // Save extracted text to database
+    const { error: updateError } = await supabase
+      .from('decks')
+      .update({
+        extracted_text: extractedText,
+        status: 'uploaded' // Ensure status is updated
+      })
+      .eq('deck_id', deckId)
+
+    if (updateError) {
+      console.error('Failed to save extracted text:', updateError)
+      // Still return the text even if saving fails
+    }
+
+    return NextResponse.json({
+      text: extractedText,
+      cached: false,
+      pages: pdfData.numpages,
+      info: pdfData.info
+    })
+
+  } catch (error) {
+    console.error('PDF extraction error:', error)
+
+    // Provide more specific error messages
+    if (error instanceof Error) {
+      if (error.message.includes('Invalid PDF')) {
+        return NextResponse.json({ error: 'Invalid PDF file format' }, { status: 400 })
+      }
+      if (error.message.includes('Encrypted')) {
+        return NextResponse.json({ error: 'PDF is encrypted or password protected' }, { status: 400 })
+      }
+    }
+
+    return NextResponse.json({
+      error: 'Failed to extract text from PDF',
+      details: error instanceof Error ? error.message : 'Unknown error'
+    }, { status: 500 })
+  }
+}

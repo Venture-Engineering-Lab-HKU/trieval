@@ -1,0 +1,724 @@
+'use client'
+
+import { useState, useEffect, use } from 'react'
+import { useRouter } from 'next/navigation'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { supabase } from '@/lib/supabase'
+import { LLMProviderSelector } from '@/components/llm-provider-selector'
+import { EvaluationAnalytics } from '@/components/evaluation-analytics'
+import type { LLMProvider } from '@/lib/types'
+import {
+  Users,
+  BarChart3,
+  CheckCircle2,
+  Activity,
+  Target,
+  Trophy,
+  Clock,
+  Sparkles,
+  Download,
+  Upload,
+  X
+} from 'lucide-react'
+
+interface EvaluationWithJudge {
+  evaluation_id: string
+  score_novelty?: number
+  score_usefulness?: number
+  score_team?: number
+  score_market?: number
+  score_traction?: number
+  score_financials?: number
+  score_story_design?: number
+  overall_score: number
+  feedback_pros: string
+  feedback_cons: string
+  feedback_recommendations: string
+  pass_fail: boolean
+  duration_sec?: number
+  assignments: {
+    judges: {
+      name: string
+      judge_id: string
+      personality?: string
+      expertise?: string
+      years_in_vc?: number
+      title?: string
+      firm?: string
+    }
+  }
+}
+
+interface DeckWithTeam {
+  deck_id: string
+  version: string
+  status: string
+  teams: { team_name: string }
+}
+
+// Helper function to format feedback into bullet points
+function formatFeedbackList(feedback: string): string[] {
+  if (!feedback) return ['No specific feedback provided.']
+
+  const items = feedback
+    .split(/[,;.]/)
+    .map(item => item.trim())
+    .filter(item => item.length > 0)
+    .filter(item => !item.match(/^(and|or|also|additionally)$/i))
+
+  if (items.length <= 1) {
+    return [feedback.trim()]
+  }
+
+  return items.map(item => {
+    const cleaned = item.trim()
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+  }).slice(0, 4)
+}
+
+export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params)
+  const router = useRouter()
+  const [deck, setDeck] = useState<DeckWithTeam | null>(null)
+  const [evaluations, setEvaluations] = useState<EvaluationWithJudge[]>([])
+  const [loading, setLoading] = useState(true)
+  const [generating, setGenerating] = useState(false)
+  const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt4')
+  const [assignmentCount, setAssignmentCount] = useState(0)
+  const [showUploadImproved, setShowUploadImproved] = useState(false)
+  const [improvedFile, setImprovedFile] = useState<File | null>(null)
+  const [uploadingImproved, setUploadingImproved] = useState(false)
+
+  useEffect(() => {
+    fetchResults()
+  }, [resolvedParams.id]) // fetchResults is stable so we don't need to include it
+
+  const fetchResults = async () => {
+    try {
+      // Fetch deck details
+      const { data: deckData, error: deckError } = await supabase
+        .from('decks')
+        .select(`
+          *,
+          teams (
+            team_name
+          )
+        `)
+        .eq('deck_id', resolvedParams.id)
+        .single()
+
+      if (deckError) throw deckError
+
+      setDeck({
+        ...deckData,
+        teams: Array.isArray(deckData.teams) ? deckData.teams[0] : deckData.teams
+      })
+
+      // Fetch evaluations
+      const { data: evaluationsData, error: evaluationsError } = await supabase
+        .from('evaluations')
+        .select(`
+          *,
+          assignments!inner (
+            assignment_id,
+            judges (
+              judge_id,
+              name,
+              title,
+              firm,
+              years_in_vc,
+              expertise,
+              personality
+            )
+          )
+        `)
+        .eq('assignments.deck_id', resolvedParams.id)
+
+      if (evaluationsError) {
+        console.error('Evaluations error:', evaluationsError)
+        throw evaluationsError
+      }
+
+      console.log('Fetched evaluations:', evaluationsData)
+      setEvaluations(evaluationsData || [])
+
+      // Get assignment count for generation
+      const { data: assignmentsData } = await supabase
+        .from('assignments')
+        .select('assignment_id')
+        .eq('deck_id', resolvedParams.id)
+
+      setAssignmentCount(assignmentsData?.length || 0)
+
+    } catch (error) {
+      console.error('Error fetching results:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleGenerateEvaluations = async () => {
+    if (!deck) return
+
+    setGenerating(true)
+    try {
+      const response = await fetch('/api/evaluations/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deck_id: deck.deck_id,
+          llm_provider: selectedLLMProvider
+        })
+      })
+
+      if (!response.ok) throw new Error('Failed to generate evaluations')
+
+      await fetchResults()
+    } catch (error) {
+      console.error('Error generating evaluations:', error)
+      alert('Failed to generate evaluations. Please try again.')
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  const exportToCSV = () => {
+    if (evaluations.length === 0) return
+
+    const headers = [
+      'Judge Name', 'Title', 'Firm', 'Years in VC', 'Expertise', 'Personality',
+      'Overall Score', 'Novelty', 'Usefulness', 'Team', 'Market', 'Traction',
+      'Financials', 'Presentation', 'Decision', 'Duration (minutes)',
+      'Feedback Pros', 'Feedback Cons', 'Recommendations'
+    ]
+
+    const rows = evaluations.map((evaluation) => [
+      evaluation.assignments?.judges?.name || '',
+      evaluation.assignments?.judges?.title || '',
+      evaluation.assignments?.judges?.firm || '',
+      evaluation.assignments?.judges?.years_in_vc || '',
+      evaluation.assignments?.judges?.expertise || '',
+      evaluation.assignments?.judges?.personality || '',
+      evaluation.overall_score,
+      evaluation.score_novelty || '',
+      evaluation.score_usefulness || '',
+      evaluation.score_team || '',
+      evaluation.score_market || '',
+      evaluation.score_traction || '',
+      evaluation.score_financials || '',
+      evaluation.score_story_design || '',
+      evaluation.pass_fail ? 'Pass' : 'Fail',
+      evaluation.duration_sec ? (evaluation.duration_sec / 60).toFixed(1) : '',
+      evaluation.feedback_pros,
+      evaluation.feedback_cons,
+      evaluation.feedback_recommendations
+    ])
+
+    const csvContent = [
+      headers.join(','),
+      ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    ].join('\n')
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `detailed-evaluation-results-${deck?.teams.team_name}-${deck?.version}-${new Date().toISOString().split('T')[0]}.csv`
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
+  const exportToJSON = () => {
+    if (evaluations.length === 0) return
+
+    const exportData = {
+      deck_info: {
+        team_name: deck?.teams.team_name,
+        version: deck?.version,
+        exported_at: new Date().toISOString()
+      },
+      summary: {
+        total_evaluations: evaluations.length,
+        average_score: (evaluations.reduce((sum, e) => sum + e.overall_score, 0) / evaluations.length).toFixed(2),
+        pass_rate: `${evaluations.filter(e => e.pass_fail).length}/${evaluations.length}`,
+        average_duration_minutes: evaluations.filter(e => e.duration_sec).length > 0
+          ? (evaluations.reduce((sum, e) => sum + (e.duration_sec || 0), 0) / evaluations.filter(e => e.duration_sec).length / 60).toFixed(1)
+          : null
+      },
+      evaluations: evaluations.map(evaluation => ({
+        judge: {
+          name: evaluation.assignments?.judges?.name,
+          title: evaluation.assignments?.judges?.title,
+          firm: evaluation.assignments?.judges?.firm,
+          years_in_vc: evaluation.assignments?.judges?.years_in_vc,
+          expertise: evaluation.assignments?.judges?.expertise,
+          personality: evaluation.assignments?.judges?.personality
+        },
+        scores: {
+          overall: evaluation.overall_score,
+          novelty: evaluation.score_novelty,
+          usefulness: evaluation.score_usefulness,
+          team: evaluation.score_team,
+          market: evaluation.score_market,
+          traction: evaluation.score_traction,
+          financials: evaluation.score_financials,
+          presentation: evaluation.score_story_design
+        },
+        decision: evaluation.pass_fail ? 'Pass' : 'Fail',
+        duration_minutes: evaluation.duration_sec ? (evaluation.duration_sec / 60).toFixed(1) : null,
+        feedback: {
+          pros: evaluation.feedback_pros,
+          cons: evaluation.feedback_cons,
+          recommendations: evaluation.feedback_recommendations
+        }
+      }))
+    }
+
+    const jsonContent = JSON.stringify(exportData, null, 2)
+    const blob = new Blob([jsonContent], { type: 'application/json' })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `evaluation-data-${deck?.teams.team_name}-${deck?.version}-${new Date().toISOString().split('T')[0]}.json`
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
+  const handleUploadImproved = async () => {
+    if (!improvedFile || !deck) return
+
+    setUploadingImproved(true)
+    try {
+      // Create or get team
+      const { data: existingTeam } = await supabase
+        .from('teams')
+        .select('team_id')
+        .eq('team_name', deck.teams.team_name)
+        .single()
+
+      let teamId: string
+      if (existingTeam) {
+        teamId = existingTeam.team_id
+      } else {
+        throw new Error('Team not found')
+      }
+
+      // Upload PDF to Supabase storage
+      const fileName = `${teamId}-after-${Date.now()}.pdf`
+      const { error: uploadError } = await supabase.storage
+        .from('pitch-decks')
+        .upload(fileName, improvedFile)
+
+      if (uploadError) throw uploadError
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from('pitch-decks')
+        .getPublicUrl(fileName)
+
+      // Create new deck record
+      const { data: newDeck, error: deckError } = await supabase
+        .from('decks')
+        .insert({
+          team_id: teamId,
+          version: 'after',
+          file_url: urlData.publicUrl,
+          status: 'uploaded'
+        })
+        .select('deck_id')
+        .single()
+
+      if (deckError || !newDeck) throw deckError
+
+      // Redirect to new deck's assignment page
+      router.push(`/decks/${newDeck.deck_id}/assign`)
+
+    } catch (error) {
+      console.error('Upload error:', error)
+      alert('Upload failed. Please try again.')
+    } finally {
+      setUploadingImproved(false)
+    }
+  }
+
+  if (loading) {
+    return <div className="container mx-auto py-8">Loading...</div>
+  }
+
+  if (!deck) {
+    return <div className="container mx-auto py-8">Deck not found</div>
+  }
+
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 antialiased" style={{ fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial' }}>
+      {/* Top Banner */}
+      <header className="relative">
+        <div className="mx-auto max-w-7xl px-4 pt-8">
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+
+            <div className="relative z-10 p-6 md:p-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700 ring-1 ring-inset ring-slate-200">
+                  <Sparkles className="size-3.5" />
+                  Evaluation Results
+                </div>
+                <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight" style={{ color: '#003135' }}>
+                  {deck.teams.team_name}
+                </h1>
+                <p className="mt-2 text-sm md:text-base text-slate-600">
+                  Comprehensive VC evaluation results with detailed insights and recommendations.
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="text-lg px-4 py-2 rounded-lg font-semibold" style={{ backgroundColor: '#AFDDE5', color: '#003135' }}>
+                  Version: {deck.version}
+                </div>
+                {evaluations.length > 0 && (
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={exportToCSV}
+                      variant="outline"
+                      className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                    >
+                      <Download className="size-4 mr-2" />
+                      CSV
+                    </Button>
+                    <Button
+                      onClick={exportToJSON}
+                      variant="outline"
+                      className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                    >
+                      <Download className="size-4 mr-2" />
+                      JSON
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <main className="mx-auto max-w-7xl px-4 pb-16">
+
+
+        {/* LLM Provider Selection & Evaluation Generation */}
+        {deck.status === 'assigned' && evaluations.length === 0 && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-2 mb-4">
+                <Activity className="size-5 text-[#0FA4AF]" />
+                <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+                  Generate Evaluations
+                </h2>
+              </div>
+              <p className="text-slate-600 mb-6">
+                Select your preferred LLM provider and generate {assignmentCount} evaluations.
+              </p>
+
+              <LLMProviderSelector
+                selectedProvider={selectedLLMProvider}
+                onProviderChange={setSelectedLLMProvider}
+              />
+
+              <div className="pt-6 border-t border-slate-200 mt-6">
+                <Button
+                  onClick={handleGenerateEvaluations}
+                  disabled={generating}
+                  className="w-full text-white font-semibold py-3 text-lg"
+                  style={{ backgroundColor: '#024950' }}
+                >
+                  {generating ? 'Generating Evaluations...' : `Generate ${assignmentCount} Evaluations with ${selectedLLMProvider.toUpperCase()}`}
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Status Messages */}
+        {deck.status === 'evaluating' && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center shadow-sm">
+              <Activity className="size-8 text-[#0FA4AF] mx-auto mb-4 animate-spin" />
+              <p className="text-slate-600 text-lg">
+                Evaluations are being generated. This may take a few minutes...
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Upload Improved Version */}
+        {evaluations.length > 0 && !showUploadImproved && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">Ready to improve your pitch deck?</h3>
+                  <p className="text-slate-600">Upload an improved version based on the feedback below.</p>
+                </div>
+                <Button
+                  onClick={() => setShowUploadImproved(true)}
+                  className="text-white font-medium"
+                  style={{ backgroundColor: '#0FA4AF' }}
+                >
+                  <Upload className="size-4 mr-2" />
+                  Upload Improved Version
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {showUploadImproved && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-[#0FA4AF] bg-[#0FA4AF]/5 p-6 shadow-sm">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-semibold" style={{ color: '#003135' }}>Upload Improved Version</h3>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowUploadImproved(false)}
+                  className="border-slate-300 text-slate-600 hover:bg-slate-100"
+                >
+                  <X className="size-4" />
+                </Button>
+              </div>
+
+              <p className="text-slate-600 mb-4">
+                Based on the feedback below, upload your improved pitch deck. This will create an &ldquo;after&rdquo; version for comparison.
+              </p>
+
+              <div className="space-y-4">
+                <div>
+                  <label htmlFor="improved-file" className="block text-sm font-semibold mb-2" style={{ color: '#003135' }}>
+                    Select Improved PDF
+                  </label>
+                  <Input
+                    id="improved-file"
+                    type="file"
+                    accept=".pdf"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      if (file && file.type === 'application/pdf') {
+                        setImprovedFile(file)
+                      } else {
+                        alert('Please select a PDF file')
+                      }
+                    }}
+                    className="border-slate-300 focus:border-[#024950] focus:ring-[#024950]"
+                  />
+                  {improvedFile && (
+                    <div className="mt-2 p-3 bg-white rounded-lg border border-slate-200">
+                      <p className="text-sm font-medium" style={{ color: '#003135' }}>
+                        Selected: {improvedFile.name} ({(improvedFile.size / 1024 / 1024).toFixed(2)} MB)
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <Button
+                  onClick={handleUploadImproved}
+                  disabled={!improvedFile || uploadingImproved}
+                  className="w-full text-white font-semibold"
+                  style={{
+                    backgroundColor: uploadingImproved ? '#6B7280' : '#024950'
+                  }}
+                >
+                  {uploadingImproved ? 'Uploading...' : 'Upload & Get New Evaluation'}
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Analytics Dashboard */}
+        {evaluations.length > 0 && (
+          <section className="mt-8">
+            <EvaluationAnalytics
+              evaluations={evaluations}
+              deckInfo={{
+                team_name: deck.teams.team_name,
+                version: deck.version
+              }}
+            />
+          </section>
+        )}
+
+        {/* Individual Evaluations - Beautiful Analytics Style */}
+        {evaluations.length > 0 && (
+          <section className="mt-8">
+            <div className="flex items-center gap-2 mb-6">
+              <Trophy className="size-6 text-[#0FA4AF]" />
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight" style={{ color: '#003135' }}>
+                Individual Evaluations ({evaluations.length})
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              {evaluations.map((evaluation) => (
+                <div key={evaluation.evaluation_id} className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition hover:shadow-xl">
+                  {/* Glass Animation Background */}
+                  <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[#0FA4AF]/10 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:bg-[#0FA4AF]/15"></div>
+                  <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-[#AFDDE5]/20 blur-2xl transition-all duration-700 group-hover:scale-125"></div>
+
+                  <div className="relative z-10">
+                    {/* Judge Header - Streamlined */}
+                    <div className="border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white p-6">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200 shadow-sm">
+                            <Users className="size-6 text-[#0FA4AF]" />
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-bold tracking-tight" style={{ color: '#003135' }}>
+                              {evaluation.assignments?.judges?.name || 'Unknown Judge'}
+                            </h3>
+                            <div className="flex items-center gap-3 mt-1">
+                              {evaluation.assignments?.judges?.title && (
+                                <span className="text-sm text-slate-600 font-medium">{evaluation.assignments?.judges?.title}</span>
+                              )}
+                              {evaluation.assignments?.judges?.firm && (
+                                <span className="inline-flex items-center rounded-full bg-[#024950]/10 px-2 py-1 text-xs font-medium text-[#024950] ring-1 ring-inset ring-[#024950]/20">
+                                  {evaluation.assignments?.judges?.firm}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ring-2 ring-inset ${
+                            evaluation.pass_fail
+                              ? 'bg-[#0FA4AF]/10 text-[#024950] ring-[#0FA4AF]/30'
+                              : 'bg-slate-100 text-slate-700 ring-slate-300'
+                          }`}>
+                            {evaluation.pass_fail ? '✓ PASS' : '✗ FAIL'}
+                          </div>
+                          <div className="mt-2 text-3xl font-bold tracking-tight" style={{ color: '#003135' }}>
+                            {evaluation.overall_score}<span className="text-xl text-slate-500">/7</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content - Single Column Layout */}
+                    <div className="p-6 space-y-6">
+                      {/* Scoring Breakdown - Horizontal Layout */}
+                      {(evaluation.score_novelty || evaluation.score_usefulness || evaluation.score_team || evaluation.score_market) && (
+                        <div className="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
+                          <div className="flex items-center gap-2 mb-4">
+                            <BarChart3 className="size-5 text-[#0FA4AF]" />
+                            <h4 className="text-lg font-semibold" style={{ color: '#003135' }}>Detailed Scores</h4>
+                          </div>
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            {evaluation.score_novelty && (
+                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
+                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Novelty</div>
+                                <div className="text-2xl font-bold" style={{ color: '#003135' }}>{evaluation.score_novelty}<span className="text-sm text-slate-400">/7</span></div>
+                              </div>
+                            )}
+                            {evaluation.score_usefulness && (
+                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
+                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Usefulness</div>
+                                <div className="text-2xl font-bold" style={{ color: '#024950' }}>{evaluation.score_usefulness}<span className="text-sm text-slate-400">/7</span></div>
+                              </div>
+                            )}
+                            {evaluation.score_team && (
+                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
+                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Team</div>
+                                <div className="text-2xl font-bold" style={{ color: '#0FA4AF' }}>{evaluation.score_team}<span className="text-sm text-slate-400">/7</span></div>
+                              </div>
+                            )}
+                            {evaluation.score_market && (
+                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
+                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Market</div>
+                                <div className="text-2xl font-bold" style={{ color: '#024950' }}>{evaluation.score_market}<span className="text-sm text-slate-400">/7</span></div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Feedback - Single Beautiful Section */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {/* Strengths */}
+                        <div className="rounded-xl bg-[#0FA4AF]/5 p-5 ring-1 ring-[#0FA4AF]/20">
+                          <div className="flex items-center gap-2 mb-3">
+                            <CheckCircle2 className="size-5 text-[#0FA4AF]" />
+                            <h5 className="font-semibold" style={{ color: '#024950' }}>Strengths</h5>
+                          </div>
+                          <div className="space-y-2">
+                            {formatFeedbackList(evaluation.feedback_pros).map((item, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <span className="text-[#0FA4AF] mt-1 font-medium">•</span>
+                                <p className="text-sm leading-relaxed" style={{ color: '#003135' }}>{item}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Areas for Improvement */}
+                        <div className="rounded-xl bg-slate-100 p-5 ring-1 ring-slate-200">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Target className="size-5 text-slate-600" />
+                            <h5 className="font-semibold text-slate-700">Areas for Improvement</h5>
+                          </div>
+                          <div className="space-y-2">
+                            {formatFeedbackList(evaluation.feedback_cons).map((item, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <span className="text-slate-500 mt-1 font-medium">•</span>
+                                <p className="text-sm text-slate-700 leading-relaxed">{item}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Recommendations */}
+                        <div className="rounded-xl bg-[#024950]/5 p-5 ring-1 ring-[#024950]/20">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Sparkles className="size-5 text-[#024950]" />
+                            <h5 className="font-semibold" style={{ color: '#024950' }}>Recommendations</h5>
+                          </div>
+                          <div className="space-y-2">
+                            {formatFeedbackList(evaluation.feedback_recommendations).map((item, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <span className="text-[#024950] mt-1 font-medium">•</span>
+                                <p className="text-sm leading-relaxed" style={{ color: '#003135' }}>{item}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Judge Meta Info */}
+                      <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+                        <div className="flex items-center gap-4 text-sm text-slate-600">
+                          <div className="flex items-center gap-2">
+                            <Clock className="size-4" />
+                            <span>{evaluation.duration_sec ? `${Math.round(evaluation.duration_sec / 60)} min` : 'N/A'}</span>
+                          </div>
+                          {evaluation.assignments?.judges?.years_in_vc && (
+                            <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
+                              {evaluation.assignments?.judges?.years_in_vc} years experience
+                            </span>
+                          )}
+                        </div>
+                        {evaluation.assignments?.judges?.personality && (
+                          <span className="text-sm text-slate-600">Style: <span className="font-medium">{evaluation.assignments?.judges?.personality}</span></span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+
+ 
+    </div>
+  )
+}
