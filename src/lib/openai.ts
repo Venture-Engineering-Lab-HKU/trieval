@@ -5,9 +5,13 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 })
 
-export async function evaluateWithOpenAI(prompt: string, model: string = "gpt-4"): Promise<string> {
+export async function evaluateWithOpenAI(
+  prompt: string,
+  model: string = "gpt-4",
+  schema?: any
+): Promise<string> {
   try {
-    const completion = await openai.chat.completions.create({
+    const completionParams: any = {
       model,
       messages: [
         {
@@ -21,7 +25,24 @@ export async function evaluateWithOpenAI(prompt: string, model: string = "gpt-4"
       ],
       temperature: 0.7,
       max_tokens: 1000
-    })
+    }
+
+    // Use structured outputs if schema provided (GPT-4 and newer)
+    if (schema && (model.includes('gpt-4') || model.includes('gpt-3.5'))) {
+      completionParams.response_format = {
+        type: 'json_schema',
+        json_schema: {
+          name: 'pitch_deck_evaluation',
+          strict: true,
+          schema: schema
+        }
+      }
+      console.log('[OPENAI] Using structured output with schema')
+    } else {
+      completionParams.response_format = { type: 'json_object' }
+    }
+
+    const completion = await openai.chat.completions.create(completionParams)
 
     const content = completion.choices[0]?.message?.content
     if (!content) {

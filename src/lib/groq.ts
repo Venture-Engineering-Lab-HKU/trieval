@@ -5,9 +5,15 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY
 })
 
-export async function evaluateWithGroq(prompt: string, model: string = 'mixtral-8x7b-32768'): Promise<string> {
+export async function evaluateWithGroq(
+  prompt: string,
+  model: string = 'llama-3.1-70b-versatile',
+  schema?: any
+): Promise<string> {
   try {
-    const completion = await groq.chat.completions.create({
+    console.log('[GROQ] using model:', model)
+    
+    const completionParams: any = {
       messages: [
         {
           role: 'system',
@@ -23,7 +29,24 @@ export async function evaluateWithGroq(prompt: string, model: string = 'mixtral-
       max_tokens: 2048,
       top_p: 1,
       stream: false
-    })
+    }
+
+    // Use structured outputs if schema provided
+    if (schema) {
+      completionParams.response_format = {
+        type: 'json_schema',
+        json_schema: {
+          name: 'pitch_deck_evaluation',
+          strict: true,
+          schema: schema
+        }
+      }
+      console.log('[GROQ] Using structured output with schema')
+    } else {
+      completionParams.response_format = { type: 'json_object' }
+    }
+
+    const completion = await groq.chat.completions.create(completionParams)
 
     const content = completion.choices[0]?.message?.content
     if (!content) {
@@ -53,13 +76,23 @@ export async function evaluateWithGroq(prompt: string, model: string = 'mixtral-
 
 // Map of Groq model configurations
 export const GROQ_MODELS = {
-  'grok-beta': 'mixtral-8x7b-32768', // Using Mixtral as proxy for Grok
+  'grok-beta': 'llama-3.1-70b-versatile', 
   'groq-llama-3.1-8b': 'llama-3.1-8b-instant',
   'groq-llama-3.1-70b': 'llama-3.1-70b-versatile',
-  'groq-mixtral': 'mixtral-8x7b-32768',
-  'groq-gemma': 'gemma-7b-it'
+  'groq-gemma': 'gemma-7b-it',
+  // Use exact Groq model IDs for these keys
+  'openai-gpt-oss-120b': 'openai/gpt-oss-120b',
+  'openai-gpt-oss-20b': 'openai/gpt-oss-20b',
+  'qwen-qwen3-32b': 'qwen/qwen3-32b',
+  'moonshot-kimi-k2-instruct': 'moonshotai/kimi-k2-instruct-0905',
+  'meta-llama-guard-4-12b': 'meta-llama/llama-guard-4-12b'
 }
 
 export function getGroqModel(provider: string): string {
-  return GROQ_MODELS[provider as keyof typeof GROQ_MODELS] || 'mixtral-8x7b-32768'
+  // Pass through if caller already provides an allowed Groq model id
+  const allowedPrefixes = ['llama-', 'openai/', 'whisper', 'meta-llama', 'gemma']
+  if (allowedPrefixes.some((p) => provider.startsWith(p))) return provider
+  const model = GROQ_MODELS[provider as keyof typeof GROQ_MODELS] || 'llama-3.1-70b-versatile'
+  console.log('[GROQ] Final model used:', model)
+  return model
 }

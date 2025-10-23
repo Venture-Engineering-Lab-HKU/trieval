@@ -73,9 +73,27 @@ export interface Assignment {
   created_at: string
 }
 
+export interface EvaluationMetric {
+  id: string
+  name: string
+  description: string
+  weight: number
+  order: number
+}
+
+export interface UserSettings {
+  id: string
+  team_id: string
+  evaluation_metrics: EvaluationMetric[]
+  evaluation_prompt_template: string
+  created_at: string
+  updated_at: string
+}
+
 export interface Evaluation {
   evaluation_id: string
   assignment_id: string
+  // Legacy columns (kept for backward compatibility)
   score_novelty?: number
   score_usefulness?: number
   score_team?: number
@@ -83,6 +101,11 @@ export interface Evaluation {
   score_traction?: number
   score_financials?: number
   score_story_design?: number
+  // New dynamic columns
+  criterion_scores: Record<string, number>  // { "novelty": 5, "team": 6, ... }
+  metrics_config?: EvaluationMetric[]       // Snapshot of metrics used
+  prompt_used?: string                       // Snapshot of prompt
+  llm_model?: string                         // LLM model used (e.g., "openai-gpt4")
   overall_score: number
   feedback_pros: string
   feedback_cons: string

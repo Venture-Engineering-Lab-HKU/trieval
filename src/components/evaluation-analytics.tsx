@@ -31,6 +31,8 @@ interface EvaluationData {
   score_traction?: number
   score_financials?: number
   score_story_design?: number
+  criterion_scores?: Record<string, number>
+  metrics_config?: { id: string; name: string; weight: number; order?: number }[]
   overall_score: number
   pass_fail: boolean
   duration_sec?: number
@@ -90,20 +92,55 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
     ? (evaluations.reduce((sum, e) => sum + (e.duration_sec || 0), 0) / evaluations.filter(e => e.duration_sec).length / 60).toFixed(1)
     : 'N/A'
 
-  // Prepare data for criteria breakdown chart
-  const criteriaData = Object.keys(CRITERIA_LABELS).map(criterion => {
-    const scores = evaluations
-      .map(e => e[criterion as keyof EvaluationData] as number)
-      .filter(score => score !== undefined && score !== null)
+  const hasDynamic = evaluations.some(e => e.criterion_scores && Object.keys(e.criterion_scores || {}).length > 0)
 
-    const avg = scores.length > 0 ? scores.reduce((sum, score) => sum + score, 0) / scores.length : 0
+  let criteriaData: { criterion: string; average: number; weight?: number }[] = []
 
-    return {
-      criterion: CRITERIA_LABELS[criterion as keyof typeof CRITERIA_LABELS],
-      average: Number(avg.toFixed(2)),
-      weight: getWeight(criterion)
-    }
-  })
+  if (hasDynamic) {
+    const agg: Record<string, { sum: number; count: number; name: string; weight?: number; order?: number }> = {}
+    evaluations.forEach(ev => {
+      const cfgMap = new Map((ev.metrics_config || []).map(m => [m.id, m]))
+      const scores = ev.criterion_scores || {}
+      Object.entries(scores).forEach(([id, val]) => {
+        const num = typeof val === 'number' ? val : Number(val)
+        if (Number.isFinite(num)) {
+          if (!agg[id]) {
+            const cfg = cfgMap.get(id)
+            const name = (cfg?.name || id.replace(/_/g, ' ')).replace(/\b\w/g, (c) => c.toUpperCase())
+            agg[id] = { sum: 0, count: 0, name, weight: cfg?.weight, order: cfg?.order }
+          }
+          agg[id].sum += num
+          agg[id].count += 1
+        }
+      })
+    })
+
+    criteriaData = Object.keys(agg)
+      .map(id => ({
+        criterion: agg[id].name,
+        average: Number((agg[id].sum / Math.max(1, agg[id].count)).toFixed(2)),
+        weight: agg[id].weight
+      }))
+      .sort((a, b) => {
+        const ao = Object.values(agg).find(v => v.name === a.criterion)?.order ?? 0
+        const bo = Object.values(agg).find(v => v.name === b.criterion)?.order ?? 0
+        return ao - bo
+      })
+  } else {
+    criteriaData = Object.keys(CRITERIA_LABELS).map(criterion => {
+      const scores = evaluations
+        .map(e => e[criterion as keyof EvaluationData] as number)
+        .filter(score => score !== undefined && score !== null)
+
+      const avg = scores.length > 0 ? scores.reduce((sum, score) => sum + score, 0) / scores.length : 0
+
+      return {
+        criterion: CRITERIA_LABELS[criterion as keyof typeof CRITERIA_LABELS],
+        average: Number(avg.toFixed(2)),
+        weight: getWeight(criterion)
+      }
+    })
+  }
 
 
   // Prepare judge performance data

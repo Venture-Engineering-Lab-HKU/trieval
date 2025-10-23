@@ -4,7 +4,121 @@ import { evaluateWithDeepSeek } from './deepseek'
 import { evaluateWithGroq, getGroqModel } from './groq'
 import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
-import type { Judge, DetailedEvaluationResult, LLMProvider } from './types'
+import { getUserSettings } from './settings-manager'
+import {
+  generatePromptFromTemplate,
+  parseDynamicEvaluation,
+  calculateWeightedScore,
+  generateEvaluationSchema,
+} from './prompt-generator'
+import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from './types'
+
+/**
+ * Generate evaluation using dynamic metrics from user settings
+ */
+export async function generateDynamicEvaluation(
+  assignmentId: string,
+  judge: Judge,
+  deckText: string,
+  teamId: string,
+  llmProvider: LLMProvider = 'openai-gpt4',
+  evaluationOrder: number = 0
+): Promise<{
+  criterion_scores: Record<string, number>
+  metrics_config: EvaluationMetric[]
+  prompt_used: string
+  llm_model: string
+  overall_score: number
+  feedback_pros: string
+  feedback_cons: string
+  feedback_recommendations: string
+  pass_fail: boolean
+  duration_sec?: number
+}> {
+  // Load user settings
+  const settings = await getUserSettings(teamId)
+  if (!settings) {
+    throw new Error('User settings not found for team')
+  }
+
+  const metrics = settings.evaluation_metrics
+  const promptTemplate = settings.evaluation_prompt_template
+
+  // Generate dynamic prompt
+  const prompt = generatePromptFromTemplate(promptTemplate, judge, deckText, metrics)
+  
+  // Generate JSON schema for structured outputs
+  const schema = generateEvaluationSchema(metrics)
+  console.log('[DEBUG] Using structured output schema with criterion IDs:', metrics.map(m => m.id))
+
+  // Debug: Log first 500 chars of prompt to verify it has example_scores_json
+  console.log('[DEBUG] Generated prompt preview:', prompt.substring(0, 500))
+  console.log('[DEBUG] Has example_scores_json?', prompt.includes('"scores": {'))
+
+  try {
+    let llmResult: any
+
+    // Call LLM with schema for structured outputs (reusing existing provider logic)
+    switch (llmProvider) {
+      case 'openai-gpt4':
+      case 'openai-gpt3.5':
+        llmResult = await evaluateWithOpenAI(
+          prompt,
+          llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4',
+          schema
+        )
+        break
+      case 'deepseek':
+        llmResult = await evaluateWithDeepSeek(prompt, schema)
+        break
+      default:
+        llmResult = await evaluateWithGroq(prompt, getGroqModel(llmProvider), schema)
+        break
+    }
+
+    // no-op
+
+    // Debug: Log LLM response
+    console.log('[DEBUG] LLM raw response:', JSON.stringify(llmResult).substring(0, 500))
+
+    // Parse dynamic evaluation
+    const parsed = parseDynamicEvaluation(llmResult, metrics)
+
+    // Debug: Log parsed scores
+    console.log('[DEBUG] Parsed scores:', parsed.scores)
+
+    // Calculate weighted score
+    const overallScore = calculateWeightedScore(parsed.scores, metrics)
+
+    // Simulate duration based on judge speed parameters
+    const durationSec = Math.max(
+      60,
+      Math.floor(
+        (judge.speed_mean_min_per_deck || 10) * 60 +
+          (Math.random() - 0.5) * (judge.speed_sd_min || 2) * 60
+      )
+    )
+
+    return {
+      criterion_scores: parsed.scores,
+      metrics_config: metrics,
+      prompt_used: prompt,
+      llm_model: llmProvider,
+      overall_score: Number(overallScore.toFixed(2)),
+      feedback_pros: Array.isArray(parsed.pros) ? parsed.pros.join('. ') + '.' : parsed.pros,
+      feedback_cons: Array.isArray(parsed.cons) ? parsed.cons.join('. ') + '.' : parsed.cons,
+      feedback_recommendations: Array.isArray(parsed.recommendations)
+        ? parsed.recommendations.join('. ') + '.'
+        : parsed.recommendations,
+      pass_fail: parsed.decision === 'pass',
+      duration_sec: durationSec,
+    }
+  } catch (error) {
+    console.error('Dynamic evaluation failed:', error)
+    // Do NOT generate fake default scores - throw the error so user sees it
+    throw error
+  }
+}
 
 export async function generateEvaluation(
   assignmentId: string,
@@ -33,12 +147,12 @@ export async function generateEvaluation(
         break
       case 'openai-gpt-oss-120b':
       case 'openai-gpt-oss-20b':
-        // Use Groq API with larger models
-        llmResult = await evaluateWithGroq(prompt, 'llama-3.1-70b-versatile')
+        // Use exact Groq model IDs via mapping
+        llmResult = await evaluateWithGroq(prompt, getGroqModel(llmProvider))
         break
       case 'qwen-qwen3-32b':
-        // Use Groq API with Mixtral for Qwen
-        llmResult = await evaluateWithGroq(prompt, 'mixtral-8x7b-32768')
+        // Use Groq API with mapped model for Qwen
+        llmResult = await evaluateWithGroq(prompt, getGroqModel('qwen-qwen3-32b'))
         break
       case 'moonshot-kimi-k2-instruct':
         // Use Groq API with instruction-tuned model
@@ -73,7 +187,7 @@ export async function generateEvaluation(
     if (llmProvider !== 'grok-beta') {
       try {
         console.log('Trying Groq fallback...')
-        const groqFallbackResult = await evaluateWithGroq(prompt, 'mixtral-8x7b-32768')
+        const groqFallbackResult = await evaluateWithGroq(prompt, 'llama-3.1-70b-versatile')
         return generateAdvancedEvaluation(judge, deckText, groqFallbackResult, evaluationOrder)
       } catch (groqFallbackError) {
         console.error('Groq fallback also failed:', groqFallbackError)
@@ -273,10 +387,10 @@ function _generateFallbackEvaluation(judge: Judge): DetailedEvaluationResult {
 
 export async function generateAllEvaluations(deckId: string, llmProvider: LLMProvider = 'openai-gpt4'): Promise<void> {
   try {
-    // Get deck text and assignments
+    // Get deck info including team_id
     const { data: deck, error: deckError } = await supabase
       .from('decks')
-      .select('extracted_text, file_url')
+      .select('extracted_text, file_url, team_id')
       .eq('deck_id', deckId)
       .single()
 
@@ -284,9 +398,10 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       throw new Error('Deck not found')
     }
 
-    // If no extracted text, extract it directly using the PDF parser
+    // If no extracted text or only whitespace, extract it directly using the PDF parser
     let deckText = deck.extracted_text
-    if (!deckText) {
+    const EMPTY_FALLBACK = 'No text could be extracted from the PDF. The file may be scanned or image-based. Please upload a text-based PDF or use OCR.'
+    if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0)) {
       try {
         // Import PDF parser and extract text directly
         // @ts-expect-error 555
@@ -300,9 +415,10 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
 
           // Extract text from PDF
           const pdfData = await pdfParse(uint8Array)
-          deckText = pdfData.text
+          const extracted = (pdfData?.text || '').toString()
+          deckText = extracted.trim().length > 0 ? extracted : EMPTY_FALLBACK
 
-          // Save extracted text to database for future use
+          // Save extracted (or fallback) text to database for future use
           await supabase
             .from('decks')
             .update({ extracted_text: deckText })
@@ -313,8 +429,18 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       } catch (extractError) {
         console.error('PDF extraction failed:', extractError)
         // Use fallback text for now
-        deckText = 'Unable to extract text from PDF. Please ensure the PDF is not encrypted and contains readable text.'
+        deckText = EMPTY_FALLBACK
       }
+    }
+
+    // If extraction failed or was empty, abort without creating evaluations
+    if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0) || deckText === EMPTY_FALLBACK) {
+      console.warn('Aborting evaluations: text extraction failed or empty')
+      await supabase
+        .from('decks')
+        .update({ status: 'failed' })
+        .eq('deck_id', deckId)
+      return
     }
 
     // Get assignments for this deck
@@ -338,7 +464,7 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       .update({ status: 'evaluating' })
       .eq('deck_id', deckId)
 
-    // Generate evaluations for each assignment
+    // Generate evaluations for each assignment using DYNAMIC METRICS
     for (let i = 0; i < assignments.length; i++) {
       const assignment = assignments[i]
       try {
@@ -352,20 +478,31 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
           continue // Skip this assignment
         }
 
-        const evaluation = await generateEvaluation(
+        // Use dynamic evaluation with user settings
+        const evaluation = await generateDynamicEvaluation(
           assignment.assignment_id,
           judge as Judge,
           deckText,
+          deck.team_id,
           llmProvider,
           i // evaluation order for fatigue calculation
         )
 
-        // Save evaluation
+        // Save evaluation with dynamic fields
         await supabase
           .from('evaluations')
           .insert({
             assignment_id: assignment.assignment_id,
-            ...evaluation
+            criterion_scores: evaluation.criterion_scores,
+            metrics_config: evaluation.metrics_config,
+            prompt_used: evaluation.prompt_used,
+            llm_model: evaluation.llm_model,
+            overall_score: evaluation.overall_score,
+            feedback_pros: evaluation.feedback_pros,
+            feedback_cons: evaluation.feedback_cons,
+            feedback_recommendations: evaluation.feedback_recommendations,
+            pass_fail: evaluation.pass_fail,
+            duration_sec: evaluation.duration_sec,
           })
 
         // Update assignment status

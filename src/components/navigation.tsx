@@ -11,6 +11,7 @@ export function Navigation() {
     { href: '/upload', label: 'Upload Deck' },
     { href: '/submissions', label: 'Submissions' },
     { href: '/analytics', label: 'Analytics' },
+    { href: '/settings/evaluation', label: 'Settings' },
     { href: '/admin/judges', label: 'Judge Admin' },
   ]
 

@@ -7,10 +7,11 @@ import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { LLMProviderSelector } from '@/components/llm-provider-selector'
 import { EvaluationAnalytics } from '@/components/evaluation-analytics'
-import type { LLMProvider } from '@/lib/types'
+import { DynamicScoresDisplay } from '@/components/dynamic-scores-display'
+import { ReEvaluateModal } from '@/components/re-evaluate-modal'
+import type { LLMProvider, EvaluationMetric } from '@/lib/types'
 import {
   Users,
-  BarChart3,
   CheckCircle2,
   Activity,
   Target,
@@ -19,11 +20,13 @@ import {
   Sparkles,
   Download,
   Upload,
-  X
+  X,
+  Copy
 } from 'lucide-react'
 
 interface EvaluationWithJudge {
   evaluation_id: string
+  // Legacy fields
   score_novelty?: number
   score_usefulness?: number
   score_team?: number
@@ -31,6 +34,12 @@ interface EvaluationWithJudge {
   score_traction?: number
   score_financials?: number
   score_story_design?: number
+  // Dynamic fields
+  criterion_scores?: Record<string, number>
+  metrics_config?: EvaluationMetric[]
+  prompt_used?: string
+  llm_model?: string
+  // Common fields
   overall_score: number
   feedback_pros: string
   feedback_cons: string
@@ -50,10 +59,23 @@ interface EvaluationWithJudge {
   }
 }
 
+// Minimal assignment shape used for failed display
+interface AssignmentWithJudgeLite {
+  assignment_id: string
+  status: 'pending' | 'completed' | 'failed'
+  judges?: {
+    judge_id: string
+    name?: string
+    title?: string
+    firm?: string
+  } | null
+}
+
 interface DeckWithTeam {
   deck_id: string
   version: string
   status: string
+  extracted_text?: string
   teams: { team_name: string }
 }
 
@@ -89,10 +111,27 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const [showUploadImproved, setShowUploadImproved] = useState(false)
   const [improvedFile, setImprovedFile] = useState<File | null>(null)
   const [uploadingImproved, setUploadingImproved] = useState(false)
+  const [reEvaluating, setReEvaluating] = useState(false)
+  const [showReEvaluateModal, setShowReEvaluateModal] = useState(false)
+  const [showPromptModal, setShowPromptModal] = useState(false)
+  const [promptContent, setPromptContent] = useState('')
+  const [promptJudge, setPromptJudge] = useState('')
+  const [failedAssignments, setFailedAssignments] = useState<AssignmentWithJudgeLite[]>([])
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchResults()
   }, [resolvedParams.id]) // fetchResults is stable so we don't need to include it
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (deck?.status === 'evaluating') {
+      const intervalId = setInterval(() => {
+        fetchResults()
+      }, 3000)
+      return () => clearInterval(intervalId)
+    }
+  }, [deck?.status])
 
   const fetchResults = async () => {
     try {
@@ -143,15 +182,32 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       console.log('Fetched evaluations:', evaluationsData)
       setEvaluations(evaluationsData || [])
 
-      // Get assignment count for generation
+      // Get assignment count for generation (including failed ones to show errors)
       const { data: assignmentsData } = await supabase
         .from('assignments')
-        .select('assignment_id')
+        .select(`
+          assignment_id,
+          status,
+          judges (
+            judge_id,
+            name,
+            title,
+            firm
+          )
+        `)
         .eq('deck_id', resolvedParams.id)
 
       setAssignmentCount(assignmentsData?.length || 0)
+      
+      // Filter and store failed assignments to display errors
+      const failed = (assignmentsData as AssignmentWithJudgeLite[] | null)?.filter(a => a.status === 'failed') || []
+      setFailedAssignments(failed)
+      
+      if (failed.length > 0) {
+        console.warn(`${failed.length} evaluation(s) failed`)
+      }
 
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Error fetching results:', error)
     } finally {
       setLoading(false)
@@ -180,6 +236,39 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       alert('Failed to generate evaluations. Please try again.')
     } finally {
       setGenerating(false)
+    }
+  }
+
+  const handleReEvaluate = async (llmProvider: LLMProvider, useSameJudges: boolean) => {
+    if (!deck) return
+
+    setReEvaluating(true)
+    try {
+      const response = await fetch('/api/evaluations/re-evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deck_id: deck.deck_id,
+          llm_provider: llmProvider,
+          use_same_judges: useSameJudges
+        })
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.error || 'Failed to re-evaluate')
+      }
+
+      // Poll for updated results
+      setTimeout(() => {
+        fetchResults()
+      }, 2000)
+    } catch (error: unknown) {
+      console.error('Error re-evaluating:', error)
+      const message = error instanceof Error ? error.message : 'Failed to re-evaluate. Please try again.'
+      alert(message)
+    } finally {
+      setReEvaluating(false)
     }
   }
 
@@ -450,8 +539,57 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           </section>
         )}
 
+        {deck.status === 'failed' && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-8 shadow-sm">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-xl font-semibold text-red-700">Text extraction failed</h3>
+                  <p className="text-red-800 mt-2 text-sm whitespace-pre-wrap">
+                    {deck.extracted_text || 'We could not extract text from your PDF (likely scanned/image-based). Please upload a text-based PDF.'}
+                  </p>
+                </div>
+                <Button
+                  onClick={() => router.push('/upload')}
+                  className="text-white font-semibold"
+                  style={{ backgroundColor: '#DC2626' }}
+                >
+                  Upload New PDF
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Re-evaluate Section - Always show after deck is assigned */}
+        {(evaluations.length > 0 || failedAssignments.length > 0 || assignmentCount > 0) && deck?.status !== 'failed' && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">Re-evaluate with different AI model?</h3>
+                  <p className="text-slate-600">
+                    {failedAssignments.length > 0 
+                      ? 'Some evaluations failed. Try re-evaluating with a different LLM or same model.' 
+                      : 'Generate new evaluations using a different LLM without re-uploading'}
+                  </p>
+                </div>
+                <Button
+                  onClick={() => setShowReEvaluateModal(true)}
+                  disabled={reEvaluating}
+                  className="text-white font-semibold"
+                  style={{ backgroundColor: '#024950' }}
+                >
+                  <Activity className="size-4 mr-2" />
+                  Re-evaluate
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Upload Improved Version */}
-        {evaluations.length > 0 && !showUploadImproved && (
+        {(evaluations.length > 0 || failedAssignments.length > 0) && !showUploadImproved && (
           <section className="mt-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between">
@@ -599,47 +737,42 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                           <div className="mt-2 text-3xl font-bold tracking-tight" style={{ color: '#003135' }}>
                             {evaluation.overall_score}<span className="text-xl text-slate-500">/7</span>
                           </div>
+                          {evaluation.prompt_used && (
+                            <div className="mt-2">
+                              <Button
+                                onClick={() => {
+                                  setPromptContent(evaluation.prompt_used || '')
+                                  setPromptJudge(evaluation.assignments?.judges?.name || '')
+                                  setShowPromptModal(true)
+                                }}
+                                size="sm"
+                                className="text-white font-medium"
+                                style={{ backgroundColor: '#0FA4AF' }}
+                              >
+                                View Prompt
+                              </Button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
 
                     {/* Content - Single Column Layout */}
                     <div className="p-6 space-y-6">
-                      {/* Scoring Breakdown - Horizontal Layout */}
-                      {(evaluation.score_novelty || evaluation.score_usefulness || evaluation.score_team || evaluation.score_market) && (
-                        <div className="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
-                          <div className="flex items-center gap-2 mb-4">
-                            <BarChart3 className="size-5 text-[#0FA4AF]" />
-                            <h4 className="text-lg font-semibold" style={{ color: '#003135' }}>Detailed Scores</h4>
-                          </div>
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            {evaluation.score_novelty && (
-                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
-                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Novelty</div>
-                                <div className="text-2xl font-bold" style={{ color: '#003135' }}>{evaluation.score_novelty}<span className="text-sm text-slate-400">/7</span></div>
-                              </div>
-                            )}
-                            {evaluation.score_usefulness && (
-                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
-                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Usefulness</div>
-                                <div className="text-2xl font-bold" style={{ color: '#024950' }}>{evaluation.score_usefulness}<span className="text-sm text-slate-400">/7</span></div>
-                              </div>
-                            )}
-                            {evaluation.score_team && (
-                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
-                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Team</div>
-                                <div className="text-2xl font-bold" style={{ color: '#0FA4AF' }}>{evaluation.score_team}<span className="text-sm text-slate-400">/7</span></div>
-                              </div>
-                            )}
-                            {evaluation.score_market && (
-                              <div className="text-center p-4 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm">
-                                <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Market</div>
-                                <div className="text-2xl font-bold" style={{ color: '#024950' }}>{evaluation.score_market}<span className="text-sm text-slate-400">/7</span></div>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      )}
+                      {/* Scoring Breakdown - Dynamic Display */}
+                      <DynamicScoresDisplay
+                        criterionScores={evaluation.criterion_scores || {}}
+                        metricsConfig={evaluation.metrics_config || []}
+                        legacyScores={{
+                          score_novelty: evaluation.score_novelty,
+                          score_usefulness: evaluation.score_usefulness,
+                          score_team: evaluation.score_team,
+                          score_market: evaluation.score_market,
+                          score_traction: evaluation.score_traction,
+                          score_financials: evaluation.score_financials,
+                          score_story_design: evaluation.score_story_design,
+                        }}
+                      />
 
                       {/* Feedback - Single Beautiful Section */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -693,8 +826,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                       </div>
 
                       {/* Judge Meta Info */}
-                      <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-                        <div className="flex items-center gap-4 text-sm text-slate-600">
+                      <div className="flex items-center justify-between pt-4 border-t border-slate-200 flex-wrap gap-2">
+                        <div className="flex items-center gap-4 text-sm text-slate-600 flex-wrap">
                           <div className="flex items-center gap-2">
                             <Clock className="size-4" />
                             <span>{evaluation.duration_sec ? `${Math.round(evaluation.duration_sec / 60)} min` : 'N/A'}</span>
@@ -702,6 +835,11 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                           {evaluation.assignments?.judges?.years_in_vc && (
                             <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
                               {evaluation.assignments?.judges?.years_in_vc} years experience
+                            </span>
+                          )}
+                          {evaluation.llm_model && (
+                            <span className="inline-flex items-center rounded-full bg-[#024950]/10 px-2 py-1 text-xs font-medium text-[#024950] ring-1 ring-inset ring-[#024950]/20">
+                              🤖 {evaluation.llm_model.toUpperCase()}
                             </span>
                           )}
                         </div>
@@ -716,9 +854,105 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
             </div>
           </section>
         )}
+
+        {/* Failed Evaluations Section */}
+        {failedAssignments.length > 0 && (
+          <section className="mt-8">
+            <div className="flex items-center gap-2 mb-6">
+              <X className="size-6 text-red-600" />
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-red-700">
+                Failed Evaluations ({failedAssignments.length})
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {failedAssignments.map((assignment: AssignmentWithJudgeLite) => (
+                <div key={assignment.assignment_id} className="rounded-2xl border border-red-200 bg-red-50 p-6 shadow-sm">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="rounded-xl bg-red-100 p-3 ring-1 ring-red-200">
+                        <Users className="size-6 text-red-600" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold tracking-tight text-red-900">
+                          {assignment.judges?.name || 'Unknown Judge'}
+                        </h3>
+                        <div className="flex items-center gap-3 mt-1">
+                          {assignment.judges?.title && (
+                            <span className="text-sm text-red-700 font-medium">{assignment.judges?.title}</span>
+                          )}
+                          {assignment.judges?.firm && (
+                            <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">
+                              {assignment.judges?.firm}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ring-2 ring-inset bg-red-100 text-red-700 ring-red-300">
+                      ✗ FAILED
+                    </div>
+                  </div>
+                  <div className="mt-4 rounded-lg bg-red-100 p-4 ring-1 ring-red-200">
+                    <p className="text-sm font-semibold text-red-900 mb-1">Error Details:</p>
+                    <p className="text-sm text-red-800">
+                      Evaluation generation failed. This may be due to LLM API errors, schema validation failures, or quota limits. Check the server logs for detailed error messages.
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
- 
+      {showPromptModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowPromptModal(false)}
+          />
+
+          <div className="relative w-full max-w-3xl mx-4 bg-white rounded-2xl shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div className="bg-gradient-to-r from-[#003135] to-[#024950] px-6 py-4 text-white flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold">Prompt Used</h3>
+                {promptJudge && (
+                  <p className="text-white/80 text-sm">Judge: {promptJudge}</p>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  onClick={() => navigator.clipboard.writeText(promptContent)}
+                  variant="outline"
+                  className="border-white/30 text-white hover:bg-white/10"
+                >
+                  <Copy className="size-4 mr-2" />
+                  Copy
+                </Button>
+                <button
+                  onClick={() => setShowPromptModal(false)}
+                  className="text-white/80 hover:text-white"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6">
+              <pre className="text-xs whitespace-pre-wrap break-words text-slate-900 bg-slate-50 p-4 rounded-lg border border-slate-200">{promptContent}</pre>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Re-evaluate Modal */}
+      <ReEvaluateModal
+        isOpen={showReEvaluateModal}
+        onClose={() => setShowReEvaluateModal(false)}
+        onConfirm={handleReEvaluate}
+        currentLLMProvider={selectedLLMProvider}
+      />
     </div>
   )
 }
