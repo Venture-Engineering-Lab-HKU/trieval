@@ -528,7 +528,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               <div className="pt-6 border-t border-slate-200 mt-6">
                 <Button
                   onClick={handleGenerateEvaluations}
-                  disabled={generating || deck.status === 'evaluating'}
+                  disabled={generating}
                   className="w-full text-white font-semibold py-3 text-lg"
                   style={{ backgroundColor: '#024950' }}
                 >
