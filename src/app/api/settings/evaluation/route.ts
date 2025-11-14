@@ -30,6 +30,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       metrics: settings.evaluation_metrics,
       promptTemplate: settings.evaluation_prompt_template,
+      visualPromptTemplate: settings.visual_analysis_prompt_template,
     })
   } catch (error) {
     console.error('Error fetching settings:', error)
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const body = await request.json()
-    const { team_id, metrics, promptTemplate } = body
+    const { team_id, metrics, promptTemplate, visualPromptTemplate } = body
 
     if (!team_id) {
       return NextResponse.json(
@@ -59,6 +60,7 @@ export async function PUT(request: NextRequest) {
     const updates: {
       evaluation_metrics?: EvaluationMetric[]
       evaluation_prompt_template?: string
+      visual_analysis_prompt_template?: string
     } = {}
 
     if (metrics !== undefined) {
@@ -67,6 +69,10 @@ export async function PUT(request: NextRequest) {
 
     if (promptTemplate !== undefined) {
       updates.evaluation_prompt_template = promptTemplate
+    }
+
+    if (visualPromptTemplate !== undefined) {
+      updates.visual_analysis_prompt_template = visualPromptTemplate
     }
 
     const result = await updateUserSettings(team_id, updates)
@@ -85,6 +91,7 @@ export async function PUT(request: NextRequest) {
       success: true,
       metrics: updatedSettings?.evaluation_metrics,
       promptTemplate: updatedSettings?.evaluation_prompt_template,
+      visualPromptTemplate: updatedSettings?.visual_analysis_prompt_template,
     })
   } catch (error) {
     console.error('Error updating settings:', error)

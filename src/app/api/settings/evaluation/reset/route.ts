@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
       success: true,
       metrics: settings?.evaluation_metrics,
       promptTemplate: settings?.evaluation_prompt_template,
+      visualPromptTemplate: settings?.visual_analysis_prompt_template,
     })
   } catch (error) {
     console.error('Error resetting settings:', error)

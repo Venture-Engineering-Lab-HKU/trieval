@@ -7,6 +7,7 @@ import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
 import { PromptEditor } from '@/components/prompt-editor'
 import { EvaluationMetric } from '@/lib/types'
+import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { Plus, Save, RotateCcw, Loader2 } from 'lucide-react'
 
@@ -17,6 +18,7 @@ export default function EvaluationSettingsPage() {
   const [activeTab, setActiveTab] = useState<'metrics' | 'prompt'>('metrics')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')
+  const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
@@ -47,6 +49,7 @@ export default function EvaluationSettingsPage() {
       const data = await response.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
+      setVisualPromptTemplate(data.visualPromptTemplate || '')
       setHasChanges(false)
     } catch (error) {
       console.error('Error loading settings:', error)
@@ -81,6 +84,11 @@ export default function EvaluationSettingsPage() {
       return
     }
 
+    if (!visualPromptTemplate.includes('{{deck_content}}')) {
+      toast.error('Visual analysis prompt must include {{deck_content}} placeholder')
+      return
+    }
+
     setSaving(true)
     try {
       // Get team ID
@@ -98,6 +106,7 @@ export default function EvaluationSettingsPage() {
           team_id: teamId,
           metrics,
           promptTemplate,
+          visualPromptTemplate,
         }),
       })
 
@@ -144,6 +153,7 @@ export default function EvaluationSettingsPage() {
       const data = await response.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
+      setVisualPromptTemplate(data.visualPromptTemplate || '')
       setHasChanges(false)
       toast.success('Settings reset to defaults')
     } catch (error) {
@@ -301,8 +311,39 @@ export default function EvaluationSettingsPage() {
 
         {/* Prompt Tab */}
         {activeTab === 'prompt' && (
-          <div>
+          <div className="space-y-8">
             <PromptEditor value={promptTemplate} onChange={(val) => { setPromptTemplate(val); setHasChanges(true); }} />
+
+            <Card className="rounded-2xl border border-dashed border-gray-200 shadow-md">
+              <CardHeader>
+                <CardTitle className="text-lg text-[#003135]">Visual Analysis Prompt</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-gray-600">
+                  Customize the multimodal prompt sent to GPT Vision for slide design reviews. Include
+                  <code className="mx-1 rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-800">
+                    {'{{deck_content}}'}
+                  </code>
+                  (required) and optionally
+                  <code className="mx-1 rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-800">
+                    {'{{deck_url}}'}
+                  </code>
+                  .
+                </p>
+                <Textarea
+                  value={visualPromptTemplate}
+                  onChange={(e) => {
+                    setVisualPromptTemplate(e.target.value)
+                    setHasChanges(true)
+                  }}
+                  rows={12}
+                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
+                />
+                <p className="text-xs text-gray-500 text-right">
+                  {visualPromptTemplate.length} characters
+                </p>
+              </CardContent>
+            </Card>
           </div>
         )}
 

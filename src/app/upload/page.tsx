@@ -15,6 +15,7 @@ export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null)
   const [uploading, setUploading] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const [enableVisualAnalysis, setEnableVisualAnalysis] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -115,7 +116,8 @@ export default function UploadPage() {
           team_id: teamId,
           version: 'before',
           file_url: urlData.publicUrl,
-          status: 'uploaded'
+          status: 'uploaded',
+          enable_visual_analysis: enableVisualAnalysis
         })
         .select('deck_id')
         .single()
@@ -252,6 +254,26 @@ export default function UploadPage() {
                   'Upload Deck'
                 )}
               </Button>
+
+              {/* <div className="rounded-xl border border-dashed border-[#AFDDE5] bg-[#F5FBFC] p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-[#003135]">Visual Analysis (GPT Vision)</p>
+                    <p className="text-xs text-gray-600">
+                      Enable an AI design review of each slide. Adds ~30-60s and extra API cost per deck.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-sm text-[#003135]">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 rounded border-gray-300 text-[#024950] focus:ring-[#024950]"
+                      checked={enableVisualAnalysis}
+                      onChange={(e) => setEnableVisualAnalysis(e.target.checked)}
+                    />
+                    Include
+                  </label>
+                </div>
+              </div> */}
 
               <p className="text-xs text-gray-500 text-center">
                 We only accept PDFs. Your files are securely stored.

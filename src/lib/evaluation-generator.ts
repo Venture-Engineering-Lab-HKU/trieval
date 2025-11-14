@@ -12,6 +12,7 @@ import {
   generateEvaluationSchema,
 } from './prompt-generator'
 import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from './types'
+import { generateVisualAnalysisReport } from './visual-analysis'
 
 /**
  * Generate evaluation using dynamic metrics from user settings
@@ -65,6 +66,14 @@ export async function generateDynamicEvaluation(
         llmResult = await evaluateWithOpenAI(
           prompt,
           llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4',
+          schema
+        )
+        break
+      case 'openai-gpt4o':
+      case 'openai-gpt4o-mini':
+        llmResult = await evaluateWithOpenAI(
+          prompt,
+          llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o',
           schema
         )
         break
@@ -137,6 +146,10 @@ export async function generateEvaluation(
       case 'openai-gpt4':
       case 'openai-gpt3.5':
         llmResult = await evaluateWithOpenAI(prompt, llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4')
+        break
+      case 'openai-gpt4o':
+      case 'openai-gpt4o-mini':
+        llmResult = await evaluateWithOpenAI(prompt, llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o')
         break
       case 'deepseek':
         llmResult = await evaluateWithDeepSeek(prompt)
@@ -385,18 +398,31 @@ function _generateFallbackEvaluation(judge: Judge): DetailedEvaluationResult {
   }
 }
 
-export async function generateAllEvaluations(deckId: string, llmProvider: LLMProvider = 'openai-gpt4'): Promise<void> {
+type EvaluationOptions = {
+  visualAnalysis?: boolean
+}
+
+export async function generateAllEvaluations(
+  deckId: string,
+  llmProvider: LLMProvider = 'openai-gpt4',
+  options: EvaluationOptions = {}
+): Promise<void> {
   try {
     // Get deck info including team_id
     const { data: deck, error: deckError } = await supabase
       .from('decks')
-      .select('extracted_text, file_url, team_id')
+      .select('extracted_text, file_url, team_id, enable_visual_analysis')
       .eq('deck_id', deckId)
       .single()
 
     if (deckError || !deck) {
       throw new Error('Deck not found')
     }
+
+    const shouldRunVisualAnalysis =
+      typeof options.visualAnalysis === 'boolean'
+        ? options.visualAnalysis
+        : (deck.enable_visual_analysis ?? false)
 
     // If no extracted text or only whitespace, extract it directly using the PDF parser
     let deckText = deck.extracted_text
@@ -532,6 +558,15 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       .from('decks')
       .update({ status: 'completed' })
       .eq('deck_id', deckId)
+
+    if (shouldRunVisualAnalysis) {
+      await generateVisualAnalysisReport({
+        deckId,
+        teamId: deck.team_id,
+        deckText,
+        fileUrl: deck.file_url,
+      })
+    }
 
   } catch (error) {
     console.error('Error generating evaluations:', error)

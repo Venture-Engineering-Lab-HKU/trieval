@@ -2,7 +2,7 @@
 
 import type { LLMProvider, LLMConfig } from '@/lib/types'
 
-const LLM_CONFIGS: Record<LLMProvider, LLMConfig> = {
+export const LLM_CONFIGS: Record<LLMProvider, LLMConfig> = {
   'openai-gpt4': {
     provider: 'openai-gpt4',
     model: 'GPT-4',
@@ -47,18 +47,54 @@ const LLM_CONFIGS: Record<LLMProvider, LLMConfig> = {
     provider: 'meta-llama-guard-4-12b',
     model: 'Llama Guard 4 12B',
     description: ''
+  },
+  'openai-gpt4o': {
+    provider: 'openai-gpt4o',
+    model: 'GPT-4o',
+    description: 'Supports multimodal inputs',
+    supportsVision: true,
+  },
+  'openai-gpt4o-mini': {
+    provider: 'openai-gpt4o-mini',
+    model: 'GPT-4o Mini',
+    description: 'Cost-efficient multimodal',
+    supportsVision: true,
   }
 }
+
+export const LLM_PROVIDER_ORDER: LLMProvider[] = [
+  'openai-gpt4',
+  'openai-gpt4o',
+  'openai-gpt4o-mini',
+  'openai-gpt3.5',
+  'deepseek',
+  'grok-beta',
+  'openai-gpt-oss-120b',
+  'openai-gpt-oss-20b',
+  'qwen-qwen3-32b',
+  'moonshot-kimi-k2-instruct',
+  'meta-llama-guard-4-12b',
+]
 
 interface LLMProviderSelectorProps {
   selectedProvider: LLMProvider
   onProviderChange: (provider: LLMProvider) => void
+  requiresVision?: boolean
 }
 
 export function LLMProviderSelector({
   selectedProvider,
-  onProviderChange
+  onProviderChange,
+  requiresVision = false,
 }: LLMProviderSelectorProps) {
+  const orderedEntries = LLM_PROVIDER_ORDER
+    .filter(provider => LLM_CONFIGS[provider])
+    .map(provider => [provider, LLM_CONFIGS[provider]] as [LLMProvider, LLMConfig])
+
+  const displayConfigs = orderedEntries.filter(([, config]) =>
+    requiresVision ? config.supportsVision : true
+  )
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -66,15 +102,14 @@ export function LLMProviderSelector({
           Select evaluation model
         </div>
         <div className="text-xs text-gray-500">
-          {Object.keys(LLM_CONFIGS).length} models available
+          {displayConfigs.length} models available
         </div>
       </div>
 
       <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-        {Object.entries(LLM_CONFIGS).map(([key, config], index) => {
-          const provider = key as LLMProvider
+        {displayConfigs.map(([provider, config], index) => {
           const isSelected = selectedProvider === provider
-          const isLast = index === Object.entries(LLM_CONFIGS).length - 1
+          const isLast = index === displayConfigs.length - 1
 
           return (
             <div
@@ -116,6 +151,11 @@ export function LLMProviderSelector({
           )
         })}
       </div>
+      {requiresVision && displayConfigs.length === 0 && (
+        <p className="text-xs text-amber-700">
+          Visual analysis requires a vision-capable model. Disable it or add one to proceed.
+        </p>
+      )}
     </div>
   )
 }

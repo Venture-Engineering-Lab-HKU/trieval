@@ -10,7 +10,7 @@ import type { LLMProvider } from '@/lib/types'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { deck_id, llm_provider, use_same_judges = true } = body
+    const { deck_id, llm_provider, use_same_judges = true, visual_analysis } = body
 
     if (!deck_id) {
       return NextResponse.json({ error: 'deck_id is required' }, { status: 400 })
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     // Ensure deck exists and is not currently evaluating
     const { data: deck, error: deckFetchError } = await supabase
       .from('decks')
-      .select('status')
+      .select('status, enable_visual_analysis')
       .eq('deck_id', deck_id)
       .single()
 
@@ -35,6 +35,10 @@ export async function POST(request: NextRequest) {
         { status: 409 }
       )
     }
+
+    const visualAnalysisFlag = typeof visual_analysis === 'boolean'
+      ? visual_analysis
+      : deck.enable_visual_analysis ?? false
 
     // Step 1: Get current assignments for this deck
     const { data: existingAssignments, error: assignmentsError } = await supabase
@@ -137,7 +141,7 @@ export async function POST(request: NextRequest) {
     // Step 4: Reset deck status
     const { error: deckError } = await supabase
       .from('decks')
-      .update({ status: 'assigned' })
+      .update({ status: 'assigned', enable_visual_analysis: visualAnalysisFlag })
       .eq('deck_id', deck_id)
 
     if (deckError) {
@@ -145,7 +149,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Step 5: Trigger evaluation generation
-    generateAllEvaluations(deck_id, provider).catch((error) => {
+    generateAllEvaluations(deck_id, provider, {
+      visualAnalysis: visualAnalysisFlag,
+    }).catch((error) => {
       console.error('Background evaluation generation failed:', error)
     })
 

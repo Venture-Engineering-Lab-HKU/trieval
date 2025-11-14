@@ -1,16 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
-import { LLMProviderSelector } from '@/components/llm-provider-selector'
+import { LLMProviderSelector, LLM_CONFIGS } from '@/components/llm-provider-selector'
 import type { LLMProvider } from '@/lib/types'
 import { X, RefreshCw } from 'lucide-react'
 
 interface ReEvaluateModalProps {
   isOpen: boolean
   onClose: () => void
-  onConfirm: (llmProvider: LLMProvider, useSameJudges: boolean) => Promise<void>
+  onConfirm: (llmProvider: LLMProvider, useSameJudges: boolean, includeVisualAnalysis: boolean) => Promise<void>
   currentLLMProvider: LLMProvider
+  visualAnalysisEnabled: boolean
 }
 
 export function ReEvaluateModal({
@@ -18,17 +19,41 @@ export function ReEvaluateModal({
   onClose,
   onConfirm,
   currentLLMProvider,
+  visualAnalysisEnabled,
 }: ReEvaluateModalProps) {
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>(currentLLMProvider)
   const [useSameJudges, setUseSameJudges] = useState(true)
+  const [includeVisualAnalysis, setIncludeVisualAnalysis] = useState(visualAnalysisEnabled)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const visionProviders = useMemo(
+    () => Object.entries(LLM_CONFIGS)
+      .filter(([, config]) => config.supportsVision)
+      .map(([key]) => key as LLMProvider),
+    []
+  )
+
+  useEffect(() => {
+    if (isOpen) {
+      setSelectedLLMProvider(currentLLMProvider)
+      setIncludeVisualAnalysis(visualAnalysisEnabled)
+    }
+  }, [isOpen, currentLLMProvider, visualAnalysisEnabled])
+
+  useEffect(() => {
+    if (includeVisualAnalysis) {
+      const config = LLM_CONFIGS[selectedLLMProvider]
+      if (!config?.supportsVision && visionProviders.length > 0) {
+        setSelectedLLMProvider(visionProviders[0])
+      }
+    }
+  }, [includeVisualAnalysis, selectedLLMProvider, visionProviders])
 
   if (!isOpen) return null
 
   const handleConfirm = async () => {
     setIsSubmitting(true)
     try {
-      await onConfirm(selectedLLMProvider, useSameJudges)
+      await onConfirm(selectedLLMProvider, useSameJudges, includeVisualAnalysis)
       onClose()
     } catch (error) {
       console.error('Re-evaluate failed:', error)
@@ -76,6 +101,7 @@ export function ReEvaluateModal({
             <LLMProviderSelector
               selectedProvider={selectedLLMProvider}
               onProviderChange={setSelectedLLMProvider}
+              requiresVision={includeVisualAnalysis}
             />
             <p className="text-sm text-slate-500 mt-2">
               Choose which AI model to use for generating evaluations
@@ -132,6 +158,30 @@ export function ReEvaluateModal({
                     Randomly assign 5 new judges with different perspectives
                   </div>
                 </div>
+              </label>
+            </div>
+          </div>
+
+          {/* Visual Analysis */}
+          <div>
+            <label className="block text-sm font-semibold text-slate-900 mb-3">
+              Visual Analysis
+            </label>
+            <div className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 p-4">
+              <div>
+                <div className="font-semibold text-slate-900">Include visual slide analysis</div>
+                <div className="text-sm text-slate-600 mt-1">
+                  Adds a GPT-based review of slide design, layout, and storytelling (may increase evaluation time).
+                </div>
+              </div>
+              <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 rounded border-slate-300 text-[#0FA4AF] focus:ring-[#0FA4AF]"
+                  checked={includeVisualAnalysis}
+                  onChange={(e) => setIncludeVisualAnalysis(e.target.checked)}
+                />
+                Enable
               </label>
             </div>
           </div>

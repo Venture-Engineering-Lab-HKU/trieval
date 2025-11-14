@@ -18,6 +18,7 @@ CREATE TABLE public.decks (
   file_url text NOT NULL,
   status character varying DEFAULT 'uploaded'::character varying CHECK (status::text = ANY (ARRAY['uploaded'::character varying, 'assigned'::character varying, 'evaluating'::character varying, 'completed'::character varying, 'failed'::character varying]::text[])),
   extracted_text text,
+  enable_visual_analysis boolean DEFAULT false,
   created_at timestamp without time zone DEFAULT now(),
   CONSTRAINT decks_pkey PRIMARY KEY (deck_id),
   CONSTRAINT decks_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id)
@@ -46,6 +47,20 @@ CREATE TABLE public.evaluations (
   CONSTRAINT evaluations_pkey PRIMARY KEY (evaluation_id),
   CONSTRAINT unique_evaluation_per_assignment UNIQUE (assignment_id),
   CONSTRAINT evaluations_assignment_id_fkey FOREIGN KEY (assignment_id) REFERENCES public.assignments(assignment_id)
+);
+CREATE TABLE public.visual_analyses (
+  visual_analysis_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  deck_id uuid NOT NULL,
+  model_used character varying NOT NULL,
+  prompt_used text,
+  summary text,
+  themes jsonb DEFAULT '[]'::jsonb,
+  recommendations jsonb DEFAULT '[]'::jsonb,
+  slide_findings jsonb NOT NULL DEFAULT '[]'::jsonb,
+  overall_visual_score numeric(4,2),
+  created_at timestamp without time zone DEFAULT now(),
+  CONSTRAINT visual_analyses_pkey PRIMARY KEY (visual_analysis_id),
+  CONSTRAINT visual_analyses_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
 );
 CREATE TABLE public.judges (
   judge_id character varying NOT NULL,
@@ -125,6 +140,26 @@ Important:
 - Each score must be between 1-7
 - Include the criterion_id (not the name) in the scores object
 - Base your decision on whether you would invite this team for further discussions'::text,
+  visual_analysis_prompt_template text DEFAULT 'You are an expert venture design partner who evaluates the visual quality of startup pitch decks. Review the following pitch deck content and provide a JSON response with overall design feedback and slide-by-slide issues. Focus on readability, layout consistency, storytelling flow, branding, typography, use of visuals, and data presentation.
+
+Response JSON format:
+{
+  "overall_visual_score": 0-10 number,
+  "summary": "2-3 bullet sentences summarizing the biggest wins and gaps",
+  "themes": ["short theme 1", "short theme 2"],
+  "slides": [
+    {
+      "slide_number": number,
+      "title_guess": "optional short name for the slide",
+      "issues": ["bullet issue 1", "issue 2"],
+      "highlights": ["optional positive note"],
+      "severity": "low|medium|high"
+    }
+  ],
+  "recommendations": ["action 1", "action 2"]
+}
+
+Always include at least the first 3 slides and any other slides that stand out (max 8 total).'::text,
   created_at timestamp without time zone DEFAULT now(),
   updated_at timestamp without time zone DEFAULT now(),
   CONSTRAINT user_settings_pkey PRIMARY KEY (id),

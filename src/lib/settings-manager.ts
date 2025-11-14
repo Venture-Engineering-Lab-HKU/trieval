@@ -37,6 +37,7 @@ export async function updateUserSettings(
   updates: {
     evaluation_metrics?: EvaluationMetric[]
     evaluation_prompt_template?: string
+    visual_analysis_prompt_template?: string
   }
 ): Promise<{ success: boolean; error?: string }> {
   // Validate before updating
@@ -49,6 +50,13 @@ export async function updateUserSettings(
 
   if (updates.evaluation_prompt_template) {
     const validation = validatePromptTemplate(updates.evaluation_prompt_template)
+    if (!validation.valid) {
+      return { success: false, error: validation.errors.join(', ') }
+    }
+  }
+
+  if (updates.visual_analysis_prompt_template) {
+    const validation = validateVisualPromptTemplate(updates.visual_analysis_prompt_template)
     if (!validation.valid) {
       return { success: false, error: validation.errors.join(', ') }
     }
@@ -183,6 +191,33 @@ export function validatePromptTemplate(template: string): ValidationResult {
   }
 }
 
+export function validateVisualPromptTemplate(template: string): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+
+  if (!template || template.trim().length === 0) {
+    errors.push('Visual analysis prompt template cannot be empty')
+  }
+
+  if (!template.includes('{{deck_content}}')) {
+    errors.push('Visual prompt must include {{deck_content}} placeholder')
+  }
+
+  if (!template.includes('{{deck_url}}')) {
+    warnings.push('Consider including {{deck_url}} so the model can reference slides')
+  }
+
+  if (template.length < 80) {
+    warnings.push('Prompt template seems short; richer instructions lead to better analyses.')
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  }
+}
+
 /**
  * Get default settings
  */
@@ -261,6 +296,29 @@ Important:
 - Provide specific, actionable feedback in pros, cons, and recommendations
 - Base your decision on whether you would invite this team for further discussions
 - Be critical and thorough in your evaluation`,
+    visual_analysis_prompt_template: `You are an expert venture design partner evaluating the presentation quality of startup pitch decks.
+
+Use this JSON structure:
+{
+  "overall_visual_score": 0-10 number,
+  "summary": "1-2 sentences",
+  "themes": ["theme 1", "theme 2"],
+  "recommendations": ["action 1", "action 2"],
+  "slides": [
+    {
+      "slide_number": number,
+      "title_guess": "optional name",
+      "issues": ["issue 1", "issue 2"],
+      "highlights": ["positive note"],
+      "severity": "low|medium|high"
+    }
+  ]
+}
+
+Deck text:
+{{deck_content}}
+
+Deck URL (use if you can inspect slides): {{deck_url}}`,
   }
 }
 

@@ -11,6 +11,7 @@ export interface Deck {
   file_url: string
   status: 'uploaded' | 'assigned' | 'evaluating' | 'completed' | 'failed'
   extracted_text?: string
+  enable_visual_analysis?: boolean
   created_at: string
 }
 
@@ -58,11 +59,14 @@ export type LLMProvider =
   | 'qwen-qwen3-32b'
   | 'moonshot-kimi-k2-instruct'
   | 'meta-llama-guard-4-12b'
+  | 'openai-gpt4o'
+  | 'openai-gpt4o-mini'
 
 export interface LLMConfig {
   provider: LLMProvider
   model: string
   description: string
+  supportsVision?: boolean
 }
 
 export interface Assignment {
@@ -86,6 +90,7 @@ export interface UserSettings {
   team_id: string
   evaluation_metrics: EvaluationMetric[]
   evaluation_prompt_template: string
+  visual_analysis_prompt_template?: string
   created_at: string
   updated_at: string
 }
@@ -142,4 +147,25 @@ export interface DetailedEvaluationResult {
   feedback_recommendations: string
   pass_fail: boolean
   duration_sec?: number
+}
+
+export interface VisualAnalysisSlideFinding {
+  slide_number: number
+  title_guess?: string
+  issues: string[]
+  highlights?: string[]
+  severity?: 'low' | 'medium' | 'high'
+}
+
+export interface VisualAnalysis {
+  visual_analysis_id: string
+  deck_id: string
+  model_used: string
+  prompt_used?: string
+  summary?: string
+  themes?: string[]
+  recommendations?: string[]
+  slide_findings: VisualAnalysisSlideFinding[]
+  overall_visual_score?: number
+  created_at: string
 }

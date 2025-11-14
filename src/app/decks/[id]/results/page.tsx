@@ -1,15 +1,15 @@
 'use client'
 
-import { useState, useEffect, use } from 'react'
+import { useState, useEffect, use, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
-import { LLMProviderSelector } from '@/components/llm-provider-selector'
+import { LLMProviderSelector, LLM_CONFIGS } from '@/components/llm-provider-selector'
 import { EvaluationAnalytics } from '@/components/evaluation-analytics'
 import { DynamicScoresDisplay } from '@/components/dynamic-scores-display'
 import { ReEvaluateModal } from '@/components/re-evaluate-modal'
-import type { LLMProvider, EvaluationMetric } from '@/lib/types'
+import type { LLMProvider, EvaluationMetric, VisualAnalysis } from '@/lib/types'
 import {
   Users,
   CheckCircle2,
@@ -109,6 +109,9 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const [generating, setGenerating] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt4')
   const [assignmentCount, setAssignmentCount] = useState(0)
+  const [visualAnalysisEnabled, setVisualAnalysisEnabled] = useState(false)
+  const [visualAnalysis, setVisualAnalysis] = useState<VisualAnalysis | null>(null)
+  const [selectedVisualSlide, setSelectedVisualSlide] = useState<number | null>(null)
   const [showUploadImproved, setShowUploadImproved] = useState(false)
   const [improvedFile, setImprovedFile] = useState<File | null>(null)
   const [uploadingImproved, setUploadingImproved] = useState(false)
@@ -118,6 +121,13 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const [promptContent, setPromptContent] = useState('')
   const [promptJudge, setPromptJudge] = useState('')
   const [failedAssignments, setFailedAssignments] = useState<AssignmentWithJudgeLite[]>([])
+
+  const visionProviders = useMemo(
+    () => Object.entries(LLM_CONFIGS)
+      .filter(([, config]) => config.supportsVision)
+      .map(([key]) => key as LLMProvider),
+    []
+  )
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -133,6 +143,15 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       return () => clearInterval(intervalId)
     }
   }, [deck?.status])
+
+  useEffect(() => {
+    if (visualAnalysisEnabled) {
+      const currentConfig = LLM_CONFIGS[selectedLLMProvider]
+      if (!currentConfig?.supportsVision && visionProviders.length > 0) {
+        setSelectedLLMProvider(visionProviders[0])
+      }
+    }
+  }, [visualAnalysisEnabled, selectedLLMProvider, visionProviders])
 
   const fetchResults = async () => {
     try {
@@ -154,6 +173,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         ...deckData,
         teams: Array.isArray(deckData.teams) ? deckData.teams[0] : deckData.teams
       })
+      setVisualAnalysisEnabled(deckData.enable_visual_analysis ?? false)
 
       // Fetch evaluations
       const { data: evaluationsData, error: evaluationsError } = await supabase
@@ -182,6 +202,15 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
       console.log('Fetched evaluations:', evaluationsData)
       setEvaluations(evaluationsData || [])
+
+      const { data: visualData } = await supabase
+        .from('visual_analyses')
+        .select('*')
+        .eq('deck_id', resolvedParams.id)
+        .single()
+
+      setVisualAnalysis(visualData as VisualAnalysis | null)
+      setSelectedVisualSlide(null)
 
       // Get assignment count for generation (including failed ones to show errors)
       const { data: assignmentsData } = await supabase
@@ -225,7 +254,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           deck_id: deck.deck_id,
-          llm_provider: selectedLLMProvider
+          llm_provider: selectedLLMProvider,
+          visual_analysis: visualAnalysisEnabled
         })
       })
 
@@ -240,7 +270,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     }
   }
 
-  const handleReEvaluate = async (llmProvider: LLMProvider, useSameJudges: boolean) => {
+  const handleReEvaluate = async (llmProvider: LLMProvider, useSameJudges: boolean, includeVisualAnalysis: boolean) => {
     if (!deck) return
 
     setReEvaluating(true)
@@ -251,7 +281,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         body: JSON.stringify({
           deck_id: deck.deck_id,
           llm_provider: llmProvider,
-          use_same_judges: useSameJudges
+          use_same_judges: useSameJudges,
+          visual_analysis: includeVisualAnalysis
         })
       })
 
@@ -523,7 +554,26 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               <LLMProviderSelector
                 selectedProvider={selectedLLMProvider}
                 onProviderChange={setSelectedLLMProvider}
+                requiresVision={visualAnalysisEnabled}
               />
+
+              <div className="mt-6 rounded-xl border border-dashed border-[#AFDDE5] bg-[#F5FBFC] p-4 flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold text-[#003135]">Visual Analysis (GPT Vision)</p>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Adds a multimodal critique of slide layout, typography, and storytelling. May increase runtime and API cost.
+                  </p>
+                </div>
+                <label className="inline-flex items-center gap-2 text-sm text-[#003135]">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-gray-300 text-[#024950] focus:ring-[#024950]"
+                    checked={visualAnalysisEnabled}
+                    onChange={(e) => setVisualAnalysisEnabled(e.target.checked)}
+                  />
+                  Include
+                </label>
+              </div>
 
               <div className="pt-6 border-t border-slate-200 mt-6">
                 <Button
@@ -600,6 +650,139 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   <Activity className="size-4 mr-2" />
                   Re-evaluate
                 </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {visualAnalysis && deck?.file_url && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-[#0FA4AF]/50 bg-white shadow-sm">
+              <div className="border-b border-slate-100 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-wide uppercase text-[#0FA4AF]">Visual Analysis</p>
+                  <h3 className="text-2xl font-semibold text-slate-900 mt-2">Slide Design Review</h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Powered by {visualAnalysis.model_used}. Highlights presentation strengths and weaknesses per slide.
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-4xl font-bold text-[#024950]">
+                    {visualAnalysis.overall_visual_score ? Number(visualAnalysis.overall_visual_score).toFixed(1) : '—'}
+                  </p>
+                  <p className="text-sm text-slate-500">Overall visual score</p>
+                </div>
+              </div>
+
+              <div className="p-6 space-y-6">
+                {visualAnalysis.summary && (
+                  <div className="bg-slate-50 rounded-xl p-4 text-slate-700">
+                    {visualAnalysis.summary}
+                  </div>
+                )}
+
+                {visualAnalysis.themes && visualAnalysis.themes.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-semibold text-slate-900">Key Themes</p>
+                    <div className="flex flex-wrap gap-2">
+                      {visualAnalysis.themes.map((theme, idx) => (
+                        <span key={idx} className="text-xs px-3 py-1 rounded-full bg-[#F0FBFB] text-[#024950] border border-[#AFE2E5]">
+                          {theme}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {visualAnalysis.recommendations && visualAnalysis.recommendations.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-semibold text-slate-900">Recommended next steps</p>
+                    <ul className="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                      {visualAnalysis.recommendations.map((rec, idx) => (
+                        <li key={idx}>{rec}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {visualAnalysis.slide_findings?.map((finding, idx) => (
+                    <div key={`${finding.slide_number}-${idx}`} className="rounded-xl border border-slate-200 p-4 bg-white shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-sm font-semibold text-slate-900">Slide {finding.slide_number}</p>
+                          {finding.title_guess && (
+                            <p className="text-xs text-slate-500">{finding.title_guess}</p>
+                          )}
+                        </div>
+                        {finding.severity && (
+                          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
+                            finding.severity === 'high'
+                              ? 'bg-red-100 text-red-700'
+                              : finding.severity === 'medium'
+                                ? 'bg-amber-100 text-amber-700'
+                                : 'bg-emerald-100 text-emerald-700'
+                          }`}>
+                            {finding.severity} impact
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-3">
+                        <p className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Issues</p>
+                        <ul className="list-disc pl-4 text-sm text-slate-700 space-y-1">
+                          {finding.issues?.map((issue, issueIdx) => (
+                            <li key={issueIdx}>{issue}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      {finding.highlights && finding.highlights.length > 0 && (
+                        <div className="mt-3">
+                          <p className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Highlights</p>
+                          <ul className="list-disc pl-4 text-sm text-emerald-700 space-y-1">
+                            {finding.highlights.map((highlight, highlightIdx) => (
+                              <li key={highlightIdx}>{highlight}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      <div className="mt-4 flex justify-end">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="border-[#024950] text-[#024950]"
+                          onClick={() => setSelectedVisualSlide(finding.slide_number)}
+                        >
+                          View slide
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {selectedVisualSlide && (
+                  <div className="mt-6 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-semibold text-slate-900">
+                        Previewing slide {selectedVisualSlide}
+                      </p>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-slate-600 hover:text-slate-900"
+                        onClick={() => setSelectedVisualSlide(null)}
+                      >
+                        Close preview
+                      </Button>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                      <iframe
+                        title={`Slide ${selectedVisualSlide}`}
+                        src={`${deck.file_url}#page=${selectedVisualSlide}&zoom=120`}
+                        className="w-full h-[480px]"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>
@@ -969,6 +1152,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         onClose={() => setShowReEvaluateModal(false)}
         onConfirm={handleReEvaluate}
         currentLLMProvider={selectedLLMProvider}
+        visualAnalysisEnabled={visualAnalysisEnabled}
       />
     </div>
   )

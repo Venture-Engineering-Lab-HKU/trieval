@@ -5,10 +5,42 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 })
 
+type OpenAIOptions = {
+  schemaName?: string
+}
+
+function sanitizeSchema(schema: any): any {
+  if (!schema || typeof schema !== 'object') {
+    return schema
+  }
+
+  const cloned = Array.isArray(schema)
+    ? schema.map(item => sanitizeSchema(item))
+    : { ...schema }
+
+  if (cloned.type === 'object') {
+    if (cloned.additionalProperties === undefined) {
+      cloned.additionalProperties = false
+    }
+    if (cloned.properties) {
+      Object.keys(cloned.properties).forEach(key => {
+        cloned.properties[key] = sanitizeSchema(cloned.properties[key])
+      })
+    }
+  }
+
+  if (cloned.type === 'array' && cloned.items) {
+    cloned.items = sanitizeSchema(cloned.items)
+  }
+
+  return cloned
+}
+
 export async function evaluateWithOpenAI(
   prompt: string,
-  model: string = "gpt-4",
-  schema?: any
+  model: string = 'gpt-4',
+  schema?: any,
+  options: OpenAIOptions = {}
 ): Promise<string> {
   try {
     const completionParams: any = {
@@ -29,12 +61,13 @@ export async function evaluateWithOpenAI(
 
     // Use structured outputs if schema provided (GPT-4 and newer)
     if (schema && (model.includes('gpt-4') || model.includes('gpt-3.5'))) {
+      const schemaName = options.schemaName || 'pitch_deck_evaluation'
       completionParams.response_format = {
         type: 'json_schema',
         json_schema: {
-          name: 'pitch_deck_evaluation',
+          name: schemaName,
           strict: true,
-          schema: schema
+          schema: sanitizeSchema(schema)
         }
       }
       console.log('[OPENAI] Using structured output with schema')
