@@ -443,19 +443,24 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       return
     }
 
-    // Get assignments for this deck
+    // Claim pending assignments atomically by marking them as evaluating
     const { data: assignments, error: assignmentsError } = await supabase
       .from('assignments')
+      .update({ status: 'evaluating' })
+      .eq('deck_id', deckId)
+      .eq('status', 'pending')
       .select(`
         assignment_id,
         judge_id,
         judges (*)
       `)
-      .eq('deck_id', deckId)
-      .eq('status', 'pending')
 
-    if (assignmentsError || !assignments) {
-      throw new Error('No pending assignments found')
+    if (assignmentsError) {
+      throw new Error('Failed to claim assignments')
+    }
+
+    if (!assignments || assignments.length === 0) {
+      throw new Error('No pending assignments available for evaluation')
     }
 
     // Update deck status to evaluating
@@ -536,6 +541,13 @@ export async function generateAllEvaluations(deckId: string, llmProvider: LLMPro
       .from('decks')
       .update({ status: 'failed' })
       .eq('deck_id', deckId)
+
+    // Release any assignments that were marked as evaluating so they can be retried
+    await supabase
+      .from('assignments')
+      .update({ status: 'pending' })
+      .eq('deck_id', deckId)
+      .eq('status', 'evaluating')
 
     throw error
   }

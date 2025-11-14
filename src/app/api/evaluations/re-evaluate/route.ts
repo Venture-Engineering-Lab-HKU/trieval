@@ -18,6 +18,24 @@ export async function POST(request: NextRequest) {
 
     const provider: LLMProvider = llm_provider || 'openai-gpt4'
 
+    // Ensure deck exists and is not currently evaluating
+    const { data: deck, error: deckFetchError } = await supabase
+      .from('decks')
+      .select('status')
+      .eq('deck_id', deck_id)
+      .single()
+
+    if (deckFetchError || !deck) {
+      return NextResponse.json({ error: 'Deck not found' }, { status: 404 })
+    }
+
+    if (deck.status === 'evaluating') {
+      return NextResponse.json(
+        { error: 'Evaluations already in progress for this deck' },
+        { status: 409 }
+      )
+    }
+
     // Step 1: Get current assignments for this deck
     const { data: existingAssignments, error: assignmentsError } = await supabase
       .from('assignments')

@@ -75,6 +75,7 @@ interface DeckWithTeam {
   deck_id: string
   version: string
   status: string
+  file_url?: string
   extracted_text?: string
   teams: { team_name: string }
 }
@@ -464,6 +465,17 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 <div className="text-lg px-4 py-2 rounded-lg font-semibold" style={{ backgroundColor: '#AFDDE5', color: '#003135' }}>
                   Version: {deck.version}
                 </div>
+                {deck.file_url && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                  >
+                    <a href={deck.file_url} target="_blank" rel="noreferrer">
+                      View Deck
+                    </a>
+                  </Button>
+                )}
                 {evaluations.length > 0 && (
                   <div className="flex gap-2">
                     <Button
@@ -516,7 +528,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               <div className="pt-6 border-t border-slate-200 mt-6">
                 <Button
                   onClick={handleGenerateEvaluations}
-                  disabled={generating}
+                  disabled={generating || deck.status === 'evaluating'}
                   className="w-full text-white font-semibold py-3 text-lg"
                   style={{ backgroundColor: '#024950' }}
                 >
@@ -573,10 +585,15 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                       ? 'Some evaluations failed. Try re-evaluating with a different LLM or same model.' 
                       : 'Generate new evaluations using a different LLM without re-uploading'}
                   </p>
+                  {deck?.status === 'evaluating' && (
+                    <p className="text-sm text-slate-500 mt-2">
+                      Evaluations are currently in progress. Please wait for them to finish before re-running.
+                    </p>
+                  )}
                 </div>
                 <Button
                   onClick={() => setShowReEvaluateModal(true)}
-                  disabled={reEvaluating}
+                  disabled={reEvaluating || deck?.status === 'evaluating'}
                   className="text-white font-semibold"
                   style={{ backgroundColor: '#024950' }}
                 >

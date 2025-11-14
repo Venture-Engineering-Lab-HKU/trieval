@@ -21,6 +21,7 @@ interface DeckWithTeamAndScore {
   version: string
   status: string
   created_at: string
+  file_url?: string
   teams: { team_name: string }
   average_score?: number
   pass_rate?: string
@@ -43,6 +44,7 @@ export default function SubmissionsPage() {
           deck_id,
           version,
           status,
+          file_url,
           created_at,
           teams (
             team_name
@@ -81,6 +83,7 @@ export default function SubmissionsPage() {
           return {
             ...deck,
             teams: Array.isArray(deck.teams) ? deck.teams[0] : deck.teams,
+            file_url: deck.file_url,
             average_score,
             pass_rate
           }
@@ -188,6 +191,18 @@ export default function SubmissionsPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-2">
+                        {deck.file_url && (
+                          <Button
+                            asChild
+                            size="sm"
+                            variant="secondary"
+                            className="text-[#024950] border border-[#024950] bg-white hover:bg-[#E6F2F2]"
+                          >
+                            <a href={deck.file_url} target="_blank" rel="noreferrer">
+                              View Deck
+                            </a>
+                          </Button>
+                        )}
                         {deck.status === 'uploaded' && (
                           <Link href={`/decks/${deck.deck_id}/assign`}>
                             <Button
