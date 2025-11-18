@@ -188,7 +188,12 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
                 onClick={() => handleJudgeToggle(judge.judge_id)}
               >
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-medium">{judge.name}</h3>
+                  <div>
+                    <h3 className="font-medium">{judge.name}</h3>
+                    <Badge variant="outline" className="text-xs font-mono mt-1">
+                      {judge.judge_id}
+                    </Badge>
+                  </div>
                   <Badge variant="secondary">{judge.current_workload}</Badge>
                 </div>
                 <div className="text-sm text-gray-600 space-y-1">
@@ -209,8 +214,10 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
                 {selectedJudges.map(judgeId => {
                   const judge = judges.find(j => j.judge_id === judgeId)
                   return (
-                    <Badge key={judgeId} variant="default">
-                      {judge?.name}
+                    <Badge key={judgeId} variant="default" className="flex items-center gap-1">
+                      <span className="font-mono text-xs">{judgeId}</span>
+                      <span>•</span>
+                      <span>{judge?.name}</span>
                     </Badge>
                   )
                 })}

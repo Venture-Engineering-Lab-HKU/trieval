@@ -308,13 +308,14 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     if (evaluations.length === 0) return
 
     const headers = [
-      'Judge Name', 'Title', 'Firm', 'Years in VC', 'Expertise', 'Personality',
+      'Judge ID', 'Judge Name', 'Title', 'Firm', 'Years in VC', 'Expertise', 'Personality',
       'Overall Score', 'Novelty', 'Usefulness', 'Team', 'Market', 'Traction',
       'Financials', 'Presentation', 'Decision', 'Duration (minutes)',
       'Feedback Pros', 'Feedback Cons', 'Recommendations'
     ]
 
     const rows = evaluations.map((evaluation) => [
+      evaluation.assignments?.judges?.judge_id || '',
       evaluation.assignments?.judges?.name || '',
       evaluation.assignments?.judges?.title || '',
       evaluation.assignments?.judges?.firm || '',
@@ -369,6 +370,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       },
       evaluations: evaluations.map(evaluation => ({
         judge: {
+          judge_id: evaluation.assignments?.judges?.judge_id,
           name: evaluation.assignments?.judges?.name,
           title: evaluation.assignments?.judges?.title,
           firm: evaluation.assignments?.judges?.firm,
@@ -911,6 +913,13 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                             <Users className="size-6 text-[#0FA4AF]" />
                           </div>
                           <div>
+                            <div className="flex items-center gap-2 mb-1">
+                              {evaluation.assignments?.judges?.judge_id && (
+                                <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs font-mono text-slate-700 ring-1 ring-inset ring-slate-200">
+                                  {evaluation.assignments?.judges?.judge_id}
+                                </span>
+                              )}
+                            </div>
                             <h3 className="text-xl font-bold tracking-tight" style={{ color: '#003135' }}>
                               {evaluation.assignments?.judges?.name || 'Unknown Judge'}
                             </h3>
@@ -1074,6 +1083,13 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                         <Users className="size-6 text-red-600" />
                       </div>
                       <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          {assignment.judges?.judge_id && (
+                            <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-1 text-xs font-mono text-red-700 ring-1 ring-inset ring-red-600/20">
+                              {assignment.judges?.judge_id}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="text-xl font-bold tracking-tight text-red-900">
                           {assignment.judges?.name || 'Unknown Judge'}
                         </h3>

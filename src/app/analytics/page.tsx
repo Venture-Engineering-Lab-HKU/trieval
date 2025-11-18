@@ -18,6 +18,7 @@ import {
 import { Users, BarChart3, CheckCircle2, Activity, Sliders, ScatterChart as ScatterChartIcon, Trophy, HeartPulse, Layers, Clock, Infinity, Sparkles, Info, LineChart as LineChartIcon, Calendar } from 'lucide-react'
 
 interface JudgeStats {
+  judge_id: string
   judge_name: string
   evaluations_count: number
   total_score: number
@@ -37,6 +38,7 @@ interface SystemAnalytics {
   averageScore: number
   systemPassRate: number
   judgeUtilization: Array<{
+    judge_id: string
     judge_name: string
     evaluations_count: number
     avg_score: number
@@ -98,6 +100,7 @@ export default function AnalyticsPage() {
           created_at,
           assignments!inner (
             judges (
+              judge_id,
               name,
               expertise
             )
@@ -135,10 +138,12 @@ export default function AnalyticsPage() {
       const judgeStats = evaluations.reduce((acc, evaluation) => {
         // Handle different possible data structures
         const judge = evaluation.assignments?.[0]?.judges
+        const judgeId = judge?.[0]?.judge_id || 'unknown'
         const judgeName =  judge?.[0]?.name || 'Unknown Judge'
 
-        if (!acc[judgeName]) {
-          acc[judgeName] = {
+        if (!acc[judgeId]) {
+          acc[judgeId] = {
+            judge_id: judgeId,
             judge_name: judgeName,
             evaluations_count: 0,
             total_score: 0,
@@ -146,16 +151,17 @@ export default function AnalyticsPage() {
             duration_count: 0
           }
         }
-        acc[judgeName].evaluations_count++
-        acc[judgeName].total_score += evaluation.overall_score
+        acc[judgeId].evaluations_count++
+        acc[judgeId].total_score += evaluation.overall_score
         if (evaluation.duration_sec) {
-          acc[judgeName].total_duration += evaluation.duration_sec
-          acc[judgeName].duration_count++
+          acc[judgeId].total_duration += evaluation.duration_sec
+          acc[judgeId].duration_count++
         }
         return acc
       }, {} as Record<string, JudgeStats>)
 
       const judgeUtilization = Object.values(judgeStats).map((judge: JudgeStats) => ({
+        judge_id: judge.judge_id,
         judge_name: judge.judge_name,
         evaluations_count: judge.evaluations_count,
         avg_score: Number((judge.total_score / judge.evaluations_count).toFixed(2)),
@@ -611,6 +617,7 @@ export default function AnalyticsPage() {
               <table className="min-w-full text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
+                    <th className="px-4 py-3 text-left font-medium">Judge ID</th>
                     <th className="px-4 py-3 text-left font-medium">Judge</th>
                     <th className="px-4 py-3 text-left font-medium">Evals</th>
                     <th className="px-4 py-3 text-left font-medium">Avg Score</th>
@@ -620,6 +627,11 @@ export default function AnalyticsPage() {
                 <tbody className="divide-y divide-slate-200">
                   {analytics.judgeUtilization.slice(0, 4).map((judge, index) => (
                     <tr key={index} className="hover:bg-slate-50 transition-colors">
+                      <td className="px-4 py-3">
+                        <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs font-mono text-slate-700 ring-1 ring-inset ring-slate-200">
+                          {judge.judge_id}
+                        </span>
+                      </td>
                       <td className="px-4 py-3 font-medium text-slate-900">{judge.judge_name}</td>
                       <td className="px-4 py-3 text-slate-700">{judge.evaluations_count}</td>
                       <td className="px-4 py-3">

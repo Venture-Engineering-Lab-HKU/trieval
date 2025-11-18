@@ -153,7 +153,12 @@ export default function JudgesAdminPage() {
                 <CardContent className="py-4">
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
-                      <h3 className="font-semibold text-lg">{judge.name}</h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-semibold text-lg">{judge.name}</h3>
+                        <Badge variant="outline" className="text-xs font-mono bg-gray-50">
+                          {judge.judge_id}
+                        </Badge>
+                      </div>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {judge.title && (
                           <Badge variant="outline">{judge.title}</Badge>
@@ -237,6 +242,11 @@ function JudgeDetailsView({ judge }: { judge: Judge }) {
   return (
     <div className="space-y-4">
       <div>
+        <div className="flex items-center gap-2 mb-1">
+          <Badge variant="outline" className="text-xs font-mono">
+            {judge.judge_id}
+          </Badge>
+        </div>
         <h3 className="font-semibold text-lg">{judge.name}</h3>
         {judge.title && <p className="text-gray-600">{judge.title}</p>}
         {judge.firm && <p className="text-gray-600">{judge.firm}</p>}

@@ -145,6 +145,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
 
   // Prepare judge performance data
   const judgeData = evaluations.map(evaluation => ({
+    judge_id: evaluation.assignments.judges.judge_id,
     judge: evaluation.assignments.judges.name,
     score: evaluation.overall_score,
     decision: evaluation.pass_fail ? 'Pass' : 'Fail',
@@ -453,6 +454,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
             <table className="min-w-full text-sm">
               <thead className="bg-slate-50 text-slate-600">
                 <tr>
+                  <th className="px-4 py-3 text-left font-medium">Judge ID</th>
                   <th className="px-4 py-3 text-left font-medium">Judge</th>
                   <th className="px-4 py-3 text-left font-medium">Score</th>
                   <th className="px-4 py-3 text-left font-medium">Decision</th>
@@ -464,6 +466,11 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
               <tbody className="divide-y divide-slate-200">
                 {judgeData.map((judge, index) => (
                   <tr key={index} className="hover:bg-slate-50 transition-colors">
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs font-mono text-slate-700 ring-1 ring-inset ring-slate-200">
+                        {judge.judge_id}
+                      </span>
+                    </td>
                     <td className="px-4 py-3 font-medium text-slate-900">{judge.judge}</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#0FA4AF]/15 px-2 py-1 text-xs font-medium text-[#0FA4AF] ring-1 ring-inset ring-[#0FA4AF]/30">
