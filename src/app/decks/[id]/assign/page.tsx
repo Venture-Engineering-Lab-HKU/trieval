@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
+import { sortJudgesById } from '@/lib/judge-utils'
 import type { Deck, Judge } from '@/lib/types'
 
 interface DeckWithTeam extends Deck {
@@ -71,7 +72,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       const conflictingJudges = conflictingAssignments?.map(a => a.judge_id) || []
       const availableJudges = judgesData.filter(j => !conflictingJudges.includes(j.judge_id))
 
-      setJudges(availableJudges)
+      setJudges(sortJudgesById(availableJudges))
     } catch (error) {
       console.error('Error fetching data:', error)
       alert('Failed to load deck information')
