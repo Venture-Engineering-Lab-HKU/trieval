@@ -1,6 +1,7 @@
 export interface Team {
   team_id: string
   team_name: string
+  track?: string
   created_at: string
 }
 
@@ -73,6 +74,7 @@ export interface Assignment {
   assignment_id: string
   deck_id: string
   judge_id: string
+  panel_name?: string
   status: 'pending' | 'evaluating' | 'completed' | 'failed'
   created_at: string
 }
@@ -83,6 +85,8 @@ export interface EvaluationMetric {
   description: string
   weight: number
   order: number
+  min_score?: number
+  max_score?: number
 }
 
 export interface UserSettings {
@@ -115,6 +119,7 @@ export interface Evaluation {
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  recommend_vote?: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number
   created_at: string

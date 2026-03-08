@@ -13,6 +13,8 @@ interface DeckWithTeam extends Deck {
   teams: { team_name: string }
 }
 
+const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
+
 export default function AssignPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
@@ -82,9 +84,9 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
   }
 
   const autoAssignJudges = () => {
-    // Select 5 judges with lowest workload
+    // Select 3 judges with lowest workload
     const sortedJudges = [...judges].sort((a, b) => a.current_workload - b.current_workload)
-    const selected = sortedJudges.slice(0, 5).map(j => j.judge_id)
+    const selected = sortedJudges.slice(0, PANEL_NAMES.length).map(j => j.judge_id)
     setSelectedJudges(selected)
   }
 
@@ -92,15 +94,15 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
     setSelectedJudges(prev =>
       prev.includes(judgeId)
         ? prev.filter(id => id !== judgeId)
-        : prev.length < 5
+        : prev.length < PANEL_NAMES.length
           ? [...prev, judgeId]
           : prev
     )
   }
 
   const handleAssign = async () => {
-    if (selectedJudges.length !== 5) {
-      alert('Please select exactly 5 judges')
+    if (selectedJudges.length !== PANEL_NAMES.length) {
+      alert(`Please select exactly ${PANEL_NAMES.length} judges`)
       return
     }
 
@@ -108,9 +110,10 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
 
     try {
       // Create assignments
-      const assignments = selectedJudges.map(judgeId => ({
+      const assignments = selectedJudges.map((judgeId, index) => ({
         deck_id: resolvedParams.id,
         judge_id: judgeId,
+        panel_name: PANEL_NAMES[index],
         status: 'pending'
       }))
 
@@ -122,9 +125,19 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         throw new Error('Failed to create assignments')
       }
 
-      // Update judge workloads
+      // Update judge workloads without relying on DB RPC functions
       for (const judgeId of selectedJudges) {
-        await supabase.rpc('increment_workload', { judge_id: judgeId })
+        const selectedJudge = judges.find((judge) => judge.judge_id === judgeId)
+        const nextWorkload = (selectedJudge?.current_workload || 0) + 1
+
+        const { error: workloadError } = await supabase
+          .from('judges')
+          .update({ current_workload: nextWorkload })
+          .eq('judge_id', judgeId)
+
+        if (workloadError) {
+          console.error(`Failed to update workload for judge ${judgeId}:`, workloadError)
+        }
       }
 
       // Update deck status
@@ -170,9 +183,9 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       <Card className="mb-6">
         <CardHeader>
           <div className="flex justify-between items-center">
-            <CardTitle>Select Judges (5 required)</CardTitle>
+            <CardTitle>Select Judges (3 required)</CardTitle>
             <Button onClick={autoAssignJudges} variant="outline">
-              Auto-Assign 5 Judges
+              Auto-Assign 3 Judges
             </Button>
           </div>
         </CardHeader>
@@ -209,13 +222,15 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
           {selectedJudges.length > 0 && (
             <div className="mt-6">
               <p className="text-sm text-gray-600 mb-2">
-                Selected: {selectedJudges.length}/5 judges
+                Selected: {selectedJudges.length}/{PANEL_NAMES.length} judges
               </p>
               <div className="flex flex-wrap gap-2">
-                {selectedJudges.map(judgeId => {
+                {selectedJudges.map((judgeId, panelIndex) => {
                   const judge = judges.find(j => j.judge_id === judgeId)
                   return (
                     <Badge key={judgeId} variant="default" className="flex items-center gap-1">
+                      <span>{PANEL_NAMES[panelIndex] || 'Panel'}</span>
+                      <span>•</span>
                       <span className="font-mono text-xs">{judgeId}</span>
                       <span>•</span>
                       <span>{judge?.name}</span>
@@ -229,7 +244,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
           <div className="mt-6">
             <Button
               onClick={handleAssign}
-              disabled={selectedJudges.length !== 5 || assigning}
+              disabled={selectedJudges.length !== PANEL_NAMES.length || assigning}
               className="w-full"
             >
               {assigning ? 'Assigning...' : 'Assign Judges & Generate Evaluations'}

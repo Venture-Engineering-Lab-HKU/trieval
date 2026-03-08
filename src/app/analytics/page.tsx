@@ -35,6 +35,7 @@ interface ExpertiseStats {
 interface SystemAnalytics {
   totalDecks: number
   totalEvaluations: number
+  scaleMax: number
   averageScore: number
   systemPassRate: number
   judgeUtilization: Array<{
@@ -90,6 +91,8 @@ export default function AnalyticsPage() {
           overall_score,
           pass_fail,
           duration_sec,
+          criterion_scores,
+          metrics_config,
           score_novelty,
           score_usefulness,
           score_team,
@@ -120,6 +123,7 @@ export default function AnalyticsPage() {
         setAnalytics({
           totalDecks,
           totalEvaluations: 0,
+          scaleMax: 7,
           averageScore: 0,
           systemPassRate: 0,
           judgeUtilization: [],
@@ -130,6 +134,20 @@ export default function AnalyticsPage() {
         })
         return
       }
+
+      const scaleMax = Math.max(
+        ...evaluations.map((evaluation) => {
+          const metrics = evaluation.metrics_config
+          if (Array.isArray(metrics) && metrics.length > 0) {
+            return Math.max(
+              ...metrics.map((metric: { max_score?: number }) => metric?.max_score ?? 7),
+              7
+            )
+          }
+          return 7
+        }),
+        7
+      )
 
       const averageScore = evaluations.reduce((sum, e) => sum + e.overall_score, 0) / totalEvaluations
       const systemPassRate = (evaluations.filter(e => e.pass_fail).length / totalEvaluations) * 100
@@ -171,23 +189,22 @@ export default function AnalyticsPage() {
       }))
 
       // Score distribution
-      const scoreRanges = [
-        { range: '1-2', count: 0 },
-        { range: '2-3', count: 0 },
-        { range: '3-4', count: 0 },
-        { range: '4-5', count: 0 },
-        { range: '5-6', count: 0 },
-        { range: '6-7', count: 0 }
-      ]
+      const bucketCount = 6
+      const bucketSpan = (scaleMax - 1) / bucketCount
+      const scoreRanges = Array.from({ length: bucketCount }, (_, index) => {
+        const start = Number((1 + index * bucketSpan).toFixed(1))
+        const end = Number((index === bucketCount - 1 ? scaleMax : 1 + (index + 1) * bucketSpan).toFixed(1))
+        return { range: `${start}-${end}`, start, end, count: 0 }
+      })
 
-      evaluations.forEach(evaluation => {
+      evaluations.forEach((evaluation) => {
         const score = evaluation.overall_score
-        if (score < 2) scoreRanges[0].count++
-        else if (score < 3) scoreRanges[1].count++
-        else if (score < 4) scoreRanges[2].count++
-        else if (score < 5) scoreRanges[3].count++
-        else if (score < 6) scoreRanges[4].count++
-        else scoreRanges[5].count++
+        const bucketIndex = scoreRanges.findIndex((bucket, index) =>
+          index === scoreRanges.length - 1 ? score <= bucket.end : score < bucket.end
+        )
+        if (bucketIndex >= 0) {
+          scoreRanges[bucketIndex].count++
+        }
       })
 
       const scoreDistribution = scoreRanges.map(range => ({
@@ -196,31 +213,89 @@ export default function AnalyticsPage() {
       }))
 
       // Criteria performance
-      const criteriaMap = {
-        score_novelty: 'Novelty',
-        score_usefulness: 'Usefulness',
-        score_team: 'Team',
-        score_market: 'Market',
-        score_traction: 'Traction',
-        score_financials: 'Financials',
-        score_story_design: 'Presentation'
-      }
+      const hasDynamic = evaluations.some(
+        (evaluation) =>
+          evaluation.criterion_scores &&
+          typeof evaluation.criterion_scores === 'object' &&
+          Object.keys(evaluation.criterion_scores).length > 0
+      )
 
-      const criteriaPerformance = Object.entries(criteriaMap).map(([key, label]) => {
-        const scores = evaluations
-          .map(e => e[key as keyof typeof e] as number)
-          .filter(score => score !== undefined && score !== null)
+      let criteriaPerformance: SystemAnalytics['criteriaPerformance'] = []
 
-        const avg = scores.reduce((sum, score) => sum + score, 0) / scores.length
-        const variance = scores.reduce((sum, score) => sum + Math.pow(score - avg, 2), 0) / scores.length
-        const stdDev = Math.sqrt(variance)
+      if (hasDynamic) {
+        const accumulator: Record<string, { label: string; values: number[]; order: number }> = {}
 
-        return {
-          criterion: label,
-          average: Number(avg.toFixed(2)),
-          stdDev: Number(stdDev.toFixed(2))
+        evaluations.forEach((evaluation) => {
+          const scores = evaluation.criterion_scores as Record<string, number> | null
+          if (!scores || typeof scores !== 'object') return
+
+          const metricsMap = new Map(
+            Array.isArray(evaluation.metrics_config)
+              ? evaluation.metrics_config.map((metric: { id: string; name?: string; order?: number }) => [metric.id, metric])
+              : []
+          )
+
+          Object.entries(scores).forEach(([criterionId, rawValue]) => {
+            const value = Number(rawValue)
+            if (!Number.isFinite(value)) return
+
+            if (!accumulator[criterionId]) {
+              const metric = metricsMap.get(criterionId)
+              accumulator[criterionId] = {
+                label: metric?.name || criterionId.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+                values: [],
+                order: metric?.order ?? Number.MAX_SAFE_INTEGER
+              }
+            }
+            accumulator[criterionId].values.push(value)
+          })
+        })
+
+        criteriaPerformance = Object.values(accumulator)
+          .map((criterion) => {
+            const values = criterion.values
+            const avg = values.reduce((sum, value) => sum + value, 0) / values.length
+            const variance = values.reduce((sum, value) => sum + Math.pow(value - avg, 2), 0) / values.length
+            return {
+              criterion: criterion.label,
+              average: Number(avg.toFixed(2)),
+              stdDev: Number(Math.sqrt(variance).toFixed(2)),
+              order: criterion.order
+            }
+          })
+          .sort((a, b) => a.order - b.order)
+          .map(({ criterion, average, stdDev }) => ({ criterion, average, stdDev }))
+      } else {
+        const criteriaMap = {
+          score_novelty: 'Novelty',
+          score_usefulness: 'Usefulness',
+          score_team: 'Team',
+          score_market: 'Market',
+          score_traction: 'Traction',
+          score_financials: 'Financials',
+          score_story_design: 'Presentation'
         }
-      })
+
+        criteriaPerformance = Object.entries(criteriaMap).map(([key, label]) => {
+          const scores = evaluations
+            .map((evaluation) => evaluation[key as keyof typeof evaluation] as number)
+            .filter(score => score !== undefined && score !== null)
+
+          const avg = scores.length > 0
+            ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+            : 0
+          const variance = scores.length > 0
+            ? scores.reduce((sum, score) => sum + Math.pow(score - avg, 2), 0) / scores.length
+            : 0
+          const stdDev = Math.sqrt(variance)
+
+          return {
+            criterion: label,
+            average: Number(avg.toFixed(2)),
+            stdDev: Number(stdDev.toFixed(2))
+          }
+        })
+      }
 
       // Time series data (simplified)
       const timeSeriesData = [
@@ -256,6 +331,7 @@ export default function AnalyticsPage() {
       setAnalytics({
         totalDecks,
         totalEvaluations,
+        scaleMax,
         averageScore: Number(averageScore.toFixed(2)),
         systemPassRate: Number(systemPassRate.toFixed(1)),
         judgeUtilization,
@@ -380,7 +456,7 @@ export default function AnalyticsPage() {
             </div>
             <div className="mt-3 text-3xl font-semibold tracking-tight text-emerald-600">
               {analytics.averageScore}
-              <span className="text-xl text-slate-500">/7</span>
+              <span className="text-xl text-slate-500">/{analytics.scaleMax}</span>
             </div>
             <div className="mt-2 text-xs text-slate-500">Rolling average</div>
           </div>
@@ -459,7 +535,7 @@ export default function AnalyticsPage() {
                 </h2>
               </div>
               <span className="text-xs rounded-full bg-slate-100 px-2 py-1 text-slate-600 ring-1 ring-slate-200">
-                1–7 scale
+                1–{analytics.scaleMax} scale
               </span>
             </div>
             <p className="mt-1 text-xs text-slate-500">
@@ -524,7 +600,7 @@ export default function AnalyticsPage() {
                       tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                     />
                     <YAxis
-                      domain={[0, 7]}
+                      domain={[0, analytics.scaleMax]}
                       tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                     />
                     <Tooltip
@@ -571,7 +647,7 @@ export default function AnalyticsPage() {
                     <YAxis
                       dataKey="avgScore"
                       name="Avg Score"
-                      domain={[0, 7]}
+                      domain={[0, analytics.scaleMax]}
                       tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                     />
                     <Tooltip
@@ -583,7 +659,7 @@ export default function AnalyticsPage() {
                       }}
                       formatter={(value, name, props) => {
                         if (name === 'avgScore') {
-                          return [`${props.payload.expertise}: ${props.payload.count} evals · ${value}/7`, '']
+                          return [`${props.payload.expertise}: ${props.payload.count} evals · ${value}/${analytics.scaleMax}`, '']
                         }
                         return [value, name]
                       }}
@@ -636,7 +712,7 @@ export default function AnalyticsPage() {
                       <td className="px-4 py-3 text-slate-700">{judge.evaluations_count}</td>
                       <td className="px-4 py-3">
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#0FA4AF]/15 px-2 py-1 text-xs font-medium text-[#0FA4AF] ring-1 ring-inset ring-[#0FA4AF]/30">
-                          {judge.avg_score}/7
+                          {judge.avg_score}/{analytics.scaleMax}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-slate-700">{judge.avg_duration}min</td>

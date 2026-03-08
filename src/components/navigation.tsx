@@ -10,6 +10,7 @@ export function Navigation() {
   const navItems = [
     { href: '/upload', label: 'Upload Deck' },
     { href: '/submissions', label: 'Submissions' },
+    { href: '/shortlist', label: 'Shortlist' },
     { href: '/analytics', label: 'Analytics' },
     { href: '/settings/evaluation', label: 'Settings' },
     { href: '/admin/judges', label: 'Judge Admin' },

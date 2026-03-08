@@ -3,6 +3,49 @@ import { supabase } from '@/lib/supabase'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import type { LLMProvider } from '@/lib/types'
 
+const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
+
+async function decrementJudgeWorkloads(judgeIds: string[]) {
+  const uniqueJudgeIds = Array.from(new Set(judgeIds))
+  if (uniqueJudgeIds.length === 0) return
+
+  const { data: judges, error: fetchError } = await supabase
+    .from('judges')
+    .select('judge_id, current_workload')
+    .in('judge_id', uniqueJudgeIds)
+
+  if (fetchError || !judges) {
+    console.error('Error fetching judges for workload decrement:', fetchError)
+    return
+  }
+
+  for (const judge of judges) {
+    const nextWorkload = Math.max(0, (judge.current_workload || 0) - 1)
+    const { error: updateError } = await supabase
+      .from('judges')
+      .update({ current_workload: nextWorkload })
+      .eq('judge_id', judge.judge_id)
+
+    if (updateError) {
+      console.error('Error decrementing workload for judge:', judge.judge_id, updateError)
+    }
+  }
+}
+
+async function incrementJudgeWorkloads(judges: Array<{ judge_id: string; current_workload: number }>) {
+  for (const judge of judges) {
+    const nextWorkload = (judge.current_workload || 0) + 1
+    const { error: updateError } = await supabase
+      .from('judges')
+      .update({ current_workload: nextWorkload })
+      .eq('judge_id', judge.judge_id)
+
+    if (updateError) {
+      console.error('Error incrementing workload for judge:', judge.judge_id, updateError)
+    }
+  }
+}
+
 /**
  * POST /api/evaluations/re-evaluate
  * Re-evaluate a deck with same or different judges/LLM
@@ -79,14 +122,7 @@ export async function POST(request: NextRequest) {
 
         // Reset old judges' workload
         const oldJudgeIds = existingAssignments?.map((a) => a.judge_id) || []
-        if (oldJudgeIds.length > 0) {
-          const { error: workloadError } = await supabase.rpc('decrement_workload', {
-            judge_ids_array: oldJudgeIds
-          })
-          if (workloadError) {
-            console.error('Error resetting judge workload:', workloadError)
-          }
-        }
+        await decrementJudgeWorkloads(oldJudgeIds)
       }
 
       // Create new assignments with different judges
@@ -95,16 +131,17 @@ export async function POST(request: NextRequest) {
         .from('judges')
         .select('judge_id, current_workload')
         .order('current_workload', { ascending: true })
-        .limit(5)
+        .limit(PANEL_NAMES.length)
 
-      if (judgesError || !availableJudges || availableJudges.length < 5) {
+      if (judgesError || !availableJudges || availableJudges.length < PANEL_NAMES.length) {
         throw new Error('Not enough judges available')
       }
 
       // Create new assignments
-      const newAssignments = availableJudges.map((judge) => ({
+      const newAssignments = availableJudges.map((judge, index) => ({
         deck_id,
         judge_id: judge.judge_id,
+        panel_name: PANEL_NAMES[index],
         status: 'pending',
       }))
 
@@ -117,13 +154,7 @@ export async function POST(request: NextRequest) {
       }
 
       // Increment workload for new judges
-      const newJudgeIds = availableJudges.map((j) => j.judge_id)
-      const { error: incrementError } = await supabase.rpc('increment_workload', {
-        judge_ids_array: newJudgeIds
-      })
-      if (incrementError) {
-        console.error('Error incrementing workload:', incrementError)
-      }
+      await incrementJudgeWorkloads(availableJudges)
     } else {
       // Use same judges - just reset assignments to pending
       if (existingAssignmentIds.length > 0) {
@@ -159,8 +190,8 @@ export async function POST(request: NextRequest) {
       success: true,
       message: use_same_judges
         ? `Re-evaluating with same judges`
-        : `Re-evaluating with 5 new judges`,
-      assignments_count: use_same_judges ? existingAssignments?.length : 5,
+        : `Re-evaluating with 3 new judges`,
+      assignments_count: use_same_judges ? existingAssignments?.length : PANEL_NAMES.length,
       llm_provider: provider,
       new_judges: !use_same_judges,
     })

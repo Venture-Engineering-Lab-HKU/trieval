@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
+const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
+
 export async function POST(request: NextRequest) {
   try {
     const { deck_id } = await request.json()
@@ -35,18 +37,24 @@ export async function POST(request: NextRequest) {
     const TARGET_WORKLOAD = 55
     const MAX_WORKLOAD = 56
 
-    const { data: judges, error: judgesError } = await supabase
+    let judgesQuery = supabase
       .from('judges')
       .select('judge_id, current_workload')
-      .not('judge_id', 'in', `(${conflictingJudges.join(',')})`)
       .lt('current_workload', MAX_WORKLOAD)
       .order('current_workload', { ascending: true })
 
-    if (judgesError || !judges || judges.length < 5) {
+    if (conflictingJudges.length > 0) {
+      const quotedJudgeIds = conflictingJudges.map((judgeId) => `"${judgeId}"`).join(',')
+      judgesQuery = judgesQuery.not('judge_id', 'in', `(${quotedJudgeIds})`)
+    }
+
+    const { data: judges, error: judgesError } = await judgesQuery
+
+    if (judgesError || !judges || judges.length < PANEL_NAMES.length) {
       return NextResponse.json({ error: 'Not enough available judges with capacity' }, { status: 400 })
     }
 
-    // Select 5 judges with lowest workload, prioritizing those under target
+    // Select 3 judges with lowest workload, prioritizing those under target
     const selectedJudges = judges
       .sort((a, b) => {
         // Prioritize judges under target workload
@@ -59,12 +67,13 @@ export async function POST(request: NextRequest) {
         // If both are under or both are over target, sort by workload
         return a.current_workload - b.current_workload
       })
-      .slice(0, 5)
+      .slice(0, PANEL_NAMES.length)
 
     // Create assignments
-    const assignments = selectedJudges.map(judge => ({
+    const assignments = selectedJudges.map((judge, index) => ({
       deck_id,
       judge_id: judge.judge_id,
+      panel_name: PANEL_NAMES[index],
       status: 'pending'
     }))
 

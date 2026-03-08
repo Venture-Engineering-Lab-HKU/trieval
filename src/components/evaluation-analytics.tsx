@@ -32,7 +32,7 @@ interface EvaluationData {
   score_financials?: number
   score_story_design?: number
   criterion_scores?: Record<string, number>
-  metrics_config?: { id: string; name: string; weight: number; order?: number }[]
+  metrics_config?: { id: string; name: string; weight: number; order?: number; max_score?: number }[]
   overall_score: number
   pass_fail: boolean
   duration_sec?: number
@@ -82,6 +82,17 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
       </div>
     )
   }
+
+  const scaleMax = Math.max(
+    ...evaluations.map((evaluation) => {
+      const metrics = evaluation.metrics_config
+      if (Array.isArray(metrics) && metrics.length > 0) {
+        return Math.max(...metrics.map((metric) => metric.max_score ?? 7), 7)
+      }
+      return 7
+    }),
+    7
+  )
 
   // Calculate summary metrics
   const totalEvaluations = evaluations.length
@@ -155,23 +166,36 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
   }))
 
   // Score distribution data with brand colors
-  const scoreRanges = [
-    { range: '1-2', count: 0, color: BRAND_COLORS.primary },
-    { range: '2-3', count: 0, color: BRAND_COLORS.secondary },
-    { range: '3-4', count: 0, color: BRAND_COLORS.accent },
-    { range: '4-5', count: 0, color: BRAND_COLORS.light },
-    { range: '5-6', count: 0, color: 'rgba(15,164,175,0.7)' },
-    { range: '6-7', count: 0, color: 'rgba(2,73,80,0.7)' }
+  const distributionColors = [
+    BRAND_COLORS.primary,
+    BRAND_COLORS.secondary,
+    BRAND_COLORS.accent,
+    BRAND_COLORS.light,
+    'rgba(15,164,175,0.7)',
+    'rgba(2,73,80,0.7)'
   ]
+  const bucketCount = 6
+  const bucketSpan = (scaleMax - 1) / bucketCount
+  const scoreRanges = Array.from({ length: bucketCount }, (_, index) => {
+    const start = Number((1 + index * bucketSpan).toFixed(1))
+    const end = Number((index === bucketCount - 1 ? scaleMax : 1 + (index + 1) * bucketSpan).toFixed(1))
+    return {
+      range: `${start}-${end}`,
+      start,
+      end,
+      count: 0,
+      color: distributionColors[index]
+    }
+  })
 
-  evaluations.forEach(evaluation => {
+  evaluations.forEach((evaluation) => {
     const score = evaluation.overall_score
-    if (score < 2) scoreRanges[0].count++
-    else if (score < 3) scoreRanges[1].count++
-    else if (score < 4) scoreRanges[2].count++
-    else if (score < 5) scoreRanges[3].count++
-    else if (score < 6) scoreRanges[4].count++
-    else scoreRanges[5].count++
+    const bucketIndex = scoreRanges.findIndex((bucket, index) =>
+      index === scoreRanges.length - 1 ? score <= bucket.end : score < bucket.end
+    )
+    if (bucketIndex >= 0) {
+      scoreRanges[bucketIndex].count += 1
+    }
   })
 
   return (
@@ -218,7 +242,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
           </div>
           <div className="mt-3 text-3xl font-semibold tracking-tight text-[#0FA4AF]">
             {avgScore}
-            <span className="text-xl text-slate-500">/7</span>
+            <span className="text-xl text-slate-500">/{scaleMax}</span>
           </div>
           <div className="mt-2 text-xs text-slate-500">Overall rating</div>
         </div>
@@ -269,7 +293,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                     tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                   />
                   <YAxis
-                    domain={[0, 7]}
+                    domain={[0, scaleMax]}
                     tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                   />
                   <Tooltip
@@ -297,7 +321,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
               </h2>
             </div>
             <span className="text-xs rounded-full bg-slate-100 px-2 py-1 text-slate-600 ring-1 ring-slate-200">
-              1–7 scale
+              1–{scaleMax} scale
             </span>
           </div>
           <p className="mt-1 text-xs text-slate-500">
@@ -409,7 +433,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                   <YAxis
                     dataKey="score"
                     name="Score"
-                    domain={[0, 7]}
+                    domain={[0, scaleMax]}
                     tick={{ fill: 'rgba(15,23,42,0.7)', fontSize: 12 }}
                   />
                   <Tooltip
@@ -421,7 +445,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                     }}
                     formatter={(value, name, props) => {
                       if (name === 'score') {
-                        return [`${props.payload.judge}: ${props.payload.experience} years · ${value}/7`, '']
+                        return [`${props.payload.judge}: ${props.payload.experience} years · ${value}/${scaleMax}`, '']
                       }
                       return [value, name]
                     }}
@@ -474,7 +498,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                     <td className="px-4 py-3 font-medium text-slate-900">{judge.judge}</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#0FA4AF]/15 px-2 py-1 text-xs font-medium text-[#0FA4AF] ring-1 ring-inset ring-[#0FA4AF]/30">
-                        {judge.score}/7
+                        {judge.score}/{scaleMax}
                       </span>
                     </td>
                     <td className="px-4 py-3">

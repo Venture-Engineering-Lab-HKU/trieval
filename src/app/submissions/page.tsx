@@ -25,11 +25,13 @@ interface DeckWithTeamAndScore {
   teams: { team_name: string }
   average_score?: number
   pass_rate?: string
+  scale_max?: number
 }
 
 export default function SubmissionsPage() {
   const [decks, setDecks] = useState<DeckWithTeamAndScore[]>([])
   const [loading, setLoading] = useState(true)
+  const [exporting, setExporting] = useState(false)
 
   useEffect(() => {
     fetchSubmissions()
@@ -64,6 +66,7 @@ export default function SubmissionsPage() {
             .select(`
               overall_score,
               pass_fail,
+              metrics_config,
               assignments!inner (
                 deck_id
               )
@@ -72,12 +75,20 @@ export default function SubmissionsPage() {
 
           let average_score: number | undefined
           let pass_rate: string | undefined
+          let scale_max: number | undefined
 
           if (evaluations && evaluations.length > 0) {
             const totalScore = evaluations.reduce((sum, evaluation) => sum + evaluation.overall_score, 0)
             average_score = Number((totalScore / evaluations.length).toFixed(2))
             const passes = evaluations.filter(evaluation => evaluation.pass_fail).length
             pass_rate = `${passes}/${evaluations.length}`
+
+            const firstMetrics = evaluations[0]?.metrics_config
+            if (Array.isArray(firstMetrics) && firstMetrics.length > 0) {
+              scale_max = Math.max(...firstMetrics.map((m: { max_score?: number }) => m?.max_score ?? 7), 7)
+            } else {
+              scale_max = 7
+            }
           }
 
           return {
@@ -85,7 +96,8 @@ export default function SubmissionsPage() {
             teams: Array.isArray(deck.teams) ? deck.teams[0] : deck.teams,
             file_url: deck.file_url,
             average_score,
-            pass_rate
+            pass_rate,
+            scale_max
           }
         })  
       )
@@ -110,6 +122,30 @@ export default function SubmissionsPage() {
     }
   }
 
+  const handleBulkExport = async () => {
+    setExporting(true)
+    try {
+      const response = await fetch('/api/exports/evaluations')
+      if (!response.ok) {
+        throw new Error('Failed to export evaluations')
+      }
+
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = `bulk-evaluations-${new Date().toISOString().split('T')[0]}.csv`
+      anchor.click()
+      window.URL.revokeObjectURL(url)
+      toast.success('Bulk export downloaded')
+    } catch (error) {
+      console.error(error)
+      toast.error('Bulk export failed')
+    } finally {
+      setExporting(false)
+    }
+  }
+
   if (loading) {
     return <div className="container mx-auto py-8">Loading...</div>
   }
@@ -130,14 +166,24 @@ export default function SubmissionsPage() {
           <CardHeader className="bg-white border-b">
             <div className="flex justify-between items-center">
               <CardTitle style={{ color: '#003135' }}>Submissions Overview</CardTitle>
-              <Link href="/upload">
+              <div className="flex items-center gap-2">
                 <Button
-                  className="text-white font-semibold"
-                  style={{ backgroundColor: '#024950' }}
+                  onClick={handleBulkExport}
+                  variant="outline"
+                  disabled={exporting}
+                  className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
                 >
-                  Upload New Deck
+                  {exporting ? 'Exporting...' : 'Bulk Export CSV'}
                 </Button>
-              </Link>
+                <Link href="/upload">
+                  <Button
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#024950' }}
+                  >
+                    Upload New Deck
+                  </Button>
+                </Link>
+              </div>
             </div>
           </CardHeader>
           <CardContent className="p-0">
@@ -181,7 +227,7 @@ export default function SubmissionsPage() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {deck.average_score ? `${deck.average_score}/7` : '-'}
+                      {deck.average_score ? `${deck.average_score}/${deck.scale_max || 7}` : '-'}
                     </TableCell>
                     <TableCell>
                       {deck.pass_rate || '-'}

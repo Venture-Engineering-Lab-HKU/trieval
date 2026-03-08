@@ -8,27 +8,75 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { supabase } from '@/lib/supabase'
 import { toast } from 'sonner'
-import { UploadCloud, FileText, X, CheckCircle2, Loader2 } from 'lucide-react'
+import { UploadCloud, FileText, X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
+
+type UploadVersion = 'before' | 'after'
+
+type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
+
+type UploadQueueItem = {
+  id: string
+  file: File
+  teamNameGuess: string
+  version: UploadVersion
+  status: UploadStatus
+  deckId?: string
+  error?: string
+}
+
+function sanitizeTeamName(raw: string): string {
+  return raw
+    .replace(/\.[^.]+$/, '')
+    .replace(/[\-_]+(before|after)$/i, '')
+    .replace(/[\-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function inferVersionFromFilename(filename: string): UploadVersion {
+  const base = filename.replace(/\.[^.]+$/, '')
+  if (/(?:^|[\s_-])after$/i.test(base)) return 'after'
+  return 'before'
+}
+
+function normalizeFiles(files: FileList | null): UploadQueueItem[] {
+  if (!files) return []
+
+  const picked = Array.from(files).filter(
+    (file) => file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+  )
+
+  return picked.map((file, index) => ({
+    id: `${file.name}-${file.size}-${index}-${Date.now()}`,
+    file,
+    teamNameGuess: sanitizeTeamName(file.name),
+    version: inferVersionFromFilename(file.name),
+    status: 'pending',
+  }))
+}
 
 export default function UploadPage() {
   const [teamName, setTeamName] = useState('')
-  const [file, setFile] = useState<File | null>(null)
+  const [queue, setQueue] = useState<UploadQueueItem[]>([])
   const [uploading, setUploading] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
-  const [enableVisualAnalysis, setEnableVisualAnalysis] = useState(false)
+  const [enableVisualAnalysis] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
+  const isBulk = queue.length > 1
+
+  const setQueueStatus = (id: string, patch: Partial<UploadQueueItem>) => {
+    setQueue((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)))
+  }
+
   const handleFiles = (files: FileList | null) => {
-    const selectedFile = files?.[0]
-    if (
-      selectedFile &&
-      (selectedFile.type === 'application/pdf' || selectedFile.name.toLowerCase().endsWith('.pdf'))
-    ) {
-      setFile(selectedFile)
-    } else {
-      toast('Please select a PDF file')
+    const normalized = normalizeFiles(files)
+    if (normalized.length === 0) {
+      toast('Please select at least one PDF file')
+      return
     }
+    setQueue(normalized)
   }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -54,89 +102,137 @@ export default function UploadPage() {
     handleFiles(e.dataTransfer.files)
   }
 
-  const removeFile = () => {
-    setFile(null)
+  const removeItem = (id: string) => {
+    setQueue((prev) => prev.filter((item) => item.id !== id))
     if (inputRef.current) inputRef.current.value = ''
+  }
+
+  const clearQueue = () => {
+    setQueue([])
+    if (inputRef.current) inputRef.current.value = ''
+  }
+
+  const createOrGetTeamId = async (resolvedTeamName: string): Promise<string> => {
+    const { data: existingTeam, error: existingError } = await supabase
+      .from('teams')
+      .select('team_id')
+      .eq('team_name', resolvedTeamName)
+      .single()
+
+    if (existingTeam?.team_id) {
+      return existingTeam.team_id
+    }
+
+    if (existingError && existingError.code !== 'PGRST116') {
+      throw new Error(`Failed to lookup team: ${resolvedTeamName}`)
+    }
+
+    const { data: newTeam, error: teamError } = await supabase
+      .from('teams')
+      .insert({ team_name: resolvedTeamName })
+      .select('team_id')
+      .single()
+
+    if (teamError || !newTeam?.team_id) {
+      throw new Error(`Failed to create team: ${resolvedTeamName}`)
+    }
+
+    return newTeam.team_id
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!teamName || !file) {
-      toast('Please fill in all fields')
+
+    if (queue.length === 0) {
+      toast('Please select at least one PDF file')
+      return
+    }
+
+    if (!isBulk && !teamName.trim()) {
+      toast('Please enter team name for single upload')
       return
     }
 
     setUploading(true)
 
     try {
-      // 1. Create or get team
-      const { data: existingTeam } = await supabase
-        .from('teams')
-        .select('team_id')
-        .eq('team_name', teamName)
-        .single()
+      const teamCache = new Map<string, string>()
+      let firstSuccessfulDeckId: string | null = null
+      let successCount = 0
 
-      let teamId: string
+      for (let index = 0; index < queue.length; index += 1) {
+        const item = queue[index]
+        const resolvedTeamName = isBulk ? item.teamNameGuess : teamName.trim()
 
-      if (existingTeam) {
-        teamId = existingTeam.team_id
-      } else {
-        const { data: newTeam, error: teamError } = await supabase
-          .from('teams')
-          .insert({ team_name: teamName })
-          .select('team_id')
-          .single()
-
-        if (teamError || !newTeam) {
-          throw new Error('Failed to create team')
+        if (!resolvedTeamName) {
+          setQueueStatus(item.id, { status: 'failed', error: 'Missing team name from filename' })
+          continue
         }
-        teamId = newTeam.team_id
+
+        setQueueStatus(item.id, { status: 'uploading', error: undefined })
+
+        try {
+          const cachedTeamId = teamCache.get(resolvedTeamName)
+          const teamId = cachedTeamId || (await createOrGetTeamId(resolvedTeamName))
+          teamCache.set(resolvedTeamName, teamId)
+
+          const fileName = `${teamId}-${item.version}-${Date.now()}-${index}.pdf`
+          const { error: uploadError } = await supabase.storage
+            .from('pitch-decks')
+            .upload(fileName, item.file)
+
+          if (uploadError) {
+            throw new Error('Storage upload failed')
+          }
+
+          const { data: urlData } = supabase.storage
+            .from('pitch-decks')
+            .getPublicUrl(fileName)
+
+          const { data: deck, error: deckError } = await supabase
+            .from('decks')
+            .insert({
+              team_id: teamId,
+              version: item.version,
+              file_url: urlData.publicUrl,
+              status: 'uploaded',
+              enable_visual_analysis: enableVisualAnalysis,
+            })
+            .select('deck_id')
+            .single()
+
+          if (deckError || !deck?.deck_id) {
+            throw new Error('Deck record insert failed')
+          }
+
+          fetch(`/api/decks/${deck.deck_id}/extract-text`, {
+            method: 'POST',
+          }).catch((error) => {
+            console.error(`Background extraction failed for ${deck.deck_id}:`, error)
+          })
+
+          if (!firstSuccessfulDeckId) {
+            firstSuccessfulDeckId = deck.deck_id
+          }
+
+          successCount += 1
+          setQueueStatus(item.id, { status: 'success', deckId: deck.deck_id })
+        } catch (error: unknown) {
+          const message = error instanceof Error ? error.message : 'Unknown upload error'
+          setQueueStatus(item.id, { status: 'failed', error: message })
+        }
       }
 
-      // 2. Upload PDF to Supabase storage
-      const fileName = `${teamId}-before-${Date.now()}.pdf`
-      const { error: uploadError } = await supabase.storage
-        .from('pitch-decks')
-        .upload(fileName, file)
-
-      if (uploadError) {
-        console.error('Upload error:', uploadError)
-        throw new Error('Failed to upload file')
+      if (!isBulk && successCount === 1 && firstSuccessfulDeckId) {
+        router.push(`/decks/${firstSuccessfulDeckId}/assign`)
+        return
       }
 
-      // 3. Get public URL
-      const { data: urlData } = supabase.storage
-        .from('pitch-decks')
-        .getPublicUrl(fileName)
-
-      // 4. Create deck record
-      const { data: deck, error: deckError } = await supabase
-        .from('decks')
-        .insert({
-          team_id: teamId,
-          version: 'before',
-          file_url: urlData.publicUrl,
-          status: 'uploaded',
-          enable_visual_analysis: enableVisualAnalysis
-        })
-        .select('deck_id')
-        .single()
-
-      if (deckError || !deck) {
-        throw new Error('Failed to create deck record')
+      if (isBulk) {
+        toast.success(`Bulk upload finished: ${successCount}/${queue.length} uploaded`)
+      } else if (successCount === 0) {
+        toast.error('Upload failed. Please try again.')
       }
-
-      // 5. Extract PDF text in the background (don't wait for it)
-      fetch(`/api/decks/${deck.deck_id}/extract-text`, {
-        method: 'POST'
-      }).catch(error => {
-        console.error('Background PDF extraction failed:', error)
-        // Don't show error to user as this is background processing
-      })
-
-      // 6. Redirect to assignment page
-      router.push(`/decks/${deck.deck_id}/assign`)
-
     } catch (error) {
       console.error('Upload error:', error)
       toast.error('Upload failed. Please try again.')
@@ -147,13 +243,13 @@ export default function UploadPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-10 px-6">
-      <div className="mx-auto w-full max-w-2xl space-y-8">
+      <div className="mx-auto w-full max-w-3xl space-y-8">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#003135]">
             Upload Pitch Deck
           </h2>
           <p className="mt-3 text-sm md:text-base text-gray-600">
-            Submit your deck for professional VC evaluation
+            Single upload and bulk upload are both supported
           </p>
         </div>
 
@@ -162,22 +258,27 @@ export default function UploadPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="teamName" className="text-sm font-semibold text-[#003135]">
-                  Team Name
+                  Team Name (single file only)
                 </Label>
                 <Input
                   id="teamName"
                   type="text"
                   value={teamName}
                   onChange={(e) => setTeamName(e.target.value)}
-                  placeholder="Enter your team name"
-                  required
+                  placeholder="Enter team name for single upload"
+                  disabled={isBulk}
                   className="h-12 bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
                 />
+                {isBulk && (
+                  <p className="text-xs text-gray-500">
+                    Bulk mode: team names are inferred from file names.
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="file" className="text-sm font-semibold text-[#003135]">
-                  Pitch Deck PDF
+                  Pitch Deck PDF(s)
                 </Label>
 
                 <input
@@ -185,6 +286,7 @@ export default function UploadPage() {
                   ref={inputRef}
                   type="file"
                   accept="application/pdf,.pdf"
+                  multiple
                   onChange={handleFileChange}
                   className="hidden"
                 />
@@ -204,37 +306,71 @@ export default function UploadPage() {
                   </div>
                   <div className="mt-3">
                     <p className="text-sm font-medium text-[#003135]">
-                      Drag & drop your PDF here
+                      Drag & drop PDF(s) here
                     </p>
                     <p className="text-xs text-gray-500">
-                      or click to browse • PDF only
+                      or click to browse • multiple PDF files supported
                     </p>
                   </div>
                 </div>
 
-                {file && (
-                  <div className="mt-3 rounded-lg border border-[#E0EFF0] bg-gray-50 p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#E7F1F2] text-[#024950]">
-                          <FileText className="h-5 w-5" />
+                {queue.length > 0 && (
+                  <div className="mt-3 rounded-lg border border-[#E0EFF0] bg-gray-50 p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-semibold text-[#003135]">
+                        Selected files: {queue.length}
+                      </p>
+                      <Button type="button" variant="outline" size="sm" onClick={clearQueue}>
+                        Clear All
+                      </Button>
+                    </div>
+
+                    <div className="max-h-72 overflow-auto space-y-2 pr-1">
+                      {queue.map((item) => (
+                        <div key={item.id} className="rounded-md bg-white border border-gray-200 px-3 py-2">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-3 min-w-0">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#E7F1F2] text-[#024950] mt-0.5">
+                                <FileText className="h-4 w-4" />
+                              </div>
+                              <div className="min-w-0">
+                                <p className="truncate text-sm font-medium text-[#003135]">{item.file.name}</p>
+                                <p className="text-xs text-gray-500">
+                                  Team: {isBulk ? item.teamNameGuess || 'Unknown' : teamName || 'Pending'} • Version: {item.version}
+                                </p>
+                                {item.error && (
+                                  <p className="text-xs text-red-600 mt-1">{item.error}</p>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              {item.status === 'pending' && (
+                                <span className="text-xs text-gray-500">Pending</span>
+                              )}
+                              {item.status === 'uploading' && (
+                                <Loader2 className="h-4 w-4 animate-spin text-[#024950]" />
+                              )}
+                              {item.status === 'success' && (
+                                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                              )}
+                              {item.status === 'failed' && (
+                                <AlertCircle className="h-4 w-4 text-red-600" />
+                              )}
+                              {!uploading && (
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem(item.id)}
+                                  className="inline-flex items-center justify-center rounded-md p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                                  aria-label={`Remove ${item.file.name}`}
+                                >
+                                  <X className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-[#003135]">{file.name}</p>
-                          <p className="text-xs text-[#024950]">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-                        <button
-                          type="button"
-                          onClick={removeFile}
-                          className="inline-flex items-center justify-center rounded-md p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100"
-                          aria-label="Remove file"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      </div>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -243,40 +379,20 @@ export default function UploadPage() {
               <Button
                 type="submit"
                 className="w-full h-12 rounded-xl bg-[#024950] hover:bg-[#003135] text-white font-semibold text-base"
-                disabled={uploading || !file || !teamName}
+                disabled={uploading || queue.length === 0 || (!isBulk && !teamName.trim())}
               >
                 {uploading ? (
                   <span className="inline-flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Uploading...
+                    Uploading {queue.length} file{queue.length > 1 ? 's' : ''}...
                   </span>
                 ) : (
-                  'Upload Deck'
+                  isBulk ? `Bulk Upload ${queue.length} Files` : 'Upload Deck'
                 )}
               </Button>
 
-              {/* <div className="rounded-xl border border-dashed border-[#AFDDE5] bg-[#F5FBFC] p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-semibold text-[#003135]">Visual Analysis (GPT Vision)</p>
-                    <p className="text-xs text-gray-600">
-                      Enable an AI design review of each slide. Adds ~30-60s and extra API cost per deck.
-                    </p>
-                  </div>
-                  <label className="inline-flex items-center gap-2 text-sm text-[#003135]">
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 rounded border-gray-300 text-[#024950] focus:ring-[#024950]"
-                      checked={enableVisualAnalysis}
-                      onChange={(e) => setEnableVisualAnalysis(e.target.checked)}
-                    />
-                    Include
-                  </label>
-                </div>
-              </div> */}
-
               <p className="text-xs text-gray-500 text-center">
-                We only accept PDFs. Your files are securely stored.
+                For bulk uploads, file names are used as team names (e.g., MyTeam-before.pdf).
               </p>
             </form>
           </CardContent>

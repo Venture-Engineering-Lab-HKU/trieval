@@ -129,6 +129,14 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
     if (typeof metric.order !== 'number') {
       errors.push(`Metric ${index + 1}: Order must be a number`)
     }
+
+    const minScore = metric.min_score ?? 1
+    const maxScore = metric.max_score ?? 7
+    if (minScore < 0 || maxScore <= minScore) {
+      errors.push(
+        `Metric ${index + 1}: Invalid score range (${minScore}-${maxScore})`
+      )
+    }
   })
 
   return {
@@ -225,53 +233,40 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
   return {
     evaluation_metrics: [
       {
-        id: 'novelty',
-        name: 'Novelty',
-        description: 'Innovation, uniqueness, and competitive differentiation',
-        weight: 15,
+        id: 'team_competency',
+        name: 'Team Competency',
+        description: 'Team capability, complementary skills, execution quality, and domain expertise',
+        weight: 40,
         order: 1,
+        min_score: 1,
+        max_score: 10,
       },
       {
-        id: 'usefulness',
-        name: 'Usefulness',
-        description: 'Practical value and problem-solving potential',
-        weight: 15,
-        order: 2,
-      },
-      {
-        id: 'team',
-        name: 'Team',
-        description: 'Team experience, skills, and track record',
+        id: 'business_development_potential',
+        name: 'Business Development Potential',
+        description: 'Market expansion potential, partnerships, GTM strength, and commercial viability',
         weight: 20,
-        order: 3,
+        order: 2,
+        min_score: 1,
+        max_score: 10,
       },
       {
-        id: 'market',
-        name: 'Market',
-        description: 'Market size, timing, and growth potential',
+        id: 'innovativeness',
+        name: 'Innovativeness',
+        description: 'Originality, differentiation, and defensibility of the idea or solution',
+        weight: 25,
+        order: 3,
+        min_score: 1,
+        max_score: 10,
+      },
+      {
+        id: 'research_and_development',
+        name: 'Research & Development',
+        description: 'Technical depth, R&D maturity, and ability to sustain product improvement',
         weight: 15,
         order: 4,
-      },
-      {
-        id: 'traction',
-        name: 'Traction',
-        description: 'Current progress, customer validation, and metrics',
-        weight: 15,
-        order: 5,
-      },
-      {
-        id: 'financials',
-        name: 'Financials',
-        description: 'Business model, revenue, and financial viability',
-        weight: 10,
-        order: 6,
-      },
-      {
-        id: 'story_design',
-        name: 'Story/Design',
-        description: 'Presentation quality and narrative flow',
-        weight: 10,
-        order: 7,
+        min_score: 1,
+        max_score: 10,
       },
     ],
     evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} at {{judge_firm}} with {{judge_years}} years of experience in venture capital.
@@ -280,7 +275,7 @@ Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
 Your investment focus: {{judge_investment_strategy}}
 
-Evaluate the following pitch deck on these criteria (use a 1-7 scale for each):
+Evaluate the following pitch deck on these criteria (use a 1-10 scale for each):
 
 {{criteria_list}}
 
@@ -291,7 +286,7 @@ Based on your analysis, provide a structured evaluation in the following JSON fo
 {{example_scores_json}}
 
 Important:
-- Each score must be between 1-7
+- Each score must be between 1-10
 - Use the EXACT criterion IDs shown in the example above (not the criterion names)
 - Provide specific, actionable feedback in pros, cons, and recommendations
 - Base your decision on whether you would invite this team for further discussions

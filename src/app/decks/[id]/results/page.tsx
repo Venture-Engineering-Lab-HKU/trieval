@@ -44,6 +44,7 @@ interface EvaluationWithJudge {
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  recommend_vote?: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number
   assignments: {
@@ -310,7 +311,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     const headers = [
       'Judge ID', 'Judge Name', 'Title', 'Firm', 'Years in VC', 'Expertise', 'Personality',
       'Overall Score', 'Novelty', 'Usefulness', 'Team', 'Market', 'Traction',
-      'Financials', 'Presentation', 'Decision', 'Duration (minutes)',
+      'Financials', 'Presentation', 'Recommend Vote', 'Decision', 'Duration (minutes)',
       'Feedback Pros', 'Feedback Cons', 'Recommendations'
     ]
 
@@ -330,6 +331,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       evaluation.score_traction || '',
       evaluation.score_financials || '',
       evaluation.score_story_design || '',
+      evaluation.recommend_vote || (evaluation.pass_fail ? 'Y' : 'N'),
       evaluation.pass_fail ? 'Pass' : 'Fail',
       evaluation.duration_sec ? (evaluation.duration_sec / 60).toFixed(1) : '',
       evaluation.feedback_pros,
@@ -389,6 +391,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           presentation: evaluation.score_story_design
         },
         decision: evaluation.pass_fail ? 'Pass' : 'Fail',
+        recommend_vote: evaluation.recommend_vote || (evaluation.pass_fail ? 'Y' : 'N'),
         duration_minutes: evaluation.duration_sec ? (evaluation.duration_sec / 60).toFixed(1) : null,
         feedback: {
           pros: evaluation.feedback_pros,
@@ -943,8 +946,14 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                           }`}>
                             {evaluation.pass_fail ? '✓ PASS' : '✗ FAIL'}
                           </div>
+                          <div className="mt-2 text-sm text-slate-600">
+                            Vote: <span className="font-semibold">{evaluation.recommend_vote || (evaluation.pass_fail ? 'Y' : 'N')}</span>
+                          </div>
                           <div className="mt-2 text-3xl font-bold tracking-tight" style={{ color: '#003135' }}>
-                            {evaluation.overall_score}<span className="text-xl text-slate-500">/7</span>
+                            {evaluation.overall_score}
+                            <span className="text-xl text-slate-500">
+                              /{Math.max(...((evaluation.metrics_config || []).map(m => m.max_score ?? 7)), 7)}
+                            </span>
                           </div>
                           {evaluation.prompt_used && (
                             <div className="mt-2">

@@ -1,5 +1,16 @@
 import { EvaluationMetric, Judge } from './types'
 
+function getMetricRange(metric: EvaluationMetric): { min: number; max: number } {
+  const min = metric.min_score ?? 1
+  const max = metric.max_score ?? 7 // Backward-compatible default for historical configs
+  return { min, max }
+}
+
+const LANGUAGE_HANDLING_ADDENDUM = `Language handling:
+- The deck content may be in Chinese or mixed Chinese/English.
+- Translate internally as needed, but keep ALL output fields in English.
+- Preserve numeric facts exactly when translating.`
+
 /**
  * Generate a list of criteria from metrics
  */
@@ -27,7 +38,7 @@ export function generatePromptFromTemplate(
   const exampleScoresJson = generateExampleScoresJson(metrics)
 
   // Replace all placeholders
-  const prompt = template
+  let prompt = template
     .replace(/\{\{judge_name\}\}/g, judge.name || 'Anonymous Judge')
     .replace(/\{\{judge_title\}\}/g, judge.title || 'Venture Capitalist')
     .replace(/\{\{judge_firm\}\}/g, judge.firm || 'Venture Capital Firm')
@@ -46,6 +57,10 @@ export function generatePromptFromTemplate(
     .replace(/\{\{deck_content\}\}/g, deckContent)
     .replace(/\{\{example_scores_json\}\}/g, exampleScoresJson)
 
+  if (!prompt.includes('Language handling:')) {
+    prompt = `${prompt}\n\n${LANGUAGE_HANDLING_ADDENDUM}`
+  }
+
   return prompt
 }
 
@@ -54,7 +69,11 @@ export function generatePromptFromTemplate(
  */
 function generateExampleScoresJson(metrics: EvaluationMetric[]): string {
   const exampleScores = metrics
-    .map(m => `    "${m.id}": 5`)
+    .map(m => {
+      const { min, max } = getMetricRange(m)
+      const midpoint = Number(((min + max) / 2).toFixed(1))
+      return `    "${m.id}": ${midpoint}`
+    })
     .join(',\n')
 
   return `{
@@ -95,8 +114,8 @@ export function parseDynamicEvaluation(
         if (typeof score !== 'number' || isNaN(score)) {
           throw new Error(`Invalid score for ${metric.id}: ${score}`)
         }
-        // Clamp to 1-7 range
-        scores[metric.id] = Math.max(1, Math.min(7, Number(score)))
+        const { min, max } = getMetricRange(metric)
+        scores[metric.id] = Math.max(min, Math.min(max, Number(score)))
       } else {
         // Do NOT default to 4 - throw error if score is missing
         throw new Error(`Missing score for criterion: ${metric.id}`)
@@ -124,11 +143,17 @@ export function parseDynamicEvaluation(
  * Generate JSON schema for structured output validation
  */
 export function generateEvaluationSchema(metrics: EvaluationMetric[]) {
-  const scoreProperties: Record<string, { type: 'number'; description: string }> = {}
+  const scoreProperties: Record<
+    string,
+    { type: 'number'; description: string; minimum: number; maximum: number }
+  > = {}
   metrics.forEach(m => {
+    const { min, max } = getMetricRange(m)
     scoreProperties[m.id] = {
       type: 'number',
-      description: `Score for ${m.name} (1-7 scale): ${m.description}`
+      description: `Score for ${m.name} (${min}-${max} scale): ${m.description}`,
+      minimum: min,
+      maximum: max
     }
   })
 

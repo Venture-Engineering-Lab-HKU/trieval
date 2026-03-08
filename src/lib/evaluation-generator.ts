@@ -33,6 +33,7 @@ export async function generateDynamicEvaluation(
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  recommend_vote: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number
 }> {
@@ -119,6 +120,7 @@ export async function generateDynamicEvaluation(
       feedback_recommendations: Array.isArray(parsed.recommendations)
         ? parsed.recommendations.join('. ') + '.'
         : parsed.recommendations,
+      recommend_vote: parsed.decision === 'pass' ? 'Y' : 'N',
       pass_fail: parsed.decision === 'pass',
       duration_sec: durationSec,
     }
@@ -532,6 +534,7 @@ export async function generateAllEvaluations(
             feedback_pros: evaluation.feedback_pros,
             feedback_cons: evaluation.feedback_cons,
             feedback_recommendations: evaluation.feedback_recommendations,
+            recommend_vote: evaluation.recommend_vote,
             pass_fail: evaluation.pass_fail,
             duration_sec: evaluation.duration_sec,
           })

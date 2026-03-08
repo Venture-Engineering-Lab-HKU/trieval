@@ -130,9 +130,9 @@ export function ReEvaluateModal({
                   className="mt-1 size-4 text-[#0FA4AF] focus:ring-[#0FA4AF]"
                 />
                 <div className="flex-1">
-                  <div className="font-semibold text-slate-900">Use Same 5 Judges</div>
+                  <div className="font-semibold text-slate-900">Use Same 3 Panels</div>
                   <div className="text-sm text-slate-600 mt-1">
-                    Re-evaluate with the same judges currently assigned to this deck
+                    Re-evaluate with the same 3 panel assignments currently attached to this deck
                   </div>
                 </div>
               </label>
@@ -153,9 +153,9 @@ export function ReEvaluateModal({
                   className="mt-1 size-4 text-[#0FA4AF] focus:ring-[#0FA4AF]"
                 />
                 <div className="flex-1">
-                  <div className="font-semibold text-slate-900">Select Different 5 Judges</div>
+                  <div className="font-semibold text-slate-900">Select Different 3 Panels</div>
                   <div className="text-sm text-slate-600 mt-1">
-                    Randomly assign 5 new judges with different perspectives
+                    Randomly assign 3 new judges (one per panel) with different perspectives
                   </div>
                 </div>
               </label>

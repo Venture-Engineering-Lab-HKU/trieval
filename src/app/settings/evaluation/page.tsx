@@ -171,6 +171,8 @@ export default function EvaluationSettingsPage() {
       description: 'Description of this evaluation criterion',
       weight: 0,
       order: metrics.length + 1,
+      min_score: 1,
+      max_score: 10,
     }
     setMetrics([...metrics, newMetric])
     setHasChanges(true)

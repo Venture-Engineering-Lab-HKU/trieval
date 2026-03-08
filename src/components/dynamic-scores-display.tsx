@@ -23,6 +23,11 @@ export function DynamicScoresDisplay({
   metricsConfig,
   legacyScores,
 }: DynamicScoresDisplayProps) {
+  const scaleMax =
+    metricsConfig && metricsConfig.length > 0
+      ? Math.max(...metricsConfig.map((m) => m.max_score ?? 7))
+      : 7
+
   // Determine if we should use dynamic scores or legacy scores
   const useDynamic = criterionScores && Object.keys(criterionScores).length > 0 && metricsConfig
 
@@ -59,7 +64,7 @@ export function DynamicScoresDisplay({
               </div>
               <div className="text-2xl font-bold" style={{ color: '#003135' }}>
                 {metric.value}
-                <span className="text-sm text-slate-400">/7</span>
+                <span className="text-sm text-slate-400">/{scaleMax}</span>
               </div>
             </div>
           ))}
@@ -84,7 +89,9 @@ export function DynamicScoresDisplay({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {sortedMetrics.map((metric) => {
           const score = criterionScores[metric.id] || 0
-          const scoreColor = score >= 6 ? '#0FA4AF' : score >= 4 ? '#024950' : '#6B7280'
+          const high = scaleMax * 0.8
+          const mid = scaleMax * 0.55
+          const scoreColor = score >= high ? '#0FA4AF' : score >= mid ? '#024950' : '#6B7280'
 
           return (
             <div
@@ -97,7 +104,7 @@ export function DynamicScoresDisplay({
               <div className="text-xs text-slate-400 mb-2">{metric.weight}% weight</div>
               <div className="text-2xl font-bold" style={{ color: scoreColor }}>
                 {score.toFixed(1)}
-                <span className="text-sm text-slate-400">/7</span>
+                <span className="text-sm text-slate-400">/{metric.max_score ?? scaleMax}</span>
               </div>
             </div>
           )
