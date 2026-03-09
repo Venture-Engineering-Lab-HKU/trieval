@@ -36,11 +36,27 @@ export default function SubmissionsPage() {
   const [decks, setDecks] = useState<DeckWithTeamAndScore[]>([])
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+
+  const totalDecks = decks.length
+  const totalPages = Math.max(1, Math.ceil(totalDecks / pageSize))
+  const startIndex = (currentPage - 1) * pageSize
+  const endIndex = startIndex + pageSize
+  const paginatedDecks = decks.slice(startIndex, endIndex)
+  const firstItem = totalDecks === 0 ? 0 : startIndex + 1
+  const lastItem = totalDecks === 0 ? 0 : Math.min(endIndex, totalDecks)
 
   useEffect(() => {
     if (!authorized) return
     fetchSubmissions()
   }, [authorized])
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages)
+    }
+  }, [currentPage, totalPages])
 
   const fetchSubmissions = async () => {
     try {
@@ -109,6 +125,7 @@ export default function SubmissionsPage() {
       )
 
       setDecks(decksWithScores)
+      setCurrentPage(1)
     } catch (error) {
       console.error('Error fetching submissions:', error)
       toast.error('Failed to load submissions')
@@ -169,8 +186,8 @@ export default function SubmissionsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto py-8 max-w-6xl">
-        <div className="mb-8">
+      <div className="mx-auto w-full max-w-[96vw] py-6 xl:max-w-[1500px]">
+        <div className="mb-6">
           <h1 className="text-3xl font-bold mb-2" style={{ color: '#003135' }}>
             All Submissions
           </h1>
@@ -179,9 +196,9 @@ export default function SubmissionsPage() {
           </p>
         </div>
 
-        <Card className="border-0 shadow-lg">
-          <CardHeader className="bg-white border-b">
-            <div className="flex justify-between items-center">
+        <Card className="border-0 shadow-md">
+          <CardHeader className="border-b bg-white py-4">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <CardTitle style={{ color: '#003135' }}>Submissions Overview</CardTitle>
               <div className="flex items-center gap-2">
                 <Button
@@ -217,7 +234,8 @@ export default function SubmissionsPage() {
               </Link>
             </div>
           ) : (
-            <Table>
+            <>
+            <Table className="min-w-[1120px]">
               <TableHeader>
                 <TableRow style={{ backgroundColor: '#003135' }}>
                   <TableHead className="text-white font-semibold">Team</TableHead>
@@ -231,35 +249,35 @@ export default function SubmissionsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {decks.map((deck) => (
+                {paginatedDecks.map((deck) => (
                   <TableRow key={deck.deck_id}>
-                    <TableCell className="font-medium">
+                    <TableCell className="font-medium py-3">
                       {deck.teams.team_name}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       <Badge variant="outline">{deck.version}</Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       <Badge variant="secondary">
                         {deck.requested_evaluation_mode || 'ai'}
                       </Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       <Badge variant={getStatusColor(deck.status)}>
                         {deck.status}
                       </Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       {deck.average_score ? `${deck.average_score}/${deck.scale_max || 7}` : '-'}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       {deck.pass_rate || '-'}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-3">
                       {new Date(deck.created_at).toLocaleDateString()}
                     </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
+                    <TableCell className="py-3">
+                      <div className="flex flex-wrap gap-2">
                         {deck.file_url && (
                           <Button
                             asChild
@@ -309,6 +327,74 @@ export default function SubmissionsPage() {
                 ))}
               </TableBody>
             </Table>
+            <div className="flex flex-col gap-3 border-t bg-white px-4 py-3 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <span>Rows per page</span>
+                <select
+                  value={pageSize}
+                  onChange={(event) => {
+                    setPageSize(Number(event.target.value))
+                    setCurrentPage(1)
+                  }}
+                  className="h-8 rounded-md border border-gray-300 bg-white px-2 text-sm"
+                >
+                  <option value={10}>10</option>
+                  <option value={20}>20</option>
+                  <option value={50}>50</option>
+                </select>
+                <span>
+                  Showing {firstItem}-{lastItem} of {totalDecks}
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                  disabled={currentPage === 1}
+                  className="border-[#024950] text-[#024950]"
+                >
+                  Previous
+                </Button>
+                {Array.from({ length: totalPages }, (_, index) => index + 1)
+                  .filter((page) => {
+                    if (totalPages <= 7) return true
+                    if (page === 1 || page === totalPages) return true
+                    return Math.abs(page - currentPage) <= 1
+                  })
+                  .map((page, index, pages) => {
+                    const previous = pages[index - 1]
+                    const showGap = previous && page - previous > 1
+                    return (
+                      <div key={page} className="flex items-center gap-1">
+                        {showGap && <span className="px-1 text-gray-500">...</span>}
+                        <Button
+                          size="sm"
+                          variant={page === currentPage ? 'default' : 'outline'}
+                          onClick={() => setCurrentPage(page)}
+                          className={
+                            page === currentPage
+                              ? 'bg-[#024950] text-white'
+                              : 'border-[#024950] text-[#024950]'
+                          }
+                        >
+                          {page}
+                        </Button>
+                      </div>
+                    )
+                  })}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                  disabled={currentPage === totalPages}
+                  className="border-[#024950] text-[#024950]"
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+            </>
           )}
         </CardContent>
       </Card>
