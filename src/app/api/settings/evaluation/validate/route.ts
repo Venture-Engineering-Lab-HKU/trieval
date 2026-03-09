@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { validateMetrics, validatePromptTemplate } from '@/lib/settings-manager'
 import { EvaluationMetric } from '@/lib/types'
+import { requireRole } from '@/lib/server-auth'
 
 /**
  * POST /api/settings/evaluation/validate
  * Validate metrics and/or prompt template before saving
  */
 export async function POST(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+
   try {
     const body = await request.json()
     const { metrics, promptTemplate } = body

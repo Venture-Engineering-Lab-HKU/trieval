@@ -1,0 +1,21 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { AuthProvider } from '@/components/auth-provider'
+import { Navigation } from '@/components/navigation'
+import { Toaster } from '@/components/ui/sonner'
+import { cn } from '@/lib/utils'
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  const isLandingPage = pathname === '/'
+
+  return (
+    <AuthProvider>
+      {!isLandingPage ? <Navigation /> : null}
+      <main className={cn('min-h-screen', !isLandingPage && 'bg-gray-50')}>{children}</main>
+      <Toaster />
+    </AuthProvider>
+  )
+}

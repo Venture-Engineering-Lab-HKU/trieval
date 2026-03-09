@@ -8,25 +8,42 @@ import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
 import { sortJudgesById } from '@/lib/judge-utils'
 import type { Deck, Judge } from '@/lib/types'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 interface DeckWithTeam extends Deck {
   teams: { team_name: string }
+  requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
 }
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
+const TARGET_TOTAL_EVALUATIONS = 3
+
+type AssignmentSummaryRow = {
+  assignment_id: string
+  assignment_type?: 'ai' | 'human' | null
+  judge_id?: string | null
+  panel_name?: string | null
+  status: 'pending' | 'evaluating' | 'completed' | 'failed'
+}
 
 export default function AssignPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
+  const { checking, authorized } = useRequireRole(['admin'])
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
   const [judges, setJudges] = useState<Judge[]>([])
   const [selectedJudges, setSelectedJudges] = useState<string[]>([])
+  const [requiredAiCount, setRequiredAiCount] = useState(TARGET_TOTAL_EVALUATIONS)
+  const [existingAiCount, setExistingAiCount] = useState(0)
+  const [existingHumanCount, setExistingHumanCount] = useState(0)
+  const [availablePanels, setAvailablePanels] = useState<string[]>([...PANEL_NAMES])
   const [assigning, setAssigning] = useState(false)
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
   useEffect(() => {
+    if (!authorized) return
     fetchDeckAndJudges()
-  }, [resolvedParams.id]) // fetchDeckAndJudges is stable so we don't need to include it
+  }, [authorized, resolvedParams.id]) // fetchDeckAndJudges is stable so we don't need to include it
 
   const fetchDeckAndJudges = async () => {
     try {
@@ -47,6 +64,44 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       }
 
       setDeck(deckData as DeckWithTeam)
+
+      const { data: existingAssignments, error: assignmentsError } = await supabase
+        .from('assignments')
+        .select('assignment_id, assignment_type, judge_id, panel_name, status')
+        .eq('deck_id', resolvedParams.id)
+
+      if (assignmentsError) {
+        throw new Error('Failed to fetch existing assignments')
+      }
+
+      const activeAssignments = ((existingAssignments || []) as AssignmentSummaryRow[]).filter(
+        (assignment) => assignment.status !== 'failed'
+      )
+      const aiAssignments = activeAssignments.filter(
+        (assignment) => (assignment.assignment_type || 'ai') === 'ai'
+      )
+      const humanAssignments = activeAssignments.filter(
+        (assignment) => assignment.assignment_type === 'human'
+      )
+      const existingAiJudgeIds = aiAssignments
+        .map((assignment) => assignment.judge_id)
+        .filter((id): id is string => Boolean(id))
+
+      const usedPanels = new Set(
+        aiAssignments.map((assignment) => assignment.panel_name).filter((name): name is string => Boolean(name))
+      )
+      const remainingPanels = PANEL_NAMES.filter((panel) => !usedPanels.has(panel))
+
+      setExistingAiCount(aiAssignments.length)
+      setExistingHumanCount(humanAssignments.length)
+      setAvailablePanels(remainingPanels)
+      setRequiredAiCount(
+        Math.max(
+          0,
+          TARGET_TOTAL_EVALUATIONS - aiAssignments.length - humanAssignments.length
+        )
+      )
+      setSelectedJudges([])
 
       // Fetch available judges
       const { data: judgesData, error: judgesError } = await supabase
@@ -72,7 +127,11 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .neq('decks.version', deckData.version)
 
       const conflictingJudges = conflictingAssignments?.map(a => a.judge_id) || []
-      const availableJudges = judgesData.filter(j => !conflictingJudges.includes(j.judge_id))
+      const availableJudges = judgesData.filter(
+        (judge) =>
+          !conflictingJudges.includes(judge.judge_id) &&
+          !existingAiJudgeIds.includes(judge.judge_id)
+      )
 
       setJudges(sortJudgesById(availableJudges))
     } catch (error) {
@@ -84,25 +143,37 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
   }
 
   const autoAssignJudges = () => {
-    // Select 3 judges with lowest workload
+    if (requiredAiCount === 0) {
+      setSelectedJudges([])
+      return
+    }
+
+    // Select required judges with lowest workload
     const sortedJudges = [...judges].sort((a, b) => a.current_workload - b.current_workload)
-    const selected = sortedJudges.slice(0, PANEL_NAMES.length).map(j => j.judge_id)
+    const selected = sortedJudges.slice(0, requiredAiCount).map(j => j.judge_id)
     setSelectedJudges(selected)
   }
 
   const handleJudgeToggle = (judgeId: string) => {
+    if (requiredAiCount === 0) return
+
     setSelectedJudges(prev =>
       prev.includes(judgeId)
         ? prev.filter(id => id !== judgeId)
-        : prev.length < PANEL_NAMES.length
+        : prev.length < requiredAiCount
           ? [...prev, judgeId]
           : prev
     )
   }
 
   const handleAssign = async () => {
-    if (selectedJudges.length !== PANEL_NAMES.length) {
-      alert(`Please select exactly ${PANEL_NAMES.length} judges`)
+    if (requiredAiCount === 0) {
+      router.push(`/decks/${resolvedParams.id}/results?auto_generate=1`)
+      return
+    }
+
+    if (selectedJudges.length !== requiredAiCount) {
+      alert(`Please select exactly ${requiredAiCount} AI judge(s)`)
       return
     }
 
@@ -113,7 +184,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       const assignments = selectedJudges.map((judgeId, index) => ({
         deck_id: resolvedParams.id,
         judge_id: judgeId,
-        panel_name: PANEL_NAMES[index],
+        panel_name: availablePanels[index] || `Panel ${existingAiCount + index + 1}`,
         status: 'pending'
       }))
 
@@ -122,7 +193,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .insert(assignments)
 
       if (assignError) {
-        throw new Error('Failed to create assignments')
+        throw new Error(assignError.message || 'Failed to create assignments')
       }
 
       // Update judge workloads without relying on DB RPC functions
@@ -146,15 +217,24 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .update({ status: 'assigned' })
         .eq('deck_id', resolvedParams.id)
 
-      // Redirect to results (we'll implement evaluation generation there)
-      router.push(`/decks/${resolvedParams.id}/results`)
+      // Redirect to results and auto-trigger AI generation there.
+      router.push(`/decks/${resolvedParams.id}/results?auto_generate=1`)
 
     } catch (error) {
       console.error('Assignment error:', error)
-      alert('Failed to assign judges. Please try again.')
+      const message = error instanceof Error ? error.message : 'Failed to assign judges. Please try again.'
+      alert(message)
     } finally {
       setAssigning(false)
     }
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading) {
@@ -175,7 +255,11 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
           <div className="space-y-2">
             <p><strong>Team:</strong> {deck.teams.team_name}</p>
             <p><strong>Version:</strong> <Badge>{deck.version}</Badge></p>
+            <p><strong>Requested Mode:</strong> <Badge variant="outline">{deck.requested_evaluation_mode || 'ai'}</Badge></p>
             <p><strong>Status:</strong> <Badge variant="outline">{deck.status}</Badge></p>
+            <p><strong>Existing Human Evaluators:</strong> {existingHumanCount}</p>
+            <p><strong>Existing AI Judges:</strong> {existingAiCount}</p>
+            <p><strong>AI Judges Required Now:</strong> {requiredAiCount}</p>
           </div>
         </CardContent>
       </Card>
@@ -183,13 +267,19 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       <Card className="mb-6">
         <CardHeader>
           <div className="flex justify-between items-center">
-            <CardTitle>Select Judges (3 required)</CardTitle>
+            <CardTitle>Select Judges ({requiredAiCount} required)</CardTitle>
             <Button onClick={autoAssignJudges} variant="outline">
-              Auto-Assign 3 Judges
+              Auto-Assign {requiredAiCount}
             </Button>
           </div>
         </CardHeader>
         <CardContent>
+          {requiredAiCount === 0 && (
+            <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+              No additional AI judges required. Continue to results to generate pending AI assignments.
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {judges.map(judge => (
               <div
@@ -222,14 +312,14 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
           {selectedJudges.length > 0 && (
             <div className="mt-6">
               <p className="text-sm text-gray-600 mb-2">
-                Selected: {selectedJudges.length}/{PANEL_NAMES.length} judges
+                Selected: {selectedJudges.length}/{requiredAiCount} judges
               </p>
               <div className="flex flex-wrap gap-2">
                 {selectedJudges.map((judgeId, panelIndex) => {
                   const judge = judges.find(j => j.judge_id === judgeId)
                   return (
                     <Badge key={judgeId} variant="default" className="flex items-center gap-1">
-                      <span>{PANEL_NAMES[panelIndex] || 'Panel'}</span>
+                      <span>{availablePanels[panelIndex] || `Panel ${existingAiCount + panelIndex + 1}`}</span>
                       <span>•</span>
                       <span className="font-mono text-xs">{judgeId}</span>
                       <span>•</span>
@@ -244,10 +334,10 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
           <div className="mt-6">
             <Button
               onClick={handleAssign}
-              disabled={selectedJudges.length !== PANEL_NAMES.length || assigning}
+              disabled={(requiredAiCount > 0 && selectedJudges.length !== requiredAiCount) || assigning}
               className="w-full"
             >
-              {assigning ? 'Assigning...' : 'Assign Judges & Generate Evaluations'}
+              {assigning ? 'Assigning...' : requiredAiCount > 0 ? 'Assign AI Judges & Generate Evaluations' : 'Go To Results'}
             </Button>
           </div>
         </CardContent>

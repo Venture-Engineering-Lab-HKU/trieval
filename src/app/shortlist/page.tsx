@@ -14,6 +14,8 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { toast } from 'sonner'
+import { authFetch } from '@/lib/api-client'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 type ShortlistRow = {
   team_id: string
@@ -45,6 +47,7 @@ type ShortlistResponse = {
 }
 
 export default function ShortlistPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [loading, setLoading] = useState(true)
   const [quotaInput, setQuotaInput] = useState('30')
   const [trackInput, setTrackInput] = useState('')
@@ -59,7 +62,7 @@ export default function ShortlistPage() {
         params.set('track', trackInput.trim())
       }
 
-      const response = await fetch(`/api/shortlist?${params.toString()}`)
+      const response = await authFetch(`/api/shortlist?${params.toString()}`)
       if (!response.ok) throw new Error('Failed to load shortlist')
       const payload = (await response.json()) as ShortlistResponse
       setData(payload)
@@ -72,9 +75,9 @@ export default function ShortlistPage() {
   }
 
   useEffect(() => {
+    if (!authorized) return
     fetchShortlist()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [authorized])
 
   const selectedCount = useMemo(
     () => data?.rows.filter((row) => row.selected).length || 0,
@@ -119,6 +122,14 @@ export default function ShortlistPage() {
     anchor.download = `shortlist-${new Date().toISOString().split('T')[0]}.csv`
     anchor.click()
     URL.revokeObjectURL(url)
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading && !data) {
@@ -222,4 +233,3 @@ export default function ShortlistPage() {
     </div>
   )
 }
-

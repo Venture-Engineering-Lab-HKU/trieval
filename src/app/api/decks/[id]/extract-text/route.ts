@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { requireRole } from '@/lib/server-auth'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
 import pdfParse from 'pdf-parse-fork'
@@ -8,12 +8,18 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const resolvedParams = await params
     const deckId = resolvedParams.id
 
     // Get deck information
-    const { data: deck, error: deckError } = await supabase
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .select('file_url, extracted_text')
       .eq('deck_id', deckId)
@@ -49,7 +55,7 @@ export async function POST(
     }
 
     // Save extracted text to database
-    const { error: updateError } = await supabase
+    const { error: updateError } = await db
       .from('decks')
       .update({
         extracted_text: extractedText,

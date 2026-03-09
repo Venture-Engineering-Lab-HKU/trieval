@@ -1,17 +1,19 @@
-import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-const supabase = createClient(supabaseUrl, supabaseKey)
+import { NextRequest, NextResponse } from 'next/server'
+import { requireRole } from '@/lib/server-auth'
 
 /**
  * GET /api/teams
- * Get all teams
+ * Get all teams (admin-only)
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('teams')
       .select('*')
       .order('created_at', { ascending: false })

@@ -7,8 +7,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { supabase } from '@/lib/supabase'
+import { authFetch } from '@/lib/api-client'
 import { toast } from 'sonner'
 import { UploadCloud, FileText, X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 type UploadVersion = 'before' | 'after'
 
@@ -56,6 +58,7 @@ function normalizeFiles(files: FileList | null): UploadQueueItem[] {
 }
 
 export default function UploadPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [teamName, setTeamName] = useState('')
   const [queue, setQueue] = useState<UploadQueueItem[]>([])
   const [uploading, setUploading] = useState(false)
@@ -205,7 +208,7 @@ export default function UploadPage() {
             throw new Error('Deck record insert failed')
           }
 
-          fetch(`/api/decks/${deck.deck_id}/extract-text`, {
+          authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
             method: 'POST',
           }).catch((error) => {
             console.error(`Background extraction failed for ${deck.deck_id}:`, error)
@@ -239,6 +242,14 @@ export default function UploadPage() {
     } finally {
       setUploading(false)
     }
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   return (

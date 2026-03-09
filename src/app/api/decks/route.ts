@@ -1,14 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { requireRole } from '@/lib/server-auth'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
-    const { data: decks, error } = await supabase
+    const { data: decks, error } = await db
       .from('decks')
       .select(`
         deck_id,
         version,
         status,
+        file_url,
+        requested_evaluation_mode,
+        request_notes,
+        requested_at,
         created_at,
         teams (
           team_name
@@ -27,12 +37,18 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const body = await request.json()
     const { team_name, version, file_url } = body
 
     // Create or get team
-    const { data: existingTeam } = await supabase
+    const { data: existingTeam } = await db
       .from('teams')
       .select('team_id')
       .eq('team_name', team_name)
@@ -43,7 +59,7 @@ export async function POST(request: NextRequest) {
     if (existingTeam) {
       teamId = existingTeam.team_id
     } else {
-      const { data: newTeam, error: teamError } = await supabase
+      const { data: newTeam, error: teamError } = await db
         .from('teams')
         .insert({ team_name })
         .select('team_id')
@@ -56,7 +72,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create deck record
-    const { data: deck, error: deckError } = await supabase
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .insert({
         team_id: teamId,

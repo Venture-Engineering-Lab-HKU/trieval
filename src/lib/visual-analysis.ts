@@ -3,6 +3,7 @@ import { evaluateWithOpenAI } from './openai'
 import { supabase } from './supabase'
 import { getUserSettings } from './settings-manager'
 import type { VisualAnalysisSlideFinding } from './types'
+import type { SupabaseClient } from '@supabase/supabase-js'
 
 const DEFAULT_VISUAL_PROMPT = `You are an expert venture design partner who evaluates the visual quality of startup pitch decks. Review the deck content below plus the file reference and provide JSON feedback describing overall design strengths/weaknesses along with detailed slide notes.
 
@@ -84,15 +85,17 @@ export async function generateVisualAnalysisReport(params: {
   deckText: string
   fileUrl: string
   llmModel?: string
+  dbClient?: SupabaseClient
 }): Promise<void> {
-  const { deckId, teamId, deckText, fileUrl, llmModel } = params
+  const { deckId, teamId, deckText, fileUrl, llmModel, dbClient } = params
+  const db = dbClient || supabase
 
   if (!deckText || deckText.trim().length === 0) {
     console.warn('[VisualAnalysis] Skipping visual analysis because deck text is empty')
     return
   }
 
-  const settings = await getUserSettings(teamId)
+  const settings = await getUserSettings(teamId, db)
   const template = settings?.visual_analysis_prompt_template || DEFAULT_VISUAL_PROMPT
   const prompt = buildVisualPrompt(template, deckText, fileUrl)
   const model = llmModel || process.env.VISUAL_ANALYSIS_MODEL || 'gpt-4o-mini'
@@ -105,7 +108,7 @@ export async function generateVisualAnalysisReport(params: {
       ? response.slides
       : []
 
-    await supabase
+    await db
       .from('visual_analyses')
       .upsert({
         deck_id: deckId,

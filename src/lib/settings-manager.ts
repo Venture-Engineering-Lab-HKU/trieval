@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { EvaluationMetric, UserSettings } from './types'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
@@ -14,8 +14,11 @@ export interface ValidationResult {
 /**
  * Get user settings for a team
  */
-export async function getUserSettings(teamId: string): Promise<UserSettings | null> {
-  const { data, error } = await supabase
+export async function getUserSettings(
+  teamId: string,
+  dbClient: SupabaseClient = supabase
+): Promise<UserSettings | null> {
+  const { data, error } = await dbClient
     .from('user_settings')
     .select('*')
     .eq('team_id', teamId)
@@ -38,7 +41,8 @@ export async function updateUserSettings(
     evaluation_metrics?: EvaluationMetric[]
     evaluation_prompt_template?: string
     visual_analysis_prompt_template?: string
-  }
+  },
+  dbClient: SupabaseClient = supabase
 ): Promise<{ success: boolean; error?: string }> {
   // Validate before updating
   if (updates.evaluation_metrics) {
@@ -62,7 +66,7 @@ export async function updateUserSettings(
     }
   }
 
-  const { error } = await supabase
+  const { error } = await dbClient
     .from('user_settings')
     .update({
       ...updates,
@@ -320,7 +324,10 @@ Deck URL (use if you can inspect slides): {{deck_url}}`,
 /**
  * Reset settings to default
  */
-export async function resetToDefaults(teamId: string): Promise<{ success: boolean; error?: string }> {
+export async function resetToDefaults(
+  teamId: string,
+  dbClient: SupabaseClient = supabase
+): Promise<{ success: boolean; error?: string }> {
   const defaults = getDefaultSettings()
-  return updateUserSettings(teamId, defaults)
+  return updateUserSettings(teamId, defaults, dbClient)
 }

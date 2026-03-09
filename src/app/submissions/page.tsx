@@ -14,12 +14,15 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { supabase } from '@/lib/supabase'
+import { authFetch } from '@/lib/api-client'
 import { toast } from 'sonner'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 interface DeckWithTeamAndScore {
   deck_id: string
   version: string
   status: string
+  requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
   created_at: string
   file_url?: string
   teams: { team_name: string }
@@ -29,13 +32,15 @@ interface DeckWithTeamAndScore {
 }
 
 export default function SubmissionsPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [decks, setDecks] = useState<DeckWithTeamAndScore[]>([])
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
 
   useEffect(() => {
+    if (!authorized) return
     fetchSubmissions()
-  }, [])
+  }, [authorized])
 
   const fetchSubmissions = async () => {
     try {
@@ -46,6 +51,7 @@ export default function SubmissionsPage() {
           deck_id,
           version,
           status,
+          requested_evaluation_mode,
           file_url,
           created_at,
           teams (
@@ -122,10 +128,13 @@ export default function SubmissionsPage() {
     }
   }
 
+  const supportsAiAssignment = (mode?: 'ai' | 'human' | 'hybrid') =>
+    mode === 'ai' || mode === 'hybrid' || !mode
+
   const handleBulkExport = async () => {
     setExporting(true)
     try {
-      const response = await fetch('/api/exports/evaluations')
+      const response = await authFetch('/api/exports/evaluations')
       if (!response.ok) {
         throw new Error('Failed to export evaluations')
       }
@@ -144,6 +153,14 @@ export default function SubmissionsPage() {
     } finally {
       setExporting(false)
     }
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading) {
@@ -205,6 +222,7 @@ export default function SubmissionsPage() {
                 <TableRow style={{ backgroundColor: '#003135' }}>
                   <TableHead className="text-white font-semibold">Team</TableHead>
                   <TableHead className="text-white font-semibold">Version</TableHead>
+                  <TableHead className="text-white font-semibold">Requested Mode</TableHead>
                   <TableHead className="text-white font-semibold">Status</TableHead>
                   <TableHead className="text-white font-semibold">Avg Score</TableHead>
                   <TableHead className="text-white font-semibold">Pass Rate</TableHead>
@@ -220,6 +238,11 @@ export default function SubmissionsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline">{deck.version}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="secondary">
+                        {deck.requested_evaluation_mode || 'ai'}
+                      </Badge>
                     </TableCell>
                     <TableCell>
                       <Badge variant={getStatusColor(deck.status)}>
@@ -249,14 +272,25 @@ export default function SubmissionsPage() {
                             </a>
                           </Button>
                         )}
-                        {deck.status === 'uploaded' && (
+                        {supportsAiAssignment(deck.requested_evaluation_mode) && (
                           <Link href={`/decks/${deck.deck_id}/assign`}>
                             <Button
                               size="sm"
                               variant="outline"
                               className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
                             >
-                              Assign
+                              Assign AI
+                            </Button>
+                          </Link>
+                        )}
+                        {(deck.requested_evaluation_mode === 'human' || deck.requested_evaluation_mode === 'hybrid') && (
+                          <Link href={`/admin/human-assignments`}>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                            >
+                              Assign Human
                             </Button>
                           </Link>
                         )}

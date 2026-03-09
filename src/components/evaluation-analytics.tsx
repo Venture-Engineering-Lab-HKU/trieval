@@ -36,15 +36,26 @@ interface EvaluationData {
   overall_score: number
   pass_fail: boolean
   duration_sec?: number
-  assignments: {
-    judges: {
-      name: string
-      judge_id: string
-      personality?: string
-      expertise?: string
-      years_in_vc?: number
-    }
-  }
+  assignments?: {
+    judges?:
+      | {
+          name?: string
+          judge_id?: string
+          personality?: string
+          expertise?: string
+          years_in_vc?: number
+        }
+      | {
+          name?: string
+          judge_id?: string
+          personality?: string
+          expertise?: string
+          years_in_vc?: number
+        }[]
+      | null
+    assignment_type?: 'ai' | 'human'
+    evaluator_user_id?: string | null
+  } | null
 }
 
 interface AnalyticsProps {
@@ -154,15 +165,26 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
   }
 
 
-  // Prepare judge performance data
+  const resolveJudge = (evaluation: EvaluationData) => {
+    const raw = evaluation.assignments?.judges
+    if (!raw) return null
+    return Array.isArray(raw) ? raw[0] || null : raw
+  }
+
+  // Prepare judge/evaluator performance data
   const judgeData = evaluations.map(evaluation => ({
-    judge_id: evaluation.assignments.judges.judge_id,
-    judge: evaluation.assignments.judges.name,
+    judge_id:
+      resolveJudge(evaluation)?.judge_id ||
+      evaluation.assignments?.evaluator_user_id ||
+      'human-evaluator',
+    judge:
+      resolveJudge(evaluation)?.name ||
+      (evaluation.assignments?.assignment_type === 'human' ? 'Human Evaluator' : 'Unknown Judge'),
     score: evaluation.overall_score,
     decision: evaluation.pass_fail ? 'Pass' : 'Fail',
-    expertise: evaluation.assignments.judges.expertise || 'General',
-    experience: evaluation.assignments.judges.years_in_vc || 0,
-    personality: evaluation.assignments.judges.personality || 'Unknown'
+    expertise: resolveJudge(evaluation)?.expertise || (evaluation.assignments?.assignment_type === 'human' ? 'Human Review' : 'General'),
+    experience: resolveJudge(evaluation)?.years_in_vc || 0,
+    personality: resolveJudge(evaluation)?.personality || (evaluation.assignments?.assignment_type === 'human' ? 'Manual' : 'Unknown')
   }))
 
   // Score distribution data with brand colors

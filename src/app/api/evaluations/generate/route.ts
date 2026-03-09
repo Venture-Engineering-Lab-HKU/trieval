@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { supabase } from '@/lib/supabase'
+import { requireRole } from '@/lib/server-auth'
 
 export async function POST(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const { deck_id, llm_provider, visual_analysis } = await request.json()
 
@@ -10,7 +16,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'deck_id is required' }, { status: 400 })
     }
 
-    const { data: deck, error: deckError } = await supabase
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .select('status, enable_visual_analysis')
       .eq('deck_id', deck_id)
@@ -32,7 +38,7 @@ export async function POST(request: NextRequest) {
       : deck.enable_visual_analysis ?? false
 
     if (deck.enable_visual_analysis !== visualAnalysisFlag) {
-      await supabase
+      await db
         .from('decks')
         .update({ enable_visual_analysis: visualAnalysisFlag })
         .eq('deck_id', deck_id)
@@ -41,13 +47,14 @@ export async function POST(request: NextRequest) {
     // Generate evaluations asynchronously with specified LLM provider
     await generateAllEvaluations(deck_id, llm_provider || 'openai-gpt4', {
       visualAnalysis: visualAnalysisFlag,
-    })
+    }, db)
 
     return NextResponse.json({ success: true, message: 'Evaluations generated successfully' })
   } catch (error) {
     console.error('Evaluation generation error:', error)
+    const message = error instanceof Error ? error.message : 'Failed to generate evaluations'
     return NextResponse.json(
-      { error: 'Failed to generate evaluations' },
+      { error: message },
       { status: 500 }
     )
   }

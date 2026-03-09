@@ -10,11 +10,14 @@ import { EvaluationMetric } from '@/lib/types'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { Plus, Save, RotateCcw, Loader2 } from 'lucide-react'
+import { authFetch } from '@/lib/api-client'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 // Hardcoded team_id for now (in production, get from auth/context)
 const DEMO_TEAM_ID = 'demo-team-id'
 
 export default function EvaluationSettingsPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [activeTab, setActiveTab] = useState<'metrics' | 'prompt'>('metrics')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')
@@ -25,14 +28,15 @@ export default function EvaluationSettingsPage() {
 
   // Load settings on mount
   useEffect(() => {
+    if (!authorized) return
     loadSettings()
-  }, [])
+  }, [authorized])
 
   const loadSettings = async () => {
     setLoading(true)
     try {
       // First, ensure team exists
-      const { data: teams } = await fetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
+      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
       const teamId = teams?.[0]?.team_id
 
       if (!teamId) {
@@ -40,7 +44,7 @@ export default function EvaluationSettingsPage() {
         return
       }
 
-      const response = await fetch(`/api/settings/evaluation?team_id=${teamId}`)
+      const response = await authFetch(`/api/settings/evaluation?team_id=${teamId}`)
 
       if (!response.ok) {
         throw new Error('Failed to load settings')
@@ -92,14 +96,14 @@ export default function EvaluationSettingsPage() {
     setSaving(true)
     try {
       // Get team ID
-      const { data: teams } = await fetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
+      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
       const teamId = teams?.[0]?.team_id
 
       if (!teamId) {
         throw new Error('No team found')
       }
 
-      const response = await fetch('/api/settings/evaluation', {
+      const response = await authFetch('/api/settings/evaluation', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -133,14 +137,14 @@ export default function EvaluationSettingsPage() {
     setSaving(true)
     try {
       // Get team ID
-      const { data: teams } = await fetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
+      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
       const teamId = teams?.[0]?.team_id
 
       if (!teamId) {
         throw new Error('No team found')
       }
 
-      const response = await fetch('/api/settings/evaluation/reset', {
+      const response = await authFetch('/api/settings/evaluation/reset', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ team_id: teamId }),
@@ -220,6 +224,14 @@ export default function EvaluationSettingsPage() {
 
     setMetrics(newMetrics)
     setHasChanges(true)
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading) {

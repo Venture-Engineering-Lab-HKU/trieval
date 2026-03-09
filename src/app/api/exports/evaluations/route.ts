@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { NextRequest, NextResponse } from 'next/server'
+import { requireRole } from '@/lib/server-auth'
 
 interface FlatRow {
   evaluation_id: string
@@ -46,9 +46,15 @@ function scoreFrom(criteria: Record<string, unknown> | null | undefined, key: st
   return Number.isFinite(num) ? num : ''
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('evaluations')
       .select(`
         evaluation_id,

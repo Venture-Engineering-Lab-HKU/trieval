@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import type { LLMProvider } from '@/lib/types'
+import { requireRole } from '@/lib/server-auth'
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
-async function decrementJudgeWorkloads(judgeIds: string[]) {
+async function decrementJudgeWorkloads(db: SupabaseClient, judgeIds: string[]) {
   const uniqueJudgeIds = Array.from(new Set(judgeIds))
   if (uniqueJudgeIds.length === 0) return
 
-  const { data: judges, error: fetchError } = await supabase
+  const { data: judges, error: fetchError } = await db
     .from('judges')
     .select('judge_id, current_workload')
     .in('judge_id', uniqueJudgeIds)
@@ -21,7 +22,7 @@ async function decrementJudgeWorkloads(judgeIds: string[]) {
 
   for (const judge of judges) {
     const nextWorkload = Math.max(0, (judge.current_workload || 0) - 1)
-    const { error: updateError } = await supabase
+    const { error: updateError } = await db
       .from('judges')
       .update({ current_workload: nextWorkload })
       .eq('judge_id', judge.judge_id)
@@ -32,10 +33,13 @@ async function decrementJudgeWorkloads(judgeIds: string[]) {
   }
 }
 
-async function incrementJudgeWorkloads(judges: Array<{ judge_id: string; current_workload: number }>) {
+async function incrementJudgeWorkloads(
+  db: SupabaseClient,
+  judges: Array<{ judge_id: string; current_workload: number }>
+) {
   for (const judge of judges) {
     const nextWorkload = (judge.current_workload || 0) + 1
-    const { error: updateError } = await supabase
+    const { error: updateError } = await db
       .from('judges')
       .update({ current_workload: nextWorkload })
       .eq('judge_id', judge.judge_id)
@@ -51,6 +55,12 @@ async function incrementJudgeWorkloads(judges: Array<{ judge_id: string; current
  * Re-evaluate a deck with same or different judges/LLM
  */
 export async function POST(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const body = await request.json()
     const { deck_id, llm_provider, use_same_judges = true, visual_analysis } = body
@@ -62,7 +72,7 @@ export async function POST(request: NextRequest) {
     const provider: LLMProvider = llm_provider || 'openai-gpt4'
 
     // Ensure deck exists and is not currently evaluating
-    const { data: deck, error: deckFetchError } = await supabase
+    const { data: deck, error: deckFetchError } = await db
       .from('decks')
       .select('status, enable_visual_analysis')
       .eq('deck_id', deck_id)
@@ -84,7 +94,7 @@ export async function POST(request: NextRequest) {
       : deck.enable_visual_analysis ?? false
 
     // Step 1: Get current assignments for this deck
-    const { data: existingAssignments, error: assignmentsError } = await supabase
+    const { data: existingAssignments, error: assignmentsError } = await db
       .from('assignments')
       .select('assignment_id, judge_id')
       .eq('deck_id', deck_id)
@@ -97,7 +107,7 @@ export async function POST(request: NextRequest) {
     const existingAssignmentIds = existingAssignments?.map((a) => a.assignment_id) || []
 
     if (existingAssignmentIds.length > 0) {
-      const { error: deleteEvalError } = await supabase
+      const { error: deleteEvalError } = await db
         .from('evaluations')
         .delete()
         .in('assignment_id', existingAssignmentIds)
@@ -111,7 +121,7 @@ export async function POST(request: NextRequest) {
     if (!use_same_judges) {
       // Delete old assignments
       if (existingAssignmentIds.length > 0) {
-        const { error: deleteAssignError } = await supabase
+        const { error: deleteAssignError } = await db
           .from('assignments')
           .delete()
           .in('assignment_id', existingAssignmentIds)
@@ -122,12 +132,12 @@ export async function POST(request: NextRequest) {
 
         // Reset old judges' workload
         const oldJudgeIds = existingAssignments?.map((a) => a.judge_id) || []
-        await decrementJudgeWorkloads(oldJudgeIds)
+        await decrementJudgeWorkloads(db, oldJudgeIds)
       }
 
       // Create new assignments with different judges
       // Get available judges (least loaded)
-      const { data: availableJudges, error: judgesError } = await supabase
+      const { data: availableJudges, error: judgesError } = await db
         .from('judges')
         .select('judge_id, current_workload')
         .order('current_workload', { ascending: true })
@@ -145,7 +155,7 @@ export async function POST(request: NextRequest) {
         status: 'pending',
       }))
 
-      const { error: createError } = await supabase
+      const { error: createError } = await db
         .from('assignments')
         .insert(newAssignments)
 
@@ -154,11 +164,11 @@ export async function POST(request: NextRequest) {
       }
 
       // Increment workload for new judges
-      await incrementJudgeWorkloads(availableJudges)
+      await incrementJudgeWorkloads(db, availableJudges)
     } else {
       // Use same judges - just reset assignments to pending
       if (existingAssignmentIds.length > 0) {
-        const { error: resetError } = await supabase
+        const { error: resetError } = await db
           .from('assignments')
           .update({ status: 'pending' })
           .in('assignment_id', existingAssignmentIds)
@@ -170,7 +180,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Step 4: Reset deck status
-    const { error: deckError } = await supabase
+    const { error: deckError } = await db
       .from('decks')
       .update({ status: 'assigned', enable_visual_analysis: visualAnalysisFlag })
       .eq('deck_id', deck_id)
@@ -182,7 +192,7 @@ export async function POST(request: NextRequest) {
     // Step 5: Trigger evaluation generation
     generateAllEvaluations(deck_id, provider, {
       visualAnalysis: visualAnalysisFlag,
-    }).catch((error) => {
+    }, db).catch((error) => {
       console.error('Background evaluation generation failed:', error)
     })
 

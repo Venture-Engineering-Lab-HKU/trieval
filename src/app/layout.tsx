@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navigation } from "@/components/navigation";
-import { Toaster } from "@/components/ui/sonner";
+import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
   title: "VC Deck Evaluator",
@@ -16,11 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        <Navigation />
-        <main className="min-h-screen bg-gray-50">
-          {children}
-        </main>
-        <Toaster />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

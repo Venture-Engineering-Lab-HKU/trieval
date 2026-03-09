@@ -5,6 +5,7 @@ import { evaluateWithGroq, getGroqModel } from './groq'
 import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
 import { getUserSettings } from './settings-manager'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   generatePromptFromTemplate,
   parseDynamicEvaluation,
@@ -23,7 +24,8 @@ export async function generateDynamicEvaluation(
   deckText: string,
   teamId: string,
   llmProvider: LLMProvider = 'openai-gpt4',
-  evaluationOrder: number = 0
+  evaluationOrder: number = 0,
+  dbClient: SupabaseClient = supabase
 ): Promise<{
   criterion_scores: Record<string, number>
   metrics_config: EvaluationMetric[]
@@ -38,7 +40,7 @@ export async function generateDynamicEvaluation(
   duration_sec?: number
 }> {
   // Load user settings
-  const settings = await getUserSettings(teamId)
+  const settings = await getUserSettings(teamId, dbClient)
   if (!settings) {
     throw new Error('User settings not found for team')
   }
@@ -407,11 +409,12 @@ type EvaluationOptions = {
 export async function generateAllEvaluations(
   deckId: string,
   llmProvider: LLMProvider = 'openai-gpt4',
-  options: EvaluationOptions = {}
+  options: EvaluationOptions = {},
+  dbClient: SupabaseClient = supabase
 ): Promise<void> {
   try {
     // Get deck info including team_id
-    const { data: deck, error: deckError } = await supabase
+    const { data: deck, error: deckError } = await dbClient
       .from('decks')
       .select('extracted_text, file_url, team_id, enable_visual_analysis')
       .eq('deck_id', deckId)
@@ -447,7 +450,7 @@ export async function generateAllEvaluations(
           deckText = extracted.trim().length > 0 ? extracted : EMPTY_FALLBACK
 
           // Save extracted (or fallback) text to database for future use
-          await supabase
+          await dbClient
             .from('decks')
             .update({ extracted_text: deckText })
             .eq('deck_id', deckId)
@@ -464,18 +467,45 @@ export async function generateAllEvaluations(
     // If extraction failed or was empty, abort without creating evaluations
     if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0) || deckText === EMPTY_FALLBACK) {
       console.warn('Aborting evaluations: text extraction failed or empty')
-      await supabase
+      await dbClient
         .from('decks')
         .update({ status: 'failed' })
         .eq('deck_id', deckId)
       return
     }
 
-    // Claim pending assignments atomically by marking them as evaluating
-    const { data: assignments, error: assignmentsError } = await supabase
+    // 1) Read pending assignments and keep only AI-type rows.
+    const { data: pendingAssignments, error: pendingError } = await dbClient
+      .from('assignments')
+      .select(`
+        assignment_id,
+        assignment_type,
+        judge_id,
+        judges (*)
+      `)
+      .eq('deck_id', deckId)
+      .eq('status', 'pending')
+
+    if (pendingError) {
+      throw new Error(`Failed to fetch pending assignments: ${pendingError.message}`)
+    }
+
+    const pendingAiAssignments = (pendingAssignments || []).filter(
+      (assignment) =>
+        (assignment.assignment_type || 'ai') === 'ai' && Boolean(assignment.judge_id)
+    )
+
+    if (pendingAiAssignments.length === 0) {
+      throw new Error('No pending AI assignments available for evaluation')
+    }
+
+    const aiAssignmentIds = pendingAiAssignments.map((assignment) => assignment.assignment_id)
+
+    // 2) Claim those AI assignments atomically.
+    const { data: assignments, error: assignmentsError } = await dbClient
       .from('assignments')
       .update({ status: 'evaluating' })
-      .eq('deck_id', deckId)
+      .in('assignment_id', aiAssignmentIds)
       .eq('status', 'pending')
       .select(`
         assignment_id,
@@ -484,15 +514,15 @@ export async function generateAllEvaluations(
       `)
 
     if (assignmentsError) {
-      throw new Error('Failed to claim assignments')
+      throw new Error(`Failed to claim assignments: ${assignmentsError.message}`)
     }
 
     if (!assignments || assignments.length === 0) {
-      throw new Error('No pending assignments available for evaluation')
+      throw new Error('No pending AI assignments available to claim')
     }
 
     // Update deck status to evaluating
-    await supabase
+    await dbClient
       .from('decks')
       .update({ status: 'evaluating' })
       .eq('deck_id', deckId)
@@ -518,11 +548,12 @@ export async function generateAllEvaluations(
           deckText,
           deck.team_id,
           llmProvider,
-          i // evaluation order for fatigue calculation
+          i, // evaluation order for fatigue calculation
+          dbClient
         )
 
         // Save evaluation with dynamic fields
-        await supabase
+        await dbClient
           .from('evaluations')
           .insert({
             assignment_id: assignment.assignment_id,
@@ -540,7 +571,7 @@ export async function generateAllEvaluations(
           })
 
         // Update assignment status
-        await supabase
+        await dbClient
           .from('assignments')
           .update({ status: 'completed' })
           .eq('assignment_id', assignment.assignment_id)
@@ -549,7 +580,7 @@ export async function generateAllEvaluations(
         console.error(`Failed to evaluate assignment ${assignment.assignment_id}:`, evalError)
 
         // Mark assignment as failed
-        await supabase
+        await dbClient
           .from('assignments')
           .update({ status: 'failed' })
           .eq('assignment_id', assignment.assignment_id)
@@ -557,7 +588,7 @@ export async function generateAllEvaluations(
     }
 
     // Update deck status to completed
-    await supabase
+    await dbClient
       .from('decks')
       .update({ status: 'completed' })
       .eq('deck_id', deckId)
@@ -568,6 +599,7 @@ export async function generateAllEvaluations(
         teamId: deck.team_id,
         deckText,
         fileUrl: deck.file_url,
+        dbClient,
       })
     }
 
@@ -575,13 +607,13 @@ export async function generateAllEvaluations(
     console.error('Error generating evaluations:', error)
 
     // Update deck status to failed
-    await supabase
+    await dbClient
       .from('decks')
       .update({ status: 'failed' })
       .eq('deck_id', deckId)
 
     // Release any assignments that were marked as evaluating so they can be retried
-    await supabase
+    await dbClient
       .from('assignments')
       .update({ status: 'pending' })
       .eq('deck_id', deckId)

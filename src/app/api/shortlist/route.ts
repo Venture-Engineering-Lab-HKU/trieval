@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { requireRole } from '@/lib/server-auth'
 
 type DeckWithTeam = {
   deck_id: string
@@ -111,7 +112,7 @@ function buildSelection(rows: ShortlistRow[], quota: number): ShortlistRow[] {
     })
 }
 
-async function fetchCompletedDecks(): Promise<DeckWithTeam[]> {
+async function fetchCompletedDecks(db: SupabaseClient): Promise<DeckWithTeam[]> {
   const commonSelect = `
     deck_id,
     team_id,
@@ -124,7 +125,7 @@ async function fetchCompletedDecks(): Promise<DeckWithTeam[]> {
     )
   `
 
-  const { data: withTrack, error: withTrackError } = await supabase
+  const { data: withTrack, error: withTrackError } = await db
     .from('decks')
     .select(commonSelect)
     .eq('status', 'completed')
@@ -143,7 +144,7 @@ async function fetchCompletedDecks(): Promise<DeckWithTeam[]> {
       team_name
     )
   `
-  const { data: fallback, error: fallbackError } = await supabase
+  const { data: fallback, error: fallbackError } = await db
     .from('decks')
     .select(fallbackSelect)
     .eq('status', 'completed')
@@ -155,9 +156,9 @@ async function fetchCompletedDecks(): Promise<DeckWithTeam[]> {
   return fallback as DeckWithTeam[]
 }
 
-async function fetchEvaluationsChunk(deckIdsChunk: string[]): Promise<EvaluationRow[]> {
+async function fetchEvaluationsChunk(db: SupabaseClient, deckIdsChunk: string[]): Promise<EvaluationRow[]> {
   try {
-    const withVoteAndPanel = await supabase
+    const withVoteAndPanel = await db
       .from('evaluations')
       .select(`
         evaluation_id,
@@ -182,7 +183,7 @@ async function fetchEvaluationsChunk(deckIdsChunk: string[]): Promise<Evaluation
     })
   }
 
-  const fallback = await supabase
+  const fallback = await db
     .from('evaluations')
     .select(`
       evaluation_id,
@@ -202,7 +203,7 @@ async function fetchEvaluationsChunk(deckIdsChunk: string[]): Promise<Evaluation
   return fallback.data as EvaluationRow[]
 }
 
-async function fetchEvaluations(deckIds: string[]): Promise<EvaluationRow[]> {
+async function fetchEvaluations(db: SupabaseClient, deckIds: string[]): Promise<EvaluationRow[]> {
   const uniqueDeckIds = Array.from(new Set(deckIds))
   const chunkSizes = [EVALUATION_FETCH_CHUNK_SIZE, EVALUATION_FETCH_RETRY_CHUNK_SIZE]
   let lastError: unknown = null
@@ -213,7 +214,7 @@ async function fetchEvaluations(deckIds: string[]): Promise<EvaluationRow[]> {
       const allRows: EvaluationRow[] = []
 
       for (const chunk of chunks) {
-        const chunkRows = await fetchEvaluationsChunk(chunk)
+        const chunkRows = await fetchEvaluationsChunk(db, chunk)
         allRows.push(...chunkRows)
       }
 
@@ -228,12 +229,18 @@ async function fetchEvaluations(deckIds: string[]): Promise<EvaluationRow[]> {
 }
 
 export async function GET(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const searchParams = request.nextUrl.searchParams
     const quota = Math.max(1, Number(searchParams.get('quota') || 30))
     const trackFilter = searchParams.get('track')?.trim() || null
 
-    const decks = await fetchCompletedDecks()
+    const decks = await fetchCompletedDecks(db)
     if (!decks.length) {
       return NextResponse.json({
         quota,
@@ -279,7 +286,7 @@ export async function GET(request: NextRequest) {
       })
     }
 
-    const evaluations = await fetchEvaluations(deckIds)
+    const evaluations = await fetchEvaluations(db, deckIds)
 
     const rows: ShortlistRow[] = filteredDecks.map((deck) => {
       const team = asSingle(deck.teams)

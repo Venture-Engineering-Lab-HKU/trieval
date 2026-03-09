@@ -1,0 +1,67 @@
+# Manual SQL Rollout Scripts
+
+Use these scripts when DB permissions are restricted and migrations must be run manually.
+
+## Scripts
+
+### Phase 1: Scoring Config
+- `phase1_apply_new_scoring_config.sql`
+  - Applies the new 4-criterion 1-10 rubric for all existing teams.
+  - Updates `user_settings` defaults so all future new teams also use the new method.
+  - Creates backup rows before applying updates.
+- `phase1_rollback_scoring_config.sql`
+  - Restores all teams and defaults from latest backup rows.
+
+### Phase 2: Panel/Tier Additions
+- `phase2_apply_panel_tier_schema.sql`
+  - Adds additive schema fields for panel/tier workflow:
+    - `teams.track`
+    - `assignments.panel_name`
+    - `evaluations.recommend_vote`
+  - Adds validation/indexes for shortlist processing.
+- `phase2_rollback_panel_tier_schema.sql`
+  - Non-destructive rollback of phase 2 indexes/constraint/default.
+  - Keeps columns to avoid data loss.
+
+### Phase 3: Role/Auth Foundation
+- `phase3_apply_role_auth_schema.sql`
+  - Adds app role model (`admin`, `evaluator`, `entrepreneur`) via `profiles`.
+  - Adds ownership/request metadata on `teams` and `decks`.
+  - Adds signup trigger to auto-create `profiles` rows.
+- `phase3_rollback_role_auth_schema.sql`
+  - Non-destructive rollback of phase 3 behavior (disables trigger/defaults/indexes only).
+
+### Phase 4: Human Evaluator Schema
+- `phase4_apply_human_evaluator_schema.sql`
+  - Adds `assignment_type` (`ai`/`human`) and evaluator linkage to `assignments`.
+  - Adds source metadata to `evaluations` (`evaluation_source`, `evaluator_user_id`).
+  - Adds deck-level `requested_human_evaluators` and supporting constraints/indexes.
+- `phase4_rollback_human_evaluator_schema.sql`
+  - Non-destructive rollback of phase 4 constraints/indexes/defaults.
+  - Keeps data and columns intact.
+
+### Phase 5: Role RLS Policies
+- `phase5_apply_role_rls_policies.sql`
+  - Enables RLS and adds role/ownership policies for `admin`, `entrepreneur`, `evaluator`.
+  - Adds helper functions (`current_app_role`, `is_admin`) used by policies.
+  - Blocks self-profile role updates to avoid privilege escalation.
+  - Allows evaluators to read `user_settings` for teams they are assigned to.
+  - Should be run only after role-aware backend/frontend code is deployed.
+- `phase5_rollback_role_rls_policies.sql`
+  - Removes Phase 5 policies and disables RLS as a fallback.
+
+## Important
+- Scripts are designed to avoid destructive changes to historical records.
+- Apply order:
+  1. `phase1_apply_new_scoring_config.sql`
+  2. `phase2_apply_panel_tier_schema.sql`
+  3. `phase3_apply_role_auth_schema.sql`
+  4. `phase4_apply_human_evaluator_schema.sql`
+  5. Deploy role-aware code changes
+  6. `phase5_apply_role_rls_policies.sql`
+- Rollback order (logical/non-destructive):
+  1. `phase5_rollback_role_rls_policies.sql`
+  2. `phase4_rollback_human_evaluator_schema.sql`
+  3. `phase3_rollback_role_auth_schema.sql`
+  4. `phase2_rollback_panel_tier_schema.sql`
+  5. `phase1_rollback_scoring_config.sql`

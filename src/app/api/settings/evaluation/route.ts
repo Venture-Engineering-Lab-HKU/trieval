@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getUserSettings, updateUserSettings } from '@/lib/settings-manager'
 import { EvaluationMetric } from '@/lib/types'
+import { requireRole } from '@/lib/server-auth'
 
 /**
  * GET /api/settings/evaluation
  * Get evaluation settings for a team
  */
 export async function GET(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const searchParams = request.nextUrl.searchParams
     const teamId = searchParams.get('team_id')
@@ -18,7 +25,7 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    const settings = await getUserSettings(teamId)
+    const settings = await getUserSettings(teamId, db)
 
     if (!settings) {
       return NextResponse.json(
@@ -46,6 +53,12 @@ export async function GET(request: NextRequest) {
  * Update evaluation settings
  */
 export async function PUT(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const body = await request.json()
     const { team_id, metrics, promptTemplate, visualPromptTemplate } = body
@@ -75,7 +88,7 @@ export async function PUT(request: NextRequest) {
       updates.visual_analysis_prompt_template = visualPromptTemplate
     }
 
-    const result = await updateUserSettings(team_id, updates)
+    const result = await updateUserSettings(team_id, updates, db)
 
     if (!result.success) {
       return NextResponse.json(
@@ -85,7 +98,7 @@ export async function PUT(request: NextRequest) {
     }
 
     // Fetch updated settings
-    const updatedSettings = await getUserSettings(team_id)
+    const updatedSettings = await getUserSettings(team_id, db)
 
     return NextResponse.json({
       success: true,

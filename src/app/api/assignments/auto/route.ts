@@ -1,14 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { requireRole } from '@/lib/server-auth'
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
 export async function POST(request: NextRequest) {
+  const auth = await requireRole(request, ['admin'])
+  if ('response' in auth) {
+    return auth.response
+  }
+  const db = auth.supabase
+
   try {
     const { deck_id } = await request.json()
 
     // Get deck details
-    const { data: deck, error: deckError } = await supabase
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .select('team_id, version')
       .eq('deck_id', deck_id)
@@ -19,7 +25,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Get judges who already evaluated the other version of this team
-    const { data: conflictingAssignments } = await supabase
+    const { data: conflictingAssignments } = await db
       .from('assignments')
       .select(`
         judge_id,
@@ -37,7 +43,7 @@ export async function POST(request: NextRequest) {
     const TARGET_WORKLOAD = 55
     const MAX_WORKLOAD = 56
 
-    let judgesQuery = supabase
+    let judgesQuery = db
       .from('judges')
       .select('judge_id, current_workload')
       .lt('current_workload', MAX_WORKLOAD)
@@ -77,7 +83,7 @@ export async function POST(request: NextRequest) {
       status: 'pending'
     }))
 
-    const { error: assignError } = await supabase
+    const { error: assignError } = await db
       .from('assignments')
       .insert(assignments)
 
@@ -87,14 +93,14 @@ export async function POST(request: NextRequest) {
 
     // Update judge workloads
     for (const judge of selectedJudges) {
-      await supabase
+      await db
         .from('judges')
         .update({ current_workload: judge.current_workload + 1 })
         .eq('judge_id', judge.judge_id)
     }
 
     // Update deck status
-    await supabase
+    await db
       .from('decks')
       .update({ status: 'assigned' })
       .eq('deck_id', deck_id)

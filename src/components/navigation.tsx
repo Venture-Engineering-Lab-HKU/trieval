@@ -1,20 +1,58 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { supabase } from '@/lib/supabase'
+import { useAuth } from '@/components/auth-provider'
+import { isPublicAuthRoute } from '@/lib/auth'
 
 export function Navigation() {
+  const router = useRouter()
   const pathname = usePathname()
+  const { loading, user, profile } = useAuth()
 
-  const navItems = [
+  if (isPublicAuthRoute(pathname)) {
+    return null
+  }
+
+  const adminNavItems = [
+    { href: '/admin', label: 'Dashboard' },
     { href: '/upload', label: 'Upload Deck' },
     { href: '/submissions', label: 'Submissions' },
+    { href: '/admin/human-assignments', label: 'Human Assign' },
     { href: '/shortlist', label: 'Shortlist' },
     { href: '/analytics', label: 'Analytics' },
     { href: '/settings/evaluation', label: 'Settings' },
     { href: '/admin/judges', label: 'Judge Admin' },
-  ]
+  ] as const
+
+  const evaluatorNavItems = [
+    { href: '/evaluator', label: 'Evaluator Home' },
+  ] as const
+
+  const entrepreneurNavItems = [
+    { href: '/entrepreneur', label: 'Entrepreneur Home' },
+    { href: '/entrepreneur/new-request', label: 'New Request' },
+    { href: '/entrepreneur/submissions', label: 'My Submissions' },
+  ] as const
+
+  const navItems =
+    profile?.role === 'admin'
+      ? adminNavItems
+      : profile?.role === 'evaluator'
+        ? evaluatorNavItems
+        : profile?.role === 'entrepreneur'
+          ? entrepreneurNavItems
+          : []
+
+  const userLabel = profile?.full_name || user?.email || 'User'
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    router.replace('/')
+  }
 
   return (
     <nav className="border-b border-gray-200 bg-white shadow-sm">
@@ -46,6 +84,35 @@ export function Navigation() {
                 </Link>
               ))}
             </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {loading ? (
+              <span className="text-sm text-gray-500">Loading...</span>
+            ) : user ? (
+              <>
+                <Badge variant="outline" className="hidden md:inline-flex">
+                  {profile?.role || 'role-pending'}
+                </Badge>
+                <span className="hidden lg:inline text-sm text-gray-600 max-w-[220px] truncate">{userLabel}</span>
+                <Button variant="outline" size="sm" onClick={handleSignOut}>
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/auth/login">
+                  <Button variant="outline" size="sm">
+                    Login
+                  </Button>
+                </Link>
+                <Link href="/auth/signup">
+                  <Button size="sm" style={{ backgroundColor: '#024950' }}>
+                    Sign Up
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

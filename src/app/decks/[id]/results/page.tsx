@@ -1,15 +1,17 @@
 'use client'
 
-import { useState, useEffect, use, useMemo } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState, useEffect, use, useMemo, useRef } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
+import { authFetch } from '@/lib/api-client'
 import { LLMProviderSelector, LLM_CONFIGS } from '@/components/llm-provider-selector'
 import { EvaluationAnalytics } from '@/components/evaluation-analytics'
 import { DynamicScoresDisplay } from '@/components/dynamic-scores-display'
 import { ReEvaluateModal } from '@/components/re-evaluate-modal'
 import type { LLMProvider, EvaluationMetric, VisualAnalysis } from '@/lib/types'
+import { useRequireRole } from '@/hooks/use-require-role'
 import {
   Users,
   CheckCircle2,
@@ -64,6 +66,7 @@ interface EvaluationWithJudge {
 interface AssignmentWithJudgeLite {
   assignment_id: string
   status: 'pending' | 'completed' | 'failed'
+  assignment_type?: 'ai' | 'human' | null
   judges?: {
     judge_id: string
     name?: string
@@ -103,13 +106,18 @@ function formatFeedbackList(feedback: string): string[] {
 
 export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
+  const { checking, authorized } = useRequireRole(['admin'])
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const autoGenerateRequested = searchParams.get('auto_generate') === '1'
+  const autoGenerateTriggeredRef = useRef(false)
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
   const [evaluations, setEvaluations] = useState<EvaluationWithJudge[]>([])
   const [loading, setLoading] = useState(true)
   const [generating, setGenerating] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt4')
   const [assignmentCount, setAssignmentCount] = useState(0)
+  const [pendingAiAssignmentCount, setPendingAiAssignmentCount] = useState(0)
   const [visualAnalysisEnabled, setVisualAnalysisEnabled] = useState(false)
   const [visualAnalysis, setVisualAnalysis] = useState<VisualAnalysis | null>(null)
   const [selectedVisualSlide, setSelectedVisualSlide] = useState<number | null>(null)
@@ -132,18 +140,20 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
+    if (!authorized) return
     fetchResults()
-  }, [resolvedParams.id]) // fetchResults is stable so we don't need to include it
+  }, [authorized, resolvedParams.id]) // fetchResults is stable so we don't need to include it
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
+    if (!authorized) return
     if (deck?.status === 'evaluating') {
       const intervalId = setInterval(() => {
         fetchResults()
       }, 3000)
       return () => clearInterval(intervalId)
     }
-  }, [deck?.status])
+  }, [authorized, deck?.status])
 
   useEffect(() => {
     if (visualAnalysisEnabled) {
@@ -153,6 +163,25 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       }
     }
   }, [visualAnalysisEnabled, selectedLLMProvider, visionProviders])
+
+  useEffect(() => {
+    if (!authorized) return
+    if (!autoGenerateRequested) return
+    if (!deck || loading || generating) return
+    if (autoGenerateTriggeredRef.current) return
+
+    if (deck.status === 'assigned' && pendingAiAssignmentCount > 0) {
+      autoGenerateTriggeredRef.current = true
+      void handleGenerateEvaluations()
+    }
+  }, [
+    autoGenerateRequested,
+    authorized,
+    deck,
+    generating,
+    loading,
+    pendingAiAssignmentCount,
+  ])
 
   const fetchResults = async () => {
     try {
@@ -218,6 +247,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         .from('assignments')
         .select(`
           assignment_id,
+          assignment_type,
           status,
           judges (
             judge_id,
@@ -229,6 +259,12 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         .eq('deck_id', resolvedParams.id)
 
       setAssignmentCount(assignmentsData?.length || 0)
+      const pendingAi = (assignmentsData as AssignmentWithJudgeLite[] | null)?.filter(
+        (assignment) =>
+          assignment.status === 'pending' &&
+          ((assignment.assignment_type || 'ai') === 'ai')
+      ).length || 0
+      setPendingAiAssignmentCount(pendingAi)
       
       // Filter and store failed assignments to display errors
       const failed = (assignmentsData as AssignmentWithJudgeLite[] | null)?.filter(a => a.status === 'failed') || []
@@ -250,7 +286,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
     setGenerating(true)
     try {
-      const response = await fetch('/api/evaluations/generate', {
+      const response = await authFetch('/api/evaluations/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -276,7 +312,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
     setReEvaluating(true)
     try {
-      const response = await fetch('/api/evaluations/re-evaluate', {
+      const response = await authFetch('/api/evaluations/re-evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -468,6 +504,14 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     }
   }
 
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
+  }
+
   if (loading) {
     return <div className="container mx-auto py-8">Loading...</div>
   }
@@ -543,7 +587,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
 
         {/* LLM Provider Selection & Evaluation Generation */}
-        {deck.status === 'assigned' && evaluations.length === 0 && (
+        {deck.status === 'assigned' && pendingAiAssignmentCount > 0 && (
           <section className="mt-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4">
@@ -553,7 +597,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 </h2>
               </div>
               <p className="text-slate-600 mb-6">
-                Select your preferred LLM provider and generate {assignmentCount} evaluations.
+                Select your preferred LLM provider and generate {pendingAiAssignmentCount} pending AI evaluation(s).
               </p>
 
               <LLMProviderSelector
@@ -587,7 +631,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   className="w-full text-white font-semibold py-3 text-lg"
                   style={{ backgroundColor: '#024950' }}
                 >
-                  {generating ? 'Generating Evaluations...' : `Generate ${assignmentCount} Evaluations with ${selectedLLMProvider.toUpperCase()}`}
+                  {generating ? 'Generating Evaluations...' : `Generate ${pendingAiAssignmentCount} AI Evaluation(s) with ${selectedLLMProvider.toUpperCase()}`}
                 </Button>
               </div>
             </div>

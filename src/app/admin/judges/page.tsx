@@ -11,8 +11,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { supabase } from '@/lib/supabase'
 import type { Judge } from '@/lib/types'
 import { sortJudgesById } from '@/lib/judge-utils'
+import { useRequireRole } from '@/hooks/use-require-role'
 
 export default function JudgesAdminPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [judges, setJudges] = useState<Judge[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedJudge, setSelectedJudge] = useState<Judge | null>(null)
@@ -20,8 +22,9 @@ export default function JudgesAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
+    if (!authorized) return
     fetchJudges()
-  }, [])
+  }, [authorized])
 
   const fetchJudges = async () => {
     try {
@@ -74,6 +77,14 @@ export default function JudgesAdminPage() {
       'AI/ML': 'bg-indigo-100 text-indigo-800'
     }
     return colors[expertise] || 'bg-gray-100 text-gray-800'
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading) {

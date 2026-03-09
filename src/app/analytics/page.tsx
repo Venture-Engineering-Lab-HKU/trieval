@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
+import { useRequireRole } from '@/hooks/use-require-role'
 import {
   BarChart,
   Bar,
@@ -68,13 +69,15 @@ interface SystemAnalytics {
 }
 
 export default function AnalyticsPage() {
+  const { checking, authorized } = useRequireRole(['admin'])
   const [analytics, setAnalytics] = useState<SystemAnalytics | null>(null)
   const [loading, setLoading] = useState(true)
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d' | 'all'>('30d')
 
   useEffect(() => {
+    if (!authorized) return
     fetchAnalytics()
-  }, [timeRange])
+  }, [authorized, timeRange])
 
   const fetchAnalytics = async () => {
     setLoading(true)
@@ -346,6 +349,14 @@ export default function AnalyticsPage() {
     } finally {
       setLoading(false)
     }
+  }
+
+  if (checking) {
+    return <div className="container mx-auto py-8">Checking access...</div>
+  }
+
+  if (!authorized) {
+    return null
   }
 
   if (loading) {
