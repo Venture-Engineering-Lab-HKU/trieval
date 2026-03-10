@@ -18,14 +18,14 @@ export function Navigation() {
   }
 
   const adminNavItems = [
-    { href: '/admin', label: 'Dashboard' },
-    { href: '/upload', label: 'Upload Deck' },
+    { href: '/upload', label: 'Upload' },
+    { href: '/admin/comparison-groups', label: 'Comparisons' },
     { href: '/submissions', label: 'Submissions' },
     { href: '/admin/human-assignments', label: 'Human Assign' },
     { href: '/shortlist', label: 'Shortlist' },
     { href: '/analytics', label: 'Analytics' },
     { href: '/settings/evaluation', label: 'Settings' },
-    { href: '/admin/judges', label: 'Judge Admin' },
+    { href: '/admin/judges', label: 'Judges' },
   ] as const
 
   const evaluatorNavItems = [
@@ -49,6 +49,8 @@ export function Navigation() {
 
   const userLabel = profile?.full_name || user?.email || 'User'
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
   const handleSignOut = async () => {
     await supabase.auth.signOut()
     router.replace('/')
@@ -58,7 +60,7 @@ export function Navigation() {
     <nav className="border-b border-gray-200 bg-white shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-8">
+          <div className="flex items-center gap-4 min-w-0">
             <Link href="/" className="flex items-center space-x-2">
               <div className="text-2xl font-bold" style={{ color: '#003135' }}>VCDeck</div>
               <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
@@ -66,18 +68,18 @@ export function Navigation() {
               </Badge>
             </Link>
 
-            <div className="hidden md:flex space-x-1">
+            <div className="hidden md:flex items-center gap-1 min-w-0 overflow-x-auto">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                    pathname === item.href
+                  className={`whitespace-nowrap px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    isActive(item.href)
                       ? 'text-white'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                   }`}
                   style={{
-                    backgroundColor: pathname === item.href ? '#024950' : 'transparent'
+                    backgroundColor: isActive(item.href) ? '#024950' : 'transparent'
                   }}
                 >
                   {item.label}

@@ -8,6 +8,7 @@ export interface Team {
 export interface Deck {
   deck_id: string
   team_id: string
+  comparison_group_id?: string | null
   version: 'before' | 'after'
   file_url: string
   status: 'uploaded' | 'assigned' | 'evaluating' | 'completed' | 'failed'

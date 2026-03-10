@@ -26,6 +26,10 @@ type UploadQueueItem = {
   error?: string
 }
 
+function getFileFingerprint(file: File): string {
+  return `${file.name}-${file.size}-${file.lastModified}`
+}
+
 function sanitizeTeamName(raw: string): string {
   return raw
     .replace(/\.[^.]+$/, '')
@@ -49,7 +53,7 @@ function normalizeFiles(files: FileList | null): UploadQueueItem[] {
   )
 
   return picked.map((file, index) => ({
-    id: `${file.name}-${file.size}-${index}-${Date.now()}`,
+    id: `${getFileFingerprint(file)}-${Date.now()}-${index}`,
     file,
     teamNameGuess: sanitizeTeamName(file.name),
     version: inferVersionFromFilename(file.name),
@@ -79,7 +83,20 @@ export default function UploadPage() {
       toast('Please select at least one PDF file')
       return
     }
-    setQueue(normalized)
+
+    const existing = new Set(queue.map((item) => getFileFingerprint(item.file)))
+    const uniqueToAdd = normalized.filter((item) => !existing.has(getFileFingerprint(item.file)))
+
+    if (uniqueToAdd.length === 0) {
+      toast('These PDF file(s) are already in the queue')
+      return
+    }
+
+    if (uniqueToAdd.length < normalized.length) {
+      toast('Some duplicate PDF file(s) were skipped')
+    }
+
+    setQueue((prev) => [...prev, ...uniqueToAdd])
   }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -50,6 +50,15 @@ Use these scripts when DB permissions are restricted and migrations must be run 
 - `phase5_rollback_role_rls_policies.sql`
   - Removes Phase 5 policies and disables RLS as a fallback.
 
+### Phase 6: Comparison Groups (Bulk AI Batch)
+- `phase6_apply_comparison_groups_schema.sql`
+  - Adds `comparison_groups` and `comparison_group_judges` tables.
+  - Adds `decks.comparison_group_id` linkage for batch runs.
+  - Adds indexes/constraints for group status, panel order, and judge uniqueness.
+- `phase6_rollback_comparison_groups_schema.sql`
+  - Non-destructive rollback of phase 6 constraints/indexes.
+  - Keeps tables/columns and historical records intact.
+
 ## Important
 - Scripts are designed to avoid destructive changes to historical records.
 - Apply order:
@@ -59,9 +68,11 @@ Use these scripts when DB permissions are restricted and migrations must be run 
   4. `phase4_apply_human_evaluator_schema.sql`
   5. Deploy role-aware code changes
   6. `phase5_apply_role_rls_policies.sql`
+  7. `phase6_apply_comparison_groups_schema.sql`
 - Rollback order (logical/non-destructive):
-  1. `phase5_rollback_role_rls_policies.sql`
-  2. `phase4_rollback_human_evaluator_schema.sql`
-  3. `phase3_rollback_role_auth_schema.sql`
-  4. `phase2_rollback_panel_tier_schema.sql`
-  5. `phase1_rollback_scoring_config.sql`
+  1. `phase6_rollback_comparison_groups_schema.sql`
+  2. `phase5_rollback_role_rls_policies.sql`
+  3. `phase4_rollback_human_evaluator_schema.sql`
+  4. `phase3_rollback_role_auth_schema.sql`
+  5. `phase2_rollback_panel_tier_schema.sql`
+  6. `phase1_rollback_scoring_config.sql`
