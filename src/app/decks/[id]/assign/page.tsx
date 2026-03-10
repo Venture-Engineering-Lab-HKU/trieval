@@ -168,7 +168,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
 
   const handleAssign = async () => {
     if (requiredAiCount === 0) {
-      router.push(`/decks/${resolvedParams.id}/results?auto_generate=1`)
+      router.push(`/decks/${resolvedParams.id}/results`)
       return
     }
 
@@ -217,8 +217,8 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .update({ status: 'assigned' })
         .eq('deck_id', resolvedParams.id)
 
-      // Redirect to results and auto-trigger AI generation there.
-      router.push(`/decks/${resolvedParams.id}/results?auto_generate=1`)
+      // Redirect to results for model selection before generation.
+      router.push(`/decks/${resolvedParams.id}/results`)
 
     } catch (error) {
       console.error('Assignment error:', error)
@@ -337,7 +337,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
               disabled={(requiredAiCount > 0 && selectedJudges.length !== requiredAiCount) || assigning}
               className="w-full"
             >
-              {assigning ? 'Assigning...' : requiredAiCount > 0 ? 'Assign AI Judges & Generate Evaluations' : 'Go To Results'}
+              {assigning ? 'Assigning...' : requiredAiCount > 0 ? 'Assign AI Judges & Continue' : 'Go To Results'}
             </Button>
           </div>
         </CardContent>

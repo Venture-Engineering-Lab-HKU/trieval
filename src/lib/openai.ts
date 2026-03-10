@@ -9,7 +9,7 @@ type OpenAIOptions = {
   schemaName?: string
 }
 
-function supportsStructuredOutputs(model: string): boolean {
+function supportsJsonResponseFormat(model: string): boolean {
   const normalizedModel = model.toLowerCase()
   return (
     normalizedModel.startsWith('gpt-4o') ||
@@ -22,6 +22,10 @@ function supportsStructuredOutputs(model: string): boolean {
   )
 }
 
+function supportsStructuredOutputs(model: string): boolean {
+  return supportsJsonResponseFormat(model)
+}
+
 function isUnsupportedJsonSchemaError(error: any): boolean {
   const message = typeof error?.message === 'string' ? error.message : ''
   return (
@@ -31,13 +35,69 @@ function isUnsupportedJsonSchemaError(error: any): boolean {
   )
 }
 
+function isUnsupportedResponseFormatError(error: any): boolean {
+  const message = typeof error?.message === 'string' ? error.message : ''
+  return (
+    error?.status === 400 &&
+    message.includes("Invalid parameter: 'response_format'") &&
+    message.includes('is not supported with this model')
+  )
+}
+
+function parseJsonFromContent(content: string): any {
+  try {
+    return JSON.parse(content)
+  } catch {
+    // Continue to fallback extraction paths.
+  }
+
+  const fencedJsonMatch = content.match(/```(?:json)?\s*([\s\S]*?)\s*```/i)
+  if (fencedJsonMatch?.[1]) {
+    try {
+      return JSON.parse(fencedJsonMatch[1])
+    } catch {
+      // Continue to object extraction.
+    }
+  }
+
+  const objectMatch = content.match(/\{[\s\S]*\}/)
+  if (objectMatch) {
+    return JSON.parse(objectMatch[0])
+  }
+
+  throw new Error('Invalid JSON response from OpenAI')
+}
+
 function parseCompletionContent(completion: any): any {
   const content = completion?.choices?.[0]?.message?.content
   if (!content) {
     throw new Error('No response from OpenAI')
   }
 
-  return JSON.parse(content)
+  if (typeof content === 'string') {
+    return parseJsonFromContent(content)
+  }
+
+  if (Array.isArray(content)) {
+    const text = content
+      .map((part: any) => (typeof part?.text === 'string' ? part.text : ''))
+      .join('')
+      .trim()
+
+    if (!text) {
+      throw new Error('No text response from OpenAI')
+    }
+
+    return parseJsonFromContent(text)
+  }
+
+  throw new Error('Unsupported OpenAI response content format')
+}
+
+function stripResponseFormat(params: any): any {
+  const nextParams = { ...params }
+  delete nextParams.response_format
+  return nextParams
 }
 
 function sanitizeSchema(schema: any): any {
@@ -74,6 +134,7 @@ export async function evaluateWithOpenAI(
   options: OpenAIOptions = {}
 ): Promise<any> {
   const canUseStructuredOutputs = Boolean(schema && supportsStructuredOutputs(model))
+  const canUseJsonResponseFormat = supportsJsonResponseFormat(model)
 
   const completionParams: any = {
     model,
@@ -102,8 +163,10 @@ export async function evaluateWithOpenAI(
       }
     }
     console.log('[OPENAI] Using structured output with schema')
-  } else {
+  } else if (canUseJsonResponseFormat) {
     completionParams.response_format = { type: 'json_object' }
+  } else {
+    console.log(`[OPENAI] Model "${model}" does not support response_format. Falling back to prompt-only JSON output.`)
   }
 
   try {
@@ -112,11 +175,32 @@ export async function evaluateWithOpenAI(
   } catch (error) {
     if (canUseStructuredOutputs && isUnsupportedJsonSchemaError(error)) {
       console.warn(`[OPENAI] Model "${model}" rejected json_schema response format. Retrying with json_object.`)
-      const fallbackCompletion = await openai.chat.completions.create({
-        ...completionParams,
-        response_format: { type: 'json_object' }
-      })
-      return parseCompletionContent(fallbackCompletion)
+      try {
+        const fallbackCompletion = await openai.chat.completions.create({
+          ...completionParams,
+          response_format: { type: 'json_object' }
+        })
+        return parseCompletionContent(fallbackCompletion)
+      } catch (jsonObjectError) {
+        if (!isUnsupportedResponseFormatError(jsonObjectError)) {
+          console.error('OpenAI API error:', jsonObjectError)
+          throw jsonObjectError
+        }
+
+        console.warn(`[OPENAI] Model "${model}" rejected json_object response format. Retrying without response_format.`)
+        const noFormatCompletion = await openai.chat.completions.create(
+          stripResponseFormat(completionParams)
+        )
+        return parseCompletionContent(noFormatCompletion)
+      }
+    }
+
+    if (canUseJsonResponseFormat && isUnsupportedResponseFormatError(error)) {
+      console.warn(`[OPENAI] Model "${model}" rejected response_format. Retrying without response_format.`)
+      const noFormatCompletion = await openai.chat.completions.create(
+        stripResponseFormat(completionParams)
+      )
+      return parseCompletionContent(noFormatCompletion)
     }
 
     console.error('OpenAI API error:', error)
