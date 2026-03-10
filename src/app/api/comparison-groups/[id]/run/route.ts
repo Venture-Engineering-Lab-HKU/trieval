@@ -3,6 +3,7 @@ import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import type { LLMProvider } from '@/lib/types'
 import { requireRole } from '@/lib/server-auth'
 import {
+  COMPARISON_GROUP_PANEL_NAMES,
   isAllowedComparisonProvider,
   type ComparisonGroupJudgeRow,
   type ComparisonGroupRow,
@@ -11,6 +12,22 @@ import {
 type DeckRow = {
   deck_id: string
   status: string
+}
+
+type AssignmentRow = {
+  assignment_id: string
+  judge_id: string | null
+  assignment_type?: 'ai' | 'human' | null
+  status: 'pending' | 'evaluating' | 'completed' | 'failed'
+}
+
+type RunMode = 'pending' | 'failed' | 'all'
+type JudgeRow = { judge_id: string }
+
+function parseRunMode(value: unknown): RunMode {
+  if (value === 'failed') return 'failed'
+  if (value === 'all') return 'all'
+  return 'pending'
 }
 
 export async function POST(
@@ -29,6 +46,19 @@ export async function POST(
       return NextResponse.json({ error: 'Group id is required' }, { status: 400 })
     }
 
+    const body = await request.json().catch(() => ({}))
+    const runMode = parseRunMode(body?.mode)
+    const judgeIdsInput = Array.isArray(body?.judge_ids) ? body.judge_ids : null
+    const requestedJudgeIds = judgeIdsInput
+      ? Array.from(
+          new Set(
+            judgeIdsInput
+              .map((value) => String(value).trim())
+              .filter(Boolean)
+          )
+        )
+      : null
+
     const { data: groupData, error: groupError } = await db
       .from('comparison_groups')
       .select('*')
@@ -43,6 +73,52 @@ export async function POST(
 
     if (!isAllowedComparisonProvider(group.llm_provider)) {
       return NextResponse.json({ error: 'Group has invalid llm_provider' }, { status: 400 })
+    }
+
+    if (requestedJudgeIds && requestedJudgeIds.length !== COMPARISON_GROUP_PANEL_NAMES.length) {
+      return NextResponse.json(
+        { error: 'judge_ids must include exactly 3 unique judges' },
+        { status: 400 }
+      )
+    }
+
+    if (requestedJudgeIds) {
+      const { data: judges, error: judgesError } = await db
+        .from('judges')
+        .select('judge_id')
+        .in('judge_id', requestedJudgeIds)
+
+      if (judgesError) {
+        return NextResponse.json({ error: judgesError.message }, { status: 500 })
+      }
+
+      if (((judges || []) as JudgeRow[]).length !== COMPARISON_GROUP_PANEL_NAMES.length) {
+        return NextResponse.json({ error: 'One or more judge_ids are invalid' }, { status: 400 })
+      }
+
+      const { error: clearError } = await db
+        .from('comparison_group_judges')
+        .delete()
+        .eq('group_id', id)
+
+      if (clearError) {
+        return NextResponse.json({ error: clearError.message }, { status: 500 })
+      }
+
+      const judgeRows = requestedJudgeIds.map((judgeId, index) => ({
+        group_id: id,
+        judge_id: judgeId,
+        panel_name: COMPARISON_GROUP_PANEL_NAMES[index],
+        position: index + 1,
+      }))
+
+      const { error: insertJudgesError } = await db
+        .from('comparison_group_judges')
+        .insert(judgeRows)
+
+      if (insertJudgesError) {
+        return NextResponse.json({ error: insertJudgesError.message }, { status: 500 })
+      }
     }
 
     const { data: groupJudgesData, error: groupJudgesError } = await db
@@ -60,6 +136,9 @@ export async function POST(
       return NextResponse.json({ error: 'Comparison group must have exactly 3 judges' }, { status: 400 })
     }
 
+    const groupJudgeIds = groupJudges.map((judge) => judge.judge_id)
+    const effectiveRunMode: RunMode = requestedJudgeIds ? 'all' : runMode
+
     const { data: decksData, error: decksError } = await db
       .from('decks')
       .select('deck_id, status')
@@ -69,14 +148,30 @@ export async function POST(
       return NextResponse.json({ error: decksError.message }, { status: 500 })
     }
 
-    const decks = (decksData || []) as DeckRow[]
-    if (decks.length === 0) {
+    const allDecks = (decksData || []) as DeckRow[]
+    if (allDecks.length === 0) {
       return NextResponse.json({ error: 'No decks found in this comparison group' }, { status: 400 })
     }
 
-    const workloadDelta = new Map<string, number>()
+    const candidateDecks =
+      effectiveRunMode === 'failed'
+        ? allDecks.filter((deck) => deck.status === 'failed')
+        : allDecks
 
-    for (const deck of decks) {
+    if (candidateDecks.length === 0) {
+      return NextResponse.json({
+        success: true,
+        group_id: id,
+        mode: effectiveRunMode,
+        deck_count: 0,
+        message: 'No decks matched the selected run mode',
+      })
+    }
+
+    const workloadDelta = new Map<string, number>()
+    const deckIdsToGenerate: string[] = []
+
+    for (const deck of candidateDecks) {
       const { data: existingAssignments, error: existingError } = await db
         .from('assignments')
         .select('assignment_id, judge_id, assignment_type, status')
@@ -86,16 +181,36 @@ export async function POST(
         return NextResponse.json({ error: existingError.message }, { status: 500 })
       }
 
-      const existingAiJudgeIds = new Set(
-        (existingAssignments || [])
-          .filter((row) => (row.assignment_type || 'ai') === 'ai')
+      const allAssignments = (existingAssignments || []) as AssignmentRow[]
+      const existingAiAssignments = allAssignments.filter((row) => (row.assignment_type || 'ai') === 'ai')
+
+      const shouldResetDeck = effectiveRunMode === 'all' || effectiveRunMode === 'failed'
+
+      if (shouldResetDeck && existingAiAssignments.length > 0) {
+        const aiAssignmentIds = existingAiAssignments.map((assignment) => assignment.assignment_id)
+        await db
+          .from('evaluations')
+          .delete()
+          .in('assignment_id', aiAssignmentIds)
+      }
+
+      const groupAssignments = existingAiAssignments.filter((row) =>
+        row.judge_id ? groupJudgeIds.includes(row.judge_id) : false
+      )
+
+      const existingGroupJudgeIds = new Set(
+        groupAssignments
           .map((row) => row.judge_id)
           .filter((value): value is string => Boolean(value))
       )
 
-      const assignmentRows = groupJudges
-        .filter((groupJudge) => !existingAiJudgeIds.has(groupJudge.judge_id))
-        .map((groupJudge) => ({
+      const missingGroupJudges = groupJudges.filter(
+        (groupJudge) => !existingGroupJudgeIds.has(groupJudge.judge_id)
+      )
+
+      let createdAssignments: AssignmentRow[] = []
+      if (missingGroupJudges.length > 0) {
+        const assignmentRows = missingGroupJudges.map((groupJudge) => ({
           deck_id: deck.deck_id,
           judge_id: groupJudge.judge_id,
           panel_name: groupJudge.panel_name,
@@ -103,25 +218,89 @@ export async function POST(
           status: 'pending',
         }))
 
-      if (assignmentRows.length > 0) {
-        const { error: insertError } = await db
+        const { data: insertedAssignments, error: insertError } = await db
           .from('assignments')
           .insert(assignmentRows)
+          .select('assignment_id, judge_id, assignment_type, status')
 
         if (insertError) {
           return NextResponse.json({ error: insertError.message }, { status: 500 })
         }
 
+        createdAssignments = (insertedAssignments || []) as AssignmentRow[]
         assignmentRows.forEach((row) => {
           workloadDelta.set(row.judge_id, (workloadDelta.get(row.judge_id) || 0) + 1)
         })
       }
 
-      if (deck.status === 'uploaded' || deck.status === 'failed') {
+      const targetAssignments: AssignmentRow[] = [...groupAssignments, ...createdAssignments]
+      if (targetAssignments.length === 0) {
+        continue
+      }
+
+      const nonGroupAiAssignmentIds = existingAiAssignments
+        .filter((row) => {
+          if (!row.judge_id) return false
+          return !groupJudgeIds.includes(row.judge_id)
+        })
+        .map((row) => row.assignment_id)
+
+      if (nonGroupAiAssignmentIds.length > 0) {
+        await db
+          .from('assignments')
+          .update({ status: 'failed' })
+          .in('assignment_id', nonGroupAiAssignmentIds)
+      }
+
+      const targetAssignmentIds = targetAssignments.map((row) => row.assignment_id)
+
+      if (shouldResetDeck) {
+        await db
+          .from('assignments')
+          .update({ status: 'pending' })
+          .in('assignment_id', targetAssignmentIds)
+
         await db
           .from('decks')
           .update({ status: 'assigned' })
           .eq('deck_id', deck.deck_id)
+
+        deckIdsToGenerate.push(deck.deck_id)
+        continue
+      }
+
+      const failedAssignmentIds = targetAssignments
+        .filter((assignment) => assignment.status === 'failed')
+        .map((assignment) => assignment.assignment_id)
+
+      if (failedAssignmentIds.length > 0) {
+        await db
+          .from('assignments')
+          .update({ status: 'pending' })
+          .in('assignment_id', failedAssignmentIds)
+      }
+
+      const hasPendingAssignments = targetAssignments.some(
+        (assignment) => assignment.status === 'pending'
+      ) || failedAssignmentIds.length > 0
+
+      const shouldQueue =
+        hasPendingAssignments ||
+        deck.status === 'uploaded' ||
+        deck.status === 'assigned' ||
+        deck.status === 'failed'
+
+      if (shouldQueue) {
+        if (deck.status === 'uploaded' || deck.status === 'failed') {
+          await db
+            .from('decks')
+            .update({ status: 'assigned' })
+            .eq('deck_id', deck.deck_id)
+        }
+
+        if (deck.status !== 'evaluating') {
+          deckIdsToGenerate.push(deck.deck_id)
+        }
       }
     }
 
@@ -142,6 +321,16 @@ export async function POST(
       }
     }
 
+    if (deckIdsToGenerate.length === 0) {
+      return NextResponse.json({
+        success: true,
+        group_id: id,
+        mode: effectiveRunMode,
+        deck_count: 0,
+        message: 'Nothing to evaluate for this run mode',
+      })
+    }
+
     await db
       .from('comparison_groups')
       .update({
@@ -155,15 +344,19 @@ export async function POST(
     const llmProvider = group.llm_provider as LLMProvider
 
     void (async () => {
-      const results = await Promise.allSettled(
-        decks.map((deck) =>
-          generateAllEvaluations(deck.deck_id, llmProvider, {
+      let failedCount = 0
+
+      for (const deckId of deckIdsToGenerate) {
+        try {
+          await generateAllEvaluations(deckId, llmProvider, {
             visualAnalysis: false,
           }, db)
-        )
-      )
+        } catch (error) {
+          failedCount += 1
+          console.error(`[comparison-run] deck failed ${deckId}:`, error)
+        }
+      }
 
-      const failedCount = results.filter((result) => result.status === 'rejected').length
       await db
         .from('comparison_groups')
         .update({
@@ -187,9 +380,15 @@ export async function POST(
     return NextResponse.json({
       success: true,
       group_id: id,
-      deck_count: decks.length,
+      mode: effectiveRunMode,
+      deck_count: deckIdsToGenerate.length,
       llm_provider: llmProvider,
-      message: 'Comparison run started',
+      message:
+        effectiveRunMode === 'all'
+          ? 'Re-evaluation started for all decks'
+          : effectiveRunMode === 'failed'
+            ? 'Re-evaluation started for failed decks'
+            : 'Evaluation started for pending decks',
     })
   } catch (error) {
     console.error('Failed to run comparison group:', error)
