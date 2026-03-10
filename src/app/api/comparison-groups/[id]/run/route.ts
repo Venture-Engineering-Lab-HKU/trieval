@@ -53,7 +53,7 @@ export async function POST(
       ? Array.from(
           new Set(
             judgeIdsInput
-              .map((value) => String(value).trim())
+              .map((value: unknown) => String(value).trim())
               .filter(Boolean)
           )
         )
