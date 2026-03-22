@@ -5,6 +5,19 @@ import {
   isAllowedComparisonProvider,
   fetchComparisonGroupSummary,
 } from '@/lib/comparison-groups'
+import {
+  isComparisonTrack,
+  judgeMatchesComparisonTrack,
+  normalizeComparisonTrack,
+  type ComparisonTrack,
+} from '@/lib/comparison-track'
+
+type JudgeTrackRow = {
+  judge_id: string
+  comparison_tracks?: string[] | null
+  expertise?: string | null
+  traits?: unknown
+}
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, ['admin'])
@@ -30,6 +43,7 @@ export async function GET(request: NextRequest) {
         const summary = await fetchComparisonGroupSummary(db, group.group_id)
         return {
           ...group,
+          track: normalizeComparisonTrack((group as { track?: unknown }).track),
           totals: summary?.totals || {
             total_decks: 0,
             uploaded: 0,
@@ -60,10 +74,12 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const {
       name,
+      track,
       llm_provider,
       judge_ids,
     }: {
       name?: string
+      track?: string
       llm_provider?: string
       judge_ids?: string[]
     } = body
@@ -77,6 +93,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid llm_provider' }, { status: 400 })
     }
 
+    let selectedTrack: ComparisonTrack = 'Others'
+    if (track != null) {
+      if (!isComparisonTrack(track)) {
+        return NextResponse.json({ error: 'Invalid track. Use AI, Med, or Others.' }, { status: 400 })
+      }
+      selectedTrack = track
+    }
+
     if (!Array.isArray(judge_ids) || judge_ids.length !== COMPARISON_GROUP_PANEL_NAMES.length) {
       return NextResponse.json({ error: 'Exactly 3 judge_ids are required' }, { status: 400 })
     }
@@ -88,7 +112,7 @@ export async function POST(request: NextRequest) {
 
     const { data: judges, error: judgesError } = await db
       .from('judges')
-      .select('judge_id')
+      .select('judge_id, comparison_tracks, expertise, traits')
       .in('judge_id', uniqueJudgeIds)
 
     if (judgesError) {
@@ -99,12 +123,48 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'One or more judge_ids are invalid' }, { status: 400 })
     }
 
+    const selectedJudges = (judges || []) as JudgeTrackRow[]
+    const mismatchedJudges = selectedJudges
+      .filter((judge) => !judgeMatchesComparisonTrack(judge, selectedTrack))
+      .map((judge) => judge.judge_id)
+
+    if (mismatchedJudges.length > 0) {
+      return NextResponse.json(
+        {
+          error: `Selected judges must match track ${selectedTrack}. Mismatch: ${mismatchedJudges.join(', ')}`,
+        },
+        { status: 400 }
+      )
+    }
+
+    const { data: allJudgeRows, error: coverageError } = await db
+      .from('judges')
+      .select('judge_id, comparison_tracks, expertise, traits')
+
+    if (coverageError) {
+      return NextResponse.json({ error: coverageError.message }, { status: 500 })
+    }
+
+    const trackCoverage = ((allJudgeRows || []) as JudgeTrackRow[])
+      .filter((judge) => judgeMatchesComparisonTrack(judge, selectedTrack))
+      .length
+
+    if (trackCoverage < COMPARISON_GROUP_PANEL_NAMES.length) {
+      return NextResponse.json(
+        {
+          error: `Judge pool for track ${selectedTrack} has only ${trackCoverage}. Minimum is 3.`,
+        },
+        { status: 400 }
+      )
+    }
+
     const now = new Date().toISOString()
 
     const { data: group, error: groupError } = await db
       .from('comparison_groups')
       .insert({
         name: normalizedName,
+        track: selectedTrack,
         status: 'draft',
         llm_provider,
         created_by_user_id: auth.user.id,

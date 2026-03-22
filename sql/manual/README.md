@@ -59,6 +59,15 @@ Use these scripts when DB permissions are restricted and migrations must be run 
   - Non-destructive rollback of phase 6 constraints/indexes.
   - Keeps tables/columns and historical records intact.
 
+### Phase 7: Track-Aware Comparison Metadata
+- `phase7_apply_comparison_track_schema.sql`
+  - Adds `comparison_groups.track` (`AI`, `Med`, `Others`) for track-scoped batches.
+  - Adds `judges.comparison_tracks` (`text[]`) for expertise-based judge matching.
+  - Adds constraints/indexes and backfills judge track tags from existing profile text.
+- `phase7_rollback_comparison_track_schema.sql`
+  - Non-destructive rollback of phase 7 constraints/indexes.
+  - Keeps columns and historical records intact.
+
 ## Important
 - Scripts are designed to avoid destructive changes to historical records.
 - Apply order:
@@ -69,10 +78,12 @@ Use these scripts when DB permissions are restricted and migrations must be run 
   5. Deploy role-aware code changes
   6. `phase5_apply_role_rls_policies.sql`
   7. `phase6_apply_comparison_groups_schema.sql`
+  8. `phase7_apply_comparison_track_schema.sql`
 - Rollback order (logical/non-destructive):
-  1. `phase6_rollback_comparison_groups_schema.sql`
-  2. `phase5_rollback_role_rls_policies.sql`
-  3. `phase4_rollback_human_evaluator_schema.sql`
-  4. `phase3_rollback_role_auth_schema.sql`
-  5. `phase2_rollback_panel_tier_schema.sql`
-  6. `phase1_rollback_scoring_config.sql`
+  1. `phase7_rollback_comparison_track_schema.sql`
+  2. `phase6_rollback_comparison_groups_schema.sql`
+  3. `phase5_rollback_role_rls_policies.sql`
+  4. `phase4_rollback_human_evaluator_schema.sql`
+  5. `phase3_rollback_role_auth_schema.sql`
+  6. `phase2_rollback_panel_tier_schema.sql`
+  7. `phase1_rollback_scoring_config.sql`

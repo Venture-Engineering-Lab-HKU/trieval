@@ -1,5 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { LLMProvider } from '@/lib/types'
+import {
+  normalizeComparisonTrack,
+  resolveJudgeComparisonTracks,
+  type ComparisonTrack,
+} from '@/lib/comparison-track'
 
 export const COMPARISON_GROUP_PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
@@ -32,6 +37,7 @@ export function asSingle<T>(value: T | T[] | null | undefined): T | null {
 export type ComparisonGroupRow = {
   group_id: string
   name: string
+  track: ComparisonTrack
   status: ComparisonGroupStatus
   llm_provider: LLMProvider
   created_by_user_id?: string | null
@@ -49,10 +55,22 @@ export type ComparisonGroupJudgeRow = {
     judge_id?: string
     name?: string
     current_workload?: number
+    title?: string | null
+    firm?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    comparison_tracks?: string[] | null
+    traits?: unknown
   } | {
     judge_id?: string
     name?: string
     current_workload?: number
+    title?: string | null
+    firm?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    comparison_tracks?: string[] | null
+    traits?: unknown
   }[]
 }
 
@@ -80,6 +98,11 @@ export type ComparisonGroupSummary = {
     position: number
     name: string
     current_workload: number
+    title: string
+    firm: string
+    expertise: string
+    years_in_vc: number
+    comparison_tracks: ComparisonTrack[]
   }>
   decks: ComparisonDeckSummary[]
   totals: {
@@ -147,7 +170,13 @@ export async function fetchComparisonGroupSummary(
       judges (
         judge_id,
         name,
-        current_workload
+        current_workload,
+        title,
+        firm,
+        expertise,
+        years_in_vc,
+        comparison_tracks,
+        traits
       )
     `)
     .eq('group_id', groupId)
@@ -155,12 +184,22 @@ export async function fetchComparisonGroupSummary(
 
   const judges = (groupJudges || []).map((row) => {
     const judge = asSingle(row.judges)
+    const resolvedTracks = resolveJudgeComparisonTracks({
+      comparison_tracks: judge?.comparison_tracks,
+      expertise: judge?.expertise,
+      traits: judge?.traits,
+    })
     return {
       judge_id: row.judge_id,
       panel_name: row.panel_name,
       position: row.position,
       name: judge?.name || row.judge_id,
       current_workload: safeNumber(judge?.current_workload),
+      title: judge?.title || '',
+      firm: judge?.firm || '',
+      expertise: judge?.expertise || '',
+      years_in_vc: safeNumber(judge?.years_in_vc),
+      comparison_tracks: resolvedTracks,
     }
   })
 
@@ -260,10 +299,12 @@ export async function fetchComparisonGroupSummary(
   const rankingPool = [...deckSummaries]
     .filter((row) => row.average_score !== null)
     .sort((a, b) => {
-      const scoreDiff = safeNumber(b.average_score) - safeNumber(a.average_score)
-      if (scoreDiff !== 0) return scoreDiff
       const passDiff = b.pass_votes - a.pass_votes
       if (passDiff !== 0) return passDiff
+      const scoreDiff = safeNumber(b.average_score) - safeNumber(a.average_score)
+      if (scoreDiff !== 0) return scoreDiff
+      const failDiff = a.fail_votes - b.fail_votes
+      if (failDiff !== 0) return failDiff
       return a.team_name.localeCompare(b.team_name)
     })
 
@@ -295,7 +336,10 @@ export async function fetchComparisonGroupSummary(
   }
 
   return {
-    group: group as ComparisonGroupRow,
+    group: {
+      ...(group as ComparisonGroupRow),
+      track: normalizeComparisonTrack((group as { track?: unknown }).track),
+    },
     judges,
     decks: rankedDecks,
     totals,

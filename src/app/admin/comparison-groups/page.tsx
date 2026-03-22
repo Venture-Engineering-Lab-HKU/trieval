@@ -15,6 +15,13 @@ import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import type { LLMProvider } from '@/lib/types'
 import { LLM_CONFIGS, LLM_PROVIDER_ORDER } from '@/components/llm-provider-selector'
+import {
+  COMPARISON_TRACKS,
+  getJudgeTrackCoverage,
+  judgeMatchesComparisonTrack,
+  resolveJudgeComparisonTracks,
+  type ComparisonTrack,
+} from '@/lib/comparison-track'
 
 type UploadVersion = 'before' | 'after'
 type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
@@ -33,11 +40,18 @@ type JudgeOption = {
   judge_id: string
   name: string
   current_workload: number
+  title?: string | null
+  firm?: string | null
+  expertise?: string | null
+  years_in_vc?: number | null
+  comparison_tracks?: ComparisonTrack[]
+  traits?: unknown
 }
 
 type GroupListItem = {
   group_id: string
   name: string
+  track: ComparisonTrack
   status: 'draft' | 'running' | 'completed' | 'failed'
   llm_provider: string
   created_at: string
@@ -94,6 +108,7 @@ export default function ComparisonGroupsPage() {
   const [loading, setLoading] = useState(true)
   const [creating, setCreating] = useState(false)
   const [groupName, setGroupName] = useState('')
+  const [selectedTrack, setSelectedTrack] = useState<ComparisonTrack>('Others')
   const [selectedProvider, setSelectedProvider] = useState<LLMProvider>('openai-gpt4')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
   const [judges, setJudges] = useState<JudgeOption[]>([])
@@ -116,7 +131,7 @@ export default function ComparisonGroupsPage() {
       const [judgesResponse, groupsResponse] = await Promise.all([
         supabase
           .from('judges')
-          .select('judge_id, name, current_workload')
+          .select('judge_id, name, current_workload, title, firm, expertise, years_in_vc, comparison_tracks, traits')
           .order('current_workload', { ascending: true })
           .order('judge_id', { ascending: true }),
         authFetch('/api/comparison-groups'),
@@ -126,7 +141,11 @@ export default function ComparisonGroupsPage() {
         throw new Error('Failed to fetch judges')
       }
 
-      setJudges((judgesResponse.data || []) as JudgeOption[])
+      const resolvedJudges = ((judgesResponse.data || []) as JudgeOption[]).map((judge) => ({
+        ...judge,
+        comparison_tracks: resolveJudgeComparisonTracks(judge),
+      }))
+      setJudges(resolvedJudges)
 
       if (!groupsResponse.ok) {
         throw new Error('Failed to fetch groups')
@@ -146,6 +165,24 @@ export default function ComparisonGroupsPage() {
     if (!authorized) return
     loadInitialData()
   }, [authorized])
+
+  const judgeCoverage = useMemo(() => getJudgeTrackCoverage(judges), [judges])
+
+  const eligibleJudges = useMemo(
+    () => judges.filter((judge) => judgeMatchesComparisonTrack(judge, selectedTrack)),
+    [judges, selectedTrack]
+  )
+
+  const eligibleJudgeIdSet = useMemo(
+    () => new Set(eligibleJudges.map((judge) => judge.judge_id)),
+    [eligibleJudges]
+  )
+
+  useEffect(() => {
+    setSelectedJudgeIds((prev) => prev.filter((id) => eligibleJudgeIdSet.has(id)))
+  }, [eligibleJudgeIdSet])
+
+  const hasTrackCoverage = judgeCoverage[selectedTrack] >= 3
 
   const setQueueStatus = (id: string, patch: Partial<UploadQueueItem>) => {
     setQueue((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)))
@@ -189,6 +226,10 @@ export default function ComparisonGroupsPage() {
 
   const toggleJudge = (judgeId: string) => {
     setSelectedJudgeIds((prev) => {
+      if (!eligibleJudgeIdSet.has(judgeId)) {
+        toast.error(`Judge must match ${selectedTrack} track`)
+        return prev
+      }
       if (prev.includes(judgeId)) return prev.filter((id) => id !== judgeId)
       if (prev.length >= 3) return prev
       return [...prev, judgeId]
@@ -234,6 +275,11 @@ export default function ComparisonGroupsPage() {
       return
     }
 
+    if (!hasTrackCoverage) {
+      toast.error(`Not enough judges in ${selectedTrack} track (minimum 3 required)`)
+      return
+    }
+
     if (queue.length === 0) {
       toast.error('Please upload at least one PDF')
       return
@@ -247,6 +293,7 @@ export default function ComparisonGroupsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: groupName.trim(),
+          track: selectedTrack,
           llm_provider: selectedProvider,
           judge_ids: selectedJudgeIds,
         }),
@@ -346,6 +393,7 @@ export default function ComparisonGroupsPage() {
       toast.success(`Comparison group started (${successCount} deck${successCount > 1 ? 's' : ''})`)
 
       setGroupName('')
+      setSelectedTrack('Others')
       setSelectedJudgeIds([])
       setQueue([])
       if (inputRef.current) {
@@ -406,6 +454,41 @@ export default function ComparisonGroupsPage() {
             </div>
 
             <div className="space-y-2">
+              <Label>Track</Label>
+              <Select
+                value={selectedTrack}
+                onValueChange={(value) => setSelectedTrack(value as ComparisonTrack)}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select track" />
+                </SelectTrigger>
+                <SelectContent>
+                  {COMPARISON_TRACKS.map((track) => (
+                    <SelectItem key={track} value={track}>
+                      {track}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {COMPARISON_TRACKS.map((track) => {
+                  const count = judgeCoverage[track]
+                  const meetsMin = count >= 3
+                  return (
+                    <div
+                      key={track}
+                      className={`rounded-md border px-3 py-2 text-xs ${
+                        meetsMin ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'
+                      }`}
+                    >
+                      {track}: {count} judge{count === 1 ? '' : 's'} {meetsMin ? '(OK)' : '(Need 3+)'}
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
               <Label>Model</Label>
               <Select
                 value={selectedProvider}
@@ -425,9 +508,14 @@ export default function ComparisonGroupsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Pick 3 Judges ({selectedJudgeIds.length}/3)</Label>
+              <Label>Pick 3 Judges for {selectedTrack} ({selectedJudgeIds.length}/3)</Label>
+              {!hasTrackCoverage && (
+                <p className="text-xs text-red-600">
+                  {selectedTrack} track currently has fewer than 3 judges. Update judge track tags first.
+                </p>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-                {judges.map((judge) => {
+                {eligibleJudges.map((judge) => {
                   const selected = selectedJudgeIds.includes(judge.judge_id)
                   return (
                     <button
@@ -444,10 +532,26 @@ export default function ComparisonGroupsPage() {
                       <div className="text-xs text-gray-500">
                         {judge.judge_id} • workload {judge.current_workload || 0}
                       </div>
+                      <div className="text-xs text-gray-500">
+                        {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        {judge.expertise || 'General expertise'} • {judge.years_in_vc || 0} years VC
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {(judge.comparison_tracks || []).map((track) => (
+                          <Badge key={`${judge.judge_id}-${track}`} variant="outline" className="text-[10px] px-1.5 py-0.5">
+                            {track}
+                          </Badge>
+                        ))}
+                      </div>
                     </button>
                   )
                 })}
               </div>
+              {eligibleJudges.length === 0 && (
+                <p className="text-xs text-gray-500">No judges currently tagged for this track.</p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -513,7 +617,7 @@ export default function ComparisonGroupsPage() {
 
             <Button
               onClick={handleCreateAndRun}
-              disabled={creating || selectedJudgeIds.length !== 3 || queue.length === 0 || !groupName.trim()}
+              disabled={creating || selectedJudgeIds.length !== 3 || queue.length === 0 || !groupName.trim() || !hasTrackCoverage}
               className="text-white"
               style={{ backgroundColor: '#024950' }}
             >
@@ -537,7 +641,7 @@ export default function ComparisonGroupsPage() {
                 <div className="min-w-0">
                   <p className="font-medium truncate">{group.name}</p>
                   <p className="text-xs text-gray-500">
-                    {new Date(group.created_at).toLocaleString()} • Model: {group.llm_provider}
+                    {new Date(group.created_at).toLocaleString()} • Track: {group.track} • Model: {group.llm_provider}
                   </p>
                   <p className="text-xs text-gray-500">
                     Decks: {group.totals?.total_decks || 0} • Evaluations: {group.totals?.total_evaluations || 0}

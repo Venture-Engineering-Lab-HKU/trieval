@@ -5,6 +5,8 @@ export interface Team {
   created_at: string
 }
 
+export type ComparisonTrack = 'AI' | 'Med' | 'Others'
+
 export interface Deck {
   deck_id: string
   team_id: string
@@ -32,6 +34,7 @@ export interface Judge {
   firm?: string
   expertise?: string
   investment_strategy?: string
+  comparison_tracks?: ComparisonTrack[]
   strictness_sd?: number
   variability_sd_multiplier?: number
   novelty_usefulness_bias_sd?: number

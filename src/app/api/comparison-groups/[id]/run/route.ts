@@ -8,6 +8,11 @@ import {
   type ComparisonGroupJudgeRow,
   type ComparisonGroupRow,
 } from '@/lib/comparison-groups'
+import {
+  judgeMatchesComparisonTrack,
+  normalizeComparisonTrack,
+  type ComparisonTrack,
+} from '@/lib/comparison-track'
 
 type DeckRow = {
   deck_id: string
@@ -22,7 +27,12 @@ type AssignmentRow = {
 }
 
 type RunMode = 'pending' | 'failed' | 'all'
-type JudgeRow = { judge_id: string }
+type JudgeRow = {
+  judge_id: string
+  comparison_tracks?: string[] | null
+  expertise?: string | null
+  traits?: unknown
+}
 
 function parseRunMode(value: unknown): RunMode {
   if (value === 'failed') return 'failed'
@@ -69,7 +79,11 @@ export async function POST(
       return NextResponse.json({ error: 'Comparison group not found' }, { status: 404 })
     }
 
-    const group = groupData as ComparisonGroupRow
+    const group: ComparisonGroupRow = {
+      ...(groupData as ComparisonGroupRow),
+      track: normalizeComparisonTrack((groupData as { track?: unknown }).track),
+    }
+    const selectedTrack: ComparisonTrack = group.track
 
     if (!isAllowedComparisonProvider(group.llm_provider)) {
       return NextResponse.json({ error: 'Group has invalid llm_provider' }, { status: 400 })
@@ -85,7 +99,7 @@ export async function POST(
     if (requestedJudgeIds) {
       const { data: judges, error: judgesError } = await db
         .from('judges')
-        .select('judge_id')
+        .select('judge_id, comparison_tracks, expertise, traits')
         .in('judge_id', requestedJudgeIds)
 
       if (judgesError) {
@@ -94,6 +108,19 @@ export async function POST(
 
       if (((judges || []) as JudgeRow[]).length !== COMPARISON_GROUP_PANEL_NAMES.length) {
         return NextResponse.json({ error: 'One or more judge_ids are invalid' }, { status: 400 })
+      }
+
+      const mismatchedJudgeIds = ((judges || []) as JudgeRow[])
+        .filter((judge) => !judgeMatchesComparisonTrack(judge, selectedTrack))
+        .map((judge) => judge.judge_id)
+
+      if (mismatchedJudgeIds.length > 0) {
+        return NextResponse.json(
+          {
+            error: `Selected judges must match track ${selectedTrack}. Mismatch: ${mismatchedJudgeIds.join(', ')}`,
+          },
+          { status: 400 }
+        )
       }
 
       const { error: clearError } = await db

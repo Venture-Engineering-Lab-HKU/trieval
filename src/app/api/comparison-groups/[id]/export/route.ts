@@ -2,27 +2,59 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 import { asSingle, fetchComparisonGroupSummary } from '@/lib/comparison-groups'
 
-type DetailedRow = {
+type MetricConfigItem = {
+  id?: unknown
+}
+
+type EvaluationExportRow = {
   evaluation_id: string
   created_at: string
-  group_id: string
-  group_name: string
-  deck_id: string
-  deck_version: string
-  deck_status: string
-  team_id: string
-  team_name: string
-  assignment_id: string
-  panel_name: string
-  judge_id: string
-  judge_name: string
-  llm_model: string
-  overall_score: number
-  pass_fail: string
-  recommend_vote: string
-  feedback_pros: string
-  feedback_cons: string
-  feedback_recommendations: string
+  llm_model?: string | null
+  overall_score?: number | null
+  pass_fail: boolean
+  recommend_vote?: 'Y' | 'N' | null
+  criterion_scores?: Record<string, unknown> | null
+  metrics_config?: MetricConfigItem[] | null
+  feedback_pros?: string | null
+  feedback_cons?: string | null
+  feedback_recommendations?: string | null
+  assignments?: {
+    assignment_id?: string
+    panel_name?: string
+    judge_id?: string
+    judges?: { judge_id?: string; name?: string } | { judge_id?: string; name?: string }[]
+    decks?: {
+      deck_id?: string
+      version?: string
+      status?: string
+      team_id?: string
+      teams?: { team_name?: string; track?: string } | { team_name?: string; track?: string }[]
+    } | {
+      deck_id?: string
+      version?: string
+      status?: string
+      team_id?: string
+      teams?: { team_name?: string; track?: string } | { team_name?: string; track?: string }[]
+    }[]
+  } | {
+    assignment_id?: string
+    panel_name?: string
+    judge_id?: string
+    judges?: { judge_id?: string; name?: string } | { judge_id?: string; name?: string }[]
+    decks?: {
+      deck_id?: string
+      version?: string
+      status?: string
+      team_id?: string
+      teams?: { team_name?: string; track?: string } | { team_name?: string; track?: string }[]
+    } | {
+      deck_id?: string
+      version?: string
+      status?: string
+      team_id?: string
+      teams?: { team_name?: string; track?: string } | { team_name?: string; track?: string }[]
+    }[]
+  }[]
 }
 
 function csvEscape(value: unknown): string {
@@ -35,6 +67,13 @@ function toCsv(headers: string[], rows: Array<Record<string, unknown>>): string 
     headers.join(','),
     ...rows.map((row) => headers.map((header) => csvEscape(row[header])).join(',')),
   ].join('\n')
+}
+
+function scoreFrom(criteria: Record<string, unknown> | null | undefined, key: string): number | '' {
+  if (!criteria || typeof criteria !== 'object') return ''
+  const raw = criteria[key]
+  const parsed = typeof raw === 'number' ? raw : Number(raw)
+  return Number.isFinite(parsed) ? parsed : ''
 }
 
 export async function GET(
@@ -124,6 +163,8 @@ export async function GET(
         feedback_pros,
         feedback_cons,
         feedback_recommendations,
+        criterion_scores,
+        metrics_config,
         assignments!inner (
           assignment_id,
           panel_name,
@@ -138,7 +179,8 @@ export async function GET(
             status,
             team_id,
             teams (
-              team_name
+              team_name,
+              track
             )
           )
         )
@@ -150,23 +192,61 @@ export async function GET(
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    const detailedRows: DetailedRow[] = (data || []).map((row) => {
+    const rawRows = (data || []) as EvaluationExportRow[]
+    const criterionIds = new Set<string>()
+
+    for (const row of rawRows) {
+      const metricsConfig = Array.isArray(row.metrics_config) ? row.metrics_config : []
+      for (const metric of metricsConfig) {
+        if (metric && typeof metric.id === 'string' && metric.id.trim()) {
+          criterionIds.add(metric.id.trim())
+        }
+      }
+
+      const criterionScores =
+        row.criterion_scores && typeof row.criterion_scores === 'object'
+          ? row.criterion_scores
+          : {}
+      for (const key of Object.keys(criterionScores)) {
+        if (key.trim()) {
+          criterionIds.add(key.trim())
+        }
+      }
+    }
+
+    const sortedCriterionIds = Array.from(criterionIds).sort((a, b) => a.localeCompare(b))
+    const criterionHeaders = sortedCriterionIds.map((criterionId) => `score_${criterionId}`)
+
+    const detailedRows = rawRows.map((row) => {
       const assignment = asSingle(row.assignments)
       const deck = asSingle(assignment?.decks)
       const team = asSingle(deck?.teams)
       const judge = asSingle(assignment?.judges)
       const vote = row.recommend_vote || (row.pass_fail ? 'Y' : 'N')
+      const criterionScores =
+        row.criterion_scores && typeof row.criterion_scores === 'object'
+          ? row.criterion_scores
+          : {}
+
+      const dynamicScores = Object.fromEntries(
+        sortedCriterionIds.map((criterionId) => [
+          `score_${criterionId}`,
+          scoreFrom(criterionScores, criterionId),
+        ])
+      )
 
       return {
         evaluation_id: row.evaluation_id,
         created_at: row.created_at,
         group_id: summary.group.group_id,
         group_name: summary.group.name,
+        group_track: summary.group.track,
         deck_id: deck?.deck_id || '',
         deck_version: deck?.version || '',
         deck_status: deck?.status || '',
         team_id: deck?.team_id || '',
         team_name: team?.team_name || 'Unknown Team',
+        team_track: team?.track || 'General',
         assignment_id: assignment?.assignment_id || '',
         panel_name: assignment?.panel_name || '',
         judge_id: assignment?.judge_id || '',
@@ -178,19 +258,23 @@ export async function GET(
         feedback_pros: row.feedback_pros || '',
         feedback_cons: row.feedback_cons || '',
         feedback_recommendations: row.feedback_recommendations || '',
+        ...dynamicScores,
+        criterion_scores_json: JSON.stringify(criterionScores),
       }
     })
 
-    const headers = [
+    const baseHeaders = [
       'evaluation_id',
       'created_at',
       'group_id',
       'group_name',
+      'group_track',
       'deck_id',
       'deck_version',
       'deck_status',
       'team_id',
       'team_name',
+      'team_track',
       'assignment_id',
       'panel_name',
       'judge_id',
@@ -202,6 +286,11 @@ export async function GET(
       'feedback_pros',
       'feedback_cons',
       'feedback_recommendations',
+    ]
+    const headers = [
+      ...baseHeaders,
+      ...criterionHeaders,
+      'criterion_scores_json',
     ]
 
     const csv = toCsv(headers, detailedRows as Array<Record<string, unknown>>)

@@ -41,11 +41,17 @@ import { toast } from 'sonner'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
+import {
+  judgeMatchesComparisonTrack,
+  resolveJudgeComparisonTracks,
+  type ComparisonTrack,
+} from '@/lib/comparison-track'
 
 type GroupDetailsPayload = {
   group: {
     group_id: string
     name: string
+    track: ComparisonTrack
     status: 'draft' | 'running' | 'completed' | 'failed'
     llm_provider: string
     created_at: string
@@ -58,6 +64,11 @@ type GroupDetailsPayload = {
     position: number
     name: string
     current_workload: number
+    title: string
+    firm: string
+    expertise: string
+    years_in_vc: number
+    comparison_tracks: ComparisonTrack[]
   }>
   decks: Array<{
     deck_id: string
@@ -102,6 +113,12 @@ type JudgeOption = {
   judge_id: string
   name: string
   current_workload: number
+  title?: string | null
+  firm?: string | null
+  expertise?: string | null
+  years_in_vc?: number | null
+  comparison_tracks?: ComparisonTrack[]
+  traits?: unknown
 }
 
 const COLORS = {
@@ -223,7 +240,7 @@ export default function ComparisonGroupDetailsPage({
   const loadJudges = useCallback(async () => {
     const { data, error } = await supabase
       .from('judges')
-      .select('judge_id, name, current_workload')
+      .select('judge_id, name, current_workload, title, firm, expertise, years_in_vc, comparison_tracks, traits')
       .order('current_workload', { ascending: true })
       .order('judge_id', { ascending: true })
 
@@ -233,7 +250,11 @@ export default function ComparisonGroupDetailsPage({
       return
     }
 
-    setAvailableJudges((data || []) as JudgeOption[])
+    const resolved = ((data || []) as JudgeOption[]).map((judge) => ({
+      ...judge,
+      comparison_tracks: resolveJudgeComparisonTracks(judge),
+    }))
+    setAvailableJudges(resolved)
   }, [])
 
   useEffect(() => {
@@ -260,6 +281,20 @@ export default function ComparisonGroupDetailsPage({
     setSelectedJudgeIds(payload.judges.map((judge) => judge.judge_id))
     initializedJudgeGroupIdRef.current = payload.group.group_id
   }, [payload])
+
+  const trackMatchedJudges = useMemo(() => {
+    if (!payload) return [] as JudgeOption[]
+    return availableJudges.filter((judge) => judgeMatchesComparisonTrack(judge, payload.group.track))
+  }, [availableJudges, payload])
+
+  const trackMatchedJudgeIdSet = useMemo(
+    () => new Set(trackMatchedJudges.map((judge) => judge.judge_id)),
+    [trackMatchedJudges]
+  )
+
+  useEffect(() => {
+    setSelectedJudgeIds((prev) => prev.filter((judgeId) => trackMatchedJudgeIdSet.has(judgeId)))
+  }, [trackMatchedJudgeIdSet])
 
   const derived = useMemo(() => {
     if (!payload) {
@@ -368,12 +403,18 @@ export default function ComparisonGroupDetailsPage({
     [payload?.judges]
   )
 
+  const allSelectedJudgesTrackMatched = useMemo(
+    () => selectedJudgeIds.every((judgeId) => trackMatchedJudgeIdSet.has(judgeId)),
+    [selectedJudgeIds, trackMatchedJudgeIdSet]
+  )
+
   const judgeSelectionChanged = useMemo(() => {
     if (selectedJudgeIds.length !== 3 || currentJudgeIds.length !== 3) return false
+    if (!allSelectedJudgesTrackMatched) return false
     const selected = [...selectedJudgeIds].sort().join(',')
     const current = [...currentJudgeIds].sort().join(',')
     return selected !== current
-  }, [selectedJudgeIds, currentJudgeIds])
+  }, [selectedJudgeIds, currentJudgeIds, allSelectedJudgesTrackMatched])
 
   const runLocked = payload?.group.status === 'running'
 
@@ -430,6 +471,10 @@ export default function ComparisonGroupDetailsPage({
 
   const toggleJudge = (judgeId: string) => {
     setSelectedJudgeIds((prev) => {
+      if (!trackMatchedJudgeIdSet.has(judgeId)) {
+        toast.error(`Judge must match ${payload?.group.track || 'selected'} track`)
+        return prev
+      }
       if (prev.includes(judgeId)) return prev.filter((id) => id !== judgeId)
       if (prev.length >= 3) {
         toast.error('You can select exactly 3 judges')
@@ -620,7 +665,7 @@ export default function ComparisonGroupDetailsPage({
                   <StatusPill status={payload.group.status} />
                 </div>
                 <p className="mt-2 text-sm text-gray-600">
-                  Group ID: {payload.group.group_id} • Model: {payload.group.llm_provider}
+                  Group ID: {payload.group.group_id} • Track: {payload.group.track} • Model: {payload.group.llm_provider}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
                   Created: {new Date(payload.group.created_at).toLocaleString()}
@@ -923,7 +968,7 @@ export default function ComparisonGroupDetailsPage({
           <CardHeader>
             <CardTitle style={{ color: COLORS.dark }}>Judge Panel and Re-Evaluation</CardTitle>
             <CardDescription>
-              Select 3 judges and apply them while re-evaluating all decks.
+              Select 3 judges for <span className="font-semibold">{payload.group.track}</span> and apply them while re-evaluating all decks.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -932,7 +977,22 @@ export default function ComparisonGroupDetailsPage({
                 <div key={judge.judge_id} className="rounded-md border border-[#AFDDE5] p-3 bg-white">
                   <div className="text-xs text-gray-500">{judge.panel_name}</div>
                   <div className="text-sm font-medium">{judge.name}</div>
-                  <div className="text-xs text-gray-500">{judge.judge_id}</div>
+                  <div className="text-xs text-gray-500">
+                    {judge.judge_id} • workload {judge.current_workload || 0}
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    {judge.expertise || 'General expertise'} • {judge.years_in_vc || 0} years VC
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {(judge.comparison_tracks || []).map((track) => (
+                      <Badge key={`${judge.judge_id}-${track}`} variant="outline" className="text-[10px] px-1.5 py-0.5">
+                        {track}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -940,7 +1000,7 @@ export default function ComparisonGroupDetailsPage({
             <div>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium" style={{ color: COLORS.dark }}>
-                  Pick 3 judges ({selectedJudgeIds.length}/3)
+                  Pick 3 judges for {payload.group.track} ({selectedJudgeIds.length}/3)
                 </p>
                 <Button
                   variant="outline"
@@ -951,8 +1011,11 @@ export default function ComparisonGroupDetailsPage({
                   Reset to Current Panel
                 </Button>
               </div>
+              <p className="mt-1 text-xs text-gray-500">
+                Showing {trackMatchedJudges.length} judges tagged for {payload.group.track}.
+              </p>
               <div className="mt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-auto pr-1">
-                {availableJudges.map((judge) => {
+                {trackMatchedJudges.map((judge) => {
                   const selected = selectedJudgeIds.includes(judge.judge_id)
                   return (
                     <button
@@ -969,10 +1032,28 @@ export default function ComparisonGroupDetailsPage({
                       <div className="text-xs text-gray-500">
                         {judge.judge_id} • workload {judge.current_workload || 0}
                       </div>
+                      <div className="text-xs text-gray-500">
+                        {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        {judge.expertise || 'General expertise'} • {judge.years_in_vc || 0} years VC
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {(judge.comparison_tracks || []).map((track) => (
+                          <Badge key={`${judge.judge_id}-${track}`} variant="outline" className="text-[10px] px-1.5 py-0.5">
+                            {track}
+                          </Badge>
+                        ))}
+                      </div>
                     </button>
                   )
                 })}
               </div>
+              {trackMatchedJudges.length === 0 && (
+                <p className="mt-2 text-xs text-red-600">
+                  No judges currently tagged for {payload.group.track}. Update judge track tags first.
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -992,7 +1073,13 @@ export default function ComparisonGroupDetailsPage({
 
             <Button
               onClick={() => handleRun('all', selectedJudgeIds)}
-              disabled={runningMode !== null || runLocked || selectedJudgeIds.length !== 3 || !judgeSelectionChanged}
+              disabled={
+                runningMode !== null ||
+                runLocked ||
+                selectedJudgeIds.length !== 3 ||
+                !allSelectedJudgesTrackMatched ||
+                !judgeSelectionChanged
+              }
               className="text-white"
               style={{ backgroundColor: COLORS.primary }}
             >
