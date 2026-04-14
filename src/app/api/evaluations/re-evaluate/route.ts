@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
+import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import type { LLMProvider } from '@/lib/types'
 import { requireRole } from '@/lib/server-auth'
 
@@ -69,7 +70,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'deck_id is required' }, { status: 400 })
     }
 
-    const provider: LLMProvider = llm_provider || 'openai-gpt4'
+    const settings = await getEffectiveEvaluationSettings(undefined, db)
+    const provider: LLMProvider = llm_provider || settings.default_llm_provider
 
     // Ensure deck exists and is not currently evaluating
     const { data: deck, error: deckFetchError } = await db

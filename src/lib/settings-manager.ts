@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { EvaluationMetric, UserSettings } from './types'
+import type { AdminEvaluationSettings, EvaluationMetric, LLMProvider, UserSettings } from './types'
+import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from './llm-providers'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -9,6 +10,14 @@ export interface ValidationResult {
   valid: boolean
   errors: string[]
   warnings: string[]
+}
+
+export type EffectiveEvaluationSettings = {
+  evaluation_metrics: EvaluationMetric[]
+  evaluation_prompt_template: string
+  visual_analysis_prompt_template?: string
+  default_llm_provider: LLMProvider
+  guidance_prompt: string
 }
 
 /**
@@ -30,6 +39,61 @@ export async function getUserSettings(
   }
 
   return data as UserSettings
+}
+
+export async function getAdminEvaluationSettings(
+  dbClient: SupabaseClient = supabase
+): Promise<AdminEvaluationSettings | null> {
+  const { data, error } = await dbClient
+    .from('admin_evaluation_settings')
+    .select('*')
+    .eq('settings_key', 'default')
+    .maybeSingle()
+
+  if (error) {
+    console.error('Error fetching admin evaluation settings:', error)
+    return null
+  }
+
+  return data as AdminEvaluationSettings | null
+}
+
+export async function getEffectiveEvaluationSettings(
+  teamId?: string,
+  dbClient: SupabaseClient = supabase
+): Promise<EffectiveEvaluationSettings> {
+  const adminSettings = await getAdminEvaluationSettings(dbClient)
+  if (adminSettings) {
+    return {
+      evaluation_metrics: adminSettings.evaluation_metrics,
+      evaluation_prompt_template: adminSettings.evaluation_prompt_template,
+      visual_analysis_prompt_template: adminSettings.visual_analysis_prompt_template,
+      default_llm_provider: adminSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
+      guidance_prompt: adminSettings.guidance_prompt || '',
+    }
+  }
+
+  if (teamId) {
+    const fallback = await getUserSettings(teamId, dbClient)
+    if (fallback) {
+      return {
+        evaluation_metrics: fallback.evaluation_metrics,
+        evaluation_prompt_template: fallback.evaluation_prompt_template,
+        visual_analysis_prompt_template: fallback.visual_analysis_prompt_template,
+        default_llm_provider: fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
+        guidance_prompt: fallback.guidance_prompt || '',
+      }
+    }
+  }
+
+  const defaults = getDefaultSettings()
+  return {
+    evaluation_metrics: defaults.evaluation_metrics,
+    evaluation_prompt_template: defaults.evaluation_prompt_template,
+    visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
+    default_llm_provider: defaults.default_llm_provider || DEFAULT_LLM_PROVIDER,
+    guidance_prompt: defaults.guidance_prompt || '',
+  }
 }
 
 /**
@@ -69,13 +133,74 @@ export async function updateUserSettings(
   const { error } = await dbClient
     .from('user_settings')
     .update({
-      ...updates,
+      evaluation_metrics: updates.evaluation_metrics,
+      evaluation_prompt_template: updates.evaluation_prompt_template,
+      visual_analysis_prompt_template: updates.visual_analysis_prompt_template,
       updated_at: new Date().toISOString(),
     })
     .eq('team_id', teamId)
 
   if (error) {
     console.error('Error updating user settings:', error)
+    return { success: false, error: error.message }
+  }
+
+  return { success: true }
+}
+
+export async function updateAdminEvaluationSettings(
+  updates: {
+    evaluation_metrics?: EvaluationMetric[]
+    evaluation_prompt_template?: string
+    visual_analysis_prompt_template?: string
+    default_llm_provider?: LLMProvider
+    guidance_prompt?: string
+  },
+  dbClient: SupabaseClient = supabase
+): Promise<{ success: boolean; error?: string }> {
+  if (updates.evaluation_metrics) {
+    const validation = validateMetrics(updates.evaluation_metrics)
+    if (!validation.valid) {
+      return { success: false, error: validation.errors.join(', ') }
+    }
+  }
+
+  if (updates.evaluation_prompt_template) {
+    const validation = validatePromptTemplate(updates.evaluation_prompt_template)
+    if (!validation.valid) {
+      return { success: false, error: validation.errors.join(', ') }
+    }
+  }
+
+  if (updates.visual_analysis_prompt_template) {
+    const validation = validateVisualPromptTemplate(updates.visual_analysis_prompt_template)
+    if (!validation.valid) {
+      return { success: false, error: validation.errors.join(', ') }
+    }
+  }
+
+  if (
+    updates.default_llm_provider !== undefined &&
+    !isKnownLLMProvider(updates.default_llm_provider)
+  ) {
+    return { success: false, error: 'Invalid LLM provider' }
+  }
+
+  const { error } = await dbClient
+    .from('admin_evaluation_settings')
+    .upsert(
+      {
+        settings_key: 'default',
+        ...updates,
+        updated_at: new Date().toISOString(),
+      },
+      {
+        onConflict: 'settings_key',
+      }
+    )
+
+  if (error) {
+    console.error('Error updating admin evaluation settings:', error)
     return { success: false, error: error.message }
   }
 
@@ -179,6 +304,7 @@ export function validatePromptTemplate(template: string): ValidationResult {
     'judge_traits',
     'criteria_list',
     'deck_content',
+    'guidance_prompt',
     'example_scores_json',
   ]
 
@@ -318,6 +444,8 @@ Deck text:
 {{deck_content}}
 
 Deck URL (use if you can inspect slides): {{deck_url}}`,
+    default_llm_provider: DEFAULT_LLM_PROVIDER,
+    guidance_prompt: '',
   }
 }
 
@@ -329,5 +457,29 @@ export async function resetToDefaults(
   dbClient: SupabaseClient = supabase
 ): Promise<{ success: boolean; error?: string }> {
   const defaults = getDefaultSettings()
-  return updateUserSettings(teamId, defaults, dbClient)
+  return updateUserSettings(
+    teamId,
+    {
+      evaluation_metrics: defaults.evaluation_metrics,
+      evaluation_prompt_template: defaults.evaluation_prompt_template,
+      visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
+    },
+    dbClient
+  )
+}
+
+export async function resetAdminEvaluationSettingsToDefaults(
+  dbClient: SupabaseClient = supabase
+): Promise<{ success: boolean; error?: string }> {
+  const defaults = getDefaultSettings()
+  return updateAdminEvaluationSettings(
+    {
+      evaluation_metrics: defaults.evaluation_metrics,
+      evaluation_prompt_template: defaults.evaluation_prompt_template,
+      visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
+      default_llm_provider: defaults.default_llm_provider,
+      guidance_prompt: defaults.guidance_prompt,
+    },
+    dbClient
+  )
 }

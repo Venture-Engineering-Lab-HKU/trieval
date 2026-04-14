@@ -6,12 +6,20 @@ export interface Team {
 }
 
 export type ComparisonTrack = 'AI' | 'Med' | 'Others'
+export type JudgeAssignmentMode = 'fixed' | 'flexible' | 'all'
+export type JudgeAuthoringMode = 'form' | 'prompt'
+export type DeckContentType = 'pdf' | 'video'
+export type DeckSourceType = 'upload' | 'external_url'
+export type VideoAnalysisStatus = 'queued' | 'processing' | 'completed' | 'failed'
+export type VideoProvider = 'youtube' | 'loom' | 'vimeo' | 'direct' | 'generic'
 
 export interface Deck {
   deck_id: string
   team_id: string
   comparison_group_id?: string | null
   version: 'before' | 'after'
+  content_type?: DeckContentType
+  source_type?: DeckSourceType
   file_url: string
   status: 'uploaded' | 'assigned' | 'evaluating' | 'completed' | 'failed'
   extracted_text?: string
@@ -51,6 +59,9 @@ export interface Judge {
     risk_tolerance: number
     industry_focus: string[]
     experience_level: number
+    authoring_mode?: JudgeAuthoringMode
+    prompt_override?: string
+    form_notes?: string
   }
 }
 
@@ -99,6 +110,20 @@ export interface UserSettings {
   evaluation_metrics: EvaluationMetric[]
   evaluation_prompt_template: string
   visual_analysis_prompt_template?: string
+  default_llm_provider?: LLMProvider
+  guidance_prompt?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface AdminEvaluationSettings {
+  settings_id: string
+  settings_key: string
+  evaluation_metrics: EvaluationMetric[]
+  evaluation_prompt_template: string
+  visual_analysis_prompt_template?: string
+  default_llm_provider: LLMProvider
+  guidance_prompt?: string
   created_at: string
   updated_at: string
 }
@@ -142,6 +167,17 @@ export interface Rubric {
   created_at: string
 }
 
+export interface RubricGroup {
+  group_id: string
+  name: string
+  description?: string
+  metrics: EvaluationMetric[]
+  rejection_reasons: string[]
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
 export interface DetailedEvaluationResult {
   score_novelty: number
   score_usefulness: number
@@ -177,4 +213,25 @@ export interface VisualAnalysis {
   slide_findings: VisualAnalysisSlideFinding[]
   overall_visual_score?: number
   created_at: string
+}
+
+export interface VideoEvidenceTimestamp {
+  timestamp: string
+  observation: string
+}
+
+export interface VideoAnalysisNormalizedOutput {
+  summary: string
+  problem: string
+  solution: string
+  target_customer: string
+  business_model: string
+  traction: string
+  team: string
+  market: string
+  strengths: string[]
+  risks: string[]
+  delivery_notes: string[]
+  unanswered_questions: string[]
+  evidence_timestamps: VideoEvidenceTimestamp[]
 }

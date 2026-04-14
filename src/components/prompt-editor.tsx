@@ -5,7 +5,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Eye, Info } from 'lucide-react'
+import { Eye } from 'lucide-react'
 
 interface PromptEditorProps {
   value: string
@@ -23,6 +23,8 @@ const AVAILABLE_PLACEHOLDERS = [
   { name: 'judge_traits', description: 'Personality traits summary' },
   { name: 'criteria_list', description: 'Auto-generated list of evaluation criteria (required)', required: true },
   { name: 'deck_content', description: 'Extracted text from the pitch deck' },
+  { name: 'guidance_prompt', description: 'Global admin guidance appended to every evaluation run' },
+  { name: 'example_scores_json', description: 'Structured JSON example matching the active rubric' },
 ]
 
 export function PromptEditor({ value, onChange }: PromptEditorProps) {
@@ -60,7 +62,6 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
           onClick={() => setShowHelp(!showHelp)}
           className="border-gray-300 text-gray-600 hover:text-[#003135] hover:bg-gray-100"
         >
-          <Info className="h-4 w-4 mr-2" />
           {showHelp ? 'Hide' : 'Show'} Help
         </Button>
       </div>
@@ -89,7 +90,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
               ))}
             </div>
             <p className="text-xs text-gray-500 mt-4 font-medium">
-              💡 Click on any placeholder to insert it at the cursor position
+              Click any placeholder to insert it at the cursor position.
             </p>
           </CardContent>
         </Card>

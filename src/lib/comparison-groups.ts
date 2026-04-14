@@ -1,32 +1,48 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { LLMProvider } from '@/lib/types'
+import type {
+  DeckContentType,
+  DeckSourceType,
+  JudgeAssignmentMode,
+  LLMProvider,
+  VideoAnalysisStatus,
+} from '@/lib/types'
 import {
   normalizeComparisonTrack,
   resolveJudgeComparisonTracks,
   type ComparisonTrack,
 } from '@/lib/comparison-track'
+import { isKnownLLMProvider } from '@/lib/llm-providers'
 
+/** @deprecated - use getPanelName(index) for dynamic N-judge support */
 export const COMPARISON_GROUP_PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
+
+/** Generate a panel slot name for any judge index (0-based). */
+export function getPanelName(index: number): string {
+  return `Panel ${index + 1}`
+}
+
+export const COMPARISON_GROUP_JUDGE_ASSIGNMENT_MODES = ['fixed', 'flexible', 'all'] as const
+export type ComparisonGroupJudgeAssignmentMode = (typeof COMPARISON_GROUP_JUDGE_ASSIGNMENT_MODES)[number]
 
 export const COMPARISON_GROUP_STATUSES = ['draft', 'running', 'completed', 'failed'] as const
 export type ComparisonGroupStatus = (typeof COMPARISON_GROUP_STATUSES)[number]
 
-const ALLOWED_LLM_PROVIDERS: readonly LLMProvider[] = [
-  'openai-gpt4',
-  'openai-gpt3.5',
-  'deepseek',
-  'grok-beta',
-  'openai-gpt-oss-120b',
-  'openai-gpt-oss-20b',
-  'qwen-qwen3-32b',
-  'moonshot-kimi-k2-instruct',
-  'meta-llama-guard-4-12b',
-  'openai-gpt4o',
-  'openai-gpt4o-mini',
-]
-
 export function isAllowedComparisonProvider(value: unknown): value is LLMProvider {
-  return typeof value === 'string' && ALLOWED_LLM_PROVIDERS.includes(value as LLMProvider)
+  return isKnownLLMProvider(value)
+}
+
+export function normalizeComparisonGroupJudgeAssignmentMode(
+  value: unknown
+): ComparisonGroupJudgeAssignmentMode {
+  if (value === 'flexible') return 'flexible'
+  if (value === 'all') return 'all'
+  return 'fixed'
+}
+
+export function isComparisonGroupJudgeAssignmentMode(
+  value: unknown
+): value is JudgeAssignmentMode {
+  return typeof value === 'string' && COMPARISON_GROUP_JUDGE_ASSIGNMENT_MODES.includes(value as JudgeAssignmentMode)
 }
 
 export function asSingle<T>(value: T | T[] | null | undefined): T | null {
@@ -38,6 +54,7 @@ export type ComparisonGroupRow = {
   group_id: string
   name: string
   track: ComparisonTrack
+  judge_assignment_mode: ComparisonGroupJudgeAssignmentMode
   status: ComparisonGroupStatus
   llm_provider: LLMProvider
   created_by_user_id?: string | null
@@ -79,6 +96,8 @@ export type ComparisonDeckSummary = {
   team_id: string
   team_name: string
   version: string
+  content_type: DeckContentType
+  source_type: DeckSourceType
   status: string
   file_url?: string | null
   created_at: string
@@ -88,6 +107,8 @@ export type ComparisonDeckSummary = {
   fail_votes: number
   pass_rate: string
   rank: number | null
+  video_analysis_status?: VideoAnalysisStatus | null
+  video_analysis_summary?: string | null
 }
 
 export type ComparisonGroupSummary = {
@@ -125,10 +146,18 @@ type DeckRow = {
   deck_id: string
   team_id: string
   version: string
+  content_type?: DeckContentType
+  source_type?: DeckSourceType
   status: string
   file_url?: string | null
   created_at: string
   teams?: { team_name?: string } | { team_name?: string }[]
+}
+
+type VideoAnalysisRow = {
+  deck_id: string
+  status: VideoAnalysisStatus
+  summary?: string | null
 }
 
 type EvaluationRow = {
@@ -209,6 +238,8 @@ export async function fetchComparisonGroupSummary(
       deck_id,
       team_id,
       version,
+      content_type,
+      source_type,
       status,
       file_url,
       created_at,
@@ -223,6 +254,7 @@ export async function fetchComparisonGroupSummary(
   const deckIds = decks.map((deck) => deck.deck_id)
 
   let evaluations: EvaluationRow[] = []
+  let videoAnalyses: VideoAnalysisRow[] = []
   if (deckIds.length > 0) {
     const { data } = await db
       .from('evaluations')
@@ -240,9 +272,17 @@ export async function fetchComparisonGroupSummary(
       .in('assignments.deck_id', deckIds)
 
     evaluations = (data || []) as EvaluationRow[]
+
+    const { data: videoAnalysisData } = await db
+      .from('video_analyses')
+      .select('deck_id, status, summary')
+      .in('deck_id', deckIds)
+
+    videoAnalyses = (videoAnalysisData || []) as VideoAnalysisRow[]
   }
 
   const evaluationsByDeck = new Map<string, EvaluationRow[]>()
+  const videoAnalysisByDeck = new Map<string, VideoAnalysisRow>()
   for (const evaluation of evaluations) {
     const assignment = asSingle(evaluation.assignments)
     const deckId = assignment?.deck_id
@@ -256,9 +296,14 @@ export async function fetchComparisonGroupSummary(
     }
   }
 
+  for (const analysis of videoAnalyses) {
+    videoAnalysisByDeck.set(analysis.deck_id, analysis)
+  }
+
   const deckSummaries: ComparisonDeckSummary[] = decks.map((deck) => {
     const team = asSingle(deck.teams)
     const deckEvaluations = evaluationsByDeck.get(deck.deck_id) || []
+    const videoAnalysis = videoAnalysisByDeck.get(deck.deck_id)
 
     let scoreTotal = 0
     let passVotes = 0
@@ -284,6 +329,8 @@ export async function fetchComparisonGroupSummary(
       team_id: deck.team_id,
       team_name: team?.team_name || 'Unknown Team',
       version: deck.version,
+      content_type: deck.content_type || 'pdf',
+      source_type: deck.source_type || 'upload',
       status: deck.status,
       file_url: deck.file_url,
       created_at: deck.created_at,
@@ -293,6 +340,8 @@ export async function fetchComparisonGroupSummary(
       fail_votes: failVotes,
       pass_rate: `${passVotes}/${evaluationsCount || 0}`,
       rank: null,
+      video_analysis_status: videoAnalysis?.status || null,
+      video_analysis_summary: videoAnalysis?.summary || null,
     }
   })
 
@@ -339,6 +388,9 @@ export async function fetchComparisonGroupSummary(
     group: {
       ...(group as ComparisonGroupRow),
       track: normalizeComparisonTrack((group as { track?: unknown }).track),
+      judge_assignment_mode: normalizeComparisonGroupJudgeAssignmentMode(
+        (group as { judge_assignment_mode?: unknown }).judge_assignment_mode
+      ),
     },
     judges,
     decks: rankedDecks,

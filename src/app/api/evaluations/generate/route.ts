@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
+import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import { requireRole } from '@/lib/server-auth'
 
 export async function POST(request: NextRequest) {
@@ -44,12 +45,19 @@ export async function POST(request: NextRequest) {
         .eq('deck_id', deck_id)
     }
 
+    const settings = await getEffectiveEvaluationSettings(undefined, db)
+    const resolvedProvider = llm_provider || settings.default_llm_provider
+
     // Generate evaluations asynchronously with specified LLM provider
-    await generateAllEvaluations(deck_id, llm_provider || 'openai-gpt4', {
+    await generateAllEvaluations(deck_id, resolvedProvider, {
       visualAnalysis: visualAnalysisFlag,
     }, db)
 
-    return NextResponse.json({ success: true, message: 'Evaluations generated successfully' })
+    return NextResponse.json({
+      success: true,
+      message: 'Evaluations generated successfully',
+      llm_provider: resolvedProvider,
+    })
   } catch (error) {
     console.error('Evaluation generation error:', error)
     const message = error instanceof Error ? error.message : 'Failed to generate evaluations'

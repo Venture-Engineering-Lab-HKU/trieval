@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { resetToDefaults, getUserSettings } from '@/lib/settings-manager'
+import {
+  getEffectiveEvaluationSettings,
+  resetAdminEvaluationSettingsToDefaults,
+} from '@/lib/settings-manager'
 import { requireRole } from '@/lib/server-auth'
 
 /**
  * POST /api/settings/evaluation/reset
- * Reset evaluation settings to defaults
+ * Reset admin evaluation settings to defaults
  */
 export async function POST(request: NextRequest) {
   const auth = await requireRole(request, ['admin'])
@@ -14,17 +17,7 @@ export async function POST(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const body = await request.json()
-    const { team_id } = body
-
-    if (!team_id) {
-      return NextResponse.json(
-        { error: 'team_id is required' },
-        { status: 400 }
-      )
-    }
-
-    const result = await resetToDefaults(team_id, db)
+    const result = await resetAdminEvaluationSettingsToDefaults(db)
 
     if (!result.success) {
       return NextResponse.json(
@@ -33,14 +26,28 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Clear the active rubric group link so default metrics aren't synced back into a group
+    await db
+      .from('admin_evaluation_settings')
+      .update({ active_rubric_group_id: null, updated_at: new Date().toISOString() })
+      .eq('settings_key', 'default')
+
+    await db
+      .from('rubric_groups')
+      .update({ is_active: false, updated_at: new Date().toISOString() })
+      .eq('is_active', true)
+
     // Fetch updated settings
-    const settings = await getUserSettings(team_id, db)
+    const settings = await getEffectiveEvaluationSettings(undefined, db)
 
     return NextResponse.json({
       success: true,
       metrics: settings?.evaluation_metrics,
       promptTemplate: settings?.evaluation_prompt_template,
       visualPromptTemplate: settings?.visual_analysis_prompt_template,
+      defaultLlmProvider: settings?.default_llm_provider,
+      guidancePrompt: settings?.guidance_prompt || '',
+      activeRubricGroupId: null,
     })
   } catch (error) {
     console.error('Error resetting settings:', error)

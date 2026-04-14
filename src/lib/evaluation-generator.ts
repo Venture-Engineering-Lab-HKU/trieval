@@ -4,7 +4,8 @@ import { evaluateWithDeepSeek } from './deepseek'
 import { evaluateWithGroq, getGroqModel } from './groq'
 import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
-import { getUserSettings } from './settings-manager'
+import { getEffectiveEvaluationSettings } from './settings-manager'
+import { ensureVideoAnalysisForDeck } from './gemini-video'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   generatePromptFromTemplate,
@@ -39,17 +40,18 @@ export async function generateDynamicEvaluation(
   pass_fail: boolean
   duration_sec?: number
 }> {
-  // Load user settings
-  const settings = await getUserSettings(teamId, dbClient)
-  if (!settings) {
-    throw new Error('User settings not found for team')
-  }
-
+  const settings = await getEffectiveEvaluationSettings(teamId, dbClient)
   const metrics = settings.evaluation_metrics
   const promptTemplate = settings.evaluation_prompt_template
 
   // Generate dynamic prompt
-  const prompt = generatePromptFromTemplate(promptTemplate, judge, deckText, metrics)
+  const prompt = generatePromptFromTemplate(
+    promptTemplate,
+    judge,
+    deckText,
+    metrics,
+    settings.guidance_prompt
+  )
   
   // Generate JSON schema for structured outputs
   const schema = generateEvaluationSchema(metrics)
@@ -416,7 +418,7 @@ export async function generateAllEvaluations(
     // Get deck info including team_id
     const { data: deck, error: deckError } = await dbClient
       .from('decks')
-      .select('extracted_text, file_url, team_id, enable_visual_analysis')
+      .select('extracted_text, file_url, team_id, enable_visual_analysis, content_type')
       .eq('deck_id', deckId)
       .single()
 
@@ -429,10 +431,13 @@ export async function generateAllEvaluations(
         ? options.visualAnalysis
         : (deck.enable_visual_analysis ?? false)
 
-    // If no extracted text or only whitespace, extract it directly using the PDF parser
     let deckText = deck.extracted_text
     const EMPTY_FALLBACK = 'No text could be extracted from the PDF. The file may be scanned or image-based. Please upload a text-based PDF or use OCR.'
-    if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0)) {
+
+    if (deck.content_type === 'video') {
+      const videoAnalysis = await ensureVideoAnalysisForDeck(deckId, dbClient)
+      deckText = videoAnalysis.evidenceText
+    } else if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0)) {
       try {
         // Import PDF parser and extract text directly
         // @ts-expect-error 555
@@ -599,6 +604,7 @@ export async function generateAllEvaluations(
         teamId: deck.team_id,
         deckText,
         fileUrl: deck.file_url,
+        llmModel: llmProvider,
         dbClient,
       })
     }

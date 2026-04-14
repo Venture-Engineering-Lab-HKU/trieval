@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
-import { LLMProviderSelector, LLM_CONFIGS } from '@/components/llm-provider-selector'
+import { LLMProviderSelector } from '@/components/llm-provider-selector'
 import { EvaluationAnalytics } from '@/components/evaluation-analytics'
 import { DynamicScoresDisplay } from '@/components/dynamic-scores-display'
 import { ReEvaluateModal } from '@/components/re-evaluate-modal'
 import type { LLMProvider, EvaluationMetric, VisualAnalysis } from '@/lib/types'
+import { isKnownLLMProvider, LLM_CONFIGS } from '@/lib/llm-providers'
 import { useRequireRole } from '@/hooks/use-require-role'
 import {
   Users,
@@ -111,6 +112,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const searchParams = useSearchParams()
   const autoGenerateRequested = searchParams.get('auto_generate') === '1'
   const autoGenerateTriggeredRef = useRef(false)
+  const defaultProviderLoadedRef = useRef(false)
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
   const [evaluations, setEvaluations] = useState<EvaluationWithJudge[]>([])
   const [loading, setLoading] = useState(true)
@@ -163,6 +165,31 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       }
     }
   }, [visualAnalysisEnabled, selectedLLMProvider, visionProviders])
+
+  useEffect(() => {
+    if (!authorized) return
+    if (defaultProviderLoadedRef.current) return
+
+    const loadDefaultProvider = async () => {
+      try {
+        const response = await authFetch('/api/settings/evaluation')
+        if (!response.ok) {
+          return
+        }
+
+        const data = await response.json()
+        if (isKnownLLMProvider(data.defaultLlmProvider)) {
+          setSelectedLLMProvider(data.defaultLlmProvider)
+        }
+      } catch (error) {
+        console.error('Failed to load default evaluation provider:', error)
+      } finally {
+        defaultProviderLoadedRef.current = true
+      }
+    }
+
+    void loadDefaultProvider()
+  }, [authorized])
 
   useEffect(() => {
     if (!authorized) return

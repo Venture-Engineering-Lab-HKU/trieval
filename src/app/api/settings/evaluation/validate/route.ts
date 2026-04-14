@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { validateMetrics, validatePromptTemplate } from '@/lib/settings-manager'
+import {
+  validateMetrics,
+  validatePromptTemplate,
+  validateVisualPromptTemplate,
+} from '@/lib/settings-manager'
+import { isKnownLLMProvider } from '@/lib/llm-providers'
 import { EvaluationMetric } from '@/lib/types'
 import { requireRole } from '@/lib/server-auth'
 
@@ -15,11 +20,13 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { metrics, promptTemplate } = body
+    const { metrics, promptTemplate, visualPromptTemplate, defaultLlmProvider } = body
 
     const results: {
       metricsValidation?: { valid: boolean; errors: string[]; warnings: string[] }
       promptValidation?: { valid: boolean; errors: string[]; warnings: string[] }
+      visualPromptValidation?: { valid: boolean; errors: string[]; warnings: string[] }
+      providerValidation?: { valid: boolean; errors: string[]; warnings: string[] }
     } = {}
 
     if (metrics) {
@@ -30,9 +37,21 @@ export async function POST(request: NextRequest) {
       results.promptValidation = validatePromptTemplate(promptTemplate as string)
     }
 
+    if (visualPromptTemplate) {
+      results.visualPromptValidation = validateVisualPromptTemplate(visualPromptTemplate as string)
+    }
+
+    if (defaultLlmProvider !== undefined) {
+      results.providerValidation = isKnownLLMProvider(defaultLlmProvider)
+        ? { valid: true, errors: [], warnings: [] }
+        : { valid: false, errors: ['Invalid LLM provider'], warnings: [] }
+    }
+
     const allValid =
       (!results.metricsValidation || results.metricsValidation.valid) &&
-      (!results.promptValidation || results.promptValidation.valid)
+      (!results.promptValidation || results.promptValidation.valid) &&
+      (!results.visualPromptValidation || results.visualPromptValidation.valid) &&
+      (!results.providerValidation || results.providerValidation.valid)
 
     return NextResponse.json({
       valid: allValid,

@@ -23,12 +23,14 @@ import {
   Gauge,
   PlayCircle,
   RefreshCw,
-  Upload,
   Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Table,
   TableBody,
@@ -37,21 +39,31 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
+import type { DeckContentType } from '@/lib/types'
+import { detectVideoProvider } from '@/lib/video-utils'
 import {
-  judgeMatchesComparisonTrack,
   resolveJudgeComparisonTracks,
   type ComparisonTrack,
 } from '@/lib/comparison-track'
+import {
+  getQueueDuplicateKey,
+  normalizeSubmissionFiles,
+  parseVideoLinkQueue,
+  type SubmissionQueueItem,
+  type UploadVersion,
+} from '@/lib/comparison-group-submissions'
 
 type GroupDetailsPayload = {
   group: {
     group_id: string
     name: string
     track: ComparisonTrack
+    judge_assignment_mode: 'fixed' | 'flexible' | 'all'
     status: 'draft' | 'running' | 'completed' | 'failed'
     llm_provider: string
     created_at: string
@@ -74,6 +86,8 @@ type GroupDetailsPayload = {
     deck_id: string
     team_name: string
     version: string
+    content_type: DeckContentType
+    source_type: 'upload' | 'external_url'
     status: string
     file_url?: string | null
     evaluations_count: number
@@ -83,6 +97,8 @@ type GroupDetailsPayload = {
     pass_rate: string
     rank: number | null
     created_at: string
+    video_analysis_status?: 'queued' | 'processing' | 'completed' | 'failed' | null
+    video_analysis_summary?: string | null
   }>
   totals: {
     total_decks: number
@@ -96,18 +112,6 @@ type GroupDetailsPayload = {
 }
 
 type RunMode = 'pending' | 'failed' | 'all'
-type UploadVersion = 'before' | 'after'
-type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
-
-type UploadQueueItem = {
-  id: string
-  file: File
-  teamNameGuess: string
-  version: UploadVersion
-  status: UploadStatus
-  deckId?: string
-  error?: string
-}
 
 type JudgeOption = {
   judge_id: string
@@ -136,6 +140,10 @@ const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }
   uploaded: { bg: 'rgba(175,221,229,0.35)', text: COLORS.dark, border: 'rgba(2,73,80,0.2)' },
   assigned: { bg: 'rgba(15,164,175,0.15)', text: COLORS.primary, border: 'rgba(2,73,80,0.2)' },
   evaluating: { bg: 'rgba(2,73,80,0.2)', text: COLORS.dark, border: 'rgba(2,73,80,0.35)' },
+  pending: { bg: 'rgba(175,221,229,0.32)', text: COLORS.dark, border: 'rgba(2,73,80,0.2)' },
+  uploading: { bg: 'rgba(15,164,175,0.14)', text: COLORS.primary, border: 'rgba(2,73,80,0.22)' },
+  processing: { bg: 'rgba(15,164,175,0.18)', text: COLORS.primary, border: 'rgba(2,73,80,0.22)' },
+  success: { bg: 'rgba(15,164,175,0.24)', text: COLORS.dark, border: 'rgba(2,73,80,0.3)' },
 }
 
 function compactLabel(value: string, max = 26): string {
@@ -144,39 +152,12 @@ function compactLabel(value: string, max = 26): string {
   return `${value.slice(0, max - 1)}…`
 }
 
-function getFileFingerprint(file: File): string {
-  return `${file.name}-${file.size}-${file.lastModified}`
+function formatContentTypeLabel(contentType: DeckContentType) {
+  return contentType === 'video' ? 'Video' : 'PDF'
 }
 
-function sanitizeTeamName(raw: string): string {
-  return raw
-    .replace(/\.[^.]+$/, '')
-    .replace(/[\-_]+(before|after)$/i, '')
-    .replace(/[\-_]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
-function inferVersionFromFilename(filename: string): UploadVersion {
-  const base = filename.replace(/\.[^.]+$/, '')
-  if (/(?:^|[\s_-])after$/i.test(base)) return 'after'
-  return 'before'
-}
-
-function normalizeFiles(files: FileList | null): UploadQueueItem[] {
-  if (!files) return []
-
-  const picked = Array.from(files).filter(
-    (file) => file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
-  )
-
-  return picked.map((file, index) => ({
-    id: `${getFileFingerprint(file)}-${Date.now()}-${index}`,
-    file,
-    teamNameGuess: sanitizeTeamName(file.name),
-    version: inferVersionFromFilename(file.name),
-    status: 'pending',
-  }))
+function hasResolvedTeamName(item: SubmissionQueueItem, defaultTeamName: string) {
+  return Boolean(item.teamName.trim() || defaultTeamName.trim())
 }
 
 function StatusPill({ status }: { status: string }) {
@@ -212,8 +193,12 @@ export default function ComparisonGroupDetailsPage({
   const [availableJudges, setAvailableJudges] = useState<JudgeOption[]>([])
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
 
-  const [uploadQueue, setUploadQueue] = useState<UploadQueueItem[]>([])
+  const [uploadQueue, setUploadQueue] = useState<SubmissionQueueItem[]>([])
+  const [defaultTeamName, setDefaultTeamName] = useState('')
+  const [defaultVersion, setDefaultVersion] = useState<UploadVersion>('before')
+  const [linkInput, setLinkInput] = useState('')
   const [uploadingDecks, setUploadingDecks] = useState(false)
+  const [retryingVideoAnalysis, setRetryingVideoAnalysis] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const initializedJudgeGroupIdRef = useRef<string | null>(null)
 
@@ -278,23 +263,15 @@ export default function ComparisonGroupDetailsPage({
   useEffect(() => {
     if (!payload) return
     if (initializedJudgeGroupIdRef.current === payload.group.group_id) return
-    setSelectedJudgeIds(payload.judges.map((judge) => judge.judge_id))
+    // Pre-select current fixed panel judges; leave empty for flexible/all modes
+    setSelectedJudgeIds(
+      payload.group.judge_assignment_mode === 'fixed'
+        ? payload.judges.map((judge) => judge.judge_id)
+        : []
+    )
     initializedJudgeGroupIdRef.current = payload.group.group_id
   }, [payload])
 
-  const trackMatchedJudges = useMemo(() => {
-    if (!payload) return [] as JudgeOption[]
-    return availableJudges.filter((judge) => judgeMatchesComparisonTrack(judge, payload.group.track))
-  }, [availableJudges, payload])
-
-  const trackMatchedJudgeIdSet = useMemo(
-    () => new Set(trackMatchedJudges.map((judge) => judge.judge_id)),
-    [trackMatchedJudges]
-  )
-
-  useEffect(() => {
-    setSelectedJudgeIds((prev) => prev.filter((judgeId) => trackMatchedJudgeIdSet.has(judgeId)))
-  }, [trackMatchedJudgeIdSet])
 
   const derived = useMemo(() => {
     if (!payload) {
@@ -403,20 +380,77 @@ export default function ComparisonGroupDetailsPage({
     [payload?.judges]
   )
 
-  const allSelectedJudgesTrackMatched = useMemo(
-    () => selectedJudgeIds.every((judgeId) => trackMatchedJudgeIdSet.has(judgeId)),
-    [selectedJudgeIds, trackMatchedJudgeIdSet]
-  )
-
   const judgeSelectionChanged = useMemo(() => {
-    if (selectedJudgeIds.length !== 3 || currentJudgeIds.length !== 3) return false
-    if (!allSelectedJudgesTrackMatched) return false
+    if (selectedJudgeIds.length === 0) return false
     const selected = [...selectedJudgeIds].sort().join(',')
     const current = [...currentJudgeIds].sort().join(',')
     return selected !== current
-  }, [selectedJudgeIds, currentJudgeIds, allSelectedJudgesTrackMatched])
+  }, [selectedJudgeIds, currentJudgeIds])
 
   const runLocked = payload?.group.status === 'running'
+
+  const readiness = useMemo(() => {
+    if (!payload) {
+      return {
+        readyToRun: 0,
+        analyzingVideos: 0,
+        failedVideoAnalysis: 0,
+        videoCount: 0,
+        pdfCount: 0,
+      }
+    }
+
+    let readyToRun = 0
+    let analyzingVideos = 0
+    let failedVideoAnalysis = 0
+    let videoCount = 0
+    let pdfCount = 0
+
+    for (const deck of payload.decks) {
+      const canRunByDeckStatus = deck.status === 'uploaded' || deck.status === 'assigned' || deck.status === 'failed'
+
+      if (deck.content_type === 'video') {
+        videoCount += 1
+
+        if (deck.video_analysis_status === 'completed' && canRunByDeckStatus) {
+          readyToRun += 1
+        } else if (deck.video_analysis_status === 'failed') {
+          failedVideoAnalysis += 1
+        } else if (deck.video_analysis_status === 'processing' || deck.video_analysis_status === 'queued' || !deck.video_analysis_status) {
+          analyzingVideos += 1
+        }
+
+        continue
+      }
+
+      pdfCount += 1
+      if (canRunByDeckStatus) {
+        readyToRun += 1
+      }
+    }
+
+    return {
+      readyToRun,
+      analyzingVideos,
+      failedVideoAnalysis,
+      videoCount,
+      pdfCount,
+    }
+  }, [payload])
+
+  const queueSummary = useMemo(() => {
+    return {
+      total: uploadQueue.length,
+      pdfCount: uploadQueue.filter((item) => item.contentType === 'pdf').length,
+      videoCount: uploadQueue.filter((item) => item.contentType === 'video').length,
+      readyCount: uploadQueue.filter(
+        (item) => item.status !== 'failed' && hasResolvedTeamName(item, defaultTeamName)
+      ).length,
+      needsTeamCount: uploadQueue.filter(
+        (item) => item.status !== 'failed' && !hasResolvedTeamName(item, defaultTeamName)
+      ).length,
+    }
+  }, [uploadQueue, defaultTeamName])
 
   const handleRun = async (mode: RunMode, judgeIds?: string[]) => {
     setRunningMode(mode)
@@ -470,44 +504,83 @@ export default function ComparisonGroupDetailsPage({
   }
 
   const toggleJudge = (judgeId: string) => {
-    setSelectedJudgeIds((prev) => {
-      if (!trackMatchedJudgeIdSet.has(judgeId)) {
-        toast.error(`Judge must match ${payload?.group.track || 'selected'} track`)
-        return prev
-      }
-      if (prev.includes(judgeId)) return prev.filter((id) => id !== judgeId)
-      if (prev.length >= 3) {
-        toast.error('You can select exactly 3 judges')
-        return prev
-      }
-      return [...prev, judgeId]
-    })
+    setSelectedJudgeIds((prev) =>
+      prev.includes(judgeId) ? prev.filter((id) => id !== judgeId) : [...prev, judgeId]
+    )
   }
 
-  const setQueueStatus = (id: string, patch: Partial<UploadQueueItem>) => {
+  const setQueueStatus = (id: string, patch: Partial<SubmissionQueueItem>) => {
     setUploadQueue((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)))
   }
 
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault()
+  }
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    handleFiles(e.dataTransfer.files)
+  }
+
   const handleFiles = (files: FileList | null) => {
-    const normalized = normalizeFiles(files)
+    const normalized = normalizeSubmissionFiles(files)
     if (normalized.length === 0) {
-      toast('Please select at least one PDF file')
+      toast.error('Select PDF or video files')
       return
     }
 
-    const existing = new Set(uploadQueue.map((item) => getFileFingerprint(item.file)))
-    const uniqueToAdd = normalized.filter((item) => !existing.has(getFileFingerprint(item.file)))
+    const existing = new Set(uploadQueue.map(getQueueDuplicateKey))
+    const uniqueToAdd = normalized
+      .map((item) => ({
+        ...item,
+        teamName: item.teamName || defaultTeamName.trim(),
+        version: item.version || defaultVersion,
+      }))
+      .filter((item) => !existing.has(getQueueDuplicateKey(item)))
 
     if (uniqueToAdd.length === 0) {
-      toast('These file(s) are already in the queue')
+      toast.error('These submissions are already in the queue')
       return
     }
 
     if (uniqueToAdd.length < normalized.length) {
-      toast('Some duplicate files were skipped')
+      toast('Some duplicate submissions were skipped')
     }
 
     setUploadQueue((prev) => [...prev, ...uniqueToAdd])
+  }
+
+  const handleAddLinks = () => {
+    const normalized = parseVideoLinkQueue(linkInput, {
+      teamName: defaultTeamName.trim(),
+      version: defaultVersion,
+    })
+
+    if (normalized.length === 0) {
+      toast.error('Paste at least one video link')
+      return
+    }
+
+    const existing = new Set(uploadQueue.map(getQueueDuplicateKey))
+    const uniqueToAdd = normalized.filter((item) => !existing.has(getQueueDuplicateKey(item)))
+
+    if (uniqueToAdd.length === 0) {
+      toast.error('These submissions are already in the queue')
+      return
+    }
+
+    if (uniqueToAdd.length < normalized.length) {
+      toast('Some duplicate submissions were skipped')
+    }
+
+    setUploadQueue((prev) => [...prev, ...uniqueToAdd])
+    setLinkInput('')
+  }
+
+  const updateQueueItem = (id: string, patch: Partial<SubmissionQueueItem>) => {
+    setUploadQueue((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item))
+    )
   }
 
   const removeQueueItem = (id: string) => {
@@ -519,6 +592,7 @@ export default function ComparisonGroupDetailsPage({
 
   const clearQueue = () => {
     setUploadQueue([])
+    setLinkInput('')
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
@@ -552,11 +626,152 @@ export default function ComparisonGroupDetailsPage({
     return newTeam.team_id
   }
 
+  const createSubmissionForQueueItem = async (
+    item: SubmissionQueueItem,
+    index: number,
+    teamCache: Map<string, string>
+  ) => {
+    if (!payload) {
+      throw new Error('Comparison group is not loaded')
+    }
+
+    const resolvedTeamName = item.teamName.trim() || defaultTeamName.trim()
+    if (!resolvedTeamName) {
+      throw new Error('Team name is required')
+    }
+
+    const cachedTeamId = teamCache.get(resolvedTeamName)
+    const teamId = cachedTeamId || (await createOrGetTeamId(resolvedTeamName))
+    teamCache.set(resolvedTeamName, teamId)
+
+    if (item.sourceKind === 'file' && item.file) {
+      const folder = item.contentType === 'video' ? 'videos' : 'pdfs'
+      const extension =
+        item.originalFilename?.split('.').pop()?.toLowerCase() ||
+        (item.contentType === 'video' ? 'mp4' : 'pdf')
+      const storagePath = `comparison-groups/${payload.group.group_id}/${folder}/${teamId}-${item.version}-${Date.now()}-${index}.${extension}`
+
+      const { error: uploadError } = await supabase.storage
+        .from('pitch-decks')
+        .upload(storagePath, item.file)
+
+      if (uploadError) {
+        throw new Error(uploadError.message || 'Storage upload failed')
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('pitch-decks')
+        .getPublicUrl(storagePath)
+
+      const { data: deck, error: deckError } = await supabase
+        .from('decks')
+        .insert({
+          team_id: teamId,
+          version: item.version,
+          file_url: urlData.publicUrl,
+          status: 'uploaded',
+          requested_evaluation_mode: 'ai',
+          comparison_group_id: payload.group.group_id,
+          enable_visual_analysis: false,
+          content_type: item.contentType,
+          source_type: 'upload',
+        })
+        .select('deck_id')
+        .single()
+
+      if (deckError || !deck?.deck_id) {
+        throw new Error(deckError?.message || 'Failed to create submission row')
+      }
+
+      if (item.contentType === 'video') {
+        const { error: videoAssetError } = await supabase
+          .from('video_assets')
+          .insert({
+            deck_id: deck.deck_id,
+            source_type: 'upload',
+            source_url: urlData.publicUrl,
+            normalized_source_url: urlData.publicUrl,
+            storage_bucket: 'pitch-decks',
+            storage_path: storagePath,
+            original_filename: item.originalFilename || item.file.name,
+            mime_type: item.mimeType || item.file.type || 'video/mp4',
+            size_bytes: item.file.size,
+            provider: 'direct',
+          })
+
+        if (videoAssetError) {
+          throw new Error(videoAssetError.message || 'Failed to save video metadata')
+        }
+
+        authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
+          method: 'POST',
+        }).catch((error) => {
+          console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
+        })
+      } else {
+        authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
+          method: 'POST',
+        }).catch((error) => {
+          console.error(`Background extraction failed for ${deck.deck_id}:`, error)
+        })
+      }
+
+      return deck.deck_id
+    }
+
+    if (!item.normalizedUrl || !item.url) {
+      throw new Error('Video link is invalid')
+    }
+
+    const { data: deck, error: deckError } = await supabase
+      .from('decks')
+      .insert({
+        team_id: teamId,
+        version: item.version,
+        file_url: item.normalizedUrl,
+        status: 'uploaded',
+        requested_evaluation_mode: 'ai',
+        comparison_group_id: payload.group.group_id,
+        enable_visual_analysis: false,
+        content_type: 'video',
+        source_type: 'external_url',
+      })
+      .select('deck_id')
+      .single()
+
+    if (deckError || !deck?.deck_id) {
+      throw new Error(deckError?.message || 'Failed to create submission row')
+    }
+
+    const { error: videoAssetError } = await supabase
+      .from('video_assets')
+      .insert({
+        deck_id: deck.deck_id,
+        source_type: 'external_url',
+        source_url: item.url,
+        normalized_source_url: item.normalizedUrl,
+        original_filename: item.sourceLabel,
+        provider: detectVideoProvider(item.normalizedUrl),
+      })
+
+    if (videoAssetError) {
+      throw new Error(videoAssetError.message || 'Failed to save video metadata')
+    }
+
+    authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
+      method: 'POST',
+    }).catch((error) => {
+      console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
+    })
+
+    return deck.deck_id
+  }
+
   const handleUploadExtraDecks = async () => {
     if (!payload) return
 
     if (uploadQueue.length === 0) {
-      toast.error('Please add PDF files first')
+      toast.error('Add at least one submission first')
       return
     }
 
@@ -567,60 +782,15 @@ export default function ComparisonGroupDetailsPage({
 
       for (let index = 0; index < uploadQueue.length; index += 1) {
         const item = uploadQueue[index]
-        const resolvedTeamName = item.teamNameGuess
-
-        if (!resolvedTeamName) {
-          setQueueStatus(item.id, { status: 'failed', error: 'Missing team name from filename' })
-          continue
-        }
-
         setQueueStatus(item.id, { status: 'uploading', error: undefined })
 
         try {
-          const cachedTeamId = teamCache.get(resolvedTeamName)
-          const teamId = cachedTeamId || (await createOrGetTeamId(resolvedTeamName))
-          teamCache.set(resolvedTeamName, teamId)
-
-          const fileName = `comparison-groups/${payload.group.group_id}/${teamId}-${item.version}-${Date.now()}-${index}.pdf`
-
-          const { error: uploadError } = await supabase.storage
-            .from('pitch-decks')
-            .upload(fileName, item.file)
-
-          if (uploadError) {
-            throw new Error(uploadError.message || 'Storage upload failed')
-          }
-
-          const { data: urlData } = supabase.storage
-            .from('pitch-decks')
-            .getPublicUrl(fileName)
-
-          const { data: deck, error: deckError } = await supabase
-            .from('decks')
-            .insert({
-              team_id: teamId,
-              version: item.version,
-              file_url: urlData.publicUrl,
-              status: 'uploaded',
-              requested_evaluation_mode: 'ai',
-              comparison_group_id: payload.group.group_id,
-              enable_visual_analysis: false,
-            })
-            .select('deck_id')
-            .single()
-
-          if (deckError || !deck?.deck_id) {
-            throw new Error(deckError?.message || 'Failed to create deck row')
-          }
-
-          authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
-            method: 'POST',
-          }).catch((error) => {
-            console.error(`Background extraction failed for ${deck.deck_id}:`, error)
-          })
-
+          const deckId = await createSubmissionForQueueItem(item, index, teamCache)
           successCount += 1
-          setQueueStatus(item.id, { status: 'success', deckId: deck.deck_id })
+          setQueueStatus(item.id, {
+            status: item.contentType === 'video' ? 'processing' : 'success',
+            deckId,
+          })
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Unknown upload error'
           setQueueStatus(item.id, { status: 'failed', error: message })
@@ -628,12 +798,53 @@ export default function ComparisonGroupDetailsPage({
       }
 
       if (successCount > 0) {
-        toast.success(`Added ${successCount} deck${successCount > 1 ? 's' : ''} to group`)
+        toast.success(`Added ${successCount} submission${successCount > 1 ? 's' : ''} to this group`)
       }
 
       await loadGroup(false)
     } finally {
       setUploadingDecks(false)
+    }
+  }
+
+  const handleRetryFailedVideoAnalysis = async () => {
+    if (!payload) return
+
+    const failedVideoDeckIds = payload.decks
+      .filter(
+        (deck) => deck.content_type === 'video' && deck.video_analysis_status === 'failed'
+      )
+      .map((deck) => deck.deck_id)
+
+    if (failedVideoDeckIds.length === 0) {
+      toast.error('No failed video analyses to retry')
+      return
+    }
+
+    setRetryingVideoAnalysis(true)
+    try {
+      const results = await Promise.allSettled(
+        failedVideoDeckIds.map((deckId) =>
+          authFetch(`/api/decks/${deckId}/analyze-video`, {
+            method: 'POST',
+          })
+        )
+      )
+
+      const failedRequests = results.filter((result) => {
+        if (result.status === 'rejected') return true
+        return !result.value.ok
+      })
+
+      if (failedRequests.length > 0) {
+        toast.error(`Retried ${failedVideoDeckIds.length} videos, but ${failedRequests.length} could not be queued`)
+      } else {
+        toast.success(`Retried ${failedVideoDeckIds.length} failed video ${failedVideoDeckIds.length === 1 ? 'analysis' : 'analyses'}`)
+      }
+
+      await loadGroup(false)
+    } finally {
+      setRetryingVideoAnalysis(false)
     }
   }
 
@@ -663,6 +874,9 @@ export default function ComparisonGroupDetailsPage({
                 <div className="flex items-center gap-2">
                   <h1 className="text-3xl font-bold" style={{ color: COLORS.dark }}>{payload.group.name}</h1>
                   <StatusPill status={payload.group.status} />
+                  <Badge variant="outline">
+                    {payload.group.judge_assignment_mode === 'fixed' ? 'Fixed panel' : 'Flexible assignment'}
+                  </Badge>
                 </div>
                 <p className="mt-2 text-sm text-gray-600">
                   Group ID: {payload.group.group_id} • Track: {payload.group.track} • Model: {payload.group.llm_provider}
@@ -701,12 +915,12 @@ export default function ComparisonGroupDetailsPage({
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() => handleRun('pending')}
-                disabled={runningMode !== null || runLocked || payload.totals.total_decks === 0}
+                disabled={runningMode !== null || runLocked || readiness.readyToRun === 0}
                 className="text-white"
                 style={{ backgroundColor: COLORS.primary }}
               >
                 <PlayCircle className="h-4 w-4 mr-2" />
-                {runningMode === 'pending' ? 'Starting...' : 'Evaluate Pending'}
+                {runningMode === 'pending' ? 'Starting...' : 'Run Ready Submissions'}
               </Button>
               <Button
                 onClick={() => handleRun('failed')}
@@ -715,7 +929,16 @@ export default function ComparisonGroupDetailsPage({
                 style={{ backgroundColor: COLORS.accent }}
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
-                {runningMode === 'failed' ? 'Starting...' : 'Re-Evaluate Failed'}
+                {runningMode === 'failed' ? 'Starting...' : 'Retry Failed Evaluations'}
+              </Button>
+              <Button
+                onClick={handleRetryFailedVideoAnalysis}
+                disabled={retryingVideoAnalysis || readiness.failedVideoAnalysis === 0}
+                variant="outline"
+                className="border-[#024950] text-[#024950]"
+              >
+                <RefreshCw className="h-4 w-4 mr-2" />
+                {retryingVideoAnalysis ? 'Queueing...' : 'Retry Failed Video Analysis'}
               </Button>
               <Button
                 onClick={() => handleRun('all')}
@@ -726,6 +949,16 @@ export default function ComparisonGroupDetailsPage({
                 <RefreshCw className="h-4 w-4 mr-2" />
                 {runningMode === 'all' ? 'Starting...' : 'Re-Evaluate All'}
               </Button>
+            </div>
+
+            <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3 text-sm text-gray-600">
+              <span className="font-medium text-[#003135]">{readiness.readyToRun}</span> ready to run
+              {' • '}
+              <span className="font-medium text-[#003135]">{readiness.videoCount}</span> video
+              {' • '}
+              <span className="font-medium text-[#003135]">{readiness.analyzingVideos}</span> analyzing
+              {' • '}
+              <span className="font-medium text-[#003135]">{readiness.failedVideoAnalysis}</span> failed video analysis
             </div>
           </CardContent>
         </Card>
@@ -906,19 +1139,21 @@ export default function ComparisonGroupDetailsPage({
 
         <Card className="border border-[#AFDDE5] shadow-sm">
           <CardHeader>
-            <CardTitle style={{ color: COLORS.dark }}>Ranking and Scores</CardTitle>
-            <CardDescription>Full table with quick actions.</CardDescription>
+            <CardTitle style={{ color: COLORS.dark }}>Submissions</CardTitle>
+            <CardDescription>Mixed PDF and video queue with analysis and evaluation state.</CardDescription>
           </CardHeader>
           <CardContent className="p-0">
             {payload.decks.length === 0 ? (
-              <div className="px-6 py-8 text-sm text-gray-600">No decks in this group yet.</div>
+              <div className="px-6 py-8 text-sm text-gray-600">No submissions in this group yet.</div>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow style={{ backgroundColor: COLORS.primary }}>
                     <TableHead className="text-white">Rank</TableHead>
                     <TableHead className="text-white">Team</TableHead>
+                    <TableHead className="text-white">Type</TableHead>
                     <TableHead className="text-white">Version</TableHead>
+                    <TableHead className="text-white">Analysis</TableHead>
                     <TableHead className="text-white">Status</TableHead>
                     <TableHead className="text-white">Avg Score</TableHead>
                     <TableHead className="text-white">Pass/Fail</TableHead>
@@ -934,7 +1169,26 @@ export default function ComparisonGroupDetailsPage({
                         {compactLabel(deck.team_name, 44)}
                       </TableCell>
                       <TableCell>
+                        <Badge variant="outline">
+                          {deck.content_type === 'video' ? 'Video' : 'PDF'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
                         <Badge variant="outline">{deck.version}</Badge>
+                      </TableCell>
+                      <TableCell>
+                        {deck.content_type === 'video' ? (
+                          <div className="space-y-1">
+                            <StatusPill status={deck.video_analysis_status || 'queued'} />
+                            {deck.video_analysis_summary && (
+                              <div className="max-w-[220px] truncate text-xs text-gray-500" title={deck.video_analysis_summary}>
+                                {deck.video_analysis_summary}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-sm text-gray-500">Not needed</span>
+                        )}
                       </TableCell>
                       <TableCell>
                         <StatusPill status={deck.status} />
@@ -946,7 +1200,9 @@ export default function ComparisonGroupDetailsPage({
                         <div className="flex items-center gap-2">
                           {deck.file_url && (
                             <a href={deck.file_url} target="_blank" rel="noreferrer">
-                              <Button size="sm" variant="outline" className="border-[#024950] text-[#024950]">View PDF</Button>
+                              <Button size="sm" variant="outline" className="border-[#024950] text-[#024950]">
+                                {deck.content_type === 'video' ? 'Open Source' : 'View PDF'}
+                              </Button>
                             </a>
                           )}
                           <Link href={`/decks/${deck.deck_id}/results`}>
@@ -964,158 +1220,174 @@ export default function ComparisonGroupDetailsPage({
           </CardContent>
         </Card>
 
-        <Card className="border border-[#AFDDE5] shadow-sm">
-          <CardHeader>
-            <CardTitle style={{ color: COLORS.dark }}>Judge Panel and Re-Evaluation</CardTitle>
-            <CardDescription>
-              Select 3 judges for <span className="font-semibold">{payload.group.track}</span> and apply them while re-evaluating all decks.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {payload.judges.map((judge) => (
-                <div key={judge.judge_id} className="rounded-md border border-[#AFDDE5] p-3 bg-white">
-                  <div className="text-xs text-gray-500">{judge.panel_name}</div>
-                  <div className="text-sm font-medium">{judge.name}</div>
-                  <div className="text-xs text-gray-500">
-                    {judge.judge_id} • workload {judge.current_workload || 0}
-                  </div>
-                  <div className="text-xs text-gray-500">
-                    {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
-                  </div>
-                  <div className="text-xs text-gray-500">
-                    {judge.expertise || 'General expertise'} • {judge.years_in_vc || 0} years VC
-                  </div>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {(judge.comparison_tracks || []).map((track) => (
-                      <Badge key={`${judge.judge_id}-${track}`} variant="outline" className="text-[10px] px-1.5 py-0.5">
-                        {track}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium" style={{ color: COLORS.dark }}>
-                  Pick 3 judges for {payload.group.track} ({selectedJudgeIds.length}/3)
-                </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedJudgeIds(currentJudgeIds)}
-                  className="border-[#024950] text-[#024950]"
-                >
-                  Reset to Current Panel
-                </Button>
-              </div>
-              <p className="mt-1 text-xs text-gray-500">
-                Showing {trackMatchedJudges.length} judges tagged for {payload.group.track}.
-              </p>
-              <div className="mt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-auto pr-1">
-                {trackMatchedJudges.map((judge) => {
-                  const selected = selectedJudgeIds.includes(judge.judge_id)
-                  return (
-                    <button
-                      key={judge.judge_id}
-                      type="button"
-                      onClick={() => toggleJudge(judge.judge_id)}
-                      className={`rounded-md border px-3 py-2 text-left transition-colors ${
-                        selected
-                          ? 'border-[#024950] bg-[#AFDDE5]/40'
-                          : 'border-gray-200 bg-white hover:border-[#AFDDE5]'
-                      }`}
-                    >
+        {payload.group.judge_assignment_mode === 'fixed' ? (
+          <Card className="border border-[#AFDDE5] shadow-sm">
+            <CardHeader>
+              <CardTitle style={{ color: COLORS.dark }}>Judge Panel</CardTitle>
+              <CardDescription>
+                Current panel has {payload.judges.length} judge{payload.judges.length !== 1 ? 's' : ''}. Select a new set below and re-evaluate all decks.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Current panel */}
+              {payload.judges.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {payload.judges.map((judge) => (
+                    <div key={judge.judge_id} className="rounded-md border border-[#AFDDE5] p-3 bg-white">
+                      <div className="text-xs text-gray-500">{judge.panel_name}</div>
                       <div className="text-sm font-medium">{judge.name}</div>
-                      <div className="text-xs text-gray-500">
-                        {judge.judge_id} • workload {judge.current_workload || 0}
-                      </div>
                       <div className="text-xs text-gray-500">
                         {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
                       </div>
                       <div className="text-xs text-gray-500">
-                        {judge.expertise || 'General expertise'} • {judge.years_in_vc || 0} years VC
+                        {judge.expertise || 'General'} • {judge.years_in_vc || 0} yrs VC
                       </div>
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {(judge.comparison_tracks || []).map((track) => (
-                          <Badge key={`${judge.judge_id}-${track}`} variant="outline" className="text-[10px] px-1.5 py-0.5">
-                            {track}
-                          </Badge>
-                        ))}
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-              {trackMatchedJudges.length === 0 && (
-                <p className="mt-2 text-xs text-red-600">
-                  No judges currently tagged for {payload.group.track}. Update judge track tags first.
-                </p>
+                    </div>
+                  ))}
+                </div>
               )}
-            </div>
 
-            <div className="flex flex-wrap gap-2">
-              {selectedJudgeIds.map((judgeId, index) => {
-                const judge = availableJudges.find((item) => item.judge_id === judgeId)
-                return (
-                  <span
-                    key={judgeId}
-                    className="inline-flex items-center rounded-full border border-[#024950]/30 bg-[#AFDDE5]/45 px-3 py-1 text-xs"
-                    style={{ color: COLORS.dark }}
-                  >
-                    Panel {index + 1}: {judge?.name || judgeId}
-                  </span>
-                )
-              })}
-            </div>
+              {/* Judge selector */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-sm font-medium" style={{ color: COLORS.dark }}>
+                    Select judges ({selectedJudgeIds.length} selected)
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(availableJudges.map((j) => j.judge_id))} className="text-xs h-7 border-[#024950] text-[#024950]">
+                      All
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(currentJudgeIds)} className="text-xs h-7 border-[#024950] text-[#024950]">
+                      Reset
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds([])} className="text-xs h-7">
+                      Clear
+                    </Button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-auto pr-1">
+                  {availableJudges.map((judge) => {
+                    const selected = selectedJudgeIds.includes(judge.judge_id)
+                    return (
+                      <button
+                        key={judge.judge_id}
+                        type="button"
+                        onClick={() => toggleJudge(judge.judge_id)}
+                        className={`rounded-md border px-3 py-2 text-left transition-colors ${
+                          selected
+                            ? 'border-[#024950] bg-[#AFDDE5]/40'
+                            : 'border-gray-200 bg-white hover:border-[#AFDDE5]'
+                        }`}
+                      >
+                        <div className="text-sm font-medium">{judge.name}</div>
+                        <div className="text-xs text-gray-500">
+                          workload {judge.current_workload || 0}
+                          {(judge.comparison_tracks || []).length > 0 ? ` • ${(judge.comparison_tracks || []).join(', ')}` : ''}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
 
-            <Button
-              onClick={() => handleRun('all', selectedJudgeIds)}
-              disabled={
-                runningMode !== null ||
-                runLocked ||
-                selectedJudgeIds.length !== 3 ||
-                !allSelectedJudgesTrackMatched ||
-                !judgeSelectionChanged
-              }
-              className="text-white"
-              style={{ backgroundColor: COLORS.primary }}
-            >
-              <Users className="h-4 w-4 mr-2" />
-              {runningMode === 'all' ? 'Starting...' : 'Apply Selected Judges + Re-Evaluate All'}
-            </Button>
-          </CardContent>
-        </Card>
+              {selectedJudgeIds.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedJudgeIds.map((judgeId, index) => {
+                    const judge = availableJudges.find((item) => item.judge_id === judgeId)
+                    return (
+                      <span
+                        key={judgeId}
+                        className="inline-flex items-center rounded-full border border-[#024950]/30 bg-[#AFDDE5]/45 px-2.5 py-0.5 text-xs"
+                        style={{ color: COLORS.dark }}
+                      >
+                        {index + 1}. {judge?.name || judgeId}
+                      </span>
+                    )
+                  })}
+                </div>
+              )}
+
+              <Button
+                onClick={() => handleRun('all', selectedJudgeIds)}
+                disabled={
+                  runningMode !== null ||
+                  runLocked ||
+                  selectedJudgeIds.length === 0 ||
+                  !judgeSelectionChanged
+                }
+                className="text-white"
+                style={{ backgroundColor: COLORS.primary }}
+              >
+                <Users className="h-4 w-4 mr-2" />
+                {runningMode === 'all' ? 'Starting...' : `Apply ${selectedJudgeIds.length} Judge${selectedJudgeIds.length !== 1 ? 's' : ''} + Re-Evaluate All`}
+              </Button>
+            </CardContent>
+          </Card>
+        ) : payload.group.judge_assignment_mode === 'all' ? (
+          <Card className="border border-[#AFDDE5] shadow-sm">
+            <CardHeader>
+              <CardTitle style={{ color: COLORS.dark }}>All Judges Mode</CardTitle>
+              <CardDescription>
+                Every judge in the system evaluates every submission in this group.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-gray-600">
+              <div className="rounded-md border border-[#024950] bg-[#EAF4F5] px-4 py-3 font-medium text-[#003135]">
+                {availableJudges.length} judges will be assigned to each deck when you run evaluations.
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border border-[#AFDDE5] shadow-sm">
+            <CardHeader>
+              <CardTitle style={{ color: COLORS.dark }}>Flexible Judge Assignment</CardTitle>
+              <CardDescription>
+                Judges are auto-assigned per deck within the <span className="font-semibold">{payload.group.track}</span> track.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-gray-600">
+              <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3">
+                Pending and failed runs reuse existing AI assignments. Decks without assignments receive 3 auto-selected judges when the run starts.
+              </div>
+              <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3">
+                Available judges: <span className="font-semibold" style={{ color: COLORS.dark }}>{availableJudges.length}</span>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <Card className="border border-[#AFDDE5] shadow-sm">
           <CardHeader>
-            <CardTitle style={{ color: COLORS.dark }}>Add PDFs to This Group</CardTitle>
+            <CardTitle style={{ color: COLORS.dark }}>Add Submissions</CardTitle>
             <CardDescription>
-              Add extra decks later without creating a new group. File names are used as team names.
+              Add files or paste links. Team names and versions stay editable in the queue below.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-5">
             <input
               ref={fileInputRef}
               type="file"
-              accept="application/pdf,.pdf"
+              accept="application/pdf,.pdf,video/*,.mp4,.mov,.webm,.m4v"
               multiple
               className="hidden"
               onChange={(event) => handleFiles(event.target.files)}
             />
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
               <Button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
                 variant="outline"
                 className="border-[#024950] text-[#024950]"
               >
-                <Upload className="h-4 w-4 mr-2" />
-                Add PDF Files
+                Choose Files
               </Button>
+              <span className="text-sm text-gray-600">PDFs and video files are both supported.</span>
               {uploadQueue.length > 0 && (
                 <Button
                   type="button"
@@ -1126,46 +1398,159 @@ export default function ComparisonGroupDetailsPage({
                   Clear Queue
                 </Button>
               )}
-              <Button
-                type="button"
-                onClick={handleUploadExtraDecks}
-                disabled={uploadQueue.length === 0 || uploadingDecks}
-                className="text-white"
-                style={{ backgroundColor: COLORS.accent }}
-              >
-                {uploadingDecks ? 'Uploading...' : 'Upload to Group'}
-              </Button>
+            </div>
+
+            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px]">
+              <div className="space-y-2">
+                <Label htmlFor="detail-group-links">Paste Video Links</Label>
+                <Textarea
+                  id="detail-group-links"
+                  value={linkInput}
+                  onChange={(event) => setLinkInput(event.target.value)}
+                  placeholder={'https://www.youtube.com/watch?v=...\nhttps://example.com/demo.mp4'}
+                  rows={4}
+                />
+                <p className="text-xs text-gray-500">
+                  Paste one link per line. Edit team names in the queue below.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="detail-default-team">Default Team Name (Optional)</Label>
+                  <Input
+                    id="detail-default-team"
+                    value={defaultTeamName}
+                    onChange={(event) => setDefaultTeamName(event.target.value)}
+                    placeholder="Used when a row has no team name"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Default Version</Label>
+                  <Select
+                    value={defaultVersion}
+                    onValueChange={(value) => setDefaultVersion(value as UploadVersion)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select version" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="before">Before</SelectItem>
+                      <SelectItem value="after">After</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleAddLinks}
+                  className="w-full border-[#024950] text-[#024950]"
+                >
+                  Add Links
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+              <span>{queueSummary.total} queued</span>
+              <span>{queueSummary.pdfCount} PDF</span>
+              <span>{queueSummary.videoCount} video</span>
+              <span>{queueSummary.readyCount} ready</span>
+              {queueSummary.needsTeamCount > 0 && <span>{queueSummary.needsTeamCount} need team names</span>}
             </div>
 
             {uploadQueue.length > 0 && (
-              <div className="max-h-64 overflow-auto border rounded-md bg-white divide-y">
-                {uploadQueue.map((item) => (
-                  <div key={item.id} className="px-3 py-2 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium truncate">{item.file.name}</p>
-                      <p className="text-xs text-gray-500">
-                        Team: {item.teamNameGuess || 'Unknown'} • Version: {item.version}
-                      </p>
-                      {item.error && <p className="text-xs text-gray-600">{item.error}</p>}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <StatusPill status={item.status} />
-                      {!uploadingDecks && (
+              <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <div className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] gap-3 border-b bg-gray-50 px-4 py-3 text-xs font-medium uppercase tracking-wide text-gray-500">
+                  <div>Type</div>
+                  <div>Source</div>
+                  <div>Team</div>
+                  <div>Version</div>
+                  <div>Status</div>
+                  <div />
+                </div>
+                <div className="max-h-[420px] overflow-y-auto divide-y">
+                  {uploadQueue.map((item) => (
+                    <div
+                      key={item.id}
+                      className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] items-center gap-3 px-4 py-3"
+                    >
+                      <div>
+                        <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-[#003135]">
+                          {item.sourceLabel}
+                        </div>
+                        {item.error && (
+                          <div className="mt-1 text-xs text-red-600">{item.error}</div>
+                        )}
+                      </div>
+                      <Input
+                        value={item.teamName}
+                        className={!hasResolvedTeamName(item, defaultTeamName) ? 'border-red-300 focus-visible:ring-red-200' : undefined}
+                        onChange={(event) =>
+                          updateQueueItem(item.id, {
+                            teamName: event.target.value,
+                            status: 'pending',
+                            error: undefined,
+                          })
+                        }
+                        placeholder="Team name"
+                      />
+                      <Select
+                        value={item.version}
+                        onValueChange={(value) =>
+                          updateQueueItem(item.id, {
+                            version: value as UploadVersion,
+                            status: 'pending',
+                          })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Version" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="before">Before</SelectItem>
+                          <SelectItem value="after">After</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <div>
+                        {!hasResolvedTeamName(item, defaultTeamName) ? (
+                          <span className="inline-flex items-center rounded-full border border-[#C98B84] bg-[#FDECEC] px-2 py-0.5 text-xs font-medium text-[#8A2E21]">
+                            needs team
+                          </span>
+                        ) : (
+                          <StatusPill status={item.status} />
+                        )}
+                      </div>
+                      <div className="text-right">
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="border-[#024950] text-[#024950]"
                           onClick={() => removeQueueItem(item.id)}
+                          disabled={uploadingDecks}
                         >
                           Remove
                         </Button>
-                      )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
+
+            <div className="border-t border-gray-200 pt-5">
+              <Button
+                type="button"
+                onClick={handleUploadExtraDecks}
+                disabled={uploadQueue.length === 0 || uploadingDecks || queueSummary.readyCount === 0}
+                className="text-white"
+                style={{ backgroundColor: COLORS.accent }}
+              >
+                {uploadingDecks ? 'Adding Submissions...' : 'Add Submissions to Group'}
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

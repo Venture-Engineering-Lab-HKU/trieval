@@ -30,32 +30,49 @@ export function generatePromptFromTemplate(
   template: string,
   judge: Judge,
   deckContent: string,
-  metrics: EvaluationMetric[]
+  metrics: EvaluationMetric[],
+  guidancePrompt: string = ''
 ): string {
   const criteriaList = generateCriteriaList(metrics)
 
   // Generate example JSON with actual criterion IDs
   const exampleScoresJson = generateExampleScoresJson(metrics)
+  const traits = judge?.traits || {}
+  const judgePromptOverride = typeof traits.prompt_override === 'string'
+    ? traits.prompt_override.trim()
+    : ''
+  const resolvedGuidancePrompt = guidancePrompt.trim()
+  const placeholderMap: Record<string, string> = {
+    judge_name: judge.name || 'Anonymous Judge',
+    judge_title: judge.title || 'Venture Capitalist',
+    judge_firm: judge.firm || 'Venture Capital Firm',
+    judge_years: String(judge.years_in_vc || 5),
+    judge_expertise: judge.expertise || 'General',
+    judge_personality: judge.personality || 'Analytical',
+    judge_investment_strategy: judge.investment_strategy || 'Balanced growth and value',
+    judge_traits: JSON.stringify(judge.traits || {}),
+    criteria_list: criteriaList,
+    deck_content: deckContent,
+    guidance_prompt: resolvedGuidancePrompt || 'No additional global guidance provided.',
+    example_scores_json: exampleScoresJson,
+  }
+
+  const replacePlaceholders = (value: string): string =>
+    value.replace(/\{\{(\w+)\}\}/g, (_, placeholder: string) => {
+      return placeholderMap[placeholder] ?? `{{${placeholder}}}`
+    })
 
   // Replace all placeholders
-  let prompt = template
-    .replace(/\{\{judge_name\}\}/g, judge.name || 'Anonymous Judge')
-    .replace(/\{\{judge_title\}\}/g, judge.title || 'Venture Capitalist')
-    .replace(/\{\{judge_firm\}\}/g, judge.firm || 'Venture Capital Firm')
-    .replace(/\{\{judge_years\}\}/g, String(judge.years_in_vc || 5))
-    .replace(/\{\{judge_expertise\}\}/g, judge.expertise || 'General')
-    .replace(/\{\{judge_personality\}\}/g, judge.personality || 'Analytical')
-    .replace(
-      /\{\{judge_investment_strategy\}\}/g,
-      judge.investment_strategy || 'Balanced growth and value'
-    )
-    .replace(
-      /\{\{judge_traits\}\}/g,
-      JSON.stringify(judge.traits || {})
-    )
-    .replace(/\{\{criteria_list\}\}/g, criteriaList)
-    .replace(/\{\{deck_content\}\}/g, deckContent)
-    .replace(/\{\{example_scores_json\}\}/g, exampleScoresJson)
+  let prompt = replacePlaceholders(template)
+
+  if (judgePromptOverride.length > 0) {
+    const renderedJudgePrompt = replacePlaceholders(judgePromptOverride)
+    prompt = `${renderedJudgePrompt}\n\n${prompt}`
+  }
+
+  if (resolvedGuidancePrompt && !template.includes('{{guidance_prompt}}')) {
+    prompt = `${prompt}\n\nGlobal guidance:\n${resolvedGuidancePrompt}`
+  }
 
   if (!prompt.includes('Language handling:')) {
     prompt = `${prompt}\n\n${LANGUAGE_HANDLING_ADDENDUM}`

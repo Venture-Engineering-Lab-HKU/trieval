@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { evaluateWithOpenAI } from './openai'
 import { supabase } from './supabase'
-import { getUserSettings } from './settings-manager'
-import type { VisualAnalysisSlideFinding } from './types'
+import { getEffectiveEvaluationSettings } from './settings-manager'
+import { DEFAULT_LLM_PROVIDER, LLM_CONFIGS, isKnownLLMProvider } from './llm-providers'
+import type { LLMProvider, VisualAnalysisSlideFinding } from './types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 const DEFAULT_VISUAL_PROMPT = `You are an expert venture design partner who evaluates the visual quality of startup pitch decks. Review the deck content below plus the file reference and provide JSON feedback describing overall design strengths/weaknesses along with detailed slide notes.
@@ -95,10 +96,15 @@ export async function generateVisualAnalysisReport(params: {
     return
   }
 
-  const settings = await getUserSettings(teamId, db)
+  const settings = await getEffectiveEvaluationSettings(teamId, db)
   const template = settings?.visual_analysis_prompt_template || DEFAULT_VISUAL_PROMPT
   const prompt = buildVisualPrompt(template, deckText, fileUrl)
-  const model = llmModel || process.env.VISUAL_ANALYSIS_MODEL || 'gpt-4o-mini'
+  const requestedModel = isKnownLLMProvider(llmModel) ? llmModel : null
+  const defaultModel = settings?.default_llm_provider || DEFAULT_LLM_PROVIDER
+  const selectedModel = requestedModel || defaultModel
+  const model = LLM_CONFIGS[selectedModel as LLMProvider]?.supportsVision
+    ? selectedModel
+    : process.env.VISUAL_ANALYSIS_MODEL || 'openai-gpt4o-mini'
 
   try {
     const response: any = await evaluateWithOpenAI(prompt, model, VISUAL_ANALYSIS_SCHEMA, {

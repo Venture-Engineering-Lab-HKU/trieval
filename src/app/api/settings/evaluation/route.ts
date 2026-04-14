@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getUserSettings, updateUserSettings } from '@/lib/settings-manager'
-import { EvaluationMetric } from '@/lib/types'
+import {
+  getEffectiveEvaluationSettings,
+  getAdminEvaluationSettings,
+  updateAdminEvaluationSettings,
+} from '@/lib/settings-manager'
+import { isKnownLLMProvider } from '@/lib/llm-providers'
+import { EvaluationMetric, LLMProvider } from '@/lib/types'
 import { requireRole } from '@/lib/server-auth'
 
 /**
  * GET /api/settings/evaluation
- * Get evaluation settings for a team
+ * Get admin-owned evaluation settings
  */
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, ['admin'])
@@ -15,29 +20,18 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const searchParams = request.nextUrl.searchParams
-    const teamId = searchParams.get('team_id')
-
-    if (!teamId) {
-      return NextResponse.json(
-        { error: 'team_id is required' },
-        { status: 400 }
-      )
-    }
-
-    const settings = await getUserSettings(teamId, db)
-
-    if (!settings) {
-      return NextResponse.json(
-        { error: 'Settings not found for this team' },
-        { status: 404 }
-      )
-    }
+    const [settings, adminSettings] = await Promise.all([
+      getEffectiveEvaluationSettings(undefined, db),
+      getAdminEvaluationSettings(db),
+    ])
 
     return NextResponse.json({
-      metrics: settings.evaluation_metrics,
-      promptTemplate: settings.evaluation_prompt_template,
-      visualPromptTemplate: settings.visual_analysis_prompt_template,
+      metrics: settings?.evaluation_metrics || [],
+      promptTemplate: settings?.evaluation_prompt_template || '',
+      visualPromptTemplate: settings?.visual_analysis_prompt_template || '',
+      defaultLlmProvider: settings?.default_llm_provider || 'openai-gpt4',
+      guidancePrompt: settings?.guidance_prompt || '',
+      activeRubricGroupId: (adminSettings as (typeof adminSettings & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id ?? null,
     })
   } catch (error) {
     console.error('Error fetching settings:', error)
@@ -61,19 +55,27 @@ export async function PUT(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { team_id, metrics, promptTemplate, visualPromptTemplate } = body
+    const {
+      metrics,
+      promptTemplate,
+      visualPromptTemplate,
+      defaultLlmProvider,
+      guidancePrompt,
+    } = body
 
-    if (!team_id) {
-      return NextResponse.json(
-        { error: 'team_id is required' },
-        { status: 400 }
-      )
+    if (
+      defaultLlmProvider !== undefined &&
+      !isKnownLLMProvider(defaultLlmProvider)
+    ) {
+      return NextResponse.json({ error: 'Invalid LLM provider' }, { status: 400 })
     }
 
     const updates: {
       evaluation_metrics?: EvaluationMetric[]
       evaluation_prompt_template?: string
       visual_analysis_prompt_template?: string
+      default_llm_provider?: LLMProvider
+      guidance_prompt?: string
     } = {}
 
     if (metrics !== undefined) {
@@ -88,7 +90,15 @@ export async function PUT(request: NextRequest) {
       updates.visual_analysis_prompt_template = visualPromptTemplate
     }
 
-    const result = await updateUserSettings(team_id, updates, db)
+    if (defaultLlmProvider !== undefined) {
+      updates.default_llm_provider = defaultLlmProvider
+    }
+
+    if (guidancePrompt !== undefined) {
+      updates.guidance_prompt = guidancePrompt
+    }
+
+    const result = await updateAdminEvaluationSettings(updates, db)
 
     if (!result.success) {
       return NextResponse.json(
@@ -97,14 +107,35 @@ export async function PUT(request: NextRequest) {
       )
     }
 
+    // If there is an active rubric group and metrics were updated, sync back to the group
+    if (updates.evaluation_metrics) {
+      const adminSettings = await getAdminEvaluationSettings(db)
+      const activeGroupId = (adminSettings as (typeof adminSettings & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id
+      if (activeGroupId) {
+        await db
+          .from('rubric_groups')
+          .update({
+            metrics: updates.evaluation_metrics,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('group_id', activeGroupId)
+      }
+    }
+
     // Fetch updated settings
-    const updatedSettings = await getUserSettings(team_id, db)
+    const [updatedSettings, updatedAdmin] = await Promise.all([
+      getEffectiveEvaluationSettings(undefined, db),
+      getAdminEvaluationSettings(db),
+    ])
 
     return NextResponse.json({
       success: true,
       metrics: updatedSettings?.evaluation_metrics,
       promptTemplate: updatedSettings?.evaluation_prompt_template,
       visualPromptTemplate: updatedSettings?.visual_analysis_prompt_template,
+      defaultLlmProvider: updatedSettings?.default_llm_provider,
+      guidancePrompt: updatedSettings?.guidance_prompt || '',
+      activeRubricGroupId: (updatedAdmin as (typeof updatedAdmin & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id ?? null,
     })
   } catch (error) {
     console.error('Error updating settings:', error)

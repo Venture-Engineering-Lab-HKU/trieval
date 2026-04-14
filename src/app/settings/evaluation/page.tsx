@@ -6,25 +6,28 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
 import { PromptEditor } from '@/components/prompt-editor'
-import { EvaluationMetric } from '@/lib/types'
+import { LLMProviderSelector } from '@/components/llm-provider-selector'
+import { RubricGroupSelector } from '@/components/rubric-group-selector'
+import { EvaluationMetric, LLMProvider, RubricGroup } from '@/lib/types'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { Plus, Save, RotateCcw, Loader2 } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 
-// Hardcoded team_id for now (in production, get from auth/context)
-const DEMO_TEAM_ID = 'demo-team-id'
-
 export default function EvaluationSettingsPage() {
   const { checking, authorized } = useRequireRole(['admin'])
-  const [activeTab, setActiveTab] = useState<'metrics' | 'prompt'>('metrics')
+  const [activeTab, setActiveTab] = useState<'rubric' | 'model' | 'prompts'>('rubric')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')
   const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
+  const [defaultLlmProvider, setDefaultLlmProvider] = useState<LLMProvider>('openai-gpt4')
+  const [guidancePrompt, setGuidancePrompt] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
+  const [rubricGroups, setRubricGroups] = useState<RubricGroup[]>([])
+  const [activeRubricGroupId, setActiveRubricGroupId] = useState<string | null>(null)
 
   // Load settings on mount
   useEffect(() => {
@@ -35,25 +38,26 @@ export default function EvaluationSettingsPage() {
   const loadSettings = async () => {
     setLoading(true)
     try {
-      // First, ensure team exists
-      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
-      const teamId = teams?.[0]?.team_id
+      const [settingsRes, groupsRes] = await Promise.all([
+        authFetch('/api/settings/evaluation'),
+        authFetch('/api/rubric-groups'),
+      ])
 
-      if (!teamId) {
-        toast.error('No team found. Please create a team first.')
-        return
-      }
+      if (!settingsRes.ok) throw new Error('Failed to load settings')
 
-      const response = await authFetch(`/api/settings/evaluation?team_id=${teamId}`)
-
-      if (!response.ok) {
-        throw new Error('Failed to load settings')
-      }
-
-      const data = await response.json()
+      const data = await settingsRes.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
       setVisualPromptTemplate(data.visualPromptTemplate || '')
+      setDefaultLlmProvider(data.defaultLlmProvider || 'openai-gpt4')
+      setGuidancePrompt(data.guidancePrompt || '')
+      setActiveRubricGroupId(data.activeRubricGroupId || null)
+
+      if (groupsRes.ok) {
+        const groupsData = await groupsRes.json()
+        setRubricGroups(groupsData.groups || [])
+      }
+
       setHasChanges(false)
     } catch (error) {
       console.error('Error loading settings:', error)
@@ -95,22 +99,15 @@ export default function EvaluationSettingsPage() {
 
     setSaving(true)
     try {
-      // Get team ID
-      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
-      const teamId = teams?.[0]?.team_id
-
-      if (!teamId) {
-        throw new Error('No team found')
-      }
-
       const response = await authFetch('/api/settings/evaluation', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          team_id: teamId,
           metrics,
           promptTemplate,
           visualPromptTemplate,
+          defaultLlmProvider,
+          guidancePrompt,
         }),
       })
 
@@ -136,18 +133,8 @@ export default function EvaluationSettingsPage() {
 
     setSaving(true)
     try {
-      // Get team ID
-      const { data: teams } = await authFetch('/api/teams').then(r => r.json()).catch(() => ({ data: [] }))
-      const teamId = teams?.[0]?.team_id
-
-      if (!teamId) {
-        throw new Error('No team found')
-      }
-
       const response = await authFetch('/api/settings/evaluation/reset', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ team_id: teamId }),
       })
 
       if (!response.ok) {
@@ -158,6 +145,10 @@ export default function EvaluationSettingsPage() {
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
       setVisualPromptTemplate(data.visualPromptTemplate || '')
+      setDefaultLlmProvider(data.defaultLlmProvider || 'openai-gpt4')
+      setGuidancePrompt(data.guidancePrompt || '')
+      setActiveRubricGroupId(null)
+      setRubricGroups((prev) => prev.map((g) => ({ ...g, is_active: false })))
       setHasChanges(false)
       toast.success('Settings reset to defaults')
     } catch (error) {
@@ -254,7 +245,7 @@ export default function EvaluationSettingsPage() {
             Evaluation Configuration
           </h2>
           <p className="mt-3 text-sm md:text-base text-gray-600">
-            Customize the evaluation metrics and prompt template for AI judges
+            Configure the admin-owned rubric, model defaults, and prompt templates used across evaluations.
           </p>
         </div>
 
@@ -262,31 +253,59 @@ export default function EvaluationSettingsPage() {
         <div className="flex gap-2 mb-6 border-b border-gray-200">
           <Button
             variant="ghost"
-            onClick={() => setActiveTab('metrics')}
+            onClick={() => setActiveTab('rubric')}
             className={`rounded-b-none font-semibold ${
-              activeTab === 'metrics'
+              activeTab === 'rubric'
                 ? 'text-white bg-[#024950] hover:bg-[#024950]'
                 : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
             }`}
           >
-            📊 Metrics Editor
+            Rubric
           </Button>
           <Button
             variant="ghost"
-            onClick={() => setActiveTab('prompt')}
+            onClick={() => setActiveTab('model')}
             className={`rounded-b-none font-semibold ${
-              activeTab === 'prompt'
+              activeTab === 'model'
                 ? 'text-white bg-[#024950] hover:bg-[#024950]'
                 : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
             }`}
           >
-            ✍️ Prompt Template
+            Model & Guidance
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setActiveTab('prompts')}
+            className={`rounded-b-none font-semibold ${
+              activeTab === 'prompts'
+                ? 'text-white bg-[#024950] hover:bg-[#024950]'
+                : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+            }`}
+          >
+            Prompts
           </Button>
         </div>
 
-        {/* Metrics Tab */}
-        {activeTab === 'metrics' && (
+        {/* Rubric Tab */}
+        {activeTab === 'rubric' && (
           <div className="space-y-6">
+            {/* Rubric group selector */}
+            <Card className="rounded-2xl border border-gray-200 shadow-xl">
+              <CardContent className="p-6 md:p-8">
+                <RubricGroupSelector
+                  groups={rubricGroups}
+                  activeGroupId={activeRubricGroupId}
+                  currentMetrics={metrics}
+                  onGroupsChange={setRubricGroups}
+                  onActiveGroupChange={(groupId, newMetrics) => {
+                    setActiveRubricGroupId(groupId)
+                    setMetrics(newMetrics)
+                    setHasChanges(false)
+                  }}
+                />
+              </CardContent>
+            </Card>
+
             {/* Weight validator */}
             <Card className="rounded-2xl border border-gray-200 shadow-xl">
               <CardContent className="p-6 md:p-8">
@@ -323,10 +342,63 @@ export default function EvaluationSettingsPage() {
           </div>
         )}
 
-        {/* Prompt Tab */}
-        {activeTab === 'prompt' && (
+        {/* Model Tab */}
+        {activeTab === 'model' && (
           <div className="space-y-8">
-            <PromptEditor value={promptTemplate} onChange={(val) => { setPromptTemplate(val); setHasChanges(true); }} />
+            <Card className="rounded-2xl border border-gray-200 shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-lg text-[#003135]">Default Evaluation Model</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <p className="text-sm text-gray-600">
+                  This provider is used as the default for new evaluation runs unless an admin explicitly selects another model at run time.
+                </p>
+                <LLMProviderSelector
+                  selectedProvider={defaultLlmProvider}
+                  onProviderChange={(provider) => {
+                    setDefaultLlmProvider(provider)
+                    setHasChanges(true)
+                  }}
+                />
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl border border-gray-200 shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-lg text-[#003135]">Global Guidance Prompt</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-gray-600">
+                  Use this to enforce evaluation standards across all judges. Include tone, rigor, evidence expectations, or experiment-specific instructions.
+                </p>
+                <Textarea
+                  value={guidancePrompt}
+                  onChange={(e) => {
+                    setGuidancePrompt(e.target.value)
+                    setHasChanges(true)
+                  }}
+                  rows={8}
+                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
+                  placeholder="Example: Be strict about evidence quality. Penalize claims that are not supported by traction, customer proof, or a credible go-to-market plan."
+                />
+                <p className="text-xs text-gray-500 text-right">
+                  {guidancePrompt.length} characters
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Prompt Tab */}
+        {activeTab === 'prompts' && (
+          <div className="space-y-8">
+            <PromptEditor
+              value={promptTemplate}
+              onChange={(val) => {
+                setPromptTemplate(val)
+                setHasChanges(true)
+              }}
+            />
 
             <Card className="rounded-2xl border border-dashed border-gray-200 shadow-md">
               <CardHeader>
@@ -342,7 +414,7 @@ export default function EvaluationSettingsPage() {
                   <code className="mx-1 rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-800">
                     {'{{deck_url}}'}
                   </code>
-                  .
+                  . The global guidance prompt is applied to deck evaluations, not this visual prompt.
                 </p>
                 <Textarea
                   value={visualPromptTemplate}

@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
-import { LLMProviderSelector, LLM_CONFIGS } from '@/components/llm-provider-selector'
+import { LLMProviderSelector } from '@/components/llm-provider-selector'
+import { LLM_CONFIGS } from '@/lib/llm-providers'
 import type { LLMProvider } from '@/lib/types'
 import { X, RefreshCw } from 'lucide-react'
 
