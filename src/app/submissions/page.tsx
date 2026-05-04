@@ -185,34 +185,32 @@ export default function SubmissionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="mx-auto w-full max-w-[96vw] py-6 xl:max-w-[1500px]">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-2" style={{ color: '#003135' }}>
-            All Submissions
-          </h1>
-          <p className="text-gray-600">
+    <div className="trieval-page">
+      <div className="mx-auto w-full max-w-[96vw] xl:max-w-[1500px]">
+        <div className="mb-8">
+          <p className="trieval-pill">Admin Review</p>
+          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">All submissions</h1>
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
             Track and manage all pitch deck submissions and evaluations
           </p>
         </div>
 
-        <Card className="border-0 shadow-md">
-          <CardHeader className="border-b bg-white py-4">
+        <Card>
+          <CardHeader className="border-b border-[rgba(14,15,12,0.12)] bg-white py-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <CardTitle style={{ color: '#003135' }}>Submissions Overview</CardTitle>
+              <CardTitle>Submissions overview</CardTitle>
               <div className="flex items-center gap-2">
                 <Button
                   onClick={handleBulkExport}
                   variant="outline"
                   disabled={exporting}
-                  className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                  className="border-[#163300] text-[#163300]"
                 >
                   {exporting ? 'Exporting...' : 'Bulk Export CSV'}
                 </Button>
                 <Link href="/upload">
                   <Button
-                    className="text-white font-semibold"
-                    style={{ backgroundColor: '#024950' }}
+                    className="font-semibold"
                   >
                     Upload New Deck
                   </Button>
@@ -226,8 +224,7 @@ export default function SubmissionsPage() {
               <p className="text-gray-600 mb-6">No submissions yet.</p>
               <Link href="/upload">
                 <Button
-                  className="text-white font-semibold px-6 py-3"
-                  style={{ backgroundColor: '#024950' }}
+                  className="font-semibold px-6 py-3"
                 >
                   Upload Your First Deck
                 </Button>
@@ -237,15 +234,15 @@ export default function SubmissionsPage() {
             <>
             <Table className="min-w-[1120px]">
               <TableHeader>
-                <TableRow style={{ backgroundColor: '#003135' }}>
-                  <TableHead className="text-white font-semibold">Team</TableHead>
-                  <TableHead className="text-white font-semibold">Version</TableHead>
-                  <TableHead className="text-white font-semibold">Requested Mode</TableHead>
-                  <TableHead className="text-white font-semibold">Status</TableHead>
-                  <TableHead className="text-white font-semibold">Avg Score</TableHead>
-                  <TableHead className="text-white font-semibold">Pass Rate</TableHead>
-                  <TableHead className="text-white font-semibold">Date</TableHead>
-                  <TableHead className="text-white font-semibold">Actions</TableHead>
+              <TableRow className="bg-[#0e0f0c] hover:bg-[#0e0f0c]">
+                  <TableHead className="text-white">Team</TableHead>
+                  <TableHead className="text-white">Version</TableHead>
+                  <TableHead className="text-white">Requested Mode</TableHead>
+                  <TableHead className="text-white">Status</TableHead>
+                  <TableHead className="text-white">Avg Score</TableHead>
+                  <TableHead className="text-white">Pass Rate</TableHead>
+                  <TableHead className="text-white">Date</TableHead>
+                  <TableHead className="text-white">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -283,7 +280,7 @@ export default function SubmissionsPage() {
                             asChild
                             size="sm"
                             variant="secondary"
-                            className="text-[#024950] border border-[#024950] bg-white hover:bg-[#E6F2F2]"
+                            className="border-[#163300] bg-white text-[#163300]"
                           >
                             <a href={deck.file_url} target="_blank" rel="noreferrer">
                               View Deck
@@ -295,7 +292,7 @@ export default function SubmissionsPage() {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                              className="border-[#163300] text-[#163300]"
                             >
                               Assign AI
                             </Button>
@@ -306,7 +303,7 @@ export default function SubmissionsPage() {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                              className="border-[#163300] text-[#163300]"
                             >
                               Assign Human
                             </Button>
@@ -315,8 +312,7 @@ export default function SubmissionsPage() {
                         <Link href={`/decks/${deck.deck_id}/results`}>
                           <Button
                             size="sm"
-                            className="text-white font-medium"
-                            style={{ backgroundColor: '#0FA4AF' }}
+                            className="font-medium"
                           >
                             View Results
                           </Button>
@@ -327,7 +323,7 @@ export default function SubmissionsPage() {
                 ))}
               </TableBody>
             </Table>
-            <div className="flex flex-col gap-3 border-t bg-white px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[rgba(14,15,12,0.12)] bg-white px-4 py-3 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <span>Rows per page</span>
                 <select
@@ -352,7 +348,7 @@ export default function SubmissionsPage() {
                   variant="outline"
                   onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                   disabled={currentPage === 1}
-                  className="border-[#024950] text-[#024950]"
+                  className="border-[#163300] text-[#163300]"
                 >
                   Previous
                 </Button>
@@ -374,8 +370,8 @@ export default function SubmissionsPage() {
                           onClick={() => setCurrentPage(page)}
                           className={
                             page === currentPage
-                              ? 'bg-[#024950] text-white'
-                              : 'border-[#024950] text-[#024950]'
+                              ? 'bg-[#0e0f0c] text-white'
+                              : 'border-[#163300] text-[#163300]'
                           }
                         >
                           {page}
@@ -388,7 +384,7 @@ export default function SubmissionsPage() {
                   variant="outline"
                   onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
                   disabled={currentPage === totalPages}
-                  className="border-[#024950] text-[#024950]"
+                  className="border-[#163300] text-[#163300]"
                 >
                   Next
                 </Button>

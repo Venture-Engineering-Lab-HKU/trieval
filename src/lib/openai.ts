@@ -1,9 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import OpenAI from 'openai'
+let openaiClientPromise: Promise<any> | null = null
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
+async function getOpenAIClient() {
+  if (!openaiClientPromise) {
+    openaiClientPromise = import('openai').then(({ default: OpenAI }) =>
+      new OpenAI({
+        apiKey: process.env.OPENAI_API_KEY,
+      })
+    )
+  }
+
+  return openaiClientPromise
+}
 
 type OpenAIOptions = {
   schemaName?: string
@@ -133,6 +141,7 @@ export async function evaluateWithOpenAI(
   schema?: any,
   options: OpenAIOptions = {}
 ): Promise<any> {
+  const openai = await getOpenAIClient()
   const canUseStructuredOutputs = Boolean(schema && supportsStructuredOutputs(model))
   const canUseJsonResponseFormat = supportsJsonResponseFormat(model)
 

@@ -177,13 +177,12 @@ export default function HumanAssignmentsAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-5xl py-8 space-y-6">
+    <div className="trieval-page">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
-            Human Evaluator Assignment
-          </h1>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="trieval-pill">Admin Panel</p>
+          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Human evaluator assignment</h1>
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
             Assign evaluator accounts to entrepreneur decks requested for human/hybrid review.
           </p>
           {showingAllDecksFallback ? (
@@ -250,8 +249,6 @@ export default function HumanAssignmentsAdminPage() {
             <Button
               onClick={handleAssign}
               disabled={submitting || !selectedDeckId || !selectedEvaluatorId || decks.length === 0}
-              className="text-white"
-              style={{ backgroundColor: '#024950' }}
             >
               {submitting ? 'Assigning...' : 'Assign Evaluator'}
             </Button>
@@ -275,13 +272,13 @@ export default function HumanAssignmentsAdminPage() {
               return (
                 <div
                   key={assignment.assignment_id}
-                  className="border rounded-md px-3 py-2 flex items-center justify-between"
+                  className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3"
                 >
                   <div>
                     <div className="font-medium text-sm">
                       {evaluator?.email || evaluator?.full_name || assignment.evaluator_user_id || 'Evaluator'}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs font-semibold text-[#454745]">
                       {assignment.panel_name || 'No panel name'} • {assignment.assigned_at ? new Date(assignment.assigned_at).toLocaleString() : 'No date'}
                     </div>
                   </div>

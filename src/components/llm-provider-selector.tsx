@@ -25,7 +25,7 @@ export function LLMProviderSelector({
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <div className="text-sm font-semibold" style={{ color: '#003135' }}>
+        <div className="text-sm font-semibold" style={{ color: '#0e0f0c' }}>
           Select evaluation model
         </div>
         <div className="text-xs text-gray-500">
@@ -45,7 +45,7 @@ export function LLMProviderSelector({
                 !isLast ? 'border-b border-gray-100' : ''
               } ${
                 isSelected
-                  ? 'bg-[#AFDDE5] border-l-4 border-l-[#024950]'
+                  ? 'bg-[#e2f6d5] border-l-4 border-l-[#163300]'
                   : 'hover:bg-gray-50'
               }`}
               onClick={() => onProviderChange(provider)}
@@ -53,7 +53,7 @@ export function LLMProviderSelector({
               <div className="flex items-center space-x-3">
                 <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                   isSelected
-                    ? 'border-[#024950] bg-[#024950]'
+                    ? 'border-[#163300] bg-[#163300]'
                     : 'border-gray-300'
                 }`}>
                   {isSelected && (
@@ -62,7 +62,7 @@ export function LLMProviderSelector({
                 </div>
                 <div>
                   <div className={`font-medium ${
-                    isSelected ? 'text-[#003135]' : 'text-gray-900'
+                    isSelected ? 'text-[#0e0f0c]' : 'text-gray-900'
                   }`}>
                     {config.model}
                   </div>
@@ -70,7 +70,7 @@ export function LLMProviderSelector({
               </div>
 
               {isSelected && (
-                <div className="text-sm font-medium" style={{ color: '#024950' }}>
+                <div className="text-sm font-medium" style={{ color: '#163300' }}>
                   Selected
                 </div>
               )}

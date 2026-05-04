@@ -18,6 +18,8 @@ type EvaluationExportRow = {
   feedback_pros?: string | null
   feedback_cons?: string | null
   feedback_recommendations?: string | null
+  comments?: string | null
+  rejection_reasons?: string[] | null
   assignments?: {
     assignment_id?: string
     panel_name?: string
@@ -163,6 +165,8 @@ export async function GET(
         feedback_pros,
         feedback_cons,
         feedback_recommendations,
+        comments,
+        rejection_reasons,
         criterion_scores,
         metrics_config,
         assignments!inner (
@@ -194,6 +198,7 @@ export async function GET(
 
     const rawRows = (data || []) as EvaluationExportRow[]
     const criterionIds = new Set<string>()
+    const allRejectionReasons = new Set<string>()
 
     for (const row of rawRows) {
       const metricsConfig = Array.isArray(row.metrics_config) ? row.metrics_config : []
@@ -202,20 +207,22 @@ export async function GET(
           criterionIds.add(metric.id.trim())
         }
       }
-
       const criterionScores =
         row.criterion_scores && typeof row.criterion_scores === 'object'
           ? row.criterion_scores
           : {}
       for (const key of Object.keys(criterionScores)) {
-        if (key.trim()) {
-          criterionIds.add(key.trim())
-        }
+        if (key.trim()) criterionIds.add(key.trim())
+      }
+      const reasons = Array.isArray(row.rejection_reasons) ? row.rejection_reasons : []
+      for (const reason of reasons) {
+        if (typeof reason === 'string' && reason.trim()) allRejectionReasons.add(reason.trim())
       }
     }
 
     const sortedCriterionIds = Array.from(criterionIds).sort((a, b) => a.localeCompare(b))
     const criterionHeaders = sortedCriterionIds.map((criterionId) => `score_${criterionId}`)
+    const sortedRejectionReasons = Array.from(allRejectionReasons).sort((a, b) => a.localeCompare(b))
 
     const detailedRows = rawRows.map((row) => {
       const assignment = asSingle(row.assignments)
@@ -227,12 +234,17 @@ export async function GET(
         row.criterion_scores && typeof row.criterion_scores === 'object'
           ? row.criterion_scores
           : {}
+      const rowReasons = new Set(Array.isArray(row.rejection_reasons) ? row.rejection_reasons : [])
 
       const dynamicScores = Object.fromEntries(
         sortedCriterionIds.map((criterionId) => [
           `score_${criterionId}`,
           scoreFrom(criterionScores, criterionId),
         ])
+      )
+
+      const dynamicRejectionReasons = Object.fromEntries(
+        sortedRejectionReasons.map((reason) => [reason, rowReasons.has(reason) ? 1 : ''])
       )
 
       return {
@@ -253,12 +265,15 @@ export async function GET(
         judge_name: judge?.name || '',
         llm_model: row.llm_model || summary.group.llm_provider,
         overall_score: Number(row.overall_score || 0),
-        pass_fail: row.pass_fail ? 'PASS' : 'FAIL',
+        total_score_100: Number((Number(row.overall_score || 0) * 10).toFixed(1)),
+        pass_fail: row.pass_fail ? 'Approve' : 'Reject',
         recommend_vote: vote,
+        comments: row.comments || '',
         feedback_pros: row.feedback_pros || '',
         feedback_cons: row.feedback_cons || '',
         feedback_recommendations: row.feedback_recommendations || '',
         ...dynamicScores,
+        ...dynamicRejectionReasons,
         criterion_scores_json: JSON.stringify(criterionScores),
       }
     })
@@ -281,8 +296,10 @@ export async function GET(
       'judge_name',
       'llm_model',
       'overall_score',
+      'total_score_100',
       'pass_fail',
       'recommend_vote',
+      'comments',
       'feedback_pros',
       'feedback_cons',
       'feedback_recommendations',
@@ -290,6 +307,7 @@ export async function GET(
     const headers = [
       ...baseHeaders,
       ...criterionHeaders,
+      ...sortedRejectionReasons,
       'criterion_scores_json',
     ]
 

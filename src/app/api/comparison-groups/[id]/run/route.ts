@@ -481,15 +481,17 @@ export async function POST(
     const llmProvider = group.llm_provider as LLMProvider
 
     void (async () => {
-      let failedCount = 0
-      for (const deckId of deckIdsToGenerate) {
-        try {
-          await generateAllEvaluations(deckId, llmProvider, { visualAnalysis: false }, db)
-        } catch (error) {
-          failedCount += 1
-          console.error(`[comparison-run] deck failed ${deckId}:`, error)
+      const results = await Promise.allSettled(
+        deckIdsToGenerate.map((deckId) =>
+          generateAllEvaluations(deckId, llmProvider, { visualAnalysis: false }, db)
+        )
+      )
+      const failedCount = results.filter((r) => r.status === 'rejected').length
+      results.forEach((r, i) => {
+        if (r.status === 'rejected') {
+          console.error(`[comparison-run] deck failed ${deckIdsToGenerate[i]}:`, r.reason)
         }
-      }
+      })
 
       await db
         .from('comparison_groups')

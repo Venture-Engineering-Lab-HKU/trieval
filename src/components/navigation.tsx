@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
+import { ArrowRight, LogOut } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
@@ -57,30 +58,35 @@ export function Navigation() {
   }
 
   return (
-    <nav className="border-b border-gray-200 bg-white shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-4 min-w-0">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="text-2xl font-bold" style={{ color: '#003135' }}>VCDeck</div>
-              <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
-                MVP Version
+    <nav className="sticky top-0 z-40 border-b border-[rgba(14,15,12,0.12)] bg-[#fbfcf8]/92 backdrop-blur-xl">
+      <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6">
+        <div className="flex min-h-20 items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-5">
+            <Link href="/" className="flex min-w-0 items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-full bg-[#9fe870] text-base font-black text-[#163300]">
+                T
+              </div>
+              <div className="min-w-0">
+                <div className="trieval-display text-2xl leading-none">TriEval</div>
+                <div className="mt-0.5 hidden text-xs font-semibold text-[#454745] sm:block">
+                  Evaluation workspace
+                </div>
+              </div>
+              <Badge variant="secondary" className="hidden text-[11px] md:inline-flex">
+                Demo
               </Badge>
             </Link>
 
-            <div className="hidden md:flex items-center gap-1 min-w-0 overflow-x-auto">
+            <div className="hidden min-w-0 items-center gap-1 overflow-x-auto lg:flex">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all hover:scale-[1.03] ${
                     isActive(item.href)
-                      ? 'text-white'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                      ? 'bg-[#0e0f0c] text-white'
+                      : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
                   }`}
-                  style={{
-                    backgroundColor: isActive(item.href) ? '#024950' : 'transparent'
-                  }}
                 >
                   {item.label}
                 </Link>
@@ -88,17 +94,20 @@ export function Navigation() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {loading ? (
-              <span className="text-sm text-gray-500">Loading...</span>
+              <span className="text-sm font-semibold text-[#454745]">Loading...</span>
             ) : user ? (
               <>
-                <Badge variant="outline" className="hidden md:inline-flex">
+                <Badge variant="outline" className="hidden md:inline-flex capitalize">
                   {profile?.role || 'role-pending'}
                 </Badge>
-                <span className="hidden lg:inline text-sm text-gray-600 max-w-[220px] truncate">{userLabel}</span>
+                <span className="hidden max-w-[220px] truncate text-sm font-semibold text-[#454745] xl:inline">
+                  {userLabel}
+                </span>
                 <Button variant="outline" size="sm" onClick={handleSignOut}>
-                  Logout
+                  <LogOut className="size-4" />
+                  <span className="hidden sm:inline">Logout</span>
                 </Button>
               </>
             ) : (
@@ -109,8 +118,9 @@ export function Navigation() {
                   </Button>
                 </Link>
                 <Link href="/auth/signup">
-                  <Button size="sm" style={{ backgroundColor: '#024950' }}>
+                  <Button size="sm">
                     Sign Up
+                    <ArrowRight className="size-4" />
                   </Button>
                 </Link>
               </>

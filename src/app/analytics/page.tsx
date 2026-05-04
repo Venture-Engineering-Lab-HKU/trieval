@@ -382,7 +382,7 @@ export default function AnalyticsPage() {
                   <Sparkles className="size-3.5" />
                   Live Insights
                 </div>
-                <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight" style={{ color: '#003135' }}>
+                <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight" style={{ color: '#0e0f0c' }}>
                   System Analytics
                 </h1>
                 <p className="mt-2 text-sm md:text-base text-slate-600">
@@ -405,7 +405,7 @@ export default function AnalyticsPage() {
                         onClick={() => setTimeRange(range)}
                         className={`group flex-1 md:flex-none inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
                           timeRange === range
-                            ? 'text-white bg-[#0FA4AF]'
+                            ? 'text-[#163300] bg-[#9fe870]'
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
@@ -430,11 +430,11 @@ export default function AnalyticsPage() {
         <section className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {/* Total Decks Card */}
           <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
             <div className="flex items-center justify-between">
               <div className="text-sm text-slate-600">Total Decks</div>
               <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-                <Layers className="size-5 text-[#0FA4AF]" />
+                <Layers className="size-5 text-[#9fe870]" />
               </div>
             </div>
             <div className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{analytics.totalDecks}</div>
@@ -443,14 +443,14 @@ export default function AnalyticsPage() {
 
           {/* Total Evaluations Card */}
           <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
             <div className="flex items-center justify-between">
               <div className="text-sm text-slate-600">Total Evaluations</div>
               <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-                <BarChart3 className="size-5 text-[#0FA4AF]" />
+                <BarChart3 className="size-5 text-[#9fe870]" />
               </div>
             </div>
-            <div className="mt-3 text-3xl font-semibold tracking-tight text-[#0FA4AF]">
+            <div className="mt-3 text-3xl font-semibold tracking-tight text-[#9fe870]">
               {analytics.totalEvaluations}
             </div>
             <div className="mt-2 text-xs text-slate-500">Cumulative</div>
@@ -458,11 +458,11 @@ export default function AnalyticsPage() {
 
           {/* System Average Card */}
           <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
             <div className="flex items-center justify-between">
               <div className="text-sm text-slate-600">System Average</div>
               <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-                <LineChartIcon className="size-5 text-[#0FA4AF]" />
+                <LineChartIcon className="size-5 text-[#9fe870]" />
               </div>
             </div>
             <div className="mt-3 text-3xl font-semibold tracking-tight text-emerald-600">
@@ -474,11 +474,11 @@ export default function AnalyticsPage() {
 
           {/* Pass Rate Card */}
           <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
             <div className="flex items-center justify-between">
               <div className="text-sm text-slate-600">Pass Rate</div>
               <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-                <CheckCircle2 className="size-5 text-[#0FA4AF]" />
+                <CheckCircle2 className="size-5 text-[#9fe870]" />
               </div>
             </div>
             <div className="mt-3 text-3xl font-semibold tracking-tight text-sky-600">
@@ -495,7 +495,7 @@ export default function AnalyticsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users className="size-5 text-[#0FA4AF]" />
+                <Users className="size-5 text-[#9fe870]" />
                 <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                   Judge Utilization
                 </h2>
@@ -529,7 +529,7 @@ export default function AnalyticsPage() {
                         color: '#fff'
                       }}
                     />
-                    <Bar dataKey="evaluations_count" fill="#0FA4AF" radius={8} name="Evaluations" />
+                    <Bar dataKey="evaluations_count" fill="#9fe870" radius={8} name="Evaluations" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -540,7 +540,7 @@ export default function AnalyticsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Activity className="size-5 text-[#0FA4AF]" />
+                <Activity className="size-5 text-[#9fe870]" />
                 <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                   Score Distribution
                 </h2>
@@ -574,7 +574,7 @@ export default function AnalyticsPage() {
                     <Area
                       type="monotone"
                       dataKey="percentage"
-                      stroke="#0FA4AF"
+                      stroke="#9fe870"
                       fill="rgba(15,164,175,0.20)"
                       strokeWidth={2}
                     />
@@ -588,7 +588,7 @@ export default function AnalyticsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sliders className="size-5 text-[#0FA4AF]" />
+                <Sliders className="size-5 text-[#9fe870]" />
                 <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                   Criteria Performance
                 </h2>
@@ -622,7 +622,7 @@ export default function AnalyticsPage() {
                         color: '#fff'
                       }}
                     />
-                    <Bar dataKey="average" fill="rgba(175,221,229,0.35)" stroke="#AFDDE5" strokeWidth={1.5} radius={8} name="Average Score" />
+                    <Bar dataKey="average" fill="rgba(175,221,229,0.35)" stroke="#e2f6d5" strokeWidth={1.5} radius={8} name="Average Score" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -633,7 +633,7 @@ export default function AnalyticsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ScatterChartIcon className="size-5 text-[#0FA4AF]" />
+                <ScatterChartIcon className="size-5 text-[#9fe870]" />
                 <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                   Expertise Analysis
                 </h2>
@@ -678,7 +678,7 @@ export default function AnalyticsPage() {
                     <Scatter
                       name="Expertise"
                       dataKey="avgScore"
-                      fill="#0FA4AF"
+                      fill="#9fe870"
                       stroke="#ffffff"
                       strokeWidth={1.5}
                       r={5}
@@ -695,7 +695,7 @@ export default function AnalyticsPage() {
           {/* Judge Performance Table */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-2">
-              <Trophy className="size-5 text-[#0FA4AF]" />
+              <Trophy className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 Judge Performance Metrics
               </h2>
@@ -722,7 +722,7 @@ export default function AnalyticsPage() {
                       <td className="px-4 py-3 font-medium text-slate-900">{judge.judge_name}</td>
                       <td className="px-4 py-3 text-slate-700">{judge.evaluations_count}</td>
                       <td className="px-4 py-3">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#0FA4AF]/15 px-2 py-1 text-xs font-medium text-[#0FA4AF] ring-1 ring-inset ring-[#0FA4AF]/30">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#9fe870]/15 px-2 py-1 text-xs font-medium text-[#9fe870] ring-1 ring-inset ring-[#9fe870]/30">
                           {judge.avg_score}/{analytics.scaleMax}
                         </span>
                       </td>
@@ -737,7 +737,7 @@ export default function AnalyticsPage() {
           {/* System Health */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-2">
-              <HeartPulse className="size-5 text-[#0FA4AF]" />
+              <HeartPulse className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 System Health Metrics
               </h2>

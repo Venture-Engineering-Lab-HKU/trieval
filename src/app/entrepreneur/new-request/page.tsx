@@ -98,11 +98,12 @@ export default function EntrepreneurNewRequestPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-3xl py-8">
+    <div className="trieval-page">
+      <div className="mx-auto w-full max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle>New Evaluation Request</CardTitle>
+            <p className="trieval-pill w-fit">Founder Portal</p>
+            <CardTitle className="mt-4 text-3xl font-black">New evaluation request</CardTitle>
             <CardDescription>Upload your pitch deck and choose evaluation mode.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -158,7 +159,7 @@ export default function EntrepreneurNewRequestPage() {
                     setFile(event.target.files?.[0] || null)
                   }}
                 />
-                <div className="border rounded-md p-4 bg-white flex items-center justify-between">
+                <div className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-white p-4">
                   <span className="text-sm text-gray-600 truncate max-w-[70%]">
                     {file ? file.name : 'No file selected'}
                   </span>
@@ -180,7 +181,7 @@ export default function EntrepreneurNewRequestPage() {
               </div>
 
               <div className="flex gap-2">
-                <Button type="submit" disabled={submitting} className="text-white" style={{ backgroundColor: '#024950' }}>
+                <Button type="submit" disabled={submitting}>
                   {submitting ? 'Submitting...' : 'Submit Request'}
                 </Button>
                 <Button type="button" variant="outline" onClick={() => router.push('/entrepreneur/submissions')}>

@@ -1,9 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import Groq from 'groq-sdk'
+let groqClientPromise: Promise<any> | null = null
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY
-})
+async function getGroqClient() {
+  if (!groqClientPromise) {
+    groqClientPromise = import('groq-sdk').then(({ default: Groq }) =>
+      new Groq({
+        apiKey: process.env.GROQ_API_KEY
+      })
+    )
+  }
+
+  return groqClientPromise
+}
 
 export async function evaluateWithGroq(
   prompt: string,
@@ -11,6 +19,7 @@ export async function evaluateWithGroq(
   schema?: any
 ): Promise<string> {
   try {
+    const groq = await getGroqClient()
     console.log('[GROQ] using model:', model)
     
     const completionParams: any = {

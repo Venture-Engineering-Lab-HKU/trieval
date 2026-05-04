@@ -74,7 +74,7 @@ export function ReEvaluateModal({
       {/* Modal */}
       <div className="relative w-full max-w-2xl mx-4 bg-white rounded-3xl shadow-2xl overflow-y-auto max-h-[90vh]">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#003135] to-[#024950] p-6 text-white">
+        <div className="bg-gradient-to-r from-[#0e0f0c] to-[#163300] p-6 text-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <RefreshCw className="size-6" />
@@ -119,7 +119,7 @@ export function ReEvaluateModal({
               <label
                 className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                   useSameJudges
-                    ? 'border-[#0FA4AF] bg-[#0FA4AF]/5'
+                    ? 'border-[#9fe870] bg-[#9fe870]/5'
                     : 'border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -128,7 +128,7 @@ export function ReEvaluateModal({
                   name="judgeSelection"
                   checked={useSameJudges}
                   onChange={() => setUseSameJudges(true)}
-                  className="mt-1 size-4 text-[#0FA4AF] focus:ring-[#0FA4AF]"
+                  className="mt-1 size-4 text-[#9fe870] focus:ring-[#9fe870]"
                 />
                 <div className="flex-1">
                   <div className="font-semibold text-slate-900">Use Same 3 Panels</div>
@@ -142,7 +142,7 @@ export function ReEvaluateModal({
               <label
                 className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                   !useSameJudges
-                    ? 'border-[#0FA4AF] bg-[#0FA4AF]/5'
+                    ? 'border-[#9fe870] bg-[#9fe870]/5'
                     : 'border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -151,7 +151,7 @@ export function ReEvaluateModal({
                   name="judgeSelection"
                   checked={!useSameJudges}
                   onChange={() => setUseSameJudges(false)}
-                  className="mt-1 size-4 text-[#0FA4AF] focus:ring-[#0FA4AF]"
+                  className="mt-1 size-4 text-[#9fe870] focus:ring-[#9fe870]"
                 />
                 <div className="flex-1">
                   <div className="font-semibold text-slate-900">Select Different 3 Panels</div>
@@ -178,7 +178,7 @@ export function ReEvaluateModal({
               <label className="inline-flex items-center gap-2 text-sm text-slate-700">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300 text-[#0FA4AF] focus:ring-[#0FA4AF]"
+                  className="h-4 w-4 rounded border-slate-300 text-[#9fe870] focus:ring-[#9fe870]"
                   checked={includeVisualAnalysis}
                   onChange={(e) => setIncludeVisualAnalysis(e.target.checked)}
                 />
@@ -216,7 +216,7 @@ export function ReEvaluateModal({
             onClick={handleConfirm}
             disabled={isSubmitting}
             className="px-6 text-white font-semibold"
-            style={{ backgroundColor: '#024950' }}
+            style={{ backgroundColor: '#163300' }}
           >
             {isSubmitting ? (
               <>

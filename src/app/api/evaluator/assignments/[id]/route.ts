@@ -198,7 +198,7 @@ export async function POST(
         return NextResponse.json({ error: `Missing/invalid score for ${metric.id}` }, { status: 400 })
       }
 
-      const min = metric.min_score ?? 1
+      const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
       const max = metric.max_score ?? 7
       if (parsed < min || parsed > max) {
         return NextResponse.json(

@@ -24,7 +24,8 @@ import {
   Download,
   Upload,
   X,
-  Copy
+  Copy,
+  RefreshCw
 } from 'lucide-react'
 
 interface EvaluationWithJudge {
@@ -47,6 +48,8 @@ interface EvaluationWithJudge {
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  comments?: string | null
+  rejection_reasons?: string[]
   recommend_vote?: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number
@@ -368,6 +371,40 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     }
   }
 
+  const handleResumeFailedEvaluations = async () => {
+    if (!deck || failedAssignments.length === 0) return
+
+    setReEvaluating(true)
+    try {
+      const response = await authFetch('/api/evaluations/re-evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deck_id: deck.deck_id,
+          llm_provider: selectedLLMProvider,
+          use_same_judges: true,
+          visual_analysis: visualAnalysisEnabled,
+          resume_failed_only: true,
+        })
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.error || 'Failed to resume failed evaluations')
+      }
+
+      setTimeout(() => {
+        fetchResults()
+      }, 2000)
+    } catch (error: unknown) {
+      console.error('Error resuming failed evaluations:', error)
+      const message = error instanceof Error ? error.message : 'Failed to resume failed evaluations. Please try again.'
+      alert(message)
+    } finally {
+      setReEvaluating(false)
+    }
+  }
+
   const exportToCSV = () => {
     if (evaluations.length === 0) return
 
@@ -549,34 +586,34 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 antialiased" style={{ fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial' }}>
+    <div className="trieval-page text-[#0e0f0c] antialiased">
       {/* Top Banner */}
       <header className="relative">
-        <div className="mx-auto max-w-7xl px-4 pt-8">
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+        <div className="mx-auto max-w-7xl">
+          <div className="trieval-panel relative overflow-hidden p-0">
 
             <div className="relative z-10 p-6 md:p-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700 ring-1 ring-inset ring-slate-200">
+                <div className="trieval-pill gap-2">
                   <Sparkles className="size-3.5" />
                   Evaluation Results
                 </div>
-                <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight" style={{ color: '#003135' }}>
+                <h1 className="trieval-display mt-4 text-5xl md:text-7xl">
                   {deck.teams.team_name}
                 </h1>
-                <p className="mt-2 text-sm md:text-base text-slate-600">
+                <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
                   Comprehensive VC evaluation results with detailed insights and recommendations.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <div className="text-lg px-4 py-2 rounded-lg font-semibold" style={{ backgroundColor: '#AFDDE5', color: '#003135' }}>
+                <div className="rounded-full bg-[#e2f6d5] px-4 py-2 text-sm font-bold text-[#163300]">
                   Version: {deck.version}
                 </div>
                 {deck.file_url && (
                   <Button
                     asChild
                     variant="outline"
-                    className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                    className="border-[#163300] text-[#163300]"
                   >
                     <a href={deck.file_url} target="_blank" rel="noreferrer">
                       View Deck
@@ -588,7 +625,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                     <Button
                       onClick={exportToCSV}
                       variant="outline"
-                      className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                      className="border-[#163300] text-[#163300]"
                     >
                       <Download className="size-4 mr-2" />
                       CSV
@@ -596,7 +633,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                     <Button
                       onClick={exportToJSON}
                       variant="outline"
-                      className="border-[#024950] text-[#024950] hover:bg-[#024950] hover:text-white"
+                      className="border-[#163300] text-[#163300]"
                     >
                       <Download className="size-4 mr-2" />
                       JSON
@@ -610,15 +647,15 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       </header>
 
       {/* Content */}
-      <main className="mx-auto max-w-7xl px-4 pb-16">
+      <main className="mx-auto max-w-7xl pb-16">
 
 
         {/* LLM Provider Selection & Evaluation Generation */}
         {deck.status === 'assigned' && pendingAiAssignmentCount > 0 && (
           <section className="mt-8">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="trieval-panel p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Activity className="size-5 text-[#0FA4AF]" />
+                <Activity className="size-5 text-[#163300]" />
                 <h2 className="text-xl font-semibold tracking-tight text-slate-900">
                   Generate Evaluations
                 </h2>
@@ -633,17 +670,17 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 requiresVision={visualAnalysisEnabled}
               />
 
-              <div className="mt-6 rounded-xl border border-dashed border-[#AFDDE5] bg-[#F5FBFC] p-4 flex items-start justify-between gap-4">
+              <div className="mt-6 flex items-start justify-between gap-4 rounded-[20px] border border-dashed border-[#9fe870] bg-[#e2f6d5]/55 p-4">
                 <div>
-                  <p className="text-sm font-semibold text-[#003135]">Visual Analysis (GPT Vision)</p>
+                  <p className="text-sm font-semibold text-[#0e0f0c]">Visual Analysis (GPT Vision)</p>
                   <p className="text-xs text-slate-600 mt-1">
                     Adds a multimodal critique of slide layout, typography, and storytelling. May increase runtime and API cost.
                   </p>
                 </div>
-                <label className="inline-flex items-center gap-2 text-sm text-[#003135]">
+                <label className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e0f0c]">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 rounded border-gray-300 text-[#024950] focus:ring-[#024950]"
+                    className="h-4 w-4 rounded border-gray-300 text-[#163300] focus:ring-[#163300]"
                     checked={visualAnalysisEnabled}
                     onChange={(e) => setVisualAnalysisEnabled(e.target.checked)}
                   />
@@ -655,8 +692,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 <Button
                   onClick={handleGenerateEvaluations}
                   disabled={generating}
-                  className="w-full text-white font-semibold py-3 text-lg"
-                  style={{ backgroundColor: '#024950' }}
+                  className="w-full py-3 text-lg"
                 >
                   {generating ? 'Generating Evaluations...' : `Generate ${pendingAiAssignmentCount} AI Evaluation(s) with ${selectedLLMProvider.toUpperCase()}`}
                 </Button>
@@ -669,7 +705,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         {deck.status === 'evaluating' && (
           <section className="mt-8">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center shadow-sm">
-              <Activity className="size-8 text-[#0FA4AF] mx-auto mb-4 animate-spin" />
+              <Activity className="size-8 text-[#9fe870] mx-auto mb-4 animate-spin" />
               <p className="text-slate-600 text-lg">
                 Evaluations are being generated. This may take a few minutes...
               </p>
@@ -677,7 +713,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           </section>
         )}
 
-        {deck.status === 'failed' && (
+        {deck.status === 'failed' && assignmentCount === 0 && (
           <section className="mt-8">
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8 shadow-sm">
               <div className="flex items-start justify-between gap-4">
@@ -694,6 +730,53 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 >
                   Upload New PDF
                 </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {deck.status === 'failed' && assignmentCount > 0 && (
+          <section className="mt-8">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8 shadow-sm">
+              <div className="flex items-start justify-between gap-4 flex-wrap">
+                <div>
+                  <h3 className="text-xl font-semibold text-amber-800">Evaluation run incomplete</h3>
+                  <p className="text-amber-900 mt-2 text-sm">
+                    This deck has completed evaluations plus some failed judge runs.
+                    Resuming only the failed assignments will place much less load on the model provider than a full re-evaluation.
+                  </p>
+                  <p className="text-amber-800 mt-2 text-sm">
+                    Failed assignments: <span className="font-semibold">{failedAssignments.length}</span> ·
+                    Completed evaluations: <span className="font-semibold">{evaluations.length}</span>
+                  </p>
+                  <div className="mt-4">
+                    <p className="text-sm font-semibold text-amber-900 mb-2">Resume model</p>
+                    <LLMProviderSelector
+                      selectedProvider={selectedLLMProvider}
+                      onProviderChange={setSelectedLLMProvider}
+                      requiresVision={visualAnalysisEnabled}
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Button
+                    onClick={handleResumeFailedEvaluations}
+                    disabled={reEvaluating || failedAssignments.length === 0}
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#B45309' }}
+                  >
+                    <RefreshCw className="size-4 mr-2" />
+                    Resume Failed Only
+                  </Button>
+                  <Button
+                    onClick={() => setShowReEvaluateModal(true)}
+                    disabled={reEvaluating}
+                    variant="outline"
+                    className="border-amber-400 text-amber-900"
+                  >
+                    Full Re-evaluate
+                  </Button>
+                </div>
               </div>
             </div>
           </section>
@@ -721,7 +804,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   onClick={() => setShowReEvaluateModal(true)}
                   disabled={reEvaluating || deck?.status === 'evaluating'}
                   className="text-white font-semibold"
-                  style={{ backgroundColor: '#024950' }}
+                  style={{ backgroundColor: '#163300' }}
                 >
                   <Activity className="size-4 mr-2" />
                   Re-evaluate
@@ -733,17 +816,17 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
         {visualAnalysis && deck?.file_url && (
           <section className="mt-8">
-            <div className="rounded-2xl border border-[#0FA4AF]/50 bg-white shadow-sm">
+            <div className="rounded-2xl border border-[#9fe870]/50 bg-white shadow-sm">
               <div className="border-b border-slate-100 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold tracking-wide uppercase text-[#0FA4AF]">Visual Analysis</p>
+                  <p className="text-xs font-semibold tracking-wide uppercase text-[#9fe870]">Visual Analysis</p>
                   <h3 className="text-2xl font-semibold text-slate-900 mt-2">Slide Design Review</h3>
                   <p className="text-sm text-slate-600 mt-1">
                     Powered by {visualAnalysis.model_used}. Highlights presentation strengths and weaknesses per slide.
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-4xl font-bold text-[#024950]">
+                  <p className="text-4xl font-bold text-[#163300]">
                     {visualAnalysis.overall_visual_score ? Number(visualAnalysis.overall_visual_score).toFixed(1) : '—'}
                   </p>
                   <p className="text-sm text-slate-500">Overall visual score</p>
@@ -762,7 +845,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                     <p className="text-sm font-semibold text-slate-900">Key Themes</p>
                     <div className="flex flex-wrap gap-2">
                       {visualAnalysis.themes.map((theme, idx) => (
-                        <span key={idx} className="text-xs px-3 py-1 rounded-full bg-[#F0FBFB] text-[#024950] border border-[#AFE2E5]">
+                        <span key={idx} className="text-xs px-3 py-1 rounded-full bg-[#F0FBFB] text-[#163300] border border-[#cdffad]">
                           {theme}
                         </span>
                       ))}
@@ -825,7 +908,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                         <Button
                           variant="outline"
                           size="sm"
-                          className="border-[#024950] text-[#024950]"
+                          className="border-[#163300] text-[#163300]"
                           onClick={() => setSelectedVisualSlide(finding.slide_number)}
                         >
                           View slide
@@ -876,7 +959,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 <Button
                   onClick={() => setShowUploadImproved(true)}
                   className="text-white font-medium"
-                  style={{ backgroundColor: '#0FA4AF' }}
+                  style={{ backgroundColor: '#9fe870' }}
                 >
                   <Upload className="size-4 mr-2" />
                   Upload Improved Version
@@ -888,9 +971,9 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
         {showUploadImproved && (
           <section className="mt-8">
-            <div className="rounded-2xl border border-[#0FA4AF] bg-[#0FA4AF]/5 p-6 shadow-sm">
+            <div className="rounded-2xl border border-[#9fe870] bg-[#9fe870]/5 p-6 shadow-sm">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold" style={{ color: '#003135' }}>Upload Improved Version</h3>
+                <h3 className="text-lg font-semibold" style={{ color: '#0e0f0c' }}>Upload Improved Version</h3>
                 <Button
                   variant="outline"
                   size="sm"
@@ -907,7 +990,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="improved-file" className="block text-sm font-semibold mb-2" style={{ color: '#003135' }}>
+                  <label htmlFor="improved-file" className="block text-sm font-semibold mb-2" style={{ color: '#0e0f0c' }}>
                     Select Improved PDF
                   </label>
                   <Input
@@ -922,11 +1005,11 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                         alert('Please select a PDF file')
                       }
                     }}
-                    className="border-slate-300 focus:border-[#024950] focus:ring-[#024950]"
+                    className="border-slate-300 focus:border-[#163300] focus:ring-[#163300]"
                   />
                   {improvedFile && (
                     <div className="mt-2 p-3 bg-white rounded-lg border border-slate-200">
-                      <p className="text-sm font-medium" style={{ color: '#003135' }}>
+                      <p className="text-sm font-medium" style={{ color: '#0e0f0c' }}>
                         Selected: {improvedFile.name} ({(improvedFile.size / 1024 / 1024).toFixed(2)} MB)
                       </p>
                     </div>
@@ -938,7 +1021,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   disabled={!improvedFile || uploadingImproved}
                   className="w-full text-white font-semibold"
                   style={{
-                    backgroundColor: uploadingImproved ? '#6B7280' : '#024950'
+                    backgroundColor: uploadingImproved ? '#6B7280' : '#163300'
                   }}
                 >
                   {uploadingImproved ? 'Uploading...' : 'Upload & Get New Evaluation'}
@@ -965,8 +1048,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         {evaluations.length > 0 && (
           <section className="mt-8">
             <div className="flex items-center gap-2 mb-6">
-              <Trophy className="size-6 text-[#0FA4AF]" />
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight" style={{ color: '#003135' }}>
+              <Trophy className="size-6 text-[#9fe870]" />
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight" style={{ color: '#0e0f0c' }}>
                 Individual Evaluations ({evaluations.length})
               </h2>
             </div>
@@ -975,8 +1058,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               {evaluations.map((evaluation) => (
                 <div key={evaluation.evaluation_id} className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition hover:shadow-xl">
                   {/* Glass Animation Background */}
-                  <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[#0FA4AF]/10 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:bg-[#0FA4AF]/15"></div>
-                  <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-[#AFDDE5]/20 blur-2xl transition-all duration-700 group-hover:scale-125"></div>
+                  <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[#9fe870]/10 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:bg-[#9fe870]/15"></div>
+                  <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-[#e2f6d5]/20 blur-2xl transition-all duration-700 group-hover:scale-125"></div>
 
                   <div className="relative z-10">
                     {/* Judge Header - Streamlined */}
@@ -984,7 +1067,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
                           <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200 shadow-sm">
-                            <Users className="size-6 text-[#0FA4AF]" />
+                            <Users className="size-6 text-[#9fe870]" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2 mb-1">
@@ -994,7 +1077,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                                 </span>
                               )}
                             </div>
-                            <h3 className="text-xl font-bold tracking-tight" style={{ color: '#003135' }}>
+                            <h3 className="text-xl font-bold tracking-tight" style={{ color: '#0e0f0c' }}>
                               {evaluation.assignments?.judges?.name || 'Unknown Judge'}
                             </h3>
                             <div className="flex items-center gap-3 mt-1">
@@ -1002,7 +1085,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                                 <span className="text-sm text-slate-600 font-medium">{evaluation.assignments?.judges?.title}</span>
                               )}
                               {evaluation.assignments?.judges?.firm && (
-                                <span className="inline-flex items-center rounded-full bg-[#024950]/10 px-2 py-1 text-xs font-medium text-[#024950] ring-1 ring-inset ring-[#024950]/20">
+                                <span className="inline-flex items-center rounded-full bg-[#163300]/10 px-2 py-1 text-xs font-medium text-[#163300] ring-1 ring-inset ring-[#163300]/20">
                                   {evaluation.assignments?.judges?.firm}
                                 </span>
                               )}
@@ -1012,7 +1095,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                         <div className="text-right">
                           <div className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ring-2 ring-inset ${
                             evaluation.pass_fail
-                              ? 'bg-[#0FA4AF]/10 text-[#024950] ring-[#0FA4AF]/30'
+                              ? 'bg-[#9fe870]/10 text-[#163300] ring-[#9fe870]/30'
                               : 'bg-slate-100 text-slate-700 ring-slate-300'
                           }`}>
                             {evaluation.pass_fail ? '✓ PASS' : '✗ FAIL'}
@@ -1020,7 +1103,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                           <div className="mt-2 text-sm text-slate-600">
                             Vote: <span className="font-semibold">{evaluation.recommend_vote || (evaluation.pass_fail ? 'Y' : 'N')}</span>
                           </div>
-                          <div className="mt-2 text-3xl font-bold tracking-tight" style={{ color: '#003135' }}>
+                          <div className="mt-2 text-3xl font-bold tracking-tight" style={{ color: '#0e0f0c' }}>
                             {evaluation.overall_score}
                             <span className="text-xl text-slate-500">
                               /{Math.max(...((evaluation.metrics_config || []).map(m => m.max_score ?? 7)), 7)}
@@ -1036,7 +1119,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                                 }}
                                 size="sm"
                                 className="text-white font-medium"
-                                style={{ backgroundColor: '#0FA4AF' }}
+                                style={{ backgroundColor: '#9fe870' }}
                               >
                                 View Prompt
                               </Button>
@@ -1066,16 +1149,16 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                       {/* Feedback - Single Beautiful Section */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {/* Strengths */}
-                        <div className="rounded-xl bg-[#0FA4AF]/5 p-5 ring-1 ring-[#0FA4AF]/20">
+                        <div className="rounded-xl bg-[#9fe870]/5 p-5 ring-1 ring-[#9fe870]/20">
                           <div className="flex items-center gap-2 mb-3">
-                            <CheckCircle2 className="size-5 text-[#0FA4AF]" />
-                            <h5 className="font-semibold" style={{ color: '#024950' }}>Strengths</h5>
+                            <CheckCircle2 className="size-5 text-[#9fe870]" />
+                            <h5 className="font-semibold" style={{ color: '#163300' }}>Strengths</h5>
                           </div>
                           <div className="space-y-2">
                             {formatFeedbackList(evaluation.feedback_pros).map((item, index) => (
                               <div key={index} className="flex items-start gap-2">
-                                <span className="text-[#0FA4AF] mt-1 font-medium">•</span>
-                                <p className="text-sm leading-relaxed" style={{ color: '#003135' }}>{item}</p>
+                                <span className="text-[#9fe870] mt-1 font-medium">•</span>
+                                <p className="text-sm leading-relaxed" style={{ color: '#0e0f0c' }}>{item}</p>
                               </div>
                             ))}
                           </div>
@@ -1098,21 +1181,45 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                         </div>
 
                         {/* Recommendations */}
-                        <div className="rounded-xl bg-[#024950]/5 p-5 ring-1 ring-[#024950]/20">
+                        <div className="rounded-xl bg-[#163300]/5 p-5 ring-1 ring-[#163300]/20">
                           <div className="flex items-center gap-2 mb-3">
-                            <Sparkles className="size-5 text-[#024950]" />
-                            <h5 className="font-semibold" style={{ color: '#024950' }}>Recommendations</h5>
+                            <Sparkles className="size-5 text-[#163300]" />
+                            <h5 className="font-semibold" style={{ color: '#163300' }}>Recommendations</h5>
                           </div>
                           <div className="space-y-2">
                             {formatFeedbackList(evaluation.feedback_recommendations).map((item, index) => (
                               <div key={index} className="flex items-start gap-2">
-                                <span className="text-[#024950] mt-1 font-medium">•</span>
-                                <p className="text-sm leading-relaxed" style={{ color: '#003135' }}>{item}</p>
+                                <span className="text-[#163300] mt-1 font-medium">•</span>
+                                <p className="text-sm leading-relaxed" style={{ color: '#0e0f0c' }}>{item}</p>
                               </div>
                             ))}
                           </div>
                         </div>
                       </div>
+
+                      {/* Comments + Rejection Reasons */}
+                      {(evaluation.comments || (evaluation.rejection_reasons && evaluation.rejection_reasons.length > 0)) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {evaluation.comments && (
+                            <div className="rounded-xl bg-amber-50 p-5 ring-1 ring-amber-200">
+                              <h5 className="font-semibold text-amber-900 mb-2">Comments</h5>
+                              <p className="text-sm text-amber-800 leading-relaxed">{evaluation.comments}</p>
+                            </div>
+                          )}
+                          {evaluation.rejection_reasons && evaluation.rejection_reasons.length > 0 && (
+                            <div className="rounded-xl bg-red-50 p-5 ring-1 ring-red-200">
+                              <h5 className="font-semibold text-red-900 mb-2">Rejection Reasons</h5>
+                              <div className="flex flex-wrap gap-2">
+                                {evaluation.rejection_reasons.map((reason, i) => (
+                                  <span key={i} className="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800 ring-1 ring-red-200">
+                                    {reason}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       {/* Judge Meta Info */}
                       <div className="flex items-center justify-between pt-4 border-t border-slate-200 flex-wrap gap-2">
@@ -1127,7 +1234,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                             </span>
                           )}
                           {evaluation.llm_model && (
-                            <span className="inline-flex items-center rounded-full bg-[#024950]/10 px-2 py-1 text-xs font-medium text-[#024950] ring-1 ring-inset ring-[#024950]/20">
+                            <span className="inline-flex items-center rounded-full bg-[#163300]/10 px-2 py-1 text-xs font-medium text-[#163300] ring-1 ring-inset ring-[#163300]/20">
                               🤖 {evaluation.llm_model.toUpperCase()}
                             </span>
                           )}
@@ -1147,11 +1254,22 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         {/* Failed Evaluations Section */}
         {failedAssignments.length > 0 && (
           <section className="mt-8">
-            <div className="flex items-center gap-2 mb-6">
-              <X className="size-6 text-red-600" />
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-red-700">
-                Failed Evaluations ({failedAssignments.length})
-              </h2>
+            <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+              <div className="flex items-center gap-2">
+                <X className="size-6 text-red-600" />
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-red-700">
+                  Failed Evaluations ({failedAssignments.length})
+                </h2>
+              </div>
+              <Button
+                onClick={handleResumeFailedEvaluations}
+                disabled={reEvaluating}
+                className="text-white font-semibold"
+                style={{ backgroundColor: '#DC2626' }}
+              >
+                <RefreshCw className="size-4 mr-2" />
+                Resume Failed Only
+              </Button>
             </div>
 
             <div className="space-y-4">
@@ -1210,7 +1328,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           />
 
           <div className="relative w-full max-w-3xl mx-4 bg-white rounded-2xl shadow-2xl overflow-y-auto max-h-[90vh]">
-            <div className="bg-gradient-to-r from-[#003135] to-[#024950] px-6 py-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#0e0f0c] to-[#163300] px-6 py-4 text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold">Prompt Used</h3>
                 {promptJudge && (

@@ -77,13 +77,12 @@ export default function EvaluatorPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-6xl py-8 space-y-6">
+    <div className="trieval-page">
+      <div className="trieval-container space-y-6">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
-            Evaluator Workspace
-          </h1>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="trieval-pill">Evaluator</p>
+          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Evaluator workspace</h1>
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
             Review and submit manual evaluations for assigned decks.
           </p>
         </div>
@@ -99,11 +98,11 @@ export default function EvaluatorPage() {
               return (
                 <div
                   key={assignment.assignment_id}
-                  className="border rounded-md px-3 py-2 flex items-center justify-between"
+                  className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3"
                 >
                   <div>
                     <div className="font-medium">{teamName(deck?.teams)}</div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs font-semibold text-[#454745]">
                       {deck?.version} • {assignment.panel_name || 'Human Panel'} • requested: {deck?.requested_evaluation_mode || 'human'}
                     </div>
                   </div>
@@ -115,7 +114,7 @@ export default function EvaluatorPage() {
                       </Button>
                     )}
                     <Link href={`/evaluator/assignments/${assignment.assignment_id}`}>
-                      <Button size="sm" className="text-white" style={{ backgroundColor: '#024950' }}>
+                      <Button size="sm">
                         {assignment.status === 'completed' ? 'View' : 'Evaluate'}
                       </Button>
                     </Link>

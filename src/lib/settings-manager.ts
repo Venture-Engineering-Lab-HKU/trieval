@@ -18,6 +18,7 @@ export type EffectiveEvaluationSettings = {
   visual_analysis_prompt_template?: string
   default_llm_provider: LLMProvider
   guidance_prompt: string
+  rejection_reasons: string[]
 }
 
 /**
@@ -58,18 +59,54 @@ export async function getAdminEvaluationSettings(
   return data as AdminEvaluationSettings | null
 }
 
+async function fetchRejectionReasons(
+  activeRubricGroupId: string | null | undefined,
+  dbClient: SupabaseClient
+): Promise<string[]> {
+  if (!activeRubricGroupId) return []
+  const { data } = await dbClient
+    .from('rubric_groups')
+    .select('rejection_reasons')
+    .eq('group_id', activeRubricGroupId)
+    .maybeSingle()
+  const reasons = (data as { rejection_reasons?: unknown })?.rejection_reasons
+  return Array.isArray(reasons) ? (reasons as string[]) : []
+}
+
+function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): EvaluationMetric[] {
+  const metricIds = new Set(metrics.map((metric) => metric.id))
+  const isCurrentFourCriterionRubric =
+    metricIds.has('team_competency') &&
+    metricIds.has('innovativeness') &&
+    metricIds.has('business_development_potential') &&
+    (metricIds.has('research_development') || metricIds.has('research_and_development'))
+
+  const shouldNormalizeToZeroBasedTenPoint =
+    isCurrentFourCriterionRubric &&
+    metrics.every((metric) => (metric.max_score ?? 10) === 10) &&
+    metrics.every((metric) => (metric.min_score ?? 1) === 1)
+
+  if (!shouldNormalizeToZeroBasedTenPoint) {
+    return metrics
+  }
+
+  return metrics.map((metric) => ({ ...metric, min_score: 0 }))
+}
+
 export async function getEffectiveEvaluationSettings(
   teamId?: string,
   dbClient: SupabaseClient = supabase
 ): Promise<EffectiveEvaluationSettings> {
   const adminSettings = await getAdminEvaluationSettings(dbClient)
   if (adminSettings) {
+    const rejection_reasons = await fetchRejectionReasons(adminSettings.active_rubric_group_id, dbClient)
     return {
-      evaluation_metrics: adminSettings.evaluation_metrics,
+      evaluation_metrics: normalizeEvaluationMetrics(adminSettings.evaluation_metrics),
       evaluation_prompt_template: adminSettings.evaluation_prompt_template,
       visual_analysis_prompt_template: adminSettings.visual_analysis_prompt_template,
       default_llm_provider: adminSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
       guidance_prompt: adminSettings.guidance_prompt || '',
+      rejection_reasons,
     }
   }
 
@@ -77,11 +114,12 @@ export async function getEffectiveEvaluationSettings(
     const fallback = await getUserSettings(teamId, dbClient)
     if (fallback) {
       return {
-        evaluation_metrics: fallback.evaluation_metrics,
+        evaluation_metrics: normalizeEvaluationMetrics(fallback.evaluation_metrics),
         evaluation_prompt_template: fallback.evaluation_prompt_template,
         visual_analysis_prompt_template: fallback.visual_analysis_prompt_template,
         default_llm_provider: fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
         guidance_prompt: fallback.guidance_prompt || '',
+        rejection_reasons: [],
       }
     }
   }
@@ -93,6 +131,7 @@ export async function getEffectiveEvaluationSettings(
     visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
     default_llm_provider: defaults.default_llm_provider || DEFAULT_LLM_PROVIDER,
     guidance_prompt: defaults.guidance_prompt || '',
+    rejection_reasons: [],
   }
 }
 
@@ -259,7 +298,7 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
       errors.push(`Metric ${index + 1}: Order must be a number`)
     }
 
-    const minScore = metric.min_score ?? 1
+    const minScore = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
     const maxScore = metric.max_score ?? 7
     if (minScore < 0 || maxScore <= minScore) {
       errors.push(
@@ -368,7 +407,7 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Team capability, complementary skills, execution quality, and domain expertise',
         weight: 40,
         order: 1,
-        min_score: 1,
+        min_score: 0,
         max_score: 10,
       },
       {
@@ -377,7 +416,7 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Market expansion potential, partnerships, GTM strength, and commercial viability',
         weight: 20,
         order: 2,
-        min_score: 1,
+        min_score: 0,
         max_score: 10,
       },
       {
@@ -386,7 +425,7 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Originality, differentiation, and defensibility of the idea or solution',
         weight: 25,
         order: 3,
-        min_score: 1,
+        min_score: 0,
         max_score: 10,
       },
       {
@@ -395,7 +434,7 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Technical depth, R&D maturity, and ability to sustain product improvement',
         weight: 15,
         order: 4,
-        min_score: 1,
+        min_score: 0,
         max_score: 10,
       },
     ],
@@ -405,7 +444,7 @@ Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
 Your investment focus: {{judge_investment_strategy}}
 
-Evaluate the following pitch deck on these criteria (use a 1-10 scale for each):
+Evaluate the following pitch deck on these criteria (use a 0-10 scale for each):
 
 {{criteria_list}}
 
@@ -416,10 +455,15 @@ Based on your analysis, provide a structured evaluation in the following JSON fo
 {{example_scores_json}}
 
 Important:
-- Each score must be between 1-10
+- Each score must be between 0-10
+- Use whole-number scores only
 - Use the EXACT criterion IDs shown in the example above (not the criterion names)
+- Score each criterion independently; do not give similar scores across the board just because the deck feels generally good or generally weak
+- It is valid for one criterion to be 9-10 and another to be 3-5 for the same deck when the evidence differs
+- First assign the criterion scores, then let the weighted total determine the final pass/fail outcome
 - Provide specific, actionable feedback in pros, cons, and recommendations
-- Base your decision on whether you would invite this team for further discussions
+- Use low scores freely when the evidence is weak, broad, or unconvincing
+- Treat 55/100 as the pass threshold and reject when the weighted score falls below that bar
 - Be critical and thorough in your evaluation`,
     visual_analysis_prompt_template: `You are an expert venture design partner evaluating the presentation quality of startup pitch decks.
 

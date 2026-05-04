@@ -107,7 +107,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           const existingScore = payload.existingEvaluation?.criterion_scores?.[metric.id]
           initialScores[metric.id] = typeof existingScore === 'number'
             ? existingScore
-            : (metric.min_score ?? 1)
+            : (metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1))
         }
         setScoreDraft(initialScores)
 
@@ -196,14 +196,13 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-4xl py-8 space-y-6">
+    <div className="trieval-page">
+      <div className="mx-auto w-full max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
-              Manual Evaluation
-            </h1>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="trieval-pill">Evaluator</p>
+            <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Manual evaluation</h1>
+            <p className="mt-4 text-sm font-semibold text-[#454745]">
               {getTeamName(deck.teams)} • {deck.version} • {assignment.panel_name || 'Human Panel'}
             </p>
           </div>
@@ -240,7 +239,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="space-y-4">
                 {metrics.map((metric) => {
-                  const min = metric.min_score ?? 1
+                  const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
                   const max = metric.max_score ?? 7
                   return (
                     <div key={metric.id} className="space-y-2">
@@ -335,7 +334,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
               </div>
 
               {!existingEvaluation && (
-                <Button type="submit" disabled={saving} className="text-white" style={{ backgroundColor: '#024950' }}>
+                <Button type="submit" disabled={saving}>
                   {saving ? 'Submitting...' : 'Submit Evaluation'}
                 </Button>
               )}

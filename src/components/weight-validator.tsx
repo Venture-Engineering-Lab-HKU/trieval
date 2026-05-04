@@ -18,8 +18,8 @@ export function WeightValidator({ metrics }: WeightValidatorProps) {
 
   if (isValid) {
     status = 'valid'
-    statusColor = 'bg-[#0FA4AF]'
-    statusIcon = <CheckCircle2 className="h-5 w-5 text-[#0FA4AF]" />
+    statusColor = 'bg-[#9fe870]'
+    statusIcon = <CheckCircle2 className="h-5 w-5 text-[#9fe870]" />
   } else if (Math.abs(difference) <= 5) {
     status = 'warning'
     statusColor = 'bg-amber-500'
@@ -33,10 +33,10 @@ export function WeightValidator({ metrics }: WeightValidatorProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-[#003135]">Weight Distribution</h3>
+        <h3 className="text-lg font-semibold text-[#0e0f0c]">Weight Distribution</h3>
         <div className="flex items-center gap-2">
           {statusIcon}
-          <span className="text-sm font-bold text-[#003135]">{totalWeight.toFixed(1)}% / 100%</span>
+          <span className="text-sm font-bold text-[#0e0f0c]">{totalWeight.toFixed(1)}% / 100%</span>
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export function WeightValidator({ metrics }: WeightValidatorProps) {
       {/* Status message */}
       <div>
         {isValid && (
-          <p className="text-sm text-[#0FA4AF] font-semibold">
+          <p className="text-sm text-[#9fe870] font-semibold">
             ✓ Weights sum to 100% - Ready to save!
           </p>
         )}

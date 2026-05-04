@@ -64,10 +64,23 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { deck_id, llm_provider, use_same_judges = true, visual_analysis } = body
+    const {
+      deck_id,
+      llm_provider,
+      use_same_judges = true,
+      visual_analysis,
+      resume_failed_only = false,
+    } = body
 
     if (!deck_id) {
       return NextResponse.json({ error: 'deck_id is required' }, { status: 400 })
+    }
+
+    if (resume_failed_only && !use_same_judges) {
+      return NextResponse.json(
+        { error: 'resume_failed_only only supports the existing judge assignments' },
+        { status: 400 }
+      )
     }
 
     const settings = await getEffectiveEvaluationSettings(undefined, db)
@@ -98,11 +111,78 @@ export async function POST(request: NextRequest) {
     // Step 1: Get current assignments for this deck
     const { data: existingAssignments, error: assignmentsError } = await db
       .from('assignments')
-      .select('assignment_id, judge_id')
+      .select('assignment_id, judge_id, status, assignment_type')
       .eq('deck_id', deck_id)
 
     if (assignmentsError) {
       throw new Error('Failed to fetch assignments')
+    }
+
+    if (resume_failed_only) {
+      const resumableAssignments = (existingAssignments || []).filter((assignment) => {
+        const assignmentType = assignment.assignment_type || 'ai'
+        return assignmentType === 'ai' &&
+          Boolean(assignment.judge_id) &&
+          (assignment.status === 'failed' || assignment.status === 'pending')
+      })
+
+      if (resumableAssignments.length === 0) {
+        return NextResponse.json(
+          { error: 'No failed or pending AI assignments to resume for this deck' },
+          { status: 409 }
+        )
+      }
+
+      const resumableAssignmentIds = resumableAssignments.map((assignment) => assignment.assignment_id)
+
+      // Remove any stale evaluations tied to the assignments we are resuming, while preserving completed results.
+      const { error: deleteEvalError } = await db
+        .from('evaluations')
+        .delete()
+        .in('assignment_id', resumableAssignmentIds)
+
+      if (deleteEvalError) {
+        console.error('Error deleting stale resumed evaluations:', deleteEvalError)
+      }
+
+      const failedAssignmentIds = resumableAssignments
+        .filter((assignment) => assignment.status === 'failed')
+        .map((assignment) => assignment.assignment_id)
+
+      if (failedAssignmentIds.length > 0) {
+        const { error: resetError } = await db
+          .from('assignments')
+          .update({ status: 'pending' })
+          .in('assignment_id', failedAssignmentIds)
+
+        if (resetError) {
+          throw new Error('Failed to reset failed assignments')
+        }
+      }
+
+      const { error: deckError } = await db
+        .from('decks')
+        .update({ status: 'assigned', enable_visual_analysis: visualAnalysisFlag })
+        .eq('deck_id', deck_id)
+
+      if (deckError) {
+        throw new Error('Failed to reset deck status')
+      }
+
+      generateAllEvaluations(deck_id, provider, {
+        visualAnalysis: visualAnalysisFlag,
+      }, db).catch((error) => {
+        console.error('Background failed-only resume failed:', error)
+      })
+
+      return NextResponse.json({
+        success: true,
+        message: `Resuming ${resumableAssignments.length} failed/pending AI evaluation(s) for this deck`,
+        assignments_count: resumableAssignments.length,
+        llm_provider: provider,
+        new_judges: false,
+        resume_failed_only: true,
+      })
     }
 
     // Step 2: Delete existing evaluations

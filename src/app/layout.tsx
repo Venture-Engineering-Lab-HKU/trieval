@@ -3,8 +3,8 @@ import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
-  title: "VC Deck Evaluator",
-  description: "AI-powered pitch deck evaluation platform",
+  title: "TriEval",
+  description: "AI and human evaluation workspace for startup submissions",
 };
 
 export default function RootLayout({

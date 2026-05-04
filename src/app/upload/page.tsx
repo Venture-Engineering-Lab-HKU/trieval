@@ -398,16 +398,17 @@ export default function UploadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-6">
-      <div className="mx-auto w-full max-w-5xl space-y-8">
+    <div className="trieval-page">
+      <div className="trieval-container max-w-5xl space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-[#003135]">Upload Materials</h1>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="trieval-pill">Intake</p>
+          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Upload materials</h1>
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
             Default mode is PDF. Switch to video only when you need to upload a video pitch or paste video links.
           </p>
         </div>
 
-        <Card className="border border-gray-200 shadow-sm">
+        <Card>
           <CardHeader>
             <CardTitle>Create Submissions</CardTitle>
             <CardDescription>
@@ -418,14 +419,14 @@ export default function UploadPage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
                 <Label>Material Type</Label>
-                <div className="inline-flex rounded-lg border border-gray-200 bg-white p-1">
+                <div className="inline-flex rounded-full border border-[rgba(14,15,12,0.12)] bg-white p-1">
                   <button
                     type="button"
                     onClick={() => setUploadMode('pdf')}
                     className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                       uploadMode === 'pdf'
-                        ? 'bg-[#024950] text-white'
-                        : 'text-[#003135] hover:bg-gray-50'
+                        ? 'bg-[#0e0f0c] text-white'
+                        : 'text-[#0e0f0c] hover:bg-[#e2f6d5]'
                     }`}
                   >
                     PDF
@@ -435,8 +436,8 @@ export default function UploadPage() {
                     onClick={() => setUploadMode('video')}
                     className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                       uploadMode === 'video'
-                        ? 'bg-[#024950] text-white'
-                        : 'text-[#003135] hover:bg-gray-50'
+                        ? 'bg-[#0e0f0c] text-white'
+                        : 'text-[#0e0f0c] hover:bg-[#e2f6d5]'
                     }`}
                   >
                     Video
@@ -530,8 +531,8 @@ export default function UploadPage() {
               </div>
 
               {activeQueue.length > 0 && (
-                <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-                  <div className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] gap-3 border-b bg-gray-50 px-4 py-3 text-xs font-medium uppercase tracking-wide text-gray-500">
+                <div className="overflow-hidden rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white">
+                  <div className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] gap-3 border-b border-[rgba(14,15,12,0.08)] bg-[#e2f6d5] px-4 py-3 text-xs font-bold uppercase text-[#163300]">
                     <div>Type</div>
                     <div>Source</div>
                     <div>Team</div>
@@ -549,7 +550,7 @@ export default function UploadPage() {
                           <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
                         </div>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-[#003135]">
+                          <div className="truncate text-sm font-semibold text-[#0e0f0c]">
                             {item.sourceLabel}
                           </div>
                           {item.error && (
@@ -617,11 +618,10 @@ export default function UploadPage() {
                 </div>
               )}
 
-              <div className="border-t border-gray-200 pt-5">
+              <div className="border-t border-[rgba(14,15,12,0.12)] pt-5">
                 <Button
                   type="submit"
                   disabled={uploading || activeQueue.length === 0 || queueSummary.readyCount === 0}
-                  className="bg-[#024950] text-white hover:bg-[#01373d]"
                 >
                   {uploading
                     ? 'Creating Submissions...'

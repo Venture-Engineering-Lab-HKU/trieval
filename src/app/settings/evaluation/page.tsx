@@ -166,7 +166,7 @@ export default function EvaluationSettingsPage() {
       description: 'Description of this evaluation criterion',
       weight: 0,
       order: metrics.length + 1,
-      min_score: 1,
+      min_score: 0,
       max_score: 10,
     }
     setMetrics([...metrics, newMetric])
@@ -229,8 +229,8 @@ export default function EvaluationSettingsPage() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0FA4AF]" />
-          <span className="text-lg font-semibold text-[#003135]">Loading settings...</span>
+          <Loader2 className="h-10 w-10 animate-spin text-[#9fe870]" />
+          <span className="text-lg font-semibold text-[#0e0f0c]">Loading settings...</span>
         </div>
       </div>
     )
@@ -241,7 +241,7 @@ export default function EvaluationSettingsPage() {
       <div className="mx-auto w-full max-w-5xl space-y-8">
         {/* Header */}
         <div className="text-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#003135]">
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#0e0f0c]">
             Evaluation Configuration
           </h2>
           <p className="mt-3 text-sm md:text-base text-gray-600">
@@ -256,8 +256,8 @@ export default function EvaluationSettingsPage() {
             onClick={() => setActiveTab('rubric')}
             className={`rounded-b-none font-semibold ${
               activeTab === 'rubric'
-                ? 'text-white bg-[#024950] hover:bg-[#024950]'
-                : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+                ? 'text-white bg-[#163300] hover:bg-[#163300]'
+                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
             }`}
           >
             Rubric
@@ -267,8 +267,8 @@ export default function EvaluationSettingsPage() {
             onClick={() => setActiveTab('model')}
             className={`rounded-b-none font-semibold ${
               activeTab === 'model'
-                ? 'text-white bg-[#024950] hover:bg-[#024950]'
-                : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+                ? 'text-white bg-[#163300] hover:bg-[#163300]'
+                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
             }`}
           >
             Model & Guidance
@@ -278,8 +278,8 @@ export default function EvaluationSettingsPage() {
             onClick={() => setActiveTab('prompts')}
             className={`rounded-b-none font-semibold ${
               activeTab === 'prompts'
-                ? 'text-white bg-[#024950] hover:bg-[#024950]'
-                : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+                ? 'text-white bg-[#163300] hover:bg-[#163300]'
+                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
             }`}
           >
             Prompts
@@ -333,7 +333,7 @@ export default function EvaluationSettingsPage() {
             <Button
               onClick={addMetric}
               variant="outline"
-              className="w-full h-12 border-dashed border-2 border-gray-300 hover:border-[#024950] hover:bg-[#F8FBFB] text-gray-600 hover:text-[#003135] font-semibold"
+              className="w-full h-12 border-dashed border-2 border-gray-300 hover:border-[#163300] hover:bg-[#fbfcf8] text-gray-600 hover:text-[#0e0f0c] font-semibold"
               disabled={metrics.length >= 15}
             >
               <Plus className="h-4 w-4 mr-2" />
@@ -347,7 +347,7 @@ export default function EvaluationSettingsPage() {
           <div className="space-y-8">
             <Card className="rounded-2xl border border-gray-200 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-lg text-[#003135]">Default Evaluation Model</CardTitle>
+                <CardTitle className="text-lg text-[#0e0f0c]">Default Evaluation Model</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <p className="text-sm text-gray-600">
@@ -365,7 +365,7 @@ export default function EvaluationSettingsPage() {
 
             <Card className="rounded-2xl border border-gray-200 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-lg text-[#003135]">Global Guidance Prompt</CardTitle>
+                <CardTitle className="text-lg text-[#0e0f0c]">Global Guidance Prompt</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm text-gray-600">
@@ -378,7 +378,7 @@ export default function EvaluationSettingsPage() {
                     setHasChanges(true)
                   }}
                   rows={8}
-                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
+                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
                   placeholder="Example: Be strict about evidence quality. Penalize claims that are not supported by traction, customer proof, or a credible go-to-market plan."
                 />
                 <p className="text-xs text-gray-500 text-right">
@@ -402,7 +402,7 @@ export default function EvaluationSettingsPage() {
 
             <Card className="rounded-2xl border border-dashed border-gray-200 shadow-md">
               <CardHeader>
-                <CardTitle className="text-lg text-[#003135]">Visual Analysis Prompt</CardTitle>
+                <CardTitle className="text-lg text-[#0e0f0c]">Visual Analysis Prompt</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm text-gray-600">
@@ -423,7 +423,7 @@ export default function EvaluationSettingsPage() {
                     setHasChanges(true)
                   }}
                   rows={12}
-                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
+                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
                 />
                 <p className="text-xs text-gray-500 text-right">
                   {visualPromptTemplate.length} characters
@@ -439,7 +439,7 @@ export default function EvaluationSettingsPage() {
             variant="outline"
             onClick={resetToDefaults}
             disabled={saving}
-            className="w-full md:w-auto h-12 border-gray-300 text-gray-600 hover:text-[#003135] hover:bg-gray-100 font-semibold"
+            className="w-full md:w-auto h-12 border-gray-300 text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100 font-semibold"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
             Reset to Defaults
@@ -452,7 +452,7 @@ export default function EvaluationSettingsPage() {
               onClick={saveSettings}
               disabled={saving || !hasChanges}
               className="h-12 px-6 text-white font-semibold"
-              style={{ backgroundColor: saving || !hasChanges ? '#9CA3AF' : '#024950' }}
+              style={{ backgroundColor: saving || !hasChanges ? '#9CA3AF' : '#163300' }}
             >
               {saving ? (
                 <>

@@ -124,6 +124,7 @@ export interface AdminEvaluationSettings {
   visual_analysis_prompt_template?: string
   default_llm_provider: LLMProvider
   guidance_prompt?: string
+  active_rubric_group_id?: string | null
   created_at: string
   updated_at: string
 }
@@ -148,6 +149,8 @@ export interface Evaluation {
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  comments?: string | null                   // Free-text judge comment
+  rejection_reasons: string[]               // Applicable rejection reasons when failing
   recommend_vote?: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number

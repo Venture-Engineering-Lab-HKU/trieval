@@ -126,10 +126,10 @@ type JudgeOption = {
 }
 
 const COLORS = {
-  dark: '#003135',
-  primary: '#024950',
-  accent: '#0FA4AF',
-  soft: '#AFDDE5',
+  dark: '#0e0f0c',
+  primary: '#163300',
+  accent: '#9fe870',
+  soft: '#e2f6d5',
 }
 
 const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
@@ -867,7 +867,7 @@ export default function ComparisonGroupDetailsPage({
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto max-w-7xl py-8 space-y-6">
-        <Card className="border border-[#AFDDE5] shadow-sm">
+        <Card className="border border-[#e2f6d5] shadow-sm">
           <CardContent className="p-6 space-y-4">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
@@ -889,13 +889,13 @@ export default function ComparisonGroupDetailsPage({
 
               <div className="flex flex-wrap gap-2">
                 <Link href="/admin/comparison-groups">
-                  <Button variant="outline" className="border-[#024950] text-[#024950]">Back to Groups</Button>
+                  <Button variant="outline" className="border-[#163300] text-[#163300]">Back to Groups</Button>
                 </Link>
                 <Button
                   variant="outline"
                   onClick={() => handleExport('summary')}
                   disabled={exportingType !== null}
-                  className="border-[#024950] text-[#024950]"
+                  className="border-[#163300] text-[#163300]"
                 >
                   <FileDown className="h-4 w-4 mr-2" />
                   {exportingType === 'summary' ? 'Exporting...' : 'Summary CSV'}
@@ -904,7 +904,7 @@ export default function ComparisonGroupDetailsPage({
                   variant="outline"
                   onClick={() => handleExport('detailed')}
                   disabled={exportingType !== null}
-                  className="border-[#024950] text-[#024950]"
+                  className="border-[#163300] text-[#163300]"
                 >
                   <FileDown className="h-4 w-4 mr-2" />
                   {exportingType === 'detailed' ? 'Exporting...' : 'Detailed CSV'}
@@ -935,7 +935,7 @@ export default function ComparisonGroupDetailsPage({
                 onClick={handleRetryFailedVideoAnalysis}
                 disabled={retryingVideoAnalysis || readiness.failedVideoAnalysis === 0}
                 variant="outline"
-                className="border-[#024950] text-[#024950]"
+                className="border-[#163300] text-[#163300]"
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
                 {retryingVideoAnalysis ? 'Queueing...' : 'Retry Failed Video Analysis'}
@@ -944,21 +944,21 @@ export default function ComparisonGroupDetailsPage({
                 onClick={() => handleRun('all')}
                 disabled={runningMode !== null || runLocked || payload.totals.total_decks === 0}
                 variant="outline"
-                className="border-[#024950] text-[#024950]"
+                className="border-[#163300] text-[#163300]"
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
                 {runningMode === 'all' ? 'Starting...' : 'Re-Evaluate All'}
               </Button>
             </div>
 
-            <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3 text-sm text-gray-600">
-              <span className="font-medium text-[#003135]">{readiness.readyToRun}</span> ready to run
+            <div className="rounded-md border border-[#e2f6d5] bg-white px-4 py-3 text-sm text-gray-600">
+              <span className="font-medium text-[#0e0f0c]">{readiness.readyToRun}</span> ready to run
               {' • '}
-              <span className="font-medium text-[#003135]">{readiness.videoCount}</span> video
+              <span className="font-medium text-[#0e0f0c]">{readiness.videoCount}</span> video
               {' • '}
-              <span className="font-medium text-[#003135]">{readiness.analyzingVideos}</span> analyzing
+              <span className="font-medium text-[#0e0f0c]">{readiness.analyzingVideos}</span> analyzing
               {' • '}
-              <span className="font-medium text-[#003135]">{readiness.failedVideoAnalysis}</span> failed video analysis
+              <span className="font-medium text-[#0e0f0c]">{readiness.failedVideoAnalysis}</span> failed video analysis
             </div>
           </CardContent>
         </Card>
@@ -973,7 +973,7 @@ export default function ComparisonGroupDetailsPage({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Average Score by Deck</CardTitle>
               <CardDescription>Top-ranked decks in this group.</CardDescription>
@@ -1003,7 +1003,7 @@ export default function ComparisonGroupDetailsPage({
             </CardContent>
           </Card>
 
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Status Mix</CardTitle>
               <CardDescription>Deck pipeline distribution.</CardDescription>
@@ -1052,7 +1052,7 @@ export default function ComparisonGroupDetailsPage({
             </CardContent>
           </Card>
 
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Score Spread</CardTitle>
               <CardDescription>Deck count per score band.</CardDescription>
@@ -1082,7 +1082,7 @@ export default function ComparisonGroupDetailsPage({
             </CardContent>
           </Card>
 
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Pass vs Fail Votes</CardTitle>
               <CardDescription>Total votes: {derived.totalVotes}</CardDescription>
@@ -1108,7 +1108,7 @@ export default function ComparisonGroupDetailsPage({
           </Card>
         </div>
 
-        <Card className="border border-[#AFDDE5] shadow-sm">
+        <Card className="border border-[#e2f6d5] shadow-sm">
           <CardHeader>
             <CardTitle style={{ color: COLORS.dark }}>Top Deck Snapshot</CardTitle>
             <CardDescription>Quick comparison without opening every deck result.</CardDescription>
@@ -1119,7 +1119,7 @@ export default function ComparisonGroupDetailsPage({
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {derived.topDecks.map((deck) => (
-                  <div key={deck.deck_id} className="rounded-lg border border-[#AFDDE5] p-4 bg-white">
+                  <div key={deck.deck_id} className="rounded-lg border border-[#e2f6d5] p-4 bg-white">
                     <div className="flex items-center justify-between">
                       <Badge variant="outline">Rank #{deck.rank}</Badge>
                       <span className="text-sm font-semibold" style={{ color: COLORS.primary }}>
@@ -1137,7 +1137,7 @@ export default function ComparisonGroupDetailsPage({
           </CardContent>
         </Card>
 
-        <Card className="border border-[#AFDDE5] shadow-sm">
+        <Card className="border border-[#e2f6d5] shadow-sm">
           <CardHeader>
             <CardTitle style={{ color: COLORS.dark }}>Submissions</CardTitle>
             <CardDescription>Mixed PDF and video queue with analysis and evaluation state.</CardDescription>
@@ -1200,7 +1200,7 @@ export default function ComparisonGroupDetailsPage({
                         <div className="flex items-center gap-2">
                           {deck.file_url && (
                             <a href={deck.file_url} target="_blank" rel="noreferrer">
-                              <Button size="sm" variant="outline" className="border-[#024950] text-[#024950]">
+                              <Button size="sm" variant="outline" className="border-[#163300] text-[#163300]">
                                 {deck.content_type === 'video' ? 'Open Source' : 'View PDF'}
                               </Button>
                             </a>
@@ -1221,7 +1221,7 @@ export default function ComparisonGroupDetailsPage({
         </Card>
 
         {payload.group.judge_assignment_mode === 'fixed' ? (
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Judge Panel</CardTitle>
               <CardDescription>
@@ -1233,7 +1233,7 @@ export default function ComparisonGroupDetailsPage({
               {payload.judges.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {payload.judges.map((judge) => (
-                    <div key={judge.judge_id} className="rounded-md border border-[#AFDDE5] p-3 bg-white">
+                    <div key={judge.judge_id} className="rounded-md border border-[#e2f6d5] p-3 bg-white">
                       <div className="text-xs text-gray-500">{judge.panel_name}</div>
                       <div className="text-sm font-medium">{judge.name}</div>
                       <div className="text-xs text-gray-500">
@@ -1254,10 +1254,10 @@ export default function ComparisonGroupDetailsPage({
                     Select judges ({selectedJudgeIds.length} selected)
                   </p>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(availableJudges.map((j) => j.judge_id))} className="text-xs h-7 border-[#024950] text-[#024950]">
+                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(availableJudges.map((j) => j.judge_id))} className="text-xs h-7 border-[#163300] text-[#163300]">
                       All
                     </Button>
-                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(currentJudgeIds)} className="text-xs h-7 border-[#024950] text-[#024950]">
+                    <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds(currentJudgeIds)} className="text-xs h-7 border-[#163300] text-[#163300]">
                       Reset
                     </Button>
                     <Button variant="outline" size="sm" onClick={() => setSelectedJudgeIds([])} className="text-xs h-7">
@@ -1275,8 +1275,8 @@ export default function ComparisonGroupDetailsPage({
                         onClick={() => toggleJudge(judge.judge_id)}
                         className={`rounded-md border px-3 py-2 text-left transition-colors ${
                           selected
-                            ? 'border-[#024950] bg-[#AFDDE5]/40'
-                            : 'border-gray-200 bg-white hover:border-[#AFDDE5]'
+                            ? 'border-[#163300] bg-[#e2f6d5]/40'
+                            : 'border-gray-200 bg-white hover:border-[#e2f6d5]'
                         }`}
                       >
                         <div className="text-sm font-medium">{judge.name}</div>
@@ -1300,7 +1300,7 @@ export default function ComparisonGroupDetailsPage({
                     return (
                       <span
                         key={judgeId}
-                        className="inline-flex items-center rounded-full border border-[#024950]/30 bg-[#AFDDE5]/45 px-2.5 py-0.5 text-xs"
+                        className="inline-flex items-center rounded-full border border-[#163300]/30 bg-[#e2f6d5]/45 px-2.5 py-0.5 text-xs"
                         style={{ color: COLORS.dark }}
                       >
                         {index + 1}. {judge?.name || judgeId}
@@ -1327,7 +1327,7 @@ export default function ComparisonGroupDetailsPage({
             </CardContent>
           </Card>
         ) : payload.group.judge_assignment_mode === 'all' ? (
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>All Judges Mode</CardTitle>
               <CardDescription>
@@ -1335,13 +1335,13 @@ export default function ComparisonGroupDetailsPage({
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-gray-600">
-              <div className="rounded-md border border-[#024950] bg-[#EAF4F5] px-4 py-3 font-medium text-[#003135]">
+              <div className="rounded-md border border-[#163300] bg-[#e2f6d5] px-4 py-3 font-medium text-[#0e0f0c]">
                 {availableJudges.length} judges will be assigned to each deck when you run evaluations.
               </div>
             </CardContent>
           </Card>
         ) : (
-          <Card className="border border-[#AFDDE5] shadow-sm">
+          <Card className="border border-[#e2f6d5] shadow-sm">
             <CardHeader>
               <CardTitle style={{ color: COLORS.dark }}>Flexible Judge Assignment</CardTitle>
               <CardDescription>
@@ -1349,17 +1349,17 @@ export default function ComparisonGroupDetailsPage({
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-gray-600">
-              <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3">
+              <div className="rounded-md border border-[#e2f6d5] bg-white px-4 py-3">
                 Pending and failed runs reuse existing AI assignments. Decks without assignments receive 3 auto-selected judges when the run starts.
               </div>
-              <div className="rounded-md border border-[#AFDDE5] bg-white px-4 py-3">
+              <div className="rounded-md border border-[#e2f6d5] bg-white px-4 py-3">
                 Available judges: <span className="font-semibold" style={{ color: COLORS.dark }}>{availableJudges.length}</span>
               </div>
             </CardContent>
           </Card>
         )}
 
-        <Card className="border border-[#AFDDE5] shadow-sm">
+        <Card className="border border-[#e2f6d5] shadow-sm">
           <CardHeader>
             <CardTitle style={{ color: COLORS.dark }}>Add Submissions</CardTitle>
             <CardDescription>
@@ -1383,7 +1383,7 @@ export default function ComparisonGroupDetailsPage({
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
                 variant="outline"
-                className="border-[#024950] text-[#024950]"
+                className="border-[#163300] text-[#163300]"
               >
                 Choose Files
               </Button>
@@ -1393,7 +1393,7 @@ export default function ComparisonGroupDetailsPage({
                   type="button"
                   variant="outline"
                   onClick={clearQueue}
-                  className="border-[#024950] text-[#024950]"
+                  className="border-[#163300] text-[#163300]"
                 >
                   Clear Queue
                 </Button>
@@ -1443,7 +1443,7 @@ export default function ComparisonGroupDetailsPage({
                   type="button"
                   variant="outline"
                   onClick={handleAddLinks}
-                  className="w-full border-[#024950] text-[#024950]"
+                  className="w-full border-[#163300] text-[#163300]"
                 >
                   Add Links
                 </Button>
@@ -1478,7 +1478,7 @@ export default function ComparisonGroupDetailsPage({
                         <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-[#003135]">
+                        <div className="truncate text-sm font-medium text-[#0e0f0c]">
                           {item.sourceLabel}
                         </div>
                         {item.error && (
@@ -1568,13 +1568,13 @@ function MetricCard({
   icon: React.ReactNode
 }) {
   return (
-    <Card className="border border-[#AFDDE5] shadow-sm">
+    <Card className="border border-[#e2f6d5] shadow-sm">
       <CardContent className="py-4 px-4">
         <div className="flex items-center justify-between text-gray-500">
           <span className="text-xs uppercase tracking-wide">{label}</span>
           {icon}
         </div>
-        <p className="mt-2 text-2xl font-semibold" style={{ color: '#003135' }}>
+        <p className="mt-2 text-2xl font-semibold" style={{ color: '#0e0f0c' }}>
           {value}
         </p>
       </CardContent>

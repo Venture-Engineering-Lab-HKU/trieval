@@ -140,7 +140,7 @@ export default function ShortlistPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto py-8 max-w-7xl space-y-6">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
+          <h1 className="text-3xl font-bold" style={{ color: '#0e0f0c' }}>
             Stage 2 Shortlist
           </h1>
           <p className="text-gray-600 mt-1">
@@ -169,7 +169,7 @@ export default function ShortlistPage() {
                 placeholder="Track (optional)"
               />
             </div>
-            <Button onClick={fetchShortlist} className="text-white" style={{ backgroundColor: '#024950' }}>
+            <Button onClick={fetchShortlist} className="text-white" style={{ backgroundColor: '#163300' }}>
               Recompute
             </Button>
             <Button onClick={exportCsv} variant="outline">

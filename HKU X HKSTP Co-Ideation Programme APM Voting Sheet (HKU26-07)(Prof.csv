@@ -1,0 +1,89 @@
+HKU X HKSTP Co-Ideation Programme Admission Panel Meeting Voting Sheet (Cohort HKU26-07),,,,,,,,,,,,,,,,,,,,,,,,,,
+Panel Member:,,Prof. Fanny Li,,"Please select from the dropdown - a scale of 0 to 10 (0 = Strongly Disagree, 5 = Neutral, 10 = Fully Agree) for each of the criteria. 
+For details, please refer to the Panel Assessment Guide.",,,,,,,"If the team is rejected, please enter ""1"" in at least one of the below rejection reasons.",,,,,,,,,,,,,,,
+No.,Application No.,Project/Company Name,Remarks from Ideation Team,Team Competency (30%),Innovativeness (25%),Research & Development (20%),Business Development Potential (25%),Comments (If any),"Total Score
+ (Passing Score: 
+55 or above)","Approve or 
+Reject",Lack of team competency,Insufficient innovativeness,Insufficient tech content,Unconvincing business development potential,,,,,,,,,,,,
+1,,3D intelligent construction platform ,Current Ideation,,,,,,0,,,,,,,,,,,,,,,,,
+2,,BlossomTech Limited,,10,2,2,4,"The idea itself is not particularly novel, but the problem it addresses is broad and meaningful. Once a prototype is developed, experimentation and testing may be relatively easy to carry out.
+
+That said, the market research on AI in education is not yet sufficiently thorough. Education is a highly conservative industry, and in the K–12 context in particular, whether it is ethical and professionally appropriate for teachers to use AI to evaluate students’ creative work remains an open and debatable question.
+
+The target niche also needs to be defined more clearly. For example, which subject areas are being prioritized? How many teachers currently face this problem, and what does their essay-grading workload actually look like? If teachers save time on grading, how exactly would that time be redirected to improve student learning outcomes?
+
+It is also worth considering that reading students’ essays is often an important way for teachers to understand students’ thinking, progress, and learning needs. If this practice is partially replaced by AI, it is important to ask whether that change would truly benefit teachers and students in practice.
+
+Finally, competition in this space could become very intense. If the team is able to demonstrate that schools are willing to pay, teachers are willing to adopt the product, and parents and students do not strongly object, both new entrants and established incumbents are likely to respond aggressively.",49,Reject,,,,,,,,,,,,,,,,
+3,,Abraham Grace Agency,,7,2,5,5,"The venture addresses a relevant trend, but the target customer segment and value proposition remain too broad. SMEs are not a homogeneous group. Some are traditional businesses that do not seek aggressive expansion, either by choice or because they operate in markets with limited size and intense competition. Others may be early-stage, growth-driven tech startups that lack the cash, manpower, or internal capacity to optimize and redesign their operations. These groups differ significantly in their needs, adoption behavior, and willingness to pay.
+
+For this reason, identifying a very specific beachhead market with a clearly articulated pain point is essential. At the moment, the pitch is too general in describing how agentic AI can help with data management, workflow automation, and strategic decision-making. The team needs to specify which customer segment they want to serve first, what exact operational problem they are solving, and why this problem is urgent enough for customers to adopt the solution.
+
+The current idea is also not particularly novel, and competition in this space is likely to be intense. Many existing software providers, AI automation platforms, and consulting-based solutions are already targeting similar needs. This makes focus even more important. Which vertical does the team want to prioritize? What makes that vertical especially suitable for this solution? Why would customers in that segment choose this product over existing alternatives?
+
+For the first 100 customers in particular, the venture may need to operate more like a contractor or service firm rather than a pure software company. In practice, the team may need to help customers integrate the product into their existing systems while also educating them about its usage, benefits, costs, and risks. This may be necessary because the actual decision-makers can vary widely. On one end, the buyer may be a young tech CEO who is too busy and may prefer in-house development using free or low-cost tools. On the other end, the buyer may be a traditional family business owner with little to no technological knowledge. These very different customer profiles imply that adoption will likely require substantial hands-on support, trust-building, and customization in the early stages.
+
+Overall, the opportunity may be real, but the pitch would be much stronger with a more focused vertical, a sharper initial use case, a clearer explanation of the customer pain point, and a more realistic go-to-market strategy for early adoption. The team needs a member who is really good in business development and tidious operational execution during the current stage",48.5,Reject,,,,,,,,,,,,,,,,
+4,,ANCHEN MINDHEALTH TECHNOLOGY (HK) LIMITED,,7,4,6,5,"The market opportunity is large, but it is also highly competitive. The focus on family trauma is interesting and potentially meaningful. However, the current pitch deck does not explore this angle in sufficient depth, and instead presents CBT generation for a very broad audience aged 10 to 50.
+
+There are several concerns with the current product and go-to-market strategy.
+
+First, the target customer definition is far too broad. An age range of 10 to 50 does not reflect the realities of mental health treatment, which is typically highly personalized and long term. It would be much stronger to define a much narrower initial segment, such as children aged 10 to 12 dealing with family trauma. In this space, a small and well-defined client group can still generate meaningful and sustainable revenue.
+
+Second, the team needs to examine CBT more critically. How effective is CBT for the specific problem being addressed? What is the size of the global CBT market, and is it growing? These are important questions that should be supported with evidence.
+
+Third, the deck should clarify what problem in the market it is actually solving. Is the issue that we need more CBT therapists overall? Or is the real problem that there are not enough qualified therapists, that good therapists are unavailable, too expensive, or not covered by insurance? These are very different pain points, and the product strategy depends on which one is most important.
+
+Fourth, I do not yet see a deep enough understanding of the end users. Who typically uses CBT treatment? For how long? How effective is it in practice? What is the average cost? Is this product intended to treat patients directly, or is it better positioned as a tool to assist certified and qualified therapists?
+
+More fundamentally, the team should think more carefully about what the real core of CBT is. Is its value primarily in the knowledge base, the methodology, the therapist’s guidance and presentation, or the human relationship and personal trust involved in treatment? Which types of patients are more sensitive to the presence of a real human therapist, and which might be more open to AI-supported care?
+
+Overall, the pitch would be much stronger if it showed deeper user research and more rigorous competitor analysis. You have listed several competing products, but the analysis remains superficial. It would be more convincing to explain who their core users are, why those users choose them, and how your product would meaningfully differentiate itself. When the market has potential, but competition is intense, focusing on users and provide diferentiated products is the way to go. The team needs practitioners to provide more insights, as well as user-centered product manager.",55.5,Approve,,,,,,,,,,,,,,,,
+5,,AXON,Self-withdraw,,,,,,,,,,,,,,,,,,,,,,,
+6,,BrandVault AI,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+7,,Cinematic AI,,8,9,8,7,"AI for narrative video is a very interesting idea, and I can see the potential for a growing market. That said, there are several challenges related to the team composition and go-to-market strategy.
+
+First, both team members come from academia, which may raise concerns about product development speed and the ability to scale adoption quickly. To strengthen execution, the team may need people with stronger commercial capabilities, particularly in product marketing and aggressive sales.
+
+Second, for the next stage of experimentation, the team should consider doing more than just building an MVP to attract users and investors. It may be very valuable to operate initially as a contractor for influencers or media firms and charge for producing simple narrative videos. This would allow the team to understand the real pain points, workflows, operational processes, and practical tricks involved in narrative video production.
+
+The team could also experiment by building its own YouTube channel or RedNote channel to produce narrative content directly. This would be a useful way to test audience response, learn what kinds of stories perform well, and gain firsthand experience in content production and distribution. For example, short narrative videos about animals are often highly engaging and may serve as a good testing ground.
+
+Overall, this kind of go-to-market approach and user-study experimentation would help the team develop a more realistic understanding of the market and make better product design and marketing decisions.?????????? http://xhslink.com/o/4GPdW49BhqB 
+?????????????????????926???? 2021?9?26???????... http://xhslink.com/o/50Glh8fPY9y 
+???????????????",80,Approve,,,,,,,,,,,,,,,,
+8,,Datalloy.a,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+9,,DialogicAI,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+10,,DIOARIE (AI + Skincare Products + Nanocarriers) - Seed Programme,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+11,,Eastelligence Limited,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+12,,Eco+BAG,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+13,,EDVise,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+14,,Flux,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+15,,Fly Fly Drone,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+16,,Geox Painter,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+17,,GoDental Shenzhen,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+18,,GOSEVEN.IO,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+19,,GRAVA,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+20,,Gym2Grin,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+21,,Hbark Quantum Technology Limited,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+22,,HealBetween ,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+23,,Herald,,10,2,2,2,"For workers, the most significant challenge may not be a lack of expertise, especially if their tasks are highly repetitive. Rather, the key issue may be how to supervise and regulate their behavior and maintain work quality without reducing productivity. It may be worth reconsidering the core value proposition from this perspective.",44,Reject,,,,,,,,,,,,,,,,
+24,,Large language model-enhanced abnormal monitoring platform for smart manufacturing equipment,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+25,,LightMind Tech Limited,Granted Incubation programme conditional offer,,,,,,0,,,,,,,,,,,,,,,,,
+26,,NAVI,Self-withdraw,,,,,,,,,,,,,,,,,,,,,,,
+27,,Snapzity,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+28,,Nocodile AI,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+29,,OsteoGuard,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+30,,PawSight,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+31,,PsyAI,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+32,,QiTrack,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+33,,Spacify ,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+34,,SpeechOn,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+35,,aSphere Limited,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+36,,The Lab-on-a-Chip,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+37,,Vox insight solutions,Granted Incubation programme conditional offer,,,,,,0,,,,,,,,,,,,,,,,,
+38,,BrandVault AI,Self-withdraw,,,,,,,,,,,,,,,,,,,,,,,
+39,,VeriLex,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+40,,LyraEd,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+41,,MyMirrorAI,,,,,,,0,Reject,,,,,,,,,,,,,,,,
+42,,Quest AI,,,,,,,0,Reject,,,,,,,,,,,,,,,,

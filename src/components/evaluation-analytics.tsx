@@ -68,10 +68,10 @@ interface AnalyticsProps {
 
 // Brand color palette
 const BRAND_COLORS = {
-  primary: '#003135',
-  secondary: '#024950',
-  accent: '#0FA4AF',
-  light: '#AFDDE5'
+  primary: '#0e0f0c',
+  secondary: '#163300',
+  accent: '#9fe870',
+  light: '#e2f6d5'
 }
 
 
@@ -226,11 +226,11 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {/* Total Evaluations Card */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-600">Total Evaluations</div>
             <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-              <Users className="size-5 text-[#0FA4AF]" />
+              <Users className="size-5 text-[#9fe870]" />
             </div>
           </div>
           <div className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{totalEvaluations}</div>
@@ -239,11 +239,11 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
 
         {/* Pass Rate Card */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-600">Pass Rate</div>
             <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-              <Trophy className="size-5 text-[#0FA4AF]" />
+              <Trophy className="size-5 text-[#9fe870]" />
             </div>
           </div>
           <div className="mt-3 text-3xl font-semibold tracking-tight text-emerald-600">
@@ -255,14 +255,14 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
 
         {/* Average Score Card */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-600">Average Score</div>
             <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-              <BarChart3 className="size-5 text-[#0FA4AF]" />
+              <BarChart3 className="size-5 text-[#9fe870]" />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-semibold tracking-tight text-[#0FA4AF]">
+          <div className="mt-3 text-3xl font-semibold tracking-tight text-[#9fe870]">
             {avgScore}
             <span className="text-xl text-slate-500">/{scaleMax}</span>
           </div>
@@ -271,11 +271,11 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
 
         {/* Average Duration Card */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:bg-slate-100">
-          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#0FA4AF]/20 blur-2xl transition group-hover:scale-125"></div>
+          <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-[#9fe870]/20 blur-2xl transition group-hover:scale-125"></div>
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-600">Avg Duration</div>
             <div className="rounded-lg bg-white p-2 ring-1 ring-slate-200 shadow-sm">
-              <Activity className="size-5 text-[#0FA4AF]" />
+              <Activity className="size-5 text-[#9fe870]" />
             </div>
           </div>
           <div className="mt-3 text-3xl font-semibold tracking-tight text-sky-600">
@@ -292,7 +292,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sliders className="size-5 text-[#0FA4AF]" />
+              <Sliders className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 Criteria Performance
               </h2>
@@ -326,7 +326,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                       color: '#fff'
                     }}
                   />
-                  <Bar dataKey="average" fill="rgba(175,221,229,0.35)" stroke="#AFDDE5" strokeWidth={1.5} radius={8} name="Average Score" />
+                  <Bar dataKey="average" fill="rgba(175,221,229,0.35)" stroke="#e2f6d5" strokeWidth={1.5} radius={8} name="Average Score" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -337,7 +337,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="size-5 text-[#0FA4AF]" />
+              <Activity className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 Score Distribution
               </h2>
@@ -371,7 +371,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                   <Area
                     type="monotone"
                     dataKey="percentage"
-                    stroke="#0FA4AF"
+                    stroke="#9fe870"
                     fill="rgba(15,164,175,0.20)"
                     strokeWidth={2}
                   />
@@ -385,7 +385,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="size-5 text-[#0FA4AF]" />
+              <Users className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 Judge Performance
               </h2>
@@ -419,7 +419,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                       color: '#fff'
                     }}
                   />
-                  <Bar dataKey="score" fill="#0FA4AF" radius={8} name="Score" />
+                  <Bar dataKey="score" fill="#9fe870" radius={8} name="Score" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -430,7 +430,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ScatterChartIcon className="size-5 text-[#0FA4AF]" />
+              <ScatterChartIcon className="size-5 text-[#9fe870]" />
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
                 Expertise Analysis
               </h2>
@@ -475,7 +475,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                   <Scatter
                     name="Judge"
                     dataKey="score"
-                    fill="#0FA4AF"
+                    fill="#9fe870"
                     stroke="#ffffff"
                     strokeWidth={1.5}
                     r={5}
@@ -491,7 +491,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
       <section>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2">
-            <Trophy className="size-5 text-[#0FA4AF]" />
+            <Trophy className="size-5 text-[#9fe870]" />
             <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900">
               Judge Performance Metrics
             </h2>
@@ -519,7 +519,7 @@ export function EvaluationAnalytics({ evaluations }: AnalyticsProps) {
                     </td>
                     <td className="px-4 py-3 font-medium text-slate-900">{judge.judge}</td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#0FA4AF]/15 px-2 py-1 text-xs font-medium text-[#0FA4AF] ring-1 ring-inset ring-[#0FA4AF]/30">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#9fe870]/15 px-2 py-1 text-xs font-medium text-[#9fe870] ring-1 ring-inset ring-[#9fe870]/30">
                         {judge.score}/{scaleMax}
                       </span>
                     </td>

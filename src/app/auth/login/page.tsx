@@ -46,12 +46,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-b from-gray-50 to-white">
-      <Card className="w-full max-w-md border-gray-200 shadow-lg">
+    <div className="trieval-page flex items-center justify-center">
+      <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-2xl" style={{ color: '#003135' }}>
-            Login
-          </CardTitle>
+          <p className="trieval-pill w-fit">TriEval</p>
+          <CardTitle className="mt-4 text-3xl font-black">Sign in</CardTitle>
           <CardDescription>Sign in to access your role workspace.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -79,8 +78,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              className="w-full text-white"
-              style={{ backgroundColor: '#024950' }}
+              className="w-full"
               disabled={submitting}
             >
               {submitting ? 'Signing in...' : 'Sign In'}
@@ -89,7 +87,7 @@ export default function LoginPage() {
 
           <p className="text-sm text-gray-600 mt-4">
             Don&apos;t have an account?{' '}
-            <Link href="/auth/signup" className="text-[#024950] font-medium hover:underline">
+            <Link href="/auth/signup" className="font-semibold text-[#163300] hover:underline">
               Create one
             </Link>
           </p>

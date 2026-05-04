@@ -550,7 +550,7 @@ export default function ComparisonGroupsPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto max-w-6xl space-y-6 py-8">
         <div>
-          <h1 className="text-3xl font-bold text-[#003135]">Comparison Groups</h1>
+          <h1 className="text-3xl font-bold text-[#0e0f0c]">Comparison Groups</h1>
           <p className="mt-1 text-sm text-gray-600">
             Configure a batch, add PDF and video submissions, then manage readiness and evaluation from the group detail page.
           </p>
@@ -630,7 +630,7 @@ export default function ComparisonGroupsPage() {
                         }}
                         className={
                           judgeAssignmentMode === mode
-                            ? 'border-[#024950] bg-[#024950] text-white hover:bg-[#01373d] hover:text-white'
+                            ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
                             : ''
                         }
                       >
@@ -676,11 +676,11 @@ export default function ComparisonGroupsPage() {
                           onClick={() => toggleJudge(judge.judge_id)}
                           className={`rounded-md border px-3 py-3 text-left transition-colors ${
                             selected
-                              ? 'border-[#024950] bg-[#EAF4F5]'
+                              ? 'border-[#163300] bg-[#e2f6d5]'
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
-                          <div className="font-medium text-sm text-[#003135]">{judge.name}</div>
+                          <div className="font-medium text-sm text-[#0e0f0c]">{judge.name}</div>
                           <div className="mt-1 text-xs text-gray-500">
                             workload {judge.current_workload || 0}
                             {judge.comparison_tracks && judge.comparison_tracks.length > 0
@@ -699,11 +699,11 @@ export default function ComparisonGroupsPage() {
                   )}
                 </div>
               ) : judgeAssignmentMode === 'all' ? (
-                <div className="rounded-md border border-[#024950] bg-[#EAF4F5] px-4 py-3 text-sm text-[#003135]">
+                <div className="rounded-md border border-[#163300] bg-[#e2f6d5] px-4 py-3 text-sm text-[#0e0f0c]">
                   <span className="font-semibold">All {judges.length} judges</span> will evaluate every submission in this group. Use this for calibration runs.
                 </div>
               ) : (
-                <div className="rounded-md border border-[#AFDDE5] bg-[#F7FBFC] px-4 py-3 text-sm text-gray-600">
+                <div className="rounded-md border border-[#e2f6d5] bg-[#fbfcf8] px-4 py-3 text-sm text-gray-600">
                   Judges will be auto-assigned per deck within the selected track.
                 </div>
               )}
@@ -711,7 +711,7 @@ export default function ComparisonGroupsPage() {
 
             <section className="space-y-4 border-t border-gray-200 pt-8">
               <div>
-                <h2 className="text-lg font-semibold text-[#003135]">Add Submissions</h2>
+                <h2 className="text-lg font-semibold text-[#0e0f0c]">Add Submissions</h2>
                 <p className="mt-1 text-sm text-gray-600">
                   Add files or paste links. Team names and versions stay editable in the queue below.
                 </p>
@@ -812,7 +812,7 @@ export default function ComparisonGroupsPage() {
                           <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
                         </div>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-[#003135]">
+                          <div className="truncate text-sm font-medium text-[#0e0f0c]">
                             {item.sourceLabel}
                           </div>
                           {item.error && (
@@ -878,7 +878,7 @@ export default function ComparisonGroupsPage() {
                   queueSummary.readyCount === 0 ||
                   (judgeAssignmentMode === 'fixed' && selectedJudgeIds.length === 0)
                 }
-                className="bg-[#024950] text-white hover:bg-[#01373d]"
+                className="bg-[#163300] text-white hover:bg-[#0e0f0c]"
               >
                 {creating ? 'Creating Group...' : 'Create Group'}
               </Button>
@@ -922,7 +922,7 @@ export default function ComparisonGroupsPage() {
                     {group.status}
                   </Badge>
                   <Link href={`/admin/comparison-groups/${group.group_id}`}>
-                    <Button variant="outline" className="border-[#024950] text-[#024950]">
+                    <Button variant="outline" className="border-[#163300] text-[#163300]">
                       Open
                     </Button>
                   </Link>

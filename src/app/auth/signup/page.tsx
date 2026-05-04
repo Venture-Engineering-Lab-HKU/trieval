@@ -50,12 +50,11 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-b from-gray-50 to-white">
-      <Card className="w-full max-w-md border-gray-200 shadow-lg">
+    <div className="trieval-page flex items-center justify-center">
+      <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-2xl" style={{ color: '#003135' }}>
-            Create Account
-          </CardTitle>
+          <p className="trieval-pill w-fit">TriEval</p>
+          <CardTitle className="mt-4 text-3xl font-black">Create account</CardTitle>
           <CardDescription>Register as entrepreneur or evaluator.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -108,8 +107,7 @@ export default function SignupPage() {
 
             <Button
               type="submit"
-              className="w-full text-white"
-              style={{ backgroundColor: '#024950' }}
+              className="w-full"
               disabled={submitting}
             >
               {submitting ? 'Creating...' : 'Create Account'}
@@ -118,7 +116,7 @@ export default function SignupPage() {
 
           <p className="text-sm text-gray-600 mt-4">
             Already have an account?{' '}
-            <Link href="/auth/login" className="text-[#024950] font-medium hover:underline">
+            <Link href="/auth/login" className="font-semibold text-[#163300] hover:underline">
               Sign in
             </Link>
           </p>

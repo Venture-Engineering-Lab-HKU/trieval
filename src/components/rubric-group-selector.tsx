@@ -122,12 +122,12 @@ export function RubricGroupSelector({
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <BookOpen className="h-4 w-4 text-[#024950] shrink-0" />
-        <span className="text-sm font-semibold text-[#003135]">Rubric Group</span>
+        <BookOpen className="h-4 w-4 text-[#163300] shrink-0" />
+        <span className="text-sm font-semibold text-[#0e0f0c]">Rubric Group</span>
         {activeGroup && (
           <Badge
             variant="outline"
-            className="text-xs border-[#024950] text-[#024950] bg-[#F0F9FA]"
+            className="text-xs border-[#163300] text-[#163300] bg-[#e2f6d5]"
           >
             Active
           </Badge>
@@ -141,7 +141,7 @@ export function RubricGroupSelector({
           onValueChange={handleActivate}
           disabled={switching !== null}
         >
-          <SelectTrigger className="flex-1 border-gray-200 focus:ring-[#024950]">
+          <SelectTrigger className="flex-1 border-gray-200 focus:ring-[#163300]">
             {switching ? (
               <span className="flex items-center gap-2 text-gray-500">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -157,7 +157,7 @@ export function RubricGroupSelector({
                 <span className="flex items-center gap-2">
                   {g.name}
                   {g.is_active && (
-                    <span className="text-xs text-[#024950] font-medium">(active)</span>
+                    <span className="text-xs text-[#163300] font-medium">(active)</span>
                   )}
                 </span>
               </SelectItem>
@@ -187,7 +187,7 @@ export function RubricGroupSelector({
           variant="outline"
           size="sm"
           onClick={() => setShowNewInput(!showNewInput)}
-          className="h-10 px-3 border-gray-200 text-gray-600 hover:border-[#024950] hover:text-[#003135]"
+          className="h-10 px-3 border-gray-200 text-gray-600 hover:border-[#163300] hover:text-[#0e0f0c]"
         >
           <Plus className="h-4 w-4 mr-1" />
           New
@@ -229,7 +229,7 @@ export function RubricGroupSelector({
             value={newGroupName}
             onChange={(e) => setNewGroupName(e.target.value)}
             placeholder="e.g. HKU X HKSTP 2027"
-            className="flex-1 h-9 text-sm border-gray-200 focus-visible:ring-[#024950]"
+            className="flex-1 h-9 text-sm border-gray-200 focus-visible:ring-[#163300]"
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleCreate()
               if (e.key === 'Escape') {
@@ -243,7 +243,7 @@ export function RubricGroupSelector({
             size="sm"
             onClick={handleCreate}
             disabled={creating || !newGroupName.trim()}
-            className="h-9 bg-[#024950] hover:bg-[#003135] text-white text-sm"
+            className="h-9 bg-[#163300] hover:bg-[#0e0f0c] text-white text-sm"
           >
             {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Create'}
           </Button>

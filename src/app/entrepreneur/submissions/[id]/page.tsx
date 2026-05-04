@@ -133,7 +133,7 @@ export default function EntrepreneurSubmissionDetailsPage({
       <div className="container mx-auto max-w-5xl py-8 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
+            <h1 className="text-3xl font-bold" style={{ color: '#0e0f0c' }}>
               {teamName(deck.teams)}
             </h1>
             <p className="text-sm text-gray-600 mt-1">Submission results and evaluation progress.</p>

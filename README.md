@@ -1,6 +1,6 @@
-# VC Deck Evaluator - MVP
+# TriEval
 
-A web application that simulates venture capital pitch deck evaluations using AI-powered judges. Built for research purposes to study pitch deck effectiveness.
+An AI and human evaluation workspace for startup submissions, pitch decks, video pitches, rubrics, review panels, and decision-ready results.
 
 ## Features
 

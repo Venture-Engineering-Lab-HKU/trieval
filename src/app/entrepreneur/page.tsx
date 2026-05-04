@@ -69,19 +69,18 @@ export default function EntrepreneurPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-6xl py-8 space-y-6">
+    <div className="trieval-page">
+      <div className="trieval-container space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold" style={{ color: '#003135' }}>
-              Entrepreneur Workspace
-            </h1>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="trieval-pill">Founder Portal</p>
+            <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Entrepreneur workspace</h1>
+            <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
               Submit decks, request evaluations, and track results.
             </p>
           </div>
           <Link href="/entrepreneur/new-request">
-            <Button className="text-white" style={{ backgroundColor: '#024950' }}>
+            <Button>
               New Evaluation Request
             </Button>
           </Link>
@@ -90,20 +89,20 @@ export default function EntrepreneurPage() {
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>
             <CardContent className="pt-6">
-              <div className="text-sm text-gray-500">Total Submissions</div>
-              <div className="text-2xl font-bold">{stats.total}</div>
+              <div className="text-sm font-semibold text-[#454745]">Total Submissions</div>
+              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.total}</div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <div className="text-sm text-gray-500">Completed</div>
-              <div className="text-2xl font-bold">{stats.completed}</div>
+              <div className="text-sm font-semibold text-[#454745]">Completed</div>
+              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.completed}</div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <div className="text-sm text-gray-500">In Progress</div>
-              <div className="text-2xl font-bold">{stats.pending}</div>
+              <div className="text-sm font-semibold text-[#454745]">In Progress</div>
+              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.pending}</div>
             </CardContent>
           </Card>
         </section>
@@ -115,10 +114,10 @@ export default function EntrepreneurPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {decks.slice(0, 5).map((deck) => (
-              <div key={deck.deck_id} className="flex items-center justify-between border rounded-md px-3 py-2">
+              <div key={deck.deck_id} className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3">
                 <div>
                   <div className="font-medium">{asTeamName(deck.teams)}</div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs font-semibold text-[#454745]">
                     {deck.version} • requested: {deck.requested_evaluation_mode}
                   </div>
                 </div>

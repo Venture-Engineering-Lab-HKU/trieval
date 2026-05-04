@@ -1,4 +1,3 @@
-import { FileState, GoogleGenAI, createPartFromUri, createUserContent } from '@google/genai'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { DeckSourceType, VideoAnalysisNormalizedOutput, VideoAnalysisStatus } from './types'
 import {
@@ -9,6 +8,7 @@ import {
 } from './video-utils'
 
 const DEFAULT_GEMINI_VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || 'gemini-2.5-flash'
+let googleGenAiModulePromise: Promise<typeof import('@google/genai')> | null = null
 
 const VIDEO_ANALYSIS_PROMPT = [
   'You are analyzing a startup pitch video for downstream venture evaluation.',
@@ -112,21 +112,34 @@ type VideoAnalysisCacheRecord = {
   gemini_file_uri?: string | null
 }
 
-function getGeminiClient(): GoogleGenAI {
+async function loadGoogleGenAi() {
+  if (!googleGenAiModulePromise) {
+    googleGenAiModulePromise = import('@google/genai')
+  }
+
+  return googleGenAiModulePromise
+}
+
+async function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY
 
   if (!apiKey) {
     throw new Error('Missing GEMINI_API_KEY')
   }
 
+  const { GoogleGenAI } = await loadGoogleGenAi()
   return new GoogleGenAI({ apiKey })
 }
+
+type GeminiClient = Awaited<ReturnType<typeof getGeminiClient>>
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-async function waitForGeminiFileActive(ai: GoogleGenAI, fileName: string) {
+async function waitForGeminiFileActive(ai: GeminiClient, fileName: string) {
+  const { FileState } = await loadGoogleGenAi()
+
   for (let attempt = 0; attempt < 60; attempt += 1) {
     const file = await ai.files.get({ name: fileName })
 
@@ -149,7 +162,12 @@ async function waitForGeminiFileActive(ai: GoogleGenAI, fileName: string) {
   throw new Error('Timed out waiting for Gemini to process the video')
 }
 
-async function uploadRemoteVideo(ai: GoogleGenAI, sourceUrl: string, mimeType?: string | null, displayName?: string | null) {
+async function uploadRemoteVideo(
+  ai: GeminiClient,
+  sourceUrl: string,
+  mimeType?: string | null,
+  displayName?: string | null
+) {
   const response = await fetch(sourceUrl)
 
   if (!response.ok) {
@@ -182,7 +200,8 @@ export async function analyzeVideoPitch({
   originalFilename,
   model = DEFAULT_GEMINI_VIDEO_MODEL,
 }: AnalyzeVideoPitchInput): Promise<AnalyzeVideoPitchResult> {
-  const ai = getGeminiClient()
+  const ai = await getGeminiClient()
+  const { createPartFromUri, createUserContent } = await loadGoogleGenAi()
   const provider = detectVideoProvider(normalizedSourceUrl)
   let geminiFileName: string | undefined
   let geminiFileUri: string | undefined

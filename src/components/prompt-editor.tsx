@@ -51,7 +51,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
       {/* Help section */}
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-xl font-bold text-[#003135]">Evaluation Prompt Template</h3>
+          <h3 className="text-xl font-bold text-[#0e0f0c]">Evaluation Prompt Template</h3>
           <p className="text-sm text-gray-600 mt-2">
             Customize the prompt sent to the AI judge. Use placeholders to inject dynamic data.
           </p>
@@ -60,7 +60,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
           variant="outline"
           size="sm"
           onClick={() => setShowHelp(!showHelp)}
-          className="border-gray-300 text-gray-600 hover:text-[#003135] hover:bg-gray-100"
+          className="border-gray-300 text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100"
         >
           {showHelp ? 'Hide' : 'Show'} Help
         </Button>
@@ -68,9 +68,9 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
 
       {/* Available placeholders */}
       {showHelp && (
-        <Card className="rounded-2xl border border-gray-200 shadow-lg bg-[#F8FBFB]">
+        <Card className="rounded-2xl border border-gray-200 shadow-lg bg-[#fbfcf8]">
           <CardContent className="p-6 md:p-8">
-            <h4 className="text-sm font-semibold text-[#003135] mb-4">Available Placeholders</h4>
+            <h4 className="text-sm font-semibold text-[#0e0f0c] mb-4">Available Placeholders</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {AVAILABLE_PLACEHOLDERS.map((placeholder) => (
                 <div
@@ -81,7 +81,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
                   <Badge
                     variant={placeholder.required ? 'default' : 'secondary'}
                     className="mt-0.5 whitespace-nowrap"
-                    style={placeholder.required ? { backgroundColor: '#024950' } : {}}
+                    style={placeholder.required ? { backgroundColor: '#163300' } : {}}
                   >
                     {`{{${placeholder.name}}}`}
                   </Badge>
@@ -104,8 +104,8 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
           onClick={() => setShowPreview(false)}
           className={`rounded-b-none font-semibold ${
             !showPreview
-              ? 'text-white bg-[#024950] hover:bg-[#024950]'
-              : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+              ? 'text-white bg-[#163300] hover:bg-[#163300]'
+              : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
           }`}
         >
           Edit
@@ -116,8 +116,8 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
           onClick={() => setShowPreview(true)}
           className={`rounded-b-none font-semibold ${
             showPreview
-              ? 'text-white bg-[#024950] hover:bg-[#024950]'
-              : 'text-gray-600 hover:text-[#003135] hover:bg-gray-100'
+              ? 'text-white bg-[#163300] hover:bg-[#163300]'
+              : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
           }`}
         >
           <Eye className="h-4 w-4 mr-2" />
@@ -133,7 +133,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
             value={value}
             onChange={(e) => onChange(e.target.value)}
             rows={20}
-            className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#024950] focus-visible:ring-offset-0"
+            className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
             placeholder="Enter your prompt template here..."
           />
           <div className="absolute bottom-3 right-3 text-xs text-gray-400 bg-white px-2 py-1 rounded border border-gray-200">

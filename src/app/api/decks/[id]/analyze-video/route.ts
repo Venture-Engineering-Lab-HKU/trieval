@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-import { ensureVideoAnalysisForDeck } from '@/lib/gemini-video'
+
+export const runtime = 'nodejs'
 
 export async function POST(
   request: NextRequest,
@@ -14,6 +15,7 @@ export async function POST(
   try {
     const resolvedParams = await params
     const deckId = resolvedParams.id
+    const { ensureVideoAnalysisForDeck } = await import('@/lib/gemini-video')
     const analysis = await ensureVideoAnalysisForDeck(deckId, auth.supabase)
 
     return NextResponse.json({

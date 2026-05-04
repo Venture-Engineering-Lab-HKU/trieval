@@ -14,7 +14,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <AuthProvider>
       {!isLandingPage ? <Navigation /> : null}
-      <main className={cn('min-h-screen', !isLandingPage && 'bg-gray-50')}>{children}</main>
+      <main className={cn('min-h-screen', !isLandingPage && 'bg-[#fbfcf8]')}>{children}</main>
       <Toaster />
     </AuthProvider>
   )

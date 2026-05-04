@@ -4,7 +4,7 @@ import { evaluateWithDeepSeek } from './deepseek'
 import { evaluateWithGroq, getGroqModel } from './groq'
 import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
-import { getEffectiveEvaluationSettings } from './settings-manager'
+import { getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from './settings-manager'
 import { ensureVideoAnalysisForDeck } from './gemini-video'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
@@ -12,9 +12,162 @@ import {
   parseDynamicEvaluation,
   calculateWeightedScore,
   generateEvaluationSchema,
+  calculatePassingScoreThreshold,
 } from './prompt-generator'
 import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from './types'
 import { generateVisualAnalysisReport } from './visual-analysis'
+
+const DEFAULT_EVALUATION_CONCURRENCY = 4
+const ENABLE_SCORE_COMPRESSION_RETRY = process.env.SCORE_COMPRESSION_RETRY !== '0'
+
+function resolveEvaluationConcurrency(
+  llmProvider: LLMProvider,
+  totalAssignments: number
+): number {
+  const configured = Number.parseInt(process.env.EVALUATION_CONCURRENCY ?? '', 10)
+  if (Number.isFinite(configured) && configured > 0) {
+    return Math.min(totalAssignments, configured)
+  }
+
+  const providerDefault =
+    llmProvider === 'openai-gpt4o-mini'
+      ? 6
+      : llmProvider === 'openai-gpt4o'
+        ? 5
+        : llmProvider === 'openai-gpt4'
+          ? 3
+          : DEFAULT_EVALUATION_CONCURRENCY
+
+  return Math.max(1, Math.min(totalAssignments, providerDefault))
+}
+
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  if (items.length === 0) {
+    return []
+  }
+
+  const results = new Array<R>(items.length)
+  let cursor = 0
+  const runnerCount = Math.max(1, Math.min(concurrency, items.length))
+
+  await Promise.all(
+    Array.from({ length: runnerCount }, async () => {
+      while (true) {
+        const index = cursor++
+        if (index >= items.length) {
+          return
+        }
+        results[index] = await worker(items[index], index)
+      }
+    })
+  )
+
+  return results
+}
+
+async function evaluateStructuredPrompt(
+  prompt: string,
+  llmProvider: LLMProvider,
+  schema: any
+): Promise<any> {
+  switch (llmProvider) {
+    case 'openai-gpt4':
+    case 'openai-gpt3.5':
+      return evaluateWithOpenAI(
+        prompt,
+        llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4',
+        schema
+      )
+    case 'openai-gpt4o':
+    case 'openai-gpt4o-mini':
+      return evaluateWithOpenAI(
+        prompt,
+        llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o',
+        schema
+      )
+    case 'deepseek':
+      return evaluateWithDeepSeek(prompt, schema)
+    default:
+      return evaluateWithGroq(prompt, getGroqModel(llmProvider), schema)
+  }
+}
+
+function shouldRetryCompressedScores(
+  scores: Record<string, number>,
+  metrics: EvaluationMetric[]
+): boolean {
+  const values = metrics
+    .map((metric) => scores[metric.id])
+    .filter((value): value is number => typeof value === 'number' && Number.isFinite(value))
+
+  if (values.length < 3) {
+    return false
+  }
+
+  const minScore = Math.min(...values)
+  const maxScore = Math.max(...values)
+  const averageScore = values.reduce((sum, value) => sum + value, 0) / values.length
+  const roundedUniqueValues = new Set(values.map((value) => Math.round(value)))
+
+  return maxScore - minScore <= 1.5 && roundedUniqueValues.size <= 2 && averageScore >= 3.5 && averageScore <= 7.5
+}
+
+function buildScoreCompressionRetryPrompt(prompt: string): string {
+  return `${prompt}
+
+Score compression retry:
+- Re-score every criterion independently from the deck evidence.
+- The prior score profile looked too compressed around the middle.
+- Do not keep all criteria within one point unless the evidence is genuinely uniform across all criteria.
+- It is valid for one criterion to score 9-10 and another to score 3-5 for the same deck.
+- Return fresh JSON using the same schema and whole-number criterion scores where the rubric uses whole numbers.`
+}
+
+function inferRejectionReasonsFromScores(
+  scores: Record<string, number>,
+  metrics: EvaluationMetric[],
+  allowedRejectionReasons: string[]
+): string[] {
+  if (allowedRejectionReasons.length === 0) {
+    return []
+  }
+
+  const candidateReasonsByMetricId: Record<string, string[]> = {
+    team_competency: ['Lack of team competency', 'Weak team'],
+    innovativeness: ['Insufficient innovativeness', 'Low product differentiation'],
+    research_development: ['Insufficient tech content'],
+    research_and_development: ['Insufficient tech content'],
+    business_development_potential: [
+      'Unconvincing business development potential',
+      'Insufficient market opportunity',
+      'Unclear business model',
+    ],
+  }
+
+  const rankedMetrics = metrics
+    .filter((metric) => typeof scores[metric.id] === 'number')
+    .sort((left, right) => scores[left.id] - scores[right.id])
+
+  const inferredReasons: string[] = []
+
+  for (const metric of rankedMetrics) {
+    const candidates = candidateReasonsByMetricId[metric.id] || []
+    const matchedReason = candidates.find((candidate) => allowedRejectionReasons.includes(candidate))
+    if (matchedReason && !inferredReasons.includes(matchedReason)) {
+      inferredReasons.push(matchedReason)
+    }
+
+    if (inferredReasons.length >= 2) {
+      break
+    }
+  }
+
+  return inferredReasons.length > 0 ? inferredReasons : allowedRejectionReasons.slice(0, 1)
+}
 
 /**
  * Generate evaluation using dynamic metrics from user settings
@@ -26,7 +179,8 @@ export async function generateDynamicEvaluation(
   teamId: string,
   llmProvider: LLMProvider = 'openai-gpt4',
   evaluationOrder: number = 0,
-  dbClient: SupabaseClient = supabase
+  dbClient: SupabaseClient = supabase,
+  providedSettings?: EffectiveEvaluationSettings
 ): Promise<{
   criterion_scores: Record<string, number>
   metrics_config: EvaluationMetric[]
@@ -36,13 +190,16 @@ export async function generateDynamicEvaluation(
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  comments: string
+  rejection_reasons: string[]
   recommend_vote: 'Y' | 'N'
   pass_fail: boolean
   duration_sec?: number
 }> {
-  const settings = await getEffectiveEvaluationSettings(teamId, dbClient)
+  const settings = providedSettings || await getEffectiveEvaluationSettings(teamId, dbClient)
   const metrics = settings.evaluation_metrics
   const promptTemplate = settings.evaluation_prompt_template
+  const rejectionReasons = settings.rejection_reasons
 
   // Generate dynamic prompt
   const prompt = generatePromptFromTemplate(
@@ -50,11 +207,12 @@ export async function generateDynamicEvaluation(
     judge,
     deckText,
     metrics,
-    settings.guidance_prompt
+    settings.guidance_prompt,
+    rejectionReasons
   )
-  
+
   // Generate JSON schema for structured outputs
-  const schema = generateEvaluationSchema(metrics)
+  const schema = generateEvaluationSchema(metrics, rejectionReasons)
   console.log('[DEBUG] Using structured output schema with criterion IDs:', metrics.map(m => m.id))
 
   // Debug: Log first 500 chars of prompt to verify it has example_scores_json
@@ -62,33 +220,8 @@ export async function generateDynamicEvaluation(
   console.log('[DEBUG] Has example_scores_json?', prompt.includes('"scores": {'))
 
   try {
-    let llmResult: any
-
     // Call LLM with schema for structured outputs (reusing existing provider logic)
-    switch (llmProvider) {
-      case 'openai-gpt4':
-      case 'openai-gpt3.5':
-        llmResult = await evaluateWithOpenAI(
-          prompt,
-          llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4',
-          schema
-        )
-        break
-      case 'openai-gpt4o':
-      case 'openai-gpt4o-mini':
-        llmResult = await evaluateWithOpenAI(
-          prompt,
-          llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o',
-          schema
-        )
-        break
-      case 'deepseek':
-        llmResult = await evaluateWithDeepSeek(prompt, schema)
-        break
-      default:
-        llmResult = await evaluateWithGroq(prompt, getGroqModel(llmProvider), schema)
-        break
-    }
+    const llmResult: any = await evaluateStructuredPrompt(prompt, llmProvider, schema)
 
     // no-op
 
@@ -96,13 +229,50 @@ export async function generateDynamicEvaluation(
     console.log('[DEBUG] LLM raw response:', JSON.stringify(llmResult).substring(0, 500))
 
     // Parse dynamic evaluation
-    const parsed = parseDynamicEvaluation(llmResult, metrics)
+    const parsed = parseDynamicEvaluation(llmResult, metrics, rejectionReasons)
 
     // Debug: Log parsed scores
     console.log('[DEBUG] Parsed scores:', parsed.scores)
 
+    let finalParsed = parsed
+    let promptUsed = prompt
+    if (ENABLE_SCORE_COMPRESSION_RETRY && shouldRetryCompressedScores(parsed.scores, metrics)) {
+      console.warn(
+        `[EVALUATION] Score compression detected for assignment ${assignmentId}; rerunning criterion scoring.`
+      )
+      const retryPrompt = buildScoreCompressionRetryPrompt(prompt)
+      try {
+        const retriedResult = await evaluateStructuredPrompt(retryPrompt, llmProvider, schema)
+        const retriedParsed = parseDynamicEvaluation(retriedResult, metrics, rejectionReasons)
+        console.log('[DEBUG] Retry parsed scores:', retriedParsed.scores)
+        finalParsed = retriedParsed
+        promptUsed = retryPrompt
+      } catch (retryError) {
+        console.warn(
+          `[EVALUATION] Compression retry failed for assignment ${assignmentId}. Using original score set.`,
+          retryError
+        )
+      }
+    }
+
     // Calculate weighted score
-    const overallScore = calculateWeightedScore(parsed.scores, metrics)
+    const overallScore = calculateWeightedScore(finalParsed.scores, metrics)
+    const passingThreshold = calculatePassingScoreThreshold(metrics)
+    const meetsScoreThreshold = overallScore >= passingThreshold
+    const modelDisagreesWithThreshold =
+      (finalParsed.decision === 'pass' && !meetsScoreThreshold) ||
+      (finalParsed.decision === 'fail' && meetsScoreThreshold)
+    if (modelDisagreesWithThreshold) {
+      console.warn(
+        `[EVALUATION] Model decision disagreed with weighted threshold for assignment ${assignmentId}. Using score-derived outcome.`
+      )
+    }
+    const passFail = meetsScoreThreshold
+    const resolvedRejectionReasons = passFail
+      ? []
+      : (finalParsed.rejection_reasons.length > 0
+        ? finalParsed.rejection_reasons
+        : inferRejectionReasonsFromScores(finalParsed.scores, metrics, rejectionReasons))
 
     // Simulate duration based on judge speed parameters
     const durationSec = Math.max(
@@ -114,18 +284,20 @@ export async function generateDynamicEvaluation(
     )
 
     return {
-      criterion_scores: parsed.scores,
+      criterion_scores: finalParsed.scores,
       metrics_config: metrics,
-      prompt_used: prompt,
+      prompt_used: promptUsed,
       llm_model: llmProvider,
       overall_score: Number(overallScore.toFixed(2)),
-      feedback_pros: Array.isArray(parsed.pros) ? parsed.pros.join('. ') + '.' : parsed.pros,
-      feedback_cons: Array.isArray(parsed.cons) ? parsed.cons.join('. ') + '.' : parsed.cons,
-      feedback_recommendations: Array.isArray(parsed.recommendations)
-        ? parsed.recommendations.join('. ') + '.'
-        : parsed.recommendations,
-      recommend_vote: parsed.decision === 'pass' ? 'Y' : 'N',
-      pass_fail: parsed.decision === 'pass',
+      feedback_pros: Array.isArray(finalParsed.pros) ? finalParsed.pros.join('. ') + '.' : finalParsed.pros,
+      feedback_cons: Array.isArray(finalParsed.cons) ? finalParsed.cons.join('. ') + '.' : finalParsed.cons,
+      feedback_recommendations: Array.isArray(finalParsed.recommendations)
+        ? finalParsed.recommendations.join('. ') + '.'
+        : finalParsed.recommendations,
+      comments: finalParsed.comments,
+      rejection_reasons: resolvedRejectionReasons,
+      recommend_vote: passFail ? 'Y' : 'N',
+      pass_fail: passFail,
       duration_sec: durationSec,
     }
   } catch (error) {
@@ -526,76 +698,92 @@ export async function generateAllEvaluations(
       throw new Error('No pending AI assignments available to claim')
     }
 
+    const evaluationSettings = await getEffectiveEvaluationSettings(deck.team_id, dbClient)
+    const concurrency = resolveEvaluationConcurrency(llmProvider, assignments.length)
+
     // Update deck status to evaluating
     await dbClient
       .from('decks')
       .update({ status: 'evaluating' })
       .eq('deck_id', deckId)
 
-    // Generate evaluations for each assignment using DYNAMIC METRICS
-    for (let i = 0; i < assignments.length; i++) {
-      const assignment = assignments[i]
-      try {
-        // Handle judges data structure - could be object or array
-        const judge = Array.isArray(assignment.judges)
-          ? assignment.judges[0]
-          : assignment.judges
+    // Generate evaluations with bounded concurrency to improve throughput without overrunning the model provider.
+    const evaluationResults = await mapWithConcurrency(
+      assignments,
+      concurrency,
+      async (assignment, i): Promise<'completed' | 'failed'> => {
+        try {
+          // Handle judges data structure - could be object or array
+          const judge = Array.isArray(assignment.judges)
+            ? assignment.judges[0]
+            : assignment.judges
 
-        if (!judge || !judge.name) {
-          console.error(`Invalid judge data for assignment ${assignment.assignment_id}:`, judge)
-          continue // Skip this assignment
+          if (!judge || !judge.name) {
+            console.error(`Invalid judge data for assignment ${assignment.assignment_id}:`, judge)
+            await dbClient
+              .from('assignments')
+              .update({ status: 'failed' })
+              .eq('assignment_id', assignment.assignment_id)
+            return 'failed'
+          }
+
+          // Use dynamic evaluation with user settings
+          const evaluation = await generateDynamicEvaluation(
+            assignment.assignment_id,
+            judge as Judge,
+            deckText,
+            deck.team_id,
+            llmProvider,
+            i,
+            dbClient,
+            evaluationSettings
+          )
+
+          // Save evaluation with dynamic fields
+          await dbClient
+            .from('evaluations')
+            .insert({
+              assignment_id: assignment.assignment_id,
+              criterion_scores: evaluation.criterion_scores,
+              metrics_config: evaluation.metrics_config,
+              prompt_used: evaluation.prompt_used,
+              llm_model: evaluation.llm_model,
+              overall_score: evaluation.overall_score,
+              feedback_pros: evaluation.feedback_pros,
+              feedback_cons: evaluation.feedback_cons,
+              feedback_recommendations: evaluation.feedback_recommendations,
+              comments: evaluation.comments || null,
+              rejection_reasons: evaluation.rejection_reasons,
+              recommend_vote: evaluation.recommend_vote,
+              pass_fail: evaluation.pass_fail,
+              duration_sec: evaluation.duration_sec,
+            })
+
+          // Update assignment status
+          await dbClient
+            .from('assignments')
+            .update({ status: 'completed' })
+            .eq('assignment_id', assignment.assignment_id)
+
+          return 'completed'
+
+        } catch (evalError) {
+          console.error(`Failed to evaluate assignment ${assignment.assignment_id}:`, evalError)
+          await dbClient
+            .from('assignments')
+            .update({ status: 'failed' })
+            .eq('assignment_id', assignment.assignment_id)
+          return 'failed'
         }
-
-        // Use dynamic evaluation with user settings
-        const evaluation = await generateDynamicEvaluation(
-          assignment.assignment_id,
-          judge as Judge,
-          deckText,
-          deck.team_id,
-          llmProvider,
-          i, // evaluation order for fatigue calculation
-          dbClient
-        )
-
-        // Save evaluation with dynamic fields
-        await dbClient
-          .from('evaluations')
-          .insert({
-            assignment_id: assignment.assignment_id,
-            criterion_scores: evaluation.criterion_scores,
-            metrics_config: evaluation.metrics_config,
-            prompt_used: evaluation.prompt_used,
-            llm_model: evaluation.llm_model,
-            overall_score: evaluation.overall_score,
-            feedback_pros: evaluation.feedback_pros,
-            feedback_cons: evaluation.feedback_cons,
-            feedback_recommendations: evaluation.feedback_recommendations,
-            recommend_vote: evaluation.recommend_vote,
-            pass_fail: evaluation.pass_fail,
-            duration_sec: evaluation.duration_sec,
-          })
-
-        // Update assignment status
-        await dbClient
-          .from('assignments')
-          .update({ status: 'completed' })
-          .eq('assignment_id', assignment.assignment_id)
-
-      } catch (evalError) {
-        console.error(`Failed to evaluate assignment ${assignment.assignment_id}:`, evalError)
-
-        // Mark assignment as failed
-        await dbClient
-          .from('assignments')
-          .update({ status: 'failed' })
-          .eq('assignment_id', assignment.assignment_id)
       }
-    }
+    )
 
-    // Update deck status to completed
+    const failedAssignments = evaluationResults.filter((status) => status === 'failed').length
+
+    // Update deck status based on whether every assignment finished successfully.
     await dbClient
       .from('decks')
-      .update({ status: 'completed' })
+      .update({ status: failedAssignments === 0 ? 'completed' : 'failed' })
       .eq('deck_id', deckId)
 
     if (shouldRunVisualAnalysis) {

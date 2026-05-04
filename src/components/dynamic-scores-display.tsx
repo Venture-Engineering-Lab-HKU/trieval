@@ -48,8 +48,8 @@ export function DynamicScoresDisplay({
     return (
       <div className="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
         <div className="flex items-center gap-2 mb-4">
-          <BarChart3 className="size-5 text-[#0FA4AF]" />
-          <h4 className="text-lg font-semibold" style={{ color: '#003135' }}>
+          <BarChart3 className="size-5 text-[#9fe870]" />
+          <h4 className="text-lg font-semibold" style={{ color: '#0e0f0c' }}>
             Detailed Scores
           </h4>
         </div>
@@ -62,7 +62,7 @@ export function DynamicScoresDisplay({
               <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">
                 {metric.name}
               </div>
-              <div className="text-2xl font-bold" style={{ color: '#003135' }}>
+              <div className="text-2xl font-bold" style={{ color: '#0e0f0c' }}>
                 {metric.value}
                 <span className="text-sm text-slate-400">/{scaleMax}</span>
               </div>
@@ -81,8 +81,8 @@ export function DynamicScoresDisplay({
   return (
     <div className="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
       <div className="flex items-center gap-2 mb-4">
-        <BarChart3 className="size-5 text-[#0FA4AF]" />
-        <h4 className="text-lg font-semibold" style={{ color: '#003135' }}>
+        <BarChart3 className="size-5 text-[#9fe870]" />
+        <h4 className="text-lg font-semibold" style={{ color: '#0e0f0c' }}>
           Detailed Scores
         </h4>
       </div>
@@ -91,7 +91,7 @@ export function DynamicScoresDisplay({
           const score = criterionScores[metric.id] || 0
           const high = scaleMax * 0.8
           const mid = scaleMax * 0.55
-          const scoreColor = score >= high ? '#0FA4AF' : score >= mid ? '#024950' : '#6B7280'
+          const scoreColor = score >= high ? '#9fe870' : score >= mid ? '#163300' : '#6B7280'
 
           return (
             <div

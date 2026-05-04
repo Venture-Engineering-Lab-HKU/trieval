@@ -352,7 +352,7 @@ export default function JudgesAdminPage() {
       <div className="container mx-auto max-w-7xl px-6 py-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#003135]">Judge Builder</h1>
+            <h1 className="text-3xl font-bold text-[#0e0f0c]">Judge Builder</h1>
             <p className="mt-2 max-w-3xl text-sm text-gray-600">
               Create and maintain reusable AI judge personas. Form mode uses structured judge attributes.
               Prompt mode adds a judge-specific instruction block that is injected into the evaluator.
@@ -364,7 +364,7 @@ export default function JudgesAdminPage() {
             </Badge>
             <Button
               onClick={startCreateJudge}
-              className="bg-[#024950] text-white hover:bg-[#01373d]"
+              className="bg-[#163300] text-white hover:bg-[#0e0f0c]"
             >
               New Judge
             </Button>
@@ -374,7 +374,7 @@ export default function JudgesAdminPage() {
         <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
           <Card className="border-gray-200 shadow-sm lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col">
             <CardHeader className="space-y-4">
-              <CardTitle className="text-lg text-[#003135]">Judge Library</CardTitle>
+              <CardTitle className="text-lg text-[#0e0f0c]">Judge Library</CardTitle>
               <Input
                 placeholder="Search by ID, name, expertise, or firm"
                 value={searchTerm}
@@ -396,13 +396,13 @@ export default function JudgesAdminPage() {
                       onClick={() => selectJudge(judge)}
                       className={`w-full rounded-xl border px-4 py-4 text-left transition ${
                         isSelected
-                          ? 'border-[#024950] bg-[#f4fbfb]'
+                          ? 'border-[#163300] bg-[#f4fbfb]'
                           : 'border-gray-200 bg-white hover:border-gray-300'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <div className="font-semibold text-[#003135]">{judge.name}</div>
+                          <div className="font-semibold text-[#0e0f0c]">{judge.name}</div>
                           <div className="mt-1 text-xs text-gray-500">{judge.judge_id}</div>
                         </div>
                         <Badge variant="outline">
@@ -436,7 +436,7 @@ export default function JudgesAdminPage() {
           <Card className="border-gray-200 shadow-sm">
             <CardHeader className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
-                <CardTitle className="text-lg text-[#003135]">
+                <CardTitle className="text-lg text-[#0e0f0c]">
                   {saveMode === 'create' ? 'Create Judge' : `Edit ${selectedJudgeId}`}
                 </CardTitle>
                 <p className="mt-2 text-sm text-gray-600">
@@ -447,7 +447,7 @@ export default function JudgesAdminPage() {
                 <Button variant="outline" onClick={resetEditor} disabled={saving}>
                   Reset
                 </Button>
-                <Button onClick={handleSave} disabled={saving} className="bg-[#024950] text-white hover:bg-[#01373d]">
+                <Button onClick={handleSave} disabled={saving} className="bg-[#163300] text-white hover:bg-[#0e0f0c]">
                   {saving ? 'Saving...' : saveMode === 'create' ? 'Create Judge' : 'Save Changes'}
                 </Button>
               </div>
@@ -563,7 +563,7 @@ export default function JudgesAdminPage() {
 
               <section className="space-y-4 border-t border-gray-200 pt-8">
                 <div>
-                  <h2 className="text-base font-semibold text-[#003135]">Evaluation Behavior</h2>
+                  <h2 className="text-base font-semibold text-[#0e0f0c]">Evaluation Behavior</h2>
                   <p className="mt-1 text-sm text-gray-600">
                     These values shape the judge persona used in the evaluation prompt and comparison-group matching.
                   </p>
@@ -609,7 +609,7 @@ export default function JudgesAdminPage() {
                           onClick={() => toggleTrack(track)}
                           className={
                             selected
-                              ? 'border-[#024950] bg-[#024950] text-white hover:bg-[#01373d] hover:text-white'
+                              ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
                               : ''
                           }
                         >
@@ -633,7 +633,7 @@ export default function JudgesAdminPage() {
 
               <section className="space-y-4 border-t border-gray-200 pt-8">
                 <div>
-                  <h2 className="text-base font-semibold text-[#003135]">Authoring Method</h2>
+                  <h2 className="text-base font-semibold text-[#0e0f0c]">Authoring Method</h2>
                   <p className="mt-1 text-sm text-gray-600">
                     Form mode relies on the profile fields above. Prompt mode adds a judge-specific raw instruction block before the global evaluation template.
                   </p>
@@ -650,7 +650,7 @@ export default function JudgesAdminPage() {
                         onClick={() => updateEditor('authoring_mode', mode)}
                         className={
                           selected
-                            ? 'border-[#024950] bg-[#024950] text-white hover:bg-[#01373d] hover:text-white'
+                            ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
                             : ''
                         }
                       >

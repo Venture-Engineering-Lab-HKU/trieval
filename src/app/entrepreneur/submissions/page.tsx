@@ -69,16 +69,16 @@ export default function EntrepreneurSubmissionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-6xl py-8">
+    <div className="trieval-page">
+      <div className="trieval-container">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>My Submissions</CardTitle>
+              <CardTitle>My submissions</CardTitle>
               <CardDescription>Track all decks you requested for evaluation.</CardDescription>
             </div>
             <Link href="/entrepreneur/new-request">
-              <Button className="text-white" style={{ backgroundColor: '#024950' }}>
+              <Button>
                 New Request
               </Button>
             </Link>

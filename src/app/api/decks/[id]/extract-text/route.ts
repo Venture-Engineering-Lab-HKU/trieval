@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import pdfParse from 'pdf-parse-fork'
+
+export const runtime = 'nodejs'
 
 export async function POST(
   request: NextRequest,
@@ -47,6 +46,7 @@ export async function POST(
     const uint8Array = new Uint8Array(pdfBuffer)
 
     // Extract text from PDF
+    const { default: pdfParse } = await import('pdf-parse-fork')
     const pdfData = await pdfParse(uint8Array)
     const extractedText = pdfData.text
 
