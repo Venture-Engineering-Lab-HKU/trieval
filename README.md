@@ -18,7 +18,7 @@ An AI and human evaluation workspace for startup submissions, pitch decks, video
 - **Database**: Supabase PostgreSQL
 - **Storage**: Supabase Storage (for PDFs)
 - **LLM APIs**: OpenAI GPT-4 (primary), DeepSeek (fallback)
-- **PDF Processing**: pdf-parse
+- **PDF Processing**: Modal + DeepSeek-OCR primary, pdf-parse fallback
 
 ## Setup Instructions
 
@@ -41,7 +41,39 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 # LLM APIs
 OPENAI_API_KEY=your_openai_api_key_here
 DEEPSEEK_API_KEY=your_deepseek_api_key_here
+
+# OCR
+MODAL_OCR_ENDPOINT=https://your-workspace--vcdeck-deepseek-ocr-web.modal.run
+MODAL_OCR_SECRET=shared_secret_for_modal_endpoint
+OCR_PROVIDER=modal-deepseek-ocr
+OCR_MAX_PAGES=40
 ```
+
+### Modal OCR Service
+
+The OCR service lives in `services/ocr-modal` and must use `uv` for Python
+environment management.
+
+```bash
+cd services/ocr-modal
+uv venv
+uv sync
+modal volume create deepseek-ocr-models
+OCR_CALLBACK_SECRET="$(openssl rand -hex 32)"
+uv run modal secret create --force vcdeck-ocr OCR_CALLBACK_SECRET="$OCR_CALLBACK_SECRET"
+printf 'Use this in .env.local as MODAL_OCR_SECRET=%s\n' "$OCR_CALLBACK_SECRET"
+uv run modal run --detach modal_app.py::download_model
+uv run modal deploy modal_app.py
+```
+
+Do not install Python dependencies globally for the OCR service.
+
+DeepSeek-OCR runs inside Modal. Hugging Face is not used as an OCR inference
+provider. The only fallback is native text extraction from text-based PDFs.
+The model-weight download step uses the public DeepSeek-OCR model repository and
+caches those weights in the Modal Volume.
+Use the `*.modal.run` web endpoint from `modal deploy`, not the `modal.com/apps/...`
+dashboard URL. The app appends `/parse-pdf` automatically.
 
 ### 3. Database Setup
 

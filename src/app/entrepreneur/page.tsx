@@ -2,31 +2,33 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { ArrowUpRight, FileText, Plus } from 'lucide-react'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
+import { formatBranchStatus } from '@/lib/branches'
+import { PageLoader } from '@/components/page-loader'
 
-type EntrepreneurDeck = {
-  deck_id: string
-  version: 'before' | 'after'
-  status: string
-  requested_evaluation_mode: 'ai' | 'human' | 'hybrid'
-  created_at: string
-  teams: { team_name: string } | { team_name: string }[]
-}
-
-function asTeamName(teams: EntrepreneurDeck['teams']): string {
-  if (Array.isArray(teams)) {
-    return teams[0]?.team_name || 'Unknown Team'
-  }
-  return teams?.team_name || 'Unknown Team'
+type SubmissionRow = {
+  submission_id: string
+  title: string
+  track?: string | null
+  latest_status: string
+  latest_score: number | null
+  updated_at: string
+  branches: Array<{
+    branch_id: string
+    branch_name: string
+    status: string
+    latest_score: number | null
+  }>
 }
 
 export default function EntrepreneurPage() {
   const { checking, authorized } = useRequireRole(['entrepreneur'])
-  const [decks, setDecks] = useState<EntrepreneurDeck[]>([])
+  const [submissions, setSubmissions] = useState<SubmissionRow[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -34,12 +36,12 @@ export default function EntrepreneurPage() {
 
     const load = async () => {
       try {
-        const response = await authFetch('/api/entrepreneur/decks')
+        const response = await authFetch('/api/entrepreneur/submissions')
         if (!response.ok) throw new Error('Failed to load submissions')
         const payload = await response.json()
-        setDecks(payload.data || [])
+        setSubmissions(payload.data || [])
       } catch {
-        setDecks([])
+        setSubmissions([])
       } finally {
         setLoading(false)
       }
@@ -50,14 +52,14 @@ export default function EntrepreneurPage() {
 
   const stats = useMemo(() => {
     return {
-      total: decks.length,
-      completed: decks.filter((deck) => deck.status === 'completed').length,
-      pending: decks.filter((deck) => deck.status !== 'completed').length,
+      submissions: submissions.length,
+      branches: submissions.reduce((sum, item) => sum + item.branches.length, 0),
+      reports: submissions.filter((item) => item.latest_score !== null).length,
     }
-  }, [decks])
+  }, [submissions])
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening workspace" />
   }
 
   if (!authorized) {
@@ -65,81 +67,110 @@ export default function EntrepreneurPage() {
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading entrepreneur workspace...</div>
+    return <PageLoader label="Loading workspace" />
   }
 
   return (
-    <div className="trieval-page">
-      <div className="trieval-container space-y-6">
-        <div className="flex items-center justify-between">
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-8 text-[#0e0f0c]">
+      <div className="mx-auto w-full max-w-[1680px] space-y-7">
+        <section className="grid gap-5 rounded-[32px] border border-[rgba(14,15,12,0.12)] bg-white p-6 shadow-[rgba(14,15,12,0.08)_0_0_0_1px] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
           <div>
-            <p className="trieval-pill">Founder Portal</p>
-            <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Entrepreneur workspace</h1>
+            <h1 className="text-5xl font-black leading-[0.9] tracking-normal md:text-6xl">
+              Pitch workspace
+            </h1>
             <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
-              Submit decks, request evaluations, and track results.
+              Track pitch submissions, scores, reports, and evaluation progress without losing which file was reviewed.
             </p>
           </div>
           <Link href="/entrepreneur/new-request">
             <Button>
-              New Evaluation Request
+              <Plus className="size-4" />
+              New submission
             </Button>
           </Link>
-        </div>
+        </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section className="grid gap-3 md:grid-cols-3">
           <Card>
-            <CardContent className="pt-6">
-              <div className="text-sm font-semibold text-[#454745]">Total Submissions</div>
-              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.total}</div>
+            <CardContent className="p-5">
+              <div className="text-sm font-bold text-[#454745]">Submissions</div>
+              <div className="mt-2 text-4xl font-black">{stats.submissions}</div>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
-              <div className="text-sm font-semibold text-[#454745]">Completed</div>
-              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.completed}</div>
+            <CardContent className="p-5">
+              <div className="text-sm font-bold text-[#454745]">Pitch files</div>
+              <div className="mt-2 text-4xl font-black">{stats.branches}</div>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
-              <div className="text-sm font-semibold text-[#454745]">In Progress</div>
-              <div className="mt-2 text-4xl font-black text-[#0e0f0c]">{stats.pending}</div>
+            <CardContent className="p-5">
+              <div className="text-sm font-bold text-[#454745]">Reports ready</div>
+              <div className="mt-2 text-4xl font-black">{stats.reports}</div>
             </CardContent>
           </Card>
         </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Submissions</CardTitle>
-            <CardDescription>Latest 5 decks you submitted.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {decks.slice(0, 5).map((deck) => (
-              <div key={deck.deck_id} className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3">
-                <div>
-                  <div className="font-medium">{asTeamName(deck.teams)}</div>
-                  <div className="text-xs font-semibold text-[#454745]">
-                    {deck.version} • requested: {deck.requested_evaluation_mode}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline">{deck.status}</Badge>
-                  <Link href={`/entrepreneur/submissions/${deck.deck_id}`}>
-                    <Button variant="outline" size="sm">View</Button>
-                  </Link>
-                </div>
-              </div>
-            ))}
-            {decks.length === 0 && (
-              <div className="text-sm text-gray-600">No submissions yet.</div>
-            )}
-          </CardContent>
-        </Card>
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-black">Recent submissions</h2>
+            <Link href="/entrepreneur/submissions">
+              <Button variant="outline">View all</Button>
+            </Link>
+          </div>
 
-        <div>
-          <Link href="/entrepreneur/submissions">
-            <Button variant="outline">View All Submissions</Button>
-          </Link>
-        </div>
+          {submissions.length === 0 ? (
+            <Card className="rounded-[28px]">
+              <CardContent className="p-8">
+                <h3 className="text-xl font-black">No submissions yet</h3>
+                <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
+                  Start by uploading the first pitch file. You can add revised files later.
+                </p>
+                <Link href="/entrepreneur/new-request" className="mt-5 inline-flex">
+                  <Button>Create submission</Button>
+                </Link>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid gap-4">
+              {submissions.slice(0, 5).map((submission) => (
+                <Link
+                  key={submission.submission_id}
+                  href={`/entrepreneur/submissions/${submission.submission_id}`}
+                  className="group block"
+                >
+                  <Card className="rounded-[28px] transition group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                    <CardContent className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_150px_150px_auto] md:items-center">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h3 className="truncate text-xl font-black">{submission.title}</h3>
+                          {submission.track ? <Badge variant="outline">{submission.track}</Badge> : null}
+                        </div>
+                        <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-[#454745]">
+                          <FileText className="size-4" />
+                          {submission.branches.length} {submission.branches.length === 1 ? 'file' : 'files'}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold uppercase text-[#454745]">Status</div>
+                        <div className="mt-1 text-sm font-black">{formatBranchStatus(submission.latest_status)}</div>
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold uppercase text-[#454745]">Latest score</div>
+                        <div className="mt-1 text-sm font-black">
+                          {submission.latest_score === null ? 'Not scored' : submission.latest_score.toFixed(2)}
+                        </div>
+                      </div>
+                      <div className="grid size-11 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
+                        <ArrowUpRight className="size-5" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   )

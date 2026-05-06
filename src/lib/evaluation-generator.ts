@@ -6,6 +6,7 @@ import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
 import { getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from './settings-manager'
 import { ensureVideoAnalysisForDeck } from './gemini-video'
+import { ensureDeckOcrText } from './ocr/deck-ocr'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   generatePromptFromTemplate,
@@ -610,6 +611,17 @@ export async function generateAllEvaluations(
       const videoAnalysis = await ensureVideoAnalysisForDeck(deckId, dbClient)
       deckText = videoAnalysis.evidenceText
     } else if (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0)) {
+      try {
+        const ocrText = await ensureDeckOcrText(deckId, dbClient)
+        if (ocrText && ocrText.trim().length > 0) {
+          deckText = ocrText
+        }
+      } catch (ocrError) {
+        console.error('DeepSeek OCR extraction failed, falling back to native PDF text extraction:', ocrError)
+      }
+    }
+
+    if (deck.content_type !== 'video' && (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0))) {
       try {
         // Import PDF parser and extract text directly
         // @ts-expect-error 555

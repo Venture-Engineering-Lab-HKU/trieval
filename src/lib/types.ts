@@ -17,6 +17,10 @@ export interface Deck {
   deck_id: string
   team_id: string
   comparison_group_id?: string | null
+  branch_name?: string
+  branch_notes?: string | null
+  branch_order?: number
+  branch_created_from_deck_id?: string | null
   version: 'before' | 'after'
   content_type?: DeckContentType
   source_type?: DeckSourceType

@@ -19,49 +19,54 @@ export default function HomePage() {
 
   return (
     <section className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
-      <div className="grid min-h-screen lg:grid-cols-[minmax(0,62%)_minmax(420px,38%)] xl:grid-cols-[minmax(0,60%)_minmax(500px,40%)]">
-        <div className="flex min-w-0 flex-col px-6 py-8 sm:px-10 lg:px-12 xl:px-16 2xl:px-24">
-          <header>
-            <Link href="/" className="trieval-display text-3xl leading-none">
+      <div className="grid min-h-screen lg:grid-cols-[minmax(0,58%)_minmax(440px,42%)]">
+        <div className="flex min-w-0 flex-col px-5 py-6 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
+          <header className="flex items-center justify-between gap-4">
+            <Link href="/" className="text-3xl font-black leading-none tracking-normal">
               TriEval
             </Link>
+            {user && dashboardHref ? (
+              <Link
+                href={dashboardHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95] lg:hidden"
+              >
+                Open Workspace
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : null}
           </header>
 
           <main className="flex flex-1 items-center">
-            <div className="w-full max-w-[780px] py-12">
-              <h1 className="trieval-display max-w-4xl text-6xl sm:text-7xl lg:text-[6.8rem]">
+            <div className="w-full max-w-[820px] py-10">
+              <h1 className="trieval-display max-w-5xl text-6xl sm:text-7xl lg:text-[7rem] xl:text-[8rem]">
                 Pitch evaluations you can defend.
               </h1>
 
               <p className="mt-7 max-w-2xl text-xl font-semibold leading-8 text-[#454745] sm:text-2xl">
-                TriEval turns startup submissions into clear, rubric-backed decisions across AI review,
-                human panels, and final selection.
+                TriEval turns startup submissions into clear, rubric-backed decisions across AI review, human panels, and final selection.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 {user && dashboardHref ? (
-                  <>
-                    <Link
-                      href={dashboardHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-bold text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
-                    >
-                      Open Dashboard
-                      <ArrowRight className="h-5 w-5" />
-                    </Link>
-                    <p className="text-sm font-semibold text-[#454745]">Signed in as {profile?.role || 'user'}</p>
-                  </>
+                  <Link
+                    href={dashboardHref}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
+                  >
+                    Open Workspace
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
                 ) : (
                   <>
                     <Link
                       href="/auth/signup"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-bold text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
                     >
-                      Start evaluating
+                      Start a submission
                       <ArrowRight className="h-5 w-5" />
                     </Link>
                     <Link
                       href="/auth/login"
-                      className="inline-flex items-center rounded-full border border-[rgba(14,15,12,0.16)] bg-white px-7 py-3.5 text-base font-bold text-[#0e0f0c] transition-all hover:scale-[1.05] hover:bg-[#e2f6d5] active:scale-[0.95]"
+                      className="inline-flex items-center rounded-full border border-[rgba(14,15,12,0.16)] bg-white px-7 py-3.5 text-base font-black text-[#0e0f0c] transition-all hover:scale-[1.05] hover:bg-[#e2f6d5] active:scale-[0.95]"
                     >
                       Sign In
                     </Link>
@@ -90,9 +95,9 @@ export default function HomePage() {
             {user && dashboardHref ? (
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-bold text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
               >
-                Open Dashboard
+                Open Workspace
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : null}
