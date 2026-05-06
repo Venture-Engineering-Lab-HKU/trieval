@@ -53,7 +53,7 @@ export default function EntrepreneurPage() {
   const stats = useMemo(() => {
     return {
       submissions: submissions.length,
-      branches: submissions.reduce((sum, item) => sum + item.branches.length, 0),
+      versions: submissions.reduce((sum, item) => sum + item.branches.length, 0),
       reports: submissions.filter((item) => item.latest_score !== null).length,
     }
   }, [submissions])
@@ -79,7 +79,7 @@ export default function EntrepreneurPage() {
               Pitch workspace
             </h1>
             <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
-              Track pitch submissions, scores, reports, and evaluation progress without losing which file was reviewed.
+              Track pitch submissions, versions, scores, reports, and evaluation progress without losing which deck was reviewed.
             </p>
           </div>
           <Link href="/entrepreneur/new-request">
@@ -99,8 +99,8 @@ export default function EntrepreneurPage() {
           </Card>
           <Card>
             <CardContent className="p-5">
-              <div className="text-sm font-bold text-[#454745]">Pitch files</div>
-              <div className="mt-2 text-4xl font-black">{stats.branches}</div>
+              <div className="text-sm font-bold text-[#454745]">Versions</div>
+              <div className="mt-2 text-4xl font-black">{stats.versions}</div>
             </CardContent>
           </Card>
           <Card>
@@ -124,7 +124,7 @@ export default function EntrepreneurPage() {
               <CardContent className="p-8">
                 <h3 className="text-xl font-black">No submissions yet</h3>
                 <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                  Start by uploading the first pitch file. You can add revised files later.
+                  Start by uploading the first pitch deck. You can add new versions later.
                 </p>
                 <Link href="/entrepreneur/new-request" className="mt-5 inline-flex">
                   <Button>Create submission</Button>
@@ -148,7 +148,7 @@ export default function EntrepreneurPage() {
                         </div>
                         <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-[#454745]">
                           <FileText className="size-4" />
-                          {submission.branches.length} {submission.branches.length === 1 ? 'file' : 'files'}
+                          {submission.branches.length} {submission.branches.length === 1 ? 'version' : 'versions'}
                         </div>
                       </div>
                       <div>

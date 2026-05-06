@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-import { formatPitchFileName } from '@/lib/branches'
+import { formatVersionName } from '@/lib/versions/version-format'
 
 type EvaluationRow = {
   evaluation_id: string
@@ -11,7 +11,6 @@ type EvaluationRow = {
   feedback_cons?: string | null
   feedback_recommendations?: string | null
   created_at: string
-  llm_model?: string | null
   criterion_scores?: Record<string, number> | null
   metrics_config?: unknown
   assignments: {
@@ -31,9 +30,43 @@ type EvaluationRow = {
   }>
 }
 
+type ReviewerEvaluationRow = {
+  reviewer_evaluation_id: string
+  judge_id?: string | null
+  overall_score: number
+  pass_fail: boolean
+  recommend_vote?: 'Y' | 'N' | null
+  criterion_scores?: Record<string, number> | null
+  comments?: string | null
+  pros?: string[] | null
+  cons?: string[] | null
+  recommendations?: string[] | null
+  created_at: string
+  judges?: { judge_id: string; name: string } | Array<{ judge_id: string; name: string }> | null
+}
+
+type AgentReportRow = {
+  report_id: string
+  deck_id: string
+  average_score: number
+  decision: 'recommended' | 'not_recommended' | 'partial'
+  criteria_averages?: Record<string, number> | null
+  strengths?: string[] | null
+  concerns?: string[] | null
+  recommendations?: string[] | null
+  reviewer_count: number
+  created_at: string
+  reviewer_evaluations?: ReviewerEvaluationRow[] | null
+}
+
 function asOne<T>(value: T | T[] | undefined | null): T | null {
   if (!value) return null
   return Array.isArray(value) ? value[0] || null : value
+}
+
+function joinList(value?: string[] | null): string | null {
+  if (!Array.isArray(value) || value.length === 0) return null
+  return value.filter(Boolean).join(' ')
 }
 
 export async function GET(
@@ -81,11 +114,12 @@ export async function GET(
       .order('created_at', { ascending: true })
 
     if (branchesError) {
-      return NextResponse.json({ error: 'Failed to load branches' }, { status: 500 })
+      return NextResponse.json({ error: 'Failed to load versions' }, { status: 500 })
     }
 
     const deckIds = (branches || []).map((branch) => branch.deck_id)
     let evaluationsByDeckId = new Map<string, EvaluationRow[]>()
+    let agentReportsByDeckId = new Map<string, AgentReportRow[]>()
 
     if (deckIds.length > 0) {
       const { data: evaluations, error: evaluationsError } = await db
@@ -99,7 +133,6 @@ export async function GET(
           feedback_cons,
           feedback_recommendations,
           created_at,
-          llm_model,
           criterion_scores,
           metrics_config,
           assignments!inner (
@@ -129,6 +162,51 @@ export async function GET(
         current.push(evaluation)
         evaluationsByDeckId.set(assignment.deck_id, current)
       })
+
+      const { data: agentReports, error: agentReportsError } = await db
+        .from('evaluation_reports')
+        .select(`
+          report_id,
+          deck_id,
+          average_score,
+          decision,
+          criteria_averages,
+          strengths,
+          concerns,
+          recommendations,
+          reviewer_count,
+          created_at,
+          reviewer_evaluations (
+            reviewer_evaluation_id,
+            judge_id,
+            overall_score,
+            pass_fail,
+            recommend_vote,
+            criterion_scores,
+            comments,
+            pros,
+            cons,
+            recommendations,
+            created_at,
+            judges (
+              judge_id,
+              name
+            )
+          )
+        `)
+        .in('deck_id', deckIds)
+        .order('created_at', { ascending: false })
+
+      if (agentReportsError) {
+        return NextResponse.json({ error: 'Failed to load agent reports' }, { status: 500 })
+      }
+
+      agentReportsByDeckId = new Map()
+      ;((agentReports || []) as AgentReportRow[]).forEach((report) => {
+        const current = agentReportsByDeckId.get(report.deck_id) || []
+        current.push(report)
+        agentReportsByDeckId.set(report.deck_id, current)
+      })
     }
 
     return NextResponse.json({
@@ -139,24 +217,72 @@ export async function GET(
         created_at: team.created_at,
       },
       branches: (branches || []).map((branch) => {
-        const evaluations = (evaluationsByDeckId.get(branch.deck_id) || []).map((evaluation) => {
+        const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null
+        const agentReviewerReports = latestAgentReport?.reviewer_evaluations?.map((reviewer) => {
+          const judge = asOne(reviewer.judges)
+
+          return {
+            evaluation_id: reviewer.reviewer_evaluation_id,
+            overall_score: reviewer.overall_score,
+            pass_fail: reviewer.pass_fail,
+            recommend_vote: reviewer.recommend_vote,
+            feedback_pros: joinList(reviewer.pros),
+            feedback_cons: joinList(reviewer.cons),
+            feedback_recommendations: joinList(reviewer.recommendations),
+            created_at: reviewer.created_at,
+            criterion_scores: reviewer.criterion_scores,
+            assignment_type: 'ai' as const,
+            panel_name: latestAgentReport.reviewer_count
+              ? `${latestAgentReport.reviewer_count} reviewers`
+              : 'Reviewer panel',
+            judge_id: judge?.judge_id || reviewer.judge_id || null,
+            judge_name: judge?.name || 'Reviewer',
+          }
+        }) || []
+
+        const legacyEvaluations = (evaluationsByDeckId.get(branch.deck_id) || []).map((evaluation) => {
           const assignment = asOne(evaluation.assignments)
           const judge = asOne(assignment?.judges)
 
           return {
-            ...evaluation,
+            evaluation_id: evaluation.evaluation_id,
+            overall_score: evaluation.overall_score,
+            pass_fail: evaluation.pass_fail,
+            recommend_vote: evaluation.recommend_vote,
+            feedback_pros: evaluation.feedback_pros,
+            feedback_cons: evaluation.feedback_cons,
+            feedback_recommendations: evaluation.feedback_recommendations,
+            created_at: evaluation.created_at,
+            criterion_scores: evaluation.criterion_scores,
             assignment_id: assignment?.assignment_id || null,
             assignment_type: assignment?.assignment_type || null,
             panel_name: assignment?.panel_name || null,
             judge_id: judge?.judge_id || null,
             judge_name: judge?.name || null,
-            assignments: undefined,
           }
         })
+        const evaluations = agentReviewerReports.length > 0 ? agentReviewerReports : legacyEvaluations
+        const latestReport = latestAgentReport
+          ? {
+              evaluation_id: latestAgentReport.report_id,
+              overall_score: latestAgentReport.average_score,
+              pass_fail: latestAgentReport.decision === 'recommended',
+              recommend_vote: latestAgentReport.decision === 'recommended' ? 'Y' as const : 'N' as const,
+              feedback_pros: joinList(latestAgentReport.strengths),
+              feedback_cons: joinList(latestAgentReport.concerns),
+              feedback_recommendations: joinList(latestAgentReport.recommendations),
+              created_at: latestAgentReport.created_at,
+              criterion_scores: latestAgentReport.criteria_averages,
+              assignment_type: 'ai' as const,
+              panel_name: `${latestAgentReport.reviewer_count} reviewers`,
+              judge_id: null,
+              judge_name: 'Panel average',
+            }
+          : evaluations[0] || null
 
         return {
           branch_id: branch.deck_id,
-          branch_name: formatPitchFileName(branch.branch_name, branch.branch_order),
+          branch_name: formatVersionName(branch.branch_name, branch.branch_order),
           branch_notes: branch.branch_notes,
           branch_order: branch.branch_order || 1,
           branch_created_from_deck_id: branch.branch_created_from_deck_id,
@@ -167,7 +293,7 @@ export async function GET(
           created_at: branch.created_at,
           content_type: branch.content_type,
           source_type: branch.source_type,
-          latest_report: evaluations[0] || null,
+          latest_report: latestReport,
           reports: evaluations,
         }
       }),

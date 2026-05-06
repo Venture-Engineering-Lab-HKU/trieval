@@ -36,7 +36,6 @@ export default function LoginPage() {
 
       if (error) throw error
       toast.success('Logged in successfully')
-      router.replace('/')
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to login'
       toast.error(message)

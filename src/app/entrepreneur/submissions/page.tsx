@@ -53,11 +53,11 @@ export default function EntrepreneurSubmissionsPage() {
   }, [authorized])
 
   const stats = useMemo(() => {
-    const branchCount = rows.reduce((sum, row) => sum + row.branches.length, 0)
+    const versionCount = rows.reduce((sum, row) => sum + row.branches.length, 0)
     const readyReports = rows.filter((row) => row.latest_score !== null).length
     return {
       submissions: rows.length,
-      branches: branchCount,
+      versions: versionCount,
       readyReports,
     }
   }, [rows])
@@ -81,7 +81,7 @@ export default function EntrepreneurSubmissionsPage() {
           <div>
             <h1 className="text-5xl font-black tracking-normal md:text-6xl">Submissions</h1>
             <p className="mt-3 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
-              Manage pitch materials, revised files, scores, and reports from one place.
+              Manage pitch materials, versions, scores, and reports from one place.
             </p>
           </div>
           <Link href="/entrepreneur/new-request">
@@ -101,8 +101,8 @@ export default function EntrepreneurSubmissionsPage() {
           </Card>
           <Card>
             <CardContent className="p-5">
-              <div className="text-sm font-bold text-[#454745]">Pitch files</div>
-              <div className="mt-2 text-4xl font-black">{stats.branches}</div>
+              <div className="text-sm font-bold text-[#454745]">Versions</div>
+              <div className="mt-2 text-4xl font-black">{stats.versions}</div>
             </CardContent>
           </Card>
           <Card>
@@ -119,7 +119,7 @@ export default function EntrepreneurSubmissionsPage() {
               <div>
                 <h2 className="text-2xl font-black">Create your first submission</h2>
                 <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                  Upload the first pitch file, then add revised files as the material changes.
+                  Upload the first pitch deck, then add new versions as the material changes.
                 </p>
               </div>
               <Link href="/entrepreneur/new-request">
@@ -148,9 +148,9 @@ export default function EntrepreneurSubmissionsPage() {
                           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-[#454745]">
                             <span className="inline-flex items-center gap-1">
                               <FileText className="size-4" />
-                              {row.branches.length} {row.branches.length === 1 ? 'file' : 'files'}
+                              {row.branches.length} {row.branches.length === 1 ? 'version' : 'versions'}
                             </span>
-                            {latestBranch ? <span>Latest: {latestBranch.branch_name}</span> : null}
+                            {latestBranch ? <span>Latest version: {latestBranch.branch_name}</span> : null}
                           </div>
                         </div>
 

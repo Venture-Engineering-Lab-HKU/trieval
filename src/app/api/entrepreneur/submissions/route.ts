@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-import { DEFAULT_BRANCH_NAME, formatPitchFileName, normalizeBranchName } from '@/lib/branches'
+import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
+import { formatVersionName } from '@/lib/versions/version-format'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -138,7 +139,7 @@ export async function GET(request: NextRequest) {
       const existing = submissionMap.get(submissionId)
       const branch = {
         branch_id: deck.deck_id,
-        branch_name: formatPitchFileName(deck.branch_name, deck.branch_order),
+        branch_name: formatVersionName(deck.branch_name, deck.branch_order),
         branch_order: deck.branch_order || 1,
         status: deck.status,
         latest_score: latestEvaluation?.overall_score ?? null,
@@ -258,13 +259,14 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (branchError || !branch?.deck_id) {
-      return NextResponse.json({ error: 'Failed to create pitch file' }, { status: 500 })
+      return NextResponse.json({ error: 'Failed to create version' }, { status: 500 })
     }
 
     return NextResponse.json({
       success: true,
       submission_id: teamId,
       branch_id: branch.deck_id,
+      version_id: branch.deck_id,
     }, { status: 201 })
   } catch {
     return NextResponse.json({ error: 'Failed to create submission' }, { status: 500 })

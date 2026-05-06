@@ -30,7 +30,7 @@ export function InlineLoader({ label = 'Loading' }: { label?: string }) {
   )
 }
 
-function BranchLoaderIcon({ sizeClassName = 'size-24' }: { sizeClassName?: string }) {
+export function BranchLoaderIcon({ sizeClassName = 'size-24' }: { sizeClassName?: string }) {
   return (
     <svg className={cn('trieval-loader', sizeClassName)} width={240} height={240} viewBox="0 0 240 240" role="status" aria-label="Loading">
       <circle className="trieval-loader__ring trieval-loader__ring--a" cx={120} cy={120} r={105} fill="none" stroke="currentColor" strokeWidth={20} strokeDasharray="0 660" strokeDashoffset={-330} strokeLinecap="round" />

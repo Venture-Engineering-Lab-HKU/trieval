@@ -1,0 +1,112 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { requireRole } from '@/lib/server-auth'
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ versionId: string }> }
+) {
+  const auth = await requireRole(request, ['entrepreneur'])
+  if ('response' in auth) return auth.response
+  const db = auth.supabase
+
+  try {
+    const { versionId } = await params
+    const { data: deck, error: deckError } = await db
+      .from('decks')
+      .select('deck_id, submitted_by_user_id')
+      .eq('deck_id', versionId)
+      .single()
+
+    if (deckError || !deck) {
+      return NextResponse.json({ error: 'Version not found' }, { status: 404 })
+    }
+
+    if (deck.submitted_by_user_id !== auth.user.id) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    const { data: report, error: reportError } = await db
+      .from('evaluation_reports')
+      .select(`
+        report_id,
+        job_id,
+        deck_id,
+        team_id,
+        average_score,
+        pass_count,
+        reviewer_count,
+        pass_rate,
+        decision,
+        criteria_averages,
+        strengths,
+        concerns,
+        recommendations,
+        created_at
+      `)
+      .eq('deck_id', versionId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    if (reportError) {
+      return NextResponse.json({ error: reportError.message }, { status: 500 })
+    }
+
+    if (!report) {
+      return NextResponse.json({ data: null })
+    }
+
+    const [{ data: reviewers }, { data: evidence }] = await Promise.all([
+      db
+        .from('reviewer_evaluations')
+        .select(`
+          reviewer_evaluation_id,
+          report_id,
+          job_id,
+          judge_id,
+          overall_score,
+          pass_fail,
+          recommend_vote,
+          criterion_scores,
+          criterion_reasoning,
+          comments,
+          pros,
+          cons,
+          recommendations,
+          rejection_reasons,
+          created_at,
+          judges (
+            judge_id,
+            name
+          )
+        `)
+        .eq('report_id', report.report_id)
+        .order('created_at', { ascending: true }),
+      db
+        .from('evaluation_evidence')
+        .select(`
+          evidence_id,
+          job_id,
+          deck_id,
+          deck_summary,
+          structured_evidence,
+          research_evidence,
+          research_sources,
+          prompt_injection_findings,
+          created_at
+        `)
+        .eq('job_id', report.job_id)
+        .maybeSingle(),
+    ])
+
+    return NextResponse.json({
+      data: {
+        ...report,
+        reviewer_evaluations: reviewers || [],
+        evaluation_evidence: evidence || null,
+      },
+    })
+  } catch {
+    return NextResponse.json({ error: 'Failed to load version report' }, { status: 500 })
+  }
+}

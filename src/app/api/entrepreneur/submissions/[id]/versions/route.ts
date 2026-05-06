@@ -1,0 +1,141 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { requireRole } from '@/lib/server-auth'
+import { formatVersionName, getNextVersionName, normalizeVersionName } from '@/lib/versions/version-format'
+
+type RequestMode = 'ai' | 'human' | 'hybrid'
+
+function isRequestMode(value: unknown): value is RequestMode {
+  return value === 'ai' || value === 'human' || value === 'hybrid'
+}
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireRole(request, ['entrepreneur'])
+  if ('response' in auth) return auth.response
+  const db = auth.supabase
+
+  try {
+    const { id } = await params
+    const { data: team, error: teamError } = await db
+      .from('teams')
+      .select('team_id')
+      .eq('team_id', id)
+      .eq('owner_user_id', auth.user.id)
+      .single()
+
+    if (teamError || !team) {
+      return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
+    }
+
+    const { data: versions, error } = await db
+      .from('decks')
+      .select('deck_id, branch_name, branch_notes, branch_order, status, file_url, created_at, requested_evaluation_mode')
+      .eq('team_id', id)
+      .eq('submitted_by_user_id', auth.user.id)
+      .order('branch_order', { ascending: true })
+      .order('created_at', { ascending: true })
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+
+    return NextResponse.json({
+      data: (versions || []).map((version) => ({
+        version_id: version.deck_id,
+        version_name: formatVersionName(version.branch_name, version.branch_order),
+        notes: version.branch_notes,
+        order: version.branch_order,
+        status: version.status,
+        file_url: version.file_url,
+        requested_evaluation_mode: version.requested_evaluation_mode,
+        created_at: version.created_at,
+      })),
+    })
+  } catch {
+    return NextResponse.json({ error: 'Failed to load versions' }, { status: 500 })
+  }
+}
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireRole(request, ['entrepreneur'])
+  if ('response' in auth) return auth.response
+  const db = auth.supabase
+
+  try {
+    const { id } = await params
+    const body = await request.json()
+    const fileUrl = typeof body?.file_url === 'string' ? body.file_url.trim() : ''
+    const notes = typeof body?.notes === 'string' && body.notes.trim() ? body.notes.trim() : null
+    const requestMode = isRequestMode(body?.requested_evaluation_mode) ? body.requested_evaluation_mode : 'ai'
+
+    if (!fileUrl) {
+      return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
+    }
+
+    const { data: team, error: teamError } = await db
+      .from('teams')
+      .select('team_id')
+      .eq('team_id', id)
+      .eq('owner_user_id', auth.user.id)
+      .single()
+
+    if (teamError || !team) {
+      return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
+    }
+
+    const { data: existingVersions, error: versionsError } = await db
+      .from('decks')
+      .select('deck_id, branch_order')
+      .eq('team_id', id)
+      .eq('submitted_by_user_id', auth.user.id)
+      .order('branch_order', { ascending: false })
+
+    if (versionsError) {
+      return NextResponse.json({ error: versionsError.message }, { status: 500 })
+    }
+
+    const currentCount = existingVersions?.length || 0
+    const versionOrder = currentCount + 1
+    const sourceVersion = existingVersions?.[0]?.deck_id || null
+    const versionName = normalizeVersionName(body?.version_name, getNextVersionName(currentCount))
+
+    const { data: version, error: versionError } = await db
+      .from('decks')
+      .insert({
+        team_id: id,
+        version: versionOrder === 1 ? 'before' : 'after',
+        file_url: fileUrl,
+        status: 'uploaded',
+        submitted_by_user_id: auth.user.id,
+        requested_evaluation_mode: requestMode,
+        request_notes: notes,
+        requested_at: new Date().toISOString(),
+        branch_name: versionName,
+        branch_notes: notes,
+        branch_order: versionOrder,
+        branch_created_from_deck_id: sourceVersion,
+        content_type: 'pdf',
+        source_type: 'upload',
+      })
+      .select('deck_id')
+      .single()
+
+    if (versionError || !version?.deck_id) {
+      return NextResponse.json({ error: 'Failed to create version' }, { status: 500 })
+    }
+
+    return NextResponse.json({
+      success: true,
+      submission_id: id,
+      version_id: version.deck_id,
+      version_name: versionName,
+    }, { status: 201 })
+  } catch {
+    return NextResponse.json({ error: 'Failed to create version' }, { status: 500 })
+  }
+}
