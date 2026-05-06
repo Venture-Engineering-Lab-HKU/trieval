@@ -36,6 +36,8 @@ export function Navigation() {
   const entrepreneurNavItems = [
     { href: '/entrepreneur', label: 'Workspace' },
     { href: '/entrepreneur/submissions', label: 'Submissions' },
+    { href: '/entrepreneur/analytics', label: 'Analytics' },
+    { href: '/entrepreneur/settings', label: 'Settings' },
     { href: '/entrepreneur/new-request', label: 'New Submission' },
   ] as const
 

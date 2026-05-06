@@ -47,13 +47,54 @@ function normalizeJudge(row: Partial<Judge>): Judge {
   }
 }
 
+function normalizeCustomJudge(row: Record<string, unknown>): Judge {
+  const traits = row.traits && typeof row.traits === 'object' ? row.traits : {}
+  return normalizeJudge({
+    judge_id: `custom:${String(row.custom_judge_id || '')}`,
+    name: String(row.name || 'Custom Reviewer'),
+    title: typeof row.title === 'string' ? row.title : 'Custom Reviewer',
+    firm: typeof row.firm === 'string' ? row.firm : 'User panel',
+    expertise: typeof row.expertise === 'string' ? row.expertise : 'General',
+    personality: typeof row.personality === 'string' ? row.personality : 'Analytical',
+    investment_strategy: typeof row.investment_strategy === 'string' ? row.investment_strategy : 'Balanced evaluation',
+    years_in_vc: typeof row.years_in_vc === 'number' ? row.years_in_vc : 5,
+    current_workload: 0,
+    traits: {
+      strictness: Number((traits as { strictness?: unknown }).strictness || 3),
+      risk_tolerance: Number((traits as { risk_tolerance?: unknown }).risk_tolerance || 3),
+      industry_focus: Array.isArray((traits as { industry_focus?: unknown }).industry_focus)
+        ? ((traits as { industry_focus?: string[] }).industry_focus || ['General'])
+        : ['General'],
+      experience_level: Number((traits as { experience_level?: unknown }).experience_level || 3),
+      authoring_mode: row.authoring_mode === 'prompt' ? 'prompt' : 'form',
+      prompt_override: typeof row.prompt_override === 'string' ? row.prompt_override : undefined,
+    },
+  })
+}
+
+async function getTeamOwnerId(db: SupabaseClient, teamId: string): Promise<string | null> {
+  if (!teamId) return null
+  const { data } = await db
+    .from('teams')
+    .select('owner_user_id')
+    .eq('team_id', teamId)
+    .maybeSingle()
+
+  return typeof data?.owner_user_id === 'string' ? data.owner_user_id : null
+}
+
 async function getPreviousJudgeIds(db: SupabaseClient, teamId: string): Promise<Set<string>> {
   const { data } = await db
     .from('reviewer_evaluations')
-    .select('judge_id, evaluation_reports!inner(team_id)')
+    .select('judge_id, custom_judge_id, evaluation_reports!inner(team_id)')
     .eq('evaluation_reports.team_id', teamId)
 
-  return new Set((data || []).map((row: { judge_id?: string | null }) => row.judge_id).filter(Boolean) as string[])
+  const ids = (data || []).flatMap((row: { judge_id?: string | null; custom_judge_id?: string | null }) => [
+    row.judge_id || null,
+    row.custom_judge_id ? `custom:${row.custom_judge_id}` : null,
+  ])
+
+  return new Set(ids.filter(Boolean) as string[])
 }
 
 export async function selectReviewers(input: {
@@ -76,39 +117,76 @@ export async function selectReviewers(input: {
       )
     }
 
-    const { data, error } = await input.db
-      .from('judges')
-      .select('*')
-      .in('judge_id', requestedJudgeIds)
+    const systemJudgeIds = requestedJudgeIds.filter((id) => !id.startsWith('custom:'))
+    const customJudgeIds = requestedJudgeIds
+      .filter((id) => id.startsWith('custom:'))
+      .map((id) => id.replace(/^custom:/, ''))
 
-    if (error || !data || data.length !== count) {
+    const { data, error } = systemJudgeIds.length > 0
+      ? await input.db
+          .from('judges')
+          .select('*')
+          .in('judge_id', systemJudgeIds)
+      : { data: [], error: null }
+
+    const ownerUserId = await getTeamOwnerId(input.db, input.teamId)
+    const { data: customData, error: customError } = customJudgeIds.length > 0 && ownerUserId
+      ? await input.db
+          .from('custom_judges')
+          .select('*')
+          .eq('owner_user_id', ownerUserId)
+          .in('custom_judge_id', customJudgeIds)
+          .neq('status', 'archived')
+      : { data: [], error: null }
+
+    const normalized = [
+      ...((data || []) as Partial<Judge>[]).map((judge) => normalizeJudge(judge)),
+      ...((customData || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
+    ]
+
+    if (error || customError || normalized.length !== count) {
       throw new EvaluationAgentError('One or more selected judges were not found', 'One or more reviewers are unavailable', 400)
     }
 
-    return data.map((judge) => normalizeJudge(judge as Partial<Judge>))
+    return normalized
   }
 
   const previousJudgeIds = input.avoidPreviousJudges
     ? await getPreviousJudgeIds(input.db, input.teamId)
     : new Set<string>()
 
-  const { data, error } = await input.db
-    .from('judges')
-    .select('*')
-    .order('current_workload', { ascending: true })
+  const ownerUserId = await getTeamOwnerId(input.db, input.teamId)
 
-  if (error || !data) {
+  const { data, error } = await input.db
+      .from('judges')
+      .select('*')
+      .order('current_workload', { ascending: true })
+
+  const { data: customData, error: customError } = ownerUserId
+    ? await input.db
+        .from('custom_judges')
+        .select('*')
+        .eq('owner_user_id', ownerUserId)
+        .eq('is_default_pool', true)
+        .neq('status', 'archived')
+        .order('updated_at', { ascending: false })
+    : { data: [], error: null }
+
+  if (error || customError || !data) {
     throw new EvaluationAgentError('Failed to load reviewers', 'Reviewers are unavailable right now')
   }
 
-  const available = data
-    .map((judge) => normalizeJudge(judge as Partial<Judge>))
+  const allReviewers = [
+    ...data.map((judge) => normalizeJudge(judge as Partial<Judge>)),
+    ...((customData || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
+  ]
+
+  const available = allReviewers
     .filter((judge) => !previousJudgeIds.has(judge.judge_id))
 
   const selected = available.slice(0, count)
   if (selected.length < count) {
-    const fallback = data
-      .map((judge) => normalizeJudge(judge as Partial<Judge>))
+    const fallback = allReviewers
       .filter((judge) => !selected.some((item) => item.judge_id === judge.judge_id))
       .slice(0, count - selected.length)
     selected.push(...fallback)

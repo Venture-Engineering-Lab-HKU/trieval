@@ -138,23 +138,31 @@ export async function saveEvaluationReport(input: {
     throw new Error(reportError?.message || 'Failed to save evaluation report')
   }
 
-  const rows = input.reviewerEvaluations.map((evaluation) => ({
-    report_id: report.report_id,
-    job_id: input.jobId,
-    judge_id: evaluation.judge.judge_id,
-    overall_score: evaluation.overall_score,
-    pass_fail: evaluation.pass_fail,
-    recommend_vote: evaluation.recommend_vote,
-    criterion_scores: evaluation.criterion_scores,
-    criterion_reasoning: evaluation.criterion_reasoning,
-    comments: evaluation.comments,
-    pros: evaluation.pros,
-    cons: evaluation.cons,
-    recommendations: evaluation.recommendations,
-    rejection_reasons: evaluation.rejection_reasons,
-    prompt_used: evaluation.prompt_used,
-    raw_response: evaluation.raw_response,
-  }))
+  const rows = input.reviewerEvaluations.map((evaluation) => {
+    const customJudgeId = evaluation.judge.judge_id.startsWith('custom:')
+      ? evaluation.judge.judge_id.replace(/^custom:/, '')
+      : null
+
+    return {
+      report_id: report.report_id,
+      job_id: input.jobId,
+      judge_id: customJudgeId ? null : evaluation.judge.judge_id,
+      custom_judge_id: customJudgeId,
+      judge_snapshot: evaluation.judge,
+      overall_score: evaluation.overall_score,
+      pass_fail: evaluation.pass_fail,
+      recommend_vote: evaluation.recommend_vote,
+      criterion_scores: evaluation.criterion_scores,
+      criterion_reasoning: evaluation.criterion_reasoning,
+      comments: evaluation.comments,
+      pros: evaluation.pros,
+      cons: evaluation.cons,
+      recommendations: evaluation.recommendations,
+      rejection_reasons: evaluation.rejection_reasons,
+      prompt_used: evaluation.prompt_used,
+      raw_response: evaluation.raw_response,
+    }
+  })
 
   const { error: reviewerError } = await input.db
     .from('reviewer_evaluations')

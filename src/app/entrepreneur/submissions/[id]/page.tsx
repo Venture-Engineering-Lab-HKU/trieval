@@ -3,7 +3,7 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, ReactNode, RefObject } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, FileText, Layers3, Plus, RotateCcw, UploadCloud, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw, UploadCloud, UsersRound, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -98,10 +98,10 @@ function getReportReviewer(report: EvaluationReport) {
   return 'Evaluator'
 }
 
-function pdfPreviewUrl(url?: string | null, page = 1) {
+function deckEmbedUrl(url?: string | null) {
   if (!url) return null
   const separator = url.includes('#') ? '&' : '#'
-  return `${url}${separator}page=${page}&view=FitH&toolbar=0&navpanes=0&scrollbar=0`
+  return `${url}${separator}view=FitH&toolbar=0&navpanes=0`
 }
 
 export default function EntrepreneurSubmissionDetailsPage({
@@ -438,21 +438,22 @@ export default function EntrepreneurSubmissionDetailsPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <div className="mx-auto w-full max-w-[1760px] space-y-5">
-        <header className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-end gap-4">
-                <h1 className="truncate text-4xl font-black tracking-normal md:text-5xl">{submission.title}</h1>
+    <div className="min-h-screen bg-[#fbfcf8] px-6 py-4 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1760px] space-y-3">
+        <header className="rounded-[26px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+          <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-center 2xl:justify-between">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="max-w-[620px] truncate text-2xl font-black tracking-normal md:text-3xl">{submission.title}</h1>
                 <Badge variant="outline">{summary.fileCount} versions</Badge>
                 <Badge variant="outline">{summary.totalReportCount} assessments</Badge>
               </div>
-              <div className="mt-2 text-sm font-bold text-[#454745]">
+              <div className="mt-1 text-sm font-bold text-[#454745]">
                 {selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
               </div>
             </div>
-            <div className="flex flex-wrap gap-3">
+
+            <div className="flex shrink-0 flex-wrap gap-3">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
                 Deck
@@ -484,12 +485,10 @@ export default function EntrepreneurSubmissionDetailsPage({
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-4">
             <OverviewMetric label="Average score" value={formatScore(versionSummary.averageScore)} />
-            <OverviewMetric label="Pass rate" value={versionSummary.passPercent} detail={versionSummary.reportCount ? versionSummary.passRate : undefined} />
+            <OverviewMetric label="Pass rate" value={versionSummary.passPercent} detail={versionSummary.reportCount ? `${versionSummary.passRate} recommended` : undefined} />
             <OverviewMetric label="Assessments" value={String(versionSummary.reportCount)} />
-            <OverviewMetric label="Versions" value={String(summary.fileCount)} />
-            <OverviewMetric label="Request type" value={selectedBranch ? formatEvaluationMode(selectedBranch.requested_evaluation_mode) : '-'} />
             <OverviewMetric label="Best version" value={summary.best?.branch_name || '-'} />
           </div>
         </header>
@@ -562,9 +561,7 @@ export default function EntrepreneurSubmissionDetailsPage({
         )}
 
         {showDeckPanel ? (
-          <PanelOverlay title="Deck pages" onClose={() => setShowDeckPanel(false)}>
-            <DeckPagesPanel branch={selectedBranch} report={selectedReport} />
-          </PanelOverlay>
+          <DeckModal branch={selectedBranch} onClose={() => setShowDeckPanel(false)} />
         ) : null}
 
         {showBranchesPanel ? (
@@ -704,10 +701,12 @@ function AddFilePanel({
 
 function OverviewMetric({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
-    <div className="min-w-0 rounded-[18px] bg-[#fbfcf8] p-4">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-2 truncate text-2xl font-black leading-none text-[#0e0f0c]">{value}</div>
-      {detail ? <div className="mt-1 text-xs font-bold text-[#454745]">{detail} recommended</div> : null}
+    <div className="flex min-w-0 items-center justify-between gap-4 rounded-[16px] bg-[#fbfcf8] px-4 py-3">
+      <div className="min-w-0">
+        <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
+        {detail ? <div className="mt-0.5 truncate text-xs font-bold text-[#454745]">{detail}</div> : null}
+      </div>
+      <div className="max-w-[58%] truncate text-xl font-black leading-none text-[#0e0f0c]">{value}</div>
     </div>
   )
 }
@@ -1371,137 +1370,76 @@ function ReportText({ title, value }: { title: string; value?: string | null }) 
   )
 }
 
-function DeckPagesPanel({
+function DeckModal({
   branch,
-  report,
+  onClose,
 }: {
   branch: BranchPayload | null
-  report: EvaluationReport | null
+  onClose: () => void
 }) {
-  const [page, setPage] = useState(1)
-  const previewUrl = pdfPreviewUrl(branch?.file_url, page)
-
-  useEffect(() => {
-    setPage(1)
-  }, [branch?.branch_id])
+  const previewUrl = deckEmbedUrl(branch?.file_url)
+  const fileName = branch ? `${safeFilePart(branch.branch_name || 'pitch-deck')}.pdf` : 'pitch-deck.pdf'
 
   return (
-    <Card className="overflow-hidden rounded-[28px] bg-white">
-      <CardContent className="p-0">
-        <div className="border-b border-[rgba(14,15,12,0.10)] p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-black">Deck pages</h2>
-              <p className="mt-1 text-sm font-semibold text-[#454745]">Page-by-page review source.</p>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
+    >
+      <div className="flex max-h-[92vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
+        <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <FileText className="size-5 text-[#454745]" />
+              <h2 className="truncate text-2xl font-black">Deck preview</h2>
             </div>
-            {branch?.file_url ? (
-              <Button asChild variant="outline" size="sm">
-                <a href={branch.file_url} target="_blank" rel="noreferrer">
-                  <ArrowUpRight className="size-4" />
-                  Open
-                </a>
-              </Button>
-            ) : null}
+            <p className="mt-1 truncate text-sm font-semibold text-[#454745]">
+              {branch?.branch_name || 'Selected version'}
+            </p>
           </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <PreviewMetric label="Selected score" value={formatScore(report?.overall_score)} />
-            <PreviewMetric label="Page" value={String(page)} />
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {branch?.file_url ? (
+              <>
+                <Button asChild variant="outline">
+                  <a href={branch.file_url} target="_blank" rel="noreferrer">
+                    <ArrowUpRight className="size-4" />
+                    Open
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={branch.file_url} download={fileName}>
+                    <Download className="size-4" />
+                    Download
+                  </a>
+                </Button>
+              </>
+            ) : null}
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
+              aria-label="Close deck preview"
+            >
+              <X className="size-5" />
+            </button>
           </div>
         </div>
 
         {previewUrl ? (
-          <div className="bg-[#0e0f0c] p-3">
-            <div className="mb-3 flex items-center justify-between rounded-2xl bg-white/8 px-3 py-2 text-xs font-bold text-white/70">
-              <span className="inline-flex items-center gap-2">
-                <FileText className="size-4" />
-                PDF preview
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  disabled={page === 1}
-                  className="grid size-8 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-35"
-                  aria-label="Previous PDF page"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                <span className="min-w-14 text-center text-white">Page {page}</span>
-                <button
-                  type="button"
-                  onClick={() => setPage((current) => current + 1)}
-                  className="grid size-8 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
-                  aria-label="Next PDF page"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-[22px]">
-              <div className="flex gap-3">
-                <div className="h-[260px] min-w-0 flex-1 overflow-hidden rounded-[22px] bg-[#fbfcf8]">
-                  <iframe
-                    key={`${branch?.branch_id || 'pitch'}-${page}`}
-                    title={`${branch?.branch_name || 'Pitch'} PDF page ${page}`}
-                    src={previewUrl}
-                    scrolling="no"
-                    className="pointer-events-none h-full w-full border-0 bg-[#fbfcf8]"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setPage((current) => current + 1)}
-                  className="hidden w-16 shrink-0 overflow-hidden rounded-[18px] border border-white/10 bg-white/8 text-left transition hover:bg-white/12 sm:block"
-                  aria-label="Preview next PDF page"
-                >
-                  <div className="grid h-full place-items-center px-2 text-center text-xs font-black text-white/55">
-                    Next
-                    <span className="mt-1 text-[#9fe870]">Page {page + 1}</span>
-                  </div>
-                </button>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-1 text-xs font-bold text-[#9fe870]">
-                <CheckCircle2 className="size-4" />
-                Attached
-              </div>
-              <div className="flex max-w-[220px] gap-2 overflow-x-auto">
-                {[Math.max(1, page - 1), page, page + 1, page + 2]
-                  .filter((item, index, pages) => pages.indexOf(item) === index)
-                  .map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setPage(item)}
-                      className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
-                        item === page
-                          ? 'bg-[#9fe870] text-[#163300]'
-                          : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  ))}
-              </div>
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
+            <div className="h-[72vh] min-h-[520px] overflow-hidden rounded-[24px] border border-white/10 bg-[#fbfcf8]">
+              <iframe
+                title={`${branch?.branch_name || 'Pitch'} deck preview`}
+                src={previewUrl}
+                className="h-full w-full border-0 bg-[#fbfcf8]"
+              />
             </div>
           </div>
         ) : (
-          <div className="grid h-[420px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
+          <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
             No PDF is attached to this version.
           </div>
         )}
-      </CardContent>
-    </Card>
-  )
-}
-
-function PreviewMetric({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl bg-[#fbfcf8] p-3">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-1 truncate text-sm font-black">{value}</div>
+      </div>
     </div>
   )
 }

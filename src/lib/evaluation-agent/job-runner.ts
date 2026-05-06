@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getEffectiveEvaluationSettings, getUserSettings, type EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { getEntrepreneurEffectiveEvaluationSettings } from '@/lib/entrepreneur-evaluation-config'
 import type { Judge } from '@/lib/types'
 import { readDeckWithVision } from './deck-reader'
 import { getSafeErrorMessage } from './errors'
@@ -28,22 +29,19 @@ type DeckRow = {
 }
 
 async function getAgentEvaluationSettings(
+  ownerUserId: string | null | undefined,
   teamId: string,
   db: SupabaseClient
 ): Promise<EffectiveEvaluationSettings> {
-  const teamSettings = await getUserSettings(teamId, db)
-  if (teamSettings) {
-    return {
-      evaluation_metrics: teamSettings.evaluation_metrics,
-      evaluation_prompt_template: teamSettings.evaluation_prompt_template,
-      visual_analysis_prompt_template: teamSettings.visual_analysis_prompt_template,
-      default_llm_provider: teamSettings.default_llm_provider || 'deepseek',
-      guidance_prompt: teamSettings.guidance_prompt || '',
-      rejection_reasons: [],
-    }
+  if (!ownerUserId) {
+    return getEffectiveEvaluationSettings(teamId, db)
   }
 
-  return getEffectiveEvaluationSettings(teamId, db)
+  return getEntrepreneurEffectiveEvaluationSettings({
+    db,
+    ownerUserId,
+    teamId,
+  })
 }
 
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
@@ -64,12 +62,12 @@ async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise
   return data as DeckRow
 }
 
-async function getJudgesByIds(db: SupabaseClient, judgeIds: string[]): Promise<Judge[]> {
+async function getJudgesByIds(db: SupabaseClient, teamId: string, judgeIds: string[]): Promise<Judge[]> {
   if (judgeIds.length === 0) return []
 
   return selectReviewers({
     db,
-    teamId: '',
+    teamId,
     mode: 'manual',
     requestedJudgeIds: judgeIds,
     count: judgeIds.length,
@@ -81,7 +79,7 @@ export async function startEvaluationJob(input: {
   payload: StartEvaluationInput
 }): Promise<string> {
   const deck = await getDeckForEvaluation(input.db, input.payload.deckId)
-  const settings = await getAgentEvaluationSettings(deck.team_id, input.db)
+  const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, input.db)
   const judges = await selectReviewers({
     db: input.db,
     teamId: deck.team_id,
@@ -122,8 +120,8 @@ export async function runEvaluationJob(input: {
 
     const deck = await getDeckForEvaluation(input.db, job.deck_id)
     await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
-    const settings = await getAgentEvaluationSettings(deck.team_id, input.db)
-    const judges = await getJudgesByIds(input.db, job.selected_judge_ids)
+    const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, input.db)
+    const judges = await getJudgesByIds(input.db, deck.team_id, job.selected_judge_ids)
 
     await updateJobProgress({
       db: input.db,

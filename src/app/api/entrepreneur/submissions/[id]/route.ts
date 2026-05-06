@@ -33,6 +33,8 @@ type EvaluationRow = {
 type ReviewerEvaluationRow = {
   reviewer_evaluation_id: string
   judge_id?: string | null
+  custom_judge_id?: string | null
+  judge_snapshot?: { name?: string } | null
   overall_score: number
   pass_fail: boolean
   recommend_vote?: 'Y' | 'N' | null
@@ -179,6 +181,8 @@ export async function GET(
           reviewer_evaluations (
             reviewer_evaluation_id,
             judge_id,
+            custom_judge_id,
+            judge_snapshot,
             overall_score,
             pass_fail,
             recommend_vote,
@@ -220,6 +224,7 @@ export async function GET(
         const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null
         const agentReviewerReports = latestAgentReport?.reviewer_evaluations?.map((reviewer) => {
           const judge = asOne(reviewer.judges)
+          const judgeName = judge?.name || reviewer.judge_snapshot?.name || 'Reviewer'
 
           return {
             evaluation_id: reviewer.reviewer_evaluation_id,
@@ -235,8 +240,8 @@ export async function GET(
             panel_name: latestAgentReport.reviewer_count
               ? `${latestAgentReport.reviewer_count} reviewers`
               : 'Reviewer panel',
-            judge_id: judge?.judge_id || reviewer.judge_id || null,
-            judge_name: judge?.name || 'Reviewer',
+            judge_id: judge?.judge_id || reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : null),
+            judge_name: judgeName,
           }
         }) || []
 

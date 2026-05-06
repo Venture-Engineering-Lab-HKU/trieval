@@ -64,6 +64,8 @@ export async function GET(
           report_id,
           job_id,
           judge_id,
+          custom_judge_id,
+          judge_snapshot,
           overall_score,
           pass_fail,
           recommend_vote,
