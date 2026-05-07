@@ -68,26 +68,24 @@ function resolveContentType(file: File): DeckContentType | null {
 export function normalizeSubmissionFiles(files: FileList | null): SubmissionQueueItem[] {
   if (!files) return []
 
-  return Array.from(files)
-    .map((file, index) => {
-      const contentType = resolveContentType(file)
-      if (!contentType) return null
+  return Array.from(files).flatMap((file, index): SubmissionQueueItem[] => {
+    const contentType = resolveContentType(file)
+    if (!contentType) return []
 
-      return {
-        id: `${getSubmissionFingerprint(file)}-${Date.now()}-${index}`,
-        contentType,
-        sourceType: 'upload' as DeckSourceType,
-        sourceKind: 'file' as SubmissionSourceKind,
-        version: inferVersionFromFilename(file.name),
-        teamName: sanitizeTeamName(file.name),
-        sourceLabel: file.name,
-        status: 'pending' as SubmissionQueueStatus,
-        file,
-        mimeType: file.type || undefined,
-        originalFilename: file.name,
-      }
-    })
-    .filter((item): item is SubmissionQueueItem => Boolean(item))
+    return [{
+      id: `${getSubmissionFingerprint(file)}-${Date.now()}-${index}`,
+      contentType,
+      sourceType: 'upload' as DeckSourceType,
+      sourceKind: 'file' as SubmissionSourceKind,
+      version: inferVersionFromFilename(file.name),
+      teamName: sanitizeTeamName(file.name),
+      sourceLabel: file.name,
+      status: 'pending' as SubmissionQueueStatus,
+      file,
+      mimeType: file.type || undefined,
+      originalFilename: file.name,
+    }]
+  })
 }
 
 type ParsedLinkParts = {

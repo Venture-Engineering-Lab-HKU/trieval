@@ -624,7 +624,6 @@ export async function generateAllEvaluations(
     if (deck.content_type !== 'video' && (!deckText || (typeof deckText === 'string' && deckText.trim().length === 0))) {
       try {
         // Import PDF parser and extract text directly
-        // @ts-expect-error 555
         const pdfParse = (await import('pdf-parse-fork')).default
 
         // Download PDF from Supabase storage

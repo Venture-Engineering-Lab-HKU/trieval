@@ -98,7 +98,7 @@ function getParserQuality(ok: boolean, stats: TextStats, pageCount: number | nul
     }
   }
 
-  if ((pageCount || 0) > 0 && stats.word_count < pageCount * 10) {
+  if ((pageCount || 0) > 0 && stats.word_count < (pageCount ?? 0) * 10) {
     return {
       status: 'weak',
       message: 'Very little text was extracted compared with the page count.',

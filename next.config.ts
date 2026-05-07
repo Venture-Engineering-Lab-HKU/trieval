@@ -8,7 +8,18 @@ const nextConfig: NextConfig = {
   // Prevent Next from inferring a parent workspace root when multiple lockfiles exist.
   outputFileTracingRoot: configDir,
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
-  serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'pdf-parse', 'pdf-parse-fork'],
+  serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
+  // Exclude heavy packages from file tracing to prevent network timeouts during build.
+  outputFileTracingExcludes: {
+    '*': [
+      'node_modules/@google/genai/**',
+      'node_modules/groq-sdk/**',
+      'node_modules/openai/**',
+      'node_modules/pdf-parse/**',
+      'node_modules/pdf-parse-fork/**',
+      'node_modules/pdfjs-dist/**',
+    ],
+  },
 }
 
 export default nextConfig

@@ -116,6 +116,7 @@ export interface UserSettings {
   visual_analysis_prompt_template?: string
   default_llm_provider?: LLMProvider
   guidance_prompt?: string
+  rejection_reasons?: string[]
   created_at: string
   updated_at: string
 }

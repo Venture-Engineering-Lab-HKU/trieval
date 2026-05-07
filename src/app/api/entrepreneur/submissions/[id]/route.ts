@@ -157,7 +157,7 @@ export async function GET(
       }
 
       evaluationsByDeckId = new Map()
-      ;((evaluations || []) as EvaluationRow[]).forEach((evaluation) => {
+      ;((evaluations || []) as unknown as EvaluationRow[]).forEach((evaluation) => {
         const assignment = asOne(evaluation.assignments)
         if (!assignment?.deck_id) return
         const current = evaluationsByDeckId.get(assignment.deck_id) || []

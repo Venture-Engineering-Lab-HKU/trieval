@@ -52,7 +52,7 @@ function normalizeTraits(judge: Judge | null | undefined) {
     risk_tolerance: String(traits.risk_tolerance ?? 3),
     experience_level: String(traits.experience_level ?? 3),
     industry_focus: Array.isArray(traits.industry_focus) ? traits.industry_focus.join(', ') : '',
-    authoring_mode: traits.authoring_mode === 'prompt' ? 'prompt' : 'form',
+    authoring_mode: (traits.authoring_mode === 'prompt' ? 'prompt' : 'form') as JudgeAuthoringMode,
     prompt_override: typeof traits.prompt_override === 'string' ? traits.prompt_override : '',
     form_notes: typeof traits.form_notes === 'string' ? traits.form_notes : '',
   }
