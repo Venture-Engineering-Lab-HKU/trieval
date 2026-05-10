@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/auth-provider'
 import { ROLE_HOME_ROUTE } from '@/lib/auth'
+import { PageLoader } from '@/components/page-loader'
 
 export default function AdminHomePage() {
   const router = useRouter()
@@ -27,5 +28,5 @@ export default function AdminHomePage() {
     router.replace('/upload')
   }, [loading, profile?.role, router, user])
 
-  return <div className="container mx-auto py-10">Loading admin workspace...</div>
+  return <PageLoader label="Opening admin workspace" />
 }

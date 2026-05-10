@@ -16,6 +16,7 @@ import {
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
+import { PageLoader } from '@/components/page-loader'
 
 type ShortlistRow = {
   team_id: string
@@ -125,7 +126,7 @@ export default function ShortlistPage() {
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening shortlist" />
   }
 
   if (!authorized) {
@@ -133,7 +134,7 @@ export default function ShortlistPage() {
   }
 
   if (loading && !data) {
-    return <div className="container mx-auto py-8">Loading shortlist...</div>
+    return <PageLoader label="Loading shortlist" />
   }
 
   return (

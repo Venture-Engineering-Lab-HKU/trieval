@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 
 interface FlatRow {
+  result_source: string
+  report_id: string
   evaluation_id: string
   created_at: string
   team_id: string
@@ -29,6 +31,87 @@ interface FlatRow {
   feedback_recommendations: string
 }
 
+type AgentReviewerRow = {
+  reviewer_evaluation_id: string
+  judge_id?: string | null
+  custom_judge_id?: string | null
+  judge_snapshot?: {
+    name?: string
+    title?: string
+    firm?: string
+    expertise?: string
+  } | null
+  overall_score: number
+  pass_fail: boolean
+  recommend_vote?: 'Y' | 'N' | null
+  criterion_scores?: Record<string, unknown> | null
+  comments?: string | null
+  pros?: string[] | null
+  cons?: string[] | null
+  recommendations?: string[] | null
+  created_at: string
+  judges?: {
+    judge_id?: string
+    name?: string
+  } | {
+    judge_id?: string
+    name?: string
+  }[] | null
+}
+
+type AgentReportRow = {
+  report_id: string
+  created_at: string
+  deck_id: string
+  average_score: number
+  decision: 'recommended' | 'not_recommended' | 'partial'
+  reviewer_evaluations?: AgentReviewerRow[] | null
+  evaluation_jobs?: {
+    model_snapshot?: {
+      reviewer?: string
+    } | null
+    rubric_snapshot?: {
+      metrics?: unknown[]
+    } | null
+  } | {
+    model_snapshot?: {
+      reviewer?: string
+    } | null
+    rubric_snapshot?: {
+      metrics?: unknown[]
+    } | null
+  }[] | null
+  decks?: {
+    deck_id?: string
+    version?: string
+    status?: string
+    team_id?: string
+    teams?: {
+      team_id?: string
+      team_name?: string
+      track?: string | null
+    } | {
+      team_id?: string
+      team_name?: string
+      track?: string | null
+    }[] | null
+  } | {
+    deck_id?: string
+    version?: string
+    status?: string
+    team_id?: string
+    teams?: {
+      team_id?: string
+      team_name?: string
+      track?: string | null
+    } | {
+      team_id?: string
+      team_name?: string
+      track?: string | null
+    }[] | null
+  }[] | null
+}
+
 function csvEscape(value: unknown): string {
   const str = value == null ? '' : String(value)
   return `"${str.replace(/"/g, '""')}"`
@@ -44,6 +127,14 @@ function scoreFrom(criteria: Record<string, unknown> | null | undefined, key: st
   const raw = criteria[key]
   const num = typeof raw === 'number' ? raw : Number(raw)
   return Number.isFinite(num) ? num : ''
+}
+
+function firstScore(...values: Array<number | ''>): number | '' {
+  return values.find((value) => value !== '') ?? ''
+}
+
+function joinList(value: string[] | null | undefined): string {
+  return Array.isArray(value) ? value.filter(Boolean).join(' ') : ''
 }
 
 export async function GET(request: NextRequest) {
@@ -96,7 +187,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error?.message || 'Failed to fetch export rows' }, { status: 500 })
     }
 
-    const rows: FlatRow[] = data.map((row) => {
+    const legacyRows: FlatRow[] = data.map((row) => {
       const assignment = asSingle(row.assignments)
       const deck = asSingle(assignment?.decks)
       const team = asSingle(deck?.teams)
@@ -104,6 +195,8 @@ export async function GET(request: NextRequest) {
       const criteria = (row.criterion_scores || {}) as Record<string, unknown>
 
       return {
+        result_source: 'legacy',
+        report_id: '',
         evaluation_id: row.evaluation_id,
         created_at: row.created_at,
         team_id: deck?.team_id || '',
@@ -132,7 +225,110 @@ export async function GET(request: NextRequest) {
       }
     })
 
+    const { data: agentData, error: agentError } = await db
+      .from('evaluation_reports')
+      .select(`
+        report_id,
+        created_at,
+        deck_id,
+        average_score,
+        decision,
+        evaluation_jobs (
+          model_snapshot,
+          rubric_snapshot
+        ),
+        decks!inner (
+          deck_id,
+          version,
+          status,
+          team_id,
+          teams (
+            team_id,
+            team_name,
+            track
+          )
+        ),
+        reviewer_evaluations (
+          reviewer_evaluation_id,
+          judge_id,
+          custom_judge_id,
+          judge_snapshot,
+          overall_score,
+          pass_fail,
+          recommend_vote,
+          criterion_scores,
+          comments,
+          pros,
+          cons,
+          recommendations,
+          created_at,
+          judges (
+            judge_id,
+            name
+          )
+        )
+      `)
+      .order('created_at', { ascending: false })
+
+    if (agentError) {
+      return NextResponse.json({ error: agentError.message || 'Failed to fetch agent export rows' }, { status: 500 })
+    }
+
+    const agentRows: FlatRow[] = []
+    for (const report of ((agentData || []) as AgentReportRow[])) {
+      const deck = asSingle(report.decks)
+      const team = asSingle(deck?.teams)
+      const job = asSingle(report.evaluation_jobs)
+      const metrics = job?.rubric_snapshot?.metrics
+      const reviewers = report.reviewer_evaluations || []
+
+      for (const reviewer of reviewers) {
+        const judge = asSingle(reviewer.judges)
+        const criteria = reviewer.criterion_scores || {}
+        const judgeId = reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : '')
+
+        agentRows.push({
+          result_source: 'agent',
+          report_id: report.report_id,
+          evaluation_id: reviewer.reviewer_evaluation_id,
+          created_at: reviewer.created_at || report.created_at,
+          team_id: deck?.team_id || '',
+          team_name: team?.team_name || 'Unknown Team',
+          track: team?.track || 'General',
+          deck_id: deck?.deck_id || report.deck_id || '',
+          deck_version: deck?.version || '',
+          deck_status: deck?.status || '',
+          assignment_id: '',
+          panel_name: 'Agent reviewer panel',
+          judge_id: judgeId,
+          judge_name: judge?.name || reviewer.judge_snapshot?.name || 'Reviewer',
+          llm_model: job?.model_snapshot?.reviewer || '',
+          overall_score: Number(reviewer.overall_score || 0),
+          pass_fail: reviewer.pass_fail ? 'PASS' : 'FAIL',
+          recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
+          duration_sec: '',
+          score_team_competency: scoreFrom(criteria, 'team_competency'),
+          score_business_development_potential: scoreFrom(criteria, 'business_development_potential'),
+          score_innovativeness: scoreFrom(criteria, 'innovativeness'),
+          score_research_and_development: firstScore(
+            scoreFrom(criteria, 'research_and_development'),
+            scoreFrom(criteria, 'research_development')
+          ),
+          metrics_count: Array.isArray(metrics) ? metrics.length : 0,
+          feedback_pros: joinList(reviewer.pros),
+          feedback_cons: joinList(reviewer.cons),
+          feedback_recommendations: joinList(reviewer.recommendations),
+        })
+      }
+    }
+
+    const rows = [...legacyRows, ...agentRows].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    )
+
     const headers = [
+      'result_source',
+      'report_id',
       'evaluation_id',
       'created_at',
       'team_id',

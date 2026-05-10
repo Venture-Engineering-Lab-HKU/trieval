@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { toast } from 'sonner'
+import { Plus, Search, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -14,6 +15,7 @@ import { COMPARISON_TRACKS } from '@/lib/comparison-track'
 import { sortJudgesById } from '@/lib/judge-utils'
 import type { Judge, JudgeAuthoringMode } from '@/lib/types'
 import { useRequireRole } from '@/hooks/use-require-role'
+import { PageLoader } from '@/components/page-loader'
 
 type JudgeEditorState = {
   judge_id: string
@@ -128,6 +130,7 @@ export default function JudgesAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedJudgeId, setSelectedJudgeId] = useState<string | null>(null)
   const [saveMode, setSaveMode] = useState<SaveMode>('edit')
+  const [editorOpen, setEditorOpen] = useState(false)
   const [editor, setEditor] = useState<JudgeEditorState>(() =>
     buildEditorState(undefined, 'J1')
   )
@@ -138,6 +141,24 @@ export default function JudgesAdminPage() {
   )
 
   const nextJudgeId = useMemo(() => getNextJudgeId(judges), [judges])
+
+  const stats = useMemo(() => {
+    const promptModeCount = judges.filter((judge) => getAuthoringMode(judge) === 'prompt').length
+    const trackCount = new Set(
+      judges.flatMap((judge) => judge.comparison_tracks && judge.comparison_tracks.length > 0
+        ? judge.comparison_tracks
+        : ['Others'])
+    ).size
+    const workloadTotal = judges.reduce((sum, judge) => sum + (judge.current_workload || 0), 0)
+
+    return {
+      total: judges.length,
+      promptModeCount,
+      formModeCount: judges.length - promptModeCount,
+      trackCount,
+      avgWorkload: judges.length ? Number((workloadTotal / judges.length).toFixed(1)) : 0,
+    }
+  }, [judges])
 
   const filteredJudges = useMemo(() => {
     const query = searchTerm.trim().toLowerCase()
@@ -212,10 +233,16 @@ export default function JudgesAdminPage() {
     setEditor(buildEditorState(judge, nextJudgeId))
   }
 
+  const openEditorForJudge = (judge: Judge) => {
+    selectJudge(judge)
+    setEditorOpen(true)
+  }
+
   const startCreateJudge = () => {
     setSelectedJudgeId(null)
     setSaveMode('create')
     setEditor(buildEditorState(undefined, nextJudgeId))
+    setEditorOpen(true)
   }
 
   const resetEditor = () => {
@@ -327,6 +354,7 @@ export default function JudgesAdminPage() {
       }
 
       await loadJudges(judgeId)
+      setEditorOpen(false)
     } catch (error) {
       console.error('Error saving judge:', error)
       toast.error('Failed to save judge')
@@ -336,7 +364,7 @@ export default function JudgesAdminPage() {
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening judges" />
   }
 
   if (!authorized) {
@@ -344,354 +372,426 @@ export default function JudgesAdminPage() {
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading judges...</div>
+    return <PageLoader label="Loading judges" />
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-7xl px-6 py-8">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-[#0e0f0c]">Judge Builder</h1>
-            <p className="mt-2 max-w-3xl text-sm text-gray-600">
-              Create and maintain reusable AI judge personas. Form mode uses structured judge attributes.
-              Prompt mode adds a judge-specific instruction block that is injected into the evaluator.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Badge variant="outline" className="bg-white px-3 py-1 text-sm">
-              {judges.length} judges
-            </Badge>
-            <Button
-              onClick={startCreateJudge}
-              className="bg-[#163300] text-white hover:bg-[#0e0f0c]"
-            >
-              New Judge
-            </Button>
-          </div>
-        </div>
+    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1760px] space-y-4">
+        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+          <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
+            <div className="min-w-0">
+              <p className="text-xs font-black uppercase text-[#454745]">Admin judge library</p>
+              <h1 className="mt-1 text-3xl font-black leading-none tracking-normal">Judges</h1>
+            </div>
 
-        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <Card className="border-gray-200 shadow-sm lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col">
-            <CardHeader className="space-y-4">
-              <CardTitle className="text-lg text-[#0e0f0c]">Judge Library</CardTitle>
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
               <Input
-                placeholder="Search by ID, name, expertise, or firm"
+                placeholder="Search judge, firm, expertise"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
+                className="h-12 rounded-full pl-11 font-semibold"
               />
-            </CardHeader>
-            <CardContent className="space-y-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2">
+            </div>
+
+            <Button onClick={startCreateJudge} className="h-12 rounded-full px-5 font-black">
+              <Plus className="size-4" />
+              New judge
+            </Button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <StatPill label="Judges" value={stats.total} />
+            <StatPill label="Tracks" value={stats.trackCount} />
+            <StatPill label="Avg workload" value={stats.avgWorkload} />
+            <StatPill label="Form" value={stats.formModeCount} />
+            <StatPill label="Prompt" value={stats.promptModeCount} />
+          </div>
+        </section>
+
+        <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
+          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-black">Library</h2>
+                <p className="mt-1 text-sm font-semibold text-[#454745]">{filteredJudges.length} visible</p>
+              </div>
+              <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
+                {judges.length} total
+              </Badge>
+            </div>
+
+            <div className="mt-5 max-h-[calc(100vh-210px)] space-y-3 overflow-y-auto pr-1">
               {filteredJudges.length === 0 ? (
-                <p className="text-sm text-gray-500">No judges match the current search.</p>
+                <div className="rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
+                  No judges match the current search.
+                </div>
               ) : (
                 filteredJudges.map((judge) => {
                   const isSelected = judge.judge_id === selectedJudgeId
                   const authoringMode = getAuthoringMode(judge)
+                  const tracks = judge.comparison_tracks && judge.comparison_tracks.length > 0
+                    ? judge.comparison_tracks
+                    : ['Others']
 
                   return (
                     <button
                       key={judge.judge_id}
                       type="button"
                       onClick={() => selectJudge(judge)}
-                      className={`w-full rounded-xl border px-4 py-4 text-left transition ${
+                      className={`w-full rounded-[22px] border p-4 text-left transition ${
                         isSelected
-                          ? 'border-[#163300] bg-[#f4fbfb]'
-                          : 'border-gray-200 bg-white hover:border-gray-300'
+                          ? 'border-[#163300] bg-[#e2f6d5]'
+                          : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="font-semibold text-[#0e0f0c]">{judge.name}</div>
-                          <div className="mt-1 text-xs text-gray-500">{judge.judge_id}</div>
+                        <div className="min-w-0">
+                          <div className="truncate text-base font-black">{judge.name}</div>
+                          <div className="mt-1 text-xs font-bold text-[#454745]">{judge.judge_id}</div>
                         </div>
-                        <Badge variant="outline">
-                          {authoringMode === 'prompt' ? 'Prompt' : 'Form'}
+                        <Badge variant={authoringMode === 'prompt' ? 'secondary' : 'outline'} className="rounded-full px-2.5 py-1 text-[11px] font-black">
+                          {authoringMode}
                         </Badge>
                       </div>
-                      <div className="mt-3 space-y-1 text-sm text-gray-600">
-                        <p>{judge.title || 'No title set'}</p>
-                        <p>{judge.firm || 'No firm set'}</p>
+                      <div className="mt-3 line-clamp-2 text-sm font-semibold leading-6 text-[#454745]">
+                        {[judge.title, judge.firm].filter(Boolean).join(' / ') || judge.expertise || 'No role details set'}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {(judge.comparison_tracks && judge.comparison_tracks.length > 0
-                          ? judge.comparison_tracks
-                          : ['Others']
-                        ).map((track) => (
-                          <Badge key={track} variant="secondary">
+                        {tracks.slice(0, 3).map((track) => (
+                          <Badge key={track} variant="outline" className="rounded-full px-2.5 py-1 text-[11px] font-black">
                             {track}
                           </Badge>
                         ))}
-                      </div>
-                      <div className="mt-3 text-xs text-gray-500">
-                        Workload: {judge.current_workload || 0}
+                        {tracks.length > 3 ? (
+                          <Badge variant="outline" className="rounded-full px-2.5 py-1 text-[11px] font-black">
+                            +{tracks.length - 3}
+                          </Badge>
+                        ) : null}
                       </div>
                     </button>
                   )
                 })
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </section>
 
-          <Card className="border-gray-200 shadow-sm">
-            <CardHeader className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div>
-                <CardTitle className="text-lg text-[#0e0f0c]">
-                  {saveMode === 'create' ? 'Create Judge' : `Edit ${selectedJudgeId}`}
-                </CardTitle>
-                <p className="mt-2 text-sm text-gray-600">
-                  Configure the judge profile, scoring behavior, comparison-track coverage, and authoring method.
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={resetEditor} disabled={saving}>
-                  Reset
-                </Button>
-                <Button onClick={handleSave} disabled={saving} className="bg-[#163300] text-white hover:bg-[#0e0f0c]">
-                  {saving ? 'Saving...' : saveMode === 'create' ? 'Create Judge' : 'Save Changes'}
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-8">
-              <section className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-id">Judge ID</Label>
-                    <Input
-                      id="judge-id"
-                      value={editor.judge_id}
-                      onChange={(event) => updateEditor('judge_id', event.target.value)}
-                      disabled={saveMode === 'edit'}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-name">Name</Label>
-                    <Input
-                      id="judge-name"
-                      value={editor.name}
-                      onChange={(event) => updateEditor('name', event.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-title">Title</Label>
-                    <Input
-                      id="judge-title"
-                      value={editor.title}
-                      onChange={(event) => updateEditor('title', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-firm">Firm</Label>
-                    <Input
-                      id="judge-firm"
-                      value={editor.firm}
-                      onChange={(event) => updateEditor('firm', event.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-expertise">Expertise</Label>
-                    <Input
-                      id="judge-expertise"
-                      value={editor.expertise}
-                      onChange={(event) => updateEditor('expertise', event.target.value)}
-                      placeholder="Example: AI, fintech, healthcare"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-personality">Personality</Label>
-                    <Input
-                      id="judge-personality"
-                      value={editor.personality}
-                      onChange={(event) => updateEditor('personality', event.target.value)}
-                      placeholder="Example: analytical, skeptical, founder-friendly"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="judge-investment-strategy">Investment Strategy</Label>
-                  <Textarea
-                    id="judge-investment-strategy"
-                    value={editor.investment_strategy}
-                    onChange={(event) => updateEditor('investment_strategy', event.target.value)}
-                    rows={4}
-                    placeholder="Describe how this judge typically evaluates opportunities."
-                  />
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-years">Years in VC</Label>
-                    <Input
-                      id="judge-years"
-                      value={editor.years_in_vc}
-                      onChange={(event) => updateEditor('years_in_vc', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-age">Age</Label>
-                    <Input
-                      id="judge-age"
-                      value={editor.age}
-                      onChange={(event) => updateEditor('age', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-gender">Gender</Label>
-                    <Input
-                      id="judge-gender"
-                      value={editor.gender}
-                      onChange={(event) => updateEditor('gender', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="judge-education">Education</Label>
-                    <Input
-                      id="judge-education"
-                      value={editor.education}
-                      onChange={(event) => updateEditor('education', event.target.value)}
-                    />
-                  </div>
-                </div>
-              </section>
-
-              <section className="space-y-4 border-t border-gray-200 pt-8">
-                <div>
-                  <h2 className="text-base font-semibold text-[#0e0f0c]">Evaluation Behavior</h2>
-                  <p className="mt-1 text-sm text-gray-600">
-                    These values shape the judge persona used in the evaluation prompt and comparison-group matching.
-                  </p>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="space-y-2">
-                    <Label htmlFor="strictness">Strictness (1-5)</Label>
-                    <Input
-                      id="strictness"
-                      value={editor.strictness}
-                      onChange={(event) => updateEditor('strictness', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="risk-tolerance">Risk Tolerance (1-5)</Label>
-                    <Input
-                      id="risk-tolerance"
-                      value={editor.risk_tolerance}
-                      onChange={(event) => updateEditor('risk_tolerance', event.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="experience-level">Experience Level (1-5)</Label>
-                    <Input
-                      id="experience-level"
-                      value={editor.experience_level}
-                      onChange={(event) => updateEditor('experience_level', event.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Comparison Tracks</Label>
-                  <div className="flex flex-wrap gap-2">
-                    {COMPARISON_TRACKS.map((track) => {
-                      const selected = editor.comparison_tracks.includes(track)
-                      return (
-                        <Button
-                          key={track}
-                          type="button"
-                          variant="outline"
-                          onClick={() => toggleTrack(track)}
-                          className={
-                            selected
-                              ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
-                              : ''
-                          }
-                        >
-                          {track}
-                        </Button>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="industry-focus">Industry Focus</Label>
-                  <Input
-                    id="industry-focus"
-                    value={editor.industry_focus}
-                    onChange={(event) => updateEditor('industry_focus', event.target.value)}
-                    placeholder="Comma-separated industries, for example AI, healthcare, enterprise"
-                  />
-                </div>
-              </section>
-
-              <section className="space-y-4 border-t border-gray-200 pt-8">
-                <div>
-                  <h2 className="text-base font-semibold text-[#0e0f0c]">Authoring Method</h2>
-                  <p className="mt-1 text-sm text-gray-600">
-                    Form mode relies on the profile fields above. Prompt mode adds a judge-specific raw instruction block before the global evaluation template.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {(['form', 'prompt'] as JudgeAuthoringMode[]).map((mode) => {
-                    const selected = editor.authoring_mode === mode
-                    return (
-                      <Button
-                        key={mode}
-                        type="button"
-                        variant="outline"
-                        onClick={() => updateEditor('authoring_mode', mode)}
-                        className={
-                          selected
-                            ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
-                            : ''
-                        }
-                      >
-                        {mode === 'form' ? 'Form Mode' : 'Prompt Mode'}
-                      </Button>
-                    )
-                  })}
-                </div>
-
-                {editor.authoring_mode === 'prompt' && (
-                  <div className="space-y-2">
-                    <Label htmlFor="prompt-override">Judge Prompt</Label>
-                    <Textarea
-                      id="prompt-override"
-                      value={editor.prompt_override}
-                      onChange={(event) => updateEditor('prompt_override', event.target.value)}
-                      rows={10}
-                      className="font-mono text-sm"
-                      placeholder="Example: You are a skeptical enterprise investor. Challenge assumptions aggressively and demand evidence for customer demand, retention, and buying urgency."
-                    />
-                    <p className="text-xs text-gray-500">
-                      This prompt is rendered with the same placeholders as the main evaluation template and is prepended to the final judge prompt.
+          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+            {selectedJudge ? (
+              <div className="space-y-6">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
+                        {selectedJudge.judge_id}
+                      </Badge>
+                      <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">
+                        {getAuthoringMode(selectedJudge)} mode
+                      </Badge>
+                    </div>
+                    <h2 className="mt-4 text-4xl font-black leading-none tracking-normal">{selectedJudge.name}</h2>
+                    <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+                      {[selectedJudge.title, selectedJudge.firm].filter(Boolean).join(' / ') || 'No title or firm set'}
                     </p>
                   </div>
-                )}
-
-                <div className="space-y-2">
-                  <Label htmlFor="form-notes">Internal Notes</Label>
-                  <Textarea
-                    id="form-notes"
-                    value={editor.form_notes}
-                    onChange={(event) => updateEditor('form_notes', event.target.value)}
-                    rows={4}
-                    placeholder="Optional admin notes about how this judge should be used."
-                  />
+                  <Button variant="outline" onClick={() => openEditorForJudge(selectedJudge)} className="h-12 rounded-full px-5 font-black">
+                    Edit judge
+                  </Button>
                 </div>
-              </section>
-            </CardContent>
-          </Card>
+
+                <div className="grid gap-3 md:grid-cols-4">
+                  <ProfileMetric label="Workload" value={selectedJudge.current_workload || 0} />
+                  <ProfileMetric label="Years VC" value={selectedJudge.years_in_vc || '-'} />
+                  <ProfileMetric label="Strictness" value={selectedJudge.traits?.strictness ?? 3} />
+                  <ProfileMetric label="Risk" value={selectedJudge.traits?.risk_tolerance ?? 3} />
+                </div>
+
+                <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+                  <div className="space-y-5">
+                    <InfoPanel title="Expertise" value={selectedJudge.expertise || 'No expertise set.'} />
+                    <InfoPanel title="Personality" value={selectedJudge.personality || 'No personality set.'} />
+                    <InfoPanel title="Investment strategy" value={selectedJudge.investment_strategy || 'No investment strategy set.'} />
+                  </div>
+
+                  <div className="space-y-5">
+                    <section className="rounded-[24px] bg-[#fbfcf8] p-5">
+                      <h3 className="text-lg font-black">Track fit</h3>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {(selectedJudge.comparison_tracks && selectedJudge.comparison_tracks.length > 0
+                          ? selectedJudge.comparison_tracks
+                          : ['Others']
+                        ).map((track) => (
+                          <Badge key={track} className="rounded-full bg-[#e2f6d5] px-3 py-1 font-black text-[#163300] hover:bg-[#e2f6d5]">
+                            {track}
+                          </Badge>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="rounded-[24px] bg-[#0e0f0c] p-5 text-white">
+                      <h3 className="text-lg font-black">Behavior profile</h3>
+                      <div className="mt-5 space-y-4">
+                        <TraitBar label="Strictness" value={selectedJudge.traits?.strictness ?? 3} />
+                        <TraitBar label="Risk tolerance" value={selectedJudge.traits?.risk_tolerance ?? 3} />
+                        <TraitBar label="Experience" value={selectedJudge.traits?.experience_level ?? 3} />
+                      </div>
+                    </section>
+
+                    <InfoPanel
+                      title="Industry focus"
+                      value={Array.isArray(selectedJudge.traits?.industry_focus) && selectedJudge.traits.industry_focus.length > 0
+                        ? selectedJudge.traits.industry_focus.join(', ')
+                        : 'No focused industries set.'}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="grid min-h-[480px] place-items-center rounded-[24px] bg-[#fbfcf8] p-8 text-center">
+                <div>
+                  <h2 className="text-2xl font-black">No judge selected</h2>
+                  <p className="mt-2 text-sm font-semibold text-[#454745]">Select a judge from the library or create a new persona.</p>
+                  <Button onClick={startCreateJudge} className="mt-5 rounded-full font-black">
+                    New judge
+                  </Button>
+                </div>
+              </div>
+            )}
+          </section>
         </div>
+      </main>
+
+      {editorOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/55 p-4 backdrop-blur-sm sm:p-6">
+          <section className="flex max-h-[92vh] w-full max-w-[1100px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
+            <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.10)] p-6">
+              <div>
+                <p className="text-xs font-black uppercase text-[#454745]">{saveMode === 'create' ? 'Create persona' : 'Edit persona'}</p>
+                <h2 className="mt-2 text-3xl font-black leading-tight">{saveMode === 'create' ? 'New judge' : editor.name || selectedJudgeId}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditorOpen(false)}
+                aria-label="Close judge editor"
+                className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5]"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">
+              <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+                <div className="space-y-6">
+                  <EditorSection title="Profile" subtitle="Identity and visible reviewer background.">
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <Field label="Judge ID" htmlFor="judge-id">
+                        <Input id="judge-id" value={editor.judge_id} onChange={(event) => updateEditor('judge_id', event.target.value)} disabled={saveMode === 'edit'} />
+                      </Field>
+                      <Field label="Name" htmlFor="judge-name">
+                        <Input id="judge-name" value={editor.name} onChange={(event) => updateEditor('name', event.target.value)} />
+                      </Field>
+                      <Field label="Title" htmlFor="judge-title">
+                        <Input id="judge-title" value={editor.title} onChange={(event) => updateEditor('title', event.target.value)} />
+                      </Field>
+                      <Field label="Firm" htmlFor="judge-firm">
+                        <Input id="judge-firm" value={editor.firm} onChange={(event) => updateEditor('firm', event.target.value)} />
+                      </Field>
+                      <Field label="Expertise" htmlFor="judge-expertise">
+                        <Input id="judge-expertise" value={editor.expertise} onChange={(event) => updateEditor('expertise', event.target.value)} placeholder="AI, fintech, healthcare" />
+                      </Field>
+                      <Field label="Personality" htmlFor="judge-personality">
+                        <Input id="judge-personality" value={editor.personality} onChange={(event) => updateEditor('personality', event.target.value)} placeholder="Analytical, skeptical, founder-friendly" />
+                      </Field>
+                    </div>
+                    <Field label="Investment strategy" htmlFor="judge-investment-strategy">
+                      <Textarea id="judge-investment-strategy" value={editor.investment_strategy} onChange={(event) => updateEditor('investment_strategy', event.target.value)} rows={4} />
+                    </Field>
+                  </EditorSection>
+
+                  <EditorSection title="Behavior" subtitle="Controls matching and prompt tone for evaluation runs.">
+                    <div className="grid gap-4 md:grid-cols-3">
+                      <Field label="Strictness" htmlFor="strictness">
+                        <Input id="strictness" value={editor.strictness} onChange={(event) => updateEditor('strictness', event.target.value)} />
+                      </Field>
+                      <Field label="Risk tolerance" htmlFor="risk-tolerance">
+                        <Input id="risk-tolerance" value={editor.risk_tolerance} onChange={(event) => updateEditor('risk_tolerance', event.target.value)} />
+                      </Field>
+                      <Field label="Experience" htmlFor="experience-level">
+                        <Input id="experience-level" value={editor.experience_level} onChange={(event) => updateEditor('experience_level', event.target.value)} />
+                      </Field>
+                    </div>
+                    <Field label="Industry focus" htmlFor="industry-focus">
+                      <Input id="industry-focus" value={editor.industry_focus} onChange={(event) => updateEditor('industry_focus', event.target.value)} placeholder="Comma-separated industries" />
+                    </Field>
+                  </EditorSection>
+
+                  <EditorSection title="Authoring" subtitle="Use structured fields or add raw judge-specific prompt instructions.">
+                    <div className="flex flex-wrap gap-2">
+                      {(['form', 'prompt'] as JudgeAuthoringMode[]).map((mode) => {
+                        const selected = editor.authoring_mode === mode
+                        return (
+                          <Button
+                            key={mode}
+                            type="button"
+                            variant={selected ? 'default' : 'outline'}
+                            onClick={() => updateEditor('authoring_mode', mode)}
+                            className="rounded-full font-black"
+                          >
+                            {mode === 'form' ? 'Form mode' : 'Prompt mode'}
+                          </Button>
+                        )
+                      })}
+                    </div>
+                    {editor.authoring_mode === 'prompt' ? (
+                      <Field label="Judge prompt" htmlFor="prompt-override">
+                        <Textarea
+                          id="prompt-override"
+                          value={editor.prompt_override}
+                          onChange={(event) => updateEditor('prompt_override', event.target.value)}
+                          rows={10}
+                          className="font-mono text-sm"
+                        />
+                      </Field>
+                    ) : null}
+                    <Field label="Internal notes" htmlFor="form-notes">
+                      <Textarea id="form-notes" value={editor.form_notes} onChange={(event) => updateEditor('form_notes', event.target.value)} rows={4} />
+                    </Field>
+                  </EditorSection>
+                </div>
+
+                <aside className="space-y-6">
+                  <EditorSection title="Track coverage" subtitle="Controls where this judge appears in comparison groups.">
+                    <div className="flex flex-wrap gap-2">
+                      {COMPARISON_TRACKS.map((track) => {
+                        const selected = editor.comparison_tracks.includes(track)
+                        return (
+                          <Button
+                            key={track}
+                            type="button"
+                            variant={selected ? 'default' : 'outline'}
+                            onClick={() => toggleTrack(track)}
+                            className="rounded-full font-black"
+                          >
+                            {track}
+                          </Button>
+                        )
+                      })}
+                    </div>
+                  </EditorSection>
+
+                  <EditorSection title="Profile details" subtitle="Optional demographic/background fields.">
+                    <div className="grid gap-4">
+                      <Field label="Years in VC" htmlFor="judge-years">
+                        <Input id="judge-years" value={editor.years_in_vc} onChange={(event) => updateEditor('years_in_vc', event.target.value)} />
+                      </Field>
+                      <Field label="Age" htmlFor="judge-age">
+                        <Input id="judge-age" value={editor.age} onChange={(event) => updateEditor('age', event.target.value)} />
+                      </Field>
+                      <Field label="Gender" htmlFor="judge-gender">
+                        <Input id="judge-gender" value={editor.gender} onChange={(event) => updateEditor('gender', event.target.value)} />
+                      </Field>
+                      <Field label="Education" htmlFor="judge-education">
+                        <Input id="judge-education" value={editor.education} onChange={(event) => updateEditor('education', event.target.value)} />
+                      </Field>
+                    </div>
+                  </EditorSection>
+                </aside>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap justify-end gap-3 border-t border-[rgba(14,15,12,0.10)] p-5">
+              <Button variant="outline" onClick={resetEditor} disabled={saving} className="rounded-full font-black">
+                Reset
+              </Button>
+              <Button onClick={handleSave} disabled={saving} className="rounded-full font-black">
+                {saving ? 'Saving...' : saveMode === 'create' ? 'Create judge' : 'Save changes'}
+              </Button>
+            </div>
+          </section>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function StatPill({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="inline-flex items-center gap-2 rounded-full bg-[#fbfcf8] px-3 py-2 text-sm">
+      <span className="font-black text-[#454745]">{label}</span>
+      <span className="font-black text-[#0e0f0c]">{value}</span>
+    </div>
+  )
+}
+
+function ProfileMetric({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="rounded-[20px] bg-[#fbfcf8] p-4">
+      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
+      <div className="mt-2 text-2xl font-black">{value}</div>
+    </div>
+  )
+}
+
+function InfoPanel({ title, value }: { title: string; value: string }) {
+  return (
+    <section className="rounded-[24px] bg-[#fbfcf8] p-5">
+      <h3 className="text-sm font-black uppercase text-[#454745]">{title}</h3>
+      <p className="mt-3 text-sm font-semibold leading-6 text-[#0e0f0c]">{value}</p>
+    </section>
+  )
+}
+
+function TraitBar({ label, value }: { label: string; value: number }) {
+  const normalized = Math.max(1, Math.min(5, Number(value) || 3))
+  const width = `${(normalized / 5) * 100}%`
+
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3 text-sm font-black">
+        <span>{label}</span>
+        <span className="text-[#9fe870]">{normalized}/5</span>
       </div>
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
+        <div className="h-full rounded-full bg-[#9fe870]" style={{ width }} />
+      </div>
+    </div>
+  )
+}
+
+function EditorSection({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string
+  subtitle: string
+  children: ReactNode
+}) {
+  return (
+    <section className="rounded-[24px] bg-[#fbfcf8] p-5">
+      <h3 className="text-lg font-black">{title}</h3>
+      <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{subtitle}</p>
+      <div className="mt-5 space-y-4">{children}</div>
+    </section>
+  )
+}
+
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string
+  htmlFor: string
+  children: ReactNode
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={htmlFor} className="text-sm font-black">
+        {label}
+      </Label>
+      {children}
     </div>
   )
 }

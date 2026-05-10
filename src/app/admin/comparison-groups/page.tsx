@@ -5,23 +5,15 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
-import type {
-  DeckContentType,
-  JudgeAssignmentMode,
-  LLMProvider,
-} from '@/lib/types'
-import { detectVideoProvider } from '@/lib/video-utils'
-import { LLM_CONFIGS, LLM_PROVIDER_ORDER } from '@/lib/llm-providers'
+import type { JudgeAssignmentMode, LLMProvider } from '@/lib/types'
 import { normalizeComparisonGroupJudgeAssignmentMode } from '@/lib/comparison-groups'
+import { PageLoader } from '@/components/page-loader'
 import {
   COMPARISON_TRACKS,
   resolveJudgeComparisonTracks,
@@ -30,7 +22,6 @@ import {
 import {
   getQueueDuplicateKey,
   normalizeSubmissionFiles,
-  parseVideoLinkQueue,
   type SubmissionQueueItem,
   type UploadVersion,
 } from '@/lib/comparison-group-submissions'
@@ -66,25 +57,63 @@ type GroupListItem = {
   }
 }
 
+const DEFAULT_PROVIDER: LLMProvider = 'openai-gpt4'
+const INTERNAL_VERSION: UploadVersion = 'before'
+
 function isQueueItemPending(item: SubmissionQueueItem) {
   return item.status === 'pending' || item.status === 'failed'
 }
 
-function hasResolvedTeamName(item: SubmissionQueueItem, defaultTeamName: string) {
-  return Boolean(item.teamName.trim() || defaultTeamName.trim())
-}
-
-function formatContentTypeLabel(contentType: DeckContentType) {
-  return contentType === 'video' ? 'Video' : 'PDF'
+function hasTeamName(item: SubmissionQueueItem) {
+  return Boolean(item.teamName.trim())
 }
 
 function buildStoragePath(groupId: string, teamId: string, item: SubmissionQueueItem, index: number) {
-  const folder = item.contentType === 'video' ? 'videos' : 'pdfs'
-  const extension =
-    item.originalFilename?.split('.').pop()?.toLowerCase() ||
-    (item.contentType === 'video' ? 'mp4' : 'pdf')
+  const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'pdf'
+  return `comparison-groups/${groupId}/pdfs/${teamId}-${Date.now()}-${index}.${extension}`
+}
 
-  return `comparison-groups/${groupId}/${folder}/${teamId}-${item.version}-${Date.now()}-${index}.${extension}`
+function statusLabel(status: GroupListItem['status'] | string) {
+  switch (status) {
+    case 'completed':
+      return 'Report ready'
+    case 'running':
+      return 'Running'
+    case 'failed':
+      return 'Needs attention'
+    default:
+      return 'Draft'
+  }
+}
+
+function statusTone(status: GroupListItem['status'] | string) {
+  switch (status) {
+    case 'completed':
+      return 'border-[#c8efb1] bg-[#e2f6d5] text-[#163300]'
+    case 'running':
+      return 'border-[#f0dda0] bg-[#fff7d6] text-[#5a4700]'
+    case 'failed':
+      return 'border-[#f4c7c7] bg-[#fde8e8] text-[#8a1f1f]'
+    default:
+      return 'border-[#d9ddd2] bg-white text-[#454745]'
+  }
+}
+
+function formatPanelMode(mode: JudgeAssignmentMode) {
+  switch (mode) {
+    case 'all':
+      return 'All judges'
+    case 'flexible':
+      return 'Auto assigned'
+    case 'fixed':
+    default:
+      return 'Fixed panel'
+  }
+}
+
+function getJudgeSubtitle(judge: JudgeOption) {
+  const parts = [judge.title, judge.firm].filter(Boolean)
+  return parts.length > 0 ? parts.join(', ') : judge.expertise || 'Reviewer persona'
 }
 
 export default function ComparisonGroupsPage() {
@@ -93,31 +122,51 @@ export default function ComparisonGroupsPage() {
 
   const [loading, setLoading] = useState(true)
   const [creating, setCreating] = useState(false)
-
   const [groupName, setGroupName] = useState('')
   const [selectedTrack, setSelectedTrack] = useState<ComparisonTrack>('Others')
-  const [selectedProvider, setSelectedProvider] = useState<LLMProvider>('openai-gpt4')
   const [judgeAssignmentMode, setJudgeAssignmentMode] = useState<JudgeAssignmentMode>('fixed')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
-
-  const [defaultTeamName, setDefaultTeamName] = useState('')
-  const [defaultVersion, setDefaultVersion] = useState<UploadVersion>('before')
-  const [linkInput, setLinkInput] = useState('')
   const [queue, setQueue] = useState<SubmissionQueueItem[]>([])
-
   const [judges, setJudges] = useState<JudgeOption[]>([])
   const [groups, setGroups] = useState<GroupListItem[]>([])
+  const [showCreateModal, setShowCreateModal] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const providerOptions = useMemo(
+  const trackJudges = useMemo(
     () =>
-      LLM_PROVIDER_ORDER.filter((provider) => LLM_CONFIGS[provider]).map((provider) => ({
-        value: provider,
-        label: LLM_CONFIGS[provider].model,
-      })),
-    []
+      judges.filter((judge) =>
+        !judge.comparison_tracks ||
+        judge.comparison_tracks.length === 0 ||
+        judge.comparison_tracks.includes(selectedTrack)
+      ),
+    [judges, selectedTrack]
   )
+
+  const queueSummary = useMemo(() => {
+    const ready = queue.filter((item) => item.status !== 'failed' && hasTeamName(item)).length
+    const needsTeam = queue.filter((item) => item.status !== 'failed' && !hasTeamName(item)).length
+
+    return {
+      total: queue.length,
+      ready,
+      needsTeam,
+      uploaded: queue.filter((item) => item.status === 'success').length,
+    }
+  }, [queue])
+
+  const groupSummary = useMemo(() => {
+    const totalSubmissions = groups.reduce((sum, group) => sum + (group.totals?.total_decks || 0), 0)
+    const readyGroups = groups.filter((group) => group.status === 'completed').length
+    const runningGroups = groups.filter((group) => group.status === 'running').length
+
+    return {
+      total: groups.length,
+      totalSubmissions,
+      readyGroups,
+      runningGroups,
+    }
+  }, [groups])
 
   const loadInitialData = async () => {
     setLoading(true)
@@ -142,7 +191,7 @@ export default function ComparisonGroupsPage() {
       setJudges(resolvedJudges)
 
       if (!groupsResponse.ok) {
-        throw new Error('Failed to fetch groups')
+        throw new Error('Failed to fetch review groups')
       }
 
       const groupsPayload = await groupsResponse.json()
@@ -154,7 +203,7 @@ export default function ComparisonGroupsPage() {
       )
     } catch (error) {
       console.error(error)
-      toast.error('Failed to load comparison groups')
+      toast.error('Failed to load review groups')
     } finally {
       setLoading(false)
     }
@@ -165,25 +214,6 @@ export default function ComparisonGroupsPage() {
     void loadInitialData()
   }, [authorized])
 
-  const queueSummary = useMemo(() => {
-    const pdfCount = queue.filter((item) => item.contentType === 'pdf').length
-    const videoCount = queue.filter((item) => item.contentType === 'video').length
-    const readyCount = queue.filter(
-      (item) => item.status !== 'failed' && hasResolvedTeamName(item, defaultTeamName)
-    ).length
-    const needsTeamCount = queue.filter(
-      (item) => item.status !== 'failed' && !hasResolvedTeamName(item, defaultTeamName)
-    ).length
-
-    return {
-      total: queue.length,
-      pdfCount,
-      videoCount,
-      readyCount,
-      needsTeamCount,
-    }
-  }, [queue, defaultTeamName])
-
   const appendQueueItems = (items: SubmissionQueueItem[]) => {
     if (items.length === 0) return
 
@@ -191,51 +221,37 @@ export default function ComparisonGroupsPage() {
     const uniqueItems = items.filter((item) => !existing.has(getQueueDuplicateKey(item)))
 
     if (uniqueItems.length === 0) {
-      toast.error('These submissions are already in the queue')
+      toast.error('These PDFs are already in the queue')
       return
     }
 
     if (uniqueItems.length < items.length) {
-      toast('Some duplicate submissions were skipped')
+      toast('Some duplicate PDFs were skipped')
     }
 
-    setQueue((prev) => [...prev, ...uniqueItems])
+    setQueue((previous) => [...previous, ...uniqueItems])
   }
 
   const handleFiles = (files: FileList | null) => {
-    const normalized = normalizeSubmissionFiles(files)
-    if (normalized.length === 0) {
-      toast.error('Select PDF or video files')
-      return
-    }
-
-    appendQueueItems(
-      normalized.map((item) => ({
+    const pdfItems = normalizeSubmissionFiles(files)
+      .filter((item) => item.contentType === 'pdf')
+      .map((item) => ({
         ...item,
-        teamName: item.teamName || defaultTeamName.trim(),
-        version: item.version || defaultVersion,
+        version: INTERNAL_VERSION,
+        teamName: item.teamName || item.originalFilename?.replace(/\.pdf$/i, '') || '',
       }))
-    )
-  }
 
-  const handleAddLinks = () => {
-    const normalized = parseVideoLinkQueue(linkInput, {
-      teamName: defaultTeamName.trim(),
-      version: defaultVersion,
-    })
-
-    if (normalized.length === 0) {
-      toast.error('Paste at least one video link')
+    if (pdfItems.length === 0) {
+      toast.error('Select PDF files')
       return
     }
 
-    appendQueueItems(normalized)
-    setLinkInput('')
+    appendQueueItems(pdfItems)
   }
 
   const updateQueueItem = (id: string, patch: Partial<SubmissionQueueItem>) => {
-    setQueue((prev) =>
-      prev.map((item) =>
+    setQueue((previous) =>
+      previous.map((item) =>
         item.id === id
           ? {
               ...item,
@@ -247,7 +263,7 @@ export default function ComparisonGroupsPage() {
   }
 
   const removeQueueItem = (id: string) => {
-    setQueue((prev) => prev.filter((item) => item.id !== id))
+    setQueue((previous) => previous.filter((item) => item.id !== id))
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
@@ -261,12 +277,12 @@ export default function ComparisonGroupsPage() {
   }
 
   const toggleJudge = (judgeId: string) => {
-    setSelectedJudgeIds((prev) => {
-      if (prev.includes(judgeId)) {
-        return prev.filter((id) => id !== judgeId)
+    setSelectedJudgeIds((previous) => {
+      if (previous.includes(judgeId)) {
+        return previous.filter((id) => id !== judgeId)
       }
 
-      return [...prev, judgeId]
+      return [...previous, judgeId]
     })
   }
 
@@ -282,7 +298,7 @@ export default function ComparisonGroupsPage() {
     }
 
     if (existingError && existingError.code !== 'PGRST116') {
-      throw new Error(`Failed to lookup team: ${resolvedTeamName}`)
+      throw new Error(`Failed to lookup submission: ${resolvedTeamName}`)
     }
 
     const { data: newTeam, error: teamError } = await supabase
@@ -292,7 +308,7 @@ export default function ComparisonGroupsPage() {
       .single()
 
     if (teamError || !newTeam?.team_id) {
-      throw new Error(`Failed to create team: ${resolvedTeamName}`)
+      throw new Error(`Failed to create submission: ${resolvedTeamName}`)
     }
 
     return newTeam.team_id
@@ -304,102 +320,47 @@ export default function ComparisonGroupsPage() {
     groupId: string,
     teamCache: Map<string, string>
   ) => {
-    const resolvedTeamName = item.teamName.trim() || defaultTeamName.trim()
+    const resolvedTeamName = item.teamName.trim()
 
     if (!resolvedTeamName) {
-      throw new Error('Team name is required')
+      throw new Error('Submission name is required')
+    }
+
+    if (!item.file) {
+      throw new Error('PDF file is missing')
     }
 
     const cachedTeamId = teamCache.get(resolvedTeamName)
     const teamId = cachedTeamId || (await createOrGetTeamId(resolvedTeamName))
     teamCache.set(resolvedTeamName, teamId)
 
-    if (item.sourceKind === 'file' && item.file) {
-      const storagePath = buildStoragePath(groupId, teamId, item, index)
-      const { error: uploadError } = await supabase.storage
-        .from('pitch-decks')
-        .upload(storagePath, item.file)
+    const storagePath = buildStoragePath(groupId, teamId, item, index)
+    const { error: uploadError } = await supabase.storage
+      .from('pitch-decks')
+      .upload(storagePath, item.file)
 
-      if (uploadError) {
-        throw new Error(uploadError.message || 'Storage upload failed')
-      }
-
-      const { data: urlData } = supabase.storage
-        .from('pitch-decks')
-        .getPublicUrl(storagePath)
-
-      const { data: deck, error: deckError } = await supabase
-        .from('decks')
-        .insert({
-          team_id: teamId,
-          version: item.version,
-          file_url: urlData.publicUrl,
-          status: 'uploaded',
-          requested_evaluation_mode: 'ai',
-          comparison_group_id: groupId,
-          enable_visual_analysis: false,
-          content_type: item.contentType,
-          source_type: 'upload',
-        })
-        .select('deck_id')
-        .single()
-
-      if (deckError || !deck?.deck_id) {
-        throw new Error(deckError?.message || 'Failed to create submission row')
-      }
-
-      if (item.contentType === 'video') {
-        const { error: videoAssetError } = await supabase
-          .from('video_assets')
-          .insert({
-            deck_id: deck.deck_id,
-            source_type: 'upload',
-            source_url: urlData.publicUrl,
-            normalized_source_url: urlData.publicUrl,
-            storage_bucket: 'pitch-decks',
-            storage_path: storagePath,
-            original_filename: item.originalFilename || item.file.name,
-            mime_type: item.mimeType || item.file.type || 'video/mp4',
-            size_bytes: item.file.size,
-            provider: 'direct',
-          })
-
-        if (videoAssetError) {
-          throw new Error(videoAssetError.message || 'Failed to save video metadata')
-        }
-
-        authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
-          method: 'POST',
-        }).catch((error) => {
-          console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
-        })
-      } else {
-        authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
-          method: 'POST',
-        }).catch((error) => {
-          console.error(`Background extraction failed for ${deck.deck_id}:`, error)
-        })
-      }
-
-      return deck.deck_id
+    if (uploadError) {
+      throw new Error(uploadError.message || 'Storage upload failed')
     }
 
-    if (!item.normalizedUrl || !item.url) {
-      throw new Error('Video link is invalid')
-    }
+    const { data: urlData } = supabase.storage
+      .from('pitch-decks')
+      .getPublicUrl(storagePath)
 
     const { data: deck, error: deckError } = await supabase
       .from('decks')
       .insert({
         team_id: teamId,
-        version: item.version,
-        file_url: item.normalizedUrl,
+        version: INTERNAL_VERSION,
+        branch_name: 'Initial pitch',
+        branch_order: 1,
+        file_url: urlData.publicUrl,
         status: 'uploaded',
         requested_evaluation_mode: 'ai',
         comparison_group_id: groupId,
         enable_visual_analysis: false,
-        content_type: 'video',
-        source_type: 'external_url',
+        content_type: 'pdf',
+        source_type: 'upload',
       })
       .select('deck_id')
       .single()
@@ -408,25 +369,10 @@ export default function ComparisonGroupsPage() {
       throw new Error(deckError?.message || 'Failed to create submission row')
     }
 
-    const { error: videoAssetError } = await supabase
-      .from('video_assets')
-      .insert({
-        deck_id: deck.deck_id,
-        source_type: 'external_url',
-        source_url: item.url,
-        normalized_source_url: item.normalizedUrl,
-        original_filename: item.sourceLabel,
-        provider: detectVideoProvider(item.normalizedUrl),
-      })
-
-    if (videoAssetError) {
-      throw new Error(videoAssetError.message || 'Failed to save video metadata')
-    }
-
-    authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
+    authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
       method: 'POST',
     }).catch((error) => {
-      console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
+      console.error(`Background extraction failed for ${deck.deck_id}:`, error)
     })
 
     return deck.deck_id
@@ -439,17 +385,17 @@ export default function ComparisonGroupsPage() {
     }
 
     if (judgeAssignmentMode === 'fixed' && selectedJudgeIds.length === 0) {
-      toast.error('Select at least 1 judge for a fixed panel')
+      toast.error('Select at least one judge for a fixed panel')
       return
     }
 
     if (queue.length === 0) {
-      toast.error('Add at least one submission')
+      toast.error('Add at least one PDF')
       return
     }
 
-    if (queueSummary.readyCount === 0) {
-      toast.error('Add at least one valid submission before creating the group')
+    if (queueSummary.ready === 0) {
+      toast.error('Add at least one PDF with a submission name')
       return
     }
 
@@ -462,7 +408,7 @@ export default function ComparisonGroupsPage() {
         body: JSON.stringify({
           name: groupName.trim(),
           track: selectedTrack,
-          llm_provider: selectedProvider,
+          llm_provider: DEFAULT_PROVIDER,
           judge_assignment_mode: judgeAssignmentMode,
           ...(judgeAssignmentMode === 'fixed' ? { judge_ids: selectedJudgeIds } : {}),
         }),
@@ -470,14 +416,14 @@ export default function ComparisonGroupsPage() {
 
       if (!createResponse.ok) {
         const payload = await createResponse.json().catch(() => ({}))
-        throw new Error(payload.error || 'Failed to create comparison group')
+        throw new Error(payload.error || 'Failed to create review group')
       }
 
       const createPayload = await createResponse.json()
       const groupId = createPayload.group?.group_id as string
 
       if (!groupId) {
-        throw new Error('Comparison group creation did not return an id')
+        throw new Error('Review group creation did not return an id')
       }
 
       const teamCache = new Map<string, string>()
@@ -486,7 +432,7 @@ export default function ComparisonGroupsPage() {
       for (let index = 0; index < queue.length; index += 1) {
         const item = queue[index]
 
-        if (!isQueueItemPending(item)) {
+        if (!isQueueItemPending(item) || !hasTeamName(item)) {
           continue
         }
 
@@ -495,7 +441,7 @@ export default function ComparisonGroupsPage() {
         try {
           const deckId = await createSubmissionForQueueItem(item, index, groupId, teamCache)
           successCount += 1
-          updateQueueItem(item.id, { status: item.contentType === 'video' ? 'processing' : 'success', deckId })
+          updateQueueItem(item.id, { status: 'success', deckId })
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Failed to create submission'
           updateQueueItem(item.id, { status: 'failed', error: message })
@@ -503,23 +449,20 @@ export default function ComparisonGroupsPage() {
       }
 
       if (successCount === 0) {
-        toast.error('Group created, but no submissions were added')
+        toast.error('Group created, but no PDFs were added')
         await loadInitialData()
         router.push(`/admin/comparison-groups/${groupId}`)
         return
       }
 
-      toast.success(`Group created with ${successCount} submission${successCount === 1 ? '' : 's'}`)
+      toast.success(`Review group created with ${successCount} PDF${successCount === 1 ? '' : 's'}`)
 
       setGroupName('')
       setSelectedTrack('Others')
-      setSelectedProvider('openai-gpt4')
       setJudgeAssignmentMode('fixed')
       setSelectedJudgeIds([])
-      setDefaultTeamName('')
-      setDefaultVersion('before')
-      setLinkInput('')
       setQueue([])
+      setShowCreateModal(false)
       if (fileInputRef.current) {
         fileInputRef.current.value = ''
       }
@@ -528,14 +471,14 @@ export default function ComparisonGroupsPage() {
       router.push(`/admin/comparison-groups/${groupId}`)
     } catch (error) {
       console.error(error)
-      toast.error(error instanceof Error ? error.message : 'Failed to create comparison group')
+      toast.error(error instanceof Error ? error.message : 'Failed to create review group')
     } finally {
       setCreating(false)
     }
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening review groups" />
   }
 
   if (!authorized) {
@@ -543,395 +486,414 @@ export default function ComparisonGroupsPage() {
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading comparison groups...</div>
+    return <PageLoader label="Loading review groups" />
   }
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto max-w-6xl space-y-6 py-8">
-        <div>
-          <h1 className="text-3xl font-bold text-[#0e0f0c]">Comparison Groups</h1>
-          <p className="mt-1 text-sm text-gray-600">
-            Configure a batch, add PDF and video submissions, then manage readiness and evaluation from the group detail page.
-          </p>
-        </div>
+  const createDisabled =
+    creating ||
+    !groupName.trim() ||
+    queue.length === 0 ||
+    queueSummary.ready === 0 ||
+    (judgeAssignmentMode === 'fixed' && selectedJudgeIds.length === 0)
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Create Comparison Group</CardTitle>
-            <CardDescription>
-              One place to set the panel, add submissions, and hand the batch off to the detail workflow.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-8">
-            <section className="space-y-4">
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="groupName">Group Name</Label>
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1600px] space-y-5">
+        <section className="rounded-[28px] border border-[#d9ddd2] bg-white p-5 shadow-none md:p-7">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase text-[#5a5d57]">Admin batch review</p>
+              <h1 className="mt-2 text-4xl font-black leading-none md:text-5xl">Review groups</h1>
+              <p className="mt-3 max-w-3xl text-sm font-bold leading-6 text-[#4b4d49]">
+                Batch-run pitch evaluations, control reviewer panels, and inspect readiness from one admin queue.
+              </p>
+            </div>
+
+            <Button
+              type="button"
+              onClick={() => setShowCreateModal(true)}
+              className="h-12 w-full rounded-full bg-[#0e0f0c] px-6 text-sm font-black text-white hover:bg-[#2a2c27] sm:w-fit"
+            >
+              Create group
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              ['Groups', groupSummary.total],
+              ['Submissions', groupSummary.totalSubmissions],
+              ['Running', groupSummary.runningGroups],
+              ['Report ready', groupSummary.readyGroups],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-[18px] border border-[#eceee7] bg-[#fbfcf8] p-4">
+                <div className="text-[11px] font-black uppercase text-[#5a5d57]">{label}</div>
+                <div className="mt-1 text-3xl font-black">{value}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Card className="overflow-hidden rounded-[28px] border-[#d9ddd2] bg-white shadow-none">
+          <CardContent className="p-0">
+            <div className="flex flex-col gap-3 border-b border-[#e3e6dd] p-5 md:flex-row md:items-end md:justify-between md:p-6">
+              <div>
+                <h2 className="text-2xl font-black tracking-normal">Existing groups</h2>
+                <p className="mt-1 text-sm font-bold text-[#4b4d49]">
+                  Open a group to manage uploads, run evaluations, or inspect results.
+                </p>
+              </div>
+              <Badge variant="outline" className="w-fit rounded-full border-[#d9ddd2] bg-[#fbfcf8] px-4 py-2 font-black">
+                {groups.length} total
+              </Badge>
+            </div>
+
+            {groups.length === 0 ? (
+              <div className="m-5 rounded-[22px] border border-dashed border-[#d9ddd2] bg-[#fbfcf8] p-8 text-center md:m-6">
+                <h3 className="text-2xl font-black">No review groups yet</h3>
+                <p className="mx-auto mt-2 max-w-lg text-sm font-bold leading-6 text-[#4b4d49]">
+                  Create the first batch to start comparing pitch submissions.
+                </p>
+                <Button
+                  type="button"
+                  onClick={() => setShowCreateModal(true)}
+                  className="mt-5 h-11 rounded-full bg-[#0e0f0c] px-6 text-sm font-black text-white hover:bg-[#2a2c27]"
+                >
+                  Create group
+                </Button>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[980px] border-collapse">
+                  <thead className="bg-[#f7f8f4]">
+                    <tr className="text-left text-[11px] font-black uppercase text-[#5a5d57]">
+                      <th scope="col" className="px-6 py-3">Group</th>
+                      <th scope="col" className="px-4 py-3">Status</th>
+                      <th scope="col" className="px-4 py-3">Track and panel</th>
+                      <th scope="col" className="px-4 py-3 text-right">Submissions</th>
+                      <th scope="col" className="px-4 py-3 text-right">Reports</th>
+                      <th scope="col" className="px-4 py-3 text-right">Assessments</th>
+                      <th scope="col" className="px-6 py-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {groups.map((group) => (
+                      <tr key={group.group_id} className="border-t border-[#eceee7] align-middle hover:bg-[#fbfcf8]">
+                        <td className="px-6 py-4">
+                          <div className="max-w-[360px] truncate text-lg font-black">{group.name}</div>
+                          <div className="mt-1 text-xs font-bold text-[#5a5d57]">
+                            Created {new Date(group.created_at).toLocaleDateString()}
+                          </div>
+                        </td>
+                        <td className="px-4 py-4">
+                          <Badge variant="outline" className={`rounded-full px-3 py-1 font-black ${statusTone(group.status)}`}>
+                            {statusLabel(group.status)}
+                          </Badge>
+                        </td>
+                        <td className="px-4 py-4">
+                          <div className="flex flex-wrap gap-2">
+                            <Badge variant="outline" className="rounded-full border-[#d9ddd2] bg-white px-3 py-1 font-black">
+                              {group.track}
+                            </Badge>
+                            <Badge variant="secondary" className="rounded-full bg-[#eef1e8] px-3 py-1 font-black text-[#30332d]">
+                              {formatPanelMode(group.judge_assignment_mode)}
+                            </Badge>
+                          </div>
+                        </td>
+                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.total_decks || 0}</td>
+                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.completed || 0}</td>
+                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.total_evaluations || 0}</td>
+                        <td className="px-6 py-4 text-right">
+                          <Link href={`/admin/comparison-groups/${group.group_id}`}>
+                            <Button variant="outline" className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm">
+                              Open
+                            </Button>
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 bg-[#0e0f0c]/55 p-3 backdrop-blur-sm sm:p-6">
+          <div className="mx-auto flex h-full w-full max-w-[1180px] flex-col overflow-hidden rounded-[28px] bg-white shadow-[rgba(14,15,12,0.22)_0_24px_70px]">
+            <div className="flex flex-col gap-3 border-b border-[#e3e6dd] px-5 py-4 sm:flex-row sm:items-start sm:justify-between md:px-6">
+              <div>
+                <p className="text-xs font-black uppercase text-[#5a5d57]">New admin batch</p>
+                <h2 className="mt-1 text-3xl font-black tracking-normal">Create review group</h2>
+                <p className="mt-1 max-w-2xl text-sm font-bold leading-6 text-[#4b4d49]">
+                  Upload PDF pitches, choose the reviewer panel, and create the group in one pass.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(false)}
+                className="h-10 rounded-full border border-[#d9ddd2] bg-white px-5 text-sm font-black shadow-sm transition hover:border-[#aeb5a8]"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto p-5 md:p-6">
+              <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
+                <div>
+                  <label className="text-sm font-black" htmlFor="groupName">
+                    Group name
+                  </label>
                   <Input
                     id="groupName"
                     value={groupName}
                     onChange={(event) => setGroupName(event.target.value)}
-                    placeholder="Example: April video pitch experiment"
+                    placeholder="Example: Demo finalist review"
+                    className="mt-2 h-12 rounded-[16px] border-[#d9ddd2] px-4 text-sm font-bold"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Track</Label>
-                  <Select
-                    value={selectedTrack}
-                    onValueChange={(value) => setSelectedTrack(value as ComparisonTrack)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select track" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {COMPARISON_TRACKS.map((track) => (
-                        <SelectItem key={track} value={track}>
-                          {track}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div>
+                  <div className="text-sm font-black">Track</div>
+                  <div className="mt-2 grid grid-cols-3 gap-2">
+                    {COMPARISON_TRACKS.map((track) => (
+                      <button
+                        key={track}
+                        type="button"
+                        onClick={() => setSelectedTrack(track)}
+                        className={[
+                          'h-12 rounded-[16px] border px-3 text-sm font-black transition',
+                          selectedTrack === track
+                            ? 'border-[#25450f] bg-[#9fe870] text-[#123300]'
+                            : 'border-[#d9ddd2] bg-[#fbfcf8] text-[#454745] hover:border-[#aeb5a8]',
+                        ].join(' ')}
+                      >
+                        {track}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label>Model</Label>
-                  <Select
-                    value={selectedProvider}
-                    onValueChange={(value) => setSelectedProvider(value as LLMProvider)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select model" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {providerOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Judge Assignment</Label>
-                  <div className="flex flex-wrap gap-2">
+              <section className="mt-6 rounded-[22px] bg-[#f7f8f4] p-4 md:p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <h3 className="text-xl font-black">Reviewer panel</h3>
+                    <p className="mt-1 text-sm font-bold text-[#4b4d49]">
+                      Lock a panel, auto-assign reviewers, or use every judge for calibration.
+                    </p>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-3">
                     {(['fixed', 'flexible', 'all'] as JudgeAssignmentMode[]).map((mode) => (
-                      <Button
+                      <button
                         key={mode}
                         type="button"
-                        variant="outline"
                         onClick={() => {
                           setJudgeAssignmentMode(mode)
                           if (mode !== 'fixed') setSelectedJudgeIds([])
                         }}
-                        className={
+                        className={[
+                          'h-11 rounded-full border px-4 text-sm font-black transition',
                           judgeAssignmentMode === mode
-                            ? 'border-[#163300] bg-[#163300] text-white hover:bg-[#0e0f0c] hover:text-white'
-                            : ''
-                        }
+                            ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
+                            : 'border-[#d9ddd2] bg-white text-[#454745] hover:border-[#aeb5a8]',
+                        ].join(' ')}
                       >
-                        {mode === 'fixed' ? 'Fixed panel' : mode === 'all' ? 'All judges' : 'Flexible'}
-                      </Button>
+                        {formatPanelMode(mode)}
+                      </button>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              {judgeAssignmentMode === 'fixed' ? (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label>Select Judges ({selectedJudgeIds.length} selected)</Label>
-                    <div className="flex gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedJudgeIds(judges.map((j) => j.judge_id))}
-                        className="text-xs h-7"
-                      >
-                        Select all
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedJudgeIds([])}
-                        className="text-xs h-7"
-                      >
-                        Clear
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3 max-h-[420px] overflow-y-auto pr-1">
-                    {judges.map((judge) => {
-                      const selected = selectedJudgeIds.includes(judge.judge_id)
-                      return (
-                        <button
-                          key={judge.judge_id}
+                {judgeAssignmentMode === 'fixed' ? (
+                  <div className="mt-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="text-sm font-black text-[#454745]">
+                        {selectedJudgeIds.length} selected from {trackJudges.length} available
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
                           type="button"
-                          onClick={() => toggleJudge(judge.judge_id)}
-                          className={`rounded-md border px-3 py-3 text-left transition-colors ${
-                            selected
-                              ? 'border-[#163300] bg-[#e2f6d5]'
-                              : 'border-gray-200 bg-white hover:border-gray-300'
-                          }`}
+                          variant="outline"
+                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          onClick={() => setSelectedJudgeIds(trackJudges.map((judge) => judge.judge_id))}
                         >
-                          <div className="font-medium text-sm text-[#0e0f0c]">{judge.name}</div>
-                          <div className="mt-1 text-xs text-gray-500">
-                            workload {judge.current_workload || 0}
-                            {judge.comparison_tracks && judge.comparison_tracks.length > 0
-                              ? ` • ${judge.comparison_tracks.join(', ')}`
-                              : ''}
-                          </div>
-                          <div className="mt-0.5 text-xs text-gray-500">
-                            {judge.title || 'Judge'}{judge.firm ? ` • ${judge.firm}` : ''}
-                          </div>
-                        </button>
-                      )
-                    })}
+                          Select track judges
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          onClick={() => setSelectedJudgeIds([])}
+                        >
+                          Clear
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid max-h-[290px] gap-2 overflow-y-auto pr-1 md:grid-cols-2 xl:grid-cols-3">
+                      {trackJudges.map((judge) => {
+                        const selected = selectedJudgeIds.includes(judge.judge_id)
+
+                        return (
+                          <button
+                            key={judge.judge_id}
+                            type="button"
+                            onClick={() => toggleJudge(judge.judge_id)}
+                            className={[
+                              'min-h-[88px] rounded-[16px] border p-3 text-left transition',
+                              selected
+                                ? 'border-[#25450f] bg-[#9fe870]'
+                                : 'border-[#d9ddd2] bg-white hover:border-[#aeb5a8]',
+                            ].join(' ')}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="truncate text-base font-black">{judge.name}</div>
+                                <div className="mt-1 line-clamp-2 text-xs font-bold text-[#5a5d57]">
+                                  {getJudgeSubtitle(judge)}
+                                </div>
+                              </div>
+                              <span className="shrink-0 rounded-full bg-[#f7f8f4] px-2.5 py-1 text-xs font-black">
+                                {judge.current_workload || 0}
+                              </span>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    {trackJudges.length === 0 && (
+                      <div className="mt-3 rounded-[18px] border border-[#d9ddd2] bg-white p-5 text-sm font-bold text-[#4b4d49]">
+                        No judges are available for this track.
+                      </div>
+                    )}
                   </div>
-                  {judges.length === 0 && (
-                    <p className="text-xs text-gray-500">No judges found.</p>
-                  )}
-                </div>
-              ) : judgeAssignmentMode === 'all' ? (
-                <div className="rounded-md border border-[#163300] bg-[#e2f6d5] px-4 py-3 text-sm text-[#0e0f0c]">
-                  <span className="font-semibold">All {judges.length} judges</span> will evaluate every submission in this group. Use this for calibration runs.
-                </div>
-              ) : (
-                <div className="rounded-md border border-[#e2f6d5] bg-[#fbfcf8] px-4 py-3 text-sm text-gray-600">
-                  Judges will be auto-assigned per deck within the selected track.
-                </div>
-              )}
-            </section>
-
-            <section className="space-y-4 border-t border-gray-200 pt-8">
-              <div>
-                <h2 className="text-lg font-semibold text-[#0e0f0c]">Add Submissions</h2>
-                <p className="mt-1 text-sm text-gray-600">
-                  Add files or paste links. Team names and versions stay editable in the queue below.
-                </p>
-              </div>
-
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/pdf,.pdf,video/*,.mp4,.mov,.webm,.m4v"
-                multiple
-                className="hidden"
-                onChange={(event) => handleFiles(event.target.files)}
-              />
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-                  Choose Files
-                </Button>
-                <span className="text-sm text-gray-600">PDFs and video files are both supported.</span>
-                {queue.length > 0 && (
-                  <Button type="button" variant="outline" size="sm" onClick={clearQueue}>
-                    Clear Queue
-                  </Button>
+                ) : (
+                  <div className="mt-4 rounded-[18px] bg-white p-4 text-sm font-bold leading-6 text-[#4b4d49]">
+                    {judgeAssignmentMode === 'all'
+                      ? `Every available judge (${judges.length}) will review each PDF. Use this for calibration or a full benchmark run.`
+                      : 'The system will assign judges per PDF from the selected track, using workload as the first balancing signal.'}
+                  </div>
                 )}
-              </div>
+              </section>
 
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px]">
-                <div className="space-y-2">
-                  <Label htmlFor="comparison-group-links">Paste Video Links</Label>
-                  <Textarea
-                    id="comparison-group-links"
-                    value={linkInput}
-                    onChange={(event) => setLinkInput(event.target.value)}
-                    rows={4}
-                    placeholder={'https://www.youtube.com/watch?v=...\nhttps://example.com/demo.mp4'}
-                  />
-                  <p className="text-xs text-gray-500">
-                    Paste one link per line. Edit team names in the queue below.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="default-team">Default Team Name (Optional)</Label>
-                    <Input
-                      id="default-team"
-                      value={defaultTeamName}
-                      onChange={(event) => setDefaultTeamName(event.target.value)}
-                      placeholder="Used when a row has no team name"
+              <section className="mt-6 rounded-[22px] border border-dashed border-[#aeb5a8] bg-[#fbfcf8] p-4 md:p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <h3 className="text-xl font-black">Pitch PDFs</h3>
+                    <p className="mt-1 text-sm font-bold leading-6 text-[#4b4d49]">
+                      PDF decks are added to this group and named before upload.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      multiple
+                      className="hidden"
+                      onChange={(event) => handleFiles(event.target.files)}
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Default Version</Label>
-                    <Select
-                      value={defaultVersion}
-                      onValueChange={(value) => setDefaultVersion(value as UploadVersion)}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm"
+                      onClick={() => fileInputRef.current?.click()}
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select version" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="before">Before</SelectItem>
-                        <SelectItem value="after">After</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <Button type="button" variant="outline" onClick={handleAddLinks} className="w-full">
-                    Add Links
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
-                <span>{queueSummary.total} queued</span>
-                <span>{queueSummary.pdfCount} PDF</span>
-                <span>{queueSummary.videoCount} video</span>
-                <span>{queueSummary.readyCount} ready</span>
-                {queueSummary.needsTeamCount > 0 && <span>{queueSummary.needsTeamCount} need team names</span>}
-              </div>
-
-              {queue.length > 0 && (
-                <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-                  <div className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] gap-3 border-b bg-gray-50 px-4 py-3 text-xs font-medium uppercase tracking-wide text-gray-500">
-                    <div>Type</div>
-                    <div>Source</div>
-                    <div>Team</div>
-                    <div>Version</div>
-                    <div>Status</div>
-                    <div />
-                  </div>
-                  <div className="max-h-[420px] overflow-y-auto divide-y">
-                    {queue.map((item) => (
-                      <div
-                        key={item.id}
-                        className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] items-center gap-3 px-4 py-3"
+                      Choose PDFs
+                    </Button>
+                    {queue.length > 0 && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm"
+                        onClick={clearQueue}
                       >
-                        <div>
-                          <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
+                        Clear queue
+                      </Button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-4">
+                  {[
+                    ['Queued', queueSummary.total],
+                    ['Ready', queueSummary.ready],
+                    ['Need names', queueSummary.needsTeam],
+                    ['Uploaded', queueSummary.uploaded],
+                  ].map(([label, value]) => (
+                    <div key={label} className="rounded-[16px] bg-white p-3">
+                      <div className="text-[11px] font-black uppercase text-[#5a5d57]">{label}</div>
+                      <div className="mt-1 text-2xl font-black">{value}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {queue.length > 0 && (
+                  <div className="mt-4 max-h-[250px] space-y-2 overflow-y-auto pr-1">
+                    {queue.map((item, index) => (
+                      <div key={item.id} className="grid gap-3 rounded-[16px] border border-[#d9ddd2] bg-white p-3 lg:grid-cols-[52px_minmax(0,1fr)_minmax(240px,340px)_120px_auto] lg:items-center">
+                        <div className="text-xs font-black text-[#5a5d57]">
+                          #{index + 1}
                         </div>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-[#0e0f0c]">
-                            {item.sourceLabel}
-                          </div>
+                          <div className="truncate text-sm font-black">{item.sourceLabel}</div>
                           {item.error && (
-                            <div className="mt-1 text-xs text-red-600">{item.error}</div>
+                            <div className="mt-1 text-xs font-bold text-[#8a1f1f]">{item.error}</div>
                           )}
                         </div>
                         <Input
                           value={item.teamName}
-                          className={!hasResolvedTeamName(item, defaultTeamName) ? 'border-red-300 focus-visible:ring-red-200' : undefined}
+                          className={[
+                            'h-10 rounded-[14px] text-sm font-bold',
+                            !hasTeamName(item) ? 'border-[#f4c7c7] bg-[#fff7f7]' : 'border-[#d9ddd2]',
+                          ].join(' ')}
                           onChange={(event) =>
                             updateQueueItem(item.id, { teamName: event.target.value, status: 'pending', error: undefined })
                           }
-                          placeholder="Team name"
+                          placeholder="Submission name"
                         />
-                        <Select
-                          value={item.version}
-                          onValueChange={(value) =>
-                            updateQueueItem(item.id, { version: value as UploadVersion, status: 'pending' })
-                          }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Version" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="before">Before</SelectItem>
-                            <SelectItem value="after">After</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      <div>
-                        <Badge
-                          variant={
-                              !hasResolvedTeamName(item, defaultTeamName)
-                                ? 'secondary'
-                                : item.status === 'failed'
-                                  ? 'destructive'
-                                  : item.status === 'success'
-                                    ? 'default'
-                                    : 'outline'
-                          }
-                        >
-                            {!hasResolvedTeamName(item, defaultTeamName) ? 'needs team' : item.status}
+                        <Badge variant="outline" className="w-fit rounded-full px-3 py-1.5 font-black">
+                          {!hasTeamName(item) ? 'Needs name' : item.status === 'success' ? 'Uploaded' : item.status}
                         </Badge>
-                      </div>
-                        <div className="text-right">
-                          <Button type="button" variant="outline" size="sm" onClick={() => removeQueueItem(item.id)}>
-                            Remove
-                          </Button>
-                        </div>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          onClick={() => removeQueueItem(item.id)}
+                        >
+                          Remove
+                        </Button>
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
-            </section>
+                )}
+              </section>
+            </div>
 
-            <div className="border-t border-gray-200 pt-6">
+            <div className="flex flex-col gap-3 border-t border-[#e3e6dd] p-5 sm:flex-row sm:items-center sm:justify-end md:px-6">
               <Button
-                onClick={handleCreateGroup}
-                disabled={
-                  creating ||
-                  !groupName.trim() ||
-                  queue.length === 0 ||
-                  queueSummary.readyCount === 0 ||
-                  (judgeAssignmentMode === 'fixed' && selectedJudgeIds.length === 0)
-                }
-                className="bg-[#163300] text-white hover:bg-[#0e0f0c]"
+                type="button"
+                variant="outline"
+                onClick={() => setShowCreateModal(false)}
+                className="h-11 rounded-full border-[#d9ddd2] px-6 text-sm font-black shadow-sm"
               >
-                {creating ? 'Creating Group...' : 'Create Group'}
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                onClick={handleCreateGroup}
+                disabled={createDisabled}
+                className="h-11 rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#123300] hover:bg-[#8bdd60]"
+              >
+                {creating ? 'Creating group' : 'Create review group'}
               </Button>
             </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Groups</CardTitle>
-            <CardDescription>Open any group to review readiness, run evaluations, and inspect results.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {groups.length === 0 && <div className="text-sm text-gray-600">No comparison groups created yet.</div>}
-
-            {groups.map((group) => (
-              <div
-                key={group.group_id}
-                className="flex items-center justify-between gap-3 rounded-md border px-3 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-medium">{group.name}</p>
-                  <p className="text-xs text-gray-500">
-                    {new Date(group.created_at).toLocaleString()} • Track: {group.track} • Model: {group.llm_provider}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    Mode: {group.judge_assignment_mode === 'fixed' ? 'Fixed panel' : 'Flexible assignment'} • Submissions: {group.totals?.total_decks || 0}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Badge
-                    variant={
-                      group.status === 'failed'
-                        ? 'destructive'
-                        : group.status === 'completed'
-                          ? 'default'
-                          : 'secondary'
-                    }
-                  >
-                    {group.status}
-                  </Badge>
-                  <Link href={`/admin/comparison-groups/${group.group_id}`}>
-                    <Button variant="outline" className="border-[#163300] text-[#163300]">
-                      Open
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

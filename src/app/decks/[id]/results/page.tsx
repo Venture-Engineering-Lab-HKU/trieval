@@ -66,6 +66,74 @@ interface EvaluationWithJudge {
   }
 }
 
+type AgentReviewerEvaluation = {
+  reviewer_evaluation_id: string
+  judge_id?: string | null
+  custom_judge_id?: string | null
+  judge_snapshot?: {
+    judge_id?: string
+    name?: string
+    personality?: string
+    expertise?: string
+    years_in_vc?: number
+    title?: string
+    firm?: string
+  } | null
+  overall_score: number
+  pass_fail: boolean
+  recommend_vote?: 'Y' | 'N' | null
+  criterion_scores?: Record<string, number> | null
+  comments?: string | null
+  rejection_reasons?: string[] | null
+  pros?: string[] | null
+  cons?: string[] | null
+  recommendations?: string[] | null
+  prompt_used?: string | null
+  created_at: string
+  judges?: {
+    judge_id: string
+    name: string
+    personality?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    title?: string | null
+    firm?: string | null
+  } | Array<{
+    judge_id: string
+    name: string
+    personality?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    title?: string | null
+    firm?: string | null
+  }> | null
+}
+
+type AgentReport = {
+  report_id: string
+  created_at: string
+  evaluation_jobs?: {
+    prompt_snapshot?: string | null
+    model_snapshot?: {
+      reviewer?: string
+    } | null
+    rubric_snapshot?: {
+      metrics?: EvaluationMetric[]
+      rejection_reasons?: string[]
+    } | null
+  } | Array<{
+    prompt_snapshot?: string | null
+    model_snapshot?: {
+      reviewer?: string
+    } | null
+    rubric_snapshot?: {
+      metrics?: EvaluationMetric[]
+      rejection_reasons?: string[]
+    } | null
+  }> | null
+  reviewer_evaluations?: AgentReviewerEvaluation[] | null
+}
+
 // Minimal assignment shape used for failed display
 interface AssignmentWithJudgeLite {
   assignment_id: string
@@ -106,6 +174,53 @@ function formatFeedbackList(feedback: string): string[] {
     const cleaned = item.trim()
     return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
   }).slice(0, 4)
+}
+
+function asOne<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null
+  return Array.isArray(value) ? value[0] || null : value
+}
+
+function joinFeedback(value: string[] | null | undefined): string {
+  return Array.isArray(value) ? value.filter(Boolean).join('. ') : ''
+}
+
+function mapAgentReviewerToEvaluation(
+  reviewer: AgentReviewerEvaluation,
+  report: AgentReport
+): EvaluationWithJudge {
+  const systemJudge = asOne(reviewer.judges)
+  const job = asOne(report.evaluation_jobs)
+  const snapshot = reviewer.judge_snapshot || {}
+  const judgeId = systemJudge?.judge_id || reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : snapshot.judge_id || '')
+  const judgeName = systemJudge?.name || snapshot.name || 'Agent reviewer'
+
+  return {
+    evaluation_id: reviewer.reviewer_evaluation_id,
+    criterion_scores: reviewer.criterion_scores || {},
+    metrics_config: job?.rubric_snapshot?.metrics || [],
+    prompt_used: reviewer.prompt_used || job?.prompt_snapshot || undefined,
+    llm_model: job?.model_snapshot?.reviewer || 'agent-reviewer',
+    overall_score: Number(reviewer.overall_score || 0),
+    feedback_pros: joinFeedback(reviewer.pros),
+    feedback_cons: joinFeedback(reviewer.cons),
+    feedback_recommendations: joinFeedback(reviewer.recommendations),
+    comments: reviewer.comments,
+    rejection_reasons: reviewer.rejection_reasons || [],
+    recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
+    pass_fail: reviewer.pass_fail,
+    assignments: {
+      judges: {
+        judge_id: judgeId,
+        name: judgeName,
+        personality: systemJudge?.personality || snapshot.personality,
+        expertise: systemJudge?.expertise || snapshot.expertise,
+        years_in_vc: systemJudge?.years_in_vc || snapshot.years_in_vc,
+        title: systemJudge?.title || snapshot.title,
+        firm: systemJudge?.firm || snapshot.firm,
+      },
+    },
+  }
 }
 
 export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -260,8 +375,58 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         throw evaluationsError
       }
 
-      console.log('Fetched evaluations:', evaluationsData)
-      setEvaluations(evaluationsData || [])
+      const legacyEvaluations = (evaluationsData || []) as EvaluationWithJudge[]
+
+      const { data: agentReportsData, error: agentReportsError } = await supabase
+        .from('evaluation_reports')
+        .select(`
+          report_id,
+          created_at,
+          evaluation_jobs (
+            prompt_snapshot,
+            model_snapshot,
+            rubric_snapshot
+          ),
+          reviewer_evaluations (
+            reviewer_evaluation_id,
+            judge_id,
+            custom_judge_id,
+            judge_snapshot,
+            overall_score,
+            pass_fail,
+            recommend_vote,
+            criterion_scores,
+            comments,
+            rejection_reasons,
+            pros,
+            cons,
+            recommendations,
+            prompt_used,
+            created_at,
+            judges (
+              judge_id,
+              name,
+              title,
+              firm,
+              years_in_vc,
+              expertise,
+              personality
+            )
+          )
+        `)
+        .eq('deck_id', resolvedParams.id)
+        .order('created_at', { ascending: false })
+
+      if (agentReportsError) {
+        console.error('Agent reports error:', agentReportsError)
+        throw agentReportsError
+      }
+
+      const agentEvaluations = ((agentReportsData || []) as AgentReport[]).flatMap((report) =>
+        (report.reviewer_evaluations || []).map((reviewer) => mapAgentReviewerToEvaluation(reviewer, report))
+      )
+
+      setEvaluations([...agentEvaluations, ...legacyEvaluations])
 
       const { data: visualData } = await supabase
         .from('visual_analyses')

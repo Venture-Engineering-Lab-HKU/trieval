@@ -20,13 +20,14 @@ export function Navigation() {
 
   const adminNavItems = [
     { href: '/upload', label: 'Upload' },
-    { href: '/admin/comparison-groups', label: 'Comparisons' },
     { href: '/submissions', label: 'Submissions' },
-    { href: '/admin/human-assignments', label: 'Human Assign' },
-    { href: '/shortlist', label: 'Shortlist' },
+    { href: '/admin/comparison-groups', label: 'Review Groups' },
+    { href: '/admin/users', label: 'Users' },
+    { href: '/admin/judges', label: 'Judges' },
+    { href: '/admin/human-assignments', label: 'Human Review' },
     { href: '/analytics', label: 'Analytics' },
     { href: '/settings/evaluation', label: 'Settings' },
-    { href: '/admin/judges', label: 'Judges' },
+    { href: '/shortlist', label: 'Shortlist' },
   ] as const
 
   const evaluatorNavItems = [

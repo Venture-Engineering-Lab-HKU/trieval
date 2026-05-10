@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect, use } from 'react'
+import { use, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
+import { PageLoader } from '@/components/page-loader'
 import { supabase } from '@/lib/supabase'
 import { sortJudgesById } from '@/lib/judge-utils'
+import { formatVersionName, formatVersionStatus } from '@/lib/versions/version-format'
 import type { Deck, Judge } from '@/lib/types'
 import { useRequireRole } from '@/hooks/use-require-role'
 
@@ -26,6 +28,36 @@ type AssignmentSummaryRow = {
   status: 'pending' | 'evaluating' | 'completed' | 'failed'
 }
 
+function formatReviewMode(mode?: 'ai' | 'human' | 'hybrid' | null): string {
+  switch (mode) {
+    case 'human':
+      return 'Human review'
+    case 'hybrid':
+      return 'AI and human review'
+    case 'ai':
+    default:
+      return 'AI evaluation'
+  }
+}
+
+function getJudgeSubtitle(judge: Judge): string {
+  const parts = [judge.title, judge.firm].filter(Boolean)
+  return parts.length > 0 ? parts.join(', ') : 'Reviewer persona'
+}
+
+function getJudgeFocus(judge: Judge): string[] {
+  const focus = judge.traits?.industry_focus
+  if (Array.isArray(focus) && focus.length > 0) return focus.slice(0, 3)
+  if (judge.expertise) return [judge.expertise]
+  return ['Generalist']
+}
+
+function getWorkloadLabel(workload: number): string {
+  if (workload <= 1) return 'Light workload'
+  if (workload <= 3) return 'Moderate workload'
+  return 'Heavy workload'
+}
+
 export default function AssignPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
   const { checking, authorized } = useRequireRole(['admin'])
@@ -40,14 +72,27 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
+  const selectedJudgeRows = useMemo(
+    () => selectedJudges
+      .map((judgeId) => judges.find((judge) => judge.judge_id === judgeId))
+      .filter((judge): judge is Judge => Boolean(judge)),
+    [judges, selectedJudges]
+  )
+
+  const versionLabel = deck ? formatVersionName(deck.branch_name, deck.branch_order) : 'Initial pitch'
+  const reviewModeLabel = deck ? formatReviewMode(deck.requested_evaluation_mode) : 'AI evaluation'
+  const statusLabel = deck ? formatVersionStatus(deck.status) : 'Ready'
+  const canAssign = requiredAiCount === 0 || selectedJudges.length === requiredAiCount
+
   useEffect(() => {
     if (!authorized) return
-    fetchDeckAndJudges()
-  }, [authorized, resolvedParams.id]) // fetchDeckAndJudges is stable so we don't need to include it
+    void fetchDeckAndJudges()
+  }, [authorized, resolvedParams.id])
 
   const fetchDeckAndJudges = async () => {
+    setLoading(true)
+
     try {
-      // Fetch deck details
       const { data: deckData, error: deckError } = await supabase
         .from('decks')
         .select(`
@@ -88,7 +133,9 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .filter((id): id is string => Boolean(id))
 
       const usedPanels = new Set(
-        aiAssignments.map((assignment) => assignment.panel_name).filter((name): name is string => Boolean(name))
+        aiAssignments
+          .map((assignment) => assignment.panel_name)
+          .filter((name): name is string => Boolean(name))
       )
       const remainingPanels = PANEL_NAMES.filter((panel) => !usedPanels.has(panel))
 
@@ -103,7 +150,6 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       )
       setSelectedJudges([])
 
-      // Fetch available judges
       const { data: judgesData, error: judgesError } = await supabase
         .from('judges')
         .select('*')
@@ -113,7 +159,6 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         throw new Error('Failed to fetch judges')
       }
 
-      // Filter out judges who already evaluated this team's other version
       const { data: conflictingAssignments } = await supabase
         .from('assignments')
         .select(`
@@ -126,8 +171,8 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         .eq('decks.team_id', deckData.team_id)
         .neq('decks.version', deckData.version)
 
-      const conflictingJudges = conflictingAssignments?.map(a => a.judge_id) || []
-      const availableJudges = judgesData.filter(
+      const conflictingJudges = conflictingAssignments?.map((assignment) => assignment.judge_id) || []
+      const availableJudges = ((judgesData || []) as Judge[]).filter(
         (judge) =>
           !conflictingJudges.includes(judge.judge_id) &&
           !existingAiJudgeIds.includes(judge.judge_id)
@@ -136,7 +181,7 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
       setJudges(sortJudgesById(availableJudges))
     } catch (error) {
       console.error('Error fetching data:', error)
-      alert('Failed to load deck information')
+      toast.error(error instanceof Error ? error.message : 'Failed to load judge setup')
     } finally {
       setLoading(false)
     }
@@ -145,25 +190,35 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
   const autoAssignJudges = () => {
     if (requiredAiCount === 0) {
       setSelectedJudges([])
+      toast.message('This version already has enough reviewers')
       return
     }
 
-    // Select required judges with lowest workload
+    if (judges.length < requiredAiCount) {
+      toast.error('Not enough available judges for this panel')
+      return
+    }
+
     const sortedJudges = [...judges].sort((a, b) => a.current_workload - b.current_workload)
-    const selected = sortedJudges.slice(0, requiredAiCount).map(j => j.judge_id)
+    const selected = sortedJudges.slice(0, requiredAiCount).map((judge) => judge.judge_id)
     setSelectedJudges(selected)
   }
 
   const handleJudgeToggle = (judgeId: string) => {
     if (requiredAiCount === 0) return
 
-    setSelectedJudges(prev =>
-      prev.includes(judgeId)
-        ? prev.filter(id => id !== judgeId)
-        : prev.length < requiredAiCount
-          ? [...prev, judgeId]
-          : prev
-    )
+    setSelectedJudges((previous) => {
+      if (previous.includes(judgeId)) {
+        return previous.filter((id) => id !== judgeId)
+      }
+
+      if (previous.length >= requiredAiCount) {
+        toast.error(`Choose exactly ${requiredAiCount} judge${requiredAiCount === 1 ? '' : 's'}`)
+        return previous
+      }
+
+      return [...previous, judgeId]
+    })
   }
 
   const handleAssign = async () => {
@@ -173,19 +228,18 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
     }
 
     if (selectedJudges.length !== requiredAiCount) {
-      alert(`Please select exactly ${requiredAiCount} AI judge(s)`)
+      toast.error(`Choose exactly ${requiredAiCount} judge${requiredAiCount === 1 ? '' : 's'}`)
       return
     }
 
     setAssigning(true)
 
     try {
-      // Create assignments
       const assignments = selectedJudges.map((judgeId, index) => ({
         deck_id: resolvedParams.id,
         judge_id: judgeId,
         panel_name: availablePanels[index] || `Panel ${existingAiCount + index + 1}`,
-        status: 'pending'
+        status: 'pending',
       }))
 
       const { error: assignError } = await supabase
@@ -196,7 +250,6 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         throw new Error(assignError.message || 'Failed to create assignments')
       }
 
-      // Update judge workloads without relying on DB RPC functions
       for (const judgeId of selectedJudges) {
         const selectedJudge = judges.find((judge) => judge.judge_id === judgeId)
         const nextWorkload = (selectedJudge?.current_workload || 0) + 1
@@ -211,26 +264,24 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
         }
       }
 
-      // Update deck status
       await supabase
         .from('decks')
         .update({ status: 'assigned' })
         .eq('deck_id', resolvedParams.id)
 
-      // Redirect to results for model selection before generation.
+      toast.success('Judges assigned')
       router.push(`/decks/${resolvedParams.id}/results`)
-
     } catch (error) {
       console.error('Assignment error:', error)
-      const message = error instanceof Error ? error.message : 'Failed to assign judges. Please try again.'
-      alert(message)
+      const message = error instanceof Error ? error.message : 'Failed to assign judges'
+      toast.error(message)
     } finally {
       setAssigning(false)
     }
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Checking access" />
   }
 
   if (!authorized) {
@@ -238,110 +289,233 @@ export default function AssignPage({ params }: { params: Promise<{ id: string }>
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading...</div>
+    return <PageLoader label="Loading judge setup" />
   }
 
   if (!deck) {
-    return <div className="container mx-auto py-8">Deck not found</div>
+    return (
+      <div className="min-h-[calc(100vh-72px)] bg-[#fbfcf8] px-6 py-10 text-[#0e0f0c] sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1720px] rounded-[32px] border border-[#d9ddd2] bg-white p-10">
+          <h1 className="text-4xl font-black">Submission not found</h1>
+          <p className="mt-3 max-w-2xl text-base font-bold text-[#4b4d49]">
+            The uploaded file may have been removed or you may not have access to assign reviewers.
+          </p>
+          <Button className="mt-8 rounded-full bg-[#0e0f0c] px-7 py-6 text-base font-black text-white hover:bg-[#20221d]" onClick={() => router.push('/submissions')}>
+            Back to submissions
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className="container mx-auto py-8 max-w-4xl">
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Assign Judges</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            <p><strong>Team:</strong> {deck.teams.team_name}</p>
-            <p><strong>Version:</strong> <Badge>{deck.version}</Badge></p>
-            <p><strong>Requested Mode:</strong> <Badge variant="outline">{deck.requested_evaluation_mode || 'ai'}</Badge></p>
-            <p><strong>Status:</strong> <Badge variant="outline">{deck.status}</Badge></p>
-            <p><strong>Existing Human Evaluators:</strong> {existingHumanCount}</p>
-            <p><strong>Existing AI Judges:</strong> {existingAiCount}</p>
-            <p><strong>AI Judges Required Now:</strong> {requiredAiCount}</p>
+    <div className="min-h-[calc(100vh-72px)] bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.86fr)_minmax(720px,1.14fr)]">
+        <section className="flex min-h-[680px] flex-col justify-between rounded-[36px] bg-[#0e0f0c] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]">
+          <div>
+            <p className="text-sm font-black text-[#9fe870]">Admin judge setup</p>
+            <h1 className="mt-8 max-w-[720px] text-5xl font-black leading-[0.95] md:text-6xl">
+              Assign the evaluation panel.
+            </h1>
+            <p className="mt-6 max-w-[620px] text-lg font-bold leading-8 text-white/65">
+              Choose the reviewers who will score this version. Admins can balance workload, avoid duplicate judge coverage, and send the file to results when the panel is ready.
+            </p>
           </div>
-        </CardContent>
-      </Card>
 
-      <Card className="mb-6">
-        <CardHeader>
-          <div className="flex justify-between items-center">
-            <CardTitle>Select Judges ({requiredAiCount} required)</CardTitle>
-            <Button onClick={autoAssignJudges} variant="outline">
-              Auto-Assign {requiredAiCount}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {requiredAiCount === 0 && (
-            <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-              No additional AI judges required. Continue to results to generate pending AI assignments.
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {judges.map(judge => (
-              <div
-                key={judge.judge_id}
-                className={`p-4 border rounded-lg cursor-pointer transition-colors ${
-                  selectedJudges.includes(judge.judge_id)
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleJudgeToggle(judge.judge_id)}
-              >
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="font-medium">{judge.name}</h3>
-                    <Badge variant="outline" className="text-xs font-mono mt-1">
-                      {judge.judge_id}
-                    </Badge>
-                  </div>
-                  <Badge variant="secondary">{judge.current_workload}</Badge>
-                </div>
-                <div className="text-sm text-gray-600 space-y-1">
-                  <p>Strictness: {judge.traits.strictness}/5</p>
-                  <p>Risk Tolerance: {judge.traits.risk_tolerance}/5</p>
-                  <p>Focus: {judge.traits.industry_focus.join(', ')}</p>
-                </div>
+          <div className="space-y-3">
+            {[
+              ['1. Submission', `${deck.teams.team_name} is ready for judge setup.`],
+              ['2. Panel', requiredAiCount > 0 ? `Choose ${requiredAiCount} judge${requiredAiCount === 1 ? '' : 's'} for this run.` : 'The required panel is already covered.'],
+              ['3. Results', 'Continue to generate or view the evaluation report.'],
+            ].map(([title, copy]) => (
+              <div key={title} className="rounded-[20px] border border-white/12 bg-white/[0.03] p-5">
+                <div className="text-base font-black">{title}</div>
+                <p className="mt-2 text-sm font-bold leading-6 text-white/55">{copy}</p>
               </div>
             ))}
           </div>
+        </section>
 
-          {selectedJudges.length > 0 && (
-            <div className="mt-6">
-              <p className="text-sm text-gray-600 mb-2">
-                Selected: {selectedJudges.length}/{requiredAiCount} judges
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {selectedJudges.map((judgeId, panelIndex) => {
-                  const judge = judges.find(j => j.judge_id === judgeId)
-                  return (
-                    <Badge key={judgeId} variant="default" className="flex items-center gap-1">
-                      <span>{availablePanels[panelIndex] || `Panel ${existingAiCount + panelIndex + 1}`}</span>
-                      <span>•</span>
-                      <span className="font-mono text-xs">{judgeId}</span>
-                      <span>•</span>
-                      <span>{judge?.name}</span>
-                    </Badge>
-                  )
-                })}
+        <Card className="rounded-[36px] border-[#d9ddd2] bg-white shadow-none">
+          <CardContent className="p-7 md:p-10 xl:p-12">
+            <div className="flex flex-col gap-6 border-b border-[#d9ddd2] pb-8 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full border border-[#d9ddd2] bg-white px-4 py-2 text-sm font-black">
+                    {versionLabel}
+                  </span>
+                  <span className="rounded-full border border-[#d9ddd2] bg-white px-4 py-2 text-sm font-black">
+                    {statusLabel}
+                  </span>
+                </div>
+                <h2 className="mt-5 text-4xl font-black tracking-normal md:text-5xl">
+                  Set up judges
+                </h2>
+                <p className="mt-3 max-w-3xl text-base font-bold leading-7 text-[#4b4d49]">
+                  {deck.teams.team_name} uses {reviewModeLabel.toLowerCase()}. Pick the exact judge panel or let the system fill the open seats by lowest workload.
+                </p>
+              </div>
+
+              <div className="grid min-w-[280px] grid-cols-2 gap-3">
+                <div className="rounded-[22px] bg-[#f7f8f4] p-4">
+                  <div className="text-xs font-black uppercase text-[#5a5d57]">AI judges</div>
+                  <div className="mt-2 text-3xl font-black">{existingAiCount}</div>
+                </div>
+                <div className="rounded-[22px] bg-[#f7f8f4] p-4">
+                  <div className="text-xs font-black uppercase text-[#5a5d57]">Human reviews</div>
+                  <div className="mt-2 text-3xl font-black">{existingHumanCount}</div>
+                </div>
+                <div className="col-span-2 rounded-[22px] bg-[#dff4d2] p-4">
+                  <div className="text-xs font-black uppercase text-[#25450f]">Needed now</div>
+                  <div className="mt-2 text-3xl font-black">{requiredAiCount}</div>
+                </div>
               </div>
             </div>
-          )}
 
-          <div className="mt-6">
-            <Button
-              onClick={handleAssign}
-              disabled={(requiredAiCount > 0 && selectedJudges.length !== requiredAiCount) || assigning}
-              className="w-full"
-            >
-              {assigning ? 'Assigning...' : requiredAiCount > 0 ? 'Assign AI Judges & Continue' : 'Go To Results'}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+            {requiredAiCount === 0 ? (
+              <div className="mt-8 rounded-[28px] bg-[#dff4d2] p-6">
+                <h3 className="text-2xl font-black">Panel is already covered</h3>
+                <p className="mt-2 max-w-3xl text-base font-bold leading-7 text-[#2c431d]">
+                  This version already has enough assigned reviewers. Continue to the results screen to generate or inspect the report.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <h3 className="text-2xl font-black">Choose reviewers</h3>
+                    <p className="mt-1 text-sm font-bold text-[#4b4d49]">
+                      Select {requiredAiCount} judge{requiredAiCount === 1 ? '' : 's'} for this evaluation.
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={autoAssignJudges}
+                    className="h-12 rounded-full border-[#d9ddd2] px-6 text-sm font-black shadow-sm"
+                  >
+                    Auto-select judges
+                  </Button>
+                </div>
+
+                {judges.length === 0 ? (
+                  <div className="mt-6 rounded-[28px] border border-[#d9ddd2] bg-[#f7f8f4] p-8">
+                    <h4 className="text-2xl font-black">No available judges</h4>
+                    <p className="mt-2 max-w-3xl text-base font-bold leading-7 text-[#4b4d49]">
+                      All compatible judges are already used for this team or no judge records exist. Add or update judges before assigning this version.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-6 grid gap-4 md:grid-cols-2">
+                    {judges.map((judge) => {
+                      const selected = selectedJudges.includes(judge.judge_id)
+                      const disabled = !selected && selectedJudges.length >= requiredAiCount
+                      const focusTags = getJudgeFocus(judge)
+
+                      return (
+                        <button
+                          key={judge.judge_id}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => handleJudgeToggle(judge.judge_id)}
+                          className={[
+                            'min-h-[220px] rounded-[28px] border p-5 text-left transition',
+                            selected
+                              ? 'border-[#25450f] bg-[#9fe870] text-[#0e0f0c]'
+                              : 'border-[#d9ddd2] bg-[#fbfcf8] text-[#0e0f0c] hover:border-[#aeb5a8]',
+                            disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+                          ].join(' ')}
+                        >
+                          <div className="flex items-start justify-between gap-4">
+                            <div>
+                              <h4 className="text-2xl font-black">{judge.name}</h4>
+                              <p className="mt-1 text-sm font-black text-[#454745]">
+                                {getJudgeSubtitle(judge)}
+                              </p>
+                            </div>
+                            <span className="rounded-full bg-white px-4 py-2 text-sm font-black">
+                              {selected ? 'Selected' : getWorkloadLabel(judge.current_workload)}
+                            </span>
+                          </div>
+
+                          <p className="mt-5 line-clamp-3 text-sm font-bold leading-6 text-[#454745]">
+                            {judge.personality || judge.investment_strategy || 'Balanced reviewer for early-stage pitch evaluation.'}
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {focusTags.map((tag) => (
+                              <span key={tag} className="rounded-full border border-black/10 bg-white/75 px-3 py-1 text-xs font-black">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-5 grid grid-cols-3 gap-2">
+                            <div className="rounded-[16px] bg-white/75 p-3">
+                              <div className="text-[11px] font-black uppercase text-[#5a5d57]">Strict</div>
+                              <div className="mt-1 text-xl font-black">{judge.traits?.strictness ?? 3}/5</div>
+                            </div>
+                            <div className="rounded-[16px] bg-white/75 p-3">
+                              <div className="text-[11px] font-black uppercase text-[#5a5d57]">Risk</div>
+                              <div className="mt-1 text-xl font-black">{judge.traits?.risk_tolerance ?? 3}/5</div>
+                            </div>
+                            <div className="rounded-[16px] bg-white/75 p-3">
+                              <div className="text-[11px] font-black uppercase text-[#5a5d57]">Queue</div>
+                              <div className="mt-1 text-xl font-black">{judge.current_workload}</div>
+                            </div>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="mt-8 rounded-[28px] bg-[#f7f8f4] p-6">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <div className="text-sm font-black uppercase text-[#5a5d57]">Selected panel</div>
+                  <div className="mt-2 text-2xl font-black">
+                    {requiredAiCount === 0
+                      ? 'No new judges needed'
+                      : `${selectedJudges.length}/${requiredAiCount} selected`}
+                  </div>
+                </div>
+
+                {selectedJudgeRows.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {selectedJudgeRows.map((judge, panelIndex) => (
+                      <span key={judge.judge_id} className="rounded-full bg-white px-4 py-2 text-sm font-black">
+                        {availablePanels[panelIndex] || `Panel ${existingAiCount + panelIndex + 1}`}: {judge.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 border-t border-[#d9ddd2] pt-8 sm:flex-row sm:items-center sm:justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-12 rounded-full border-[#d9ddd2] px-7 text-base font-black shadow-sm"
+                onClick={() => router.push('/submissions')}
+              >
+                Back to submissions
+              </Button>
+              <Button
+                type="button"
+                onClick={handleAssign}
+                disabled={!canAssign || assigning}
+                className="h-12 rounded-full bg-[#9fe870] px-8 text-base font-black text-[#123300] hover:bg-[#8bdd60]"
+              >
+                {assigning ? 'Assigning judges' : requiredAiCount > 0 ? 'Assign judges and continue' : 'Continue to results'}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }

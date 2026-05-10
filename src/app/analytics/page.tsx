@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRequireRole } from '@/hooks/use-require-role'
+import { PageLoader } from '@/components/page-loader'
 import {
   BarChart,
   Bar,
@@ -352,7 +353,7 @@ export default function AnalyticsPage() {
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening analytics" />
   }
 
   if (!authorized) {
@@ -360,7 +361,7 @@ export default function AnalyticsPage() {
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading analytics...</div>
+    return <PageLoader label="Loading analytics" />
   }
 
   if (!analytics) {

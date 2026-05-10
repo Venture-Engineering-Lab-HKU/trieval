@@ -3,140 +3,121 @@
 import { useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { FileText, ListChecks, UploadCloud, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
-import { detectVideoProvider } from '@/lib/video-utils'
 import { useRequireRole } from '@/hooks/use-require-role'
-import type { DeckContentType } from '@/lib/types'
-import {
-  getQueueDuplicateKey,
-  normalizeSubmissionFiles,
-  parseVideoLinkQueue,
-  type SubmissionQueueItem,
-  type UploadVersion,
-} from '@/lib/comparison-group-submissions'
+import { PageLoader } from '@/components/page-loader'
+import { getNextVersionName } from '@/lib/versions/version-format'
 
-type UploadMode = 'pdf' | 'video'
+type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
 
-function formatContentTypeLabel(contentType: DeckContentType) {
-  return contentType === 'video' ? 'Video' : 'PDF'
+type PdfQueueItem = {
+  id: string
+  file: File
+  submissionName: string
+  sourceLabel: string
+  status: UploadStatus
+  deckId?: string
+  error?: string
 }
 
-function hasResolvedTeamName(item: SubmissionQueueItem, defaultTeamName: string) {
-  return Boolean(item.teamName.trim() || defaultTeamName.trim())
+function fileFingerprint(file: File) {
+  return `${file.name}-${file.size}-${file.lastModified}`
 }
 
-function buildStoragePath(teamId: string, item: SubmissionQueueItem, index: number) {
-  const folder = item.contentType === 'video' ? 'videos' : 'pdfs'
-  const extension =
-    item.originalFilename?.split('.').pop()?.toLowerCase() ||
-    (item.contentType === 'video' ? 'mp4' : 'pdf')
+function safeFilePart(name: string) {
+  return name.replace(/[^a-zA-Z0-9._-]/g, '_')
+}
 
-  return `direct-uploads/${folder}/${teamId}-${item.version}-${Date.now()}-${index}.${extension}`
+function inferSubmissionName(fileName: string) {
+  return fileName
+    .replace(/\.[^.]+$/, '')
+    .replace(/[\-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function isPdf(file: File) {
+  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+}
+
+function formatFileSize(file: File) {
+  return `${(file.size / 1024 / 1024).toFixed(2)} MB`
+}
+
+function buildStoragePath(teamId: string, file: File, index: number, versionOrder: number) {
+  const extension = file.name.split('.').pop()?.toLowerCase() || 'pdf'
+  const baseName = file.name.replace(/\.[^.]+$/, '')
+  return `admin-uploads/pdfs/${teamId}-v${versionOrder}-${Date.now()}-${index}-${safeFilePart(baseName)}.${extension}`
 }
 
 export default function UploadPage() {
   const { checking, authorized } = useRequireRole(['admin'])
   const router = useRouter()
-
-  const [uploadMode, setUploadMode] = useState<UploadMode>('pdf')
-  const [defaultTeamName, setDefaultTeamName] = useState('')
-  const [defaultVersion, setDefaultVersion] = useState<UploadVersion>('before')
-  const [linkInput, setLinkInput] = useState('')
-  const [queue, setQueue] = useState<SubmissionQueueItem[]>([])
-  const [uploading, setUploading] = useState(false)
-
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const activeQueue = useMemo(
-    () => queue.filter((item) => item.contentType === uploadMode),
-    [queue, uploadMode]
-  )
+  const [queue, setQueue] = useState<PdfQueueItem[]>([])
+  const [defaultNotes, setDefaultNotes] = useState('')
+  const [uploading, setUploading] = useState(false)
 
   const queueSummary = useMemo(() => {
+    const ready = queue.filter((item) => item.status !== 'failed' && item.submissionName.trim()).length
+    const failed = queue.filter((item) => item.status === 'failed').length
+    const created = queue.filter((item) => item.status === 'success').length
+
     return {
-      total: activeQueue.length,
-      pdfCount: activeQueue.filter((item) => item.contentType === 'pdf').length,
-      videoCount: activeQueue.filter((item) => item.contentType === 'video').length,
-      readyCount: activeQueue.filter(
-        (item) => item.status !== 'failed' && hasResolvedTeamName(item, defaultTeamName)
-      ).length,
-      needsTeamCount: activeQueue.filter(
-        (item) => item.status !== 'failed' && !hasResolvedTeamName(item, defaultTeamName)
-      ).length,
+      total: queue.length,
+      ready,
+      failed,
+      created,
     }
-  }, [activeQueue, defaultTeamName])
+  }, [queue])
 
-  const appendQueueItems = (items: SubmissionQueueItem[]) => {
-    if (items.length === 0) return
+  const appendFiles = (files: FileList | null) => {
+    if (!files) return
 
-    const existing = new Set(activeQueue.map(getQueueDuplicateKey))
-    const uniqueItems = items.filter((item) => !existing.has(getQueueDuplicateKey(item)))
-
-    if (uniqueItems.length === 0) {
-      toast.error('These submissions are already in the queue')
+    const pdfFiles = Array.from(files).filter(isPdf)
+    if (pdfFiles.length === 0) {
+      toast.error('Choose PDF files')
       return
     }
 
-    if (uniqueItems.length < items.length) {
-      toast('Some duplicate submissions were skipped')
+    if (pdfFiles.length < files.length) {
+      toast('Non-PDF files were skipped')
     }
 
-    setQueue((prev) => [...prev, ...uniqueItems])
-  }
-
-  const handleFiles = (files: FileList | null) => {
-    const normalized = normalizeSubmissionFiles(files).filter(
-      (item) => item.contentType === uploadMode
-    )
-
-    if (normalized.length === 0) {
-      toast.error(uploadMode === 'pdf' ? 'Select PDF files' : 'Select video files')
-      return
-    }
-
-    appendQueueItems(
-      normalized.map((item) => ({
-        ...item,
-        teamName: item.teamName || defaultTeamName.trim(),
-        version: item.version || defaultVersion,
+    const existing = new Set(queue.map((item) => fileFingerprint(item.file)))
+    const newItems = pdfFiles
+      .filter((file) => !existing.has(fileFingerprint(file)))
+      .map((file, index): PdfQueueItem => ({
+        id: `${fileFingerprint(file)}-${Date.now()}-${index}`,
+        file,
+        submissionName: inferSubmissionName(file.name),
+        sourceLabel: file.name,
+        status: 'pending',
       }))
-    )
 
+    if (newItems.length === 0) {
+      toast.error('These PDFs are already in the queue')
+      return
+    }
+
+    setQueue((current) => [...current, ...newItems])
     if (inputRef.current) {
       inputRef.current.value = ''
     }
   }
 
-  const handleAddLinks = () => {
-    if (uploadMode !== 'video') {
-      return
-    }
-
-    const normalized = parseVideoLinkQueue(linkInput, {
-      teamName: defaultTeamName.trim(),
-      version: defaultVersion,
-    })
-
-    if (normalized.length === 0) {
-      toast.error('Paste at least one video link')
-      return
-    }
-
-    appendQueueItems(normalized)
-    setLinkInput('')
-  }
-
-  const updateQueueItem = (id: string, patch: Partial<SubmissionQueueItem>) => {
-    setQueue((prev) =>
-      prev.map((item) =>
+  const updateQueueItem = (id: string, patch: Partial<PdfQueueItem>) => {
+    setQueue((current) =>
+      current.map((item) =>
         item.id === id
           ? {
               ...item,
@@ -147,26 +128,25 @@ export default function UploadPage() {
     )
   }
 
-  const removeItem = (id: string) => {
-    setQueue((prev) => prev.filter((item) => item.id !== id))
+  const removeQueueItem = (id: string) => {
+    setQueue((current) => current.filter((item) => item.id !== id))
     if (inputRef.current) {
       inputRef.current.value = ''
     }
   }
 
   const clearQueue = () => {
-    setQueue((prev) => prev.filter((item) => item.contentType !== uploadMode))
-    setLinkInput('')
+    setQueue([])
     if (inputRef.current) {
       inputRef.current.value = ''
     }
   }
 
-  const createOrGetTeamId = async (resolvedTeamName: string): Promise<string> => {
+  const createOrGetTeamId = async (submissionName: string): Promise<string> => {
     const { data: existingTeam, error: existingError } = await supabase
       .from('teams')
       .select('team_id')
-      .eq('team_name', resolvedTeamName)
+      .eq('team_name', submissionName)
       .single()
 
     if (existingTeam?.team_id) {
@@ -174,163 +154,112 @@ export default function UploadPage() {
     }
 
     if (existingError && existingError.code !== 'PGRST116') {
-      throw new Error(`Failed to lookup team: ${resolvedTeamName}`)
+      throw new Error(`Could not look up ${submissionName}`)
     }
 
     const { data: newTeam, error: teamError } = await supabase
       .from('teams')
-      .insert({ team_name: resolvedTeamName })
+      .insert({ team_name: submissionName })
       .select('team_id')
       .single()
 
     if (teamError || !newTeam?.team_id) {
-      throw new Error(`Failed to create team: ${resolvedTeamName}`)
+      throw new Error(`Could not create ${submissionName}`)
     }
 
     return newTeam.team_id
   }
 
-  const createSubmissionForQueueItem = async (
-    item: SubmissionQueueItem,
+  const getNextVersionMetadata = async (teamId: string) => {
+    const { count, error } = await supabase
+      .from('decks')
+      .select('deck_id', { count: 'exact', head: true })
+      .eq('team_id', teamId)
+
+    if (error) {
+      throw new Error(error.message || 'Could not prepare version')
+    }
+
+    const existingCount = count || 0
+    const branchOrder = existingCount + 1
+
+    return {
+      branchName: getNextVersionName(existingCount),
+      branchOrder,
+      legacyVersion: branchOrder === 1 ? 'before' : 'after',
+    }
+  }
+
+  const createSubmission = async (
+    item: PdfQueueItem,
     index: number,
     teamCache: Map<string, string>
   ) => {
-    const resolvedTeamName = item.teamName.trim() || defaultTeamName.trim()
-
-    if (!resolvedTeamName) {
-      throw new Error('Team name is required')
+    const submissionName = item.submissionName.trim()
+    if (!submissionName) {
+      throw new Error('Submission name is required')
     }
 
-    const cachedTeamId = teamCache.get(resolvedTeamName)
-    const teamId = cachedTeamId || (await createOrGetTeamId(resolvedTeamName))
-    teamCache.set(resolvedTeamName, teamId)
+    const cachedTeamId = teamCache.get(submissionName)
+    const teamId = cachedTeamId || (await createOrGetTeamId(submissionName))
+    teamCache.set(submissionName, teamId)
 
-    if (item.sourceKind === 'file' && item.file) {
-      const storagePath = buildStoragePath(teamId, item, index)
-      const { error: uploadError } = await supabase.storage
-        .from('pitch-decks')
-        .upload(storagePath, item.file)
+    const versionMetadata = await getNextVersionMetadata(teamId)
+    const storagePath = buildStoragePath(teamId, item.file, index, versionMetadata.branchOrder)
 
-      if (uploadError) {
-        throw new Error(uploadError.message || 'Storage upload failed')
-      }
+    const { error: uploadError } = await supabase.storage
+      .from('pitch-decks')
+      .upload(storagePath, item.file)
 
-      const { data: urlData } = supabase.storage
-        .from('pitch-decks')
-        .getPublicUrl(storagePath)
-
-      const { data: deck, error: deckError } = await supabase
-        .from('decks')
-        .insert({
-          team_id: teamId,
-          version: item.version,
-          file_url: urlData.publicUrl,
-          status: 'uploaded',
-          requested_evaluation_mode: 'ai',
-          enable_visual_analysis: false,
-          content_type: item.contentType,
-          source_type: 'upload',
-        })
-        .select('deck_id')
-        .single()
-
-      if (deckError || !deck?.deck_id) {
-        throw new Error(deckError?.message || 'Failed to create submission row')
-      }
-
-      if (item.contentType === 'video') {
-        const { error: videoAssetError } = await supabase
-          .from('video_assets')
-          .insert({
-            deck_id: deck.deck_id,
-            source_type: 'upload',
-            source_url: urlData.publicUrl,
-            normalized_source_url: urlData.publicUrl,
-            storage_bucket: 'pitch-decks',
-            storage_path: storagePath,
-            original_filename: item.originalFilename || item.file.name,
-            mime_type: item.mimeType || item.file.type || 'video/mp4',
-            size_bytes: item.file.size,
-            provider: 'direct',
-          })
-
-        if (videoAssetError) {
-          throw new Error(videoAssetError.message || 'Failed to save video metadata')
-        }
-
-        authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
-          method: 'POST',
-        }).catch((error) => {
-          console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
-        })
-      } else {
-        authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
-          method: 'POST',
-        }).catch((error) => {
-          console.error(`Background extraction failed for ${deck.deck_id}:`, error)
-        })
-      }
-
-      return deck.deck_id
+    if (uploadError) {
+      throw new Error(uploadError.message || 'Storage upload failed')
     }
 
-    if (!item.normalizedUrl || !item.url) {
-      throw new Error('Video link is invalid')
-    }
+    const { data: urlData } = supabase.storage
+      .from('pitch-decks')
+      .getPublicUrl(storagePath)
 
     const { data: deck, error: deckError } = await supabase
       .from('decks')
       .insert({
         team_id: teamId,
-        version: item.version,
-        file_url: item.normalizedUrl,
+        version: versionMetadata.legacyVersion,
+        branch_name: versionMetadata.branchName,
+        branch_order: versionMetadata.branchOrder,
+        branch_notes: defaultNotes.trim() || null,
+        file_url: urlData.publicUrl,
         status: 'uploaded',
         requested_evaluation_mode: 'ai',
         enable_visual_analysis: false,
-        content_type: 'video',
-        source_type: 'external_url',
+        content_type: 'pdf',
+        source_type: 'upload',
       })
       .select('deck_id')
       .single()
 
     if (deckError || !deck?.deck_id) {
-      throw new Error(deckError?.message || 'Failed to create submission row')
+      throw new Error(deckError?.message || 'Could not create submission')
     }
 
-    const { error: videoAssetError } = await supabase
-      .from('video_assets')
-      .insert({
-        deck_id: deck.deck_id,
-        source_type: 'external_url',
-        source_url: item.url,
-        normalized_source_url: item.normalizedUrl,
-        original_filename: item.sourceLabel,
-        provider: detectVideoProvider(item.normalizedUrl),
-      })
-
-    if (videoAssetError) {
-      throw new Error(videoAssetError.message || 'Failed to save video metadata')
-    }
-
-    authFetch(`/api/decks/${deck.deck_id}/analyze-video`, {
+    authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
       method: 'POST',
     }).catch((error) => {
-      console.error(`Background video analysis failed for ${deck.deck_id}:`, error)
+      console.error(`Background extraction failed for ${deck.deck_id}:`, error)
     })
 
     return deck.deck_id
   }
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (activeQueue.length === 0) {
-      toast.error('Add at least one submission')
+    if (queue.length === 0) {
+      toast.error('Add at least one PDF')
       return
     }
 
-    if (queueSummary.readyCount === 0) {
-      toast.error('Add at least one ready submission before creating')
+    if (queueSummary.ready === 0) {
+      toast.error('Add a submission name before creating')
       return
     }
 
@@ -341,56 +270,49 @@ export default function UploadPage() {
       let firstSuccessfulDeckId: string | null = null
       let successCount = 0
 
-      for (let index = 0; index < activeQueue.length; index += 1) {
-        const item = activeQueue[index]
+      for (let index = 0; index < queue.length; index += 1) {
+        const item = queue[index]
 
-        if (item.status === 'failed') {
-          continue
-        }
+        if (item.status === 'failed') continue
 
-        if (!hasResolvedTeamName(item, defaultTeamName)) {
-          updateQueueItem(item.id, { status: 'failed', error: 'Team name is required' })
+        if (!item.submissionName.trim()) {
+          updateQueueItem(item.id, { status: 'failed', error: 'Submission name is required' })
           continue
         }
 
         updateQueueItem(item.id, { status: 'uploading', error: undefined })
 
         try {
-          const deckId = await createSubmissionForQueueItem(item, index, teamCache)
-          if (!firstSuccessfulDeckId) {
-            firstSuccessfulDeckId = deckId
-          }
+          const deckId = await createSubmission(item, index, teamCache)
+          firstSuccessfulDeckId ||= deckId
           successCount += 1
-          updateQueueItem(item.id, {
-            status: item.contentType === 'video' ? 'processing' : 'success',
-            deckId,
-          })
+          updateQueueItem(item.id, { status: 'success', deckId })
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Failed to create submission'
-          updateQueueItem(item.id, { status: 'failed', error: message })
+          updateQueueItem(item.id, {
+            status: 'failed',
+            error: error instanceof Error ? error.message : 'Could not create submission',
+          })
         }
       }
 
-      if (successCount === 1 && activeQueue.length === 1 && firstSuccessfulDeckId) {
+      if (successCount === 1 && queue.length === 1 && firstSuccessfulDeckId) {
         router.push(`/decks/${firstSuccessfulDeckId}/assign`)
         return
       }
 
       if (successCount > 0) {
         toast.success(`Created ${successCount} submission${successCount === 1 ? '' : 's'}`)
+        router.push('/submissions')
       } else {
         toast.error('No submissions were created')
       }
-    } catch (error) {
-      console.error('Upload error:', error)
-      toast.error('Failed to create submissions')
     } finally {
       setUploading(false)
     }
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening upload" />
   }
 
   if (!authorized) {
@@ -398,236 +320,216 @@ export default function UploadPage() {
   }
 
   return (
-    <div className="trieval-page">
-      <div className="trieval-container max-w-5xl space-y-8">
-        <div>
-          <p className="trieval-pill">Intake</p>
-          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Upload materials</h1>
-          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
-            Default mode is PDF. Switch to video only when you need to upload a video pitch or paste video links.
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(760px,1.12fr)]">
+        <section className="flex min-h-[700px] flex-col justify-between rounded-[36px] bg-[#0e0f0c] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]">
+          <div>
+            <p className="text-sm font-black text-[#9fe870]">Admin intake</p>
+            <h1 className="mt-8 max-w-[760px] text-6xl font-black leading-[0.9] tracking-normal md:text-7xl">
+              Add pitch PDFs for testing or operations.
+            </h1>
+            <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
+              Admin upload is for controlled intake. Add one PDF to test the evaluation path, or add multiple PDFs when preparing a batch.
+            </p>
+          </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Create Submissions</CardTitle>
-            <CardDescription>
-              Start with the material type, then add files. Video links appear only in video mode.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="space-y-2">
-                <Label>Material Type</Label>
-                <div className="inline-flex rounded-full border border-[rgba(14,15,12,0.12)] bg-white p-1">
-                  <button
-                    type="button"
-                    onClick={() => setUploadMode('pdf')}
-                    className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                      uploadMode === 'pdf'
-                        ? 'bg-[#0e0f0c] text-white'
-                        : 'text-[#0e0f0c] hover:bg-[#e2f6d5]'
-                    }`}
-                  >
-                    PDF
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUploadMode('video')}
-                    className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                      uploadMode === 'video'
-                        ? 'bg-[#0e0f0c] text-white'
-                        : 'text-[#0e0f0c] hover:bg-[#e2f6d5]'
-                    }`}
-                  >
-                    Video
-                  </button>
-                </div>
+          <div className="space-y-3">
+            {[
+              ['1', 'Choose PDF files'],
+              ['2', 'Confirm submission names'],
+              ['3', 'Create records and extract text'],
+            ].map(([number, text]) => (
+              <div
+                key={number}
+                className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/[0.02] px-5 py-5 text-base font-black text-white/75"
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
+                  {number}
+                </span>
+                <span>{text}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Card className="rounded-[36px] bg-white">
+          <CardContent className="p-7 md:p-10 xl:p-12">
+            <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <p className="text-sm font-black uppercase text-[#454745]">PDF upload</p>
+                <h2 className="mt-3 text-4xl font-black leading-none tracking-normal md:text-5xl">
+                  Create admin submissions
+                </h2>
+                <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
+                  This page creates PDF submissions for admin intake, demo preparation, and evaluation testing.
+                </p>
               </div>
 
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-[18px] bg-[#f6f8f3] px-4 py-3">
+                  <div className="text-xs font-black uppercase text-[#545752]">Queued</div>
+                  <div className="mt-1 text-2xl font-black">{queueSummary.total}</div>
+                </div>
+                <div className="rounded-[18px] bg-[#e2f6d5] px-4 py-3">
+                  <div className="text-xs font-black uppercase text-[#163300]">Ready</div>
+                  <div className="mt-1 text-2xl font-black">{queueSummary.ready}</div>
+                </div>
+                <div className="rounded-[18px] bg-[#f6f8f3] px-4 py-3">
+                  <div className="text-xs font-black uppercase text-[#545752]">Created</div>
+                  <div className="mt-1 text-2xl font-black">{queueSummary.created}</div>
+                </div>
+              </div>
+            </div>
+
+            <form className="space-y-8" onSubmit={handleSubmit}>
               <input
                 ref={inputRef}
                 type="file"
-                accept={
-                  uploadMode === 'pdf'
-                    ? 'application/pdf,.pdf'
-                    : 'video/*,.mp4,.mov,.webm,.m4v'
-                }
+                accept="application/pdf,.pdf"
                 multiple
                 className="hidden"
-                onChange={(event) => handleFiles(event.target.files)}
+                onChange={(event) => appendFiles(event.target.files)}
               />
 
-              <div className="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" onClick={() => inputRef.current?.click()}>
-                  {uploadMode === 'pdf' ? 'Choose PDF Files' : 'Choose Video Files'}
-                </Button>
-                <span className="text-sm text-gray-600">
-                  {uploadMode === 'pdf'
-                    ? 'Upload one or more pitch decks.'
-                    : 'Upload one or more video pitches.'}
-                </span>
-                {activeQueue.length > 0 && (
-                  <Button type="button" variant="outline" size="sm" onClick={clearQueue}>
-                    Clear Queue
-                  </Button>
-                )}
+              <button
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                className="flex min-h-[150px] w-full items-center justify-between gap-6 rounded-[30px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] p-6 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+              >
+                <div>
+                  <div className="flex items-center gap-3 text-2xl font-black">
+                    <FileText className="size-7" />
+                    Choose PDF files
+                  </div>
+                  <p className="mt-3 max-w-xl text-sm font-bold leading-6 text-[#454745]">
+                    Select one PDF for a test upload or multiple PDFs for an admin intake batch.
+                  </p>
+                </div>
+                <div className="grid size-16 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
+                  <UploadCloud className="size-7" />
+                </div>
+              </button>
+
+              <div className="space-y-3">
+                <Label htmlFor="admin-notes" className="text-base font-black">
+                  Admin notes
+                </Label>
+                <Textarea
+                  id="admin-notes"
+                  value={defaultNotes}
+                  onChange={(event) => setDefaultNotes(event.target.value)}
+                  placeholder="Optional internal context for these uploaded PDFs."
+                  rows={3}
+                  className="rounded-[24px] px-5 py-4 text-base font-semibold"
+                />
               </div>
 
-              {uploadMode === 'video' && (
-                <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px]">
-                  <div className="space-y-2">
-                    <Label htmlFor="upload-links">Paste Video Links</Label>
-                    <Textarea
-                      id="upload-links"
-                      value={linkInput}
-                      onChange={(event) => setLinkInput(event.target.value)}
-                      rows={4}
-                      placeholder={'https://www.youtube.com/watch?v=...\nhttps://example.com/demo.mp4'}
-                    />
-                    <p className="text-xs text-gray-500">
-                      Paste one link per line. Edit team names in the queue below.
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="upload-default-team">Default Team Name (Optional)</Label>
-                      <Input
-                        id="upload-default-team"
-                        value={defaultTeamName}
-                        onChange={(event) => setDefaultTeamName(event.target.value)}
-                        placeholder="Used when a row has no team name"
-                      />
+              {queue.length > 0 && (
+                <section className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="grid size-10 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+                        <ListChecks className="size-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-black">Upload queue</h3>
+                        <p className="text-sm font-semibold text-[#454745]">
+                          Confirm names before creating submissions.
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label>Default Version</Label>
-                      <Select
-                        value={defaultVersion}
-                        onValueChange={(value) => setDefaultVersion(value as UploadVersion)}
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select version" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="before">Before</SelectItem>
-                          <SelectItem value="after">After</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <Button type="button" variant="outline" onClick={handleAddLinks} className="w-full">
-                      Add Links
+                    <Button type="button" variant="outline" onClick={clearQueue} disabled={uploading}>
+                      Clear queue
                     </Button>
                   </div>
-                </div>
-              )}
 
-              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
-                <span>{queueSummary.total} queued</span>
-                <span>{queueSummary.pdfCount} PDF</span>
-                <span>{queueSummary.videoCount} video</span>
-                <span>{queueSummary.readyCount} ready</span>
-                {queueSummary.needsTeamCount > 0 && <span>{queueSummary.needsTeamCount} need team names</span>}
-              </div>
-
-              {activeQueue.length > 0 && (
-                <div className="overflow-hidden rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white">
-                  <div className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] gap-3 border-b border-[rgba(14,15,12,0.08)] bg-[#e2f6d5] px-4 py-3 text-xs font-bold uppercase text-[#163300]">
-                    <div>Type</div>
-                    <div>Source</div>
-                    <div>Team</div>
-                    <div>Version</div>
-                    <div>Status</div>
-                    <div />
-                  </div>
-                  <div className="max-h-[420px] overflow-y-auto divide-y">
-                    {activeQueue.map((item) => (
+                  <div className="space-y-3">
+                    {queue.map((item) => (
                       <div
                         key={item.id}
-                        className="grid grid-cols-[100px_minmax(0,1fr)_minmax(180px,220px)_120px_110px_90px] items-center gap-3 px-4 py-3"
+                        className="grid gap-4 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 lg:grid-cols-[minmax(0,1fr)_220px_110px]"
                       >
-                        <div>
-                          <Badge variant="outline">{formatContentTypeLabel(item.contentType)}</Badge>
-                        </div>
-                        <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold text-[#0e0f0c]">
-                            {item.sourceLabel}
+                        <div className="space-y-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
+                              PDF
+                            </Badge>
+                            <span className="truncate text-sm font-bold text-[#454745]">
+                              {item.sourceLabel} · {formatFileSize(item.file)}
+                            </span>
+                          </div>
+                          <div className="space-y-2">
+                            <Label className="text-sm font-black">Submission name</Label>
+                            <Input
+                              value={item.submissionName}
+                              disabled={uploading}
+                              onChange={(event) =>
+                                updateQueueItem(item.id, {
+                                  submissionName: event.target.value,
+                                  status: 'pending',
+                                  error: undefined,
+                                })
+                              }
+                              placeholder="Company or project name"
+                              className="h-12 rounded-2xl px-4 font-semibold"
+                            />
                           </div>
                           {item.error && (
-                            <div className="mt-1 text-xs text-red-600">{item.error}</div>
+                            <p className="text-sm font-bold text-red-600">{item.error}</p>
                           )}
                         </div>
-                        <Input
-                          value={item.teamName}
-                          className={!hasResolvedTeamName(item, defaultTeamName) ? 'border-red-300 focus-visible:ring-red-200' : undefined}
-                          onChange={(event) =>
-                            updateQueueItem(item.id, {
-                              teamName: event.target.value,
-                              status: 'pending',
-                              error: undefined,
-                            })
-                          }
-                          placeholder="Team name"
-                        />
-                        <Select
-                          value={item.version}
-                          onValueChange={(value) =>
-                            updateQueueItem(item.id, {
-                              version: value as UploadVersion,
-                              status: 'pending',
-                            })
-                          }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Version" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="before">Before</SelectItem>
-                            <SelectItem value="after">After</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <div>
-                          <Badge
-                            variant={
-                              !hasResolvedTeamName(item, defaultTeamName)
-                                ? 'secondary'
-                                : item.status === 'failed'
-                                  ? 'destructive'
-                                  : item.status === 'success'
-                                    ? 'default'
-                                    : 'outline'
-                            }
-                          >
-                            {!hasResolvedTeamName(item, defaultTeamName) ? 'needs team' : item.status}
-                          </Badge>
+
+                        <div className="rounded-[18px] bg-white p-4">
+                          <div className="text-xs font-black uppercase text-[#545752]">Version</div>
+                          <div className="mt-2 text-lg font-black">Automatic</div>
+                          <p className="mt-1 text-xs font-semibold leading-5 text-[#454745]">
+                            Existing submission names receive the next version.
+                          </p>
                         </div>
-                        <div className="text-right">
+
+                        <div className="flex items-start justify-between gap-3 lg:flex-col lg:items-end">
+                          <Badge
+                            variant={item.status === 'failed' ? 'destructive' : item.status === 'success' ? 'default' : 'outline'}
+                            className="rounded-full px-3 py-1 font-black"
+                          >
+                            {item.status === 'uploading' ? 'creating' : item.status}
+                          </Badge>
                           <Button
                             type="button"
                             variant="outline"
                             size="sm"
-                            onClick={() => removeItem(item.id)}
+                            onClick={() => removeQueueItem(item.id)}
                             disabled={uploading}
+                            aria-label={`Remove ${item.sourceLabel}`}
                           >
-                            Remove
+                            <X className="size-4" />
                           </Button>
                         </div>
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
 
-              <div className="border-t border-[rgba(14,15,12,0.12)] pt-5">
+              <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
                 <Button
                   type="submit"
-                  disabled={uploading || activeQueue.length === 0 || queueSummary.readyCount === 0}
+                  disabled={uploading || queue.length === 0 || queueSummary.ready === 0}
+                  className="h-14 px-8 text-base"
                 >
                   {uploading
-                    ? 'Creating Submissions...'
-                    : activeQueue.length === 1
-                      ? `Create ${uploadMode === 'pdf' ? 'PDF' : 'Video'} Submission`
-                      : `Create ${uploadMode === 'pdf' ? 'PDF' : 'Video'} Submissions`}
+                    ? 'Creating submissions...'
+                    : queue.length === 1
+                      ? 'Create and assign'
+                      : 'Create submissions'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => router.push('/submissions')}
+                  className="h-14 px-8 text-base"
+                >
+                  View submissions
                 </Button>
               </div>
             </form>

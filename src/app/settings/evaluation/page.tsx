@@ -14,6 +14,7 @@ import { toast } from 'sonner'
 import { Plus, Save, RotateCcw, Loader2 } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
+import { PageLoader } from '@/components/page-loader'
 
 export default function EvaluationSettingsPage() {
   const { checking, authorized } = useRequireRole(['admin'])
@@ -218,7 +219,7 @@ export default function EvaluationSettingsPage() {
   }
 
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return <PageLoader label="Opening settings" />
   }
 
   if (!authorized) {
@@ -226,14 +227,7 @@ export default function EvaluationSettingsPage() {
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#9fe870]" />
-          <span className="text-lg font-semibold text-[#0e0f0c]">Loading settings...</span>
-        </div>
-      </div>
-    )
+    return <PageLoader label="Loading settings" />
   }
 
   return (

@@ -12,6 +12,7 @@ import {
   type ComparisonTrack,
 } from '@/lib/comparison-track'
 import { isKnownLLMProvider } from '@/lib/llm-providers'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
 
 /** @deprecated - use getPanelName(index) for dynamic N-judge support */
 export const COMPARISON_GROUP_PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
@@ -252,6 +253,7 @@ export async function fetchComparisonGroupSummary(
 
   const decks = (decksData || []) as DeckRow[]
   const deckIds = decks.map((deck) => deck.deck_id)
+  const evaluationSummaries = await fetchAdminDeckEvaluationSummaries(db, deckIds)
 
   let evaluations: EvaluationRow[] = []
   let videoAnalyses: VideoAnalysisRow[] = []
@@ -303,6 +305,7 @@ export async function fetchComparisonGroupSummary(
   const deckSummaries: ComparisonDeckSummary[] = decks.map((deck) => {
     const team = asSingle(deck.teams)
     const deckEvaluations = evaluationsByDeck.get(deck.deck_id) || []
+    const evaluationSummary = evaluationSummaries.get(deck.deck_id)
     const videoAnalysis = videoAnalysisByDeck.get(deck.deck_id)
 
     let scoreTotal = 0
@@ -319,10 +322,16 @@ export async function fetchComparisonGroupSummary(
       }
     }
 
-    const evaluationsCount = deckEvaluations.length
-    const averageScore = evaluationsCount > 0
-      ? Number((scoreTotal / evaluationsCount).toFixed(2))
-      : null
+    const evaluationsCount = evaluationSummary?.evaluation_count ?? deckEvaluations.length
+    const averageScore = evaluationSummary
+      ? evaluationSummary.average_score
+      : evaluationsCount > 0
+        ? Number((scoreTotal / evaluationsCount).toFixed(2))
+        : null
+    const resolvedPassVotes = evaluationSummary?.pass_count ?? passVotes
+    const resolvedFailVotes = evaluationSummary
+      ? Math.max(evaluationsCount - resolvedPassVotes, 0)
+      : failVotes
 
     return {
       deck_id: deck.deck_id,
@@ -336,9 +345,9 @@ export async function fetchComparisonGroupSummary(
       created_at: deck.created_at,
       evaluations_count: evaluationsCount,
       average_score: averageScore,
-      pass_votes: passVotes,
-      fail_votes: failVotes,
-      pass_rate: `${passVotes}/${evaluationsCount || 0}`,
+      pass_votes: resolvedPassVotes,
+      fail_votes: resolvedFailVotes,
+      pass_rate: evaluationSummary?.pass_rate || `${resolvedPassVotes}/${evaluationsCount || 0}`,
       rank: null,
       video_analysis_status: videoAnalysis?.status || null,
       video_analysis_summary: videoAnalysis?.summary || null,
@@ -381,7 +390,7 @@ export async function fetchComparisonGroupSummary(
     evaluating: rankedDecks.filter((deck) => deck.status === 'evaluating').length,
     completed: rankedDecks.filter((deck) => deck.status === 'completed').length,
     failed: rankedDecks.filter((deck) => deck.status === 'failed').length,
-    total_evaluations: evaluations.length,
+    total_evaluations: rankedDecks.reduce((sum, deck) => sum + deck.evaluations_count, 0),
   }
 
   return {

@@ -101,6 +101,60 @@ CREATE TABLE public.comparison_groups (
   CONSTRAINT comparison_groups_pkey PRIMARY KEY (group_id),
   CONSTRAINT comparison_groups_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id)
 );
+CREATE TABLE public.custom_judges (
+  custom_judge_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  owner_user_id uuid NOT NULL,
+  team_id uuid,
+  source_judge_id character varying,
+  name text NOT NULL,
+  title text,
+  firm text,
+  expertise text,
+  personality text,
+  investment_strategy text,
+  years_in_vc integer,
+  traits jsonb NOT NULL DEFAULT '{}'::jsonb,
+  authoring_mode text NOT NULL DEFAULT 'form'::text CHECK (authoring_mode = ANY (ARRAY['form'::text, 'prompt'::text])),
+  prompt_override text,
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['draft'::text, 'active'::text, 'archived'::text])),
+  is_default_pool boolean NOT NULL DEFAULT true,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT custom_judges_pkey PRIMARY KEY (custom_judge_id),
+  CONSTRAINT custom_judges_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
+  CONSTRAINT custom_judges_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
+  CONSTRAINT custom_judges_source_judge_id_fkey FOREIGN KEY (source_judge_id) REFERENCES public.judges(judge_id)
+);
+CREATE TABLE public.deck_ocr_pages (
+  page_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  job_id uuid NOT NULL,
+  deck_id uuid NOT NULL,
+  page_number integer NOT NULL CHECK (page_number >= 1),
+  ocr_markdown text NOT NULL DEFAULT ''::text,
+  raw_output jsonb NOT NULL DEFAULT '{}'::jsonb,
+  confidence numeric,
+  image_metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT deck_ocr_pages_pkey PRIMARY KEY (page_id),
+  CONSTRAINT deck_ocr_pages_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.deck_parse_jobs(job_id),
+  CONSTRAINT deck_ocr_pages_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
+);
+CREATE TABLE public.deck_parse_jobs (
+  job_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  deck_id uuid NOT NULL,
+  provider character varying NOT NULL DEFAULT 'modal-deepseek-ocr'::character varying,
+  provider_job_id text,
+  status character varying NOT NULL DEFAULT 'queued'::character varying CHECK (status::text = ANY (ARRAY['queued'::character varying, 'running'::character varying, 'completed'::character varying, 'failed'::character varying]::text[])),
+  page_count integer,
+  combined_markdown text,
+  error_message text,
+  started_at timestamp with time zone,
+  completed_at timestamp with time zone,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT deck_parse_jobs_pkey PRIMARY KEY (job_id),
+  CONSTRAINT deck_parse_jobs_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
+);
 CREATE TABLE public.decks (
   deck_id uuid NOT NULL DEFAULT gen_random_uuid(),
   team_id uuid,
@@ -128,36 +182,112 @@ CREATE TABLE public.decks (
   CONSTRAINT decks_comparison_group_id_fkey FOREIGN KEY (comparison_group_id) REFERENCES public.comparison_groups(group_id),
   CONSTRAINT decks_branch_created_from_deck_id_fkey FOREIGN KEY (branch_created_from_deck_id) REFERENCES public.decks(deck_id)
 );
-CREATE TABLE public.deck_parse_jobs (
+CREATE TABLE public.evaluation_evidence (
+  evidence_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  job_id uuid NOT NULL UNIQUE,
+  deck_id uuid NOT NULL,
+  deck_summary text,
+  structured_evidence jsonb NOT NULL DEFAULT '{}'::jsonb,
+  research_evidence jsonb,
+  research_sources jsonb NOT NULL DEFAULT '[]'::jsonb,
+  sanitized_evidence_text text NOT NULL DEFAULT ''::text,
+  prompt_injection_findings jsonb NOT NULL DEFAULT '[]'::jsonb,
+  raw_model_output jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_evidence_pkey PRIMARY KEY (evidence_id),
+  CONSTRAINT evaluation_evidence_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.evaluation_jobs(job_id),
+  CONSTRAINT evaluation_evidence_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
+);
+CREATE TABLE public.evaluation_job_events (
+  event_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  job_id uuid NOT NULL,
+  step text NOT NULL CHECK (step = ANY (ARRAY['preparing'::text, 'reading_deck'::text, 'researching'::text, 'reviewing'::text, 'building_report'::text, 'completed'::text, 'failed'::text])),
+  status text NOT NULL DEFAULT 'running'::text CHECK (status = ANY (ARRAY['pending'::text, 'running'::text, 'completed'::text, 'failed'::text])),
+  message text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_job_events_pkey PRIMARY KEY (event_id),
+  CONSTRAINT evaluation_job_events_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.evaluation_jobs(job_id)
+);
+CREATE TABLE public.evaluation_jobs (
   job_id uuid NOT NULL DEFAULT gen_random_uuid(),
   deck_id uuid NOT NULL,
-  provider character varying NOT NULL DEFAULT 'modal-deepseek-ocr'::character varying,
-  provider_job_id text,
-  status character varying NOT NULL DEFAULT 'queued'::character varying CHECK (status::text = ANY (ARRAY['queued'::character varying, 'running'::character varying, 'completed'::character varying, 'failed'::character varying]::text[])),
-  page_count integer,
-  combined_markdown text,
+  team_id uuid NOT NULL,
+  created_by_user_id uuid NOT NULL,
+  mode text NOT NULL DEFAULT 'standard'::text CHECK (mode = ANY (ARRAY['standard'::text, 'research'::text])),
+  status text NOT NULL DEFAULT 'queued'::text CHECK (status = ANY (ARRAY['queued'::text, 'running'::text, 'completed'::text, 'failed'::text, 'partial'::text])),
+  current_step text NOT NULL DEFAULT 'preparing'::text CHECK (current_step = ANY (ARRAY['preparing'::text, 'reading_deck'::text, 'researching'::text, 'reviewing'::text, 'building_report'::text, 'completed'::text, 'failed'::text])),
+  selected_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  avoid_previous_judges boolean NOT NULL DEFAULT false,
+  user_notes text,
+  rubric_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
+  prompt_snapshot text,
+  model_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
   error_message text,
   started_at timestamp with time zone,
   completed_at timestamp with time zone,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
-  CONSTRAINT deck_parse_jobs_pkey PRIMARY KEY (job_id),
-  CONSTRAINT deck_parse_jobs_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
+  CONSTRAINT evaluation_jobs_pkey PRIMARY KEY (job_id),
+  CONSTRAINT evaluation_jobs_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id),
+  CONSTRAINT evaluation_jobs_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
+  CONSTRAINT evaluation_jobs_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id)
 );
-CREATE TABLE public.deck_ocr_pages (
-  page_id uuid NOT NULL DEFAULT gen_random_uuid(),
-  job_id uuid NOT NULL,
-  deck_id uuid NOT NULL,
-  page_number integer NOT NULL CHECK (page_number >= 1),
-  ocr_markdown text NOT NULL DEFAULT ''::text,
-  raw_output jsonb NOT NULL DEFAULT '{}'::jsonb,
-  confidence numeric,
-  image_metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
+CREATE TABLE public.evaluation_prompt_versions (
+  prompt_version_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  owner_user_id uuid NOT NULL,
+  team_id uuid,
+  source_type text NOT NULL DEFAULT 'custom'::text CHECK (source_type = ANY (ARRAY['system'::text, 'clone'::text, 'custom'::text])),
+  name text NOT NULL,
+  description text,
+  prompt_template text NOT NULL,
+  visual_prompt_template text,
+  guidance_prompt text NOT NULL DEFAULT ''::text,
+  status text NOT NULL DEFAULT 'draft'::text CHECK (status = ANY (ARRAY['draft'::text, 'active'::text, 'archived'::text])),
+  is_default boolean NOT NULL DEFAULT false,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
-  CONSTRAINT deck_ocr_pages_pkey PRIMARY KEY (page_id),
-  CONSTRAINT deck_ocr_pages_job_page_key UNIQUE (job_id, page_number),
-  CONSTRAINT deck_ocr_pages_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.deck_parse_jobs(job_id),
-  CONSTRAINT deck_ocr_pages_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id)
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_prompt_versions_pkey PRIMARY KEY (prompt_version_id),
+  CONSTRAINT evaluation_prompt_versions_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
+  CONSTRAINT evaluation_prompt_versions_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id)
+);
+CREATE TABLE public.evaluation_reports (
+  report_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  job_id uuid NOT NULL UNIQUE,
+  deck_id uuid NOT NULL,
+  team_id uuid NOT NULL,
+  average_score numeric NOT NULL DEFAULT 0,
+  pass_count integer NOT NULL DEFAULT 0,
+  reviewer_count integer NOT NULL DEFAULT 0,
+  pass_rate numeric NOT NULL DEFAULT 0,
+  decision text NOT NULL DEFAULT 'not_recommended'::text CHECK (decision = ANY (ARRAY['recommended'::text, 'not_recommended'::text, 'partial'::text])),
+  criteria_averages jsonb NOT NULL DEFAULT '{}'::jsonb,
+  strengths jsonb NOT NULL DEFAULT '[]'::jsonb,
+  concerns jsonb NOT NULL DEFAULT '[]'::jsonb,
+  recommendations jsonb NOT NULL DEFAULT '[]'::jsonb,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_reports_pkey PRIMARY KEY (report_id),
+  CONSTRAINT evaluation_reports_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.evaluation_jobs(job_id),
+  CONSTRAINT evaluation_reports_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id),
+  CONSTRAINT evaluation_reports_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id)
+);
+CREATE TABLE public.evaluation_rubric_versions (
+  rubric_version_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  owner_user_id uuid NOT NULL,
+  team_id uuid,
+  source_type text NOT NULL DEFAULT 'custom'::text CHECK (source_type = ANY (ARRAY['system'::text, 'clone'::text, 'custom'::text])),
+  source_rubric_group_id uuid,
+  name text NOT NULL,
+  description text,
+  metrics jsonb NOT NULL DEFAULT '[]'::jsonb,
+  rejection_reasons jsonb NOT NULL DEFAULT '[]'::jsonb,
+  status text NOT NULL DEFAULT 'draft'::text CHECK (status = ANY (ARRAY['draft'::text, 'active'::text, 'archived'::text])),
+  is_default boolean NOT NULL DEFAULT false,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_rubric_versions_pkey PRIMARY KEY (rubric_version_id),
+  CONSTRAINT evaluation_rubric_versions_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
+  CONSTRAINT evaluation_rubric_versions_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
+  CONSTRAINT evaluation_rubric_versions_source_rubric_group_id_fkey FOREIGN KEY (source_rubric_group_id) REFERENCES public.rubric_groups(group_id)
 );
 CREATE TABLE public.evaluations (
   evaluation_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -232,6 +362,32 @@ CREATE TABLE public.profiles (
   CONSTRAINT profiles_pkey PRIMARY KEY (user_id),
   CONSTRAINT profiles_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
 );
+CREATE TABLE public.reviewer_evaluations (
+  reviewer_evaluation_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  report_id uuid NOT NULL,
+  job_id uuid NOT NULL,
+  judge_id text,
+  overall_score numeric NOT NULL DEFAULT 0,
+  pass_fail boolean NOT NULL DEFAULT false,
+  recommend_vote text CHECK (recommend_vote = ANY (ARRAY['Y'::text, 'N'::text])),
+  criterion_scores jsonb NOT NULL DEFAULT '{}'::jsonb,
+  criterion_reasoning jsonb NOT NULL DEFAULT '{}'::jsonb,
+  comments text,
+  pros jsonb NOT NULL DEFAULT '[]'::jsonb,
+  cons jsonb NOT NULL DEFAULT '[]'::jsonb,
+  recommendations jsonb NOT NULL DEFAULT '[]'::jsonb,
+  rejection_reasons jsonb NOT NULL DEFAULT '[]'::jsonb,
+  prompt_used text,
+  raw_response jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  custom_judge_id uuid,
+  judge_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
+  CONSTRAINT reviewer_evaluations_pkey PRIMARY KEY (reviewer_evaluation_id),
+  CONSTRAINT reviewer_evaluations_report_id_fkey FOREIGN KEY (report_id) REFERENCES public.evaluation_reports(report_id),
+  CONSTRAINT reviewer_evaluations_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.evaluation_jobs(job_id),
+  CONSTRAINT reviewer_evaluations_judge_id_fkey FOREIGN KEY (judge_id) REFERENCES public.judges(judge_id),
+  CONSTRAINT reviewer_evaluations_custom_judge_id_fkey FOREIGN KEY (custom_judge_id) REFERENCES public.custom_judges(custom_judge_id)
+);
 CREATE TABLE public.rubric_groups (
   group_id uuid NOT NULL DEFAULT gen_random_uuid(),
   name character varying NOT NULL,
@@ -250,6 +406,25 @@ CREATE TABLE public.rubrics (
   is_active boolean DEFAULT false,
   created_at timestamp without time zone DEFAULT now(),
   CONSTRAINT rubrics_pkey PRIMARY KEY (rubric_id)
+);
+CREATE TABLE public.team_evaluation_preferences (
+  preference_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  team_id uuid,
+  owner_user_id uuid NOT NULL,
+  default_rubric_version_id uuid,
+  default_prompt_version_id uuid,
+  advanced_research_default boolean NOT NULL DEFAULT false,
+  reviewer_selection_default text NOT NULL DEFAULT 'random'::text CHECK (reviewer_selection_default = ANY (ARRAY['random'::text, 'manual'::text])),
+  default_system_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  default_custom_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  avoid_previous_judges_default boolean NOT NULL DEFAULT false,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT team_evaluation_preferences_pkey PRIMARY KEY (preference_id),
+  CONSTRAINT team_evaluation_preferences_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
+  CONSTRAINT team_evaluation_preferences_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
+  CONSTRAINT team_evaluation_preferences_default_rubric_version_id_fkey FOREIGN KEY (default_rubric_version_id) REFERENCES public.evaluation_rubric_versions(rubric_version_id),
+  CONSTRAINT team_evaluation_preferences_default_prompt_version_id_fkey FOREIGN KEY (default_prompt_version_id) REFERENCES public.evaluation_prompt_versions(prompt_version_id)
 );
 CREATE TABLE public.teams (
   team_id uuid NOT NULL DEFAULT gen_random_uuid(),
