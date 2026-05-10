@@ -1,39 +1,36 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
 import { PromptEditor } from '@/components/prompt-editor'
-import { LLMProviderSelector } from '@/components/llm-provider-selector'
 import { RubricGroupSelector } from '@/components/rubric-group-selector'
-import { EvaluationMetric, LLMProvider, RubricGroup } from '@/lib/types'
 import { Textarea } from '@/components/ui/textarea'
-import { toast } from 'sonner'
-import { Plus, Save, RotateCcw, Loader2 } from 'lucide-react'
+import { EvaluationMetric, RubricGroup } from '@/lib/types'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
+import { toast } from 'sonner'
+import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal } from 'lucide-react'
+
+type Tab = 'rubric' | 'prompts' | 'guidance'
 
 export default function EvaluationSettingsPage() {
   const { checking, authorized } = useRequireRole(['admin'])
-  const [activeTab, setActiveTab] = useState<'rubric' | 'model' | 'prompts'>('rubric')
+  const [tab, setTab] = useState<Tab>('rubric')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')
   const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
-  const [defaultLlmProvider, setDefaultLlmProvider] = useState<LLMProvider>('openai-gpt4')
   const [guidancePrompt, setGuidancePrompt] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
-  const [hasChanges, setHasChanges] = useState(false)
   const [rubricGroups, setRubricGroups] = useState<RubricGroup[]>([])
   const [activeRubricGroupId, setActiveRubricGroupId] = useState<string | null>(null)
 
-  // Load settings on mount
   useEffect(() => {
-    if (!authorized) return
-    loadSettings()
+    if (authorized) loadSettings()
   }, [authorized])
 
   const loadSettings = async () => {
@@ -50,7 +47,6 @@ export default function EvaluationSettingsPage() {
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
       setVisualPromptTemplate(data.visualPromptTemplate || '')
-      setDefaultLlmProvider(data.defaultLlmProvider || 'openai-gpt4')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(data.activeRubricGroupId || null)
 
@@ -58,8 +54,6 @@ export default function EvaluationSettingsPage() {
         const groupsData = await groupsRes.json()
         setRubricGroups(groupsData.groups || [])
       }
-
-      setHasChanges(false)
     } catch (error) {
       console.error('Error loading settings:', error)
       toast.error('Failed to load settings')
@@ -68,92 +62,76 @@ export default function EvaluationSettingsPage() {
     }
   }
 
-  const saveSettings = async () => {
-    // Validate weights
-    const totalWeight = metrics.reduce((sum, m) => sum + m.weight, 0)
-    if (Math.abs(totalWeight - 100) > 0.01) {
-      toast.error('Weights must sum to exactly 100%')
-      return
-    }
-
-    // Validate metrics count
-    if (metrics.length === 0) {
-      toast.error('At least 1 metric is required')
-      return
-    }
-
-    if (metrics.length > 15) {
-      toast.error('Maximum 15 metrics allowed')
-      return
-    }
-
-    // Validate prompt
-    if (!promptTemplate.includes('{{criteria_list}}')) {
-      toast.error('Prompt template must include {{criteria_list}} placeholder')
-      return
-    }
-
-    if (!visualPromptTemplate.includes('{{deck_content}}')) {
-      toast.error('Visual analysis prompt must include {{deck_content}} placeholder')
-      return
-    }
-
+  const callSave = async (payload: Record<string, unknown>, successMsg: string) => {
     setSaving(true)
     try {
       const response = await authFetch('/api/settings/evaluation', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          metrics,
-          promptTemplate,
-          visualPromptTemplate,
-          defaultLlmProvider,
-          guidancePrompt,
-        }),
+        body: JSON.stringify(payload),
       })
-
       if (!response.ok) {
         const error = await response.json()
-        throw new Error(error.error || 'Failed to save settings')
+        throw new Error(error.error || 'Failed to save')
       }
-
-      toast.success('Settings saved successfully!')
-      setHasChanges(false)
+      toast.success(successMsg)
     } catch (error) {
-      console.error('Error saving settings:', error)
-      toast.error('Failed to save settings')
+      console.error('Error saving:', error)
+      toast.error(error instanceof Error ? error.message : 'Failed to save')
     } finally {
       setSaving(false)
     }
   }
 
-  const resetToDefaults = async () => {
-    if (!confirm('Are you sure you want to reset to default settings? This will discard all your customizations.')) {
+  const saveRubric = async () => {
+    const totalWeight = metrics.reduce((sum, m) => sum + m.weight, 0)
+    if (Math.abs(totalWeight - 100) > 0.01) {
+      toast.error('Weights must sum to exactly 100%')
       return
     }
+    if (metrics.length === 0) {
+      toast.error('At least 1 metric is required')
+      return
+    }
+    if (metrics.length > 15) {
+      toast.error('Maximum 15 metrics allowed')
+      return
+    }
+    await callSave({ metrics }, 'Default rubric saved')
+  }
 
+  const savePrompts = async () => {
+    if (!promptTemplate.includes('{{criteria_list}}')) {
+      toast.error('Evaluation prompt must include {{criteria_list}}')
+      return
+    }
+    if (!visualPromptTemplate.includes('{{deck_content}}')) {
+      toast.error('Visual prompt must include {{deck_content}}')
+      return
+    }
+    await callSave({ promptTemplate, visualPromptTemplate }, 'Default prompts saved')
+  }
+
+  const saveGuidance = async () => {
+    await callSave({ guidancePrompt }, 'Guidance saved')
+  }
+
+  const resetToDefaults = async () => {
+    if (!confirm('Reset all settings to system defaults? This will overwrite your customizations.')) return
     setSaving(true)
     try {
-      const response = await authFetch('/api/settings/evaluation/reset', {
-        method: 'POST',
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to reset settings')
-      }
-
+      const response = await authFetch('/api/settings/evaluation/reset', { method: 'POST' })
+      if (!response.ok) throw new Error('Failed to reset')
       const data = await response.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
       setVisualPromptTemplate(data.visualPromptTemplate || '')
-      setDefaultLlmProvider(data.defaultLlmProvider || 'openai-gpt4')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(null)
       setRubricGroups((prev) => prev.map((g) => ({ ...g, is_active: false })))
-      setHasChanges(false)
       toast.success('Settings reset to defaults')
     } catch (error) {
-      console.error('Error resetting settings:', error)
+      console.error('Error resetting:', error)
       toast.error('Failed to reset settings')
     } finally {
       setSaving(false)
@@ -171,14 +149,12 @@ export default function EvaluationSettingsPage() {
       max_score: 10,
     }
     setMetrics([...metrics, newMetric])
-    setHasChanges(true)
   }
 
   const updateMetric = (index: number, updated: EvaluationMetric) => {
     const newMetrics = [...metrics]
     newMetrics[index] = updated
     setMetrics(newMetrics)
-    setHasChanges(true)
   }
 
   const deleteMetric = (index: number) => {
@@ -186,106 +162,88 @@ export default function EvaluationSettingsPage() {
       toast.error('Cannot delete the last metric')
       return
     }
-    if (confirm('Are you sure you want to delete this metric?')) {
+    if (confirm('Delete this metric?')) {
       const newMetrics = metrics.filter((_, i) => i !== index)
-      // Re-order remaining metrics
-      newMetrics.forEach((m, i) => {
-        m.order = i + 1
-      })
+      newMetrics.forEach((m, i) => { m.order = i + 1 })
       setMetrics(newMetrics)
-      setHasChanges(true)
     }
   }
 
   const moveMetric = (index: number, direction: 'up' | 'down') => {
-    if (
-      (direction === 'up' && index === 0) ||
-      (direction === 'down' && index === metrics.length - 1)
-    ) {
-      return
-    }
-
+    if ((direction === 'up' && index === 0) || (direction === 'down' && index === metrics.length - 1)) return
     const newMetrics = [...metrics]
     const targetIndex = direction === 'up' ? index - 1 : index + 1
     ;[newMetrics[index], newMetrics[targetIndex]] = [newMetrics[targetIndex], newMetrics[index]]
-
-    // Update order values
-    newMetrics.forEach((m, i) => {
-      m.order = i + 1
-    })
-
+    newMetrics.forEach((m, i) => { m.order = i + 1 })
     setMetrics(newMetrics)
-    setHasChanges(true)
   }
 
-  if (checking) {
-    return <PageLoader label="Opening settings" />
-  }
-
-  if (!authorized) {
-    return null
-  }
-
-  if (loading) {
-    return <PageLoader label="Loading settings" />
-  }
+  if (checking) return <PageLoader label="Opening settings" />
+  if (!authorized) return null
+  if (loading) return <PageLoader label="Loading settings" />
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-10 px-6">
-      <div className="mx-auto w-full max-w-5xl space-y-8">
+    <div className="min-h-screen bg-[#fbfcf8] px-6 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <main className="mx-auto w-full max-w-[1760px] space-y-5">
+
         {/* Header */}
-        <div className="text-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#0e0f0c]">
-            Evaluation Configuration
-          </h2>
-          <p className="mt-3 text-sm md:text-base text-gray-600">
-            Configure the admin-owned rubric, model defaults, and prompt templates used across evaluations.
-          </p>
-        </div>
+        <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+            <div>
+              <h1 className="text-5xl font-black leading-none tracking-normal">System defaults</h1>
+              <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+                Manage the default rubric, evaluation prompts, and global guidance that users inherit when they start a new evaluation or create custom copies.
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={resetToDefaults}
+              disabled={saving}
+              className="h-11 shrink-0 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:bg-[#fbfcf8] hover:text-[#0e0f0c]"
+            >
+              <RotateCcw className="size-4" />
+              Reset to defaults
+            </Button>
+          </div>
+        </section>
 
-        {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-gray-200">
-          <Button
-            variant="ghost"
-            onClick={() => setActiveTab('rubric')}
-            className={`rounded-b-none font-semibold ${
-              activeTab === 'rubric'
-                ? 'text-white bg-[#163300] hover:bg-[#163300]'
-                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
-            }`}
-          >
-            Rubric
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => setActiveTab('model')}
-            className={`rounded-b-none font-semibold ${
-              activeTab === 'model'
-                ? 'text-white bg-[#163300] hover:bg-[#163300]'
-                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
-            }`}
-          >
-            Model & Guidance
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => setActiveTab('prompts')}
-            className={`rounded-b-none font-semibold ${
-              activeTab === 'prompts'
-                ? 'text-white bg-[#163300] hover:bg-[#163300]'
-                : 'text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100'
-            }`}
-          >
-            Prompts
-          </Button>
-        </div>
+        <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
 
-        {/* Rubric Tab */}
-        {activeTab === 'rubric' && (
-          <div className="space-y-6">
-            {/* Rubric group selector */}
-            <Card className="rounded-2xl border border-gray-200 shadow-xl">
-              <CardContent className="p-6 md:p-8">
+          {/* Sidebar nav */}
+          <aside className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+            <NavButton
+              active={tab === 'rubric'}
+              icon={<SlidersHorizontal className="size-4" />}
+              label="Default Rubric"
+              description="Scoring criteria and weights"
+              onClick={() => setTab('rubric')}
+            />
+            <NavButton
+              active={tab === 'prompts'}
+              icon={<FileText className="size-4" />}
+              label="Default Prompts"
+              description="Evaluation and visual prompts"
+              onClick={() => setTab('prompts')}
+            />
+            <NavButton
+              active={tab === 'guidance'}
+              icon={<Shield className="size-4" />}
+              label="Guidance"
+              description="Global evaluation standards"
+              onClick={() => setTab('guidance')}
+            />
+          </aside>
+
+          {/* Main content */}
+          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+
+            {/* Default Rubric */}
+            {tab === 'rubric' && (
+              <div className="space-y-6">
+                <SectionHeader
+                  title="Default Rubric"
+                  subtitle="The system rubric all users see by default. Users can copy it to create their own custom version."
+                />
                 <RubricGroupSelector
                   groups={rubricGroups}
                   activeGroupId={activeRubricGroupId}
@@ -294,175 +252,163 @@ export default function EvaluationSettingsPage() {
                   onActiveGroupChange={(groupId, newMetrics) => {
                     setActiveRubricGroupId(groupId)
                     setMetrics(newMetrics)
-                    setHasChanges(false)
                   }}
                 />
-              </CardContent>
-            </Card>
-
-            {/* Weight validator */}
-            <Card className="rounded-2xl border border-gray-200 shadow-xl">
-              <CardContent className="p-6 md:p-8">
                 <WeightValidator metrics={metrics} />
-              </CardContent>
-            </Card>
+                <div className="space-y-3">
+                  {metrics.map((metric, index) => (
+                    <MetricCard
+                      key={metric.id}
+                      metric={metric}
+                      onUpdate={(updated) => updateMetric(index, updated)}
+                      onDelete={() => deleteMetric(index)}
+                      onMoveUp={() => moveMetric(index, 'up')}
+                      onMoveDown={() => moveMetric(index, 'down')}
+                      canMoveUp={index > 0}
+                      canMoveDown={index < metrics.length - 1}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 pt-2 border-t border-[rgba(14,15,12,0.08)]">
+                  <Button
+                    variant="outline"
+                    onClick={addMetric}
+                    disabled={metrics.length >= 15}
+                    className="border-dashed border-2 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:border-[#163300] hover:text-[#0e0f0c]"
+                  >
+                    <Plus className="size-4" />
+                    Add metric{metrics.length >= 15 ? ' (max)' : ''}
+                  </Button>
+                  <Button
+                    onClick={saveRubric}
+                    disabled={saving}
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#163300' }}
+                  >
+                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                    Save rubric
+                  </Button>
+                </div>
+              </div>
+            )}
 
-            {/* Metrics list */}
-            <div className="space-y-4">
-              {metrics.map((metric, index) => (
-                <MetricCard
-                  key={metric.id}
-                  metric={metric}
-                  onUpdate={(updated) => updateMetric(index, updated)}
-                  onDelete={() => deleteMetric(index)}
-                  onMoveUp={() => moveMetric(index, 'up')}
-                  onMoveDown={() => moveMetric(index, 'down')}
-                  canMoveUp={index > 0}
-                  canMoveDown={index < metrics.length - 1}
+            {/* Default Prompts */}
+            {tab === 'prompts' && (
+              <div className="space-y-6">
+                <SectionHeader
+                  title="Default Prompts"
+                  subtitle="System prompt templates users copy when creating their own. Required variables must remain present."
                 />
-              ))}
-            </div>
+                <div>
+                  <h3 className="mb-3 text-base font-black">Evaluation Prompt</h3>
+                  <PromptEditor
+                    value={promptTemplate}
+                    onChange={setPromptTemplate}
+                  />
+                </div>
+                <div className="rounded-[22px] border border-[rgba(14,15,12,0.10)] p-5 space-y-3">
+                  <div>
+                    <h3 className="font-black text-base">Visual Analysis Prompt</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#454745]">
+                      Sent to GPT Vision for slide design reviews. Must include{' '}
+                      <code className="rounded bg-[#fbfcf8] px-1.5 py-0.5 font-mono text-xs">{'{{deck_content}}'}</code>
+                      {' '}and optionally{' '}
+                      <code className="rounded bg-[#fbfcf8] px-1.5 py-0.5 font-mono text-xs">{'{{deck_url}}'}</code>.
+                    </p>
+                  </div>
+                  <Textarea
+                    value={visualPromptTemplate}
+                    onChange={(e) => setVisualPromptTemplate(e.target.value)}
+                    rows={10}
+                    className="min-h-[200px] rounded-[18px] font-mono text-sm"
+                  />
+                  <p className="text-xs font-semibold text-[#454745] text-right">{visualPromptTemplate.length} characters</p>
+                </div>
+                <div className="pt-2 border-t border-[rgba(14,15,12,0.08)]">
+                  <Button
+                    onClick={savePrompts}
+                    disabled={saving}
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#163300' }}
+                  >
+                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                    Save prompts
+                  </Button>
+                </div>
+              </div>
+            )}
 
-            {/* Add metric button */}
-            <Button
-              onClick={addMetric}
-              variant="outline"
-              className="w-full h-12 border-dashed border-2 border-gray-300 hover:border-[#163300] hover:bg-[#fbfcf8] text-gray-600 hover:text-[#0e0f0c] font-semibold"
-              disabled={metrics.length >= 15}
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Add New Metric {metrics.length >= 15 && '(Maximum reached)'}
-            </Button>
-          </div>
-        )}
-
-        {/* Model Tab */}
-        {activeTab === 'model' && (
-          <div className="space-y-8">
-            <Card className="rounded-2xl border border-gray-200 shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-lg text-[#0e0f0c]">Default Evaluation Model</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-sm text-gray-600">
-                  This provider is used as the default for new evaluation runs unless an admin explicitly selects another model at run time.
-                </p>
-                <LLMProviderSelector
-                  selectedProvider={defaultLlmProvider}
-                  onProviderChange={(provider) => {
-                    setDefaultLlmProvider(provider)
-                    setHasChanges(true)
-                  }}
+            {/* Guidance */}
+            {tab === 'guidance' && (
+              <div className="space-y-6">
+                <SectionHeader
+                  title="Guidance"
+                  subtitle="Global enforcement standards applied across all judge evaluations. Sets tone, rigor, and evidence expectations."
                 />
-              </CardContent>
-            </Card>
-
-            <Card className="rounded-2xl border border-gray-200 shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-lg text-[#0e0f0c]">Global Guidance Prompt</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-gray-600">
-                  Use this to enforce evaluation standards across all judges. Include tone, rigor, evidence expectations, or experiment-specific instructions.
-                </p>
                 <Textarea
                   value={guidancePrompt}
-                  onChange={(e) => {
-                    setGuidancePrompt(e.target.value)
-                    setHasChanges(true)
-                  }}
-                  rows={8}
-                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
-                  placeholder="Example: Be strict about evidence quality. Penalize claims that are not supported by traction, customer proof, or a credible go-to-market plan."
+                  onChange={(e) => setGuidancePrompt(e.target.value)}
+                  rows={14}
+                  className="min-h-[320px] rounded-[22px] font-mono text-sm"
+                  placeholder="Example: Be strict about evidence quality. Penalize claims not supported by traction, customer proof, or a credible go-to-market plan."
                 />
-                <p className="text-xs text-gray-500 text-right">
-                  {guidancePrompt.length} characters
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-
-        {/* Prompt Tab */}
-        {activeTab === 'prompts' && (
-          <div className="space-y-8">
-            <PromptEditor
-              value={promptTemplate}
-              onChange={(val) => {
-                setPromptTemplate(val)
-                setHasChanges(true)
-              }}
-            />
-
-            <Card className="rounded-2xl border border-dashed border-gray-200 shadow-md">
-              <CardHeader>
-                <CardTitle className="text-lg text-[#0e0f0c]">Visual Analysis Prompt</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-gray-600">
-                  Customize the multimodal prompt sent to GPT Vision for slide design reviews. Include
-                  <code className="mx-1 rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-800">
-                    {'{{deck_content}}'}
-                  </code>
-                  (required) and optionally
-                  <code className="mx-1 rounded bg-gray-100 px-1 py-0.5 text-xs text-gray-800">
-                    {'{{deck_url}}'}
-                  </code>
-                  . The global guidance prompt is applied to deck evaluations, not this visual prompt.
-                </p>
-                <Textarea
-                  value={visualPromptTemplate}
-                  onChange={(e) => {
-                    setVisualPromptTemplate(e.target.value)
-                    setHasChanges(true)
-                  }}
-                  rows={12}
-                  className="font-mono text-sm bg-white border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
-                />
-                <p className="text-xs text-gray-500 text-right">
-                  {visualPromptTemplate.length} characters
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-
-        {/* Action buttons */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-gray-200">
-          <Button
-            variant="outline"
-            onClick={resetToDefaults}
-            disabled={saving}
-            className="w-full md:w-auto h-12 border-gray-300 text-gray-600 hover:text-[#0e0f0c] hover:bg-gray-100 font-semibold"
-          >
-            <RotateCcw className="h-4 w-4 mr-2" />
-            Reset to Defaults
-          </Button>
-          <div className="flex items-center gap-3">
-            {hasChanges && (
-              <span className="text-sm font-medium text-amber-600">● Unsaved changes</span>
+                <div className="flex items-center justify-between pt-2 border-t border-[rgba(14,15,12,0.08)]">
+                  <p className="text-xs font-semibold text-[#454745]">{guidancePrompt.length} characters</p>
+                  <Button
+                    onClick={saveGuidance}
+                    disabled={saving}
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#163300' }}
+                  >
+                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                    Save guidance
+                  </Button>
+                </div>
+              </div>
             )}
-            <Button
-              onClick={saveSettings}
-              disabled={saving || !hasChanges}
-              className="h-12 px-6 text-white font-semibold"
-              style={{ backgroundColor: saving || !hasChanges ? '#9CA3AF' : '#163300' }}
-            >
-              {saving ? (
-                <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Saving...
-                </>
-              ) : (
-                <>
-                  <Save className="h-4 w-4 mr-2" />
-                  Save Changes
-                </>
-              )}
-            </Button>
-          </div>
+
+          </section>
         </div>
-      </div>
+      </main>
+    </div>
+  )
+}
+
+function NavButton({
+  active,
+  icon,
+  label,
+  description,
+  onClick,
+}: {
+  active: boolean
+  icon: ReactNode
+  label: string
+  description: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`mb-2 flex w-full items-start gap-3 rounded-[18px] px-4 py-3 text-left transition ${
+        active ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+      }`}
+    >
+      <span className="mt-0.5 shrink-0">{icon}</span>
+      <span>
+        <span className="block text-sm font-black">{label}</span>
+        <span className={`block text-xs font-semibold ${active ? 'text-white/60' : 'text-[#454745]'}`}>{description}</span>
+      </span>
+    </button>
+  )
+}
+
+function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="border-b border-[rgba(14,15,12,0.10)] pb-5">
+      <h2 className="text-3xl font-black">{title}</h2>
+      <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">{subtitle}</p>
     </div>
   )
 }

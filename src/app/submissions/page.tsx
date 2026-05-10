@@ -55,18 +55,15 @@ function statusTone(status: string) {
 
 function formatReviewMode(mode?: ReviewMode | null) {
   switch (mode) {
-    case 'human':
-      return 'Human review'
-    case 'hybrid':
-      return 'AI + human'
+    case 'human': return 'Human'
+    case 'hybrid': return 'AI + Human'
     case 'ai':
-    default:
-      return 'AI evaluation'
+    default: return 'AI'
   }
 }
 
 function formatMaterial(contentType?: MaterialType | null, sourceType?: SourceType | null) {
-  if (contentType === 'video') return sourceType === 'external_url' ? 'Video link' : 'Video file'
+  if (contentType === 'video') return sourceType === 'external_url' ? 'Video link' : 'Video'
   return 'PDF'
 }
 
@@ -75,7 +72,7 @@ function supportsAiAssignment(mode?: ReviewMode | null) {
 }
 
 function scoreLabel(deck: DeckWithTeamAndScore) {
-  if (typeof deck.average_score !== 'number') return '-'
+  if (typeof deck.average_score !== 'number') return '—'
   return `${deck.average_score}/${deck.scale_max || 7}`
 }
 
@@ -88,7 +85,7 @@ export default function SubmissionsPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [modeFilter, setModeFilter] = useState<ModeFilter>('all')
   const [currentPage, setCurrentPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
+  const [pageSize, setPageSize] = useState(20)
 
   useEffect(() => {
     if (!authorized) return
@@ -117,9 +114,7 @@ export default function SubmissionsPage() {
         `)
         .order('created_at', { ascending: false })
 
-      if (decksError) {
-        throw new Error('Failed to fetch submissions')
-      }
+      if (decksError) throw new Error('Failed to fetch submissions')
 
       const scoreSummaries = await fetchAdminDeckEvaluationSummaries(
         supabase,
@@ -150,17 +145,14 @@ export default function SubmissionsPage() {
 
   const filteredDecks = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-
     return decks.filter((deck) => {
       const matchesQuery =
         normalizedQuery.length === 0 ||
         deck.teams?.team_name?.toLowerCase().includes(normalizedQuery) ||
         deck.deck_id.toLowerCase().includes(normalizedQuery) ||
         formatVersionName(deck.branch_name, deck.branch_order).toLowerCase().includes(normalizedQuery)
-
       const matchesStatus = statusFilter === 'all' || deck.status === statusFilter
       const matchesMode = modeFilter === 'all' || (deck.requested_evaluation_mode || 'ai') === modeFilter
-
       return matchesQuery && matchesStatus && matchesMode
     })
   }, [decks, modeFilter, query, statusFilter])
@@ -172,43 +164,29 @@ export default function SubmissionsPage() {
   const firstItem = filteredDecks.length === 0 ? 0 : startIndex + 1
   const lastItem = filteredDecks.length === 0 ? 0 : Math.min(endIndex, filteredDecks.length)
 
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [modeFilter, query, statusFilter])
+  useEffect(() => { setCurrentPage(1) }, [modeFilter, query, statusFilter])
 
   useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages)
-    }
+    if (currentPage > totalPages) setCurrentPage(totalPages)
   }, [currentPage, totalPages])
 
   const summary = useMemo(() => {
-    const scored = decks.filter((deck) => typeof deck.average_score === 'number')
-    const completed = decks.filter((deck) => deck.status === 'completed').length
-    const inReview = decks.filter((deck) => deck.status === 'assigned' || deck.status === 'evaluating').length
-    const failed = decks.filter((deck) => deck.status === 'failed').length
+    const scored = decks.filter((d) => typeof d.average_score === 'number')
+    const completed = decks.filter((d) => d.status === 'completed').length
+    const inReview = decks.filter((d) => d.status === 'assigned' || d.status === 'evaluating').length
+    const failed = decks.filter((d) => d.status === 'failed').length
     const average =
       scored.length > 0
-        ? (scored.reduce((sum, deck) => sum + (deck.average_score || 0), 0) / scored.length).toFixed(1)
-        : '-'
-
-    return {
-      total: decks.length,
-      completed,
-      inReview,
-      failed,
-      average,
-    }
+        ? (scored.reduce((sum, d) => sum + (d.average_score || 0), 0) / scored.length).toFixed(1)
+        : '—'
+    return { total: decks.length, completed, inReview, failed, average }
   }, [decks])
 
   const handleBulkExport = async () => {
     setExporting(true)
     try {
       const response = await authFetch('/api/exports/evaluations')
-      if (!response.ok) {
-        throw new Error('Failed to export evaluations')
-      }
-
+      if (!response.ok) throw new Error('Failed to export evaluations')
       const blob = await response.blob()
       const url = window.URL.createObjectURL(blob)
       const anchor = document.createElement('a')
@@ -225,91 +203,84 @@ export default function SubmissionsPage() {
     }
   }
 
-  if (checking) {
-    return <PageLoader label="Opening submissions" />
-  }
-
-  if (!authorized) {
-    return null
-  }
-
-  if (loading) {
-    return <PageLoader label="Loading submissions" />
-  }
+  if (checking) return <PageLoader label="Opening submissions" />
+  if (!authorized) return null
+  if (loading) return <PageLoader label="Loading submissions" />
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-      <div className="mx-auto w-full max-w-[1720px] space-y-6">
-        <section className="rounded-[36px] border border-[rgba(14,15,12,0.10)] bg-white p-6 md:p-8">
-          <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1680px] space-y-5">
+
+        {/* Page header */}
+        <header className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 md:p-7">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div>
-              <p className="text-sm font-black uppercase tracking-wide text-[#454745]">Admin control</p>
-              <h1 className="mt-3 text-5xl font-black leading-none tracking-normal md:text-6xl">
-                Submissions
-              </h1>
-              <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
+              <p className="text-xs font-black uppercase tracking-widest text-[#454745]">Admin control</p>
+              <h1 className="mt-2 text-4xl font-black leading-none tracking-normal md:text-5xl">Submissions</h1>
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
                 Track uploaded pitch files, evaluation readiness, reviewer routing, and generated reports.
               </p>
             </div>
-
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
                 variant="outline"
                 onClick={handleBulkExport}
                 disabled={exporting}
-                className="h-12 rounded-full px-5 font-black"
+                className="h-10 rounded-full px-5 font-black"
               >
-                {exporting ? 'Exporting' : 'Export CSV'}
+                {exporting ? 'Exporting…' : 'Export CSV'}
               </Button>
               <Link href="/upload">
-                <Button className="h-12 rounded-full px-5 font-black">
-                  Upload PDF
-                </Button>
+                <Button className="h-10 rounded-full px-5 font-black">Upload PDF</Button>
               </Link>
             </div>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-            {[
+          <div className="mt-6 grid gap-2 sm:grid-cols-5">
+            {([
               ['Submissions', summary.total],
               ['Reports ready', summary.completed],
               ['In review', summary.inReview],
-              ['Average score', summary.average],
+              ['Avg score', summary.average],
               ['Needs attention', summary.failed],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-[22px] bg-[#f6f8f3] px-5 py-4">
+            ] as const).map(([label, value]) => (
+              <div key={label} className="rounded-[18px] bg-[#f6f8f3] px-4 py-3">
                 <div className="text-xs font-black uppercase tracking-wide text-[#545752]">{label}</div>
-                <div className="mt-2 text-3xl font-black leading-none">{value}</div>
+                <div className="mt-1.5 text-2xl font-black leading-none">{value}</div>
               </div>
             ))}
           </div>
-        </section>
+        </header>
 
-        <Card className="rounded-[32px] border-[rgba(14,15,12,0.10)] bg-white">
-          <CardContent className="p-6 md:p-8">
-            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        {/* List */}
+        <Card className="rounded-[28px] border-[rgba(14,15,12,0.10)] bg-white">
+          <CardContent className="p-5 md:p-7">
+
+            {/* Filters row */}
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <div>
-                <h2 className="text-3xl font-black tracking-normal">Submission list</h2>
-                <p className="mt-2 text-sm font-semibold text-[#454745]">
-                  Showing operational status for each uploaded version.
+                <h2 className="text-2xl font-black tracking-normal">Submission list</h2>
+                <p className="mt-1 text-sm font-semibold text-[#454745]">
+                  {filteredDecks.length} {filteredDecks.length === 1 ? 'result' : 'results'}
+                  {statusFilter !== 'all' || modeFilter !== 'all' || query ? ' (filtered)' : ''}
                 </p>
               </div>
 
-              <div className="grid gap-3 md:grid-cols-[minmax(260px,1fr)_180px_180px] xl:min-w-[760px]">
+              <div className="grid gap-2 md:grid-cols-[minmax(220px,1fr)_160px_160px]">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
                   <Input
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search submission or version"
-                    className="h-12 rounded-full pl-11 font-semibold"
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search team or version…"
+                    className="h-10 rounded-full pl-10 font-semibold"
                   />
                 </div>
                 <select
                   value={statusFilter}
-                  onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
-                  className="h-12 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
+                  onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+                  className="h-10 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
                 >
                   <option value="all">All status</option>
                   <option value="uploaded">Ready</option>
@@ -320,29 +291,41 @@ export default function SubmissionsPage() {
                 </select>
                 <select
                   value={modeFilter}
-                  onChange={(event) => setModeFilter(event.target.value as ModeFilter)}
-                  className="h-12 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
+                  onChange={(e) => setModeFilter(e.target.value as ModeFilter)}
+                  className="h-10 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
                 >
                   <option value="all">All review types</option>
-                  <option value="ai">AI evaluation</option>
-                  <option value="human">Human review</option>
-                  <option value="hybrid">AI + human</option>
+                  <option value="ai">AI</option>
+                  <option value="human">Human</option>
+                  <option value="hybrid">AI + Human</option>
                 </select>
               </div>
             </div>
 
-            <div className="mt-7 space-y-3">
+            {/* Column headers */}
+            {paginatedDecks.length > 0 && (
+              <div className="mt-5 hidden grid-cols-[minmax(0,1fr)_90px_90px_120px_auto] gap-4 px-4 lg:grid">
+                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Submission</div>
+                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Score</div>
+                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Pass rate</div>
+                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Review type</div>
+                <div />
+              </div>
+            )}
+
+            {/* Rows */}
+            <div className="mt-2 space-y-2">
               {paginatedDecks.length === 0 ? (
-                <div className="rounded-[28px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] px-6 py-14 text-center">
-                  <div className="mx-auto grid size-14 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
-                    <FileText className="size-7" />
+                <div className="rounded-[24px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] px-6 py-12 text-center">
+                  <div className="mx-auto grid size-12 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+                    <FileText className="size-6" />
                   </div>
-                  <h3 className="mt-5 text-2xl font-black">No submissions found</h3>
-                  <p className="mt-2 text-sm font-semibold text-[#454745]">
+                  <h3 className="mt-4 text-xl font-black">No submissions found</h3>
+                  <p className="mt-1.5 text-sm font-semibold text-[#454745]">
                     Upload a PDF or clear filters to see existing submissions.
                   </p>
                   <Link href="/upload">
-                    <Button className="mt-6 rounded-full px-6 font-black">Upload PDF</Button>
+                    <Button className="mt-5 rounded-full px-6 font-black">Upload PDF</Button>
                   </Link>
                 </div>
               ) : (
@@ -351,68 +334,70 @@ export default function SubmissionsPage() {
                   return (
                     <article
                       key={deck.deck_id}
-                      className="grid gap-5 rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5 transition hover:border-[#9fe870] lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.85fr)_auto]"
+                      className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 transition hover:border-[#9fe870] lg:grid-cols-[minmax(0,1fr)_90px_90px_120px_auto]"
                     >
+                      {/* Name + meta */}
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-xs font-black">
                             {versionLabel}
                           </Badge>
-                          <Badge variant="outline" className={`rounded-full px-3 py-1 font-black ${statusTone(deck.status)}`}>
+                          <Badge
+                            variant="outline"
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-black ${statusTone(deck.status)}`}
+                          >
                             {formatVersionStatus(deck.status)}
                           </Badge>
-                          <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">
+                          <Badge variant="secondary" className="rounded-full px-2.5 py-0.5 text-xs font-black">
                             {formatMaterial(deck.content_type, deck.source_type)}
                           </Badge>
                         </div>
-
-                        <h3 className="mt-4 truncate text-3xl font-black leading-none tracking-normal">
+                        <h3 className="mt-1.5 truncate text-base font-black leading-tight">
                           {deck.teams?.team_name || 'Untitled submission'}
                         </h3>
-                        <p className="mt-3 text-sm font-semibold text-[#545752]">
-                          Added {new Date(deck.created_at).toLocaleDateString()}
+                        <p className="mt-0.5 text-xs font-semibold text-[#545752]">
+                          {new Date(deck.created_at).toLocaleDateString()}
                         </p>
                       </div>
 
-                      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                        <div className="rounded-[20px] bg-white px-4 py-3">
-                          <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Review type</div>
-                          <div className="mt-1 text-base font-black">{formatReviewMode(deck.requested_evaluation_mode)}</div>
-                        </div>
-                        <div className="rounded-[20px] bg-white px-4 py-3">
-                          <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Score</div>
-                          <div className="mt-1 text-base font-black">{scoreLabel(deck)}</div>
-                        </div>
-                        <div className="rounded-[20px] bg-white px-4 py-3">
-                          <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Pass rate</div>
-                          <div className="mt-1 text-base font-black">{deck.pass_rate || '-'}</div>
-                        </div>
+                      {/* Score */}
+                      <div className="hidden lg:block">
+                        <div className="text-lg font-black">{scoreLabel(deck)}</div>
                       </div>
 
-                      <div className="flex flex-wrap items-start gap-2 lg:w-[260px] lg:justify-end">
+                      {/* Pass rate */}
+                      <div className="hidden lg:block">
+                        <div className="text-lg font-black">{deck.pass_rate || '—'}</div>
+                      </div>
+
+                      {/* Review type */}
+                      <div className="hidden lg:block">
+                        <div className="text-sm font-black">{formatReviewMode(deck.requested_evaluation_mode)}</div>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="flex flex-wrap items-center gap-1.5 lg:justify-end">
                         {deck.file_url && (
-                          <Button asChild variant="outline" size="sm" className="rounded-full font-black">
-                            <a href={deck.file_url} target="_blank" rel="noreferrer">
-                              Open
-                            </a>
+                          <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
+                            <a href={deck.file_url} target="_blank" rel="noreferrer">Open</a>
                           </Button>
                         )}
                         {supportsAiAssignment(deck.requested_evaluation_mode) && (
                           <Link href={`/decks/${deck.deck_id}/assign`}>
-                            <Button variant="outline" size="sm" className="rounded-full font-black">
-                              Assign judges
+                            <Button variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
+                              Assign
                             </Button>
                           </Link>
                         )}
                         {(deck.requested_evaluation_mode === 'human' || deck.requested_evaluation_mode === 'hybrid') && (
                           <Link href="/admin/human-assignments">
-                            <Button variant="outline" size="sm" className="rounded-full font-black">
-                              Human review
+                            <Button variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
+                              Review
                             </Button>
                           </Link>
                         )}
                         <Link href={`/decks/${deck.deck_id}/results`}>
-                          <Button size="sm" className="rounded-full font-black">
+                          <Button size="sm" className="h-8 rounded-full px-3 font-black text-xs">
                             Results
                           </Button>
                         </Link>
@@ -423,46 +408,41 @@ export default function SubmissionsPage() {
               )}
             </div>
 
+            {/* Pagination */}
             {filteredDecks.length > 0 && (
-              <div className="mt-6 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.10)] pt-5 md:flex-row md:items-center md:justify-between">
+              <div className="mt-5 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.10)] pt-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#454745]">
                   <span>Rows</span>
                   <select
                     value={pageSize}
-                    onChange={(event) => {
-                      setPageSize(Number(event.target.value))
-                      setCurrentPage(1)
-                    }}
-                    className="h-9 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black"
+                    onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1) }}
+                    className="h-8 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black"
                   >
                     <option value={10}>10</option>
                     <option value={20}>20</option>
                     <option value={50}>50</option>
                   </select>
-                  <span>
-                    Showing {firstItem}-{lastItem} of {filteredDecks.length}
-                  </span>
+                  <span>Showing {firstItem}–{lastItem} of {filteredDecks.length}</span>
                 </div>
-
                 <div className="flex items-center gap-2">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
                     className="rounded-full font-black"
                   >
                     Previous
                   </Button>
-                  <span className="rounded-full bg-[#0e0f0c] px-4 py-2 text-sm font-black text-white">
+                  <span className="rounded-full bg-[#0e0f0c] px-4 py-1.5 text-sm font-black text-white">
                     {currentPage}/{totalPages}
                   </span>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
                     className="rounded-full font-black"
                   >

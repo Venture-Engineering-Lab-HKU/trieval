@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { useRequireRole } from '@/hooks/use-require-role'
@@ -95,7 +94,7 @@ function statusTone(status: GroupListItem['status'] | string) {
     case 'failed':
       return 'border-[#f4c7c7] bg-[#fde8e8] text-[#8a1f1f]'
     default:
-      return 'border-[#d9ddd2] bg-white text-[#454745]'
+      return 'border-[rgba(14,15,12,0.10)] bg-white text-[#454745]'
   }
 }
 
@@ -499,12 +498,14 @@ export default function ComparisonGroupsPage() {
   return (
     <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
       <div className="mx-auto w-full max-w-[1600px] space-y-5">
-        <section className="rounded-[28px] border border-[#d9ddd2] bg-white p-5 shadow-none md:p-7">
+
+        {/* ── Header ── */}
+        <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6 md:p-7">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
             <div>
-              <p className="text-xs font-black uppercase text-[#5a5d57]">Admin batch review</p>
+              <p className="text-xs font-black uppercase tracking-wider text-[#454745]">Admin batch review</p>
               <h1 className="mt-2 text-4xl font-black leading-none md:text-5xl">Review groups</h1>
-              <p className="mt-3 max-w-3xl text-sm font-bold leading-6 text-[#4b4d49]">
+              <p className="mt-3 max-w-3xl text-sm font-bold leading-6 text-[#454745]">
                 Batch-run pitch evaluations, control reviewer panels, and inspect readiness from one admin queue.
               </p>
             </div>
@@ -512,7 +513,7 @@ export default function ComparisonGroupsPage() {
             <Button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="h-12 w-full rounded-full bg-[#0e0f0c] px-6 text-sm font-black text-white hover:bg-[#2a2c27] sm:w-fit"
+              className="h-12 w-full rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] sm:w-fit"
             >
               Create group
             </Button>
@@ -520,125 +521,153 @@ export default function ComparisonGroupsPage() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              ['Groups', groupSummary.total],
-              ['Submissions', groupSummary.totalSubmissions],
-              ['Running', groupSummary.runningGroups],
-              ['Report ready', groupSummary.readyGroups],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-[18px] border border-[#eceee7] bg-[#fbfcf8] p-4">
-                <div className="text-[11px] font-black uppercase text-[#5a5d57]">{label}</div>
+              { label: 'Groups', value: groupSummary.total },
+              { label: 'Submissions', value: groupSummary.totalSubmissions },
+              { label: 'Running', value: groupSummary.runningGroups },
+              { label: 'Report ready', value: groupSummary.readyGroups },
+            ].map(({ label, value }) => (
+              <div key={label} className="rounded-[20px] bg-[#fbfcf8] p-4">
+                <div className="text-[11px] font-black uppercase tracking-wider text-[#454745]">{label}</div>
                 <div className="mt-1 text-3xl font-black">{value}</div>
               </div>
             ))}
           </div>
         </section>
 
-        <Card className="overflow-hidden rounded-[28px] border-[#d9ddd2] bg-white shadow-none">
-          <CardContent className="p-0">
-            <div className="flex flex-col gap-3 border-b border-[#e3e6dd] p-5 md:flex-row md:items-end md:justify-between md:p-6">
-              <div>
-                <h2 className="text-2xl font-black tracking-normal">Existing groups</h2>
-                <p className="mt-1 text-sm font-bold text-[#4b4d49]">
-                  Open a group to manage uploads, run evaluations, or inspect results.
-                </p>
-              </div>
-              <Badge variant="outline" className="w-fit rounded-full border-[#d9ddd2] bg-[#fbfcf8] px-4 py-2 font-black">
-                {groups.length} total
-              </Badge>
+        {/* ── Groups list ── */}
+        <section className="overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white shadow-none">
+          <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] p-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-black tracking-normal">Existing groups</h2>
+              <p className="mt-1 text-sm font-bold text-[#454745]">
+                Open a group to manage uploads, run evaluations, or inspect results.
+              </p>
             </div>
+            <Badge
+              variant="outline"
+              className="w-fit rounded-full border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-2 font-black"
+            >
+              {groups.length} total
+            </Badge>
+          </div>
 
-            {groups.length === 0 ? (
-              <div className="m-5 rounded-[22px] border border-dashed border-[#d9ddd2] bg-[#fbfcf8] p-8 text-center md:m-6">
-                <h3 className="text-2xl font-black">No review groups yet</h3>
-                <p className="mx-auto mt-2 max-w-lg text-sm font-bold leading-6 text-[#4b4d49]">
-                  Create the first batch to start comparing pitch submissions.
-                </p>
-                <Button
-                  type="button"
-                  onClick={() => setShowCreateModal(true)}
-                  className="mt-5 h-11 rounded-full bg-[#0e0f0c] px-6 text-sm font-black text-white hover:bg-[#2a2c27]"
+          {groups.length === 0 ? (
+            <div className="m-6 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.15)] bg-[#fbfcf8] p-10 text-center">
+              <h3 className="text-2xl font-black">No review groups yet</h3>
+              <p className="mx-auto mt-2 max-w-lg text-sm font-bold leading-6 text-[#454745]">
+                Create the first batch to start comparing pitch submissions.
+              </p>
+              <Button
+                type="button"
+                onClick={() => setShowCreateModal(true)}
+                className="mt-5 h-11 rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60]"
+              >
+                Create group
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-2 p-5 md:p-6">
+              {/* Column header row */}
+              <div className="hidden px-5 pb-1 xl:grid xl:grid-cols-[minmax(0,1fr)_140px_220px_80px_80px_110px_120px] xl:gap-4">
+                {['Group', 'Status', 'Track & panel', 'Submissions', 'Reports', 'Assessments', ''].map((col) => (
+                  <div key={col} className="text-[11px] font-black uppercase tracking-wider text-[#454745]">{col}</div>
+                ))}
+              </div>
+
+              {groups.map((group) => (
+                <article
+                  key={group.group_id}
+                  className="grid items-center gap-4 rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-5 py-4 transition hover:border-[#9fe870] xl:grid-cols-[minmax(0,1fr)_140px_220px_80px_80px_110px_120px] xl:gap-4"
                 >
-                  Create group
-                </Button>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[980px] border-collapse">
-                  <thead className="bg-[#f7f8f4]">
-                    <tr className="text-left text-[11px] font-black uppercase text-[#5a5d57]">
-                      <th scope="col" className="px-6 py-3">Group</th>
-                      <th scope="col" className="px-4 py-3">Status</th>
-                      <th scope="col" className="px-4 py-3">Track and panel</th>
-                      <th scope="col" className="px-4 py-3 text-right">Submissions</th>
-                      <th scope="col" className="px-4 py-3 text-right">Reports</th>
-                      <th scope="col" className="px-4 py-3 text-right">Assessments</th>
-                      <th scope="col" className="px-6 py-3 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {groups.map((group) => (
-                      <tr key={group.group_id} className="border-t border-[#eceee7] align-middle hover:bg-[#fbfcf8]">
-                        <td className="px-6 py-4">
-                          <div className="max-w-[360px] truncate text-lg font-black">{group.name}</div>
-                          <div className="mt-1 text-xs font-bold text-[#5a5d57]">
-                            Created {new Date(group.created_at).toLocaleDateString()}
-                          </div>
-                        </td>
-                        <td className="px-4 py-4">
-                          <Badge variant="outline" className={`rounded-full px-3 py-1 font-black ${statusTone(group.status)}`}>
-                            {statusLabel(group.status)}
-                          </Badge>
-                        </td>
-                        <td className="px-4 py-4">
-                          <div className="flex flex-wrap gap-2">
-                            <Badge variant="outline" className="rounded-full border-[#d9ddd2] bg-white px-3 py-1 font-black">
-                              {group.track}
-                            </Badge>
-                            <Badge variant="secondary" className="rounded-full bg-[#eef1e8] px-3 py-1 font-black text-[#30332d]">
-                              {formatPanelMode(group.judge_assignment_mode)}
-                            </Badge>
-                          </div>
-                        </td>
-                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.total_decks || 0}</td>
-                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.completed || 0}</td>
-                        <td className="px-4 py-4 text-right text-lg font-black">{group.totals?.total_evaluations || 0}</td>
-                        <td className="px-6 py-4 text-right">
-                          <Link href={`/admin/comparison-groups/${group.group_id}`}>
-                            <Button variant="outline" className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm">
-                              Open
-                            </Button>
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                  {/* Name + date */}
+                  <div className="min-w-0">
+                    <div className="truncate text-lg font-black">{group.name}</div>
+                    <div className="mt-0.5 text-xs font-bold text-[#454745]">
+                      Created {new Date(group.created_at).toLocaleDateString()}
+                    </div>
+                  </div>
+
+                  {/* Status */}
+                  <div>
+                    <div className="mb-1 text-[11px] font-black uppercase tracking-wider text-[#454745] xl:hidden">Status</div>
+                    <Badge variant="outline" className={`rounded-full px-3 py-1 font-black ${statusTone(group.status)}`}>
+                      {statusLabel(group.status)}
+                    </Badge>
+                  </div>
+
+                  {/* Track + panel */}
+                  <div>
+                    <div className="mb-1 text-[11px] font-black uppercase tracking-wider text-[#454745] xl:hidden">Track & panel</div>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="outline" className="rounded-full border-[rgba(14,15,12,0.10)] bg-white px-3 py-1 font-black">
+                        {group.track}
+                      </Badge>
+                      <Badge variant="secondary" className="rounded-full bg-[#e2f6d5] px-3 py-1 font-black text-[#163300]">
+                        {formatPanelMode(group.judge_assignment_mode)}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  {/* Submissions */}
+                  <div>
+                    <div className="text-[11px] font-black uppercase tracking-wider text-[#454745] xl:hidden">Submissions</div>
+                    <div className="text-xl font-black">{group.totals?.total_decks || 0}</div>
+                  </div>
+
+                  {/* Reports */}
+                  <div>
+                    <div className="text-[11px] font-black uppercase tracking-wider text-[#454745] xl:hidden">Reports</div>
+                    <div className="text-xl font-black">{group.totals?.completed || 0}</div>
+                  </div>
+
+                  {/* Assessments */}
+                  <div>
+                    <div className="text-[11px] font-black uppercase tracking-wider text-[#454745] xl:hidden">Assessments</div>
+                    <div className="text-xl font-black">{group.totals?.total_evaluations || 0}</div>
+                  </div>
+
+                  {/* Action */}
+                  <div>
+                    <Link href={`/admin/comparison-groups/${group.group_id}`}>
+                      <Button
+                        variant="outline"
+                        className="h-10 w-full rounded-full border-[rgba(14,15,12,0.10)] px-5 text-xs font-black shadow-none hover:border-[#9fe870] hover:bg-white"
+                      >
+                        Open
+                      </Button>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
 
+      {/* ── Create modal ── */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 bg-[#0e0f0c]/55 p-3 backdrop-blur-sm sm:p-6">
           <div className="mx-auto flex h-full w-full max-w-[1180px] flex-col overflow-hidden rounded-[28px] bg-white shadow-[rgba(14,15,12,0.22)_0_24px_70px]">
-            <div className="flex flex-col gap-3 border-b border-[#e3e6dd] px-5 py-4 sm:flex-row sm:items-start sm:justify-between md:px-6">
+
+            {/* Modal header */}
+            <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-start sm:justify-between md:px-6">
               <div>
-                <p className="text-xs font-black uppercase text-[#5a5d57]">New admin batch</p>
+                <p className="text-xs font-black uppercase tracking-wider text-[#454745]">New admin batch</p>
                 <h2 className="mt-1 text-3xl font-black tracking-normal">Create review group</h2>
-                <p className="mt-1 max-w-2xl text-sm font-bold leading-6 text-[#4b4d49]">
+                <p className="mt-1 max-w-2xl text-sm font-bold leading-6 text-[#454745]">
                   Upload PDF pitches, choose the reviewer panel, and create the group in one pass.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="h-10 rounded-full border border-[#d9ddd2] bg-white px-5 text-sm font-black shadow-sm transition hover:border-[#aeb5a8]"
+                className="h-10 rounded-full border border-[rgba(14,15,12,0.10)] bg-white px-5 text-sm font-black shadow-none transition hover:border-[#9fe870]"
               >
                 Close
               </button>
             </div>
 
+            {/* Modal body */}
             <div className="min-h-0 flex-1 overflow-y-auto p-5 md:p-6">
               <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
                 <div>
@@ -650,7 +679,7 @@ export default function ComparisonGroupsPage() {
                     value={groupName}
                     onChange={(event) => setGroupName(event.target.value)}
                     placeholder="Example: Demo finalist review"
-                    className="mt-2 h-12 rounded-[16px] border-[#d9ddd2] px-4 text-sm font-bold"
+                    className="mt-2 h-12 rounded-[16px] border-[rgba(14,15,12,0.10)] px-4 text-sm font-bold"
                   />
                 </div>
 
@@ -666,7 +695,7 @@ export default function ComparisonGroupsPage() {
                           'h-12 rounded-[16px] border px-3 text-sm font-black transition',
                           selectedTrack === track
                             ? 'border-[#25450f] bg-[#9fe870] text-[#123300]'
-                            : 'border-[#d9ddd2] bg-[#fbfcf8] text-[#454745] hover:border-[#aeb5a8]',
+                            : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] text-[#454745] hover:border-[#9fe870]',
                         ].join(' ')}
                       >
                         {track}
@@ -676,11 +705,12 @@ export default function ComparisonGroupsPage() {
                 </div>
               </div>
 
-              <section className="mt-6 rounded-[22px] bg-[#f7f8f4] p-4 md:p-5">
+              {/* Reviewer panel */}
+              <section className="mt-6 rounded-[22px] bg-[#fbfcf8] p-4 md:p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div>
                     <h3 className="text-xl font-black">Reviewer panel</h3>
-                    <p className="mt-1 text-sm font-bold text-[#4b4d49]">
+                    <p className="mt-1 text-sm font-bold text-[#454745]">
                       Lock a panel, auto-assign reviewers, or use every judge for calibration.
                     </p>
                   </div>
@@ -697,7 +727,7 @@ export default function ComparisonGroupsPage() {
                           'h-11 rounded-full border px-4 text-sm font-black transition',
                           judgeAssignmentMode === mode
                             ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
-                            : 'border-[#d9ddd2] bg-white text-[#454745] hover:border-[#aeb5a8]',
+                            : 'border-[rgba(14,15,12,0.10)] bg-white text-[#454745] hover:border-[#9fe870]',
                         ].join(' ')}
                       >
                         {formatPanelMode(mode)}
@@ -716,7 +746,7 @@ export default function ComparisonGroupsPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          className="h-9 rounded-full border-[rgba(14,15,12,0.10)] px-4 text-xs font-black hover:border-[#9fe870]"
                           onClick={() => setSelectedJudgeIds(trackJudges.map((judge) => judge.judge_id))}
                         >
                           Select track judges
@@ -724,7 +754,7 @@ export default function ComparisonGroupsPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          className="h-9 rounded-full border-[rgba(14,15,12,0.10)] px-4 text-xs font-black hover:border-[#9fe870]"
                           onClick={() => setSelectedJudgeIds([])}
                         >
                           Clear
@@ -745,17 +775,17 @@ export default function ComparisonGroupsPage() {
                               'min-h-[88px] rounded-[16px] border p-3 text-left transition',
                               selected
                                 ? 'border-[#25450f] bg-[#9fe870]'
-                                : 'border-[#d9ddd2] bg-white hover:border-[#aeb5a8]',
+                                : 'border-[rgba(14,15,12,0.10)] bg-white hover:border-[#9fe870]',
                             ].join(' ')}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
                                 <div className="truncate text-base font-black">{judge.name}</div>
-                                <div className="mt-1 line-clamp-2 text-xs font-bold text-[#5a5d57]">
+                                <div className="mt-1 line-clamp-2 text-xs font-bold text-[#454745]">
                                   {getJudgeSubtitle(judge)}
                                 </div>
                               </div>
-                              <span className="shrink-0 rounded-full bg-[#f7f8f4] px-2.5 py-1 text-xs font-black">
+                              <span className="shrink-0 rounded-full bg-[#fbfcf8] px-2.5 py-1 text-xs font-black">
                                 {judge.current_workload || 0}
                               </span>
                             </div>
@@ -765,13 +795,13 @@ export default function ComparisonGroupsPage() {
                     </div>
 
                     {trackJudges.length === 0 && (
-                      <div className="mt-3 rounded-[18px] border border-[#d9ddd2] bg-white p-5 text-sm font-bold text-[#4b4d49]">
+                      <div className="mt-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white p-5 text-sm font-bold text-[#454745]">
                         No judges are available for this track.
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="mt-4 rounded-[18px] bg-white p-4 text-sm font-bold leading-6 text-[#4b4d49]">
+                  <div className="mt-4 rounded-[18px] bg-white p-4 text-sm font-bold leading-6 text-[#454745]">
                     {judgeAssignmentMode === 'all'
                       ? `Every available judge (${judges.length}) will review each PDF. Use this for calibration or a full benchmark run.`
                       : 'The system will assign judges per PDF from the selected track, using workload as the first balancing signal.'}
@@ -779,11 +809,12 @@ export default function ComparisonGroupsPage() {
                 )}
               </section>
 
-              <section className="mt-6 rounded-[22px] border border-dashed border-[#aeb5a8] bg-[#fbfcf8] p-4 md:p-5">
+              {/* Pitch PDFs */}
+              <section className="mt-6 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.15)] bg-[#fbfcf8] p-4 md:p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div>
                     <h3 className="text-xl font-black">Pitch PDFs</h3>
-                    <p className="mt-1 text-sm font-bold leading-6 text-[#4b4d49]">
+                    <p className="mt-1 text-sm font-bold leading-6 text-[#454745]">
                       PDF decks are added to this group and named before upload.
                     </p>
                   </div>
@@ -799,7 +830,7 @@ export default function ComparisonGroupsPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm"
+                      className="h-10 rounded-full border-[rgba(14,15,12,0.10)] px-5 text-xs font-black shadow-none hover:border-[#9fe870]"
                       onClick={() => fileInputRef.current?.click()}
                     >
                       Choose PDFs
@@ -808,7 +839,7 @@ export default function ComparisonGroupsPage() {
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-10 rounded-full border-[#d9ddd2] px-5 text-xs font-black shadow-sm"
+                        className="h-10 rounded-full border-[rgba(14,15,12,0.10)] px-5 text-xs font-black shadow-none hover:border-[#9fe870]"
                         onClick={clearQueue}
                       >
                         Clear queue
@@ -819,13 +850,13 @@ export default function ComparisonGroupsPage() {
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-4">
                   {[
-                    ['Queued', queueSummary.total],
-                    ['Ready', queueSummary.ready],
-                    ['Need names', queueSummary.needsTeam],
-                    ['Uploaded', queueSummary.uploaded],
-                  ].map(([label, value]) => (
+                    { label: 'Queued', value: queueSummary.total },
+                    { label: 'Ready', value: queueSummary.ready },
+                    { label: 'Need names', value: queueSummary.needsTeam },
+                    { label: 'Uploaded', value: queueSummary.uploaded },
+                  ].map(({ label, value }) => (
                     <div key={label} className="rounded-[16px] bg-white p-3">
-                      <div className="text-[11px] font-black uppercase text-[#5a5d57]">{label}</div>
+                      <div className="text-[11px] font-black uppercase tracking-wider text-[#454745]">{label}</div>
                       <div className="mt-1 text-2xl font-black">{value}</div>
                     </div>
                   ))}
@@ -834,8 +865,11 @@ export default function ComparisonGroupsPage() {
                 {queue.length > 0 && (
                   <div className="mt-4 max-h-[250px] space-y-2 overflow-y-auto pr-1">
                     {queue.map((item, index) => (
-                      <div key={item.id} className="grid gap-3 rounded-[16px] border border-[#d9ddd2] bg-white p-3 lg:grid-cols-[52px_minmax(0,1fr)_minmax(240px,340px)_120px_auto] lg:items-center">
-                        <div className="text-xs font-black text-[#5a5d57]">
+                      <div
+                        key={item.id}
+                        className="grid gap-3 rounded-[16px] border border-[rgba(14,15,12,0.10)] bg-white p-3 lg:grid-cols-[52px_minmax(0,1fr)_minmax(240px,340px)_120px_auto] lg:items-center"
+                      >
+                        <div className="text-xs font-black text-[#454745]">
                           #{index + 1}
                         </div>
                         <div className="min-w-0">
@@ -848,7 +882,7 @@ export default function ComparisonGroupsPage() {
                           value={item.teamName}
                           className={[
                             'h-10 rounded-[14px] text-sm font-bold',
-                            !hasTeamName(item) ? 'border-[#f4c7c7] bg-[#fff7f7]' : 'border-[#d9ddd2]',
+                            !hasTeamName(item) ? 'border-[#f4c7c7] bg-[#fff7f7]' : 'border-[rgba(14,15,12,0.10)]',
                           ].join(' ')}
                           onChange={(event) =>
                             updateQueueItem(item.id, { teamName: event.target.value, status: 'pending', error: undefined })
@@ -861,7 +895,7 @@ export default function ComparisonGroupsPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="h-9 rounded-full border-[#d9ddd2] px-4 text-xs font-black"
+                          className="h-9 rounded-full border-[rgba(14,15,12,0.10)] px-4 text-xs font-black hover:border-[#9fe870]"
                           onClick={() => removeQueueItem(item.id)}
                         >
                           Remove
@@ -873,12 +907,13 @@ export default function ComparisonGroupsPage() {
               </section>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[#e3e6dd] p-5 sm:flex-row sm:items-center sm:justify-end md:px-6">
+            {/* Modal footer */}
+            <div className="flex flex-col gap-3 border-t border-[rgba(14,15,12,0.10)] p-5 sm:flex-row sm:items-center sm:justify-end md:px-6">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setShowCreateModal(false)}
-                className="h-11 rounded-full border-[#d9ddd2] px-6 text-sm font-black shadow-sm"
+                className="h-11 rounded-full border-[rgba(14,15,12,0.10)] px-6 text-sm font-black shadow-none hover:border-[#9fe870]"
               >
                 Cancel
               </Button>
@@ -886,9 +921,9 @@ export default function ComparisonGroupsPage() {
                 type="button"
                 onClick={handleCreateGroup}
                 disabled={createDisabled}
-                className="h-11 rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#123300] hover:bg-[#8bdd60]"
+                className="h-11 rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] disabled:opacity-40"
               >
-                {creating ? 'Creating group' : 'Create review group'}
+                {creating ? 'Creating group…' : 'Create review group'}
               </Button>
             </div>
           </div>
