@@ -18,7 +18,7 @@ import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal } f
 type Tab = 'rubric' | 'prompts' | 'guidance'
 
 export default function EvaluationSettingsPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const [tab, setTab] = useState<Tab>('rubric')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')

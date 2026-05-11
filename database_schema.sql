@@ -69,11 +69,51 @@ CREATE TABLE public.assignments (
   evaluator_user_id uuid,
   assigned_by_user_id uuid,
   assigned_at timestamp with time zone NOT NULL DEFAULT now(),
+  cohort_id uuid,
   CONSTRAINT assignments_pkey PRIMARY KEY (assignment_id),
   CONSTRAINT assignments_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id),
   CONSTRAINT assignments_judge_id_fkey FOREIGN KEY (judge_id) REFERENCES public.judges(judge_id),
   CONSTRAINT assignments_evaluator_user_id_fkey FOREIGN KEY (evaluator_user_id) REFERENCES auth.users(id),
-  CONSTRAINT assignments_assigned_by_user_id_fkey FOREIGN KEY (assigned_by_user_id) REFERENCES auth.users(id)
+  CONSTRAINT assignments_assigned_by_user_id_fkey FOREIGN KEY (assigned_by_user_id) REFERENCES auth.users(id),
+  CONSTRAINT assignments_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
+);
+CREATE TABLE public.cohort_evaluation_settings (
+  settings_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  cohort_id uuid NOT NULL UNIQUE,
+  evaluation_metrics jsonb,
+  evaluation_prompt_template text,
+  visual_analysis_prompt_template text,
+  default_llm_provider character varying,
+  guidance_prompt text,
+  active_rubric_group_id uuid,
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT cohort_evaluation_settings_pkey PRIMARY KEY (settings_id),
+  CONSTRAINT cohort_evaluation_settings_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id),
+  CONSTRAINT cohort_evaluation_settings_active_rubric_group_id_fkey FOREIGN KEY (active_rubric_group_id) REFERENCES public.rubric_groups(group_id)
+);
+CREATE TABLE public.cohort_members (
+  cohort_member_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  cohort_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  role text NOT NULL CHECK (role = ANY (ARRAY['entrepreneur'::text, 'evaluator'::text])),
+  joined_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT cohort_members_pkey PRIMARY KEY (cohort_member_id),
+  CONSTRAINT cohort_members_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id),
+  CONSTRAINT cohort_members_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(user_id)
+);
+CREATE TABLE public.cohorts (
+  cohort_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  description text,
+  program_type text CHECK (program_type = ANY (ARRAY['incubator'::text, 'course'::text, 'accelerator'::text, 'competition'::text, 'other'::text])),
+  created_by uuid NOT NULL,
+  admin_user_id uuid,
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'archived'::text])),
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT cohorts_pkey PRIMARY KEY (cohort_id),
+  CONSTRAINT cohorts_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.profiles(user_id),
+  CONSTRAINT cohorts_admin_user_id_fkey FOREIGN KEY (admin_user_id) REFERENCES public.profiles(user_id)
 );
 CREATE TABLE public.comparison_group_judges (
   comparison_group_judge_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -98,8 +138,10 @@ CREATE TABLE public.comparison_groups (
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
   track character varying NOT NULL DEFAULT 'Others'::character varying CHECK (track::text = ANY (ARRAY['AI'::character varying, 'Med'::character varying, 'Others'::character varying]::text[])),
   judge_assignment_mode character varying NOT NULL DEFAULT 'fixed'::character varying CHECK (judge_assignment_mode::text = ANY (ARRAY['fixed'::character varying, 'flexible'::character varying, 'all'::character varying]::text[])),
+  cohort_id uuid,
   CONSTRAINT comparison_groups_pkey PRIMARY KEY (group_id),
-  CONSTRAINT comparison_groups_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id)
+  CONSTRAINT comparison_groups_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id),
+  CONSTRAINT comparison_groups_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
 );
 CREATE TABLE public.custom_judges (
   custom_judge_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -176,11 +218,13 @@ CREATE TABLE public.decks (
   branch_notes text,
   branch_order integer NOT NULL DEFAULT 1,
   branch_created_from_deck_id uuid,
+  cohort_id uuid,
   CONSTRAINT decks_pkey PRIMARY KEY (deck_id),
   CONSTRAINT decks_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
   CONSTRAINT decks_submitted_by_user_id_fkey FOREIGN KEY (submitted_by_user_id) REFERENCES auth.users(id),
   CONSTRAINT decks_comparison_group_id_fkey FOREIGN KEY (comparison_group_id) REFERENCES public.comparison_groups(group_id),
-  CONSTRAINT decks_branch_created_from_deck_id_fkey FOREIGN KEY (branch_created_from_deck_id) REFERENCES public.decks(deck_id)
+  CONSTRAINT decks_branch_created_from_deck_id_fkey FOREIGN KEY (branch_created_from_deck_id) REFERENCES public.decks(deck_id),
+  CONSTRAINT decks_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
 );
 CREATE TABLE public.evaluation_evidence (
   evidence_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -227,10 +271,12 @@ CREATE TABLE public.evaluation_jobs (
   completed_at timestamp with time zone,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  cohort_id uuid,
   CONSTRAINT evaluation_jobs_pkey PRIMARY KEY (job_id),
   CONSTRAINT evaluation_jobs_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id),
   CONSTRAINT evaluation_jobs_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
-  CONSTRAINT evaluation_jobs_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id)
+  CONSTRAINT evaluation_jobs_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id),
+  CONSTRAINT evaluation_jobs_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
 );
 CREATE TABLE public.evaluation_prompt_versions (
   prompt_version_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -397,7 +443,9 @@ CREATE TABLE public.rubric_groups (
   is_active boolean NOT NULL DEFAULT false,
   created_at timestamp with time zone DEFAULT now(),
   updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT rubric_groups_pkey PRIMARY KEY (group_id)
+  cohort_id uuid,
+  CONSTRAINT rubric_groups_pkey PRIMARY KEY (group_id),
+  CONSTRAINT rubric_groups_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
 );
 CREATE TABLE public.rubrics (
   rubric_id uuid NOT NULL DEFAULT gen_random_uuid(),

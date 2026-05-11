@@ -1,18 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 type Params = { params: Promise<{ id: string }> }
 
 /**
  * POST /api/rubric-groups/[id]/activate
- * Sets a rubric group as active:
- *   1. Clears is_active on all other groups
- *   2. Sets is_active = true on this group
- *   3. Syncs this group's metrics to admin_evaluation_settings
- *   4. Updates active_rubric_group_id on admin_evaluation_settings
+ * Sets a SYSTEM rubric group as active (super_admin only).
+ * For cohort-level rubric activation, use POST /api/cohorts/[id]/rubric-groups/[gid]/activate.
  */
 export async function POST(request: NextRequest, { params }: Params) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

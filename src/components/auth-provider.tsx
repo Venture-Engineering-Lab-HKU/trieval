@@ -46,7 +46,7 @@ async function fetchProfile(userId: string): Promise<{ profile: Profile | null; 
   }
 
   const safeRole: AppRole =
-    data.role === 'admin' || data.role === 'evaluator' || data.role === 'entrepreneur'
+    data.role === 'super_admin' || data.role === 'admin' || data.role === 'evaluator' || data.role === 'entrepreneur'
       ? data.role
       : 'entrepreneur'
 

@@ -14,6 +14,8 @@ import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
+import { CohortSelector } from '@/components/cohort-selector'
+import { useAuth } from '@/components/auth-provider'
 import { getNextVersionName } from '@/lib/versions/version-format'
 
 type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
@@ -59,13 +61,16 @@ function buildStoragePath(teamId: string, file: File, index: number, versionOrde
 }
 
 export default function UploadPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin'])
+  const { profile } = useAuth()
+  const isSuperAdmin = profile?.role === 'super_admin'
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [queue, setQueue] = useState<PdfQueueItem[]>([])
   const [defaultNotes, setDefaultNotes] = useState('')
   const [uploading, setUploading] = useState(false)
+  const [cohortId, setCohortId] = useState<string | null>(null)
 
   const queueSummary = useMemo(() => {
     const ready = queue.filter((item) => item.status !== 'failed' && item.submissionName.trim()).length
@@ -233,6 +238,7 @@ export default function UploadPage() {
         enable_visual_analysis: false,
         content_type: 'pdf',
         source_type: 'upload',
+        cohort_id: cohortId ?? null,
       })
       .select('deck_id')
       .single()
@@ -409,6 +415,23 @@ export default function UploadPage() {
                   <UploadCloud className="size-7" />
                 </div>
               </button>
+
+              {/* Optional cohort assignment (super_admin only) */}
+              {isSuperAdmin && (
+                <div className="space-y-3">
+                  <Label className="text-base font-black">Assign to Team <span className="ml-1 text-xs font-semibold text-[#454745]">(optional)</span></Label>
+                  <CohortSelector
+                    value={cohortId}
+                    onChange={setCohortId}
+                    placeholder="No team assignment"
+                    includeAll
+                    className="w-full"
+                  />
+                  <p className="text-xs font-semibold leading-5 text-[#454745]">
+                    Select a team to scope these submissions to a specific program cohort.
+                  </p>
+                </div>
+              )}
 
               <div className="space-y-3">
                 <Label htmlFor="admin-notes" className="text-base font-black">

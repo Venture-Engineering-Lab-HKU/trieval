@@ -6,7 +6,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['admin', 'entrepreneur'])
+  const auth = await requireRole(request, ['super_admin', 'admin', 'entrepreneur'])
   if ('response' in auth) return auth.response
 
   const db = auth.supabase

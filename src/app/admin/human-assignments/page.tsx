@@ -113,7 +113,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export default function HumanAssignmentsAdminPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin'])
   const [loading, setLoading] = useState(true)
   const [decks, setDecks] = useState<DeckRow[]>([])
   const [showingAllDecksFallback, setShowingAllDecksFallback] = useState(false)

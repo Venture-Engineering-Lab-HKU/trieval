@@ -7,7 +7,7 @@
 
 ## 1. Overview
 
-This document covers the full design for introducing **Teams (Cohorts)** into PitchPal. The goal is to enable a **program lead** (course instructor, incubator director) to manage their own cohort of entrepreneurs and evaluators — seeing only their own team's data — while a **super admin** retains global control over the platform.
+This document covers the full design for introducing **Teams (Cohorts)** into TriEval. The goal is to enable a **program lead** (course instructor, incubator director) to manage their own cohort of entrepreneurs and evaluators — seeing only their own team's data — while a **super admin** retains global control over the platform.
 
 ---
 
@@ -367,6 +367,47 @@ Dashboard (cohort)
 - [ ] Onboarding flow: new admin lands on cohort setup wizard
 - [ ] Audit log: who added/removed who from a cohort
 - [ ] Email notifications: invite accepted, new submission in cohort, evaluation complete
+
+---
+
+## 9b. Rubric Management for Team Admin
+
+### What Team Admin Can Do with Rubrics
+
+The team admin (program lead) has full control over how their cohort's pitches are evaluated:
+
+1. **Create cohort rubric groups** — Define named sets of evaluation criteria specific to their program (e.g., a MedTech track might weight R&D at 40%)
+2. **Activate a rubric** — Set one rubric group as the active default for all evaluations in their cohort
+3. **Override LLM provider** — Choose a different AI model for their cohort
+4. **Override prompts** — Customize the evaluation and guidance prompts (or inherit from system)
+5. **Test PDF before assigning rubric** — Upload any PDF and run a one-off AI evaluation against the current active rubric to see how it scores, before committing to using that rubric for the whole cohort
+
+### Settings Inheritance Chain
+
+```
+System default (super_admin manages)
+        ↓  if cohort has no override, uses system default
+Cohort settings (admin manages)
+        ↓  if startup team has no override, uses cohort settings
+Startup team settings (entrepreneur manages — existing feature)
+```
+
+### PDF Test Runner Flow
+
+```mermaid
+flowchart TD
+    A([Admin opens Test PDF]) --> B[Upload a PDF file]
+    B --> C[Select judge persona from system library]
+    C --> D[Click Run Test]
+    D --> E[Server: extract PDF text]
+    E --> F[Server: load cohort active rubric]
+    F --> G[Server: run AI evaluation — ephemeral, not saved]
+    G --> H[Show result: score, criterion breakdown, pros/cons]
+    H --> I{Happy with rubric?}
+    I -->|Yes| J[Rubric stays active for cohort]
+    I -->|No| K[Adjust rubric weights/criteria]
+    K --> B
+```
 
 ---
 

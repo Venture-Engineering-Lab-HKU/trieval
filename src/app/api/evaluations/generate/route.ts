@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

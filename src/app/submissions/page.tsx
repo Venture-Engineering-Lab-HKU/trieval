@@ -12,6 +12,7 @@ import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
+import { CohortSelector } from '@/components/cohort-selector'
 import { formatVersionName, formatVersionStatus } from '@/lib/versions/version-format'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
 
@@ -77,25 +78,26 @@ function scoreLabel(deck: DeckWithTeamAndScore) {
 }
 
 export default function SubmissionsPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const [decks, setDecks] = useState<DeckWithTeamAndScore[]>([])
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [modeFilter, setModeFilter] = useState<ModeFilter>('all')
+  const [cohortFilter, setCohortFilter] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(20)
 
   useEffect(() => {
     if (!authorized) return
     void fetchSubmissions()
-  }, [authorized])
+  }, [authorized, cohortFilter])
 
   const fetchSubmissions = async () => {
     setLoading(true)
     try {
-      const { data: decksData, error: decksError } = await supabase
+      let decksQuery = supabase
         .from('decks')
         .select(`
           deck_id,
@@ -113,6 +115,12 @@ export default function SubmissionsPage() {
           )
         `)
         .order('created_at', { ascending: false })
+
+      if (cohortFilter) {
+        decksQuery = decksQuery.eq('cohort_id', cohortFilter)
+      }
+
+      const { data: decksData, error: decksError } = await decksQuery
 
       if (decksError) throw new Error('Failed to fetch submissions')
 
@@ -221,7 +229,14 @@ export default function SubmissionsPage() {
                 Track uploaded pitch files, evaluation readiness, reviewer routing, and generated reports.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <CohortSelector
+                value={cohortFilter}
+                onChange={(id) => { setCohortFilter(id); setCurrentPage(1) }}
+                placeholder="All Teams"
+                includeAll
+                className="w-44"
+              />
               <Button
                 type="button"
                 variant="outline"

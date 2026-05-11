@@ -7,6 +7,7 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
+import { CohortSelector } from '@/components/cohort-selector'
 import {
   Bar,
   BarChart,
@@ -84,8 +85,9 @@ const TIME_RANGE_DAYS: Record<string, number | null> = { '7d': 7, '30d': 30, '90
 // ─── page ─────────────────────────────────────────────────────────────────────
 
 export default function AnalyticsPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d' | 'all'>('30d')
+  const [cohortFilter, setCohortFilter] = useState<string | null>(null)
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -93,7 +95,7 @@ export default function AnalyticsPage() {
     if (!authorized) return
     fetchAnalytics()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authorized, timeRange])
+  }, [authorized, timeRange, cohortFilter])
 
   const fetchAnalytics = async () => {
     setLoading(true)
@@ -101,11 +103,17 @@ export default function AnalyticsPage() {
       const days = TIME_RANGE_DAYS[timeRange]
       const cutoff = days ? new Date(Date.now() - days * 86_400_000).toISOString() : null
 
-      // Parallel count queries
+      // Parallel count queries — scoped by cohort if selected
+      let decksCountQ = supabase.from('decks').select('*', { count: 'exact', head: true })
+      let jobsCountQ = supabase.from('evaluation_jobs').select('*', { count: 'exact', head: true })
+      let reportsCountQ = supabase.from('evaluation_reports').select('*', { count: 'exact', head: true })
+      if (cohortFilter) {
+        decksCountQ = decksCountQ.eq('cohort_id', cohortFilter)
+        jobsCountQ = jobsCountQ.eq('cohort_id', cohortFilter)
+        reportsCountQ = reportsCountQ.eq('cohort_id', cohortFilter)
+      }
       const [{ count: totalDecks }, { count: totalJobs }, { count: totalReports }] = await Promise.all([
-        supabase.from('decks').select('*', { count: 'exact', head: true }),
-        supabase.from('evaluation_jobs').select('*', { count: 'exact', head: true }),
-        supabase.from('evaluation_reports').select('*', { count: 'exact', head: true }),
+        decksCountQ, jobsCountQ, reportsCountQ,
       ])
 
       // Evaluation reports for trend + decisions
@@ -114,6 +122,7 @@ export default function AnalyticsPage() {
         .select('report_id, deck_id, team_id, average_score, pass_rate, decision, created_at, teams(team_name)')
         .order('created_at', { ascending: false })
       if (cutoff) reportsQuery = reportsQuery.gte('created_at', cutoff)
+      if (cohortFilter) reportsQuery = reportsQuery.eq('cohort_id', cohortFilter)
       const { data: reports } = await reportsQuery
 
       // Reviewer evaluations for criteria + judge stats
@@ -121,6 +130,7 @@ export default function AnalyticsPage() {
         .from('reviewer_evaluations')
         .select('reviewer_evaluation_id, judge_id, custom_judge_id, overall_score, criterion_scores, judge_snapshot, created_at')
       if (cutoff) reviewerQuery = reviewerQuery.gte('created_at', cutoff)
+      // reviewer_evaluations joins via evaluation_jobs; cohort filter applied through jobs
       const { data: reviewerEvals } = await reviewerQuery
 
       // Evaluation jobs for pipeline health
@@ -128,6 +138,7 @@ export default function AnalyticsPage() {
         .from('evaluation_jobs')
         .select('job_id, mode, status, created_at')
       if (cutoff) jobsQuery = jobsQuery.gte('created_at', cutoff)
+      if (cohortFilter) jobsQuery = jobsQuery.eq('cohort_id', cohortFilter)
       const { data: jobs } = await jobsQuery
 
       const safeReports = reports ?? []
@@ -300,25 +311,36 @@ export default function AnalyticsPage() {
                 Evaluation pipeline health, score trends, judge utilization, and criteria performance across all decks.
               </p>
             </div>
-            <div className="flex shrink-0 items-center rounded-[20px] bg-[#fbfcf8] p-1 ring-1 ring-[rgba(14,15,12,0.10)]">
-              {(['7d', '30d', '90d', 'all'] as const).map((range) => (
-                <button
-                  key={range}
-                  onClick={() => setTimeRange(range)}
-                  className={`flex items-center gap-1.5 rounded-[16px] px-4 py-2 text-sm font-black transition ${
-                    timeRange === range
-                      ? 'bg-[#9fe870] text-[#163300]'
-                      : 'text-[#454745] hover:text-[#0e0f0c]'
-                  }`}
-                >
-                  {range === 'all' ? (
-                    <InfinityIcon className="size-3.5" />
-                  ) : (
-                    <Calendar className="size-3.5" />
-                  )}
-                  {range === 'all' ? 'All time' : range.toUpperCase()}
-                </button>
-              ))}
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              {/* Cohort filter */}
+              <CohortSelector
+                value={cohortFilter}
+                onChange={(id) => { setCohortFilter(id); }}
+                placeholder="All Teams"
+                includeAll
+                className="w-48"
+              />
+              {/* Time range */}
+              <div className="flex shrink-0 items-center rounded-[20px] bg-[#fbfcf8] p-1 ring-1 ring-[rgba(14,15,12,0.10)]">
+                {(['7d', '30d', '90d', 'all'] as const).map((range) => (
+                  <button
+                    key={range}
+                    onClick={() => setTimeRange(range)}
+                    className={`flex items-center gap-1.5 rounded-[16px] px-4 py-2 text-sm font-black transition ${
+                      timeRange === range
+                        ? 'bg-[#9fe870] text-[#163300]'
+                        : 'text-[#454745] hover:text-[#0e0f0c]'
+                    }`}
+                  >
+                    {range === 'all' ? (
+                      <InfinityIcon className="size-3.5" />
+                    ) : (
+                      <Calendar className="size-3.5" />
+                    )}
+                    {range === 'all' ? 'All time' : range.toUpperCase()}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

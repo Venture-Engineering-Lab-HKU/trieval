@@ -22,6 +22,8 @@ interface Props {
   currentMetrics: EvaluationMetric[]
   onGroupsChange: (groups: RubricGroup[]) => void
   onActiveGroupChange: (groupId: string, metrics: EvaluationMetric[]) => void
+  /** When provided, uses cohort-scoped API endpoints instead of system-level ones. */
+  cohortId?: string
 }
 
 export function RubricGroupSelector({
@@ -30,7 +32,14 @@ export function RubricGroupSelector({
   currentMetrics,
   onGroupsChange,
   onActiveGroupChange,
+  cohortId,
 }: Props) {
+  const rubricGroupsBase = cohortId
+    ? `/api/cohorts/${cohortId}/rubric-groups`
+    : '/api/rubric-groups'
+  const activateBase = cohortId
+    ? (gid: string) => `/api/cohorts/${cohortId}/rubric-groups/${gid}/activate`
+    : (gid: string) => `/api/rubric-groups/${gid}/activate`
   const [creating, setCreating] = useState(false)
   const [newGroupName, setNewGroupName] = useState('')
   const [showNewInput, setShowNewInput] = useState(false)
@@ -43,7 +52,7 @@ export function RubricGroupSelector({
     if (groupId === activeGroupId) return
     setSwitching(groupId)
     try {
-      const res = await authFetch(`/api/rubric-groups/${groupId}/activate`, { method: 'POST' })
+      const res = await authFetch(activateBase(groupId), { method: 'POST' })
       if (!res.ok) {
         const err = await res.json()
         throw new Error(err.error || 'Failed to switch rubric group')
@@ -70,7 +79,7 @@ export function RubricGroupSelector({
     }
     setCreating(true)
     try {
-      const res = await authFetch('/api/rubric-groups', {
+      const res = await authFetch(rubricGroupsBase, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -99,6 +108,11 @@ export function RubricGroupSelector({
   const handleDelete = async (group: RubricGroup) => {
     if (group.is_active) {
       toast.error('Cannot delete the active rubric group')
+      return
+    }
+    // System groups (no cohort_id) cannot be deleted by team admins
+    if (cohortId && !group.cohort_id) {
+      toast.error('System rubric groups cannot be deleted from a team context')
       return
     }
     if (!confirm(`Delete rubric group "${group.name}"? This cannot be undone.`)) return

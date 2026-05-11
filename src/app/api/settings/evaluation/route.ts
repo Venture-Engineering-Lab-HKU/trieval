@@ -6,14 +6,14 @@ import {
 } from '@/lib/settings-manager'
 import { isKnownLLMProvider } from '@/lib/llm-providers'
 import { EvaluationMetric, LLMProvider } from '@/lib/types'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 /**
  * GET /api/settings/evaluation
- * Get admin-owned evaluation settings
+ * Get global evaluation settings (super_admin only)
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }
@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
  * Update evaluation settings
  */
 export async function PUT(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }

@@ -60,7 +60,7 @@ function getWorkloadLabel(workload: number): string {
 
 export default function AssignPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
   const [judges, setJudges] = useState<Judge[]>([])
   const [selectedJudges, setSelectedJudges] = useState<string[]>([])

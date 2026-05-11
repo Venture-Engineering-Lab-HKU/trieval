@@ -126,3 +126,19 @@ export async function requireRole(
     supabase: auth.supabase,
   }
 }
+
+/**
+ * Use in API routes accessible by BOTH super_admin and admin (program lead).
+ * Example: uploading decks, running evaluations, human assignments.
+ */
+export function adminRoles(): AppRole[] {
+  return ['super_admin', 'admin']
+}
+
+/**
+ * Use in API routes accessible ONLY by super_admin.
+ * Example: global settings, system judges, creating cohorts.
+ */
+export function superAdminOnly(): AppRole[] {
+  return ['super_admin']
+}

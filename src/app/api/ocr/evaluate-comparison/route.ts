@@ -116,7 +116,7 @@ ${nativeText}`
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin', 'entrepreneur'])
+  const auth = await requireRole(request, ['super_admin', 'admin', 'entrepreneur'])
   if ('response' in auth) return auth.response
 
   if (!process.env.DEEPSEEK_API_KEY) {

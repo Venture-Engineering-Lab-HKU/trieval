@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
+import { CohortSelector } from '@/components/cohort-selector'
 import type { JudgeAssignmentMode, LLMProvider } from '@/lib/types'
 import { normalizeComparisonGroupJudgeAssignmentMode } from '@/lib/comparison-groups'
 import { PageLoader } from '@/components/page-loader'
@@ -116,7 +117,7 @@ function getJudgeSubtitle(judge: JudgeOption) {
 }
 
 export default function ComparisonGroupsPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const router = useRouter()
 
   const [loading, setLoading] = useState(true)
@@ -129,6 +130,7 @@ export default function ComparisonGroupsPage() {
   const [judges, setJudges] = useState<JudgeOption[]>([])
   const [groups, setGroups] = useState<GroupListItem[]>([])
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [cohortFilter, setCohortFilter] = useState<string | null>(null)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -170,13 +172,17 @@ export default function ComparisonGroupsPage() {
   const loadInitialData = async () => {
     setLoading(true)
     try {
+      const groupsUrl = cohortFilter
+        ? `/api/comparison-groups?cohort_id=${cohortFilter}`
+        : '/api/comparison-groups'
+
       const [judgesResponse, groupsResponse] = await Promise.all([
         supabase
           .from('judges')
           .select('judge_id, name, current_workload, title, firm, expertise, years_in_vc, comparison_tracks, traits')
           .order('current_workload', { ascending: true })
           .order('judge_id', { ascending: true }),
-        authFetch('/api/comparison-groups'),
+        authFetch(groupsUrl),
       ])
 
       if (judgesResponse.error) {
@@ -211,7 +217,7 @@ export default function ComparisonGroupsPage() {
   useEffect(() => {
     if (!authorized) return
     void loadInitialData()
-  }, [authorized])
+  }, [authorized, cohortFilter])
 
   const appendQueueItems = (items: SubmissionQueueItem[]) => {
     if (items.length === 0) return
@@ -510,13 +516,22 @@ export default function ComparisonGroupsPage() {
               </p>
             </div>
 
-            <Button
-              type="button"
-              onClick={() => setShowCreateModal(true)}
-              className="h-12 w-full rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] sm:w-fit"
-            >
-              Create group
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <CohortSelector
+                value={cohortFilter}
+                onChange={(id) => setCohortFilter(id)}
+                placeholder="All Teams"
+                includeAll
+                className="w-44"
+              />
+              <Button
+                type="button"
+                onClick={() => setShowCreateModal(true)}
+                className="h-12 w-full rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] sm:w-fit"
+              >
+                Create group
+              </Button>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

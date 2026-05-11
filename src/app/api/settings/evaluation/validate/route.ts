@@ -6,14 +6,14 @@ import {
 } from '@/lib/settings-manager'
 import { isKnownLLMProvider } from '@/lib/llm-providers'
 import { EvaluationMetric } from '@/lib/types'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 /**
  * POST /api/settings/evaluation/validate
- * Validate metrics and/or prompt template before saving
+ * Validate metrics and/or prompt template before saving (super_admin only)
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }

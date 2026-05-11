@@ -123,7 +123,7 @@ function getNextJudgeId(judges: Judge[]): string {
 }
 
 export default function JudgesAdminPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const [judges, setJudges] = useState<Judge[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)

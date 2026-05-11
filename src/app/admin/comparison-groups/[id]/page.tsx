@@ -380,7 +380,7 @@ export default function ComparisonGroupDetailsPage({
   params: Promise<{ id: string }>
 }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
 
   const [loading, setLoading] = useState(true)
   const [runningMode, setRunningMode] = useState<RunMode | null>(null)

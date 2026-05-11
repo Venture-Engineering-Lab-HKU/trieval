@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import type { LLMProvider } from '@/lib/types'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
@@ -56,7 +56,7 @@ async function incrementJudgeWorkloads(
  * Re-evaluate a deck with same or different judges/LLM
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

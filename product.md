@@ -1,13 +1,13 @@
-# PitchPal — Product Document
+# TriEval — Product Document
 
 > **Status:** Living document. Updated as the product evolves.
 > **Last updated:** 2026-05-10
 
 ---
 
-## 1. What Is PitchPal?
+## 1. What Is TriEval?
 
-PitchPal is an AI-assisted pitch evaluation platform built for **startup accelerators, university incubators, and innovation programs**. It lets program directors and course instructors manage cohorts of entrepreneurs, run structured evaluations of startup pitch decks (PDF and video), and track progress — all from a single workspace.
+TriEval is an AI-assisted pitch evaluation platform built for **startup accelerators, university incubators, and innovation programs**. It lets program directors and course instructors manage cohorts of entrepreneurs, run structured evaluations of startup pitch decks (PDF and video), and track progress — all from a single workspace.
 
 The platform bridges three groups who have historically operated in silos:
 
@@ -28,11 +28,11 @@ Running a startup pitch program is operationally painful:
 - **Inconsistent scoring**: Without a shared rubric and calibrated judge personas, evaluations are subjective and incomparable across cohorts.
 - **AI is underutilized**: Most programs use human judges only. AI can provide instant, structured, 24/7 pre-screening before human reviewers even open a deck.
 - **No visibility for directors**: Program leads cannot easily see which entrepreneurs are struggling, which evaluators are behind, or how their cohort compares.
-- **No iteration support**: Entrepreneurs rarely know *what* to fix. PitchPal provides structured criterion-by-criterion feedback and supports before/after version comparisons.
+- **No iteration support**: Entrepreneurs rarely know *what* to fix. TriEval provides structured criterion-by-criterion feedback and supports before/after version comparisons.
 
 ---
 
-## 3. What PitchPal Does
+## 3. What TriEval Does
 
 ### 3.1 Evaluation Engine
 - Entrepreneurs submit a pitch deck (PDF or video).
@@ -118,7 +118,7 @@ evaluator     →  Assigned to a cohort: review assigned decks
 entrepreneur  →  Member of a cohort: submit decks, view own results
 ```
 
-See `team-system-plan.md` for the full design and implementation plan.
+See [team-system-plan.md](team-system-plan.md) for the full design and implementation plan.
 
 ---
 

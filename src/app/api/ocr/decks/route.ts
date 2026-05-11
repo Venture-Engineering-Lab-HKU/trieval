@@ -28,7 +28,7 @@ function asOne<T>(value: T | T[] | null | undefined): T | null {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['admin', 'entrepreneur'])
+  const auth = await requireRole(request, ['super_admin', 'admin', 'entrepreneur'])
   if ('response' in auth) return auth.response
 
   let query = auth.supabase

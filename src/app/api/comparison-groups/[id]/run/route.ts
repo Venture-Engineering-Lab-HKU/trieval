@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import type { LLMProvider } from '@/lib/types'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 import {
   getPanelName,
   isAllowedComparisonProvider,
@@ -52,7 +52,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

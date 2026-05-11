@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 
 export const runtime = 'nodejs'
 
@@ -7,7 +7,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

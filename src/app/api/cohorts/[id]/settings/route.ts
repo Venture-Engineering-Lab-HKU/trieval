@@ -1,0 +1,100 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
+import { getAdminCohortId, assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/cohort-utils'
+import type { LLMProvider } from '@/lib/types'
+
+type RouteParams = { params: Promise<{ id: string }> }
+
+/**
+ * GET /api/cohorts/[id]/settings
+ * Returns the effective settings for a cohort (cohort overrides merged with system defaults).
+ * Both super_admin and the owning admin can read.
+ */
+export async function GET(request: NextRequest, { params }: RouteParams) {
+  const auth = await requireRole(request, adminRoles())
+  if ('response' in auth) return auth.response
+
+  const { id } = await params
+
+  // If caller is admin (program lead), verify they own this cohort
+  if (auth.role === 'admin') {
+    const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
+    if (!owned) {
+      return NextResponse.json({ error: 'Forbidden: cohort not assigned to you' }, { status: 403 })
+    }
+  }
+
+  try {
+    const effective = await getEffectiveCohortSettings(id, auth.supabase)
+
+    // Also fetch raw cohort row for rubric groups list
+    const { data: cohortRubricGroups } = await auth.supabase
+      .from('rubric_groups')
+      .select('*')
+      .or(`cohort_id.eq.${id},cohort_id.is.null`)
+      .order('created_at', { ascending: true })
+
+    return NextResponse.json({
+      settings: effective,
+      rubricGroups: cohortRubricGroups || [],
+    })
+  } catch (err) {
+    console.error('[GET /api/cohorts/[id]/settings]', err)
+    return NextResponse.json({ error: 'Failed to fetch cohort settings' }, { status: 500 })
+  }
+}
+
+/**
+ * PUT /api/cohorts/[id]/settings
+ * Upsert cohort-specific evaluation settings override.
+ * Body fields are all optional — null means "inherit from system".
+ */
+export async function PUT(request: NextRequest, { params }: RouteParams) {
+  const auth = await requireRole(request, adminRoles())
+  if ('response' in auth) return auth.response
+
+  const { id } = await params
+
+  // If caller is admin, verify they own this cohort
+  if (auth.role === 'admin') {
+    const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
+    if (!owned) {
+      return NextResponse.json({ error: 'Forbidden: cohort not assigned to you' }, { status: 403 })
+    }
+  }
+
+  const body = await request.json().catch(() => ({}))
+  const {
+    evaluation_metrics,
+    evaluation_prompt_template,
+    visual_analysis_prompt_template,
+    default_llm_provider,
+    guidance_prompt,
+    active_rubric_group_id,
+  } = body
+
+  const upsertPayload: Record<string, unknown> = {
+    cohort_id: id,
+    updated_at: new Date().toISOString(),
+  }
+
+  if (evaluation_metrics !== undefined) upsertPayload.evaluation_metrics = evaluation_metrics
+  if (evaluation_prompt_template !== undefined) upsertPayload.evaluation_prompt_template = evaluation_prompt_template
+  if (visual_analysis_prompt_template !== undefined) upsertPayload.visual_analysis_prompt_template = visual_analysis_prompt_template
+  if (default_llm_provider !== undefined) upsertPayload.default_llm_provider = default_llm_provider as LLMProvider
+  if (guidance_prompt !== undefined) upsertPayload.guidance_prompt = guidance_prompt
+  if (active_rubric_group_id !== undefined) upsertPayload.active_rubric_group_id = active_rubric_group_id
+
+  const { data, error } = await auth.supabase
+    .from('cohort_evaluation_settings')
+    .upsert(upsertPayload, { onConflict: 'cohort_id' })
+    .select()
+    .single()
+
+  if (error) {
+    console.error('[PUT /api/cohorts/[id]/settings]', error)
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  return NextResponse.json({ settings: data })
+}

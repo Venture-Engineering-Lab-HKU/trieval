@@ -18,9 +18,11 @@ export function Navigation() {
     return null
   }
 
-  const adminNavItems = [
+  // ── Super Admin: full platform access + cohort management ──────────────────
+  const superAdminNavItems = [
     { href: '/upload', label: 'Upload' },
     { href: '/submissions', label: 'Submissions' },
+    { href: '/admin/teams', label: 'Teams' },              // NEW
     { href: '/admin/comparison-groups', label: 'Review Groups' },
     { href: '/admin/users', label: 'Users' },
     { href: '/admin/judges', label: 'Judges' },
@@ -30,10 +32,24 @@ export function Navigation() {
     { href: '/shortlist', label: 'Shortlist' },
   ] as const
 
+  // ── Admin (Program Lead): cohort-scoped workspace ───────────────────────────
+  const adminNavItems = [
+    { href: '/team-admin', label: 'Dashboard' },
+    { href: '/team-admin/members', label: 'My Team' },
+    { href: '/team-admin/submissions', label: 'Submissions' },
+    { href: '/team-admin/review-groups', label: 'Review Groups' },
+    { href: '/team-admin/human-assignments', label: 'Human Review' },
+    { href: '/team-admin/analytics', label: 'Analytics' },
+    { href: '/team-admin/settings', label: 'Settings' },
+    { href: '/team-admin/shortlist', label: 'Shortlist' },
+  ] as const
+
+  // ── Evaluator ────────────────────────────────────────────────────────────────
   const evaluatorNavItems = [
     { href: '/evaluator', label: 'Reviews' },
   ] as const
 
+  // ── Entrepreneur ─────────────────────────────────────────────────────────────
   const entrepreneurNavItems = [
     { href: '/entrepreneur', label: 'Workspace' },
     { href: '/entrepreneur/submissions', label: 'Submissions' },
@@ -43,13 +59,16 @@ export function Navigation() {
   ] as const
 
   const navItems =
-    profile?.role === 'admin'
-      ? adminNavItems
-      : profile?.role === 'evaluator'
-        ? evaluatorNavItems
-        : profile?.role === 'entrepreneur'
-          ? entrepreneurNavItems
-          : []
+    profile?.role === 'super_admin'
+      ? superAdminNavItems
+      : profile?.role === 'admin'
+        ? adminNavItems
+        : profile?.role === 'evaluator'
+          ? evaluatorNavItems
+          : profile?.role === 'entrepreneur'
+            ? entrepreneurNavItems
+            : []
+
 
   const userLabel = user?.email || profile?.full_name || 'Account'
 

@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
 import type { EvaluationMetric } from '@/lib/types'
 
 /**
  * GET /api/rubric-groups
- * List all rubric groups ordered by creation date.
+ * List all rubric groups. Both super_admin and admin can read.
+ * Admin (program lead) sees system groups (read-only) via RLS.
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -29,7 +30,7 @@ export async function GET(request: NextRequest) {
  * Body: { name, description?, metrics?, rejection_reasons? }
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly()) // Only super_admin creates system groups
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

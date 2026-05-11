@@ -527,3 +527,74 @@ export async function resetAdminEvaluationSettingsToDefaults(
     dbClient
   )
 }
+
+/**
+ * Returns the effective evaluation settings for a cohort, with full defaults filled in.
+ *
+ * Resolution order (most specific wins):
+ *   cohort_evaluation_settings → admin_evaluation_settings → hard-coded defaults
+ *
+ * Unlike getEffectiveCohortSettings (in cohort-utils) this function always returns
+ * non-null values — making it safe to use directly in evaluation code.
+ */
+export async function getEffectiveCohortEvaluationSettings(
+  cohortId: string,
+  dbClient: SupabaseClient = supabase
+): Promise<EffectiveEvaluationSettings> {
+  // 1. Cohort-specific override
+  const { data: cohortSettings } = await dbClient
+    .from('cohort_evaluation_settings')
+    .select('*')
+    .eq('cohort_id', cohortId)
+    .maybeSingle()
+
+  // 2. System defaults (same as getEffectiveEvaluationSettings without cohortId)
+  const systemSettings = await getAdminEvaluationSettings(dbClient)
+
+  // 3. Hard-coded defaults as last resort
+  const defaults = getDefaultSettings()
+
+  // Merge: cohort > system > defaults
+  const metrics =
+    (cohortSettings as { evaluation_metrics?: EvaluationMetric[] } | null)?.evaluation_metrics ??
+    systemSettings?.evaluation_metrics ??
+    defaults.evaluation_metrics
+
+  const promptTemplate =
+    (cohortSettings as { evaluation_prompt_template?: string } | null)?.evaluation_prompt_template ??
+    systemSettings?.evaluation_prompt_template ??
+    defaults.evaluation_prompt_template
+
+  const visualPromptTemplate =
+    (cohortSettings as { visual_analysis_prompt_template?: string } | null)?.visual_analysis_prompt_template ??
+    systemSettings?.visual_analysis_prompt_template ??
+    defaults.visual_analysis_prompt_template
+
+  const llmProvider =
+    (cohortSettings as { default_llm_provider?: LLMProvider } | null)?.default_llm_provider ??
+    systemSettings?.default_llm_provider ??
+    defaults.default_llm_provider ??
+    DEFAULT_LLM_PROVIDER
+
+  const guidancePrompt =
+    (cohortSettings as { guidance_prompt?: string } | null)?.guidance_prompt ??
+    systemSettings?.guidance_prompt ??
+    defaults.guidance_prompt ??
+    ''
+
+  const activeRubricGroupId =
+    (cohortSettings as { active_rubric_group_id?: string | null } | null)?.active_rubric_group_id ??
+    systemSettings?.active_rubric_group_id ??
+    null
+
+  const rejection_reasons = await fetchRejectionReasons(activeRubricGroupId, dbClient)
+
+  return {
+    evaluation_metrics: normalizeEvaluationMetrics(metrics),
+    evaluation_prompt_template: promptTemplate,
+    visual_analysis_prompt_template: visualPromptTemplate,
+    default_llm_provider: llmProvider,
+    guidance_prompt: guidancePrompt,
+    rejection_reasons,
+  }
+}

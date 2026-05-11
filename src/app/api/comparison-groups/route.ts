@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 import {
   getPanelName,
   isComparisonGroupJudgeAssignmentMode,
@@ -14,18 +14,27 @@ import {
 } from '@/lib/comparison-track'
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }
   const db = auth.supabase
 
   try {
-    const { data: groups, error } = await db
+    const { searchParams } = new URL(request.url)
+    const cohortId = searchParams.get('cohort_id')
+
+    let groupsQuery = db
       .from('comparison_groups')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(100)
+
+    if (cohortId) {
+      groupsQuery = groupsQuery.eq('cohort_id', cohortId)
+    }
+
+    const { data: groups, error } = await groupsQuery
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })
@@ -61,7 +70,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

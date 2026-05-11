@@ -1,0 +1,386 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import { FileText, Plus, Search, X } from 'lucide-react'
+import { toast } from 'sonner'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { authFetch } from '@/lib/api-client'
+import { PageLoader } from '@/components/page-loader'
+
+interface DeckRow {
+  deck_id: string
+  version: string
+  status: string
+  requested_evaluation_mode?: string | null
+  request_notes?: string | null
+  requested_at?: string | null
+  created_at: string
+  file_url?: string | null
+  teams: { team_name: string } | { team_name: string }[]
+}
+
+interface EvaluatorRow {
+  user_id: string
+  email?: string | null
+  full_name?: string | null
+}
+
+interface AssignmentRow {
+  assignment_id: string
+  deck_id: string
+  panel_name?: string | null
+  status: string
+  evaluator_user_id?: string | null
+  assigned_at?: string | null
+}
+
+function teamName(teams: DeckRow['teams']): string {
+  return Array.isArray(teams) ? teams[0]?.team_name ?? 'Unknown' : teams?.team_name ?? 'Unknown'
+}
+
+const STATUS_LABELS: Record<string, string> = {
+  uploaded: 'Ready', assigned: 'Assigned', evaluating: 'Evaluating',
+  completed: 'Completed', failed: 'Failed', pending: 'Pending',
+}
+
+function StatusPill({ status }: { status: string }) {
+  const cls =
+    status === 'completed' || status === 'assigned'
+      ? 'border-[#c8efb1] bg-[#e2f6d5] text-[#163300]'
+      : status === 'evaluating' || status === 'pending'
+        ? 'border-[#f0dda0] bg-[#fff7d6] text-[#5a4700]'
+        : status === 'failed'
+          ? 'border-[#f4c7c7] bg-[#fde8e8] text-[#8a1f1f]'
+          : 'border-[rgba(14,15,12,0.12)] bg-white text-[#454745]'
+  return (
+    <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-black ${cls}`}>
+      {STATUS_LABELS[status] ?? status}
+    </span>
+  )
+}
+
+export default function TeamAdminHumanAssignmentsPage() {
+  const [loading, setLoading] = useState(true)
+  const [decks, setDecks] = useState<DeckRow[]>([])
+  const [evaluators, setEvaluators] = useState<EvaluatorRow[]>([])
+  const [assignments, setAssignments] = useState<AssignmentRow[]>([])
+  const [selectedDeckId, setSelectedDeckId] = useState('')
+  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState('')
+  const [panelName, setPanelName] = useState('')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [panelOpen, setPanelOpen] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+
+  const evaluatorMap = useMemo(
+    () => new Map(evaluators.map((e) => [e.user_id, e])),
+    [evaluators]
+  )
+
+  const selectedDeck = useMemo(
+    () => decks.find((d) => d.deck_id === selectedDeckId) ?? null,
+    [decks, selectedDeckId]
+  )
+
+  const filteredDecks = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase()
+    if (!q) return decks
+    return decks.filter((d) =>
+      [teamName(d.teams), d.version, d.status, d.requested_evaluation_mode ?? '', d.request_notes ?? '']
+        .some((f) => f.toLowerCase().includes(q))
+    )
+  }, [decks, searchTerm])
+
+  const load = async () => {
+    setLoading(true)
+    try {
+      const [dr, er] = await Promise.all([
+        authFetch('/api/decks'),
+        authFetch('/api/admin/evaluators'),
+      ])
+      if (!dr.ok) throw new Error()
+      const deckPayload = await dr.json()
+      const evalPayload = er.ok ? await er.json() : { data: [] }
+      const allDecks: DeckRow[] = Array.isArray(deckPayload) ? deckPayload : (deckPayload.data ?? [])
+      const humanDecks = allDecks.filter(
+        (d) => d.requested_evaluation_mode === 'human' || d.requested_evaluation_mode === 'hybrid'
+      )
+      const visible = humanDecks.length > 0 ? humanDecks : allDecks
+      setDecks(visible)
+      setEvaluators(evalPayload.data ?? [])
+      if (visible.length > 0) setSelectedDeckId(visible[0].deck_id)
+    } catch {
+      toast.error('Failed to load data')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const loadAssignments = async (deckId: string) => {
+    if (!deckId) { setAssignments([]); return }
+    try {
+      const res = await authFetch(`/api/admin/human-assignments?deck_id=${deckId}`)
+      if (!res.ok) throw new Error()
+      const payload = await res.json()
+      setAssignments(payload.data ?? [])
+    } catch { setAssignments([]) }
+  }
+
+  useEffect(() => { void load() }, [])
+  useEffect(() => { void loadAssignments(selectedDeckId) }, [selectedDeckId])
+
+  const handleAssign = async () => {
+    if (!selectedDeckId || !selectedEvaluatorId) {
+      toast.error('Select both a deck and an evaluator')
+      return
+    }
+    setSubmitting(true)
+    try {
+      const res = await authFetch('/api/admin/human-assignments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deck_id: selectedDeckId,
+          evaluator_user_id: selectedEvaluatorId,
+          panel_name: panelName.trim() || null,
+        }),
+      })
+      if (!res.ok) {
+        const p = await res.json().catch(() => ({}))
+        throw new Error(p.error ?? 'Failed')
+      }
+      toast.success('Evaluator assigned')
+      setSelectedEvaluatorId('')
+      setPanelName('')
+      setPanelOpen(false)
+      await loadAssignments(selectedDeckId)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to assign')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  if (loading) return <PageLoader label="Loading assignments" />
+
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1440px] space-y-4">
+
+        {/* Header */}
+        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+          <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
+            <div>
+              <p className="text-xs font-black uppercase text-[#454745]">Program Lead</p>
+              <h1 className="mt-1 text-3xl font-black leading-none">Human Review</h1>
+            </div>
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
+              <Input
+                placeholder="Search deck, status, notes…"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="h-12 rounded-full pl-11 font-semibold"
+              />
+            </div>
+            <Button
+              onClick={() => setPanelOpen(true)}
+              disabled={!selectedDeck || evaluators.length === 0}
+              className="h-12 rounded-full px-5 font-black"
+            >
+              <Plus className="size-4" />
+              Assign evaluator
+            </Button>
+          </div>
+        </section>
+
+        <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
+          {/* Queue */}
+          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-2xl font-black">Review queue</h2>
+              <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
+                {decks.length} decks
+              </Badge>
+            </div>
+            <div className="mt-5 max-h-[calc(100vh-210px)] space-y-3 overflow-y-auto pr-1">
+              {filteredDecks.length === 0 ? (
+                <div className="rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
+                  No decks match the search.
+                </div>
+              ) : (
+                filteredDecks.map((deck) => {
+                  const isSelected = deck.deck_id === selectedDeckId
+                  return (
+                    <button
+                      key={deck.deck_id}
+                      type="button"
+                      onClick={() => setSelectedDeckId(deck.deck_id)}
+                      className={`w-full rounded-[22px] border p-4 text-left transition ${
+                        isSelected
+                          ? 'border-[#163300] bg-[#e2f6d5]'
+                          : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="truncate font-black">{teamName(deck.teams)}</div>
+                          <div className="mt-1 text-xs font-bold text-[#454745]">
+                            {deck.version} / {deck.requested_evaluation_mode ?? 'ai'}
+                          </div>
+                        </div>
+                        <StatusPill status={deck.status} />
+                      </div>
+                      <div className="mt-2 line-clamp-2 text-sm font-semibold text-[#454745]">
+                        {deck.request_notes ?? 'No request notes.'}
+                      </div>
+                    </button>
+                  )
+                })
+              )}
+            </div>
+          </section>
+
+          {/* Detail */}
+          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+            {selectedDeck ? (
+              <div className="space-y-6">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      <StatusPill status={selectedDeck.status} />
+                      <Badge variant="outline" className="rounded-full px-3 py-1 font-black">{selectedDeck.version}</Badge>
+                      <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">{selectedDeck.requested_evaluation_mode ?? 'ai'}</Badge>
+                    </div>
+                    <h2 className="mt-4 text-3xl font-black leading-none">{teamName(selectedDeck.teams)}</h2>
+                  </div>
+                  <Button onClick={() => setPanelOpen(true)} className="h-11 rounded-full px-5 font-black">
+                    Assign evaluator
+                  </Button>
+                </div>
+
+                <section className="rounded-[22px] bg-[#fbfcf8] p-5">
+                  <h3 className="text-lg font-black">Request notes</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                    {selectedDeck.request_notes ?? 'No request notes provided.'}
+                  </p>
+                </section>
+
+                <section className="rounded-[22px] bg-[#fbfcf8] p-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-black">Assignments</h3>
+                    <Button variant="outline" size="sm" onClick={() => setPanelOpen(true)} className="rounded-full font-black">
+                      Add evaluator
+                    </Button>
+                  </div>
+                  <div className="mt-4 space-y-2">
+                    {assignments.length === 0 ? (
+                      <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.14)] bg-white p-5 text-center text-sm font-semibold text-[#454745]">
+                        No human assignments yet.
+                      </div>
+                    ) : (
+                      assignments.map((a) => {
+                        const ev = a.evaluator_user_id ? evaluatorMap.get(a.evaluator_user_id) : null
+                        return (
+                          <div key={a.assignment_id} className="grid gap-3 rounded-[18px] bg-white p-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+                            <div>
+                              <div className="font-black">{ev?.email ?? ev?.full_name ?? a.evaluator_user_id ?? 'Evaluator'}</div>
+                              <div className="mt-0.5 text-xs font-bold text-[#454745]">
+                                {a.panel_name ?? 'No panel'} · {a.assigned_at ? new Date(a.assigned_at).toLocaleDateString() : '—'}
+                              </div>
+                            </div>
+                            <StatusPill status={a.status} />
+                          </div>
+                        )
+                      })
+                    )}
+                  </div>
+                </section>
+              </div>
+            ) : (
+              <div className="grid min-h-[400px] place-items-center rounded-[22px] bg-[#fbfcf8] p-8 text-center">
+                <div>
+                  <FileText className="mx-auto size-8 text-[#454745]" />
+                  <h2 className="mt-4 text-2xl font-black">No deck selected</h2>
+                  <p className="mt-2 text-sm font-semibold text-[#454745]">Select a deck from the queue.</p>
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+
+      {/* Assign modal */}
+      {panelOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/55 p-4 backdrop-blur-sm">
+          <section className="w-full max-w-[560px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
+            <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.10)] p-6">
+              <div>
+                <p className="text-xs font-black uppercase text-[#454745]">Human review</p>
+                <h2 className="mt-1 text-2xl font-black">Assign evaluator</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPanelOpen(false)}
+                className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5]"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="space-y-4 p-6">
+              <div className="space-y-2">
+                <Label className="text-sm font-black">Deck</Label>
+                <Select value={selectedDeckId} onValueChange={setSelectedDeckId}>
+                  <SelectTrigger><SelectValue placeholder="Select deck" /></SelectTrigger>
+                  <SelectContent>
+                    {decks.map((d) => (
+                      <SelectItem key={d.deck_id} value={d.deck_id}>
+                        {teamName(d.teams)} / {d.version}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-sm font-black">Evaluator</Label>
+                <Select value={selectedEvaluatorId} onValueChange={setSelectedEvaluatorId}>
+                  <SelectTrigger><SelectValue placeholder="Select evaluator" /></SelectTrigger>
+                  <SelectContent>
+                    {evaluators.map((e) => (
+                      <SelectItem key={e.user_id} value={e.user_id}>
+                        {e.email ?? e.full_name ?? e.user_id}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-sm font-black">Panel name</Label>
+                <Input
+                  value={panelName}
+                  onChange={(e) => setPanelName(e.target.value)}
+                  placeholder="e.g. Human Panel 1"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-3 border-t border-[rgba(14,15,12,0.10)] p-5">
+              <Button variant="outline" onClick={() => setPanelOpen(false)} className="rounded-full font-black">
+                Cancel
+              </Button>
+              <Button
+                onClick={handleAssign}
+                disabled={submitting || !selectedDeckId || !selectedEvaluatorId}
+                className="rounded-full font-black"
+              >
+                {submitting ? 'Assigning…' : 'Assign'}
+              </Button>
+            </div>
+          </section>
+        </div>
+      )}
+    </div>
+  )
+}

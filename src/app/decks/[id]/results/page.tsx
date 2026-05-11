@@ -441,7 +441,7 @@ function PromptModal({
 
 export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin'])
   const searchParams = useSearchParams()
   const autoGenerateRequested = searchParams.get('auto_generate') === '1'
   const autoGenerateTriggeredRef = useRef(false)

@@ -3,14 +3,14 @@ import {
   getEffectiveEvaluationSettings,
   resetAdminEvaluationSettingsToDefaults,
 } from '@/lib/settings-manager'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 /**
  * POST /api/settings/evaluation/reset
- * Reset admin evaluation settings to defaults
+ * Reset global evaluation settings to defaults (super_admin only)
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }

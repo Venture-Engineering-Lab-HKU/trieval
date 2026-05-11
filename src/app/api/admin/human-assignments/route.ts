@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 
 /**
  * GET /api/admin/human-assignments?deck_id=<uuid>
  * List human assignments, optionally filtered by deck.
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }
@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
  * Body: { deck_id, evaluator_user_id, panel_name? }
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }

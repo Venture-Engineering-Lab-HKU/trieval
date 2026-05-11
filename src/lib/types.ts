@@ -1,3 +1,5 @@
+import type { Profile } from '@/lib/auth'
+
 export interface Team {
   team_id: string
   team_name: string
@@ -182,6 +184,7 @@ export interface RubricGroup {
   metrics: EvaluationMetric[]
   rejection_reasons: string[]
   is_active: boolean
+  cohort_id?: string | null  // null = system-level; non-null = cohort-scoped
   created_at: string
   updated_at: string
 }
@@ -243,3 +246,61 @@ export interface VideoAnalysisNormalizedOutput {
   unanswered_questions: string[]
   evidence_timestamps: VideoEvidenceTimestamp[]
 }
+
+// ─────────────────────────────────────────────────────────────
+// Cohort / Team System types (Phase 1)
+// ─────────────────────────────────────────────────────────────
+
+export type ProgramType = 'incubator' | 'course' | 'accelerator' | 'competition' | 'other'
+
+export interface Cohort {
+  cohort_id: string
+  name: string
+  description?: string | null
+  program_type?: ProgramType | null
+  created_by: string
+  admin_user_id?: string | null
+  status: 'active' | 'archived'
+  created_at: string
+  updated_at: string
+  // Joined fields (not always present — depends on the query)
+  admin_profile?: Pick<Profile, 'full_name' | 'user_id'>
+  member_count?: number
+}
+
+export interface CohortMember {
+  cohort_member_id: string
+  cohort_id: string
+  user_id: string
+  role: 'entrepreneur' | 'evaluator'
+  joined_at: string
+  // Joined fields
+  profile?: Pick<Profile, 'full_name' | 'organization' | 'expertise'>
+}
+
+export interface CohortEvaluationSettings {
+  settings_id: string
+  cohort_id: string
+  evaluation_metrics: EvaluationMetric[] | null       // null = inherit system default
+  evaluation_prompt_template: string | null
+  visual_analysis_prompt_template: string | null
+  default_llm_provider: LLMProvider | null
+  guidance_prompt: string | null
+  active_rubric_group_id: string | null
+  updated_at: string
+}
+
+/**
+ * Result returned by the PDF test runner (ephemeral — never saved to DB).
+ */
+export interface PdfTestResult {
+  score: number
+  pass_fail: boolean
+  criterion_scores: Record<string, number>
+  feedback_pros: string[]
+  feedback_cons: string[]
+  recommendations: string[]
+  reject_reasons?: string[]
+  judge_used: string  // which judge persona was used
+}
+

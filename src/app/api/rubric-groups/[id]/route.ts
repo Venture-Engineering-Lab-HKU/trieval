@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
 import type { EvaluationMetric } from '@/lib/types'
 
 type Params = { params: Promise<{ id: string }> }
@@ -10,7 +10,7 @@ type Params = { params: Promise<{ id: string }> }
  * If this group is currently active, its metrics are synced to admin_evaluation_settings.
  */
 export async function PUT(request: NextRequest, { params }: Params) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -82,7 +82,7 @@ export async function PUT(request: NextRequest, { params }: Params) {
  * Delete a rubric group. Cannot delete the active group.
  */
 export async function DELETE(request: NextRequest, { params }: Params) {
-  const auth = await requireRole(request, ['admin'])
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

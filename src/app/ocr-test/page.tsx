@@ -334,7 +334,7 @@ function EvaluationReportCard({
 }
 
 export default function OcrTestPage() {
-  const { checking, authorized } = useRequireRole(['admin', 'entrepreneur'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'entrepreneur'])
   const [decks, setDecks] = useState<DeckOption[]>([])
   const [selectedDeckId, setSelectedDeckId] = useState('')
   const [loadingDecks, setLoadingDecks] = useState(false)

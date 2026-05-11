@@ -48,7 +48,7 @@ type ShortlistResponse = {
 }
 
 export default function ShortlistPage() {
-  const { checking, authorized } = useRequireRole(['admin'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin'])
   const [loading, setLoading] = useState(true)
   const [quotaInput, setQuotaInput] = useState('30')
   const [trackInput, setTrackInput] = useState('')
