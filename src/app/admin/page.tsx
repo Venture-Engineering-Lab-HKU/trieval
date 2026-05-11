@@ -20,13 +20,18 @@ export default function AdminHomePage() {
 
     if (!profile?.role) return
 
-    if (profile.role !== 'admin') {
-      router.replace(ROLE_HOME_ROUTE[profile.role])
+    if (profile.role === 'super_admin') {
+      router.replace(ROLE_HOME_ROUTE.super_admin)
       return
     }
 
-    router.replace('/upload')
-  }, [loading, profile?.role, router, user])
+    if (profile.role !== 'admin') {
+      router.replace(ROLE_HOME_ROUTE[profile.active_role || profile.role])
+      return
+    }
+
+    router.replace(ROLE_HOME_ROUTE.admin)
+  }, [loading, profile?.active_role, profile?.role, router, user])
 
   return <PageLoader label="Opening admin workspace" />
 }

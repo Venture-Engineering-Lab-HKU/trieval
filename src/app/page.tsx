@@ -7,7 +7,13 @@ import { ROLE_HOME_ROUTE } from '@/lib/auth'
 
 export default function HomePage() {
   const { loading, user, profile } = useAuth()
-  const dashboardHref = profile?.role ? ROLE_HOME_ROUTE[profile.role] : null
+  const dashboardHref = profile?.role === 'super_admin'
+    ? ROLE_HOME_ROUTE.super_admin
+    : profile?.active_role
+      ? ROLE_HOME_ROUTE[profile.active_role]
+      : profile?.role
+        ? ROLE_HOME_ROUTE[profile.role]
+        : null
 
   if (loading) {
     return (

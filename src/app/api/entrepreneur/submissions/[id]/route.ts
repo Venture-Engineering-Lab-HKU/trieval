@@ -75,7 +75,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -107,6 +107,13 @@ export async function GET(
         branch_notes,
         branch_order,
         branch_created_from_deck_id,
+        cohort_id,
+        cohorts (
+          cohort_id,
+          name,
+          evaluation_mode_policy,
+          locked_evaluation_mode
+        ),
         content_type,
         source_type
       `)
@@ -219,6 +226,18 @@ export async function GET(
         title: team.team_name,
         track: team.track,
         created_at: team.created_at,
+        team_context: (() => {
+          const firstBranch = (branches || [])[0]
+          const cohort = firstBranch
+            ? (Array.isArray(firstBranch.cohorts) ? firstBranch.cohorts[0] : firstBranch.cohorts)
+            : null
+          return cohort ? {
+            team_id: cohort.cohort_id,
+            name: cohort.name,
+            evaluation_mode_policy: cohort.evaluation_mode_policy,
+            locked_evaluation_mode: cohort.locked_evaluation_mode,
+          } : null
+        })(),
       },
       branches: (branches || []).map((branch) => {
         const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null

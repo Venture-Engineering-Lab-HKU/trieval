@@ -1989,7 +1989,7 @@ function DeckResultsDrawer({
               Preview PDF
             </Button>
             <Button asChild variant="outline" size="sm" className="rounded-full font-black">
-              <Link href={`/decks/${deck.deck_id}/results`}>
+              <Link href={`/admin/decks/${deck.deck_id}/results`}>
                 <ArrowUpRight className="size-4" />
                 Full page
               </Link>

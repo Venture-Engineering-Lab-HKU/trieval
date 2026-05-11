@@ -22,6 +22,12 @@ import { CohortMemberTable } from '@/components/cohort-member-table'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
+import {
+  TeamManagementHero,
+  TeamManagementSection,
+  TeamManagementShell,
+  TeamManagementStats,
+} from '@/components/team-management'
 
 type Tab = 'overview' | 'members' | 'settings' | 'activity'
 
@@ -59,12 +65,7 @@ async function getToken(): Promise<string> {
 }
 
 function ProfileMetric({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-[20px] bg-[#fbfcf8] p-4">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-2 text-2xl font-black">{value}</div>
-    </div>
-  )
+  return { label, value }
 }
 
 // ── page ──────────────────────────────────────────────────────────────────────
@@ -173,12 +174,19 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
   }
 
   const isArchived = cohort.status === 'archived'
+  const stats = [
+    ProfileMetric({ label: 'Members', value: cohort.member_count ?? 0 }),
+    ProfileMetric({ label: 'Program lead', value: cohort.admin_profile?.full_name ?? '—' }),
+    ProfileMetric({
+      label: 'Created',
+      value: new Date(cohort.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    }),
+    ProfileMetric({ label: 'Type', value: cohort.program_type ?? '—' }),
+  ]
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[1200px] space-y-4">
+    <TeamManagementShell maxWidthClassName="max-w-[1200px]">
 
-        {/* Back nav */}
         <Link
           href="/admin/teams"
           className="inline-flex items-center gap-2 text-sm font-black text-[#454745] transition hover:text-[#0e0f0c]"
@@ -187,50 +195,47 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
           All Teams
         </Link>
 
-        {/* Header card */}
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="flex items-start gap-4">
+      <TeamManagementHero
+        eyebrow="Super Admin"
+        title={cohort.name}
+        description={
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge
+                variant={isArchived ? 'secondary' : 'default'}
+                className="rounded-full px-2.5 py-1 font-black"
+              >
+                {cohort.status}
+              </Badge>
+              {cohort.program_type && (
+                <Badge variant="outline" className="rounded-full px-2.5 py-1 font-black">
+                  {cohort.program_type}
+                </Badge>
+              )}
+            </div>
+            {cohort.description ? (
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
+                {cohort.description}
+              </p>
+            ) : null}
+          </div>
+        }
+      >
+        <div className="flex items-start gap-4">
               <div className="grid size-14 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
                 <Users className="size-7 text-[#163300]" />
               </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge
-                    variant={isArchived ? 'secondary' : 'default'}
-                    className="rounded-full px-2.5 py-1 font-black"
-                  >
-                    {cohort.status}
-                  </Badge>
-                  {cohort.program_type && (
-                    <Badge variant="outline" className="rounded-full px-2.5 py-1 font-black">
-                      {cohort.program_type}
-                    </Badge>
-                  )}
-                </div>
-                <h1 className="mt-2 text-4xl font-black leading-none">{cohort.name}</h1>
-                {cohort.description && (
-                  <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                    {cohort.description}
-                  </p>
-                )}
-              </div>
-            </div>
+          <div>
+            <p className="text-sm font-black uppercase tracking-wider text-[#454745]">Team workspace</p>
+            <p className="mt-1 text-sm font-semibold text-[#454745]">
+              Manage members, settings, and lead ownership from a single team detail view.
+            </p>
           </div>
-
-          {/* Stats row */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <ProfileMetric label="Members" value={cohort.member_count ?? 0} />
-            <ProfileMetric label="Program lead" value={cohort.admin_profile?.full_name ?? '—'} />
-            <ProfileMetric
-              label="Created"
-              value={new Date(cohort.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            />
-            <ProfileMetric label="Type" value={cohort.program_type ?? '—'} />
-          </div>
-
-          {/* Tabs */}
-          <div className="mt-6 flex flex-wrap gap-2">
+        </div>
+        <div className="mt-6">
+          <TeamManagementStats items={stats} columnsClassName="grid-cols-2 sm:grid-cols-4" />
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
             {TABS.map(({ key, label, icon: Icon }) => (
               <button
                 key={key}
@@ -246,13 +251,11 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
                 {label}
               </button>
             ))}
-          </div>
-        </section>
+        </div>
+      </TeamManagementHero>
 
-        {/* Tab panels */}
         {activeTab === 'overview' && (
-          <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6 space-y-6">
-            <h2 className="text-2xl font-black">Overview</h2>
+          <TeamManagementSection title="Overview" description="Core team information and the quickest admin actions.">
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-[20px] bg-[#fbfcf8] p-5">
@@ -300,24 +303,20 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
                 </Button>
               </div>
             </div>
-          </section>
+          </TeamManagementSection>
         )}
 
         {activeTab === 'members' && (
-          <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-            <div className="mb-5">
-              <h2 className="text-2xl font-black">Members</h2>
-              <p className="mt-1 text-sm font-semibold text-[#454745]">
-                Add entrepreneurs and evaluators to this team&apos;s workspace.
-              </p>
-            </div>
+          <TeamManagementSection
+            title="Members"
+            description="Add entrepreneurs and evaluators to this team workspace."
+          >
             <CohortMemberTable cohortId={id} />
-          </section>
+          </TeamManagementSection>
         )}
 
         {activeTab === 'settings' && (
-          <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6 space-y-6">
-            <h2 className="text-2xl font-black">Settings</h2>
+          <TeamManagementSection title="Settings" description="Edit team identity, type, and assigned program lead.">
 
             <div className="space-y-2">
               <Label htmlFor="edit-name" className="text-sm font-black">
@@ -410,15 +409,11 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
                 This team is archived. Settings are read-only.
               </div>
             )}
-          </section>
+          </TeamManagementSection>
         )}
 
         {activeTab === 'activity' && (
-          <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-            <h2 className="text-2xl font-black">Activity</h2>
-            <p className="mt-1 text-sm font-semibold text-[#454745]">
-              Recent actions and changes for this team.
-            </p>
+          <TeamManagementSection title="Activity" description="Recent actions and changes for this team.">
             <div className="mt-8 grid min-h-[200px] place-items-center rounded-[20px] bg-[#fbfcf8]">
               <div className="text-center">
                 <BarChart2 className="mx-auto size-10 text-[#454745]" />
@@ -428,9 +423,8 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
                 </p>
               </div>
             </div>
-          </section>
+          </TeamManagementSection>
         )}
-      </main>
-    </div>
+    </TeamManagementShell>
   )
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import type { ReactNode } from 'react'
 import Link from 'next/link'
 import {
   Bar,
@@ -17,10 +16,18 @@ import {
 import { ArrowUpRight, BarChart3, CheckCircle2, FileText, LineChart as LineChartIcon, Target, UsersRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { PageLoader } from '@/components/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
+import {
+  AnalyticsChartPanel,
+  AnalyticsHero,
+  AnalyticsMetricCard,
+  AnalyticsMetricGrid,
+  AnalyticsPageShell,
+  AnalyticsUnavailableState,
+  analyticsTooltipStyle,
+} from '@/components/analytics-shell'
 
 type AnalyticsPayload = {
   summary: {
@@ -117,87 +124,67 @@ export default function EntrepreneurAnalyticsPage() {
   if (!authorized) return null
 
   if (!analytics) {
-    return (
-      <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c]">
-        <Card className="mx-auto max-w-3xl rounded-[28px]">
-          <CardContent className="p-8">
-            <h1 className="text-3xl font-black">Analytics unavailable</h1>
-            <p className="mt-2 text-sm font-semibold text-[#454745]">Could not load evaluation analytics right now.</p>
-          </CardContent>
-        </Card>
-      </div>
-    )
+    return <AnalyticsUnavailableState description="Could not load evaluation analytics right now." />
   }
 
   const hasReports = analytics.summary.reports > 0
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <main className="mx-auto w-full max-w-[1760px] space-y-5">
-        <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-            <div>
-              <h1 className="text-5xl font-black leading-none tracking-normal">Evaluation analytics</h1>
-              <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
-                Track submission health, version progress, reviewer agreement, and criteria signals from your evaluation reports.
-              </p>
-            </div>
-            <Link href="/entrepreneur/submissions">
-              <Button>
-                Open submissions
-                <ArrowUpRight className="size-4" />
-              </Button>
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <MetricCard label="Average score" value={formatScore(analytics.summary.averageScore)} icon={<Target className="size-4" />} />
-            <MetricCard label="Pass rate" value={analytics.summary.passRate === null ? '-' : `${analytics.summary.passRate}%`} icon={<CheckCircle2 className="size-4" />} />
-            <MetricCard label="Assessments" value={String(analytics.summary.reports)} icon={<FileText className="size-4" />} />
-            <MetricCard label="Submissions" value={String(analytics.summary.submissions)} icon={<BarChart3 className="size-4" />} />
-            <MetricCard label="Versions" value={String(analytics.summary.versions)} icon={<LineChartIcon className="size-4" />} />
-            <MetricCard label="Best version" value={analytics.summary.bestVersion ? analytics.summary.bestVersion.version : '-'} detail={analytics.summary.bestVersion ? formatScore(analytics.summary.bestVersion.score) : undefined} icon={<ArrowUpRight className="size-4" />} />
-          </div>
-        </section>
+    <AnalyticsPageShell>
+      <AnalyticsHero
+        title="Evaluation analytics"
+        description="Track submission health, version progress, reviewer agreement, and criteria signals from your evaluation reports."
+        actions={(
+          <Link href="/entrepreneur/submissions">
+            <Button>
+              Open submissions
+              <ArrowUpRight className="size-4" />
+            </Button>
+          </Link>
+        )}
+      >
+        <AnalyticsMetricGrid>
+          <AnalyticsMetricCard label="Average score" value={formatScore(analytics.summary.averageScore)} icon={<Target className="size-4" />} />
+          <AnalyticsMetricCard label="Pass rate" value={analytics.summary.passRate === null ? '-' : `${analytics.summary.passRate}%`} icon={<CheckCircle2 className="size-4" />} />
+          <AnalyticsMetricCard label="Assessments" value={String(analytics.summary.reports)} icon={<FileText className="size-4" />} />
+          <AnalyticsMetricCard label="Submissions" value={String(analytics.summary.submissions)} icon={<BarChart3 className="size-4" />} />
+          <AnalyticsMetricCard label="Versions" value={String(analytics.summary.versions)} icon={<LineChartIcon className="size-4" />} />
+          <AnalyticsMetricCard label="Best version" value={analytics.summary.bestVersion ? analytics.summary.bestVersion.version : '-'} detail={analytics.summary.bestVersion ? formatScore(analytics.summary.bestVersion.score) : undefined} icon={<ArrowUpRight className="size-4" />} />
+        </AnalyticsMetricGrid>
+      </AnalyticsHero>
 
         {!hasReports ? (
-          <Card className="rounded-[28px] bg-white">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-black">No reports yet</h2>
-              <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                Run an evaluation from a submission page. Once reports are ready, this page will show trends, criteria strengths, and reviewer agreement.
-              </p>
-              <Link href="/entrepreneur/submissions" className="mt-5 inline-flex">
-                <Button>Open submissions</Button>
-              </Link>
-            </CardContent>
-          </Card>
+          <AnalyticsChartPanel title="No reports yet" subtitle="Run an evaluation from a submission page. Once reports are ready, this page will show trends, criteria strengths, and reviewer agreement.">
+            <Link href="/entrepreneur/submissions" className="inline-flex">
+              <Button>Open submissions</Button>
+            </Link>
+          </AnalyticsChartPanel>
         ) : (
           <>
             <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(420px,0.8fr)]">
-              <ChartPanel title="Version progress" subtitle="Latest score by evaluated version.">
+              <AnalyticsChartPanel title="Version progress" subtitle="Latest score by evaluated version.">
                 <ResponsiveContainer width="100%" height={320}>
                   <LineChart data={trend}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(14,15,12,0.10)" />
                     <XAxis dataKey="label" tick={{ fontSize: 11, fontWeight: 700 }} interval={0} angle={-8} height={70} />
                     <YAxis domain={[0, 10]} tick={{ fontSize: 12, fontWeight: 700 }} />
-                    <Tooltip contentStyle={{ borderRadius: 18, border: '1px solid rgba(14,15,12,0.12)' }} />
+                    <Tooltip contentStyle={analyticsTooltipStyle} />
                     <Line type="monotone" dataKey="score" stroke="#0e0f0c" strokeWidth={4} dot={{ r: 6, fill: '#9fe870', stroke: '#0e0f0c', strokeWidth: 2 }} />
                   </LineChart>
                 </ResponsiveContainer>
-              </ChartPanel>
+              </AnalyticsChartPanel>
 
-              <ChartPanel title="Criteria signals" subtitle="Average scores across all reports.">
+              <AnalyticsChartPanel title="Criteria signals" subtitle="Average scores across all reports.">
                 <ResponsiveContainer width="100%" height={320}>
                   <BarChart data={analytics.criteria.slice(0, 8)} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(14,15,12,0.10)" />
                     <XAxis type="number" domain={[0, 10]} tick={{ fontSize: 12, fontWeight: 700 }} />
                     <YAxis dataKey="label" type="category" width={160} tick={{ fontSize: 11, fontWeight: 800 }} />
-                    <Tooltip contentStyle={{ borderRadius: 18, border: '1px solid rgba(14,15,12,0.12)' }} />
+                    <Tooltip contentStyle={analyticsTooltipStyle} />
                     <Bar dataKey="average" fill="#9fe870" radius={[0, 12, 12, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
-              </ChartPanel>
+              </AnalyticsChartPanel>
             </div>
 
             <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -282,40 +269,6 @@ export default function EntrepreneurAnalyticsPage() {
             </section>
           </>
         )}
-      </main>
-    </div>
-  )
-}
-
-function MetricCard({
-  label,
-  value,
-  detail,
-  icon,
-}: {
-  label: string
-  value: string
-  detail?: string
-  icon: ReactNode
-}) {
-  return (
-    <div className="rounded-[20px] bg-[#fbfcf8] p-4">
-      <div className="flex items-center justify-between gap-3 text-[#454745]">
-        <div className="text-xs font-black uppercase">{label}</div>
-        {icon}
-      </div>
-      <div className="mt-2 truncate text-3xl font-black leading-none">{value}</div>
-      {detail ? <div className="mt-1 text-xs font-bold text-[#454745]">{detail}</div> : null}
-    </div>
-  )
-}
-
-function ChartPanel({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return (
-    <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5">
-      <h2 className="text-2xl font-black">{title}</h2>
-      <p className="mt-1 text-sm font-semibold text-[#454745]">{subtitle}</p>
-      <div className="mt-5">{children}</div>
-    </section>
+    </AnalyticsPageShell>
   )
 }

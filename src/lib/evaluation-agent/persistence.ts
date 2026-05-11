@@ -29,6 +29,7 @@ export async function createEvaluationJob(input: {
     .insert({
       deck_id: input.payload.deckId,
       team_id: input.payload.teamId,
+      cohort_id: input.payload.cohortId ?? null,
       created_by_user_id: input.payload.createdByUserId,
       mode: input.payload.mode,
       selected_judge_ids: input.selectedJudgeIds,
@@ -69,6 +70,7 @@ export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promi
     job_id: data.job_id,
     deck_id: data.deck_id,
     team_id: data.team_id,
+    cohort_id: data.cohort_id,
     created_by_user_id: data.created_by_user_id,
     mode: data.mode as EvaluationMode,
     status: data.status as EvaluationJobStatus,

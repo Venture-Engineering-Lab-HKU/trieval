@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import { selectAutoAssignmentJudges } from '@/lib/judge-assignment'
 import { requireRole } from '@/lib/server-auth'
 
@@ -14,7 +14,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -23,7 +23,7 @@ export async function POST(
 
     const { data: branch, error: branchError } = await db
       .from('decks')
-      .select('deck_id, status, requested_evaluation_mode, team_id')
+      .select('deck_id, status, requested_evaluation_mode, team_id, cohort_id')
       .eq('deck_id', id)
       .eq('submitted_by_user_id', auth.user.id)
       .single()
@@ -100,7 +100,9 @@ export async function POST(
       .update({ status: 'assigned' })
       .eq('deck_id', id)
 
-    const settings = await getEffectiveEvaluationSettings(branch.team_id, db)
+    const settings = branch.cohort_id
+      ? await getEffectiveCohortEvaluationSettings(branch.cohort_id, db)
+      : await getEffectiveEvaluationSettings(branch.team_id, db)
     await generateAllEvaluations(id, settings.default_llm_provider, { visualAnalysis: false }, db)
 
     return NextResponse.json({

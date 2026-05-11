@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import {
   getPanelName,
   isComparisonGroupJudgeAssignmentMode,
@@ -14,7 +14,7 @@ import {
 } from '@/lib/comparison-track'
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }
@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }

@@ -26,10 +26,18 @@ export async function POST(request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
   }
 
-  // Deactivate all groups
+  if ((group as { cohort_id?: string | null }).cohort_id) {
+    return NextResponse.json(
+      { error: 'Team-owned rubric groups cannot be activated as system defaults' },
+      { status: 403 }
+    )
+  }
+
+  // Deactivate system groups only. Team-owned active flags are cohort-local.
   const { error: deactivateError } = await db
     .from('rubric_groups')
     .update({ is_active: false, updated_at: new Date().toISOString() })
+    .is('cohort_id', null)
     .neq('group_id', id)
 
   if (deactivateError) {

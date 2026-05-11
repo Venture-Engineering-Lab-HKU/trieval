@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -11,15 +11,59 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { supabase } from '@/lib/supabase'
 import { toast } from 'sonner'
 
-type AllowedSignupRole = 'entrepreneur' | 'evaluator'
+type AllowedSignupRole = 'entrepreneur' | 'evaluator' | 'team_admin'
+
+const TEAM_ADMIN_SIGNUP_ENABLED = process.env.NEXT_PUBLIC_ENABLE_TEAM_ADMIN_SIGNUP !== 'false'
 
 export default function SignupPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const inviteToken = searchParams.get('invite') || searchParams.get('invitation_token')
+  const requestedRole = searchParams.get('role')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<AllowedSignupRole>('entrepreneur')
   const [submitting, setSubmitting] = useState(false)
+  const [inviteLabel, setInviteLabel] = useState<string | null>(null)
+
+  const roleOptions = useMemo(() => {
+    const options: Array<{ value: AllowedSignupRole; label: string }> = [
+      { value: 'entrepreneur', label: 'Entrepreneur' },
+      { value: 'evaluator', label: 'Evaluator' },
+    ]
+
+    if (TEAM_ADMIN_SIGNUP_ENABLED) {
+      options.push({ value: 'team_admin', label: 'Team Admin' })
+    }
+
+    return options
+  }, [])
+
+  useEffect(() => {
+    if (requestedRole === 'evaluator' || requestedRole === 'entrepreneur' || requestedRole === 'team_admin') {
+      if (requestedRole !== 'team_admin' || TEAM_ADMIN_SIGNUP_ENABLED) {
+        setRole(requestedRole)
+      }
+    }
+  }, [requestedRole])
+
+  useEffect(() => {
+    if (!inviteToken) return
+
+    const loadInvite = async () => {
+      const response = await fetch(`/api/invitations/${inviteToken}`)
+      if (!response.ok) return
+      const payload = await response.json()
+      if (payload.email) setEmail(payload.email)
+      if (payload.role === 'entrepreneur' || payload.role === 'evaluator' || payload.role === 'team_admin') {
+        setRole(payload.role)
+      }
+      if (payload.team_name) setInviteLabel(`Invitation to ${payload.team_name}`)
+    }
+
+    void loadInvite()
+  }, [inviteToken])
 
   const handleSignup = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -33,6 +77,7 @@ export default function SignupPage() {
           data: {
             full_name: fullName,
             role,
+            invitation_token: inviteToken || undefined,
           },
         },
       })
@@ -55,7 +100,9 @@ export default function SignupPage() {
         <CardHeader>
           <p className="trieval-pill w-fit">TriEval</p>
           <CardTitle className="mt-4 text-3xl font-black">Create account</CardTitle>
-          <CardDescription>Register as entrepreneur or evaluator.</CardDescription>
+          <CardDescription>
+            {inviteLabel || 'Register as entrepreneur, evaluator, or team admin.'}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={handleSignup}>
@@ -77,8 +124,11 @@ export default function SignupPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="entrepreneur">Entrepreneur</SelectItem>
-                  <SelectItem value="evaluator">Evaluator</SelectItem>
+                  {roleOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

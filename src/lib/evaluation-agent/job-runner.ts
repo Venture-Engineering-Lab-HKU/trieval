@@ -1,5 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import {
+  getEffectiveCohortEvaluationSettings,
+  getEffectiveEvaluationSettings,
+  type EffectiveEvaluationSettings,
+} from '@/lib/settings-manager'
 import { getEntrepreneurEffectiveEvaluationSettings } from '@/lib/entrepreneur-evaluation-config'
 import type { Judge } from '@/lib/types'
 import { readDeckWithVision } from './deck-reader'
@@ -22,6 +26,7 @@ import type { StartEvaluationInput } from './types'
 type DeckRow = {
   deck_id: string
   team_id: string
+  cohort_id?: string | null
   file_url: string
   status: string
   content_type?: string | null
@@ -31,8 +36,13 @@ type DeckRow = {
 async function getAgentEvaluationSettings(
   ownerUserId: string | null | undefined,
   teamId: string,
+  cohortId: string | null | undefined,
   db: SupabaseClient
 ): Promise<EffectiveEvaluationSettings> {
+  if (cohortId) {
+    return getEffectiveCohortEvaluationSettings(cohortId, db)
+  }
+
   if (!ownerUserId) {
     return getEffectiveEvaluationSettings(teamId, db)
   }
@@ -47,7 +57,7 @@ async function getAgentEvaluationSettings(
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
   const { data, error } = await db
     .from('decks')
-    .select('deck_id, team_id, file_url, status, content_type, submitted_by_user_id')
+    .select('deck_id, team_id, cohort_id, file_url, status, content_type, submitted_by_user_id')
     .eq('deck_id', deckId)
     .single()
 
@@ -79,7 +89,7 @@ export async function startEvaluationJob(input: {
   payload: StartEvaluationInput
 }): Promise<string> {
   const deck = await getDeckForEvaluation(input.db, input.payload.deckId)
-  const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, input.db)
+  const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
   const judges = await selectReviewers({
     db: input.db,
     teamId: deck.team_id,
@@ -93,6 +103,7 @@ export async function startEvaluationJob(input: {
     payload: {
       ...input.payload,
       teamId: deck.team_id,
+      cohortId: deck.cohort_id ?? null,
     },
     settings,
     selectedJudgeIds: judges.map((judge) => judge.judge_id),
@@ -120,7 +131,7 @@ export async function runEvaluationJob(input: {
 
     const deck = await getDeckForEvaluation(input.db, job.deck_id)
     await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
-    const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, input.db)
+    const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
     const judges = await getJudgesByIds(input.db, deck.team_id, job.selected_judge_ids)
 
     await updateJobProgress({

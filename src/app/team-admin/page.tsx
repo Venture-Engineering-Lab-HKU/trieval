@@ -6,8 +6,6 @@ import {
   Activity,
   ArrowRight,
   FileText,
-  Layers,
-  Target,
   Users,
 } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
@@ -15,6 +13,8 @@ import { PageLoader } from '@/components/page-loader'
 import { CohortStatsCards } from '@/components/cohort-stats-cards'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { toast } from 'sonner'
 
 interface AnalyticsData {
   totalDecks: number
@@ -31,6 +31,15 @@ interface AnalyticsData {
     status: string
     created_at: string
   }>
+}
+
+type CohortRow = {
+  cohort_id: string
+  name: string
+  description?: string | null
+  member_count?: number
+  evaluation_mode_policy?: string | null
+  locked_evaluation_mode?: string | null
 }
 
 function statusTone(status: string) {
@@ -50,12 +59,14 @@ function statusTone(status: string) {
 const QUICK_LINKS = [
   { href: '/team-admin/submissions', label: 'Submissions', icon: <FileText className="size-4" /> },
   { href: '/team-admin/members', label: 'My Team', icon: <Users className="size-4" /> },
-  { href: '/team-admin/review-groups', label: 'Review Groups', icon: <Layers className="size-4" /> },
   { href: '/team-admin/analytics', label: 'Analytics', icon: <Activity className="size-4" /> },
 ]
 
 export default function TeamAdminDashboard() {
   const [data, setData] = useState<AnalyticsData | null>(null)
+  const [teams, setTeams] = useState<CohortRow[]>([])
+  const [newTeamName, setNewTeamName] = useState('')
+  const [creatingTeam, setCreatingTeam] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -69,10 +80,39 @@ export default function TeamAdminDashboard() {
       if (!res.ok) throw new Error('Failed to load analytics')
       const payload = (await res.json()) as AnalyticsData
       setData(payload)
+
+      const cohortsRes = await authFetch('/api/cohorts')
+      if (cohortsRes.ok) {
+        const cohortsPayload = await cohortsRes.json()
+        setTeams(cohortsPayload.cohorts || [])
+      }
     } catch (err) {
       console.error(err)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const createTeam = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!newTeamName.trim()) return
+
+    setCreatingTeam(true)
+    try {
+      const res = await authFetch('/api/cohorts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: newTeamName.trim(), program_type: 'other' }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Failed to create team')
+      setNewTeamName('')
+      toast.success('Team created')
+      await load()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to create team')
+    } finally {
+      setCreatingTeam(false)
     }
   }
 
@@ -144,7 +184,7 @@ export default function TeamAdminDashboard() {
                 <p className="mt-3 text-sm font-semibold text-[#454745]">
                   No completed submissions yet. Upload a deck to get started.
                 </p>
-                <Link href="/upload">
+                <Link href="/admin/upload">
                   <Button className="mt-4 rounded-full px-6 font-black" size="sm">
                     Upload PDF
                   </Button>
@@ -155,7 +195,7 @@ export default function TeamAdminDashboard() {
                 {data.recentActivity.map((item) => (
                   <Link
                     key={item.deck_id}
-                    href={`/decks/${item.deck_id}/results`}
+                    href={`/admin/decks/${item.deck_id}/results`}
                     className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 transition hover:border-[#9fe870] md:grid-cols-[minmax(0,1fr)_auto_auto]"
                   >
                     <div className="min-w-0">
@@ -184,6 +224,37 @@ export default function TeamAdminDashboard() {
 
           {/* ── Quick nav ─────────────────────────────────────────── */}
           <div className="space-y-4">
+            <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+              <h2 className="text-xl font-black">Managed teams</h2>
+              <form onSubmit={createTeam} className="mt-4 flex gap-2">
+                <Input
+                  value={newTeamName}
+                  onChange={(event) => setNewTeamName(event.target.value)}
+                  placeholder="New team name"
+                  className="h-11 rounded-full font-semibold"
+                />
+                <Button type="submit" disabled={creatingTeam || !newTeamName.trim()} className="h-11 shrink-0 rounded-full font-black">
+                  {creatingTeam ? 'Creating...' : 'Create'}
+                </Button>
+              </form>
+              <div className="mt-4 space-y-2">
+                {teams.length === 0 ? (
+                  <div className="rounded-[18px] bg-[#fbfcf8] px-4 py-3 text-sm font-semibold text-[#454745]">
+                    Create your first team to start inviting members and collecting submissions.
+                  </div>
+                ) : (
+                  teams.map((team) => (
+                    <div key={team.cohort_id} className="rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3">
+                      <div className="font-black">{team.name}</div>
+                      <div className="mt-1 text-xs font-bold text-[#454745]">
+                        {team.member_count || 0} members · {team.evaluation_mode_policy === 'locked' ? `Locked to ${team.locked_evaluation_mode}` : 'Mode selectable'}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+
             <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
               <h2 className="text-xl font-black">Quick access</h2>
               <div className="mt-4 space-y-2">

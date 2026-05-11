@@ -1,12 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { useEffect, useMemo, useState } from 'react'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
+import { EvaluatorQueueCard } from '@/components/evaluator-review'
+import {
+  SubmissionsEmptyState,
+  SubmissionsHero,
+  SubmissionsPageShell,
+  SubmissionsSection,
+  SubmissionsStatsGrid,
+} from '@/components/submissions-overview'
 
 type EvaluatorAssignment = {
   assignment_id: string
@@ -14,30 +18,36 @@ type EvaluatorAssignment = {
   panel_name?: string | null
   status: 'pending' | 'evaluating' | 'completed' | 'failed'
   assigned_at?: string
-  decks: {
-    deck_id: string
-    version: 'before' | 'after'
-    status: string
-    file_url?: string
-    requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
-    teams: { team_name: string } | { team_name: string }[]
-  } | {
-    deck_id: string
-    version: 'before' | 'after'
-    status: string
-    file_url?: string
-    requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
-    teams: { team_name: string } | { team_name: string }[]
-  }[]
+  decks:
+    | {
+        deck_id: string
+        version: 'before' | 'after'
+        status: string
+        file_url?: string
+        requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
+        teams: { team_name: string } | { team_name: string }[]
+      }
+    | {
+        deck_id: string
+        version: 'before' | 'after'
+        status: string
+        file_url?: string
+        requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
+        teams: { team_name: string } | { team_name: string }[]
+      }[]
 }
 
 function teamName(teams: { team_name: string } | { team_name: string }[] | undefined): string {
-  if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown Team'
-  return teams?.team_name || 'Unknown Team'
+  if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown team'
+  return teams?.team_name || 'Unknown team'
 }
 
 function asDeck(item: EvaluatorAssignment['decks']) {
   return Array.isArray(item) ? item[0] : item
+}
+
+function formatStatusLabel(status: EvaluatorAssignment['status']) {
+  return status.replace('_', ' ')
 }
 
 export default function EvaluatorPage() {
@@ -64,8 +74,28 @@ export default function EvaluatorPage() {
     load()
   }, [authorized])
 
+  const stats = useMemo(() => {
+    const pending = assignments.filter((assignment) => assignment.status === 'pending').length
+    const active = assignments.filter((assignment) => assignment.status === 'evaluating').length
+    const completed = assignments.filter((assignment) => assignment.status === 'completed').length
+
+    return [
+      { label: 'Open queue', value: pending + active },
+      { label: 'In progress', value: active },
+      { label: 'Completed', value: completed, tone: 'success' as const },
+    ]
+  }, [assignments])
+
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return (
+      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+        <SubmissionsHero
+          eyebrow="Evaluator"
+          title="Evaluator workspace"
+          description="Checking your evaluator access and loading the current review queue."
+        />
+      </SubmissionsPageShell>
+    )
   }
 
   if (!authorized) {
@@ -73,62 +103,57 @@ export default function EvaluatorPage() {
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading assignments...</div>
+    return (
+      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+        <SubmissionsHero
+          eyebrow="Evaluator"
+          title="Evaluator workspace"
+          description="Loading your assigned decks and review workload."
+        />
+      </SubmissionsPageShell>
+    )
   }
 
   return (
-    <div className="trieval-page">
-      <div className="trieval-container space-y-6">
-        <div>
-          <p className="trieval-pill">Evaluator</p>
-          <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Evaluator workspace</h1>
-          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
-            Review and submit manual evaluations for assigned decks.
-          </p>
-        </div>
+    <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+      <SubmissionsHero
+        eyebrow="Evaluator"
+        title="Evaluator workspace"
+        description="Review assigned decks, open the source PDF, and submit consistent rubric-backed evaluations."
+      >
+        <SubmissionsStatsGrid items={stats} />
+      </SubmissionsHero>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Assigned Decks</CardTitle>
-            <CardDescription>Your human-evaluation queue.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+      <SubmissionsSection
+        title="Assigned reviews"
+        description="Your human-evaluation queue stays in one place so new, active, and completed reviews follow the same pattern."
+      >
+        {assignments.length === 0 ? (
+          <SubmissionsEmptyState
+            title="No assignments yet"
+            description="New review work will appear here once a deck is assigned to your panel."
+          />
+        ) : (
+          <div className="space-y-3">
             {assignments.map((assignment) => {
               const deck = asDeck(assignment.decks)
               return (
-                <div
+                <EvaluatorQueueCard
                   key={assignment.assignment_id}
-                  className="flex items-center justify-between rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3"
-                >
-                  <div>
-                    <div className="font-medium">{teamName(deck?.teams)}</div>
-                    <div className="text-xs font-semibold text-[#454745]">
-                      {deck?.version} • {assignment.panel_name || 'Human Panel'} • requested: {deck?.requested_evaluation_mode || 'human'}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline">{assignment.status}</Badge>
-                    {deck?.file_url && (
-                      <Button asChild size="sm" variant="outline">
-                        <a href={deck.file_url} target="_blank" rel="noreferrer">Deck</a>
-                      </Button>
-                    )}
-                    <Link href={`/evaluator/assignments/${assignment.assignment_id}`}>
-                      <Button size="sm">
-                        {assignment.status === 'completed' ? 'View' : 'Evaluate'}
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
+                  href={`/evaluator/assignments/${assignment.assignment_id}`}
+                  title={teamName(deck?.teams)}
+                  subtitle={`${deck?.version || 'submission'} • ${assignment.panel_name || 'Human panel'}`}
+                  statusLabel={formatStatusLabel(assignment.status)}
+                  secondaryStatusLabel={deck?.status || 'Unknown'}
+                  metricLabel={deck?.requested_evaluation_mode || 'human'}
+                  fileUrl={deck?.file_url}
+                  actionLabel={assignment.status === 'completed' ? 'View review' : 'Start review'}
+                />
               )
             })}
-
-            {assignments.length === 0 && (
-              <div className="text-sm text-gray-600">No assignments yet.</div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+          </div>
+        )}
+      </SubmissionsSection>
+    </SubmissionsPageShell>
   )
 }

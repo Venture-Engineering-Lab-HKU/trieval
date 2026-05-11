@@ -1,0 +1,257 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import { UploadCloud } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+type WizardStep = {
+  label: string
+  detail: string
+}
+
+export function SubmissionWizardPage({
+  sidebar,
+  children,
+  className,
+}: {
+  sidebar: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
+      <div className={cn('mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]', className)}>
+        {sidebar}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function SubmissionWizardSidebar({
+  eyebrow,
+  title,
+  description,
+  steps,
+  tone = 'dark',
+}: {
+  eyebrow: string
+  title: string
+  description: string
+  steps: WizardStep[]
+  tone?: 'dark' | 'green'
+}) {
+  const toneClassName =
+    tone === 'green'
+      ? 'bg-[#163300] text-white'
+      : 'bg-[#0e0f0c] text-white'
+
+  return (
+    <section className={cn('flex min-h-[700px] flex-col justify-between rounded-[36px] p-8 md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]', toneClassName)}>
+      <div>
+        <p className="text-sm font-black text-[#9fe870]">{eyebrow}</p>
+        <h1 className="mt-8 max-w-[760px] text-6xl font-black leading-[0.9] tracking-normal md:text-7xl">
+          {title}
+        </h1>
+        <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
+          {description}
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {steps.map((step, index) => (
+          <div
+            key={step.label}
+            className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/[0.02] px-5 py-5 text-base font-black text-white/75"
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
+              {index + 1}
+            </span>
+            <div>
+              <div>{step.label}</div>
+              <div className="mt-1 text-xs font-semibold leading-5 text-white/50">{step.detail}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function SubmissionWizardSurface({
+  eyebrow,
+  title,
+  description,
+  actions,
+  children,
+}: {
+  eyebrow: string
+  title: string
+  description?: string
+  actions?: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <div className="rounded-[36px] bg-white">
+      <div className="p-7 md:p-10 xl:p-12">
+        <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <p className="text-sm font-black uppercase text-[#454745]">{eyebrow}</p>
+            <h2 className="mt-3 text-4xl font-black leading-none tracking-normal md:text-5xl">
+              {title}
+            </h2>
+            {description ? (
+              <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          {actions}
+        </div>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function SubmissionWizardStats({
+  items,
+}: {
+  items: Array<{ label: string; value: ReactNode; tone?: 'neutral' | 'success' }>
+}) {
+  return (
+    <div className="grid grid-cols-3 gap-2 text-center">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className={cn(
+            'rounded-[18px] px-4 py-3',
+            item.tone === 'success' ? 'bg-[#e2f6d5]' : 'bg-[#f6f8f3]'
+          )}
+        >
+          <div
+            className={cn(
+              'text-xs font-black uppercase',
+              item.tone === 'success' ? 'text-[#163300]' : 'text-[#545752]'
+            )}
+          >
+            {item.label}
+          </div>
+          <div className="mt-1 text-2xl font-black">{item.value}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function SubmissionFormSection({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description?: string
+  children: ReactNode
+}) {
+  return (
+    <div className="space-y-3">
+      <div>
+        <div className="text-base font-black">{title}</div>
+        {description ? (
+          <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p>
+        ) : null}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+export function SubmissionOptionCards<T extends string>({
+  value,
+  onChange,
+  options,
+  columnsClassName = 'lg:grid-cols-3',
+}: {
+  value: T
+  onChange: (value: T) => void
+  options: Array<{
+    value: T
+    label: string
+    description: string
+  }>
+  columnsClassName?: string
+}) {
+  return (
+    <div className={cn('grid gap-3', columnsClassName)}>
+      {options.map((option) => {
+        const active = option.value === value
+        return (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => onChange(option.value)}
+            className={cn(
+              'min-h-[80px] rounded-[22px] border px-5 py-4 text-left transition',
+              active
+                ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
+                : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+            )}
+          >
+            <div className="text-base font-black">{option.label}</div>
+            <p className="mt-1 text-sm font-semibold leading-6">{option.description}</p>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+export function SubmissionUploadDropzone({
+  title,
+  description,
+  fileLabel,
+  actionLabel = 'Choose PDF files',
+  onClick,
+}: {
+  title: string
+  description: string
+  fileLabel?: string
+  actionLabel?: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex min-h-[150px] w-full items-center justify-between gap-6 rounded-[30px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] p-6 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+    >
+      <div className="min-w-0">
+        <div className="flex items-center gap-3 text-2xl font-black">
+          <UploadCloud className="size-7" />
+          <span className="truncate">{fileLabel || title}</span>
+        </div>
+        <p className="mt-3 max-w-xl text-sm font-bold leading-6 text-[#454745]">
+          {description}
+        </p>
+      </div>
+      <div className="shrink-0 rounded-full bg-[#9fe870] px-5 py-3 text-sm font-black text-[#163300]">
+        {actionLabel}
+      </div>
+    </button>
+  )
+}
+
+export function SubmissionHelperCard({
+  title,
+  body,
+}: {
+  title: string
+  body: ReactNode
+}) {
+  return (
+    <div className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+      <div className="text-sm font-black uppercase tracking-wide text-[#454745]">{title}</div>
+      <div className="mt-3 text-sm font-semibold leading-6 text-[#454745]">{body}</div>
+    </div>
+  )
+}

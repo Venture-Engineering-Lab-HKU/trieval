@@ -1,21 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { getAdminCohortId } from '@/lib/cohort-utils'
+import { getAdminCohortIds } from '@/lib/cohort-utils'
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
 
   // Determine cohort scope
-  let cohortId: string | null = null
-  if (auth.role === 'admin') {
-    cohortId = await getAdminCohortId(auth.user.id, auth.role, auth.supabase)
-    if (!cohortId) {
-      return NextResponse.json({ error: 'No cohort assigned to your account' }, { status: 403 })
+  let cohortIds: string[] | null = null
+  if (auth.role !== 'super_admin') {
+    cohortIds = await getAdminCohortIds(auth.user.id, auth.role, auth.supabase)
+    if (!cohortIds?.length) {
+      return NextResponse.json({
+        totalDecks: 0,
+        totalJobs: 0,
+        totalAssignments: 0,
+        entrepreneurCount: 0,
+        evaluatorCount: 0,
+        averageScore: null,
+        recommendedRate: null,
+        recentActivity: [],
+      })
     }
   } else {
     // super_admin: optional query param
-    cohortId = new URL(request.url).searchParams.get('cohort_id')
+    const cohortId = new URL(request.url).searchParams.get('cohort_id')
+    cohortIds = cohortId ? [cohortId] : null
   }
 
   // ── Counts ─────────────────────────────────────────────────────────────────
@@ -23,10 +33,10 @@ export async function GET(request: NextRequest) {
   let jobsQuery = auth.supabase.from('evaluation_jobs').select('*', { count: 'exact', head: true })
   let assignmentsQuery = auth.supabase.from('assignments').select('*', { count: 'exact', head: true })
 
-  if (cohortId) {
-    decksQuery = decksQuery.eq('cohort_id', cohortId)
-    jobsQuery = jobsQuery.eq('cohort_id', cohortId)
-    assignmentsQuery = assignmentsQuery.eq('cohort_id', cohortId)
+  if (cohortIds?.length) {
+    decksQuery = decksQuery.in('cohort_id', cohortIds)
+    jobsQuery = jobsQuery.in('cohort_id', cohortIds)
+    assignmentsQuery = assignmentsQuery.in('cohort_id', cohortIds)
   }
 
   const [{ count: totalDecks }, { count: totalJobs }, { count: totalAssignments }] = await Promise.all([
@@ -39,17 +49,17 @@ export async function GET(request: NextRequest) {
   let entrepreneurCount = 0
   let evaluatorCount = 0
 
-  if (cohortId) {
+  if (cohortIds?.length) {
     const [{ count: ec }, { count: ev }] = await Promise.all([
       auth.supabase
         .from('cohort_members')
         .select('*', { count: 'exact', head: true })
-        .eq('cohort_id', cohortId)
+        .in('cohort_id', cohortIds)
         .eq('role', 'entrepreneur'),
       auth.supabase
         .from('cohort_members')
         .select('*', { count: 'exact', head: true })
-        .eq('cohort_id', cohortId)
+        .in('cohort_id', cohortIds)
         .eq('role', 'evaluator'),
     ])
     entrepreneurCount = ec ?? 0
@@ -61,12 +71,12 @@ export async function GET(request: NextRequest) {
     .from('evaluation_reports')
     .select('average_score, decision, deck_id')
 
-  if (cohortId) {
+  if (cohortIds?.length) {
     // Join through decks to scope by cohort
     const { data: cohortDeckIds } = await auth.supabase
       .from('decks')
       .select('deck_id')
-      .eq('cohort_id', cohortId)
+      .in('cohort_id', cohortIds)
 
     const ids = (cohortDeckIds ?? []).map((d: { deck_id: string }) => d.deck_id)
     if (ids.length > 0) {
@@ -107,8 +117,8 @@ export async function GET(request: NextRequest) {
     .order('created_at', { ascending: false })
     .limit(5)
 
-  if (cohortId) {
-    recentQuery = recentQuery.eq('cohort_id', cohortId)
+  if (cohortIds?.length) {
+    recentQuery = recentQuery.in('cohort_id', cohortIds)
   }
 
   const { data: recentDecks } = await recentQuery

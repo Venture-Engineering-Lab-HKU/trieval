@@ -22,6 +22,7 @@ export type EvaluationJobInput = {
 export type StartEvaluationInput = {
   deckId: string
   teamId: string
+  cohortId?: string | null
   createdByUserId: string
   mode: EvaluationMode
   reviewerSelection: ReviewerSelectionMode
@@ -113,6 +114,7 @@ export type EvaluationJobSnapshot = {
   job_id: string
   deck_id: string
   team_id: string
+  cohort_id?: string | null
   created_by_user_id: string
   mode: EvaluationMode
   status: EvaluationJobStatus

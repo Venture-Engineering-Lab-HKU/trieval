@@ -11,6 +11,13 @@ import { PageLoader } from '@/components/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
+import {
+  TeamManagementEmptyState,
+  TeamManagementHero,
+  TeamManagementSection,
+  TeamManagementShell,
+  TeamManagementStats,
+} from '@/components/team-management'
 
 const PROGRAM_TYPE_LABELS: Record<ProgramType, string> = {
   incubator: 'Incubator',
@@ -31,15 +38,6 @@ const PROGRAM_TYPE_COLORS: Record<ProgramType, string> = {
 interface CohortRow extends Omit<Cohort, 'admin_profile'> {
   admin_profile?: { full_name: string | null; user_id: string } | null
   member_count: number
-}
-
-function StatPill({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-[#fbfcf8] px-3 py-2 text-sm">
-      <span className="font-black text-[#454745]">{label}</span>
-      <span className="font-black text-[#0e0f0c]">{value}</span>
-    </div>
-  )
 }
 
 export default function TeamsPage() {
@@ -118,15 +116,25 @@ export default function TeamsPage() {
   if (!authorized) return null
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[1760px] space-y-4">
-
-        {/* Header card */}
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-          <div className="grid gap-4 xl:grid-cols-[minmax(200px,0.7fr)_minmax(300px,1fr)_auto] xl:items-center">
+    <TeamManagementShell maxWidthClassName="max-w-[1760px]">
+      <TeamManagementHero
+        eyebrow="Super Admin"
+        title="Teams"
+        description="Manage programs, leads, and member counts across the workspace."
+        actions={
+          <Link href="/admin/teams/new">
+            <Button className="h-12 rounded-full px-5 font-black">
+              <Plus className="size-4" />
+              New team
+            </Button>
+          </Link>
+        }
+      >
+        <div className="grid gap-4 xl:grid-cols-[minmax(200px,0.7fr)_minmax(300px,1fr)_auto] xl:items-center">
             <div>
-              <p className="text-xs font-black uppercase text-[#454745]">Super Admin</p>
-              <h1 className="mt-1 text-3xl font-black leading-none">Teams</h1>
+              <p className="text-sm font-semibold text-[#454745]">
+                Review active and archived teams from one consistent management surface.
+              </p>
             </div>
             <div className="relative">
               <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
@@ -138,15 +146,6 @@ export default function TeamsPage() {
                 id="teams-search"
               />
             </div>
-            <Link href="/admin/teams/new">
-              <Button className="h-12 rounded-full px-5 font-black">
-                <Plus className="size-4" />
-                New team
-              </Button>
-            </Link>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-3">
             <div className="flex gap-2">
               {(['active', 'archived', 'all'] as const).map((s) => (
                 <button
@@ -163,44 +162,49 @@ export default function TeamsPage() {
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2 ml-auto">
-              <StatPill label="Teams" value={stats.total} />
-              <StatPill label="Active" value={stats.active} />
-              <StatPill label="Members" value={stats.totalMembers} />
-              <StatPill label="Program types" value={stats.types} />
-            </div>
           </div>
-        </section>
+        <div className="mt-4">
+          <TeamManagementStats
+            items={[
+              { label: 'Teams', value: stats.total },
+              { label: 'Active', value: stats.active, tone: 'success' },
+              { label: 'Members', value: stats.totalMembers },
+              { label: 'Program types', value: stats.types },
+            ]}
+            columnsClassName="sm:grid-cols-2 xl:grid-cols-4"
+          />
+        </div>
+      </TeamManagementHero>
 
-        {/* Table / list */}
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white overflow-hidden">
+      <TeamManagementSection
+        title="Team directory"
+        description="Open a team to manage members, settings, and assigned leads."
+      >
+        <div className="overflow-hidden rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white">
           {loading ? (
             <div className="grid min-h-[320px] place-items-center">
               <p className="text-sm font-semibold text-[#454745]">Loading teams…</p>
             </div>
           ) : filteredCohorts.length === 0 ? (
-            <div className="grid min-h-[320px] place-items-center px-6 text-center">
-              <div>
-                <div className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-[#e2f6d5]">
-                  <Users className="size-7 text-[#163300]" />
-                </div>
-                <h2 className="text-xl font-black">
-                  {searchTerm ? 'No teams match your search' : 'No teams yet'}
-                </h2>
-                <p className="mt-2 text-sm font-semibold text-[#454745]">
-                  {searchTerm
+            <div className="p-6">
+              <TeamManagementEmptyState
+                title={searchTerm ? 'No teams match your search' : 'No teams yet'}
+                description={
+                  searchTerm
                     ? 'Try a different search term.'
-                    : 'Create your first team to start organising your programs.'}
-                </p>
-                {!searchTerm && (
-                  <Link href="/admin/teams/new" className="mt-5 inline-block">
-                    <Button className="rounded-full font-black">
-                      <Plus className="size-4" />
-                      Create first team
-                    </Button>
-                  </Link>
-                )}
-              </div>
+                    : 'Create your first team to start organising your programs.'
+                }
+                action={
+                  !searchTerm ? (
+                    <Link href="/admin/teams/new" className="inline-block">
+                      <Button className="rounded-full font-black">
+                        <Plus className="size-4" />
+                        Create first team
+                      </Button>
+                    </Link>
+                  ) : null
+                }
+              />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -294,8 +298,8 @@ export default function TeamsPage() {
               </table>
             </div>
           )}
-        </section>
-      </main>
-    </div>
+        </div>
+      </TeamManagementSection>
+    </TeamManagementShell>
   )
 }

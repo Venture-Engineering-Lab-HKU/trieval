@@ -12,6 +12,14 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
 import { toast } from 'sonner'
+import {
+  AdminOperationsEmptyState,
+  AdminOperationsHero,
+  AdminOperationsPanel,
+  AdminOperationsShell,
+  AdminOperationsSplitLayout,
+  AdminOperationsStats,
+} from '@/components/admin-operations'
 
 type DeckRow = {
   deck_id: string
@@ -75,12 +83,7 @@ function StatusPill({ status }: { status: string }) {
 }
 
 function StatPill({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-[#fbfcf8] px-3 py-2 text-sm">
-      <span className="font-black text-[#454745]">{label}</span>
-      <span className="font-black text-[#0e0f0c]">{value}</span>
-    </div>
-  )
+  return { label, value }
 }
 
 function DetailMetric({
@@ -275,16 +278,22 @@ export default function HumanAssignmentsAdminPage() {
     return <PageLoader label="Loading human review" />
   }
 
-  return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[1760px] space-y-4">
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-          <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
-            <div className="min-w-0">
-              <p className="text-xs font-black uppercase text-[#454745]">Admin human review</p>
-              <h1 className="mt-1 text-3xl font-black leading-none tracking-normal">Assignments</h1>
-            </div>
+  const statItems = [
+    StatPill({ label: 'Decks', value: stats.decks }),
+    StatPill({ label: 'Evaluators', value: stats.evaluators }),
+    StatPill({ label: 'Assignments', value: stats.selectedAssignments }),
+    StatPill({ label: 'Pending', value: stats.pendingAssignments }),
+    ...(showingAllDecksFallback ? [StatPill({ label: 'Fallback', value: 'all decks' })] : []),
+  ]
 
+  return (
+    <AdminOperationsShell>
+      <AdminOperationsHero
+        eyebrow="Admin human review"
+        title="Assignments"
+        description="Assign evaluators to human-review decks and inspect the current assignment queue."
+        actions={
+          <div className="grid gap-4 xl:grid-cols-[minmax(340px,0.9fr)_auto] xl:items-center">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
               <Input
@@ -304,18 +313,15 @@ export default function HumanAssignmentsAdminPage() {
               Assign evaluator
             </Button>
           </div>
+        }
+      >
+        <AdminOperationsStats items={statItems} columnsClassName="sm:grid-cols-2 xl:grid-cols-5" />
+      </AdminOperationsHero>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            <StatPill label="Decks" value={stats.decks} />
-            <StatPill label="Evaluators" value={stats.evaluators} />
-            <StatPill label="Selected assignments" value={stats.selectedAssignments} />
-            <StatPill label="Pending" value={stats.pendingAssignments} />
-            {showingAllDecksFallback ? <StatPill label="Fallback" value="all decks" /> : null}
-          </div>
-        </section>
-
-        <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
+      <AdminOperationsSplitLayout
+        columnsClassName="xl:grid-cols-[460px_minmax(0,1fr)]"
+        sidebar={
+          <AdminOperationsPanel className="xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-black">Review queue</h2>
@@ -328,9 +334,10 @@ export default function HumanAssignmentsAdminPage() {
 
             <div className="mt-5 max-h-[calc(100vh-210px)] space-y-3 overflow-y-auto pr-1">
               {filteredDecks.length === 0 ? (
-                <div className="rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                  No decks match the current search.
-                </div>
+                <AdminOperationsEmptyState
+                  title="No decks match this search"
+                  description="Try a broader search to bring review candidates back into the queue."
+                />
               ) : (
                 filteredDecks.map((deck) => {
                   const selected = deck.deck_id === selectedDeckId
@@ -362,9 +369,10 @@ export default function HumanAssignmentsAdminPage() {
                 })
               )}
             </div>
-          </section>
-
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+          </AdminOperationsPanel>
+        }
+        detail={
+          <AdminOperationsPanel className="p-6">
             {selectedDeck ? (
               <div className="space-y-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -449,10 +457,9 @@ export default function HumanAssignmentsAdminPage() {
                 </div>
               </div>
             )}
-          </section>
-        </div>
-      </main>
-
+          </AdminOperationsPanel>
+        }
+      />
       {assignPanelOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/55 p-4 backdrop-blur-sm sm:p-6">
           <section className="w-full max-w-[640px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
@@ -532,6 +539,6 @@ export default function HumanAssignmentsAdminPage() {
           </section>
         </div>
       ) : null}
-    </div>
+    </AdminOperationsShell>
   )
 }

@@ -1,14 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
-import { PromptEditor } from '@/components/prompt-editor'
 import { RubricGroupSelector } from '@/components/rubric-group-selector'
-import { RubricTestRunner } from '@/components/rubric-test-runner'
-import { Textarea } from '@/components/ui/textarea'
+import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -17,26 +15,38 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import type { EvaluationMetric, RubricGroup } from '@/lib/types'
-import type { LLMProvider } from '@/lib/types'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
 import { toast } from 'sonner'
 import {
-  BookOpen,
-  FileText,
+  SettingsHero,
+  SettingsPageShell,
+  SettingsSectionHeader,
+  SettingsSidebar,
+  SettingsSidebarButton,
+  SettingsStatusBadge,
+  SettingsSurface,
+  SettingsWorkspace,
+} from '@/components/settings-shell'
+import {
   Loader2,
   Plus,
   RotateCcw,
   Save,
-  Shield,
   SlidersHorizontal,
-  Cpu,
-  TestTube2,
+  CalendarClock,
 } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { LLM_PROVIDER_ORDER, LLM_CONFIGS } from '@/lib/llm-providers'
 
-type Tab = 'rubric' | 'prompt' | 'guidance' | 'llm' | 'test'
+type Tab = 'workflow' | 'rubric'
+
+type Cohort = {
+  cohort_id: string
+  name: string
+  evaluation_mode_policy?: 'entrepreneur_choice' | 'locked' | null
+  locked_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
+  submission_opens_at?: string | null
+  submission_closes_at?: string | null
+}
 
 // ─────────────────────────────────────────────────────────────
 // Note: this page is nested inside /team-admin/layout.tsx which
@@ -44,7 +54,7 @@ type Tab = 'rubric' | 'prompt' | 'guidance' | 'llm' | 'test'
 // ─────────────────────────────────────────────────────────────
 
 export default function TeamAdminSettingsPage() {
-  const [tab, setTab] = useState<Tab>('rubric')
+  const [tab, setTab] = useState<Tab>('workflow')
   const [cohortId, setCohortId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -65,12 +75,14 @@ export default function TeamAdminSettingsPage() {
   // LLM tab
   const [llmProvider, setLlmProvider] = useState<LLMProvider | ''>('')
 
-  // Discover cohortId + load settings on mount
-  useEffect(() => {
-    void discoverAndLoad()
-  }, [])
+  // Workflow tab
+  const [evaluationModePolicy, setEvaluationModePolicy] = useState<'entrepreneur_choice' | 'locked'>('entrepreneur_choice')
+  const [lockedEvaluationMode, setLockedEvaluationMode] = useState<'ai' | 'human' | 'hybrid'>('ai')
+  const [submissionOpensAt, setSubmissionOpensAt] = useState('')
+  const [submissionClosesAt, setSubmissionClosesAt] = useState('')
 
-  const discoverAndLoad = async () => {
+  // Discover cohortId + load settings on mount
+  const discoverAndLoad = useCallback(async () => {
     setLoading(true)
     try {
       // 1. Find cohort belonging to this admin
@@ -84,6 +96,14 @@ export default function TeamAdminSettingsPage() {
       }
       const cid = cohorts[0].cohort_id as string
       setCohortId(cid)
+      setEvaluationModePolicy(cohorts[0].evaluation_mode_policy === 'locked' ? 'locked' : 'entrepreneur_choice')
+      setLockedEvaluationMode(
+        ['ai', 'human', 'hybrid'].includes(cohorts[0].locked_evaluation_mode)
+          ? cohorts[0].locked_evaluation_mode
+          : 'ai'
+      )
+      setSubmissionOpensAt(cohorts[0].submission_opens_at ? cohorts[0].submission_opens_at.slice(0, 16) : '')
+      setSubmissionClosesAt(cohorts[0].submission_closes_at ? cohorts[0].submission_closes_at.slice(0, 16) : '')
 
       // 2. Load settings for that cohort
       await loadSettings(cid)
@@ -93,7 +113,11 @@ export default function TeamAdminSettingsPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    void discoverAndLoad()
+  }, [discoverAndLoad])
 
   const loadSettings = async (cid: string) => {
     const [settingsRes, groupsRes] = await Promise.all([
@@ -180,6 +204,32 @@ export default function TeamAdminSettingsPage() {
     await save({ default_llm_provider: llmProvider }, 'LLM provider saved for your team')
   }
 
+  const saveWorkflow = async () => {
+    if (!cohortId) return
+    setSaving(true)
+    try {
+      const res = await authFetch(`/api/cohorts/${cohortId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          evaluation_mode_policy: evaluationModePolicy,
+          locked_evaluation_mode: evaluationModePolicy === 'locked' ? lockedEvaluationMode : null,
+          submission_opens_at: submissionOpensAt ? new Date(submissionOpensAt).toISOString() : null,
+          submission_closes_at: submissionClosesAt ? new Date(submissionClosesAt).toISOString() : null,
+        }),
+      })
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}))
+        throw new Error(payload.error || 'Failed to save workflow settings')
+      }
+      toast.success('Workflow settings saved')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to save workflow settings')
+    } finally {
+      setSaving(false)
+    }
+  }
+
   const resetToSystem = async () => {
     if (!cohortId) return
     if (!confirm('Reset all settings to the system defaults? Your team overrides will be removed.')) return
@@ -253,7 +303,7 @@ export default function TeamAdminSettingsPage() {
 
   if (!cohortId) {
     return (
-      <div className="min-h-screen bg-[#fbfcf8] flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-[#fbfcf8]">
         <div className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-10 text-center max-w-sm">
           <p className="font-black text-xl">No team assigned</p>
           <p className="mt-2 text-sm text-[#454745] font-semibold">
@@ -265,45 +315,42 @@ export default function TeamAdminSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <main className="mx-auto w-full max-w-[1760px] space-y-5">
+    <SettingsPageShell>
+      <SettingsHero
+        eyebrow="Program Lead"
+        title="Team settings"
+        description="Customise evaluation settings for your cohort. Overrides apply only to your team while system defaults remain unchanged."
+        actions={
+          <Button
+            variant="outline"
+            onClick={resetToSystem}
+            disabled={saving}
+            className="h-11 shrink-0 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:bg-[#fbfcf8] hover:text-[#0e0f0c]"
+          >
+            <RotateCcw className="size-4" />
+            Reset to system defaults
+          </Button>
+        }
+      >
+        <div className="flex items-center gap-2">
+          <SettingsStatusBadge
+            active={source === 'cohort'}
+            activeLabel="Team override active"
+            inactiveLabel="Using system defaults"
+          />
+        </div>
+      </SettingsHero>
 
-        {/* Header */}
-        <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-5xl font-black leading-none tracking-normal">Team settings</h1>
-                <Badge
-                  className={`ml-2 rounded-full text-xs font-black ${
-                    source === 'cohort'
-                      ? 'bg-[#e2f6d5] text-[#163300] hover:bg-[#e2f6d5]'
-                      : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#fbfcf8] border border-[rgba(14,15,12,0.10)]'
-                  }`}
-                >
-                  {source === 'cohort' ? 'Team override active' : 'Using system defaults'}
-                </Badge>
-              </div>
-              <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                Customise evaluation settings for your cohort. Overrides apply only to your team — system defaults remain unchanged.
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              onClick={resetToSystem}
-              disabled={saving}
-              className="h-11 shrink-0 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:bg-[#fbfcf8] hover:text-[#0e0f0c]"
-            >
-              <RotateCcw className="size-4" />
-              Reset to system defaults
-            </Button>
-          </div>
-        </section>
-
-        <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
-
-          {/* Sidebar nav */}
-          <aside className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+      <SettingsWorkspace
+        sidebar={
+          <SettingsSidebar>
+            <NavButton
+              active={tab === 'workflow'}
+              icon={<CalendarClock className="size-4" />}
+              label="Workflow"
+              description="Mode locks and submission window"
+              onClick={() => setTab('workflow')}
+            />
             <NavButton
               active={tab === 'rubric'}
               icon={<SlidersHorizontal className="size-4" />}
@@ -339,10 +386,101 @@ export default function TeamAdminSettingsPage() {
               description="Dry-run with your settings"
               onClick={() => setTab('test')}
             />
-          </aside>
+          </SettingsSidebar>
+        }
+      >
+        <SettingsSurface>
 
-          {/* Main content */}
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+            {tab === 'workflow' && (
+              <div className="space-y-6">
+                <SectionHeader
+                  title="Workflow"
+                  subtitle="Control how entrepreneurs submit into this team, including evaluation mode locks and optional submission windows."
+                />
+
+                <div className="grid gap-5">
+                  <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+                    <h3 className="text-lg font-black">Evaluation mode</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#454745]">
+                      Lock all submissions to one mode, or let entrepreneurs choose during submission.
+                    </p>
+                    <div className="mt-4 grid gap-3 md:grid-cols-2">
+                      <button
+                        type="button"
+                        onClick={() => setEvaluationModePolicy('entrepreneur_choice')}
+                        className={`rounded-[20px] border p-4 text-left font-black transition ${
+                          evaluationModePolicy === 'entrepreneur_choice'
+                            ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                            : 'border-[rgba(14,15,12,0.12)] bg-white text-[#454745] hover:border-[#9fe870]'
+                        }`}
+                      >
+                        Entrepreneur chooses
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEvaluationModePolicy('locked')}
+                        className={`rounded-[20px] border p-4 text-left font-black transition ${
+                          evaluationModePolicy === 'locked'
+                            ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                            : 'border-[rgba(14,15,12,0.12)] bg-white text-[#454745] hover:border-[#9fe870]'
+                        }`}
+                      >
+                        Lock to one mode
+                      </button>
+                    </div>
+
+                    {evaluationModePolicy === 'locked' ? (
+                      <div className="mt-4 max-w-sm">
+                        <Select value={lockedEvaluationMode} onValueChange={(value) => setLockedEvaluationMode(value as typeof lockedEvaluationMode)}>
+                          <SelectTrigger className="h-12 rounded-[18px] bg-white font-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="ai">AI</SelectItem>
+                            <SelectItem value="human">Human</SelectItem>
+                            <SelectItem value="hybrid">Hybrid</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ) : null}
+                  </section>
+
+                  <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+                    <h3 className="text-lg font-black">Submission window</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#454745]">
+                      Leave either date empty if submissions should not be constrained by that side of the window.
+                    </p>
+                    <div className="mt-4 grid gap-4 md:grid-cols-2">
+                      <div>
+                        <label className="text-sm font-black text-[#454745]" htmlFor="submissionOpensAt">Opens</label>
+                        <Input
+                          id="submissionOpensAt"
+                          type="datetime-local"
+                          value={submissionOpensAt}
+                          onChange={(event) => setSubmissionOpensAt(event.target.value)}
+                          className="mt-2 h-12 rounded-[18px] bg-white font-semibold"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-black text-[#454745]" htmlFor="submissionClosesAt">Closes</label>
+                        <Input
+                          id="submissionClosesAt"
+                          type="datetime-local"
+                          value={submissionClosesAt}
+                          onChange={(event) => setSubmissionClosesAt(event.target.value)}
+                          className="mt-2 h-12 rounded-[18px] bg-white font-semibold"
+                        />
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <Button onClick={saveWorkflow} disabled={saving} className="font-black">
+                  {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                  Save workflow
+                </Button>
+              </div>
+            )}
 
             {/* Rubric */}
             {tab === 'rubric' && (
@@ -536,10 +674,9 @@ export default function TeamAdminSettingsPage() {
               </div>
             )}
 
-          </section>
-        </div>
-      </main>
-    </div>
+        </SettingsSurface>
+      </SettingsWorkspace>
+    </SettingsPageShell>
   )
 }
 
@@ -556,28 +693,9 @@ function NavButton({
   description: string
   onClick: () => void
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`mb-2 flex w-full items-start gap-3 rounded-[18px] px-4 py-3 text-left transition ${
-        active ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-      }`}
-    >
-      <span className="mt-0.5 shrink-0">{icon}</span>
-      <span>
-        <span className="block text-sm font-black">{label}</span>
-        <span className={`block text-xs font-semibold ${active ? 'text-white/60' : 'text-[#454745]'}`}>{description}</span>
-      </span>
-    </button>
-  )
+  return <SettingsSidebarButton active={active} icon={icon} label={label} description={description} onClick={onClick} />
 }
 
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
-  return (
-    <div className="border-b border-[rgba(14,15,12,0.10)] pb-5">
-      <h2 className="text-3xl font-black">{title}</h2>
-      <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">{subtitle}</p>
-    </div>
-  )
+  return <SettingsSectionHeader title={title} subtitle={subtitle} />
 }

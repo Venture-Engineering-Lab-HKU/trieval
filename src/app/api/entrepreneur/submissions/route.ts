@@ -8,6 +8,7 @@ type RequestMode = 'ai' | 'human' | 'hybrid'
 type DeckRow = {
   deck_id: string
   team_id: string
+  cohort_id?: string | null
   status: string
   file_url?: string | null
   requested_evaluation_mode: RequestMode
@@ -28,6 +29,17 @@ type DeckRow = {
     team_name: string
     track?: string | null
   }>
+  cohorts?: {
+    cohort_id: string
+    name: string
+    evaluation_mode_policy?: string | null
+    locked_evaluation_mode?: RequestMode | null
+  } | Array<{
+    cohort_id: string
+    name: string
+    evaluation_mode_policy?: string | null
+    locked_evaluation_mode?: RequestMode | null
+  }> | null
 }
 
 type EvaluationRow = {
@@ -55,7 +67,7 @@ function resolveLegacyVersion(branchCount: number): 'before' | 'after' {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -65,6 +77,7 @@ export async function GET(request: NextRequest) {
       .select(`
         deck_id,
         team_id,
+        cohort_id,
         status,
         file_url,
         requested_evaluation_mode,
@@ -80,6 +93,12 @@ export async function GET(request: NextRequest) {
           team_id,
           team_name,
           track
+        ),
+        cohorts (
+          cohort_id,
+          name,
+          evaluation_mode_policy,
+          locked_evaluation_mode
         )
       `)
       .eq('submitted_by_user_id', auth.user.id)
@@ -119,6 +138,12 @@ export async function GET(request: NextRequest) {
       submission_id: string
       title: string
       track: string | null
+      team_context: {
+        team_id: string
+        name: string
+        evaluation_mode_policy?: string | null
+        locked_evaluation_mode?: RequestMode | null
+      } | null
       latest_status: string
       latest_score: number | null
       updated_at: string
@@ -134,6 +159,7 @@ export async function GET(request: NextRequest) {
 
     for (const deck of branchRows) {
       const team = asOne(deck.teams)
+      const cohort = asOne(deck.cohorts)
       const submissionId = deck.team_id
       const latestEvaluation = latestScoreByDeckId.get(deck.deck_id)
       const existing = submissionMap.get(submissionId)
@@ -151,6 +177,12 @@ export async function GET(request: NextRequest) {
           submission_id: submissionId,
           title: team?.team_name || 'Untitled submission',
           track: team?.track || null,
+          team_context: cohort ? {
+            team_id: cohort.cohort_id,
+            name: cohort.name,
+            evaluation_mode_policy: cohort.evaluation_mode_policy,
+            locked_evaluation_mode: cohort.locked_evaluation_mode,
+          } : null,
           latest_status: deck.status,
           latest_score: latestEvaluation?.overall_score ?? null,
           updated_at: deck.created_at,
@@ -183,7 +215,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -191,6 +223,9 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const title = typeof body?.team_name === 'string' ? body.team_name.trim() : ''
     const fileUrl = typeof body?.file_url === 'string' ? body.file_url.trim() : ''
+    const cohortId = typeof body?.cohort_id === 'string' && body.cohort_id.trim()
+      ? body.cohort_id.trim()
+      : null
     const requestMode = isRequestMode(body?.requested_evaluation_mode)
       ? body.requested_evaluation_mode
       : 'ai'
@@ -205,6 +240,49 @@ export async function POST(request: NextRequest) {
 
     if (!fileUrl) {
       return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
+    }
+
+    let resolvedRequestMode = requestMode
+    if (cohortId) {
+      const { data: membership } = await db
+        .from('cohort_members')
+        .select('cohort_member_id')
+        .eq('cohort_id', cohortId)
+        .eq('user_id', auth.user.id)
+        .eq('role', 'entrepreneur')
+        .maybeSingle()
+
+      const { data: adminMembership } = await db
+        .from('cohort_admins')
+        .select('cohort_admin_id')
+        .eq('cohort_id', cohortId)
+        .eq('user_id', auth.user.id)
+        .maybeSingle()
+
+      if (!membership && !adminMembership) {
+        return NextResponse.json({ error: 'You are not a member of this team' }, { status: 403 })
+      }
+
+      const { data: cohort } = await db
+        .from('cohorts')
+        .select('evaluation_mode_policy, locked_evaluation_mode, submission_opens_at, submission_closes_at')
+        .eq('cohort_id', cohortId)
+        .single()
+
+      if (cohort?.submission_opens_at && new Date(cohort.submission_opens_at).getTime() > Date.now()) {
+        return NextResponse.json({ error: 'This team submission window is not open yet' }, { status: 400 })
+      }
+
+      if (cohort?.submission_closes_at && new Date(cohort.submission_closes_at).getTime() < Date.now()) {
+        return NextResponse.json({ error: 'This team submission window has closed' }, { status: 400 })
+      }
+
+      if (
+        cohort?.evaluation_mode_policy === 'locked' &&
+        isRequestMode(cohort.locked_evaluation_mode)
+      ) {
+        resolvedRequestMode = cohort.locked_evaluation_mode
+      }
     }
 
     const { data: existingTeam } = await db
@@ -246,7 +324,7 @@ export async function POST(request: NextRequest) {
         file_url: fileUrl,
         status: 'uploaded',
         submitted_by_user_id: auth.user.id,
-        requested_evaluation_mode: requestMode,
+        requested_evaluation_mode: resolvedRequestMode,
         request_notes: notes,
         requested_at: new Date().toISOString(),
         branch_name: branchName,
@@ -254,6 +332,7 @@ export async function POST(request: NextRequest) {
         branch_order: branchCount + 1,
         content_type: 'pdf',
         source_type: 'upload',
+        cohort_id: cohortId,
       })
       .select('deck_id')
       .single()

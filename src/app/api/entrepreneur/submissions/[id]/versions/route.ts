@@ -12,7 +12,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -62,7 +62,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -90,7 +90,7 @@ export async function POST(
 
     const { data: existingVersions, error: versionsError } = await db
       .from('decks')
-      .select('deck_id, branch_order')
+      .select('deck_id, branch_order, cohort_id')
       .eq('team_id', id)
       .eq('submitted_by_user_id', auth.user.id)
       .order('branch_order', { ascending: false })
@@ -102,7 +102,24 @@ export async function POST(
     const currentCount = existingVersions?.length || 0
     const versionOrder = currentCount + 1
     const sourceVersion = existingVersions?.[0]?.deck_id || null
+    const cohortId = existingVersions?.[0]?.cohort_id || null
     const versionName = normalizeVersionName(body?.version_name, getNextVersionName(currentCount))
+    let resolvedRequestMode = requestMode
+
+    if (cohortId) {
+      const { data: cohort } = await db
+        .from('cohorts')
+        .select('evaluation_mode_policy, locked_evaluation_mode')
+        .eq('cohort_id', cohortId)
+        .single()
+
+      if (
+        cohort?.evaluation_mode_policy === 'locked' &&
+        isRequestMode(cohort.locked_evaluation_mode)
+      ) {
+        resolvedRequestMode = cohort.locked_evaluation_mode
+      }
+    }
 
     const { data: version, error: versionError } = await db
       .from('decks')
@@ -112,7 +129,7 @@ export async function POST(
         file_url: fileUrl,
         status: 'uploaded',
         submitted_by_user_id: auth.user.id,
-        requested_evaluation_mode: requestMode,
+        requested_evaluation_mode: resolvedRequestMode,
         request_notes: notes,
         requested_at: new Date().toISOString(),
         branch_name: versionName,
@@ -121,6 +138,7 @@ export async function POST(
         branch_created_from_deck_id: sourceVersion,
         content_type: 'pdf',
         source_type: 'upload',
+        cohort_id: cohortId,
       })
       .select('deck_id')
       .single()

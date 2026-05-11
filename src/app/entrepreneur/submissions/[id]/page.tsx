@@ -1,15 +1,14 @@
 'use client'
 
 import { use, useEffect, useMemo, useRef, useState } from 'react'
-import type { FormEvent, ReactNode, RefObject } from 'react'
+import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw, UploadCloud, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw, UsersRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
@@ -17,6 +16,25 @@ import { supabase } from '@/lib/supabase'
 import type { CustomerEvaluationMode } from '@/lib/branches'
 import { formatBranchStatus, formatEvaluationMode } from '@/lib/branches'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
+import {
+  SubmissionFormSection,
+  SubmissionOptionCards,
+  SubmissionUploadDropzone,
+} from '@/components/submission-wizard'
+import {
+  SubmissionsEmptyState,
+  SubmissionsHero,
+  SubmissionsPageShell,
+  SubmissionsStatsGrid,
+} from '@/components/submissions-overview'
+import {
+  SubmissionDetailBadgeRow,
+  SubmissionDetailDrawer,
+  SubmissionDetailFooter,
+  SubmissionDetailModal,
+  SubmissionDetailPillSelector,
+  SubmissionDetailWorkspace,
+} from '@/components/submission-detail'
 
 type EvaluationReport = {
   evaluation_id: string
@@ -426,33 +444,28 @@ export default function EntrepreneurSubmissionDetailsPage({
 
   if (!submission) {
     return (
-      <div className="min-h-screen bg-[#fbfcf8] px-6 py-8">
-        <div className="mx-auto max-w-4xl">
-          <p className="mb-4 text-sm font-semibold text-[#454745]">Submission not found.</p>
-          <Link href="/entrepreneur/submissions">
-            <Button variant="outline">Back to submissions</Button>
-          </Link>
-        </div>
-      </div>
+      <SubmissionsPageShell>
+        <SubmissionsEmptyState
+          title="Submission not found"
+          description="This submission could not be loaded or is no longer available."
+          action={(
+            <Link href="/entrepreneur/submissions">
+              <Button variant="outline">Back to submissions</Button>
+            </Link>
+          )}
+        />
+      </SubmissionsPageShell>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-4 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <div className="mx-auto w-full max-w-[1760px] space-y-3">
-        <header className="rounded-[26px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-          <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-center 2xl:justify-between">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="max-w-[620px] truncate text-2xl font-black tracking-normal md:text-3xl">{submission.title}</h1>
-                <Badge variant="outline">{summary.fileCount} versions</Badge>
-                <Badge variant="outline">{summary.totalReportCount} assessments</Badge>
-              </div>
-              <div className="mt-1 text-sm font-bold text-[#454745]">
-                {selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
-              </div>
-            </div>
-
+    <SubmissionsPageShell maxWidthClassName="max-w-[1760px]">
+      <div className="space-y-3">
+        <SubmissionsHero
+          eyebrow="Submission workspace"
+          title={submission.title}
+          description={selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
+          actions={(
             <div className="flex shrink-0 flex-wrap gap-3">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
@@ -483,15 +496,25 @@ export default function EntrepreneurSubmissionDetailsPage({
                 </Button>
               ) : null}
             </div>
+          )}
+        >
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <Badge variant="outline">{summary.fileCount} versions</Badge>
+            <Badge variant="outline">{summary.totalReportCount} assessments</Badge>
           </div>
-
-          <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-4">
-            <OverviewMetric label="Average score" value={formatScore(versionSummary.averageScore)} />
-            <OverviewMetric label="Pass rate" value={versionSummary.passPercent} detail={versionSummary.reportCount ? `${versionSummary.passRate} recommended` : undefined} />
-            <OverviewMetric label="Assessments" value={String(versionSummary.reportCount)} />
-            <OverviewMetric label="Best version" value={summary.best?.branch_name || '-'} />
-          </div>
-        </header>
+          <SubmissionsStatsGrid
+            columnsClassName="md:grid-cols-2 xl:grid-cols-4"
+            items={[
+              { label: 'Average score', value: formatScore(versionSummary.averageScore), tone: 'success' },
+              {
+                label: 'Pass rate',
+                value: versionSummary.passPercent,
+              },
+              { label: 'Assessments', value: String(versionSummary.reportCount) },
+              { label: 'Best version', value: summary.best?.branch_name || '-' },
+            ]}
+          />
+        </SubmissionsHero>
 
         {showAddBranch ? (
           <AddFilePanel
@@ -565,7 +588,7 @@ export default function EntrepreneurSubmissionDetailsPage({
         ) : null}
 
         {showBranchesPanel ? (
-          <PanelOverlay title="Versions" onClose={() => setShowBranchesPanel(false)}>
+          <SubmissionDetailDrawer title="Versions" onClose={() => setShowBranchesPanel(false)}>
             <BranchRail
               branches={branches}
               selectedBranchId={selectedBranch?.branch_id || null}
@@ -574,31 +597,10 @@ export default function EntrepreneurSubmissionDetailsPage({
                 setShowBranchesPanel(false)
               }}
             />
-          </PanelOverlay>
+          </SubmissionDetailDrawer>
         ) : null}
       </div>
-    </div>
-  )
-}
-
-function Modal({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
-    >
-      <div className="relative w-full max-w-[640px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
-        >
-          <X className="size-4" />
-        </button>
-        {children}
-      </div>
-    </div>
+    </SubmissionsPageShell>
   )
 }
 
@@ -626,7 +628,7 @@ function AddFilePanel({
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
 }) {
   return (
-    <Modal onClose={onCancel}>
+    <SubmissionDetailModal onClose={onCancel}>
       <div className="p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
         <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised pitch</h2>
@@ -635,30 +637,38 @@ function AddFilePanel({
         </p>
 
         <form className="mt-7 space-y-5" onSubmit={onSubmit}>
-          <div className="space-y-2">
-            <Label htmlFor="branchName" className="text-sm font-black">Version label</Label>
+          <SubmissionFormSection
+            title="Version label"
+            description="Name this revision clearly so it stands apart from earlier material."
+          >
             <Input
               id="branchName"
               value={branchName}
               onChange={(e) => onNameChange(e.target.value)}
               placeholder="Investor revision, seed deck, technical pitch..."
+              aria-label="Version label"
               className="h-12 rounded-2xl px-4 text-sm font-semibold"
             />
-          </div>
+          </SubmissionFormSection>
 
-          <div className="space-y-2">
-            <Label htmlFor="branchNotes" className="text-sm font-black">What changed</Label>
+          <SubmissionFormSection
+            title="What changed"
+            description="Capture the main differences in this revision."
+          >
             <Input
               id="branchNotes"
               value={branchNotes}
               onChange={(e) => onNotesChange(e.target.value)}
               placeholder="What did you improve or update in this version?"
+              aria-label="What changed"
               className="h-12 rounded-2xl px-4 text-sm font-semibold"
             />
-          </div>
+          </SubmissionFormSection>
 
-          <div className="space-y-2">
-            <Label className="text-sm font-black">Revised PDF</Label>
+          <SubmissionFormSection
+            title="Revised PDF"
+            description="Upload the updated version of the pitch deck."
+          >
             <input
               ref={inputRef}
               type="file"
@@ -666,79 +676,25 @@ function AddFilePanel({
               className="hidden"
               onChange={(e) => onFileChange(e.target.files?.[0] || null)}
             />
-            <button
-              type="button"
+            <SubmissionUploadDropzone
+              title="Choose a PDF"
+              actionLabel="Choose PDF"
+              fileLabel={branchFile ? branchFile.name : undefined}
+              description={branchFile ? `${(branchFile.size / 1024 / 1024).toFixed(2)} MB` : 'Upload the updated pitch deck file.'}
               onClick={() => inputRef.current?.click()}
-              className="flex w-full items-center justify-between gap-4 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-5 py-4 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
-            >
-              <div className="min-w-0">
-                <div className="truncate text-base font-black text-[#0e0f0c]">
-                  {branchFile ? branchFile.name : 'Choose a PDF'}
-                </div>
-                <div className="mt-0.5 text-xs font-bold text-[#454745]">
-                  {branchFile ? `${(branchFile.size / 1024 / 1024).toFixed(2)} MB` : 'Upload the updated pitch deck file'}
-                </div>
-              </div>
-              <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
-                <UploadCloud className="size-5" />
-              </div>
-            </button>
-          </div>
+            />
+          </SubmissionFormSection>
 
-          <div className="flex gap-3 border-t border-[rgba(14,15,12,0.10)] pt-5">
-            <Button type="submit" disabled={addingBranch} className="h-12 flex-1 text-base">
-              {addingBranch ? 'Creating...' : 'Create version'}
-            </Button>
-            <Button type="button" variant="outline" onClick={onCancel} className="h-12 px-6 text-base">
-              Cancel
-            </Button>
-          </div>
+          <SubmissionDetailFooter
+            primaryLabel={addingBranch ? 'Creating...' : 'Create version'}
+            primaryDisabled={addingBranch}
+            primaryType="submit"
+            secondaryLabel="Cancel"
+            secondaryAction={onCancel}
+          />
         </form>
       </div>
-    </Modal>
-  )
-}
-
-function OverviewMetric({ label, value, detail }: { label: string; value: string; detail?: string }) {
-  return (
-    <div className="flex min-w-0 items-center justify-between gap-4 rounded-[16px] bg-[#fbfcf8] px-4 py-3">
-      <div className="min-w-0">
-        <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-        {detail ? <div className="mt-0.5 truncate text-xs font-bold text-[#454745]">{detail}</div> : null}
-      </div>
-      <div className="max-w-[58%] truncate text-xl font-black leading-none text-[#0e0f0c]">{value}</div>
-    </div>
-  )
-}
-
-function PanelOverlay({
-  title,
-  children,
-  onClose,
-}: {
-  title: string
-  children: ReactNode
-  onClose: () => void
-}) {
-  return (
-    <div className="fixed inset-0 z-50 bg-[#0e0f0c]/45 p-4 backdrop-blur-sm sm:p-6">
-      <div className="ml-auto flex h-full w-full max-w-[720px] flex-col overflow-hidden rounded-[28px] bg-[#fbfcf8] shadow-[rgba(14,15,12,0.22)_0_24px_70px]">
-        <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] bg-white px-5 py-4">
-          <h2 className="text-xl font-black">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
-            aria-label={`Close ${title}`}
-          >
-            <X className="size-5" />
-          </button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-5">
-          {children}
-        </div>
-      </div>
-    </div>
+    </SubmissionDetailModal>
   )
 }
 
@@ -844,20 +800,7 @@ function EvaluationSetupPanel({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 py-10 sm:p-8"
-      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
-    >
-      <div className="relative w-full max-w-[680px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        <button
-          type="button"
-          onClick={onCancel}
-          aria-label="Close"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
-        >
-          <X className="size-4" />
-        </button>
-
+    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-start overflow-y-auto py-10 sm:p-8">
         <div className="p-8">
           <p className="text-xs font-black uppercase tracking-widest text-[#454745]">
             {isReEvaluation ? 'Re-evaluate' : 'Evaluation setup'} · {version.branch_name}
@@ -868,39 +811,28 @@ function EvaluationSetupPanel({
 
           <div className="mt-7 space-y-5">
             {/* Judge selection */}
-            <div className="space-y-2">
-              <div className="text-sm font-black text-[#0e0f0c]">Judge selection</div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => onJudgeSelectionChange('random')}
-                  className={`rounded-[18px] border p-4 text-left transition ${
-                    judgeSelection === 'random'
-                      ? 'border-[#163300] bg-[#0e0f0c] text-white'
-                      : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                  }`}
-                >
-                  <div className="text-sm font-black">Auto-select 3 judges</div>
-                  <p className={`mt-0.5 text-xs font-semibold ${judgeSelection === 'random' ? 'text-white/65' : 'text-[#454745]'}`}>
-                    Balanced selection with workload awareness.
-                  </p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onJudgeSelectionChange('manual')}
-                  className={`rounded-[18px] border p-4 text-left transition ${
-                    judgeSelection === 'manual'
-                      ? 'border-[#163300] bg-[#0e0f0c] text-white'
-                      : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                  }`}
-                >
-                  <div className="text-sm font-black">Choose judges</div>
-                  <p className={`mt-0.5 text-xs font-semibold ${judgeSelection === 'manual' ? 'text-white/65' : 'text-[#454745]'}`}>
-                    Pick exactly 3 judges from the panel.
-                  </p>
-                </button>
-              </div>
-            </div>
+            <SubmissionFormSection
+              title="Judge selection"
+              description="Choose whether the system should balance the panel automatically or let you pick the reviewers."
+            >
+              <SubmissionOptionCards
+                value={judgeSelection}
+                onChange={onJudgeSelectionChange}
+                columnsClassName="sm:grid-cols-2"
+                options={[
+                  {
+                    value: 'random',
+                    label: 'Auto-select 3 judges',
+                    description: 'Balanced selection with workload awareness.',
+                  },
+                  {
+                    value: 'manual',
+                    label: 'Choose judges',
+                    description: 'Pick exactly 3 judges from the panel.',
+                  },
+                ]}
+              />
+            </SubmissionFormSection>
 
             {/* Judge cards */}
             {judgeSelection === 'manual' && (
@@ -1004,36 +936,32 @@ function EvaluationSetupPanel({
             </label>
 
             {/* Notes */}
-            <div className="space-y-2">
-              <Label htmlFor="evalNotes" className="text-sm font-black">Notes for judges</Label>
+            <SubmissionFormSection
+              title="Notes for judges"
+              description="Add context, instructions, or areas you want judges to focus on."
+            >
               <Textarea
                 id="evalNotes"
                 value={notes}
                 onChange={(e) => onNotesChange(e.target.value)}
                 placeholder="Add context, instructions, or areas you want judges to focus on."
+                aria-label="Notes for judges"
                 rows={3}
                 className="rounded-[16px] px-4 py-3 text-sm font-semibold"
               />
-            </div>
+            </SubmissionFormSection>
 
             {/* Actions */}
-            <div className="flex gap-3 border-t border-[rgba(14,15,12,0.10)] pt-5">
-              <Button
-                type="button"
-                onClick={onStart}
-                disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
-                className="h-12 flex-1 text-base"
-              >
-                {starting ? 'Starting...' : 'Start evaluation'}
-              </Button>
-              <Button type="button" variant="outline" onClick={onCancel} className="h-12 px-6 text-base">
-                Cancel
-              </Button>
-            </div>
+            <SubmissionDetailFooter
+              primaryLabel={starting ? 'Starting...' : 'Start evaluation'}
+              primaryDisabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
+              primaryAction={onStart}
+              secondaryLabel="Cancel"
+              secondaryAction={onCancel}
+            />
           </div>
         </div>
-      </div>
-    </div>
+    </SubmissionDetailModal>
   )
 }
 
@@ -1055,22 +983,7 @@ function EvaluationProgressPanel({
   const canClose = done || failed
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
-    >
-      <div className="relative w-full max-w-[480px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        {canClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
-          >
-            <X className="size-4" />
-          </button>
-        )}
-
+    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[480px]" showCloseButton={canClose}>
         <div className="flex flex-col items-center px-8 pb-8 pt-10">
           {failed ? (
             <div className="grid size-20 place-items-center rounded-full bg-red-50">
@@ -1150,8 +1063,7 @@ function EvaluationProgressPanel({
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </SubmissionDetailModal>
   )
 }
 
@@ -1168,57 +1080,39 @@ function ReportWorkspace({
 }) {
   if (branch.reports.length === 0) {
     return (
-      <Card className="rounded-[28px] bg-white">
-        <CardContent className="p-8">
-          <h2 className="text-2xl font-black">Evaluation report</h2>
-          <p className="mt-2 text-sm font-semibold text-[#454745]">
-            No report has been generated for this version yet.
-          </p>
-        </CardContent>
-      </Card>
+      <SubmissionDetailWorkspace
+        title="Evaluation report"
+        badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
+        description="No report has been generated for this version yet."
+      >
+        <div className="text-sm font-semibold text-[#454745]">Run an evaluation to generate the first report for this version.</div>
+      </SubmissionDetailWorkspace>
     )
   }
 
   return (
-    <Card className="rounded-[28px] bg-white">
-      <CardContent className="p-5">
-        <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] pb-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-2xl font-black">Evaluation report</h2>
-              <Badge variant="outline">{branch.branch_name}</Badge>
-              <Badge variant="outline">{formatBranchStatus(branch.status)}</Badge>
-            </div>
-            <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">
-              Summary, criteria, and reviewer notes for the selected pitch.
-            </p>
-          </div>
-          <div className="flex max-w-full gap-2 overflow-x-auto">
-            {branch.reports.map((report, index) => {
-              const selected = (selectedReportId || branch.reports[0]?.evaluation_id) === report.evaluation_id
-              const reviewer = getReportReviewer(report)
-              return (
-                <button
-                  key={report.evaluation_id}
-                  type="button"
-                  onClick={() => onReportSelect(report.evaluation_id)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-black transition ${
-                    selected ? 'bg-[#0e0f0c] text-white' : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                  }`}
-                >
-                  {reviewer === 'Evaluator' ? `Review ${index + 1}` : reviewer}
-                  <span className={selected ? 'ml-2 text-[#9fe870]' : 'ml-2 text-[#0e0f0c]'}>
-                    {formatScore(report.overall_score)}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
+    <SubmissionDetailWorkspace
+      title="Evaluation report"
+      badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
+      description="Summary, criteria, and reviewer notes for the selected pitch."
+      actions={
+        <SubmissionDetailPillSelector
+          items={branch.reports.map((report, index) => {
+            const reviewer = getReportReviewer(report)
+            const active = (selectedReportId || branch.reports[0]?.evaluation_id) === report.evaluation_id
+            return {
+              id: report.evaluation_id,
+              label: reviewer === 'Evaluator' ? `Review ${index + 1}` : reviewer,
+              detail: formatScore(report.overall_score),
+              active,
+              onClick: () => onReportSelect(report.evaluation_id),
+            }
+          })}
+        />
+      }
+    >
         {selectedReport ? <EvaluationReportView report={selectedReport} /> : null}
-      </CardContent>
-    </Card>
+    </SubmissionDetailWorkspace>
   )
 }
 
@@ -1381,10 +1275,7 @@ function DeckModal({
   const fileName = branch ? `${safeFilePart(branch.branch_name || 'pitch-deck')}.pdf` : 'pitch-deck.pdf'
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
-    >
+    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]">
       <div className="flex max-h-[92vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
         <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
@@ -1413,14 +1304,6 @@ function DeckModal({
                 </Button>
               </>
             ) : null}
-            <button
-              type="button"
-              onClick={onClose}
-              className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
-              aria-label="Close deck preview"
-            >
-              <X className="size-5" />
-            </button>
           </div>
         </div>
 
@@ -1440,6 +1323,6 @@ function DeckModal({
           </div>
         )}
       </div>
-    </div>
+    </SubmissionDetailModal>
   )
 }

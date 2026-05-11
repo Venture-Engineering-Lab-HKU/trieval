@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Plus, Search, X } from 'lucide-react'
@@ -16,6 +16,14 @@ import { sortJudgesById } from '@/lib/judge-utils'
 import type { Judge, JudgeAuthoringMode } from '@/lib/types'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
+import {
+  AdminOperationsEmptyState,
+  AdminOperationsHero,
+  AdminOperationsPanel,
+  AdminOperationsShell,
+  AdminOperationsSplitLayout,
+  AdminOperationsStats,
+} from '@/components/admin-operations'
 
 type JudgeEditorState = {
   judge_id: string
@@ -178,7 +186,7 @@ export default function JudgesAdminPage() {
     })
   }, [judges, searchTerm])
 
-  const loadJudges = async (preferredJudgeId?: string | null) => {
+  const loadJudges = useCallback(async (preferredJudgeId?: string | null) => {
     setLoading(true)
     try {
       const { data, error } = await supabase
@@ -220,12 +228,12 @@ export default function JudgesAdminPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [selectedJudgeId])
 
   useEffect(() => {
     if (!authorized) return
     void loadJudges()
-  }, [authorized])
+  }, [authorized, loadJudges])
 
   const selectJudge = (judge: Judge) => {
     setSelectedJudgeId(judge.judge_id)
@@ -376,15 +384,13 @@ export default function JudgesAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[1760px] space-y-4">
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-          <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
-            <div className="min-w-0">
-              <p className="text-xs font-black uppercase text-[#454745]">Admin judge library</p>
-              <h1 className="mt-1 text-3xl font-black leading-none tracking-normal">Judges</h1>
-            </div>
-
+    <AdminOperationsShell>
+      <AdminOperationsHero
+        eyebrow="Admin judge library"
+        title="Judges"
+        description="Review, search, and edit reviewer personas from one shared library."
+        actions={
+          <div className="grid gap-4 xl:grid-cols-[minmax(340px,0.9fr)_auto] xl:items-center">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
               <Input
@@ -400,18 +406,23 @@ export default function JudgesAdminPage() {
               New judge
             </Button>
           </div>
+        }
+      >
+        <AdminOperationsStats
+          items={[
+            { label: 'Judges', value: stats.total },
+            { label: 'Tracks', value: stats.trackCount },
+            { label: 'Avg workload', value: stats.avgWorkload },
+            { label: 'Form', value: stats.formModeCount, tone: 'success' },
+            { label: 'Prompt', value: stats.promptModeCount, tone: 'warning' },
+          ]}
+          columnsClassName="sm:grid-cols-2 xl:grid-cols-5"
+        />
+      </AdminOperationsHero>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            <StatPill label="Judges" value={stats.total} />
-            <StatPill label="Tracks" value={stats.trackCount} />
-            <StatPill label="Avg workload" value={stats.avgWorkload} />
-            <StatPill label="Form" value={stats.formModeCount} />
-            <StatPill label="Prompt" value={stats.promptModeCount} />
-          </div>
-        </section>
-
-        <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
+      <AdminOperationsSplitLayout
+        sidebar={
+          <AdminOperationsPanel className="xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-black">Library</h2>
@@ -424,9 +435,10 @@ export default function JudgesAdminPage() {
 
             <div className="mt-5 max-h-[calc(100vh-210px)] space-y-3 overflow-y-auto pr-1">
               {filteredJudges.length === 0 ? (
-                <div className="rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                  No judges match the current search.
-                </div>
+                <AdminOperationsEmptyState
+                  title="No judges match this search"
+                  description="Try another search term or create a new reviewer persona."
+                />
               ) : (
                 filteredJudges.map((judge) => {
                   const isSelected = judge.judge_id === selectedJudgeId
@@ -475,9 +487,10 @@ export default function JudgesAdminPage() {
                 })
               )}
             </div>
-          </section>
-
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+          </AdminOperationsPanel>
+        }
+        detail={
+          <AdminOperationsPanel className="p-6">
             {selectedJudge ? (
               <div className="space-y-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -558,9 +571,9 @@ export default function JudgesAdminPage() {
                 </div>
               </div>
             )}
-          </section>
-        </div>
-      </main>
+          </AdminOperationsPanel>
+        }
+      />
 
       {editorOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/55 p-4 backdrop-blur-sm sm:p-6">
@@ -711,16 +724,7 @@ export default function JudgesAdminPage() {
           </section>
         </div>
       ) : null}
-    </div>
-  )
-}
-
-function StatPill({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-[#fbfcf8] px-3 py-2 text-sm">
-      <span className="font-black text-[#454745]">{label}</span>
-      <span className="font-black text-[#0e0f0c]">{value}</span>
-    </div>
+    </AdminOperationsShell>
   )
 }
 

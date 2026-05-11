@@ -1,14 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { requireRole, adminRoles } from '@/lib/server-auth'
+import { assertCohortOwnership } from '@/lib/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
 // GET /api/cohorts/[id]
 export async function GET(request: NextRequest, { params }: RouteParams) {
-  const auth = await requireRole(request, superAdminOnly())
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
 
   const { id } = await params
+  if (auth.role !== 'super_admin') {
+    const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
+    if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
 
   const { data, error } = await auth.supabase
     .from('cohorts')
@@ -20,6 +25,10 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       status,
       created_by,
       admin_user_id,
+      evaluation_mode_policy,
+      locked_evaluation_mode,
+      submission_opens_at,
+      submission_closes_at,
       created_at,
       updated_at,
       admin_profile:profiles!cohorts_admin_user_id_fkey(full_name, user_id),
@@ -44,12 +53,27 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
 // PUT /api/cohorts/[id]
 export async function PUT(request: NextRequest, { params }: RouteParams) {
-  const auth = await requireRole(request, superAdminOnly())
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
 
   const { id } = await params
+  if (auth.role !== 'super_admin') {
+    const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
+    if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
   const body = await request.json()
-  const { name, description, program_type, admin_user_id, status } = body
+  const {
+    name,
+    description,
+    program_type,
+    admin_user_id,
+    status,
+    evaluation_mode_policy,
+    locked_evaluation_mode,
+    submission_opens_at,
+    submission_closes_at,
+  } = body
 
   if (name !== undefined && !name?.trim()) {
     return NextResponse.json({ error: 'name cannot be empty' }, { status: 400 })
@@ -59,8 +83,18 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   if (name !== undefined) updatePayload.name = name.trim()
   if (description !== undefined) updatePayload.description = description?.trim() ?? null
   if (program_type !== undefined) updatePayload.program_type = program_type ?? null
-  if (admin_user_id !== undefined) updatePayload.admin_user_id = admin_user_id ?? null
-  if (status !== undefined) updatePayload.status = status
+  if (auth.role === 'super_admin' && admin_user_id !== undefined) updatePayload.admin_user_id = admin_user_id ?? null
+  if (auth.role === 'super_admin' && status !== undefined) updatePayload.status = status
+  if (evaluation_mode_policy !== undefined) {
+    updatePayload.evaluation_mode_policy = evaluation_mode_policy === 'locked' ? 'locked' : 'entrepreneur_choice'
+  }
+  if (locked_evaluation_mode !== undefined) {
+    updatePayload.locked_evaluation_mode = ['ai', 'human', 'hybrid'].includes(locked_evaluation_mode)
+      ? locked_evaluation_mode
+      : null
+  }
+  if (submission_opens_at !== undefined) updatePayload.submission_opens_at = submission_opens_at || null
+  if (submission_closes_at !== undefined) updatePayload.submission_closes_at = submission_closes_at || null
 
   const { data, error } = await auth.supabase
     .from('cohorts')
@@ -78,7 +112,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
 // DELETE /api/cohorts/[id] — archives (soft delete)
 export async function DELETE(request: NextRequest, { params }: RouteParams) {
-  const auth = await requireRole(request, superAdminOnly())
+  const auth = await requireRole(request, ['super_admin'])
   if ('response' in auth) return auth.response
 
   const { id } = await params

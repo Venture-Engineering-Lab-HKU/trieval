@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
@@ -14,6 +14,12 @@ import { CohortSelector } from '@/components/cohort-selector'
 import type { JudgeAssignmentMode, LLMProvider } from '@/lib/types'
 import { normalizeComparisonGroupJudgeAssignmentMode } from '@/lib/comparison-groups'
 import { PageLoader } from '@/components/page-loader'
+import {
+  AdminOperationsHero,
+  AdminOperationsSection,
+  AdminOperationsShell,
+  AdminOperationsStats,
+} from '@/components/admin-operations'
 import {
   COMPARISON_TRACKS,
   resolveJudgeComparisonTracks,
@@ -169,7 +175,7 @@ export default function ComparisonGroupsPage() {
     }
   }, [groups])
 
-  const loadInitialData = async () => {
+  const loadInitialData = useCallback(async () => {
     setLoading(true)
     try {
       const groupsUrl = cohortFilter
@@ -212,12 +218,12 @@ export default function ComparisonGroupsPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [cohortFilter])
 
   useEffect(() => {
     if (!authorized) return
     void loadInitialData()
-  }, [authorized, cohortFilter])
+  }, [authorized, loadInitialData])
 
   const appendQueueItems = (items: SubmissionQueueItem[]) => {
     if (items.length === 0) return
@@ -502,69 +508,52 @@ export default function ComparisonGroupsPage() {
     (judgeAssignmentMode === 'fixed' && selectedJudgeIds.length === 0)
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <div className="mx-auto w-full max-w-[1600px] space-y-5">
-
-        {/* ── Header ── */}
-        <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6 md:p-7">
-          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-            <div>
-              <p className="text-xs font-black uppercase tracking-wider text-[#454745]">Admin batch review</p>
-              <h1 className="mt-2 text-4xl font-black leading-none md:text-5xl">Review groups</h1>
-              <p className="mt-3 max-w-3xl text-sm font-bold leading-6 text-[#454745]">
-                Batch-run pitch evaluations, control reviewer panels, and inspect readiness from one admin queue.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <CohortSelector
-                value={cohortFilter}
-                onChange={(id) => setCohortFilter(id)}
-                placeholder="All Teams"
-                includeAll
-                className="w-44"
-              />
-              <Button
-                type="button"
-                onClick={() => setShowCreateModal(true)}
-                className="h-12 w-full rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] sm:w-fit"
-              >
-                Create group
-              </Button>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {[
-              { label: 'Groups', value: groupSummary.total },
-              { label: 'Submissions', value: groupSummary.totalSubmissions },
-              { label: 'Running', value: groupSummary.runningGroups },
-              { label: 'Report ready', value: groupSummary.readyGroups },
-            ].map(({ label, value }) => (
-              <div key={label} className="rounded-[20px] bg-[#fbfcf8] p-4">
-                <div className="text-[11px] font-black uppercase tracking-wider text-[#454745]">{label}</div>
-                <div className="mt-1 text-3xl font-black">{value}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Groups list ── */}
-        <section className="overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white shadow-none">
-          <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] p-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="text-2xl font-black tracking-normal">Existing groups</h2>
-              <p className="mt-1 text-sm font-bold text-[#454745]">
-                Open a group to manage uploads, run evaluations, or inspect results.
-              </p>
-            </div>
-            <Badge
-              variant="outline"
-              className="w-fit rounded-full border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-2 font-black"
+    <AdminOperationsShell maxWidthClassName="max-w-[1600px]">
+      <AdminOperationsHero
+        eyebrow="Admin batch review"
+        title="Review groups"
+        description="Batch-run pitch evaluations, control reviewer panels, and inspect readiness from one admin queue."
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <CohortSelector
+              value={cohortFilter}
+              onChange={(id) => setCohortFilter(id)}
+              placeholder="All Teams"
+              includeAll
+              className="w-44"
+            />
+            <Button
+              type="button"
+              onClick={() => setShowCreateModal(true)}
+              className="h-12 w-full rounded-full bg-[#9fe870] px-7 text-sm font-black text-[#163300] hover:bg-[#8bdd60] sm:w-fit"
             >
-              {groups.length} total
-            </Badge>
+              Create group
+            </Button>
           </div>
+        }
+      >
+        <AdminOperationsStats
+          items={[
+            { label: 'Groups', value: groupSummary.total },
+            { label: 'Submissions', value: groupSummary.totalSubmissions },
+            { label: 'Running', value: groupSummary.runningGroups, tone: 'warning' },
+            { label: 'Report ready', value: groupSummary.readyGroups, tone: 'success' },
+          ]}
+        />
+      </AdminOperationsHero>
+
+      <AdminOperationsSection
+        title="Existing groups"
+        description="Open a group to manage uploads, run evaluations, or inspect results."
+        actions={
+          <Badge
+            variant="outline"
+            className="w-fit rounded-full border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-2 font-black"
+          >
+            {groups.length} total
+          </Badge>
+        }
+      >
 
           {groups.length === 0 ? (
             <div className="m-6 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.15)] bg-[#fbfcf8] p-10 text-center">
@@ -656,8 +645,7 @@ export default function ComparisonGroupsPage() {
               ))}
             </div>
           )}
-        </section>
-      </div>
+      </AdminOperationsSection>
 
       {/* ── Create modal ── */}
       {showCreateModal && (
@@ -944,6 +932,6 @@ export default function ComparisonGroupsPage() {
           </div>
         </div>
       )}
-    </div>
+    </AdminOperationsShell>
   )
 }

@@ -6,8 +6,8 @@ type RouteParams = { params: Promise<{ id: string; gid: string }> }
 
 /**
  * POST /api/cohorts/[id]/rubric-groups/[gid]/activate
- * Activates a rubric group for this cohort (sets it in cohort_evaluation_settings).
- * Also deactivates any other cohort-scoped groups for this cohort.
+ * Activates a team-owned rubric group for this cohort.
+ * System-level comparison/default groups are managed only from super-admin settings.
  */
 export async function POST(request: NextRequest, { params }: RouteParams) {
   const auth = await requireRole(request, adminRoles())
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
   }
 
-  // Verify the rubric group belongs to this cohort or is a system group
+  // Verify the rubric group belongs to this cohort.
   const { data: group, error: groupErr } = await auth.supabase
     .from('rubric_groups')
     .select('*')
@@ -34,8 +34,11 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   }
 
   const groupCohortId = (group as Record<string, unknown>).cohort_id as string | null
-  if (groupCohortId && groupCohortId !== id) {
-    return NextResponse.json({ error: 'Rubric group belongs to a different cohort' }, { status: 403 })
+  if (groupCohortId !== id) {
+    return NextResponse.json(
+      { error: 'Only team-owned rubrics can be activated from team settings' },
+      { status: 403 }
+    )
   }
 
   // Upsert cohort_evaluation_settings with this as active rubric group

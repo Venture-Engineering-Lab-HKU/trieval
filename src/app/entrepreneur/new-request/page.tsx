@@ -3,17 +3,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { CheckCircle2, RotateCcw, UploadCloud } from 'lucide-react'
+import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
+import {
+  SubmissionFormSection,
+  SubmissionHelperCard,
+  SubmissionOptionCards,
+  SubmissionUploadDropzone,
+  SubmissionWizardPage,
+  SubmissionWizardSidebar,
+  SubmissionWizardStats,
+  SubmissionWizardSurface,
+} from '@/components/submission-wizard'
 
 type JudgeOption = {
   reviewer_id: string
@@ -43,8 +51,22 @@ type EvaluationJobPayload = {
 
 type Phase = 'form' | 'setup' | 'progress'
 
+type TeamContext = {
+  team_id: string
+  name: string
+  evaluation_mode_policy: 'entrepreneur_choice' | 'locked'
+  locked_evaluation_mode: 'ai' | 'human' | 'hybrid' | null
+  submission_opens_at?: string | null
+  submission_closes_at?: string | null
+}
+
 function safeFilePart(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_')
+}
+
+function isPdf(file: File | null) {
+  if (!file) return false
+  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
 }
 
 export default function EntrepreneurNewRequestPage() {
@@ -56,9 +78,12 @@ export default function EntrepreneurNewRequestPage() {
 
   // Form state
   const [title, setTitle] = useState('')
+  const [versionName, setVersionName] = useState('')
   const [notes, setNotes] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
+  const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
 
   // IDs from created submission
   const [branchId, setBranchId] = useState<string | null>(null)
@@ -80,6 +105,11 @@ export default function EntrepreneurNewRequestPage() {
   const [activeJob, setActiveJob] = useState<EvaluationJobPayload | null>(null)
   const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
   const [retryingJob, setRetryingJob] = useState(false)
+  const activeJobStatus = activeJob?.status
+  const selectedTeam = teamContexts.find((team) => team.team_id === selectedTeamId) || null
+  const lockedMode = selectedTeam?.evaluation_mode_policy === 'locked'
+    ? selectedTeam.locked_evaluation_mode
+    : null
 
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
@@ -90,8 +120,8 @@ export default function EntrepreneurNewRequestPage() {
   }, [phase, authorized])
 
   useEffect(() => {
-    if (!activeJobId || !activeJob) return
-    if (activeJob.status === 'completed' || activeJob.status === 'failed' || activeJob.status === 'partial') return
+    if (!activeJobId || !activeJobStatus) return
+    if (activeJobStatus === 'completed' || activeJobStatus === 'failed' || activeJobStatus === 'partial') return
     let cancelled = false
 
     const tick = async () => {
@@ -112,12 +142,38 @@ export default function EntrepreneurNewRequestPage() {
       cancelled = true
       window.clearInterval(interval)
     }
-  }, [activeJobId, activeJob?.status])
+  }, [activeJobId, activeJobStatus])
+
+  useEffect(() => {
+    if (!authorized) return
+
+    authFetch('/api/entrepreneur/team-contexts')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
+      .then((payload) => {
+        const teams = (payload.teams || []) as TeamContext[]
+        setTeamContexts(teams)
+        if (teams.length === 1) {
+          setSelectedTeamId(teams[0].team_id)
+          if (teams[0].evaluation_mode_policy === 'locked' && teams[0].locked_evaluation_mode) {
+            setEvaluationType(teams[0].locked_evaluation_mode)
+          }
+        }
+      })
+      .catch(() => setTeamContexts([]))
+  }, [authorized])
+
+  useEffect(() => {
+    if (lockedMode) {
+      setEvaluationType(lockedMode)
+    }
+  }, [lockedMode])
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!title.trim()) { toast.error('Add a submission title'); return }
+    if (!versionName.trim()) { toast.error('Name the first version'); return }
     if (!file) { toast.error('Choose a pitch PDF'); return }
+    if (!isPdf(file)) { toast.error('Choose a PDF file'); return }
 
     setSubmitting(true)
     try {
@@ -135,9 +191,10 @@ export default function EntrepreneurNewRequestPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           team_name: title.trim(),
-          branch_name: 'Initial pitch',
+          branch_name: versionName.trim(),
+          cohort_id: selectedTeamId === 'independent' ? null : selectedTeamId,
           file_url: urlData.publicUrl,
-          requested_evaluation_mode: evaluationType,
+          requested_evaluation_mode: lockedMode || evaluationType,
           request_notes: notes.trim() || null,
         }),
       })
@@ -243,285 +300,278 @@ export default function EntrepreneurNewRequestPage() {
   // ─── PHASE: FORM ────────────────────────────────────────────────────────────
   if (phase === 'form') {
     return (
-      <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]">
-          <section className="flex min-h-[700px] flex-col justify-between rounded-[36px] bg-[#0e0f0c] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]">
-            <div>
-              <p className="text-sm font-black text-[#9fe870]">New submission</p>
-              <h1 className="mt-8 max-w-[760px] text-6xl font-black leading-[0.9] tracking-normal md:text-7xl">
-                Start with one clear pitch file.
-              </h1>
-              <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
-                Upload the material you want reviewed. This first file becomes the source for the initial evaluation.
-              </p>
+      <SubmissionWizardPage
+        sidebar={
+          <SubmissionWizardSidebar
+            eyebrow="New submission"
+            title="Start with one clear pitch file."
+            description="Upload the material you want reviewed. This first file becomes the source for the initial evaluation."
+            steps={[
+              { label: 'Upload your pitch deck', detail: 'Start with one clear PDF as the source material.' },
+              { label: 'Select judges and settings', detail: 'Choose how the evaluation should run after upload.' },
+              { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
+            ]}
+          />
+        }
+      >
+        <SubmissionWizardSurface
+          eyebrow="Pitch material"
+          title="Create the submission"
+          description="Use the same submission flow for experiments now, and for team workspaces once team selection is added."
+        >
+          <form className="space-y-8" onSubmit={handleSubmit}>
+            <SubmissionFormSection
+              title="Submission title"
+              description="Use a clear company or project name so later versions stay grouped together."
+            >
+              <Input
+                id="title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Company or project name"
+                aria-label="Submission title"
+                required
+                className="h-14 rounded-2xl px-5 text-base font-semibold"
+              />
+            </SubmissionFormSection>
+
+            <SubmissionFormSection
+              title="Team context"
+              description={
+                teamContexts.length === 0
+                  ? 'You are not in a team yet. This submission will use the system default rubric.'
+                  : 'Choose the team this submission belongs to, or submit independently.'
+              }
+            >
+              <select
+                value={selectedTeamId}
+                onChange={(event) => setSelectedTeamId(event.target.value)}
+                className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
+                aria-label="Team context"
+              >
+                <option value="independent">Independent submission - system default rubric</option>
+                {teamContexts.map((team) => (
+                  <option key={team.team_id} value={team.team_id}>
+                    {team.name}
+                  </option>
+                ))}
+              </select>
+              {selectedTeam ? (
+                <p className="mt-3 text-sm font-semibold text-[#454745]">
+                  {selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode
+                    ? `This team locks evaluations to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)}.`
+                    : 'This team lets you choose AI, human, or hybrid evaluation.'}
+                </p>
+              ) : null}
+            </SubmissionFormSection>
+
+            <SubmissionFormSection
+              title="First version name"
+              description="Name this first upload directly. It will no longer be auto-named Initial pitch."
+            >
+              <Input
+                id="versionName"
+                value={versionName}
+                onChange={(e) => setVersionName(e.target.value)}
+                placeholder="e.g. Seed deck v1, Demo day draft, Investor version"
+                aria-label="First version name"
+                required
+                className="h-14 rounded-2xl px-5 text-base font-semibold"
+              />
+            </SubmissionFormSection>
+
+            <SubmissionFormSection
+              title="Evaluation type"
+              description={lockedMode ? 'This team has locked the evaluation mode.' : 'Pick the review mode now. You will configure the next step after the upload completes.'}
+            >
+              <SubmissionOptionCards
+                value={evaluationType}
+                onChange={(mode) => {
+                  if (!lockedMode) setEvaluationType(mode)
+                }}
+                options={(['ai', 'human', 'hybrid'] as const).map((item) => ({
+                  value: item,
+                  label: formatEvaluationMode(item),
+                  description:
+                    item === 'ai'
+                      ? 'Automated panel evaluation.'
+                      : item === 'human'
+                        ? 'Queue this submission for human review.'
+                        : 'Blend automated scoring with human review.',
+                }))}
+              />
+            </SubmissionFormSection>
+
+            <SubmissionFormSection
+              title="Pitch PDF"
+              description="The first file becomes the initial pitch material for this submission."
+            >
+              <input
+                ref={inputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                onChange={(e) => setFile(e.target.files?.[0] || null)}
+              />
+              <SubmissionUploadDropzone
+                title="Choose a PDF"
+                actionLabel="Choose PDF"
+                fileLabel={file ? file.name : undefined}
+                description={
+                  file
+                    ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
+                    : 'Upload one PDF file to start the submission.'
+                }
+                onClick={() => inputRef.current?.click()}
+              />
+            </SubmissionFormSection>
+
+            <SubmissionHelperCard
+              title="Example Pitch Text"
+              body="Problem: teams spend too much time reviewing startup decks manually. Solution: an evaluation workspace that turns pitch materials into structured, rubric-backed decisions. Traction: active pilots with incubators, growing reviewer usage, and repeat program adoption."
+            />
+
+            <SubmissionFormSection
+              title="Context notes"
+              description="Add anything the judges should know before they read the deck."
+            >
+              <Textarea
+                id="notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Add anything the judges should know about your pitch."
+                aria-label="Context notes"
+                rows={4}
+                className="rounded-[24px] px-5 py-4 text-base font-semibold"
+              />
+            </SubmissionFormSection>
+
+            <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
+              <Button type="submit" disabled={submitting} className="h-14 px-8 text-base">
+                {submitting ? 'Uploading...' : 'Continue to evaluation setup'}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.push('/entrepreneur/submissions')}
+                className="h-14 px-8 text-base"
+              >
+                Cancel
+              </Button>
             </div>
-            <div className="space-y-3">
-              {[
-                ['1', 'Upload your pitch deck'],
-                ['2', 'Select judges and settings'],
-                ['3', 'Get your evaluation report'],
-              ].map(([number, text]) => (
-                <div
-                  key={number}
-                  className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/[0.02] px-5 py-5 text-base font-black text-white/75"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
-                    {number}
-                  </span>
-                  <span>{text}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <Card className="rounded-[36px] bg-white">
-            <CardContent className="p-7 md:p-10 xl:p-12">
-              <div className="mb-9">
-                <p className="text-sm font-black uppercase text-[#454745]">Pitch material</p>
-                <h2 className="mt-3 text-4xl font-black leading-none tracking-normal md:text-5xl">
-                  Create the submission
-                </h2>
-              </div>
-
-              <form className="space-y-8" onSubmit={handleSubmit}>
-                <div className="space-y-3">
-                  <Label htmlFor="title" className="text-base font-black">
-                    Submission title
-                  </Label>
-                  <Input
-                    id="title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Company or project name"
-                    required
-                    className="h-14 rounded-2xl px-5 text-base font-semibold"
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <Label className="text-base font-black">Evaluation type</Label>
-                  <div className="grid gap-3 lg:grid-cols-3">
-                    {(['ai', 'human', 'hybrid'] as const).map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setEvaluationType(item)}
-                        className={`min-h-[72px] rounded-[22px] border px-5 py-4 text-left text-base font-black transition ${evaluationType === item
-                          ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
-                          : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
-                        }`}
-                      >
-                        {formatEvaluationMode(item)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <Label className="text-base font-black">Pitch PDF</Label>
-                  <input
-                    ref={inputRef}
-                    type="file"
-                    accept="application/pdf,.pdf"
-                    className="hidden"
-                    onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => inputRef.current?.click()}
-                    className="flex min-h-[128px] w-full items-center justify-between gap-6 rounded-[28px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] p-6 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate text-xl font-black text-[#0e0f0c]">
-                        {file ? file.name : 'Choose a PDF'}
-                      </div>
-                      <div className="mt-2 text-sm font-bold text-[#454745]">
-                        {file
-                          ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
-                          : 'The first file becomes the initial pitch material'}
-                      </div>
-                    </div>
-                    <div className="grid size-14 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
-                      <UploadCloud className="size-6" />
-                    </div>
-                  </button>
-                </div>
-
-                <div className="space-y-3">
-                  <Label htmlFor="notes" className="text-base font-black">
-                    Context notes
-                  </Label>
-                  <Textarea
-                    id="notes"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Add anything the judges should know about your pitch."
-                    rows={4}
-                    className="rounded-[24px] px-5 py-4 text-base font-semibold"
-                  />
-                </div>
-
-                <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
-                  <Button type="submit" disabled={submitting} className="h-14 px-8 text-base">
-                    {submitting ? 'Uploading...' : 'Continue to evaluation setup'}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => router.push('/entrepreneur/submissions')}
-                    className="h-14 px-8 text-base"
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+          </form>
+        </SubmissionWizardSurface>
+      </SubmissionWizardPage>
     )
   }
 
   // ─── PHASE: SETUP (human review — no AI runs) ──────────────────────────────
   if (phase === 'setup' && evaluationType === 'human') {
     return (
-      <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]">
-          <section className="flex min-h-[700px] flex-col justify-between rounded-[36px] bg-[#163300] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]">
-            <div>
-              <p className="text-sm font-black text-[#9fe870]">Human review</p>
-              <h1 className="mt-8 max-w-[760px] text-5xl font-black leading-[0.95] tracking-normal md:text-6xl">
-                Your pitch is in the queue.
-              </h1>
-              <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
-                Human reviewers will be assigned to evaluate your pitch. You will be notified when their assessment is ready.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <p className="mb-1 text-xs font-black uppercase text-white/40">What happens next</p>
-              {[
-                ['Submitted', 'Your pitch deck has been received and queued for review.'],
-                ['Assignment', 'A reviewer panel will be assigned by the program team.'],
-                ['Review', 'Human reviewers evaluate your pitch using the active rubric.'],
-                ['Report ready', 'You will see scores and feedback on your submission page.'],
-              ].map(([stepTitle, detail], index) => (
-                <div key={stepTitle} className="rounded-[18px] bg-white/8 p-3">
-                  <div className="text-sm font-black">{index + 1}. {stepTitle}</div>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-white/60">{detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <Card className="rounded-[36px] bg-white">
-            <CardContent className="flex min-h-[700px] flex-col items-center justify-center p-10 text-center">
+      <SubmissionWizardPage
+        sidebar={
+          <SubmissionWizardSidebar
+            eyebrow="Human review"
+            title="Your pitch is in the queue."
+            description="Human reviewers will be assigned to evaluate your pitch. You will be notified when their assessment is ready."
+            tone="green"
+            steps={[
+              { label: 'Submitted', detail: 'Your pitch deck has been received and queued for review.' },
+              { label: 'Assignment', detail: 'A reviewer panel will be assigned by the program team.' },
+              { label: 'Review', detail: 'Human reviewers evaluate your pitch using the active rubric.' },
+              { label: 'Report ready', detail: 'You will see scores and feedback on your submission page.' },
+            ]}
+          />
+        }
+      >
+        <SubmissionWizardSurface
+          eyebrow="Submitted"
+          title="Pitch received"
+          description="Your pitch deck has been submitted for human review. There is nothing else you need to do right now."
+        >
+          <div className="flex min-h-[540px] flex-col items-center justify-center p-4 text-center">
               <div className="grid size-20 place-items-center rounded-full bg-[#e2f6d5]">
                 <CheckCircle2 className="size-10 text-[#163300]" />
               </div>
-              <p className="mt-6 text-xs font-black uppercase tracking-widest text-[#454745]">Submitted</p>
-              <h2 className="mt-2 text-3xl font-black text-[#0e0f0c]">Pitch received</h2>
-              <p className="mt-3 max-w-sm text-sm font-semibold text-[#454745]">
-                Your pitch deck has been submitted for human review. There is nothing else you need to do right now.
-              </p>
               <Button type="button" onClick={goToSubmission} className="mt-8 h-12 px-8 text-base">
                 Go to submission
               </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+          </div>
+        </SubmissionWizardSurface>
+      </SubmissionWizardPage>
     )
   }
 
   // ─── PHASE: SETUP ───────────────────────────────────────────────────────────
   if (phase === 'setup') {
     return (
-      <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]">
-          <section className="flex min-h-[700px] flex-col justify-between rounded-[36px] bg-[#0e0f0c] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]">
-            <div>
-              <p className="text-sm font-black text-[#9fe870]">Evaluation setup</p>
-              <h1 className="mt-8 max-w-[760px] text-5xl font-black leading-[0.95] tracking-normal md:text-6xl">
-                Configure your judge panel.
-              </h1>
-              <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
-                Choose which judges evaluate your pitch and how deep the analysis should go.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <p className="mb-1 text-xs font-black uppercase text-white/40">What happens next</p>
-              {[
-                ['Read deck', 'The system extracts pitch facts, visuals, charts, and missing information.'],
-                advancedResearch
-                  ? ['Research context', 'Market and competitor context is checked before scoring.']
-                  : ['Score directly', 'The run focuses only on the uploaded deck and your notes.'],
-                ['Judge panel', 'Three judges score the same evidence using your active rubric.'],
-                ['Report ready', 'You get panel average, pass rate, criteria scores, and judge notes.'],
-              ].map(([stepTitle, detail], index) => (
-                <div key={stepTitle} className="rounded-[18px] bg-white/8 p-3">
-                  <div className="text-sm font-black">
-                    {index + 1}. {stepTitle}
-                  </div>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-white/60">{detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <Card className="rounded-[36px] bg-white">
-            <CardContent className="p-7 md:p-10 xl:p-12">
-              <div className="mb-9">
-                <p className="text-sm font-black uppercase text-[#454745]">Judge panel</p>
-                <h2 className="mt-3 text-4xl font-black leading-none tracking-normal md:text-5xl">
-                  Set up evaluation
-                </h2>
-                <p className="mt-3 text-sm font-semibold text-[#454745]">
-                  Evaluating{' '}
-                  <span className="font-black text-[#0e0f0c]">{title}</span>
-                  {' '}· Initial pitch
-                </p>
-              </div>
-
+      <SubmissionWizardPage
+        sidebar={
+          <SubmissionWizardSidebar
+            eyebrow="Evaluation setup"
+            title="Configure your judge panel."
+            description="Choose which judges evaluate your pitch and how deep the analysis should go."
+            steps={[
+              { label: 'Read deck', detail: 'The system extracts pitch facts, visuals, charts, and missing information.' },
+              {
+                label: advancedResearch ? 'Research context' : 'Score directly',
+                detail: advancedResearch
+                  ? 'Market and competitor context is checked before scoring.'
+                  : 'The run focuses only on the uploaded deck and your notes.',
+              },
+              { label: 'Judge panel', detail: 'Three judges score the same evidence using your active rubric.' },
+              { label: 'Report ready', detail: 'You get panel average, pass rate, criteria scores, and judge notes.' },
+            ]}
+          />
+        }
+      >
+        <SubmissionWizardSurface
+          eyebrow="Judge panel"
+          title="Set up evaluation"
+          description={`Evaluating ${title} · Initial pitch`}
+        actions={
+          <SubmissionWizardStats
+            items={[
+              { label: 'Mode', value: formatEvaluationMode(evaluationType), tone: 'success' },
+              { label: 'Team', value: selectedTeam?.name || 'Independent' },
+              { label: 'Judges', value: judgeSelection === 'manual' ? `${selectedJudgeIds.length}/3` : 'Auto' },
+              { label: 'Research', value: advancedResearch ? 'On' : 'Off' },
+            ]}
+            />
+          }
+        >
               <div className="space-y-8">
                 {/* Judge selection toggle */}
-                <div className="space-y-3">
-                  <Label className="text-base font-black">Judge selection</Label>
-                  <div className="grid gap-3 md:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => setJudgeSelection('random')}
-                      className={`min-h-[80px] rounded-[22px] border px-5 py-4 text-left transition ${judgeSelection === 'random'
-                        ? 'border-[#163300] bg-[#0e0f0c] text-white'
-                        : 'border-[rgba(14,15,12,0.13)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                        }`}
-                    >
-                      <div className="text-base font-black">Auto-select 3 judges</div>
-                      <p className={`mt-1 text-sm font-semibold ${judgeSelection === 'random' ? 'text-white/65' : 'text-[#454745]'}`}>
-                        Balanced selection with workload awareness.
-                      </p>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setJudgeSelection('manual')}
-                      className={`min-h-[80px] rounded-[22px] border px-5 py-4 text-left transition ${judgeSelection === 'manual'
-                        ? 'border-[#163300] bg-[#0e0f0c] text-white'
-                        : 'border-[rgba(14,15,12,0.13)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                        }`}
-                    >
-                      <div className="text-base font-black">Choose judges</div>
-                      <p className={`mt-1 text-sm font-semibold ${judgeSelection === 'manual' ? 'text-white/65' : 'text-[#454745]'}`}>
-                        Pick exactly 3 judges from the panel.
-                      </p>
-                    </button>
-                  </div>
-                </div>
+                <SubmissionFormSection
+                  title="Judge selection"
+                  description="Choose whether the system should balance the panel automatically or let you pick the reviewers."
+                >
+                  <SubmissionOptionCards
+                    value={judgeSelection}
+                    onChange={setJudgeSelection}
+                    columnsClassName="md:grid-cols-2"
+                    options={[
+                      {
+                        value: 'random',
+                        label: 'Auto-select 3 judges',
+                        description: 'Balanced selection with workload awareness.',
+                      },
+                      {
+                        value: 'manual',
+                        label: 'Choose judges',
+                        description: 'Pick exactly 3 judges from the panel.',
+                      },
+                    ]}
+                  />
+                </SubmissionFormSection>
 
                 {/* Judge cards — only when manual */}
                 {judgeSelection === 'manual' && (
-                  <div className="space-y-3">
+                  <SubmissionFormSection
+                    title="Select judges"
+                    description="Pick exactly three judges from the available panel."
+                  >
                     <div className="flex items-center justify-between">
-                      <Label className="text-base font-black">Select judges</Label>
                       <span className="text-sm font-bold text-[#454745]">
                         {selectedJudgeIds.length}/3 selected
                       </span>
@@ -593,30 +643,35 @@ export default function EntrepreneurNewRequestPage() {
                         )
                       })}
                     </div>
-                  </div>
+                  </SubmissionFormSection>
                 )}
 
                 {/* Advanced research checkbox */}
-                <label className="flex cursor-pointer items-start gap-4 rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] p-5 transition hover:border-[#9fe870] hover:bg-[#f2fde8]">
-                  <input
-                    type="checkbox"
-                    checked={advancedResearch}
-                    onChange={(e) => setAdvancedResearch(e.target.checked)}
-                    className="mt-0.5 size-5 accent-[#9fe870]"
-                  />
-                  <div>
-                    <div className="text-base font-black text-[#0e0f0c]">Advanced research</div>
-                    <p className="mt-1 text-sm font-semibold text-[#454745]">
-                      Checks market conditions, competitors, and external context before judges score the pitch. Takes a bit longer.
-                    </p>
-                  </div>
-                </label>
+                <SubmissionFormSection
+                  title="Advanced research"
+                  description="Add external market and competitor context before the judges score the pitch."
+                >
+                  <label className="flex cursor-pointer items-start gap-4 rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] p-5 transition hover:border-[#9fe870] hover:bg-[#f2fde8]">
+                    <input
+                      type="checkbox"
+                      checked={advancedResearch}
+                      onChange={(e) => setAdvancedResearch(e.target.checked)}
+                      className="mt-0.5 size-5 accent-[#9fe870]"
+                    />
+                    <div>
+                      <div className="text-base font-black text-[#0e0f0c]">Advanced research</div>
+                      <p className="mt-1 text-sm font-semibold text-[#454745]">
+                        Checks market conditions, competitors, and external context before judges score the pitch. Takes a bit longer.
+                      </p>
+                    </div>
+                  </label>
+                </SubmissionFormSection>
 
                 {/* Notes for judges */}
-                <div className="space-y-3">
-                  <Label htmlFor="evaluationNotes" className="text-base font-black">
-                    Notes for judges
-                  </Label>
+                <SubmissionFormSection
+                  title="Notes for judges"
+                  description="Add context, specific instructions, or areas you want judges to focus on."
+                >
                   <Textarea
                     id="evaluationNotes"
                     value={evaluationNotes}
@@ -625,7 +680,7 @@ export default function EntrepreneurNewRequestPage() {
                     rows={4}
                     className="rounded-[24px] px-5 py-4 text-base font-semibold"
                   />
-                </div>
+                </SubmissionFormSection>
 
                 {/* Actions */}
                 <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
@@ -647,10 +702,8 @@ export default function EntrepreneurNewRequestPage() {
                   </Button>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+        </SubmissionWizardSurface>
+      </SubmissionWizardPage>
     )
   }
 
@@ -659,32 +712,44 @@ export default function EntrepreneurNewRequestPage() {
   const failed = activeJob?.status === 'failed'
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-      <div className="mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]">
-        <section
-          className={`flex min-h-[700px] flex-col justify-between rounded-[36px] p-8 text-white md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)] ${failed ? 'bg-red-900' : done ? 'bg-[#163300]' : 'bg-[#0e0f0c]'
-            }`}
-        >
-          <div>
-            <p className={`text-sm font-black ${failed ? 'text-red-300' : 'text-[#9fe870]'}`}>
-              {failed ? 'Needs attention' : done ? 'Complete' : 'Evaluating'}
-            </p>
-            <h1 className="mt-8 max-w-[760px] text-5xl font-black leading-[0.95] tracking-normal md:text-6xl">
-              {failed
-                ? 'Evaluation could not complete.'
-                : done
-                  ? 'Your report is ready.'
-                  : 'Judges are reviewing your pitch.'}
-            </h1>
-            <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
-              {failed
-                ? activeJob?.error_message || 'Something went wrong. You can retry below.'
-                : done
-                  ? 'The panel has finished scoring. View your full report on the submission page.'
-                  : 'This usually takes about a minute. You can wait here or come back later.'}
-            </p>
-          </div>
-
+    <SubmissionWizardPage
+      sidebar={
+        <SubmissionWizardSidebar
+          eyebrow={failed ? 'Needs attention' : done ? 'Complete' : 'Evaluating'}
+          title={
+            failed
+              ? 'Evaluation could not complete.'
+              : done
+                ? 'Your report is ready.'
+                : 'Judges are reviewing your pitch.'
+          }
+          description={
+            failed
+              ? activeJob?.error_message || 'Something went wrong. You can retry below.'
+              : done
+                ? 'The panel has finished scoring. View your full report on the submission page.'
+                : 'This usually takes about a minute. You can wait here or come back later.'
+          }
+          tone={done ? 'green' : 'dark'}
+          steps={jobEvents.length > 0
+            ? jobEvents.slice(0, 4).map((event) => ({
+                label: event.step.replace(/_/g, ' '),
+                detail: event.message,
+              }))
+            : [
+                { label: 'Preparing', detail: 'The system is preparing the evaluation run.' },
+                { label: 'Evidence', detail: 'Pitch material is being organized for the panel.' },
+                { label: 'Scoring', detail: 'Judges score the same evidence using the active rubric.' },
+                { label: 'Report', detail: 'The report becomes available on your submission page.' },
+              ]}
+        />
+      }
+    >
+      <SubmissionWizardSurface
+        eyebrow={failed ? 'Failed' : done ? 'Complete' : 'Running'}
+        title={done ? 'Report ready' : failed ? 'Evaluation stopped' : activeJob?.current_step?.replace(/_/g, ' ') || 'Preparing'}
+        description={failed ? 'Retry the evaluation or return to the submission page.' : 'Track the live progress of the evaluation run.'}
+        actions={
           <div className="flex flex-wrap gap-3">
             {failed ? (
               <>
@@ -692,12 +757,7 @@ export default function EntrepreneurNewRequestPage() {
                   <RotateCcw className="size-4" />
                   {retryingJob ? 'Retrying...' : 'Try again'}
                 </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={goToSubmission}
-                  className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
-                >
+                <Button type="button" variant="outline" onClick={goToSubmission}>
                   View submission
                 </Button>
               </>
@@ -706,20 +766,14 @@ export default function EntrepreneurNewRequestPage() {
                 View report
               </Button>
             ) : (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={goToSubmission}
-                className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
-              >
+              <Button type="button" variant="outline" onClick={goToSubmission}>
                 View submission
               </Button>
             )}
           </div>
-        </section>
-
-        <Card className="rounded-[36px] bg-white">
-          <CardContent className="flex min-h-[600px] flex-col items-center justify-center p-10 xl:p-16">
+        }
+      >
+        <div className="flex min-h-[600px] flex-col items-center justify-center p-4 xl:p-6">
             {/* Spinner or done state */}
             {failed ? (
               <div className="grid size-28 place-items-center rounded-full bg-red-50">
@@ -770,9 +824,8 @@ export default function EntrepreneurNewRequestPage() {
                 ))}
               </div>
             )}
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+        </div>
+      </SubmissionWizardSurface>
+    </SubmissionWizardPage>
   )
 }

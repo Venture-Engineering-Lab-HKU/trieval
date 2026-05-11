@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 type DeckWithTeam = {
   deck_id: string
@@ -229,7 +229,7 @@ async function fetchEvaluations(db: SupabaseClient, deckIds: string[]): Promise<
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) {
     return auth.response
   }

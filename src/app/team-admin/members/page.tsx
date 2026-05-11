@@ -1,19 +1,28 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Search, UserMinus, UserPlus, Users } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Plus, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import {
+  TeamManagementEmptyState,
+  TeamManagementHero,
+  TeamManagementSection,
+  TeamManagementShell,
+  TeamManagementStats,
+  TeamRoleBadge,
+} from '@/components/team-management'
 
 interface Member {
   member_id: string
   user_id: string
   role: 'entrepreneur' | 'evaluator'
   joined_at: string
+  account_role?: string | null
+  role_mismatch?: boolean
   profiles: {
     email?: string | null
     full_name?: string | null
@@ -25,40 +34,74 @@ interface Member {
 interface CohortInfo {
   cohort_id: string
   name: string
+  description?: string | null
+  member_count?: number
+  evaluation_mode_policy?: string | null
+  locked_evaluation_mode?: string | null
 }
 
-// Fetch the admin's cohort id from the cohort list
-async function fetchMyCohort(): Promise<CohortInfo | null> {
+async function fetchMyCohorts(): Promise<CohortInfo[]> {
   const res = await authFetch('/api/cohorts')
-  if (!res.ok) return null
+  if (!res.ok) return []
   const payload = await res.json()
-  // For admin role the API should return only their cohort
-  const list = payload.cohorts ?? payload.data ?? []
-  return list[0] ?? null
+  return payload.cohorts ?? payload.data ?? []
 }
 
 export default function TeamAdminMembersPage() {
+  const [cohorts, setCohorts] = useState<CohortInfo[]>([])
   const [cohort, setCohort] = useState<CohortInfo | null>(null)
   const [members, setMembers] = useState<Member[]>([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [roleFilter, setRoleFilter] = useState<'all' | 'entrepreneur' | 'evaluator'>('all')
+  const [inviteEmail, setInviteEmail] = useState('')
+  const [inviteRole, setInviteRole] = useState<'entrepreneur' | 'evaluator'>('entrepreneur')
+  const [inviting, setInviting] = useState(false)
+  const [removingId, setRemovingId] = useState<string | null>(null)
+  const [newTeamName, setNewTeamName] = useState('')
+  const [newTeamDescription, setNewTeamDescription] = useState('')
+  const [creatingTeam, setCreatingTeam] = useState(false)
+  const selectedCohortId = cohort?.cohort_id ?? null
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    try {
+      const list = await fetchMyCohorts()
+      setCohorts(list)
+      const nextCohort = selectedCohortId
+        ? list.find((item) => item.cohort_id === selectedCohortId) ?? list[0] ?? null
+        : list[0] ?? null
+      setCohort(nextCohort)
+
+      if (nextCohort) {
+        const res = await authFetch(`/api/cohorts/${nextCohort.cohort_id}/members`)
+        if (!res.ok) throw new Error('Failed to load members')
+        const payload = await res.json()
+        setMembers(payload.members ?? [])
+      } else {
+        setMembers([])
+      }
+    } catch (err) {
+      console.error(err)
+      toast.error('Failed to load team members')
+    } finally {
+      setLoading(false)
+    }
+  }, [selectedCohortId])
 
   useEffect(() => {
     void load()
-  }, [])
+  }, [load])
 
-  const load = async () => {
+  const selectCohort = async (cohortId: string) => {
+    const nextCohort = cohorts.find((item) => item.cohort_id === cohortId) ?? null
+    setCohort(nextCohort)
+    setMembers([])
+    if (!nextCohort) return
+
     setLoading(true)
     try {
-      const c = await fetchMyCohort()
-      if (!c) {
-        toast.error('No cohort assigned to your account')
-        setLoading(false)
-        return
-      }
-      setCohort(c)
-      const res = await authFetch(`/api/cohorts/${c.cohort_id}/members`)
+      const res = await authFetch(`/api/cohorts/${nextCohort.cohort_id}/members`)
       if (!res.ok) throw new Error('Failed to load members')
       const payload = await res.json()
       setMembers(payload.members ?? [])
@@ -67,6 +110,39 @@ export default function TeamAdminMembersPage() {
       toast.error('Failed to load team members')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const createTeam = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!newTeamName.trim()) return
+
+    setCreatingTeam(true)
+    try {
+      const res = await authFetch('/api/cohorts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: newTeamName.trim(),
+          description: newTeamDescription.trim() || null,
+          program_type: 'other',
+        }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Failed to create team')
+      const created = payload.cohort as CohortInfo
+      setNewTeamName('')
+      setNewTeamDescription('')
+      toast.success('Team created')
+      const list = await fetchMyCohorts()
+      setCohorts(list)
+      const nextCohort = list.find((item) => item.cohort_id === created?.cohort_id) ?? created
+      setCohort(nextCohort)
+      setMembers([])
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to create team')
+    } finally {
+      setCreatingTeam(false)
     }
   }
 
@@ -84,43 +160,148 @@ export default function TeamAdminMembersPage() {
   const entrepreneurs = members.filter((m) => m.role === 'entrepreneur').length
   const evaluators = members.filter((m) => m.role === 'evaluator').length
 
+  const inviteMember = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!cohort || !inviteEmail.trim()) return
+
+    setInviting(true)
+    try {
+      const res = await authFetch(`/api/cohorts/${cohort.cohort_id}/invitations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: inviteEmail.trim(), role: inviteRole }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Failed to invite member')
+      const result = payload.results?.[0]
+      if (result?.status === 'joined') {
+        toast.success('Existing user added to team')
+        await load()
+      } else if (result?.status === 'role_mismatch') {
+        toast.error(result.error || 'Existing account does not have that role')
+      } else {
+        toast.success(result?.signup_url ? `Invite created: ${result.signup_url}` : 'Invite created')
+      }
+      setInviteEmail('')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to invite member')
+    } finally {
+      setInviting(false)
+    }
+  }
+
+  const removeMember = async (member: Member) => {
+    if (!cohort) return
+    setRemovingId(member.member_id)
+    try {
+      const res = await authFetch(`/api/cohorts/${cohort.cohort_id}/members/${member.member_id}`, {
+        method: 'DELETE',
+      })
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}))
+        throw new Error(payload.error || 'Failed to remove member')
+      }
+      toast.success('Member removed')
+      setMembers((current) => current.filter((item) => item.member_id !== member.member_id))
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to remove member')
+    } finally {
+      setRemovingId(null)
+    }
+  }
+
   if (loading) return <PageLoader label="Loading members" />
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <main className="mx-auto w-full max-w-[1440px] space-y-5">
+    <TeamManagementShell>
+      <TeamManagementHero
+        eyebrow="Program Lead"
+        title="My teams"
+        description={cohort ? cohort.name : 'Create a team to start inviting entrepreneurs and evaluators.'}
+        actions={
+          cohorts.length > 0 ? (
+            <select
+              value={cohort?.cohort_id ?? ''}
+              onChange={(event) => void selectCohort(event.target.value)}
+              className="h-11 min-w-64 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
+              aria-label="Select managed team"
+            >
+              {cohorts.map((item) => (
+                <option key={item.cohort_id} value={item.cohort_id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          ) : null
+        }
+      >
+        <TeamManagementStats
+          items={[
+            { label: 'Managed teams', value: cohorts.length },
+            { label: 'Total members', value: members.length },
+            { label: 'Entrepreneurs', value: entrepreneurs },
+            { label: 'Evaluators', value: evaluators },
+          ]}
+          columnsClassName="sm:grid-cols-4"
+        />
+      </TeamManagementHero>
 
-        {/* Header */}
-        <header className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6 md:p-7">
-          <div>
-            <p className="text-xs font-black uppercase tracking-widest text-[#454745]">Program Lead</p>
-            <h1 className="mt-2 text-4xl font-black leading-none md:text-5xl">My Team</h1>
-            {cohort && (
-              <p className="mt-2 text-sm font-semibold text-[#454745]">
-                {cohort.name}
-              </p>
-            )}
-          </div>
+      <TeamManagementSection title="Create team" description="Set up a scoped workspace before inviting members or collecting submissions.">
+        <form onSubmit={createTeam} className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_auto]">
+          <Input
+            value={newTeamName}
+            onChange={(event) => setNewTeamName(event.target.value)}
+            placeholder="Team name"
+            className="h-11 rounded-full font-semibold"
+            required
+          />
+          <Input
+            value={newTeamDescription}
+            onChange={(event) => setNewTeamDescription(event.target.value)}
+            placeholder="Description optional"
+            className="h-11 rounded-full font-semibold"
+          />
+          <Button type="submit" disabled={creatingTeam || !newTeamName.trim()} className="h-11 rounded-full px-6 font-black">
+            <Plus className="size-4" />
+            {creatingTeam ? 'Creating...' : 'Create team'}
+          </Button>
+        </form>
+      </TeamManagementSection>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {[
-              { label: 'Total members', value: members.length },
-              { label: 'Entrepreneurs', value: entrepreneurs },
-              { label: 'Evaluators', value: evaluators },
-            ].map(({ label, value }) => (
-              <div key={label} className="rounded-[20px] bg-[#fbfcf8] p-4">
-                <div className="text-xs font-black uppercase tracking-wider text-[#454745]">{label}</div>
-                <div className="mt-2 text-3xl font-black">{value}</div>
-              </div>
-            ))}
-          </div>
-        </header>
+      <TeamManagementSection title={`Members (${filtered.length})`} description="Filter the team roster by role or search directly by name and email.">
+        {!cohort ? (
+          <TeamManagementEmptyState
+            title="No teams yet"
+            description="Create a team first. Members, submissions, settings, and analytics are scoped to the selected team."
+          />
+        ) : (
+          <>
+          <form
+            onSubmit={inviteMember}
+            className="mb-5 grid gap-3 rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 lg:grid-cols-[minmax(0,1fr)_180px_auto]"
+          >
+            <Input
+              value={inviteEmail}
+              onChange={(event) => setInviteEmail(event.target.value)}
+              type="email"
+              placeholder="Invite by email"
+              className="h-11 rounded-full font-semibold"
+              required
+            />
+            <select
+              value={inviteRole}
+              onChange={(event) => setInviteRole(event.target.value as typeof inviteRole)}
+              className="h-11 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
+            >
+              <option value="entrepreneur">Entrepreneur</option>
+              <option value="evaluator">Evaluator</option>
+            </select>
+            <Button type="submit" disabled={inviting || !cohort} className="h-11 rounded-full font-black">
+              {inviting ? 'Inviting...' : 'Invite member'}
+            </Button>
+          </form>
 
-        {/* Members list */}
-        <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-          {/* Filters */}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <h2 className="text-2xl font-black">Members ({filtered.length})</h2>
             <div className="flex gap-2">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
@@ -143,22 +324,21 @@ export default function TeamAdminMembersPage() {
             </div>
           </div>
 
-          {/* Rows */}
           <div className="mt-5 space-y-2">
             {filtered.length === 0 ? (
-              <div className="rounded-[22px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-10 text-center">
-                <Users className="mx-auto size-8 text-[#454745]" />
-                <p className="mt-3 text-sm font-semibold text-[#454745]">
-                  {members.length === 0
+              <TeamManagementEmptyState
+                title={members.length === 0 ? 'No members yet' : 'No matching members'}
+                description={
+                  members.length === 0
                     ? 'No members have been added to this team yet.'
-                    : 'No members match your search.'}
-                </p>
-              </div>
+                    : 'Try a different search term or role filter.'
+                }
+              />
             ) : (
               filtered.map((member) => (
                 <div
                   key={member.member_id}
-                  className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 md:grid-cols-[minmax(0,1fr)_140px_160px]"
+                  className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 md:grid-cols-[minmax(0,1fr)_140px_160px_auto]"
                 >
                   <div className="min-w-0">
                     <div className="truncate font-black">
@@ -175,24 +355,34 @@ export default function TeamAdminMembersPage() {
                       </div>
                     )}
                   </div>
-                  <Badge
-                    className={`w-fit rounded-full text-xs font-black ${
-                      member.role === 'entrepreneur'
-                        ? 'bg-[#e2f6d5] text-[#163300] hover:bg-[#e2f6d5]'
-                        : 'bg-[#0e0f0c] text-white hover:bg-[#0e0f0c]'
-                    }`}
-                  >
-                    {member.role === 'entrepreneur' ? 'Entrepreneur' : 'Evaluator'}
-                  </Badge>
+                  <div className="space-y-1">
+                    <TeamRoleBadge role={member.role} />
+                    {member.role_mismatch ? (
+                      <div className="text-xs font-bold text-[#8a1f1f]">
+                        Account role: {member.account_role || 'unknown'}
+                      </div>
+                    ) : null}
+                  </div>
                   <div className="text-xs font-bold text-[#454745]">
                     Joined {new Date(member.joined_at).toLocaleDateString()}
                   </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void removeMember(member)}
+                    disabled={removingId === member.member_id}
+                    className="rounded-full font-black"
+                  >
+                    {removingId === member.member_id ? 'Removing...' : 'Remove'}
+                  </Button>
                 </div>
               ))
             )}
           </div>
-        </section>
-      </main>
-    </div>
+          </>
+        )}
+      </TeamManagementSection>
+    </TeamManagementShell>
   )
 }

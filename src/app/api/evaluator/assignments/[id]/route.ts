@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireRole } from '@/lib/server-auth'
 import { calculateWeightedScore } from '@/lib/prompt-generator'
-import type { EvaluationMetric } from '@/lib/types'
-import { getDefaultSettings } from '@/lib/settings-manager'
+import { getDefaultSettings, getEffectiveCohortEvaluationSettings } from '@/lib/settings-manager'
 
 function parseMetricScore(value: unknown): number | null {
   const parsed = typeof value === 'number' ? value : Number(value)
@@ -26,9 +25,13 @@ async function resolveAssignment(
       decks (
         deck_id,
         team_id,
+        cohort_id,
         version,
+        branch_name,
+        branch_order,
         status,
         file_url,
+        requested_evaluation_mode,
         teams (
           team_name
         )
@@ -72,18 +75,9 @@ export async function GET(
       return NextResponse.json({ error: 'Team not found for assignment' }, { status: 404 })
     }
 
-    const { data: settings, error: settingsError } = await db
-      .from('user_settings')
-      .select('evaluation_metrics')
-      .eq('team_id', deck.team_id)
-      .single()
-
-    if (settingsError) {
-      console.warn('Failed to load team settings; using default metrics:', settingsError.message)
-    }
-
-    const metrics = (settings?.evaluation_metrics as EvaluationMetric[] | undefined)
-      || getDefaultSettings().evaluation_metrics
+    const metrics = deck.cohort_id
+      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)).evaluation_metrics
+      : getDefaultSettings().evaluation_metrics
 
     const { data: existingEvaluation } = await db
       .from('evaluations')
@@ -101,10 +95,43 @@ export async function GET(
       .eq('assignment_id', id)
       .maybeSingle()
 
+    const { data: draft } = await db
+      .from('human_evaluation_drafts')
+      .select('criterion_scores, feedback_pros, feedback_cons, feedback_recommendations, pass_fail, duration_sec, updated_at')
+      .eq('assignment_id', id)
+      .eq('evaluator_user_id', auth.user.id)
+      .maybeSingle()
+
+    let peerEvaluations: unknown[] = []
+    if (existingEvaluation && assignment.deck_id) {
+      const { data } = await db
+        .from('evaluations')
+        .select(`
+          evaluation_id,
+          overall_score,
+          pass_fail,
+          criterion_scores,
+          feedback_pros,
+          feedback_cons,
+          feedback_recommendations,
+          submitted_at,
+          evaluator_user_id,
+          assignments!inner(deck_id, assignment_type)
+        `)
+        .eq('assignments.deck_id', assignment.deck_id)
+        .eq('assignments.assignment_type', 'human')
+        .neq('assignment_id', id)
+        .order('submitted_at', { ascending: false })
+
+      peerEvaluations = data || []
+    }
+
     return NextResponse.json({
       assignment,
       metrics,
       existingEvaluation: existingEvaluation || null,
+      draft: draft || null,
+      peerEvaluations,
     })
   } catch {
     return NextResponse.json({ error: 'Failed to fetch assignment details' }, { status: 500 })
@@ -132,32 +159,20 @@ export async function POST(
       return NextResponse.json({ error: error || 'Assignment not found' }, { status: 404 })
     }
 
+    const body = await request.json()
+    const draftOnly = Boolean(body?.draft)
+
     const existing = await db
       .from('evaluations')
       .select('evaluation_id')
       .eq('assignment_id', id)
       .maybeSingle()
 
-    if (existing.data?.evaluation_id) {
-      return NextResponse.json({ error: 'Evaluation already submitted for this assignment' }, { status: 409 })
-    }
-
     const deck = Array.isArray(assignment.decks) ? assignment.decks[0] : assignment.decks
     if (!deck?.team_id) {
       return NextResponse.json({ error: 'Team not found for assignment' }, { status: 404 })
     }
 
-    const { data: settings, error: settingsError } = await db
-      .from('user_settings')
-      .select('evaluation_metrics')
-      .eq('team_id', deck.team_id)
-      .single()
-
-    if (settingsError) {
-      console.warn('Failed to load team settings; using default metrics:', settingsError.message)
-    }
-
-    const body = await request.json()
     const {
       criterion_scores,
       feedback_pros,
@@ -180,6 +195,36 @@ export async function POST(
       return NextResponse.json({ error: 'criterion_scores is required' }, { status: 400 })
     }
 
+    if (draftOnly) {
+      const { error: draftError } = await db
+        .from('human_evaluation_drafts')
+        .upsert(
+          {
+            assignment_id: id,
+            evaluator_user_id: auth.user.id,
+            criterion_scores,
+            feedback_pros: feedback_pros?.trim() || null,
+            feedback_cons: feedback_cons?.trim() || null,
+            feedback_recommendations: feedback_recommendations?.trim() || null,
+            pass_fail: typeof pass_fail === 'boolean' ? pass_fail : null,
+            duration_sec: duration_sec || null,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'assignment_id' }
+        )
+
+      if (draftError) {
+        return NextResponse.json({ error: draftError.message }, { status: 500 })
+      }
+
+      await db
+        .from('assignments')
+        .update({ status: 'evaluating' })
+        .eq('assignment_id', id)
+
+      return NextResponse.json({ success: true, draft: true })
+    }
+
     if (!feedback_pros?.trim() || !feedback_cons?.trim() || !feedback_recommendations?.trim()) {
       return NextResponse.json(
         { error: 'feedback_pros, feedback_cons, and feedback_recommendations are required' },
@@ -187,8 +232,9 @@ export async function POST(
       )
     }
 
-    const metrics = (settings?.evaluation_metrics as EvaluationMetric[] | undefined)
-      || getDefaultSettings().evaluation_metrics
+    const metrics = deck.cohort_id
+      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)).evaluation_metrics
+      : getDefaultSettings().evaluation_metrics
     const validatedScores: Record<string, number> = {}
 
     for (const metric of metrics) {
@@ -214,9 +260,7 @@ export async function POST(
     const resolvedDecision = typeof pass_fail === 'boolean' ? pass_fail : (recommend_vote === 'Y')
     const resolvedVote: 'Y' | 'N' = recommend_vote || (resolvedDecision ? 'Y' : 'N')
 
-    const { data: inserted, error: insertError } = await db
-      .from('evaluations')
-      .insert({
+    const evaluationPayload = {
         assignment_id: id,
         criterion_scores: validatedScores,
         metrics_config: metrics,
@@ -232,13 +276,32 @@ export async function POST(
         evaluation_source: 'human',
         evaluator_user_id: auth.user.id,
         submitted_at: new Date().toISOString(),
-      })
-      .select('evaluation_id')
-      .single()
+      }
+
+    const writeQuery = existing.data?.evaluation_id
+      ? db
+          .from('evaluations')
+          .update(evaluationPayload)
+          .eq('evaluation_id', existing.data.evaluation_id)
+          .select('evaluation_id')
+          .single()
+      : db
+          .from('evaluations')
+          .insert(evaluationPayload)
+          .select('evaluation_id')
+          .single()
+
+    const { data: inserted, error: insertError } = await writeQuery
 
     if (insertError || !inserted?.evaluation_id) {
       return NextResponse.json({ error: 'Failed to submit evaluation' }, { status: 500 })
     }
+
+    await db
+      .from('human_evaluation_drafts')
+      .delete()
+      .eq('assignment_id', id)
+      .eq('evaluator_user_id', auth.user.id)
 
     await db
       .from('assignments')

@@ -10,6 +10,13 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
 import { supabase } from '@/lib/supabase'
 import type { AppRole } from '@/lib/auth'
+import {
+  AdminOperationsEmptyState,
+  AdminOperationsHero,
+  AdminOperationsSection,
+  AdminOperationsShell,
+  AdminOperationsStats,
+} from '@/components/admin-operations'
 
 interface UserRow {
   user_id: string
@@ -31,6 +38,11 @@ const ROLE_CONFIG: Record<AppRole, { label: string; color: string; icon: React.E
     color: 'bg-[#e2f6d5] text-[#163300] border-[#c8efb1]',
     icon: ShieldCheck,
   },
+  team_admin: {
+    label: 'Team Admin',
+    color: 'bg-[#e2f6d5] text-[#163300] border-[#c8efb1]',
+    icon: ShieldCheck,
+  },
   evaluator: {
     label: 'Evaluator',
     color: 'bg-[#fff7d6] text-[#5a4700] border-[#f0dda0]',
@@ -43,12 +55,13 @@ const ROLE_CONFIG: Record<AppRole, { label: string; color: string; icon: React.E
   },
 }
 
-const ALL_ROLES: AppRole[] = ['super_admin', 'admin', 'evaluator', 'entrepreneur']
+const ALL_ROLES: AppRole[] = ['super_admin', 'team_admin', 'evaluator', 'entrepreneur']
 
 const ROLE_FILTER_LABELS: Record<string, string> = {
   all: 'All users',
   super_admin: 'Platform admins',
   admin: 'Program leads',
+  team_admin: 'Team admins',
   evaluator: 'Evaluators',
   entrepreneur: 'Entrepreneurs',
 }
@@ -133,22 +146,13 @@ export default function AdminUsersPage() {
   if (!authorized) return null
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
-      <main className="mx-auto w-full max-w-[1760px] space-y-4">
-
-        {/* Header */}
-        <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-5 md:p-6">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div>
-              <p className="text-xs font-black uppercase tracking-wide text-[#454745]">Platform operator</p>
-              <h1 className="mt-1 text-3xl font-black leading-none md:text-4xl">Users</h1>
-              <p className="mt-2 text-sm font-semibold text-[#454745]">
-                Manage roles for everyone on the platform.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {/* Search */}
+    <AdminOperationsShell>
+      <AdminOperationsHero
+        eyebrow="Platform operator"
+        title="Users"
+        description="Manage roles for everyone on the platform."
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
                 <Input
@@ -169,11 +173,20 @@ export default function AdminUsersPage() {
                 <RefreshCw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
                 Refresh
               </Button>
-            </div>
           </div>
-
-          {/* Summary pills */}
-          <div className="mt-5 flex flex-wrap gap-2">
+        }
+      >
+        <AdminOperationsStats
+          items={[
+            { label: 'Users', value: counts.total },
+            { label: 'Platform admins', value: counts.super_admin },
+            { label: 'Program leads', value: counts.admin, tone: 'success' },
+            { label: 'Evaluators', value: counts.evaluator },
+            { label: 'Entrepreneurs', value: counts.entrepreneur },
+          ]}
+          columnsClassName="sm:grid-cols-2 xl:grid-cols-5"
+        />
+        <div className="mt-5 flex flex-wrap gap-2">
             {(['all', 'super_admin', 'admin', 'evaluator', 'entrepreneur'] as const).map((r) => (
               <button
                 key={r}
@@ -191,25 +204,23 @@ export default function AdminUsersPage() {
                 </span>
               </button>
             ))}
-          </div>
-        </section>
+        </div>
+      </AdminOperationsHero>
 
-        {/* Table */}
-        <section className="overflow-hidden rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white">
+      <AdminOperationsSection
+        title="User directory"
+        description="Search the platform user base and change roles directly from the directory."
+      >
+        <div className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-white">
           {loading ? (
             <div className="grid min-h-[320px] place-items-center">
               <p className="text-sm font-semibold text-[#454745]">Loading users…</p>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="grid min-h-[280px] place-items-center px-6 text-center">
-              <div>
-                <UsersRound className="mx-auto size-10 text-[#454745]" />
-                <h2 className="mt-4 text-xl font-black">No users found</h2>
-                <p className="mt-1 text-sm font-semibold text-[#454745]">
-                  {search ? 'Try a different search term.' : 'No accounts match this filter.'}
-                </p>
-              </div>
-            </div>
+            <AdminOperationsEmptyState
+              title="No users found"
+              description={search ? 'Try a different search term.' : 'No accounts match this filter.'}
+            />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -284,8 +295,8 @@ export default function AdminUsersPage() {
               </table>
             </div>
           )}
-        </section>
-      </main>
-    </div>
+        </div>
+      </AdminOperationsSection>
+    </AdminOperationsShell>
   )
 }

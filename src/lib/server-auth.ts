@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
-import type { AppRole } from '@/lib/auth'
+import { normalizeAppRole, normalizeRoles, profileHasRole, type AppRole, type Profile } from '@/lib/auth'
 
 type AuthSuccess = {
   user: User
@@ -12,6 +12,8 @@ type AuthSuccess = {
 type RoleAuthSuccess = {
   user: User
   role: AppRole
+  roles: AppRole[]
+  activeRole: AppRole
   token: string
   supabase: SupabaseClient
 }
@@ -22,6 +24,7 @@ type AuthFailure = {
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 function createUserScopedClient(token: string): SupabaseClient | null {
   if (!supabaseUrl || !anonKey) {
@@ -34,6 +37,19 @@ function createUserScopedClient(token: string): SupabaseClient | null {
         Authorization: `Bearer ${token}`,
       },
     },
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  })
+}
+
+export function createServiceRoleClient(): SupabaseClient | null {
+  if (!supabaseUrl || !serviceRoleKey) {
+    return null
+  }
+
+  return createClient(supabaseUrl, serviceRoleKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,
@@ -93,7 +109,7 @@ export async function requireRole(
 
   const { data: profile, error } = await auth.supabase
     .from('profiles')
-    .select('role, is_active')
+    .select('user_id, role, roles, active_role, is_active')
     .eq('user_id', auth.user.id)
     .single()
 
@@ -112,8 +128,22 @@ export async function requireRole(
     }
   }
 
-  const role = profile.role as AppRole
-  if (!allowedRoles.includes(role)) {
+  const legacyRole = normalizeAppRole(profile.role)
+  const roles = legacyRole === 'super_admin'
+    ? ['super_admin' as const]
+    : normalizeRoles(profile.roles, profile.role)
+  const activeRole = legacyRole === 'super_admin'
+    ? 'super_admin'
+    : roles.includes(normalizeAppRole(profile.active_role))
+      ? normalizeAppRole(profile.active_role)
+      : roles[0]
+  const normalizedProfile: Pick<Profile, 'role' | 'roles'> = {
+    role: legacyRole,
+    roles,
+  }
+  const allowedRole = allowedRoles.find((role) => profileHasRole(normalizedProfile, role))
+
+  if (!allowedRole) {
     return {
       response: NextResponse.json({ error: 'Forbidden: insufficient role permissions' }, { status: 403 }),
     }
@@ -121,7 +151,9 @@ export async function requireRole(
 
   return {
     user: auth.user,
-    role,
+    role: allowedRole,
+    roles,
+    activeRole,
     token: auth.token,
     supabase: auth.supabase,
   }
@@ -132,7 +164,7 @@ export async function requireRole(
  * Example: uploading decks, running evaluations, human assignments.
  */
 export function adminRoles(): AppRole[] {
-  return ['super_admin', 'admin']
+  return ['super_admin', 'team_admin', 'admin']
 }
 
 /**

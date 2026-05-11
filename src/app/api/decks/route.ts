@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { getAdminCohortIds } from '@/lib/cohort-utils'
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -9,10 +10,19 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const { data: decks, error } = await db
+    let cohortIds: string[] | null = null
+    if (auth.role !== 'super_admin') {
+      cohortIds = await getAdminCohortIds(auth.user.id, auth.role, db)
+      if (!cohortIds?.length) {
+        return NextResponse.json([])
+      }
+    }
+
+    let query = db
       .from('decks')
       .select(`
         deck_id,
+        cohort_id,
         version,
         status,
         file_url,
@@ -25,6 +35,12 @@ export async function GET(request: NextRequest) {
         )
       `)
       .order('created_at', { ascending: false })
+
+    if (cohortIds) {
+      query = query.in('cohort_id', cohortIds)
+    }
+
+    const { data: decks, error } = await query
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })

@@ -3,13 +3,20 @@
 import { use, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import {
+  ReviewFieldBlock,
+  ReviewMetricCard,
+} from '@/components/evaluator-review'
+import {
+  SubmissionsEmptyState,
+  SubmissionsHero,
+  SubmissionsPageShell,
+  SubmissionsSection,
+  SubmissionsStatsGrid,
+} from '@/components/submissions-overview'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
@@ -20,19 +27,23 @@ type AssignmentPayload = {
   deck_id: string
   status: 'pending' | 'evaluating' | 'completed' | 'failed'
   panel_name?: string | null
-  decks: {
-    deck_id: string
-    version: 'before' | 'after'
-    status: string
-    file_url?: string
-    teams: { team_name: string } | { team_name: string }[]
-  } | {
-    deck_id: string
-    version: 'before' | 'after'
-    status: string
-    file_url?: string
-    teams: { team_name: string } | { team_name: string }[]
-  }[]
+  decks:
+    | {
+        deck_id: string
+        version: 'before' | 'after'
+        status: string
+        file_url?: string
+        requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
+        teams: { team_name: string } | { team_name: string }[]
+      }
+    | {
+        deck_id: string
+        version: 'before' | 'after'
+        status: string
+        file_url?: string
+        requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
+        teams: { team_name: string } | { team_name: string }[]
+      }[]
 }
 
 type ExistingEvaluationPayload = {
@@ -50,6 +61,23 @@ type AssignmentDetailsResponse = {
   assignment: AssignmentPayload
   metrics: EvaluationMetric[]
   existingEvaluation: ExistingEvaluationPayload | null
+  draft: {
+    criterion_scores?: Record<string, number>
+    feedback_pros?: string | null
+    feedback_cons?: string | null
+    feedback_recommendations?: string | null
+    pass_fail?: boolean | null
+    updated_at?: string | null
+  } | null
+  peerEvaluations: Array<{
+    evaluation_id: string
+    overall_score: number
+    pass_fail: boolean
+    feedback_pros?: string | null
+    feedback_cons?: string | null
+    feedback_recommendations?: string | null
+    submitted_at?: string | null
+  }>
 }
 
 function asOne<T>(value: T | T[] | undefined | null): T | null {
@@ -58,9 +86,13 @@ function asOne<T>(value: T | T[] | undefined | null): T | null {
 }
 
 function getTeamName(teams: { team_name: string } | { team_name: string }[] | undefined): string {
-  if (!teams) return 'Unknown Team'
-  if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown Team'
-  return teams.team_name || 'Unknown Team'
+  if (!teams) return 'Unknown team'
+  if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown team'
+  return teams.team_name || 'Unknown team'
+}
+
+function formatStatusLabel(status: string) {
+  return status.replace('_', ' ')
 }
 
 export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ id: string }> }) {
@@ -77,8 +109,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   const [feedbackPros, setFeedbackPros] = useState('')
   const [feedbackCons, setFeedbackCons] = useState('')
   const [feedbackRecommendations, setFeedbackRecommendations] = useState('')
-  const [recommendVote, setRecommendVote] = useState<'Y' | 'N'>('Y')
   const [decision, setDecision] = useState<'pass' | 'fail'>('pass')
+  const [peerEvaluations, setPeerEvaluations] = useState<AssignmentDetailsResponse['peerEvaluations']>([])
 
   const deck = useMemo(() => {
     if (!assignment) return null
@@ -101,13 +133,16 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         const orderedMetrics = [...(payload.metrics || [])].sort((a, b) => a.order - b.order)
         setMetrics(orderedMetrics)
         setExistingEvaluation(payload.existingEvaluation || null)
+        setPeerEvaluations(payload.peerEvaluations || [])
 
         const initialScores: Record<string, number> = {}
         for (const metric of orderedMetrics) {
           const existingScore = payload.existingEvaluation?.criterion_scores?.[metric.id]
-          initialScores[metric.id] = typeof existingScore === 'number'
-            ? existingScore
-            : (metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1))
+            ?? payload.draft?.criterion_scores?.[metric.id]
+          initialScores[metric.id] =
+            typeof existingScore === 'number'
+              ? existingScore
+              : (metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1))
         }
         setScoreDraft(initialScores)
 
@@ -115,8 +150,14 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           setFeedbackPros(payload.existingEvaluation.feedback_pros || '')
           setFeedbackCons(payload.existingEvaluation.feedback_cons || '')
           setFeedbackRecommendations(payload.existingEvaluation.feedback_recommendations || '')
-          setRecommendVote(payload.existingEvaluation.recommend_vote === 'N' ? 'N' : 'Y')
           setDecision(payload.existingEvaluation.pass_fail ? 'pass' : 'fail')
+        } else if (payload.draft) {
+          setFeedbackPros(payload.draft.feedback_pros || '')
+          setFeedbackCons(payload.draft.feedback_cons || '')
+          setFeedbackRecommendations(payload.draft.feedback_recommendations || '')
+          if (typeof payload.draft.pass_fail === 'boolean') {
+            setDecision(payload.draft.pass_fail ? 'pass' : 'fail')
+          }
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Failed to load assignment'
@@ -129,16 +170,11 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     load()
   }, [authorized, resolvedParams.id])
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const persistReview = async (draft: boolean) => {
     if (!assignment) return
-    if (existingEvaluation) {
-      toast.error('This assignment already has a submitted evaluation')
-      return
-    }
 
-    if (!feedbackPros.trim() || !feedbackCons.trim() || !feedbackRecommendations.trim()) {
-      toast.error('Please fill in pros, cons, and recommendations')
+    if (!draft && (!feedbackPros.trim() || !feedbackCons.trim() || !feedbackRecommendations.trim())) {
+      toast.error('Please fill in strengths, weaknesses, and recommendations')
       return
     }
 
@@ -153,7 +189,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           feedback_cons: feedbackCons.trim(),
           feedback_recommendations: feedbackRecommendations.trim(),
           pass_fail: decision === 'pass',
-          recommend_vote: recommendVote,
+          draft,
         }),
       })
 
@@ -162,7 +198,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         throw new Error(payload.error || 'Failed to submit evaluation')
       }
 
-      toast.success('Evaluation submitted')
+      toast.success(draft ? 'Draft saved' : existingEvaluation ? 'Review updated' : 'Evaluation submitted')
+      if (draft) return
       router.push('/evaluator')
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to submit evaluation'
@@ -172,8 +209,36 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     }
   }
 
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    await persistReview(false)
+  }
+
+  const stats = useMemo(() => {
+    if (!assignment || !deck) return []
+
+    return [
+      { label: 'Assignment', value: formatStatusLabel(assignment.status) },
+      { label: 'Deck status', value: deck.status || 'Unknown' },
+      { label: 'Rubric', value: `${metrics.length} metrics` },
+      {
+        label: existingEvaluation ? 'Submitted score' : 'Decision target',
+        value: existingEvaluation ? existingEvaluation.overall_score.toFixed(1) : decision === 'pass' ? 'Pass' : 'Fail',
+        tone: 'success' as const,
+      },
+    ]
+  }, [assignment, deck, existingEvaluation, metrics.length, decision])
+
   if (checking) {
-    return <div className="container mx-auto py-8">Checking access...</div>
+    return (
+      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+        <SubmissionsHero
+          eyebrow="Evaluator"
+          title="Manual evaluation"
+          description="Checking your evaluator access before opening the review workspace."
+        />
+      </SubmissionsPageShell>
+    )
   }
 
   if (!authorized) {
@@ -181,167 +246,240 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   }
 
   if (loading) {
-    return <div className="container mx-auto py-8">Loading assignment...</div>
+    return (
+      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+        <SubmissionsHero
+          eyebrow="Evaluator"
+          title="Manual evaluation"
+          description="Loading the assignment context, rubric, and any previously submitted review."
+        />
+      </SubmissionsPageShell>
+    )
   }
 
   if (!assignment || !deck) {
     return (
-      <div className="container mx-auto py-8">
-        <p className="text-gray-600 mb-4">Assignment not found.</p>
-        <Link href="/evaluator">
-          <Button variant="outline">Back to Evaluator Home</Button>
-        </Link>
-      </div>
+      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+        <SubmissionsHero
+          eyebrow="Evaluator"
+          title="Manual evaluation"
+          description="The requested assignment could not be found."
+        />
+        <SubmissionsSection title="Assignment unavailable" description="This review may have been removed or you may no longer have access to it.">
+          <SubmissionsEmptyState
+            title="Assignment not found"
+            description="Return to your evaluator workspace to open another assigned review."
+            action={
+              <Button asChild variant="outline" className="rounded-full">
+                <Link href="/evaluator">Back to evaluator workspace</Link>
+              </Button>
+            }
+          />
+        </SubmissionsSection>
+      </SubmissionsPageShell>
     )
   }
 
   return (
-    <div className="trieval-page">
-      <div className="mx-auto w-full max-w-4xl space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="trieval-pill">Evaluator</p>
-            <h1 className="trieval-display mt-4 text-5xl sm:text-6xl">Manual evaluation</h1>
-            <p className="mt-4 text-sm font-semibold text-[#454745]">
-              {getTeamName(deck.teams)} • {deck.version} • {assignment.panel_name || 'Human Panel'}
+    <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
+      <SubmissionsHero
+        eyebrow="Evaluator"
+        title={existingEvaluation ? 'Update submitted evaluation' : 'Manual evaluation'}
+        description={`${getTeamName(deck.teams)} • ${deck.version} • ${assignment.panel_name || 'Human panel'}`}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            {deck.file_url ? (
+              <Button asChild variant="outline" className="rounded-full">
+                <a href={deck.file_url} target="_blank" rel="noreferrer">
+                  Open deck PDF
+                </a>
+              </Button>
+            ) : null}
+            <Button asChild variant="outline" className="rounded-full">
+              <Link href="/evaluator">Back to queue</Link>
+            </Button>
+          </div>
+        }
+      >
+        <SubmissionsStatsGrid items={stats} columnsClassName="sm:grid-cols-2 xl:grid-cols-4" />
+      </SubmissionsHero>
+
+      <div className="grid gap-5 xl:grid-cols-[minmax(420px,0.9fr)_minmax(0,1.1fr)]">
+        <section className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white">
+          <div className="border-b border-[rgba(14,15,12,0.10)] px-5 py-4">
+            <h2 className="text-xl font-black">Pitch PDF</h2>
+            <p className="mt-1 text-sm font-semibold text-[#454745]">
+              Review the source deck alongside the scoring form.
             </p>
           </div>
-          <Link href="/evaluator">
-            <Button variant="outline">Back</Button>
-          </Link>
-        </div>
+          {deck.file_url ? (
+            <iframe
+              src={deck.file_url}
+              title="Pitch deck PDF"
+              className="h-[760px] w-full bg-[#fbfcf8]"
+            />
+          ) : (
+            <div className="grid h-[520px] place-items-center p-8 text-center">
+              <p className="text-sm font-semibold text-[#454745]">A deck file is not attached to this assignment.</p>
+            </div>
+          )}
+        </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Assignment Context</CardTitle>
-          </CardHeader>
-          <CardContent className="flex items-center gap-2 flex-wrap">
-            <Badge variant="outline">status: {assignment.status}</Badge>
-            <Badge variant="outline">deck status: {deck.status}</Badge>
-            {deck.file_url && (
-              <Button asChild size="sm" variant="outline">
-                <a href={deck.file_url} target="_blank" rel="noreferrer">Open Deck PDF</a>
-              </Button>
-            )}
-          </CardContent>
-        </Card>
+        <SubmissionsSection
+          title={existingEvaluation ? 'Update your review' : 'Complete your review'}
+          description={
+            existingEvaluation
+              ? 'Submitted reviews can be updated. Previous audit history can be added later without blocking this workflow.'
+              : 'Score each rubric dimension, then add structured feedback so every manual review follows the same format.'
+          }
+        >
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            <div className="space-y-4">
+              {metrics.map((metric) => {
+                const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
+                const max = metric.max_score ?? 7
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{existingEvaluation ? 'Submitted Evaluation' : 'Submit Evaluation'}</CardTitle>
-            <CardDescription>
-              {existingEvaluation
-                ? `This assignment was already submitted. Score: ${existingEvaluation.overall_score}`
-                : 'Score each metric and provide structured feedback.'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="space-y-4">
-                {metrics.map((metric) => {
-                  const min = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
-                  const max = metric.max_score ?? 7
-                  return (
-                    <div key={metric.id} className="space-y-2">
-                      <Label htmlFor={`metric-${metric.id}`}>
-                        {metric.name} ({min}-{max}) • weight {metric.weight}%
-                      </Label>
-                      <Input
-                        id={`metric-${metric.id}`}
-                        type="number"
-                        min={min}
-                        max={max}
-                        step="0.1"
-                        value={scoreDraft[metric.id] ?? min}
-                        onChange={(event) => {
-                          const value = Number(event.target.value)
-                          setScoreDraft((prev) => ({ ...prev, [metric.id]: value }))
-                        }}
-                        disabled={Boolean(existingEvaluation)}
+                return (
+                  <ReviewMetricCard
+                    key={metric.id}
+                    title={metric.name}
+                    description={metric.description}
+                    weightLabel={`Weight ${metric.weight}%`}
+                    rangeLabel={`${min}-${max}`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-black text-[#454745]">Score</span>
+                        <span className="rounded-full bg-[#e2f6d5] px-3 py-1 text-sm font-black text-[#163300]">
+                          {scoreDraft[metric.id] ?? min}
+                        </span>
+                      </div>
+                      <input
+                      id={`metric-${metric.id}`}
+                      type="range"
+                      min={min}
+                      max={max}
+                      step="0.1"
+                      value={scoreDraft[metric.id] ?? min}
+                      onChange={(event) => {
+                        const value = Number(event.target.value)
+                        setScoreDraft((prev) => ({ ...prev, [metric.id]: value }))
+                      }}
+                      className="h-3 w-full cursor-pointer accent-[#163300]"
                       />
-                      <p className="text-xs text-gray-500">{metric.description}</p>
                     </div>
-                  )
-                })}
-              </div>
+                  </ReviewMetricCard>
+                )
+              })}
+            </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="feedbackPros">Strengths (Pros)</Label>
+            <div className="grid gap-4">
+              <ReviewFieldBlock
+                title="Strengths"
+                description="Call out what is strongest in the pitch so the team understands why the deck is working."
+              >
                 <Textarea
                   id="feedbackPros"
                   value={feedbackPros}
                   onChange={(event) => setFeedbackPros(event.target.value)}
-                  rows={4}
-                  disabled={Boolean(existingEvaluation)}
+                  rows={5}
+                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
-              </div>
+              </ReviewFieldBlock>
 
-              <div className="space-y-2">
-                <Label htmlFor="feedbackCons">Weaknesses (Cons)</Label>
+              <ReviewFieldBlock
+                title="Weaknesses"
+                description="Be explicit about the risks, missing evidence, or problems that block confidence."
+              >
                 <Textarea
                   id="feedbackCons"
                   value={feedbackCons}
                   onChange={(event) => setFeedbackCons(event.target.value)}
-                  rows={4}
-                  disabled={Boolean(existingEvaluation)}
+                  rows={5}
+                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
-              </div>
+              </ReviewFieldBlock>
 
-              <div className="space-y-2">
-                <Label htmlFor="feedbackRecommendations">Recommendations</Label>
+              <ReviewFieldBlock
+                title="Recommendations"
+                description="Give the founder clear next-step guidance instead of generic comments."
+              >
                 <Textarea
                   id="feedbackRecommendations"
                   value={feedbackRecommendations}
                   onChange={(event) => setFeedbackRecommendations(event.target.value)}
-                  rows={4}
-                  disabled={Boolean(existingEvaluation)}
+                  rows={5}
+                  className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
-              </div>
+              </ReviewFieldBlock>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Recommend Vote</Label>
-                  <Select
-                    value={recommendVote}
-                    onValueChange={(value) => setRecommendVote(value as 'Y' | 'N')}
-                    disabled={Boolean(existingEvaluation)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Y">Y (Recommend)</SelectItem>
-                      <SelectItem value="N">N (Do not recommend)</SelectItem>
-                    </SelectContent>
-                  </Select>
+            <div className="grid gap-4">
+              <ReviewFieldBlock
+                title="Pass/fail decision"
+                description="Set one final decision for this manual review."
+              >
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {(['pass', 'fail'] as const).map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setDecision(option)}
+                      className={`rounded-[20px] border px-5 py-4 text-left text-base font-black transition ${
+                        decision === option
+                          ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                          : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] hover:border-[#9fe870]'
+                      }`}
+                    >
+                      {option === 'pass' ? 'Pass' : 'Fail'}
+                    </button>
+                  ))}
                 </div>
-                <div className="space-y-2">
-                  <Label>Decision</Label>
-                  <Select
-                    value={decision}
-                    onValueChange={(value) => setDecision(value as 'pass' | 'fail')}
-                    disabled={Boolean(existingEvaluation)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="pass">Pass</SelectItem>
-                      <SelectItem value="fail">Fail</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
+              </ReviewFieldBlock>
+            </div>
 
-              {!existingEvaluation && (
-                <Button type="submit" disabled={saving}>
-                  {saving ? 'Submitting...' : 'Submit Evaluation'}
+            <div className="flex flex-wrap justify-between gap-3 border-t border-[rgba(14,15,12,0.10)] pt-5">
+              <Button type="button" variant="outline" onClick={() => void persistReview(true)} disabled={saving} className="rounded-full font-black">
+                Save draft
+              </Button>
+              <div className="flex flex-wrap gap-3">
+                <Button type="button" variant="outline" onClick={() => router.push('/evaluator')} className="rounded-full font-black">
+                  Back to queue
                 </Button>
-              )}
-            </form>
-          </CardContent>
-        </Card>
+                <Button type="submit" disabled={saving} className="rounded-full font-black">
+                  {saving ? 'Saving...' : existingEvaluation ? 'Update review' : 'Submit review'}
+                </Button>
+              </div>
+            </div>
+          </form>
+
+          {existingEvaluation ? (
+            <div className="mt-6 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+              <h3 className="text-lg font-black">Other evaluator reviews</h3>
+              <p className="mt-1 text-sm font-semibold text-[#454745]">
+                Visible after you submit your own review.
+              </p>
+              <div className="mt-4 space-y-3">
+                {peerEvaluations.length === 0 ? (
+                  <p className="text-sm font-semibold text-[#454745]">No other submitted reviews yet.</p>
+                ) : (
+                  peerEvaluations.map((review) => (
+                    <div key={review.evaluation_id} className="rounded-[18px] bg-white p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="font-black">Score {Number(review.overall_score).toFixed(1)}</div>
+                        <Badge variant="outline" className="rounded-full bg-white">
+                          {review.pass_fail ? 'Pass' : 'Fail'}
+                        </Badge>
+                      </div>
+                      <p className="mt-3 text-sm font-semibold text-[#454745]">{review.feedback_recommendations || 'No recommendations provided.'}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          ) : null}
+        </SubmissionsSection>
       </div>
-    </div>
+    </SubmissionsPageShell>
   )
 }

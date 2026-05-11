@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import { createClient } from '@supabase/supabase-js'
+import { normalizeRoles } from '@/lib/auth'
 
 // Service-role client — can read auth.users
 function getServiceClient() {
@@ -20,14 +21,10 @@ export async function GET(request: NextRequest) {
   const roleFilter = searchParams.get('role')
 
   // 1. Fetch profiles
-  let profileQuery = auth.supabase
+  const profileQuery = auth.supabase
     .from('profiles')
-    .select('user_id, full_name, organization, expertise, role, is_active, created_at')
+    .select('user_id, full_name, organization, expertise, role, roles, active_role, is_active, created_at')
     .order('created_at', { ascending: false })
-
-  if (roleFilter) {
-    profileQuery = profileQuery.eq('role', roleFilter)
-  }
 
   const { data: profiles, error: profilesError } = await profileQuery
 
@@ -36,7 +33,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: profilesError.message }, { status: 500 })
   }
 
-  if (!profiles || profiles.length === 0) {
+  const filteredProfiles = (profiles ?? []).filter((profile) => {
+    if (!roleFilter) return true
+    if (roleFilter === 'team_admin') return profile.role === 'team_admin' || profile.role === 'admin'
+    return profile.role === roleFilter
+  })
+
+  if (filteredProfiles.length === 0) {
     return NextResponse.json({ users: [] })
   }
 
@@ -51,7 +54,7 @@ export async function GET(request: NextRequest) {
       // Non-fatal: return profiles without email
       console.warn('[GET /api/admin/users] auth.admin.listUsers error:', authError)
       return NextResponse.json({
-        users: profiles.map((p) => ({ ...p, email: null })),
+        users: filteredProfiles.map((p) => ({ ...p, roles: normalizeRoles(p.roles, p.role), email: null })),
       })
     }
 
@@ -61,8 +64,9 @@ export async function GET(request: NextRequest) {
       if (u.email) emailMap.set(u.id, u.email)
     }
 
-    const users = profiles.map((p) => ({
+    const users = filteredProfiles.map((p) => ({
       ...p,
+      roles: normalizeRoles(p.roles, p.role),
       email: emailMap.get(p.user_id) ?? null,
     }))
 
@@ -71,7 +75,7 @@ export async function GET(request: NextRequest) {
     console.error('[GET /api/admin/users] service client error:', err)
     // Fallback: return without email rather than 500
     return NextResponse.json({
-      users: profiles.map((p) => ({ ...p, email: null })),
+      users: filteredProfiles.map((p) => ({ ...p, roles: normalizeRoles(p.roles, p.role), email: null })),
     })
   }
 }

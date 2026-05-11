@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { assertCohortOwnership } from '@/lib/cohort-utils'
 import type { EvaluationMetric } from '@/lib/types'
 
 type Params = { params: Promise<{ id: string }> }
@@ -17,6 +18,31 @@ export async function PUT(request: NextRequest, { params }: Params) {
   const { id } = await params
   const body = await request.json().catch(() => ({}))
   const { name, description, metrics, rejection_reasons } = body
+
+  const { data: existing, error: fetchError } = await db
+    .from('rubric_groups')
+    .select('group_id, cohort_id')
+    .eq('group_id', id)
+    .maybeSingle()
+
+  if (fetchError || !existing) {
+    return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
+  }
+
+  const existingCohortId = (existing as { cohort_id: string | null }).cohort_id
+  if (auth.role !== 'super_admin') {
+    if (!existingCohortId) {
+      return NextResponse.json(
+        { error: 'System rubric groups are super-admin only' },
+        { status: 403 }
+      )
+    }
+
+    const owned = await assertCohortOwnership(existingCohortId, auth.user.id, db)
+    if (!owned) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+  }
 
   const updates: Record<string, unknown> = { updated_at: new Date().toISOString() }
 
@@ -63,15 +89,29 @@ export async function PUT(request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
   }
 
-  // If this group is active and metrics were updated, sync to admin_evaluation_settings
+  // If this active group was updated, sync the matching settings row.
   if (data.is_active && metrics !== undefined) {
-    await db
-      .from('admin_evaluation_settings')
-      .update({
-        evaluation_metrics: metrics,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('settings_key', 'default')
+    if (data.cohort_id) {
+      await db
+        .from('cohort_evaluation_settings')
+        .upsert(
+          {
+            cohort_id: data.cohort_id,
+            evaluation_metrics: metrics,
+            active_rubric_group_id: data.group_id,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'cohort_id' }
+        )
+    } else {
+      await db
+        .from('admin_evaluation_settings')
+        .update({
+          evaluation_metrics: metrics,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('settings_key', 'default')
+    }
   }
 
   return NextResponse.json({ group: data })
@@ -91,12 +131,27 @@ export async function DELETE(request: NextRequest, { params }: Params) {
   // Fetch group first to check if active
   const { data: group, error: fetchError } = await db
     .from('rubric_groups')
-    .select('group_id, is_active, name')
+    .select('group_id, is_active, name, cohort_id')
     .eq('group_id', id)
     .single()
 
   if (fetchError || !group) {
     return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
+  }
+
+  const groupCohortId = (group as { cohort_id: string | null }).cohort_id
+  if (auth.role !== 'super_admin') {
+    if (!groupCohortId) {
+      return NextResponse.json(
+        { error: 'System rubric groups are super-admin only' },
+        { status: 403 }
+      )
+    }
+
+    const owned = await assertCohortOwnership(groupCohortId, auth.user.id, db)
+    if (!owned) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
   }
 
   if (group.is_active) {

@@ -5,9 +5,9 @@ import { toast } from 'sonner'
 import { Plus, Trash2, Search, Users, UserCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
 import type { CohortMember } from '@/lib/types'
+import { TeamManagementEmptyState, TeamRoleBadge } from '@/components/team-management'
 
 interface Profile {
   user_id: string
@@ -244,14 +244,10 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
           Loading members…
         </div>
       ) : tabMembers.length === 0 ? (
-        <div className="rounded-[20px] bg-[#fbfcf8] px-6 py-10 text-center">
-          <p className="text-sm font-black text-[#454745]">
-            {memberSearch ? 'No members match your search' : `No ${activeTab}s in this team yet`}
-          </p>
-          <p className="mt-1 text-xs font-semibold text-[#454745]">
-            Use the Add button above to bring platform users into this team.
-          </p>
-        </div>
+        <TeamManagementEmptyState
+          title={memberSearch ? 'No members match your search' : `No ${activeTab}s in this team yet`}
+          description="Use the Add button above to bring platform users into this team."
+        />
       ) : (
         <div className="divide-y divide-[rgba(14,15,12,0.06)] rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-white overflow-hidden">
           {tabMembers.map((member) => (
@@ -261,6 +257,11 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-black">{member.profile?.full_name ?? member.user_id}</p>
+                {member.role_mismatch ? (
+                  <p className="truncate text-xs font-bold text-[#8a1f1f]">
+                    Account role is {member.account_role ?? member.profile?.role ?? 'unknown'}; remove this mismatched membership.
+                  </p>
+                ) : null}
                 {member.profile?.organization && (
                   <p className="truncate text-xs font-semibold text-[#454745]">{member.profile.organization}</p>
                 )}
@@ -268,9 +269,7 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
                   <p className="truncate text-xs font-semibold text-[#9fe870]">{member.profile.expertise}</p>
                 )}
               </div>
-              <Badge variant="outline" className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-black">
-                {member.role}
-              </Badge>
+              <TeamRoleBadge role={member.role} />
               <button
                 type="button"
                 disabled={removingId === member.cohort_member_id}

@@ -4,7 +4,7 @@ import { useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/auth-provider'
 import type { AppRole } from '@/lib/auth'
-import { ROLE_HOME_ROUTE } from '@/lib/auth'
+import { profileHasRole, ROLE_HOME_ROUTE } from '@/lib/auth'
 
 type RoleGateState = {
   checking: boolean
@@ -17,8 +17,8 @@ export function useRequireRole(allowedRoles: AppRole[]): RoleGateState {
 
   const authorized = useMemo(() => {
     if (!user || !profile?.role) return false
-    return allowedRoles.includes(profile.role)
-  }, [allowedRoles, profile?.role, user])
+    return allowedRoles.some((role) => profileHasRole(profile, role))
+  }, [allowedRoles, profile, user])
 
   useEffect(() => {
     if (loading) return
@@ -36,10 +36,10 @@ export function useRequireRole(allowedRoles: AppRole[]): RoleGateState {
       return
     }
 
-    if (!allowedRoles.includes(profile.role)) {
-      router.replace(ROLE_HOME_ROUTE[profile.role])
+    if (!allowedRoles.some((role) => profileHasRole(profile, role))) {
+      router.replace(ROLE_HOME_ROUTE[profile.role === 'super_admin' ? 'super_admin' : profile.active_role || profile.role])
     }
-  }, [allowedRoles, loading, profile?.role, profileError, router, user])
+  }, [allowedRoles, loading, profile, profileError, router, user])
 
   return {
     checking: loading,

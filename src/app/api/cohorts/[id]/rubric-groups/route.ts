@@ -7,8 +7,9 @@ type RouteParams = { params: Promise<{ id: string }> }
 
 /**
  * GET /api/cohorts/[id]/rubric-groups
- * Returns rubric groups for this cohort PLUS system-level groups (cohort_id IS NULL).
- * Both super_admin and the owning admin can read.
+ * Returns rubric groups for this cohort.
+ * Both super_admin and the owning admin can read. System-level comparison/default
+ * groups remain on the super-admin settings surface, not team-admin settings.
  */
 export async function GET(request: NextRequest, { params }: RouteParams) {
   const auth = await requireRole(request, adminRoles())
@@ -23,11 +24,16 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
   }
 
-  // Fetch: cohort-scoped groups + system groups
+  const { data: settings } = await auth.supabase
+    .from('cohort_evaluation_settings')
+    .select('active_rubric_group_id')
+    .eq('cohort_id', id)
+    .maybeSingle()
+
   const { data, error } = await auth.supabase
     .from('rubric_groups')
     .select('*')
-    .or(`cohort_id.eq.${id},cohort_id.is.null`)
+    .eq('cohort_id', id)
     .order('created_at', { ascending: true })
 
   if (error) {
@@ -35,7 +41,13 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
-  return NextResponse.json({ groups: data || [] })
+  const activeRubricGroupId = (settings as { active_rubric_group_id?: string | null } | null)?.active_rubric_group_id ?? null
+  const groups = (data || []).map((group) => ({
+    ...group,
+    is_active: group.group_id === activeRubricGroupId,
+  }))
+
+  return NextResponse.json({ groups })
 }
 
 /**

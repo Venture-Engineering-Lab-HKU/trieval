@@ -275,7 +275,9 @@ export interface CohortMember {
   role: 'entrepreneur' | 'evaluator'
   joined_at: string
   // Joined fields
-  profile?: Pick<Profile, 'full_name' | 'organization' | 'expertise'>
+  profile?: Pick<Profile, 'full_name' | 'organization' | 'expertise' | 'role'>
+  account_role?: Profile['role'] | null
+  role_mismatch?: boolean
 }
 
 export interface CohortEvaluationSettings {
@@ -303,4 +305,3 @@ export interface PdfTestResult {
   reject_reasons?: string[]
   judge_used: string  // which judge persona was used
 }
-

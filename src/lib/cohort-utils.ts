@@ -22,14 +22,60 @@ export async function getAdminCohortId(
 ): Promise<string | null> {
   if (role === 'super_admin') return null
 
-  const { data } = await db
+  const { data: owned } = await db
     .from('cohorts')
     .select('cohort_id')
     .eq('admin_user_id', userId)
     .eq('status', 'active')
-    .single()
+    .maybeSingle()
 
-  return data?.cohort_id ?? null
+  if (owned?.cohort_id) return owned.cohort_id
+
+  const { data: adminMembership } = await db
+    .from('cohort_admins')
+    .select('cohort_id, cohorts!inner(status)')
+    .eq('user_id', userId)
+    .eq('cohorts.status', 'active')
+    .limit(1)
+    .maybeSingle()
+
+  return adminMembership?.cohort_id ?? null
+}
+
+/**
+ * Returns every active cohort managed by the given admin user.
+ * Super admins are unscoped and therefore return null.
+ */
+export async function getAdminCohortIds(
+  userId: string,
+  role: string,
+  db: SupabaseClient
+): Promise<string[] | null> {
+  if (role === 'super_admin') return null
+
+  const ids = new Set<string>()
+
+  const { data: owned } = await db
+    .from('cohorts')
+    .select('cohort_id')
+    .eq('admin_user_id', userId)
+    .eq('status', 'active')
+
+  for (const row of owned ?? []) {
+    if (row.cohort_id) ids.add(row.cohort_id)
+  }
+
+  const { data: adminMemberships } = await db
+    .from('cohort_admins')
+    .select('cohort_id, cohorts!inner(status)')
+    .eq('user_id', userId)
+    .eq('cohorts.status', 'active')
+
+  for (const row of adminMemberships ?? []) {
+    if (row.cohort_id) ids.add(row.cohort_id)
+  }
+
+  return Array.from(ids)
 }
 
 /**
@@ -42,14 +88,23 @@ export async function assertCohortOwnership(
   adminUserId: string,
   db: SupabaseClient
 ): Promise<boolean> {
-  const { data } = await db
+  const { data: owned } = await db
     .from('cohorts')
     .select('cohort_id')
     .eq('cohort_id', cohortId)
     .eq('admin_user_id', adminUserId)
-    .single()
+    .maybeSingle()
 
-  return !!data
+  if (owned) return true
+
+  const { data: adminMembership } = await db
+    .from('cohort_admins')
+    .select('cohort_admin_id')
+    .eq('cohort_id', cohortId)
+    .eq('user_id', adminUserId)
+    .maybeSingle()
+
+  return !!adminMembership
 }
 
 // ─────────────────────────────────────────────────────────────

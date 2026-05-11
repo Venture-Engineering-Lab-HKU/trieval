@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
-import { getAdminCohortId, assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/cohort-utils'
-import type { LLMProvider } from '@/lib/types'
+import { requireRole, adminRoles } from '@/lib/server-auth'
+import { assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -73,6 +72,41 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     active_rubric_group_id,
   } = body
 
+  if (auth.role === 'admin') {
+    const forbiddenFields = [
+      'evaluation_prompt_template',
+      'visual_analysis_prompt_template',
+      'default_llm_provider',
+      'guidance_prompt',
+    ].filter((field) => body[field] !== undefined)
+
+    if (forbiddenFields.length > 0) {
+      return NextResponse.json(
+        { error: 'Team admins can only manage team rubrics from this endpoint' },
+        { status: 403 }
+      )
+    }
+  }
+
+  if (active_rubric_group_id) {
+    const { data: group, error: groupError } = await auth.supabase
+      .from('rubric_groups')
+      .select('group_id, cohort_id')
+      .eq('group_id', active_rubric_group_id)
+      .maybeSingle()
+
+    if (groupError || !group) {
+      return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
+    }
+
+    if ((group as { cohort_id: string | null }).cohort_id !== id) {
+      return NextResponse.json(
+        { error: 'Team admins can only activate rubrics owned by this team' },
+        { status: 403 }
+      )
+    }
+  }
+
   const upsertPayload: Record<string, unknown> = {
     cohort_id: id,
     updated_at: new Date().toISOString(),
@@ -81,7 +115,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   if (evaluation_metrics !== undefined) upsertPayload.evaluation_metrics = evaluation_metrics
   if (evaluation_prompt_template !== undefined) upsertPayload.evaluation_prompt_template = evaluation_prompt_template
   if (visual_analysis_prompt_template !== undefined) upsertPayload.visual_analysis_prompt_template = visual_analysis_prompt_template
-  if (default_llm_provider !== undefined) upsertPayload.default_llm_provider = default_llm_provider as LLMProvider
+  if (default_llm_provider !== undefined) upsertPayload.default_llm_provider = default_llm_provider
   if (guidance_prompt !== undefined) upsertPayload.guidance_prompt = guidance_prompt
   if (active_rubric_group_id !== undefined) upsertPayload.active_rubric_group_id = active_rubric_group_id
 

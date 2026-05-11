@@ -11,7 +11,7 @@ import {
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
-import type { AppRole, Profile } from '@/lib/auth'
+import { normalizeAppRole, normalizeRoles, type Profile } from '@/lib/auth'
 
 type AuthState = {
   loading: boolean
@@ -27,7 +27,7 @@ const AuthContext = createContext<AuthState | null>(null)
 async function fetchProfile(userId: string): Promise<{ profile: Profile | null; error: string | null }> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('user_id, role, full_name, organization, expertise, is_active')
+    .select('user_id, role, roles, active_role, full_name, organization, expertise, is_active')
     .eq('user_id', userId)
     .maybeSingle()
 
@@ -45,15 +45,22 @@ async function fetchProfile(userId: string): Promise<{ profile: Profile | null; 
     }
   }
 
-  const safeRole: AppRole =
-    data.role === 'super_admin' || data.role === 'admin' || data.role === 'evaluator' || data.role === 'entrepreneur'
-      ? data.role
-      : 'entrepreneur'
+  const legacyRole = normalizeAppRole(data.role)
+  const roles = legacyRole === 'super_admin'
+    ? ['super_admin' as const]
+    : normalizeRoles(data.roles, data.role)
+  const activeRole = legacyRole === 'super_admin'
+    ? 'super_admin'
+    : roles.includes(normalizeAppRole(data.active_role))
+      ? normalizeAppRole(data.active_role)
+      : roles[0]
 
   return {
     profile: {
       ...data,
-      role: safeRole,
+      role: legacyRole,
+      roles,
+      active_role: activeRole,
     },
     error: null,
   }

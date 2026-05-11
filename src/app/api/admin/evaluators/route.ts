@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { normalizeRoles } from '@/lib/auth'
 
 /**
  * GET /api/admin/evaluators
@@ -14,10 +15,50 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
+    if (auth.role !== 'super_admin') {
+      const { data: directCohorts } = await db
+        .from('cohorts')
+        .select('cohort_id')
+        .eq('admin_user_id', auth.user.id)
+
+      const { data: adminCohorts } = await db
+        .from('cohort_admins')
+        .select('cohort_id')
+        .eq('user_id', auth.user.id)
+
+      const cohortIds = [
+        ...(directCohorts || []).map((row) => row.cohort_id),
+        ...(adminCohorts || []).map((row) => row.cohort_id),
+      ].filter((id, index, list) => id && list.indexOf(id) === index)
+
+      if (cohortIds.length === 0) {
+        return NextResponse.json({ data: [] })
+      }
+
+      const { data, error } = await db
+        .from('cohort_members')
+        .select(`
+          user_id,
+          profiles!cohort_members_user_id_fkey(user_id, role, roles, full_name, organization, expertise, is_active, created_at),
+          cohorts!inner(cohort_id)
+        `)
+        .eq('role', 'evaluator')
+        .in('cohort_id', cohortIds)
+
+      if (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 })
+      }
+
+      const evaluators = (data || [])
+        .map((row) => Array.isArray(row.profiles) ? row.profiles[0] : row.profiles)
+        .filter((profile) => profile?.is_active)
+
+      return NextResponse.json({ data: evaluators })
+    }
+
     const { data, error } = await db
       .from('profiles')
-      .select('user_id, role, full_name, organization, expertise, is_active, created_at')
-      .eq('role', 'evaluator')
+      .select('user_id, role, roles, full_name, organization, expertise, is_active, created_at')
       .eq('is_active', true)
       .order('created_at', { ascending: false })
 
@@ -25,7 +66,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    const evaluators = data || []
+    const evaluators = (data || []).filter((profile) =>
+      normalizeRoles(profile.roles, profile.role).includes('evaluator')
+    )
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 
