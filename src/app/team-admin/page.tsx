@@ -58,7 +58,7 @@ function statusTone(status: string) {
 
 const QUICK_LINKS = [
   { href: '/team-admin/submissions', label: 'Submissions', icon: <FileText className="size-4" /> },
-  { href: '/team-admin/members', label: 'My Team', icon: <Users className="size-4" /> },
+  { href: '/team-admin/members', label: 'My teams', icon: <Users className="size-4" /> },
   { href: '/team-admin/analytics', label: 'Analytics', icon: <Activity className="size-4" /> },
 ]
 

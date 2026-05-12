@@ -14,9 +14,8 @@ import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
 import {
   SubmissionFormSection,
-  SubmissionHelperCard,
+  PitchSourceSelector,
   SubmissionOptionCards,
-  SubmissionUploadDropzone,
   SubmissionWizardPage,
   SubmissionWizardSidebar,
   SubmissionWizardStats,
@@ -78,7 +77,6 @@ export default function EntrepreneurNewRequestPage() {
 
   // Form state
   const [title, setTitle] = useState('')
-  const [versionName, setVersionName] = useState('')
   const [notes, setNotes] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -171,7 +169,6 @@ export default function EntrepreneurNewRequestPage() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!title.trim()) { toast.error('Add a submission title'); return }
-    if (!versionName.trim()) { toast.error('Name the first version'); return }
     if (!file) { toast.error('Choose a pitch PDF'); return }
     if (!isPdf(file)) { toast.error('Choose a PDF file'); return }
 
@@ -191,7 +188,7 @@ export default function EntrepreneurNewRequestPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           team_name: title.trim(),
-          branch_name: versionName.trim(),
+          branch_name: 'Initial pitch',
           cohort_id: selectedTeamId === 'independent' ? null : selectedTeamId,
           file_url: urlData.publicUrl,
           requested_evaluation_mode: lockedMode || evaluationType,
@@ -317,13 +314,9 @@ export default function EntrepreneurNewRequestPage() {
         <SubmissionWizardSurface
           eyebrow="Pitch material"
           title="Create the submission"
-          description="Use the same submission flow for experiments now, and for team workspaces once team selection is added."
         >
-          <form className="space-y-8" onSubmit={handleSubmit}>
-            <SubmissionFormSection
-              title="Submission title"
-              description="Use a clear company or project name so later versions stay grouped together."
-            >
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            <SubmissionFormSection title="Submission title">
               <Input
                 id="title"
                 value={title}
@@ -335,21 +328,14 @@ export default function EntrepreneurNewRequestPage() {
               />
             </SubmissionFormSection>
 
-            <SubmissionFormSection
-              title="Team context"
-              description={
-                teamContexts.length === 0
-                  ? 'You are not in a team yet. This submission will use the system default rubric.'
-                  : 'Choose the team this submission belongs to, or submit independently.'
-              }
-            >
+            <SubmissionFormSection title="Team (optional)">
               <select
                 value={selectedTeamId}
                 onChange={(event) => setSelectedTeamId(event.target.value)}
                 className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
-                aria-label="Team context"
+                aria-label="Select team"
               >
-                <option value="independent">Independent submission - system default rubric</option>
+                <option value="independent">No team — submit independently</option>
                 {teamContexts.map((team) => (
                   <option key={team.team_id} value={team.team_id}>
                     {team.name}
@@ -357,32 +343,17 @@ export default function EntrepreneurNewRequestPage() {
                 ))}
               </select>
               {selectedTeam ? (
-                <p className="mt-3 text-sm font-semibold text-[#454745]">
+                <p className="text-sm font-semibold text-[#454745]">
                   {selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode
-                    ? `This team locks evaluations to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)}.`
-                    : 'This team lets you choose AI, human, or hybrid evaluation.'}
+                    ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.`
+                    : 'You can choose AI, human, or hybrid evaluation.'}
                 </p>
               ) : null}
             </SubmissionFormSection>
 
             <SubmissionFormSection
-              title="First version name"
-              description="Name this first upload directly. It will no longer be auto-named Initial pitch."
-            >
-              <Input
-                id="versionName"
-                value={versionName}
-                onChange={(e) => setVersionName(e.target.value)}
-                placeholder="e.g. Seed deck v1, Demo day draft, Investor version"
-                aria-label="First version name"
-                required
-                className="h-14 rounded-2xl px-5 text-base font-semibold"
-              />
-            </SubmissionFormSection>
-
-            <SubmissionFormSection
               title="Evaluation type"
-              description={lockedMode ? 'This team has locked the evaluation mode.' : 'Pick the review mode now. You will configure the next step after the upload completes.'}
+              description={lockedMode ? `Locked to ${formatEvaluationMode(lockedMode)} by your team.` : undefined}
             >
               <SubmissionOptionCards
                 value={evaluationType}
@@ -402,10 +373,7 @@ export default function EntrepreneurNewRequestPage() {
               />
             </SubmissionFormSection>
 
-            <SubmissionFormSection
-              title="Pitch PDF"
-              description="The first file becomes the initial pitch material for this submission."
-            >
+            <SubmissionFormSection title="Pitch PDF">
               <input
                 ref={inputRef}
                 type="file"
@@ -413,48 +381,34 @@ export default function EntrepreneurNewRequestPage() {
                 className="hidden"
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
               />
-              <SubmissionUploadDropzone
-                title="Choose a PDF"
-                actionLabel="Choose PDF"
-                fileLabel={file ? file.name : undefined}
-                description={
-                  file
-                    ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
-                    : 'Upload one PDF file to start the submission.'
-                }
-                onClick={() => inputRef.current?.click()}
+              <PitchSourceSelector
+                file={file}
+                onSelect={setFile}
+                onUploadClick={() => inputRef.current?.click()}
               />
             </SubmissionFormSection>
 
-            <SubmissionHelperCard
-              title="Example Pitch Text"
-              body="Problem: teams spend too much time reviewing startup decks manually. Solution: an evaluation workspace that turns pitch materials into structured, rubric-backed decisions. Traction: active pilots with incubators, growing reviewer usage, and repeat program adoption."
-            />
-
-            <SubmissionFormSection
-              title="Context notes"
-              description="Add anything the judges should know before they read the deck."
-            >
+            <SubmissionFormSection title="Context notes (optional)">
               <Textarea
                 id="notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Add anything the judges should know about your pitch."
                 aria-label="Context notes"
-                rows={4}
+                rows={3}
                 className="rounded-[24px] px-5 py-4 text-base font-semibold"
               />
             </SubmissionFormSection>
 
-            <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
-              <Button type="submit" disabled={submitting} className="h-14 px-8 text-base">
+            <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
+              <Button type="submit" disabled={submitting} className="h-12 px-8 text-base">
                 {submitting ? 'Uploading...' : 'Continue to evaluation setup'}
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => router.push('/entrepreneur/submissions')}
-                className="h-14 px-8 text-base"
+                className="h-12 px-8 text-base"
               >
                 Cancel
               </Button>

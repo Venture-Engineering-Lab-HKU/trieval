@@ -34,7 +34,6 @@ export async function GET(request: NextRequest) {
       )
     `)
     .eq('user_id', auth.user.id)
-    .eq('role', 'entrepreneur')
 
   const adminRows = await auth.supabase
     .from('cohort_admins')

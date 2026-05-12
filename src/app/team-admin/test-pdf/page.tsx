@@ -43,10 +43,10 @@ export default function TeamAdminTestPdfPage() {
         {/* Header */}
         <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Link href="/team-admin/settings">
+            <Link href="/team-admin/members">
               <Button variant="ghost" size="sm" className="rounded-full h-9 px-4 font-semibold text-[#454745]">
                 <ArrowLeft className="size-4 mr-1.5" />
-                Back to settings
+                Back to my teams
               </Button>
             </Link>
           </div>

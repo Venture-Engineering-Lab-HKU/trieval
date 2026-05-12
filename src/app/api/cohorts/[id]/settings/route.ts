@@ -26,11 +26,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const effective = await getEffectiveCohortSettings(id, auth.supabase)
 
-    // Also fetch raw cohort row for rubric groups list
+    // Also fetch team-owned rubric groups for callers that need a compact payload.
     const { data: cohortRubricGroups } = await auth.supabase
       .from('rubric_groups')
       .select('*')
-      .or(`cohort_id.eq.${id},cohort_id.is.null`)
+      .eq('cohort_id', id)
       .order('created_at', { ascending: true })
 
     return NextResponse.json({
@@ -74,15 +74,12 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
   if (auth.role === 'admin') {
     const forbiddenFields = [
-      'evaluation_prompt_template',
-      'visual_analysis_prompt_template',
       'default_llm_provider',
-      'guidance_prompt',
     ].filter((field) => body[field] !== undefined)
 
     if (forbiddenFields.length > 0) {
       return NextResponse.json(
-        { error: 'Team admins can only manage team rubrics from this endpoint' },
+        { error: 'Team admins cannot manage LLM provider settings' },
         { status: 403 }
       )
     }

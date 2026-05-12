@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   Activity,
   Calendar,
@@ -71,6 +72,8 @@ function decisionColor(d: string) {
 }
 
 export default function TeamAdminAnalyticsPage() {
+  const searchParams = useSearchParams()
+  const cohortId = searchParams.get('cohort_id')
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d' | 'all'>('30d')
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -78,13 +81,15 @@ export default function TeamAdminAnalyticsPage() {
   const fetchData = useCallback(async () => {
     setLoading(true)
     try {
-      const analyticsRes = await authFetch('/api/admin/analytics')
+      const analyticsRes = await authFetch(cohortId ? `/api/admin/analytics?cohort_id=${cohortId}` : '/api/admin/analytics')
       if (!analyticsRes.ok) throw new Error()
       const analytics = await analyticsRes.json()
 
       const decksRes = await authFetch('/api/decks')
       const decksPayload = decksRes.ok ? await decksRes.json() : []
-      const deckIds: string[] = (Array.isArray(decksPayload) ? decksPayload : (decksPayload.data ?? []))
+      const rawDecks = Array.isArray(decksPayload) ? decksPayload : (decksPayload.data ?? [])
+      const deckIds: string[] = rawDecks
+        .filter((d: { cohort_id?: string | null }) => !cohortId || d.cohort_id === cohortId)
         .map((d: { deck_id: string }) => d.deck_id)
 
       if (deckIds.length === 0) {
@@ -194,7 +199,7 @@ export default function TeamAdminAnalyticsPage() {
     } finally {
       setLoading(false)
     }
-  }, [timeRange])
+  }, [cohortId, timeRange])
 
   useEffect(() => {
     void fetchData()
@@ -216,7 +221,9 @@ export default function TeamAdminAnalyticsPage() {
           </div>
         )}
         title="Analytics"
-        description="Evaluation pipeline health, score trends, and criteria performance for your cohort."
+        description={cohortId
+          ? 'Evaluation pipeline health, score trends, and criteria performance for the selected team.'
+          : 'Evaluation pipeline health, score trends, and criteria performance for your cohort.'}
         actions={(
           <AnalyticsRangeTabs
             value={timeRange}

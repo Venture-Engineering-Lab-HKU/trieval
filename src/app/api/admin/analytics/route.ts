@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { getAdminCohortIds } from '@/lib/cohort-utils'
+import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -8,8 +8,15 @@ export async function GET(request: NextRequest) {
 
   // Determine cohort scope
   let cohortIds: string[] | null = null
+  const cohortId = new URL(request.url).searchParams.get('cohort_id')
   if (auth.role !== 'super_admin') {
-    cohortIds = await getAdminCohortIds(auth.user.id, auth.role, auth.supabase)
+    if (cohortId) {
+      const owned = await assertCohortOwnership(cohortId, auth.user.id, auth.supabase)
+      if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      cohortIds = [cohortId]
+    } else {
+      cohortIds = await getAdminCohortIds(auth.user.id, auth.role, auth.supabase)
+    }
     if (!cohortIds?.length) {
       return NextResponse.json({
         totalDecks: 0,
@@ -24,7 +31,6 @@ export async function GET(request: NextRequest) {
     }
   } else {
     // super_admin: optional query param
-    const cohortId = new URL(request.url).searchParams.get('cohort_id')
     cohortIds = cohortId ? [cohortId] : null
   }
 

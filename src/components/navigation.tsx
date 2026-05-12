@@ -25,12 +25,11 @@ const superAdminNavItems = [
 
 const adminNavItems = [
   { href: '/team-admin', label: 'Dashboard' },
-  { href: '/team-admin/members', label: 'My Team' },
+  { href: '/team-admin/members', label: 'My teams' },
   { href: '/team-admin/upload', label: 'Upload' },
   { href: '/team-admin/submissions', label: 'Submissions' },
   { href: '/team-admin/human-assignments', label: 'Human Review' },
   { href: '/team-admin/analytics', label: 'Analytics' },
-  { href: '/team-admin/settings', label: 'Settings' },
 ] as const
 
 const evaluatorNavItems = [
@@ -64,14 +63,27 @@ export function Navigation() {
   const activeRole = profile?.role === 'super_admin'
     ? 'super_admin'
     : profile?.active_role || profile?.role
+
+  // Infer the contextual role from the current URL so that multi-role users
+  // always see the correct nav items regardless of which active_role is stored.
+  const contextualRole: typeof activeRole = (() => {
+    if (!profile) return activeRole
+    if (profile.role === 'super_admin') return 'super_admin'
+    if (pathname.startsWith('/admin')) return 'super_admin'
+    if (pathname.startsWith('/team-admin') && (profile.roles.includes('admin') || profile.roles.includes('team_admin'))) return 'admin'
+    if (pathname.startsWith('/evaluator') && profile.roles.includes('evaluator')) return 'evaluator'
+    if (pathname.startsWith('/entrepreneur') && profile.roles.includes('entrepreneur')) return 'entrepreneur'
+    return activeRole
+  })()
+
   const navItems =
-    activeRole === 'super_admin'
+    contextualRole === 'super_admin'
       ? superAdminNavItems
-      : activeRole === 'admin' || activeRole === 'team_admin'
+      : contextualRole === 'admin' || contextualRole === 'team_admin'
         ? adminNavItems
-        : activeRole === 'evaluator'
+        : contextualRole === 'evaluator'
           ? evaluatorNavItems
-          : activeRole === 'entrepreneur'
+          : contextualRole === 'entrepreneur'
             ? entrepreneurNavItems
             : []
 
@@ -81,6 +93,10 @@ export function Navigation() {
   const isActive = (href: string) => {
     if (href === '/team-admin' || href === '/entrepreneur' || href === '/evaluator' || href === '/admin') {
       return pathname === href
+    }
+
+    if (href === '/team-admin/members' && pathname.startsWith('/team-admin/teams/')) {
+      return true
     }
 
     return pathname === href || pathname.startsWith(`${href}/`)
@@ -160,7 +176,7 @@ export function Navigation() {
             <div className="flex items-center gap-3">
               {profile && profile.role !== 'super_admin' && profile.roles.length > 1 ? (
                 <select
-                  value={activeRole}
+                  value={contextualRole}
                   onChange={(event) => void handleRoleSwitch(event.target.value as AppRole)}
                   disabled={switchingRole}
                   className="hidden h-10 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c] shadow-[rgba(14,15,12,0.04)_0_8px_24px] md:block"

@@ -13,7 +13,7 @@
 .env.local
 # testing
 /coverage
-
+/downloads
 # next.js
 /.next/
 /out/

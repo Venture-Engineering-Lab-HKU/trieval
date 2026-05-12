@@ -137,7 +137,9 @@ export function RubricGroupSelector({
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <BookOpen className="h-4 w-4 text-[#163300] shrink-0" />
-        <span className="text-sm font-semibold text-[#0e0f0c]">Rubric Group</span>
+        <span className="text-sm font-semibold text-[#0e0f0c]">
+          {cohortId ? 'Team rubric' : 'Rubric Group'}
+        </span>
         {activeGroup && (
           <Badge
             variant="outline"
@@ -147,6 +149,12 @@ export function RubricGroupSelector({
           </Badge>
         )}
       </div>
+
+      {cohortId && groups.length === 0 ? (
+        <p className="rounded-[14px] border border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] px-3 py-2 text-xs font-semibold text-[#454745]">
+          This team is using the system default rubric. Edit the criteria below and save to create a team-owned rubric.
+        </p>
+      ) : null}
 
       <div className="flex items-center gap-2">
         {/* Group switcher */}

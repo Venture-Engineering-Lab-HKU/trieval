@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
+import { assertCohortOwnership } from '@/lib/cohort-utils'
 import {
   getPanelName,
   isComparisonGroupJudgeAssignmentMode,
@@ -14,7 +15,7 @@ import {
 } from '@/lib/comparison-track'
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, superAdminOnly())
+  const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
     return auth.response
   }
@@ -23,6 +24,16 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const cohortId = searchParams.get('cohort_id')
+
+    if (auth.role !== 'super_admin') {
+      if (!cohortId) {
+        return NextResponse.json({ error: 'cohort_id is required' }, { status: 400 })
+      }
+      const owned = await assertCohortOwnership(cohortId, auth.user.id, db)
+      if (!owned) {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      }
+    }
 
     let groupsQuery = db
       .from('comparison_groups')

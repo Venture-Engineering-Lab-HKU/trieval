@@ -1,7 +1,7 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { UploadCloud } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { CheckCircle2, FileText, UploadCloud } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type WizardStep = {
@@ -191,7 +191,7 @@ export function SubmissionOptionCards<T extends string>({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              'min-h-[80px] rounded-[22px] border px-5 py-4 text-left transition',
+              'min-h-[64px] rounded-[22px] border px-5 py-3.5 text-left transition',
               active
                 ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
                 : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
@@ -252,6 +252,178 @@ export function SubmissionHelperCard({
     <div className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
       <div className="text-sm font-black uppercase tracking-wide text-[#454745]">{title}</div>
       <div className="mt-3 text-sm font-semibold leading-6 text-[#454745]">{body}</div>
+    </div>
+  )
+}
+
+type ExampleDeck = {
+  label: string
+  description: string
+  filename: string
+}
+
+const EXAMPLE_DECKS: ExampleDeck[] = [
+  {
+    label: 'BlossomTech',
+    description: 'Seed-stage consumer app pitch deck',
+    filename: 'blossomtech.pdf',
+  },
+  {
+    label: 'Abraham Grace Agency',
+    description: 'Co-ideation programme — seed × ideation stage',
+    filename: 'abraham-grace-agency.pdf',
+  },
+  {
+    label: 'Example Pitch',
+    description: 'Full-length investor-ready pitch deck',
+    filename: 'example-pitch-1.pdf',
+  },
+]
+
+export function PitchSourceSelector({
+  file,
+  onSelect,
+  onUploadClick,
+}: {
+  file: File | null
+  onSelect: (file: File) => void
+  onUploadClick: () => void
+}) {
+  const [tab, setTab] = useState<'upload' | 'example'>('upload')
+  const [loadingExample, setLoadingExample] = useState<string | null>(null)
+
+  const handleExampleSelect = async (deck: ExampleDeck) => {
+    if (loadingExample) return
+    setLoadingExample(deck.filename)
+    try {
+      const res = await fetch(`/examples/${deck.filename}`)
+      if (!res.ok) throw new Error('Could not load example')
+      const blob = await res.blob()
+      const f = new File([blob], deck.filename, { type: 'application/pdf' })
+      onSelect(f)
+    } catch {
+      // silently fall back
+    } finally {
+      setLoadingExample(null)
+    }
+  }
+
+  const selectedExample = file
+    ? EXAMPLE_DECKS.find((d) => d.filename === file.name) ?? null
+    : null
+
+  return (
+    <div className="space-y-3">
+      {/* Tab toggle — same card style as SubmissionOptionCards */}
+      <div className="grid grid-cols-2 gap-3">
+        {(['upload', 'example'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setTab(t)}
+            className={cn(
+              'rounded-[22px] border px-5 py-3 text-sm font-black transition',
+              tab === t
+                ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
+                : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+            )}
+          >
+            {t === 'upload' ? 'Upload PDF' : 'Try an example'}
+          </button>
+        ))}
+      </div>
+
+      {/* Upload tab */}
+      {tab === 'upload' && (
+        <button
+          type="button"
+          onClick={onUploadClick}
+          className="flex w-full items-center justify-between gap-4 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] px-6 py-5 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+        >
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
+              <UploadCloud className="size-5 text-[#163300]" />
+            </div>
+            <div className="min-w-0">
+              {file && !selectedExample ? (
+                <>
+                  <p className="truncate text-base font-black text-[#0e0f0c]">{file.name}</p>
+                  <p className="text-sm font-semibold text-[#454745]">
+                    {(file.size / 1024 / 1024).toFixed(2)} MB · Click to replace
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-base font-black text-[#0e0f0c]">Upload your pitch deck</p>
+                  <p className="text-sm font-semibold text-[#454745]">Click to browse or drop a PDF here</p>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="shrink-0 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300]">
+            Choose PDF
+          </div>
+        </button>
+      )}
+
+      {/* Example tab */}
+      {tab === 'example' && (
+        <div className="space-y-2">
+          {EXAMPLE_DECKS.map((deck) => {
+            const isSelected = file?.name === deck.filename
+            const isLoading = loadingExample === deck.filename
+            return (
+              <div
+                key={deck.filename}
+                className={cn(
+                  'flex items-center gap-4 rounded-[22px] border px-5 py-3.5 transition',
+                  isSelected
+                    ? 'border-[#163300] bg-[#9fe870]'
+                    : 'border-[rgba(14,15,12,0.12)] bg-white'
+                )}
+              >
+                <div className="min-w-0 flex-1">
+                  <p className={cn('text-sm font-black', isSelected ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
+                    {deck.label}
+                  </p>
+                  <p className={cn('text-xs font-semibold', isSelected ? 'text-[#163300]/70' : 'text-[#454745]')}>
+                    {deck.description}
+                  </p>
+                </div>
+
+                <a
+                  href={`/examples/${deck.filename}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={cn(
+                    'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-black transition',
+                    isSelected
+                      ? 'border-[#163300]/20 text-[#163300] hover:bg-[#163300]/10'
+                      : 'border-[rgba(14,15,12,0.12)] text-[#454745] hover:border-[#163300] hover:text-[#163300]'
+                  )}
+                >
+                  Preview
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleExampleSelect(deck)}
+                  disabled={!!loadingExample}
+                  className={cn(
+                    'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition',
+                    isSelected
+                      ? 'bg-[#163300] text-[#9fe870]'
+                      : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
+                  )}
+                >
+                  {isLoading ? 'Loading…' : isSelected ? '✓ Selected' : 'Use this'}
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
