@@ -283,8 +283,6 @@ export async function analyzeVideoPitch({
   const prompt = hasTranscript ? buildSynthesisPrompt(priorTranscript!) : VIDEO_ANALYSIS_PROMPT
   const visualPrompt = hasTranscript ? VISUAL_ONLY_PROMPT : VIDEO_ANALYSIS_PROMPT
 
-  let visualRaw: VideoAnalysisNormalizedOutput | undefined
-
   // Step 1: visual-only pass (always)
   const visualResponse = await ai.models.generateContent({
     model,
@@ -304,7 +302,7 @@ export async function analyzeVideoPitch({
   } catch {
     throw new Error('Gemini returned invalid JSON for visual analysis')
   }
-  visualRaw = normalizeVideoAnalysisOutput(visualParsed)
+  const visualRaw = normalizeVideoAnalysisOutput(visualParsed)
 
   // Step 2: synthesis pass when we have a transcript
   let finalOutput: VideoAnalysisNormalizedOutput
