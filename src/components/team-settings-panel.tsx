@@ -19,7 +19,7 @@ import { WeightValidator } from '@/components/weight-validator'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric, RubricGroup } from '@/lib/types'
 
-type TeamSettingsTab = 'workflow' | 'rubric' | 'prompt'
+export type TeamSettingsTab = 'workflow' | 'rubric' | 'prompt'
 
 export type TeamSettingsCohort = {
   cohort_id: string
@@ -33,9 +33,15 @@ export type TeamSettingsCohort = {
 export function TeamSettingsPanel({
   cohort,
   onCohortUpdate,
+  activeTab,
+  onActiveTabChange,
+  hideTabs = false,
 }: {
   cohort: TeamSettingsCohort | null
   onCohortUpdate?: (cohort: TeamSettingsCohort) => void
+  activeTab?: TeamSettingsTab
+  onActiveTabChange?: (tab: TeamSettingsTab) => void
+  hideTabs?: boolean
 }) {
   const [tab, setTab] = useState<TeamSettingsTab>('workflow')
   const [loading, setLoading] = useState(false)
@@ -51,6 +57,12 @@ export function TeamSettingsPanel({
   const [lockedEvaluationMode, setLockedEvaluationMode] = useState<'ai' | 'human' | 'hybrid'>('ai')
   const [submissionOpensAt, setSubmissionOpensAt] = useState('')
   const [submissionClosesAt, setSubmissionClosesAt] = useState('')
+  const selectedTab = activeTab ?? tab
+
+  const selectTab = (nextTab: TeamSettingsTab) => {
+    if (!activeTab) setTab(nextTab)
+    onActiveTabChange?.(nextTab)
+  }
 
   useEffect(() => {
     if (!cohort) return
@@ -336,49 +348,51 @@ export function TeamSettingsPanel({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="inline-flex w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-1">
-          <button
-            type="button"
-            onClick={() => setTab('workflow')}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
-              tab === 'workflow' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-            }`}
-          >
-            <CalendarClock className="size-4" />
-            Workflow
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('rubric')}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
-              tab === 'rubric' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-            }`}
-          >
-            <SlidersHorizontal className="size-4" />
-            Team rubric
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('prompt')}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
-              tab === 'prompt' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-            }`}
-          >
-            <FileText className="size-4" />
-            Prompt
-          </button>
+      {!hideTabs ? (
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="inline-flex w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-1">
+            <button
+              type="button"
+              onClick={() => selectTab('workflow')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
+                selectedTab === 'workflow' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+              }`}
+            >
+              <CalendarClock className="size-4" />
+              Workflow
+            </button>
+            <button
+              type="button"
+              onClick={() => selectTab('rubric')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
+                selectedTab === 'rubric' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+              }`}
+            >
+              <SlidersHorizontal className="size-4" />
+              Team rubric
+            </button>
+            <button
+              type="button"
+              onClick={() => selectTab('prompt')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
+                selectedTab === 'prompt' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+              }`}
+            >
+              <FileText className="size-4" />
+              Prompt
+            </button>
+          </div>
+          <span className="w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-white px-3 py-1.5 text-xs font-black text-[#454745]">
+            {source === 'cohort' ? 'Team rubric active' : 'Using system rubric'}
+          </span>
         </div>
-        <span className="w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-white px-3 py-1.5 text-xs font-black text-[#454745]">
-          {source === 'cohort' ? 'Team rubric active' : 'Using system rubric'}
-        </span>
-      </div>
+      ) : null}
 
       {loading ? (
         <div className="flex min-h-40 items-center justify-center rounded-[22px] bg-[#fbfcf8]">
           <Loader2 className="size-5 animate-spin" />
         </div>
-      ) : tab === 'workflow' ? (
+      ) : selectedTab === 'workflow' ? (
         <div className="space-y-5">
           <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
             <h3 className="text-lg font-black">Evaluation mode</h3>
@@ -460,7 +474,7 @@ export function TeamSettingsPanel({
             Save workflow
           </Button>
         </div>
-      ) : tab === 'rubric' ? (
+      ) : selectedTab === 'rubric' ? (
         <div className="space-y-5">
           <div className="flex flex-col gap-3 rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
             <RubricGroupSelector

@@ -231,6 +231,27 @@ export interface VideoEvidenceTimestamp {
   observation: string
 }
 
+export type TranscriptProvider =
+  | 'groq-whisper'
+  | 'openai-whisper'
+  | 'youtube-captions'
+  | 'loom-native'
+  | 'gemini-audio'
+  | 'none'
+
+export interface VideoTranscriptSegment {
+  start: number
+  end: number
+  text: string
+}
+
+export interface VideoTranscript {
+  text: string
+  provider: TranscriptProvider
+  model: string
+  segments?: VideoTranscriptSegment[]
+}
+
 export interface VideoAnalysisNormalizedOutput {
   summary: string
   problem: string
@@ -245,6 +266,7 @@ export interface VideoAnalysisNormalizedOutput {
   delivery_notes: string[]
   unanswered_questions: string[]
   evidence_timestamps: VideoEvidenceTimestamp[]
+  transcript?: VideoTranscript
 }
 
 // ─────────────────────────────────────────────────────────────

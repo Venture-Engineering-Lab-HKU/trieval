@@ -8,9 +8,9 @@ export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
 
-
-  const { searchParams } = new URL(request.url)
-  const status = searchParams.get('status') ?? 'active'
+  try {
+    const { searchParams } = new URL(request.url)
+    const status = searchParams.get('status') ?? 'active'
 
   let query = auth.supabase
     .from('cohorts')
@@ -27,9 +27,7 @@ export async function GET(request: NextRequest) {
       submission_opens_at,
       submission_closes_at,
       created_at,
-      updated_at,
-      admin_profile:profiles!cohorts_admin_user_id_fkey(full_name, user_id),
-      member_count:cohort_members(count)
+      updated_at
     `)
     .order('created_at', { ascending: false })
 
@@ -49,18 +47,38 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     console.error('[GET /api/cohorts]', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ cohorts: [] })
   }
 
-  // Flatten member count from Supabase count aggregate
-  const cohorts = (data ?? []).map((row: Record<string, unknown>) => ({
+  const rows = data ?? []
+  const cohortIds = rows.map((row) => row.cohort_id).filter(Boolean)
+  const memberCounts = new Map<string, number>()
+
+  if (cohortIds.length > 0) {
+    const { data: members, error: membersError } = await auth.supabase
+      .from('cohort_members')
+      .select('cohort_id')
+      .in('cohort_id', cohortIds)
+
+    if (membersError) {
+      console.error('[GET /api/cohorts member counts]', membersError)
+    } else {
+      for (const member of members ?? []) {
+        memberCounts.set(member.cohort_id, (memberCounts.get(member.cohort_id) ?? 0) + 1)
+      }
+    }
+  }
+
+  const cohorts = rows.map((row) => ({
     ...row,
-    member_count: Array.isArray(row.member_count)
-      ? (row.member_count[0] as { count: number } | undefined)?.count ?? 0
-      : 0,
+    member_count: memberCounts.get(row.cohort_id) ?? 0,
   }))
 
   return NextResponse.json({ cohorts })
+  } catch (error) {
+    console.error('[GET /api/cohorts]', error)
+    return NextResponse.json({ cohorts: [] })
+  }
 }
 
 // POST /api/cohorts — create a new cohort

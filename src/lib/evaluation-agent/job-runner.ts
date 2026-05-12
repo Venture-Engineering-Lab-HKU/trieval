@@ -5,8 +5,9 @@ import {
   type EffectiveEvaluationSettings,
 } from '@/lib/settings-manager'
 import { getEntrepreneurEffectiveEvaluationSettings } from '@/lib/entrepreneur-evaluation-config'
-import type { Judge } from '@/lib/types'
+import type { Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
 import { readDeckWithVision } from './deck-reader'
+import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
 import { selectReviewers } from './judge-selection'
 import {
@@ -21,11 +22,12 @@ import { updateJobProgress } from './progress'
 import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
 import { runReviewerPanel } from './reviewer-panel'
-import type { StartEvaluationInput } from './types'
+import type { DeckEvidence, StartEvaluationInput } from './types'
 
 type DeckRow = {
   deck_id: string
   team_id: string
+  team_name: string
   cohort_id?: string | null
   file_url: string
   status: string
@@ -57,7 +59,7 @@ async function getAgentEvaluationSettings(
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
   const { data, error } = await db
     .from('decks')
-    .select('deck_id, team_id, cohort_id, file_url, status, content_type, submitted_by_user_id')
+    .select('deck_id, team_id, cohort_id, file_url, status, content_type, submitted_by_user_id, teams(team_name)')
     .eq('deck_id', deckId)
     .single()
 
@@ -65,11 +67,63 @@ async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise
     throw new Error('Version not found')
   }
 
-  if ((data.content_type || 'pdf') !== 'pdf') {
-    throw new Error('This evaluation flow currently supports PDF pitch decks')
+  const raw = data as Record<string, unknown>
+  const teamName = (raw.teams as { team_name?: string } | null)?.team_name ?? 'Unknown'
+
+  return { ...raw, team_name: teamName } as DeckRow
+}
+
+type DeckReadResult = { evidence: DeckEvidence; model: string; durationMs: number; rawOutput: unknown }
+
+async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<DeckReadResult> {
+  if ((deck.content_type ?? 'pdf') !== 'video') {
+    return readDeckWithVision({ fileUrl: deck.file_url, displayName: `version-${deck.deck_id}.pdf` })
   }
 
-  return data as DeckRow
+  // For video decks, pull the existing analysis. If not ready, run the pipeline inline.
+  const { data: existing } = await db
+    .from('video_analyses')
+    .select('normalized_output, model_used')
+    .eq('deck_id', deck.deck_id)
+    .maybeSingle()
+
+  let normalizedOutput: VideoAnalysisNormalizedOutput | null =
+    (existing?.normalized_output as VideoAnalysisNormalizedOutput | null) ?? null
+
+  if (!normalizedOutput) {
+    const { runVideoPipeline } = await import('@/lib/video-pipeline')
+    const result = await runVideoPipeline(deck.deck_id, db)
+    normalizedOutput = result.normalizedOutput
+  }
+
+  if (!normalizedOutput) {
+    throw new Error('Video analysis is not yet complete. Please retry in a moment.')
+  }
+
+  const evidence = normalizeDeckEvidence({
+    startup_name: deck.team_name,
+    summary: normalizedOutput.summary,
+    problem: normalizedOutput.problem,
+    solution: normalizedOutput.solution,
+    market: normalizedOutput.market,
+    business_model: normalizedOutput.business_model,
+    traction: normalizedOutput.traction,
+    team: normalizedOutput.team,
+    financials: 'Not stated',
+    ask: 'Not stated',
+    visual_quality: normalizedOutput.delivery_notes.join('; ') || 'Not stated',
+    chart_quality: 'Not stated (video pitch)',
+    strengths: normalizedOutput.strengths,
+    risks: normalizedOutput.risks,
+    missing_information: normalizedOutput.unanswered_questions,
+  })
+
+  return {
+    evidence,
+    model: (existing?.model_used as string | null) ?? 'gemini',
+    durationMs: 0,
+    rawOutput: JSON.stringify(normalizedOutput),
+  }
 }
 
 async function getJudgesByIds(db: SupabaseClient, teamId: string, judgeIds: string[]): Promise<Judge[]> {
@@ -140,10 +194,7 @@ export async function runEvaluationJob(input: {
       step: 'reading_deck',
       status: 'running',
     })
-    const deckRead = await readDeckWithVision({
-      fileUrl: deck.file_url,
-      displayName: `version-${deck.deck_id}.pdf`,
-    })
+    const deckRead = await readEvidenceForDeck(input.db, deck)
 
     let researchEvidence = null
     if (job.mode === 'research') {

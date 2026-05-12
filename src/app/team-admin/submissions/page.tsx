@@ -28,6 +28,8 @@ interface DeckRow {
   requested_evaluation_mode?: ReviewMode | null
   created_at: string
   file_url?: string | null
+  cohort_name?: string | null
+  team_name?: string | null
   teams: { team_name: string } | null
   average_score?: number | null
 }
@@ -46,6 +48,14 @@ function modeLabel(mode?: ReviewMode | null) {
   if (mode === 'human') return 'Human'
   if (mode === 'hybrid') return 'AI + Human'
   return 'AI'
+}
+
+function getTeamName(deck: DeckRow) {
+  return deck.cohort_name || 'Unknown team'
+}
+
+function getSubmissionName(deck: DeckRow) {
+  return deck.team_name || deck.teams?.team_name || deck.branch_name || deck.version || 'Untitled submission'
 }
 
 export default function TeamAdminSubmissionsPage() {
@@ -82,6 +92,10 @@ export default function TeamAdminSubmissionsPage() {
       const matchQuery =
         !q ||
         d.teams?.team_name?.toLowerCase().includes(q) ||
+        d.cohort_name?.toLowerCase().includes(q) ||
+        d.team_name?.toLowerCase().includes(q) ||
+        d.version?.toLowerCase().includes(q) ||
+        d.branch_name?.toLowerCase().includes(q) ||
         d.deck_id.toLowerCase().includes(q)
       return matchStatus && matchQuery
     })
@@ -98,9 +112,10 @@ export default function TeamAdminSubmissionsPage() {
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
       <SubmissionsHero
-        eyebrow="Program Lead"
+        eyebrow="All teams"
         title="Submissions"
         description="Cohort-scoped pitch submissions and evaluation status."
+        tone="dark"
         actions={(
           <Link href="/team-admin/upload">
             <Button className="h-10 rounded-full px-6 font-black">Upload PDF</Button>
@@ -108,6 +123,7 @@ export default function TeamAdminSubmissionsPage() {
         )}
       >
         <SubmissionsStatsGrid
+          tone="dark"
           items={[
             { label: 'Submissions', value: summary.total },
             { label: 'Report ready', value: summary.completed, tone: 'success' },
@@ -126,7 +142,7 @@ export default function TeamAdminSubmissionsPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search team…"
+                placeholder="Search team or submission…"
                 className="h-10 rounded-full pl-10 font-semibold"
               />
             </div>
@@ -168,11 +184,22 @@ export default function TeamAdminSubmissionsPage() {
                         {modeLabel(deck.requested_evaluation_mode)}
                       </Badge>
                     </div>
-                    <div className="mt-1.5 truncate font-black">
-                      {deck.teams?.team_name || 'Untitled submission'}
+                    <div className="mt-2 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-black uppercase tracking-widest text-[#5b5e59]">
+                          Team
+                        </div>
+                        <div className="truncate font-black">{getTeamName(deck)}</div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-black uppercase tracking-widest text-[#5b5e59]">
+                          Submission
+                        </div>
+                        <div className="truncate font-black">{getSubmissionName(deck)}</div>
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-xs font-semibold text-[#454745]">
-                      {new Date(deck.created_at).toLocaleDateString()}
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#454745]">
+                      <span>{new Date(deck.created_at).toLocaleDateString()}</span>
                     </div>
                   </div>
                   <div className="text-lg font-black">

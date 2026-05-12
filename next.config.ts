@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
       'node_modules/pdfjs-dist/**',
     ],
   },
+  // COOP/COEP headers required for ffmpeg.wasm (SharedArrayBuffer)
+  // NOTE: Do not use `next dev --turbopack` — it breaks ffmpeg.wasm WASM loading.
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
+        ],
+      },
+    ]
+  },
 }
 
 export default nextConfig

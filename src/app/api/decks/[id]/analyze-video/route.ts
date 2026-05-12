@@ -8,31 +8,46 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireRole(request, adminRoles())
-  if ('response' in auth) {
-    return auth.response
-  }
+  if ('response' in auth) return auth.response
 
   try {
     const resolvedParams = await params
     const deckId = resolvedParams.id
-    const { ensureVideoAnalysisForDeck } = await import('@/lib/gemini-video')
-    const analysis = await ensureVideoAnalysisForDeck(deckId, auth.supabase)
+
+    const body = await request.json().catch(() => ({}))
+    const force = body?.force === true
+    const whisperProvider = body?.whisper_provider === 'openai' ? 'openai' : undefined
+    const model = typeof body?.model === 'string' ? body.model : undefined
+
+    const { runVideoPipeline } = await import('@/lib/video-pipeline')
+    const result = await runVideoPipeline(deckId, auth.supabase, {
+      force,
+      model,
+      whisperProvider,
+    })
 
     return NextResponse.json({
       success: true,
-      cached: analysis.cached,
-      summary: analysis.summary,
-      evidence_text: analysis.evidenceText,
-      normalized_output: analysis.normalizedOutput,
-      model_used: analysis.modelUsed,
-      gemini_file_name: analysis.geminiFileName,
-      gemini_file_uri: analysis.geminiFileUri,
+      cached: result.cached,
+      summary: result.summary,
+      evidence_text: result.evidenceText,
+      normalized_output: result.normalizedOutput,
+      model_used: result.modelUsed,
+      transcript: result.transcript
+        ? {
+            text: result.transcript.text,
+            provider: result.transcript.provider,
+            model: result.transcript.model,
+            segment_count: result.transcript.segments?.length ?? 0,
+          }
+        : null,
+      visual_raw: result.visualRaw ?? null,
+      gemini_file_name: result.geminiFileName ?? null,
+      gemini_file_uri: result.geminiFileUri ?? null,
     })
   } catch (error) {
     return NextResponse.json(
-      {
-        error: error instanceof Error ? error.message : 'Failed to analyze video',
-      },
+      { error: error instanceof Error ? error.message : 'Failed to analyze video' },
       { status: 500 }
     )
   }

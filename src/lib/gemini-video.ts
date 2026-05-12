@@ -10,6 +10,7 @@ import {
 const DEFAULT_GEMINI_VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || 'gemini-2.5-flash'
 let googleGenAiModulePromise: Promise<typeof import('@google/genai')> | null = null
 
+// Full combined prompt — used when no separate Whisper transcript is available
 const VIDEO_ANALYSIS_PROMPT = [
   'You are analyzing a startup pitch video for downstream venture evaluation.',
   'Focus on the actual claims made in the video, visible slide content, product explanation, market logic, business model, traction, and delivery quality.',
@@ -18,6 +19,34 @@ const VIDEO_ANALYSIS_PROMPT = [
   'Return strictly valid JSON matching the schema.',
   'Include MM:SS timestamps where possible in evidence_timestamps.',
 ].join(' ')
+
+// Visual-only prompt — used when a Whisper transcript is provided separately
+const VISUAL_ONLY_PROMPT = [
+  'You are analyzing a startup pitch video for downstream venture evaluation.',
+  'Focus ONLY on what is VISIBLE: slide text, charts, graphs, product UI screenshots, on-screen numbers, and visual layout.',
+  'Do NOT attempt to transcribe speech — a separate transcript will be provided.',
+  'Do not invent missing facts.',
+  'If information is absent, return "Not stated" for strings and [] for lists.',
+  'Return strictly valid JSON matching the schema.',
+  'Include MM:SS timestamps in evidence_timestamps for every significant visual observation.',
+].join(' ')
+
+function buildSynthesisPrompt(transcript: string): string {
+  return [
+    'You are synthesizing a startup pitch video analysis for venture evaluation.',
+    'You have two evidence sources:',
+    '1. A speech transcript (from Whisper ASR) capturing everything the presenter said.',
+    '2. A visual analysis (from Gemini) capturing slide content, on-screen text, and visual observations.',
+    'Combine BOTH sources. Do not discard information from either channel.',
+    'Prefer the transcript for spoken claims and the visual analysis for slide data.',
+    'Do not invent missing facts. Return "Not stated" for strings and [] for lists when absent.',
+    'Return strictly valid JSON matching the schema.',
+    'Include MM:SS timestamps in evidence_timestamps for key moments from either channel.',
+    '',
+    '=== SPEECH TRANSCRIPT ===',
+    transcript,
+  ].join(' ')
+}
 
 const VIDEO_ANALYSIS_SCHEMA = {
   type: 'object',
@@ -82,6 +111,10 @@ type AnalyzeVideoPitchInput = {
   mimeType?: string | null
   originalFilename?: string | null
   model?: string
+  // When provided, Gemini runs in visual-only mode and uses this transcript for synthesis
+  priorTranscript?: string | null
+  // Override to a direct CDN URL (e.g. Loom CDN) instead of the normalizedSourceUrl for Gemini
+  cdnOverrideUrl?: string | null
 }
 
 type AnalyzeVideoPitchResult = {
@@ -93,6 +126,7 @@ type AnalyzeVideoPitchResult = {
   summary: string
   geminiFileName?: string
   geminiFileUri?: string
+  visualRaw?: VideoAnalysisNormalizedOutput
 }
 
 type EnsureVideoAnalysisOptions = {
@@ -199,6 +233,8 @@ export async function analyzeVideoPitch({
   mimeType,
   originalFilename,
   model = DEFAULT_GEMINI_VIDEO_MODEL,
+  priorTranscript,
+  cdnOverrideUrl,
 }: AnalyzeVideoPitchInput): Promise<AnalyzeVideoPitchResult> {
   const ai = await getGeminiClient()
   const { createPartFromUri, createUserContent } = await loadGoogleGenAi()
@@ -208,10 +244,27 @@ export async function analyzeVideoPitch({
   let videoPart: ReturnType<typeof createPartFromUri>
 
   if (sourceType === 'external_url' && provider === 'youtube') {
+    // YouTube: Gemini accepts the URL natively, no download needed
     videoPart = createPartFromUri(normalizedSourceUrl, mimeType || 'video/*')
+  } else if (cdnOverrideUrl) {
+    // Loom CDN URL or any pre-signed HTTPS URL: try Gemini external URL first.
+    // Falls back to Files API upload if the direct URL doesn't work.
+    try {
+      videoPart = createPartFromUri(cdnOverrideUrl, mimeType || 'video/mp4')
+    } catch {
+      const uploadedFile = await uploadRemoteVideo(ai, cdnOverrideUrl, mimeType, originalFilename)
+      if (!uploadedFile.uri || !uploadedFile.mimeType) {
+        throw new Error('Gemini upload finished without a usable file URI')
+      }
+      geminiFileName = uploadedFile.name
+      geminiFileUri = uploadedFile.uri
+      videoPart = createPartFromUri(uploadedFile.uri, uploadedFile.mimeType)
+    }
   } else {
     if (sourceType === 'external_url' && !isSupportedExternalVideoProvider(provider)) {
-      throw new Error('Only YouTube and direct video file URLs are supported right now')
+      throw new Error(
+        'Unsupported video URL. Please provide a YouTube link, a Loom link, or upload the video file directly.'
+      )
     }
 
     const uploadedFile = await uploadRemoteVideo(ai, sourceUrl, mimeType, originalFilename)
@@ -225,40 +278,78 @@ export async function analyzeVideoPitch({
     videoPart = createPartFromUri(uploadedFile.uri, uploadedFile.mimeType)
   }
 
-  const response = await ai.models.generateContent({
+  // Choose prompt based on whether a Whisper transcript was pre-computed
+  const hasTranscript = typeof priorTranscript === 'string' && priorTranscript.trim().length > 0
+  const prompt = hasTranscript ? buildSynthesisPrompt(priorTranscript!) : VIDEO_ANALYSIS_PROMPT
+  const visualPrompt = hasTranscript ? VISUAL_ONLY_PROMPT : VIDEO_ANALYSIS_PROMPT
+
+  let visualRaw: VideoAnalysisNormalizedOutput | undefined
+
+  // Step 1: visual-only pass (always)
+  const visualResponse = await ai.models.generateContent({
     model,
-    contents: createUserContent([videoPart, VIDEO_ANALYSIS_PROMPT]),
+    contents: createUserContent([videoPart, visualPrompt]),
     config: {
       responseMimeType: 'application/json',
       responseJsonSchema: VIDEO_ANALYSIS_SCHEMA,
     },
   })
 
-  const responseText = response.text?.trim()
+  const visualText = visualResponse.text?.trim()
+  if (!visualText) throw new Error('Gemini returned an empty visual analysis response')
 
-  if (!responseText) {
-    throw new Error('Gemini returned an empty response for the video analysis')
-  }
-
-  let parsedResponse: unknown
-
+  let visualParsed: unknown
   try {
-    parsedResponse = JSON.parse(responseText)
+    visualParsed = JSON.parse(visualText)
   } catch {
-    throw new Error('Gemini returned invalid JSON for the video analysis')
+    throw new Error('Gemini returned invalid JSON for visual analysis')
   }
+  visualRaw = normalizeVideoAnalysisOutput(visualParsed)
 
-  const normalizedOutput = normalizeVideoAnalysisOutput(parsedResponse)
+  // Step 2: synthesis pass when we have a transcript
+  let finalOutput: VideoAnalysisNormalizedOutput
+  let promptUsed: string
+  let rawResponse: Record<string, unknown>
+
+  if (hasTranscript) {
+    const synthResponse = await ai.models.generateContent({
+      model,
+      contents: createUserContent([videoPart, prompt]),
+      config: {
+        responseMimeType: 'application/json',
+        responseJsonSchema: VIDEO_ANALYSIS_SCHEMA,
+      },
+    })
+
+    const synthText = synthResponse.text?.trim()
+    if (!synthText) throw new Error('Gemini returned an empty synthesis response')
+
+    let synthParsed: unknown
+    try {
+      synthParsed = JSON.parse(synthText)
+    } catch {
+      throw new Error('Gemini returned invalid JSON for synthesis')
+    }
+
+    finalOutput = normalizeVideoAnalysisOutput(synthParsed)
+    promptUsed = prompt
+    rawResponse = JSON.parse(JSON.stringify(synthResponse)) as Record<string, unknown>
+  } else {
+    finalOutput = visualRaw
+    promptUsed = VIDEO_ANALYSIS_PROMPT
+    rawResponse = JSON.parse(JSON.stringify(visualResponse)) as Record<string, unknown>
+  }
 
   return {
     modelUsed: model,
-    promptUsed: VIDEO_ANALYSIS_PROMPT,
-    rawResponse: JSON.parse(JSON.stringify(response)) as Record<string, unknown>,
-    normalizedOutput,
-    evidenceText: formatVideoEvidenceText(normalizedOutput),
-    summary: normalizedOutput.summary,
+    promptUsed,
+    rawResponse,
+    normalizedOutput: finalOutput,
+    evidenceText: formatVideoEvidenceText(finalOutput),
+    summary: finalOutput.summary,
     geminiFileName,
     geminiFileUri,
+    visualRaw,
   }
 }
 
@@ -358,6 +449,8 @@ export async function ensureVideoAnalysisForDeck(
         summary: analysis.summary,
         gemini_file_name: analysis.geminiFileName,
         gemini_file_uri: analysis.geminiFileUri,
+        gemini_visual_raw: analysis.visualRaw ?? null,
+        synthesis_prompt: analysis.promptUsed,
         error_message: null,
         updated_at: new Date().toISOString(),
         completed_at: new Date().toISOString(),

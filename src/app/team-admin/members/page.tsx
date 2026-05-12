@@ -1,52 +1,69 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, Plus, Users } from 'lucide-react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { ArrowUpRight, Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import {
-  TeamManagementEmptyState,
-  TeamManagementHero,
-  TeamManagementSection,
-  TeamManagementShell,
-  TeamManagementStats,
-} from '@/components/team-management'
+import { useRequireRole } from '@/hooks/use-require-role'
+import { fetchTeamAdminCohorts, type TeamAdminCohortRow } from '@/lib/team-admin-cohorts-client'
 
-type CohortInfo = {
-  cohort_id: string
-  name: string
-  description?: string | null
-  member_count?: number
-  submission_opens_at?: string | null
-  submission_closes_at?: string | null
-}
+function TeamRowCard({ cohort }: { cohort: TeamAdminCohortRow }) {
+  const description = cohort.description?.trim()
 
-async function fetchMyCohorts(): Promise<CohortInfo[]> {
-  const res = await authFetch('/api/cohorts')
-  if (!res.ok) return []
-  const payload = await res.json()
-  return payload.cohorts ?? payload.data ?? []
+  return (
+    <Link href={`/team-admin/teams/${cohort.cohort_id}`} className="group block">
+      <article className="overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-[rgba(14,15,12,0.08)_0_16px_40px]">
+        <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_130px_auto] lg:items-center">
+          <div className="min-w-0">
+            <h2 className="truncate text-xl font-black">{cohort.name}</h2>
+            {description ? (
+              <p className="mt-2 truncate text-sm font-semibold text-[#454745]">
+                {description}
+              </p>
+            ) : null}
+          </div>
+
+          <div>
+            <div className="text-xs font-bold uppercase text-[#454745]">Members</div>
+            <div className="mt-1 text-sm font-black">
+              {cohort.member_count ?? 0} {(cohort.member_count ?? 0) === 1 ? 'member' : 'members'}
+            </div>
+          </div>
+
+          <div className="justify-self-start lg:justify-self-end">
+            <div className="grid size-11 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
+              <ArrowUpRight className="size-5" />
+            </div>
+          </div>
+        </div>
+      </article>
+    </Link>
+  )
 }
 
 export default function TeamAdminMembersPage() {
-  const [cohorts, setCohorts] = useState<CohortInfo[]>([])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'team_admin'])
+  const [cohorts, setCohorts] = useState<TeamAdminCohortRow[]>([])
   const [loading, setLoading] = useState(true)
   const [newTeamName, setNewTeamName] = useState('')
   const [newTeamDescription, setNewTeamDescription] = useState('')
   const [creatingTeam, setCreatingTeam] = useState(false)
+  const [showCreateModal, setShowCreateModal] = useState(false)
 
   useEffect(() => {
+    if (!authorized) return
     void load()
-  }, [])
+  }, [authorized])
 
   const load = async () => {
     setLoading(true)
     try {
-      setCohorts(await fetchMyCohorts())
+      setCohorts(await fetchTeamAdminCohorts())
     } catch (error) {
       console.error(error)
       toast.error('Failed to load teams')
@@ -55,7 +72,7 @@ export default function TeamAdminMembersPage() {
     }
   }
 
-  const createTeam = async (event: React.FormEvent<HTMLFormElement>) => {
+  const createTeam = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!newTeamName.trim()) return
 
@@ -74,6 +91,7 @@ export default function TeamAdminMembersPage() {
       if (!res.ok) throw new Error(payload.error || 'Failed to create team')
       setNewTeamName('')
       setNewTeamDescription('')
+      setShowCreateModal(false)
       toast.success('Team created')
       await load()
     } catch (error) {
@@ -88,86 +106,118 @@ export default function TeamAdminMembersPage() {
     members: cohorts.reduce((sum, cohort) => sum + (cohort.member_count ?? 0), 0),
   }), [cohorts])
 
+  if (checking) return <PageLoader label="Loading teams" />
+  if (!authorized) return null
   if (loading) return <PageLoader label="Loading teams" />
 
   return (
-    <TeamManagementShell>
-      <TeamManagementHero
-        eyebrow="Program Lead"
-        title="My teams"
-        description="Create a team here, then open a dedicated full-page team center for settings, members, analytics, and team activity."
-      >
-        <TeamManagementStats
-          items={[
-            { label: 'Managed teams', value: totals.teams },
-            { label: 'Total members', value: totals.members },
-          ]}
-          columnsClassName="sm:grid-cols-2"
-        />
-      </TeamManagementHero>
-
-      <TeamManagementSection title="Create team" description="Set up a new team workspace before inviting members or collecting submissions.">
-        <form onSubmit={createTeam} className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_auto]">
-          <Input
-            value={newTeamName}
-            onChange={(event) => setNewTeamName(event.target.value)}
-            placeholder="Team name"
-            className="h-11 rounded-full font-semibold"
-            required
-          />
-          <Input
-            value={newTeamDescription}
-            onChange={(event) => setNewTeamDescription(event.target.value)}
-            placeholder="Description optional"
-            className="h-11 rounded-full font-semibold"
-          />
-          <Button type="submit" disabled={creatingTeam || !newTeamName.trim()} className="h-11 rounded-full px-6 font-black">
-            <Plus className="size-4" />
-            {creatingTeam ? 'Creating...' : 'Create team'}
-          </Button>
-        </form>
-      </TeamManagementSection>
-
-      <TeamManagementSection title="Team list" description="Open a team to manage it on its own page.">
-        {cohorts.length === 0 ? (
-          <TeamManagementEmptyState
-            title="No teams yet"
-            description="Create your first team to start managing workflow, rubric, prompt, members, and analytics."
-          />
-        ) : (
-          <div className="grid gap-3 lg:grid-cols-2">
-            {cohorts.map((cohort) => (
-              <Link
-                key={cohort.cohort_id}
-                href={`/team-admin/teams/${cohort.cohort_id}`}
-                className="group rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5 transition hover:border-[#9fe870] hover:bg-white"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-3">
-                      <div className="grid size-11 place-items-center rounded-full bg-[#e2f6d5]">
-                        <Users className="size-5 text-[#163300]" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="truncate text-lg font-black">{cohort.name}</div>
-                        <div className="text-xs font-semibold text-[#454745]">
-                          {cohort.member_count ?? 0} members
-                        </div>
-                      </div>
-                    </div>
-                    {cohort.description ? (
-                      <p className="mt-4 text-sm font-semibold leading-6 text-[#454745]">
-                        {cohort.description}
-                      </p>
-                    ) : null}
-                  </div>
-                  <ArrowRight className="size-5 shrink-0 text-[#454745] transition group-hover:text-[#163300]" />
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <main className="mx-auto w-full max-w-[1680px] space-y-4">
+        <header className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-4 md:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-center gap-5">
+              <h1 className="shrink-0 text-3xl font-black leading-none md:text-4xl">My teams</h1>
+              <div className="hidden h-9 w-px bg-[rgba(14,15,12,0.10)] md:block" />
+              <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2">
+                <div className="rounded-[16px] bg-[#f6f8f3] px-3 py-2">
+                  <dt className="text-[10px] font-black uppercase tracking-wide text-[#545752]">Teams</dt>
+                  <dd className="mt-0.5 text-lg font-black leading-none">{totals.teams}</dd>
                 </div>
-              </Link>
-            ))}
+                <div className="rounded-[16px] bg-[#f6f8f3] px-3 py-2">
+                  <dt className="text-[10px] font-black uppercase tracking-wide text-[#545752]">Members</dt>
+                  <dd className="mt-0.5 text-lg font-black leading-none">{totals.members}</dd>
+                </div>
+              </dl>
+            </div>
+            <Button type="button" onClick={() => setShowCreateModal(true)}>
+              <Plus className="size-4" />
+              New team
+            </Button>
           </div>
-        )}
-      </TeamManagementSection>
-    </TeamManagementShell>
+        </header>
+
+        <section>
+          {cohorts.length === 0 ? (
+            <div className="rounded-[30px] border border-dashed border-[rgba(14,15,12,0.18)] bg-white px-6 py-12 text-center">
+              <h2 className="text-xl font-black">No teams yet</h2>
+              <div className="mt-5">
+                <Button type="button" onClick={() => setShowCreateModal(true)}>
+                  <Plus className="size-4" />
+                  New team
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-4">
+              {cohorts.map((cohort) => (
+                <TeamRowCard key={cohort.cohort_id} cohort={cohort} />
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+
+      {showCreateModal ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="create-team-title"
+          onClick={() => setShowCreateModal(false)}
+        >
+          <form
+            onSubmit={createTeam}
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-[620px] overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white shadow-[rgba(14,15,12,0.24)_0_28px_80px]"
+          >
+            <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-5 py-4">
+              <h2 id="create-team-title" className="text-2xl font-black">New team</h2>
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(false)}
+                className="grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] transition hover:bg-[#e2f6d5]"
+                aria-label="Close"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="grid gap-4 p-5">
+              <Input
+                value={newTeamName}
+                onChange={(event) => setNewTeamName(event.target.value)}
+                placeholder="Team name"
+                className="h-12 rounded-[10px] px-4 font-semibold"
+                disabled={creatingTeam}
+                autoFocus
+                required
+              />
+              <Textarea
+                value={newTeamDescription}
+                onChange={(event) => setNewTeamDescription(event.target.value)}
+                placeholder="Description (optional)"
+                className="min-h-[132px] resize-y rounded-[10px] px-4 py-3 text-sm font-semibold leading-6 shadow-xs"
+                disabled={creatingTeam}
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 border-t border-[rgba(14,15,12,0.10)] bg-[#f6f8f3] px-5 py-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowCreateModal(false)}
+                disabled={creatingTeam}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={creatingTeam || !newTeamName.trim()}>
+                <Plus className="size-4" />
+                {creatingTeam ? 'Creating...' : 'Create'}
+              </Button>
+            </div>
+          </form>
+        </div>
+      ) : null}
+    </div>
   )
 }

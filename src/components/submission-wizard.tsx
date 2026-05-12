@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { CheckCircle2, FileText, UploadCloud } from 'lucide-react'
+import { CheckCircle2, FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type WizardStep = {
@@ -423,6 +423,236 @@ export function PitchSourceSelector({
             )
           })}
         </div>
+      )}
+    </div>
+  )
+}
+
+// ─── VideoSourceSelector ──────────────────────────────────────────────────────
+
+export type VideoSource =
+  | { kind: 'url'; url: string }
+  | { kind: 'file'; file: File; audioBlob: Blob | null }
+  | null
+
+type AudioExtractionState =
+  | { phase: 'idle' }
+  | { phase: 'loading' }
+  | { phase: 'extracting'; progress: number }
+  | { phase: 'done'; sizeKb: number }
+  | { phase: 'error' }
+
+function detectUrlProvider(url: string): 'youtube' | 'loom' | null {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    if (host.includes('youtube.com') || host === 'youtu.be') return 'youtube'
+    if (host.includes('loom.com')) return 'loom'
+  } catch { /* ignore */ }
+  return null
+}
+
+export function VideoSourceSelector({
+  value,
+  onChange,
+  onFileInputRef,
+  onExtractingChange,
+}: {
+  value: VideoSource
+  onChange: (v: VideoSource) => void
+  onFileInputRef?: (el: HTMLInputElement | null) => void
+  onExtractingChange?: (extracting: boolean) => void
+}) {
+  const [tab, setTab] = useState<'url' | 'file'>('url')
+  const [urlInput, setUrlInput] = useState(value?.kind === 'url' ? value.url : '')
+  const [audioState, setAudioState] = useState<AudioExtractionState>({ phase: 'idle' })
+
+  const provider = detectUrlProvider(urlInput)
+
+  const providerBadge = provider === 'youtube'
+    ? { label: 'YouTube', color: 'bg-red-50 text-red-700' }
+    : provider === 'loom'
+      ? { label: 'Loom', color: 'bg-violet-50 text-violet-700' }
+      : urlInput.startsWith('http')
+        ? { label: 'Direct URL', color: 'bg-[#e2f6d5] text-[#163300]' }
+        : null
+
+  const handleUrlChange = (raw: string) => {
+    setUrlInput(raw)
+    if (raw.trim()) {
+      onChange({ kind: 'url', url: raw.trim() })
+    } else {
+      onChange(null)
+    }
+  }
+
+  const handleFileSelect = async (file: File) => {
+    setAudioState({ phase: 'loading' })
+    onExtractingChange?.(true)
+    onChange({ kind: 'file', file, audioBlob: null })
+
+    try {
+      const { extractAudioFromVideo } = await import('@/lib/audio-extractor')
+      const blob = await extractAudioFromVideo(file, {
+        onProgress: ({ phase, ratio }) => {
+          if (phase === 'loading') setAudioState({ phase: 'loading' })
+          else if (phase === 'extracting') setAudioState({ phase: 'extracting', progress: Math.round(ratio * 100) })
+        },
+      })
+      setAudioState({ phase: 'done', sizeKb: Math.round(blob.size / 1024) })
+      onExtractingChange?.(false)
+      onChange({ kind: 'file', file, audioBlob: blob })
+    } catch {
+      setAudioState({ phase: 'error' })
+      onExtractingChange?.(false)
+      onChange({ kind: 'file', file, audioBlob: null })
+    }
+  }
+
+  const clearFile = () => {
+    setAudioState({ phase: 'idle' })
+    onChange(null)
+  }
+
+  const currentFile = value?.kind === 'file' ? value.file : null
+
+  return (
+    <div className="space-y-3">
+      {/* Tab toggle */}
+      <div className="grid grid-cols-2 gap-3">
+        {(['url', 'file'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => { setTab(t); onChange(null); setUrlInput(''); setAudioState({ phase: 'idle' }) }}
+            className={cn(
+              'rounded-[22px] border px-5 py-3 text-sm font-black transition',
+              tab === t
+                ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
+                : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+            )}
+          >
+            {t === 'url' ? 'Paste a link' : 'Upload a file'}
+          </button>
+        ))}
+      </div>
+
+      {/* URL tab */}
+      {tab === 'url' && (
+        <div className="space-y-2 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] px-6 py-5">
+          <div className="flex items-center gap-2">
+            <Link2 className="size-4 shrink-0 text-[#454745]" />
+            <span className="text-sm font-black text-[#0e0f0c]">Video URL</span>
+            {providerBadge && (
+              <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-black', providerBadge.color)}>
+                {providerBadge.label}
+              </span>
+            )}
+          </div>
+          <input
+            type="url"
+            value={urlInput}
+            onChange={(e) => handleUrlChange(e.target.value)}
+            placeholder="https://www.youtube.com/watch?v=… or https://www.loom.com/share/…"
+            className="w-full rounded-[14px] border border-[rgba(14,15,12,0.14)] bg-white px-4 py-3 font-mono text-sm font-semibold text-[#0e0f0c] outline-none focus:border-[#9fe870] focus:ring-2 focus:ring-[#9fe870]/30"
+          />
+          <p className="text-xs font-semibold text-[#454745]">
+            YouTube and Loom links are analyzed natively. Direct mp4/mov URLs are also supported.
+          </p>
+        </div>
+      )}
+
+      {/* File tab */}
+      {tab === 'file' && (
+        <>
+          <input
+            type="file"
+            accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+            className="hidden"
+            ref={onFileInputRef}
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFileSelect(f) }}
+          />
+
+          {!currentFile ? (
+            <button
+              type="button"
+              onClick={() => (document.querySelector('input[accept*="video"]') as HTMLInputElement | null)?.click()}
+              className="flex w-full items-center justify-between gap-4 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.24)] bg-[#fbfcf8] px-6 py-5 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+            >
+              <div className="flex min-w-0 items-center gap-4">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
+                  <Film className="size-5 text-[#163300]" />
+                </div>
+                <div>
+                  <p className="text-base font-black text-[#0e0f0c]">Upload your pitch video</p>
+                  <p className="text-sm font-semibold text-[#454745]">mp4, mov, webm · audio extracted in browser</p>
+                </div>
+              </div>
+              <div className="shrink-0 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300]">
+                Choose file
+              </div>
+            </button>
+          ) : (
+            <div className="rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-6 py-5">
+              {/* File row */}
+              <div className="flex items-center gap-3">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
+                  <Film className="size-5 text-[#163300]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-base font-black text-[#0e0f0c]">{currentFile.name}</p>
+                  <p className="text-sm font-semibold text-[#454745]">
+                    {(currentFile.size / 1024 / 1024).toFixed(1)} MB
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearFile}
+                  className="grid size-8 shrink-0 place-items-center rounded-full text-[#454745] hover:bg-[#e2e8e0] hover:text-[#0e0f0c]"
+                  aria-label="Remove file"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+
+              {/* Audio extraction status */}
+              <div className="mt-4 rounded-[16px] bg-white px-4 py-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-black text-[#0e0f0c]">Audio extraction</span>
+                  <span className={cn(
+                    'text-xs font-black',
+                    audioState.phase === 'done' ? 'text-[#163300]'
+                      : audioState.phase === 'error' ? 'text-red-500'
+                        : 'text-[#454745]'
+                  )}>
+                    {audioState.phase === 'idle' && 'Pending'}
+                    {audioState.phase === 'loading' && 'Loading ffmpeg…'}
+                    {audioState.phase === 'extracting' && `${audioState.progress}%`}
+                    {audioState.phase === 'done' && `Done · ${audioState.sizeKb} KB`}
+                    {audioState.phase === 'error' && 'Failed — visual only'}
+                  </span>
+                </div>
+                {audioState.phase === 'extracting' && (
+                  <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#e2e8e0]">
+                    <div
+                      className="h-full rounded-full bg-[#9fe870] transition-all duration-300"
+                      style={{ width: `${audioState.progress}%` }}
+                    />
+                  </div>
+                )}
+                {audioState.phase === 'done' && (
+                  <p className="mt-1 text-xs font-semibold text-[#454745]">
+                    Audio track extracted. Whisper will transcribe speech; Gemini will read the slides.
+                  </p>
+                )}
+                {audioState.phase === 'error' && (
+                  <p className="mt-1 text-xs font-semibold text-[#454745]">
+                    Extraction failed — Gemini will still analyse visuals and audio natively.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   )

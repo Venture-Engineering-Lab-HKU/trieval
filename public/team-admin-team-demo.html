@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Admin Control Room Demo</title>
+  <style>
+    :root {
+      --ink: #0e0f0c;
+      --muted: #5b5f57;
+      --line: rgba(14, 15, 12, 0.12);
+      --paper: #fbfcf8;
+      --panel: #ffffff;
+      --lime: #9fe870;
+      --lime-soft: #e2f6d5;
+      --amber: #fff1b8;
+      --red: #ffe1df;
+      --blue: #dff3ff;
+      --shadow: 0 24px 70px rgba(14, 15, 12, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(159, 232, 112, 0.28), transparent 30%),
+        radial-gradient(circle at 92% 16%, rgba(223, 243, 255, 0.82), transparent 28%),
+        linear-gradient(135deg, #f7f8f1 0%, #fbfcf8 45%, #eef2e9 100%);
+      color: var(--ink);
+      font-family: ui-sans-serif, "Avenir Next", "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .shell {
+      margin: 0 auto;
+      max-width: 1760px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.76);
+      padding: 12px 14px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(14, 15, 12, 0.06);
+    }
+
+    .crumb {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .back {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #f3f5ee;
+      padding: 4px;
+    }
+
+    .tab {
+      cursor: pointer;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .tab.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      padding: 10px 14px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .btn.primary {
+      border-color: #163300;
+      background: var(--lime);
+      color: #163300;
+    }
+
+    .view {
+      display: none;
+      padding-top: 14px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) 460px;
+      gap: 14px;
+    }
+
+    .hero-main {
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(159, 232, 112, 0.42), transparent 34%),
+        linear-gradient(135deg, #0e0f0c 0%, #1d2617 54%, #334521 100%);
+      padding: 28px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main:after {
+      position: absolute;
+      right: -110px;
+      bottom: -170px;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      content: "";
+    }
+
+    .label {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 7px 10px;
+      color: rgba(255, 255, 255, 0.70);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 22px 0 0;
+      max-width: 900px;
+      font-size: clamp(46px, 7vw, 96px);
+      font-weight: 1000;
+      letter-spacing: -0.075em;
+      line-height: 0.88;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.7;
+    }
+
+    .hero-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .dark-stat {
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 16px;
+    }
+
+    .dark-stat strong {
+      display: block;
+      color: #fff;
+      font-size: 34px;
+      font-weight: 1000;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .dark-stat span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .mission {
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      background: var(--panel);
+      padding: 22px;
+      box-shadow: 0 18px 60px rgba(14, 15, 12, 0.06);
+    }
+
+    .mission h2,
+    .card h2,
+    .section-title h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 1000;
+      letter-spacing: -0.035em;
+    }
+
+    .mission-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mission-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      border-radius: 22px;
+      background: #f5f7f1;
+      padding: 12px;
+    }
+
+    .mission-item .dot {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #163300;
+      font-weight: 1000;
+    }
+
+    .mission-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .mission-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .state {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .state.good {
+      background: var(--lime-soft);
+      color: #163300;
+    }
+
+    .state.warn {
+      background: var(--amber);
+      color: #614900;
+    }
+
+    .state.bad {
+      background: var(--red);
+      color: #8a1f1f;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .analysis-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(420px, 0.9fr);
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--panel);
+      padding: 22px;
+      box-shadow: 0 14px 48px rgba(14, 15, 12, 0.055);
+    }
+
+    .card.flush {
+      padding: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sub {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 760;
+      line-height: 1.55;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      border-radius: 24px;
+      background: var(--panel);
+      padding: 16px;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .metric.hot {
+      background: var(--lime);
+      color: #163300;
+      box-shadow: none;
+    }
+
+    .metric .k {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .metric.hot .k {
+      color: rgba(22, 51, 0, 0.72);
+    }
+
+    .metric .v {
+      margin-top: 8px;
+      font-size: 31px;
+      font-weight: 1000;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .metric .d {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 820;
+    }
+
+    .chart-frame {
+      border-radius: 24px;
+      background: #f5f7f1;
+      padding: 14px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.9fr) minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .bar-row .track {
+      overflow: hidden;
+      height: 12px;
+      border-radius: 999px;
+      background: #e8ebe1;
+    }
+
+    .bar-row .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ink), var(--lime));
+    }
+
+    .bar-row .score {
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    th {
+      padding: 0 12px 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 950;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      background: #f5f7f1;
+      padding: 13px 12px;
+      font-size: 13px;
+      font-weight: 820;
+    }
+
+    td:first-child {
+      border-radius: 18px 0 0 18px;
+      font-weight: 1000;
+    }
+
+    td:last-child {
+      border-radius: 0 18px 18px 0;
+    }
+
+    .mini {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 760;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      min-width: 58px;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--ink);
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 1000;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 14px;
+      padding-top: 14px;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 92px;
+      align-self: start;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--panel);
+      padding: 12px;
+    }
+
+    .side-nav button {
+      display: flex;
+      width: 100%;
+      cursor: pointer;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      padding: 13px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 950;
+      text-align: left;
+    }
+
+    .side-nav button.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #f7f8f4;
+      padding: 13px 14px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 760;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 136px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rubric-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #f7f8f4;
+      padding: 14px;
+    }
+
+    .rubric-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 1000;
+    }
+
+    .likert {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .likert span {
+      display: grid;
+      height: 28px;
+      place-items: center;
+      border-radius: 999px;
+      background: #e8ebe1;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .likert span.on {
+      background: var(--lime);
+      color: #163300;
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .person-card {
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: #f7f8f4;
+      padding: 16px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 1000;
+    }
+
+    .person-card h3 {
+      margin: 12px 0 0;
+      font-size: 17px;
+      font-weight: 1000;
+      letter-spacing: -0.02em;
+    }
+
+    .person-card p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+      line-height: 1.5;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .analysis-grid,
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-row,
+      .hero-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .side-nav {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 10px;
+      }
+
+      .topbar {
+        position: static;
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .tabs {
+        overflow-x: auto;
+      }
+
+      .metric-row,
+      .hero-strip,
+      .two,
+      .three,
+      .form-grid,
+      .rubric-grid,
+      .person-grid,
+      .split-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 760px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="shell">
+      <nav class="topbar" aria-label="Team prototype navigation">
+        <div class="crumb">
+          <a class="back" href="#" aria-label="Back">←</a>
+          <span>My teams / HKU Co-Ideation 2026</span>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-view="analysis" type="button">Analysis</button>
+          <button class="tab" data-view="submissions" type="button">Submissions</button>
+          <button class="tab" data-view="members" type="button">Members</button>
+          <button class="tab" data-view="settings" type="button">Settings</button>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button">Export CSV</button>
+          <button class="btn primary" type="button">Invite judges</button>
+        </div>
+      </nav>
+
+      <section id="analysis" class="view active">
+        <div class="hero">
+          <section class="hero-main">
+            <div class="label">Team review control room</div>
+            <h1>HKU Co-Ideation 2026</h1>
+            <p class="hero-copy">
+              Submission readiness, evaluator coverage, score distribution, rubric behavior, and review operations in one place.
+            </p>
+            <div class="hero-strip">
+              <div class="dark-stat"><strong>42</strong><span>Submissions</span></div>
+              <div class="dark-stat"><strong>31</strong><span>Reports ready</span></div>
+              <div class="dark-stat"><strong>4.12</strong><span>Mean score / 5</span></div>
+              <div class="dark-stat"><strong>0.61</strong><span>Std deviation</span></div>
+            </div>
+          </section>
+
+          <aside class="mission">
+            <h2>Operational priorities</h2>
+            <p class="sub">Only actionable work appears here. No decorative badges, no filler labels.</p>
+            <div class="mission-list">
+              <div class="mission-item">
+                <div class="dot">1</div>
+                <div><strong>Collect YouTube URLs</strong><span>7 submitter teams still missing video links.</span></div>
+                <span class="state warn">Due</span>
+              </div>
+              <div class="mission-item">
+                <div class="dot">2</div>
+                <div><strong>Invite human judges</strong><span>18 invited, 12 registered, 6 pending.</span></div>
+                <span class="state warn">Open</span>
+              </div>
+              <div class="mission-item">
+                <div class="dot">3</div>
+                <div><strong>Run AI judge panel</strong><span>3 custom AI evaluators active on 14 dimensions.</span></div>
+                <span class="state good">Ready</span>
+              </div>
+              <div class="mission-item">
+                <div class="dot">4</div>
+                <div><strong>Check score variance</strong><span>Market timing has the highest disagreement.</span></div>
+                <span class="state bad">Review</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric hot"><div class="k">Avg score</div><div class="v">4.12</div><div class="d">+0.24 vs last run</div></div>
+          <div class="metric"><div class="k">Median</div><div class="v">4.20</div><div class="d">Stable cohort center</div></div>
+          <div class="metric"><div class="k">Std dev</div><div class="v">0.61</div><div class="d">Moderate spread</div></div>
+          <div class="metric"><div class="k">Human judges</div><div class="v">12</div><div class="d">6 pending registration</div></div>
+          <div class="metric"><div class="k">AI judges</div><div class="v">3</div><div class="d">Custom panel active</div></div>
+          <div class="metric"><div class="k">Video URLs</div><div class="v">35/42</div><div class="d">7 missing links</div></div>
+        </div>
+
+        <div class="grid analysis-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Mean score trend</h2>
+                <p class="sub">Daily report average across completed submissions.</p>
+              </div>
+              <span class="state good">1-5 Likert</span>
+            </div>
+            <div class="chart-frame">
+              <svg viewBox="0 0 900 290" role="img" aria-label="Mean score trend chart">
+                <defs>
+                  <linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#9fe870" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#9fe870" stop-opacity="0.04" />
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(14,15,12,0.10)" stroke-width="1">
+                  <line x1="52" y1="34" x2="860" y2="34" />
+                  <line x1="52" y1="88" x2="860" y2="88" />
+                  <line x1="52" y1="142" x2="860" y2="142" />
+                  <line x1="52" y1="196" x2="860" y2="196" />
+                  <line x1="52" y1="250" x2="860" y2="250" />
+                </g>
+                <path d="M52 212 C125 178 160 184 230 152 C310 116 350 132 420 101 C510 62 560 78 640 70 C725 61 780 83 860 54 L860 250 L52 250 Z" fill="url(#trendFill)" />
+                <path d="M52 212 C125 178 160 184 230 152 C310 116 350 132 420 101 C510 62 560 78 640 70 C725 61 780 83 860 54" fill="none" stroke="#0e0f0c" stroke-width="7" stroke-linecap="round" />
+                <g fill="#9fe870" stroke="#0e0f0c" stroke-width="4">
+                  <circle cx="52" cy="212" r="9" />
+                  <circle cx="230" cy="152" r="9" />
+                  <circle cx="420" cy="101" r="9" />
+                  <circle cx="640" cy="70" r="9" />
+                  <circle cx="860" cy="54" r="9" />
+                </g>
+                <g fill="#5b5f57" font-size="18" font-weight="900">
+                  <text x="20" y="40">5</text>
+                  <text x="20" y="146">3</text>
+                  <text x="20" y="254">1</text>
+                  <text x="52" y="282">May 1</text>
+                  <text x="410" y="282">May 7</text>
+                  <text x="803" y="282">May 12</text>
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Score distribution</h2>
+                <p class="sub">Completed reports bucketed by final score.</p>
+              </div>
+              <span class="state warn">42 total</span>
+            </div>
+            <div class="chart-frame">
+              <svg viewBox="0 0 520 290" role="img" aria-label="Score distribution histogram">
+                <g transform="translate(30,24)">
+                  <rect x="0" y="166" width="48" height="62" rx="14" fill="#dfe4d7" />
+                  <rect x="72" y="132" width="48" height="96" rx="14" fill="#c7d6bd" />
+                  <rect x="144" y="86" width="48" height="142" rx="14" fill="#9fe870" />
+                  <rect x="216" y="48" width="48" height="180" rx="14" fill="#0e0f0c" />
+                  <rect x="288" y="76" width="48" height="152" rx="14" fill="#40522e" />
+                  <rect x="360" y="148" width="48" height="80" rx="14" fill="#dff3ff" />
+                  <g fill="#5b5f57" font-size="15" font-weight="900">
+                    <text x="2" y="254">1.0</text>
+                    <text x="74" y="254">2.0</text>
+                    <text x="146" y="254">3.0</text>
+                    <text x="218" y="254">4.0</text>
+                    <text x="290" y="254">4.5</text>
+                    <text x="362" y="254">5.0</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid analysis-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Rubric dimension analytics</h2>
+                <p class="sub">Mean and standard deviation by the 14 scoring dimensions.</p>
+              </div>
+              <span class="state good">14 dimensions</span>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>Problem clarity</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="score">4.4 / 0.42</span></div>
+              <div class="bar-row"><span>Solution quality</span><div class="track"><div class="fill" style="width:82%"></div></div><span class="score">4.1 / 0.58</span></div>
+              <div class="bar-row"><span>Market size</span><div class="track"><div class="fill" style="width:74%"></div></div><span class="score">3.7 / 0.76</span></div>
+              <div class="bar-row"><span>Market timing</span><div class="track"><div class="fill" style="width:68%"></div></div><span class="score">3.4 / 0.91</span></div>
+              <div class="bar-row"><span>Business model</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="score">3.9 / 0.64</span></div>
+              <div class="bar-row"><span>Traction evidence</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="score">3.2 / 0.88</span></div>
+              <div class="bar-row"><span>Competition</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="score">3.5 / 0.73</span></div>
+              <div class="bar-row"><span>Defensibility</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="score">3.8 / 0.69</span></div>
+              <div class="bar-row"><span>Team capability</span><div class="track"><div class="fill" style="width:90%"></div></div><span class="score">4.5 / 0.39</span></div>
+              <div class="bar-row"><span>GTM strategy</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="score">3.6 / 0.81</span></div>
+              <div class="bar-row"><span>Financial logic</span><div class="track"><div class="fill" style="width:66%"></div></div><span class="score">3.3 / 0.86</span></div>
+              <div class="bar-row"><span>Impact potential</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="score">4.2 / 0.55</span></div>
+              <div class="bar-row"><span>Pitch narrative</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="score">4.0 / 0.67</span></div>
+              <div class="bar-row"><span>Video delivery</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="score">4.3 / 0.49</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Evaluator comparison</h2>
+                <p class="sub">Human and AI judging behavior across completed reports.</p>
+              </div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>Human mean</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="score">4.0</span></div>
+              <div class="bar-row"><span>AI mean</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="score">4.3</span></div>
+              <div class="bar-row"><span>Human std dev</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="score">0.72</span></div>
+              <div class="bar-row"><span>AI std dev</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="score">0.48</span></div>
+              <div class="bar-row"><span>Agreement rate</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="score">78%</span></div>
+            </div>
+            <div class="split-row">
+              <div class="metric hot"><div class="k">Most aligned</div><div class="v">Team</div><div class="d">std dev 0.39</div></div>
+              <div class="metric"><div class="k">Most disputed</div><div class="v">Timing</div><div class="d">std dev 0.91</div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Recent reports</h2>
+              <p class="sub">Every row links to the evaluation report in the real implementation.</p>
+            </div>
+            <button class="btn" type="button">View all</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Submission</th>
+                  <th>Video URL</th>
+                  <th>Reviewers</th>
+                  <th>Mean</th>
+                  <th>Std dev</th>
+                  <th>Decision</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NeuroBloom AI<span class="mini">Healthcare AI screening</span></td>
+                  <td><span class="state good">Submitted</span></td>
+                  <td>3 AI + 2 human</td>
+                  <td><span class="score-pill">4.7</span></td>
+                  <td>0.32</td>
+                  <td><span class="state good">Recommended</span></td>
+                  <td>May 12</td>
+                </tr>
+                <tr>
+                  <td>HarborGrid<span class="mini">Energy operations</span></td>
+                  <td><span class="state warn">Missing</span></td>
+                  <td>3 AI + 1 human</td>
+                  <td><span class="score-pill">4.2</span></td>
+                  <td>0.59</td>
+                  <td><span class="state good">Recommended</span></td>
+                  <td>May 11</td>
+                </tr>
+                <tr>
+                  <td>ChopValue HK<span class="mini">Circular materials</span></td>
+                  <td><span class="state good">Submitted</span></td>
+                  <td>3 AI + 3 human</td>
+                  <td><span class="score-pill">3.9</span></td>
+                  <td>0.77</td>
+                  <td><span class="state warn">Borderline</span></td>
+                  <td>May 10</td>
+                </tr>
+                <tr>
+                  <td>EduSignal<span class="mini">Learning analytics</span></td>
+                  <td><span class="state good">Submitted</span></td>
+                  <td>3 AI + 2 human</td>
+                  <td><span class="score-pill">3.3</span></td>
+                  <td>0.88</td>
+                  <td><span class="state bad">Needs review</span></td>
+                  <td>May 9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="submissions" class="view">
+        <div class="section-title">
+          <div>
+            <h2>Submission command center</h2>
+            <p class="sub">Track pitch deck files, YouTube URLs, review status, and report readiness.</p>
+          </div>
+          <button class="btn primary" type="button">Request missing URLs</button>
+        </div>
+        <div class="metric-row">
+          <div class="metric hot"><div class="k">Submitted</div><div class="v">42</div><div class="d">All teams</div></div>
+          <div class="metric"><div class="k">Video URLs</div><div class="v">35</div><div class="d">7 missing</div></div>
+          <div class="metric"><div class="k">Queued</div><div class="v">8</div><div class="d">Awaiting judges</div></div>
+          <div class="metric"><div class="k">In review</div><div class="v">3</div><div class="d">Active jobs</div></div>
+          <div class="metric"><div class="k">Ready</div><div class="v">31</div><div class="d">Reports complete</div></div>
+          <div class="metric"><div class="k">Failed</div><div class="v">0</div><div class="d">No blocked jobs</div></div>
+        </div>
+        <section class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>Deck</th>
+                  <th>YouTube URL</th>
+                  <th>Status</th>
+                  <th>AI</th>
+                  <th>Human</th>
+                  <th>Score</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>NeuroBloom AI</td><td>PDF + video</td><td><span class="state good">Submitted</span></td><td>Report ready</td><td>3/3</td><td>2/2</td><td><span class="score-pill">4.7</span></td><td>Open report</td></tr>
+                <tr><td>HarborGrid</td><td>PDF only</td><td><span class="state warn">Missing</span></td><td>Queued</td><td>0/3</td><td>1/2</td><td>-</td><td>Email submitter</td></tr>
+                <tr><td>ChopValue HK</td><td>PDF + video</td><td><span class="state good">Submitted</span></td><td>Report ready</td><td>3/3</td><td>3/3</td><td><span class="score-pill">3.9</span></td><td>Open report</td></tr>
+                <tr><td>EduSignal</td><td>PDF + video</td><td><span class="state good">Submitted</span></td><td>Needs review</td><td>3/3</td><td>2/2</td><td><span class="score-pill">3.3</span></td><td>Inspect variance</td></tr>
+                <tr><td>FinPilot</td><td>PDF only</td><td><span class="state warn">Missing</span></td><td>Waiting</td><td>0/3</td><td>0/2</td><td>-</td><td>Email submitter</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="members" class="view">
+        <div class="section-title">
+          <div>
+            <h2>Members and invitations</h2>
+            <p class="sub">Separate submitter teams, human judges, and AI judges. No badge clutter.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button">Bulk invite</button>
+            <button class="btn primary" type="button">Add member</button>
+          </div>
+        </div>
+        <div class="person-grid">
+          <article class="person-card">
+            <div class="avatar">NB</div>
+            <h3>NeuroBloom AI</h3>
+            <p>Submitter team. PDF and YouTube URL submitted. Report ready.</p>
+            <p><span class="state good">Complete</span></p>
+          </article>
+          <article class="person-card">
+            <div class="avatar">HG</div>
+            <h3>HarborGrid</h3>
+            <p>Submitter team. PDF submitted. YouTube URL still missing.</p>
+            <p><span class="state warn">Needs URL</span></p>
+          </article>
+          <article class="person-card">
+            <div class="avatar">DL</div>
+            <h3>Dr. Li Wei</h3>
+            <p>Human judge. Registered. Assigned healthcare and AI submissions.</p>
+            <p><span class="state good">Active</span></p>
+          </article>
+          <article class="person-card">
+            <div class="avatar">MS</div>
+            <h3>Maria Santos</h3>
+            <p>Human judge. Invitation sent. Registration pending.</p>
+            <p><span class="state warn">Pending</span></p>
+          </article>
+          <article class="person-card">
+            <div class="avatar">AI</div>
+            <h3>Strict Seed Investor</h3>
+            <p>Custom AI judge. 12 years investing experience. SaaS and healthtech focus.</p>
+            <p><span class="state good">Active</span></p>
+          </article>
+          <article class="person-card">
+            <div class="avatar">AI</div>
+            <h3>Operator Angel</h3>
+            <p>Custom AI judge. Founder background. Strong GTM and team execution weighting.</p>
+            <p><span class="state good">Active</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="settings-layout">
+          <aside class="side-nav" aria-label="Settings sections">
+            <button class="active" data-settings="workflow" type="button">Workflow</button>
+            <button data-settings="rubric" type="button">Rubric</button>
+            <button data-settings="prompts" type="button">Prompts</button>
+            <button data-settings="ai" type="button">AI evaluator</button>
+            <button data-settings="examples" type="button">Training examples</button>
+          </aside>
+
+          <div class="grid">
+            <section class="card settings-panel active" id="settings-workflow">
+              <div class="card-head">
+                <div>
+                  <h2>Workflow</h2>
+                  <p class="sub">Define review mode, submission windows, and assignment expectations.</p>
+                </div>
+                <button class="btn primary" type="button">Save workflow</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Review mode</label>
+                  <select><option>Hybrid: AI + Human</option><option>AI only</option><option>Human only</option></select>
+                </div>
+                <div class="field">
+                  <label>Required human judges</label>
+                  <input value="2 per submission" />
+                </div>
+                <div class="field">
+                  <label>Submission opens</label>
+                  <input value="2026-05-15 09:00" />
+                </div>
+                <div class="field">
+                  <label>Submission closes</label>
+                  <input value="2026-05-28 23:59" />
+                </div>
+              </div>
+            </section>
+
+            <section class="card settings-panel" id="settings-rubric" style="display:none">
+              <div class="card-head">
+                <div>
+                  <h2>Rubric: 14 dimensions</h2>
+                  <p class="sub">Likert scale from 1 to 5. This matches the intended evaluator design.</p>
+                </div>
+                <button class="btn primary" type="button">Save rubric</button>
+              </div>
+              <div class="rubric-grid">
+                <div class="rubric-card"><strong>Problem clarity</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Solution quality</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Market size</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Market timing</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Business model</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Traction evidence</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Competition</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Defensibility</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Team capability</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span></div></div>
+                <div class="rubric-card"><strong>GTM strategy</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Financial logic</strong><div class="likert"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Impact potential</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Pitch narrative</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+                <div class="rubric-card"><strong>Video delivery</strong><div class="likert"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span></div></div>
+              </div>
+            </section>
+
+            <section class="card settings-panel" id="settings-prompts" style="display:none">
+              <div class="card-head">
+                <div>
+                  <h2>Prompts</h2>
+                  <p class="sub">Instructions for AI evaluators, video review, and rubric interpretation.</p>
+                </div>
+                <button class="btn primary" type="button">Save prompts</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Evaluator prompt</label>
+                  <textarea>Evaluate each submission using the 14 dimensions on a 1-5 Likert scale. Be strict about evidence quality. Penalize claims not supported by the deck or pitch video.</textarea>
+                </div>
+                <div class="field">
+                  <label>Video prompt</label>
+                  <textarea>Review the YouTube pitch video for delivery quality, clarity, product explanation, proof points, and consistency with the submitted deck.</textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card settings-panel" id="settings-ai" style="display:none">
+              <div class="card-head">
+                <div>
+                  <h2>Custom AI evaluator</h2>
+                  <p class="sub">Demographics and preferences used to shape evaluator behavior.</p>
+                </div>
+                <button class="btn primary" type="button">Save evaluator</button>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>Name</label><input value="Strict Seed Investor" /></div>
+                <div class="field"><label>Most expert industry</label><input value="AI, healthcare, B2B SaaS" /></div>
+                <div class="field"><label>Investing experience</label><input value="12 years" /></div>
+                <div class="field"><label>Professional role</label><input value="Seed-stage VC partner" /></div>
+                <div class="field"><label>Scoring style</label><select><option>Strict but fair</option><option>Optimistic</option><option>Evidence-first</option></select></div>
+                <div class="field"><label>Risk preference</label><select><option>Moderate risk tolerance</option><option>Conservative</option><option>High conviction</option></select></div>
+              </div>
+            </section>
+
+            <section class="card settings-panel" id="settings-examples" style="display:none">
+              <div class="card-head">
+                <div>
+                  <h2>Training examples</h2>
+                  <p class="sub">Up to 5 example pitch decks with rubric scores for custom evaluator calibration.</p>
+                </div>
+                <button class="btn primary" type="button">Add example</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Example</th><th>Industry</th><th>Overall</th><th>Dimensions scored</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Example Pitch A</td><td>Healthcare AI</td><td><span class="score-pill">4.6</span></td><td>14/14</td><td><span class="state good">Active</span></td></tr>
+                    <tr><td>Example Pitch B</td><td>Climate tech</td><td><span class="score-pill">3.8</span></td><td>14/14</td><td><span class="state good">Active</span></td></tr>
+                    <tr><td>Example Pitch C</td><td>Consumer app</td><td><span class="score-pill">2.9</span></td><td>14/14</td><td><span class="state warn">Draft</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab')
+    const views = document.querySelectorAll('.view')
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.classList.remove('active'))
+        views.forEach((view) => view.classList.remove('active'))
+        tab.classList.add('active')
+        document.getElementById(tab.dataset.view).classList.add('active')
+      })
+    })
+
+    const settingsButtons = document.querySelectorAll('.side-nav button')
+    const settingsPanels = document.querySelectorAll('.settings-panel')
+    settingsButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        settingsButtons.forEach((item) => item.classList.remove('active'))
+        settingsPanels.forEach((panel) => { panel.style.display = 'none' })
+        button.classList.add('active')
+        document.getElementById(`settings-${button.dataset.settings}`).style.display = 'block'
+      })
+    })
+  </script>
+</body>
+</html>

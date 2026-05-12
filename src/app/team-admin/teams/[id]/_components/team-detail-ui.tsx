@@ -1,0 +1,358 @@
+'use client'
+
+import Link from 'next/link'
+import { useState, type ReactNode } from 'react'
+import { ArrowLeft } from 'lucide-react'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
+import { authFetch } from '@/lib/api-client'
+import { cn } from '@/lib/utils'
+import type { TeamSettingsCohort } from '@/components/team-settings-panel'
+
+export type TeamSection = 'analysis' | 'submissions' | 'members' | 'settings'
+
+export type CohortDetail = TeamSettingsCohort & {
+  description?: string | null
+  member_count?: number
+}
+
+export type AnalyticsSummary = {
+  totalDecks: number
+  totalJobs?: number
+  totalAssignments?: number
+  entrepreneurCount: number
+  evaluatorCount: number
+  totalReports: number
+  averageScore: number | null
+  scoreStdDev: number | null
+  passRate: number | null
+  recommendedRate: number | null
+  scoreScaleMax: number
+  scoreTrend: Array<{ date: string; avgScore: number | null; reports: number }>
+  scoreDistribution: Array<{ range: string; count: number }>
+  criteriaPerformance: Array<{ criterion: string; label: string; average: number | null; stdDev: number | null; count: number }>
+  decisionBreakdown: Array<{ decision: string; label: string; count: number; color: string }>
+  evaluatorComparison: Array<{ key: string; label: string; evaluations: number; average: number | null; stdDev: number | null }>
+  recentReports?: Array<{
+    report_id: string
+    deck_id: string
+    team_name?: string | null
+    average_score: number | null
+    pass_rate: number | null
+    decision: string
+    created_at: string
+  }>
+}
+
+export type DeckRow = {
+  deck_id: string
+  cohort_id?: string | null
+  version?: string | null
+  branch_name?: string | null
+  branch_order?: number | null
+  status: string
+  file_url?: string | null
+  content_type?: 'pdf' | 'video' | null
+  source_type?: 'upload' | 'external_url' | null
+  requested_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
+  created_at: string
+  team_name?: string | null
+  pitch_video_url?: string | null
+  pitch_video_status?: 'submitted' | 'missing'
+  average_score?: number | null
+  scale_max?: number | null
+  evaluation_count?: number | null
+  pass_rate?: string | null
+  latest_report_at?: string | null
+  evaluation_source?: string | null
+  teams?: { team_name?: string | null } | Array<{ team_name?: string | null }> | null
+}
+
+export type Member = {
+  member_id: string
+  user_id: string
+  role: 'entrepreneur' | 'evaluator'
+  joined_at: string
+  profiles: {
+    email?: string | null
+    full_name?: string | null
+    organization?: string | null
+    expertise?: string | null
+  } | null
+}
+
+const sections: Array<{ key: TeamSection; label: string; href: (id: string) => string }> = [
+  { key: 'analysis', label: 'Analysis', href: (id) => `/team-admin/teams/${id}` },
+  { key: 'submissions', label: 'Submissions', href: (id) => `/team-admin/teams/${id}/submissions` },
+  { key: 'members', label: 'Members', href: (id) => `/team-admin/teams/${id}/members` },
+  { key: 'settings', label: 'Settings', href: (id) => `/team-admin/teams/${id}/settings` },
+]
+
+export function TeamDetailShell({
+  cohort,
+  active,
+  actions,
+  children,
+}: {
+  cohort: CohortDetail
+  active: TeamSection
+  actions?: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1540px] space-y-4">
+        <header className="rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white px-3 py-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <Link
+                href="/team-admin/members"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[rgba(14,15,12,0.14)] bg-white text-[#0e0f0c] transition hover:scale-[1.05] hover:bg-[#e2f6d5]"
+                aria-label="Back to my teams"
+              >
+                <ArrowLeft className="size-4" />
+              </Link>
+              <div className="min-w-0 text-sm font-black text-[#454745]">
+                <span className="hidden sm:inline">My teams / </span>
+                <span className="truncate text-[#0e0f0c]">{cohort.name}</span>
+              </div>
+            </div>
+
+            <nav className="flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#f2f4ee] p-1">
+              {sections.map((section) => (
+                <Link
+                  key={section.key}
+                  href={section.href(cohort.cohort_id)}
+                  prefetch
+                  className={cn(
+                    'shrink-0 rounded-full px-4 py-2 text-sm font-black transition',
+                    active === section.key
+                      ? 'bg-[#0e0f0c] text-white'
+                      : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                  )}
+                >
+                  {section.label}
+                </Link>
+              ))}
+            </nav>
+
+            {actions ? <div className="flex flex-wrap justify-start gap-2 lg:justify-end">{actions}</div> : <div className="hidden lg:block" />}
+          </div>
+        </header>
+        {children}
+      </main>
+    </div>
+  )
+}
+
+export function SectionHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string
+  description?: string
+  actions?: ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-3 rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 className="text-[1.75rem] font-black leading-none tracking-[-0.035em] md:text-[2.15rem]">{title}</h1>
+        {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
+      </div>
+      {actions}
+    </div>
+  )
+}
+
+export function Panel({
+  title,
+  description,
+  actions,
+  children,
+  className,
+}: {
+  title?: string
+  description?: string
+  actions?: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <section className={cn('rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 md:p-5', className)}>
+      {(title || description || actions) ? (
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            {title ? <h2 className="text-xl font-black leading-tight tracking-[-0.02em]">{title}</h2> : null}
+            {description ? <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
+          </div>
+          {actions}
+        </div>
+      ) : null}
+      {children}
+    </section>
+  )
+}
+
+export function MetricTile({
+  label,
+  value,
+  detail,
+  tone = 'default',
+}: {
+  label: string
+  value: ReactNode
+  detail?: string
+  tone?: 'default' | 'accent'
+}) {
+  return (
+    <div
+      className={cn(
+        'rounded-[20px] p-4',
+        tone === 'accent'
+          ? 'bg-[#9fe870] text-[#163300]'
+          : 'border border-[rgba(14,15,12,0.10)] bg-white text-[#0e0f0c]'
+      )}
+    >
+      <div className="text-[11px] font-black uppercase tracking-wide opacity-75">{label}</div>
+      <div className="mt-2 text-[1.8rem] font-black leading-none tracking-[-0.045em]">{value}</div>
+      {detail ? <div className="mt-2 text-xs font-bold opacity-75">{detail}</div> : null}
+    </div>
+  )
+}
+
+export function StatePill({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode
+  tone?: 'neutral' | 'good' | 'warn' | 'bad'
+}) {
+  const classes = {
+    neutral: 'border-[rgba(14,15,12,0.14)] bg-white text-[#454745]',
+    good: 'border-transparent bg-[#e2f6d5] text-[#163300]',
+    warn: 'border-transparent bg-[#fff1b8] text-[#614900]',
+    bad: 'border-transparent bg-[#ffe1df] text-[#8a1f1f]',
+  }
+  return <span className={cn('inline-flex w-fit rounded-full border px-2.5 py-1 text-xs font-black', classes[tone])}>{children}</span>
+}
+
+export function EmptyState({ message }: { message: string }) {
+  return (
+    <div className="flex min-h-[180px] items-center justify-center rounded-[20px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] px-4 text-center text-sm font-semibold text-[#454745]">
+      {message}
+    </div>
+  )
+}
+
+export function ExportCsvButton({ cohortId }: { cohortId: string }) {
+  const [exporting, setExporting] = useState(false)
+
+  const exportCsv = async () => {
+    setExporting(true)
+    try {
+      const res = await authFetch(`/api/exports/evaluations?cohort_id=${cohortId}`)
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}))
+        throw new Error(payload.error || 'Failed to export CSV')
+      }
+
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = `team-evaluations-${new Date().toISOString().slice(0, 10)}.csv`
+      document.body.appendChild(anchor)
+      anchor.click()
+      anchor.remove()
+      URL.revokeObjectURL(url)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to export CSV')
+    } finally {
+      setExporting(false)
+    }
+  }
+
+  return (
+    <Button type="button" variant="outline" onClick={exportCsv} disabled={exporting}>
+      {exporting ? 'Exporting...' : 'Export CSV'}
+    </Button>
+  )
+}
+
+export function TeamNotFound() {
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c]">
+      <main className="mx-auto w-full max-w-[960px]">
+        <Panel>
+          <div className="py-10 text-center">
+            <h1 className="text-2xl font-black">Team not found</h1>
+            <p className="mt-2 text-sm font-semibold text-[#454745]">This team could not be opened.</p>
+            <Button asChild className="mt-5">
+              <Link href="/team-admin/members">Back to my teams</Link>
+            </Button>
+          </div>
+        </Panel>
+      </main>
+    </div>
+  )
+}
+
+export function formatScore(value: number | null | undefined, digits = 1) {
+  return value === null || value === undefined || Number.isNaN(Number(value)) ? '-' : Number(value).toFixed(digits)
+}
+
+export function formatPercent(value: number | null | undefined) {
+  return value === null || value === undefined || Number.isNaN(Number(value)) ? '-' : `${Math.round(Number(value))}%`
+}
+
+export function formatDate(value?: string | null) {
+  if (!value) return '-'
+  return new Date(value).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
+export function roleLabel(role: string) {
+  if (role === 'entrepreneur') return 'Entrepreneur'
+  if (role === 'evaluator') return 'Evaluator'
+  return role
+}
+
+export function deckTeamName(deck: DeckRow) {
+  const team = Array.isArray(deck.teams) ? deck.teams[0] : deck.teams
+  return deck.team_name || team?.team_name || 'Untitled submission'
+}
+
+export function deckMaterialLabel(deck: DeckRow) {
+  if (deck.content_type === 'video') return deck.source_type === 'external_url' ? 'Video URL' : 'Video'
+  return 'PDF'
+}
+
+export function reviewModeLabel(mode?: DeckRow['requested_evaluation_mode']) {
+  if (mode === 'human') return 'Human'
+  if (mode === 'hybrid') return 'AI + Human'
+  return 'AI'
+}
+
+export function submissionStatusLabel(status: string) {
+  if (status === 'uploaded') return 'Uploaded'
+  if (status === 'assigned') return 'Assigned'
+  if (status === 'evaluating') return 'Evaluating'
+  if (status === 'completed') return 'Report ready'
+  if (status === 'failed') return 'Failed'
+  return status
+}
+
+export function submissionStatusTone(status: string): 'neutral' | 'good' | 'warn' | 'bad' {
+  if (status === 'completed') return 'good'
+  if (status === 'failed') return 'bad'
+  if (status === 'assigned' || status === 'evaluating') return 'warn'
+  return 'neutral'
+}
+
+export function pitchVideoStatus(deck: DeckRow): 'submitted' | 'missing' {
+  if (deck.pitch_video_status) return deck.pitch_video_status
+  return deck.content_type === 'video' && deck.source_type === 'external_url' ? 'submitted' : 'missing'
+}

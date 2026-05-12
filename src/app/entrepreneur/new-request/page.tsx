@@ -20,6 +20,8 @@ import {
   SubmissionWizardSidebar,
   SubmissionWizardStats,
   SubmissionWizardSurface,
+  VideoSourceSelector,
+  type VideoSource,
 } from '@/components/submission-wizard'
 
 type JudgeOption = {
@@ -78,7 +80,10 @@ export default function EntrepreneurNewRequestPage() {
   // Form state
   const [title, setTitle] = useState('')
   const [notes, setNotes] = useState('')
+  const [contentType, setContentType] = useState<'pdf' | 'video'>('pdf')
   const [file, setFile] = useState<File | null>(null)
+  const [videoSource, setVideoSource] = useState<VideoSource>(null)
+  const [videoExtracting, setVideoExtracting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
@@ -169,31 +174,107 @@ export default function EntrepreneurNewRequestPage() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!title.trim()) { toast.error('Add a submission title'); return }
-    if (!file) { toast.error('Choose a pitch PDF'); return }
-    if (!isPdf(file)) { toast.error('Choose a PDF file'); return }
+
+    if (contentType === 'pdf') {
+      if (!file) { toast.error('Choose a pitch PDF'); return }
+      if (!isPdf(file)) { toast.error('Choose a PDF file'); return }
+
+      setSubmitting(true)
+      try {
+        const extension = file.name.split('.').pop() || 'pdf'
+        const baseName = file.name.replace(`.${extension}`, '')
+        const fileName = `customer-submissions/${Date.now()}-${safeFilePart(baseName)}.${extension}`
+
+        const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, file)
+        if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+
+        const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
+
+        const response = await authFetch('/api/entrepreneur/submissions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            team_name: title.trim(),
+            branch_name: 'Initial pitch',
+            cohort_id: selectedTeamId === 'independent' ? null : selectedTeamId,
+            file_url: urlData.publicUrl,
+            requested_evaluation_mode: lockedMode || evaluationType,
+            request_notes: notes.trim() || null,
+          }),
+        })
+
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({}))
+          throw new Error(payload.error || 'Could not create submission')
+        }
+
+        const payload = await response.json()
+        setSubmissionId(payload.submission_id)
+        setBranchId(payload.branch_id || payload.version_id || null)
+        setPhase('setup')
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : 'Could not create submission')
+      } finally {
+        setSubmitting(false)
+      }
+      return
+    }
+
+    // ── Video path ────────────────────────────────────────────────────────────
+    if (!videoSource) { toast.error('Add a video link or upload a file'); return }
 
     setSubmitting(true)
     try {
-      const extension = file.name.split('.').pop() || 'pdf'
-      const baseName = file.name.replace(`.${extension}`, '')
-      const fileName = `customer-submissions/${Date.now()}-${safeFilePart(baseName)}.${extension}`
+      const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
+      const commonFields = {
+        team_name: title.trim(),
+        branch_name: 'Initial pitch',
+        cohort_id: cohortId,
+        requested_evaluation_mode: lockedMode || evaluationType,
+        request_notes: notes.trim() || null,
+      }
 
-      const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, file)
-      if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+      let body: Record<string, unknown>
 
-      const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
+      if (videoSource.kind === 'url') {
+        body = { source: 'url', video_url: videoSource.url, ...commonFields }
+      } else {
+        const ext = videoSource.file.name.split('.').pop()?.toLowerCase() || 'mp4'
+        const videoPath = `customer-submissions/videos/${Date.now()}-${safeFilePart(videoSource.file.name)}.${ext}`
 
-      const response = await authFetch('/api/entrepreneur/submissions', {
+        toast.info('Uploading video...')
+        const { error: videoUploadError } = await supabase.storage
+          .from('pitch-decks')
+          .upload(videoPath, videoSource.file)
+        if (videoUploadError) throw new Error(videoUploadError.message || 'Video upload failed')
+
+        let audioStoragePath: string | null = null
+        if (videoSource.audioBlob) {
+          const audioPath = `customer-submissions/audio/${Date.now()}-${safeFilePart(videoSource.file.name)}.mp3`
+          toast.info('Uploading audio for transcription...')
+          const { error: audioUploadError } = await supabase.storage
+            .from('pitch-decks')
+            .upload(audioPath, videoSource.audioBlob, { contentType: 'audio/mpeg' })
+          if (!audioUploadError) audioStoragePath = audioPath
+        }
+
+        body = {
+          source: 'file',
+          storage_path: videoPath,
+          storage_bucket: 'pitch-decks',
+          audio_storage_path: audioStoragePath,
+          audio_storage_bucket: audioStoragePath ? 'pitch-decks' : null,
+          original_filename: videoSource.file.name,
+          mime_type: videoSource.file.type || 'video/mp4',
+          size_bytes: videoSource.file.size,
+          ...commonFields,
+        }
+      }
+
+      const response = await authFetch('/api/entrepreneur/submissions/video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          team_name: title.trim(),
-          branch_name: 'Initial pitch',
-          cohort_id: selectedTeamId === 'independent' ? null : selectedTeamId,
-          file_url: urlData.publicUrl,
-          requested_evaluation_mode: lockedMode || evaluationType,
-          request_notes: notes.trim() || null,
-        }),
+        body: JSON.stringify(body),
       })
 
       if (!response.ok) {
@@ -202,8 +283,15 @@ export default function EntrepreneurNewRequestPage() {
       }
 
       const payload = await response.json()
+      const deckId = payload.branch_id || payload.version_id
       setSubmissionId(payload.submission_id)
-      setBranchId(payload.branch_id || payload.version_id || null)
+      setBranchId(deckId || null)
+
+      // Kick off video analysis pipeline in background
+      if (deckId) {
+        authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {})
+      }
+
       setPhase('setup')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not create submission')
@@ -373,19 +461,47 @@ export default function EntrepreneurNewRequestPage() {
               />
             </SubmissionFormSection>
 
-            <SubmissionFormSection title="Pitch PDF">
-              <input
-                ref={inputRef}
-                type="file"
-                accept="application/pdf,.pdf"
-                className="hidden"
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
-              <PitchSourceSelector
-                file={file}
-                onSelect={setFile}
-                onUploadClick={() => inputRef.current?.click()}
-              />
+            <SubmissionFormSection title="Pitch input">
+              {/* Compact format toggle */}
+              <div className="grid grid-cols-2 gap-2">
+                {(['pdf', 'video'] as const).map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setContentType(opt)}
+                    className={`rounded-[16px] border px-4 py-2.5 text-sm font-black transition ${
+                      contentType === opt
+                        ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                        : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+                    }`}
+                  >
+                    {opt === 'pdf' ? 'PDF deck' : 'Video pitch'}
+                  </button>
+                ))}
+              </div>
+
+              {contentType === 'pdf' ? (
+                <>
+                  <input
+                    ref={inputRef}
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    className="hidden"
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                  />
+                  <PitchSourceSelector
+                    file={file}
+                    onSelect={setFile}
+                    onUploadClick={() => inputRef.current?.click()}
+                  />
+                </>
+              ) : (
+                <VideoSourceSelector
+                  value={videoSource}
+                  onChange={setVideoSource}
+                  onExtractingChange={setVideoExtracting}
+                />
+              )}
             </SubmissionFormSection>
 
             <SubmissionFormSection title="Context notes (optional)">
@@ -401,8 +517,12 @@ export default function EntrepreneurNewRequestPage() {
             </SubmissionFormSection>
 
             <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
-              <Button type="submit" disabled={submitting} className="h-12 px-8 text-base">
-                {submitting ? 'Uploading...' : 'Continue to evaluation setup'}
+              <Button
+                type="submit"
+                disabled={submitting || videoExtracting}
+                className="h-12 px-8 text-base"
+              >
+                {submitting ? 'Uploading...' : videoExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
               </Button>
               <Button
                 type="button"

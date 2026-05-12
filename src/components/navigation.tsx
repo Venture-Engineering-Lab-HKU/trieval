@@ -29,7 +29,6 @@ const adminNavItems = [
   { href: '/team-admin/upload', label: 'Upload' },
   { href: '/team-admin/submissions', label: 'Submissions' },
   { href: '/team-admin/human-assignments', label: 'Human Review' },
-  { href: '/team-admin/analytics', label: 'Analytics' },
 ] as const
 
 const evaluatorNavItems = [

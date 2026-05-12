@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
+import { assertCohortOwnership } from '@/lib/cohort-utils'
 
 interface FlatRow {
   result_source: string
@@ -145,7 +146,13 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const { data, error } = await db
+    const cohortId = new URL(request.url).searchParams.get('cohort_id')
+    if (cohortId && auth.role !== 'super_admin') {
+      const owned = await assertCohortOwnership(cohortId, auth.user.id, db)
+      if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    let legacyQuery = db
       .from('evaluations')
       .select(`
         evaluation_id,
@@ -182,6 +189,12 @@ export async function GET(request: NextRequest) {
         )
       `)
       .order('created_at', { ascending: false })
+
+    if (cohortId) {
+      legacyQuery = legacyQuery.eq('assignments.cohort_id', cohortId)
+    }
+
+    const { data, error } = await legacyQuery
 
     if (error || !data) {
       return NextResponse.json({ error: error?.message || 'Failed to fetch export rows' }, { status: 500 })
@@ -225,7 +238,7 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    const { data: agentData, error: agentError } = await db
+    let agentQuery = db
       .from('evaluation_reports')
       .select(`
         report_id,
@@ -241,6 +254,7 @@ export async function GET(request: NextRequest) {
           deck_id,
           version,
           status,
+          cohort_id,
           team_id,
           teams (
             team_id,
@@ -269,6 +283,12 @@ export async function GET(request: NextRequest) {
         )
       `)
       .order('created_at', { ascending: false })
+
+    if (cohortId) {
+      agentQuery = agentQuery.eq('decks.cohort_id', cohortId)
+    }
+
+    const { data: agentData, error: agentError } = await agentQuery
 
     if (agentError) {
       return NextResponse.json({ error: agentError.message || 'Failed to fetch agent export rows' }, { status: 500 })
@@ -369,7 +389,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="bulk-evaluations-${new Date().toISOString().split('T')[0]}.csv"`,
+        'Content-Disposition': `attachment; filename="${cohortId ? 'team-evaluations' : 'bulk-evaluations'}-${new Date().toISOString().split('T')[0]}.csv"`,
         'Cache-Control': 'no-store',
       },
     })

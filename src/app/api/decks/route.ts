@@ -1,6 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { getAdminCohortIds } from '@/lib/cohort-utils'
+import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+
+type RelatedTeam = { team_name?: string | null } | Array<{ team_name?: string | null }> | null
+type RelatedCohort = { name?: string | null } | Array<{ name?: string | null }> | null
+type RelatedVideoAsset = {
+  source_url?: string | null
+  source_type?: string | null
+  provider?: string | null
+} | Array<{
+  source_url?: string | null
+  source_type?: string | null
+  provider?: string | null
+}> | null
+
+type DeckApiRow = {
+  deck_id: string
+  cohort_id?: string | null
+  version?: string | null
+  branch_name?: string | null
+  branch_order?: number | null
+  status: string
+  file_url?: string | null
+  content_type?: string | null
+  source_type?: string | null
+  requested_evaluation_mode?: string | null
+  request_notes?: string | null
+  requested_at?: string | null
+  created_at: string
+  teams?: RelatedTeam
+  cohorts?: RelatedCohort
+  video_assets?: RelatedVideoAsset
+}
+
+function asSingle<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null
+  return Array.isArray(value) ? value[0] || null : value
+}
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -10,8 +47,17 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
+    const requestedCohortId = new URL(request.url).searchParams.get('cohort_id')
     let cohortIds: string[] | null = null
-    if (auth.role !== 'super_admin') {
+    if (requestedCohortId) {
+      if (auth.role !== 'super_admin') {
+        const owned = await assertCohortOwnership(requestedCohortId, auth.user.id, db)
+        if (!owned) {
+          return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+        }
+      }
+      cohortIds = [requestedCohortId]
+    } else if (auth.role !== 'super_admin') {
       cohortIds = await getAdminCohortIds(auth.user.id, auth.role, db)
       if (!cohortIds?.length) {
         return NextResponse.json([])
@@ -24,14 +70,26 @@ export async function GET(request: NextRequest) {
         deck_id,
         cohort_id,
         version,
+        branch_name,
+        branch_order,
         status,
         file_url,
+        content_type,
+        source_type,
         requested_evaluation_mode,
         request_notes,
         requested_at,
         created_at,
         teams (
           team_name
+        ),
+        cohorts (
+          name
+        ),
+        video_assets (
+          source_url,
+          source_type,
+          provider
         )
       `)
       .order('created_at', { ascending: false })
@@ -46,7 +104,34 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    return NextResponse.json(decks)
+    const rows = (decks ?? []) as DeckApiRow[]
+    const summaries = await fetchAdminDeckEvaluationSummaries(db, rows.map((deck) => deck.deck_id))
+
+    const enriched = rows.map((deck) => {
+      const team = asSingle(deck.teams)
+      const cohort = asSingle(deck.cohorts)
+      const videoAsset = asSingle(deck.video_assets)
+      const summary = summaries.get(deck.deck_id)
+      const pitchVideoUrl =
+        videoAsset?.source_url ||
+        (deck.content_type === 'video' && deck.source_type === 'external_url' ? deck.file_url : null)
+
+      return {
+        ...deck,
+        cohort_name: cohort?.name ?? null,
+        team_name: team?.team_name ?? null,
+        pitch_video_url: pitchVideoUrl,
+        pitch_video_status: pitchVideoUrl ? 'submitted' : 'missing',
+        average_score: summary?.average_score ?? null,
+        scale_max: summary?.scale_max ?? null,
+        evaluation_count: summary?.evaluation_count ?? null,
+        pass_rate: summary?.pass_rate ?? null,
+        latest_report_at: summary?.latest_created_at ?? null,
+        evaluation_source: summary?.source ?? null,
+      }
+    })
+
+    return NextResponse.json(enriched)
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
