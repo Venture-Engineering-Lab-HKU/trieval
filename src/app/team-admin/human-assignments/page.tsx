@@ -10,10 +10,13 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
+import { formatVersionName } from '@/lib/versions/version-format'
 
 interface DeckRow {
   deck_id: string
   version: string
+  branch_name?: string | null
+  branch_order?: number | null
   status: string
   requested_evaluation_mode?: string | null
   request_notes?: string | null
@@ -40,6 +43,16 @@ interface AssignmentRow {
 
 function teamName(teams: DeckRow['teams']): string {
   return Array.isArray(teams) ? teams[0]?.team_name ?? 'Unknown' : teams?.team_name ?? 'Unknown'
+}
+
+function reviewModeLabel(mode?: string | null): string {
+  if (mode === 'human') return 'Human'
+  if (mode === 'hybrid') return 'AI + Human'
+  return 'AI'
+}
+
+function versionLabel(deck: Pick<DeckRow, 'branch_name' | 'branch_order'>): string {
+  return formatVersionName(deck.branch_name, deck.branch_order)
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -89,7 +102,7 @@ export default function TeamAdminHumanAssignmentsPage() {
     const q = searchTerm.trim().toLowerCase()
     if (!q) return decks
     return decks.filter((d) =>
-      [teamName(d.teams), d.version, d.status, d.requested_evaluation_mode ?? '', d.request_notes ?? '']
+      [teamName(d.teams), versionLabel(d), d.status, reviewModeLabel(d.requested_evaluation_mode), d.request_notes ?? '']
         .some((f) => f.toLowerCase().includes(q))
     )
   }, [decks, searchTerm])
@@ -229,7 +242,7 @@ export default function TeamAdminHumanAssignmentsPage() {
                         <div className="min-w-0">
                           <div className="truncate font-black">{teamName(deck.teams)}</div>
                           <div className="mt-1 text-xs font-bold text-[#454745]">
-                            {deck.version} / {deck.requested_evaluation_mode ?? 'ai'}
+                            {versionLabel(deck)} / {reviewModeLabel(deck.requested_evaluation_mode)}
                           </div>
                         </div>
                         <StatusPill status={deck.status} />
@@ -252,8 +265,8 @@ export default function TeamAdminHumanAssignmentsPage() {
                   <div>
                     <div className="flex flex-wrap gap-2">
                       <StatusPill status={selectedDeck.status} />
-                      <Badge variant="outline" className="rounded-full px-3 py-1 font-black">{selectedDeck.version}</Badge>
-                      <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">{selectedDeck.requested_evaluation_mode ?? 'ai'}</Badge>
+                      <Badge variant="outline" className="rounded-full px-3 py-1 font-black">{versionLabel(selectedDeck)}</Badge>
+                      <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">{reviewModeLabel(selectedDeck.requested_evaluation_mode)}</Badge>
                     </div>
                     <h2 className="mt-4 text-3xl font-black leading-none">{teamName(selectedDeck.teams)}</h2>
                   </div>
@@ -338,7 +351,7 @@ export default function TeamAdminHumanAssignmentsPage() {
                   <SelectContent>
                     {decks.map((d) => (
                       <SelectItem key={d.deck_id} value={d.deck_id}>
-                        {teamName(d.teams)} / {d.version}
+                        {teamName(d.teams)} / {versionLabel(d)}
                       </SelectItem>
                     ))}
                   </SelectContent>

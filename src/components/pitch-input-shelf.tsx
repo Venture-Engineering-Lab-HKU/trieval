@@ -1,0 +1,459 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+// ─── Types ────────────────────────────────────────────────────────────────────
+
+export type ShelfItem =
+  | { kind: 'pdf-file'; id: string; file: File }
+  | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
+  | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct' }
+  | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'video' }
+
+type ExtractionState =
+  | { phase: 'idle' }
+  | { phase: 'loading' }
+  | { phase: 'extracting'; progress: number }
+  | { phase: 'done'; sizeKb: number }
+  | { phase: 'error' }
+
+type PitchInputShelfProps = {
+  items: ShelfItem[]
+  onChange: (items: ShelfItem[]) => void
+  onExtractingChange?: (extracting: boolean) => void
+}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function uid(): string {
+  return Math.random().toString(36).slice(2)
+}
+
+function detectProvider(url: string): 'youtube' | 'loom' | 'direct' {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    if (host.includes('youtube.com') || host === 'youtu.be') return 'youtube'
+    if (host.includes('loom.com')) return 'loom'
+  } catch { /* ignore */ }
+  return 'direct'
+}
+
+// ─── Example data ─────────────────────────────────────────────────────────────
+
+const EXAMPLE_ITEMS = [
+  {
+    key: 'ex-airbnb',
+    name: 'Airbnb pitch deck (2009)',
+    description: 'The classic Series A deck — great storytelling',
+    fileUrl: '/examples/example-pitch-1.pdf',
+    contentType: 'pdf' as const,
+  },
+  {
+    key: 'ex-video',
+    name: 'Sample video pitch',
+    description: 'A short demo video pitch for reference',
+    fileUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    contentType: 'video' as const,
+  },
+]
+
+// ─── Shelf item card ──────────────────────────────────────────────────────────
+
+function ShelfItemCard({
+  item,
+  extraction,
+  onRemove,
+}: {
+  item: ShelfItem
+  extraction?: ExtractionState
+  onRemove: () => void
+}) {
+  const isExtracting =
+    extraction && (extraction.phase === 'loading' || extraction.phase === 'extracting')
+
+  let icon: React.ReactNode
+  let label: string
+  let sub: string
+  let badgeLabel: string
+  let badgeClass: string
+
+  if (item.kind === 'pdf-file') {
+    icon = <FileText className="size-4 text-[#163300]" />
+    label = item.file.name
+    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
+    badgeLabel = 'PDF'
+    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+  } else if (item.kind === 'video-file') {
+    icon = <Film className="size-4 text-[#163300]" />
+    label = item.file.name
+    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
+    badgeLabel = 'Video'
+    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+  } else if (item.kind === 'url') {
+    icon = <Link2 className="size-4 text-[#163300]" />
+    try {
+      const u = new URL(item.url)
+      label = u.hostname.replace('www.', '') + (u.pathname.length > 1 ? '…' : '')
+    } catch {
+      label = item.url
+    }
+    sub = item.url
+    if (item.provider === 'youtube') {
+      badgeLabel = 'YouTube'
+      badgeClass = 'bg-red-50 text-red-700'
+    } else if (item.provider === 'loom') {
+      badgeLabel = 'Loom'
+      badgeClass = 'bg-violet-50 text-violet-700'
+    } else {
+      badgeLabel = 'Link'
+      badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+    }
+  } else {
+    icon =
+      item.contentType === 'pdf' ? (
+        <FileText className="size-4 text-[#163300]" />
+      ) : (
+        <Film className="size-4 text-[#163300]" />
+      )
+    label = item.name
+    sub = item.fileUrl
+    badgeLabel = 'Example'
+    badgeClass = 'bg-amber-50 text-amber-700'
+  }
+
+  return (
+    <div
+      className="flex items-start gap-3 rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-[#f4f7f0] px-4 py-3"
+      style={{ animation: 'shelfSlideIn 0.22s ease-out' }}
+    >
+      <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white shadow-sm">
+        {icon}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-black text-[#0e0f0c]">{label}</p>
+        <p className="truncate text-xs font-semibold text-[#454745]">{sub}</p>
+
+        {extraction?.phase === 'loading' && (
+          <p className="mt-0.5 text-xs font-semibold text-[#454745]">Loading ffmpeg…</p>
+        )}
+        {extraction?.phase === 'extracting' && (
+          <div className="mt-1.5">
+            <span className="text-xs font-semibold text-[#454745]">
+              Extracting audio… {extraction.progress}%
+            </span>
+            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[rgba(14,15,12,0.10)]">
+              <div
+                className="h-full rounded-full bg-[#9fe870] transition-all duration-300"
+                style={{ width: `${extraction.progress}%` }}
+              />
+            </div>
+          </div>
+        )}
+        {extraction?.phase === 'done' && (
+          <p className="mt-0.5 text-xs font-semibold text-[#163300]">
+            Audio ready · {extraction.sizeKb} KB
+          </p>
+        )}
+        {extraction?.phase === 'error' && (
+          <p className="mt-0.5 text-xs font-semibold text-red-500">
+            Audio extraction failed — visual-only
+          </p>
+        )}
+      </div>
+
+      <span className={cn('mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-xs font-black', badgeClass)}>
+        {badgeLabel}
+      </span>
+
+      <button
+        type="button"
+        onClick={onRemove}
+        disabled={!!isExtracting}
+        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.10)] hover:text-[#0e0f0c] disabled:opacity-30"
+        aria-label="Remove"
+      >
+        <X className="size-3.5" />
+      </button>
+    </div>
+  )
+}
+
+// ─── Main component ───────────────────────────────────────────────────────────
+
+export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchInputShelfProps) {
+  const [activeTab, setActiveTab] = useState<'upload' | 'links' | 'example'>('upload')
+  const [urlInput, setUrlInput] = useState('')
+  const [extractionStates, setExtractionStates] = useState<Record<string, ExtractionState>>({})
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Stable refs for async extraction callbacks
+  const itemsRef = useRef<ShelfItem[]>(items)
+  useEffect(() => { itemsRef.current = items }, [items])
+  const onChangeRef = useRef(onChange)
+  useEffect(() => { onChangeRef.current = onChange }, [onChange])
+  const onExtractingChangeRef = useRef(onExtractingChange)
+  useEffect(() => { onExtractingChangeRef.current = onExtractingChange }, [onExtractingChange])
+
+  const providerBadge = (() => {
+    if (!urlInput.trim()) return null
+    const p = detectProvider(urlInput.trim())
+    if (p === 'youtube') return { label: 'YouTube', className: 'bg-red-50 text-red-700' }
+    if (p === 'loom') return { label: 'Loom', className: 'bg-violet-50 text-violet-700' }
+    if (urlInput.trim().startsWith('http'))
+      return { label: 'Direct URL', className: 'bg-[#e2f6d5] text-[#163300]' }
+    return null
+  })()
+
+  const setExtractionAndNotify = (id: string, state: ExtractionState) => {
+    setExtractionStates((prev) => {
+      const next = { ...prev, [id]: state }
+      const anyExtracting = Object.values(next).some(
+        (s) => s.phase === 'loading' || s.phase === 'extracting'
+      )
+      onExtractingChangeRef.current?.(anyExtracting)
+      return next
+    })
+  }
+
+  const removeItem = (id: string) => {
+    onChange(items.filter((i) => i.id !== id))
+    setExtractionStates((prev) => {
+      const next = { ...prev }
+      delete next[id]
+      const anyExtracting = Object.values(next).some(
+        (s) => s.phase === 'loading' || s.phase === 'extracting'
+      )
+      onExtractingChangeRef.current?.(anyExtracting)
+      return next
+    })
+  }
+
+  const extractAudio = async (id: string, file: File) => {
+    setExtractionAndNotify(id, { phase: 'loading' })
+    try {
+      const { extractAudioFromVideo } = await import('@/lib/audio-extractor')
+      const blob = await extractAudioFromVideo(file, {
+        onProgress: ({ phase, ratio }: { phase: string; ratio: number }) => {
+          if (phase === 'loading') setExtractionAndNotify(id, { phase: 'loading' })
+          else if (phase === 'extracting')
+            setExtractionAndNotify(id, { phase: 'extracting', progress: Math.round(ratio * 100) })
+        },
+      })
+      setExtractionAndNotify(id, { phase: 'done', sizeKb: Math.round(blob.size / 1024) })
+      onChangeRef.current(
+        itemsRef.current.map((item) =>
+          item.id === id && item.kind === 'video-file' ? { ...item, audioBlob: blob } : item
+        )
+      )
+    } catch {
+      setExtractionAndNotify(id, { phase: 'error' })
+    }
+  }
+
+  const handleFiles = (fileList: FileList | File[]) => {
+    const fileArray = Array.from(fileList)
+    const newItems: ShelfItem[] = []
+    const videoQueue: Array<{ id: string; file: File }> = []
+
+    for (const file of fileArray) {
+      const id = uid()
+      const ext = file.name.split('.').pop()?.toLowerCase() || ''
+      if (ext === 'pdf' || file.type === 'application/pdf') {
+        newItems.push({ kind: 'pdf-file', id, file })
+      } else if (['mp4', 'mov', 'webm'].includes(ext) || file.type.startsWith('video/')) {
+        newItems.push({ kind: 'video-file', id, file, audioBlob: null })
+        videoQueue.push({ id, file })
+      }
+    }
+
+    if (newItems.length > 0) {
+      onChange([...items, ...newItems])
+      for (const { id, file } of videoQueue) extractAudio(id, file)
+    }
+  }
+
+  const handleAddUrl = () => {
+    const url = urlInput.trim()
+    if (!url) return
+    try { new URL(url) } catch { return }
+    const id = uid()
+    onChange([...items, { kind: 'url', id, url, provider: detectProvider(url) }])
+    setUrlInput('')
+  }
+
+  const handleAddExample = (example: (typeof EXAMPLE_ITEMS)[0]) => {
+    if (items.some((i) => i.kind === 'example' && i.fileUrl === example.fileUrl)) return
+    const id = uid()
+    onChange([
+      ...items,
+      { kind: 'example', id, name: example.name, fileUrl: example.fileUrl, contentType: example.contentType },
+    ])
+  }
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    if (e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files)
+  }
+
+  return (
+    <>
+      <style>{`
+        @keyframes shelfSlideIn {
+          from { opacity: 0; transform: translateY(-6px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+
+      <div className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white">
+
+        {/* Stacked shelf items */}
+        {items.length > 0 && (
+          <div className="space-y-1.5 border-b border-[rgba(14,15,12,0.08)] p-3">
+            {items.map((item) => (
+              <ShelfItemCard
+                key={item.id}
+                item={item}
+                extraction={extractionStates[item.id]}
+                onRemove={() => removeItem(item.id)}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Tab bar */}
+        <div className="flex items-center gap-2 border-b border-[rgba(14,15,12,0.08)] px-3 py-2.5">
+          {(['upload', 'links', 'example'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={cn(
+                'h-[38px] rounded-full border px-4 text-sm font-black transition',
+                activeTab === tab
+                  ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                  : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+              )}
+            >
+              {tab === 'upload' ? 'Upload' : tab === 'links' ? 'Links' : 'Example'}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab content */}
+        <div className="p-3">
+
+          {/* ── Upload tab ── */}
+          {activeTab === 'upload' && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,application/pdf,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files?.length) {
+                    handleFiles(e.target.files)
+                    e.target.value = ''
+                  }
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                onDrop={handleDrop}
+                onDragOver={(e) => e.preventDefault()}
+                className="flex w-full flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-6 py-8 text-center transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+              >
+                <div className="grid size-10 place-items-center rounded-full bg-[#e2f6d5]">
+                  <UploadCloud className="size-5 text-[#163300]" />
+                </div>
+                <div>
+                  <p className="text-sm font-black text-[#0e0f0c]">Click to choose or drag files here</p>
+                  <p className="mt-0.5 text-xs font-semibold text-[#454745]">PDF · MP4 · MOV · WEBM</p>
+                </div>
+              </button>
+            </>
+          )}
+
+          {/* ── Links tab ── */}
+          {activeTab === 'links' && (
+            <div className="flex items-center gap-2 rounded-[22px] border border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-4 py-3">
+              <Link2 className="size-4 shrink-0 text-[#454745]" />
+              <input
+                type="url"
+                value={urlInput}
+                onChange={(e) => setUrlInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') { e.preventDefault(); handleAddUrl() }
+                }}
+                placeholder="YouTube, Loom, or direct video URL"
+                className="flex-1 bg-transparent text-sm font-semibold text-[#0e0f0c] outline-none placeholder:text-[#454745]/60"
+              />
+              {providerBadge && (
+                <span className={cn('shrink-0 rounded-full px-2.5 py-1 text-xs font-black', providerBadge.className)}>
+                  {providerBadge.label}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleAddUrl}
+                disabled={!urlInput.trim()}
+                className="shrink-0 rounded-full bg-[#9fe870] px-3.5 py-1.5 text-xs font-black text-[#163300] transition hover:bg-[#8fe060] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Add
+              </button>
+            </div>
+          )}
+
+          {/* ── Example tab ── */}
+          {activeTab === 'example' && (
+            <div className="space-y-2">
+              {EXAMPLE_ITEMS.map((example) => {
+                const isAdded = items.some(
+                  (i) => i.kind === 'example' && i.fileUrl === example.fileUrl
+                )
+                return (
+                  <div
+                    key={example.key}
+                    className={cn(
+                      'flex items-center gap-3 rounded-[22px] border px-4 py-3 transition',
+                      isAdded
+                        ? 'border-[#163300] bg-[#9fe870]'
+                        : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]'
+                    )}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className={cn('text-sm font-black', isAdded ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
+                        {example.name}
+                      </p>
+                      <p className={cn('text-xs font-semibold', isAdded ? 'text-[#163300]/70' : 'text-[#454745]')}>
+                        {example.description}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleAddExample(example)}
+                      disabled={isAdded}
+                      className={cn(
+                        'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition',
+                        isAdded
+                          ? 'cursor-default bg-[#163300] text-[#9fe870]'
+                          : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
+                      )}
+                    >
+                      {isAdded ? '✓ Added' : 'Add'}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}

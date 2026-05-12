@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
@@ -14,15 +14,13 @@ import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
 import {
   SubmissionFormSection,
-  PitchSourceSelector,
   SubmissionOptionCards,
   SubmissionWizardPage,
   SubmissionWizardSidebar,
   SubmissionWizardStats,
   SubmissionWizardSurface,
-  VideoSourceSelector,
-  type VideoSource,
 } from '@/components/submission-wizard'
+import { PitchInputShelf, type ShelfItem } from '@/components/pitch-input-shelf'
 
 type JudgeOption = {
   reviewer_id: string
@@ -65,31 +63,23 @@ function safeFilePart(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_')
 }
 
-function isPdf(file: File | null) {
-  if (!file) return false
-  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
-}
-
 export default function EntrepreneurNewRequestPage() {
   const router = useRouter()
   const { checking, authorized } = useRequireRole(['entrepreneur'])
-  const inputRef = useRef<HTMLInputElement>(null)
 
   const [phase, setPhase] = useState<Phase>('form')
 
   // Form state
   const [title, setTitle] = useState('')
   const [notes, setNotes] = useState('')
-  const [contentType, setContentType] = useState<'pdf' | 'video'>('pdf')
-  const [file, setFile] = useState<File | null>(null)
-  const [videoSource, setVideoSource] = useState<VideoSource>(null)
-  const [videoExtracting, setVideoExtracting] = useState(false)
+  const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
+  const [shelfExtracting, setShelfExtracting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
 
-  // IDs from created submission
-  const [branchId, setBranchId] = useState<string | null>(null)
+  // IDs from created submission(s)
+  const [branchIds, setBranchIds] = useState<string[]>([])
   const [submissionId, setSubmissionId] = useState<string | null>(null)
 
   // Form — evaluation type
@@ -174,124 +164,120 @@ export default function EntrepreneurNewRequestPage() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!title.trim()) { toast.error('Add a submission title'); return }
-
-    if (contentType === 'pdf') {
-      if (!file) { toast.error('Choose a pitch PDF'); return }
-      if (!isPdf(file)) { toast.error('Choose a PDF file'); return }
-
-      setSubmitting(true)
-      try {
-        const extension = file.name.split('.').pop() || 'pdf'
-        const baseName = file.name.replace(`.${extension}`, '')
-        const fileName = `customer-submissions/${Date.now()}-${safeFilePart(baseName)}.${extension}`
-
-        const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, file)
-        if (uploadError) throw new Error(uploadError.message || 'Upload failed')
-
-        const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
-
-        const response = await authFetch('/api/entrepreneur/submissions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            team_name: title.trim(),
-            branch_name: 'Initial pitch',
-            cohort_id: selectedTeamId === 'independent' ? null : selectedTeamId,
-            file_url: urlData.publicUrl,
-            requested_evaluation_mode: lockedMode || evaluationType,
-            request_notes: notes.trim() || null,
-          }),
-        })
-
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}))
-          throw new Error(payload.error || 'Could not create submission')
-        }
-
-        const payload = await response.json()
-        setSubmissionId(payload.submission_id)
-        setBranchId(payload.branch_id || payload.version_id || null)
-        setPhase('setup')
-      } catch (error) {
-        toast.error(error instanceof Error ? error.message : 'Could not create submission')
-      } finally {
-        setSubmitting(false)
-      }
-      return
-    }
-
-    // ── Video path ────────────────────────────────────────────────────────────
-    if (!videoSource) { toast.error('Add a video link or upload a file'); return }
+    if (shelfItems.length === 0) { toast.error('Add at least one pitch file or link'); return }
 
     setSubmitting(true)
+    let firstSubmissionId: string | null = null
+    const collectedBranchIds: string[] = []
+
     try {
-      const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
-      const commonFields = {
-        team_name: title.trim(),
-        branch_name: 'Initial pitch',
-        cohort_id: cohortId,
-        requested_evaluation_mode: lockedMode || evaluationType,
-        request_notes: notes.trim() || null,
-      }
-
-      let body: Record<string, unknown>
-
-      if (videoSource.kind === 'url') {
-        body = { source: 'url', video_url: videoSource.url, ...commonFields }
-      } else {
-        const ext = videoSource.file.name.split('.').pop()?.toLowerCase() || 'mp4'
-        const videoPath = `customer-submissions/videos/${Date.now()}-${safeFilePart(videoSource.file.name)}.${ext}`
-
-        toast.info('Uploading video...')
-        const { error: videoUploadError } = await supabase.storage
-          .from('pitch-decks')
-          .upload(videoPath, videoSource.file)
-        if (videoUploadError) throw new Error(videoUploadError.message || 'Video upload failed')
-
-        let audioStoragePath: string | null = null
-        if (videoSource.audioBlob) {
-          const audioPath = `customer-submissions/audio/${Date.now()}-${safeFilePart(videoSource.file.name)}.mp3`
-          toast.info('Uploading audio for transcription...')
-          const { error: audioUploadError } = await supabase.storage
-            .from('pitch-decks')
-            .upload(audioPath, videoSource.audioBlob, { contentType: 'audio/mpeg' })
-          if (!audioUploadError) audioStoragePath = audioPath
+      for (const item of shelfItems) {
+        const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
+        const common = {
+          team_name: title.trim(),
+          branch_name: 'Initial pitch',
+          cohort_id: cohortId,
+          requested_evaluation_mode: lockedMode || evaluationType,
+          request_notes: notes.trim() || null,
         }
 
-        body = {
-          source: 'file',
-          storage_path: videoPath,
-          storage_bucket: 'pitch-decks',
-          audio_storage_path: audioStoragePath,
-          audio_storage_bucket: audioStoragePath ? 'pitch-decks' : null,
-          original_filename: videoSource.file.name,
-          mime_type: videoSource.file.type || 'video/mp4',
-          size_bytes: videoSource.file.size,
-          ...commonFields,
+        if (item.kind === 'pdf-file') {
+          const ext = item.file.name.split('.').pop() || 'pdf'
+          const base = item.file.name.replace(`.${ext}`, '')
+          const fileName = `customer-submissions/${Date.now()}-${safeFilePart(base)}.${ext}`
+          const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
+          if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+          const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
+          const res = await authFetch('/api/entrepreneur/submissions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...common, file_url: urlData.publicUrl }),
+          })
+          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+          const p = await res.json()
+          if (!firstSubmissionId) firstSubmissionId = p.submission_id
+          const deckId = p.branch_id || p.version_id
+          if (deckId) collectedBranchIds.push(deckId)
+
+        } else if (item.kind === 'video-file') {
+          const ext = item.file.name.split('.').pop()?.toLowerCase() || 'mp4'
+          const videoPath = `customer-submissions/videos/${Date.now()}-${safeFilePart(item.file.name)}.${ext}`
+          toast.info('Uploading video...')
+          const { error: ve } = await supabase.storage.from('pitch-decks').upload(videoPath, item.file)
+          if (ve) throw new Error(ve.message || 'Video upload failed')
+          let audioStoragePath: string | null = null
+          if (item.audioBlob) {
+            const audioPath = `customer-submissions/audio/${Date.now()}-${safeFilePart(item.file.name)}.mp3`
+            toast.info('Uploading audio...')
+            const { error: ae } = await supabase.storage.from('pitch-decks').upload(audioPath, item.audioBlob, { contentType: 'audio/mpeg' })
+            if (!ae) audioStoragePath = audioPath
+          }
+          const res = await authFetch('/api/entrepreneur/submissions/video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              source: 'file',
+              storage_path: videoPath,
+              storage_bucket: 'pitch-decks',
+              audio_storage_path: audioStoragePath,
+              audio_storage_bucket: audioStoragePath ? 'pitch-decks' : null,
+              original_filename: item.file.name,
+              mime_type: item.file.type || 'video/mp4',
+              size_bytes: item.file.size,
+              ...common,
+            }),
+          })
+          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+          const p = await res.json()
+          if (!firstSubmissionId) firstSubmissionId = p.submission_id
+          const deckId = p.branch_id || p.version_id
+          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+
+        } else if (item.kind === 'url') {
+          const res = await authFetch('/api/entrepreneur/submissions/video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ source: 'url', video_url: item.url, ...common }),
+          })
+          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+          const p = await res.json()
+          if (!firstSubmissionId) firstSubmissionId = p.submission_id
+          const deckId = p.branch_id || p.version_id
+          if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+
+        } else if (item.kind === 'example') {
+          // Resolve relative example paths to absolute so the server-side deck reader can fetch them
+          const exampleUrl = item.fileUrl.startsWith('http')
+            ? item.fileUrl
+            : `${window.location.origin}${item.fileUrl}`
+          if (item.contentType === 'pdf') {
+            const res = await authFetch('/api/entrepreneur/submissions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...common, file_url: exampleUrl }),
+            })
+            if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+            const p = await res.json()
+            if (!firstSubmissionId) firstSubmissionId = p.submission_id
+            const deckId = p.branch_id || p.version_id
+            if (deckId) collectedBranchIds.push(deckId)
+          } else {
+            const res = await authFetch('/api/entrepreneur/submissions/video', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ source: 'url', video_url: exampleUrl, ...common }),
+            })
+            if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+            const p = await res.json()
+            if (!firstSubmissionId) firstSubmissionId = p.submission_id
+            const deckId = p.branch_id || p.version_id
+            if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
+          }
         }
       }
 
-      const response = await authFetch('/api/entrepreneur/submissions/video', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}))
-        throw new Error(payload.error || 'Could not create submission')
-      }
-
-      const payload = await response.json()
-      const deckId = payload.branch_id || payload.version_id
-      setSubmissionId(payload.submission_id)
-      setBranchId(deckId || null)
-
-      // Kick off video analysis pipeline in background
-      if (deckId) {
-        authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {})
-      }
-
+      setSubmissionId(firstSubmissionId)
+      setBranchIds(collectedBranchIds)
       setPhase('setup')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not create submission')
@@ -309,7 +295,7 @@ export default function EntrepreneurNewRequestPage() {
   }
 
   const handleStartEvaluation = async () => {
-    if (!branchId) { toast.error('No version found'); return }
+    if (branchIds.length === 0) { toast.error('No version found'); return }
     if (judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
       toast.error('Choose exactly 3 judges')
       return
@@ -317,28 +303,52 @@ export default function EntrepreneurNewRequestPage() {
 
     setStarting(true)
     try {
-      const response = await authFetch(`/api/entrepreneur/versions/${branchId}/evaluate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: advancedResearch ? 'research' : 'standard',
-          reviewer_selection: judgeSelection,
-          judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
-          avoid_previous_judges: false,
-          user_notes: evaluationNotes.trim() || null,
-        }),
-      })
+      const body = {
+        mode: advancedResearch ? 'research' : 'standard',
+        reviewer_selection: judgeSelection,
+        judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+        avoid_previous_judges: false,
+        user_notes: evaluationNotes.trim() || null,
+      }
 
-      const payload = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(payload.error || 'Could not start evaluation')
+      // Fire all deck evaluations in parallel
+      const results = await Promise.allSettled(
+        branchIds.map((id) =>
+          authFetch(`/api/entrepreneur/versions/${id}/evaluate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          }).then((res) => res.json().then((p: Record<string, unknown>) => ({ ok: res.ok, ...p })))
+        )
+      )
 
-      setActiveJobId(payload.job_id)
-      setActiveJob({ job_id: payload.job_id, status: payload.status || 'queued', current_step: 'preparing' })
+      type EvalResult = { ok: boolean; job_id: string; status: EvaluationJobPayload['status']; error?: string }
+      const successes = results
+        .filter((r): r is PromiseFulfilledResult<EvalResult> => r.status === 'fulfilled' && (r.value as EvalResult).ok)
+        .map((r) => r.value)
+
+      if (successes.length === 0) {
+        const first = results[0]
+        const msg = first.status === 'fulfilled'
+          ? ((first.value as EvalResult).error || 'Could not start evaluation')
+          : 'Could not start evaluation'
+        throw new Error(msg)
+      }
+
+      if (successes.length < branchIds.length) {
+        toast.warning(`${successes.length} of ${branchIds.length} evaluations started — some failed`)
+      }
+
+      const first = successes[0]
+      setActiveJobId(first.job_id)
+      setActiveJob({ job_id: first.job_id, status: first.status || 'queued', current_step: 'preparing' })
       setJobEvents([{
-        event_id: `local-${payload.job_id}`,
+        event_id: `local-${first.job_id}`,
         step: 'preparing',
         status: 'running',
-        message: 'Preparing your evaluation',
+        message: branchIds.length > 1
+          ? `Starting ${successes.length} evaluation${successes.length > 1 ? 's' : ''} in parallel`
+          : 'Preparing your evaluation',
         created_at: new Date().toISOString(),
       }])
       setPhase('progress')
@@ -389,11 +399,11 @@ export default function EntrepreneurNewRequestPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="New submission"
-            title="Start with one clear pitch file."
-            description="Upload the material you want reviewed. This first file becomes the source for the initial evaluation."
+            title="Add your pitch materials."
+            description="Upload decks, paste video links, or pick an example. Each item becomes a scored version in your evaluation."
             steps={[
-              { label: 'Upload your pitch deck', detail: 'Start with one clear PDF as the source material.' },
-              { label: 'Select judges and settings', detail: 'Choose how the evaluation should run after upload.' },
+              { label: 'Add pitch materials', detail: 'PDF decks, video pitches, or links — add as many as you need.' },
+              { label: 'Select judges and settings', detail: 'Choose how the evaluation should run.' },
               { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
             ]}
           />
@@ -461,48 +471,21 @@ export default function EntrepreneurNewRequestPage() {
               />
             </SubmissionFormSection>
 
-            <SubmissionFormSection title="Pitch input">
-              {/* Compact format toggle */}
-              <div className="grid grid-cols-2 gap-2">
-                {(['pdf', 'video'] as const).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setContentType(opt)}
-                    className={`rounded-[16px] border px-4 py-2.5 text-sm font-black transition ${
-                      contentType === opt
-                        ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
-                        : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
-                    }`}
-                  >
-                    {opt === 'pdf' ? 'PDF deck' : 'Video pitch'}
-                  </button>
-                ))}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <div className="text-base font-black">Pitch input</div>
+                <span
+                  className={`rounded-full bg-[#9fe870] px-2 py-0.5 text-xs font-black text-[#163300] transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
+                >
+                  {shelfItems.length}
+                </span>
               </div>
-
-              {contentType === 'pdf' ? (
-                <>
-                  <input
-                    ref={inputRef}
-                    type="file"
-                    accept="application/pdf,.pdf"
-                    className="hidden"
-                    onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  />
-                  <PitchSourceSelector
-                    file={file}
-                    onSelect={setFile}
-                    onUploadClick={() => inputRef.current?.click()}
-                  />
-                </>
-              ) : (
-                <VideoSourceSelector
-                  value={videoSource}
-                  onChange={setVideoSource}
-                  onExtractingChange={setVideoExtracting}
-                />
-              )}
-            </SubmissionFormSection>
+              <PitchInputShelf
+                items={shelfItems}
+                onChange={setShelfItems}
+                onExtractingChange={setShelfExtracting}
+              />
+            </div>
 
             <SubmissionFormSection title="Context notes (optional)">
               <Textarea
@@ -519,10 +502,10 @@ export default function EntrepreneurNewRequestPage() {
             <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
               <Button
                 type="submit"
-                disabled={submitting || videoExtracting}
+                disabled={submitting || shelfExtracting}
                 className="h-12 px-8 text-base"
               >
-                {submitting ? 'Uploading...' : videoExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
+                {submitting ? 'Uploading...' : shelfExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
               </Button>
               <Button
                 type="button"

@@ -12,6 +12,7 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
 import { toast } from 'sonner'
+import { formatVersionName } from '@/lib/versions/version-format'
 import {
   AdminOperationsEmptyState,
   AdminOperationsHero,
@@ -23,7 +24,9 @@ import {
 
 type DeckRow = {
   deck_id: string
-  version: 'before' | 'after'
+  version: string
+  branch_name?: string | null
+  branch_order?: number | null
   status: string
   requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
   request_notes?: string | null
@@ -53,6 +56,16 @@ type HumanAssignmentRow = {
 function teamName(teams: DeckRow['teams']): string {
   if (Array.isArray(teams)) return teams[0]?.team_name || 'Unknown Team'
   return teams?.team_name || 'Unknown Team'
+}
+
+function formatReviewMode(mode?: DeckRow['requested_evaluation_mode'] | null) {
+  if (mode === 'human') return 'Human'
+  if (mode === 'hybrid') return 'AI + Human'
+  return 'AI'
+}
+
+function getVersionLabel(deck: Pick<DeckRow, 'branch_name' | 'branch_order'>) {
+  return formatVersionName(deck.branch_name, deck.branch_order)
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -147,9 +160,9 @@ export default function HumanAssignmentsAdminPage() {
     return decks.filter((deck) => {
       const fields = [
         teamName(deck.teams),
-        deck.version,
+        getVersionLabel(deck),
         deck.status,
-        deck.requested_evaluation_mode || '',
+        formatReviewMode(deck.requested_evaluation_mode),
         deck.request_notes || '',
       ]
       return fields.some((field) => field.toLowerCase().includes(query))
@@ -356,7 +369,7 @@ export default function HumanAssignmentsAdminPage() {
                         <div className="min-w-0">
                           <div className="truncate text-base font-black">{teamName(deck.teams)}</div>
                           <div className="mt-1 text-xs font-bold text-[#454745]">
-                            {deck.version} / {deck.requested_evaluation_mode || 'ai'}
+                            {getVersionLabel(deck)} / {formatReviewMode(deck.requested_evaluation_mode)}
                           </div>
                         </div>
                         <StatusPill status={deck.status} />
@@ -380,10 +393,10 @@ export default function HumanAssignmentsAdminPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusPill status={selectedDeck.status} />
                       <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
-                        {selectedDeck.version}
+                        {getVersionLabel(selectedDeck)}
                       </Badge>
                       <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">
-                        {selectedDeck.requested_evaluation_mode || 'ai'}
+                        {formatReviewMode(selectedDeck.requested_evaluation_mode)}
                       </Badge>
                     </div>
                     <h2 className="mt-4 text-4xl font-black leading-none tracking-normal">{teamName(selectedDeck.teams)}</h2>
@@ -400,7 +413,7 @@ export default function HumanAssignmentsAdminPage() {
                 <div className="grid gap-3 md:grid-cols-3">
                   <DetailMetric label="Assignments" value={assignments.length} icon={<UserCheck className="size-4" />} />
                   <DetailMetric label="Pending" value={assignments.filter((assignment) => assignment.status === 'pending').length} icon={<Users className="size-4" />} />
-                  <DetailMetric label="Mode" value={selectedDeck.requested_evaluation_mode || 'ai'} icon={<FileText className="size-4" />} />
+                  <DetailMetric label="Mode" value={formatReviewMode(selectedDeck.requested_evaluation_mode)} icon={<FileText className="size-4" />} />
                 </div>
 
                 <section className="rounded-[24px] bg-[#fbfcf8] p-5">
@@ -488,7 +501,7 @@ export default function HumanAssignmentsAdminPage() {
                     <SelectContent>
                       {decks.map((deck) => (
                         <SelectItem key={deck.deck_id} value={deck.deck_id}>
-                          {teamName(deck.teams)} / {deck.version} / {deck.requested_evaluation_mode || 'ai'}
+                          {teamName(deck.teams)} / {getVersionLabel(deck)} / {formatReviewMode(deck.requested_evaluation_mode)}
                         </SelectItem>
                       ))}
                     </SelectContent>
