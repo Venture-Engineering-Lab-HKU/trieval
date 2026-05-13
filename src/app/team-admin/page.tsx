@@ -152,9 +152,12 @@ export default function TeamAdminDashboard() {
   const load = async () => {
     setLoading(true)
     try {
-      setTeams(await fetchTeamAdminCohorts())
+      const [nextTeams, analyticsRes] = await Promise.all([
+        fetchTeamAdminCohorts(),
+        authFetch('/api/admin/analytics?compact=1').catch(() => null),
+      ])
 
-      const analyticsRes = await authFetch('/api/admin/analytics').catch(() => null)
+      setTeams(nextTeams)
       if (!analyticsRes?.ok) {
         setData(emptyAnalyticsData)
         return

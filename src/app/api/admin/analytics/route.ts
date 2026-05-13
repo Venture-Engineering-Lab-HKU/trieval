@@ -87,11 +87,14 @@ function emptyAnalyticsResponse(extra: Record<string, unknown> = {}) {
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
+  const db = auth.supabase
 
   try {
   // Determine cohort scope
+  const searchParams = new URL(request.url).searchParams
   let cohortIds: string[] | null = null
-  const cohortId = new URL(request.url).searchParams.get('cohort_id')
+  const cohortId = searchParams.get('cohort_id')
+  const compact = searchParams.get('compact') === '1' || searchParams.get('compact') === 'true'
   if (auth.role !== 'super_admin') {
     if (cohortId) {
       const owned = await assertCohortOwnership(cohortId, auth.user.id, auth.supabase)
@@ -181,6 +184,74 @@ export async function GET(request: NextRequest) {
     .filter((score) => Number.isFinite(score))
   const reportIds = safeReports.map((report) => report.report_id)
 
+  async function loadRecentActivity() {
+    let recentQuery = db
+      .from('decks')
+      .select('deck_id, version, status, created_at, teams(team_name)')
+      .eq('status', 'completed')
+      .order('created_at', { ascending: false })
+      .limit(5)
+
+    if (cohortIds?.length) {
+      recentQuery = recentQuery.in('cohort_id', cohortIds)
+    }
+
+    const { data: recentDecks } = await recentQuery
+
+    return (recentDecks ?? []).map((d: {
+      deck_id: string
+      version: string
+      status: string
+      created_at: string
+      teams: { team_name: string } | { team_name: string }[] | null
+    }) => {
+      const t = d.teams
+      const teamName = Array.isArray(t) ? (t[0]?.team_name ?? 'Unknown') : (t?.team_name ?? 'Unknown')
+      return {
+        deck_id: d.deck_id,
+        team_name: teamName,
+        version: d.version,
+        status: d.status,
+        created_at: d.created_at,
+      }
+    })
+  }
+
+  const avgScore = average(reportScores)
+
+  const recommendedRate =
+    safeReports.length > 0
+      ? (safeReports.filter((r: { decision: string }) => r.decision === 'recommended').length / safeReports.length) * 100
+      : null
+
+  const passRate =
+    safeReports.length > 0
+      ? (safeReports.filter((r) => Number(r.pass_rate) >= 0.5).length / safeReports.length) * 100
+      : null
+
+  if (compact) {
+    return NextResponse.json({
+      totalDecks: totalDecks ?? 0,
+      totalJobs: totalJobs ?? 0,
+      totalAssignments: totalAssignments ?? 0,
+      entrepreneurCount,
+      evaluatorCount,
+      totalReports: safeReports.length,
+      averageScore: round(avgScore),
+      scoreStdDev: null,
+      passRate: round(passRate, 1),
+      recommendedRate: round(recommendedRate, 1),
+      scoreScaleMax: 5,
+      scoreTrend: [],
+      scoreDistribution: [],
+      criteriaPerformance: [],
+      decisionBreakdown: [],
+      evaluatorComparison: [],
+      recentReports: [],
+      recentActivity: await loadRecentActivity(),
+    })
+  }
+
   let reviewerRows: ReviewerRow[] = []
   if (reportIds.length > 0) {
     const { data: reviewers } = await auth.supabase
@@ -228,18 +299,7 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const avgScore = average(reportScores)
   const scoreDeviation = stdDev(reportScores)
-
-  const recommendedRate =
-    safeReports.length > 0
-      ? (safeReports.filter((r: { decision: string }) => r.decision === 'recommended').length / safeReports.length) * 100
-      : null
-
-  const passRate =
-    safeReports.length > 0
-      ? (safeReports.filter((r) => Number(r.pass_rate) >= 0.5).length / safeReports.length) * 100
-      : null
 
   const maxObservedScore = Math.max(5, ...reportScores)
   const scoreScaleMax = maxObservedScore > 5 ? 10 : 5
@@ -357,37 +417,7 @@ export async function GET(request: NextRequest) {
     created_at: report.created_at,
   }))
 
-  // ── Recent activity (last 5 completed decks) ────────────────────────────────
-  let recentQuery = auth.supabase
-    .from('decks')
-    .select('deck_id, version, status, created_at, teams(team_name)')
-    .eq('status', 'completed')
-    .order('created_at', { ascending: false })
-    .limit(5)
-
-  if (cohortIds?.length) {
-    recentQuery = recentQuery.in('cohort_id', cohortIds)
-  }
-
-  const { data: recentDecks } = await recentQuery
-
-  const recentActivity = (recentDecks ?? []).map((d: {
-    deck_id: string
-    version: string
-    status: string
-    created_at: string
-    teams: { team_name: string } | { team_name: string }[] | null
-  }) => {
-    const t = d.teams
-    const teamName = Array.isArray(t) ? (t[0]?.team_name ?? 'Unknown') : (t?.team_name ?? 'Unknown')
-    return {
-      deck_id: d.deck_id,
-      team_name: teamName,
-      version: d.version,
-      status: d.status,
-      created_at: d.created_at,
-    }
-  })
+  const recentActivity = await loadRecentActivity()
 
   return NextResponse.json({
     totalDecks: totalDecks ?? 0,

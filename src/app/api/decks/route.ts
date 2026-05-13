@@ -39,6 +39,18 @@ function asSingle<T>(value: T | T[] | null | undefined): T | null {
   return Array.isArray(value) ? value[0] || null : value
 }
 
+function parseNonNegativeInt(value: string | null): number | null {
+  if (value === null) return null
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed < 0) return null
+  return parsed
+}
+
+function parsePositiveInt(value: string | null): number | null {
+  const parsed = parseNonNegativeInt(value)
+  return parsed && parsed > 0 ? parsed : null
+}
+
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) {
@@ -47,7 +59,10 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const requestedCohortId = new URL(request.url).searchParams.get('cohort_id')
+    const searchParams = new URL(request.url).searchParams
+    const requestedCohortId = searchParams.get('cohort_id')
+    const limit = parsePositiveInt(searchParams.get('limit'))
+    const offset = parseNonNegativeInt(searchParams.get('offset')) ?? 0
     let cohortIds: string[] | null = null
     if (requestedCohortId) {
       if (auth.role !== 'super_admin') {
@@ -96,6 +111,10 @@ export async function GET(request: NextRequest) {
 
     if (cohortIds) {
       query = query.in('cohort_id', cohortIds)
+    }
+
+    if (limit) {
+      query = query.range(offset, offset + limit - 1)
     }
 
     const { data: decks, error } = await query

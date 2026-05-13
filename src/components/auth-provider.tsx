@@ -12,6 +12,7 @@ import {
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import { normalizeAppRole, normalizeRoles, type Profile } from '@/lib/auth'
+import { primeAuthSession } from '@/lib/api-client'
 
 type AuthState = {
   loading: boolean
@@ -102,6 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         const nextSession = data.session
         const nextUser = nextSession?.user ?? null
+        primeAuthSession(nextSession)
         setSession(nextSession)
         setUser(nextUser)
 
@@ -127,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!mounted) return
       const nextUser = nextSession?.user ?? null
 
+      primeAuthSession(nextSession)
       setSession(nextSession)
       setUser(nextUser)
 

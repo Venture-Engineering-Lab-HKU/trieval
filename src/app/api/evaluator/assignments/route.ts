@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 
+const assignmentStatuses = new Set(['pending', 'evaluating', 'completed', 'failed'])
+
+function parseNonNegativeInt(value: string | null): number | null {
+  if (value === null) return null
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed < 0) return null
+  return parsed
+}
+
+function parsePositiveInt(value: string | null): number | null {
+  const parsed = parseNonNegativeInt(value)
+  return parsed && parsed > 0 ? parsed : null
+}
+
 /**
  * GET /api/evaluator/assignments
  * List assignments for the logged-in evaluator.
@@ -13,7 +27,12 @@ export async function GET(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const { data, error } = await db
+    const searchParams = new URL(request.url).searchParams
+    const status = searchParams.get('status')
+    const limit = parsePositiveInt(searchParams.get('limit'))
+    const offset = parseNonNegativeInt(searchParams.get('offset')) ?? 0
+
+    let query = db
       .from('assignments')
       .select(`
         assignment_id,
@@ -37,6 +56,16 @@ export async function GET(request: NextRequest) {
       .eq('assignment_type', 'human')
       .eq('evaluator_user_id', auth.user.id)
       .order('assigned_at', { ascending: false })
+
+    if (status && assignmentStatuses.has(status)) {
+      query = query.eq('status', status)
+    }
+
+    if (limit) {
+      query = query.range(offset, offset + limit - 1)
+    }
+
+    const { data, error } = await query
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })
