@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
@@ -17,10 +16,9 @@ import {
   SubmissionOptionCards,
   SubmissionWizardPage,
   SubmissionWizardSidebar,
-  SubmissionWizardStats,
   SubmissionWizardSurface,
 } from '@/components/submission-wizard'
-import { PitchInputShelf, type ShelfItem } from '@/components/pitch-input-shelf'
+import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/pitch-input-shelf'
 
 type JudgeOption = {
   reviewer_id: string
@@ -70,8 +68,6 @@ export default function EntrepreneurNewRequestPage() {
   const [phase, setPhase] = useState<Phase>('form')
 
   // Form state
-  const [title, setTitle] = useState('')
-  const [notes, setNotes] = useState('')
   const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
   const [shelfExtracting, setShelfExtracting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -163,7 +159,6 @@ export default function EntrepreneurNewRequestPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!title.trim()) { toast.error('Add a submission title'); return }
     if (shelfItems.length === 0) { toast.error('Add at least one pitch file or link'); return }
 
     setSubmitting(true)
@@ -174,11 +169,11 @@ export default function EntrepreneurNewRequestPage() {
       for (const item of shelfItems) {
         const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
         const common = {
-          team_name: title.trim(),
+          team_name: getShelfItemName(item),
           branch_name: 'Initial pitch',
           cohort_id: cohortId,
           requested_evaluation_mode: lockedMode || evaluationType,
-          request_notes: notes.trim() || null,
+          request_notes: null,
         }
 
         if (item.kind === 'pdf-file') {
@@ -400,9 +395,9 @@ export default function EntrepreneurNewRequestPage() {
           <SubmissionWizardSidebar
             eyebrow="New submission"
             title="Add your pitch materials."
-            description="Upload decks, paste video links, or pick an example. Each item becomes a scored version in your evaluation."
+            description="Upload your pitch deck or pick an example. Each item becomes a scored version in your evaluation."
             steps={[
-              { label: 'Add pitch materials', detail: 'PDF decks, video pitches, or links — add as many as you need.' },
+              { label: 'Add pitch materials', detail: 'Upload a PDF deck or choose one of the example decks.' },
               { label: 'Select judges and settings', detail: 'Choose how the evaluation should run.' },
               { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
             ]}
@@ -414,18 +409,6 @@ export default function EntrepreneurNewRequestPage() {
           title="Create the submission"
         >
           <form className="space-y-6" onSubmit={handleSubmit}>
-            <SubmissionFormSection title="Submission title">
-              <Input
-                id="title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Company or project name"
-                aria-label="Submission title"
-                required
-                className="h-14 rounded-2xl px-5 text-base font-semibold"
-              />
-            </SubmissionFormSection>
-
             <SubmissionFormSection title="Team (optional)">
               <select
                 value={selectedTeamId}
@@ -486,18 +469,6 @@ export default function EntrepreneurNewRequestPage() {
                 onExtractingChange={setShelfExtracting}
               />
             </div>
-
-            <SubmissionFormSection title="Context notes (optional)">
-              <Textarea
-                id="notes"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Add anything the judges should know about your pitch."
-                aria-label="Context notes"
-                rows={3}
-                className="rounded-[24px] px-5 py-4 text-base font-semibold"
-              />
-            </SubmissionFormSection>
 
             <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
               <Button
@@ -585,17 +556,7 @@ export default function EntrepreneurNewRequestPage() {
         <SubmissionWizardSurface
           eyebrow="Judge panel"
           title="Set up evaluation"
-          description={`Evaluating ${title} · Initial pitch`}
-        actions={
-          <SubmissionWizardStats
-            items={[
-              { label: 'Mode', value: formatEvaluationMode(evaluationType), tone: 'success' },
-              { label: 'Team', value: selectedTeam?.name || 'Independent' },
-              { label: 'Judges', value: judgeSelection === 'manual' ? `${selectedJudgeIds.length}/3` : 'Auto' },
-              { label: 'Research', value: advancedResearch ? 'On' : 'Off' },
-            ]}
-            />
-          }
+          description={`Evaluating ${shelfItems.length} pitch${shelfItems.length !== 1 ? 'es' : ''}`}
         >
               <div className="space-y-8">
                 {/* Judge selection toggle */}
@@ -724,16 +685,16 @@ export default function EntrepreneurNewRequestPage() {
                   </label>
                 </SubmissionFormSection>
 
-                {/* Notes for judges */}
+                {/* Context notes */}
                 <SubmissionFormSection
-                  title="Notes for judges"
-                  description="Add context, specific instructions, or areas you want judges to focus on."
+                  title="Context notes (optional)"
+                  description="Add anything the judges should know about your pitch."
                 >
                   <Textarea
                     id="evaluationNotes"
                     value={evaluationNotes}
                     onChange={(e) => setEvaluationNotes(e.target.value)}
-                    placeholder="Add context, specific instructions, or areas you want judges to focus on."
+                    placeholder="Add anything the judges should know about your pitch."
                     rows={4}
                     className="rounded-[24px] px-5 py-4 text-base font-semibold"
                   />

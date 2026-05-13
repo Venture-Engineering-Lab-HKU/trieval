@@ -246,8 +246,8 @@ export default function SubmissionsPage() {
             >
               {exporting ? 'Exporting…' : 'Export CSV'}
             </Button>
-            <Link href="/admin/upload">
-              <Button className="h-10 rounded-full px-5 font-black">Upload PDF</Button>
+            <Link href="/admin/new-submission">
+              <Button className="h-10 rounded-full px-5 font-black">New submission</Button>
             </Link>
           </div>
         }
@@ -322,8 +322,8 @@ export default function SubmissionsPage() {
                   title="No submissions found"
                   description="Upload a PDF or clear filters to see existing submissions."
                   action={(
-                    <Link href="/admin/upload">
-                      <Button className="rounded-full px-6 font-black">Upload PDF</Button>
+                    <Link href="/admin/new-submission">
+                      <Button className="rounded-full px-6 font-black">New submission</Button>
                     </Link>
                   )}
                 />

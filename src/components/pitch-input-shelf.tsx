@@ -1,15 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
+import { Eye, FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { sanitizeTeamName } from '@/lib/comparison-group-submissions'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ShelfItem =
   | { kind: 'pdf-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
-  | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct' }
+  | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
   | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'video' }
 
 type ExtractionState =
@@ -31,6 +32,45 @@ function uid(): string {
   return Math.random().toString(36).slice(2)
 }
 
+async function fetchOEmbedTitle(url: string, provider: 'youtube' | 'loom'): Promise<string | null> {
+  try {
+    const endpoint = provider === 'youtube'
+      ? `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`
+      : `https://www.loom.com/v1/oembed?url=${encodeURIComponent(url)}`
+    const res = await fetch(endpoint)
+    if (!res.ok) return null
+    const data = await res.json()
+    return typeof data.title === 'string' && data.title ? data.title : null
+  } catch {
+    return null
+  }
+}
+
+export function getShelfItemName(item: ShelfItem): string {
+  if (item.kind === 'pdf-file' || item.kind === 'video-file') {
+    return sanitizeTeamName(item.file.name)
+  }
+  if (item.kind === 'example') {
+    return item.name
+  }
+  // url kind
+  if (item.resolvedTitle) return item.resolvedTitle
+  try {
+    const u = new URL(item.url)
+    if (item.provider === 'youtube' || item.provider === 'loom') {
+      const providerLabel = item.provider === 'youtube' ? 'YouTube' : 'Loom'
+      const videoId = u.searchParams.get('v') || u.pathname.split('/').filter(Boolean).pop() || ''
+      return videoId ? `${providerLabel} · ${videoId.slice(0, 11)}` : providerLabel
+    }
+    const pathSegments = u.pathname.split('/').filter(Boolean)
+    const last = pathSegments[pathSegments.length - 1]
+    if (last) return sanitizeTeamName(last) || u.hostname.replace('www.', '')
+    return u.hostname.replace('www.', '')
+  } catch {
+    return 'Video pitch'
+  }
+}
+
 function detectProvider(url: string): 'youtube' | 'loom' | 'direct' {
   try {
     const host = new URL(url).hostname.toLowerCase()
@@ -44,18 +84,25 @@ function detectProvider(url: string): 'youtube' | 'loom' | 'direct' {
 
 const EXAMPLE_ITEMS = [
   {
-    key: 'ex-airbnb',
-    name: 'Airbnb pitch deck (2009)',
-    description: 'The classic Series A deck — great storytelling',
+    key: 'ex-pitch-1',
+    name: 'Example pitch deck',
+    description: 'A sample pitch deck to get started quickly',
     fileUrl: '/examples/example-pitch-1.pdf',
     contentType: 'pdf' as const,
   },
   {
-    key: 'ex-video',
-    name: 'Sample video pitch',
-    description: 'A short demo video pitch for reference',
-    fileUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    contentType: 'video' as const,
+    key: 'ex-abraham-grace',
+    name: 'Abraham Grace Agency',
+    description: 'Agency pitch deck example',
+    fileUrl: '/examples/abraham-grace-agency.pdf',
+    contentType: 'pdf' as const,
+  },
+  {
+    key: 'ex-blossomtech',
+    name: 'BlossomTech',
+    description: 'Tech startup pitch deck example',
+    fileUrl: '/examples/blossomtech.pdf',
+    contentType: 'pdf' as const,
   },
 ]
 
@@ -93,11 +140,15 @@ function ShelfItemCard({
     badgeClass = 'bg-[#e2f6d5] text-[#163300]'
   } else if (item.kind === 'url') {
     icon = <Link2 className="size-4 text-[#163300]" />
-    try {
-      const u = new URL(item.url)
-      label = u.hostname.replace('www.', '') + (u.pathname.length > 1 ? '…' : '')
-    } catch {
-      label = item.url
+    if (item.resolvedTitle) {
+      label = item.resolvedTitle
+    } else {
+      try {
+        const u = new URL(item.url)
+        label = u.hostname.replace('www.', '') + (u.pathname.length > 1 ? '…' : '')
+      } catch {
+        label = item.url
+      }
     }
     sub = item.url
     if (item.provider === 'youtube') {
@@ -185,6 +236,8 @@ function ShelfItemCard({
 
 export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchInputShelfProps) {
   const [activeTab, setActiveTab] = useState<'upload' | 'links' | 'example'>('upload')
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [previewName, setPreviewName] = useState<string>('')
   const [urlInput, setUrlInput] = useState('')
   const [extractionStates, setExtractionStates] = useState<Record<string, ExtractionState>>({})
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -280,8 +333,20 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
     if (!url) return
     try { new URL(url) } catch { return }
     const id = uid()
-    onChange([...items, { kind: 'url', id, url, provider: detectProvider(url) }])
+    const provider = detectProvider(url)
+    onChange([...items, { kind: 'url', id, url, provider }])
     setUrlInput('')
+    if (provider === 'youtube' || provider === 'loom') {
+      fetchOEmbedTitle(url, provider).then((resolvedTitle) => {
+        if (resolvedTitle) {
+          onChangeRef.current(
+            itemsRef.current.map((i) =>
+              i.id === id && i.kind === 'url' ? { ...i, resolvedTitle } : i
+            )
+          )
+        }
+      })
+    }
   }
 
   const handleAddExample = (example: (typeof EXAMPLE_ITEMS)[0]) => {
@@ -306,6 +371,40 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
           to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
+
+      {/* PDF preview modal */}
+      {previewUrl && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          onClick={() => setPreviewUrl(null)}
+        >
+          <div
+            className="flex w-full max-w-4xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl"
+            style={{ height: '85vh' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-6 py-4">
+              <div className="flex items-center gap-2">
+                <FileText className="size-4 text-[#163300]" />
+                <span className="text-sm font-black text-[#0e0f0c]">{previewName}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewUrl(null)}
+                className="grid size-8 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]"
+                aria-label="Close preview"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <iframe
+              src={previewUrl}
+              className="flex-1 w-full"
+              title={previewName}
+            />
+          </div>
+        </div>
+      )}
 
       <div className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white">
 
@@ -434,19 +533,34 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
                         {example.description}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleAddExample(example)}
-                      disabled={isAdded}
-                      className={cn(
-                        'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition',
-                        isAdded
-                          ? 'cursor-default bg-[#163300] text-[#9fe870]'
-                          : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
-                      )}
-                    >
-                      {isAdded ? '✓ Added' : 'Add'}
-                    </button>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => { setPreviewName(example.name); setPreviewUrl(example.fileUrl) }}
+                        className={cn(
+                          'grid size-8 place-items-center rounded-full transition',
+                          isAdded
+                            ? 'text-[#163300]/70 hover:bg-[#163300]/10'
+                            : 'text-[#454745] hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]'
+                        )}
+                        aria-label={`Preview ${example.name}`}
+                      >
+                        <Eye className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAddExample(example)}
+                        disabled={isAdded}
+                        className={cn(
+                          'rounded-full px-3.5 py-1.5 text-xs font-black transition',
+                          isAdded
+                            ? 'cursor-default bg-[#163300] text-[#9fe870]'
+                            : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
+                        )}
+                      >
+                        {isAdded ? '✓ Added' : 'Add'}
+                      </button>
+                    </div>
                   </div>
                 )
               })}

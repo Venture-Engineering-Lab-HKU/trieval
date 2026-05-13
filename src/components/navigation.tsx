@@ -7,11 +7,11 @@ import { ArrowRight, LogOut, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/components/auth-provider'
-import { isPublicAuthRoute, ROLE_HOME_ROUTE, type AppRole } from '@/lib/auth'
+import { isPublicAuthRoute } from '@/lib/auth'
 import { InlineLoader } from '@/components/page-loader'
 
 const superAdminNavItems = [
-  { href: '/admin/upload', label: 'Upload' },
+  { href: '/admin/new-submission', label: 'New Submission' },
   { href: '/admin/submissions', label: 'Submissions' },
   { href: '/admin/teams', label: 'Teams' },
   { href: '/admin/comparison-groups', label: 'Review Groups' },
@@ -26,7 +26,7 @@ const superAdminNavItems = [
 const adminNavItems = [
   { href: '/team-admin', label: 'Dashboard' },
   { href: '/team-admin/members', label: 'My teams' },
-  { href: '/team-admin/upload', label: 'Upload' },
+  { href: '/team-admin/new-submission', label: 'New Submission' },
   { href: '/team-admin/submissions', label: 'Submissions' },
   { href: '/team-admin/human-assignments', label: 'Human Review' },
 ] as const
@@ -46,9 +46,8 @@ const entrepreneurNavItems = [
 export function Navigation() {
   const router = useRouter()
   const pathname = usePathname()
-  const { loading, user, profile, refreshProfile } = useAuth()
+  const { loading, user, profile } = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [switchingRole, setSwitchingRole] = useState(false)
   const publicRoute = isPublicAuthRoute(pathname)
 
   useEffect(() => {
@@ -106,28 +105,6 @@ export function Navigation() {
     router.replace('/')
   }
 
-  const handleRoleSwitch = async (nextRole: AppRole) => {
-    if (!profile || nextRole === activeRole) return
-    setSwitchingRole(true)
-    try {
-      const { data } = await supabase.auth.getSession()
-      const token = data.session?.access_token
-      const response = await fetch('/api/me/active-role', {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ active_role: nextRole }),
-      })
-      if (!response.ok) throw new Error('Could not switch role')
-      await refreshProfile()
-      router.push(ROLE_HOME_ROUTE[nextRole])
-    } finally {
-      setSwitchingRole(false)
-    }
-  }
-
   return (
     <nav className="sticky top-0 z-40 border-b border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]/95 backdrop-blur-xl">
       <div className="mx-auto flex min-h-[72px] w-full max-w-[1720px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
@@ -173,23 +150,6 @@ export function Navigation() {
             <InlineLoader />
           ) : user ? (
             <div className="flex items-center gap-3">
-              {profile && profile.role !== 'super_admin' && profile.roles.length > 1 ? (
-                <select
-                  value={contextualRole}
-                  onChange={(event) => void handleRoleSwitch(event.target.value as AppRole)}
-                  disabled={switchingRole}
-                  className="hidden h-10 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c] shadow-[rgba(14,15,12,0.04)_0_8px_24px] md:block"
-                  aria-label="Switch active role"
-                >
-                  {profile.roles.map((role) => (
-                    <option key={role} value={role}>
-                      {role === 'team_admin' || role === 'admin'
-                        ? 'Team Admin'
-                        : role.replace('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
-                    </option>
-                  ))}
-                </select>
-              ) : null}
               <div className="hidden max-w-[340px] items-center rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-5 py-2.5 text-sm font-black text-[#0e0f0c] shadow-[rgba(14,15,12,0.04)_0_8px_24px] md:flex">
                 <span className="truncate">{userLabel}</span>
               </div>

@@ -77,6 +77,25 @@ type DeckReadResult = { evidence: DeckEvidence; model: string; durationMs: numbe
 
 async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<DeckReadResult> {
   if ((deck.content_type ?? 'pdf') !== 'video') {
+    // Reuse evidence extracted by a previous evaluation of the same deck version.
+    // The file hasn't changed (same deck_id), so Gemini would produce identical output.
+    const { data: cached } = await db
+      .from('evaluation_evidence')
+      .select('structured_evidence')
+      .eq('deck_id', deck.deck_id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    if (cached?.structured_evidence) {
+      return {
+        evidence: normalizeDeckEvidence(cached.structured_evidence as Partial<DeckEvidence>),
+        model: 'cached',
+        durationMs: 0,
+        rawOutput: null,
+      }
+    }
+
     return readDeckWithVision({ fileUrl: deck.file_url, displayName: `version-${deck.deck_id}.pdf` })
   }
 

@@ -117,8 +117,8 @@ export default function TeamAdminSubmissionsPage() {
         description="Cohort-scoped pitch submissions and evaluation status."
         tone="dark"
         actions={(
-          <Link href="/team-admin/upload">
-            <Button className="h-10 rounded-full px-6 font-black">Upload PDF</Button>
+          <Link href="/team-admin/new-submission">
+            <Button className="h-10 rounded-full px-6 font-black">New submission</Button>
           </Link>
         )}
       >
