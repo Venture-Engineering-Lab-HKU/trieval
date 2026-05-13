@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Search } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,6 +22,7 @@ type ReviewMode = 'ai' | 'human' | 'hybrid'
 
 interface DeckRow {
   deck_id: string
+  cohort_id?: string | null
   version: string
   branch_name?: string | null
   status: string
@@ -207,18 +208,15 @@ export default function TeamAdminSubmissionsPage() {
                       ? deck.average_score.toFixed(1)
                       : '—'}
                   </div>
-                  <div className="flex gap-1.5">
-                    {deck.file_url && (
-                      <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3 text-xs font-black">
-                        <a href={deck.file_url} target="_blank" rel="noreferrer">Open</a>
-                      </Button>
-                    )}
-                    <Link href={`/admin/decks/${deck.deck_id}/results`}>
-                      <Button size="sm" className="h-8 rounded-full px-3 text-xs font-black">
-                        Results
-                      </Button>
-                    </Link>
-                  </div>
+                  <Link
+                    href={deck.cohort_id
+                      ? `/team-admin/teams/${deck.cohort_id}/submissions/${deck.deck_id}`
+                      : `/team-admin/submissions/${deck.deck_id}`}
+                    className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
+                    aria-label="Open report"
+                  >
+                    <ArrowUpRight className="size-5" />
+                  </Link>
                 </article>
               ))
             )}

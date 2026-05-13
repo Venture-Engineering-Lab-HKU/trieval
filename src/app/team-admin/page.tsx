@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
-  ArrowRight,
+  ArrowUpRight,
   Clock3,
   FileText,
   Gauge,
@@ -363,10 +363,9 @@ export default function TeamAdminDashboard() {
             ) : (
               <div className="mt-4 grid gap-3 xl:grid-cols-2">
                 {recentSubmissions.map((item) => (
-                  <Link
+                  <article
                     key={item.deck_id}
-                    href={`/admin/decks/${item.deck_id}/results`}
-                    className="group rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-white"
+                    className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -384,14 +383,20 @@ export default function TeamAdminDashboard() {
                           <span>{item.status === 'completed' ? 'Ready for readout' : 'In progress'}</span>
                         </div>
                       </div>
-                      <ArrowRight className="size-4 shrink-0 text-[#454745] transition group-hover:text-[#163300]" />
+                      <Link
+                        href={`/team-admin/submissions/${item.deck_id}`}
+                        className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
+                        aria-label={`Open ${item.team_name} report`}
+                      >
+                        <ArrowUpRight className="size-5" />
+                      </Link>
                     </div>
                     <div className="mt-3">
                       <Badge className={`rounded-full px-2.5 py-1 text-[11px] font-black ${statusTone(item.status)}`}>
                         {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
                       </Badge>
                     </div>
-                  </Link>
+                  </article>
                 ))}
               </div>
             )}

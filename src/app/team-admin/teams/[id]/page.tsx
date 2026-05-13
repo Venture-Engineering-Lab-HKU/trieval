@@ -248,7 +248,7 @@ export default function TeamAdminTeamAnalysisPage() {
                     </td>
                     <td className="px-3 py-3">{formatDate(report.created_at)}</td>
                     <td className="rounded-r-[16px] px-3 py-3">
-                      <Link href={`/admin/decks/${report.deck_id}/results`} className="font-black text-[#163300] hover:text-[#0e0f0c]">
+                      <Link href={`/team-admin/teams/${cohort.cohort_id}/submissions/${report.deck_id}`} className="font-black text-[#163300] hover:text-[#0e0f0c]">
                         Open
                       </Link>
                     </td>

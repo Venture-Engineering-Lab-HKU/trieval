@@ -3,18 +3,16 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw, UsersRound } from 'lucide-react'
+import { CheckCircle2, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import type { CustomerEvaluationMode } from '@/lib/branches'
-import { formatBranchStatus, formatEvaluationMode } from '@/lib/branches'
+import { formatEvaluationMode } from '@/lib/branches'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import {
   SubmissionFormSection,
@@ -28,43 +26,20 @@ import {
   SubmissionsStatsGrid,
 } from '@/components/submissions-overview'
 import {
-  SubmissionDetailBadgeRow,
   SubmissionDetailDrawer,
   SubmissionDetailFooter,
   SubmissionDetailModal,
-  SubmissionDetailPillSelector,
-  SubmissionDetailWorkspace,
 } from '@/components/submission-detail'
-
-type EvaluationReport = {
-  evaluation_id: string
-  overall_score: number
-  pass_fail: boolean
-  recommend_vote?: 'Y' | 'N' | null
-  feedback_pros?: string | null
-  feedback_cons?: string | null
-  feedback_recommendations?: string | null
-  created_at: string
-  criterion_scores?: Record<string, number> | null
-  assignment_type?: 'ai' | 'human' | null
-  panel_name?: string | null
-  judge_name?: string | null
-}
-
-type BranchPayload = {
-  branch_id: string
-  branch_name: string
-  branch_notes?: string | null
-  branch_order: number
-  branch_created_from_deck_id?: string | null
-  status: string
-  file_url?: string | null
-  requested_evaluation_mode: CustomerEvaluationMode
-  request_notes?: string | null
-  created_at: string
-  latest_report: EvaluationReport | null
-  reports: EvaluationReport[]
-}
+import { Card, CardContent } from '@/components/ui/card'
+import {
+  BranchRail,
+  DeckModal,
+  ReportWorkspace,
+  formatScore,
+  isVideoUrl,
+  safeFilePart,
+} from '@/components/submission-report-workspace'
+import type { BranchPayload, EvaluationReport } from '@/components/submission-report-workspace'
 
 type ReviewerOption = {
   reviewer_id: string
@@ -101,26 +76,6 @@ type SubmissionPayload = {
   created_at: string
 }
 
-function safeFilePart(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_')
-}
-
-function formatScore(score?: number | null) {
-  return score === null || score === undefined ? '-' : score.toFixed(1)
-}
-
-function getReportReviewer(report: EvaluationReport) {
-  if (report.judge_name) return report.judge_name
-  if (report.assignment_type === 'human') return 'Human reviewer'
-  if (report.assignment_type === 'ai') return 'AI evaluator'
-  return 'Evaluator'
-}
-
-function deckEmbedUrl(url?: string | null) {
-  if (!url) return null
-  const separator = url.includes('#') ? '&' : '#'
-  return `${url}${separator}view=FitH&toolbar=0&navpanes=0`
-}
 
 export default function EntrepreneurSubmissionDetailsPage({
   params,
@@ -469,7 +424,7 @@ export default function EntrepreneurSubmissionDetailsPage({
             <div className="flex shrink-0 flex-wrap gap-3">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
-                Deck
+                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
               </Button>
               <Button variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
@@ -698,59 +653,6 @@ function AddFilePanel({
   )
 }
 
-function BranchRail({
-  branches,
-  selectedBranchId,
-  onSelect,
-}: {
-  branches: BranchPayload[]
-  selectedBranchId: string | null
-  onSelect: (branchId: string) => void
-}) {
-  return (
-    <Card className="rounded-[24px] bg-white">
-      <CardContent className="p-4">
-        <div className="flex items-center gap-2">
-          <Layers3 className="size-4 text-[#454745]" />
-          <h2 className="text-base font-black">Versions</h2>
-        </div>
-        <div className="mt-4 space-y-2">
-          {branches.map((branch, index) => {
-            const selected = selectedBranchId === branch.branch_id
-            const score = branch.latest_report?.overall_score ?? null
-            return (
-              <button
-                key={branch.branch_id}
-                type="button"
-                onClick={() => onSelect(branch.branch_id)}
-                className={`flex w-full items-center gap-3 rounded-[18px] border p-3 text-left transition ${
-                  selected
-                    ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
-                    : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                }`}
-              >
-                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-black ${
-                  selected ? 'bg-[#9fe870] text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'
-                }`}>
-                  {index + 1}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-black">{branch.branch_name}</span>
-                  <span className={`mt-0.5 block truncate text-xs font-bold ${selected ? 'text-white/60' : 'text-[#454745]'}`}>
-                    {formatBranchStatus(branch.status)}
-                  </span>
-                </span>
-                <span className={`shrink-0 text-base font-black ${selected ? 'text-[#9fe870]' : 'text-[#0e0f0c]'}`}>
-                  {formatScore(score)}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
 
 function EvaluationSetupPanel({
   version,
@@ -1067,262 +969,3 @@ function EvaluationProgressPanel({
   )
 }
 
-function ReportWorkspace({
-  branch,
-  selectedReport,
-  selectedReportId,
-  onReportSelect,
-}: {
-  branch: BranchPayload
-  selectedReport: EvaluationReport | null
-  selectedReportId: string | null
-  onReportSelect: (reportId: string) => void
-}) {
-  if (branch.reports.length === 0) {
-    return (
-      <SubmissionDetailWorkspace
-        title="Evaluation report"
-        badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
-        description="No report has been generated for this version yet."
-      >
-        <div className="text-sm font-semibold text-[#454745]">Run an evaluation to generate the first report for this version.</div>
-      </SubmissionDetailWorkspace>
-    )
-  }
-
-  return (
-    <SubmissionDetailWorkspace
-      title="Evaluation report"
-      badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
-      description="Summary, criteria, and reviewer notes for the selected pitch."
-      actions={
-        <SubmissionDetailPillSelector
-          items={branch.reports.map((report, index) => {
-            const reviewer = getReportReviewer(report)
-            const active = (selectedReportId || branch.reports[0]?.evaluation_id) === report.evaluation_id
-            return {
-              id: report.evaluation_id,
-              label: reviewer === 'Evaluator' ? `Review ${index + 1}` : reviewer,
-              detail: formatScore(report.overall_score),
-              active,
-              onClick: () => onReportSelect(report.evaluation_id),
-            }
-          })}
-        />
-      }
-    >
-        {selectedReport ? <EvaluationReportView report={selectedReport} /> : null}
-    </SubmissionDetailWorkspace>
-  )
-}
-
-function EvaluationReportView({ report }: { report: EvaluationReport }) {
-  return (
-    <div className="pt-5">
-      <EvaluationSummary report={report} />
-      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
-        <OverallScorePanel report={report} />
-        <div className="space-y-4">
-          <CriteriaOverview scores={report.criterion_scores} />
-          <div className="grid gap-4 xl:grid-cols-3">
-            <ReportText title="Strengths" value={report.feedback_pros} />
-            <ReportText title="Concerns" value={report.feedback_cons} />
-            <ReportText title="Recommendations" value={report.feedback_recommendations} />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function EvaluationSummary({ report }: { report: EvaluationReport }) {
-  const rows = getCriterionRows(report.criterion_scores)
-  const strongest = rows[0]
-  const weakest = rows[rows.length - 1]
-  const average = rows.length
-    ? rows.reduce((sum, [, value]) => sum + value, 0) / rows.length
-    : null
-
-  return (
-    <section className="mb-4 rounded-[24px] bg-[#fbfcf8] p-4">
-      <div className="text-sm font-black text-[#454745]">Evaluation summary</div>
-      <div className="mt-3 grid gap-3 md:grid-cols-4">
-        <MetricSummary label="Decision" value={report.pass_fail ? 'Recommended' : 'Not recommended'} />
-        <MetricSummary label="Criteria average" value={formatScore(average)} />
-        <MetricSummary label="Strongest signal" value={strongest ? strongest[0].replace(/_/g, ' ') : '-'} />
-        <MetricSummary label="Needs review" value={weakest ? weakest[0].replace(/_/g, ' ') : '-'} />
-      </div>
-    </section>
-  )
-}
-
-function getCriterionRows(scores?: Record<string, number> | null) {
-  return Object.entries(scores || {})
-    .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
-    .sort((a, b) => b[1] - a[1])
-}
-
-function OverallScorePanel({ report }: { report: EvaluationReport }) {
-  return (
-    <div className="rounded-[28px] bg-[#0e0f0c] p-6 text-white">
-      <div className="text-sm font-black text-white/55">Overall score</div>
-      <div className="mt-5 flex justify-center">
-        <ScoreDonut score={report.overall_score} sizeClassName="size-44" valueClassName="text-5xl" />
-      </div>
-      <Badge className="mt-5 bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]">
-        {report.pass_fail ? 'Recommended' : 'Not recommended'}
-      </Badge>
-      <div className="mt-5 space-y-2 text-sm font-bold text-white/70">
-        <div>{new Date(report.created_at).toLocaleString()}</div>
-        <div className="flex items-center gap-2">
-          <UsersRound className="size-4" />
-          {getReportReviewer(report)}
-        </div>
-        {report.panel_name ? <div>{report.panel_name}</div> : null}
-      </div>
-    </div>
-  )
-}
-
-function CriteriaOverview({ scores }: { scores?: Record<string, number> | null }) {
-  const rows = getCriterionRows(scores).slice(0, 6)
-
-  if (rows.length === 0) {
-    return (
-      <div className="rounded-[28px] bg-[#fbfcf8] p-5">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <p className="mt-2 text-sm font-semibold text-[#454745]">No criterion breakdown is available for this report.</p>
-      </div>
-    )
-  }
-
-  return (
-    <div className="rounded-[28px] bg-[#fbfcf8] p-5">
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <div className="text-xs font-bold text-[#454745]">out of 10</div>
-      </div>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex min-h-28 items-center gap-4 rounded-[22px] bg-white p-4">
-            <ScoreDonut score={value} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
-            <div className="min-w-0">
-              <div className="truncate text-sm font-black capitalize text-[#0e0f0c]">
-                {label.replace(/_/g, ' ')}
-              </div>
-              <div className="mt-1 text-xs font-bold text-[#454745]">
-                {value >= 6 ? 'Strong signal' : value >= 5 ? 'Moderate signal' : 'Needs review'}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ScoreDonut({
-  score,
-  sizeClassName,
-  valueClassName,
-}: {
-  score: number
-  sizeClassName: string
-  valueClassName: string
-}) {
-  const degrees = Math.min(360, Math.max(0, score * 36))
-
-  return (
-    <div
-      className={`grid place-items-center rounded-full ${sizeClassName}`}
-      style={{ background: `conic-gradient(#9fe870 0deg ${degrees}deg, rgba(255,255,255,0.16) ${degrees}deg 360deg)` }}
-    >
-      <div className="grid size-[72%] place-items-center rounded-full bg-[#0e0f0c] text-white">
-        <div className={`font-black leading-none ${valueClassName}`}>{score.toFixed(1)}</div>
-      </div>
-    </div>
-  )
-}
-
-function MetricSummary({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl bg-white p-3">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-1 truncate text-sm font-black capitalize text-[#0e0f0c]">{value}</div>
-    </div>
-  )
-}
-
-function ReportText({ title, value }: { title: string; value?: string | null }) {
-  return (
-    <section className="min-h-40 rounded-[24px] bg-[#fbfcf8] p-5">
-      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
-      <p className="mt-3 text-sm font-semibold leading-6 text-[#0e0f0c]">
-        {value || 'No details provided.'}
-      </p>
-    </section>
-  )
-}
-
-function DeckModal({
-  branch,
-  onClose,
-}: {
-  branch: BranchPayload | null
-  onClose: () => void
-}) {
-  const previewUrl = deckEmbedUrl(branch?.file_url)
-  const fileName = branch ? `${safeFilePart(branch.branch_name || 'pitch-deck')}.pdf` : 'pitch-deck.pdf'
-
-  return (
-    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]">
-      <div className="flex max-h-[92vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <FileText className="size-5 text-[#454745]" />
-              <h2 className="truncate text-2xl font-black">Deck preview</h2>
-            </div>
-            <p className="mt-1 truncate text-sm font-semibold text-[#454745]">
-              {branch?.branch_name || 'Selected version'}
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
-            {branch?.file_url ? (
-              <>
-                <Button asChild variant="outline">
-                  <a href={branch.file_url} target="_blank" rel="noreferrer">
-                    <ArrowUpRight className="size-4" />
-                    Open
-                  </a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={branch.file_url} download={fileName}>
-                    <Download className="size-4" />
-                    Download
-                  </a>
-                </Button>
-              </>
-            ) : null}
-          </div>
-        </div>
-
-        {previewUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
-            <div className="h-[72vh] min-h-[520px] overflow-hidden rounded-[24px] border border-white/10 bg-[#fbfcf8]">
-              <iframe
-                title={`${branch?.branch_name || 'Pitch'} deck preview`}
-                src={previewUrl}
-                className="h-full w-full border-0 bg-[#fbfcf8]"
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
-            No PDF is attached to this version.
-          </div>
-        )}
-      </div>
-    </SubmissionDetailModal>
-  )
-}

@@ -30,7 +30,7 @@ export function SubmissionsHero({
   children,
   tone = 'light',
 }: {
-  eyebrow?: string
+  eyebrow?: ReactNode
   title: string
   description?: string
   actions?: ReactNode

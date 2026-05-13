@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
-import { Mail } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { formatVersionName } from '@/lib/versions/version-format'
 import { PageLoader } from '@/components/page-loader'
 import { Button } from '@/components/ui/button'
@@ -153,18 +153,13 @@ export default function TeamSubmissionsPage() {
                         ) : null}
                       </td>
                       <td className="rounded-r-[16px] px-3 py-3">
-                        <div className="flex flex-wrap gap-3">
-                          {deck.file_url ? (
-                            <a href={deck.file_url} target="_blank" rel="noreferrer" className="font-black text-[#163300] hover:text-[#0e0f0c]">
-                              Open deck
-                            </a>
-                          ) : null}
-                          {hasReport ? (
-                            <Link href={`/admin/decks/${deck.deck_id}/results`} className="font-black text-[#163300] hover:text-[#0e0f0c]">
-                              Open report
-                            </Link>
-                          ) : null}
-                        </div>
+                        <Link
+                          href={`/team-admin/teams/${cohort.cohort_id}/submissions/${deck.deck_id}`}
+                          className="grid size-9 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
+                          aria-label="Open report"
+                        >
+                          <ArrowUpRight className="size-4" />
+                        </Link>
                       </td>
                     </tr>
                   )
