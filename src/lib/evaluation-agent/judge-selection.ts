@@ -97,6 +97,54 @@ async function getPreviousJudgeIds(db: SupabaseClient, teamId: string): Promise<
   return new Set(ids.filter(Boolean) as string[])
 }
 
+function sampleReviewers(reviewers: Judge[], count: number): Judge[] {
+  if (count <= 0 || reviewers.length === 0) return []
+
+  const pool = [...reviewers]
+  const selected: Judge[] = []
+
+  while (selected.length < count && pool.length > 0) {
+    const keys = pool.map((judge) => {
+      const workload = Math.max(0, judge.current_workload || 0)
+      const weight = 1 / (1 + workload)
+      const random = Math.random()
+      const key = -Math.log(random === 0 ? Number.MIN_VALUE : random) / weight
+      return { judge, key }
+    })
+
+    keys.sort((a, b) => a.key - b.key)
+    const next = keys[0]?.judge
+    if (!next) break
+
+    selected.push(next)
+    const nextIndex = pool.findIndex((judge) => judge.judge_id === next.judge_id)
+    if (nextIndex >= 0) {
+      pool.splice(nextIndex, 1)
+    }
+  }
+
+  return selected
+}
+
+export async function incrementReviewerWorkloads(db: SupabaseClient, reviewers: Judge[]) {
+  const systemJudges = reviewers.filter((judge) => !judge.judge_id.startsWith('custom:'))
+
+  for (const judge of systemJudges) {
+    const nextWorkload = (judge.current_workload || 0) + 1
+    const { error } = await db
+      .from('judges')
+      .update({ current_workload: nextWorkload })
+      .eq('judge_id', judge.judge_id)
+
+    if (error) {
+      throw new EvaluationAgentError(
+        `Failed to increment workload for judge ${judge.judge_id}`,
+        'Reviewers are unavailable right now'
+      )
+    }
+  }
+}
+
 export async function selectReviewers(input: {
   db: SupabaseClient
   teamId: string
@@ -181,16 +229,17 @@ export async function selectReviewers(input: {
     ...((customData || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
   ]
 
-  const available = allReviewers
-    .filter((judge) => !previousJudgeIds.has(judge.judge_id))
-
-  const selected = available.slice(0, count)
-  if (selected.length < count) {
-    const fallback = allReviewers
-      .filter((judge) => !selected.some((item) => item.judge_id === judge.judge_id))
-      .slice(0, count - selected.length)
-    selected.push(...fallback)
+  const available = allReviewers.filter((judge) => !previousJudgeIds.has(judge.judge_id))
+  if (input.avoidPreviousJudges && available.length < count) {
+    throw new EvaluationAgentError(
+      'Not enough fresh reviewers are available',
+      `Only ${available.length} fresh reviewer${available.length === 1 ? '' : 's'} available. Turn off "Use fresh judges" or add more reviewers.`,
+      400
+    )
   }
+
+  const candidatePool = input.avoidPreviousJudges ? available : allReviewers
+  const selected = sampleReviewers(candidatePool, count)
 
   if (selected.length < count) {
     throw new EvaluationAgentError('Not enough reviewers are configured', 'Not enough reviewers are available')

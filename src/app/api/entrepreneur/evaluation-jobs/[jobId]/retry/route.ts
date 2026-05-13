@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { canAccessDeck } from '@/lib/cohort-utils'
+import { adminRoles, requireRole } from '@/lib/server-auth'
 import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ jobId: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['entrepreneur', ...adminRoles()])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -14,7 +15,7 @@ export async function POST(
     const { jobId } = await params
     const { data: job, error } = await db
       .from('evaluation_jobs')
-      .select('job_id, deck_id, status, decks(submitted_by_user_id)')
+      .select('job_id, deck_id, cohort_id, created_by_user_id, status')
       .eq('job_id', jobId)
       .single()
 
@@ -22,8 +23,22 @@ export async function POST(
       return NextResponse.json({ error: 'Evaluation job not found' }, { status: 404 })
     }
 
-    const deck = Array.isArray(job.decks) ? job.decks[0] : job.decks
-    if (deck?.submitted_by_user_id !== auth.user.id) {
+    const { data: deck } = await db
+      .from('decks')
+      .select('submitted_by_user_id, cohort_id')
+      .eq('deck_id', job.deck_id)
+      .maybeSingle()
+
+    const allowed = await canAccessDeck({
+      authRole: auth.role,
+      authUserId: auth.user.id,
+      submittedByUserId: deck?.submitted_by_user_id,
+      actingUserId: job.created_by_user_id,
+      cohortId: deck?.cohort_id ?? job.cohort_id,
+      db,
+    })
+
+    if (!allowed) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { canAccessDeck } from '@/lib/cohort-utils'
+import { adminRoles, requireRole } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 
@@ -12,7 +13,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ versionId: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['entrepreneur', ...adminRoles()])
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -22,7 +23,7 @@ export async function POST(
 
     const { data: deck, error: deckError } = await db
       .from('decks')
-      .select('deck_id, team_id, submitted_by_user_id, status')
+      .select('deck_id, team_id, cohort_id, submitted_by_user_id, status')
       .eq('deck_id', versionId)
       .single()
 
@@ -30,7 +31,15 @@ export async function POST(
       return NextResponse.json({ error: 'Version not found' }, { status: 404 })
     }
 
-    if (deck.submitted_by_user_id !== auth.user.id) {
+    const allowed = await canAccessDeck({
+      authRole: auth.role,
+      authUserId: auth.user.id,
+      submittedByUserId: deck.submitted_by_user_id,
+      cohortId: deck.cohort_id,
+      db,
+    })
+
+    if (!allowed) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 

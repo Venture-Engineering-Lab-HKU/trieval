@@ -1,11 +1,13 @@
 'use client'
 
-import { ArrowUpRight, Download, FileText, Layers3, UsersRound } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Download, FileText, Layers3, UsersRound, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { CustomerEvaluationMode } from '@/lib/branches'
 import { formatBranchStatus } from '@/lib/branches'
+import { detectVideoProvider } from '@/lib/video-utils'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
@@ -67,10 +69,47 @@ export function getYouTubeEmbedUrl(url?: string | null): string | null {
   return null
 }
 
+export function getLoomEmbedUrl(url?: string | null): string | null {
+  if (!url) return null
+
+  try {
+    const parsed = new URL(url)
+    if (!parsed.hostname.toLowerCase().includes('loom.com')) return null
+
+    const segments = parsed.pathname.split('/').filter(Boolean)
+    const shareIndex = segments.findIndex((segment) => segment === 'share' || segment === 'embed')
+    const videoId = shareIndex >= 0 ? segments[shareIndex + 1] : null
+
+    return videoId ? `https://www.loom.com/embed/${videoId}` : null
+  } catch {
+    return null
+  }
+}
+
+export function getVimeoEmbedUrl(url?: string | null): string | null {
+  if (!url) return null
+
+  if (url.includes('player.vimeo.com/video/')) return url
+
+  try {
+    const parsed = new URL(url)
+    if (!parsed.hostname.toLowerCase().includes('vimeo.com')) return null
+
+    const videoId = parsed.pathname.split('/').filter(Boolean).find((segment) => /^\d+$/.test(segment))
+    return videoId ? `https://player.vimeo.com/video/${videoId}` : null
+  } catch {
+    return null
+  }
+}
+
+export function getHostedVideoEmbedUrl(url?: string | null): string | null {
+  return getYouTubeEmbedUrl(url) || getLoomEmbedUrl(url) || getVimeoEmbedUrl(url)
+}
+
 export function isVideoUrl(branch?: BranchPayload | null): boolean {
   if (!branch) return false
   if (branch.content_type === 'video') return true
-  return getYouTubeEmbedUrl(branch.file_url) !== null
+  return getHostedVideoEmbedUrl(branch.file_url) !== null
 }
 
 export function safeFilePart(name: string): string {
@@ -350,13 +389,64 @@ export function DeckModal({
   branch: BranchPayload | null
   onClose: () => void
 }) {
-  const youtubeEmbedUrl = getYouTubeEmbedUrl(branch?.file_url)
-  const isVideo = branch?.content_type === 'video' || youtubeEmbedUrl !== null
-  const pdfEmbedUrl = !isVideo ? deckEmbedUrl(branch?.file_url) : null
+  const hostedVideoEmbedUrl = getHostedVideoEmbedUrl(branch?.file_url)
+  const videoProvider = branch?.file_url ? detectVideoProvider(branch.file_url) : 'generic'
+  const isVideo = branch?.content_type === 'video' || hostedVideoEmbedUrl !== null
+  const needsObjectPreview = Boolean(branch?.file_url) && (!isVideo || hostedVideoEmbedUrl === null)
+  const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null)
+  const [objectPreviewState, setObjectPreviewState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const fileName = branch ? `${safeFilePart(branch.branch_name || 'pitch-deck')}.pdf` : 'pitch-deck.pdf'
+  const pdfEmbedUrl = !isVideo
+    ? deckEmbedUrl(objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url : null))
+    : null
+  const directVideoUrl = isVideo && hostedVideoEmbedUrl === null
+    ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
+    : null
+
+  useEffect(() => {
+    if (!branch?.file_url || !needsObjectPreview) {
+      setObjectPreviewUrl(null)
+      setObjectPreviewState('idle')
+      return
+    }
+
+    const controller = new AbortController()
+    let nextObjectUrl: string | null = null
+
+    setObjectPreviewState('loading')
+    setObjectPreviewUrl(null)
+
+    fetch(branch.file_url, {
+      signal: controller.signal,
+      mode: 'cors',
+      credentials: 'omit',
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Preview fetch failed with status ${response.status}`)
+        }
+
+        const blob = await response.blob()
+        nextObjectUrl = URL.createObjectURL(blob)
+        setObjectPreviewUrl(nextObjectUrl)
+        setObjectPreviewState('ready')
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return
+        setObjectPreviewUrl(null)
+        setObjectPreviewState('error')
+      })
+
+    return () => {
+      controller.abort()
+      if (nextObjectUrl) {
+        URL.revokeObjectURL(nextObjectUrl)
+      }
+    }
+  }, [branch?.branch_id, branch?.file_url, needsObjectPreview])
 
   return (
-    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]">
+    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]" showCloseButton={false}>
       <div className="flex max-h-[92vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
         <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
@@ -387,19 +477,47 @@ export function DeckModal({
                 ) : null}
               </>
             ) : null}
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
+              aria-label="Close preview"
+            >
+              <X className="size-5" />
+            </button>
           </div>
         </div>
 
-        {youtubeEmbedUrl ? (
+        {hostedVideoEmbedUrl ? (
           <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
             <div className="aspect-video w-full overflow-hidden rounded-[24px] border border-white/10">
               <iframe
                 title={`${branch?.branch_name || 'Pitch'} video`}
-                src={`${youtubeEmbedUrl}?rel=0&modestbranding=1`}
+                src={videoProvider === 'youtube' ? `${hostedVideoEmbedUrl}?rel=0&modestbranding=1` : hostedVideoEmbedUrl}
                 className="h-full w-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+            </div>
+          </div>
+        ) : isVideo ? (
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
+            <div className="flex h-[72vh] min-h-[520px] items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-black">
+              {directVideoUrl ? (
+                <video
+                  key={directVideoUrl}
+                  className="h-full w-full bg-black"
+                  controls
+                  preload="metadata"
+                  playsInline
+                >
+                  <source src={directVideoUrl} />
+                </video>
+              ) : (
+                <div className="px-6 text-center text-sm font-semibold text-white/70">
+                  {objectPreviewState === 'loading' ? 'Loading video preview…' : 'Video preview not available.'}
+                </div>
+              )}
             </div>
           </div>
         ) : pdfEmbedUrl ? (
@@ -411,6 +529,10 @@ export function DeckModal({
                 className="h-full w-full border-0 bg-[#fbfcf8]"
               />
             </div>
+          </div>
+        ) : objectPreviewState === 'loading' ? (
+          <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
+            Loading deck preview…
           </div>
         ) : (
           <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">

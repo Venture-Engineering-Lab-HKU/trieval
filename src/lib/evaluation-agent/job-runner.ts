@@ -9,7 +9,7 @@ import type { Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
 import { readDeckWithVision } from './deck-reader'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
-import { selectReviewers } from './judge-selection'
+import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
 import {
   clearEvaluationJobArtifacts,
   createEvaluationJob,
@@ -170,8 +170,7 @@ export async function startEvaluationJob(input: {
     requestedJudgeIds: input.payload.requestedJudgeIds,
     avoidPreviousJudges: input.payload.avoidPreviousJudges,
   })
-
-  return createEvaluationJob({
+  const jobId = await createEvaluationJob({
     db: input.db,
     payload: {
       ...input.payload,
@@ -181,6 +180,10 @@ export async function startEvaluationJob(input: {
     settings,
     selectedJudgeIds: judges.map((judge) => judge.judge_id),
   })
+
+  await incrementReviewerWorkloads(input.db, judges)
+
+  return jobId
 }
 
 export async function runEvaluationJob(input: {

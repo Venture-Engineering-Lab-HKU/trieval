@@ -223,7 +223,6 @@ export default function TeamAdminSubmissionDetailPage({
       setAdvancedResearch(false)
       setReviewerSelection('random')
       setSelectedReviewerIds([])
-      setUseDifferentJudges(false)
       setEvaluationNotes('')
       await loadSubmission()
       setSelectedBranchId(payload.version_id)
@@ -414,11 +413,14 @@ export default function TeamAdminSubmissionDetailPage({
             branchName={branchName}
             branchNotes={branchNotes}
             branchFile={branchFile}
+            useDifferentJudges={useDifferentJudges}
+            hasPreviousVersionsEvaluated={branches.some((b) => b.latest_report !== null)}
             inputRef={inputRef}
             addingBranch={addingBranch}
             onNameChange={setBranchName}
             onNotesChange={setBranchNotes}
             onFileChange={setBranchFile}
+            onUseDifferentJudgesChange={setUseDifferentJudges}
             onCancel={() => setShowAddBranch(false)}
             onSubmit={handleAddBranch}
           />
@@ -491,17 +493,20 @@ export default function TeamAdminSubmissionDetailPage({
 // ─── Add Version Panel ────────────────────────────────────────────────────────
 
 function AddVersionPanel({
-  branchName, branchNotes, branchFile, inputRef, addingBranch,
-  onNameChange, onNotesChange, onFileChange, onCancel, onSubmit,
+  branchName, branchNotes, branchFile, useDifferentJudges, hasPreviousVersionsEvaluated, inputRef, addingBranch,
+  onNameChange, onNotesChange, onFileChange, onUseDifferentJudgesChange, onCancel, onSubmit,
 }: {
   branchName: string
   branchNotes: string
   branchFile: File | null
+  useDifferentJudges: boolean
+  hasPreviousVersionsEvaluated: boolean
   inputRef: React.RefObject<HTMLInputElement | null>
   addingBranch: boolean
   onNameChange: (v: string) => void
   onNotesChange: (v: string) => void
   onFileChange: (f: File | null) => void
+  onUseDifferentJudgesChange: (v: boolean) => void
   onCancel: () => void
   onSubmit: (e: FormEvent<HTMLFormElement>) => void
 }) {
@@ -528,6 +533,22 @@ function AddVersionPanel({
               onClick={() => inputRef.current?.click()}
             />
           </SubmissionFormSection>
+          {hasPreviousVersionsEvaluated ? (
+            <label className="flex cursor-pointer items-start gap-3 rounded-[18px] bg-[#fbfcf8] p-4 transition hover:bg-[#f2fde8]">
+              <input
+                type="checkbox"
+                checked={useDifferentJudges}
+                onChange={(e) => onUseDifferentJudgesChange(e.target.checked)}
+                className="mt-0.5 size-4 accent-[#9fe870]"
+              />
+              <div>
+                <div className="text-sm font-black text-[#0e0f0c]">Use fresh judges</div>
+                <p className="mt-0.5 text-xs font-semibold text-[#454745]">
+                  Carry this into evaluation and avoid judges who already reviewed earlier versions.
+                </p>
+              </div>
+            </label>
+          ) : null}
           <SubmissionDetailFooter
             primaryLabel={addingBranch ? 'Creating...' : 'Create version'}
             primaryDisabled={addingBranch}

@@ -4,6 +4,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { AppRole } from '@/lib/auth'
 import type { AdminEvaluationSettings, CohortEvaluationSettings, EvaluationMetric, LLMProvider } from '@/lib/types'
 
 // ─────────────────────────────────────────────────────────────
@@ -105,6 +106,32 @@ export async function assertCohortOwnership(
     .maybeSingle()
 
   return !!adminMembership
+}
+
+type DeckAccessInput = {
+  authRole: AppRole
+  authUserId: string
+  submittedByUserId?: string | null
+  actingUserId?: string | null
+  cohortId?: string | null
+  db: SupabaseClient
+}
+
+/**
+ * Shared deck access check for routes that are used by both entrepreneurs and admin tiers.
+ * Entrepreneurs are limited to their own decks. Admin tiers can access decks they created
+ * directly or decks that belong to cohorts they manage. Super admins are unrestricted.
+ */
+export async function canAccessDeck(input: DeckAccessInput): Promise<boolean> {
+  const { authRole, authUserId, submittedByUserId, actingUserId, cohortId, db } = input
+
+  if (authRole === 'super_admin') return true
+  if (submittedByUserId === authUserId) return true
+  if (actingUserId === authUserId) return true
+  if (authRole === 'entrepreneur') return false
+  if (!cohortId) return false
+
+  return assertCohortOwnership(cohortId, authUserId, db)
 }
 
 // ─────────────────────────────────────────────────────────────
