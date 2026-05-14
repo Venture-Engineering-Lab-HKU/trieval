@@ -141,6 +141,22 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
   const customJudgeId = text(body.custom_judge_id)
   if (!customJudgeId) return NextResponse.json({ error: 'custom_judge_id is required' }, { status: 400 })
 
+  const { data: judge, error: judgeError } = await auth.supabase
+    .from('custom_judges')
+    .select('custom_judge_id, traits')
+    .eq('custom_judge_id', customJudgeId)
+    .eq('owner_user_id', auth.user.id)
+    .maybeSingle()
+
+  if (judgeError) return NextResponse.json({ error: judgeError.message }, { status: 500 })
+  if (!judge) return NextResponse.json({ error: 'Custom evaluator not found' }, { status: 404 })
+  if (!customJudgeBelongsToCohort(judge, id)) {
+    return NextResponse.json({ error: 'Custom evaluator not found' }, { status: 404 })
+  }
+
+  const traits = (judge.traits && typeof judge.traits === 'object' ? judge.traits : {}) as Record<string, unknown>
+  const currentExamples = Array.isArray(traits.training_examples) ? traits.training_examples : []
+
   if (action === 'archive') {
     const { error } = await auth.supabase
       .from('custom_judges')
@@ -152,18 +168,50 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ ok: true })
   }
 
-  const { data: judge, error: judgeError } = await auth.supabase
-    .from('custom_judges')
-    .select('custom_judge_id, traits')
-    .eq('custom_judge_id', customJudgeId)
-    .eq('owner_user_id', auth.user.id)
-    .maybeSingle()
+  if (action === 'update_profile') {
+    const name = text(body.name)
+    if (!name) return NextResponse.json({ error: 'Evaluator name is required' }, { status: 400 })
 
-  if (judgeError) return NextResponse.json({ error: judgeError.message }, { status: 500 })
-  if (!judge) return NextResponse.json({ error: 'Custom evaluator not found' }, { status: 404 })
+    const updates: Record<string, unknown> = {
+      name,
+      title: text(body.title),
+      firm: text(body.firm),
+      expertise: text(body.expertise),
+      personality: text(body.personality),
+      investment_strategy: text(body.investment_strategy),
+      years_in_vc: integer(body.years_in_vc),
+      updated_at: new Date().toISOString(),
+    }
+    const sourceJudgeId = text(body.source_judge_id)
+    if (sourceJudgeId) updates.source_judge_id = sourceJudgeId
 
-  const traits = (judge.traits && typeof judge.traits === 'object' ? judge.traits : {}) as Record<string, unknown>
-  const currentExamples = Array.isArray(traits.training_examples) ? traits.training_examples : []
+    const { data, error } = await auth.supabase
+      .from('custom_judges')
+      .update(updates)
+      .eq('custom_judge_id', customJudgeId)
+      .eq('owner_user_id', auth.user.id)
+      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, status')
+      .single()
+
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    return NextResponse.json({
+      evaluator: {
+        reviewer_id: `custom:${data.custom_judge_id}`,
+        custom_judge_id: data.custom_judge_id,
+        name: data.name,
+        title: data.title,
+        firm: data.firm,
+        expertise: data.expertise,
+        personality: data.personality,
+        investment_strategy: data.investment_strategy,
+        years_in_vc: data.years_in_vc,
+        training_examples: (data.traits as { training_examples?: unknown[] } | null)?.training_examples ?? [],
+        status: data.status,
+        source: 'custom',
+      },
+    })
+  }
 
   if (action === 'remove_training_example') {
     const exampleId = text(body.example_id)

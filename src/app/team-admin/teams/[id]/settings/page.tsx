@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Plus } from 'lucide-react'
+import { Pencil, Plus, Save, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/page-loader'
@@ -85,6 +85,7 @@ export default function TeamSettingsPage() {
   const [creatingJudge, setCreatingJudge] = useState(false)
   const [savingExample, setSavingExample] = useState(false)
   const [activeSection, setActiveSection] = useState<SettingsSection>('workflow')
+  const [editingCustomJudgeId, setEditingCustomJudgeId] = useState<string | null>(null)
 
   useEffect(() => {
     void loadAiEvaluators()
@@ -126,27 +127,31 @@ export default function TeamSettingsPage() {
     setCohort((current) => current ? { ...current, ...updated } : current)
   }
 
-  const createJudge = async (event: FormEvent<HTMLFormElement>) => {
+  const saveJudge = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!judgeForm.name.trim()) return
 
     setCreatingJudge(true)
     try {
+      const isEditing = Boolean(editingCustomJudgeId)
       const res = await authFetch(`/api/cohorts/${cohortId}/ai-evaluators`, {
-        method: 'POST',
+        method: isEditing ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          action: isEditing ? 'update_profile' : undefined,
+          custom_judge_id: editingCustomJudgeId,
           ...judgeForm,
           years_in_vc: judgeForm.years_in_vc ? Number(judgeForm.years_in_vc) : null,
         }),
       })
       const payload = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(payload.error || 'Failed to create AI evaluator')
-      toast.success('AI evaluator created')
+      if (!res.ok) throw new Error(payload.error || `Failed to ${isEditing ? 'update' : 'create'} AI evaluator`)
+      toast.success(isEditing ? 'AI evaluator updated' : 'AI evaluator created')
       setJudgeForm(emptyJudgeForm)
+      setEditingCustomJudgeId(null)
       await loadAiEvaluators(true)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to create AI evaluator')
+      toast.error(error instanceof Error ? error.message : 'Failed to save AI evaluator')
     } finally {
       setCreatingJudge(false)
     }
@@ -162,6 +167,7 @@ export default function TeamSettingsPage() {
     investment_strategy?: string | null
     personality?: string | null
   }) => {
+    setEditingCustomJudgeId(null)
     setJudgeForm({
       source_judge_id: judge.reviewer_id,
       name: `${judge.name} (custom)`,
@@ -172,6 +178,35 @@ export default function TeamSettingsPage() {
       investment_strategy: judge.investment_strategy ?? '',
       personality: judge.personality ?? '',
     })
+  }
+
+  const editCustomJudge = (judge: {
+    custom_judge_id?: string
+    name: string
+    title?: string | null
+    firm?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    investment_strategy?: string | null
+    personality?: string | null
+  }) => {
+    if (!judge.custom_judge_id) return
+    setEditingCustomJudgeId(judge.custom_judge_id)
+    setJudgeForm({
+      source_judge_id: undefined,
+      name: judge.name,
+      title: judge.title ?? '',
+      firm: judge.firm ?? '',
+      expertise: judge.expertise ?? '',
+      years_in_vc: judge.years_in_vc == null ? '' : String(judge.years_in_vc),
+      investment_strategy: judge.investment_strategy ?? '',
+      personality: judge.personality ?? '',
+    })
+  }
+
+  const cancelJudgeEdit = () => {
+    setEditingCustomJudgeId(null)
+    setJudgeForm(emptyJudgeForm)
   }
 
   const addTrainingExample = async (event: FormEvent<HTMLFormElement>) => {
@@ -209,6 +244,7 @@ export default function TeamSettingsPage() {
       const payload = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(payload.error || 'Failed to archive evaluator')
       toast.success('AI evaluator archived')
+      if (editingCustomJudgeId === customJudgeId) cancelJudgeEdit()
       await loadAiEvaluators(true)
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Failed to archive evaluator')
@@ -321,19 +357,31 @@ export default function TeamSettingsPage() {
                           <div className="md:col-span-2">Strategy: {judge.investment_strategy || '-'}</div>
                         </div>
                         {judge.source === 'custom' ? (
-                          <div className="mt-3 flex items-center justify-between gap-3 border-t border-[rgba(14,15,12,0.08)] pt-3">
+                          <div className="mt-3 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.08)] pt-3 sm:flex-row sm:items-center sm:justify-between">
                             <span className="text-xs font-black text-[#454745]">
                               {judge.training_examples?.length ?? 0}/5 training examples
                             </span>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => void archiveEvaluator(judge.custom_judge_id)}
-                              disabled={creatingJudge}
-                            >
-                              Archive
-                            </Button>
+                            <div className="flex flex-wrap gap-2">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => editCustomJudge(judge)}
+                                disabled={creatingJudge}
+                              >
+                                <Pencil className="size-3.5" />
+                                Edit
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => void archiveEvaluator(judge.custom_judge_id)}
+                                disabled={creatingJudge}
+                              >
+                                Archive
+                              </Button>
+                            </div>
                           </div>
                         ) : (
                           <div className="mt-3 flex justify-end border-t border-[rgba(14,15,12,0.08)] pt-3">
@@ -354,8 +402,11 @@ export default function TeamSettingsPage() {
                 )}
               </Panel>
 
-              <Panel title="Add AI evaluator" description="Create a custom evaluator profile with saved judge metadata.">
-                <form onSubmit={createJudge} className="grid gap-3">
+              <Panel
+                title={editingCustomJudgeId ? 'Edit AI evaluator' : 'Add AI evaluator'}
+                description={editingCustomJudgeId ? 'Update this custom evaluator profile.' : 'Create a custom evaluator profile with saved judge metadata.'}
+              >
+                <form onSubmit={saveJudge} className="grid gap-3">
                   <Input
                     value={judgeForm.name}
                     onChange={(event) => setJudgeForm((current) => ({ ...current, name: event.target.value }))}
@@ -412,10 +463,18 @@ export default function TeamSettingsPage() {
                     className="min-h-[90px] rounded-[14px] text-sm font-semibold"
                     disabled={creatingJudge}
                   />
-                  <Button type="submit" disabled={creatingJudge || !judgeForm.name.trim()} className="w-fit">
-                    <Plus className="size-4" />
-                    {creatingJudge ? 'Creating...' : 'Create evaluator'}
-                  </Button>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="submit" disabled={creatingJudge || !judgeForm.name.trim()} className="w-fit">
+                      {editingCustomJudgeId ? <Save className="size-4" /> : <Plus className="size-4" />}
+                      {creatingJudge ? 'Saving...' : editingCustomJudgeId ? 'Save changes' : 'Create evaluator'}
+                    </Button>
+                    {editingCustomJudgeId ? (
+                      <Button type="button" variant="outline" onClick={cancelJudgeEdit} disabled={creatingJudge} className="w-fit">
+                        <X className="size-4" />
+                        Cancel
+                      </Button>
+                    ) : null}
+                  </div>
                 </form>
               </Panel>
             </section>
@@ -424,7 +483,7 @@ export default function TeamSettingsPage() {
           {activeSection === 'examples' ? (
             <Panel
               title="Training examples"
-              description="Attach up to 5 scored pitch-deck examples to a custom AI evaluator."
+              description="Optional calibration references: saved deck links, scores, and notes that explain how this custom evaluator should judge similar pitches."
             >
               <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)]">
                 <div>
