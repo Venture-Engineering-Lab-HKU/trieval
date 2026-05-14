@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CalendarClock, FileText, Loader2, Plus, RotateCcw, Save, SlidersHorizontal } from 'lucide-react'
+import { CalendarClock, Copy, FileText, Loader2, Plus, RotateCcw, Save, SlidersHorizontal } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -30,6 +30,11 @@ export type TeamSettingsCohort = {
   submission_closes_at?: string | null
 }
 
+type RubricCopySource = {
+  cohort_id: string
+  name: string
+}
+
 export function TeamSettingsPanel({
   cohort,
   onCohortUpdate,
@@ -46,10 +51,13 @@ export function TeamSettingsPanel({
   const [tab, setTab] = useState<TeamSettingsTab>('workflow')
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [copyingRubric, setCopyingRubric] = useState(false)
   const [source, setSource] = useState<'cohort' | 'system'>('system')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [rubricGroups, setRubricGroups] = useState<RubricGroup[]>([])
   const [activeRubricGroupId, setActiveRubricGroupId] = useState<string | null>(null)
+  const [rubricCopySources, setRubricCopySources] = useState<RubricCopySource[]>([])
+  const [copySourceCohortId, setCopySourceCohortId] = useState('')
   const [promptTemplate, setPromptTemplate] = useState('')
   const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
   const [guidancePrompt, setGuidancePrompt] = useState('')
@@ -81,6 +89,8 @@ export function TeamSettingsPanel({
       setMetrics([])
       setRubricGroups([])
       setActiveRubricGroupId(null)
+      setRubricCopySources([])
+      setCopySourceCohortId('')
       setPromptTemplate('')
       setVisualPromptTemplate('')
       setGuidancePrompt('')
@@ -90,9 +100,10 @@ export function TeamSettingsPanel({
     const loadSettings = async () => {
       setLoading(true)
       try {
-        const [settingsRes, groupsRes] = await Promise.all([
+        const [settingsRes, groupsRes, cohortsRes] = await Promise.all([
           authFetch(`/api/cohorts/${cohort.cohort_id}/settings`),
           authFetch(`/api/cohorts/${cohort.cohort_id}/rubric-groups`),
+          authFetch('/api/cohorts?status=active'),
         ])
 
         if (!settingsRes.ok) throw new Error('Failed to load team settings')
@@ -118,6 +129,20 @@ export function TeamSettingsPanel({
         } else {
           setRubricGroups([])
           setActiveRubricGroupId(null)
+        }
+
+        if (cohortsRes.ok) {
+          const { cohorts } = await cohortsRes.json()
+          const sources = ((cohorts ?? []) as RubricCopySource[])
+            .filter((item) => item.cohort_id && item.cohort_id !== cohort.cohort_id)
+            .map((item) => ({ cohort_id: item.cohort_id, name: item.name }))
+          setRubricCopySources(sources)
+          setCopySourceCohortId((current) =>
+            sources.some((item) => item.cohort_id === current) ? current : ''
+          )
+        } else {
+          setRubricCopySources([])
+          setCopySourceCohortId('')
         }
       } catch (error) {
         console.error(error)
@@ -287,6 +312,69 @@ export function TeamSettingsPanel({
       toast.error(error instanceof Error ? error.message : 'Failed to reset team rubric')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const copyRubricFromTeam = async () => {
+    if (!cohort || !copySourceCohortId) return
+    const sourceTeam = rubricCopySources.find((item) => item.cohort_id === copySourceCohortId)
+    setCopyingRubric(true)
+    try {
+      const sourceRes = await authFetch(`/api/cohorts/${copySourceCohortId}/settings`)
+      const sourcePayload = await sourceRes.json().catch(() => ({}))
+      if (!sourceRes.ok) throw new Error(sourcePayload.error || 'Failed to load source team rubric')
+
+      const sourceSettings = sourcePayload.settings as {
+        evaluation_metrics?: EvaluationMetric[] | null
+        active_rubric_group_id?: string | null
+      } | undefined
+      const copiedMetrics = sourceSettings?.evaluation_metrics
+      if (!Array.isArray(copiedMetrics) || copiedMetrics.length === 0) {
+        throw new Error('Source team does not have a rubric to copy')
+      }
+
+      const sourceGroups = Array.isArray(sourcePayload.rubricGroups)
+        ? sourcePayload.rubricGroups as RubricGroup[]
+        : []
+      const sourceGroup = sourceGroups.find((group) => group.group_id === sourceSettings?.active_rubric_group_id)
+
+      const createRes = await authFetch(`/api/cohorts/${cohort.cohort_id}/rubric-groups`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${sourceTeam?.name || 'Team'} rubric copy ${new Date().toISOString()}`,
+          description: `Copied from ${sourceTeam?.name || 'another team'}`,
+          metrics: copiedMetrics,
+          rejection_reasons: sourceGroup?.rejection_reasons || [],
+        }),
+      })
+      const createPayload = await createRes.json().catch(() => ({}))
+      if (!createRes.ok) throw new Error(createPayload.error || 'Failed to copy team rubric')
+
+      const copiedGroup = createPayload.group as RubricGroup
+      const settingsRes = await authFetch(`/api/cohorts/${cohort.cohort_id}/settings`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          evaluation_metrics: copiedMetrics,
+          active_rubric_group_id: copiedGroup.group_id,
+        }),
+      })
+      const settingsPayload = await settingsRes.json().catch(() => ({}))
+      if (!settingsRes.ok) throw new Error(settingsPayload.error || 'Failed to activate copied rubric')
+
+      setMetrics(copiedMetrics)
+      setRubricGroups((current) => [
+        ...current.map((group) => ({ ...group, is_active: false })),
+        { ...copiedGroup, is_active: true },
+      ])
+      setActiveRubricGroupId(copiedGroup.group_id)
+      setSource('cohort')
+      toast.success(`Copied rubric from ${sourceTeam?.name || 'team'}`)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to copy team rubric')
+    } finally {
+      setCopyingRubric(false)
     }
   }
 
@@ -488,10 +576,35 @@ export function TeamSettingsPanel({
               }}
               cohortId={cohort.cohort_id}
             />
-            <div>
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" onClick={resetRubric} disabled={saving} className="rounded-full font-black">
                 <RotateCcw className="size-4" />
                 Use system rubric
+              </Button>
+              <Select
+                value={copySourceCohortId}
+                onValueChange={setCopySourceCohortId}
+                disabled={copyingRubric || rubricCopySources.length === 0}
+              >
+                <SelectTrigger className="h-10 w-full rounded-full bg-white font-black sm:w-[260px]">
+                  <SelectValue placeholder="Existing team" />
+                </SelectTrigger>
+                <SelectContent>
+                  {rubricCopySources.map((item) => (
+                    <SelectItem key={item.cohort_id} value={item.cohort_id}>
+                      {item.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button
+                variant="outline"
+                onClick={copyRubricFromTeam}
+                disabled={copyingRubric || !copySourceCohortId}
+                className="rounded-full font-black"
+              >
+                {copyingRubric ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}
+                Copy rubric from team
               </Button>
             </div>
           </div>
