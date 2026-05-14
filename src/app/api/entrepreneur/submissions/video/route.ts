@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
 import { normalizeVideoUrl, detectVideoProvider } from '@/lib/video-utils'
+import { getNextVersionName } from '@/lib/versions/version-format'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -155,6 +156,9 @@ export async function POST(request: NextRequest) {
       .eq('submitted_by_user_id', auth.user.id)
 
     const branchCount = count || 0
+    const versionName = branchCount > 0 && branchName === DEFAULT_BRANCH_NAME
+      ? getNextVersionName(branchCount)
+      : branchName
 
     // ── Create deck ───────────────────────────────────────────────────────────
     const { data: deck, error: deckError } = await db
@@ -168,7 +172,7 @@ export async function POST(request: NextRequest) {
         requested_evaluation_mode: resolvedRequestMode,
         request_notes: notes,
         requested_at: new Date().toISOString(),
-        branch_name: branchName,
+        branch_name: versionName,
         branch_notes: notes,
         branch_order: branchCount + 1,
         content_type: 'video',

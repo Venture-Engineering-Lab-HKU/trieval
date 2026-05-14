@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
-import { formatVersionName } from '@/lib/versions/version-format'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+import { formatVersionName, getNextVersionName } from '@/lib/versions/version-format'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -40,17 +41,6 @@ type DeckRow = {
     evaluation_mode_policy?: string | null
     locked_evaluation_mode?: RequestMode | null
   }> | null
-}
-
-type EvaluationRow = {
-  overall_score: number
-  pass_fail: boolean
-  created_at: string
-  assignments: {
-    deck_id: string
-  } | Array<{
-    deck_id: string
-  }>
 }
 
 function isRequestMode(value: unknown): value is RequestMode {
@@ -110,29 +100,7 @@ export async function GET(request: NextRequest) {
 
     const branchRows = (decks || []) as DeckRow[]
     const deckIds = branchRows.map((deck) => deck.deck_id)
-    let latestScoreByDeckId = new Map<string, EvaluationRow>()
-
-    if (deckIds.length > 0) {
-      const { data: evaluations } = await db
-        .from('evaluations')
-        .select(`
-          overall_score,
-          pass_fail,
-          created_at,
-          assignments!inner (
-            deck_id
-          )
-        `)
-        .in('assignments.deck_id', deckIds)
-        .order('created_at', { ascending: false })
-
-      latestScoreByDeckId = new Map()
-      ;((evaluations || []) as EvaluationRow[]).forEach((evaluation) => {
-        const assignment = asOne(evaluation.assignments)
-        if (!assignment?.deck_id || latestScoreByDeckId.has(assignment.deck_id)) return
-        latestScoreByDeckId.set(assignment.deck_id, evaluation)
-      })
-    }
+    const scoreSummaries = await fetchAdminDeckEvaluationSummaries(db, deckIds)
 
     const submissionMap = new Map<string, {
       submission_id: string
@@ -146,6 +114,7 @@ export async function GET(request: NextRequest) {
       } | null
       latest_status: string
       latest_score: number | null
+      latest_score_at: string | null
       updated_at: string
       branches: Array<{
         branch_id: string
@@ -161,14 +130,14 @@ export async function GET(request: NextRequest) {
       const team = asOne(deck.teams)
       const cohort = asOne(deck.cohorts)
       const submissionId = deck.team_id
-      const latestEvaluation = latestScoreByDeckId.get(deck.deck_id)
+      const scoreSummary = scoreSummaries.get(deck.deck_id)
       const existing = submissionMap.get(submissionId)
       const branch = {
         branch_id: deck.deck_id,
         branch_name: formatVersionName(deck.branch_name, deck.branch_order),
         branch_order: deck.branch_order || 1,
         status: deck.status,
-        latest_score: latestEvaluation?.overall_score ?? null,
+        latest_score: scoreSummary?.average_score ?? null,
         created_at: deck.created_at,
       }
 
@@ -184,7 +153,8 @@ export async function GET(request: NextRequest) {
             locked_evaluation_mode: cohort.locked_evaluation_mode,
           } : null,
           latest_status: deck.status,
-          latest_score: latestEvaluation?.overall_score ?? null,
+          latest_score: scoreSummary?.average_score ?? null,
+          latest_score_at: scoreSummary?.latest_created_at ?? null,
           updated_at: deck.created_at,
           branches: [branch],
         })
@@ -196,8 +166,13 @@ export async function GET(request: NextRequest) {
         existing.latest_status = deck.status
         existing.updated_at = deck.created_at
       }
-      if (latestEvaluation && (existing.latest_score === null || new Date(latestEvaluation.created_at).getTime() > new Date(existing.updated_at).getTime())) {
-        existing.latest_score = latestEvaluation.overall_score
+      if (
+        scoreSummary &&
+        (!existing.latest_score_at ||
+          new Date(scoreSummary.latest_created_at).getTime() > new Date(existing.latest_score_at).getTime())
+      ) {
+        existing.latest_score = scoreSummary.average_score
+        existing.latest_score_at = scoreSummary.latest_created_at
       }
     }
 
@@ -316,6 +291,9 @@ export async function POST(request: NextRequest) {
       .eq('submitted_by_user_id', auth.user.id)
 
     const branchCount = count || 0
+    const versionName = branchCount > 0 && branchName === DEFAULT_BRANCH_NAME
+      ? getNextVersionName(branchCount)
+      : branchName
     const { data: branch, error: branchError } = await db
       .from('decks')
       .insert({
@@ -327,7 +305,7 @@ export async function POST(request: NextRequest) {
         requested_evaluation_mode: resolvedRequestMode,
         request_notes: notes,
         requested_at: new Date().toISOString(),
-        branch_name: branchName,
+        branch_name: versionName,
         branch_notes: notes,
         branch_order: branchCount + 1,
         content_type: 'pdf',

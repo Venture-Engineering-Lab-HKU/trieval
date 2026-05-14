@@ -11,7 +11,9 @@ export function normalizeVersionName(value: unknown, fallback = INITIAL_VERSION_
 export function formatVersionName(value: string | null | undefined, order?: number | null): string {
   const normalized = normalizeVersionName(value)
   if (normalized.toLowerCase() === 'main branch') return INITIAL_VERSION_NAME
-  if (normalized.toLowerCase() === 'initial pitch') return INITIAL_VERSION_NAME
+  if (normalized.toLowerCase() === 'initial pitch') {
+    return order && order > 1 ? `Version ${order}` : INITIAL_VERSION_NAME
+  }
   const branchMatch = normalized.match(/^branch\s+(\d+)$/i)
   if (branchMatch) return `Version ${Math.max(2, Number(branchMatch[1]))}`
   const revisionMatch = normalized.match(/^revision\s+(\d+)$/i)
