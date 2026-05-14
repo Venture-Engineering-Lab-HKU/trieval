@@ -73,13 +73,15 @@ function buildScoreCalibrationAddendum(
     scaleMin === 0 && scaleMax === 10
       ? `- Use the full 0-10 scale.${usesWholeNumbers ? ' Use whole-number scores only.' : ''}
 - A score of 0-2 means the case is weak, unconvincing, or unsupported by evidence.
-- A score of 3-4 means below the bar with major gaps.
-- A score of 5 means borderline or neutral, not yet convincing.
-- A score of 6-7 means good with credible evidence.
-- A score of 8-9 means exceptional and clearly differentiated on that specific criterion.
+- A score of 3 means materially below the bar with major gaps.
+- A score of 5 means borderline: understandable, but not yet convincing.
+- A score of 7 means strong, credible, and above the normal applicant bar.
+- A score of 9 means exceptional, clearly differentiated, and backed by specific evidence.
 - A score of 10 is rare but valid for a truly outstanding criterion even if the overall deck is weaker.`
       : `- Use the full ${scaleMin}-${scaleMax} range.${usesWholeNumbers ? ' Use whole-number scores only.' : ''}
-- Low third = weak/unconvincing, middle = borderline, top third = exceptional.
+- Lowest scores = weak, unconvincing, or unsupported by evidence.
+- Middle scores = borderline or only partially convincing.
+- Highest scores = exceptional, clearly differentiated, and backed by specific evidence.
 - Do not cluster scores around the midpoint by default.`
   const rejectionReasonRule =
     rejectionReasons.length > 0
@@ -88,12 +90,16 @@ function buildScoreCalibrationAddendum(
 
   return `Scoring calibration and decision rules:
 ${scoreAnchors}
+- Evaluate as this specific judge, using your stated expertise, personality, and investment strategy as your bar. A risk-focused judge, technical judge, market judge, and founder-quality judge should not automatically value the same evidence equally.
+- Apply your own evidence priorities before assigning scores. If evidence is outside your core investment bar, be stricter; if evidence is unusually strong for your bar, reward it clearly.
 - Score each criterion independently based only on evidence relevant to that criterion.
 - Do not start from an overall impression and then copy similar scores across all criteria.
 - It is valid for the same deck to score very high on one criterion and much lower on another. For example, a deck can legitimately receive 9-10 on team competency and 3-5 on innovativeness.
 - Missing or weak evidence should reduce only the affected criterion, not automatically all criteria.
-- Before finalizing, check whether any criterion is materially stronger or weaker than the others. If yes, reflect that in the numbers.
-- If all scores end up within one point of each other, keep that only when the evidence is genuinely uniform across every criterion.
+- Before finalizing, silently check whether any criterion is materially stronger or weaker than the others. If yes, reflect that in the numbers.
+- If all scores end up within one point of each other, keep that only when the evidence is genuinely uniform across every criterion and there is no criterion-specific strength or weakness.
+- Do not artificially spread scores, add randomness, or force disagreement. The goal is decisive evidence-based scoring, not manufactured variance.
+- Do not avoid high scores just because they are rare. Use 9 or 10 when a criterion has specific, exceptional evidence that would make you actively advocate for the team on that dimension.
 - Reward evidence, focus, differentiation, and execution realism. Do not give high scores for vision alone.
 - First assign criterion scores. After the scores are set, the weighted overall score and pass/fail outcome are derived mechanically from those scores.
 - Do not back-solve criterion scores to force a desired pass/fail result.
