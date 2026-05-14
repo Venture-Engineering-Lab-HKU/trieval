@@ -179,7 +179,10 @@ export async function GET(request: NextRequest) {
     const submissions = Array.from(submissionMap.values())
       .map((submission) => ({
         ...submission,
-        branches: submission.branches.sort((a, b) => a.branch_order - b.branch_order),
+        branches: submission.branches.sort(
+          (a, b) => a.branch_order - b.branch_order ||
+            new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        ),
       }))
       .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
 
