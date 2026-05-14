@@ -59,18 +59,22 @@ export async function getAdminEvaluationSettings(
   return data as AdminEvaluationSettings | null
 }
 
-async function fetchRejectionReasons(
+async function fetchRubricGroup(
   activeRubricGroupId: string | null | undefined,
   dbClient: SupabaseClient
-): Promise<string[]> {
-  if (!activeRubricGroupId) return []
+): Promise<{ metrics: EvaluationMetric[]; rejection_reasons: string[] } | null> {
+  if (!activeRubricGroupId) return null
   const { data } = await dbClient
     .from('rubric_groups')
-    .select('rejection_reasons')
+    .select('metrics, rejection_reasons')
     .eq('group_id', activeRubricGroupId)
     .maybeSingle()
+  const metrics = (data as { metrics?: unknown })?.metrics
   const reasons = (data as { rejection_reasons?: unknown })?.rejection_reasons
-  return Array.isArray(reasons) ? (reasons as string[]) : []
+  return {
+    metrics: Array.isArray(metrics) ? (metrics as EvaluationMetric[]) : [],
+    rejection_reasons: Array.isArray(reasons) ? (reasons as string[]) : [],
+  }
 }
 
 function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): EvaluationMetric[] {
@@ -99,14 +103,17 @@ export async function getEffectiveEvaluationSettings(
 ): Promise<EffectiveEvaluationSettings> {
   const adminSettings = await getAdminEvaluationSettings(dbClient)
   if (adminSettings) {
-    const rejection_reasons = await fetchRejectionReasons(adminSettings.active_rubric_group_id, dbClient)
+    const activeRubricGroup = await fetchRubricGroup(adminSettings.active_rubric_group_id, dbClient)
+    const metrics = activeRubricGroup?.metrics?.length
+      ? activeRubricGroup.metrics
+      : adminSettings.evaluation_metrics
     return {
-      evaluation_metrics: normalizeEvaluationMetrics(adminSettings.evaluation_metrics),
+      evaluation_metrics: normalizeEvaluationMetrics(metrics),
       evaluation_prompt_template: adminSettings.evaluation_prompt_template,
       visual_analysis_prompt_template: adminSettings.visual_analysis_prompt_template,
       default_llm_provider: adminSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
       guidance_prompt: adminSettings.guidance_prompt || '',
-      rejection_reasons,
+      rejection_reasons: activeRubricGroup?.rejection_reasons ?? [],
     }
   }
 
@@ -554,11 +561,20 @@ export async function getEffectiveCohortEvaluationSettings(
   // 3. Hard-coded defaults as last resort
   const defaults = getDefaultSettings()
 
-  // Merge: cohort > system > defaults
+  const activeRubricGroupId =
+    (cohortSettings as { active_rubric_group_id?: string | null } | null)?.active_rubric_group_id ??
+    systemSettings?.active_rubric_group_id ??
+    null
+
+  const activeRubricGroup = await fetchRubricGroup(activeRubricGroupId, dbClient)
+
+  // Merge: active rubric group > cohort inline override > system > defaults
   const metrics =
-    (cohortSettings as { evaluation_metrics?: EvaluationMetric[] } | null)?.evaluation_metrics ??
-    systemSettings?.evaluation_metrics ??
-    defaults.evaluation_metrics
+    activeRubricGroup?.metrics?.length
+      ? activeRubricGroup.metrics
+      : (cohortSettings as { evaluation_metrics?: EvaluationMetric[] } | null)?.evaluation_metrics ??
+        systemSettings?.evaluation_metrics ??
+        defaults.evaluation_metrics
 
   const promptTemplate =
     (cohortSettings as { evaluation_prompt_template?: string } | null)?.evaluation_prompt_template ??
@@ -582,19 +598,12 @@ export async function getEffectiveCohortEvaluationSettings(
     defaults.guidance_prompt ??
     ''
 
-  const activeRubricGroupId =
-    (cohortSettings as { active_rubric_group_id?: string | null } | null)?.active_rubric_group_id ??
-    systemSettings?.active_rubric_group_id ??
-    null
-
-  const rejection_reasons = await fetchRejectionReasons(activeRubricGroupId, dbClient)
-
   return {
     evaluation_metrics: normalizeEvaluationMetrics(metrics),
     evaluation_prompt_template: promptTemplate,
     visual_analysis_prompt_template: visualPromptTemplate,
     default_llm_provider: llmProvider,
     guidance_prompt: guidancePrompt,
-    rejection_reasons,
+    rejection_reasons: activeRubricGroup?.rejection_reasons ?? [],
   }
 }

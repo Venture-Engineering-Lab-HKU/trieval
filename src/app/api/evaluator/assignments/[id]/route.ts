@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { calculateWeightedScore } from '@/lib/prompt-generator'
 import { getDefaultSettings, getEffectiveCohortEvaluationSettings } from '@/lib/settings-manager'
 
@@ -62,6 +62,7 @@ export async function GET(
     return auth.response
   }
   const db = auth.supabase
+  const settingsDb = createServiceRoleClient() || db
 
   try {
     const { id } = await params
@@ -76,7 +77,7 @@ export async function GET(
     }
 
     const metrics = deck.cohort_id
-      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)).evaluation_metrics
+      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, settingsDb)).evaluation_metrics
       : getDefaultSettings().evaluation_metrics
 
     const { data: existingEvaluation } = await db
@@ -151,6 +152,7 @@ export async function POST(
     return auth.response
   }
   const db = auth.supabase
+  const settingsDb = createServiceRoleClient() || db
 
   try {
     const { id } = await params
@@ -233,7 +235,7 @@ export async function POST(
     }
 
     const metrics = deck.cohort_id
-      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)).evaluation_metrics
+      ? (await getEffectiveCohortEvaluationSettings(deck.cohort_id, settingsDb)).evaluation_metrics
       : getDefaultSettings().evaluation_metrics
     const validatedScores: Record<string, number> = {}
 

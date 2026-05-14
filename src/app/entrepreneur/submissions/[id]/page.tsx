@@ -44,6 +44,7 @@ import type { BranchPayload, EvaluationReport } from '@/components/submission-re
 type ReviewerOption = {
   reviewer_id: string
   name: string
+  source?: 'custom' | 'system'
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -76,6 +77,14 @@ type SubmissionPayload = {
   created_at: string
 }
 
+function preferredReviewerIds(reviewers: ReviewerOption[]): string[] {
+  const custom = reviewers.filter((reviewer) => reviewer.source === 'custom')
+  if (custom.length === 0) return []
+  return [
+    ...custom,
+    ...reviewers.filter((reviewer) => reviewer.source !== 'custom'),
+  ].slice(0, 3).map((reviewer) => reviewer.reviewer_id)
+}
 
 export default function EntrepreneurSubmissionDetailsPage({
   params,
@@ -134,19 +143,30 @@ export default function EntrepreneurSubmissionDetailsPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authorized, resolvedParams.id])
 
-  useEffect(() => {
-    if (!authorized) return
-
-    authFetch('/api/entrepreneur/reviewers')
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Failed to load reviewers')))
-      .then((payload) => setReviewers(payload.data || []))
-      .catch(() => setReviewers([]))
-  }, [authorized])
-
   const selectedBranch = useMemo(
     () => branches.find((branch) => branch.branch_id === selectedBranchId) || branches[0] || null,
     [branches, selectedBranchId]
   )
+
+  useEffect(() => {
+    if (!authorized) return
+
+    const reviewerUrl = selectedBranch?.cohort_id
+      ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedBranch.cohort_id)}`
+      : '/api/entrepreneur/reviewers'
+    authFetch(reviewerUrl)
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Failed to load reviewers')))
+      .then((payload) => {
+        const nextReviewers = (payload.data || []) as ReviewerOption[]
+        const preferredIds = preferredReviewerIds(nextReviewers)
+        setReviewers(nextReviewers)
+        if (selectedBranch?.cohort_id && preferredIds.length > 0) {
+          setReviewerSelection('manual')
+          setSelectedReviewerIds(preferredIds)
+        }
+      })
+      .catch(() => setReviewers([]))
+  }, [authorized, selectedBranch?.cohort_id])
 
   const selectedReport = useMemo(() => {
     if (!selectedBranch) return null
@@ -775,7 +795,14 @@ function EvaluationSetupPanel({
                               {[judge.title, judge.firm].filter(Boolean).join(' · ') || 'Judge'}
                             </div>
                           </div>
-                          {selected && <CheckCircle2 className="size-4 shrink-0 text-[#163300]" />}
+                          <div className="flex shrink-0 items-center gap-2">
+                            {judge.source === 'custom' ? (
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${selected ? 'bg-[#163300]/15 text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'}`}>
+                                Custom
+                              </span>
+                            ) : null}
+                            {selected && <CheckCircle2 className="size-4 text-[#163300]" />}
+                          </div>
                         </div>
                         {judge.personality && (
                           <div className={`mt-1 text-xs font-semibold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
@@ -968,4 +995,3 @@ function EvaluationProgressPanel({
     </SubmissionDetailModal>
   )
 }
-

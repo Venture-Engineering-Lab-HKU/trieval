@@ -133,18 +133,21 @@ export default function TeamAdminSubmissionFlatPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authorized, resolvedParams.deckId])
 
-  useEffect(() => {
-    if (!authorized) return
-    authFetch('/api/entrepreneur/reviewers')
-      .then((res) => res.ok ? res.json() : Promise.reject())
-      .then((payload) => setReviewers(payload.data || []))
-      .catch(() => setReviewers([]))
-  }, [authorized])
-
   const selectedBranch = useMemo(
     () => branches.find((b) => b.branch_id === selectedBranchId) || branches[0] || null,
     [branches, selectedBranchId]
   )
+
+  useEffect(() => {
+    if (!authorized) return
+    const reviewerUrl = selectedBranch?.cohort_id
+      ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedBranch.cohort_id)}`
+      : '/api/entrepreneur/reviewers'
+    authFetch(reviewerUrl)
+      .then((res) => res.ok ? res.json() : Promise.reject())
+      .then((payload) => setReviewers(payload.data || []))
+      .catch(() => setReviewers([]))
+  }, [authorized, selectedBranch?.cohort_id])
 
   const selectedReport = useMemo((): EvaluationReport | null => {
     if (!selectedBranch) return null

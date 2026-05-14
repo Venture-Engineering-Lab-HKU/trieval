@@ -1,12 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
+
+function scopedCohortId(judge: { traits?: unknown }): string | null {
+  const traits = judge.traits && typeof judge.traits === 'object' ? judge.traits as Record<string, unknown> : {}
+  return typeof traits.team_cohort_id === 'string' ? traits.team_cohort_id : null
+}
+
+function customJudgeBelongsToCohort(judge: { traits?: unknown }, cohortId: string): boolean {
+  const cohortScope = scopedCohortId(judge)
+  return !cohortScope || cohortScope === cohortId
+}
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
 
   try {
-    const { data, error } = await auth.supabase
+    const db = createServiceRoleClient() || auth.supabase
+    const cohortId = request.nextUrl.searchParams.get('cohort_id')
+
+    const { data, error } = await db
       .from('judges')
       .select('judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload')
       .order('current_workload', { ascending: true })
@@ -16,10 +29,53 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    const { data: customJudges, error: customError } = await auth.supabase
+    let customJudgeOwnerIds = [auth.user.id]
+
+    if (cohortId) {
+      const [{ data: member }, { data: admin }, { data: cohort, error: cohortError }, { data: cohortAdmins }] = await Promise.all([
+        db
+          .from('cohort_members')
+          .select('cohort_member_id')
+          .eq('cohort_id', cohortId)
+          .eq('user_id', auth.user.id)
+          .maybeSingle(),
+        db
+          .from('cohort_admins')
+          .select('cohort_admin_id')
+          .eq('cohort_id', cohortId)
+          .eq('user_id', auth.user.id)
+          .maybeSingle(),
+        db
+          .from('cohorts')
+          .select('admin_user_id, created_by')
+          .eq('cohort_id', cohortId)
+          .maybeSingle(),
+        db
+          .from('cohort_admins')
+          .select('user_id')
+          .eq('cohort_id', cohortId),
+      ])
+
+      if (cohortError || !cohort) {
+        return NextResponse.json({ error: 'Team not found' }, { status: 404 })
+      }
+
+      const ownsCohort = cohort.admin_user_id === auth.user.id || cohort.created_by === auth.user.id
+      if (!member && !admin && !ownsCohort && auth.role !== 'super_admin') {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      }
+
+      customJudgeOwnerIds = Array.from(new Set([
+        cohort.admin_user_id,
+        cohort.created_by,
+        ...(cohortAdmins || []).map((row) => row.user_id),
+        auth.user.id,
+      ].filter((id): id is string => typeof id === 'string' && id.length > 0)))
+    }
+
+    const { data: customJudges, error: customError } = await db
       .from('custom_judges')
-      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, is_default_pool')
-      .eq('owner_user_id', auth.user.id)
+      .select('custom_judge_id, owner_user_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, is_default_pool')
       .neq('status', 'archived')
       .order('is_default_pool', { ascending: false })
       .order('updated_at', { ascending: false })
@@ -30,7 +86,14 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       data: [
-        ...(customJudges || []).map((judge) => ({
+        ...(customJudges || [])
+          .filter((judge) => {
+            const ownerMatches = customJudgeOwnerIds.includes(judge.owner_user_id)
+            if (!cohortId) return ownerMatches
+            return ownerMatches || scopedCohortId(judge) === cohortId
+          })
+          .filter((judge) => !cohortId || customJudgeBelongsToCohort(judge, cohortId))
+          .map((judge) => ({
           reviewer_id: `custom:${judge.custom_judge_id}`,
           name: judge.name,
           title: judge.title,
@@ -55,7 +118,8 @@ export async function GET(request: NextRequest) {
         })),
       ],
     })
-  } catch {
+  } catch (error) {
+    console.error('[GET /api/entrepreneur/reviewers]', error)
     return NextResponse.json({ error: 'Failed to load reviewers' }, { status: 500 })
   }
 }

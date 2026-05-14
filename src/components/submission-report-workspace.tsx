@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { CustomerEvaluationMode } from '@/lib/branches'
+import type { EvaluationMetric } from '@/lib/types'
 import { formatBranchStatus } from '@/lib/branches'
 import { detectVideoProvider } from '@/lib/video-utils'
 import {
@@ -27,6 +28,7 @@ export type EvaluationReport = {
   feedback_recommendations?: string | null
   created_at: string
   criterion_scores?: Record<string, number> | null
+  metrics_config?: EvaluationMetric[] | null
   assignment_type?: 'ai' | 'human' | null
   panel_name?: string | null
   judge_name?: string | null
@@ -40,6 +42,7 @@ export type BranchPayload = {
   branch_created_from_deck_id?: string | null
   status: string
   file_url?: string | null
+  cohort_id?: string | null
   content_type?: string | null
   source_type?: string | null
   requested_evaluation_mode: CustomerEvaluationMode
@@ -123,10 +126,26 @@ export function getReportReviewer(report: EvaluationReport) {
   return 'Evaluator'
 }
 
-export function getCriterionRows(scores?: Record<string, number> | null) {
-  return Object.entries(scores || {})
+export function getCriterionRows(
+  scores?: Record<string, number> | null,
+  metrics?: EvaluationMetric[] | null,
+  sort: 'score' | 'order' = 'score'
+) {
+  const metricById = new Map((metrics || []).map((metric) => [metric.id, metric]))
+  const rows = Object.entries(scores || {})
     .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
-    .sort((a, b) => b[1] - a[1])
+    .map(([id, value]) => {
+      const metric = metricById.get(id)
+      return {
+        id,
+        label: metric?.name || id.replace(/_/g, ' '),
+        value,
+        order: metric?.order ?? 999,
+        maxScore: metric?.max_score ?? Math.max(10, value),
+      }
+    })
+
+  return rows.sort((a, b) => sort === 'order' ? a.order - b.order : b.value - a.value)
 }
 
 // ─── Atoms ───────────────────────────────────────────────────────────────────
@@ -135,12 +154,14 @@ export function ScoreDonut({
   score,
   sizeClassName,
   valueClassName,
+  maxScore = 10,
 }: {
   score: number
   sizeClassName: string
   valueClassName: string
+  maxScore?: number
 }) {
-  const degrees = Math.min(360, Math.max(0, score * 36))
+  const degrees = Math.min(360, Math.max(0, (score / Math.max(1, maxScore)) * 360))
 
   return (
     <div
@@ -177,11 +198,11 @@ export function ReportText({ title, value }: { title: string; value?: string | n
 // ─── Report panels ────────────────────────────────────────────────────────────
 
 export function EvaluationSummarySection({ report }: { report: EvaluationReport }) {
-  const rows = getCriterionRows(report.criterion_scores)
+  const rows = getCriterionRows(report.criterion_scores, report.metrics_config)
   const strongest = rows[0]
   const weakest = rows[rows.length - 1]
   const average = rows.length
-    ? rows.reduce((sum, [, value]) => sum + value, 0) / rows.length
+    ? rows.reduce((sum, row) => sum + row.value, 0) / rows.length
     : null
 
   return (
@@ -190,19 +211,23 @@ export function EvaluationSummarySection({ report }: { report: EvaluationReport 
       <div className="mt-3 grid gap-3 md:grid-cols-4">
         <MetricSummary label="Decision" value={report.pass_fail ? 'Recommended' : 'Not recommended'} />
         <MetricSummary label="Criteria average" value={formatScore(average)} />
-        <MetricSummary label="Strongest signal" value={strongest ? strongest[0].replace(/_/g, ' ') : '-'} />
-        <MetricSummary label="Needs review" value={weakest ? weakest[0].replace(/_/g, ' ') : '-'} />
+        <MetricSummary label="Strongest signal" value={strongest ? strongest.label : '-'} />
+        <MetricSummary label="Needs review" value={weakest ? weakest.label : '-'} />
       </div>
     </section>
   )
 }
 
 export function OverallScorePanel({ report }: { report: EvaluationReport }) {
+  const maxScore = report.metrics_config?.length
+    ? Math.max(...report.metrics_config.map((metric) => metric.max_score ?? 10))
+    : 10
+
   return (
     <div className="rounded-[28px] bg-[#0e0f0c] p-6 text-white">
       <div className="text-sm font-black text-white/55">Overall score</div>
       <div className="mt-5 flex justify-center">
-        <ScoreDonut score={report.overall_score} sizeClassName="size-44" valueClassName="text-5xl" />
+        <ScoreDonut score={report.overall_score} maxScore={maxScore} sizeClassName="size-44" valueClassName="text-5xl" />
       </div>
       <Badge className="mt-5 bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]">
         {report.pass_fail ? 'Recommended' : 'Not recommended'}
@@ -219,8 +244,9 @@ export function OverallScorePanel({ report }: { report: EvaluationReport }) {
   )
 }
 
-export function CriteriaOverview({ scores }: { scores?: Record<string, number> | null }) {
-  const rows = getCriterionRows(scores).slice(0, 6)
+export function CriteriaOverview({ report }: { report: EvaluationReport }) {
+  const rows = getCriterionRows(report.criterion_scores, report.metrics_config, 'order')
+  const maxScore = rows.length ? Math.max(...rows.map((row) => row.maxScore)) : 10
 
   if (rows.length === 0) {
     return (
@@ -235,18 +261,18 @@ export function CriteriaOverview({ scores }: { scores?: Record<string, number> |
     <div className="rounded-[28px] bg-[#fbfcf8] p-5">
       <div className="flex items-center justify-between">
         <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <div className="text-xs font-bold text-[#454745]">out of 10</div>
+        <div className="text-xs font-bold text-[#454745]">out of {maxScore}</div>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex min-h-28 items-center gap-4 rounded-[22px] bg-white p-4">
-            <ScoreDonut score={value} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
+        {rows.map((row) => (
+          <div key={row.id} className="flex min-h-28 items-center gap-4 rounded-[22px] bg-white p-4">
+            <ScoreDonut score={row.value} maxScore={row.maxScore} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
             <div className="min-w-0">
               <div className="truncate text-sm font-black capitalize text-[#0e0f0c]">
-                {label.replace(/_/g, ' ')}
+                {row.label}
               </div>
               <div className="mt-1 text-xs font-bold text-[#454745]">
-                {value >= 6 ? 'Strong signal' : value >= 5 ? 'Moderate signal' : 'Needs review'}
+                {row.value >= row.maxScore * 0.7 ? 'Strong signal' : row.value >= row.maxScore * 0.5 ? 'Moderate signal' : 'Needs review'}
               </div>
             </div>
           </div>
@@ -263,7 +289,7 @@ export function EvaluationReportView({ report }: { report: EvaluationReport }) {
       <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
         <OverallScorePanel report={report} />
         <div className="space-y-4">
-          <CriteriaOverview scores={report.criterion_scores} />
+          <CriteriaOverview report={report} />
           <div className="grid gap-4 xl:grid-cols-3">
             <ReportText title="Strengths" value={report.feedback_pros} />
             <ReportText title="Concerns" value={report.feedback_cons} />

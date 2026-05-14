@@ -83,6 +83,55 @@ async function getTeamOwnerId(db: SupabaseClient, teamId: string): Promise<strin
   return typeof data?.owner_user_id === 'string' ? data.owner_user_id : null
 }
 
+async function getCohortOwnerIds(db: SupabaseClient, cohortId?: string | null): Promise<string[]> {
+  if (!cohortId) return []
+
+  const ids = new Set<string>()
+
+  const { data: cohort } = await db
+    .from('cohorts')
+    .select('admin_user_id, created_by')
+    .eq('cohort_id', cohortId)
+    .maybeSingle()
+
+  if (typeof cohort?.admin_user_id === 'string') ids.add(cohort.admin_user_id)
+  if (typeof cohort?.created_by === 'string') ids.add(cohort.created_by)
+
+  const { data: admins } = await db
+    .from('cohort_admins')
+    .select('user_id')
+    .eq('cohort_id', cohortId)
+
+  for (const admin of admins ?? []) {
+    if (typeof admin.user_id === 'string') ids.add(admin.user_id)
+  }
+
+  return Array.from(ids)
+}
+
+function getCustomJudgeCohortId(row: Record<string, unknown>): string | null {
+  const traits = row.traits && typeof row.traits === 'object' ? row.traits as Record<string, unknown> : {}
+  const scopedCohortId = traits.team_cohort_id
+  return typeof scopedCohortId === 'string' ? scopedCohortId : null
+}
+
+function customJudgeBelongsToCohort(row: Record<string, unknown>, cohortId?: string | null): boolean {
+  if (!cohortId) return true
+  const scopedCohortId = getCustomJudgeCohortId(row)
+  return typeof scopedCohortId !== 'string' || scopedCohortId === cohortId
+}
+
+function customJudgeIsAllowed(
+  row: Record<string, unknown>,
+  ownerUserIds: string[],
+  cohortId?: string | null
+): boolean {
+  const ownerUserId = typeof row.owner_user_id === 'string' ? row.owner_user_id : null
+  const ownerMatches = ownerUserId ? ownerUserIds.includes(ownerUserId) : false
+  const cohortMatches = cohortId ? getCustomJudgeCohortId(row) === cohortId : false
+  return cohortMatches || (ownerMatches && customJudgeBelongsToCohort(row, cohortId))
+}
+
 async function getPreviousJudgeIds(db: SupabaseClient, teamId: string): Promise<Set<string>> {
   const { data } = await db
     .from('reviewer_evaluations')
@@ -126,6 +175,23 @@ function sampleReviewers(reviewers: Judge[], count: number): Judge[] {
   return selected
 }
 
+function selectCohortAwareReviewers(reviewers: Judge[], count: number, cohortId?: string | null): Judge[] {
+  if (!cohortId) return sampleReviewers(reviewers, count)
+
+  const customReviewers = reviewers.filter((judge) => judge.judge_id.startsWith('custom:'))
+  if (customReviewers.length === 0) return sampleReviewers(reviewers, count)
+
+  const selectedCustom = sampleReviewers(customReviewers, Math.min(count, customReviewers.length))
+  if (selectedCustom.length >= count) return selectedCustom
+
+  const selectedIds = new Set(selectedCustom.map((judge) => judge.judge_id))
+  const remaining = reviewers.filter((judge) => !selectedIds.has(judge.judge_id))
+  return [
+    ...selectedCustom,
+    ...sampleReviewers(remaining, count - selectedCustom.length),
+  ]
+}
+
 export async function incrementReviewerWorkloads(db: SupabaseClient, reviewers: Judge[]) {
   const systemJudges = reviewers.filter((judge) => !judge.judge_id.startsWith('custom:'))
 
@@ -148,6 +214,7 @@ export async function incrementReviewerWorkloads(db: SupabaseClient, reviewers: 
 export async function selectReviewers(input: {
   db: SupabaseClient
   teamId: string
+  cohortId?: string | null
   mode: ReviewerSelectionMode
   requestedJudgeIds?: string[]
   avoidPreviousJudges?: boolean
@@ -177,19 +244,32 @@ export async function selectReviewers(input: {
           .in('judge_id', systemJudgeIds)
       : { data: [], error: null }
 
-    const ownerUserId = await getTeamOwnerId(input.db, input.teamId)
-    const { data: customData, error: customError } = customJudgeIds.length > 0 && ownerUserId
-      ? await input.db
-          .from('custom_judges')
-          .select('*')
-          .eq('owner_user_id', ownerUserId)
-          .in('custom_judge_id', customJudgeIds)
-          .neq('status', 'archived')
+    const ownerUserIds = input.cohortId
+      ? await getCohortOwnerIds(input.db, input.cohortId)
+      : []
+    const fallbackOwnerId = ownerUserIds.length === 0
+      ? await getTeamOwnerId(input.db, input.teamId)
+      : null
+    const customOwnerIds = ownerUserIds.length > 0
+      ? ownerUserIds
+      : fallbackOwnerId ? [fallbackOwnerId] : []
+
+    const customQuery = input.db
+      .from('custom_judges')
+      .select('*')
+      .in('custom_judge_id', customJudgeIds)
+      .neq('status', 'archived')
+
+    const { data: customData, error: customError } = customJudgeIds.length > 0 && customOwnerIds.length > 0
+      ? await customQuery
       : { data: [], error: null }
+
+    const scopedCustomData = ((customData || []) as Record<string, unknown>[])
+      .filter((judge) => customJudgeIsAllowed(judge, customOwnerIds, input.cohortId))
 
     const normalized = [
       ...((data || []) as Partial<Judge>[]).map((judge) => normalizeJudge(judge)),
-      ...((customData || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
+      ...scopedCustomData.map((judge) => normalizeCustomJudge(judge)),
     ]
 
     if (error || customError || normalized.length !== count) {
@@ -203,30 +283,46 @@ export async function selectReviewers(input: {
     ? await getPreviousJudgeIds(input.db, input.teamId)
     : new Set<string>()
 
-  const ownerUserId = await getTeamOwnerId(input.db, input.teamId)
+  const ownerUserIds = input.cohortId
+    ? await getCohortOwnerIds(input.db, input.cohortId)
+    : []
+  const fallbackOwnerId = ownerUserIds.length === 0
+    ? await getTeamOwnerId(input.db, input.teamId)
+    : null
+  const customOwnerIds = ownerUserIds.length > 0
+    ? ownerUserIds
+    : fallbackOwnerId ? [fallbackOwnerId] : []
 
   const { data, error } = await input.db
       .from('judges')
       .select('*')
       .order('current_workload', { ascending: true })
 
-  const { data: customData, error: customError } = ownerUserId
-    ? await input.db
-        .from('custom_judges')
-        .select('*')
-        .eq('owner_user_id', ownerUserId)
-        .eq('is_default_pool', true)
-        .neq('status', 'archived')
-        .order('updated_at', { ascending: false })
+  let customQuery = input.db
+    .from('custom_judges')
+    .select('*')
+    .eq('is_default_pool', true)
+    .neq('status', 'archived')
+    .order('updated_at', { ascending: false })
+
+  if (!input.cohortId && customOwnerIds.length > 0) {
+    customQuery = customQuery.in('owner_user_id', customOwnerIds)
+  }
+
+  const { data: customData, error: customError } = customOwnerIds.length > 0
+    ? await customQuery
     : { data: [], error: null }
 
   if (error || customError || !data) {
     throw new EvaluationAgentError('Failed to load reviewers', 'Reviewers are unavailable right now')
   }
 
+  const scopedCustomData = ((customData || []) as Record<string, unknown>[])
+    .filter((judge) => customJudgeIsAllowed(judge, customOwnerIds, input.cohortId))
+
   const allReviewers = [
     ...data.map((judge) => normalizeJudge(judge as Partial<Judge>)),
-    ...((customData || []) as Record<string, unknown>[]).map((judge) => normalizeCustomJudge(judge)),
+    ...scopedCustomData.map((judge) => normalizeCustomJudge(judge)),
   ]
 
   const available = allReviewers.filter((judge) => !previousJudgeIds.has(judge.judge_id))
@@ -239,7 +335,7 @@ export async function selectReviewers(input: {
   }
 
   const candidatePool = input.avoidPreviousJudges ? available : allReviewers
-  const selected = sampleReviewers(candidatePool, count)
+  const selected = selectCohortAwareReviewers(candidatePool, count, input.cohortId)
 
   if (selected.length < count) {
     throw new EvaluationAgentError('Not enough reviewers are configured', 'Not enough reviewers are available')

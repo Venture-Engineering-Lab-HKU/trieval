@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
+import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 
 export async function POST(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -9,6 +10,7 @@ export async function POST(request: NextRequest) {
     return auth.response
   }
   const db = auth.supabase
+  const jobDb = createServiceRoleClient() || db
 
   try {
     const { deck_id, llm_provider, visual_analysis } = await request.json()
@@ -19,7 +21,7 @@ export async function POST(request: NextRequest) {
 
     const { data: deck, error: deckError } = await db
       .from('decks')
-      .select('status, enable_visual_analysis')
+      .select('status, enable_visual_analysis, team_id, cohort_id, requested_evaluation_mode')
       .eq('deck_id', deck_id)
       .single()
 
@@ -34,6 +36,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (deck.requested_evaluation_mode === 'human') {
+      return NextResponse.json(
+        { error: 'This submission is configured for human review only. AI evaluation is disabled.' },
+        { status: 400 }
+      )
+    }
+
     const visualAnalysisFlag = typeof visual_analysis === 'boolean'
       ? visual_analysis
       : deck.enable_visual_analysis ?? false
@@ -45,8 +54,35 @@ export async function POST(request: NextRequest) {
         .eq('deck_id', deck_id)
     }
 
-    const settings = await getEffectiveEvaluationSettings(undefined, db)
+    const settings = deck.cohort_id
+      ? await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)
+      : await getEffectiveEvaluationSettings(deck.team_id, db)
     const resolvedProvider = llm_provider || settings.default_llm_provider
+
+    if (deck.cohort_id) {
+      const jobId = await startEvaluationJob({
+        db: jobDb,
+        payload: {
+          deckId: deck_id,
+          teamId: deck.team_id,
+          cohortId: deck.cohort_id,
+          createdByUserId: auth.user.id,
+          mode: 'standard',
+          reviewerSelection: 'random',
+          requestedJudgeIds: [],
+          avoidPreviousJudges: false,
+          userNotes: null,
+        },
+      })
+      await runEvaluationJob({ db: jobDb, jobId })
+
+      return NextResponse.json({
+        success: true,
+        message: 'Evaluations generated successfully',
+        llm_provider: resolvedProvider,
+        job_id: jobId,
+      })
+    }
 
     // Generate evaluations asynchronously with specified LLM provider
     await generateAllEvaluations(deck_id, resolvedProvider, {

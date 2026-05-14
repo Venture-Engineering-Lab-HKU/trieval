@@ -145,12 +145,18 @@ async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<D
   }
 }
 
-async function getJudgesByIds(db: SupabaseClient, teamId: string, judgeIds: string[]): Promise<Judge[]> {
+async function getJudgesByIdsForDeck(
+  db: SupabaseClient,
+  teamId: string,
+  cohortId: string | null | undefined,
+  judgeIds: string[]
+): Promise<Judge[]> {
   if (judgeIds.length === 0) return []
 
   return selectReviewers({
     db,
     teamId,
+    cohortId,
     mode: 'manual',
     requestedJudgeIds: judgeIds,
     count: judgeIds.length,
@@ -166,6 +172,7 @@ export async function startEvaluationJob(input: {
   const judges = await selectReviewers({
     db: input.db,
     teamId: deck.team_id,
+    cohortId: deck.cohort_id ?? null,
     mode: input.payload.reviewerSelection,
     requestedJudgeIds: input.payload.requestedJudgeIds,
     avoidPreviousJudges: input.payload.avoidPreviousJudges,
@@ -208,7 +215,7 @@ export async function runEvaluationJob(input: {
     const deck = await getDeckForEvaluation(input.db, job.deck_id)
     await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
     const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
-    const judges = await getJudgesByIds(input.db, deck.team_id, job.selected_judge_ids)
+    const judges = await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids)
 
     await updateJobProgress({
       db: input.db,

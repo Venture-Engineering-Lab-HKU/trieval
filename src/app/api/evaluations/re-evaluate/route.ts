@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { getEffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import type { LLMProvider } from '@/lib/types'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
+import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 
 const PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
     return auth.response
   }
   const db = auth.supabase
+  const jobDb = createServiceRoleClient() || db
 
   try {
     const body = await request.json()
@@ -83,13 +85,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const settings = await getEffectiveEvaluationSettings(undefined, db)
-    const provider: LLMProvider = llm_provider || settings.default_llm_provider
-
     // Ensure deck exists and is not currently evaluating
     const { data: deck, error: deckFetchError } = await db
       .from('decks')
-      .select('status, enable_visual_analysis')
+      .select('status, enable_visual_analysis, team_id, cohort_id, requested_evaluation_mode')
       .eq('deck_id', deck_id)
       .single()
 
@@ -104,9 +103,65 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (deck.requested_evaluation_mode === 'human') {
+      return NextResponse.json(
+        { error: 'This submission is configured for human review only. AI re-evaluation is disabled.' },
+        { status: 400 }
+      )
+    }
+
+    const settings = deck.cohort_id
+      ? await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)
+      : await getEffectiveEvaluationSettings(deck.team_id, db)
+    const provider: LLMProvider = llm_provider || settings.default_llm_provider
+
     const visualAnalysisFlag = typeof visual_analysis === 'boolean'
       ? visual_analysis
       : deck.enable_visual_analysis ?? false
+
+    if (deck.cohort_id) {
+      const { data: latestJob } = use_same_judges
+        ? await db
+            .from('evaluation_jobs')
+            .select('selected_judge_ids')
+            .eq('deck_id', deck_id)
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        : { data: null }
+
+      const selectedJudgeIds = Array.isArray(latestJob?.selected_judge_ids)
+        ? latestJob.selected_judge_ids.filter((id): id is string => typeof id === 'string')
+        : []
+
+      const jobId = await startEvaluationJob({
+        db: jobDb,
+        payload: {
+          deckId: deck_id,
+          teamId: deck.team_id,
+          cohortId: deck.cohort_id,
+          createdByUserId: auth.user.id,
+          mode: 'standard',
+          reviewerSelection: use_same_judges && selectedJudgeIds.length > 0 ? 'manual' : 'random',
+          requestedJudgeIds: use_same_judges ? selectedJudgeIds : [],
+          avoidPreviousJudges: !use_same_judges,
+          userNotes: null,
+        },
+      })
+
+      runEvaluationJob({ db: jobDb, jobId }).catch((error) => {
+        console.error('Background cohort re-evaluation failed:', error)
+      })
+
+      return NextResponse.json({
+        success: true,
+        message: 'Team-scoped re-evaluation started with the active custom rubric and judge pool',
+        llm_provider: provider,
+        job_id: jobId,
+        new_judges: !use_same_judges,
+        resume_failed_only,
+      })
+    }
 
     // Step 1: Get current assignments for this deck
     const { data: existingAssignments, error: assignmentsError } = await db

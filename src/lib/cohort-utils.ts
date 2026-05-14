@@ -26,7 +26,7 @@ export async function getAdminCohortId(
   const { data: owned } = await db
     .from('cohorts')
     .select('cohort_id')
-    .eq('admin_user_id', userId)
+    .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
     .eq('status', 'active')
     .maybeSingle()
 
@@ -59,7 +59,7 @@ export async function getAdminCohortIds(
   const { data: owned } = await db
     .from('cohorts')
     .select('cohort_id')
-    .eq('admin_user_id', userId)
+    .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
     .eq('status', 'active')
 
   for (const row of owned ?? []) {
@@ -93,7 +93,7 @@ export async function assertCohortOwnership(
     .from('cohorts')
     .select('cohort_id')
     .eq('cohort_id', cohortId)
-    .eq('admin_user_id', adminUserId)
+    .or(`admin_user_id.eq.${adminUserId},created_by.eq.${adminUserId}`)
     .maybeSingle()
 
   if (owned) return true

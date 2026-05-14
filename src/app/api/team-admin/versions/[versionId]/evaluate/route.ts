@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
@@ -22,7 +22,7 @@ export async function POST(
 
     const { data: deck, error: deckError } = await db
       .from('decks')
-      .select('deck_id, team_id, cohort_id, status')
+      .select('deck_id, team_id, cohort_id, status, requested_evaluation_mode')
       .eq('deck_id', versionId)
       .single()
 
@@ -39,8 +39,15 @@ export async function POST(
       return NextResponse.json({ error: 'This version is already being evaluated' }, { status: 409 })
     }
 
+    if (deck.requested_evaluation_mode === 'human') {
+      return NextResponse.json(
+        { error: 'This team is configured for human review only. AI evaluation is disabled for this submission.' },
+        { status: 400 }
+      )
+    }
+
     const jobId = await startEvaluationJob({
-      db,
+      db: createServiceRoleClient() || db,
       payload: {
         deckId: versionId,
         teamId: deck.team_id,
@@ -53,7 +60,7 @@ export async function POST(
       },
     })
 
-    runEvaluationJob({ db, jobId }).catch((error) => {
+    runEvaluationJob({ db: createServiceRoleClient() || db, jobId }).catch((error) => {
       console.error('[evaluation-agent] Background evaluation failed:', error)
     })
 

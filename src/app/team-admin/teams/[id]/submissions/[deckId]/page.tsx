@@ -135,11 +135,11 @@ export default function TeamAdminSubmissionDetailPage({
 
   useEffect(() => {
     if (!authorized) return
-    authFetch('/api/entrepreneur/reviewers')
+    authFetch(`/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(resolvedParams.id)}`)
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((payload) => setReviewers(payload.data || []))
       .catch(() => setReviewers([]))
-  }, [authorized])
+  }, [authorized, resolvedParams.id])
 
   const selectedBranch = useMemo(
     () => branches.find((b) => b.branch_id === selectedBranchId) || branches[0] || null,

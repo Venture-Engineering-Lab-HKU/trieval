@@ -13,6 +13,12 @@ function integer(value: unknown): number | null {
   return Number.isInteger(parsed) && parsed >= 0 ? parsed : null
 }
 
+function customJudgeBelongsToCohort(judge: { traits?: unknown }, cohortId: string): boolean {
+  const traits = judge.traits && typeof judge.traits === 'object' ? judge.traits as Record<string, unknown> : {}
+  const scopedCohortId = traits.team_cohort_id
+  return typeof scopedCohortId !== 'string' || scopedCohortId === cohortId
+}
+
 export async function GET(request: NextRequest, { params }: RouteParams) {
   const auth = await requireRole(request, adminRoles())
   if ('response' in auth) return auth.response
@@ -40,9 +46,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   if (systemResult.error) return NextResponse.json({ error: systemResult.error.message }, { status: 500 })
   if (customResult.error) return NextResponse.json({ error: customResult.error.message }, { status: 500 })
 
+  const customJudges = (customResult.data || []).filter((judge) => customJudgeBelongsToCohort(judge, id))
+
   return NextResponse.json({
     data: [
-      ...(customResult.data || []).map((judge) => ({
+      ...customJudges.map((judge) => ({
         reviewer_id: `custom:${judge.custom_judge_id}`,
         custom_judge_id: judge.custom_judge_id,
         name: judge.name,
@@ -89,6 +97,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     .from('custom_judges')
     .insert({
       owner_user_id: auth.user.id,
+      source_judge_id: text(body.source_judge_id),
       name,
       title: text(body.title),
       firm: text(body.firm),
@@ -96,6 +105,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       personality: text(body.personality),
       investment_strategy: text(body.investment_strategy),
       years_in_vc: integer(body.years_in_vc),
+      traits: {
+        team_cohort_id: id,
+        training_examples: [],
+      },
       is_default_pool: true,
       status: 'active',
     })

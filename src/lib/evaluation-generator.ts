@@ -4,7 +4,7 @@ import { evaluateWithDeepSeek } from './deepseek'
 import { evaluateWithGroq, getGroqModel } from './groq'
 import { supabase } from './supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
-import { getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from './settings-manager'
+import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from './settings-manager'
 import { ensureVideoAnalysisForDeck } from './gemini-video'
 import { ensureDeckOcrText } from './ocr/deck-ocr'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -591,7 +591,7 @@ export async function generateAllEvaluations(
     // Get deck info including team_id
     const { data: deck, error: deckError } = await dbClient
       .from('decks')
-      .select('extracted_text, file_url, team_id, enable_visual_analysis, content_type')
+      .select('extracted_text, file_url, team_id, cohort_id, enable_visual_analysis, content_type')
       .eq('deck_id', deckId)
       .single()
 
@@ -709,7 +709,9 @@ export async function generateAllEvaluations(
       throw new Error('No pending AI assignments available to claim')
     }
 
-    const evaluationSettings = await getEffectiveEvaluationSettings(deck.team_id, dbClient)
+    const evaluationSettings = deck.cohort_id
+      ? await getEffectiveCohortEvaluationSettings(deck.cohort_id, dbClient)
+      : await getEffectiveEvaluationSettings(deck.team_id, dbClient)
     const concurrency = resolveEvaluationConcurrency(llmProvider, assignments.length)
 
     // Update deck status to evaluating

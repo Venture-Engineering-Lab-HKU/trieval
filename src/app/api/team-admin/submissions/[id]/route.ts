@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
+import type { EvaluationMetric } from '@/lib/types'
 
 type EvaluationRow = {
   evaluation_id: string
@@ -13,6 +14,7 @@ type EvaluationRow = {
   feedback_recommendations?: string | null
   created_at: string
   criterion_scores?: Record<string, number> | null
+  metrics_config?: EvaluationMetric[] | null
   assignments: {
     assignment_id: string
     deck_id: string
@@ -58,6 +60,11 @@ type AgentReportRow = {
   recommendations?: string[] | null
   reviewer_count: number
   created_at: string
+  evaluation_jobs?: {
+    rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
+  } | Array<{
+    rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
+  }> | null
   reviewer_evaluations?: ReviewerEvaluationRow[] | null
 }
 
@@ -158,6 +165,7 @@ export async function GET(
           feedback_recommendations,
           created_at,
           criterion_scores,
+          metrics_config,
           assignments!inner (
             assignment_id,
             deck_id,
@@ -199,6 +207,9 @@ export async function GET(
           recommendations,
           reviewer_count,
           created_at,
+          evaluation_jobs (
+            rubric_snapshot
+          ),
           reviewer_evaluations (
             reviewer_evaluation_id,
             judge_id,
@@ -243,6 +254,8 @@ export async function GET(
       },
       branches: (branches || []).map((branch) => {
         const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null
+        const agentJob = asOne(latestAgentReport?.evaluation_jobs)
+        const agentMetrics = agentJob?.rubric_snapshot?.metrics ?? null
         const agentReviewerReports = latestAgentReport?.reviewer_evaluations?.map((reviewer) => {
           const judge = asOne(reviewer.judges)
           const judgeName = judge?.name || reviewer.judge_snapshot?.name || 'Reviewer'
@@ -257,6 +270,7 @@ export async function GET(
             feedback_recommendations: joinList(reviewer.recommendations),
             created_at: reviewer.created_at,
             criterion_scores: reviewer.criterion_scores,
+            metrics_config: agentMetrics,
             assignment_type: 'ai' as const,
             panel_name: latestAgentReport.reviewer_count
               ? `${latestAgentReport.reviewer_count} reviewers`
@@ -280,6 +294,7 @@ export async function GET(
             feedback_recommendations: evaluation.feedback_recommendations,
             created_at: evaluation.created_at,
             criterion_scores: evaluation.criterion_scores,
+            metrics_config: evaluation.metrics_config,
             assignment_id: assignment?.assignment_id || null,
             assignment_type: assignment?.assignment_type || null,
             panel_name: assignment?.panel_name || null,
@@ -300,6 +315,7 @@ export async function GET(
               feedback_recommendations: joinList(latestAgentReport.recommendations),
               created_at: latestAgentReport.created_at,
               criterion_scores: latestAgentReport.criteria_averages,
+              metrics_config: agentMetrics,
               assignment_type: 'ai' as const,
               panel_name: `${latestAgentReport.reviewer_count} reviewers`,
               judge_id: null,
@@ -315,6 +331,7 @@ export async function GET(
           branch_created_from_deck_id: branch.branch_created_from_deck_id,
           status: branch.status,
           file_url: branch.file_url,
+          cohort_id: branch.cohort_id,
           requested_evaluation_mode: branch.requested_evaluation_mode,
           request_notes: branch.request_notes,
           created_at: branch.created_at,

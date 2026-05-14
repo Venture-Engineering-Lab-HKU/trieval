@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import { selectAutoAssignmentJudges } from '@/lib/judge-assignment'
-import { requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
+import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 
 type AssignmentRow = {
   assignment_id: string
@@ -17,6 +18,7 @@ export async function POST(
   const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) return auth.response
   const db = auth.supabase
+  const jobDb = createServiceRoleClient() || db
 
   try {
     const { id } = await params
@@ -40,6 +42,30 @@ export async function POST(
       return NextResponse.json({
         success: true,
         message: 'Human review is queued for assignment.',
+      })
+    }
+
+    if (branch.cohort_id) {
+      const jobId = await startEvaluationJob({
+        db: jobDb,
+        payload: {
+          deckId: id,
+          teamId: branch.team_id,
+          cohortId: branch.cohort_id,
+          createdByUserId: auth.user.id,
+          mode: 'standard',
+          reviewerSelection: 'random',
+          requestedJudgeIds: [],
+          avoidPreviousJudges: false,
+          userNotes: null,
+        },
+      })
+      await runEvaluationJob({ db: jobDb, jobId })
+
+      return NextResponse.json({
+        success: true,
+        message: 'Evaluation completed.',
+        job_id: jobId,
       })
     }
 

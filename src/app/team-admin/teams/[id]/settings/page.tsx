@@ -21,6 +21,7 @@ import {
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
 type JudgeForm = {
+  source_judge_id?: string
   name: string
   title: string
   firm: string
@@ -42,6 +43,7 @@ type ExampleForm = {
 type SettingsSection = TeamSettingsTab | 'ai' | 'examples'
 
 const emptyJudgeForm: JudgeForm = {
+  source_judge_id: undefined,
   name: '',
   title: '',
   firm: '',
@@ -148,6 +150,28 @@ export default function TeamSettingsPage() {
     } finally {
       setCreatingJudge(false)
     }
+  }
+
+  const copySystemJudge = (judge: {
+    reviewer_id: string
+    name: string
+    title?: string | null
+    firm?: string | null
+    expertise?: string | null
+    years_in_vc?: number | null
+    investment_strategy?: string | null
+    personality?: string | null
+  }) => {
+    setJudgeForm({
+      source_judge_id: judge.reviewer_id,
+      name: `${judge.name} (custom)`,
+      title: judge.title ?? '',
+      firm: judge.firm ?? '',
+      expertise: judge.expertise ?? '',
+      years_in_vc: judge.years_in_vc == null ? '' : String(judge.years_in_vc),
+      investment_strategy: judge.investment_strategy ?? '',
+      personality: judge.personality ?? '',
+    })
   }
 
   const addTrainingExample = async (event: FormEvent<HTMLFormElement>) => {
@@ -311,7 +335,19 @@ export default function TeamSettingsPage() {
                               Archive
                             </Button>
                           </div>
-                        ) : null}
+                        ) : (
+                          <div className="mt-3 flex justify-end border-t border-[rgba(14,15,12,0.08)] pt-3">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => copySystemJudge(judge)}
+                              disabled={creatingJudge}
+                            >
+                              Customize
+                            </Button>
+                          </div>
+                        )}
                       </article>
                     ))}
                   </div>

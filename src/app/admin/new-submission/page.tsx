@@ -100,11 +100,14 @@ export default function AdminNewSubmissionPage() {
 
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
-    authFetch('/api/entrepreneur/reviewers')
+    const reviewerUrl = selectedCohortId
+      ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedCohortId)}`
+      : '/api/entrepreneur/reviewers'
+    authFetch(reviewerUrl)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => setJudges(payload.data || []))
       .catch(() => setJudges([]))
-  }, [phase, authorized])
+  }, [phase, authorized, selectedCohortId])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -143,6 +146,7 @@ export default function AdminNewSubmissionPage() {
     if (lockedMode) {
       setEvaluationType(lockedMode)
     }
+    setSelectedJudgeIds([])
   }, [lockedMode])
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -420,7 +424,7 @@ export default function AdminNewSubmissionPage() {
                 onChange={(mode) => {
                   if (!lockedMode) setEvaluationType(mode)
                 }}
-                options={(['ai', 'human', 'hybrid'] as const).map((item) => ({
+                options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
                   value: item,
                   label: formatEvaluationMode(item),
                   description:

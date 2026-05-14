@@ -23,6 +23,7 @@ import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/
 type JudgeOption = {
   reviewer_id: string
   name: string
+  source?: 'custom' | 'system'
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -59,6 +60,15 @@ type TeamContext = {
 
 function safeFilePart(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_')
+}
+
+function preferredJudgeIds(judges: JudgeOption[]): string[] {
+  const custom = judges.filter((judge) => judge.source === 'custom')
+  if (custom.length === 0) return []
+  return [
+    ...custom,
+    ...judges.filter((judge) => judge.source !== 'custom'),
+  ].slice(0, 3).map((judge) => judge.reviewer_id)
 }
 
 export default function EntrepreneurNewRequestPage() {
@@ -102,11 +112,22 @@ export default function EntrepreneurNewRequestPage() {
 
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
-    authFetch('/api/entrepreneur/reviewers')
+    const reviewerUrl = selectedTeamId !== 'independent'
+      ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedTeamId)}`
+      : '/api/entrepreneur/reviewers'
+    authFetch(reviewerUrl)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
-      .then((payload) => setJudges(payload.data || []))
+      .then((payload) => {
+        const nextJudges = (payload.data || []) as JudgeOption[]
+        const preferredIds = preferredJudgeIds(nextJudges)
+        setJudges(nextJudges)
+        if (selectedTeamId !== 'independent' && preferredIds.length > 0) {
+          setJudgeSelection('manual')
+          setSelectedJudgeIds(preferredIds)
+        }
+      })
       .catch(() => setJudges([]))
-  }, [phase, authorized])
+  }, [phase, authorized, selectedTeamId])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -155,6 +176,7 @@ export default function EntrepreneurNewRequestPage() {
     if (lockedMode) {
       setEvaluationType(lockedMode)
     }
+    setSelectedJudgeIds([])
   }, [lockedMode])
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -441,7 +463,7 @@ export default function EntrepreneurNewRequestPage() {
                 onChange={(mode) => {
                   if (!lockedMode) setEvaluationType(mode)
                 }}
-                options={(['ai', 'human', 'hybrid'] as const).map((item) => ({
+                options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
                   value: item,
                   label: formatEvaluationMode(item),
                   description:
@@ -625,11 +647,18 @@ export default function EntrepreneurNewRequestPage() {
                                   {[judge.title, judge.firm].filter(Boolean).join(' · ') || 'Judge'}
                                 </div>
                               </div>
-                              {selected && (
-                                <div className="grid size-6 shrink-0 place-items-center rounded-full bg-[#163300]">
-                                  <CheckCircle2 className="size-4 text-[#9fe870]" />
-                                </div>
-                              )}
+                              <div className="flex shrink-0 items-center gap-2">
+                                {judge.source === 'custom' ? (
+                                  <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase ${selected ? 'bg-[#163300]/15 text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'}`}>
+                                    Custom
+                                  </span>
+                                ) : null}
+                                {selected && (
+                                  <div className="grid size-6 place-items-center rounded-full bg-[#163300]">
+                                    <CheckCircle2 className="size-4 text-[#9fe870]" />
+                                  </div>
+                                )}
+                              </div>
                             </div>
                             {judge.personality && (
                               <div className={`mt-2 text-xs font-semibold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
