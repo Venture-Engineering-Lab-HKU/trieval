@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
 import { formatVersionName, getNextVersionName } from '@/lib/versions/version-format'
@@ -57,7 +57,7 @@ function resolveLegacyVersion(branchCount: number): 'before' | 'after' {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -193,7 +193,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Plus } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { ClipboardCheck, Plus, UserCheck, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { formatBranchStatus } from '@/lib/branches'
 import { PageLoader } from '@/components/page-loader'
@@ -33,12 +34,17 @@ type SubmissionRow = {
 }
 
 export default function EntrepreneurPage() {
-  const { checking, authorized } = useRequireRole(['entrepreneur'])
+  const router = useRouter()
+  const { loading: authLoading, user } = useAuth()
   const [submissions, setSubmissions] = useState<SubmissionRow[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
 
     const load = async () => {
       try {
@@ -54,7 +60,7 @@ export default function EntrepreneurPage() {
     }
 
     load()
-  }, [authorized])
+  }, [authLoading, router, user])
 
   const stats = useMemo(() => {
     return {
@@ -64,11 +70,11 @@ export default function EntrepreneurPage() {
     }
   }, [submissions])
 
-  if (checking) {
+  if (authLoading) {
     return <PageLoader label="Opening workspace" />
   }
 
-  if (!authorized) {
+  if (!user) {
     return null
   }
 
@@ -82,12 +88,32 @@ export default function EntrepreneurPage() {
         title="Pitch workspace"
         description="Track pitch submissions, versions, scores, reports, and evaluation progress without losing which deck was reviewed."
         actions={(
-          <Link href="/entrepreneur/new-request">
-            <Button>
-              <Plus className="size-4" />
-              New submission
-            </Button>
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/entrepreneur/new-request">
+              <Button>
+                <Plus className="size-4" />
+                New submission
+              </Button>
+            </Link>
+            <Link href="/team-admin/members">
+              <Button variant="outline">
+                <UsersRound className="size-4" />
+                Teams
+              </Button>
+            </Link>
+            <Link href="/team-admin/human-assignments">
+              <Button variant="outline">
+                <UserCheck className="size-4" />
+                Human review
+              </Button>
+            </Link>
+            <Link href="/evaluator">
+              <Button variant="outline">
+                <ClipboardCheck className="size-4" />
+                My reviews
+              </Button>
+            </Link>
+          </div>
         )}
       >
         <SubmissionsStatsGrid

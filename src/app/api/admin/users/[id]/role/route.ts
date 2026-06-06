@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
-const ALLOWED_ROLES = ['super_admin', 'team_admin', 'admin', 'evaluator', 'entrepreneur'] as const
+const ALLOWED_ROLES = ['super_admin', 'admin', 'user'] as const
 type AllowedRole = typeof ALLOWED_ROLES[number]
 
 function isAllowedRole(v: unknown): v is AllowedRole {
@@ -45,9 +45,9 @@ export async function PATCH(
   const { error } = await auth.supabase
     .from('profiles')
     .update({
-      role: role === 'team_admin' ? 'admin' : role,
-      roles: role === 'team_admin' || role === 'admin' ? ['team_admin', 'admin', 'entrepreneur'] : [role],
-      active_role: role === 'admin' ? 'team_admin' : role,
+      role,
+      roles: role === 'super_admin' || role === 'admin' ? ['super_admin'] : ['user'],
+      active_role: role === 'super_admin' || role === 'admin' ? 'super_admin' : 'user',
     })
     .eq('user_id', id)
 

@@ -47,10 +47,10 @@ async function fetchProfile(userId: string): Promise<{ profile: Profile | null; 
   }
 
   const legacyRole = normalizeAppRole(data.role)
-  const roles = legacyRole === 'super_admin'
+  const roles = legacyRole === 'super_admin' || legacyRole === 'admin'
     ? ['super_admin' as const]
     : normalizeRoles(data.roles, data.role)
-  const activeRole = legacyRole === 'super_admin'
+  const activeRole = legacyRole === 'super_admin' || legacyRole === 'admin'
     ? 'super_admin'
     : roles.includes(normalizeAppRole(data.active_role))
       ? normalizeAppRole(data.active_role)

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowUpRight, Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
@@ -9,7 +10,7 @@ import { PageLoader } from '@/components/page-loader'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { fetchTeamAdminCohorts, type TeamAdminCohortRow } from '@/lib/team-admin-cohorts-client'
 
 function TeamRowCard({ cohort }: { cohort: TeamAdminCohortRow }) {
@@ -47,7 +48,8 @@ function TeamRowCard({ cohort }: { cohort: TeamAdminCohortRow }) {
 }
 
 export default function TeamAdminMembersPage() {
-  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'team_admin'])
+  const router = useRouter()
+  const { loading: authLoading, user } = useAuth()
   const [cohorts, setCohorts] = useState<TeamAdminCohortRow[]>([])
   const [loading, setLoading] = useState(true)
   const [newTeamName, setNewTeamName] = useState('')
@@ -56,9 +58,13 @@ export default function TeamAdminMembersPage() {
   const [showCreateModal, setShowCreateModal] = useState(false)
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
     void load()
-  }, [authorized])
+  }, [authLoading, router, user])
 
   const load = async () => {
     setLoading(true)
@@ -106,8 +112,8 @@ export default function TeamAdminMembersPage() {
     members: cohorts.reduce((sum, cohort) => sum + (cohort.member_count ?? 0), 0),
   }), [cohorts])
 
-  if (checking) return <PageLoader label="Loading teams" />
-  if (!authorized) return null
+  if (authLoading) return <PageLoader label="Loading teams" />
+  if (!user) return null
   if (loading) return <PageLoader label="Loading teams" />
 
   return (

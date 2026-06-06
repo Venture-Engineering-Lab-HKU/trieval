@@ -1,16 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { requireAuth, requireRole } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
 // GET /api/cohorts/[id]
 export async function GET(request: NextRequest, { params }: RouteParams) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
   const { id } = await params
-  if (auth.role !== 'super_admin') {
+  const { data: profile } = await auth.supabase
+    .from('profiles')
+    .select('role, is_active')
+    .eq('user_id', auth.user.id)
+    .maybeSingle()
+
+  if (!profile?.is_active) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const role = normalizeAppRole(profile.role)
+  if (role !== 'super_admin') {
     const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
     if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
@@ -53,11 +65,22 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
 // PUT /api/cohorts/[id]
 export async function PUT(request: NextRequest, { params }: RouteParams) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
   const { id } = await params
-  if (auth.role !== 'super_admin') {
+  const { data: profile } = await auth.supabase
+    .from('profiles')
+    .select('role, is_active')
+    .eq('user_id', auth.user.id)
+    .maybeSingle()
+
+  if (!profile?.is_active) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const role = normalizeAppRole(profile.role)
+  if (role !== 'super_admin') {
     const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
     if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
@@ -83,8 +106,8 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   if (name !== undefined) updatePayload.name = name.trim()
   if (description !== undefined) updatePayload.description = description?.trim() ?? null
   if (program_type !== undefined) updatePayload.program_type = program_type ?? null
-  if (auth.role === 'super_admin' && admin_user_id !== undefined) updatePayload.admin_user_id = admin_user_id ?? null
-  if (auth.role === 'super_admin' && status !== undefined) updatePayload.status = status
+  if (role === 'super_admin' && admin_user_id !== undefined) updatePayload.admin_user_id = admin_user_id ?? null
+  if (role === 'super_admin' && status !== undefined) updatePayload.status = status
   if (evaluation_mode_policy !== undefined) {
     updatePayload.evaluation_mode_policy = evaluation_mode_policy === 'locked' ? 'locked' : 'entrepreneur_choice'
   }

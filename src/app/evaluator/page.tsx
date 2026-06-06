@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { EvaluatorQueueCard } from '@/components/evaluator-review'
 import {
@@ -51,12 +52,17 @@ function formatStatusLabel(status: EvaluatorAssignment['status']) {
 }
 
 export default function EvaluatorPage() {
-  const { checking, authorized } = useRequireRole(['evaluator'])
+  const router = useRouter()
+  const { loading: authLoading, user } = useAuth()
   const [loading, setLoading] = useState(true)
   const [assignments, setAssignments] = useState<EvaluatorAssignment[]>([])
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
 
     const load = async () => {
       try {
@@ -72,7 +78,7 @@ export default function EvaluatorPage() {
     }
 
     load()
-  }, [authorized])
+  }, [authLoading, router, user])
 
   const stats = useMemo(() => {
     const pending = assignments.filter((assignment) => assignment.status === 'pending').length
@@ -86,19 +92,19 @@ export default function EvaluatorPage() {
     ]
   }, [assignments])
 
-  if (checking) {
+  if (authLoading) {
     return (
       <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
         <SubmissionsHero
-          eyebrow="Evaluator"
-          title="Evaluator workspace"
-          description="Checking your evaluator access and loading the current review queue."
+          eyebrow="Human review"
+          title="Review queue"
+          description="Checking your access and loading your assigned reviews."
         />
       </SubmissionsPageShell>
     )
   }
 
-  if (!authorized) {
+  if (!user) {
     return null
   }
 
@@ -106,8 +112,8 @@ export default function EvaluatorPage() {
     return (
       <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
         <SubmissionsHero
-          eyebrow="Evaluator"
-          title="Evaluator workspace"
+          eyebrow="Human review"
+          title="Review queue"
           description="Loading your assigned decks and review workload."
         />
       </SubmissionsPageShell>
@@ -117,8 +123,8 @@ export default function EvaluatorPage() {
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
       <SubmissionsHero
-        eyebrow="Evaluator"
-        title="Evaluator workspace"
+        eyebrow="Human review"
+        title="Review queue"
         description="Review assigned decks, open the source PDF, and submit consistent rubric-backed evaluations."
       >
         <SubmissionsStatsGrid items={stats} />

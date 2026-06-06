@@ -1,14 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
 import { getAdminCohortIds } from '@/lib/cohort-utils'
 
 // GET /api/cohorts — list all cohorts with member counts + admin profile
 // super_admin: sees all cohorts; admin: RLS scopes to their own cohort automatically
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
   try {
+    const { data: profile } = await auth.supabase
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .maybeSingle()
+
+    if (!profile?.is_active) {
+      return NextResponse.json({ cohorts: [] })
+    }
+
+    const role = normalizeAppRole(profile.role)
     const { searchParams } = new URL(request.url)
     const status = searchParams.get('status') ?? 'active'
 
@@ -35,8 +47,8 @@ export async function GET(request: NextRequest) {
     query = query.eq('status', status)
   }
 
-  if (auth.role !== 'super_admin') {
-    const cohortIds = await getAdminCohortIds(auth.user.id, auth.role, auth.supabase)
+  if (role !== 'super_admin') {
+    const cohortIds = await getAdminCohortIds(auth.user.id, role, auth.supabase)
     if (!cohortIds?.length) {
       return NextResponse.json({ cohorts: [] })
     }
@@ -83,8 +95,18 @@ export async function GET(request: NextRequest) {
 
 // POST /api/cohorts — create a new cohort
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
+
+  const { data: profile } = await auth.supabase
+    .from('profiles')
+    .select('role, is_active')
+    .eq('user_id', auth.user.id)
+    .maybeSingle()
+
+  if (!profile?.is_active) {
+    return NextResponse.json({ error: 'Forbidden: inactive account' }, { status: 403 })
+  }
 
   const body = await request.json()
   const {
@@ -102,7 +124,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'name is required' }, { status: 400 })
   }
 
-  const resolvedAdminUserId = auth.role === 'super_admin'
+  const role = normalizeAppRole(profile.role)
+  const resolvedAdminUserId = role === 'super_admin'
     ? (admin_user_id ?? auth.user.id)
     : auth.user.id
   const writeDb = createServiceRoleClient()

@@ -2,7 +2,7 @@
 
 import { use, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -17,7 +17,7 @@ import {
   SubmissionsSection,
   SubmissionsStatsGrid,
 } from '@/components/submissions-overview'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
 import { toast } from 'sonner'
@@ -98,7 +98,8 @@ function formatStatusLabel(status: string) {
 export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
   const router = useRouter()
-  const { checking, authorized } = useRequireRole(['evaluator'])
+  const searchParams = useSearchParams()
+  const { loading: authLoading, user } = useAuth()
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -117,8 +118,18 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     return asOne(assignment.decks)
   }, [assignment])
 
+  const returnHref = useMemo(() => {
+    const value = searchParams.get('return_to')
+    if (value?.startsWith('/') && !value.startsWith('//')) return value
+    return '/entrepreneur'
+  }, [searchParams])
+
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
 
     const load = async () => {
       try {
@@ -168,7 +179,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     }
 
     load()
-  }, [authorized, resolvedParams.id])
+  }, [authLoading, resolvedParams.id, router, user])
 
   const persistReview = async (draft: boolean) => {
     if (!assignment) return
@@ -200,7 +211,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
 
       toast.success(draft ? 'Draft saved' : existingEvaluation ? 'Review updated' : 'Evaluation submitted')
       if (draft) return
-      router.push('/evaluator')
+      router.push(returnHref)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to submit evaluation'
       toast.error(message)
@@ -229,19 +240,19 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     ]
   }, [assignment, deck, existingEvaluation, metrics.length, decision])
 
-  if (checking) {
+  if (authLoading) {
     return (
       <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
         <SubmissionsHero
-          eyebrow="Evaluator"
+          eyebrow="Human review"
           title="Manual evaluation"
-          description="Checking your evaluator access before opening the review workspace."
+          description="Checking your access before opening the review workspace."
         />
       </SubmissionsPageShell>
     )
   }
 
-  if (!authorized) {
+  if (!user) {
     return null
   }
 
@@ -249,7 +260,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     return (
       <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
         <SubmissionsHero
-          eyebrow="Evaluator"
+          eyebrow="Human review"
           title="Manual evaluation"
           description="Loading the assignment context, rubric, and any previously submitted review."
         />
@@ -261,17 +272,17 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
     return (
       <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
         <SubmissionsHero
-          eyebrow="Evaluator"
+          eyebrow="Human review"
           title="Manual evaluation"
           description="The requested assignment could not be found."
         />
         <SubmissionsSection title="Assignment unavailable" description="This review may have been removed or you may no longer have access to it.">
           <SubmissionsEmptyState
             title="Assignment not found"
-            description="Return to your evaluator workspace to open another assigned review."
+            description="Return to your workspace to open another assigned review."
             action={
               <Button asChild variant="outline" className="rounded-full">
-                <Link href="/evaluator">Back to evaluator workspace</Link>
+                <Link href={returnHref}>Back to workspace</Link>
               </Button>
             }
           />
@@ -283,7 +294,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
       <SubmissionsHero
-        eyebrow="Evaluator"
+        eyebrow="Human review"
         title={existingEvaluation ? 'Update submitted evaluation' : 'Manual evaluation'}
         description={`${getTeamName(deck.teams)} • ${deck.version} • ${assignment.panel_name || 'Human panel'}`}
         actions={
@@ -296,7 +307,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
               </Button>
             ) : null}
             <Button asChild variant="outline" className="rounded-full">
-              <Link href="/evaluator">Back to queue</Link>
+              <Link href={returnHref}>Back to workspace</Link>
             </Button>
           </div>
         }
@@ -443,8 +454,8 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
                 Save draft
               </Button>
               <div className="flex flex-wrap gap-3">
-                <Button type="button" variant="outline" onClick={() => router.push('/evaluator')} className="rounded-full font-black">
-                  Back to queue
+                <Button type="button" variant="outline" onClick={() => router.push(returnHref)} className="rounded-full font-black">
+                  Back to workspace
                 </Button>
                 <Button type="submit" disabled={saving} className="rounded-full font-black">
                   {saving ? 'Saving...' : existingEvaluation ? 'Update review' : 'Submit review'}

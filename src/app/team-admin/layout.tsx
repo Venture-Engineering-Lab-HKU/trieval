@@ -1,13 +1,20 @@
 'use client'
 
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/components/auth-provider'
 import { PageLoader } from '@/components/page-loader'
 
 export default function TeamAdminLayout({ children }: { children: React.ReactNode }) {
-  const { checking, authorized } = useRequireRole(['team_admin', 'admin'])
+  const router = useRouter()
+  const { loading, user } = useAuth()
 
-  if (checking) return <PageLoader label="Loading your workspace" />
-  if (!authorized) return null
+  useEffect(() => {
+    if (!loading && !user) router.replace('/auth/login')
+  }, [loading, router, user])
+
+  if (loading) return <PageLoader label="Loading your workspace" />
+  if (!user) return null
 
   return <>{children}</>
 }

@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/cohort-utils'
-import { adminRoles, requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ versionId: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', ...adminRoles()])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -22,8 +23,18 @@ export async function GET(
       return NextResponse.json({ error: 'Version not found' }, { status: 404 })
     }
 
+    const { data: profile, error: profileError } = await db
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .single()
+
+    if (profileError || !profile?.is_active) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
     const allowed = await canAccessDeck({
-      authRole: auth.role,
+      authRole: normalizeAppRole(profile.role),
       authUserId: auth.user.id,
       submittedByUserId: deck.submitted_by_user_id,
       cohortId: deck.cohort_id,

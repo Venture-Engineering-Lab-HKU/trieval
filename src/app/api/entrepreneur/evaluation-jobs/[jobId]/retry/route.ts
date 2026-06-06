@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/cohort-utils'
-import { adminRoles, requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { normalizeAppRole } from '@/lib/auth'
 
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ jobId: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', ...adminRoles()])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 
@@ -29,8 +30,18 @@ export async function POST(
       .eq('deck_id', job.deck_id)
       .maybeSingle()
 
+    const { data: profile, error: profileError } = await db
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .single()
+
+    if (profileError || !profile?.is_active) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
     const allowed = await canAccessDeck({
-      authRole: auth.role,
+      authRole: normalizeAppRole(profile.role),
       authUserId: auth.user.id,
       submittedByUserId: deck?.submitted_by_user_id,
       actingUserId: job.created_by_user_id,

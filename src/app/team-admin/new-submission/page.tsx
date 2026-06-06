@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
@@ -61,7 +61,7 @@ function safeFilePart(name: string): string {
 
 export default function TeamAdminNewSubmissionPage() {
   const router = useRouter()
-  const { checking, authorized } = useRequireRole(['team_admin'])
+  const { loading: authLoading, user } = useAuth()
 
   const [phase, setPhase] = useState<Phase>('form')
 
@@ -98,7 +98,7 @@ export default function TeamAdminNewSubmissionPage() {
     : null
 
   useEffect(() => {
-    if (phase !== 'setup' || !authorized) return
+    if (phase !== 'setup' || !user) return
     const reviewerUrl = selectedCohortId
       ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedCohortId)}`
       : '/api/entrepreneur/reviewers'
@@ -106,7 +106,7 @@ export default function TeamAdminNewSubmissionPage() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => setJudges(payload.data || []))
       .catch(() => setJudges([]))
-  }, [phase, authorized, selectedCohortId])
+  }, [phase, selectedCohortId, user])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -134,7 +134,11 @@ export default function TeamAdminNewSubmissionPage() {
   }, [activeJobId, activeJobStatus])
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
     authFetch('/api/cohorts?status=active')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => {
@@ -148,7 +152,7 @@ export default function TeamAdminNewSubmissionPage() {
         }
       })
       .catch(() => setCohorts([]))
-  }, [authorized])
+  }, [authLoading, router, user])
 
   useEffect(() => {
     if (lockedMode) {
@@ -163,6 +167,7 @@ export default function TeamAdminNewSubmissionPage() {
 
     setSubmitting(true)
     const collectedBranchIds: string[] = []
+    const requestedMode = lockedMode || evaluationType
 
     try {
       for (const item of shelfItems) {
@@ -170,7 +175,7 @@ export default function TeamAdminNewSubmissionPage() {
           team_name: getShelfItemName(item),
           branch_name: 'Initial pitch',
           cohort_id: selectedCohortId,
-          requested_evaluation_mode: lockedMode || evaluationType,
+          requested_evaluation_mode: requestedMode,
           request_notes: null,
         }
 
@@ -264,6 +269,26 @@ export default function TeamAdminNewSubmissionPage() {
       }
 
       setBranchIds(collectedBranchIds)
+      if (requestedMode === 'human' && collectedBranchIds.length > 0) {
+        const assignmentIds: string[] = []
+        for (const deckId of collectedBranchIds) {
+          const res = await authFetch('/api/human-assignments/self', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ deck_id: deckId, panel_name: 'Self review' }),
+          })
+          const payload = await res.json().catch(() => ({}))
+          if (!res.ok || !payload.assignment_id) {
+            throw new Error(payload.error || 'Could not start human review')
+          }
+          assignmentIds.push(payload.assignment_id)
+        }
+        if (assignmentIds.length > 1) {
+          toast.success(`Created ${assignmentIds.length} human reviews. Opening the first one.`)
+        }
+        router.push(`/evaluator/assignments/${assignmentIds[0]}?return_to=${encodeURIComponent('/team-admin')}`)
+        return
+      }
       setPhase('setup')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not create submission')
@@ -368,8 +393,8 @@ export default function TeamAdminNewSubmissionPage() {
 
   const goToSubmissions = () => router.push('/team-admin/submissions')
 
-  if (checking) return <PageLoader label="Opening form" />
-  if (!authorized) return null
+  if (authLoading) return <PageLoader label="Opening form" />
+  if (!user) return null
 
   // ─── PHASE: FORM ────────────────────────────────────────────────────────────
   if (phase === 'form') {

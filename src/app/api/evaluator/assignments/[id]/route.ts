@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { calculateWeightedScore } from '@/lib/prompt-generator'
 import { getDefaultSettings, getEffectiveCohortEvaluationSettings } from '@/lib/settings-manager'
 
@@ -57,7 +57,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['evaluator'])
+  const auth = await requireAuth(request)
   if ('response' in auth) {
     return auth.response
   }
@@ -147,7 +147,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['evaluator'])
+  const auth = await requireAuth(request)
   if ('response' in auth) {
     return auth.response
   }

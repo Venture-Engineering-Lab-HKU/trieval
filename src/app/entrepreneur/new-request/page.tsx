@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
@@ -73,7 +73,7 @@ function preferredJudgeIds(judges: JudgeOption[]): string[] {
 
 export default function EntrepreneurNewRequestPage() {
   const router = useRouter()
-  const { checking, authorized } = useRequireRole(['entrepreneur'])
+  const { loading: authLoading, user } = useAuth()
 
   const [phase, setPhase] = useState<Phase>('form')
 
@@ -111,7 +111,7 @@ export default function EntrepreneurNewRequestPage() {
     : null
 
   useEffect(() => {
-    if (phase !== 'setup' || !authorized) return
+    if (phase !== 'setup' || !user) return
     const reviewerUrl = selectedTeamId !== 'independent'
       ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedTeamId)}`
       : '/api/entrepreneur/reviewers'
@@ -127,7 +127,7 @@ export default function EntrepreneurNewRequestPage() {
         }
       })
       .catch(() => setJudges([]))
-  }, [phase, authorized, selectedTeamId])
+  }, [phase, selectedTeamId, user])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -155,7 +155,11 @@ export default function EntrepreneurNewRequestPage() {
   }, [activeJobId, activeJobStatus])
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
 
     authFetch('/api/entrepreneur/team-contexts')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
@@ -170,7 +174,7 @@ export default function EntrepreneurNewRequestPage() {
         }
       })
       .catch(() => setTeamContexts([]))
-  }, [authorized])
+  }, [authLoading, router, user])
 
   useEffect(() => {
     if (lockedMode) {
@@ -186,6 +190,7 @@ export default function EntrepreneurNewRequestPage() {
     setSubmitting(true)
     let firstSubmissionId: string | null = null
     const collectedBranchIds: string[] = []
+    const requestedMode = lockedMode || evaluationType
 
     try {
       for (const item of shelfItems) {
@@ -194,7 +199,7 @@ export default function EntrepreneurNewRequestPage() {
           team_name: getShelfItemName(item),
           branch_name: 'Initial pitch',
           cohort_id: cohortId,
-          requested_evaluation_mode: lockedMode || evaluationType,
+          requested_evaluation_mode: requestedMode,
           request_notes: null,
         }
 
@@ -295,6 +300,26 @@ export default function EntrepreneurNewRequestPage() {
 
       setSubmissionId(firstSubmissionId)
       setBranchIds(collectedBranchIds)
+      if (requestedMode === 'human' && collectedBranchIds.length > 0) {
+        const assignmentIds: string[] = []
+        for (const deckId of collectedBranchIds) {
+          const res = await authFetch('/api/human-assignments/self', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ deck_id: deckId, panel_name: 'Self review' }),
+          })
+          const payload = await res.json().catch(() => ({}))
+          if (!res.ok || !payload.assignment_id) {
+            throw new Error(payload.error || 'Could not start human review')
+          }
+          assignmentIds.push(payload.assignment_id)
+        }
+        if (assignmentIds.length > 1) {
+          toast.success(`Created ${assignmentIds.length} human reviews. Opening the first one.`)
+        }
+        router.push(`/evaluator/assignments/${assignmentIds[0]}?return_to=${encodeURIComponent('/entrepreneur')}`)
+        return
+      }
       setPhase('setup')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not create submission')
@@ -406,8 +431,8 @@ export default function EntrepreneurNewRequestPage() {
     }
   }
 
-  if (checking) return <PageLoader label="Opening form" />
-  if (!authorized) return null
+  if (authLoading) return <PageLoader label="Opening form" />
+  if (!user) return null
 
   // ─── PHASE: FORM ────────────────────────────────────────────────────────────
   if (phase === 'form') {

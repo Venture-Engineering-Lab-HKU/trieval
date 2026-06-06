@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles } from '@/lib/server-auth'
+import { requireAuth, requireRole, adminRoles } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
 import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
 
@@ -52,7 +53,7 @@ function parsePositiveInt(value: string | null): number | null {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) {
     return auth.response
   }
@@ -63,20 +64,48 @@ export async function GET(request: NextRequest) {
     const requestedCohortId = searchParams.get('cohort_id')
     const limit = parsePositiveInt(searchParams.get('limit'))
     const offset = parseNonNegativeInt(searchParams.get('offset')) ?? 0
+
+    const { data: profile, error: profileError } = await db
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .single()
+
+    if (profileError || !profile?.is_active) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    const role = normalizeAppRole(profile.role)
     let cohortIds: string[] | null = null
+    let includeOwnSubmissions = false
     if (requestedCohortId) {
-      if (auth.role !== 'super_admin') {
-        const owned = await assertCohortOwnership(requestedCohortId, auth.user.id, db)
-        if (!owned) {
+      if (role !== 'super_admin') {
+        const [{ data: member }, owned] = await Promise.all([
+          db
+            .from('cohort_members')
+            .select('cohort_member_id')
+            .eq('cohort_id', requestedCohortId)
+            .eq('user_id', auth.user.id)
+            .maybeSingle(),
+          assertCohortOwnership(requestedCohortId, auth.user.id, db),
+        ])
+        if (!member && !owned) {
           return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
         }
       }
       cohortIds = [requestedCohortId]
-    } else if (auth.role !== 'super_admin') {
-      cohortIds = await getAdminCohortIds(auth.user.id, auth.role, db)
-      if (!cohortIds?.length) {
-        return NextResponse.json([])
-      }
+    } else if (role !== 'super_admin') {
+      const managedCohortIds = await getAdminCohortIds(auth.user.id, role, db)
+      const { data: memberships } = await db
+        .from('cohort_members')
+        .select('cohort_id')
+        .eq('user_id', auth.user.id)
+
+      cohortIds = Array.from(new Set([
+        ...(managedCohortIds ?? []),
+        ...(memberships ?? []).map((row) => row.cohort_id).filter(Boolean),
+      ]))
+      includeOwnSubmissions = true
     }
 
     let query = db
@@ -109,7 +138,13 @@ export async function GET(request: NextRequest) {
       `)
       .order('created_at', { ascending: false })
 
-    if (cohortIds) {
+    if (cohortIds && includeOwnSubmissions) {
+      if (cohortIds.length > 0) {
+        query = query.or(`cohort_id.in.(${cohortIds.join(',')}),submitted_by_user_id.eq.${auth.user.id}`)
+      } else {
+        query = query.eq('submitted_by_user_id', auth.user.id)
+      }
+    } else if (cohortIds) {
       query = query.in('cohort_id', cohortIds)
     }
 

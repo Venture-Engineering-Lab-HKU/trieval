@@ -129,10 +129,10 @@ export async function requireRole(
   }
 
   const legacyRole = normalizeAppRole(profile.role)
-  const roles = legacyRole === 'super_admin'
+  const roles = legacyRole === 'super_admin' || legacyRole === 'admin'
     ? ['super_admin' as const]
     : normalizeRoles(profile.roles, profile.role)
-  const activeRole = legacyRole === 'super_admin'
+  const activeRole = legacyRole === 'super_admin' || legacyRole === 'admin'
     ? 'super_admin'
     : roles.includes(normalizeAppRole(profile.active_role))
       ? normalizeAppRole(profile.active_role)

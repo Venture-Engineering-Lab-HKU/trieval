@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { requireRole, adminRoles } from '@/lib/server-auth'
-import { normalizeRoles } from '@/lib/auth'
+import { requireAuth } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
+import { getAdminCohortIds } from '@/lib/cohort-utils'
 
 type EvaluatorProfile = {
   user_id: string
@@ -60,31 +61,40 @@ async function enrichEvaluatorEmails(evaluators: EvaluatorProfile[]): Promise<Ev
 
 /**
  * GET /api/admin/evaluators
- * List active evaluator profiles for assignment.
+ * List active users who can be assigned human reviews.
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireAuth(request)
   if ('response' in auth) {
     return auth.response
   }
   const db = auth.supabase
 
   try {
-    if (auth.role !== 'super_admin') {
-      const { data: directCohorts } = await db
-        .from('cohorts')
-        .select('cohort_id')
-        .eq('admin_user_id', auth.user.id)
+    const { data: profile, error: profileError } = await db
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .single()
 
-      const { data: adminCohorts } = await db
-        .from('cohort_admins')
-        .select('cohort_id')
-        .eq('user_id', auth.user.id)
+    if (profileError || !profile?.is_active) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
 
-      const cohortIds = [
-        ...(directCohorts || []).map((row) => row.cohort_id),
-        ...(adminCohorts || []).map((row) => row.cohort_id),
-      ].filter((id, index, list) => id && list.indexOf(id) === index)
+    const role = normalizeAppRole(profile.role)
+    if (role !== 'super_admin') {
+      const [managedCohortIds, { data: memberCohorts }] = await Promise.all([
+        getAdminCohortIds(auth.user.id, role, db),
+        db
+          .from('cohort_members')
+          .select('cohort_id')
+          .eq('user_id', auth.user.id),
+      ])
+
+      const cohortIds = Array.from(new Set([
+        ...(managedCohortIds ?? []),
+        ...(memberCohorts ?? []).map((row) => row.cohort_id),
+      ].filter(Boolean)))
 
       if (cohortIds.length === 0) {
         return NextResponse.json({ data: [] })
@@ -97,7 +107,6 @@ export async function GET(request: NextRequest) {
           profiles!cohort_members_user_id_fkey(user_id, role, roles, full_name, organization, expertise, is_active, created_at),
           cohorts!inner(cohort_id)
         `)
-        .eq('role', 'evaluator')
         .in('cohort_id', cohortIds)
 
       if (error) {
@@ -122,9 +131,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    const evaluators = dedupeEvaluators((data || []).filter((profile) =>
-      normalizeRoles(profile.roles, profile.role).includes('evaluator')
-    ))
+    const evaluators = dedupeEvaluators((data || []).filter((profile) => profile.is_active))
 
     return NextResponse.json({ data: await enrichEvaluatorEmails(evaluators) })
   } catch {

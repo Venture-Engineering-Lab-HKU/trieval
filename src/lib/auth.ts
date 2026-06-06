@@ -1,4 +1,4 @@
-export type AppRole = 'super_admin' | 'team_admin' | 'admin' | 'evaluator' | 'entrepreneur'
+export type AppRole = 'super_admin' | 'admin' | 'user' | 'team_admin' | 'evaluator' | 'entrepreneur'
 
 export interface Profile {
   user_id: string
@@ -14,9 +14,10 @@ export interface Profile {
 
 export const ROLE_HOME_ROUTE: Record<AppRole, string> = {
   super_admin: '/admin/upload', // platform admin workspace starts at upload
-  team_admin: '/team-admin',
-  admin: '/team-admin',        // new program lead dashboard
-  evaluator: '/evaluator',
+  admin: '/admin/upload',
+  user: '/entrepreneur',
+  team_admin: '/entrepreneur',
+  evaluator: '/entrepreneur',
   entrepreneur: '/entrepreneur',
 }
 
@@ -28,6 +29,7 @@ export function isAdminTier(role: AppRole): boolean {
 export function normalizeAppRole(value: unknown): AppRole {
   if (
     value === 'super_admin' ||
+    value === 'user' ||
     value === 'team_admin' ||
     value === 'admin' ||
     value === 'evaluator' ||
@@ -35,7 +37,7 @@ export function normalizeAppRole(value: unknown): AppRole {
   ) {
     return value
   }
-  return 'entrepreneur'
+  return 'user'
 }
 
 export function normalizeRoles(value: unknown, fallback: unknown): AppRole[] {

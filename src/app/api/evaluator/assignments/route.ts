@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 
 const assignmentStatuses = new Set(['pending', 'evaluating', 'completed', 'failed'])
 
@@ -17,10 +17,10 @@ function parsePositiveInt(value: string | null): number | null {
 
 /**
  * GET /api/evaluator/assignments
- * List assignments for the logged-in evaluator.
+ * List human-review assignments owned by the logged-in user.
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['evaluator'])
+  const auth = await requireAuth(request)
   if ('response' in auth) {
     return auth.response
   }

@@ -23,24 +23,13 @@ const superAdminNavItems = [
   { href: '/admin/shortlist', label: 'Shortlist' },
 ] as const
 
-const adminNavItems = [
-  { href: '/team-admin', label: 'Dashboard' },
-  { href: '/team-admin/members', label: 'My teams' },
-  { href: '/team-admin/new-submission', label: 'New Submission' },
-  { href: '/team-admin/submissions', label: 'Submissions' },
-  { href: '/team-admin/human-assignments', label: 'Human Review' },
-] as const
-
-const evaluatorNavItems = [
-  { href: '/evaluator', label: 'Reviews' },
-] as const
-
-const entrepreneurNavItems = [
+const userNavItems = [
   { href: '/entrepreneur', label: 'Workspace' },
-  { href: '/entrepreneur/submissions', label: 'Submissions' },
-  { href: '/entrepreneur/analytics', label: 'Analytics' },
-  { href: '/entrepreneur/settings', label: 'Settings' },
   { href: '/entrepreneur/new-request', label: 'New Submission' },
+  { href: '/entrepreneur/submissions', label: 'Submissions' },
+  { href: '/team-admin/members', label: 'Teams' },
+  { href: '/team-admin/human-assignments', label: 'Human Review' },
+  { href: '/evaluator', label: 'Reviews' },
 ] as const
 
 export function Navigation() {
@@ -58,32 +47,12 @@ export function Navigation() {
     return null
   }
 
-  const activeRole = profile?.role === 'super_admin'
-    ? 'super_admin'
-    : profile?.active_role || profile?.role
-
-  // Infer the contextual role from the current URL so that multi-role users
-  // always see the correct nav items regardless of which active_role is stored.
-  const contextualRole: typeof activeRole = (() => {
-    if (!profile) return activeRole
-    if (profile.role === 'super_admin') return 'super_admin'
-    if (pathname.startsWith('/admin')) return 'super_admin'
-    if (pathname.startsWith('/team-admin') && (profile.roles.includes('admin') || profile.roles.includes('team_admin'))) return 'admin'
-    if (pathname.startsWith('/evaluator') && profile.roles.includes('evaluator')) return 'evaluator'
-    if (pathname.startsWith('/entrepreneur') && profile.roles.includes('entrepreneur')) return 'entrepreneur'
-    return activeRole
-  })()
-
   const navItems =
-    contextualRole === 'super_admin'
+    profile?.role === 'super_admin' || profile?.role === 'admin' || profile?.roles.includes('super_admin')
       ? superAdminNavItems
-      : contextualRole === 'admin' || contextualRole === 'team_admin'
-        ? adminNavItems
-        : contextualRole === 'evaluator'
-          ? evaluatorNavItems
-          : contextualRole === 'entrepreneur'
-            ? entrepreneurNavItems
-            : []
+      : profile
+        ? userNavItems
+        : []
 
 
   const userLabel = user?.email || profile?.full_name || 'Account'

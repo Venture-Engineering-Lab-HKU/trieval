@@ -38,6 +38,11 @@ const ROLE_CONFIG: Record<AppRole, { label: string; color: string; icon: React.E
     color: 'bg-[#e2f6d5] text-[#163300] border-[#c8efb1]',
     icon: ShieldCheck,
   },
+  user: {
+    label: 'User',
+    color: 'bg-[#fbfcf8] text-[#454745] border-[rgba(14,15,12,0.12)]',
+    icon: UsersRound,
+  },
   team_admin: {
     label: 'Team Admin',
     color: 'bg-[#e2f6d5] text-[#163300] border-[#c8efb1]',
@@ -55,12 +60,13 @@ const ROLE_CONFIG: Record<AppRole, { label: string; color: string; icon: React.E
   },
 }
 
-const ALL_ROLES: AppRole[] = ['super_admin', 'team_admin', 'evaluator', 'entrepreneur']
+const ALL_ROLES: AppRole[] = ['super_admin', 'admin', 'user']
 
 const ROLE_FILTER_LABELS: Record<string, string> = {
   all: 'All users',
   super_admin: 'Platform admins',
   admin: 'Program leads',
+  user: 'Users',
   team_admin: 'Team admins',
   evaluator: 'Evaluators',
   entrepreneur: 'Entrepreneurs',
@@ -138,8 +144,7 @@ export default function AdminUsersPage() {
     total: users.length,
     super_admin: users.filter((u) => u.role === 'super_admin').length,
     admin: users.filter((u) => u.role === 'admin').length,
-    evaluator: users.filter((u) => u.role === 'evaluator').length,
-    entrepreneur: users.filter((u) => u.role === 'entrepreneur').length,
+    user: users.filter((u) => u.role === 'user').length,
   }
 
   if (checking) return <PageLoader label="Opening users" />
@@ -181,13 +186,12 @@ export default function AdminUsersPage() {
             { label: 'Users', value: counts.total },
             { label: 'Platform admins', value: counts.super_admin },
             { label: 'Program leads', value: counts.admin, tone: 'success' },
-            { label: 'Evaluators', value: counts.evaluator },
-            { label: 'Entrepreneurs', value: counts.entrepreneur },
+            { label: 'Normal users', value: counts.user },
           ]}
-          columnsClassName="sm:grid-cols-2 xl:grid-cols-5"
+          columnsClassName="sm:grid-cols-2 xl:grid-cols-4"
         />
         <div className="mt-5 flex flex-wrap gap-2">
-            {(['all', 'super_admin', 'admin', 'evaluator', 'entrepreneur'] as const).map((r) => (
+            {(['all', 'super_admin', 'admin', 'user'] as const).map((r) => (
               <button
                 key={r}
                 type="button"

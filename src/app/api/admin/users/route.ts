@@ -12,7 +12,7 @@ function getServiceClient() {
 }
 
 // GET /api/admin/users — list all profiles joined with auth email (super_admin only)
-// Query params: ?role=admin|evaluator|entrepreneur|super_admin  (optional)
+// Query params: ?role=super_admin|admin|user  (optional)
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, superAdminOnly())
   if ('response' in auth) return auth.response
@@ -35,7 +35,6 @@ export async function GET(request: NextRequest) {
 
   const filteredProfiles = (profiles ?? []).filter((profile) => {
     if (!roleFilter) return true
-    if (roleFilter === 'team_admin') return profile.role === 'team_admin' || profile.role === 'admin'
     return profile.role === roleFilter
   })
 

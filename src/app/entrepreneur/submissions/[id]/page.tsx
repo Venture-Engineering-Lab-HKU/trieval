@@ -3,13 +3,14 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { CheckCircle2, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { formatEvaluationMode } from '@/lib/branches'
@@ -39,7 +40,7 @@ import {
   isVideoUrl,
   safeFilePart,
 } from '@/components/submission-report-workspace'
-import type { BranchPayload, EvaluationReport } from '@/components/submission-report-workspace'
+import type { BranchPayload } from '@/components/submission-report-workspace'
 
 type ReviewerOption = {
   reviewer_id: string
@@ -92,8 +93,9 @@ export default function EntrepreneurSubmissionDetailsPage({
   params: Promise<{ id: string }>
 }) {
   const resolvedParams = use(params)
+  const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
-  const { checking, authorized } = useRequireRole(['entrepreneur'])
+  const { loading: authLoading, user } = useAuth()
 
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
   const [branches, setBranches] = useState<BranchPayload[]>([])
@@ -138,10 +140,14 @@ export default function EntrepreneurSubmissionDetailsPage({
   }
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
     loadSubmission()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authorized, resolvedParams.id])
+  }, [authLoading, resolvedParams.id, router, user])
 
   const selectedBranch = useMemo(
     () => branches.find((branch) => branch.branch_id === selectedBranchId) || branches[0] || null,
@@ -149,7 +155,7 @@ export default function EntrepreneurSubmissionDetailsPage({
   )
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading || !user) return
 
     const reviewerUrl = selectedBranch?.cohort_id
       ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedBranch.cohort_id)}`
@@ -166,7 +172,7 @@ export default function EntrepreneurSubmissionDetailsPage({
         }
       })
       .catch(() => setReviewers([]))
-  }, [authorized, selectedBranch?.cohort_id])
+  }, [authLoading, selectedBranch?.cohort_id, user])
 
   const selectedReport = useMemo(() => {
     if (!selectedBranch) return null
@@ -405,11 +411,11 @@ export default function EntrepreneurSubmissionDetailsPage({
     }
   }
 
-  if (checking) {
+  if (authLoading) {
     return <PageLoader label="Opening submission" />
   }
 
-  if (!authorized) {
+  if (!user) {
     return null
   }
 

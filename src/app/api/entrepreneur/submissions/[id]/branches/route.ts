@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 import { normalizeBranchName } from '@/lib/branches'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
@@ -12,7 +12,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

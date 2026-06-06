@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
 import { normalizeVideoUrl, detectVideoProvider } from '@/lib/video-utils'
 import { getNextVersionName } from '@/lib/versions/version-format'
@@ -25,7 +25,7 @@ function resolveLegacyVersion(count: number): 'before' | 'after' {
  *           original_filename, mime_type, size_bytes, team_name, cohort_id?, requested_evaluation_mode?, branch_name?, request_notes? }
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
   const db = auth.supabase
 

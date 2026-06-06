@@ -41,8 +41,36 @@ interface AssignmentRow {
   assigned_at?: string | null
 }
 
+interface PendingRequestRow {
+  request_id: string
+  deck_id: string
+  cohort_id?: string | null
+  evaluator_user_id: string
+  requested_by_user_id: string
+  panel_name?: string | null
+  status: string
+  requested_at: string
+  cohorts?: { name?: string | null } | { name?: string | null }[] | null
+  decks?: {
+    branch_name?: string | null
+    branch_order?: number | null
+    status?: string | null
+    teams?: { team_name?: string | null } | { team_name?: string | null }[] | null
+  } | {
+    branch_name?: string | null
+    branch_order?: number | null
+    status?: string | null
+    teams?: { team_name?: string | null } | { team_name?: string | null }[] | null
+  }[] | null
+}
+
 function teamName(teams: DeckRow['teams']): string {
   return Array.isArray(teams) ? teams[0]?.team_name ?? 'Unknown' : teams?.team_name ?? 'Unknown'
+}
+
+function one<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null
+  return Array.isArray(value) ? value[0] || null : value
 }
 
 function reviewModeLabel(mode?: string | null): string {
@@ -87,6 +115,8 @@ export default function TeamAdminHumanAssignmentsPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [panelOpen, setPanelOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [pendingRequests, setPendingRequests] = useState<PendingRequestRow[]>([])
+  const [decidingRequestId, setDecidingRequestId] = useState<string | null>(null)
 
   const evaluatorMap = useMemo(
     () => new Map(evaluators.map((e) => [e.user_id, e])),
@@ -110,13 +140,15 @@ export default function TeamAdminHumanAssignmentsPage() {
   const load = async () => {
     setLoading(true)
     try {
-      const [dr, er] = await Promise.all([
+      const [dr, er, rr] = await Promise.all([
         authFetch('/api/decks'),
         authFetch('/api/admin/evaluators'),
+        authFetch('/api/human-assignment-requests?status=pending'),
       ])
       if (!dr.ok) throw new Error()
       const deckPayload = await dr.json()
       const evalPayload = er.ok ? await er.json() : { data: [] }
+      const requestPayload = rr.ok ? await rr.json() : { data: [] }
       const allDecks: DeckRow[] = Array.isArray(deckPayload) ? deckPayload : (deckPayload.data ?? [])
       const humanDecks = allDecks.filter(
         (d) => d.requested_evaluation_mode === 'human' || d.requested_evaluation_mode === 'hybrid'
@@ -124,6 +156,7 @@ export default function TeamAdminHumanAssignmentsPage() {
       const visible = humanDecks.length > 0 ? humanDecks : allDecks
       setDecks(visible)
       setEvaluators(evalPayload.data ?? [])
+      setPendingRequests(requestPayload.data ?? [])
       if (visible.length > 0) setSelectedDeckId(visible[0].deck_id)
     } catch {
       toast.error('Failed to load data')
@@ -140,6 +173,17 @@ export default function TeamAdminHumanAssignmentsPage() {
       const payload = await res.json()
       setAssignments(payload.data ?? [])
     } catch { setAssignments([]) }
+  }
+
+  const loadPendingRequests = async () => {
+    try {
+      const res = await authFetch('/api/human-assignment-requests?status=pending')
+      if (!res.ok) throw new Error()
+      const payload = await res.json()
+      setPendingRequests(payload.data ?? [])
+    } catch {
+      setPendingRequests([])
+    }
   }
 
   useEffect(() => { void load() }, [])
@@ -165,15 +209,40 @@ export default function TeamAdminHumanAssignmentsPage() {
         const p = await res.json().catch(() => ({}))
         throw new Error(p.error ?? 'Failed')
       }
-      toast.success('Evaluator assigned')
+      const payload = await res.json().catch(() => ({}))
+      toast.success(payload.approval_required ? 'Approval request sent' : 'Evaluator assigned')
       setSelectedEvaluatorId('')
       setPanelName('')
       setPanelOpen(false)
       await loadAssignments(selectedDeckId)
+      await loadPendingRequests()
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to assign')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const decideRequest = async (requestId: string, action: 'approve' | 'reject') => {
+    setDecidingRequestId(requestId)
+    try {
+      const res = await authFetch(`/api/human-assignment-requests/${requestId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      })
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}))
+        throw new Error(payload.error || 'Failed to update request')
+      }
+      toast.success(action === 'approve' ? 'Request approved' : 'Request rejected')
+      await loadPendingRequests()
+      await loadAssignments(selectedDeckId)
+      await load()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to update request')
+    } finally {
+      setDecidingRequestId(null)
     }
   }
 
@@ -261,6 +330,61 @@ export default function TeamAdminHumanAssignmentsPage() {
           <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
             {selectedDeck ? (
               <div className="space-y-6">
+                {pendingRequests.length > 0 ? (
+                  <section className="rounded-[22px] border border-[#f0dda0] bg-[#fff7d6] p-5">
+                    <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                      <div>
+                        <h3 className="text-lg font-black">Pending approvals</h3>
+                        <p className="mt-1 text-sm font-semibold text-[#5a4700]">
+                          Assignment requests waiting for a team owner decision.
+                        </p>
+                      </div>
+                      <Badge variant="outline" className="w-fit rounded-full border-[#d9bf62] bg-white px-3 py-1 font-black">
+                        {pendingRequests.length}
+                      </Badge>
+                    </div>
+                    <div className="mt-4 space-y-3">
+                      {pendingRequests.map((request) => {
+                        const deck = one(request.decks)
+                        const team = one(deck?.teams)
+                        const cohort = one(request.cohorts)
+                        const ev = evaluatorMap.get(request.evaluator_user_id)
+                        return (
+                          <div key={request.request_id} className="grid gap-3 rounded-[18px] bg-white p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+                            <div className="min-w-0">
+                              <div className="truncate font-black">{team?.team_name ?? cohort?.name ?? 'Team pitch'}</div>
+                              <div className="mt-1 text-xs font-bold text-[#454745]">
+                                {versionLabel({
+                                  branch_name: deck?.branch_name ?? null,
+                                  branch_order: deck?.branch_order ?? null,
+                                })} / {ev?.email ?? ev?.full_name ?? request.evaluator_user_id}
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              <Button
+                                size="sm"
+                                onClick={() => decideRequest(request.request_id, 'approve')}
+                                disabled={decidingRequestId === request.request_id}
+                                className="rounded-full font-black"
+                              >
+                                Approve
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => decideRequest(request.request_id, 'reject')}
+                                disabled={decidingRequestId === request.request_id}
+                                className="rounded-full font-black"
+                              >
+                                Reject
+                              </Button>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </section>
+                ) : null}
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div>
                     <div className="flex flex-wrap gap-2">

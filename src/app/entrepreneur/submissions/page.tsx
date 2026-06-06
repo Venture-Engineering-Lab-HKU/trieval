@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { formatBranchStatus } from '@/lib/branches'
 import { PageLoader } from '@/components/page-loader'
@@ -34,12 +35,17 @@ type SubmissionRow = {
 }
 
 export default function EntrepreneurSubmissionsPage() {
-  const { checking, authorized } = useRequireRole(['entrepreneur'])
+  const router = useRouter()
+  const { loading: authLoading, user } = useAuth()
   const [rows, setRows] = useState<SubmissionRow[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!authorized) return
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
 
     const load = async () => {
       try {
@@ -55,7 +61,7 @@ export default function EntrepreneurSubmissionsPage() {
     }
 
     load()
-  }, [authorized])
+  }, [authLoading, router, user])
 
   const stats = useMemo(() => {
     const versionCount = rows.reduce((sum, row) => sum + row.branches.length, 0)
@@ -67,11 +73,11 @@ export default function EntrepreneurSubmissionsPage() {
     }
   }, [rows])
 
-  if (checking) {
+  if (authLoading) {
     return <PageLoader label="Opening submissions" />
   }
 
-  if (!authorized) {
+  if (!user) {
     return null
   }
 

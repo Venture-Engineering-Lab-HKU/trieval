@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole } from '@/lib/server-auth'
+import { requireAuth } from '@/lib/server-auth'
 
 type CohortRow = {
   cohort_id: string
@@ -16,7 +16,7 @@ function normalizeMode(value: unknown): 'ai' | 'human' | 'hybrid' | null {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
   const memberRows = await auth.supabase

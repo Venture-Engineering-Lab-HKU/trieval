@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
+import { normalizeAppRole } from '@/lib/auth'
 
 function scopedCohortId(judge: { traits?: unknown }): string | null {
   const traits = judge.traits && typeof judge.traits === 'object' ? judge.traits as Record<string, unknown> : {}
@@ -12,12 +13,22 @@ function customJudgeBelongsToCohort(judge: { traits?: unknown }, cohortId: strin
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
   try {
     const db = createServiceRoleClient() || auth.supabase
     const cohortId = request.nextUrl.searchParams.get('cohort_id')
+    const { data: profile, error: profileError } = await db
+      .from('profiles')
+      .select('role, is_active')
+      .eq('user_id', auth.user.id)
+      .single()
+
+    if (profileError || !profile?.is_active) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+    const role = normalizeAppRole(profile.role)
 
     const { data, error } = await db
       .from('judges')
@@ -61,7 +72,7 @@ export async function GET(request: NextRequest) {
       }
 
       const ownsCohort = cohort.admin_user_id === auth.user.id || cohort.created_by === auth.user.id
-      if (!member && !admin && !ownsCohort && auth.role !== 'super_admin') {
+      if (!member && !admin && !ownsCohort && role !== 'super_admin') {
         return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
       }
 
