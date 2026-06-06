@@ -31,7 +31,7 @@ function roleLabel(role: string) {
 }
 
 export default function EntrepreneurSettingsPage() {
-  const { checking, authorized } = useRequireRole(['entrepreneur', 'team_admin', 'admin'])
+  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin'])
   const { user, profile, refreshProfile } = useAuth()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)

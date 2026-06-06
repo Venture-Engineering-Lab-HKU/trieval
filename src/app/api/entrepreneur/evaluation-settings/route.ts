@@ -24,7 +24,7 @@ function strings(value: unknown): string[] {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['user', 'entrepreneur'])
   if ('response' in auth) return auth.response
 
   try {
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur'])
+  const auth = await requireRole(request, ['user', 'entrepreneur'])
   if ('response' in auth) return auth.response
 
   try {

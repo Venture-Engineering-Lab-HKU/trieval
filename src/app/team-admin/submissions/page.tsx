@@ -118,7 +118,7 @@ export default function TeamAdminSubmissionsPage() {
         description="Cohort-scoped pitch submissions and evaluation status."
         tone="dark"
         actions={(
-          <Link href="/team-admin/new-submission">
+          <Link href="/user/new-submission">
             <Button className="h-10 rounded-full px-6 font-black">New submission</Button>
           </Link>
         )}
@@ -210,8 +210,8 @@ export default function TeamAdminSubmissionsPage() {
                   </div>
                   <Link
                     href={deck.cohort_id
-                      ? `/team-admin/teams/${deck.cohort_id}/submissions/${deck.deck_id}`
-                      : `/team-admin/submissions/${deck.deck_id}`}
+                      ? `/user/teams/${deck.cohort_id}/submissions/${deck.deck_id}`
+                      : `/user/team-submissions/${deck.deck_id}`}
                     className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
                     aria-label="Open report"
                   >

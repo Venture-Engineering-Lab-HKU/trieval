@@ -317,7 +317,7 @@ export default function EntrepreneurNewRequestPage() {
         if (assignmentIds.length > 1) {
           toast.success(`Created ${assignmentIds.length} human reviews. Opening the first one.`)
         }
-        router.push(`/evaluator/assignments/${assignmentIds[0]}?return_to=${encodeURIComponent('/entrepreneur')}`)
+        router.push(`/user/reviews/${assignmentIds[0]}?return_to=${encodeURIComponent('/user')}`)
         return
       }
       setPhase('setup')
@@ -425,9 +425,9 @@ export default function EntrepreneurNewRequestPage() {
 
   const goToSubmission = () => {
     if (submissionId) {
-      router.push(`/entrepreneur/submissions/${submissionId}`)
+      router.push(`/user/submissions/${submissionId}`)
     } else {
-      router.push('/entrepreneur/submissions')
+      router.push('/user/submissions')
     }
   }
 
@@ -528,7 +528,7 @@ export default function EntrepreneurNewRequestPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => router.push('/entrepreneur/submissions')}
+                onClick={() => router.push('/user/submissions')}
                 className="h-12 px-8 text-base"
               >
                 Cancel

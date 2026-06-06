@@ -141,7 +141,20 @@ export async function requireRole(
     role: legacyRole,
     roles,
   }
-  const allowedRole = allowedRoles.find((role) => profileHasRole(normalizedProfile, role))
+  let allowedRole = allowedRoles.find((role) => profileHasRole(normalizedProfile, role))
+
+  if (!allowedRole && allowedRoles.includes('team_admin')) {
+    const { data: cohortAdmin } = await auth.supabase
+      .from('cohort_admins')
+      .select('cohort_admin_id')
+      .eq('user_id', auth.user.id)
+      .limit(1)
+      .maybeSingle()
+
+    if (cohortAdmin) {
+      allowedRole = 'team_admin'
+    }
+  }
 
   if (!allowedRole) {
     return {

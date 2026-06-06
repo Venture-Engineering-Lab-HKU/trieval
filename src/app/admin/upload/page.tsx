@@ -337,7 +337,7 @@ export default function UploadPage() {
 
       if (successCount > 0) {
         toast.success(`Created ${successCount} submission${successCount === 1 ? '' : 's'}`)
-        router.push(isSuperAdmin ? '/admin/submissions' : '/team-admin/submissions')
+        router.push(isSuperAdmin ? '/admin/submissions' : '/user/team-submissions')
       } else {
         toast.error('No submissions were created')
       }

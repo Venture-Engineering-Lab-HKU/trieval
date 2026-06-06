@@ -430,7 +430,7 @@ export default function EntrepreneurSubmissionDetailsPage({
           title="Submission not found"
           description="This submission could not be loaded or is no longer available."
           action={(
-            <Link href="/entrepreneur/submissions">
+            <Link href="/user/submissions">
               <Button variant="outline">Back to submissions</Button>
             </Link>
           )}

@@ -89,7 +89,7 @@ function formatScore(value: number | null | undefined) {
 }
 
 export default function EntrepreneurAnalyticsPage() {
-  const { checking, authorized } = useRequireRole(['entrepreneur'])
+  const { checking, authorized } = useRequireRole(['user', 'entrepreneur'])
   const [loading, setLoading] = useState(true)
   const [analytics, setAnalytics] = useState<AnalyticsPayload | null>(null)
 
@@ -135,7 +135,7 @@ export default function EntrepreneurAnalyticsPage() {
         title="Evaluation analytics"
         description="Track submission health, version progress, reviewer agreement, and criteria signals from your evaluation reports."
         actions={(
-          <Link href="/entrepreneur/submissions">
+          <Link href="/user/submissions">
             <Button>
               Open submissions
               <ArrowUpRight className="size-4" />
@@ -155,7 +155,7 @@ export default function EntrepreneurAnalyticsPage() {
 
         {!hasReports ? (
           <AnalyticsChartPanel title="No reports yet" subtitle="Run an evaluation from a submission page. Once reports are ready, this page will show trends, criteria strengths, and reviewer agreement.">
-            <Link href="/entrepreneur/submissions" className="inline-flex">
+            <Link href="/user/submissions" className="inline-flex">
               <Button>Open submissions</Button>
             </Link>
           </AnalyticsChartPanel>
@@ -217,7 +217,7 @@ export default function EntrepreneurAnalyticsPage() {
                 <h2 className="text-2xl font-black">Recent reports</h2>
                 <div className="mt-5 grid gap-3">
                   {analytics.recentReports.map((report) => (
-                    <Link key={report.report_id} href={`/entrepreneur/submissions/${report.submission_id}`} className="block">
+                    <Link key={report.report_id} href={`/user/submissions/${report.submission_id}`} className="block">
                       <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-4 transition hover:bg-[#f2fde8] md:grid-cols-[minmax(0,1fr)_90px_auto] md:items-center">
                         <div className="min-w-0">
                           <div className="truncate font-black">{report.submission}</div>
@@ -257,7 +257,7 @@ export default function EntrepreneurAnalyticsPage() {
                         <td className="px-4 py-4">{formatScore(submission.averageScore)}</td>
                         <td className="px-4 py-4">{formatScore(submission.bestScore)}</td>
                         <td className="rounded-r-[18px] px-4 py-4 text-right">
-                          <Link href={`/entrepreneur/submissions/${submission.submission_id}`}>
+                          <Link href={`/user/submissions/${submission.submission_id}`}>
                             <Button variant="outline" size="sm">Open</Button>
                           </Link>
                         </td>

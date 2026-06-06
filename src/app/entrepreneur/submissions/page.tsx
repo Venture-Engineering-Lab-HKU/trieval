@@ -91,7 +91,7 @@ export default function EntrepreneurSubmissionsPage() {
         title="Submissions"
         description="Manage pitch materials, versions, scores, and reports from one place."
         actions={(
-          <Link href="/entrepreneur/new-request">
+          <Link href="/user/new-submission">
             <Button>
               <Plus className="size-4" />
               New submission
@@ -114,7 +114,7 @@ export default function EntrepreneurSubmissionsPage() {
             title="Create your first submission"
             description="Upload the first pitch deck, then add new versions as the material changes."
             action={(
-              <Link href="/entrepreneur/new-request">
+              <Link href="/user/new-submission">
                 <Button>Start</Button>
               </Link>
             )}
@@ -126,7 +126,7 @@ export default function EntrepreneurSubmissionsPage() {
               return (
                 <EntrepreneurSubmissionCard
                   key={row.submission_id}
-                  href={`/entrepreneur/submissions/${row.submission_id}`}
+                  href={`/user/submissions/${row.submission_id}`}
                   title={row.title}
                   track={row.track}
                   versionCount={row.branches.length}

@@ -82,7 +82,7 @@ export default function TeamAdminSubmissionFlatPage({
   params: Promise<{ deckId: string }>
 }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['team_admin', 'admin', 'super_admin'])
+  const { checking, authorized } = useRequireRole(['user', 'team_admin', 'admin', 'super_admin'])
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
@@ -341,7 +341,7 @@ export default function TeamAdminSubmissionFlatPage({
         <SubmissionsEmptyState
           title="Submission not found"
           description="This submission could not be loaded or is no longer available."
-          action={<Link href="/team-admin/submissions"><Button variant="outline">Back to submissions</Button></Link>}
+          action={<Link href="/user/team-submissions"><Button variant="outline">Back to submissions</Button></Link>}
         />
       </SubmissionsPageShell>
     )
@@ -352,7 +352,7 @@ export default function TeamAdminSubmissionFlatPage({
       <div className="space-y-3">
         <SubmissionsHero
           eyebrow={(
-            <Link href="/team-admin/submissions" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#454745] transition hover:text-[#0e0f0c]">
+            <Link href="/user/team-submissions" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#454745] transition hover:text-[#0e0f0c]">
               <ArrowLeft className="size-3.5" />
               Submissions
             </Link>

@@ -17,7 +17,7 @@ function TeamRowCard({ cohort }: { cohort: TeamAdminCohortRow }) {
   const description = cohort.description?.trim()
 
   return (
-    <Link href={`/team-admin/teams/${cohort.cohort_id}`} className="group block">
+    <Link href={`/user/teams/${cohort.cohort_id}`} className="group block">
       <article className="overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-[rgba(14,15,12,0.08)_0_16px_40px]">
         <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_130px_auto] lg:items-center">
           <div className="min-w-0">

@@ -139,7 +139,7 @@ function MetricCard({
 }
 
 export default function TeamAdminDashboard() {
-  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'team_admin'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'user', 'team_admin'])
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [teams, setTeams] = useState<TeamAdminCohortRow[]>([])
   const [loading, setLoading] = useState(true)
@@ -351,7 +351,7 @@ export default function TeamAdminDashboard() {
                   Latest flow through evaluation without the full submissions view.
                 </p>
               </div>
-              <Link href="/team-admin/submissions" className="text-sm font-black text-[#163300] transition hover:text-[#0e0f0c]">
+              <Link href="/user/team-submissions" className="text-sm font-black text-[#163300] transition hover:text-[#0e0f0c]">
                 All submissions
               </Link>
             </div>
@@ -387,7 +387,7 @@ export default function TeamAdminDashboard() {
                         </div>
                       </div>
                       <Link
-                        href={`/team-admin/submissions/${item.deck_id}`}
+                        href={`/user/team-submissions/${item.deck_id}`}
                         className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
                         aria-label={`Open ${item.team_name} report`}
                       >
@@ -416,7 +416,7 @@ export default function TeamAdminDashboard() {
                   Highest-density teams and their current evaluation setup.
                 </p>
               </div>
-              <Link href="/team-admin/members" className="text-sm font-black text-[#163300] transition hover:text-[#0e0f0c]">
+              <Link href="/user/teams" className="text-sm font-black text-[#163300] transition hover:text-[#0e0f0c]">
                 My teams
               </Link>
             </div>
@@ -430,7 +430,7 @@ export default function TeamAdminDashboard() {
                 {topTeams.map((team) => (
                   <Link
                     key={team.cohort_id}
-                    href={`/team-admin/teams/${team.cohort_id}`}
+                    href={`/user/teams/${team.cohort_id}`}
                     className="block rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-white"
                   >
                     <div className="flex items-start justify-between gap-3">

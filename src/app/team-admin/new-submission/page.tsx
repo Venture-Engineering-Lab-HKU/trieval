@@ -286,7 +286,7 @@ export default function TeamAdminNewSubmissionPage() {
         if (assignmentIds.length > 1) {
           toast.success(`Created ${assignmentIds.length} human reviews. Opening the first one.`)
         }
-        router.push(`/evaluator/assignments/${assignmentIds[0]}?return_to=${encodeURIComponent('/team-admin')}`)
+        router.push(`/user/reviews/${assignmentIds[0]}?return_to=${encodeURIComponent('/user/teams')}`)
         return
       }
       setPhase('setup')
@@ -391,7 +391,7 @@ export default function TeamAdminNewSubmissionPage() {
     }
   }
 
-  const goToSubmissions = () => router.push('/team-admin/submissions')
+  const goToSubmissions = () => router.push('/user/team-submissions')
 
   if (authLoading) return <PageLoader label="Opening form" />
   if (!user) return null

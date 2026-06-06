@@ -121,7 +121,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
   const returnHref = useMemo(() => {
     const value = searchParams.get('return_to')
     if (value?.startsWith('/') && !value.startsWith('//')) return value
-    return '/entrepreneur'
+    return '/user'
   }, [searchParams])
 
   useEffect(() => {

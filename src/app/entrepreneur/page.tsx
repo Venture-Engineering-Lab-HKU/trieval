@@ -89,25 +89,25 @@ export default function EntrepreneurPage() {
         description="Track pitch submissions, versions, scores, reports, and evaluation progress without losing which deck was reviewed."
         actions={(
           <div className="flex flex-wrap gap-3">
-            <Link href="/entrepreneur/new-request">
+            <Link href="/user/new-submission">
               <Button>
                 <Plus className="size-4" />
                 New submission
               </Button>
             </Link>
-            <Link href="/team-admin/members">
+            <Link href="/user/teams">
               <Button variant="outline">
                 <UsersRound className="size-4" />
                 Teams
               </Button>
             </Link>
-            <Link href="/team-admin/human-assignments">
+            <Link href="/user/human-review">
               <Button variant="outline">
                 <UserCheck className="size-4" />
                 Human review
               </Button>
             </Link>
-            <Link href="/evaluator">
+            <Link href="/user/reviews">
               <Button variant="outline">
                 <ClipboardCheck className="size-4" />
                 My reviews
@@ -128,7 +128,7 @@ export default function EntrepreneurPage() {
       <SubmissionsSection
         title="Recent submissions"
         actions={(
-          <Link href="/entrepreneur/submissions">
+          <Link href="/user/submissions">
             <Button variant="outline">View all</Button>
           </Link>
         )}
@@ -139,7 +139,7 @@ export default function EntrepreneurPage() {
               title="No submissions yet"
               description="Start by uploading the first pitch deck. You can add new versions later."
               action={(
-                <Link href="/entrepreneur/new-request" className="inline-flex">
+                <Link href="/user/new-submission" className="inline-flex">
                   <Button>Create submission</Button>
                 </Link>
               )}
@@ -149,7 +149,7 @@ export default function EntrepreneurPage() {
               {submissions.slice(0, 5).map((submission) => (
                 <EntrepreneurSubmissionCard
                   key={submission.submission_id}
-                  href={`/entrepreneur/submissions/${submission.submission_id}`}
+                  href={`/user/submissions/${submission.submission_id}`}
                   title={submission.title}
                   track={submission.track}
                   versionCount={submission.branches.length}

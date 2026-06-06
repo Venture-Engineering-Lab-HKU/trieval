@@ -82,7 +82,7 @@ export default function TeamAdminSubmissionDetailPage({
   params: Promise<{ id: string; deckId: string }>
 }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['team_admin', 'admin', 'super_admin'])
+  const { checking, authorized } = useRequireRole(['user', 'team_admin', 'admin', 'super_admin'])
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
@@ -339,7 +339,7 @@ export default function TeamAdminSubmissionDetailPage({
           title="Submission not found"
           description="This submission could not be loaded or is no longer available."
           action={(
-            <Link href={`/team-admin/teams/${resolvedParams.id}/submissions`}>
+            <Link href={`/user/teams/${resolvedParams.id}/submissions`}>
               <Button variant="outline">Back to submissions</Button>
             </Link>
           )}
@@ -354,7 +354,7 @@ export default function TeamAdminSubmissionDetailPage({
         <SubmissionsHero
           eyebrow={(
             <Link
-              href={`/team-admin/teams/${resolvedParams.id}/submissions`}
+              href={`/user/teams/${resolvedParams.id}/submissions`}
               className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#454745] transition hover:text-[#0e0f0c]"
             >
               <ArrowLeft className="size-3.5" />

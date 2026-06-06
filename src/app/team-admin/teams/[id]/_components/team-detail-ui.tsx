@@ -82,10 +82,10 @@ export type Member = {
 }
 
 const sections: Array<{ key: TeamSection; label: string; href: (id: string) => string }> = [
-  { key: 'analysis', label: 'Analysis', href: (id) => `/team-admin/teams/${id}` },
-  { key: 'submissions', label: 'Submissions', href: (id) => `/team-admin/teams/${id}/submissions` },
-  { key: 'members', label: 'Members', href: (id) => `/team-admin/teams/${id}/members` },
-  { key: 'settings', label: 'Settings', href: (id) => `/team-admin/teams/${id}/settings` },
+  { key: 'analysis', label: 'Analysis', href: (id) => `/user/teams/${id}` },
+  { key: 'submissions', label: 'Submissions', href: (id) => `/user/teams/${id}/submissions` },
+  { key: 'members', label: 'Members', href: (id) => `/user/teams/${id}/members` },
+  { key: 'settings', label: 'Settings', href: (id) => `/user/teams/${id}/settings` },
 ]
 
 export function TeamDetailShell({
@@ -106,7 +106,7 @@ export function TeamDetailShell({
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex min-w-0 items-center gap-3">
               <Link
-                href="/team-admin/members"
+                href="/user/teams"
                 className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[rgba(14,15,12,0.14)] bg-white text-[#0e0f0c] transition hover:scale-[1.05] hover:bg-[#e2f6d5]"
                 aria-label="Back to my teams"
               >
@@ -289,7 +289,7 @@ export function TeamNotFound() {
             <h1 className="text-2xl font-black">Team not found</h1>
             <p className="mt-2 text-sm font-semibold text-[#454745]">This team could not be opened.</p>
             <Button asChild className="mt-5">
-              <Link href="/team-admin/members">Back to my teams</Link>
+              <Link href="/user/teams">Back to my teams</Link>
             </Button>
           </div>
         </Panel>

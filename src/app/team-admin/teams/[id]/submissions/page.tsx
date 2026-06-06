@@ -154,7 +154,7 @@ export default function TeamSubmissionsPage() {
                       </td>
                       <td className="rounded-r-[16px] px-3 py-3">
                         <Link
-                          href={`/team-admin/teams/${cohort.cohort_id}/submissions/${deck.deck_id}`}
+                          href={`/user/teams/${cohort.cohort_id}/submissions/${deck.deck_id}`}
                           className="grid size-9 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
                           aria-label="Open report"
                         >

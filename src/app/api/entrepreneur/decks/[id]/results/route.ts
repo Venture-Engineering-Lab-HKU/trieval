@@ -9,7 +9,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) {
     return auth.response
   }

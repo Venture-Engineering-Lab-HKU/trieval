@@ -433,7 +433,7 @@ function ResearchSources({
 }
 
 export default function PdfMethodTestPage() {
-  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'entrepreneur'])
+  const { checking, authorized } = useRequireRole(['super_admin', 'admin', 'user', 'entrepreneur'])
   const [decks, setDecks] = useState<DeckOption[]>([])
   const [selectedDeckId, setSelectedDeckId] = useState('')
   const [loadingDecks, setLoadingDecks] = useState(false)

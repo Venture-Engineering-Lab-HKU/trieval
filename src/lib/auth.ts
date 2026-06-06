@@ -15,10 +15,10 @@ export interface Profile {
 export const ROLE_HOME_ROUTE: Record<AppRole, string> = {
   super_admin: '/admin/upload', // platform admin workspace starts at upload
   admin: '/admin/upload',
-  user: '/entrepreneur',
-  team_admin: '/entrepreneur',
-  evaluator: '/entrepreneur',
-  entrepreneur: '/entrepreneur',
+  user: '/user',
+  team_admin: '/user',
+  evaluator: '/user',
+  entrepreneur: '/user',
 }
 
 /** Returns true if the role is any admin tier (super_admin or admin). */
@@ -50,7 +50,7 @@ export function normalizeRoles(value: unknown, fallback: unknown): AppRole[] {
     roles.push('team_admin')
   }
 
-  return roles.length > 0 ? roles : ['entrepreneur']
+  return roles.length > 0 ? roles : ['user']
 }
 
 export function profileHasRole(profile: Pick<Profile, 'role' | 'roles'> | null | undefined, role: AppRole): boolean {

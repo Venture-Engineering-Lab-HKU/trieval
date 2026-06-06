@@ -146,7 +146,7 @@ export default function EvaluatorPage() {
               return (
                 <EvaluatorQueueCard
                   key={assignment.assignment_id}
-                  href={`/evaluator/assignments/${assignment.assignment_id}`}
+                  href={`/user/reviews/${assignment.assignment_id}`}
                   title={teamName(deck?.teams)}
                   subtitle={`${deck?.version || 'submission'} • ${assignment.panel_name || 'Human panel'}`}
                   statusLabel={formatStatusLabel(assignment.status)}

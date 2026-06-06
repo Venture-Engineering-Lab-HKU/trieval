@@ -24,12 +24,13 @@ const superAdminNavItems = [
 ] as const
 
 const userNavItems = [
-  { href: '/entrepreneur', label: 'Workspace' },
-  { href: '/entrepreneur/new-request', label: 'New Submission' },
-  { href: '/entrepreneur/submissions', label: 'Submissions' },
-  { href: '/team-admin/members', label: 'Teams' },
-  { href: '/team-admin/human-assignments', label: 'Human Review' },
-  { href: '/evaluator', label: 'Reviews' },
+  { href: '/user', label: 'Workspace' },
+  { href: '/user/new-submission', label: 'New Submission' },
+  { href: '/user/submissions', label: 'Submissions' },
+  { href: '/user/teams', label: 'Teams' },
+  { href: '/user/human-review', label: 'Human Review' },
+  { href: '/user/reviews', label: 'Reviews' },
+  { href: '/user/settings', label: 'Settings' },
 ] as const
 
 export function Navigation() {
@@ -58,12 +59,12 @@ export function Navigation() {
   const userLabel = user?.email || profile?.full_name || 'Account'
 
   const isActive = (href: string) => {
-    if (href === '/team-admin' || href === '/entrepreneur' || href === '/evaluator' || href === '/admin') {
-      return pathname === href
+    if (href === '/user/teams' && pathname.startsWith('/user/teams/')) {
+      return true
     }
 
-    if (href === '/team-admin/members' && pathname.startsWith('/team-admin/teams/')) {
-      return true
+    if (href === '/user' || href === '/user/reviews' || href === '/admin') {
+      return pathname === href
     }
 
     return pathname === href || pathname.startsWith(`${href}/`)

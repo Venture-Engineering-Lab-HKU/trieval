@@ -17,7 +17,7 @@ function isDeckVersion(value: unknown): value is DeckVersion {
  * List decks submitted by current entrepreneur.
  */
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) {
     return auth.response
   }
@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
  * Create a deck request for current entrepreneur.
  */
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, ['entrepreneur', 'team_admin', 'admin'])
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'team_admin', 'admin'])
   if ('response' in auth) {
     return auth.response
   }
