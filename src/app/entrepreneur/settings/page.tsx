@@ -25,11 +25,6 @@ type TeamContext = {
   submission_closes_at?: string | null
 }
 
-function roleLabel(role: string) {
-  if (role === 'team_admin' || role === 'admin') return 'Team Admin'
-  return role.replace('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
-}
-
 export default function EntrepreneurSettingsPage() {
   const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin'])
   const { user, profile, refreshProfile } = useAuth()
@@ -101,13 +96,13 @@ export default function EntrepreneurSettingsPage() {
       <SettingsHero
         eyebrow="Account"
         title="Settings"
-        description="Manage your account details, password, roles, and team memberships. Rubrics and judges are configured by Team Admins."
+        description="Manage your account identity, password, and team membership context. Team rubrics and evaluator settings live inside each team."
       >
         <SettingsStatsGrid
           items={[
-            { label: 'Roles', value: String(profile?.roles.length || 0) },
+            { label: 'Account', value: profile?.full_name ? 'Named' : 'Unnamed' },
             { label: 'Teams', value: String(teams.length), tone: teams.length > 0 ? 'success' : 'default' },
-            { label: 'Active view', value: profile ? roleLabel(profile.active_role) : '—' },
+            { label: 'Email', value: user?.email ? 'Connected' : 'Missing' },
           ]}
         />
       </SettingsHero>
@@ -116,12 +111,21 @@ export default function EntrepreneurSettingsPage() {
         <SettingsSurface>
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-black">Profile</h2>
+              <h2 className="text-2xl font-black">Account details</h2>
               <p className="mt-1 text-sm font-semibold text-[#454745]">
-                These details are used across submissions and team membership records.
+                These details appear in team membership, evaluator, and submission records.
               </p>
             </div>
             <div className="grid gap-4">
+              <div>
+                <label htmlFor="email" className="text-sm font-black text-[#454745]">Email</label>
+                <Input
+                  id="email"
+                  value={user?.email || ''}
+                  disabled
+                  className="mt-2 h-12 rounded-[18px] font-semibold"
+                />
+              </div>
               <div>
                 <label htmlFor="fullName" className="text-sm font-black text-[#454745]">Display name</label>
                 <Input
@@ -169,24 +173,6 @@ export default function EntrepreneurSettingsPage() {
             <Button onClick={updatePassword} disabled={saving || !password} className="rounded-full font-black">
               {saving ? 'Saving...' : 'Update password'}
             </Button>
-          </div>
-        </SettingsSurface>
-
-        <SettingsSurface>
-          <div className="space-y-5">
-            <div>
-              <h2 className="text-2xl font-black">Roles</h2>
-              <p className="mt-1 text-sm font-semibold text-[#454745]">
-                Switch views from the top navigation when your account has multiple roles.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {(profile?.roles || []).map((role) => (
-                <span key={role} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-2 text-sm font-black">
-                  {roleLabel(role)}
-                </span>
-              ))}
-            </div>
           </div>
         </SettingsSurface>
 

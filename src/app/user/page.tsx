@@ -1,1 +1,523 @@
-export { default } from '../entrepreneur/page'
+'use client'
+
+import type { ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import {
+  ArrowUpRight,
+  ClipboardCheck,
+  FileText,
+  Plus,
+  Settings,
+  UserCheck,
+  UsersRound,
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/components/auth-provider'
+import { authFetch } from '@/lib/api-client'
+import { formatBranchStatus } from '@/lib/branches'
+import { PageLoader } from '@/components/page-loader'
+import {
+  EntrepreneurSubmissionCard,
+  SubmissionsEmptyState,
+  SubmissionsHero,
+  SubmissionsPageShell,
+  SubmissionsSection,
+  SubmissionsStatsGrid,
+} from '@/components/submissions-overview'
+
+type SubmissionRow = {
+  submission_id: string
+  title: string
+  track?: string | null
+  latest_status: string
+  latest_score: number | null
+  updated_at: string
+  branches: Array<{
+    branch_id: string
+    branch_name: string
+    status: string
+    latest_score: number | null
+  }>
+}
+
+type ReviewAssignment = {
+  assignment_id: string
+  panel_name?: string | null
+  status: 'pending' | 'evaluating' | 'completed' | 'failed'
+  assigned_at?: string | null
+  decks?: {
+    deck_id?: string
+    version?: string | null
+    status?: string | null
+    requested_evaluation_mode?: string | null
+    teams?: { team_name?: string | null } | Array<{ team_name?: string | null }> | null
+  } | Array<{
+    deck_id?: string
+    version?: string | null
+    status?: string | null
+    requested_evaluation_mode?: string | null
+    teams?: { team_name?: string | null } | Array<{ team_name?: string | null }> | null
+  }> | null
+}
+
+type TeamRow = {
+  cohort_id: string
+  name: string
+  description?: string | null
+  member_count?: number
+  evaluation_mode_policy?: string | null
+  locked_evaluation_mode?: string | null
+}
+
+type TeamContext = {
+  team_id: string
+  name: string
+  evaluation_mode_policy?: string | null
+  locked_evaluation_mode?: string | null
+}
+
+type AssignmentRequest = {
+  request_id: string
+  status: string
+  panel_name?: string | null
+  requested_at?: string | null
+}
+
+type AnalyticsData = {
+  totalDecks?: number
+  totalJobs?: number
+  totalAssignments?: number
+  entrepreneurCount?: number
+  evaluatorCount?: number
+  averageScore?: number | null
+  recommendedRate?: number | null
+  recentActivity?: Array<{
+    deck_id: string
+    team_name: string
+    version: string
+    status: string
+    created_at: string
+  }>
+}
+
+type DashboardData = {
+  submissions: SubmissionRow[]
+  reviews: ReviewAssignment[]
+  managedTeams: TeamRow[]
+  memberships: TeamContext[]
+  pendingRequests: AssignmentRequest[]
+  analytics: AnalyticsData | null
+}
+
+const emptyDashboard: DashboardData = {
+  submissions: [],
+  reviews: [],
+  managedTeams: [],
+  memberships: [],
+  pendingRequests: [],
+  analytics: null,
+}
+
+function asOne<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null
+  return Array.isArray(value) ? value[0] || null : value
+}
+
+async function fetchJson<T>(url: string, fallback: T): Promise<T> {
+  const response = await authFetch(url)
+  if (!response.ok) return fallback
+  return response.json().catch(() => fallback) as Promise<T>
+}
+
+function teamNameFromReview(review: ReviewAssignment) {
+  const deck = asOne(review.decks)
+  const team = asOne(deck?.teams)
+  return team?.team_name || 'Assigned pitch'
+}
+
+function reviewActionLabel(status: ReviewAssignment['status']) {
+  if (status === 'completed') return 'View review'
+  if (status === 'evaluating') return 'Continue'
+  return 'Start review'
+}
+
+function formatDate(value?: string | null) {
+  if (!value) return '-'
+  return new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+}
+
+function modeLabel(team: TeamRow | TeamContext) {
+  if (team.evaluation_mode_policy === 'locked' && team.locked_evaluation_mode) {
+    return `Locked to ${team.locked_evaluation_mode.toUpperCase()}`
+  }
+  return 'Flexible evaluation'
+}
+
+function DashboardCard({
+  title,
+  description,
+  href,
+  icon,
+}: {
+  title: string
+  description: string
+  href: string
+  icon: ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      className="group rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 transition hover:border-[#9fe870] hover:shadow-[rgba(14,15,12,0.08)_0_16px_36px]"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="grid size-11 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+          {icon}
+        </div>
+        <ArrowUpRight className="size-5 text-[#454745] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#163300]" />
+      </div>
+      <h3 className="mt-4 text-lg font-black">{title}</h3>
+      <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p>
+    </Link>
+  )
+}
+
+function WorkItem({
+  title,
+  detail,
+  href,
+  status,
+}: {
+  title: string
+  detail: string
+  href: string
+  status: string
+}) {
+  return (
+    <Link
+      href={href}
+      className="grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-white md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+    >
+      <div className="min-w-0">
+        <div className="truncate text-base font-black">{title}</div>
+        <div className="mt-1 text-sm font-semibold text-[#454745]">{detail}</div>
+      </div>
+      <span className="w-fit rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-wide text-[#454745]">
+        {status}
+      </span>
+    </Link>
+  )
+}
+
+export default function UserWorkspacePage() {
+  const router = useRouter()
+  const { loading: authLoading, user } = useAuth()
+  const [data, setData] = useState<DashboardData>(emptyDashboard)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (authLoading) return
+    if (!user) {
+      router.replace('/auth/login')
+      return
+    }
+
+    let mounted = true
+
+    const load = async () => {
+      setLoading(true)
+      try {
+        const [
+          submissionsPayload,
+          reviewsPayload,
+          teamsPayload,
+          membershipsPayload,
+          requestsPayload,
+          analyticsPayload,
+        ] = await Promise.all([
+          fetchJson<{ data?: SubmissionRow[] }>('/api/entrepreneur/submissions', { data: [] }),
+          fetchJson<{ data?: ReviewAssignment[] }>('/api/evaluator/assignments?limit=6', { data: [] }),
+          fetchJson<{ cohorts?: TeamRow[] }>('/api/cohorts?status=active', { cohorts: [] }),
+          fetchJson<{ teams?: TeamContext[] }>('/api/entrepreneur/team-contexts', { teams: [] }),
+          fetchJson<{ data?: AssignmentRequest[] }>('/api/human-assignment-requests?status=pending', { data: [] }),
+          fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null),
+        ])
+
+        if (!mounted) return
+        setData({
+          submissions: submissionsPayload.data || [],
+          reviews: reviewsPayload.data || [],
+          managedTeams: teamsPayload.cohorts || [],
+          memberships: membershipsPayload.teams || [],
+          pendingRequests: requestsPayload.data || [],
+          analytics: analyticsPayload,
+        })
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
+
+    void load()
+
+    return () => {
+      mounted = false
+    }
+  }, [authLoading, router, user])
+
+  const stats = useMemo(() => {
+    const versions = data.submissions.reduce((sum, item) => sum + item.branches.length, 0)
+    const reports = data.submissions.filter((item) => item.latest_score !== null).length
+    const openReviews = data.reviews.filter((item) => item.status !== 'completed').length
+    const managedPeople = data.managedTeams.reduce((sum, team) => sum + (team.member_count ?? 0), 0)
+
+    return {
+      versions,
+      reports,
+      openReviews,
+      managedPeople,
+    }
+  }, [data])
+
+  const hasTeamAccess = data.managedTeams.length > 0 || data.memberships.length > 0
+  const recentTeamActivity = data.analytics?.recentActivity?.slice(0, 4) || []
+
+  if (authLoading) return <PageLoader label="Opening workspace" />
+  if (!user) return null
+  if (loading) return <PageLoader label="Loading workspace" />
+
+  return (
+    <SubmissionsPageShell maxWidthClassName="max-w-[1720px]">
+      <SubmissionsHero
+        eyebrow="Workspace"
+        title="Your evaluation workspace"
+        description="Submissions, reviews, and team operations are organized by what you can actually do in the system."
+        actions={
+          <div className="flex flex-wrap gap-3">
+            <Link href="/user/new-submission">
+              <Button>
+                <Plus className="size-4" />
+                New submission
+              </Button>
+            </Link>
+            <Link href="/user/reviews">
+              <Button variant="outline">
+                <ClipboardCheck className="size-4" />
+                Reviews
+              </Button>
+            </Link>
+            {hasTeamAccess ? (
+              <Link href="/user/teams">
+                <Button variant="outline">
+                  <UsersRound className="size-4" />
+                  Teams
+                </Button>
+              </Link>
+            ) : null}
+          </div>
+        }
+      >
+        <SubmissionsStatsGrid
+          columnsClassName="sm:grid-cols-2 xl:grid-cols-4"
+          items={[
+            { label: 'Submissions', value: data.submissions.length },
+            { label: 'Versions', value: stats.versions },
+            { label: 'Reports ready', value: stats.reports, tone: stats.reports > 0 ? 'success' : 'default' },
+            { label: 'Open reviews', value: stats.openReviews, tone: stats.openReviews > 0 ? 'success' : 'default' },
+          ]}
+        />
+      </SubmissionsHero>
+
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <DashboardCard
+          title="Submissions"
+          description="Track your pitch versions, reports, and evaluation state."
+          href="/user/submissions"
+          icon={<FileText className="size-5" />}
+        />
+        <DashboardCard
+          title="Reviews"
+          description="Open assigned human reviews, save drafts, and submit rubric-backed evaluations."
+          href="/user/reviews"
+          icon={<ClipboardCheck className="size-5" />}
+        />
+        <DashboardCard
+          title="Teams"
+          description="Open team analytics, submissions, members, and team-specific settings."
+          href="/user/teams"
+          icon={<UsersRound className="size-5" />}
+        />
+        <DashboardCard
+          title="Account"
+          description="Update your account details, security, and team membership context."
+          href="/user/settings"
+          icon={<Settings className="size-5" />}
+        />
+      </section>
+
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
+        <SubmissionsSection
+          title="Recent submissions"
+          actions={
+            <Link href="/user/submissions">
+              <Button variant="outline">View all</Button>
+            </Link>
+          }
+        >
+          {data.submissions.length === 0 ? (
+            <SubmissionsEmptyState
+              title="No submissions yet"
+              description="Create an independent or team submission to start an evaluation."
+              action={
+                <Link href="/user/new-submission" className="inline-flex">
+                  <Button>Create submission</Button>
+                </Link>
+              }
+            />
+          ) : (
+            <div className="grid gap-4">
+              {data.submissions.slice(0, 4).map((submission) => (
+                <EntrepreneurSubmissionCard
+                  key={submission.submission_id}
+                  href={`/user/submissions/${submission.submission_id}`}
+                  title={submission.title}
+                  track={submission.track}
+                  versionCount={submission.branches.length}
+                  latestVersionLabel={submission.branches[submission.branches.length - 1]?.branch_name}
+                  statusLabel={formatBranchStatus(submission.latest_status)}
+                  scoreLabel={submission.latest_score === null ? 'Not scored' : submission.latest_score.toFixed(2)}
+                  updatedAt={new Date(submission.updated_at).toLocaleDateString()}
+                />
+              ))}
+            </div>
+          )}
+        </SubmissionsSection>
+
+        <SubmissionsSection
+          title="Assigned reviews"
+          description="Manual reviews assigned directly to you."
+          actions={
+            <Link href="/user/reviews">
+              <Button variant="outline">Open queue</Button>
+            </Link>
+          }
+        >
+          {data.reviews.length === 0 ? (
+            <SubmissionsEmptyState
+              title="No review assignments"
+              description="Assigned reviews will appear here when a deck is routed to you."
+            />
+          ) : (
+            <div className="grid gap-3">
+              {data.reviews.slice(0, 4).map((review) => (
+                <WorkItem
+                  key={review.assignment_id}
+                  href={`/user/reviews/${review.assignment_id}`}
+                  title={teamNameFromReview(review)}
+                  detail={`${review.panel_name || 'Human panel'} / ${formatDate(review.assigned_at)}`}
+                  status={reviewActionLabel(review.status)}
+                />
+              ))}
+            </div>
+          )}
+        </SubmissionsSection>
+      </section>
+
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+        <SubmissionsSection
+          title="Teams"
+          description={
+            hasTeamAccess
+              ? 'Teams you manage or participate in.'
+              : 'Team operations appear here once you create or join a team.'
+          }
+          actions={
+            <Link href="/user/teams">
+              <Button variant="outline">Manage teams</Button>
+            </Link>
+          }
+        >
+          {!hasTeamAccess ? (
+            <SubmissionsEmptyState
+              title="No team context yet"
+              description="You can still create independent submissions. Team analytics and settings appear after you create or join a team."
+            />
+          ) : (
+            <div className="grid gap-3">
+              {data.managedTeams.slice(0, 3).map((team) => (
+                <WorkItem
+                  key={team.cohort_id}
+                  href={`/user/teams/${team.cohort_id}`}
+                  title={team.name}
+                  detail={`${team.member_count ?? 0} members / ${modeLabel(team)}`}
+                  status="Manage"
+                />
+              ))}
+              {data.managedTeams.length === 0
+                ? data.memberships.slice(0, 3).map((team) => (
+                    <WorkItem
+                      key={team.team_id}
+                      href="/user/new-submission"
+                      title={team.name}
+                      detail={modeLabel(team)}
+                      status="Member"
+                    />
+                  ))
+                : null}
+            </div>
+          )}
+        </SubmissionsSection>
+
+        <SubmissionsSection
+          title="Team operations"
+          description="Human-review requests and recent team activity."
+          actions={
+            data.pendingRequests.length > 0 ? (
+              <Link href="/user/human-review">
+                <Button variant="outline">
+                  <UserCheck className="size-4" />
+                  Review requests
+                </Button>
+              </Link>
+            ) : null
+          }
+        >
+          <div className="grid gap-4">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-[18px] bg-[#fbfcf8] p-4">
+                <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Managed teams</div>
+                <div className="mt-2 text-3xl font-black">{data.managedTeams.length}</div>
+              </div>
+              <div className="rounded-[18px] bg-[#fbfcf8] p-4">
+                <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Team members</div>
+                <div className="mt-2 text-3xl font-black">{stats.managedPeople}</div>
+              </div>
+              <div className="rounded-[18px] bg-[#fbfcf8] p-4">
+                <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Requests</div>
+                <div className="mt-2 text-3xl font-black">{data.pendingRequests.length}</div>
+              </div>
+            </div>
+
+            {recentTeamActivity.length > 0 ? (
+              <div className="grid gap-3">
+                {recentTeamActivity.map((item) => (
+                  <WorkItem
+                    key={item.deck_id}
+                    href={`/user/team-submissions/${item.deck_id}`}
+                    title={item.team_name}
+                    detail={`${item.version} / ${formatDate(item.created_at)}`}
+                    status={item.status}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-[18px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
+                Recent team activity will appear once managed team submissions start moving through review.
+              </div>
+            )}
+          </div>
+        </SubmissionsSection>
+      </section>
+    </SubmissionsPageShell>
+  )
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { ArrowRight, LogOut, Menu, X } from 'lucide-react'
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/components/auth-provider'
 import { isPublicAuthRoute } from '@/lib/auth'
+import { authFetch } from '@/lib/api-client'
 import { InlineLoader } from '@/components/page-loader'
 
 const superAdminNavItems = [
@@ -23,38 +24,90 @@ const superAdminNavItems = [
   { href: '/admin/shortlist', label: 'Shortlist' },
 ] as const
 
-const userNavItems = [
+const baseUserNavItems = [
   { href: '/user', label: 'Workspace' },
   { href: '/user/new-submission', label: 'New Submission' },
   { href: '/user/submissions', label: 'Submissions' },
   { href: '/user/teams', label: 'Teams' },
-  { href: '/user/human-review', label: 'Human Review' },
   { href: '/user/reviews', label: 'Reviews' },
   { href: '/user/settings', label: 'Settings' },
 ] as const
+
+const humanReviewNavItem = { href: '/user/human-review', label: 'Human Review' } as const
+
+type CapabilityPayload = {
+  cohorts?: unknown[]
+  data?: unknown[]
+}
 
 export function Navigation() {
   const router = useRouter()
   const pathname = usePathname()
   const { loading, user, profile } = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [showHumanReview, setShowHumanReview] = useState(false)
   const publicRoute = isPublicAuthRoute(pathname)
 
   useEffect(() => {
     setMobileMenuOpen(false)
   }, [pathname])
 
-  if (publicRoute) {
-    return null
-  }
+  const isAdminUser = Boolean(
+    profile?.role === 'super_admin' || profile?.role === 'admin' || profile?.roles.includes('super_admin')
+  )
+
+  useEffect(() => {
+    if (loading || !user || !profile || isAdminUser) {
+      setShowHumanReview(false)
+      return
+    }
+
+    let mounted = true
+
+    const loadCapabilities = async () => {
+      try {
+        const [cohortsRes, requestsRes] = await Promise.all([
+          authFetch('/api/cohorts?status=active'),
+          authFetch('/api/human-assignment-requests?status=pending'),
+        ])
+        const [cohortsPayload, requestsPayload] = await Promise.all([
+          cohortsRes.ok ? cohortsRes.json().catch(() => ({} as CapabilityPayload)) : ({} as CapabilityPayload),
+          requestsRes.ok ? requestsRes.json().catch(() => ({} as CapabilityPayload)) : ({} as CapabilityPayload),
+        ])
+        const managedTeams = Array.isArray(cohortsPayload.cohorts) ? cohortsPayload.cohorts.length : 0
+        const pendingRequests = Array.isArray(requestsPayload.data) ? requestsPayload.data.length : 0
+        if (mounted) setShowHumanReview(managedTeams > 0 || pendingRequests > 0)
+      } catch {
+        if (mounted) setShowHumanReview(false)
+      }
+    }
+
+    void loadCapabilities()
+
+    return () => {
+      mounted = false
+    }
+  }, [isAdminUser, loading, profile, user])
+
+  const userNavItems = useMemo(() => {
+    if (!showHumanReview) return baseUserNavItems
+    return [
+      ...baseUserNavItems.slice(0, 4),
+      humanReviewNavItem,
+      ...baseUserNavItems.slice(4),
+    ]
+  }, [showHumanReview])
 
   const navItems =
-    profile?.role === 'super_admin' || profile?.role === 'admin' || profile?.roles.includes('super_admin')
+    isAdminUser
       ? superAdminNavItems
       : profile
         ? userNavItems
         : []
 
+  if (publicRoute) {
+    return null
+  }
 
   const userLabel = user?.email || profile?.full_name || 'Account'
 
