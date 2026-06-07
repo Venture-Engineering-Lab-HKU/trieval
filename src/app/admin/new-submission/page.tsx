@@ -74,7 +74,6 @@ export default function AdminNewSubmissionPage() {
 
   // IDs from created submission(s)
   const [branchIds, setBranchIds] = useState<string[]>([])
-  const [submissionId, setSubmissionId] = useState<string | null>(null)
 
   // Form — evaluation type
   const [evaluationType, setEvaluationType] = useState<'ai' | 'human' | 'hybrid'>('ai')
@@ -101,8 +100,8 @@ export default function AdminNewSubmissionPage() {
   useEffect(() => {
     if (phase !== 'setup' || !authorized) return
     const reviewerUrl = selectedCohortId
-      ? `/api/entrepreneur/reviewers?cohort_id=${encodeURIComponent(selectedCohortId)}`
-      : '/api/entrepreneur/reviewers'
+      ? `/api/user/reviewers?cohort_id=${encodeURIComponent(selectedCohortId)}`
+      : '/api/user/reviewers'
     authFetch(reviewerUrl)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => setJudges(payload.data || []))
@@ -116,7 +115,7 @@ export default function AdminNewSubmissionPage() {
 
     const tick = async () => {
       try {
-        const res = await authFetch(`/api/entrepreneur/evaluation-jobs/${activeJobId}`)
+        const res = await authFetch(`/api/user/evaluation-jobs/${activeJobId}`)
         if (!res.ok || cancelled) return
         const payload = await res.json()
         setActiveJob(payload.job || null)
@@ -174,7 +173,7 @@ export default function AdminNewSubmissionPage() {
           const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
           if (uploadError) throw new Error(uploadError.message || 'Upload failed')
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
-          const res = await authFetch('/api/entrepreneur/submissions', {
+          const res = await authFetch('/api/user/submissions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...common, file_url: urlData.publicUrl }),
@@ -198,7 +197,7 @@ export default function AdminNewSubmissionPage() {
             const { error: ae } = await supabase.storage.from('pitch-decks').upload(audioPath, item.audioBlob, { contentType: 'audio/mpeg' })
             if (!ae) audioStoragePath = audioPath
           }
-          const res = await authFetch('/api/entrepreneur/submissions/video', {
+          const res = await authFetch('/api/user/submissions/video', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -220,7 +219,7 @@ export default function AdminNewSubmissionPage() {
           if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
 
         } else if (item.kind === 'url') {
-          const res = await authFetch('/api/entrepreneur/submissions/video', {
+          const res = await authFetch('/api/user/submissions/video', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ source: 'url', video_url: item.url, ...common }),
@@ -236,7 +235,7 @@ export default function AdminNewSubmissionPage() {
             ? item.fileUrl
             : `${window.location.origin}${item.fileUrl}`
           if (item.contentType === 'pdf') {
-            const res = await authFetch('/api/entrepreneur/submissions', {
+            const res = await authFetch('/api/user/submissions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ ...common, file_url: exampleUrl }),
@@ -247,7 +246,7 @@ export default function AdminNewSubmissionPage() {
             const deckId = p.branch_id || p.version_id
             if (deckId) collectedBranchIds.push(deckId)
           } else {
-            const res = await authFetch('/api/entrepreneur/submissions/video', {
+            const res = await authFetch('/api/user/submissions/video', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ source: 'url', video_url: exampleUrl, ...common }),
@@ -261,7 +260,6 @@ export default function AdminNewSubmissionPage() {
         }
       }
 
-      setSubmissionId(firstSubmissionId)
       setBranchIds(collectedBranchIds)
       setPhase('setup')
     } catch (error) {
@@ -298,7 +296,7 @@ export default function AdminNewSubmissionPage() {
 
       const results = await Promise.allSettled(
         branchIds.map((id) =>
-          authFetch(`/api/entrepreneur/versions/${id}/evaluate`, {
+          authFetch(`/api/user/versions/${id}/evaluate`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
@@ -347,7 +345,7 @@ export default function AdminNewSubmissionPage() {
     if (!activeJobId) return
     setRetryingJob(true)
     try {
-      const res = await authFetch(`/api/entrepreneur/evaluation-jobs/${activeJobId}/retry`, { method: 'POST' })
+      const res = await authFetch(`/api/user/evaluation-jobs/${activeJobId}/retry`, { method: 'POST' })
       const payload = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(payload.error || 'Could not retry')
       setActiveJob({ job_id: activeJobId, status: 'queued', current_step: 'preparing' })

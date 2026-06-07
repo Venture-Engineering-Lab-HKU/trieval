@@ -236,10 +236,10 @@ export default function UserWorkspacePage() {
           requestsPayload,
           analyticsPayload,
         ] = await Promise.all([
-          fetchJson<{ data?: SubmissionRow[] }>('/api/entrepreneur/submissions', { data: [] }),
-          fetchJson<{ data?: ReviewAssignment[] }>('/api/evaluator/assignments?limit=6', { data: [] }),
+          fetchJson<{ data?: SubmissionRow[] }>('/api/user/submissions', { data: [] }),
+          fetchJson<{ data?: ReviewAssignment[] }>('/api/user/review-assignments?limit=6', { data: [] }),
           fetchJson<{ cohorts?: TeamRow[] }>('/api/cohorts?status=active', { cohorts: [] }),
-          fetchJson<{ teams?: TeamContext[] }>('/api/entrepreneur/team-contexts', { teams: [] }),
+          fetchJson<{ teams?: TeamContext[] }>('/api/user/team-contexts', { teams: [] }),
           fetchJson<{ data?: AssignmentRequest[] }>('/api/human-assignment-requests?status=pending', { data: [] }),
           fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null),
         ])

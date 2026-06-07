@@ -46,28 +46,26 @@ const nextConfig: NextConfig = {
           { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
         ],
       },
-      {
-        source: '/entrepreneur/new-request',
-        headers: [
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
-        ],
-      },
-      {
-        source: '/team-admin/new-submission',
-        headers: [
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
-        ],
-      },
     ]
   },
   async redirects() {
     return [
+      { source: '/api/entrepreneur/analytics', destination: '/api/user/analytics', permanent: false },
+      { source: '/api/entrepreneur/branches/:path*', destination: '/api/user/branches/:path*', permanent: false },
+      { source: '/api/entrepreneur/decks/:path*', destination: '/api/user/decks/:path*', permanent: false },
+      { source: '/api/entrepreneur/evaluation-jobs/:path*', destination: '/api/user/evaluation-jobs/:path*', permanent: false },
+      { source: '/api/entrepreneur/evaluation-settings', destination: '/api/user/evaluation-settings', permanent: false },
+      { source: '/api/entrepreneur/reviewers', destination: '/api/user/reviewers', permanent: false },
+      { source: '/api/entrepreneur/submissions/:path*', destination: '/api/user/submissions/:path*', permanent: false },
+      { source: '/api/entrepreneur/team-contexts', destination: '/api/user/team-contexts', permanent: false },
+      { source: '/api/entrepreneur/versions/:path*', destination: '/api/user/versions/:path*', permanent: false },
+      { source: '/api/evaluator/assignments/:path*', destination: '/api/user/review-assignments/:path*', permanent: false },
+      { source: '/api/team-admin/submissions/:path*', destination: '/api/user/team-submissions/:path*', permanent: false },
+      { source: '/api/team-admin/versions/:path*', destination: '/api/user/team-versions/:path*', permanent: false },
       { source: '/entrepreneur', destination: '/user', permanent: false },
       { source: '/entrepreneur/new-request', destination: '/user/new-submission', permanent: false },
       { source: '/entrepreneur/submissions/:path*', destination: '/user/submissions/:path*', permanent: false },
-      { source: '/entrepreneur/analytics', destination: '/user/analytics', permanent: false },
+      { source: '/entrepreneur/analytics', destination: '/user', permanent: false },
       { source: '/entrepreneur/settings', destination: '/user/settings', permanent: false },
       { source: '/evaluator', destination: '/user/reviews', permanent: false },
       { source: '/evaluator/assignments/:path*', destination: '/user/reviews/:path*', permanent: false },
@@ -79,6 +77,13 @@ const nextConfig: NextConfig = {
       { source: '/team-admin/submissions/:path*', destination: '/user/team-submissions/:path*', permanent: false },
       { source: '/team-admin/teams/:path*', destination: '/user/teams/:path*', permanent: false },
       { source: '/team-admin/:path*', destination: '/user/teams', permanent: false },
+      { source: '/analytics', destination: '/admin/analytics', permanent: false },
+      { source: '/decks/:id/assign', destination: '/admin/decks/:id/assign', permanent: false },
+      { source: '/decks/:id/results', destination: '/admin/decks/:id/results', permanent: false },
+      { source: '/settings/evaluation', destination: '/admin/settings/evaluation', permanent: false },
+      { source: '/shortlist', destination: '/admin/shortlist', permanent: false },
+      { source: '/submissions', destination: '/admin/submissions', permanent: false },
+      { source: '/upload', destination: '/admin/upload', permanent: false },
     ]
   },
 }

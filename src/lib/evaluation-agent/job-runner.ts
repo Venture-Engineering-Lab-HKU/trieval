@@ -4,7 +4,7 @@ import {
   getEffectiveEvaluationSettings,
   type EffectiveEvaluationSettings,
 } from '@/lib/settings-manager'
-import { getEntrepreneurEffectiveEvaluationSettings } from '@/lib/entrepreneur-evaluation-config'
+import { getUserEffectiveEvaluationSettings } from '@/lib/user-evaluation-config'
 import type { Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
 import { readDeckWithVision } from './deck-reader'
 import { normalizeDeckEvidence } from './deck-evidence'
@@ -49,7 +49,7 @@ async function getAgentEvaluationSettings(
     return getEffectiveEvaluationSettings(teamId, db)
   }
 
-  return getEntrepreneurEffectiveEvaluationSettings({
+  return getUserEffectiveEvaluationSettings({
     db,
     ownerUserId,
     teamId,
