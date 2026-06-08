@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 type DeckVersion = 'before' | 'after'
@@ -31,6 +32,8 @@ export async function GET(request: NextRequest) {
         version,
         status,
         file_url,
+        content_type,
+        source_type,
         requested_evaluation_mode,
         request_notes,
         requested_at,
@@ -71,12 +74,14 @@ export async function POST(request: NextRequest) {
       file_url,
       requested_evaluation_mode,
       request_notes,
+      content_type,
     }: {
       team_name?: string
       version?: DeckVersion
       file_url?: string
       requested_evaluation_mode?: RequestMode
       request_notes?: string
+      content_type?: string
     } = body
 
     if (!team_name?.trim()) {
@@ -135,6 +140,8 @@ export async function POST(request: NextRequest) {
         requested_evaluation_mode: requestMode,
         request_notes: request_notes?.trim() || null,
         requested_at: new Date().toISOString(),
+        content_type: parseDeckContentType(content_type),
+        source_type: 'upload',
       })
       .select('deck_id')
       .single()

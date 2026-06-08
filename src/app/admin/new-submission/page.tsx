@@ -11,6 +11,7 @@ import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
+import { resolveFileContentType } from '@/lib/materials'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -150,7 +151,7 @@ export default function AdminNewSubmissionPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (shelfItems.length === 0) { toast.error('Add at least one pitch file or link'); return }
+    if (shelfItems.length === 0) { toast.error('Add at least one file or link'); return }
 
     setSubmitting(true)
     let firstSubmissionId: string | null = null
@@ -166,17 +167,21 @@ export default function AdminNewSubmissionPage() {
           request_notes: null,
         }
 
-        if (item.kind === 'pdf-file') {
+        if (item.kind === 'pdf-file' || item.kind === 'image-file') {
+          const contentType = resolveFileContentType(item.file)
+          if (contentType !== 'pdf' && contentType !== 'image') {
+            throw new Error('Unsupported file type')
+          }
           const ext = item.file.name.split('.').pop() || 'pdf'
           const base = item.file.name.replace(`.${ext}`, '')
-          const fileName = `admin-submissions/${Date.now()}-${safeFilePart(base)}.${ext}`
+          const fileName = `admin-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`
           const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
           if (uploadError) throw new Error(uploadError.message || 'Upload failed')
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
           const res = await authFetch('/api/user/submissions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...common, file_url: urlData.publicUrl }),
+            body: JSON.stringify({ ...common, file_url: urlData.publicUrl, content_type: contentType }),
           })
           if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
           const p = await res.json()
@@ -234,11 +239,11 @@ export default function AdminNewSubmissionPage() {
           const exampleUrl = item.fileUrl.startsWith('http')
             ? item.fileUrl
             : `${window.location.origin}${item.fileUrl}`
-          if (item.contentType === 'pdf') {
+          if (item.contentType === 'pdf' || item.contentType === 'image') {
             const res = await authFetch('/api/user/submissions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...common, file_url: exampleUrl }),
+              body: JSON.stringify({ ...common, file_url: exampleUrl, content_type: item.contentType }),
             })
             if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
             const p = await res.json()

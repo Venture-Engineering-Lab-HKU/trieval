@@ -3,6 +3,7 @@ import { requireAuth } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
 import { formatVersionName, getNextVersionName } from '@/lib/versions/version-format'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -19,7 +20,7 @@ type DeckRow = {
   branch_name?: string | null
   branch_notes?: string | null
   branch_order?: number | null
-  content_type?: 'pdf' | 'video' | null
+  content_type?: 'pdf' | 'image' | 'video' | null
   source_type?: 'upload' | 'external_url' | null
   teams: {
     team_id?: string
@@ -207,6 +208,7 @@ export async function POST(request: NextRequest) {
     const requestMode = isRequestMode(body?.requested_evaluation_mode)
       ? body.requested_evaluation_mode
       : 'ai'
+    const contentType = parseDeckContentType(body?.content_type)
     const branchName = normalizeBranchName(body?.branch_name, DEFAULT_BRANCH_NAME)
     const notes = typeof body?.request_notes === 'string' && body.request_notes.trim()
       ? body.request_notes.trim()
@@ -311,7 +313,7 @@ export async function POST(request: NextRequest) {
         branch_name: versionName,
         branch_notes: notes,
         branch_order: branchCount + 1,
-        content_type: 'pdf',
+        content_type: contentType === 'video' ? 'pdf' : contentType,
         source_type: 'upload',
         cohort_id: cohortId,
       })

@@ -18,7 +18,7 @@ import { incrementJudgeWorkloads } from '@/lib/judge-assignment'
 type DeckRow = {
   deck_id: string
   status: string
-  content_type?: 'pdf' | 'video' | null
+  content_type?: 'pdf' | 'image' | 'video' | null
 }
 
 type VideoAnalysisRow = {

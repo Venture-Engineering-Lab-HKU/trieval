@@ -52,7 +52,7 @@ export type DeckRow = {
   branch_order?: number | null
   status: string
   file_url?: string | null
-  content_type?: 'pdf' | 'video' | null
+  content_type?: 'pdf' | 'image' | 'video' | null
   source_type?: 'upload' | 'external_url' | null
   requested_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
   created_at: string
@@ -327,6 +327,7 @@ export function deckTeamName(deck: DeckRow) {
 
 export function deckMaterialLabel(deck: DeckRow) {
   if (deck.content_type === 'video') return deck.source_type === 'external_url' ? 'Video URL' : 'Video'
+  if (deck.content_type === 'image') return 'Image'
   return 'PDF'
 }
 

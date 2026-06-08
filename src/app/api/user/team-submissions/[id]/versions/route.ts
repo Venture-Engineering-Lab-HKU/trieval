@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 import { getNextVersionName, normalizeVersionName } from '@/lib/versions/version-format'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -23,6 +24,7 @@ export async function POST(
     const fileUrl = typeof body?.file_url === 'string' ? body.file_url.trim() : ''
     const notes = typeof body?.notes === 'string' && body.notes.trim() ? body.notes.trim() : null
     const requestMode = isRequestMode(body?.requested_evaluation_mode) ? body.requested_evaluation_mode : 'ai'
+    const contentType = parseDeckContentType(body?.content_type)
 
     if (!fileUrl) {
       return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
@@ -87,7 +89,7 @@ export async function POST(
         branch_notes: notes,
         branch_order: versionOrder,
         branch_created_from_deck_id: sourceVersionId,
-        content_type: 'pdf',
+        content_type: contentType === 'video' ? 'pdf' : contentType,
         source_type: 'upload',
         cohort_id: cohortId,
       })

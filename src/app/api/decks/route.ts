@@ -3,6 +3,7 @@ import { requireAuth, requireRole, adminRoles } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
 import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RelatedTeam = { team_name?: string | null } | Array<{ team_name?: string | null }> | null
 type RelatedCohort = { name?: string | null } | Array<{ name?: string | null }> | null
@@ -200,7 +201,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { team_name, version, file_url } = body
+    const { team_name, version, file_url, content_type } = body
 
     // Create or get team
     const { data: existingTeam } = await db
@@ -233,7 +234,9 @@ export async function POST(request: NextRequest) {
         team_id: teamId,
         version,
         file_url,
-        status: 'uploaded'
+        status: 'uploaded',
+        content_type: parseDeckContentType(content_type),
+        source_type: 'upload',
       })
       .select()
       .single()

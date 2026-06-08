@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -73,15 +74,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [profileError, setProfileError] = useState<string | null>(null)
+  const currentUserRef = useRef<User | null>(null)
+  const profileUserIdRef = useRef<string | null>(null)
 
   const refreshProfile = useCallback(async () => {
     if (!user?.id) {
       setProfile(null)
       setProfileError(null)
+      profileUserIdRef.current = null
       return
     }
 
     const { profile: nextProfile, error } = await fetchProfile(user.id)
+    profileUserIdRef.current = user.id
     setProfile(nextProfile)
     setProfileError(error)
   }, [user?.id])
@@ -89,9 +94,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let mounted = true
 
-    const loadProfile = async (userId: string) => {
+    const applyUser = (nextUser: User | null) => {
+      const currentUser = currentUserRef.current
+      currentUserRef.current = nextUser
+
+      if (!currentUser && !nextUser) return
+      if (currentUser?.id === nextUser?.id && currentUser?.email === nextUser?.email) return
+
+      setUser(nextUser)
+    }
+
+    const loadProfile = async (userId: string, force = false) => {
+      if (!force && profileUserIdRef.current === userId) return
+
       const profileResult = await fetchProfile(userId)
       if (!mounted) return
+      profileUserIdRef.current = userId
       setProfile(profileResult.profile)
       setProfileError(profileResult.error)
     }
@@ -105,11 +123,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const nextUser = nextSession?.user ?? null
         primeAuthSession(nextSession)
         setSession(nextSession)
-        setUser(nextUser)
+        applyUser(nextUser)
 
         if (nextUser?.id) {
           void loadProfile(nextUser.id)
         } else {
+          profileUserIdRef.current = null
           setProfile(null)
           setProfileError(null)
         }
@@ -125,21 +144,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     init()
 
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return
       const nextUser = nextSession?.user ?? null
 
       primeAuthSession(nextSession)
       setSession(nextSession)
-      setUser(nextUser)
+      applyUser(nextUser)
 
       if (!nextUser?.id) {
+        profileUserIdRef.current = null
         setProfile(null)
         setProfileError(null)
         return
       }
 
-      void loadProfile(nextUser.id)
+      void loadProfile(nextUser.id, _event === 'USER_UPDATED')
     })
 
     return () => {

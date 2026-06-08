@@ -35,6 +35,31 @@ type DeckRow = {
   submitted_by_user_id?: string | null
 }
 
+function getVisionMimeType(deck: DeckRow): string {
+  if (deck.content_type === 'image') {
+    const lower = deck.file_url.toLowerCase()
+    if (lower.includes('.jpg') || lower.includes('.jpeg')) return 'image/jpeg'
+    if (lower.includes('.webp')) return 'image/webp'
+    return 'image/png'
+  }
+
+  return 'application/pdf'
+}
+
+function getVisionDisplayName(deck: DeckRow): string {
+  if (deck.content_type === 'image') {
+    const lower = deck.file_url.toLowerCase()
+    const extension = lower.includes('.jpg') || lower.includes('.jpeg')
+      ? 'jpg'
+      : lower.includes('.webp')
+        ? 'webp'
+        : 'png'
+    return `version-${deck.deck_id}.${extension}`
+  }
+
+  return `version-${deck.deck_id}.pdf`
+}
+
 async function getAgentEvaluationSettings(
   ownerUserId: string | null | undefined,
   teamId: string,
@@ -96,7 +121,11 @@ async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<D
       }
     }
 
-    return readDeckWithVision({ fileUrl: deck.file_url, displayName: `version-${deck.deck_id}.pdf` })
+    return readDeckWithVision({
+      fileUrl: deck.file_url,
+      displayName: getVisionDisplayName(deck),
+      mimeType: getVisionMimeType(deck),
+    })
   }
 
   // For video decks, pull the existing analysis. If not ready, run the pipeline inline.

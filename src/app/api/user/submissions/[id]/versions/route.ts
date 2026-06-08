@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName, getNextVersionName, normalizeVersionName } from '@/lib/versions/version-format'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -31,7 +32,7 @@ export async function GET(
 
     const { data: versions, error } = await db
       .from('decks')
-      .select('deck_id, branch_name, branch_notes, branch_order, status, file_url, created_at, requested_evaluation_mode')
+      .select('deck_id, branch_name, branch_notes, branch_order, status, file_url, content_type, source_type, created_at, requested_evaluation_mode')
       .eq('team_id', id)
       .eq('submitted_by_user_id', auth.user.id)
       .order('branch_order', { ascending: true })
@@ -49,6 +50,8 @@ export async function GET(
         order: version.branch_order,
         status: version.status,
         file_url: version.file_url,
+        content_type: version.content_type,
+        source_type: version.source_type,
         requested_evaluation_mode: version.requested_evaluation_mode,
         created_at: version.created_at,
       })),
@@ -72,6 +75,7 @@ export async function POST(
     const fileUrl = typeof body?.file_url === 'string' ? body.file_url.trim() : ''
     const notes = typeof body?.notes === 'string' && body.notes.trim() ? body.notes.trim() : null
     const requestMode = isRequestMode(body?.requested_evaluation_mode) ? body.requested_evaluation_mode : 'ai'
+    const contentType = parseDeckContentType(body?.content_type)
 
     if (!fileUrl) {
       return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
@@ -136,7 +140,7 @@ export async function POST(
         branch_notes: notes,
         branch_order: versionOrder,
         branch_created_from_deck_id: sourceVersion,
-        content_type: 'pdf',
+        content_type: contentType === 'video' ? 'pdf' : contentType,
         source_type: 'upload',
         cohort_id: cohortId,
       })

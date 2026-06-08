@@ -10,7 +10,7 @@ export interface Team {
 export type ComparisonTrack = 'AI' | 'Med' | 'Others'
 export type JudgeAssignmentMode = 'fixed' | 'flexible' | 'all'
 export type JudgeAuthoringMode = 'form' | 'prompt'
-export type DeckContentType = 'pdf' | 'video'
+export type DeckContentType = 'pdf' | 'image' | 'video'
 export type DeckSourceType = 'upload' | 'external_url'
 export type VideoAnalysisStatus = 'queued' | 'processing' | 'completed' | 'failed'
 export type VideoProvider = 'youtube' | 'loom' | 'vimeo' | 'direct' | 'generic'

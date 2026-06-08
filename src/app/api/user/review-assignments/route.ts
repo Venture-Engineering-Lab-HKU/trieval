@@ -46,6 +46,8 @@ export async function GET(request: NextRequest) {
           version,
           status,
           file_url,
+          content_type,
+          source_type,
           requested_evaluation_mode,
           created_at,
           teams (

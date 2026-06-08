@@ -31,6 +31,8 @@ async function resolveAssignment(
         branch_order,
         status,
         file_url,
+        content_type,
+        source_type,
         requested_evaluation_mode,
         teams (
           team_name

@@ -16,6 +16,8 @@ import { PageLoader } from '@/components/page-loader'
 import { CohortSelector } from '@/components/cohort-selector'
 import { useAuth } from '@/components/auth-provider'
 import { getNextVersionName } from '@/lib/versions/version-format'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
+import type { DeckContentType } from '@/lib/types'
 import {
   SubmissionFormSection,
   SubmissionUploadDropzone,
@@ -30,6 +32,7 @@ type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
 type PdfQueueItem = {
   id: string
   file: File
+  contentType: Extract<DeckContentType, 'pdf' | 'image'>
   submissionName: string
   sourceLabel: string
   status: UploadStatus
@@ -53,18 +56,14 @@ function inferSubmissionName(fileName: string) {
     .trim()
 }
 
-function isPdf(file: File) {
-  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
-}
-
 function formatFileSize(file: File) {
   return `${(file.size / 1024 / 1024).toFixed(2)} MB`
 }
 
-function buildStoragePath(teamId: string, file: File, index: number, versionOrder: number) {
-  const extension = file.name.split('.').pop()?.toLowerCase() || 'pdf'
-  const baseName = file.name.replace(/\.[^.]+$/, '')
-  return `admin-uploads/pdfs/${teamId}-v${versionOrder}-${Date.now()}-${index}-${safeFilePart(baseName)}.${extension}`
+function buildStoragePath(teamId: string, item: PdfQueueItem, index: number, versionOrder: number) {
+  const extension = item.file.name.split('.').pop()?.toLowerCase() || (item.contentType === 'image' ? 'png' : 'pdf')
+  const baseName = item.file.name.replace(/\.[^.]+$/, '')
+  return `admin-uploads/${item.contentType}s/${teamId}-v${versionOrder}-${Date.now()}-${index}-${safeFilePart(baseName)}.${extension}`
 }
 
 export default function UploadPage() {
@@ -112,29 +111,35 @@ export default function UploadPage() {
   const appendFiles = (files: FileList | null) => {
     if (!files) return
 
-    const pdfFiles = Array.from(files).filter(isPdf)
-    if (pdfFiles.length === 0) {
-      toast.error('Choose PDF files')
+    const supportedFiles = Array.from(files)
+      .map((file) => ({ file, contentType: resolveFileContentType(file) }))
+      .filter((item): item is { file: File; contentType: Extract<DeckContentType, 'pdf' | 'image'> } =>
+        item.contentType === 'pdf' || item.contentType === 'image'
+      )
+
+    if (supportedFiles.length === 0) {
+      toast.error('Choose PDF or image files')
       return
     }
 
-    if (pdfFiles.length < files.length) {
-      toast('Non-PDF files were skipped')
+    if (supportedFiles.length < files.length) {
+      toast('Unsupported files were skipped')
     }
 
     const existing = new Set(queue.map((item) => fileFingerprint(item.file)))
-    const newItems = pdfFiles
-      .filter((file) => !existing.has(fileFingerprint(file)))
-      .map((file, index): PdfQueueItem => ({
-        id: `${fileFingerprint(file)}-${Date.now()}-${index}`,
-        file,
-        submissionName: inferSubmissionName(file.name),
-        sourceLabel: file.name,
+    const newItems = supportedFiles
+      .filter((item) => !existing.has(fileFingerprint(item.file)))
+      .map((item, index): PdfQueueItem => ({
+        id: `${fileFingerprint(item.file)}-${Date.now()}-${index}`,
+        file: item.file,
+        contentType: item.contentType,
+        submissionName: inferSubmissionName(item.file.name),
+        sourceLabel: item.file.name,
         status: 'pending',
       }))
 
     if (newItems.length === 0) {
-      toast.error('These PDFs are already in the queue')
+      toast.error('These files are already in the queue')
       return
     }
 
@@ -234,7 +239,7 @@ export default function UploadPage() {
     teamCache.set(submissionName, teamId)
 
     const versionMetadata = await getNextVersionMetadata(teamId)
-    const storagePath = buildStoragePath(teamId, item.file, index, versionMetadata.branchOrder)
+    const storagePath = buildStoragePath(teamId, item, index, versionMetadata.branchOrder)
 
     const { error: uploadError } = await supabase.storage
       .from('pitch-decks')
@@ -260,7 +265,7 @@ export default function UploadPage() {
         status: 'uploaded',
         requested_evaluation_mode: 'ai',
         enable_visual_analysis: false,
-        content_type: 'pdf',
+        content_type: item.contentType,
         source_type: 'upload',
         cohort_id: cohortId ?? null,
       })
@@ -271,11 +276,13 @@ export default function UploadPage() {
       throw new Error(deckError?.message || 'Could not create submission')
     }
 
-    authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
-      method: 'POST',
-    }).catch((error) => {
-      console.error(`Background extraction failed for ${deck.deck_id}:`, error)
-    })
+    if (item.contentType === 'pdf') {
+      authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
+        method: 'POST',
+      }).catch((error) => {
+        console.error(`Background extraction failed for ${deck.deck_id}:`, error)
+      })
+    }
 
     return deck.deck_id
   }
@@ -284,7 +291,7 @@ export default function UploadPage() {
     event.preventDefault()
 
     if (queue.length === 0) {
-      toast.error('Add at least one PDF')
+      toast.error('Add at least one PDF or image')
       return
     }
 
@@ -294,7 +301,7 @@ export default function UploadPage() {
     }
 
     if (!isSuperAdmin && !cohortId) {
-      toast.error('Create or select a team before uploading PDFs')
+      toast.error('Create or select a team before uploading files')
       return
     }
 
@@ -359,14 +366,14 @@ export default function UploadPage() {
       sidebar={
         <SubmissionWizardSidebar
           eyebrow={uploadScopeLabel}
-          title={isSuperAdmin ? 'Add pitch PDFs for testing or operations.' : 'Upload pitch PDFs for your team.'}
+          title={isSuperAdmin ? 'Add PDFs or images for testing or operations.' : 'Upload PDFs or images for your team.'}
           description={
             isSuperAdmin
-              ? 'Admin upload is for controlled intake. Add one PDF to test the evaluation path, or add multiple PDFs when preparing a batch.'
-              : 'Create one or more submissions inside a managed team. Team rubric and settings apply to every uploaded PDF.'
+              ? 'Admin upload is for controlled intake. Add one file to test the evaluation path, or add multiple files when preparing a batch.'
+              : 'Create one or more submissions inside a managed team. Team rubric and settings apply to every uploaded file.'
           }
           steps={[
-            { label: 'Choose PDF files', detail: 'Select one or many source files for intake.' },
+            { label: 'Choose files', detail: 'Select one or many PDF/image source files for intake.' },
             { label: 'Confirm submission names', detail: 'Each file becomes a named submission or next version.' },
             { label: 'Create records and extract text', detail: 'The system stores the file and prepares it for evaluation.' },
           ]}
@@ -374,12 +381,12 @@ export default function UploadPage() {
       }
     >
       <SubmissionWizardSurface
-        eyebrow="PDF upload"
+        eyebrow="File upload"
         title={isSuperAdmin ? 'Create admin submissions' : 'Create team submissions'}
         description={
           isSuperAdmin
-            ? 'This page creates PDF submissions for admin intake, demo preparation, and evaluation testing.'
-            : 'Upload PDFs on behalf of entrepreneurs in your selected team.'
+            ? 'This page creates PDF or image submissions for admin intake, demo preparation, and evaluation testing.'
+            : 'Upload PDFs or images on behalf of users in your selected team.'
         }
         actions={
           <SubmissionWizardStats
@@ -395,15 +402,15 @@ export default function UploadPage() {
               <input
                 ref={inputRef}
                 type="file"
-                accept="application/pdf,.pdf"
+                accept={DOCUMENT_UPLOAD_ACCEPT}
                 multiple
                 className="hidden"
                 onChange={(event) => appendFiles(event.target.files)}
               />
 
               <SubmissionUploadDropzone
-                title="Choose PDF files"
-                description="Select one PDF for a test upload or multiple PDFs for an admin intake batch."
+                title="Choose files"
+                description="Select one PDF/image for a test upload or multiple files for an admin intake batch."
                 onClick={() => inputRef.current?.click()}
               />
 
@@ -428,13 +435,13 @@ export default function UploadPage() {
 
               <SubmissionFormSection
                 title="Admin notes"
-                description="Optional internal context for these uploaded PDFs."
+                description="Optional internal context for these uploaded files."
               >
                 <Textarea
                   id="admin-notes"
                   value={defaultNotes}
                   onChange={(event) => setDefaultNotes(event.target.value)}
-                  placeholder="Optional internal context for these uploaded PDFs."
+                  placeholder="Optional internal context for these uploaded files."
                   aria-label="Admin notes"
                   rows={3}
                   className="rounded-[24px] px-5 py-4 text-base font-semibold"
@@ -469,7 +476,7 @@ export default function UploadPage() {
                         <div className="space-y-3">
                           <div className="flex min-w-0 items-center gap-3">
                             <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
-                              PDF
+                              {materialTitle(item.contentType)}
                             </Badge>
                             <span className="truncate text-sm font-bold text-[#454745]">
                               {item.sourceLabel} · {formatFileSize(item.file)}

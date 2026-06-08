@@ -14,6 +14,7 @@ import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { formatEvaluationMode } from '@/lib/branches'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import {
   SubmissionFormSection,
@@ -224,15 +225,20 @@ export default function UserSubmissionDetailsPage({
       return
     }
     if (!branchFile) {
-      toast.error('Choose a PDF')
+      toast.error('Choose a PDF or image file')
       return
     }
 
     setAddingBranch(true)
     try {
-      const extension = branchFile.name.split('.').pop() || 'pdf'
+      const contentType = resolveFileContentType(branchFile)
+      if (contentType !== 'pdf' && contentType !== 'image') {
+        toast.error('Choose a PDF or image file')
+        return
+      }
+      const extension = branchFile.name.split('.').pop() || (contentType === 'image' ? 'png' : 'pdf')
       const baseName = branchFile.name.replace(`.${extension}`, '')
-      const fileName = `customer-versions/${resolvedParams.id}/${Date.now()}-${safeFilePart(baseName)}.${extension}`
+      const fileName = `customer-versions/${resolvedParams.id}/${contentType}s/${Date.now()}-${safeFilePart(baseName)}.${extension}`
 
       const { error: uploadError } = await supabase.storage
         .from('pitch-decks')
@@ -249,12 +255,13 @@ export default function UserSubmissionDetailsPage({
       const response = await authFetch(`/api/user/submissions/${resolvedParams.id}/versions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          version_name: branchName.trim(),
-          notes: branchNotes.trim() || null,
-          file_url: urlData.publicUrl,
-          requested_evaluation_mode: 'ai',
-        }),
+          body: JSON.stringify({
+            version_name: branchName.trim(),
+            notes: branchNotes.trim() || null,
+            file_url: urlData.publicUrl,
+            content_type: contentType,
+            requested_evaluation_mode: 'ai',
+          }),
       })
 
       if (!response.ok) {
@@ -647,21 +654,21 @@ function AddFilePanel({
           </SubmissionFormSection>
 
           <SubmissionFormSection
-            title="Revised PDF"
-            description="Upload the updated version of the pitch deck."
+            title="Revised file"
+            description="Upload the updated PDF or image version."
           >
             <input
               ref={inputRef}
               type="file"
-              accept="application/pdf,.pdf"
+              accept={DOCUMENT_UPLOAD_ACCEPT}
               className="hidden"
               onChange={(e) => onFileChange(e.target.files?.[0] || null)}
             />
             <SubmissionUploadDropzone
-              title="Choose a PDF"
-              actionLabel="Choose PDF"
+              title="Choose a file"
+              actionLabel="Choose file"
               fileLabel={branchFile ? branchFile.name : undefined}
-              description={branchFile ? `${(branchFile.size / 1024 / 1024).toFixed(2)} MB` : 'Upload the updated pitch deck file.'}
+              description={branchFile ? `${materialTitle(resolveFileContentType(branchFile))} · ${(branchFile.size / 1024 / 1024).toFixed(2)} MB` : 'Upload the updated PDF or image file.'}
               onClick={() => inputRef.current?.click()}
             />
           </SubmissionFormSection>

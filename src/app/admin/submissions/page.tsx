@@ -22,9 +22,10 @@ import {
 } from '@/components/submissions-overview'
 import { formatVersionName, formatVersionStatus } from '@/lib/versions/version-format'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+import { materialTitle } from '@/lib/materials'
 
 type ReviewMode = 'ai' | 'human' | 'hybrid'
-type MaterialType = 'pdf' | 'video'
+type MaterialType = 'pdf' | 'image' | 'video'
 type SourceType = 'upload' | 'external_url'
 
 interface DeckWithTeamAndScore {
@@ -72,7 +73,7 @@ function formatReviewMode(mode?: ReviewMode | null) {
 
 function formatMaterial(contentType?: MaterialType | null, sourceType?: SourceType | null) {
   if (contentType === 'video') return sourceType === 'external_url' ? 'Video link' : 'Video'
-  return 'PDF'
+  return materialTitle(contentType)
 }
 
 function supportsAiAssignment(mode?: ReviewMode | null) {

@@ -11,6 +11,7 @@ import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
+import { resolveFileContentType } from '@/lib/materials'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -74,6 +75,7 @@ function preferredJudgeIds(judges: JudgeOption[]): string[] {
 export default function UserNewSubmissionPage() {
   const router = useRouter()
   const { loading: authLoading, user } = useAuth()
+  const userId = user?.id ?? null
 
   const [phase, setPhase] = useState<Phase>('form')
 
@@ -111,7 +113,7 @@ export default function UserNewSubmissionPage() {
     : null
 
   useEffect(() => {
-    if (phase !== 'setup' || !user) return
+    if (phase !== 'setup' || !userId) return
     const reviewerUrl = selectedTeamId !== 'independent'
       ? `/api/user/reviewers?cohort_id=${encodeURIComponent(selectedTeamId)}`
       : '/api/user/reviewers'
@@ -127,7 +129,7 @@ export default function UserNewSubmissionPage() {
         }
       })
       .catch(() => setJudges([]))
-  }, [phase, selectedTeamId, user])
+  }, [phase, selectedTeamId, userId])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -156,7 +158,7 @@ export default function UserNewSubmissionPage() {
 
   useEffect(() => {
     if (authLoading) return
-    if (!user) {
+    if (!userId) {
       router.replace('/auth/login')
       return
     }
@@ -174,7 +176,7 @@ export default function UserNewSubmissionPage() {
         }
       })
       .catch(() => setTeamContexts([]))
-  }, [authLoading, router, user])
+  }, [authLoading, router, userId])
 
   useEffect(() => {
     if (lockedMode) {
@@ -185,7 +187,7 @@ export default function UserNewSubmissionPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (shelfItems.length === 0) { toast.error('Add at least one pitch file or link'); return }
+    if (shelfItems.length === 0) { toast.error('Add at least one file or link'); return }
 
     setSubmitting(true)
     let firstSubmissionId: string | null = null
@@ -203,17 +205,21 @@ export default function UserNewSubmissionPage() {
           request_notes: null,
         }
 
-        if (item.kind === 'pdf-file') {
+        if (item.kind === 'pdf-file' || item.kind === 'image-file') {
+          const contentType = resolveFileContentType(item.file)
+          if (contentType !== 'pdf' && contentType !== 'image') {
+            throw new Error('Unsupported file type')
+          }
           const ext = item.file.name.split('.').pop() || 'pdf'
           const base = item.file.name.replace(`.${ext}`, '')
-          const fileName = `customer-submissions/${Date.now()}-${safeFilePart(base)}.${ext}`
+          const fileName = `customer-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`
           const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
           if (uploadError) throw new Error(uploadError.message || 'Upload failed')
           const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(fileName)
           const res = await authFetch('/api/user/submissions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...common, file_url: urlData.publicUrl }),
+            body: JSON.stringify({ ...common, file_url: urlData.publicUrl, content_type: contentType }),
           })
           if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
           const p = await res.json()
@@ -272,11 +278,11 @@ export default function UserNewSubmissionPage() {
           const exampleUrl = item.fileUrl.startsWith('http')
             ? item.fileUrl
             : `${window.location.origin}${item.fileUrl}`
-          if (item.contentType === 'pdf') {
+          if (item.contentType === 'pdf' || item.contentType === 'image') {
             const res = await authFetch('/api/user/submissions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...common, file_url: exampleUrl }),
+              body: JSON.stringify({ ...common, file_url: exampleUrl, content_type: item.contentType }),
             })
             if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
             const p = await res.json()

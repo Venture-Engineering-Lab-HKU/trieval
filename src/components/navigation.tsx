@@ -44,6 +44,7 @@ export function Navigation() {
   const router = useRouter()
   const pathname = usePathname()
   const { loading, user, profile } = useAuth()
+  const userId = user?.id ?? null
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showHumanReview, setShowHumanReview] = useState(false)
   const publicRoute = isPublicAuthRoute(pathname)
@@ -57,7 +58,7 @@ export function Navigation() {
   )
 
   useEffect(() => {
-    if (loading || !user || !profile || isAdminUser) {
+    if (loading || !userId || !profile || isAdminUser) {
       setShowHumanReview(false)
       return
     }
@@ -87,7 +88,7 @@ export function Navigation() {
     return () => {
       mounted = false
     }
-  }, [isAdminUser, loading, profile, user])
+  }, [isAdminUser, loading, profile, userId])
 
   const userNavItems = useMemo(() => {
     if (!showHumanReview) return baseUserNavItems

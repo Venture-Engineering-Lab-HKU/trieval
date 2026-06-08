@@ -1,17 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Eye, FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
+import { Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/comparison-group-submissions'
+import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/materials'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ShelfItem =
   | { kind: 'pdf-file'; id: string; file: File }
+  | { kind: 'image-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
   | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
-  | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'video' }
+  | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'image' | 'video' }
 
 type ExtractionState =
   | { phase: 'idle' }
@@ -47,7 +49,7 @@ async function fetchOEmbedTitle(url: string, provider: 'youtube' | 'loom'): Prom
 }
 
 export function getShelfItemName(item: ShelfItem): string {
-  if (item.kind === 'pdf-file' || item.kind === 'video-file') {
+  if (item.kind === 'pdf-file' || item.kind === 'image-file' || item.kind === 'video-file') {
     return sanitizeTeamName(item.file.name)
   }
   if (item.kind === 'example') {
@@ -132,6 +134,12 @@ function ShelfItemCard({
     sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
     badgeLabel = 'PDF'
     badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+  } else if (item.kind === 'image-file') {
+    icon = <ImageIcon className="size-4 text-[#163300]" />
+    label = item.file.name
+    sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
+    badgeLabel = 'Image'
+    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
   } else if (item.kind === 'video-file') {
     icon = <Film className="size-4 text-[#163300]" />
     label = item.file.name
@@ -165,12 +173,14 @@ function ShelfItemCard({
     icon =
       item.contentType === 'pdf' ? (
         <FileText className="size-4 text-[#163300]" />
+      ) : item.contentType === 'image' ? (
+        <ImageIcon className="size-4 text-[#163300]" />
       ) : (
         <Film className="size-4 text-[#163300]" />
       )
     label = item.name
     sub = item.fileUrl
-    badgeLabel = 'Example'
+    badgeLabel = item.contentType === 'image' ? 'Image example' : 'Example'
     badgeClass = 'bg-amber-50 text-amber-700'
   }
 
@@ -313,10 +323,12 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
 
     for (const file of fileArray) {
       const id = uid()
-      const ext = file.name.split('.').pop()?.toLowerCase() || ''
-      if (ext === 'pdf' || file.type === 'application/pdf') {
+      const contentType = resolveFileContentType(file)
+      if (contentType === 'pdf') {
         newItems.push({ kind: 'pdf-file', id, file })
-      } else if (['mp4', 'mov', 'webm'].includes(ext) || file.type.startsWith('video/')) {
+      } else if (contentType === 'image') {
+        newItems.push({ kind: 'image-file', id, file })
+      } else if (contentType === 'video') {
         newItems.push({ kind: 'video-file', id, file, audioBlob: null })
         videoQueue.push({ id, file })
       }
@@ -372,7 +384,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
         }
       `}</style>
 
-      {/* PDF preview modal */}
+      {/* File preview modal */}
       {previewUrl && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
@@ -384,8 +396,12 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-6 py-4">
-              <div className="flex items-center gap-2">
-                <FileText className="size-4 text-[#163300]" />
+              <div className="flex min-w-0 items-center gap-2">
+                {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+                  <ImageIcon className="size-4 shrink-0 text-[#163300]" />
+                ) : (
+                  <FileText className="size-4 shrink-0 text-[#163300]" />
+                )}
                 <span className="text-sm font-black text-[#0e0f0c]">{previewName}</span>
               </div>
               <button
@@ -397,11 +413,18 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
                 <X className="size-4" />
               </button>
             </div>
-            <iframe
-              src={previewUrl}
-              className="flex-1 w-full"
-              title={previewName}
-            />
+            {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+              <div className="flex min-h-0 flex-1 items-center justify-center bg-[#0e0f0c] p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
+              </div>
+            ) : (
+              <iframe
+                src={previewUrl}
+                className="flex-1 w-full"
+                title={previewName}
+              />
+            )}
           </div>
         </div>
       )}
@@ -450,7 +473,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".pdf,application/pdf,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+                accept={SUBMISSION_UPLOAD_ACCEPT}
                 multiple
                 className="hidden"
                 onChange={(e) => {
@@ -472,7 +495,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
                 </div>
                 <div>
                   <p className="text-sm font-black text-[#0e0f0c]">Click to choose or drag files here</p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#454745]">PDF · MP4 · MOV · WEBM</p>
+                  <p className="mt-0.5 text-xs font-semibold text-[#454745]">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
                 </div>
               </button>
             </>

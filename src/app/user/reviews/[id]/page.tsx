@@ -20,6 +20,7 @@ import {
 import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
+import { isImageContentType, materialTitle } from '@/lib/materials'
 import { toast } from 'sonner'
 
 type AssignmentPayload = {
@@ -33,6 +34,7 @@ type AssignmentPayload = {
         version: 'before' | 'after'
         status: string
         file_url?: string
+        content_type?: string | null
         requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
         teams: { team_name: string } | { team_name: string }[]
       }
@@ -41,6 +43,7 @@ type AssignmentPayload = {
         version: 'before' | 'after'
         status: string
         file_url?: string
+        content_type?: string | null
         requested_evaluation_mode?: 'ai' | 'human' | 'hybrid'
         teams: { team_name: string } | { team_name: string }[]
       }[]
@@ -302,7 +305,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             {deck.file_url ? (
               <Button asChild variant="outline" className="rounded-full">
                 <a href={deck.file_url} target="_blank" rel="noreferrer">
-                  Open deck PDF
+                  Open {materialTitle(deck.content_type)}
                 </a>
               </Button>
             ) : null}
@@ -318,20 +321,29 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
       <div className="grid gap-5 xl:grid-cols-[minmax(420px,0.9fr)_minmax(0,1.1fr)]">
         <section className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white">
           <div className="border-b border-[rgba(14,15,12,0.10)] px-5 py-4">
-            <h2 className="text-xl font-black">Pitch PDF</h2>
+            <h2 className="text-xl font-black">Submission {materialTitle(deck.content_type)}</h2>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
-              Review the source deck alongside the scoring form.
+              Review the source file alongside the scoring form.
             </p>
           </div>
-          {deck.file_url ? (
+          {deck.file_url && isImageContentType(deck.content_type) ? (
+            <div className="flex h-[760px] items-center justify-center bg-[#0e0f0c] p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={deck.file_url}
+                alt={`${getTeamName(deck.teams)} submission image`}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          ) : deck.file_url ? (
             <iframe
               src={deck.file_url}
-              title="Pitch deck PDF"
+              title="Submission PDF"
               className="h-[760px] w-full bg-[#fbfcf8]"
             />
           ) : (
             <div className="grid h-[520px] place-items-center p-8 text-center">
-              <p className="text-sm font-semibold text-[#454745]">A deck file is not attached to this assignment.</p>
+              <p className="text-sm font-semibold text-[#454745]">A submission file is not attached to this assignment.</p>
             </div>
           )}
         </section>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { normalizeBranchName } from '@/lib/branches'
+import { parseDeckContentType } from '@/lib/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
@@ -24,6 +25,7 @@ export async function POST(
     const requestMode = isRequestMode(body?.requested_evaluation_mode)
       ? body.requested_evaluation_mode
       : 'ai'
+    const contentType = parseDeckContentType(body?.content_type)
     const notes = typeof body?.branch_notes === 'string' && body.branch_notes.trim()
       ? body.branch_notes.trim()
       : null
@@ -75,7 +77,7 @@ export async function POST(
         branch_notes: notes,
         branch_order: branchOrder,
         branch_created_from_deck_id: sourceBranch?.deck_id || null,
-        content_type: 'pdf',
+        content_type: contentType === 'video' ? 'pdf' : contentType,
         source_type: 'upload',
       })
       .select('deck_id')

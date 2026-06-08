@@ -5,7 +5,7 @@ import type { ModalOcrResponse } from './types'
 type DeckForOcr = {
   deck_id: string
   file_url: string
-  content_type?: 'pdf' | 'video' | null
+  content_type?: 'pdf' | 'image' | 'video' | null
   extracted_text?: string | null
 }
 

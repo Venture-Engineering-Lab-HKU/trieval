@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Download, FileText, Layers3, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Image as ImageIcon, Layers3, UsersRound, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -9,6 +9,7 @@ import type { CustomerEvaluationMode } from '@/lib/branches'
 import type { EvaluationMetric } from '@/lib/types'
 import { formatBranchStatus } from '@/lib/branches'
 import { detectVideoProvider } from '@/lib/video-utils'
+import { isImageContentType, materialDownloadName, materialTitle } from '@/lib/materials'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
@@ -418,12 +419,18 @@ export function DeckModal({
   const hostedVideoEmbedUrl = getHostedVideoEmbedUrl(branch?.file_url)
   const videoProvider = branch?.file_url ? detectVideoProvider(branch.file_url) : 'generic'
   const isVideo = branch?.content_type === 'video' || hostedVideoEmbedUrl !== null
+  const isImage = isImageContentType(branch?.content_type)
   const needsObjectPreview = Boolean(branch?.file_url) && (!isVideo || hostedVideoEmbedUrl === null)
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null)
   const [objectPreviewState, setObjectPreviewState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
-  const fileName = branch ? `${safeFilePart(branch.branch_name || 'pitch-deck')}.pdf` : 'pitch-deck.pdf'
-  const pdfEmbedUrl = !isVideo
+  const fileName = branch
+    ? materialDownloadName(safeFilePart(branch.branch_name || 'submission'), branch.content_type)
+    : 'submission.pdf'
+  const pdfEmbedUrl = !isVideo && !isImage
     ? deckEmbedUrl(objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url : null))
+    : null
+  const imagePreviewUrl = isImage
+    ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
     : null
   const directVideoUrl = isVideo && hostedVideoEmbedUrl === null
     ? objectPreviewUrl || (objectPreviewState === 'error' ? branch?.file_url || null : null)
@@ -477,8 +484,14 @@ export function DeckModal({
         <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <FileText className="size-5 text-[#454745]" />
-              <h2 className="truncate text-2xl font-black">{isVideo ? 'Pitch video' : 'Deck preview'}</h2>
+              {isImage ? (
+                <ImageIcon className="size-5 text-[#454745]" />
+              ) : (
+                <FileText className="size-5 text-[#454745]" />
+              )}
+              <h2 className="truncate text-2xl font-black">
+                {isVideo ? 'Video preview' : `${materialTitle(branch?.content_type)} preview`}
+              </h2>
             </div>
             <p className="mt-1 truncate text-sm font-semibold text-[#454745]">
               {branch?.branch_name || 'Selected version'}
@@ -546,11 +559,22 @@ export function DeckModal({
               )}
             </div>
           </div>
+        ) : imagePreviewUrl ? (
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
+            <div className="flex h-[72vh] min-h-[520px] items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-[#111]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imagePreviewUrl}
+                alt={`${branch?.branch_name || 'Submission'} image preview`}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
         ) : pdfEmbedUrl ? (
           <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
             <div className="h-[72vh] min-h-[520px] overflow-hidden rounded-[24px] border border-white/10 bg-[#fbfcf8]">
               <iframe
-                title={`${branch?.branch_name || 'Pitch'} deck preview`}
+                title={`${branch?.branch_name || 'Submission'} PDF preview`}
                 src={pdfEmbedUrl}
                 className="h-full w-full border-0 bg-[#fbfcf8]"
               />
@@ -558,11 +582,11 @@ export function DeckModal({
           </div>
         ) : objectPreviewState === 'loading' ? (
           <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
-            Loading deck preview…
+            Loading {materialTitle(branch?.content_type).toLowerCase()} preview…
           </div>
         ) : (
           <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
-            {isVideo ? 'Video preview not available.' : 'No PDF is attached to this version.'}
+            {isVideo ? 'Video preview not available.' : `No ${materialTitle(branch?.content_type).toLowerCase()} is attached to this version.`}
           </div>
         )}
       </div>

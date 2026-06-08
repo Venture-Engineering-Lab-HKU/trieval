@@ -213,12 +213,13 @@ function WorkItem({
 export default function UserWorkspacePage() {
   const router = useRouter()
   const { loading: authLoading, user } = useAuth()
+  const userId = user?.id ?? null
   const [data, setData] = useState<DashboardData>(emptyDashboard)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (authLoading) return
-    if (!user) {
+    if (!userId) {
       router.replace('/auth/login')
       return
     }
@@ -263,7 +264,7 @@ export default function UserWorkspacePage() {
     return () => {
       mounted = false
     }
-  }, [authLoading, router, user])
+  }, [authLoading, router, userId])
 
   const stats = useMemo(() => {
     const versions = data.submissions.reduce((sum, item) => sum + item.branches.length, 0)

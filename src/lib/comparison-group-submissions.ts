@@ -1,5 +1,6 @@
 import { normalizeVideoUrl } from '@/lib/video-utils'
 import type { DeckContentType, DeckSourceType } from '@/lib/types'
+import { resolveFileContentType } from '@/lib/materials'
 
 export type UploadVersion = 'before' | 'after'
 export type SubmissionQueueStatus =
@@ -29,9 +30,6 @@ export type SubmissionQueueItem = {
   error?: string
 }
 
-const VIDEO_FILE_EXTENSION_REGEX = /\.(mp4|mov|webm|m4v)$/i
-const PDF_FILE_EXTENSION_REGEX = /\.pdf$/i
-
 export function getSubmissionFingerprint(file: File): string {
   return `${file.name}-${file.size}-${file.lastModified}`
 }
@@ -51,25 +49,11 @@ export function inferVersionFromFilename(filename: string): UploadVersion {
   return 'before'
 }
 
-function resolveContentType(file: File): DeckContentType | null {
-  const lowerName = file.name.toLowerCase()
-
-  if (file.type === 'application/pdf' || PDF_FILE_EXTENSION_REGEX.test(lowerName)) {
-    return 'pdf'
-  }
-
-  if (file.type.startsWith('video/') || VIDEO_FILE_EXTENSION_REGEX.test(lowerName)) {
-    return 'video'
-  }
-
-  return null
-}
-
 export function normalizeSubmissionFiles(files: FileList | null): SubmissionQueueItem[] {
   if (!files) return []
 
   return Array.from(files).flatMap((file, index): SubmissionQueueItem[] => {
-    const contentType = resolveContentType(file)
+    const contentType = resolveFileContentType(file)
     if (!contentType) return []
 
     return [{
