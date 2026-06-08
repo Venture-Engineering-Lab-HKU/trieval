@@ -135,6 +135,14 @@ function sanitizeSchema(schema: any): any {
   return cloned
 }
 
+function getMaxCompletionTokens(model: string): number {
+  const normalizedModel = model.toLowerCase()
+  if (normalizedModel === 'gpt-4' || normalizedModel.startsWith('gpt-3.5')) {
+    return 1200
+  }
+  return 2000
+}
+
 export async function evaluateWithOpenAI(
   prompt: string,
   model: string = 'gpt-4',
@@ -158,7 +166,7 @@ export async function evaluateWithOpenAI(
       }
     ],
     temperature: 0.7,
-    max_tokens: 1000
+    max_tokens: getMaxCompletionTokens(model)
   }
 
   if (schema && canUseStructuredOutputs) {

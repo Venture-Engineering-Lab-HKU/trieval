@@ -7,7 +7,8 @@
     "dev:turbo": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "evaluation:lab": "node scripts/evaluation-lab.mjs"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

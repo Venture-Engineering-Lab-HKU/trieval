@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
-import { INTERNAL_VISION_MODEL, REVIEWER_MODEL } from './constants'
+import { INTERNAL_VISION_MODEL } from './constants'
+import { resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import type {
   DeckEvidence,
   EvaluationJobSnapshot,
@@ -24,6 +25,8 @@ export async function createEvaluationJob(input: {
   settings: EffectiveEvaluationSettings
   selectedJudgeIds: string[]
 }): Promise<string> {
+  const reviewerProvider = resolveReviewerProvider(input.settings.default_llm_provider)
+
   const { data, error } = await input.db
     .from('evaluation_jobs')
     .insert({
@@ -42,7 +45,9 @@ export async function createEvaluationJob(input: {
       prompt_snapshot: input.settings.evaluation_prompt_template,
       model_snapshot: {
         deck_reader: INTERNAL_VISION_MODEL,
-        reviewer: REVIEWER_MODEL,
+        configured_reviewer_provider: input.settings.default_llm_provider,
+        reviewer_provider: reviewerProvider,
+        reviewer: resolveReviewerModel(reviewerProvider),
       },
     })
     .select('job_id')
