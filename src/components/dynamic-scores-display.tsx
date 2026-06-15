@@ -23,10 +23,7 @@ export function DynamicScoresDisplay({
   metricsConfig,
   legacyScores,
 }: DynamicScoresDisplayProps) {
-  const scaleMax =
-    metricsConfig && metricsConfig.length > 0
-      ? Math.max(...metricsConfig.map((m) => m.max_score ?? 7))
-      : 7
+  const scaleMax = 10
 
   // Determine if we should use dynamic scores or legacy scores
   const useDynamic = criterionScores && Object.keys(criterionScores).length > 0 && metricsConfig
@@ -104,7 +101,7 @@ export function DynamicScoresDisplay({
               <div className="text-xs text-slate-400 mb-2">{metric.weight}% weight</div>
               <div className="text-2xl font-bold" style={{ color: scoreColor }}>
                 {score.toFixed(1)}
-                <span className="text-sm text-slate-400">/{metric.max_score ?? scaleMax}</span>
+                <span className="text-sm text-slate-400">/{scaleMax}</span>
               </div>
             </div>
           )

@@ -7,6 +7,12 @@ const configDir = path.dirname(fileURLToPath(import.meta.url))
 const nextConfig: NextConfig = {
   // Prevent Next from inferring a parent workspace root when multiple lockfiles exist.
   outputFileTracingRoot: configDir,
+  experimental: {
+    // The app only uses the App Router. In production builds, Next can still
+    // pre-warm the Pages Router _document module; with an empty pages manifest
+    // that preload rejects during page-data collection.
+    appDocumentPreloading: false,
+  },
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
   serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
   // Exclude heavy packages from file tracing to prevent network timeouts during build.

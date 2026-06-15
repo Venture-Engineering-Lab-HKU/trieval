@@ -289,6 +289,8 @@ function buildReviewerResult(input: ReviewerBuildInput): ReviewerEvaluationResul
     pass_fail: passFail,
     recommend_vote: passFail ? 'Y' : 'N',
     criterion_scores: calibratedScores,
+    subscores: input.parsed.subscores,
+    evidence_ledger: input.parsed.evidence_ledger,
     criterion_reasoning:
       rawObject.criterion_reasoning && typeof rawObject.criterion_reasoning === 'object'
         ? rawObject.criterion_reasoning as Record<string, string>
@@ -302,6 +304,9 @@ function buildReviewerResult(input: ReviewerBuildInput): ReviewerEvaluationResul
     raw_response: {
       provider,
       model,
+      computed_from_subscores: Object.keys(input.parsed.subscores).length > 0,
+      subscores: input.parsed.subscores,
+      evidence_ledger: input.parsed.evidence_ledger,
       response: input.raw,
     },
   }

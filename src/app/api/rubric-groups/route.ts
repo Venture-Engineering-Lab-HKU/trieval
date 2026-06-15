@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
+import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
 
 /**
@@ -41,8 +42,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Group name is required' }, { status: 400 })
   }
 
-  const seedMetrics: EvaluationMetric[] = Array.isArray(metrics) ? metrics : []
+  const seedMetrics: EvaluationMetric[] = Array.isArray(metrics) ? normalizeEvaluationMetrics(metrics) : []
   const seedRejections: string[] = Array.isArray(rejection_reasons) ? rejection_reasons : []
+  if (seedMetrics.length > 0) {
+    const validation = validateMetrics(seedMetrics)
+    if (!validation.valid) {
+      return NextResponse.json({ error: validation.errors.join(', ') }, { status: 400 })
+    }
+  }
 
   const { data, error } = await db
     .from('rubric_groups')

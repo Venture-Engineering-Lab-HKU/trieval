@@ -77,24 +77,13 @@ async function fetchRubricGroup(
   }
 }
 
-function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): EvaluationMetric[] {
-  const metricIds = new Set(metrics.map((metric) => metric.id))
-  const isCurrentFourCriterionRubric =
-    metricIds.has('team_competency') &&
-    metricIds.has('innovativeness') &&
-    metricIds.has('business_development_potential') &&
-    (metricIds.has('research_development') || metricIds.has('research_and_development'))
-
-  const shouldNormalizeToZeroBasedTenPoint =
-    isCurrentFourCriterionRubric &&
-    metrics.every((metric) => (metric.max_score ?? 10) === 10) &&
-    metrics.every((metric) => (metric.min_score ?? 1) === 1)
-
-  if (!shouldNormalizeToZeroBasedTenPoint) {
-    return metrics
-  }
-
-  return metrics.map((metric) => ({ ...metric, min_score: 0 }))
+export function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): EvaluationMetric[] {
+  return metrics.map((metric) => ({
+    ...metric,
+    min_score: 1,
+    max_score: 10,
+    score_step: 0.1,
+  }))
 }
 
 export async function getEffectiveEvaluationSettings(
@@ -156,6 +145,7 @@ export async function updateUserSettings(
 ): Promise<{ success: boolean; error?: string }> {
   // Validate before updating
   if (updates.evaluation_metrics) {
+    updates.evaluation_metrics = normalizeEvaluationMetrics(updates.evaluation_metrics)
     const validation = validateMetrics(updates.evaluation_metrics)
     if (!validation.valid) {
       return { success: false, error: validation.errors.join(', ') }
@@ -205,6 +195,7 @@ export async function updateAdminEvaluationSettings(
   dbClient: SupabaseClient = supabase
 ): Promise<{ success: boolean; error?: string }> {
   if (updates.evaluation_metrics) {
+    updates.evaluation_metrics = normalizeEvaluationMetrics(updates.evaluation_metrics)
     const validation = validateMetrics(updates.evaluation_metrics)
     if (!validation.valid) {
       return { success: false, error: validation.errors.join(', ') }
@@ -305,20 +296,34 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
       errors.push(`Metric ${index + 1}: Order must be a number`)
     }
 
-    const minScore = metric.min_score ?? ((metric.max_score ?? 7) >= 10 ? 0 : 1)
-    const maxScore = metric.max_score ?? 7
-    if (minScore < 0 || maxScore <= minScore) {
-      errors.push(
-        `Metric ${index + 1}: Invalid score range (${minScore}-${maxScore})`
-      )
-    }
-
-    if (metric.score_step !== undefined) {
-      const scoreStep = Number(metric.score_step)
-      if (!Number.isFinite(scoreStep) || scoreStep <= 0 || scoreStep > maxScore - minScore) {
-        errors.push(
-          `Metric ${index + 1}: Score step must be greater than 0 and no larger than the score range`
-        )
+    if (metric.subcriteria !== undefined) {
+      if (!Array.isArray(metric.subcriteria)) {
+        errors.push(`Metric ${index + 1}: Subcriteria must be an array`)
+      } else if (metric.subcriteria.length > 12) {
+        errors.push(`Metric ${index + 1}: Maximum 12 subcriteria allowed`)
+      } else {
+        const subcriterionIds = new Set<string>()
+        metric.subcriteria.forEach((subcriterion, subIndex) => {
+          if (!subcriterion.id || subcriterion.id.trim() === '') {
+            errors.push(`Metric ${index + 1}, subcriterion ${subIndex + 1}: ID is required`)
+          }
+          if (subcriterion.id && subcriterionIds.has(subcriterion.id)) {
+            errors.push(`Metric ${index + 1}: Subcriterion IDs must be unique`)
+          }
+          if (subcriterion.id) subcriterionIds.add(subcriterion.id)
+          if (!subcriterion.name || subcriterion.name.trim() === '') {
+            errors.push(`Metric ${index + 1}, subcriterion ${subIndex + 1}: Name is required`)
+          }
+          if (!subcriterion.description || subcriterion.description.trim() === '') {
+            warnings.push(`Metric ${index + 1}, subcriterion ${subIndex + 1}: Description is recommended`)
+          }
+          if (subcriterion.weight !== undefined) {
+            const subWeight = Number(subcriterion.weight)
+            if (!Number.isFinite(subWeight) || subWeight < 0 || subWeight > 100) {
+              errors.push(`Metric ${index + 1}, subcriterion ${subIndex + 1}: Weight must be between 0 and 100`)
+            }
+          }
+        })
       }
     }
   })
@@ -423,8 +428,9 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Team capability, complementary skills, execution quality, and domain expertise',
         weight: 40,
         order: 1,
-        min_score: 0,
+        min_score: 1,
         max_score: 10,
+        score_step: 0.1,
       },
       {
         id: 'business_development_potential',
@@ -432,8 +438,9 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Market expansion potential, partnerships, GTM strength, and commercial viability',
         weight: 20,
         order: 2,
-        min_score: 0,
+        min_score: 1,
         max_score: 10,
+        score_step: 0.1,
       },
       {
         id: 'innovativeness',
@@ -441,8 +448,9 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Originality, differentiation, and defensibility of the idea or solution',
         weight: 25,
         order: 3,
-        min_score: 0,
+        min_score: 1,
         max_score: 10,
+        score_step: 0.1,
       },
       {
         id: 'research_and_development',
@@ -450,8 +458,9 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
         description: 'Technical depth, R&D maturity, and ability to sustain product improvement',
         weight: 15,
         order: 4,
-        min_score: 0,
+        min_score: 1,
         max_score: 10,
+        score_step: 0.1,
       },
     ],
     evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} at {{judge_firm}} with {{judge_years}} years of experience in venture capital.
@@ -460,7 +469,7 @@ Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
 Your investment focus: {{judge_investment_strategy}}
 
-Evaluate the following pitch deck on these criteria (use a 0-10 scale for each):
+Evaluate the following pitch deck on these criteria (use a 1-10 scale for each, with one decimal place when useful):
 
 {{criteria_list}}
 
@@ -471,8 +480,8 @@ Based on your analysis, provide a structured evaluation in the following JSON fo
 {{example_scores_json}}
 
 Important:
-- Each score must be between 0-10
-- Use the rubric's configured score increment; for 0-10 rubrics, one decimal place is allowed
+- Each score must be between 1-10
+- Use one decimal place when useful
 - Use the EXACT criterion IDs shown in the example above (not the criterion names)
 - Score each criterion independently; do not give similar scores across the board just because the deck feels generally good or generally weak
 - It is valid for one criterion to be 9-10 and another to be 3-5 for the same deck when the evidence differs

@@ -109,6 +109,22 @@ export interface EvaluationMetric {
   min_score?: number
   max_score?: number
   score_step?: number
+  subcriteria?: EvaluationSubcriterion[]
+  score_anchors?: EvaluationScoreAnchor[]
+  evidence_requirements?: string[]
+}
+
+export interface EvaluationSubcriterion {
+  id: string
+  name: string
+  description: string
+  weight?: number
+}
+
+export interface EvaluationScoreAnchor {
+  score: number
+  label: string
+  description: string
 }
 
 export interface UserSettings {

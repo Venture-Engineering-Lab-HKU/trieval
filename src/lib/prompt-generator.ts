@@ -1,34 +1,21 @@
-import { EvaluationMetric, Judge } from './types'
+import { EvaluationMetric, EvaluationSubcriterion, Judge } from './types'
 
-function getMetricRange(metric: EvaluationMetric): { min: number; max: number } {
-  const inferredMax = metric.max_score ?? 7
-  const min = metric.min_score ?? (inferredMax >= 10 ? 0 : 1)
-  const max = metric.max_score ?? 7 // Backward-compatible default for historical configs
-  return { min, max }
+function getMetricRange(): { min: number; max: number } {
+  return { min: 1, max: 10 }
 }
 
-function getMetricScoreStep(metric: EvaluationMetric): number | null {
-  const step = Number(metric.score_step)
-  if (Number.isFinite(step) && step > 0) return step
-
-  const { min, max } = getMetricRange(metric)
-  if (min === 0 && max === 10) return 0.1
-
-  return null
+function getMetricScoreStep(): number | null {
+  return 0.1
 }
 
-function metricPrefersIntegerScores(metric: EvaluationMetric): boolean {
-  const scoreStep = getMetricScoreStep(metric)
-  if (scoreStep !== null) return scoreStep >= 1
-
-  const { min, max } = getMetricRange(metric)
-  return Number.isInteger(min) && Number.isInteger(max)
+function metricPrefersIntegerScores(): boolean {
+  return false
 }
 
 function normalizeMetricScore(metric: EvaluationMetric, score: number): number {
-  const { min, max } = getMetricRange(metric)
+  const { min, max } = getMetricRange()
   const clamped = Math.max(min, Math.min(max, Number(score)))
-  const scoreStep = getMetricScoreStep(metric)
+  const scoreStep = getMetricScoreStep()
 
   if (scoreStep !== null) {
     const decimals = scoreStep.toString().includes('.')
@@ -38,7 +25,107 @@ function normalizeMetricScore(metric: EvaluationMetric, score: number): number {
     return Number(Math.max(min, Math.min(max, stepped)).toFixed(Math.min(Math.max(decimals, 0), 4)))
   }
 
-  return metricPrefersIntegerScores(metric) ? Math.round(clamped) : Number(clamped.toFixed(2))
+  return metricPrefersIntegerScores() ? Math.round(clamped) : Number(clamped.toFixed(2))
+}
+
+function normalizeId(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 48)
+}
+
+function defaultSubcriteria(metric: EvaluationMetric): EvaluationSubcriterion[] {
+  const baseDescription = metric.description || `Evidence quality for ${metric.name}`
+  return [
+    {
+      id: 'evidence_specificity',
+      name: 'Evidence specificity',
+      description: `How specific and verifiable the submission evidence is for ${metric.name}. ${baseDescription}`,
+      weight: 35,
+    },
+    {
+      id: 'execution_credibility',
+      name: 'Execution credibility',
+      description: `How credible, realistic, and internally consistent the case is for ${metric.name}.`,
+      weight: 25,
+    },
+    {
+      id: 'differentiation_or_strength',
+      name: 'Differentiation or strength',
+      description: `Whether this criterion shows a meaningful advantage, strength, or unusually strong signal.`,
+      weight: 25,
+    },
+    {
+      id: 'risk_and_missing_evidence',
+      name: 'Risk and missing evidence',
+      description: `Whether important gaps, unsupported claims, or unresolved risks weaken this criterion.`,
+      weight: 15,
+    },
+  ]
+}
+
+function metricSubcriteria(metric: EvaluationMetric): EvaluationSubcriterion[] {
+  const rawSubcriteria = Array.isArray(metric.subcriteria) ? metric.subcriteria : []
+  const normalized = rawSubcriteria
+    .map((subcriterion, index) => ({
+      id: normalizeId(subcriterion.id || subcriterion.name || `subcriterion_${index + 1}`),
+      name: subcriterion.name || subcriterion.id || `Subcriterion ${index + 1}`,
+      description: subcriterion.description || `Evidence quality for ${subcriterion.name || metric.name}`,
+      weight: Number.isFinite(Number(subcriterion.weight)) ? Number(subcriterion.weight) : undefined,
+    }))
+    .filter((subcriterion) => subcriterion.id && subcriterion.name)
+
+  return normalized.length > 0 ? normalized : defaultSubcriteria(metric)
+}
+
+function subcriterionWeights(subcriteria: EvaluationSubcriterion[]): Record<string, number> {
+  const everySubcriterionHasWeight = subcriteria.every((item) => {
+    const weight = Number(item.weight)
+    return Number.isFinite(weight) && weight > 0
+  })
+  const explicitTotal = subcriteria.reduce((sum, item) => {
+    const weight = Number(item.weight)
+    return Number.isFinite(weight) && weight > 0 ? sum + weight : sum
+  }, 0)
+
+  if (everySubcriterionHasWeight && explicitTotal > 0) {
+    return Object.fromEntries(
+      subcriteria.map((item) => {
+        const weight = Number(item.weight)
+        return [item.id, Number.isFinite(weight) && weight > 0 ? weight : 0]
+      })
+    )
+  }
+
+  const equalWeight = subcriteria.length > 0 ? 1 / subcriteria.length : 0
+  return Object.fromEntries(subcriteria.map((item) => [item.id, equalWeight]))
+}
+
+function scoreFromSubscores(
+  metric: EvaluationMetric,
+  subcriteria: EvaluationSubcriterion[],
+  subscores: Record<string, number>
+): number | null {
+  if (subcriteria.length === 0) return null
+  const weights = subcriterionWeights(subcriteria)
+  let weightedSum = 0
+  let totalWeight = 0
+
+  for (const subcriterion of subcriteria) {
+    const rawScore = subscores[subcriterion.id]
+    if (typeof rawScore !== 'number' || !Number.isFinite(rawScore)) return null
+    const weight = weights[subcriterion.id] ?? 0
+    weightedSum += Math.max(0, Math.min(4, rawScore)) * weight
+    totalWeight += weight
+  }
+
+  if (totalWeight <= 0) return null
+  const { min, max } = getMetricRange()
+  const normalized = weightedSum / totalWeight / 4
+  return normalizeMetricScore(metric, min + (max - min) * normalized)
 }
 
 const LANGUAGE_HANDLING_ADDENDUM = `Language handling:
@@ -56,7 +143,7 @@ function getOverallScoreRange(metrics: EvaluationMetric[]): { min: number; max: 
   let totalWeight = 0
 
   for (const metric of metrics) {
-    const { min, max } = getMetricRange(metric)
+    const { min, max } = getMetricRange()
     weightedMin += min * metric.weight
     weightedMax += max * metric.weight
     totalWeight += metric.weight
@@ -85,31 +172,20 @@ function buildScoreCalibrationAddendum(
   metrics: EvaluationMetric[],
   rejectionReasons: string[]
 ): string {
-  const ranges = metrics.map(getMetricRange)
-  const scaleMin = ranges.length > 0 ? Math.min(...ranges.map((range) => range.min)) : 0
-  const scaleMax = ranges.length > 0 ? Math.max(...ranges.map((range) => range.max)) : 10
   const passThreshold = calculatePassingScoreThreshold(metrics)
-  const usesWholeNumbers = metrics.every(metricPrefersIntegerScores)
   const scoreStepSummary = Array.from(
-    new Set(metrics.map((metric) => getMetricScoreStep(metric)).filter((step): step is number => step !== null))
+    new Set(metrics.map(() => getMetricScoreStep()).filter((step): step is number => step !== null))
   )
   const scoreIncrementRule = scoreStepSummary.length === 0
     ? ''
     : `\n- Use these score increments when assigning criterion scores: ${scoreStepSummary.map((step) => `${step}`).join(', ')}.`
-  const scoreAnchors =
-    scaleMin === 0 && scaleMax === 10
-      ? `- Use the full 0-10 scale.${usesWholeNumbers ? ' Use whole-number scores only.' : ''}
-- A score of 0-2 means the case is weak, unconvincing, or unsupported by evidence.
+  const scoreAnchors = `- Use the fixed 1-10 scale with 0.1 increments.
+- A score of 1-2 means the case is weak, unconvincing, or unsupported by evidence.
 - A score of 3 means materially below the bar with major gaps.
 - A score of 5 means borderline: understandable, but not yet convincing.
 - A score of 7 means strong, credible, and above the normal applicant bar.
 - A score of 9 means exceptional, clearly differentiated, and backed by specific evidence.
 - A score of 10 is rare but valid for a truly outstanding criterion even if the overall deck is weaker.`
-      : `- Use the full ${scaleMin}-${scaleMax} range.${usesWholeNumbers ? ' Use whole-number scores only.' : ''}
-- Lowest scores = weak, unconvincing, or unsupported by evidence.
-- Middle scores = borderline or only partially convincing.
-- Highest scores = exceptional, clearly differentiated, and backed by specific evidence.
-- Do not cluster scores around the midpoint by default.`
   const rejectionReasonRule =
     rejectionReasons.length > 0
       ? `- If you return "fail", include one or more exact rejection reasons from this list only: ${rejectionReasons.map((reason) => `"${reason}"`).join(', ')}.`
@@ -128,7 +204,7 @@ ${scoreAnchors}
 - Do not artificially spread scores, add randomness, or force disagreement. The goal is decisive evidence-based scoring, not manufactured variance.
 - Do not avoid high scores just because they are rare. Use 9 or 10 when a criterion has specific, exceptional evidence that would make you actively advocate for the team on that dimension.
 - Reward evidence, focus, differentiation, and execution realism. Do not give high scores for vision alone.
-- First assign criterion scores. After the scores are set, the weighted overall score and pass/fail outcome are derived mechanically from those scores.
+- First identify criterion evidence, missing evidence, risks, and 0-4 subratings. Criterion scores are then computed from those subratings, and the weighted overall score and pass/fail outcome are derived mechanically from the criterion scores.
 - Do not back-solve criterion scores to force a desired pass/fail result.
 - The passing bar is ${passThreshold} on this rubric (equivalent to 55/100).
 - If the deck has major unresolved weaknesses, use low scores freely.
@@ -142,9 +218,17 @@ ${rejectionReasonRule}`
 export function generateCriteriaList(metrics: EvaluationMetric[]): string {
   return metrics
     .sort((a, b) => a.order - b.order)
-    .map(
-      (m) => `${m.order}. **${m.name}** (${m.weight}% weight): ${m.description}`
-    )
+    .map((m) => {
+      const subcriteria = metricSubcriteria(m)
+        .map((subcriterion) => {
+          const weightText = typeof subcriterion.weight === 'number' ? `, weight ${subcriterion.weight}` : ''
+          return `   - ${subcriterion.id}: ${subcriterion.name}${weightText} - ${subcriterion.description}`
+        })
+        .join('\n')
+      return `${m.order}. **${m.name}** (${m.weight}% weight): ${m.description}
+   Subcriteria to rate from 0-4:
+${subcriteria}`
+    })
     .join('\n')
 }
 
@@ -218,7 +302,7 @@ function generateExampleScoresJson(metrics: EvaluationMetric[], rejectionReasons
   const illustrativeFractions = [0.85, 0.45, 0.7, 0.3, 0.8, 0.4]
   const exampleScores = metrics
     .map((m, index) => {
-      const { min, max } = getMetricRange(m)
+      const { min, max } = getMetricRange()
       const fraction = illustrativeFractions[index % illustrativeFractions.length]
       const rawExample = min + (max - min) * fraction
       const exampleScore = normalizeMetricScore(m, rawExample)
@@ -231,12 +315,42 @@ function generateExampleScoresJson(metrics: EvaluationMetric[], rejectionReasons
         `    "${m.id}": "one short sentence explaining the score for ${m.name.toLowerCase()} based on deck evidence"`
     )
     .join(',\n')
+  const subscoreBlocks = metrics
+    .map((m) => {
+      const subcriteria = metricSubcriteria(m)
+      const subScores = subcriteria
+        .map((subcriterion, index) => {
+          const example = [3, 1, 2, 0, 4][index % 5]
+          return `      "${subcriterion.id}": ${example}`
+        })
+        .join(',\n')
+      return `    "${m.id}": {
+${subScores}
+    }`
+    })
+    .join(',\n')
+  const evidenceLedger = metrics
+    .map((m) => {
+      return `    "${m.id}": {
+      "supporting_evidence": ["specific evidence visible in the deck"],
+      "missing_evidence": ["important evidence not found"],
+      "risk_flags": ["criterion-specific risk or unsupported claim"],
+      "confidence": "medium"
+    }`
+    })
+    .join(',\n')
 
   const rejectionReasonsExample = rejectionReasons.length > 0
     ? `\n  "rejection_reasons": [] (if passing) or one or more of: ${rejectionReasons.map(r => `"${r}"`).join(', ')},`
     : `\n  "rejection_reasons": [],`
 
   return `{
+  "evidence_ledger": {
+${evidenceLedger}
+  },
+  "subscores": {
+${subscoreBlocks}
+  },
   "scores": {
 ${exampleScores}
   },
@@ -260,6 +374,13 @@ export function parseDynamicEvaluation(
   allowedRejectionReasons: string[] = []
 ): {
   scores: Record<string, number>
+  subscores: Record<string, Record<string, number>>
+  evidence_ledger: Record<string, {
+    supporting_evidence: string[]
+    missing_evidence: string[]
+    risk_flags: string[]
+    confidence: 'low' | 'medium' | 'high'
+  }>
   comments: string
   rejection_reasons: string[]
   pros: string[]
@@ -274,8 +395,32 @@ export function parseDynamicEvaluation(
 
     // Validate all expected metrics have scores
     const scores: Record<string, number> = {}
+    const subscores: Record<string, Record<string, number>> = {}
+    const evidence_ledger: Record<string, {
+      supporting_evidence: string[]
+      missing_evidence: string[]
+      risk_flags: string[]
+      confidence: 'low' | 'medium' | 'high'
+    }> = {}
     for (const metric of expectedMetrics) {
-      if (parsed.scores && metric.id in parsed.scores) {
+      const subcriteria = metricSubcriteria(metric)
+      const rawSubscores = parsed.subscores?.[metric.id]
+      const metricSubscores: Record<string, number> = {}
+      if (rawSubscores && typeof rawSubscores === 'object') {
+        for (const subcriterion of subcriteria) {
+          const subscore = rawSubscores[subcriterion.id]
+          if (typeof subscore !== 'number' || isNaN(subscore)) {
+            throw new Error(`Invalid subscore for ${metric.id}.${subcriterion.id}: ${subscore}`)
+          }
+          metricSubscores[subcriterion.id] = Math.max(0, Math.min(4, subscore))
+        }
+        subscores[metric.id] = metricSubscores
+      }
+
+      const computedScore = scoreFromSubscores(metric, subcriteria, metricSubscores)
+      if (computedScore !== null) {
+        scores[metric.id] = computedScore
+      } else if (parsed.scores && metric.id in parsed.scores) {
         const score = parsed.scores[metric.id]
         if (typeof score !== 'number' || isNaN(score)) {
           throw new Error(`Invalid score for ${metric.id}: ${score}`)
@@ -284,6 +429,23 @@ export function parseDynamicEvaluation(
       } else {
         // Do NOT default to 4 - throw error if score is missing
         throw new Error(`Missing score for criterion: ${metric.id}`)
+      }
+
+      const rawLedger = parsed.evidence_ledger?.[metric.id]
+      const confidence = rawLedger?.confidence === 'low' || rawLedger?.confidence === 'medium' || rawLedger?.confidence === 'high'
+        ? rawLedger.confidence
+        : 'medium'
+      evidence_ledger[metric.id] = {
+        supporting_evidence: Array.isArray(rawLedger?.supporting_evidence)
+          ? rawLedger.supporting_evidence.filter((item: unknown): item is string => typeof item === 'string')
+          : [],
+        missing_evidence: Array.isArray(rawLedger?.missing_evidence)
+          ? rawLedger.missing_evidence.filter((item: unknown): item is string => typeof item === 'string')
+          : [],
+        risk_flags: Array.isArray(rawLedger?.risk_flags)
+          ? rawLedger.risk_flags.filter((item: unknown): item is string => typeof item === 'string')
+          : [],
+        confidence,
       }
     }
 
@@ -295,6 +457,8 @@ export function parseDynamicEvaluation(
 
     return {
       scores,
+      subscores,
+      evidence_ledger,
       comments: typeof parsed.comments === 'string' ? parsed.comments.trim() : '',
       rejection_reasons,
       pros: Array.isArray(parsed.pros) ? parsed.pros : [parsed.pros || 'No specific strengths identified'],
@@ -321,18 +485,81 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
     { type: 'number' | 'integer'; description: string; minimum: number; maximum: number }
   > = {}
   const criterionReasoningProperties: Record<string, { type: 'string'; description: string }> = {}
+  const subscoreProperties: Record<string, {
+    type: 'object'
+    properties: Record<string, { type: 'number'; minimum: number; maximum: number; description: string }>
+    required: string[]
+    additionalProperties: false
+    description: string
+  }> = {}
+  const evidenceLedgerProperties: Record<string, {
+    type: 'object'
+    properties: {
+      supporting_evidence: { type: 'array'; items: { type: 'string' }; description: string }
+      missing_evidence: { type: 'array'; items: { type: 'string' }; description: string }
+      risk_flags: { type: 'array'; items: { type: 'string' }; description: string }
+      confidence: { type: 'string'; enum: string[]; description: string }
+    }
+    required: string[]
+    additionalProperties: false
+    description: string
+  }> = {}
   metrics.forEach(m => {
-    const { min, max } = getMetricRange(m)
-    const scoreStep = getMetricScoreStep(m)
+    const { min, max } = getMetricRange()
+    const subcriteria = metricSubcriteria(m)
+    const subscoreMetricProperties: Record<string, { type: 'number'; minimum: number; maximum: number; description: string }> = {}
+    subcriteria.forEach((subcriterion) => {
+      subscoreMetricProperties[subcriterion.id] = {
+        type: 'number',
+        minimum: 0,
+        maximum: 4,
+        description: `0-4 anchored subscore for ${m.name} / ${subcriterion.name}: ${subcriterion.description}`,
+      }
+    })
     scoreProperties[m.id] = {
-      type: metricPrefersIntegerScores(m) ? 'integer' : 'number',
-      description: `Score for ${m.name} (${min}-${max} scale${scoreStep ? `, ${scoreStep} increments` : ''}): ${m.description}`,
+      type: metricPrefersIntegerScores() ? 'integer' : 'number',
+      description: `Computed criterion score for ${m.name} on the fixed ${min}-${max} scale with 0.1 increments. Return your best estimate; the platform will recompute this from subscores.`,
       minimum: min,
       maximum: max
     }
     criterionReasoningProperties[m.id] = {
       type: 'string',
       description: `One short sentence explaining the score for ${m.name} using deck evidence.`,
+    }
+    subscoreProperties[m.id] = {
+      type: 'object',
+      properties: subscoreMetricProperties,
+      required: subcriteria.map((subcriterion) => subcriterion.id),
+      additionalProperties: false,
+      description: `Subscores for ${m.name}. Use 0=absent/contradicted, 1=weak/generic, 2=partially supported, 3=credible/specific, 4=strong/differentiated.`,
+    }
+    evidenceLedgerProperties[m.id] = {
+      type: 'object',
+      properties: {
+        supporting_evidence: {
+          type: 'array',
+          items: { type: 'string' },
+          description: `Specific visible evidence supporting ${m.name}.`,
+        },
+        missing_evidence: {
+          type: 'array',
+          items: { type: 'string' },
+          description: `Important evidence missing for ${m.name}.`,
+        },
+        risk_flags: {
+          type: 'array',
+          items: { type: 'string' },
+          description: `Criterion-specific risks, weak assumptions, or unsupported claims for ${m.name}.`,
+        },
+        confidence: {
+          type: 'string',
+          enum: ['low', 'medium', 'high'],
+          description: `Confidence in this criterion judgment based on evidence quality.`,
+        },
+      },
+      required: ['supporting_evidence', 'missing_evidence', 'risk_flags', 'confidence'],
+      additionalProperties: false,
+      description: `Evidence ledger for ${m.name}.`,
     }
   })
 
@@ -351,6 +578,20 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
   return {
     type: 'object',
     properties: {
+      evidence_ledger: {
+        type: 'object',
+        properties: evidenceLedgerProperties,
+        required: metrics.map(m => m.id),
+        additionalProperties: false,
+        description: 'Criterion-specific evidence used before scoring.'
+      },
+      subscores: {
+        type: 'object',
+        properties: subscoreProperties,
+        required: metrics.map(m => m.id),
+        additionalProperties: false,
+        description: 'Anchored 0-4 subratings that the platform uses to compute final criterion scores.'
+      },
       scores: {
         type: 'object',
         properties: scoreProperties,
@@ -390,7 +631,7 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
         description: 'Investment decision'
       }
     },
-    required: ['scores', 'criterion_reasoning', 'comments', 'rejection_reasons', 'pros', 'cons', 'recommendations', 'decision'],
+    required: ['evidence_ledger', 'subscores', 'scores', 'criterion_reasoning', 'comments', 'rejection_reasons', 'pros', 'cons', 'recommendations', 'decision'],
     additionalProperties: false
   }
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
 
 type Params = { params: Promise<{ id: string }> }
@@ -61,7 +62,12 @@ export async function PUT(request: NextRequest, { params }: Params) {
     if (!Array.isArray(metrics)) {
       return NextResponse.json({ error: 'metrics must be an array' }, { status: 400 })
     }
-    updates.metrics = metrics as EvaluationMetric[]
+    const normalizedMetrics = normalizeEvaluationMetrics(metrics as EvaluationMetric[])
+    const validation = validateMetrics(normalizedMetrics)
+    if (!validation.valid) {
+      return NextResponse.json({ error: validation.errors.join(', ') }, { status: 400 })
+    }
+    updates.metrics = normalizedMetrics
   }
 
   if (rejection_reasons !== undefined) {
@@ -97,7 +103,7 @@ export async function PUT(request: NextRequest, { params }: Params) {
         .upsert(
           {
             cohort_id: data.cohort_id,
-            evaluation_metrics: metrics,
+            evaluation_metrics: updates.metrics,
             active_rubric_group_id: data.group_id,
             updated_at: new Date().toISOString(),
           },
@@ -107,7 +113,7 @@ export async function PUT(request: NextRequest, { params }: Params) {
       await db
         .from('admin_evaluation_settings')
         .update({
-          evaluation_metrics: metrics,
+          evaluation_metrics: updates.metrics,
           updated_at: new Date().toISOString(),
         })
         .eq('settings_key', 'default')

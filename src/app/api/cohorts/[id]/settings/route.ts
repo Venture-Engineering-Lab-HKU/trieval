@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/cohort-utils'
+import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/settings-manager'
+import type { EvaluationMetric } from '@/lib/types'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -85,6 +87,20 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     }
   }
 
+  let normalizedEvaluationMetrics: EvaluationMetric[] | null | undefined
+  if (evaluation_metrics !== undefined && evaluation_metrics !== null) {
+    if (!Array.isArray(evaluation_metrics)) {
+      return NextResponse.json({ error: 'evaluation_metrics must be an array or null' }, { status: 400 })
+    }
+    normalizedEvaluationMetrics = normalizeEvaluationMetrics(evaluation_metrics as EvaluationMetric[])
+    const validation = validateMetrics(normalizedEvaluationMetrics)
+    if (!validation.valid) {
+      return NextResponse.json({ error: validation.errors.join(', ') }, { status: 400 })
+    }
+  } else if (evaluation_metrics === null) {
+    normalizedEvaluationMetrics = null
+  }
+
   if (active_rubric_group_id) {
     const { data: group, error: groupError } = await auth.supabase
       .from('rubric_groups')
@@ -109,7 +125,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     updated_at: new Date().toISOString(),
   }
 
-  if (evaluation_metrics !== undefined) upsertPayload.evaluation_metrics = evaluation_metrics
+  if (evaluation_metrics !== undefined) upsertPayload.evaluation_metrics = normalizedEvaluationMetrics
   if (evaluation_prompt_template !== undefined) upsertPayload.evaluation_prompt_template = evaluation_prompt_template
   if (visual_analysis_prompt_template !== undefined) upsertPayload.visual_analysis_prompt_template = visual_analysis_prompt_template
   if (default_llm_provider !== undefined) upsertPayload.default_llm_provider = default_llm_provider

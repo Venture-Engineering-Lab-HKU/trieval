@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { MetricCard } from '@/components/metric-card'
+import { RubricJsonImporter } from '@/components/rubric-json-importer'
 import { RubricGroupSelector } from '@/components/rubric-group-selector'
 import { WeightValidator } from '@/components/weight-validator'
 import { authFetch } from '@/lib/api-client'
@@ -387,7 +388,7 @@ export function TeamSettingsPanel({
         description: 'Description of this evaluation criterion',
         weight: 0,
         order: current.length + 1,
-        min_score: 0,
+        min_score: 1,
         max_score: 10,
         score_step: 0.1,
       },
@@ -611,6 +612,7 @@ export function TeamSettingsPanel({
           </div>
 
           <WeightValidator metrics={metrics} />
+          <RubricJsonImporter metrics={metrics} onImport={setMetrics} />
           <div className="space-y-3">
             {metrics.map((metric, index) => (
               <MetricCard

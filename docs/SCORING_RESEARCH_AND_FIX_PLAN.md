@@ -101,15 +101,14 @@ Each judge should have explicit criterion and subcriterion weights:
 
 The final score can still be evidence-based, but judge opinions will diverge because their weighting functions differ.
 
-### Phase 4: Calibration examples
+### Phase 4: Internal benchmark set
 
-Add a small calibration set:
+Add a small internal benchmark set:
 
 - 5-10 real decks with human panel scores.
 - Per-criterion gold examples: weak, borderline, strong, excellent.
-- Optional judge-specific calibration examples for custom evaluators.
 
-Use these as few-shot anchors in the prompt or as a post-processing calibration map.
+Use these for evaluation-lab testing and scoring-regression checks. Do not expose this as a normal user-facing settings feature until the core rubric flow is stable.
 
 ### Phase 5: Panel reliability metrics
 
@@ -139,7 +138,7 @@ This is useful for shortlisting and cohort ranking, but the single-deck report s
 1. Add a new structured reviewer schema with `evidence_ledger`, `subscores`, `confidence`, and `score_explanation`.
 2. Replace direct criterion score generation with subscore generation and deterministic score computation.
 3. Add judge-specific subcriterion weights to judge profiles and custom judge forms.
-4. Save calibration references and human benchmark scores.
+4. Save internal human benchmark scores for evaluation-lab testing.
 5. Upgrade `evaluation-lab` to compare against human anchors and enforce reliability thresholds.
 6. Add optional pairwise ranking for comparison groups after direct scoring is reliable.
 

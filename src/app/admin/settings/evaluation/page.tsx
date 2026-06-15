@@ -7,6 +7,7 @@ import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
 import { PromptEditor } from '@/components/prompt-editor'
 import { RubricGroupSelector } from '@/components/rubric-group-selector'
+import { RubricJsonImporter } from '@/components/rubric-json-importer'
 import { Textarea } from '@/components/ui/textarea'
 import { EvaluationMetric, RubricGroup } from '@/lib/types'
 import { authFetch } from '@/lib/api-client'
@@ -154,7 +155,7 @@ export default function EvaluationSettingsPage() {
       description: 'Description of this evaluation criterion',
       weight: 0,
       order: metrics.length + 1,
-      min_score: 0,
+      min_score: 1,
       max_score: 10,
       score_step: 0.1,
     }
@@ -258,6 +259,7 @@ export default function EvaluationSettingsPage() {
                   }}
                 />
                 <WeightValidator metrics={metrics} />
+                <RubricJsonImporter metrics={metrics} onImport={setMetrics} />
                 <div className="space-y-3">
                   {metrics.map((metric, index) => (
                     <MetricCard

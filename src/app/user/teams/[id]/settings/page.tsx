@@ -39,16 +39,7 @@ type JudgeForm = {
   prompt_override: string
 }
 
-type ExampleForm = {
-  custom_judge_id: string
-  title: string
-  url: string
-  industry: string
-  score: string
-  notes: string
-}
-
-type SettingsSection = TeamSettingsTab | 'ai' | 'examples'
+type SettingsSection = TeamSettingsTab | 'ai'
 
 const emptyJudgeForm: JudgeForm = {
   source_judge_id: undefined,
@@ -67,21 +58,11 @@ const emptyJudgeForm: JudgeForm = {
   prompt_override: '',
 }
 
-const emptyExampleForm: ExampleForm = {
-  custom_judge_id: '',
-  title: '',
-  url: '',
-  industry: '',
-  score: '',
-  notes: '',
-}
-
 const settingsSections: Array<{ key: SettingsSection; label: string; description: string }> = [
   { key: 'workflow', label: 'Workflow', description: 'Review mode and submission window.' },
   { key: 'rubric', label: 'Rubric', description: 'Team scoring dimensions and weights.' },
   { key: 'prompt', label: 'Prompts', description: 'Evaluator and visual-analysis instructions.' },
   { key: 'ai', label: 'AI evaluators', description: 'System and custom evaluator profiles.' },
-  { key: 'examples', label: 'Training examples', description: 'Calibration decks for custom evaluators.' },
 ]
 
 export default function TeamSettingsPage() {
@@ -95,9 +76,7 @@ export default function TeamSettingsPage() {
     loadAiEvaluators,
   } = useTeamWorkspace()
   const [judgeForm, setJudgeForm] = useState<JudgeForm>(emptyJudgeForm)
-  const [exampleForm, setExampleForm] = useState<ExampleForm>(emptyExampleForm)
   const [creatingJudge, setCreatingJudge] = useState(false)
-  const [savingExample, setSavingExample] = useState(false)
   const [activeSection, setActiveSection] = useState<SettingsSection>('workflow')
   const [editingCustomJudgeId, setEditingCustomJudgeId] = useState<string | null>(null)
 
@@ -111,27 +90,6 @@ export default function TeamSettingsPage() {
     return { custom, system, total: aiEvaluators.length }
   }, [aiEvaluators])
 
-  const customEvaluators = useMemo(
-    () => aiEvaluators.filter((judge) => judge.source === 'custom' && judge.custom_judge_id),
-    [aiEvaluators]
-  )
-
-  const selectedEvaluator = useMemo(
-    () => customEvaluators.find((judge) => judge.custom_judge_id === exampleForm.custom_judge_id) ?? null,
-    [customEvaluators, exampleForm.custom_judge_id]
-  )
-
-  const trainingExamples = useMemo(() => (
-    customEvaluators.flatMap((judge) =>
-      (judge.training_examples ?? []).map((example) => ({
-        ...example,
-        judgeName: judge.name,
-        custom_judge_id: judge.custom_judge_id,
-      }))
-    )
-  ), [customEvaluators])
-
-  const selectedExampleCount = selectedEvaluator?.training_examples?.length ?? 0
   const teamSettingsTab: TeamSettingsTab | null =
     activeSection === 'workflow' || activeSection === 'rubric' || activeSection === 'prompt'
       ? activeSection
@@ -258,29 +216,6 @@ export default function TeamSettingsPage() {
     setJudgeForm(emptyJudgeForm)
   }
 
-  const addTrainingExample = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!exampleForm.custom_judge_id || !exampleForm.title.trim()) return
-
-    setSavingExample(true)
-    try {
-      const res = await authFetch(`/api/cohorts/${cohortId}/ai-evaluators`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(exampleForm),
-      })
-      const payload = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(payload.error || 'Failed to save training example')
-      toast.success('Training example saved')
-      setExampleForm(emptyExampleForm)
-      await loadAiEvaluators(true)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to save training example')
-    } finally {
-      setSavingExample(false)
-    }
-  }
-
   const archiveEvaluator = async (customJudgeId?: string) => {
     if (!customJudgeId) return
     setCreatingJudge(true)
@@ -302,30 +237,6 @@ export default function TeamSettingsPage() {
     }
   }
 
-  const removeTrainingExample = async (customJudgeId?: string, exampleId?: string) => {
-    if (!customJudgeId || !exampleId) return
-    setSavingExample(true)
-    try {
-      const res = await authFetch(`/api/cohorts/${cohortId}/ai-evaluators`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'remove_training_example',
-          custom_judge_id: customJudgeId,
-          example_id: exampleId,
-        }),
-      })
-      const payload = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(payload.error || 'Failed to remove training example')
-      toast.success('Training example removed')
-      await loadAiEvaluators(true)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to remove training example')
-    } finally {
-      setSavingExample(false)
-    }
-  }
-
   if (cohortLoading) return <PageLoader label="Loading settings" />
   if (!cohort) return <TeamNotFound />
 
@@ -333,14 +244,13 @@ export default function TeamSettingsPage() {
     <TeamDetailShell cohort={cohort} active="settings">
       <SectionHeader
         title="Settings"
-        description="Workflow, rubric, prompts, AI evaluators, and evaluator training inputs for this team."
+        description="Workflow, rubric, prompts, and AI evaluators for this team."
       />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-3 sm:grid-cols-3">
         <MetricTile label="AI evaluators" value={evaluatorSummary.total} detail="System and custom" tone="accent" />
         <MetricTile label="Custom judges" value={evaluatorSummary.custom} detail="Created by this admin" />
         <MetricTile label="System judges" value={evaluatorSummary.system} detail="Available pool" />
-        <MetricTile label="Training examples" value={trainingExamples.length} detail="Saved examples" />
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
@@ -416,9 +326,6 @@ export default function TeamSettingsPage() {
                         </div>
                         {judge.source === 'custom' ? (
                           <div className="mt-3 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.08)] pt-3 sm:flex-row sm:items-center sm:justify-between">
-                            <span className="text-xs font-black text-[#454745]">
-                              {judge.training_examples?.length ?? 0}/5 training examples
-                            </span>
                             <div className="flex flex-wrap gap-2">
                               <Button
                                 type="button"
@@ -622,107 +529,6 @@ export default function TeamSettingsPage() {
             </section>
           ) : null}
 
-          {activeSection === 'examples' ? (
-            <Panel
-              title="Training examples"
-              description="Optional calibration references: saved deck links, scores, and notes that explain how this custom evaluator should judge similar pitches."
-            >
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)]">
-                <div>
-                  {trainingExamples.length === 0 ? (
-                    <EmptyState message="No training examples saved yet." />
-                  ) : (
-                    <div className="grid gap-2">
-                      {trainingExamples.map((example, index) => (
-                        <article key={example.id || `${example.judgeName}-${index}`} className="rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
-                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                            <div>
-                              <h3 className="text-base font-black">{example.title || 'Untitled example'}</h3>
-                              <p className="mt-1 text-sm font-semibold text-[#454745]">{example.judgeName}</p>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <StatePill tone="good">{example.score || 'Scored'}</StatePill>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => void removeTrainingExample(example.custom_judge_id, example.id)}
-                                disabled={savingExample || !example.id}
-                              >
-                                Remove
-                              </Button>
-                            </div>
-                          </div>
-                          <div className="mt-3 grid gap-2 text-xs font-semibold text-[#454745] md:grid-cols-2">
-                            <div>Industry: {example.industry || '-'}</div>
-                            <div>URL: {example.url ? <a href={example.url} target="_blank" rel="noreferrer" className="font-black text-[#163300]">Open</a> : '-'}</div>
-                            <div className="md:col-span-2">Notes: {example.notes || '-'}</div>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <form onSubmit={addTrainingExample} className="grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
-                  <select
-                    value={exampleForm.custom_judge_id}
-                    onChange={(event) => setExampleForm((current) => ({ ...current, custom_judge_id: event.target.value }))}
-                    className="h-11 rounded-[14px] border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black"
-                    disabled={savingExample || customEvaluators.length === 0}
-                    required
-                  >
-                    <option value="">Select custom evaluator</option>
-                    {customEvaluators.map((judge) => (
-                      <option key={judge.custom_judge_id} value={judge.custom_judge_id ?? ''}>{judge.name}</option>
-                    ))}
-                  </select>
-                  <Input
-                    value={exampleForm.title}
-                    onChange={(event) => setExampleForm((current) => ({ ...current, title: event.target.value }))}
-                    placeholder="Example pitch deck"
-                    className="h-11 rounded-[14px] font-semibold"
-                    disabled={savingExample}
-                    required
-                  />
-                  <div className="grid gap-3 md:grid-cols-2">
-                    <Input
-                      value={exampleForm.industry}
-                      onChange={(event) => setExampleForm((current) => ({ ...current, industry: event.target.value }))}
-                      placeholder="Industry"
-                      className="h-11 rounded-[14px] font-semibold"
-                      disabled={savingExample}
-                    />
-                    <Input
-                      value={exampleForm.score}
-                      onChange={(event) => setExampleForm((current) => ({ ...current, score: event.target.value }))}
-                      placeholder="Score, e.g. 4.2/5"
-                      className="h-11 rounded-[14px] font-semibold"
-                      disabled={savingExample}
-                    />
-                  </div>
-                  <Input
-                    value={exampleForm.url}
-                    onChange={(event) => setExampleForm((current) => ({ ...current, url: event.target.value }))}
-                    placeholder="Deck or video URL"
-                    className="h-11 rounded-[14px] font-semibold"
-                    disabled={savingExample}
-                  />
-                  <Textarea
-                    value={exampleForm.notes}
-                    onChange={(event) => setExampleForm((current) => ({ ...current, notes: event.target.value }))}
-                    placeholder="Why this is a useful calibration example"
-                    className="min-h-[90px] rounded-[14px] text-sm font-semibold"
-                    disabled={savingExample}
-                  />
-                  <Button type="submit" disabled={savingExample || !exampleForm.custom_judge_id || !exampleForm.title.trim() || selectedExampleCount >= 5} className="w-fit">
-                    <Plus className="size-4" />
-                    {savingExample ? 'Saving...' : selectedExampleCount >= 5 ? 'Limit reached' : 'Add example'}
-                  </Button>
-                </form>
-              </div>
-            </Panel>
-          ) : null}
         </div>
       </section>
     </TeamDetailShell>

@@ -89,6 +89,13 @@ export type ReviewerEvaluationResult = {
   recommend_vote: 'Y' | 'N'
   criterion_scores: Record<string, number>
   criterion_reasoning: Record<string, string>
+  subscores?: Record<string, Record<string, number>>
+  evidence_ledger?: Record<string, {
+    supporting_evidence: string[]
+    missing_evidence: string[]
+    risk_flags: string[]
+    confidence: 'low' | 'medium' | 'high'
+  }>
   comments: string
   rejection_reasons: string[]
   pros: string[]
