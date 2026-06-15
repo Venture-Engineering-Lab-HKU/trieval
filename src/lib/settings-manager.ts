@@ -312,6 +312,15 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
         `Metric ${index + 1}: Invalid score range (${minScore}-${maxScore})`
       )
     }
+
+    if (metric.score_step !== undefined) {
+      const scoreStep = Number(metric.score_step)
+      if (!Number.isFinite(scoreStep) || scoreStep <= 0 || scoreStep > maxScore - minScore) {
+        errors.push(
+          `Metric ${index + 1}: Score step must be greater than 0 and no larger than the score range`
+        )
+      }
+    }
   })
 
   return {
@@ -463,7 +472,7 @@ Based on your analysis, provide a structured evaluation in the following JSON fo
 
 Important:
 - Each score must be between 0-10
-- Use whole-number scores only
+- Use the rubric's configured score increment; for 0-10 rubrics, one decimal place is allowed
 - Use the EXACT criterion IDs shown in the example above (not the criterion names)
 - Score each criterion independently; do not give similar scores across the board just because the deck feels generally good or generally weak
 - It is valid for one criterion to be 9-10 and another to be 3-5 for the same deck when the evidence differs

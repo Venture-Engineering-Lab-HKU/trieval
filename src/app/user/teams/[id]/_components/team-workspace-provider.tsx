@@ -24,6 +24,12 @@ export type AiEvaluator = {
   personality?: string | null
   investment_strategy?: string | null
   years_in_vc?: number | null
+  strictness?: number | null
+  risk_tolerance?: number | null
+  industry_focus?: string[] | null
+  experience_level?: number | null
+  authoring_mode?: 'form' | 'prompt' | null
+  prompt_override?: string | null
   source: 'system' | 'custom'
   status?: string | null
   training_examples?: Array<{

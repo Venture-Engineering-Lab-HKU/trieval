@@ -108,6 +108,7 @@ export interface EvaluationMetric {
   order: number
   min_score?: number
   max_score?: number
+  score_step?: number
 }
 
 export interface UserSettings {

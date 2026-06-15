@@ -20,6 +20,8 @@ import {
 } from '../_components/team-detail-ui'
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
+type JudgeAuthoringMode = 'form' | 'prompt'
+
 type JudgeForm = {
   source_judge_id?: string
   name: string
@@ -29,6 +31,12 @@ type JudgeForm = {
   years_in_vc: string
   investment_strategy: string
   personality: string
+  strictness: string
+  risk_tolerance: string
+  experience_level: string
+  industry_focus: string
+  authoring_mode: JudgeAuthoringMode
+  prompt_override: string
 }
 
 type ExampleForm = {
@@ -51,6 +59,12 @@ const emptyJudgeForm: JudgeForm = {
   years_in_vc: '',
   investment_strategy: '',
   personality: '',
+  strictness: '3',
+  risk_tolerance: '3',
+  experience_level: '3',
+  industry_focus: '',
+  authoring_mode: 'form',
+  prompt_override: '',
 }
 
 const emptyExampleForm: ExampleForm = {
@@ -130,6 +144,10 @@ export default function TeamSettingsPage() {
   const saveJudge = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!judgeForm.name.trim()) return
+    if (judgeForm.authoring_mode === 'prompt' && !judgeForm.prompt_override.trim()) {
+      toast.error('Prompt mode requires evaluator prompt override text')
+      return
+    }
 
     setCreatingJudge(true)
     try {
@@ -142,6 +160,11 @@ export default function TeamSettingsPage() {
           custom_judge_id: editingCustomJudgeId,
           ...judgeForm,
           years_in_vc: judgeForm.years_in_vc ? Number(judgeForm.years_in_vc) : null,
+          strictness: Number(judgeForm.strictness || 3),
+          risk_tolerance: Number(judgeForm.risk_tolerance || 3),
+          experience_level: Number(judgeForm.experience_level || 3),
+          industry_focus: judgeForm.industry_focus,
+          prompt_override: judgeForm.authoring_mode === 'prompt' ? judgeForm.prompt_override : null,
         }),
       })
       const payload = await res.json().catch(() => ({}))
@@ -166,6 +189,12 @@ export default function TeamSettingsPage() {
     years_in_vc?: number | null
     investment_strategy?: string | null
     personality?: string | null
+    strictness?: number | null
+    risk_tolerance?: number | null
+    experience_level?: number | null
+    industry_focus?: string[] | null
+    authoring_mode?: JudgeAuthoringMode | null
+    prompt_override?: string | null
   }) => {
     setEditingCustomJudgeId(null)
     setJudgeForm({
@@ -177,6 +206,14 @@ export default function TeamSettingsPage() {
       years_in_vc: judge.years_in_vc == null ? '' : String(judge.years_in_vc),
       investment_strategy: judge.investment_strategy ?? '',
       personality: judge.personality ?? '',
+      strictness: String(judge.strictness ?? 3),
+      risk_tolerance: String(judge.risk_tolerance ?? 3),
+      experience_level: String(judge.experience_level ?? 3),
+      industry_focus: Array.isArray(judge.industry_focus) && judge.industry_focus.length > 0
+        ? judge.industry_focus.join(', ')
+        : judge.expertise ?? '',
+      authoring_mode: judge.authoring_mode === 'prompt' ? 'prompt' : 'form',
+      prompt_override: judge.prompt_override ?? '',
     })
   }
 
@@ -189,6 +226,12 @@ export default function TeamSettingsPage() {
     years_in_vc?: number | null
     investment_strategy?: string | null
     personality?: string | null
+    strictness?: number | null
+    risk_tolerance?: number | null
+    experience_level?: number | null
+    industry_focus?: string[] | null
+    authoring_mode?: JudgeAuthoringMode | null
+    prompt_override?: string | null
   }) => {
     if (!judge.custom_judge_id) return
     setEditingCustomJudgeId(judge.custom_judge_id)
@@ -201,6 +244,12 @@ export default function TeamSettingsPage() {
       years_in_vc: judge.years_in_vc == null ? '' : String(judge.years_in_vc),
       investment_strategy: judge.investment_strategy ?? '',
       personality: judge.personality ?? '',
+      strictness: String(judge.strictness ?? 3),
+      risk_tolerance: String(judge.risk_tolerance ?? 3),
+      experience_level: String(judge.experience_level ?? 3),
+      industry_focus: Array.isArray(judge.industry_focus) ? judge.industry_focus.join(', ') : '',
+      authoring_mode: judge.authoring_mode === 'prompt' ? 'prompt' : 'form',
+      prompt_override: judge.prompt_override ?? '',
     })
   }
 
@@ -355,6 +404,15 @@ export default function TeamSettingsPage() {
                           <div>Expertise: {judge.expertise || '-'}</div>
                           <div>Experience: {judge.years_in_vc ?? '-'} years</div>
                           <div className="md:col-span-2">Strategy: {judge.investment_strategy || '-'}</div>
+                          {judge.source === 'custom' ? (
+                            <>
+                              <div>Strictness: {judge.strictness ?? 3}/5</div>
+                              <div>Risk tolerance: {judge.risk_tolerance ?? 3}/5</div>
+                              <div className="md:col-span-2">
+                                Focus: {Array.isArray(judge.industry_focus) && judge.industry_focus.length > 0 ? judge.industry_focus.join(', ') : '-'}
+                              </div>
+                            </>
+                          ) : null}
                         </div>
                         {judge.source === 'custom' ? (
                           <div className="mt-3 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.08)] pt-3 sm:flex-row sm:items-center sm:justify-between">
@@ -463,6 +521,90 @@ export default function TeamSettingsPage() {
                     className="min-h-[90px] rounded-[14px] text-sm font-semibold"
                     disabled={creatingJudge}
                   />
+                  <div className="grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
+                    <div>
+                      <h3 className="text-sm font-black text-[#0e0f0c]">Evaluator behavior</h3>
+                      <p className="mt-1 text-xs font-semibold text-[#454745]">Use these to tune how this evaluator scores. Prompt mode lets you add evaluator-specific instructions.</p>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-3">
+                      <label className="grid gap-1">
+                        <span className="text-xs font-black text-[#454745]">Strictness</span>
+                        <Input
+                          value={judgeForm.strictness}
+                          onChange={(event) => setJudgeForm((current) => ({ ...current, strictness: event.target.value }))}
+                          placeholder="1 lenient, 5 severe"
+                          type="number"
+                          min="1"
+                          max="5"
+                          className="h-11 rounded-[14px] font-semibold"
+                          disabled={creatingJudge}
+                        />
+                        <span className="text-[11px] font-semibold text-[#6b6f69]">Higher means harsher scoring and less tolerance for weak evidence.</span>
+                      </label>
+                      <label className="grid gap-1">
+                        <span className="text-xs font-black text-[#454745]">Risk tolerance</span>
+                        <Input
+                          value={judgeForm.risk_tolerance}
+                          onChange={(event) => setJudgeForm((current) => ({ ...current, risk_tolerance: event.target.value }))}
+                          placeholder="1 skeptical, 5 forgiving"
+                          type="number"
+                          min="1"
+                          max="5"
+                          className="h-11 rounded-[14px] font-semibold"
+                          disabled={creatingJudge}
+                        />
+                        <span className="text-[11px] font-semibold text-[#6b6f69]">Higher gives more benefit of the doubt when claims are plausible.</span>
+                      </label>
+                      <label className="grid gap-1">
+                        <span className="text-xs font-black text-[#454745]">Experience level</span>
+                        <Input
+                          value={judgeForm.experience_level}
+                          onChange={(event) => setJudgeForm((current) => ({ ...current, experience_level: event.target.value }))}
+                          placeholder="1 junior, 5 expert"
+                          type="number"
+                          min="1"
+                          max="5"
+                          className="h-11 rounded-[14px] font-semibold"
+                          disabled={creatingJudge}
+                        />
+                        <span className="text-[11px] font-semibold text-[#6b6f69]">Higher makes the evaluator more domain-confident and precise.</span>
+                      </label>
+                    </div>
+                    <label className="grid gap-1">
+                      <span className="text-xs font-black text-[#454745]">Focus areas</span>
+                      <Input
+                        value={judgeForm.industry_focus}
+                        onChange={(event) => setJudgeForm((current) => ({ ...current, industry_focus: event.target.value }))}
+                        placeholder="Climate science, visual communication, public literacy"
+                        className="h-11 rounded-[14px] font-semibold"
+                        disabled={creatingJudge}
+                      />
+                      <span className="text-[11px] font-semibold text-[#6b6f69]">Comma-separated topics used for reviewer matching and prompt context.</span>
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {(['form', 'prompt'] as JudgeAuthoringMode[]).map((mode) => (
+                        <Button
+                          key={mode}
+                          type="button"
+                          variant={judgeForm.authoring_mode === mode ? 'default' : 'outline'}
+                          onClick={() => setJudgeForm((current) => ({ ...current, authoring_mode: mode }))}
+                          disabled={creatingJudge}
+                          className="rounded-full font-black"
+                        >
+                          {mode === 'form' ? 'Form mode' : 'Prompt mode'}
+                        </Button>
+                      ))}
+                    </div>
+                    {judgeForm.authoring_mode === 'prompt' ? (
+                      <Textarea
+                        value={judgeForm.prompt_override}
+                        onChange={(event) => setJudgeForm((current) => ({ ...current, prompt_override: event.target.value }))}
+                        placeholder="Paste the evaluator-specific prompt here. It is added before the team evaluation prompt."
+                        className="min-h-[180px] rounded-[14px] font-mono text-sm"
+                        disabled={creatingJudge}
+                      />
+                    ) : null}
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     <Button type="submit" disabled={creatingJudge || !judgeForm.name.trim()} className="w-fit">
                       {editingCustomJudgeId ? <Save className="size-4" /> : <Plus className="size-4" />}

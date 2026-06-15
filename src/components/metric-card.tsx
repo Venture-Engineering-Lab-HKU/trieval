@@ -27,9 +27,22 @@ export function MetricCard({
   canMoveUp,
   canMoveDown,
 }: MetricCardProps) {
+  const defaultScoreStep = (metric.min_score ?? 0) === 0 && (metric.max_score ?? 10) === 10 ? 0.1 : 1
+
   const handleWeightChange = (value: string) => {
     const weight = parseFloat(value) || 0
     onUpdate({ ...metric, weight: Math.max(0, Math.min(100, weight)) })
+  }
+
+  const handleScoreNumberChange = (
+    field: 'min_score' | 'max_score' | 'score_step',
+    value: string
+  ) => {
+    const parsed = Number(value)
+    onUpdate({
+      ...metric,
+      [field]: Number.isFinite(parsed) ? parsed : undefined,
+    })
   }
 
   return (
@@ -118,6 +131,53 @@ export function MetricCard({
                   max="50"
                   className="w-20 text-center h-10 border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
                 />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-sm font-semibold text-[#0e0f0c]">
+                Score Scale
+              </Label>
+              <div className="mt-2 grid gap-3 sm:grid-cols-3">
+                <div>
+                  <Label htmlFor={`min-score-${metric.id}`} className="text-xs font-semibold text-gray-600">
+                    Minimum
+                  </Label>
+                  <Input
+                    id={`min-score-${metric.id}`}
+                    type="number"
+                    value={metric.min_score ?? 0}
+                    onChange={(e) => handleScoreNumberChange('min_score', e.target.value)}
+                    className="mt-1 h-10 border-gray-200 bg-white text-center focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor={`max-score-${metric.id}`} className="text-xs font-semibold text-gray-600">
+                    Maximum
+                  </Label>
+                  <Input
+                    id={`max-score-${metric.id}`}
+                    type="number"
+                    value={metric.max_score ?? 10}
+                    onChange={(e) => handleScoreNumberChange('max_score', e.target.value)}
+                    className="mt-1 h-10 border-gray-200 bg-white text-center focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor={`score-step-${metric.id}`} className="text-xs font-semibold text-gray-600">
+                    Step
+                  </Label>
+                  <Input
+                    id={`score-step-${metric.id}`}
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value={metric.score_step ?? defaultScoreStep}
+                    onChange={(e) => handleScoreNumberChange('score_step', e.target.value)}
+                    className="mt-1 h-10 border-gray-200 bg-white text-center focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
+                  />
+                  <p className="mt-1 text-[11px] font-semibold text-gray-500">Use 1 for whole numbers, 0.1 for decimals.</p>
+                </div>
               </div>
             </div>
           </div>

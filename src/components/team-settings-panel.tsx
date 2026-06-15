@@ -389,6 +389,7 @@ export function TeamSettingsPanel({
         order: current.length + 1,
         min_score: 0,
         max_score: 10,
+        score_step: 0.1,
       },
     ])
   }

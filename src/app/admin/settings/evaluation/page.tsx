@@ -156,6 +156,7 @@ export default function EvaluationSettingsPage() {
       order: metrics.length + 1,
       min_score: 0,
       max_score: 10,
+      score_step: 0.1,
     }
     setMetrics([...metrics, newMetric])
   }

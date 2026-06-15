@@ -10,6 +10,7 @@ import type { ReviewerEvaluationResult, SanitizedEvidencePackage } from './types
 type LabRunInput = {
   paths?: string[]
   directory?: string
+  mode?: string
   provider?: string
   judgeCount?: number
   runsPerFile?: number
@@ -67,12 +68,73 @@ type LabResult = {
 
 const PROJECT_ROOT = process.cwd()
 const WORKSPACE_ROOT = path.resolve(PROJECT_ROOT, '..')
+const PITCH_WORKSPACE_ROOT = path.resolve(WORKSPACE_ROOT, 'pitch_deck_pdf_evaluation_workspace')
 const DEFAULT_PDF_DIR = path.resolve(WORKSPACE_ROOT, 'pitch_deck_pdf_evaluation_workspace', 'downloads')
 const ALLOWED_ROOTS = [
   PROJECT_ROOT,
+  PITCH_WORKSPACE_ROOT,
   DEFAULT_PDF_DIR,
   path.resolve(WORKSPACE_ROOT, 'env'),
 ]
+
+const INFOGRAPHIC_METRICS: EvaluationMetric[] = [
+  {
+    id: 'scientific_content',
+    name: 'Scientific Content',
+    description: "Accuracy and clarity of the chosen climate fact, including whether the infographic clearly states the fact, explains it correctly, and connects it to Earth's climate and humanity's role.",
+    weight: 40,
+    order: 1,
+    min_score: 0,
+    max_score: 10,
+    score_step: 0.1,
+  },
+  {
+    id: 'visual_originality_communication',
+    name: 'Originality and Visual Communication',
+    description: 'Effectiveness of the overall aesthetic, organization, logical flow, visual hierarchy, originality, audience engagement, readability, and whether the infographic communicates a clear memorable message with appropriate visual storytelling.',
+    weight: 60,
+    order: 2,
+    min_score: 0,
+    max_score: 10,
+    score_step: 0.1,
+  },
+]
+
+const INFOGRAPHIC_PROMPT = `You are {{judge_name}}, a {{judge_title}} for the ENVS1401 climate infographic assignment.
+
+Your expertise: {{judge_expertise}}
+Your review style: {{judge_personality}}
+Your evaluation priority: {{judge_investment_strategy}}
+
+Evaluate the submitted infographic using only the ENVS1401 rubric below. The submission may contain extracted text, chart evidence, citation text, and layout notes.
+
+Rubric criteria:
+{{criteria_list}}
+
+Submission evidence:
+{{deck_content}}
+
+Additional instructor guidance:
+{{guidance_prompt}}
+
+Return a structured evaluation in this exact JSON shape:
+{{example_scores_json}}
+
+Important grading rules:
+- This is an environmental science and climate communication assignment, not a startup pitch deck.
+- Do not evaluate market size, founder quality, business model, investment potential, traction, or financials.
+- Use 0-10 scores with one decimal place when useful.
+- Score scientific_content based on factual accuracy, climate explanation, evidence support, and connection to climate/human impact.
+- Score visual_originality_communication based on organization, visual hierarchy, flow, readability, originality, audience clarity, and visual storytelling.
+- Give feedback in a teacher-facing tone: specific, concise, and usable for student feedback.`
+
+const INFOGRAPHIC_GUIDANCE = `This is an ENVS1401 undergraduate climate infographic assignment. Students were asked to tell a climate story around one single powerful fact, idea, or concept. The goal is not to cover all of climate change, but to communicate one accurate and memorable idea to a general public audience.
+
+Grade the final infographic using Christelle's rubric:
+- Scientific Content: 40%
+- Originality / Visual Aspect: 60%
+
+The output should be useful to an instructor. Give clear score reasoning, identify factual concerns separately from design concerns, and provide concise student-facing feedback.`
 
 const LAB_JUDGES: Judge[] = [
   {
@@ -191,6 +253,65 @@ const LAB_JUDGES: Judge[] = [
   },
 ]
 
+const INFOGRAPHIC_JUDGES: Judge[] = [
+  {
+    judge_id: 'INFO_LEAD_GRADER',
+    name: 'ENVS1401 Lead Infographic Grader',
+    title: 'Environmental Science Instructor',
+    firm: 'ENVS1401 Course Team',
+    expertise: 'Climate science teaching, environmental literacy, undergraduate assessment, climate communication',
+    personality: 'Balanced, rubric-faithful, concise, consistent, fair, and evidence-based',
+    investment_strategy: 'Grade exactly against the ENVS1401 rubric. Balance scientific accuracy with visual communication. Do not reward attractive design when the scientific explanation is inaccurate.',
+    years_in_vc: 10,
+    variability_sd_multiplier: 1.05,
+    current_workload: 0,
+    traits: {
+      strictness: 4,
+      risk_tolerance: 2,
+      industry_focus: ['Climate science teaching', 'Environmental literacy', 'Undergraduate assessment', 'Climate communication'],
+      experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'INFO_SCIENCE_ACCURACY',
+    name: 'Climate Science Accuracy Reviewer',
+    title: 'Climate Science Content Reviewer',
+    firm: 'ENVS1401 Course Team',
+    expertise: 'Climate processes, climate impacts, ocean acidification, harmful algal blooms, renewable energy, greenwashing, environmental systems',
+    personality: 'Careful, skeptical of unsupported claims, precise about causal explanations, strict on scientific accuracy',
+    investment_strategy: 'Focus primarily on scientific_content. Penalize vague causal chains, incorrect terminology, unsupported numerical claims, misleading references, and overgeneralized statements.',
+    years_in_vc: 8,
+    strictness_sd: 0.16,
+    variability_sd_multiplier: 1.1,
+    current_workload: 0,
+    traits: {
+      strictness: 5,
+      risk_tolerance: 1,
+      industry_focus: ['Climate processes', 'Climate impacts', 'Environmental systems', 'Scientific accuracy'],
+      experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'INFO_VISUAL_DESIGN',
+    name: 'Public Communication and Visual Design Reviewer',
+    title: 'Climate Communication Designer',
+    firm: 'ENVS1401 Course Team',
+    expertise: 'Infographic design, visual hierarchy, public science communication, audience engagement, multimodal explanation',
+    personality: 'Audience-focused, practical, design-sensitive, direct, and clear about readability problems',
+    investment_strategy: 'Focus primarily on visual_originality_communication. Penalize clutter, weak hierarchy, unclear chart labels, decorative visuals that do not explain the science, and designs where key points are hard to identify.',
+    years_in_vc: 7,
+    design_sensitivity_persd: 0.22,
+    variability_sd_multiplier: 1.2,
+    current_workload: 0,
+    traits: {
+      strictness: 4,
+      risk_tolerance: 3,
+      industry_focus: ['Infographic design', 'Visual hierarchy', 'Public science communication', 'Audience engagement'],
+      experience_level: 4,
+    },
+  },
+]
+
 function round(value: number, digits = 2): number {
   return Number(value.toFixed(digits))
 }
@@ -275,10 +396,10 @@ async function extractPdfText(filePath: string, maxTextChars: number): Promise<s
   return String(pdfData?.text || '').trim().slice(0, maxTextChars)
 }
 
-function buildEvidencePackage(deckText: string): SanitizedEvidencePackage {
+function buildEvidencePackage(deckText: string, mode: 'pitch' | 'infographic'): SanitizedEvidencePackage {
   const text = `${UNTRUSTED_CONTENT_WARNING}
 
-Pitch deck evidence:
+${mode === 'infographic' ? 'Infographic evidence' : 'Pitch deck evidence'}:
 ${deckText}`
 
   return {
@@ -306,9 +427,14 @@ ${deckText}`
   }
 }
 
-function selectJudges(runIndex: number, judgeCount: number): Judge[] {
+function labMode(value: string | undefined): 'pitch' | 'infographic' {
+  return value === 'infographic' ? 'infographic' : 'pitch'
+}
+
+function selectJudges(runIndex: number, judgeCount: number, mode: 'pitch' | 'infographic'): Judge[] {
+  const judgePool = mode === 'infographic' ? INFOGRAPHIC_JUDGES : LAB_JUDGES
   return Array.from({ length: judgeCount }, (_, index) => {
-    const judge = LAB_JUDGES[(runIndex * judgeCount + index) % LAB_JUDGES.length]
+    const judge = judgePool[(runIndex * judgeCount + index) % judgePool.length]
     return { ...judge, traits: { ...judge.traits } }
   })
 }
@@ -375,8 +501,26 @@ function summarizeRun(input: {
   }
 }
 
-function buildSettings(provider: LLMProvider): EffectiveEvaluationSettings {
+function buildSettings(provider: LLMProvider, mode: 'pitch' | 'infographic'): EffectiveEvaluationSettings {
   const defaults = getDefaultSettings()
+  if (mode === 'infographic') {
+    return {
+      evaluation_metrics: INFOGRAPHIC_METRICS,
+      evaluation_prompt_template: INFOGRAPHIC_PROMPT,
+      visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
+      default_llm_provider: provider,
+      guidance_prompt: INFOGRAPHIC_GUIDANCE,
+      rejection_reasons: [
+        'Scientific inaccuracies are present',
+        'Climate connection is unclear',
+        'Main message is not identifiable',
+        'Visual organization blocks understanding',
+        'Submission appears off topic',
+        'Too much text for an infographic',
+      ],
+    }
+  }
+
   return {
     evaluation_metrics: defaults.evaluation_metrics,
     evaluation_prompt_template: defaults.evaluation_prompt_template,
@@ -401,10 +545,12 @@ function buildCrossFileFlags(files: LabFileResult[]): string[] {
 
 export async function runEvaluationLab(input: LabRunInput = {}): Promise<LabResult> {
   const provider = normalizeProvider(input.provider)
-  const judgeCount = Math.max(1, Math.min(input.judgeCount || 3, LAB_JUDGES.length))
+  const mode = labMode(input.mode)
+  const judgePoolSize = mode === 'infographic' ? INFOGRAPHIC_JUDGES.length : LAB_JUDGES.length
+  const judgeCount = Math.max(1, Math.min(input.judgeCount || 3, judgePoolSize))
   const runsPerFile = Math.max(1, Math.min(input.runsPerFile || 2, 4))
   const maxTextChars = Math.max(2000, Math.min(input.maxTextChars || 20000, 50000))
-  const settings = buildSettings(provider)
+  const settings = buildSettings(provider, mode)
   const pdfPaths = await listPdfPaths(input)
   const files: LabFileResult[] = []
 
@@ -422,10 +568,10 @@ export async function runEvaluationLab(input: LabRunInput = {}): Promise<LabResu
 
     const runs: LabFileRun[] = []
     for (let runIndex = 0; runIndex < runsPerFile; runIndex += 1) {
-      const judges = selectJudges(runIndex, judgeCount)
+      const judges = selectJudges(runIndex, judgeCount, mode)
       const reports = await runReviewerPanel({
         judges,
-        evidence: buildEvidencePackage(deckText),
+        evidence: buildEvidencePackage(deckText, mode),
         settings,
       })
       runs.push(summarizeRun({

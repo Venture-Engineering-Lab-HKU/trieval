@@ -7,7 +7,20 @@ function getMetricRange(metric: EvaluationMetric): { min: number; max: number } 
   return { min, max }
 }
 
+function getMetricScoreStep(metric: EvaluationMetric): number | null {
+  const step = Number(metric.score_step)
+  if (Number.isFinite(step) && step > 0) return step
+
+  const { min, max } = getMetricRange(metric)
+  if (min === 0 && max === 10) return 0.1
+
+  return null
+}
+
 function metricPrefersIntegerScores(metric: EvaluationMetric): boolean {
+  const scoreStep = getMetricScoreStep(metric)
+  if (scoreStep !== null) return scoreStep >= 1
+
   const { min, max } = getMetricRange(metric)
   return Number.isInteger(min) && Number.isInteger(max)
 }
@@ -15,9 +28,17 @@ function metricPrefersIntegerScores(metric: EvaluationMetric): boolean {
 function normalizeMetricScore(metric: EvaluationMetric, score: number): number {
   const { min, max } = getMetricRange(metric)
   const clamped = Math.max(min, Math.min(max, Number(score)))
-  return metricPrefersIntegerScores(metric)
-    ? Math.round(clamped)
-    : Number(clamped.toFixed(2))
+  const scoreStep = getMetricScoreStep(metric)
+
+  if (scoreStep !== null) {
+    const decimals = scoreStep.toString().includes('.')
+      ? scoreStep.toString().split('.')[1]?.length ?? 0
+      : 0
+    const stepped = min + Math.round((clamped - min) / scoreStep) * scoreStep
+    return Number(Math.max(min, Math.min(max, stepped)).toFixed(Math.min(Math.max(decimals, 0), 4)))
+  }
+
+  return metricPrefersIntegerScores(metric) ? Math.round(clamped) : Number(clamped.toFixed(2))
 }
 
 const LANGUAGE_HANDLING_ADDENDUM = `Language handling:
@@ -69,6 +90,12 @@ function buildScoreCalibrationAddendum(
   const scaleMax = ranges.length > 0 ? Math.max(...ranges.map((range) => range.max)) : 10
   const passThreshold = calculatePassingScoreThreshold(metrics)
   const usesWholeNumbers = metrics.every(metricPrefersIntegerScores)
+  const scoreStepSummary = Array.from(
+    new Set(metrics.map((metric) => getMetricScoreStep(metric)).filter((step): step is number => step !== null))
+  )
+  const scoreIncrementRule = scoreStepSummary.length === 0
+    ? ''
+    : `\n- Use these score increments when assigning criterion scores: ${scoreStepSummary.map((step) => `${step}`).join(', ')}.`
   const scoreAnchors =
     scaleMin === 0 && scaleMax === 10
       ? `- Use the full 0-10 scale.${usesWholeNumbers ? ' Use whole-number scores only.' : ''}
@@ -105,6 +132,7 @@ ${scoreAnchors}
 - Do not back-solve criterion scores to force a desired pass/fail result.
 - The passing bar is ${passThreshold} on this rubric (equivalent to 55/100).
 - If the deck has major unresolved weaknesses, use low scores freely.
+${scoreIncrementRule}
 ${rejectionReasonRule}`
 }
 
@@ -295,9 +323,10 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
   const criterionReasoningProperties: Record<string, { type: 'string'; description: string }> = {}
   metrics.forEach(m => {
     const { min, max } = getMetricRange(m)
+    const scoreStep = getMetricScoreStep(m)
     scoreProperties[m.id] = {
       type: metricPrefersIntegerScores(m) ? 'integer' : 'number',
-      description: `Score for ${m.name} (${min}-${max} scale): ${m.description}`,
+      description: `Score for ${m.name} (${min}-${max} scale${scoreStep ? `, ${scoreStep} increments` : ''}): ${m.description}`,
       minimum: min,
       maximum: max
     }

@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
     const result = await runEvaluationLab({
       paths: Array.isArray(body.paths) ? body.paths : undefined,
       directory: typeof body.directory === 'string' ? body.directory : undefined,
+      mode: typeof body.mode === 'string' ? body.mode : undefined,
       provider: typeof body.provider === 'string' ? body.provider : undefined,
       judgeCount: Number.isFinite(Number(body.judge_count)) ? Number(body.judge_count) : undefined,
       runsPerFile: Number.isFinite(Number(body.runs_per_file)) ? Number(body.runs_per_file) : undefined,

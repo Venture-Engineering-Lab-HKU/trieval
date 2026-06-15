@@ -22,6 +22,9 @@ function parseArgs(argv) {
     } else if (arg === '--provider' && next) {
       options.provider = next
       index += 1
+    } else if (arg === '--mode' && next) {
+      options.mode = next
+      index += 1
     } else if (arg === '--judge-count' && next) {
       options.judge_count = Number(next)
       index += 1
@@ -53,6 +56,7 @@ Options:
   --url <url>              API URL. Default: http://localhost:3000/api/dev/evaluation-lab
   --dir <path>             Directory of PDFs. Default is the pitch workspace downloads folder.
   --path <path>            Specific PDF path. Repeat for multiple files.
+  --mode <mode>            pitch or infographic. Default: pitch.
   --provider <provider>    openai-gpt-oss-120b, qwen-qwen3-32b, openai-gpt4o, etc.
   --judge-count <n>        Judges per panel. Default: 3.
   --runs <n>               Fresh panels per file. Default: 2.
@@ -106,6 +110,7 @@ async function main() {
 
   const body = {
     provider: options.provider,
+    mode: options.mode,
     directory: options.directory,
     paths: options.paths.length ? options.paths : undefined,
     judge_count: options.judge_count,

@@ -3,6 +3,21 @@ import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
+type JudgeAuthoringMode = 'form' | 'prompt'
+type CustomJudgeRow = {
+  custom_judge_id: string
+  name: string | null
+  title?: string | null
+  firm?: string | null
+  expertise?: string | null
+  personality?: string | null
+  investment_strategy?: string | null
+  years_in_vc?: number | null
+  traits?: unknown
+  authoring_mode?: string | null
+  prompt_override?: string | null
+  status?: string | null
+}
 
 function text(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null
@@ -13,8 +28,103 @@ function integer(value: unknown): number | null {
   return Number.isInteger(parsed) && parsed >= 0 ? parsed : null
 }
 
+function oneToFive(value: unknown, fallback = 3): number {
+  const parsed = typeof value === 'number' ? value : Number(value)
+  if (!Number.isFinite(parsed)) return fallback
+  return Math.min(5, Math.max(1, Math.round(parsed)))
+}
+
+function traitsObject(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' ? value as Record<string, unknown> : {}
+}
+
+function stringList(value: unknown, fallback: string[] = ['General']): string[] {
+  const raw = Array.isArray(value)
+    ? value
+    : typeof value === 'string'
+      ? value.split(',')
+      : []
+  const parsed = raw
+    .map((item) => typeof item === 'string' ? item.trim() : '')
+    .filter(Boolean)
+  return parsed.length > 0 ? parsed : fallback
+}
+
+function authoringMode(value: unknown): JudgeAuthoringMode {
+  return value === 'prompt' ? 'prompt' : 'form'
+}
+
+function buildBehaviorFields(input: {
+  body: Record<string, unknown>
+  cohortId: string
+  existingTraits?: Record<string, unknown>
+}) {
+  const existingTraits = input.existingTraits ?? {}
+  const mode = authoringMode(input.body.authoring_mode ?? existingTraits.authoring_mode)
+  const promptOverride = text(input.body.prompt_override)
+  const industryFocusInput = text(input.body.industry_focus)
+    ? input.body.industry_focus
+    : existingTraits.industry_focus ?? input.body.expertise
+
+  if (mode === 'prompt' && !promptOverride) {
+    throw new Error('Prompt mode requires evaluator prompt override text')
+  }
+
+  const existingExamples = Array.isArray(existingTraits.training_examples) ? existingTraits.training_examples : []
+  const traits: Record<string, unknown> = {
+    ...existingTraits,
+    team_cohort_id: input.cohortId,
+    training_examples: existingExamples,
+    strictness: oneToFive(input.body.strictness ?? existingTraits.strictness),
+    risk_tolerance: oneToFive(input.body.risk_tolerance ?? existingTraits.risk_tolerance),
+    industry_focus: stringList(industryFocusInput),
+    experience_level: oneToFive(input.body.experience_level ?? existingTraits.experience_level),
+    authoring_mode: mode,
+  }
+
+  if (mode === 'prompt') {
+    traits.prompt_override = promptOverride
+  } else {
+    delete traits.prompt_override
+  }
+
+  return {
+    traits,
+    authoring_mode: mode,
+    prompt_override: mode === 'prompt' ? promptOverride : null,
+  }
+}
+
+function serializeCustomJudge(judge: CustomJudgeRow) {
+  const traits = traitsObject(judge.traits)
+  return {
+    reviewer_id: `custom:${judge.custom_judge_id}`,
+    custom_judge_id: judge.custom_judge_id,
+    name: judge.name,
+    title: judge.title,
+    firm: judge.firm,
+    expertise: judge.expertise,
+    personality: judge.personality,
+    investment_strategy: judge.investment_strategy,
+    years_in_vc: judge.years_in_vc,
+    strictness: oneToFive(traits.strictness),
+    risk_tolerance: oneToFive(traits.risk_tolerance),
+    industry_focus: stringList(traits.industry_focus),
+    experience_level: oneToFive(traits.experience_level),
+    authoring_mode: authoringMode(judge.authoring_mode ?? traits.authoring_mode),
+    prompt_override: typeof judge.prompt_override === 'string'
+      ? judge.prompt_override
+      : typeof traits.prompt_override === 'string'
+        ? traits.prompt_override
+        : null,
+    training_examples: Array.isArray(traits.training_examples) ? traits.training_examples : [],
+    status: judge.status,
+    source: 'custom',
+  }
+}
+
 function customJudgeBelongsToCohort(judge: { traits?: unknown }, cohortId: string): boolean {
-  const traits = judge.traits && typeof judge.traits === 'object' ? judge.traits as Record<string, unknown> : {}
+  const traits = traitsObject(judge.traits)
   const scopedCohortId = traits.team_cohort_id
   return typeof scopedCohortId !== 'string' || scopedCohortId === cohortId
 }
@@ -37,7 +147,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       .order('judge_id', { ascending: true }),
     auth.supabase
       .from('custom_judges')
-      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, status, updated_at')
+      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, updated_at')
       .eq('owner_user_id', auth.user.id)
       .neq('status', 'archived')
       .order('updated_at', { ascending: false }),
@@ -50,20 +160,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
   return NextResponse.json({
     data: [
-      ...customJudges.map((judge) => ({
-        reviewer_id: `custom:${judge.custom_judge_id}`,
-        custom_judge_id: judge.custom_judge_id,
-        name: judge.name,
-        title: judge.title,
-        firm: judge.firm,
-        expertise: judge.expertise,
-        personality: judge.personality,
-        investment_strategy: judge.investment_strategy,
-        years_in_vc: judge.years_in_vc,
-        training_examples: (judge.traits as { training_examples?: unknown[] } | null)?.training_examples ?? [],
-        status: judge.status,
-        source: 'custom',
-      })),
+      ...customJudges.map((judge) => serializeCustomJudge(judge as CustomJudgeRow)),
       ...(systemResult.data || []).map((judge) => ({
         reviewer_id: judge.judge_id,
         name: judge.name,
@@ -92,6 +189,12 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   const body = await request.json().catch(() => ({}))
   const name = text(body.name)
   if (!name) return NextResponse.json({ error: 'Evaluator name is required' }, { status: 400 })
+  let behaviorFields: ReturnType<typeof buildBehaviorFields>
+  try {
+    behaviorFields = buildBehaviorFields({ body, cohortId: id })
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid evaluator behavior' }, { status: 400 })
+  }
 
   const { data, error } = await auth.supabase
     .from('custom_judges')
@@ -105,24 +208,19 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       personality: text(body.personality),
       investment_strategy: text(body.investment_strategy),
       years_in_vc: integer(body.years_in_vc),
-      traits: {
-        team_cohort_id: id,
-        training_examples: [],
-      },
+      traits: behaviorFields.traits,
+      authoring_mode: behaviorFields.authoring_mode,
+      prompt_override: behaviorFields.prompt_override,
       is_default_pool: true,
       status: 'active',
     })
-    .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, status')
+    .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status')
     .single()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   return NextResponse.json({
-    evaluator: {
-      reviewer_id: `custom:${data.custom_judge_id}`,
-      ...data,
-      source: 'custom',
-    },
+    evaluator: serializeCustomJudge(data as CustomJudgeRow),
   }, { status: 201 })
 }
 
@@ -154,7 +252,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: 'Custom evaluator not found' }, { status: 404 })
   }
 
-  const traits = (judge.traits && typeof judge.traits === 'object' ? judge.traits : {}) as Record<string, unknown>
+  const traits = traitsObject(judge.traits)
   const currentExamples = Array.isArray(traits.training_examples) ? traits.training_examples : []
 
   if (action === 'archive') {
@@ -171,6 +269,12 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
   if (action === 'update_profile') {
     const name = text(body.name)
     if (!name) return NextResponse.json({ error: 'Evaluator name is required' }, { status: 400 })
+    let behaviorFields: ReturnType<typeof buildBehaviorFields>
+    try {
+      behaviorFields = buildBehaviorFields({ body, cohortId: id, existingTraits: traits })
+    } catch (error) {
+      return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid evaluator behavior' }, { status: 400 })
+    }
 
     const updates: Record<string, unknown> = {
       name,
@@ -180,6 +284,9 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       personality: text(body.personality),
       investment_strategy: text(body.investment_strategy),
       years_in_vc: integer(body.years_in_vc),
+      traits: behaviorFields.traits,
+      authoring_mode: behaviorFields.authoring_mode,
+      prompt_override: behaviorFields.prompt_override,
       updated_at: new Date().toISOString(),
     }
     const sourceJudgeId = text(body.source_judge_id)
@@ -190,26 +297,13 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       .update(updates)
       .eq('custom_judge_id', customJudgeId)
       .eq('owner_user_id', auth.user.id)
-      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, status')
+      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status')
       .single()
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
     return NextResponse.json({
-      evaluator: {
-        reviewer_id: `custom:${data.custom_judge_id}`,
-        custom_judge_id: data.custom_judge_id,
-        name: data.name,
-        title: data.title,
-        firm: data.firm,
-        expertise: data.expertise,
-        personality: data.personality,
-        investment_strategy: data.investment_strategy,
-        years_in_vc: data.years_in_vc,
-        training_examples: (data.traits as { training_examples?: unknown[] } | null)?.training_examples ?? [],
-        status: data.status,
-        source: 'custom',
-      },
+      evaluator: serializeCustomJudge(data as CustomJudgeRow),
     })
   }
 
