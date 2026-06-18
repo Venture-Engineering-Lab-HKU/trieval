@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Download } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { authFetch } from '@/lib/api-client'
@@ -275,6 +275,7 @@ export function ExportCsvButton({ cohortId }: { cohortId: string }) {
 
   return (
     <Button type="button" variant="outline" onClick={exportCsv} disabled={exporting}>
+      <Download className="size-4" />
       {exporting ? 'Exporting...' : 'Export CSV'}
     </Button>
   )

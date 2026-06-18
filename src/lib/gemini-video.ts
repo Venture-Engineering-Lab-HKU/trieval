@@ -129,6 +129,14 @@ type AnalyzeVideoPitchResult = {
   visualRaw?: VideoAnalysisNormalizedOutput
 }
 
+type AnalyzeUploadedVideoPitchInput = {
+  file: Blob
+  mimeType?: string | null
+  originalFilename?: string | null
+  model?: string
+  priorTranscript?: string | null
+}
+
 type EnsureVideoAnalysisOptions = {
   force?: boolean
   model?: string
@@ -213,6 +221,29 @@ async function uploadRemoteVideo(
 
   const uploadedFile = await ai.files.upload({
     file: blob,
+    config: {
+      mimeType: resolvedMimeType,
+      displayName: displayName || 'pitch-video',
+    },
+  })
+
+  if (!uploadedFile.name) {
+    throw new Error('Gemini file upload did not return a file name')
+  }
+
+  return waitForGeminiFileActive(ai, uploadedFile.name)
+}
+
+async function uploadVideoBlob(
+  ai: GeminiClient,
+  file: Blob,
+  mimeType?: string | null,
+  displayName?: string | null
+) {
+  const resolvedMimeType = mimeType || file.type || 'video/mp4'
+
+  const uploadedFile = await ai.files.upload({
+    file,
     config: {
       mimeType: resolvedMimeType,
       displayName: displayName || 'pitch-video',
@@ -347,6 +378,92 @@ export async function analyzeVideoPitch({
     summary: finalOutput.summary,
     geminiFileName,
     geminiFileUri,
+    visualRaw,
+  }
+}
+
+export async function analyzeUploadedVideoPitch({
+  file,
+  mimeType,
+  originalFilename,
+  model = DEFAULT_GEMINI_VIDEO_MODEL,
+  priorTranscript,
+}: AnalyzeUploadedVideoPitchInput): Promise<AnalyzeVideoPitchResult> {
+  const ai = await getGeminiClient()
+  const { createPartFromUri, createUserContent } = await loadGoogleGenAi()
+  const uploadedFile = await uploadVideoBlob(ai, file, mimeType, originalFilename)
+
+  if (!uploadedFile.uri || !uploadedFile.mimeType) {
+    throw new Error('Gemini upload finished without a usable file URI')
+  }
+
+  const videoPart = createPartFromUri(uploadedFile.uri, uploadedFile.mimeType)
+  const hasTranscript = typeof priorTranscript === 'string' && priorTranscript.trim().length > 0
+  const prompt = hasTranscript ? buildSynthesisPrompt(priorTranscript!) : VIDEO_ANALYSIS_PROMPT
+  const visualPrompt = hasTranscript ? VISUAL_ONLY_PROMPT : VIDEO_ANALYSIS_PROMPT
+
+  const visualResponse = await ai.models.generateContent({
+    model,
+    contents: createUserContent([videoPart, visualPrompt]),
+    config: {
+      responseMimeType: 'application/json',
+      responseJsonSchema: VIDEO_ANALYSIS_SCHEMA,
+    },
+  })
+
+  const visualText = visualResponse.text?.trim()
+  if (!visualText) throw new Error('Gemini returned an empty visual analysis response')
+
+  let visualParsed: unknown
+  try {
+    visualParsed = JSON.parse(visualText)
+  } catch {
+    throw new Error('Gemini returned invalid JSON for visual analysis')
+  }
+  const visualRaw = normalizeVideoAnalysisOutput(visualParsed)
+
+  let finalOutput: VideoAnalysisNormalizedOutput
+  let promptUsed: string
+  let rawResponse: Record<string, unknown>
+
+  if (hasTranscript) {
+    const synthResponse = await ai.models.generateContent({
+      model,
+      contents: createUserContent([videoPart, prompt]),
+      config: {
+        responseMimeType: 'application/json',
+        responseJsonSchema: VIDEO_ANALYSIS_SCHEMA,
+      },
+    })
+
+    const synthText = synthResponse.text?.trim()
+    if (!synthText) throw new Error('Gemini returned an empty synthesis response')
+
+    let synthParsed: unknown
+    try {
+      synthParsed = JSON.parse(synthText)
+    } catch {
+      throw new Error('Gemini returned invalid JSON for synthesis')
+    }
+
+    finalOutput = normalizeVideoAnalysisOutput(synthParsed)
+    promptUsed = prompt
+    rawResponse = JSON.parse(JSON.stringify(synthResponse)) as Record<string, unknown>
+  } else {
+    finalOutput = visualRaw
+    promptUsed = VIDEO_ANALYSIS_PROMPT
+    rawResponse = JSON.parse(JSON.stringify(visualResponse)) as Record<string, unknown>
+  }
+
+  return {
+    modelUsed: model,
+    promptUsed,
+    rawResponse,
+    normalizedOutput: finalOutput,
+    evidenceText: formatVideoEvidenceText(finalOutput),
+    summary: finalOutput.summary,
+    geminiFileName: uploadedFile.name,
+    geminiFileUri: uploadedFile.uri,
     visualRaw,
   }
 }

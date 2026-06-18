@@ -406,18 +406,26 @@ export function parseDynamicEvaluation(
       const subcriteria = metricSubcriteria(metric)
       const rawSubscores = parsed.subscores?.[metric.id]
       const metricSubscores: Record<string, number> = {}
+      let hasCompleteSubscores = false
       if (rawSubscores && typeof rawSubscores === 'object') {
+        hasCompleteSubscores = subcriteria.every((subcriterion) => {
+          const subscore = rawSubscores[subcriterion.id]
+          return typeof subscore === 'number' && Number.isFinite(subscore)
+        })
+
         for (const subcriterion of subcriteria) {
           const subscore = rawSubscores[subcriterion.id]
-          if (typeof subscore !== 'number' || isNaN(subscore)) {
-            throw new Error(`Invalid subscore for ${metric.id}.${subcriterion.id}: ${subscore}`)
-          }
+          if (typeof subscore !== 'number' || !Number.isFinite(subscore)) continue
           metricSubscores[subcriterion.id] = Math.max(0, Math.min(4, subscore))
         }
-        subscores[metric.id] = metricSubscores
+        if (Object.keys(metricSubscores).length > 0) {
+          subscores[metric.id] = metricSubscores
+        }
       }
 
-      const computedScore = scoreFromSubscores(metric, subcriteria, metricSubscores)
+      const computedScore = hasCompleteSubscores
+        ? scoreFromSubscores(metric, subcriteria, metricSubscores)
+        : null
       if (computedScore !== null) {
         scores[metric.id] = computedScore
       } else if (parsed.scores && metric.id in parsed.scores) {

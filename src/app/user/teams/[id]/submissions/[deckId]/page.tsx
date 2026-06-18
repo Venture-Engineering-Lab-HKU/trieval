@@ -3,7 +3,7 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, FileText, Layers3, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -106,6 +106,7 @@ export default function UserTeamSubmissionDetailPage({
   const [useDifferentJudges, setUseDifferentJudges] = useState(false)
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [runningBranchId, setRunningBranchId] = useState<string | null>(null)
+  const [removingBranchId, setRemovingBranchId] = useState<string | null>(null)
   const [activeJobId, setActiveJobId] = useState<string | null>(null)
   const [activeJob, setActiveJob] = useState<EvaluationJobPayload | null>(null)
   const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
@@ -119,7 +120,10 @@ export default function UserTeamSubmissionDetailPage({
       const nextBranches = payload.branches || []
       setSubmission(payload.submission || null)
       setBranches(nextBranches)
-      setSelectedBranchId((current) => current || nextBranches[nextBranches.length - 1]?.branch_id || null)
+      setSelectedBranchId((current) => {
+        if (current && nextBranches.some((branch: BranchPayload) => branch.branch_id === current)) return current
+        return nextBranches[nextBranches.length - 1]?.branch_id || null
+      })
     } catch {
       setSubmission(null)
       setBranches([])
@@ -335,6 +339,40 @@ export default function UserTeamSubmissionDetailPage({
     }
   }
 
+  const handleRemoveVersion = async (branch: BranchPayload) => {
+    if (branch.status === 'evaluating') {
+      toast.error('This version is currently being evaluated')
+      return
+    }
+
+    const confirmed = window.confirm(
+      `Remove "${branch.branch_name}"? This deletes the uploaded version and any evaluation results for that version.`
+    )
+    if (!confirmed) return
+
+    setRemovingBranchId(branch.branch_id)
+    try {
+      const response = await authFetch(`/api/user/team-versions/${branch.branch_id}`, {
+        method: 'DELETE',
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Could not remove version')
+
+      const remainingBranches = branches.filter((item) => item.branch_id !== branch.branch_id)
+      setSelectedBranchId((current) => {
+        if (current !== branch.branch_id) return current
+        return remainingBranches[remainingBranches.length - 1]?.branch_id || null
+      })
+      setSelectedReportId(null)
+      await loadSubmission()
+      toast.success('Version removed')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not remove version')
+    } finally {
+      setRemovingBranchId(null)
+    }
+  }
+
   if (checking) return <PageLoader label="Opening submission" />
   if (!authorized) return null
   if (loading) return <PageLoader label="Loading submission" />
@@ -384,6 +422,16 @@ export default function UserTeamSubmissionDetailPage({
                 <Plus className="size-4" />
                 New version
               </Button>
+              {selectedBranch ? (
+                <Button
+                  variant="destructive"
+                  onClick={() => handleRemoveVersion(selectedBranch)}
+                  disabled={removingBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
+                >
+                  <Trash2 className="size-4" />
+                  {removingBranchId === selectedBranch.branch_id ? 'Removing...' : 'Remove version'}
+                </Button>
+              ) : null}
               {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
                 <Button
                   onClick={() => setShowEvaluationPanel(true)}
@@ -489,6 +537,8 @@ export default function UserTeamSubmissionDetailPage({
               branches={branches}
               selectedBranchId={selectedBranch?.branch_id || null}
               onSelect={(branchId) => { setSelectedBranchId(branchId); setShowBranchesPanel(false) }}
+              onRemove={handleRemoveVersion}
+              removingBranchId={removingBranchId}
             />
           </SubmissionDetailDrawer>
         ) : null}

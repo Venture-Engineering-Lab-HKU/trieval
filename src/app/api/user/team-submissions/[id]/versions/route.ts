@@ -56,7 +56,8 @@ export async function POST(
     }
 
     const currentCount = existingVersions?.length || 0
-    const versionOrder = currentCount + 1
+    const maxVersionOrder = Math.max(0, ...(existingVersions || []).map((version) => version.branch_order || 0))
+    const versionOrder = maxVersionOrder + 1
     const sourceVersionId = existingVersions?.[0]?.deck_id || null
     const cohortId = existingVersions?.[0]?.cohort_id || sourceDeck.cohort_id
     const versionName = normalizeVersionName(body?.version_name, getNextVersionName(currentCount))

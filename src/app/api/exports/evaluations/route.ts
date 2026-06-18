@@ -1,17 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { formatVersionName } from '@/lib/versions/version-format'
 
 interface FlatRow {
   result_source: string
   report_id: string
   evaluation_id: string
   created_at: string
+  deck_created_at: string
   team_id: string
   team_name: string
   track: string
   deck_id: string
   deck_version: string
+  deck_legacy_version: string
+  submission_version_name: string
+  submission_version_order: number | ''
+  submission_version_label: string
   deck_status: string
   assignment_id: string
   panel_name: string
@@ -85,6 +91,9 @@ type AgentReportRow = {
   decks?: {
     deck_id?: string
     version?: string
+    branch_name?: string | null
+    branch_order?: number | null
+    created_at?: string
     status?: string
     team_id?: string
     teams?: {
@@ -99,6 +108,9 @@ type AgentReportRow = {
   } | {
     deck_id?: string
     version?: string
+    branch_name?: string | null
+    branch_order?: number | null
+    created_at?: string
     status?: string
     team_id?: string
     teams?: {
@@ -136,6 +148,13 @@ function firstScore(...values: Array<number | ''>): number | '' {
 
 function joinList(value: string[] | null | undefined): string {
   return Array.isArray(value) ? value.filter(Boolean).join(' ') : ''
+}
+
+function versionLabel(branchName: string | null | undefined, branchOrder: number | null | undefined, legacyVersion: string | null | undefined): string {
+  if (branchName || branchOrder) return formatVersionName(branchName, branchOrder)
+  if (legacyVersion === 'before') return 'Initial pitch'
+  if (legacyVersion === 'after') return 'Version 2'
+  return legacyVersion || ''
 }
 
 export async function GET(request: NextRequest) {
@@ -178,6 +197,9 @@ export async function GET(request: NextRequest) {
           decks!inner (
             deck_id,
             version,
+            branch_name,
+            branch_order,
+            created_at,
             status,
             team_id,
             teams (
@@ -206,17 +228,23 @@ export async function GET(request: NextRequest) {
       const team = asSingle(deck?.teams)
       const judge = asSingle(assignment?.judges)
       const criteria = (row.criterion_scores || {}) as Record<string, unknown>
+      const label = versionLabel(deck?.branch_name, deck?.branch_order, deck?.version)
 
       return {
         result_source: 'legacy',
         report_id: '',
         evaluation_id: row.evaluation_id,
         created_at: row.created_at,
+        deck_created_at: deck?.created_at || '',
         team_id: deck?.team_id || '',
         team_name: team?.team_name || 'Unknown Team',
         track: team?.track || 'General',
         deck_id: deck?.deck_id || '',
-        deck_version: deck?.version || '',
+        deck_version: label,
+        deck_legacy_version: deck?.version || '',
+        submission_version_name: deck?.branch_name || '',
+        submission_version_order: deck?.branch_order || '',
+        submission_version_label: label,
         deck_status: deck?.status || '',
         assignment_id: assignment?.assignment_id || '',
         panel_name: assignment?.panel_name || '',
@@ -253,6 +281,9 @@ export async function GET(request: NextRequest) {
         decks!inner (
           deck_id,
           version,
+          branch_name,
+          branch_order,
+          created_at,
           status,
           cohort_id,
           team_id,
@@ -301,6 +332,7 @@ export async function GET(request: NextRequest) {
       const job = asSingle(report.evaluation_jobs)
       const metrics = job?.rubric_snapshot?.metrics
       const reviewers = report.reviewer_evaluations || []
+      const label = versionLabel(deck?.branch_name, deck?.branch_order, deck?.version)
 
       for (const reviewer of reviewers) {
         const judge = asSingle(reviewer.judges)
@@ -312,11 +344,16 @@ export async function GET(request: NextRequest) {
           report_id: report.report_id,
           evaluation_id: reviewer.reviewer_evaluation_id,
           created_at: reviewer.created_at || report.created_at,
+          deck_created_at: deck?.created_at || '',
           team_id: deck?.team_id || '',
           team_name: team?.team_name || 'Unknown Team',
           track: team?.track || 'General',
           deck_id: deck?.deck_id || report.deck_id || '',
-          deck_version: deck?.version || '',
+          deck_version: label,
+          deck_legacy_version: deck?.version || '',
+          submission_version_name: deck?.branch_name || '',
+          submission_version_order: deck?.branch_order || '',
+          submission_version_label: label,
           deck_status: deck?.status || '',
           assignment_id: '',
           panel_name: 'Agent reviewer panel',
@@ -351,11 +388,16 @@ export async function GET(request: NextRequest) {
       'report_id',
       'evaluation_id',
       'created_at',
+      'deck_created_at',
       'team_id',
       'team_name',
       'track',
       'deck_id',
       'deck_version',
+      'deck_legacy_version',
+      'submission_version_name',
+      'submission_version_order',
+      'submission_version_label',
       'deck_status',
       'assignment_id',
       'panel_name',

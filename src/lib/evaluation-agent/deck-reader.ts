@@ -116,20 +116,43 @@ export async function readDeckWithVision(input: {
   model: string
   durationMs: number
 }> {
+  const mimeType = input.mimeType || 'application/pdf'
+  const displayName = input.displayName ?? (mimeType.startsWith('image/') ? 'submission-image.png' : 'pitch-deck.pdf')
+  const fileBytes = await fetchMaterialBytes(input.fileUrl)
+
+  return readMaterialWithVision({
+    fileBytes,
+    displayName,
+    mimeType,
+    model: input.model,
+  })
+}
+
+export async function readMaterialWithVision(input: {
+  fileBytes: Uint8Array
+  displayName?: string
+  mimeType?: string
+  model?: string
+}): Promise<{
+  evidence: DeckEvidence
+  rawOutput: unknown
+  model: string
+  durationMs: number
+}> {
   const startedAt = performance.now()
   const apiKey = getGeminiApiKey()
   const model = input.model || INTERNAL_VISION_MODEL
   const mimeType = input.mimeType || 'application/pdf'
-  const displayName = input.displayName ?? (mimeType.startsWith('image/') ? 'submission-image.png' : 'pitch-deck.pdf')
+  const displayName = input.displayName ?? (mimeType.startsWith('image/') ? 'submission-image.png' : 'pitch-material')
 
-  const fileBytes = await fetchMaterialBytes(input.fileUrl)
+  const fileBytes = input.fileBytes
   const uploaded = await uploadMaterialFile(fileBytes, displayName, mimeType, apiKey)
 
   if (uploaded.state !== 'ACTIVE') {
     await waitForFileActive(uploaded.name, apiKey)
   }
 
-  const prompt = `You are reading a submitted PDF or image for a customer-facing evaluation system.
+  const prompt = `You are reading a submitted PDF, document, or image for a customer-facing evaluation system.
 
 Extract only factual evidence visible in the submission. Include visual, chart, and layout quality because the reviewer panel will score the work using configurable criteria later. The submission may be a startup pitch deck, an infographic, or another rubric-based visual document.
 

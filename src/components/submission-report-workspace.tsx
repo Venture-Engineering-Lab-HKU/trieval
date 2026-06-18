@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Download, FileText, Image as ImageIcon, Layers3, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -359,10 +359,14 @@ export function BranchRail({
   branches,
   selectedBranchId,
   onSelect,
+  onRemove,
+  removingBranchId,
 }: {
   branches: BranchPayload[]
   selectedBranchId: string | null
   onSelect: (branchId: string) => void
+  onRemove?: (branch: BranchPayload) => void
+  removingBranchId?: string | null
 }) {
   return (
     <Card className="rounded-[24px] bg-white">
@@ -375,32 +379,51 @@ export function BranchRail({
           {branches.map((branch, index) => {
             const selected = selectedBranchId === branch.branch_id
             const score = branch.latest_report?.overall_score ?? null
+            const removing = removingBranchId === branch.branch_id
             return (
-              <button
+              <div
                 key={branch.branch_id}
-                type="button"
-                onClick={() => onSelect(branch.branch_id)}
-                className={`flex w-full items-center gap-3 rounded-[18px] border p-3 text-left transition ${
+                className={`flex w-full items-center gap-2 rounded-[18px] border p-2 transition ${
                   selected
                     ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
                     : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
                 }`}
               >
-                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-black ${
-                  selected ? 'bg-[#9fe870] text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'
-                }`}>
-                  {index + 1}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-black">{branch.branch_name}</span>
-                  <span className={`mt-0.5 block truncate text-xs font-bold ${selected ? 'text-white/60' : 'text-[#454745]'}`}>
-                    {formatBranchStatus(branch.status)}
+                <button
+                  type="button"
+                  onClick={() => onSelect(branch.branch_id)}
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-[14px] p-1.5 text-left"
+                >
+                  <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-black ${
+                    selected ? 'bg-[#9fe870] text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'
+                  }`}>
+                    {index + 1}
                   </span>
-                </span>
-                <span className={`shrink-0 text-base font-black ${selected ? 'text-[#9fe870]' : 'text-[#0e0f0c]'}`}>
-                  {formatScore(score)}
-                </span>
-              </button>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-black">{branch.branch_name}</span>
+                    <span className={`mt-0.5 block truncate text-xs font-bold ${selected ? 'text-white/60' : 'text-[#454745]'}`}>
+                      {formatBranchStatus(branch.status)}
+                    </span>
+                  </span>
+                  <span className={`shrink-0 text-base font-black ${selected ? 'text-[#9fe870]' : 'text-[#0e0f0c]'}`}>
+                    {formatScore(score)}
+                  </span>
+                </button>
+                {onRemove ? (
+                  <Button
+                    type="button"
+                    variant={selected ? 'secondary' : 'outline'}
+                    size="icon-sm"
+                    onClick={() => onRemove(branch)}
+                    disabled={removing || branch.status === 'evaluating'}
+                    aria-label={`Remove ${branch.branch_name}`}
+                    title={branch.status === 'evaluating' ? 'Evaluation in progress' : 'Remove version'}
+                    className={selected ? 'bg-white/10 text-white hover:bg-white/20 hover:text-white' : 'text-[#8a1f1f] hover:bg-[#ffe1df] hover:text-[#8a1f1f]'}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                ) : null}
+              </div>
             )
           })}
         </div>
