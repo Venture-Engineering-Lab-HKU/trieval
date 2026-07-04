@@ -3,12 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "evaluation:lab": "node scripts/evaluation-lab.mjs"
+    "predev": "node scripts/dev-preflight.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "predev:stable": "node scripts/dev-preflight.mjs",
+    "dev:stable": "node scripts/dev-server.mjs",
+    "dev:clean": "VCDECK_CLEAR_NEXT=1 pnpm run dev",
+    "dev:source-only": "VCDECK_MATERIALIZE_RUNTIME=0 pnpm run dev",
+    "predev:turbo": "node scripts/dev-preflight.mjs",
+    "dev:turbo": "node scripts/dev-server.mjs --turbopack",
+    "deps:repair": "node scripts/repair-deps.mjs",
+    "prebuild": "node scripts/dev-preflight.mjs",
+    "build": "node node_modules/next/dist/bin/next build",
+    "start": "node node_modules/next/dist/bin/next start",
+    "lint": "node node_modules/eslint/bin/eslint.js",
+    "evaluation:lab": "node scripts/evaluation-lab.mjs",
+    "validate:evaluation-architecture": "node scripts/validate-evaluation-architecture.mjs"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",
@@ -38,12 +47,15 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@next/eslint-plugin-next": "15.5.9",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.9",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5"

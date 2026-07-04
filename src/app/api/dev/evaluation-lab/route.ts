@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
       runsPerFile: Number.isFinite(Number(body.runs_per_file)) ? Number(body.runs_per_file) : undefined,
       maxFiles: Number.isFinite(Number(body.max_files)) ? Number(body.max_files) : undefined,
       maxTextChars: Number.isFinite(Number(body.max_text_chars)) ? Number(body.max_text_chars) : undefined,
+      pipeline: typeof body.pipeline === 'string' ? body.pipeline : undefined,
     })
 
     return NextResponse.json(result)
@@ -58,6 +59,7 @@ export async function GET() {
       judge_count: 3,
       runs_per_file: 2,
       max_files: 2,
+      pipeline: 'calibrated',
     },
   })
 }

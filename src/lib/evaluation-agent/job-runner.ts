@@ -6,7 +6,6 @@ import {
 } from '@/lib/settings-manager'
 import { getUserEffectiveEvaluationSettings } from '@/lib/user-evaluation-config'
 import type { Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
-import { readDeckWithVision } from './deck-reader'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
 import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
@@ -21,8 +20,16 @@ import { buildSanitizedEvidencePackage } from './prompt-security'
 import { updateJobProgress } from './progress'
 import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
-import { runReviewerPanel } from './reviewer-panel'
-import type { DeckEvidence, StartEvaluationInput } from './types'
+import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
+import {
+  GEMINI_DIRECT_JUDGES,
+  GEMINI_DIRECT_RUBRICS,
+  runGeminiDirectPdfLab,
+  type GeminiDirectJudge,
+  type GeminiDirectLabResult,
+  type GeminiDirectReviewRow,
+} from './gemini-direct-pdf-lab'
+import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
 
 type DeckRow = {
   deck_id: string
@@ -46,7 +53,23 @@ function getVisionMimeType(deck: DeckRow): string {
   return 'application/pdf'
 }
 
+function getStoredDisplayName(fileUrl: string): string | null {
+  try {
+    const parsed = new URL(fileUrl)
+    const rawName = parsed.pathname.split('/').filter(Boolean).pop()
+    if (!rawName) return null
+    const decoded = decodeURIComponent(rawName)
+    return decoded.replace(/^\d+-/, '') || null
+  } catch {
+    const rawName = fileUrl.split('?')[0]?.split('/').filter(Boolean).pop()
+    return rawName ? decodeURIComponent(rawName).replace(/^\d+-/, '') : null
+  }
+}
+
 function getVisionDisplayName(deck: DeckRow): string {
+  const storedName = getStoredDisplayName(deck.file_url)
+  if (storedName) return storedName
+
   if (deck.content_type === 'image') {
     const lower = deck.file_url.toLowerCase()
     const extension = lower.includes('.jpg') || lower.includes('.jpeg')
@@ -100,32 +123,62 @@ async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise
 
 type DeckReadResult = { evidence: DeckEvidence; model: string; durationMs: number; rawOutput: unknown }
 
+const DIRECT_JUDGE_ID_BY_SYSTEM_JUDGE_ID: Record<string, string> = {
+  J101: 'LIVE_EARLY_VISION',
+  J102: 'LIVE_FINANCIAL_RISK',
+  J103: 'LIVE_TECHNICAL_DILIGENCE',
+  J104: 'LIVE_DESIGN_STORY',
+  J105: 'LIVE_MARKET_ADOPTION',
+  J106: 'LIVE_PRODUCT_GROWTH',
+  J107: 'LIVE_ENTERPRISE_SALES',
+  J108: 'LIVE_IMPACT_MISSION',
+  J109: 'LIVE_FOUNDER_RESILIENCE',
+  J110: 'LIVE_DATA_METRICS',
+}
+
+function shouldReviewOriginalMaterialDirectly(deck: DeckRow): boolean {
+  return (deck.content_type ?? 'pdf') !== 'video'
+}
+
+function getDirectReviewMaterial(deck: DeckRow): GeminiProductionReviewMaterial {
+  return {
+    fileUrl: deck.file_url,
+    fileName: getVisionDisplayName(deck),
+    mimeType: getVisionMimeType(deck),
+  }
+}
+
+function buildDirectMaterialDeckRead(deck: DeckRow): DeckReadResult {
+  return {
+    evidence: normalizeDeckEvidence({
+      startup_name: deck.team_name,
+      summary: 'The original uploaded material is reviewed directly by Gemini in the reviewer step.',
+      problem: 'Reviewed directly from the attached original material.',
+      solution: 'Reviewed directly from the attached original material.',
+      market: 'Reviewed directly from the attached original material.',
+      business_model: 'Reviewed directly from the attached original material.',
+      traction: 'Reviewed directly from the attached original material.',
+      team: 'Reviewed directly from the attached original material.',
+      financials: 'Reviewed directly from the attached original material.',
+      ask: 'Reviewed directly from the attached original material.',
+      visual_quality: 'Reviewed directly from the attached original material.',
+      chart_quality: 'Reviewed directly from the attached original material.',
+      strengths: [],
+      risks: [],
+      missing_information: [],
+    }),
+    model: 'gemini-direct-original-material',
+    durationMs: 0,
+    rawOutput: {
+      pipeline: 'gemini_direct_original_material',
+      note: 'Deck reader extraction was bypassed so Gemini judges can inspect the original uploaded asset directly.',
+    },
+  }
+}
+
 async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<DeckReadResult> {
   if ((deck.content_type ?? 'pdf') !== 'video') {
-    // Reuse evidence extracted by a previous evaluation of the same deck version.
-    // The file hasn't changed (same deck_id), so Gemini would produce identical output.
-    const { data: cached } = await db
-      .from('evaluation_evidence')
-      .select('structured_evidence')
-      .eq('deck_id', deck.deck_id)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-
-    if (cached?.structured_evidence) {
-      return {
-        evidence: normalizeDeckEvidence(cached.structured_evidence as Partial<DeckEvidence>),
-        model: 'cached',
-        durationMs: 0,
-        rawOutput: null,
-      }
-    }
-
-    return readDeckWithVision({
-      fileUrl: deck.file_url,
-      displayName: getVisionDisplayName(deck),
-      mimeType: getVisionMimeType(deck),
-    })
+    throw new Error('PDF and image evaluations must use the Gemini direct original-material lab pipeline.')
   }
 
   // For video decks, pull the existing analysis. If not ready, run the pipeline inline.
@@ -192,6 +245,221 @@ async function getJudgesByIdsForDeck(
   })
 }
 
+async function runProductionReviewerPanel(input: {
+  judges: Judge[]
+  evidence: SanitizedEvidencePackage
+  settings: EffectiveEvaluationSettings
+  evaluationDepth: EvaluationDepth
+  material?: GeminiProductionReviewMaterial
+}): Promise<ReviewerEvaluationResult[]> {
+  return runGeminiProductionReviewerPanel(input)
+}
+
+async function fetchOriginalMaterialBytes(fileUrl: string): Promise<Uint8Array> {
+  const response = await fetch(fileUrl)
+  if (!response.ok) {
+    throw new Error(`Failed to download original material: ${response.status}`)
+  }
+  return new Uint8Array(await response.arrayBuffer())
+}
+
+function directJudgeForSourceJudge(judge: Judge): GeminiDirectJudge {
+  const directJudgeId = DIRECT_JUDGE_ID_BY_SYSTEM_JUDGE_ID[judge.judge_id] || judge.judge_id
+  const defaultJudge = GEMINI_DIRECT_JUDGES.find((candidate) => candidate.id === directJudgeId)
+  if (defaultJudge) return defaultJudge
+
+  return {
+    id: directJudgeId,
+    name: judge.name,
+    role: judge.role_label || judge.title || 'Custom Reviewer',
+    title: judge.title || judge.role_label || 'Reviewer',
+    expertise: judge.expertise || judge.traits?.industry_focus?.join(', ') || 'General evaluation',
+    personality: judge.personality || judge.traits?.form_notes || 'Evidence-focused and consistent',
+    strategy: judge.investment_strategy || judge.traits?.prompt_override || 'Evaluate using the selected rubric and visible evidence.',
+  }
+}
+
+function uniqueTop(items: string[], limit = 5): string[] {
+  const seen = new Set<string>()
+  const output: string[] = []
+  for (const item of items) {
+    const normalized = item.trim()
+    if (!normalized || seen.has(normalized.toLowerCase())) continue
+    seen.add(normalized.toLowerCase())
+    output.push(normalized)
+    if (output.length >= limit) break
+  }
+  return output
+}
+
+function directRowsByJudge(rows: GeminiDirectReviewRow[]) {
+  const groups = new Map<string, GeminiDirectReviewRow[]>()
+  for (const row of rows) {
+    if (!groups.has(row.judge_id)) groups.set(row.judge_id, [])
+    groups.get(row.judge_id)?.push(row)
+  }
+  return groups
+}
+
+function mean(values: number[]) {
+  return values.length
+    ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2))
+    : 0
+}
+
+function directRecommendationVote(rows: GeminiDirectReviewRow[], passFail: boolean): 'Y' | 'N' {
+  const votes = rows
+    .map((row) => (row.recommendation || '').toLowerCase())
+    .filter(Boolean)
+  if (votes.some((vote) => vote === 'yes')) return 'Y'
+  if (votes.length > 0 && votes.every((vote) => vote === 'no')) return 'N'
+  return passFail ? 'Y' : 'N'
+}
+
+function directRowRunMode(row: GeminiDirectReviewRow): EvaluationDepth {
+  return row.run_mode === 'full' ? 'detailed' : 'fast'
+}
+
+function directRowToRubricEvaluation(row: GeminiDirectReviewRow) {
+  return {
+    rubric_id: row.rubric_id,
+    rubric_name: row.rubric_name,
+    run_mode: directRowRunMode(row),
+    overall_score: typeof row.overall_score === 'number' ? row.overall_score : null,
+    recommendation: row.recommendation || null,
+    strengths: row.strengths || [],
+    concerns: row.concerns || [],
+    recommendations: row.recommendations || [],
+    judge_specific_take: row.judge_specific_take || null,
+    visual_grounding: row.overall_visual_grounding || null,
+    criterion_scores: row.scores || null,
+    criterion_reasoning: row.criterion_reasoning || null,
+    slide_references: row.slide_references || null,
+    repaired_json: Boolean(row.repaired_json),
+    error: row.error || null,
+    raw_response: row,
+  }
+}
+
+function directRowsToReviewerEvaluations(input: {
+  result: GeminiDirectLabResult
+  sourceJudges: Judge[]
+  directJudges: GeminiDirectJudge[]
+}): ReviewerEvaluationResult[] {
+  const sourceJudgeByDirectId = new Map(input.directJudges.map((directJudge, index) => [
+    directJudge.id,
+    input.sourceJudges[index],
+  ]))
+
+  return [...directRowsByJudge(input.result.rows).entries()].map(([directJudgeId, rows]) => {
+    const sourceJudge = sourceJudgeByDirectId.get(directJudgeId)
+    if (!sourceJudge) {
+      throw new Error(`Gemini direct result returned unknown judge id: ${directJudgeId}`)
+    }
+    const validScores = rows
+      .map((row) => row.overall_score)
+      .filter((score): score is number => typeof score === 'number')
+    const overallScore = mean(validScores)
+    const passFail = overallScore >= 70
+    const criterionScores = Object.fromEntries(rows.map((row) => [
+      row.rubric_id,
+      typeof row.overall_score === 'number' ? row.overall_score : 0,
+    ]))
+    const criterionReasoning = Object.fromEntries(rows.map((row) => [
+      row.rubric_id,
+      row.judge_specific_take ||
+        row.overall_visual_grounding ||
+        row.concerns?.[0] ||
+        row.strengths?.[0] ||
+        row.error ||
+        'No direct row reasoning returned.',
+    ]))
+
+    return {
+      judge: sourceJudge,
+      overall_score: overallScore,
+      pass_fail: passFail,
+      recommend_vote: directRecommendationVote(rows, passFail),
+      criterion_scores: criterionScores,
+      criterion_reasoning: criterionReasoning,
+      comments: rows
+        .map((row) => row.judge_specific_take || row.overall_visual_grounding)
+        .find((text): text is string => Boolean(text?.trim())) || `${sourceJudge.name} completed a Gemini direct review.`,
+      rejection_reasons: passFail ? [] : rows.flatMap((row) => row.error ? [row.error] : []),
+      pros: uniqueTop(rows.flatMap((row) => row.strengths || [])),
+      cons: uniqueTop(rows.flatMap((row) => row.concerns?.length ? row.concerns : row.error ? [row.error] : [])),
+      recommendations: uniqueTop(rows.flatMap((row) => row.recommendations || [])),
+      prompt_used: 'gemini-direct-pdf-lab',
+      raw_response: {
+        pipeline: 'gemini_direct_pdf_lab',
+        direct_judge_id: directJudgeId,
+        run_mode: input.result.run_mode,
+        rows,
+      },
+      rubric_evaluations: rows.map(directRowToRubricEvaluation),
+    }
+  })
+}
+
+function directLabResultToSummary(input: {
+  result: GeminiDirectLabResult
+  reviewerEvaluations: ReviewerEvaluationResult[]
+}): EvaluationReportSummary {
+  const criteriaAverages = Object.fromEntries(input.result.by_rubric.map((rubric) => [
+    GEMINI_DIRECT_RUBRICS.find((candidate) => candidate.name === rubric.name)?.id || rubric.name,
+    rubric.mean,
+  ]))
+  const reviewerCount = input.reviewerEvaluations.length
+  const passCount = input.reviewerEvaluations.filter((evaluation) => evaluation.pass_fail).length
+
+  return {
+    average_score: input.result.summary.mean,
+    pass_count: passCount,
+    reviewer_count: reviewerCount,
+    pass_rate: reviewerCount ? Number(((passCount / reviewerCount) * 100).toFixed(0)) : 0,
+    decision: input.result.summary.error_count > 0
+      ? 'partial'
+      : passCount > reviewerCount / 2
+        ? 'recommended'
+        : 'not_recommended',
+    criteria_averages: criteriaAverages,
+    strengths: uniqueTop(input.result.rows.flatMap((row) => row.strengths || [])),
+    concerns: uniqueTop(input.result.rows.flatMap((row) => row.concerns?.length ? row.concerns : row.error ? [row.error] : [])),
+    recommendations: uniqueTop(input.result.rows.flatMap((row) => row.recommendations || [])),
+  }
+}
+
+async function runDirectLabProductionPipeline(input: {
+  material: GeminiProductionReviewMaterial
+  judges: Judge[]
+  evaluationDepth: EvaluationDepth
+}): Promise<{
+  result: GeminiDirectLabResult
+  reviewerEvaluations: ReviewerEvaluationResult[]
+  summary: EvaluationReportSummary
+}> {
+  const directJudges = input.judges.map(directJudgeForSourceJudge)
+  const result = await runGeminiDirectPdfLab({
+    fileBytes: await fetchOriginalMaterialBytes(input.material.fileUrl),
+    fileName: input.material.fileName,
+    mimeType: input.material.mimeType,
+    runMode: input.evaluationDepth === 'detailed' ? 'full' : 'fast',
+    rubrics: GEMINI_DIRECT_RUBRICS,
+    judges: directJudges,
+  })
+  const reviewerEvaluations = directRowsToReviewerEvaluations({
+    result,
+    sourceJudges: input.judges,
+    directJudges,
+  })
+
+  return {
+    result,
+    reviewerEvaluations,
+    summary: directLabResultToSummary({ result, reviewerEvaluations }),
+  }
+}
+
 export async function startEvaluationJob(input: {
   db: SupabaseClient
   payload: StartEvaluationInput
@@ -252,7 +520,12 @@ export async function runEvaluationJob(input: {
       step: 'reading_deck',
       status: 'running',
     })
-    const deckRead = await readEvidenceForDeck(input.db, deck)
+    const directReviewMaterial = shouldReviewOriginalMaterialDirectly(deck)
+      ? getDirectReviewMaterial(deck)
+      : undefined
+    const deckRead = directReviewMaterial
+      ? buildDirectMaterialDeckRead(deck)
+      : await readEvidenceForDeck(input.db, deck)
 
     let researchEvidence = null
     if (job.mode === 'research') {
@@ -294,6 +567,39 @@ export async function runEvaluationJob(input: {
       userNotes: job.user_notes,
     })
 
+    await updateJobProgress({
+      db: input.db,
+      jobId: input.jobId,
+      step: 'reviewing',
+      status: 'running',
+    })
+
+    let directLabResult: GeminiDirectLabResult | null = null
+    let reviewerEvaluations: ReviewerEvaluationResult[]
+    let summary: EvaluationReportSummary
+
+    if (directReviewMaterial) {
+      const directRun = await runDirectLabProductionPipeline({
+        material: directReviewMaterial,
+        judges,
+        evaluationDepth: job.evaluation_depth,
+      })
+      directLabResult = directRun.result
+      reviewerEvaluations = directRun.reviewerEvaluations
+      summary = directRun.summary
+    } else {
+      reviewerEvaluations = await runProductionReviewerPanel({
+        judges,
+        evidence: sanitizedEvidence,
+        settings,
+        evaluationDepth: job.evaluation_depth,
+      })
+      summary = aggregateReviewerReports({
+        reviewerEvaluations,
+        metrics: settings.evaluation_metrics,
+      })
+    }
+
     await saveEvaluationEvidence({
       db: input.db,
       jobId: input.jobId,
@@ -306,19 +612,8 @@ export async function runEvaluationJob(input: {
         deck_reader_model: deckRead.model,
         deck_reader_duration_ms: deckRead.durationMs,
         deck_reader_raw: deckRead.rawOutput,
+        direct_gemini_lab_result: directLabResult,
       },
-    })
-
-    await updateJobProgress({
-      db: input.db,
-      jobId: input.jobId,
-      step: 'reviewing',
-      status: 'running',
-    })
-    const reviewerEvaluations = await runReviewerPanel({
-      judges,
-      evidence: sanitizedEvidence,
-      settings,
     })
 
     await updateJobProgress({
@@ -326,10 +621,6 @@ export async function runEvaluationJob(input: {
       jobId: input.jobId,
       step: 'building_report',
       status: 'running',
-    })
-    const summary = aggregateReviewerReports({
-      reviewerEvaluations,
-      metrics: settings.evaluation_metrics,
     })
 
     await saveEvaluationReport({

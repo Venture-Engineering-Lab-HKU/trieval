@@ -8,6 +8,7 @@ import { PageLoader } from '@/components/page-loader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/team-settings-panel'
 import {
   EmptyState,
@@ -25,6 +26,7 @@ type JudgeAuthoringMode = 'form' | 'prompt'
 type JudgeForm = {
   source_judge_id?: string
   name: string
+  role_label: string
   title: string
   firm: string
   expertise: string
@@ -44,6 +46,7 @@ type SettingsSection = TeamSettingsTab | 'ai'
 const emptyJudgeForm: JudgeForm = {
   source_judge_id: undefined,
   name: '',
+  role_label: '',
   title: '',
   firm: '',
   expertise: '',
@@ -141,6 +144,7 @@ export default function TeamSettingsPage() {
   const copySystemJudge = (judge: {
     reviewer_id: string
     name: string
+    role_label?: string | null
     title?: string | null
     firm?: string | null
     expertise?: string | null
@@ -158,6 +162,7 @@ export default function TeamSettingsPage() {
     setJudgeForm({
       source_judge_id: judge.reviewer_id,
       name: `${judge.name} (custom)`,
+      role_label: judge.role_label ?? '',
       title: judge.title ?? '',
       firm: judge.firm ?? '',
       expertise: judge.expertise ?? '',
@@ -178,6 +183,7 @@ export default function TeamSettingsPage() {
   const editCustomJudge = (judge: {
     custom_judge_id?: string
     name: string
+    role_label?: string | null
     title?: string | null
     firm?: string | null
     expertise?: string | null
@@ -196,6 +202,7 @@ export default function TeamSettingsPage() {
     setJudgeForm({
       source_judge_id: undefined,
       name: judge.name,
+      role_label: judge.role_label ?? '',
       title: judge.title ?? '',
       firm: judge.firm ?? '',
       expertise: judge.expertise ?? '',
@@ -301,9 +308,9 @@ export default function TeamSettingsPage() {
                       <article key={judge.reviewer_id} className="rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <h3 className="text-base font-black">{judge.name}</h3>
+                            <h3 className="text-base font-black">{formatJudgeDisplayName(judge)}</h3>
                             <p className="mt-1 text-sm font-semibold text-[#454745]">
-                              {[judge.title, judge.firm].filter(Boolean).join(' · ') || 'Evaluator profile'}
+                              {formatJudgeSubtitle(judge)}
                             </p>
                           </div>
                           <StatePill tone={judge.source === 'custom' ? 'good' : 'neutral'}>
@@ -375,10 +382,17 @@ export default function TeamSettingsPage() {
                   <Input
                     value={judgeForm.name}
                     onChange={(event) => setJudgeForm((current) => ({ ...current, name: event.target.value }))}
-                    placeholder="Evaluator name"
+                    placeholder="Evaluator name, e.g. Maya"
                     className="h-11 rounded-[14px] font-semibold"
                     disabled={creatingJudge}
                     required
+                  />
+                  <Input
+                    value={judgeForm.role_label}
+                    onChange={(event) => setJudgeForm((current) => ({ ...current, role_label: event.target.value }))}
+                    placeholder="Visible role label, e.g. Early-Stage Vision Investor"
+                    className="h-11 rounded-[14px] font-semibold"
+                    disabled={creatingJudge}
                   />
                   <div className="grid gap-3 md:grid-cols-2">
                     <Input

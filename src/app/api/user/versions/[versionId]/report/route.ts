@@ -96,10 +96,31 @@ export async function GET(
           cons,
           recommendations,
           rejection_reasons,
+          raw_response,
+          reviewer_rubric_evaluations (
+            reviewer_rubric_evaluation_id,
+            rubric_id,
+            rubric_name,
+            run_mode,
+            overall_score,
+            recommendation,
+            strengths,
+            concerns,
+            recommendations,
+            judge_specific_take,
+            visual_grounding,
+            criterion_scores,
+            criterion_reasoning,
+            slide_references,
+            repaired_json,
+            error,
+            raw_response
+          ),
           created_at,
           judges (
             judge_id,
-            name
+            name,
+            role_label
           )
         `)
         .eq('report_id', report.report_id)
@@ -115,6 +136,7 @@ export async function GET(
           research_evidence,
           research_sources,
           prompt_injection_findings,
+          raw_model_output,
           created_at
         `)
         .eq('job_id', report.job_id)

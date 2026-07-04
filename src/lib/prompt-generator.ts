@@ -252,8 +252,10 @@ export function generatePromptFromTemplate(
     ? traits.prompt_override.trim()
     : ''
   const resolvedGuidancePrompt = guidancePrompt.trim()
+  const judgeDisplayName = judge.role_label ? `${judge.name} (${judge.role_label})` : judge.name
   const placeholderMap: Record<string, string> = {
-    judge_name: judge.name || 'Anonymous Judge',
+    judge_name: judgeDisplayName || 'Anonymous Judge',
+    judge_role: judge.role_label || '',
     judge_title: judge.title || 'Venture Capitalist',
     judge_firm: judge.firm || 'Venture Capital Firm',
     judge_years: String(judge.years_in_vc || 5),

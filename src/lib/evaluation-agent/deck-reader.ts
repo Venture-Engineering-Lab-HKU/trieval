@@ -3,13 +3,81 @@ import { normalizeDeckEvidence } from './deck-evidence'
 import { EvaluationAgentError } from './errors'
 import type { DeckEvidence } from './types'
 
+const DECK_READER_JSON_SHAPE = `{
+  "startup_name": "detected project, company, topic, or submission name; use Unknown if absent",
+  "summary": "short factual summary",
+  "problem": "main issue, topic, or problem claimed",
+  "solution": "main solution, message, argument, or explanation claimed",
+  "market": "audience, context, scale, or impact evidence visible in the submission",
+  "business_model": "model, mechanism, process, or call-to-action visible in the submission",
+  "traction": "supporting facts, evidence, data points, citations, or examples visible in the submission",
+  "team": "author, team, or creator evidence visible in the submission",
+  "financials": "numbers, projections, quantities, or data visible in the submission",
+  "ask": "explicit request, recommendation, or call-to-action visible in the submission",
+  "visual_quality": "visual hierarchy, consistency, density, readability",
+  "chart_quality": "chart/table readability and whether numbers are supported",
+  "strengths": ["specific strength"],
+  "risks": ["specific risk"],
+  "missing_information": ["important missing item"]
+}`
+
+function firstBalancedJsonObject(text: string) {
+  const start = text.indexOf('{')
+  if (start < 0) return null
+  let depth = 0
+  let inString = false
+  let escaped = false
+
+  for (let index = start; index < text.length; index += 1) {
+    const char = text[index]
+    if (escaped) {
+      escaped = false
+      continue
+    }
+    if (char === '\\') {
+      escaped = true
+      continue
+    }
+    if (char === '"') {
+      inString = !inString
+      continue
+    }
+    if (inString) continue
+    if (char === '{') depth += 1
+    if (char === '}') depth -= 1
+    if (depth === 0) return text.slice(start, index + 1)
+  }
+
+  return null
+}
+
 function parseJson<T>(content: string, label: string): T {
+  const trimmed = content.trim()
   try {
-    return JSON.parse(content) as T
-  } catch {
-    const match = content.match(/\{[\s\S]*\}/)
-    if (!match) throw new EvaluationAgentError(`${label} returned non-JSON content`, 'The deck could not be read clearly')
-    return JSON.parse(match[0]) as T
+    return JSON.parse(trimmed) as T
+  } catch (firstError) {
+    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/i)?.[1]?.trim()
+    const balanced = fenced || firstBalancedJsonObject(trimmed)
+    if (!balanced) {
+      throw new EvaluationAgentError(
+        `${label} returned non-JSON content`,
+        'The deck could not be read clearly'
+      )
+    }
+
+    try {
+      return JSON.parse(balanced) as T
+    } catch (secondError) {
+      const message = secondError instanceof Error
+        ? secondError.message
+        : firstError instanceof Error
+          ? firstError.message
+          : 'invalid JSON'
+      throw new EvaluationAgentError(
+        `${label} returned invalid JSON: ${message}`,
+        'The deck could not be read clearly'
+      )
+    }
   }
 }
 
@@ -105,6 +173,93 @@ async function deleteGeminiFile(fileName: string, apiKey: string): Promise<void>
   ).catch(() => undefined)
 }
 
+function buildDeckReaderPrompt() {
+  return `You are reading a submitted PDF, document, or image for a customer-facing evaluation system.
+
+Extract only factual evidence visible in the submission. Include visual, chart, and layout quality because the reviewer panel will score the work using configurable criteria later. The submission may be a startup pitch deck, an infographic, or another rubric-based visual document.
+
+Return strictly valid JSON in this exact shape:
+${DECK_READER_JSON_SHAPE}
+
+Do not invent facts. If something is absent, write "Not stated".`
+}
+
+function buildDeckReaderRetryPrompt(previousOutput: string) {
+  return `Your previous response was not valid JSON for the production deck reader.
+
+Return exactly one raw JSON object and nothing else. The first character must be "{" and the last character must be "}".
+
+Use this exact shape:
+${DECK_READER_JSON_SHAPE}
+
+Rules:
+- Do not include markdown, code fences, headings, commentary, apologies, or explanations.
+- Every key shown above is required.
+- Array fields must be arrays of strings.
+- If evidence is missing, write "Not stated".
+- Do not invent facts.
+
+Previous invalid output, for reference only:
+${previousOutput.slice(0, 4000)}`
+}
+
+async function callGeminiDeckReader(input: {
+  apiKey: string
+  model: string
+  mimeType: string
+  fileUri: string
+  prompt: string
+}) {
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${input.model}:generateContent?key=${input.apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              {
+                file_data: {
+                  mime_type: input.mimeType,
+                  file_uri: input.fileUri,
+                },
+              },
+              { text: input.prompt },
+            ],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0,
+          maxOutputTokens: 4096,
+        },
+      }),
+    }
+  )
+
+  const payload = await response.json().catch(() => null)
+  if (!response.ok) {
+    const message = (payload as { error?: { message?: string } } | null)?.error?.message || `Deck reader failed with ${response.status}`
+    throw new EvaluationAgentError(message, 'We could not read this pitch deck')
+  }
+
+  const text = (payload as { candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> } | null)
+    ?.candidates?.[0]?.content?.parts
+    ?.map((part) => part.text || '')
+    .join('')
+    .trim()
+
+  if (!text) {
+    throw new EvaluationAgentError(
+      `Deck reader returned empty output${(payload as { candidates?: Array<{ finishReason?: string }> } | null)?.candidates?.[0]?.finishReason ? ` (${(payload as { candidates?: Array<{ finishReason?: string }> }).candidates?.[0]?.finishReason})` : ''}`,
+      'We could not read this pitch deck'
+    )
+  }
+
+  return { payload, text }
+}
+
 export async function readDeckWithVision(input: {
   fileUrl: string
   displayName?: string
@@ -152,79 +307,39 @@ export async function readMaterialWithVision(input: {
     await waitForFileActive(uploaded.name, apiKey)
   }
 
-  const prompt = `You are reading a submitted PDF, document, or image for a customer-facing evaluation system.
-
-Extract only factual evidence visible in the submission. Include visual, chart, and layout quality because the reviewer panel will score the work using configurable criteria later. The submission may be a startup pitch deck, an infographic, or another rubric-based visual document.
-
-Return strictly valid JSON in this exact shape:
-{
-  "startup_name": "detected project, company, topic, or submission name; use Unknown if absent",
-  "summary": "short factual summary",
-  "problem": "main issue, topic, or problem claimed",
-  "solution": "main solution, message, argument, or explanation claimed",
-  "market": "audience, context, scale, or impact evidence visible in the submission",
-  "business_model": "model, mechanism, process, or call-to-action visible in the submission",
-  "traction": "supporting facts, evidence, data points, citations, or examples visible in the submission",
-  "team": "author, team, or creator evidence visible in the submission",
-  "financials": "numbers, projections, quantities, or data visible in the submission",
-  "ask": "explicit request, recommendation, or call-to-action visible in the submission",
-  "visual_quality": "visual hierarchy, consistency, density, readability",
-  "chart_quality": "chart/table readability and whether numbers are supported",
-  "strengths": ["specific strength"],
-  "risks": ["specific risk"],
-  "missing_information": ["important missing item"]
-}
-
-Do not invent facts. If something is absent, write "Not stated".`
-
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                {
-                  file_data: {
-                    mime_type: mimeType,
-                    file_uri: uploaded.uri,
-                  },
-                },
-                { text: prompt },
-              ],
-            },
-          ],
-          generationConfig: {
-            responseMimeType: 'application/json',
-          },
-        }),
+    const first = await callGeminiDeckReader({
+      apiKey,
+      model,
+      mimeType,
+      fileUri: uploaded.uri,
+      prompt: buildDeckReaderPrompt(),
+    })
+
+    let parsed: Partial<DeckEvidence>
+    let rawOutput: unknown = first.payload
+    try {
+      parsed = parseJson<Partial<DeckEvidence>>(first.text, 'Deck reader')
+    } catch (error) {
+      console.warn('[evaluation-agent] Deck reader returned invalid JSON; retrying with stricter instructions')
+      const retry = await callGeminiDeckReader({
+        apiKey,
+        model,
+        mimeType,
+        fileUri: uploaded.uri,
+        prompt: buildDeckReaderRetryPrompt(first.text),
+      })
+      parsed = parseJson<Partial<DeckEvidence>>(retry.text, 'Deck reader JSON retry')
+      rawOutput = {
+        first_attempt: first.payload,
+        first_attempt_text: first.text,
+        retry_attempt: retry.payload,
       }
-    )
-
-    const payload = await response.json().catch(() => null)
-    if (!response.ok) {
-      const message = (payload as { error?: { message?: string } } | null)?.error?.message || `Deck reader failed with ${response.status}`
-      throw new EvaluationAgentError(message, 'We could not read this pitch deck')
     }
-
-    const responseText = (payload as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> } | null)
-      ?.candidates?.[0]?.content?.parts
-      ?.map((part) => part.text || '')
-      .join('')
-      .trim()
-
-    if (!responseText) {
-      throw new EvaluationAgentError('Deck reader returned empty output', 'We could not read this pitch deck')
-    }
-
-    const parsed = parseJson<Partial<DeckEvidence>>(responseText, 'Deck reader')
 
     return {
       evidence: normalizeDeckEvidence(parsed),
-      rawOutput: payload,
+      rawOutput,
       model,
       durationMs: Math.round(performance.now() - startedAt),
     }

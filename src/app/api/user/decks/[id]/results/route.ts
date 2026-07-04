@@ -62,7 +62,8 @@ export async function GET(
           judge_id,
           judges (
             judge_id,
-            name
+            name,
+            role_label
           )
         )
       `)
@@ -82,7 +83,8 @@ export async function GET(
         judge_id,
         judges (
           judge_id,
-          name
+          name,
+          role_label
         )
       `)
       .eq('deck_id', id)

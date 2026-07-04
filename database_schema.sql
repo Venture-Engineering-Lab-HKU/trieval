@@ -149,6 +149,7 @@ CREATE TABLE public.custom_judges (
   team_id uuid,
   source_judge_id character varying,
   name text NOT NULL,
+  role_label text,
   title text,
   firm text,
   expertise text,
@@ -160,6 +161,8 @@ CREATE TABLE public.custom_judges (
   prompt_override text,
   status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['draft'::text, 'active'::text, 'archived'::text])),
   is_default_pool boolean NOT NULL DEFAULT true,
+  display_order integer,
+  persona_type text NOT NULL DEFAULT 'custom'::text CHECK (persona_type = ANY (ARRAY['custom'::text, 'synthetic'::text, 'imported'::text])),
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT custom_judges_pkey PRIMARY KEY (custom_judge_id),
@@ -258,6 +261,7 @@ CREATE TABLE public.evaluation_jobs (
   team_id uuid NOT NULL,
   created_by_user_id uuid NOT NULL,
   mode text NOT NULL DEFAULT 'standard'::text CHECK (mode = ANY (ARRAY['standard'::text, 'research'::text])),
+  evaluation_depth text NOT NULL DEFAULT 'fast'::text CHECK (evaluation_depth = ANY (ARRAY['fast'::text, 'detailed'::text])),
   status text NOT NULL DEFAULT 'queued'::text CHECK (status = ANY (ARRAY['queued'::text, 'running'::text, 'completed'::text, 'failed'::text, 'partial'::text])),
   current_step text NOT NULL DEFAULT 'preparing'::text CHECK (current_step = ANY (ARRAY['preparing'::text, 'reading_deck'::text, 'researching'::text, 'reviewing'::text, 'building_report'::text, 'completed'::text, 'failed'::text])),
   selected_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
@@ -368,6 +372,7 @@ CREATE TABLE public.evaluations (
 );
 CREATE TABLE public.judges (
   name character varying NOT NULL,
+  role_label text,
   traits jsonb NOT NULL,
   current_workload integer DEFAULT 0,
   gender character varying,
@@ -394,6 +399,10 @@ CREATE TABLE public.judges (
   expertise_mismatch_penalty_sd numeric,
   judge_id character varying NOT NULL,
   comparison_tracks ARRAY NOT NULL DEFAULT ARRAY['Others'::text] CHECK (cardinality(comparison_tracks) >= 1 AND comparison_tracks <@ ARRAY['AI'::text, 'Med'::text, 'Others'::text]),
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'archived'::text])),
+  is_default_pool boolean NOT NULL DEFAULT false,
+  display_order integer,
+  persona_type text NOT NULL DEFAULT 'legacy'::text CHECK (persona_type = ANY (ARRAY['synthetic'::text, 'imported'::text, 'legacy'::text])),
   CONSTRAINT judges_pkey PRIMARY KEY (judge_id)
 );
 CREATE TABLE public.profiles (

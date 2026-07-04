@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { generateAllEvaluations } from '@/lib/evaluation-generator'
 import type { LLMProvider } from '@/lib/types'
-import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole, superAdminOnly } from '@/lib/server-auth'
+import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import {
   getPanelName,
   isAllowedComparisonProvider,
@@ -13,10 +14,11 @@ import {
   normalizeComparisonTrack,
   type ComparisonTrack,
 } from '@/lib/comparison-track'
-import { incrementJudgeWorkloads } from '@/lib/judge-assignment'
 
 type DeckRow = {
   deck_id: string
+  team_id: string
+  cohort_id?: string | null
   status: string
   content_type?: 'pdf' | 'image' | 'video' | null
 }
@@ -57,6 +59,7 @@ export async function POST(
     return auth.response
   }
   const db = auth.supabase
+  const jobDb = createServiceRoleClient() || db
 
   try {
     const { id } = await params
@@ -205,7 +208,7 @@ export async function POST(
 
     const { data: decksData, error: decksError } = await db
       .from('decks')
-      .select('deck_id, status, content_type')
+      .select('deck_id, team_id, cohort_id, status, content_type')
       .eq('comparison_group_id', id)
 
     if (decksError) {
@@ -272,7 +275,6 @@ export async function POST(
       })
     }
 
-    const workloadDelta = new Map<string, number>()
     const deckIdsToGenerate: string[] = []
 
     for (const deck of readyCandidateDecks) {
@@ -331,9 +333,6 @@ export async function POST(
           }
 
           createdAssignments = (insertedAssignments || []) as AssignmentRow[]
-          assignmentRows.forEach((row) => {
-            workloadDelta.set(row.judge_id, (workloadDelta.get(row.judge_id) || 0) + 1)
-          })
         }
 
         targetAssignments = [...existingGroupAssignments, ...createdAssignments]
@@ -353,7 +352,7 @@ export async function POST(
         }
 
       } else {
-        // Flexible mode: use existing assignments or auto-assign 3 judges by track
+        // Flexible mode: use existing assignments or auto-assign the default reviewer panel by track.
         targetAssignments = existingAiAssignments
 
         if (targetAssignments.length === 0) {
@@ -381,9 +380,6 @@ export async function POST(
           }
 
           targetAssignments = (insertedAssignments || []) as AssignmentRow[]
-          selectedJudges.forEach((judge) => {
-            workloadDelta.set(judge.judge_id, (workloadDelta.get(judge.judge_id) || 0) + 1)
-          })
         }
       }
 
@@ -433,27 +429,6 @@ export async function POST(
       }
     }
 
-    // Increment judge workloads
-    const judgeIdsToUpdate = Array.from(workloadDelta.keys())
-    if (judgeIdsToUpdate.length > 0) {
-      const { data: judgeRows } = await db
-        .from('judges')
-        .select('judge_id, current_workload')
-        .in('judge_id', judgeIdsToUpdate)
-
-      const judgesToIncrement = (judgeRows || []).flatMap((judge) => {
-        const delta = workloadDelta.get(judge.judge_id) || 0
-        return Array.from({ length: delta }, () => ({
-          judge_id: judge.judge_id,
-          current_workload: judge.current_workload || 0,
-        }))
-      })
-
-      if (judgesToIncrement.length > 0) {
-        await incrementJudgeWorkloads(db, judgesToIncrement)
-      }
-    }
-
     if (deckIdsToGenerate.length === 0) {
       return NextResponse.json({
         success: true,
@@ -478,13 +453,35 @@ export async function POST(
       })
       .eq('group_id', id)
 
+    const deckById = new Map(readyCandidateDecks.map((deck) => [deck.deck_id, deck]))
     const llmProvider = group.llm_provider as LLMProvider
+    const evaluationDepth = normalizeEvaluationDepth(body?.evaluation_depth)
+    const fixedJudgePanel = (judgeAssignmentMode === 'fixed' || judgeAssignmentMode === 'all') && groupJudgeIds.length > 0
 
     void (async () => {
       const results = await Promise.allSettled(
-        deckIdsToGenerate.map((deckId) =>
-          generateAllEvaluations(deckId, llmProvider, { visualAnalysis: false }, db)
-        )
+        deckIdsToGenerate.map(async (deckId) => {
+          const deck = deckById.get(deckId)
+          if (!deck) throw new Error(`Deck not found for comparison run: ${deckId}`)
+
+          const jobId = await startEvaluationJob({
+            db: jobDb,
+            payload: {
+              deckId,
+              teamId: deck.team_id,
+              cohortId: deck.cohort_id ?? null,
+              createdByUserId: auth.user.id,
+              mode: 'standard',
+              evaluationDepth,
+              reviewerSelection: fixedJudgePanel ? 'manual' : 'random',
+              requestedJudgeIds: fixedJudgePanel ? groupJudgeIds : [],
+              avoidPreviousJudges: false,
+              userNotes: `Comparison group ${id}`,
+            },
+          })
+
+          await runEvaluationJob({ db: jobDb, jobId })
+        })
       )
       const failedCount = results.filter((r) => r.status === 'rejected').length
       results.forEach((r, i) => {

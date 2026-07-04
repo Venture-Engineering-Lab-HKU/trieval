@@ -1,10 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
 import { INTERNAL_VISION_MODEL } from './constants'
+import { resolveGeminiDirectModel } from './gemini-direct-pdf-lab'
+import { resolveProductionReviewerEngine } from './reviewer-engine'
 import { resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import type {
   DeckEvidence,
   EvaluationJobSnapshot,
+  EvaluationDepth,
   EvaluationMode,
   EvaluationJobStatus,
   EvaluationStep,
@@ -19,6 +22,16 @@ function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
 }
 
+function jsonArray(value: unknown): unknown[] {
+  return Array.isArray(value) ? value : []
+}
+
+function jsonObject(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {}
+}
+
 export async function createEvaluationJob(input: {
   db: SupabaseClient
   payload: StartEvaluationInput
@@ -26,6 +39,9 @@ export async function createEvaluationJob(input: {
   selectedJudgeIds: string[]
 }): Promise<string> {
   const reviewerProvider = resolveReviewerProvider(input.settings.default_llm_provider)
+  const reviewerEngine = resolveProductionReviewerEngine()
+  const useGeminiReviewer = reviewerEngine === 'gemini-strict'
+  const evaluationDepth = input.payload.evaluationDepth || 'fast'
 
   const { data, error } = await input.db
     .from('evaluation_jobs')
@@ -35,6 +51,7 @@ export async function createEvaluationJob(input: {
       cohort_id: input.payload.cohortId ?? null,
       created_by_user_id: input.payload.createdByUserId,
       mode: input.payload.mode,
+      evaluation_depth: evaluationDepth,
       selected_judge_ids: input.selectedJudgeIds,
       avoid_previous_judges: input.payload.avoidPreviousJudges,
       user_notes: input.payload.userNotes || null,
@@ -44,10 +61,15 @@ export async function createEvaluationJob(input: {
       },
       prompt_snapshot: input.settings.evaluation_prompt_template,
       model_snapshot: {
-        deck_reader: INTERNAL_VISION_MODEL,
+        deck_reader: 'bypassed_for_direct_gemini_material_review',
         configured_reviewer_provider: input.settings.default_llm_provider,
-        reviewer_provider: reviewerProvider,
-        reviewer: resolveReviewerModel(reviewerProvider),
+        reviewer_engine: useGeminiReviewer ? reviewerEngine : 'legacy',
+        evaluation_depth: evaluationDepth,
+        reviewer_provider: useGeminiReviewer ? 'gemini-direct-pdf-lab' : reviewerProvider,
+        reviewer: useGeminiReviewer ? resolveGeminiDirectModel() : resolveReviewerModel(reviewerProvider),
+        legacy_reviewer_provider: reviewerProvider,
+        legacy_reviewer: resolveReviewerModel(reviewerProvider),
+        legacy_deck_reader: INTERNAL_VISION_MODEL,
       },
     })
     .select('job_id')
@@ -78,6 +100,7 @@ export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promi
     cohort_id: data.cohort_id,
     created_by_user_id: data.created_by_user_id,
     mode: data.mode as EvaluationMode,
+    evaluation_depth: normalizeEvaluationDepth(data.evaluation_depth),
     status: data.status as EvaluationJobStatus,
     current_step: data.current_step as EvaluationStep,
     selected_judge_ids: stringArray(data.selected_judge_ids),
@@ -145,42 +168,85 @@ export async function saveEvaluationReport(input: {
     throw new Error(reportError?.message || 'Failed to save evaluation report')
   }
 
-  const rows = input.reviewerEvaluations.map((evaluation) => {
+  const reviewerRows = input.reviewerEvaluations.map((evaluation) => {
     const customJudgeId = evaluation.judge.judge_id.startsWith('custom:')
       ? evaluation.judge.judge_id.replace(/^custom:/, '')
       : null
+    const reviewerEvaluationId = crypto.randomUUID()
 
     return {
-      report_id: report.report_id,
-      job_id: input.jobId,
-      judge_id: customJudgeId ? null : evaluation.judge.judge_id,
-      custom_judge_id: customJudgeId,
-      judge_snapshot: evaluation.judge,
-      overall_score: evaluation.overall_score,
-      pass_fail: evaluation.pass_fail,
-      recommend_vote: evaluation.recommend_vote,
-      criterion_scores: evaluation.criterion_scores,
-      criterion_reasoning: evaluation.criterion_reasoning,
-      comments: evaluation.comments,
-      pros: evaluation.pros,
-      cons: evaluation.cons,
-      recommendations: evaluation.recommendations,
-      rejection_reasons: evaluation.rejection_reasons,
-      prompt_used: evaluation.prompt_used,
-      raw_response: evaluation.raw_response,
+      reviewerEvaluationId,
+      customJudgeId,
+      evaluation,
+      row: {
+        reviewer_evaluation_id: reviewerEvaluationId,
+        report_id: report.report_id,
+        job_id: input.jobId,
+        judge_id: customJudgeId ? null : evaluation.judge.judge_id,
+        custom_judge_id: customJudgeId,
+        judge_snapshot: evaluation.judge,
+        overall_score: evaluation.overall_score,
+        pass_fail: evaluation.pass_fail,
+        recommend_vote: evaluation.recommend_vote,
+        criterion_scores: evaluation.criterion_scores,
+        criterion_reasoning: evaluation.criterion_reasoning,
+        comments: evaluation.comments,
+        pros: evaluation.pros,
+        cons: evaluation.cons,
+        recommendations: evaluation.recommendations,
+        rejection_reasons: evaluation.rejection_reasons,
+        prompt_used: evaluation.prompt_used,
+        raw_response: evaluation.raw_response,
+      },
     }
   })
 
   const { error: reviewerError } = await input.db
     .from('reviewer_evaluations')
-    .insert(rows)
+    .insert(reviewerRows.map((item) => item.row))
 
   if (reviewerError) throw new Error(reviewerError.message)
+
+  const rubricRows = reviewerRows.flatMap(({ reviewerEvaluationId, customJudgeId, evaluation }) => {
+    return (evaluation.rubric_evaluations || []).map((rubric) => ({
+      report_id: report.report_id,
+      reviewer_evaluation_id: reviewerEvaluationId,
+      job_id: input.jobId,
+      judge_id: customJudgeId ? null : evaluation.judge.judge_id,
+      custom_judge_id: customJudgeId,
+      judge_snapshot: evaluation.judge,
+      rubric_id: rubric.rubric_id,
+      rubric_name: rubric.rubric_name,
+      run_mode: rubric.run_mode,
+      overall_score: rubric.overall_score ?? null,
+      recommendation: rubric.recommendation ?? null,
+      strengths: jsonArray(rubric.strengths),
+      concerns: jsonArray(rubric.concerns),
+      recommendations: jsonArray(rubric.recommendations),
+      judge_specific_take: rubric.judge_specific_take ?? null,
+      visual_grounding: rubric.visual_grounding ?? null,
+      criterion_scores: jsonObject(rubric.criterion_scores),
+      criterion_reasoning: jsonObject(rubric.criterion_reasoning),
+      slide_references: jsonArray(rubric.slide_references),
+      repaired_json: Boolean(rubric.repaired_json),
+      error: rubric.error ?? null,
+      raw_response: jsonObject(rubric.raw_response),
+    }))
+  })
+
+  if (rubricRows.length > 0) {
+    const { error: rubricError } = await input.db
+      .from('reviewer_rubric_evaluations')
+      .insert(rubricRows)
+
+    if (rubricError) throw new Error(rubricError.message)
+  }
 
   return report.report_id
 }
 
 export async function clearEvaluationJobArtifacts(db: SupabaseClient, jobId: string) {
+  await db.from('reviewer_rubric_evaluations').delete().eq('job_id', jobId)
   await db.from('reviewer_evaluations').delete().eq('job_id', jobId)
   await db.from('evaluation_reports').delete().eq('job_id', jobId)
   await db.from('evaluation_evidence').delete().eq('job_id', jobId)
@@ -193,4 +259,8 @@ export function normalizeReviewerSelection(value: unknown): ReviewerSelectionMod
 
 export function normalizeEvaluationMode(value: unknown): EvaluationMode {
   return value === 'research' ? 'research' : 'standard'
+}
+
+export function normalizeEvaluationDepth(value: unknown): EvaluationDepth {
+  return value === 'detailed' || value === 'full' ? 'detailed' : 'fast'
 }

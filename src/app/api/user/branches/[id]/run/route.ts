@@ -1,15 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
-import { selectAutoAssignmentJudges } from '@/lib/judge-assignment'
 import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
-
-type AssignmentRow = {
-  assignment_id: string
-  assignment_type?: 'ai' | 'human' | null
-  status: 'pending' | 'evaluating' | 'completed' | 'failed'
-}
+import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 
 export async function POST(
   request: NextRequest,
@@ -22,6 +14,7 @@ export async function POST(
 
   try {
     const { id } = await params
+    const body = await request.json().catch(() => ({}))
 
     const { data: branch, error: branchError } = await db
       .from('decks')
@@ -45,95 +38,27 @@ export async function POST(
       })
     }
 
-    if (branch.cohort_id) {
-      const jobId = await startEvaluationJob({
-        db: jobDb,
-        payload: {
-          deckId: id,
-          teamId: branch.team_id,
-          cohortId: branch.cohort_id,
-          createdByUserId: auth.user.id,
-          mode: 'standard',
-          reviewerSelection: 'random',
-          requestedJudgeIds: [],
-          avoidPreviousJudges: false,
-          userNotes: null,
-        },
-      })
-      await runEvaluationJob({ db: jobDb, jobId })
-
-      return NextResponse.json({
-        success: true,
-        message: 'Evaluation completed.',
-        job_id: jobId,
-      })
-    }
-
-    const { data: existingAssignments, error: assignmentError } = await db
-      .from('assignments')
-      .select('assignment_id, assignment_type, status')
-      .eq('deck_id', id)
-
-    if (assignmentError) {
-      return NextResponse.json({ error: assignmentError.message }, { status: 500 })
-    }
-
-    const aiAssignments = ((existingAssignments || []) as AssignmentRow[]).filter(
-      (assignment) => (assignment.assignment_type || 'ai') === 'ai'
-    )
-
-    const failedAssignmentIds = aiAssignments
-      .filter((assignment) => assignment.status === 'failed')
-      .map((assignment) => assignment.assignment_id)
-
-    if (failedAssignmentIds.length > 0) {
-      await db
-        .from('assignments')
-        .update({ status: 'pending' })
-        .in('assignment_id', failedAssignmentIds)
-    }
-
-    const hasRunnableAssignment =
-      aiAssignments.some((assignment) => assignment.status === 'pending') ||
-      failedAssignmentIds.length > 0
-
-    if (!hasRunnableAssignment && aiAssignments.length === 0) {
-      const selectedJudges = await selectAutoAssignmentJudges(db, id, { limit: 3 })
-      if (selectedJudges.length === 0) {
-        return NextResponse.json({ error: 'No AI judges are available' }, { status: 400 })
-      }
-
-      const { error: insertError } = await db
-        .from('assignments')
-        .insert(
-          selectedJudges.map((judge, index) => ({
-            deck_id: id,
-            judge_id: judge.judge_id,
-            panel_name: `Panel ${index + 1}`,
-            assignment_type: 'ai',
-            status: 'pending',
-            assigned_by_user_id: auth.user.id,
-          }))
-        )
-
-      if (insertError) {
-        return NextResponse.json({ error: insertError.message }, { status: 500 })
-      }
-    }
-
-    await db
-      .from('decks')
-      .update({ status: 'assigned' })
-      .eq('deck_id', id)
-
-    const settings = branch.cohort_id
-      ? await getEffectiveCohortEvaluationSettings(branch.cohort_id, db)
-      : await getEffectiveEvaluationSettings(branch.team_id, db)
-    await generateAllEvaluations(id, settings.default_llm_provider, { visualAnalysis: false }, db)
+    const jobId = await startEvaluationJob({
+      db: jobDb,
+      payload: {
+        deckId: id,
+        teamId: branch.team_id,
+        cohortId: branch.cohort_id ?? null,
+        createdByUserId: auth.user.id,
+        mode: 'standard',
+        evaluationDepth: normalizeEvaluationDepth(body.evaluation_depth),
+        reviewerSelection: 'random',
+        requestedJudgeIds: [],
+        avoidPreviousJudges: false,
+        userNotes: typeof body.user_notes === 'string' ? body.user_notes.trim() : null,
+      },
+    })
+    await runEvaluationJob({ db: jobDb, jobId })
 
     return NextResponse.json({
       success: true,
       message: 'Evaluation completed.',
+      job_id: jobId,
     })
   } catch (error) {
     console.error('Customer branch evaluation failed:', error)

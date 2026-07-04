@@ -10,12 +10,13 @@ import type { EvaluationMetric } from '@/lib/types'
 import { formatBranchStatus } from '@/lib/branches'
 import { detectVideoProvider } from '@/lib/video-utils'
 import { isImageContentType, materialDownloadName, materialTitle } from '@/lib/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation-report-mode'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
-  SubmissionDetailPillSelector,
   SubmissionDetailWorkspace,
 } from '@/components/submission-detail'
+import { EvaluationResultsView } from '@/components/evaluation-results-view'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -27,12 +28,41 @@ export type EvaluationReport = {
   feedback_pros?: string | null
   feedback_cons?: string | null
   feedback_recommendations?: string | null
+  comments?: string | null
+  rejection_reasons?: string[] | null
   created_at: string
   criterion_scores?: Record<string, number> | null
   metrics_config?: EvaluationMetric[] | null
   assignment_type?: 'ai' | 'human' | null
   panel_name?: string | null
   judge_name?: string | null
+  judge_id?: string | null
+  evaluation_depth?: 'fast' | 'detailed' | null
+  reviewer_model?: string | null
+  judge_title?: string | null
+  judge_firm?: string | null
+  judge_expertise?: string | null
+  judge_personality?: string | null
+  judge_years_in_vc?: number | null
+  raw_response?: unknown
+  visual_evidence?: Array<{
+    rubric_id: string
+    rubric_name: string
+    score?: number | null
+    run_mode?: string | null
+    recommendation?: string | null
+    strengths?: string[] | null
+    concerns?: string[] | null
+    recommendations?: string[] | null
+    visual_grounding?: string | null
+    judge_specific_take?: string | null
+    criterion_scores?: Record<string, number | null> | null
+    criterion_reasoning?: Record<string, string> | null
+    slide_references?: Array<{ slide_number?: number | string; reason?: string }> | null
+    repaired_json?: boolean | null
+    error?: string | null
+    raw_response?: unknown
+  }> | null
 }
 
 export type BranchPayload = {
@@ -52,6 +82,8 @@ export type BranchPayload = {
   latest_report: EvaluationReport | null
   reports: EvaluationReport[]
 }
+
+export type ReportViewMode = 'compact' | 'detailed'
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -196,6 +228,193 @@ export function ReportText({ title, value }: { title: string; value?: string | n
   )
 }
 
+function formatCriterionName(id: string) {
+  return id.replace(/_/g, ' ')
+}
+
+const RUBRIC_ORDER = [
+  'investor_readiness',
+  'evidence_traction',
+  'narrative_emotion',
+  'risk_execution',
+  'visual_deck_quality',
+]
+
+function sortVisualEvidence<T extends { rubric_id: string; rubric_name: string }>(rows: T[]): T[] {
+  return [...rows].sort((left, right) => {
+    const leftIndex = RUBRIC_ORDER.indexOf(left.rubric_id)
+    const rightIndex = RUBRIC_ORDER.indexOf(right.rubric_id)
+    const leftRank = leftIndex >= 0 ? leftIndex : 999
+    const rightRank = rightIndex >= 0 ? rightIndex : 999
+    return leftRank === rightRank
+      ? left.rubric_name.localeCompare(right.rubric_name)
+      : leftRank - rightRank
+  })
+}
+
+function hasGeminiRows(report?: EvaluationReport | null) {
+  return Boolean(report?.visual_evidence?.length)
+}
+
+function reportModeLabel(report?: EvaluationReport | null) {
+  return getEvaluationReportModeLabel(report?.evaluation_depth || getReportModeFromEvidence(report?.visual_evidence))
+}
+
+function listText(items?: string[] | null, fallback?: string | null) {
+  const values = Array.isArray(items) ? items.filter(Boolean) : []
+  if (values.length > 0) return values.join(' ')
+  return fallback || null
+}
+
+function compactText(value?: string | null, maxSentences = 2, maxChars = 260) {
+  const text = value?.trim().replace(/\s+/g, ' ')
+  if (!text) return text
+
+  const sentences = text.match(/[^.!?]+[.!?]+/g)
+  const compact = sentences?.length
+    ? sentences.slice(0, maxSentences).join(' ').trim()
+    : text
+
+  if (compact.length <= maxChars) return compact
+  return `${compact.slice(0, maxChars).trim()}...`
+}
+
+export function EvidenceSnapshotSection({ report }: { report: EvaluationReport }) {
+  const evidence = sortVisualEvidence(report.visual_evidence || [])
+  if (evidence.length === 0) return null
+
+  return (
+    <section className="rounded-[28px] bg-[#fbfcf8] p-5">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="text-sm font-black text-[#454745]">Evidence snapshot</div>
+          <p className="mt-1 text-sm font-semibold text-[#454745]">
+            Short version of the PDF evidence. Full mode shows criterion reasoning and detailed visual grounding.
+          </p>
+        </div>
+        <div className="text-xs font-bold text-[#454745]">{Math.min(2, evidence.length)} of {evidence.length} notes</div>
+      </div>
+
+      <div className="mt-4 grid gap-3 xl:grid-cols-2">
+        {evidence.slice(0, 2).map((item) => (
+          <article key={item.rubric_id} className="rounded-[20px] bg-white p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="truncate text-sm font-black text-[#0e0f0c]">{item.rubric_name}</div>
+                <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                  {compactText(item.judge_specific_take || item.visual_grounding, 1, 180) || 'No evidence note returned.'}
+                </p>
+              </div>
+              <div className="shrink-0 rounded-[14px] bg-[#e2f6d5] px-3 py-2 text-center text-[#163300]">
+                <div className="text-[10px] font-black uppercase">Score</div>
+                <div className="text-lg font-black leading-none">{formatScore(item.score)}</div>
+              </div>
+            </div>
+
+            {item.slide_references?.length ? (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {item.slide_references.slice(0, 2).map((slide, index) => (
+                  <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-3 py-1 text-xs font-bold text-[#454745]">
+                    Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${compactText(slide.reason, 1, 70)}` : ''}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function VisualEvidenceSection({ report }: { report: EvaluationReport }) {
+  const evidence = sortVisualEvidence(report.visual_evidence || [])
+  if (evidence.length === 0) return null
+
+  return (
+    <section className="rounded-[28px] bg-[#fbfcf8] p-5">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="text-sm font-black text-[#454745]">Deck evidence</div>
+          <p className="mt-1 text-sm font-semibold text-[#454745]">
+            Visual grounding, slide references, and criterion reasoning from the PDF review.
+          </p>
+        </div>
+        <div className="text-xs font-bold text-[#454745]">{evidence.length} rubric views</div>
+      </div>
+
+      <div className="mt-5 grid gap-4">
+        {evidence.map((item) => {
+          const criterionScores = Object.entries(item.criterion_scores || {})
+            .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
+          const reasoning = Object.entries(item.criterion_reasoning || {})
+
+          return (
+            <article key={item.rubric_id} className="rounded-[24px] bg-white p-4">
+              <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="text-base font-black text-[#0e0f0c]">{item.rubric_name}</h4>
+                    {item.recommendation ? (
+                      <Badge variant="outline" className="capitalize">{item.recommendation}</Badge>
+                    ) : null}
+                  </div>
+                  {item.judge_specific_take ? (
+                    <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.judge_specific_take}</p>
+                  ) : null}
+                </div>
+                <div className="shrink-0 rounded-[16px] bg-[#e2f6d5] px-4 py-3 text-center text-[#163300]">
+                  <div className="text-xs font-black uppercase">Score</div>
+                  <div className="text-2xl font-black leading-none">{formatScore(item.score)}</div>
+                </div>
+              </div>
+
+              {criterionScores.length > 0 ? (
+                <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                  {criterionScores.map(([id, value]) => (
+                    <div key={id} className="rounded-[16px] bg-[#fbfcf8] px-3 py-2">
+                      <div className="truncate text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
+                      <div className="mt-1 text-lg font-black text-[#0e0f0c]">{formatScore(value)}<span className="text-xs text-[#454745]">/10</span></div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {item.visual_grounding ? (
+                <div className="mt-4 rounded-[16px] bg-[#fbfcf8] p-3">
+                  <div className="text-xs font-black uppercase text-[#454745]">Visual grounding</div>
+                  <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.visual_grounding}</p>
+                </div>
+              ) : null}
+
+              {reasoning.length > 0 ? (
+                <div className="mt-3 grid gap-2">
+                  {reasoning.slice(0, 6).map(([id, value]) => (
+                    <div key={id} className="rounded-[14px] border border-[rgba(14,15,12,0.08)] px-3 py-2">
+                      <div className="text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
+                      <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{value}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {item.slide_references?.length ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {item.slide_references.slice(0, 6).map((slide, index) => (
+                    <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-white px-3 py-1 text-xs font-bold text-[#454745]">
+                      Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 // ─── Report panels ────────────────────────────────────────────────────────────
 
 export function EvaluationSummarySection({ report }: { report: EvaluationReport }) {
@@ -264,7 +483,7 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
         <div className="text-sm font-black text-[#454745]">Criteria scores</div>
         <div className="text-xs font-bold text-[#454745]">out of {maxScore}</div>
       </div>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {rows.map((row) => (
           <div key={row.id} className="flex min-h-28 items-center gap-4 rounded-[22px] bg-white p-4">
             <ScoreDonut score={row.value} maxScore={row.maxScore} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
@@ -283,7 +502,235 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
   )
 }
 
-export function EvaluationReportView({ report }: { report: EvaluationReport }) {
+function scoreTone(score?: number | null) {
+  if (score === null || score === undefined) return 'bg-[#f5f2e8] text-[#454745]'
+  if (score >= 75) return 'bg-[#e2f6d5] text-[#163300]'
+  if (score >= 60) return 'bg-[#fff6cc] text-[#7a5a00]'
+  return 'bg-[#ffe1df] text-[#8a1f1f]'
+}
+
+function ReportMetaBadge({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-[16px] bg-white px-3 py-2">
+      <div className="text-[10px] font-black uppercase text-[#454745]">{label}</div>
+      <div className="mt-1 text-sm font-black text-[#0e0f0c]">{value}</div>
+    </div>
+  )
+}
+
+export function GeminiRubricMatrix({ reports }: { reports: EvaluationReport[] }) {
+  const geminiReports = reports.filter(hasGeminiRows)
+  if (geminiReports.length === 0) return null
+
+  const rubricRows = sortVisualEvidence(geminiReports[0]?.visual_evidence || [])
+  if (rubricRows.length === 0) return null
+
+  return (
+    <section className="mb-4 rounded-[28px] bg-[#fbfcf8] p-5">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="text-sm font-black text-[#454745]">Judge rubric matrix</div>
+          <p className="mt-1 text-sm font-semibold text-[#454745]">
+            Gemini-direct scores by reviewer and rubric.
+          </p>
+        </div>
+        <div className="text-xs font-bold text-[#454745]">{geminiReports.length} reviewers</div>
+      </div>
+
+      <div className="mt-5 overflow-x-auto">
+        <table className="w-full min-w-[760px] border-separate border-spacing-y-2 text-left">
+          <thead>
+            <tr className="text-xs font-black uppercase text-[#454745]">
+              <th className="px-3 py-2">Judge</th>
+              {rubricRows.map((rubric) => (
+                <th key={rubric.rubric_id} className="px-3 py-2">{rubric.rubric_name}</th>
+              ))}
+              <th className="px-3 py-2">Avg</th>
+            </tr>
+          </thead>
+          <tbody>
+            {geminiReports.map((report) => {
+              const rowByRubric = new Map((report.visual_evidence || []).map((row) => [row.rubric_id, row]))
+              return (
+                <tr key={report.evaluation_id} className="bg-white">
+                  <td className="rounded-l-[18px] px-3 py-3">
+                    <div className="font-black text-[#0e0f0c]">{getReportReviewer(report)}</div>
+                    <div className="mt-0.5 text-xs font-bold text-[#454745]">{reportModeLabel(report)}</div>
+                  </td>
+                  {rubricRows.map((rubric) => {
+                    const score = rowByRubric.get(rubric.rubric_id)?.score
+                    return (
+                      <td key={rubric.rubric_id} className="px-3 py-3">
+                        <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-black ${scoreTone(score)}`}>
+                          {formatScore(score)}
+                        </span>
+                      </td>
+                    )
+                  })}
+                  <td className="rounded-r-[18px] px-3 py-3">
+                    <span className={`inline-flex min-w-14 justify-center rounded-full px-3 py-1 text-sm font-black ${scoreTone(report.overall_score)}`}>
+                      {formatScore(report.overall_score)}
+                    </span>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+function GeminiRubricTextColumn({
+  title,
+  items,
+  fallback,
+}: {
+  title: string
+  items?: string[] | null
+  fallback?: string | null
+}) {
+  const text = listText(items, fallback)
+  return (
+    <div className="rounded-[18px] bg-white p-4">
+      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
+      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">
+        {text || 'No detail returned.'}
+      </p>
+    </div>
+  )
+}
+
+export function GeminiNativeReportView({
+  report,
+  viewMode = 'detailed',
+}: {
+  report: EvaluationReport
+  viewMode?: ReportViewMode
+}) {
+  const compact = viewMode === 'compact'
+  const evidence = sortVisualEvidence(report.visual_evidence || [])
+  const depthLabel = reportModeLabel(report)
+
+  return (
+    <div className="pt-5">
+      <section className="mb-4 rounded-[28px] bg-[#fbfcf8] p-5">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-xl font-black text-[#0e0f0c]">{getReportReviewer(report)}</h3>
+              <Badge className="bg-[#0e0f0c] text-white hover:bg-[#0e0f0c]">{depthLabel}</Badge>
+              <Badge variant="outline">Gemini direct</Badge>
+            </div>
+            <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+              Original material review with five Gemini rubrics. This is the production view of the Gemini lab output.
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <ReportMetaBadge label="Judge avg" value={formatScore(report.overall_score)} />
+            <ReportMetaBadge label="Rubrics" value={String(evidence.length || 5)} />
+            <ReportMetaBadge label="Model" value={report.reviewer_model || 'Gemini'} />
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
+        <OverallScorePanel report={report} />
+        <div className="space-y-4">
+          <CriteriaOverview report={report} />
+          <div className="grid gap-4">
+            {evidence.map((item) => {
+              const criterionScores = Object.entries(item.criterion_scores || {})
+                .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
+              const reasoning = Object.entries(item.criterion_reasoning || {})
+
+              return (
+                <section key={item.rubric_id} className="rounded-[28px] bg-[#fbfcf8] p-5">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-lg font-black text-[#0e0f0c]">{item.rubric_name}</h4>
+                        {item.recommendation ? <Badge variant="outline" className="capitalize">{item.recommendation}</Badge> : null}
+                        {item.error ? <Badge className="bg-[#ffe1df] text-[#8a1f1f] hover:bg-[#ffe1df]">Error</Badge> : null}
+                      </div>
+                      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">
+                        {compact ? compactText(item.judge_specific_take || item.visual_grounding, 1, 220) : item.judge_specific_take || item.visual_grounding || 'No judge take returned.'}
+                      </p>
+                    </div>
+                    <div className={`shrink-0 rounded-[18px] px-5 py-4 text-center ${scoreTone(item.score)}`}>
+                      <div className="text-[10px] font-black uppercase">Score</div>
+                      <div className="mt-1 text-3xl font-black leading-none">{formatScore(item.score)}</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 grid gap-3 xl:grid-cols-3">
+                    <GeminiRubricTextColumn title="Strengths" items={item.strengths} fallback={item.judge_specific_take} />
+                    <GeminiRubricTextColumn title="Concerns" items={item.concerns} fallback={item.error} />
+                    <GeminiRubricTextColumn title="Recommendations" items={item.recommendations} />
+                  </div>
+
+                  {!compact && item.visual_grounding ? (
+                    <div className="mt-3 rounded-[18px] bg-white p-4">
+                      <div className="text-xs font-black uppercase text-[#454745]">Visual grounding</div>
+                      <p className="mt-2 text-sm font-semibold leading-6 text-[#0e0f0c]">{item.visual_grounding}</p>
+                    </div>
+                  ) : null}
+
+                  {!compact && criterionScores.length > 0 ? (
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                      {criterionScores.map(([id, value]) => (
+                        <div key={id} className="rounded-[16px] bg-white px-3 py-2">
+                          <div className="truncate text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
+                          <div className="mt-1 text-lg font-black text-[#0e0f0c]">{formatScore(value)}<span className="text-xs text-[#454745]">/10</span></div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {!compact && reasoning.length > 0 ? (
+                    <div className="mt-3 grid gap-2">
+                      {reasoning.slice(0, 6).map(([id, value]) => (
+                        <div key={id} className="rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-white px-3 py-2">
+                          <div className="text-xs font-black uppercase text-[#454745]">{formatCriterionName(id)}</div>
+                          <p className="mt-1 text-sm font-semibold leading-6 text-[#0e0f0c]">{value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {!compact && item.slide_references?.length ? (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {item.slide_references.slice(0, 8).map((slide, index) => (
+                        <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-white px-3 py-1 text-xs font-bold text-[#454745]">
+                          Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </section>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function EvaluationReportView({
+  report,
+  viewMode = 'detailed',
+}: {
+  report: EvaluationReport
+  viewMode?: ReportViewMode
+}) {
+  const compact = viewMode === 'compact'
+
+  if (hasGeminiRows(report)) {
+    return <GeminiNativeReportView report={report} viewMode={viewMode} />
+  }
+
   return (
     <div className="pt-5">
       <EvaluationSummarySection report={report} />
@@ -291,10 +738,11 @@ export function EvaluationReportView({ report }: { report: EvaluationReport }) {
         <OverallScorePanel report={report} />
         <div className="space-y-4">
           <CriteriaOverview report={report} />
+          {compact ? <EvidenceSnapshotSection report={report} /> : <VisualEvidenceSection report={report} />}
           <div className="grid gap-4 xl:grid-cols-3">
-            <ReportText title="Strengths" value={report.feedback_pros} />
-            <ReportText title="Concerns" value={report.feedback_cons} />
-            <ReportText title="Recommendations" value={report.feedback_recommendations} />
+            <ReportText title="Strengths" value={compact ? compactText(report.feedback_pros) : report.feedback_pros} />
+            <ReportText title="Concerns" value={compact ? compactText(report.feedback_cons) : report.feedback_cons} />
+            <ReportText title="Recommendations" value={compact ? compactText(report.feedback_recommendations) : report.feedback_recommendations} />
           </div>
         </div>
       </div>
@@ -309,17 +757,19 @@ export function ReportWorkspace({
   selectedReport,
   selectedReportId,
   onReportSelect,
+  viewMode = 'detailed',
 }: {
   branch: BranchPayload
   selectedReport: EvaluationReport | null
   selectedReportId: string | null
   onReportSelect: (reportId: string) => void
+  viewMode?: ReportViewMode
 }) {
   if (branch.reports.length === 0) {
     return (
       <SubmissionDetailWorkspace
         title="Evaluation report"
-        badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
+        badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(branch.latest_report), formatBranchStatus(branch.status)]} />}
         description="No report has been generated for this version yet."
       >
         <div className="text-sm font-semibold text-[#454745]">
@@ -332,25 +782,16 @@ export function ReportWorkspace({
   return (
     <SubmissionDetailWorkspace
       title="Evaluation report"
-      badges={<SubmissionDetailBadgeRow items={[branch.branch_name, formatBranchStatus(branch.status)]} />}
-      description="Summary, criteria, and reviewer notes for the selected pitch."
-      actions={
-        <SubmissionDetailPillSelector
-          items={branch.reports.map((report, index) => {
-            const reviewer = getReportReviewer(report)
-            const active = (selectedReportId || branch.reports[0]?.evaluation_id) === report.evaluation_id
-            return {
-              id: report.evaluation_id,
-              label: reviewer === 'Evaluator' ? `Review ${index + 1}` : reviewer,
-              detail: formatScore(report.overall_score),
-              active,
-              onClick: () => onReportSelect(report.evaluation_id),
-            }
-          })}
-        />
-      }
+      badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(selectedReport || branch.latest_report), formatBranchStatus(branch.status)]} />}
+      description={viewMode === 'compact'
+        ? 'Compact summary with reviewer scores and shortened notes.'
+        : 'Reviewer scores, rubric details, evidence, and comparison tables for the selected version.'}
     >
-      {selectedReport ? <EvaluationReportView report={selectedReport} /> : null}
+      <EvaluationResultsView
+        reports={branch.reports}
+        selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
+        onReportSelect={onReportSelect}
+      />
     </SubmissionDetailWorkspace>
   )
 }
@@ -380,6 +821,7 @@ export function BranchRail({
             const selected = selectedBranchId === branch.branch_id
             const score = branch.latest_report?.overall_score ?? null
             const removing = removingBranchId === branch.branch_id
+            const modeLabel = reportModeLabel(branch.latest_report)
             return (
               <div
                 key={branch.branch_id}
@@ -402,7 +844,7 @@ export function BranchRail({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-black">{branch.branch_name}</span>
                     <span className={`mt-0.5 block truncate text-xs font-bold ${selected ? 'text-white/60' : 'text-[#454745]'}`}>
-                      {formatBranchStatus(branch.status)}
+                      {formatBranchStatus(branch.status)} · {modeLabel}
                     </span>
                   </span>
                   <span className={`shrink-0 text-base font-black ${selected ? 'text-[#9fe870]' : 'text-[#0e0f0c]'}`}>

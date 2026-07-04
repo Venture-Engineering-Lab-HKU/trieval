@@ -51,6 +51,7 @@ export type CustomJudge = {
   team_id?: string | null
   source_judge_id?: string | null
   name: string
+  role_label?: string | null
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -62,6 +63,8 @@ export type CustomJudge = {
   prompt_override?: string | null
   status: VersionStatus
   is_default_pool: boolean
+  display_order?: number | null
+  persona_type?: 'custom' | 'synthetic' | 'imported'
   created_at: string
   updated_at: string
 }
@@ -161,8 +164,10 @@ export async function listUserEvaluationConfiguration(input: {
       .order('updated_at', { ascending: false }),
     input.db
       .from('judges')
-      .select('judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload, traits')
-      .order('current_workload', { ascending: true })
+      .select('judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload, traits, status, is_default_pool, display_order, persona_type')
+      .neq('status', 'archived')
+      .order('is_default_pool', { ascending: false })
+      .order('display_order', { ascending: true, nullsFirst: false })
       .order('judge_id', { ascending: true }),
   ])
 
@@ -439,6 +444,7 @@ export async function createOrUpdateCustomJudge(input: {
     team_id: null,
     source_judge_id: input.judge.source_judge_id || null,
     name: input.judge.name.trim(),
+    role_label: input.judge.role_label || null,
     title: input.judge.title || null,
     firm: input.judge.firm || null,
     expertise: input.judge.expertise || null,
@@ -455,6 +461,8 @@ export async function createOrUpdateCustomJudge(input: {
     prompt_override: input.judge.prompt_override || null,
     status: input.judge.status || 'active',
     is_default_pool: input.judge.is_default_pool !== false,
+    display_order: input.judge.display_order ?? null,
+    persona_type: input.judge.persona_type || 'custom',
   }
 
   if (input.id) {

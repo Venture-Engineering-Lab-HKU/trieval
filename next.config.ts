@@ -7,6 +7,9 @@ const configDir = path.dirname(fileURLToPath(import.meta.url))
 const nextConfig: NextConfig = {
   // Prevent Next from inferring a parent workspace root when multiple lockfiles exist.
   outputFileTracingRoot: configDir,
+  turbopack: {
+    root: configDir,
+  },
   experimental: {
     // The app only uses the App Router. In production builds, Next can still
     // pre-warm the Pages Router _document module; with an empty pages manifest

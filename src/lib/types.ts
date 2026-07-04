@@ -36,6 +36,7 @@ export interface Deck {
 export interface Judge {
   judge_id: string
   name: string
+  role_label?: string | null
   gender?: string
   age?: number
   years_in_vc?: number
@@ -60,6 +61,10 @@ export interface Judge {
   expertise_match_bonus_sd?: number
   expertise_mismatch_penalty_sd?: number
   current_workload: number
+  status?: 'active' | 'archived'
+  is_default_pool?: boolean
+  display_order?: number | null
+  persona_type?: 'synthetic' | 'imported' | 'legacy' | 'custom'
   traits: {
     strictness: number
     risk_tolerance: number
@@ -111,6 +116,7 @@ export interface EvaluationMetric {
   score_step?: number
   subcriteria?: EvaluationSubcriterion[]
   score_anchors?: EvaluationScoreAnchor[]
+  calibration_examples?: EvaluationCalibrationExample[]
   evidence_requirements?: string[]
 }
 
@@ -125,6 +131,17 @@ export interface EvaluationScoreAnchor {
   score: number
   label: string
   description: string
+}
+
+export interface EvaluationCalibrationExample {
+  id: string
+  label: string
+  score: number
+  summary: string
+  evidence?: string
+  notes?: string
+  deck_id?: string
+  version_label?: string
 }
 
 export interface UserSettings {

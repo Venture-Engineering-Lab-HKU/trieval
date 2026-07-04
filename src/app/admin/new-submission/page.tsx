@@ -11,6 +11,7 @@ import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import { formatEvaluationMode } from '@/lib/branches'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { resolveFileContentType } from '@/lib/materials'
 import {
   SubmissionFormSection,
@@ -24,6 +25,8 @@ import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/
 type JudgeOption = {
   reviewer_id: string
   name: string
+  role_label?: string | null
+  source?: 'custom' | 'system'
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -48,6 +51,7 @@ type EvaluationJobPayload = {
 }
 
 type Phase = 'form' | 'setup' | 'progress'
+type EvaluationDepth = 'fast' | 'detailed'
 
 type CohortOption = {
   cohort_id: string
@@ -83,7 +87,7 @@ export default function AdminNewSubmissionPage() {
   const [judges, setJudges] = useState<JudgeOption[]>([])
   const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
-  const [advancedResearch, setAdvancedResearch] = useState(false)
+  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
 
@@ -277,7 +281,7 @@ export default function AdminNewSubmissionPage() {
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) {
       setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else if (selectedJudgeIds.length < 3) {
+    } else if (selectedJudgeIds.length < 10) {
       setSelectedJudgeIds([...selectedJudgeIds, id])
     }
   }
@@ -292,7 +296,8 @@ export default function AdminNewSubmissionPage() {
     setStarting(true)
     try {
       const body = {
-        mode: advancedResearch ? 'research' : 'standard',
+        mode: 'standard',
+        evaluation_depth: evaluationDepth,
         reviewer_selection: judgeSelection,
         judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
         avoid_previous_judges: false,
@@ -528,10 +533,10 @@ export default function AdminNewSubmissionPage() {
             steps={[
               { label: 'Read deck', detail: 'The system extracts pitch facts, visuals, charts, and missing information.' },
               {
-                label: advancedResearch ? 'Research context' : 'Score directly',
-                detail: advancedResearch
-                  ? 'Market and competitor context is checked before scoring.'
-                  : 'The run focuses only on the uploaded deck and notes.',
+                label: evaluationDepth === 'detailed' ? 'Detailed review' : 'Fast review',
+                detail: evaluationDepth === 'detailed'
+                  ? 'Judges return fuller reasoning and more specific recommendations.'
+                  : 'Judges return the required scores and concise report text quickly.',
               },
               { label: 'Judge panel', detail: 'Three judges score the same evidence using the active rubric.' },
               { label: 'Report ready', detail: 'Panel average, pass rate, criteria scores, and judge notes.' },
@@ -604,9 +609,9 @@ export default function AdminNewSubmissionPage() {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="truncate text-base font-black">{judge.name}</div>
+                            <div className="truncate text-base font-black">{formatJudgeDisplayName(judge)}</div>
                             <div className={`mt-0.5 truncate text-sm font-bold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                              {[judge.title, judge.firm].filter(Boolean).join(' · ') || 'Judge'}
+                              {formatJudgeSubtitle(judge)}
                             </div>
                           </div>
                           {selected && (
@@ -649,23 +654,26 @@ export default function AdminNewSubmissionPage() {
             )}
 
             <SubmissionFormSection
-              title="Advanced research"
-              description="Add external market and competitor context before the judges score the pitch."
+              title="Evaluation depth"
+              description="Choose this before running. Fast returns concise results; Detailed asks the same judges for fuller reasoning."
             >
-              <label className="flex cursor-pointer items-start gap-4 rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] p-5 transition hover:border-[#9fe870] hover:bg-[#f2fde8]">
-                <input
-                  type="checkbox"
-                  checked={advancedResearch}
-                  onChange={(e) => setAdvancedResearch(e.target.checked)}
-                  className="mt-0.5 size-5 accent-[#9fe870]"
-                />
-                <div>
-                  <div className="text-base font-black text-[#0e0f0c]">Advanced research</div>
-                  <p className="mt-1 text-sm font-semibold text-[#454745]">
-                    Checks market conditions, competitors, and external context before judges score the pitch. Takes a bit longer.
-                  </p>
-                </div>
-              </label>
+              <SubmissionOptionCards
+                value={evaluationDepth}
+                onChange={setEvaluationDepth}
+                columnsClassName="md:grid-cols-2"
+                options={[
+                  {
+                    value: 'fast',
+                    label: 'Fast',
+                    description: 'Required scores and concise judge feedback.',
+                  },
+                  {
+                    value: 'detailed',
+                    label: 'Detailed',
+                    description: 'Fuller judge reasoning and recommendations.',
+                  },
+                ]}
+              />
             </SubmissionFormSection>
 
             <SubmissionFormSection

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { MetricCard } from '@/components/metric-card'
 import { WeightValidator } from '@/components/weight-validator'
 import { PromptEditor } from '@/components/prompt-editor'
@@ -11,6 +12,7 @@ import { RubricJsonImporter } from '@/components/rubric-json-importer'
 import { Textarea } from '@/components/ui/textarea'
 import { EvaluationMetric, RubricGroup } from '@/lib/types'
 import { authFetch } from '@/lib/api-client'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
 import {
@@ -23,9 +25,24 @@ import {
   SettingsWorkspace,
 } from '@/components/settings-shell'
 import { toast } from 'sonner'
-import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal } from 'lucide-react'
+import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
 
-type Tab = 'rubric' | 'prompts' | 'guidance'
+type Tab = 'rubric' | 'judges' | 'prompts' | 'guidance'
+
+type JudgePoolRow = {
+  judge_id: string
+  name: string
+  role_label?: string | null
+  title?: string | null
+  firm?: string | null
+  expertise?: string | null
+  personality?: string | null
+  investment_strategy?: string | null
+  status?: 'active' | 'archived'
+  is_default_pool?: boolean
+  display_order?: number | null
+  persona_type?: string | null
+}
 
 export default function EvaluationSettingsPage() {
   const { checking, authorized } = useRequireRole(['super_admin'])
@@ -38,6 +55,8 @@ export default function EvaluationSettingsPage() {
   const [saving, setSaving] = useState(false)
   const [rubricGroups, setRubricGroups] = useState<RubricGroup[]>([])
   const [activeRubricGroupId, setActiveRubricGroupId] = useState<string | null>(null)
+  const [judgePool, setJudgePool] = useState<JudgePoolRow[]>([])
+  const [reviewerEngine, setReviewerEngine] = useState('legacy')
 
   useEffect(() => {
     if (authorized) loadSettings()
@@ -59,6 +78,8 @@ export default function EvaluationSettingsPage() {
       setVisualPromptTemplate(data.visualPromptTemplate || '')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(data.activeRubricGroupId || null)
+      setJudgePool(data.judgePool || [])
+      setReviewerEngine(data.reviewerEngine || 'legacy')
 
       if (groupsRes.ok) {
         const groupsData = await groupsRes.json()
@@ -84,6 +105,9 @@ export default function EvaluationSettingsPage() {
         const error = await response.json()
         throw new Error(error.error || 'Failed to save')
       }
+      const data = await response.json().catch(() => null)
+      if (data?.judgePool) setJudgePool(data.judgePool)
+      if (data?.reviewerEngine) setReviewerEngine(data.reviewerEngine)
       toast.success(successMsg)
     } catch (error) {
       console.error('Error saving:', error)
@@ -124,6 +148,17 @@ export default function EvaluationSettingsPage() {
 
   const saveGuidance = async () => {
     await callSave({ guidancePrompt }, 'Guidance saved')
+  }
+
+  const saveJudgePool = async () => {
+    await callSave({
+      judgePool: judgePool.map((judge, index) => ({
+        judge_id: judge.judge_id,
+        status: judge.status === 'archived' ? 'archived' : 'active',
+        is_default_pool: Boolean(judge.is_default_pool),
+        display_order: judge.display_order ?? index + 1,
+      })),
+    }, 'Judge pool saved')
   }
 
   const resetToDefaults = async () => {
@@ -180,6 +215,12 @@ export default function EvaluationSettingsPage() {
     }
   }
 
+  const updateJudgePoolRow = (judgeId: string, updates: Partial<JudgePoolRow>) => {
+    setJudgePool((current) => current.map((judge) =>
+      judge.judge_id === judgeId ? { ...judge, ...updates } : judge
+    ))
+  }
+
   const moveMetric = (index: number, direction: 'up' | 'down') => {
     if ((direction === 'up' && index === 0) || (direction === 'down' && index === metrics.length - 1)) return
     const newMetrics = [...metrics]
@@ -221,6 +262,13 @@ export default function EvaluationSettingsPage() {
               label="Default Rubric"
               description="Scoring criteria and weights"
               onClick={() => setTab('rubric')}
+            />
+            <NavButton
+              active={tab === 'judges'}
+              icon={<UsersRound className="size-4" />}
+              label="Judge Pool"
+              description="Default named reviewers"
+              onClick={() => setTab('judges')}
             />
             <NavButton
               active={tab === 'prompts'}
@@ -292,6 +340,96 @@ export default function EvaluationSettingsPage() {
                   >
                     {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
                     Save rubric
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Judge Pool */}
+            {tab === 'judges' && (
+              <div className="space-y-6">
+                <SectionHeader
+                  title="Judge Pool"
+                  subtitle="Controls which system judges appear in user auto-selection and manual judge selection. Existing legacy judges stay available in Admin / Judges."
+                />
+                <div className="grid gap-3 md:grid-cols-3">
+                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
+                    <div className="text-xs font-black uppercase text-[#454745]">Default active</div>
+                    <div className="mt-2 text-3xl font-black">{judgePool.filter((judge) => judge.status !== 'archived' && judge.is_default_pool).length}</div>
+                  </div>
+                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
+                    <div className="text-xs font-black uppercase text-[#454745]">Total system judges</div>
+                    <div className="mt-2 text-3xl font-black">{judgePool.length}</div>
+                  </div>
+                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
+                    <div className="text-xs font-black uppercase text-[#454745]">Reviewer engine</div>
+                    <div className="mt-2 text-xl font-black capitalize">{reviewerEngine}</div>
+                    <p className="mt-1 text-xs font-semibold text-[#454745]">
+                      {reviewerEngine === 'gemini-strict'
+                        ? 'Production final judging is using Gemini strict mode.'
+                        : 'Production final judging is using the legacy provider stack. Set EVALUATION_AGENT_REVIEWER_ENGINE=gemini-strict to use Gemini.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {judgePool.map((judge, index) => (
+                    <div key={judge.judge_id} className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-5">
+                      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px_160px] lg:items-center">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="truncate text-lg font-black">{formatJudgeDisplayName(judge)}</h3>
+                            {judge.persona_type ? (
+                              <span className="rounded-full bg-[#fbfcf8] px-2.5 py-1 text-xs font-black capitalize text-[#454745]">
+                                {judge.persona_type}
+                              </span>
+                            ) : null}
+                          </div>
+                          <p className="mt-1 text-sm font-semibold text-[#454745]">{formatJudgeSubtitle(judge)}</p>
+                          {judge.expertise ? (
+                            <p className="mt-2 line-clamp-2 text-xs font-semibold leading-5 text-[#454745]">{judge.expertise}</p>
+                          ) : null}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            type="button"
+                            variant={judge.is_default_pool ? 'default' : 'outline'}
+                            onClick={() => updateJudgePoolRow(judge.judge_id, { is_default_pool: !judge.is_default_pool })}
+                            className="rounded-full font-black"
+                          >
+                            {judge.is_default_pool ? 'Default' : 'Hidden'}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant={judge.status === 'archived' ? 'outline' : 'default'}
+                            onClick={() => updateJudgePoolRow(judge.judge_id, { status: judge.status === 'archived' ? 'active' : 'archived' })}
+                            className="rounded-full font-black"
+                          >
+                            {judge.status === 'archived' ? 'Archived' : 'Active'}
+                          </Button>
+                        </div>
+                        <Input
+                          aria-label={`Display order for ${judge.name}`}
+                          value={judge.display_order ?? index + 1}
+                          onChange={(event) => updateJudgePoolRow(judge.judge_id, {
+                            display_order: Number.isFinite(Number(event.target.value)) ? Number(event.target.value) : null,
+                          })}
+                          className="rounded-full font-semibold"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-end border-t border-[rgba(14,15,12,0.08)] pt-2">
+                  <Button
+                    onClick={saveJudgePool}
+                    disabled={saving}
+                    className="text-white font-semibold"
+                    style={{ backgroundColor: '#163300' }}
+                  >
+                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                    Save judge pool
                   </Button>
                 </div>
               </div>

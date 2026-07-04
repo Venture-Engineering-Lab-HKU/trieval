@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { generateAllEvaluations } from '@/lib/evaluation-generator'
-import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings } from '@/lib/settings-manager'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
+import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
 
 export async function POST(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   const jobDb = createServiceRoleClient() || db
 
   try {
-    const { deck_id, llm_provider, visual_analysis } = await request.json()
+    const { deck_id, visual_analysis, evaluation_depth } = await request.json()
 
     if (!deck_id) {
       return NextResponse.json({ error: 'deck_id is required' }, { status: 400 })
@@ -54,45 +54,28 @@ export async function POST(request: NextRequest) {
         .eq('deck_id', deck_id)
     }
 
-    const settings = deck.cohort_id
-      ? await getEffectiveCohortEvaluationSettings(deck.cohort_id, db)
-      : await getEffectiveEvaluationSettings(deck.team_id, db)
-    const resolvedProvider = llm_provider || settings.default_llm_provider
-
-    if (deck.cohort_id) {
-      const jobId = await startEvaluationJob({
-        db: jobDb,
-        payload: {
-          deckId: deck_id,
-          teamId: deck.team_id,
-          cohortId: deck.cohort_id,
-          createdByUserId: auth.user.id,
-          mode: 'standard',
-          reviewerSelection: 'random',
-          requestedJudgeIds: [],
-          avoidPreviousJudges: false,
-          userNotes: null,
-        },
-      })
-      await runEvaluationJob({ db: jobDb, jobId })
-
-      return NextResponse.json({
-        success: true,
-        message: 'Evaluations generated successfully',
-        llm_provider: resolvedProvider,
-        job_id: jobId,
-      })
-    }
-
-    // Generate evaluations asynchronously with specified LLM provider
-    await generateAllEvaluations(deck_id, resolvedProvider, {
-      visualAnalysis: visualAnalysisFlag,
-    }, db)
+    const jobId = await startEvaluationJob({
+      db: jobDb,
+      payload: {
+        deckId: deck_id,
+        teamId: deck.team_id,
+        cohortId: deck.cohort_id ?? null,
+        createdByUserId: auth.user.id,
+        mode: 'standard',
+        evaluationDepth: normalizeEvaluationDepth(evaluation_depth),
+        reviewerSelection: 'random',
+        requestedJudgeIds: [],
+        avoidPreviousJudges: false,
+        userNotes: null,
+      },
+    })
+    await runEvaluationJob({ db: jobDb, jobId })
 
     return NextResponse.json({
       success: true,
       message: 'Evaluations generated successfully',
-      llm_provider: resolvedProvider,
+      reviewer_engine: resolveProductionReviewerEngine(),
+      job_id: jobId,
     })
   } catch (error) {
     console.error('Evaluation generation error:', error)

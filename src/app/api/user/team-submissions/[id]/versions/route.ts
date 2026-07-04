@@ -32,7 +32,7 @@ export async function POST(
 
     const { data: sourceDeck, error: sourceDeckError } = await db
       .from('decks')
-      .select('deck_id, team_id, cohort_id, submitted_by_user_id')
+      .select('deck_id, team_id, cohort_id, submitted_by_user_id, branch_created_from_deck_id')
       .eq('deck_id', deckId)
       .single()
 
@@ -45,11 +45,17 @@ export async function POST(
       if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    const { data: existingVersions, error: versionsError } = await db
+    const rootDeckId = sourceDeck.branch_created_from_deck_id || sourceDeck.deck_id
+    let versionsQuery = db
       .from('decks')
       .select('deck_id, branch_order, cohort_id')
-      .eq('team_id', sourceDeck.team_id)
       .order('branch_order', { ascending: false })
+
+    versionsQuery = sourceDeck.team_id
+      ? versionsQuery.eq('team_id', sourceDeck.team_id)
+      : versionsQuery.or(`deck_id.eq.${rootDeckId},branch_created_from_deck_id.eq.${rootDeckId}`)
+
+    const { data: existingVersions, error: versionsError } = await versionsQuery
 
     if (versionsError) {
       return NextResponse.json({ error: versionsError.message }, { status: 500 })
@@ -58,7 +64,7 @@ export async function POST(
     const currentCount = existingVersions?.length || 0
     const maxVersionOrder = Math.max(0, ...(existingVersions || []).map((version) => version.branch_order || 0))
     const versionOrder = maxVersionOrder + 1
-    const sourceVersionId = existingVersions?.[0]?.deck_id || null
+    const sourceVersionId = sourceDeck.team_id ? existingVersions?.[0]?.deck_id || null : rootDeckId
     const cohortId = existingVersions?.[0]?.cohort_id || sourceDeck.cohort_id
     const versionName = normalizeVersionName(body?.version_name, getNextVersionName(currentCount))
     let resolvedRequestMode = requestMode
@@ -78,7 +84,7 @@ export async function POST(
     const { data: version, error: versionError } = await db
       .from('decks')
       .insert({
-        team_id: sourceDeck.team_id,
+        team_id: sourceDeck.team_id || null,
         version: versionOrder === 1 ? 'before' : 'after',
         file_url: fileUrl,
         status: 'uploaded',

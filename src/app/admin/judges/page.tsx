@@ -12,7 +12,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { supabase } from '@/lib/supabase'
 import type { ComparisonTrack } from '@/lib/comparison-track'
 import { COMPARISON_TRACKS } from '@/lib/comparison-track'
-import { sortJudgesById } from '@/lib/judge-utils'
+import { formatJudgeDisplayName, formatJudgeSubtitle, sortJudgesById } from '@/lib/judge-utils'
 import type { Judge, JudgeAuthoringMode } from '@/lib/types'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
@@ -28,6 +28,7 @@ import {
 type JudgeEditorState = {
   judge_id: string
   name: string
+  role_label: string
   title: string
   firm: string
   expertise: string
@@ -42,6 +43,10 @@ type JudgeEditorState = {
   risk_tolerance: string
   experience_level: string
   industry_focus: string
+  status: 'active' | 'archived'
+  is_default_pool: boolean
+  display_order: string
+  persona_type: 'synthetic' | 'imported' | 'legacy'
   authoring_mode: JudgeAuthoringMode
   prompt_override: string
   form_notes: string
@@ -74,6 +79,7 @@ function buildEditorState(judge: Judge | null | undefined, nextJudgeId: string):
   return {
     judge_id: judge?.judge_id || nextJudgeId,
     name: judge?.name || '',
+    role_label: judge?.role_label || '',
     title: judge?.title || '',
     firm: judge?.firm || '',
     expertise: judge?.expertise || '',
@@ -90,6 +96,12 @@ function buildEditorState(judge: Judge | null | undefined, nextJudgeId: string):
     risk_tolerance: traits.risk_tolerance,
     experience_level: traits.experience_level,
     industry_focus: traits.industry_focus,
+    status: judge?.status === 'archived' ? 'archived' : 'active',
+    is_default_pool: Boolean(judge?.is_default_pool),
+    display_order: typeof judge?.display_order === 'number' ? String(judge.display_order) : '',
+    persona_type: judge?.persona_type === 'synthetic' || judge?.persona_type === 'imported' || judge?.persona_type === 'legacy'
+      ? judge.persona_type
+      : 'synthetic',
     authoring_mode: traits.authoring_mode,
     prompt_override: traits.prompt_override,
     form_notes: traits.form_notes,
@@ -152,6 +164,8 @@ export default function JudgesAdminPage() {
 
   const stats = useMemo(() => {
     const promptModeCount = judges.filter((judge) => getAuthoringMode(judge) === 'prompt').length
+    const defaultPoolCount = judges.filter((judge) => judge.status !== 'archived' && judge.is_default_pool).length
+    const legacyCount = judges.filter((judge) => judge.persona_type === 'legacy').length
     const trackCount = new Set(
       judges.flatMap((judge) => judge.comparison_tracks && judge.comparison_tracks.length > 0
         ? judge.comparison_tracks
@@ -163,6 +177,8 @@ export default function JudgesAdminPage() {
       total: judges.length,
       promptModeCount,
       formModeCount: judges.length - promptModeCount,
+      defaultPoolCount,
+      legacyCount,
       trackCount,
       avgWorkload: judges.length ? Number((workloadTotal / judges.length).toFixed(1)) : 0,
     }
@@ -176,6 +192,7 @@ export default function JudgesAdminPage() {
       const searchFields = [
         judge.judge_id,
         judge.name,
+        judge.role_label || '',
         judge.title || '',
         judge.firm || '',
         judge.expertise || '',
@@ -327,6 +344,7 @@ export default function JudgesAdminPage() {
       ...(existingJudge || {}),
       judge_id: judgeId,
       name,
+      role_label: editor.role_label.trim() || null,
       title: editor.title.trim() || null,
       firm: editor.firm.trim() || null,
       expertise: editor.expertise.trim() || null,
@@ -338,6 +356,10 @@ export default function JudgesAdminPage() {
       education: editor.education.trim() || null,
       comparison_tracks: editor.comparison_tracks,
       current_workload: existingJudge?.current_workload || 0,
+      status: editor.status,
+      is_default_pool: editor.is_default_pool,
+      display_order: parseOptionalNumber(editor.display_order),
+      persona_type: editor.persona_type,
       traits,
     }
 
@@ -411,10 +433,10 @@ export default function JudgesAdminPage() {
         <AdminOperationsStats
           items={[
             { label: 'Judges', value: stats.total },
+            { label: 'Default pool', value: stats.defaultPoolCount, tone: 'success' },
+            { label: 'Legacy', value: stats.legacyCount, tone: 'warning' },
             { label: 'Tracks', value: stats.trackCount },
             { label: 'Avg workload', value: stats.avgWorkload },
-            { label: 'Form', value: stats.formModeCount, tone: 'success' },
-            { label: 'Prompt', value: stats.promptModeCount, tone: 'warning' },
           ]}
           columnsClassName="sm:grid-cols-2 xl:grid-cols-5"
         />
@@ -460,7 +482,7 @@ export default function JudgesAdminPage() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="truncate text-base font-black">{judge.name}</div>
+                          <div className="truncate text-base font-black">{formatJudgeDisplayName(judge)}</div>
                           <div className="mt-1 text-xs font-bold text-[#454745]">{judge.judge_id}</div>
                         </div>
                         <Badge variant={authoringMode === 'prompt' ? 'secondary' : 'outline'} className="rounded-full px-2.5 py-1 text-[11px] font-black">
@@ -468,9 +490,19 @@ export default function JudgesAdminPage() {
                         </Badge>
                       </div>
                       <div className="mt-3 line-clamp-2 text-sm font-semibold leading-6 text-[#454745]">
-                        {[judge.title, judge.firm].filter(Boolean).join(' / ') || judge.expertise || 'No role details set'}
+                        {formatJudgeSubtitle(judge) || judge.expertise || 'No role details set'}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
+                        {judge.is_default_pool ? (
+                          <Badge className="rounded-full bg-[#e2f6d5] px-2.5 py-1 text-[11px] font-black text-[#163300] hover:bg-[#e2f6d5]">
+                            Default
+                          </Badge>
+                        ) : null}
+                        {judge.persona_type === 'legacy' ? (
+                          <Badge variant="outline" className="rounded-full px-2.5 py-1 text-[11px] font-black">
+                            Legacy
+                          </Badge>
+                        ) : null}
                         {tracks.slice(0, 3).map((track) => (
                           <Badge key={track} variant="outline" className="rounded-full px-2.5 py-1 text-[11px] font-black">
                             {track}
@@ -503,9 +535,9 @@ export default function JudgesAdminPage() {
                         {getAuthoringMode(selectedJudge)} mode
                       </Badge>
                     </div>
-                    <h2 className="mt-4 text-4xl font-black leading-none tracking-normal">{selectedJudge.name}</h2>
+                    <h2 className="mt-4 text-4xl font-black leading-none tracking-normal">{formatJudgeDisplayName(selectedJudge)}</h2>
                     <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
-                      {[selectedJudge.title, selectedJudge.firm].filter(Boolean).join(' / ') || 'No title or firm set'}
+                      {formatJudgeSubtitle(selectedJudge) || 'No title or firm set'}
                     </p>
                   </div>
                   <Button variant="outline" onClick={() => openEditorForJudge(selectedJudge)} className="h-12 rounded-full px-5 font-black">
@@ -513,8 +545,9 @@ export default function JudgesAdminPage() {
                   </Button>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-4">
+                <div className="grid gap-3 md:grid-cols-5">
                   <ProfileMetric label="Workload" value={selectedJudge.current_workload || 0} />
+                  <ProfileMetric label="Default" value={selectedJudge.is_default_pool ? 'Yes' : 'No'} />
                   <ProfileMetric label="Years VC" value={selectedJudge.years_in_vc || '-'} />
                   <ProfileMetric label="Strictness" value={selectedJudge.traits?.strictness ?? 3} />
                   <ProfileMetric label="Risk" value={selectedJudge.traits?.risk_tolerance ?? 3} />
@@ -604,6 +637,9 @@ export default function JudgesAdminPage() {
                       <Field label="Name" htmlFor="judge-name">
                         <Input id="judge-name" value={editor.name} onChange={(event) => updateEditor('name', event.target.value)} />
                       </Field>
+                      <Field label="Role label" htmlFor="judge-role-label">
+                        <Input id="judge-role-label" value={editor.role_label} onChange={(event) => updateEditor('role_label', event.target.value)} placeholder="Early-Stage Vision Investor" />
+                      </Field>
                       <Field label="Title" htmlFor="judge-title">
                         <Input id="judge-title" value={editor.title} onChange={(event) => updateEditor('title', event.target.value)} />
                       </Field>
@@ -636,6 +672,55 @@ export default function JudgesAdminPage() {
                     </div>
                     <Field label="Industry focus" htmlFor="industry-focus">
                       <Input id="industry-focus" value={editor.industry_focus} onChange={(event) => updateEditor('industry_focus', event.target.value)} placeholder="Comma-separated industries" />
+                    </Field>
+                  </EditorSection>
+
+                  <EditorSection title="Pool" subtitle="Controls whether this judge appears in the default reviewer pool.">
+                    <div className="grid gap-4 md:grid-cols-3">
+                      <Field label="Status" htmlFor="judge-status">
+                        <div className="flex gap-2">
+                          {(['active', 'archived'] as JudgeEditorState['status'][]).map((status) => (
+                            <Button
+                              key={status}
+                              type="button"
+                              variant={editor.status === status ? 'default' : 'outline'}
+                              onClick={() => updateEditor('status', status)}
+                              className="rounded-full font-black capitalize"
+                            >
+                              {status}
+                            </Button>
+                          ))}
+                        </div>
+                      </Field>
+                      <Field label="Default pool" htmlFor="judge-default-pool">
+                        <Button
+                          id="judge-default-pool"
+                          type="button"
+                          variant={editor.is_default_pool ? 'default' : 'outline'}
+                          onClick={() => updateEditor('is_default_pool', !editor.is_default_pool)}
+                          className="rounded-full font-black"
+                        >
+                          {editor.is_default_pool ? 'Included' : 'Not included'}
+                        </Button>
+                      </Field>
+                      <Field label="Display order" htmlFor="judge-display-order">
+                        <Input id="judge-display-order" value={editor.display_order} onChange={(event) => updateEditor('display_order', event.target.value)} placeholder="1" />
+                      </Field>
+                    </div>
+                    <Field label="Persona type" htmlFor="judge-persona-type">
+                      <div className="flex flex-wrap gap-2">
+                        {(['synthetic', 'imported', 'legacy'] as JudgeEditorState['persona_type'][]).map((personaType) => (
+                          <Button
+                            key={personaType}
+                            type="button"
+                            variant={editor.persona_type === personaType ? 'default' : 'outline'}
+                            onClick={() => updateEditor('persona_type', personaType)}
+                            className="rounded-full font-black capitalize"
+                          >
+                            {personaType}
+                          </Button>
+                        ))}
+                      </div>
                     </Field>
                   </EditorSection>
 

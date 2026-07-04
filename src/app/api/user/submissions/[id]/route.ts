@@ -1,7 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName } from '@/lib/versions/version-format'
+import { formatJudgeDisplayName } from '@/lib/judge-utils'
 import type { EvaluationMetric } from '@/lib/types'
+
+type JudgeProfile = {
+  judge_id: string
+  name: string
+  role_label?: string | null
+  title?: string | null
+  firm?: string | null
+  expertise?: string | null
+  personality?: string | null
+  years_in_vc?: number | null
+}
 
 type EvaluationRow = {
   evaluation_id: string
@@ -20,14 +32,14 @@ type EvaluationRow = {
     panel_name?: string | null
     status: string
     assignment_type?: 'ai' | 'human' | null
-    judges?: { judge_id: string; name: string } | null
+    judges?: JudgeProfile | null
   } | Array<{
     assignment_id: string
     deck_id: string
     panel_name?: string | null
     status: string
     assignment_type?: 'ai' | 'human' | null
-    judges?: { judge_id: string; name: string } | null
+    judges?: JudgeProfile | null
   }>
 }
 
@@ -35,17 +47,40 @@ type ReviewerEvaluationRow = {
   reviewer_evaluation_id: string
   judge_id?: string | null
   custom_judge_id?: string | null
-  judge_snapshot?: { name?: string } | null
+  judge_snapshot?: Partial<JudgeProfile> | null
   overall_score: number
   pass_fail: boolean
   recommend_vote?: 'Y' | 'N' | null
   criterion_scores?: Record<string, number> | null
   comments?: string | null
+  rejection_reasons?: string[] | null
   pros?: string[] | null
   cons?: string[] | null
   recommendations?: string[] | null
+  raw_response?: unknown
+  reviewer_rubric_evaluations?: ReviewerRubricEvaluationRow[] | null
   created_at: string
-  judges?: { judge_id: string; name: string } | Array<{ judge_id: string; name: string }> | null
+  judges?: JudgeProfile | JudgeProfile[] | null
+}
+
+type ReviewerRubricEvaluationRow = {
+  reviewer_rubric_evaluation_id: string
+  rubric_id: string
+  rubric_name: string
+  run_mode?: 'fast' | 'detailed' | 'full' | null
+  overall_score?: number | null
+  recommendation?: string | null
+  strengths?: string[] | null
+  concerns?: string[] | null
+  recommendations?: string[] | null
+  judge_specific_take?: string | null
+  visual_grounding?: string | null
+  criterion_scores?: Record<string, number | null> | null
+  criterion_reasoning?: Record<string, string> | null
+  slide_references?: Array<{ slide_number?: number | string; reason?: string }> | null
+  repaired_json?: boolean | null
+  error?: string | null
+  raw_response?: unknown
 }
 
 type AgentReportRow = {
@@ -61,8 +96,12 @@ type AgentReportRow = {
   created_at: string
   evaluation_jobs?: {
     rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
+    evaluation_depth?: 'fast' | 'detailed' | null
+    model_snapshot?: Record<string, unknown> | null
   } | Array<{
     rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
+    evaluation_depth?: 'fast' | 'detailed' | null
+    model_snapshot?: Record<string, unknown> | null
   }> | null
   reviewer_evaluations?: ReviewerEvaluationRow[] | null
 }
@@ -75,6 +114,118 @@ function asOne<T>(value: T | T[] | undefined | null): T | null {
 function joinList(value?: string[] | null): string | null {
   if (!Array.isArray(value) || value.length === 0) return null
   return value.filter(Boolean).join(' ')
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
+}
+
+function firstStringArray(...values: unknown[]): string[] {
+  for (const value of values) {
+    const items = asStringArray(value)
+    if (items.length > 0) return items
+  }
+  return []
+}
+
+function nonEmptyRecord<T extends Record<string, unknown>>(value?: T | null): T | null {
+  return value && Object.keys(value).length > 0 ? value : null
+}
+
+function asNumberRecord(value: unknown): Record<string, number | null> | null {
+  const record = asRecord(value)
+  if (!record) return null
+  return Object.fromEntries(Object.entries(record).filter(([, item]) => typeof item === 'number' || item === null)) as Record<string, number | null>
+}
+
+function asStringRecord(value: unknown): Record<string, string> | null {
+  const record = asRecord(value)
+  if (!record) return null
+  return Object.fromEntries(Object.entries(record).filter(([, item]) => typeof item === 'string')) as Record<string, string>
+}
+
+function asSlideReferences(value: unknown): Array<{ slide_number?: number | string; reason?: string }> | null {
+  if (!Array.isArray(value)) return null
+  const output: Array<{ slide_number?: number | string; reason?: string }> = []
+  for (const item of value) {
+    const record = asRecord(item)
+    if (!record) continue
+    const slideNumber = record.slide_number
+    const reason = record.reason
+    output.push({
+      slide_number: typeof slideNumber === 'string' || typeof slideNumber === 'number' ? slideNumber : undefined,
+      reason: typeof reason === 'string' ? reason : undefined,
+    })
+  }
+  return output
+}
+
+function firstSlideReferences(...values: unknown[]): Array<{ slide_number?: number | string; reason?: string }> | null {
+  for (const value of values) {
+    const items = asSlideReferences(value)
+    if (items?.length) return items
+  }
+  return null
+}
+
+function directVisualEvidenceFromRawResponse(rawResponse: unknown) {
+  const response = asRecord(rawResponse)
+  const rows = response?.rows
+  if (!Array.isArray(rows)) return null
+
+  return rows.map((row) => {
+    const record = asRecord(row) || {}
+    return {
+      rubric_id: typeof record.rubric_id === 'string' ? record.rubric_id : 'rubric',
+      rubric_name: typeof record.rubric_name === 'string' ? record.rubric_name : 'Rubric',
+      score: typeof record.overall_score === 'number' ? record.overall_score : null,
+      run_mode: typeof record.run_mode === 'string' ? record.run_mode : null,
+      recommendation: typeof record.recommendation === 'string' ? record.recommendation : null,
+      strengths: asStringArray(record.strengths),
+      concerns: asStringArray(record.concerns),
+      recommendations: asStringArray(record.recommendations),
+      visual_grounding: typeof record.overall_visual_grounding === 'string' ? record.overall_visual_grounding : null,
+      judge_specific_take: typeof record.judge_specific_take === 'string' ? record.judge_specific_take : null,
+      criterion_scores: asNumberRecord(record.scores),
+      criterion_reasoning: asStringRecord(record.criterion_reasoning),
+      slide_references: asSlideReferences(record.slide_references),
+      repaired_json: Boolean(record.repaired_json),
+      error: typeof record.error === 'string' ? record.error : null,
+    }
+  })
+}
+
+function visualEvidenceFromRubricRows(rows?: ReviewerRubricEvaluationRow[] | null) {
+  if (!Array.isArray(rows) || rows.length === 0) return null
+  return [...rows]
+    .sort((left, right) => left.rubric_name.localeCompare(right.rubric_name))
+    .map((row) => {
+      const raw = asRecord(row.raw_response) || {}
+      return {
+        rubric_id: row.rubric_id,
+        rubric_name: row.rubric_name,
+        score: row.overall_score ?? (typeof raw.overall_score === 'number' ? raw.overall_score : null),
+        run_mode: row.run_mode ?? (typeof raw.run_mode === 'string' ? raw.run_mode : null),
+        recommendation: row.recommendation ?? (typeof raw.recommendation === 'string' ? raw.recommendation : null),
+        strengths: firstStringArray(row.strengths, raw.strengths),
+        concerns: firstStringArray(row.concerns, raw.concerns),
+        recommendations: firstStringArray(row.recommendations, raw.recommendations),
+        visual_grounding: row.visual_grounding ?? (typeof raw.overall_visual_grounding === 'string' ? raw.overall_visual_grounding : null),
+        judge_specific_take: row.judge_specific_take ?? (typeof raw.judge_specific_take === 'string' ? raw.judge_specific_take : null),
+        criterion_scores: nonEmptyRecord(row.criterion_scores) || asNumberRecord(raw.scores),
+        criterion_reasoning: nonEmptyRecord(row.criterion_reasoning) || asStringRecord(raw.criterion_reasoning),
+        slide_references: firstSlideReferences(row.slide_references, raw.slide_references),
+        repaired_json: Boolean(row.repaired_json || raw.repaired_json),
+        error: row.error ?? (typeof raw.error === 'string' ? raw.error : null),
+        raw_response: row.raw_response ?? null,
+      }
+    })
 }
 
 export async function GET(
@@ -158,7 +309,13 @@ export async function GET(
             assignment_type,
             judges (
               judge_id,
-              name
+              name,
+              role_label,
+              title,
+              firm,
+              expertise,
+              personality,
+              years_in_vc
             )
           )
         `)
@@ -192,7 +349,9 @@ export async function GET(
           reviewer_count,
           created_at,
           evaluation_jobs (
-            rubric_snapshot
+            rubric_snapshot,
+            evaluation_depth,
+            model_snapshot
           ),
           reviewer_evaluations (
             reviewer_evaluation_id,
@@ -204,13 +363,40 @@ export async function GET(
             recommend_vote,
             criterion_scores,
             comments,
+            rejection_reasons,
             pros,
             cons,
             recommendations,
+            raw_response,
+            reviewer_rubric_evaluations (
+              reviewer_rubric_evaluation_id,
+              rubric_id,
+              rubric_name,
+              run_mode,
+              overall_score,
+              recommendation,
+              strengths,
+              concerns,
+              recommendations,
+              judge_specific_take,
+              visual_grounding,
+              criterion_scores,
+              criterion_reasoning,
+              slide_references,
+              repaired_json,
+              error,
+              raw_response
+            ),
             created_at,
             judges (
               judge_id,
-              name
+              name,
+              role_label,
+              title,
+              firm,
+              expertise,
+              personality,
+              years_in_vc
             )
           )
         `)
@@ -252,9 +438,17 @@ export async function GET(
         const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null
         const agentJob = asOne(latestAgentReport?.evaluation_jobs)
         const agentMetrics = agentJob?.rubric_snapshot?.metrics ?? null
+        const agentDepth = agentJob?.evaluation_depth ?? null
+        const agentModel = typeof agentJob?.model_snapshot?.reviewer === 'string' ? agentJob.model_snapshot.reviewer : null
         const agentReviewerReports = latestAgentReport?.reviewer_evaluations?.map((reviewer) => {
           const judge = asOne(reviewer.judges)
-          const judgeName = judge?.name || reviewer.judge_snapshot?.name || 'Reviewer'
+          const judgeName = judge
+            ? formatJudgeDisplayName(judge)
+            : reviewer.judge_snapshot?.name
+              ? formatJudgeDisplayName(reviewer.judge_snapshot)
+              : 'Reviewer'
+          const visualEvidence = visualEvidenceFromRubricRows(reviewer.reviewer_rubric_evaluations) ||
+            directVisualEvidenceFromRawResponse(reviewer.raw_response)
 
           return {
             evaluation_id: reviewer.reviewer_evaluation_id,
@@ -264,15 +458,26 @@ export async function GET(
             feedback_pros: joinList(reviewer.pros),
             feedback_cons: joinList(reviewer.cons),
             feedback_recommendations: joinList(reviewer.recommendations),
+            comments: reviewer.comments,
+            rejection_reasons: reviewer.rejection_reasons || [],
             created_at: reviewer.created_at,
             criterion_scores: reviewer.criterion_scores,
             metrics_config: agentMetrics,
+            evaluation_depth: agentDepth,
+            reviewer_model: agentModel,
+            visual_evidence: visualEvidence,
+            raw_response: reviewer.raw_response,
             assignment_type: 'ai' as const,
             panel_name: latestAgentReport.reviewer_count
               ? `${latestAgentReport.reviewer_count} reviewers`
               : 'Reviewer panel',
             judge_id: judge?.judge_id || reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : null),
             judge_name: judgeName,
+            judge_title: judge?.title || reviewer.judge_snapshot?.title || null,
+            judge_firm: judge?.firm || reviewer.judge_snapshot?.firm || null,
+            judge_expertise: judge?.expertise || reviewer.judge_snapshot?.expertise || null,
+            judge_personality: judge?.personality || reviewer.judge_snapshot?.personality || null,
+            judge_years_in_vc: judge?.years_in_vc ?? reviewer.judge_snapshot?.years_in_vc ?? null,
           }
         }) || []
 
@@ -291,11 +496,17 @@ export async function GET(
             created_at: evaluation.created_at,
             criterion_scores: evaluation.criterion_scores,
             metrics_config: evaluation.metrics_config,
+            evaluation_depth: 'fast' as const,
             assignment_id: assignment?.assignment_id || null,
             assignment_type: assignment?.assignment_type || null,
             panel_name: assignment?.panel_name || null,
             judge_id: judge?.judge_id || null,
-            judge_name: judge?.name || null,
+            judge_name: judge ? formatJudgeDisplayName(judge) : null,
+            judge_title: judge?.title || null,
+            judge_firm: judge?.firm || null,
+            judge_expertise: judge?.expertise || null,
+            judge_personality: judge?.personality || null,
+            judge_years_in_vc: judge?.years_in_vc ?? null,
           }
         })
         const evaluations = agentReviewerReports.length > 0 ? agentReviewerReports : legacyEvaluations
@@ -311,6 +522,8 @@ export async function GET(
               created_at: latestAgentReport.created_at,
               criterion_scores: latestAgentReport.criteria_averages,
               metrics_config: agentMetrics,
+              evaluation_depth: agentDepth,
+              reviewer_model: agentModel,
               assignment_type: 'ai' as const,
               panel_name: `${latestAgentReport.reviewer_count} reviewers`,
               judge_id: null,

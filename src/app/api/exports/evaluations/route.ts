@@ -36,6 +36,25 @@ interface FlatRow {
   feedback_pros: string
   feedback_cons: string
   feedback_recommendations: string
+  gemini_rubric_scores?: string
+  gemini_rubric_rows?: string
+}
+
+type AgentRubricRow = {
+  rubric_id: string
+  rubric_name: string
+  run_mode?: string | null
+  overall_score?: number | null
+  recommendation?: string | null
+  strengths?: string[] | null
+  concerns?: string[] | null
+  recommendations?: string[] | null
+  judge_specific_take?: string | null
+  visual_grounding?: string | null
+  criterion_scores?: Record<string, unknown> | null
+  criterion_reasoning?: Record<string, unknown> | null
+  slide_references?: unknown[] | null
+  error?: string | null
 }
 
 type AgentReviewerRow = {
@@ -56,6 +75,7 @@ type AgentReviewerRow = {
   pros?: string[] | null
   cons?: string[] | null
   recommendations?: string[] | null
+  reviewer_rubric_evaluations?: AgentRubricRow[] | null
   created_at: string
   judges?: {
     judge_id?: string
@@ -306,6 +326,22 @@ export async function GET(request: NextRequest) {
           pros,
           cons,
           recommendations,
+          reviewer_rubric_evaluations (
+            rubric_id,
+            rubric_name,
+            run_mode,
+            overall_score,
+            recommendation,
+            strengths,
+            concerns,
+            recommendations,
+            judge_specific_take,
+            visual_grounding,
+            criterion_scores,
+            criterion_reasoning,
+            slide_references,
+            error
+          ),
           created_at,
           judges (
             judge_id,
@@ -338,6 +374,11 @@ export async function GET(request: NextRequest) {
         const judge = asSingle(reviewer.judges)
         const criteria = reviewer.criterion_scores || {}
         const judgeId = reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : '')
+        const rubricRows = reviewer.reviewer_rubric_evaluations || []
+        const rubricScores = Object.fromEntries(rubricRows.map((rubric) => [
+          rubric.rubric_id,
+          rubric.overall_score ?? null,
+        ]))
 
         agentRows.push({
           result_source: 'agent',
@@ -375,6 +416,8 @@ export async function GET(request: NextRequest) {
           feedback_pros: joinList(reviewer.pros),
           feedback_cons: joinList(reviewer.cons),
           feedback_recommendations: joinList(reviewer.recommendations),
+          gemini_rubric_scores: rubricRows.length ? JSON.stringify(rubricScores) : '',
+          gemini_rubric_rows: rubricRows.length ? JSON.stringify(rubricRows) : '',
         })
       }
     }
@@ -416,6 +459,8 @@ export async function GET(request: NextRequest) {
       'feedback_pros',
       'feedback_cons',
       'feedback_recommendations',
+      'gemini_rubric_scores',
+      'gemini_rubric_rows',
     ]
 
     const csv = [

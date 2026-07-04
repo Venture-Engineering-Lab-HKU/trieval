@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/cohort-utils'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
-import { normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
+import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 import { normalizeAppRole } from '@/lib/auth'
 
 function stringArray(value: unknown): string[] {
@@ -72,6 +72,7 @@ export async function POST(
         teamId: deck.team_id,
         createdByUserId: auth.user.id,
         mode: normalizeEvaluationMode(body.mode),
+        evaluationDepth: normalizeEvaluationDepth(body.evaluation_depth),
         reviewerSelection: normalizeReviewerSelection(body.reviewer_selection),
         requestedJudgeIds: stringArray(body.judge_ids),
         avoidPreviousJudges: Boolean(body.avoid_previous_judges),

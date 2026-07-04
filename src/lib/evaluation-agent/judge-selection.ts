@@ -9,6 +9,7 @@ function normalizeJudge(row: Partial<Judge>): Judge {
   return {
     judge_id: row.judge_id || 'unknown',
     name: row.name || 'Anonymous Judge',
+    role_label: row.role_label,
     gender: row.gender,
     age: row.age,
     years_in_vc: row.years_in_vc || 5,
@@ -33,6 +34,10 @@ function normalizeJudge(row: Partial<Judge>): Judge {
     expertise_match_bonus_sd: row.expertise_match_bonus_sd,
     expertise_mismatch_penalty_sd: row.expertise_mismatch_penalty_sd,
     current_workload: row.current_workload || 0,
+    status: row.status === 'archived' ? 'archived' : 'active',
+    is_default_pool: Boolean(row.is_default_pool),
+    display_order: row.display_order ?? null,
+    persona_type: row.persona_type,
     traits: {
       strictness: Number((traits as { strictness?: unknown }).strictness || 3),
       risk_tolerance: Number((traits as { risk_tolerance?: unknown }).risk_tolerance || 3),
@@ -52,6 +57,7 @@ function normalizeCustomJudge(row: Record<string, unknown>): Judge {
   return normalizeJudge({
     judge_id: `custom:${String(row.custom_judge_id || '')}`,
     name: String(row.name || 'Custom Reviewer'),
+    role_label: typeof row.role_label === 'string' ? row.role_label : null,
     title: typeof row.title === 'string' ? row.title : 'Custom Reviewer',
     firm: typeof row.firm === 'string' ? row.firm : 'User panel',
     expertise: typeof row.expertise === 'string' ? row.expertise : 'General',
@@ -59,6 +65,10 @@ function normalizeCustomJudge(row: Record<string, unknown>): Judge {
     investment_strategy: typeof row.investment_strategy === 'string' ? row.investment_strategy : 'Balanced evaluation',
     years_in_vc: typeof row.years_in_vc === 'number' ? row.years_in_vc : 5,
     current_workload: 0,
+    status: row.status === 'archived' ? 'archived' : 'active',
+    is_default_pool: row.is_default_pool !== false,
+    display_order: typeof row.display_order === 'number' ? row.display_order : null,
+    persona_type: 'custom',
     traits: {
       strictness: Number((traits as { strictness?: unknown }).strictness || 3),
       risk_tolerance: Number((traits as { risk_tolerance?: unknown }).risk_tolerance || 3),
@@ -242,6 +252,7 @@ export async function selectReviewers(input: {
           .from('judges')
           .select('*')
           .in('judge_id', systemJudgeIds)
+          .neq('status', 'archived')
       : { data: [], error: null }
 
     const ownerUserIds = input.cohortId
@@ -293,21 +304,23 @@ export async function selectReviewers(input: {
     ? ownerUserIds
     : fallbackOwnerId ? [fallbackOwnerId] : []
 
-  const { data, error } = await input.db
-      .from('judges')
-      .select('*')
-      .order('current_workload', { ascending: true })
+  let systemQuery = input.db
+    .from('judges')
+    .select('*')
+    .neq('status', 'archived')
+    .eq('is_default_pool', true)
+    .order('display_order', { ascending: true, nullsFirst: false })
+    .order('current_workload', { ascending: true })
 
-  let customQuery = input.db
+  const { data, error } = await systemQuery
+
+  const customQuery = input.db
     .from('custom_judges')
     .select('*')
+    .in('owner_user_id', customOwnerIds)
     .eq('is_default_pool', true)
     .neq('status', 'archived')
     .order('updated_at', { ascending: false })
-
-  if (!input.cohortId && customOwnerIds.length > 0) {
-    customQuery = customQuery.in('owner_user_id', customOwnerIds)
-  }
 
   const { data: customData, error: customError } = customOwnerIds.length > 0
     ? await customQuery

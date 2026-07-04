@@ -1,6 +1,7 @@
 import type { EvaluationMetric, Judge } from '@/lib/types'
 
 export type EvaluationMode = 'standard' | 'research'
+export type EvaluationDepth = 'fast' | 'detailed'
 
 export type EvaluationJobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'partial'
 
@@ -25,6 +26,7 @@ export type StartEvaluationInput = {
   cohortId?: string | null
   createdByUserId: string
   mode: EvaluationMode
+  evaluationDepth?: EvaluationDepth
   reviewerSelection: ReviewerSelectionMode
   requestedJudgeIds: string[]
   avoidPreviousJudges: boolean
@@ -103,6 +105,26 @@ export type ReviewerEvaluationResult = {
   recommendations: string[]
   prompt_used: string
   raw_response: unknown
+  rubric_evaluations?: ReviewerRubricEvaluationResult[]
+}
+
+export type ReviewerRubricEvaluationResult = {
+  rubric_id: string
+  rubric_name: string
+  run_mode: EvaluationDepth
+  overall_score?: number | null
+  recommendation?: string | null
+  strengths: string[]
+  concerns: string[]
+  recommendations: string[]
+  judge_specific_take?: string | null
+  visual_grounding?: string | null
+  criterion_scores?: Record<string, number | null> | null
+  criterion_reasoning?: Record<string, string> | null
+  slide_references?: Array<{ slide_number?: number | string; reason?: string }> | null
+  repaired_json?: boolean
+  error?: string | null
+  raw_response: unknown
 }
 
 export type EvaluationReportSummary = {
@@ -124,6 +146,7 @@ export type EvaluationJobSnapshot = {
   cohort_id?: string | null
   created_by_user_id: string
   mode: EvaluationMode
+  evaluation_depth: EvaluationDepth
   status: EvaluationJobStatus
   current_step: EvaluationStep
   selected_judge_ids: string[]

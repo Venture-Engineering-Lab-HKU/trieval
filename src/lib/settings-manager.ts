@@ -326,6 +326,56 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
         })
       }
     }
+
+    if (metric.score_anchors !== undefined) {
+      if (!Array.isArray(metric.score_anchors)) {
+        errors.push(`Metric ${index + 1}: Score anchors must be an array`)
+      } else if (metric.score_anchors.length > 12) {
+        errors.push(`Metric ${index + 1}: Maximum 12 score anchors allowed`)
+      } else {
+        metric.score_anchors.forEach((anchor, anchorIndex) => {
+          if (!anchor.label || anchor.label.trim() === '') {
+            errors.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Label is required`)
+          }
+          if (!anchor.description || anchor.description.trim() === '') {
+            warnings.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Description is recommended`)
+          }
+          const score = Number(anchor.score)
+          if (!Number.isFinite(score) || score < 1 || score > 10) {
+            errors.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Score must be between 1 and 10`)
+          }
+        })
+      }
+    }
+
+    if (metric.calibration_examples !== undefined) {
+      if (!Array.isArray(metric.calibration_examples)) {
+        errors.push(`Metric ${index + 1}: Calibration examples must be an array`)
+      } else if (metric.calibration_examples.length > 24) {
+        errors.push(`Metric ${index + 1}: Maximum 24 calibration examples allowed`)
+      } else {
+        const exampleIds = new Set<string>()
+        metric.calibration_examples.forEach((example, exampleIndex) => {
+          if (!example.id || example.id.trim() === '') {
+            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: ID is required`)
+          }
+          if (example.id && exampleIds.has(example.id)) {
+            errors.push(`Metric ${index + 1}: Calibration example IDs must be unique`)
+          }
+          if (example.id) exampleIds.add(example.id)
+          if (!example.label || example.label.trim() === '') {
+            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Label is required`)
+          }
+          if (!example.summary || example.summary.trim() === '') {
+            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Summary is required`)
+          }
+          const score = Number(example.score)
+          if (!Number.isFinite(score) || score < 1 || score > 10) {
+            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Score must be between 1 and 10`)
+          }
+        })
+      }
+    }
   })
 
   return {

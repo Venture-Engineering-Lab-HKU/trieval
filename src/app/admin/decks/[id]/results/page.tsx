@@ -1,28 +1,55 @@
 'use client'
 
-import { useState, useEffect, use, useMemo, useRef } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useState, useEffect, use, useMemo, useRef, useCallback } from 'react'
+import type { FormEvent, RefObject } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import {
   ArrowLeft,
-  CheckCircle2,
+  Braces,
   Copy,
   Download,
   FileText,
+  Layers3,
+  Plus,
   RefreshCw,
   RotateCcw,
   UsersRound,
-  X,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
-import type { EvaluationMetric, LLMProvider } from '@/lib/types'
+import type { LLMProvider } from '@/lib/types'
 import { isKnownLLMProvider } from '@/lib/llm-providers'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence, normalizeEvaluationReportMode } from '@/lib/evaluation-report-mode'
+import { getNextVersionName, formatVersionName } from '@/lib/versions/version-format'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
+import {
+  EvaluationResultsView,
+  type EvaluationResultsReport,
+} from '@/components/evaluation-results-view'
+import {
+  BranchRail,
+  DeckModal,
+  safeFilePart,
+  type BranchPayload,
+  type EvaluationReport,
+} from '@/components/submission-report-workspace'
+import {
+  SubmissionDetailDrawer,
+  SubmissionDetailFooter,
+  SubmissionDetailModal,
+} from '@/components/submission-detail'
+import {
+  SubmissionFormSection,
+  SubmissionUploadDropzone,
+} from '@/components/submission-wizard'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -36,9 +63,6 @@ interface EvaluationWithJudge {
   score_financials?: number
   score_story_design?: number
   criterion_scores?: Record<string, number>
-  metrics_config?: EvaluationMetric[]
-  prompt_used?: string
-  llm_model?: string
   overall_score: number
   feedback_pros: string
   feedback_cons: string
@@ -46,8 +70,10 @@ interface EvaluationWithJudge {
   comments?: string | null
   rejection_reasons?: string[]
   recommend_vote?: 'Y' | 'N'
+  evaluation_depth?: 'fast' | 'detailed' | null
   pass_fail: boolean
-  duration_sec?: number
+  created_at?: string
+  visual_evidence?: EvaluationResultsReport['visual_evidence']
   assignments: {
     judges: {
       name: string
@@ -83,7 +109,25 @@ type AgentReviewerEvaluation = {
   pros?: string[] | null
   cons?: string[] | null
   recommendations?: string[] | null
-  prompt_used?: string | null
+  raw_response?: unknown
+  reviewer_rubric_evaluations?: Array<{
+    rubric_id: string
+    rubric_name: string
+    run_mode?: 'fast' | 'detailed' | 'full' | null
+    overall_score?: number | null
+    recommendation?: string | null
+    strengths?: string[] | null
+    concerns?: string[] | null
+    recommendations?: string[] | null
+    judge_specific_take?: string | null
+    visual_grounding?: string | null
+    criterion_scores?: Record<string, number | null> | null
+    criterion_reasoning?: Record<string, string> | null
+    slide_references?: Array<{ slide_number?: number | string; reason?: string }> | null
+    repaired_json?: boolean | null
+    error?: string | null
+    raw_response?: unknown
+  }> | null
   created_at: string
   judges?: {
     judge_id: string
@@ -104,19 +148,48 @@ type AgentReviewerEvaluation = {
   }> | null
 }
 
+type AgentRubricEvaluationRow = NonNullable<AgentReviewerEvaluation['reviewer_rubric_evaluations']>[number] & {
+  reviewer_evaluation_id: string
+}
+
 type AgentReport = {
   report_id: string
   created_at: string
+  deck_id?: string
+  average_score?: number
+  decision?: 'recommended' | 'not_recommended' | 'partial'
   evaluation_jobs?: {
-    prompt_snapshot?: string | null
-    model_snapshot?: { reviewer?: string } | null
-    rubric_snapshot?: { metrics?: EvaluationMetric[]; rejection_reasons?: string[] } | null
+    evaluation_depth?: 'fast' | 'detailed' | null
   } | Array<{
-    prompt_snapshot?: string | null
-    model_snapshot?: { reviewer?: string } | null
-    rubric_snapshot?: { metrics?: EvaluationMetric[]; rejection_reasons?: string[] } | null
+    evaluation_depth?: 'fast' | 'detailed' | null
   }> | null
   reviewer_evaluations?: AgentReviewerEvaluation[] | null
+}
+
+type DeckVersionRow = {
+  deck_id: string
+  team_id?: string | null
+  status: string
+  file_url?: string | null
+  requested_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
+  request_notes?: string | null
+  created_at: string
+  branch_name?: string | null
+  branch_notes?: string | null
+  branch_order?: number | null
+  branch_created_from_deck_id?: string | null
+  cohort_id?: string | null
+  content_type?: 'pdf' | 'image' | 'video' | null
+  source_type?: 'upload' | 'external_url' | null
+}
+
+type VersionLegacyEvaluationRow = {
+  evaluation_id: string
+  overall_score: number
+  pass_fail: boolean
+  recommend_vote?: 'Y' | 'N' | null
+  created_at: string
+  assignments: { deck_id?: string | null } | Array<{ deck_id?: string | null }>
 }
 
 interface AssignmentWithJudgeLite {
@@ -128,11 +201,22 @@ interface AssignmentWithJudgeLite {
 
 interface DeckWithTeam {
   deck_id: string
+  team_id?: string | null
   version: string
   status: string
-  file_url?: string
+  file_url?: string | null
   extracted_text?: string
-  teams: { team_name: string }
+  branch_name?: string | null
+  branch_notes?: string | null
+  branch_order?: number | null
+  branch_created_from_deck_id?: string | null
+  cohort_id?: string | null
+  content_type?: 'pdf' | 'image' | 'video' | null
+  source_type?: 'upload' | 'external_url' | null
+  requested_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
+  request_notes?: string | null
+  created_at?: string | null
+  teams?: { team_name?: string | null } | null
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -146,9 +230,122 @@ function joinFeedback(value: string[] | null | undefined): string {
   return Array.isArray(value) ? value.filter(Boolean).join('. ') : ''
 }
 
-function mapAgentReviewerToEvaluation(reviewer: AgentReviewerEvaluation, report: AgentReport): EvaluationWithJudge {
+function mapRubricRows(rows: AgentReviewerEvaluation['reviewer_rubric_evaluations']): EvaluationResultsReport['visual_evidence'] {
+  if (!Array.isArray(rows) || rows.length === 0) return null
+  return rows.map((row) => {
+    const raw = asRecord(row.raw_response) || {}
+    return {
+      rubric_id: row.rubric_id,
+      rubric_name: row.rubric_name,
+      score: row.overall_score ?? (typeof raw.overall_score === 'number' ? raw.overall_score : null),
+      run_mode: row.run_mode ?? (typeof raw.run_mode === 'string' ? raw.run_mode : null),
+      recommendation: row.recommendation ?? (typeof raw.recommendation === 'string' ? raw.recommendation : null),
+      strengths: firstStringArray(row.strengths, raw.strengths),
+      concerns: firstStringArray(row.concerns, raw.concerns),
+      recommendations: firstStringArray(row.recommendations, raw.recommendations),
+      visual_grounding: row.visual_grounding ?? (typeof raw.overall_visual_grounding === 'string' ? raw.overall_visual_grounding : null),
+      judge_specific_take: row.judge_specific_take ?? (typeof raw.judge_specific_take === 'string' ? raw.judge_specific_take : null),
+      criterion_scores: nonEmptyRecord(row.criterion_scores) || asNumberRecord(raw.scores),
+      criterion_reasoning: nonEmptyRecord(row.criterion_reasoning) || asStringRecord(raw.criterion_reasoning),
+      slide_references: firstSlideReferences(row.slide_references, raw.slide_references),
+      repaired_json: Boolean(row.repaired_json || raw.repaired_json),
+      error: row.error ?? (typeof raw.error === 'string' ? raw.error : null),
+      raw_response: row.raw_response ?? null,
+    }
+  })
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
+}
+
+function firstStringArray(...values: unknown[]): string[] {
+  for (const value of values) {
+    const items = asStringArray(value)
+    if (items.length > 0) return items
+  }
+  return []
+}
+
+function nonEmptyRecord<T extends Record<string, unknown>>(value?: T | null): T | null {
+  return value && Object.keys(value).length > 0 ? value : null
+}
+
+function asNumberRecord(value: unknown): Record<string, number | null> | null {
+  const record = asRecord(value)
+  if (!record) return null
+  return Object.fromEntries(Object.entries(record).filter(([, item]) => typeof item === 'number' || item === null)) as Record<string, number | null>
+}
+
+function asStringRecord(value: unknown): Record<string, string> | null {
+  const record = asRecord(value)
+  if (!record) return null
+  return Object.fromEntries(Object.entries(record).filter(([, item]) => typeof item === 'string')) as Record<string, string>
+}
+
+function asSlideReferences(value: unknown): Array<{ slide_number?: number | string; reason?: string }> | null {
+  if (!Array.isArray(value)) return null
+  const output: Array<{ slide_number?: number | string; reason?: string }> = []
+  for (const item of value) {
+    const record = asRecord(item)
+    if (!record) continue
+    const slideNumber = record.slide_number
+    const reason = record.reason
+    output.push({
+      slide_number: typeof slideNumber === 'string' || typeof slideNumber === 'number' ? slideNumber : undefined,
+      reason: typeof reason === 'string' ? reason : undefined,
+    })
+  }
+  return output
+}
+
+function firstSlideReferences(...values: unknown[]): Array<{ slide_number?: number | string; reason?: string }> | null {
+  for (const value of values) {
+    const items = asSlideReferences(value)
+    if (items?.length) return items
+  }
+  return null
+}
+
+function mapRawResponseRows(rawResponse: unknown): EvaluationResultsReport['visual_evidence'] {
+  const response = asRecord(rawResponse)
+  const rows = response?.rows
+  if (!Array.isArray(rows) || rows.length === 0) return null
+
+  return rows.map((row) => {
+    const record = asRecord(row) || {}
+    return {
+      rubric_id: typeof record.rubric_id === 'string' ? record.rubric_id : 'rubric',
+      rubric_name: typeof record.rubric_name === 'string' ? record.rubric_name : 'Rubric',
+      score: typeof record.overall_score === 'number' ? record.overall_score : null,
+      run_mode: typeof record.run_mode === 'string' ? record.run_mode : null,
+      recommendation: typeof record.recommendation === 'string' ? record.recommendation : null,
+      strengths: asStringArray(record.strengths),
+      concerns: asStringArray(record.concerns),
+      recommendations: asStringArray(record.recommendations),
+      visual_grounding: typeof record.overall_visual_grounding === 'string' ? record.overall_visual_grounding : null,
+      judge_specific_take: typeof record.judge_specific_take === 'string' ? record.judge_specific_take : null,
+      criterion_scores: asNumberRecord(record.scores),
+      criterion_reasoning: asStringRecord(record.criterion_reasoning),
+      slide_references: asSlideReferences(record.slide_references),
+      repaired_json: Boolean(record.repaired_json),
+      error: typeof record.error === 'string' ? record.error : null,
+      raw_response: record,
+    }
+  })
+}
+
+function mapAgentReviewerToEvaluation(
+  reviewer: AgentReviewerEvaluation,
+  evaluationDepth?: 'fast' | 'detailed' | null
+): EvaluationWithJudge {
   const systemJudge = asOne(reviewer.judges)
-  const job = asOne(report.evaluation_jobs)
   const snapshot = reviewer.judge_snapshot || {}
   const judgeId = systemJudge?.judge_id || reviewer.judge_id || (reviewer.custom_judge_id ? `custom:${reviewer.custom_judge_id}` : snapshot.judge_id || '')
   const judgeName = systemJudge?.name || snapshot.name || 'Agent reviewer'
@@ -156,9 +353,8 @@ function mapAgentReviewerToEvaluation(reviewer: AgentReviewerEvaluation, report:
   return {
     evaluation_id: reviewer.reviewer_evaluation_id,
     criterion_scores: reviewer.criterion_scores || {},
-    metrics_config: job?.rubric_snapshot?.metrics || [],
-    prompt_used: reviewer.prompt_used || job?.prompt_snapshot || undefined,
-    llm_model: job?.model_snapshot?.reviewer || 'agent-reviewer',
+    created_at: reviewer.created_at,
+    visual_evidence: mapRubricRows(reviewer.reviewer_rubric_evaluations) || mapRawResponseRows(reviewer.raw_response),
     overall_score: Number(reviewer.overall_score || 0),
     feedback_pros: joinFeedback(reviewer.pros),
     feedback_cons: joinFeedback(reviewer.cons),
@@ -166,6 +362,9 @@ function mapAgentReviewerToEvaluation(reviewer: AgentReviewerEvaluation, report:
     comments: reviewer.comments,
     rejection_reasons: reviewer.rejection_reasons || [],
     recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
+    evaluation_depth: evaluationDepth || normalizeEvaluationReportMode(
+      reviewer.reviewer_rubric_evaluations?.find((row) => row.run_mode)?.run_mode
+    ) || 'fast',
     pass_fail: reviewer.pass_fail,
     assignments: {
       judges: {
@@ -178,6 +377,34 @@ function mapAgentReviewerToEvaluation(reviewer: AgentReviewerEvaluation, report:
         firm: systemJudge?.firm || snapshot.firm,
       },
     },
+  }
+}
+
+function toEvaluationResultsReport(evaluation: EvaluationWithJudge): EvaluationResultsReport {
+  return {
+    evaluation_id: evaluation.evaluation_id,
+    overall_score: evaluation.overall_score,
+    pass_fail: evaluation.pass_fail,
+    recommend_vote: evaluation.recommend_vote,
+    feedback_pros: evaluation.feedback_pros,
+    feedback_cons: evaluation.feedback_cons,
+    feedback_recommendations: evaluation.feedback_recommendations,
+    comments: evaluation.comments ?? null,
+    rejection_reasons: evaluation.rejection_reasons || [],
+    created_at: evaluation.created_at || new Date().toISOString(),
+    criterion_scores: getDisplayScores(evaluation),
+    assignment_type: 'ai',
+    panel_name: 'Agent reviewer panel',
+    evaluation_depth: evaluation.evaluation_depth || 'fast',
+    judge_name: evaluation.assignments?.judges?.name || 'Reviewer',
+    judge_id: evaluation.assignments?.judges?.judge_id || null,
+    judge_title: evaluation.assignments?.judges?.title || null,
+    judge_firm: evaluation.assignments?.judges?.firm || null,
+    judge_expertise: evaluation.assignments?.judges?.expertise || null,
+    judge_personality: evaluation.assignments?.judges?.personality || null,
+    judge_years_in_vc: evaluation.assignments?.judges?.years_in_vc ?? null,
+    raw_response: null,
+    visual_evidence: evaluation.visual_evidence || null,
   }
 }
 
@@ -196,244 +423,225 @@ function getDisplayScores(evaluation: EvaluationWithJudge): Record<string, numbe
   return legacy
 }
 
-function getScaleMax(evaluation: EvaluationWithJudge): number {
-  if (evaluation.metrics_config && evaluation.metrics_config.length > 0) {
-    return Math.max(...evaluation.metrics_config.map((m) => m.max_score ?? 10))
+function compactFileName(url?: string | null) {
+  if (!url) return 'deck'
+  try {
+    const pathname = new URL(url).pathname
+    return decodeURIComponent(pathname.split('/').pop() || 'deck')
+  } catch {
+    return url.split('/').pop() || 'deck'
   }
-  if (evaluation.criterion_scores && Object.keys(evaluation.criterion_scores).length > 0) return 10
-  return 7
 }
 
-function formatScore(score?: number | null) {
-  return score === null || score === undefined ? '—' : score.toFixed(1)
+function legacyVoteLabel(value?: 'Y' | 'N' | null, passFail?: boolean) {
+  if (value === 'Y') return 'Yes'
+  if (value === 'N') return 'No'
+  return passFail ? 'Yes' : 'No'
 }
 
-function getCriterionRows(scores: Record<string, number> | null | undefined) {
-  return Object.entries(scores || {})
-    .filter(([, v]) => typeof v === 'number' && Number.isFinite(v))
-    .sort((a, b) => b[1] - a[1])
-}
-
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
-function ScoreDonut({
-  score,
-  scaleMax = 10,
-  sizeClassName,
-  valueClassName,
-  dark = false,
-}: {
-  score: number
-  scaleMax?: number
-  sizeClassName: string
-  valueClassName: string
-  dark?: boolean
-}) {
-  const degrees = Math.min(360, Math.max(0, (score / scaleMax) * 360))
-  const innerBg = dark ? 'bg-[#0e0f0c]' : 'bg-white'
-  const innerText = dark ? 'text-white' : 'text-[#0e0f0c]'
-  const trackColor = dark ? 'rgba(255,255,255,0.10)' : 'rgba(14,15,12,0.08)'
-
-  return (
-    <div
-      className={`grid place-items-center rounded-full ${sizeClassName}`}
-      style={{ background: `conic-gradient(#9fe870 0deg ${degrees}deg, ${trackColor} ${degrees}deg 360deg)` }}
-    >
-      <div className={`grid size-[72%] place-items-center rounded-full ${innerBg}`}>
-        <div className={`font-black leading-none ${valueClassName} ${innerText}`}>{score.toFixed(1)}</div>
-      </div>
-    </div>
-  )
-}
-
-function OverviewMetric({ label, value, detail }: { label: string; value: string; detail?: string }) {
-  return (
-    <div className="flex min-w-0 items-center justify-between gap-3 rounded-[16px] bg-[#fbfcf8] px-4 py-3">
-      <div className="min-w-0">
-        <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-        {detail ? <div className="mt-0.5 truncate text-xs font-bold text-[#454745]">{detail}</div> : null}
-      </div>
-      <div className="max-w-[55%] truncate text-xl font-black leading-none text-[#0e0f0c]">{value}</div>
-    </div>
-  )
-}
-
-function MetricSummary({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl bg-white p-3">
-      <div className="text-xs font-black uppercase text-[#454745]">{label}</div>
-      <div className="mt-1 truncate text-sm font-black capitalize text-[#0e0f0c]">{value}</div>
-    </div>
-  )
-}
-
-function EvaluationSummaryBar({ evaluation }: { evaluation: EvaluationWithJudge }) {
-  const scores = getDisplayScores(evaluation)
-  const rows = getCriterionRows(scores)
-  const strongest = rows[0]
-  const weakest = rows[rows.length - 1]
-  const average = rows.length ? rows.reduce((sum, [, v]) => sum + v, 0) / rows.length : null
-
-  return (
-    <section className="mb-4 rounded-[22px] bg-[#fbfcf8] p-4">
-      <div className="text-xs font-black uppercase text-[#454745]">Evaluation summary</div>
-      <div className="mt-3 grid gap-2 md:grid-cols-4">
-        <MetricSummary label="Decision" value={evaluation.pass_fail ? 'Recommended' : 'Not recommended'} />
-        <MetricSummary label="Criteria avg" value={formatScore(average)} />
-        <MetricSummary label="Strongest signal" value={strongest ? strongest[0].replace(/_/g, ' ') : '—'} />
-        <MetricSummary label="Needs review" value={weakest ? weakest[0].replace(/_/g, ' ') : '—'} />
-      </div>
-    </section>
-  )
-}
-
-function OverallScorePanel({ evaluation }: { evaluation: EvaluationWithJudge }) {
-  const scaleMax = getScaleMax(evaluation)
-  const judge = evaluation.assignments?.judges
-
-  return (
-    <div className="rounded-[28px] bg-[#0e0f0c] p-6 text-white">
-      <div className="text-sm font-black text-white/55">Overall score</div>
-      <div className="mt-5 flex justify-center">
-        <ScoreDonut
-          score={evaluation.overall_score}
-          scaleMax={scaleMax}
-          sizeClassName="size-40"
-          valueClassName="text-4xl"
-          dark
-        />
-      </div>
-      <div className="mt-5 flex items-center gap-2">
-        <Badge
-          className={`rounded-full font-black ${
-            evaluation.pass_fail
-              ? 'bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]'
-              : 'bg-white/10 text-white hover:bg-white/10'
-          }`}
-        >
-          {evaluation.pass_fail ? 'Recommended' : 'Not recommended'}
-        </Badge>
-        <Badge className="rounded-full bg-white/10 font-black text-white hover:bg-white/10">
-          Vote: {evaluation.recommend_vote || (evaluation.pass_fail ? 'Y' : 'N')}
-        </Badge>
-      </div>
-      <div className="mt-5 space-y-2 text-sm font-bold text-white/65">
-        <div className="flex items-center gap-2">
-          <UsersRound className="size-4" />
-          <span>{judge?.name || 'Unknown judge'}</span>
-        </div>
-        {judge?.title && <div>{judge.title}{judge.firm ? ` · ${judge.firm}` : ''}</div>}
-        {judge?.years_in_vc && <div>{judge.years_in_vc} yrs in VC</div>}
-        {evaluation.duration_sec && (
-          <div>{Math.round(evaluation.duration_sec / 60)} min</div>
-        )}
-        {evaluation.llm_model && (
-          <div className="truncate text-xs">{evaluation.llm_model}</div>
-        )}
-        {judge?.personality && (
-          <div className="text-xs">{judge.personality}</div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function CriteriaOverview({ evaluation }: { evaluation: EvaluationWithJudge }) {
-  const scores = getDisplayScores(evaluation)
-  const scaleMax = getScaleMax(evaluation)
-  const rows = getCriterionRows(scores).slice(0, 6)
-
-  if (rows.length === 0) {
-    return (
-      <div className="rounded-[24px] bg-[#fbfcf8] p-5">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <p className="mt-2 text-sm font-semibold text-[#454745]">No criterion breakdown available for this report.</p>
-      </div>
-    )
+function makeVersionReportFromAgent(report: AgentReport): EvaluationReport | null {
+  if (!report.report_id || typeof report.average_score !== 'number') return null
+  const job = asOne(report.evaluation_jobs)
+  return {
+    evaluation_id: report.report_id,
+    overall_score: report.average_score,
+    pass_fail: report.decision === 'recommended',
+    recommend_vote: report.decision === 'recommended' ? 'Y' : 'N',
+    feedback_pros: null,
+    feedback_cons: null,
+    feedback_recommendations: null,
+    comments: null,
+    rejection_reasons: [],
+    created_at: report.created_at,
+    criterion_scores: null,
+    evaluation_depth: normalizeEvaluationReportMode(job?.evaluation_depth) || 'fast',
+    assignment_type: 'ai',
+    panel_name: 'Reviewer panel',
+    judge_name: 'Panel average',
   }
-
-  return (
-    <div className="rounded-[24px] bg-[#fbfcf8] p-5">
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-black text-[#454745]">Criteria scores</div>
-        <div className="text-xs font-bold text-[#454745]">out of {scaleMax}</div>
-      </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex min-h-24 items-center gap-3 rounded-[18px] bg-white p-4">
-            <ScoreDonut score={value} scaleMax={scaleMax} sizeClassName="size-16 shrink-0" valueClassName="text-base" />
-            <div className="min-w-0">
-              <div className="truncate text-sm font-black capitalize text-[#0e0f0c]">
-                {label.replace(/_/g, ' ')}
-              </div>
-              <div className="mt-0.5 text-xs font-bold text-[#454745]">
-                {value >= 7 ? 'Strong signal' : value >= 5 ? 'Moderate signal' : 'Needs review'}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
 }
 
-function ReportText({ title, value }: { title: string; value?: string | null }) {
-  return (
-    <section className="min-h-36 rounded-[22px] bg-[#fbfcf8] p-5">
-      <div className="text-xs font-black uppercase text-[#454745]">{title}</div>
-      <p className="mt-3 text-sm font-semibold leading-6 text-[#0e0f0c]">
-        {value || 'No details provided.'}
-      </p>
-    </section>
-  )
+function makeVersionReportFromLegacy(row: VersionLegacyEvaluationRow): EvaluationReport {
+  return {
+    evaluation_id: row.evaluation_id,
+    overall_score: row.overall_score,
+    pass_fail: row.pass_fail,
+    recommend_vote: row.recommend_vote || (row.pass_fail ? 'Y' : 'N'),
+    feedback_pros: null,
+    feedback_cons: null,
+    feedback_recommendations: null,
+    comments: null,
+    rejection_reasons: [],
+    created_at: row.created_at,
+    criterion_scores: null,
+    evaluation_depth: 'fast',
+    assignment_type: 'ai',
+    panel_name: 'Legacy evaluation',
+    judge_name: 'Reviewer',
+  }
 }
 
-function PromptModal({
-  judge,
-  content,
+function toBranchPayload(row: DeckVersionRow, latestReport: EvaluationReport | null): BranchPayload {
+  return {
+    branch_id: row.deck_id,
+    branch_name: formatVersionName(row.branch_name, row.branch_order),
+    branch_notes: row.branch_notes,
+    branch_order: row.branch_order || 1,
+    branch_created_from_deck_id: row.branch_created_from_deck_id,
+    status: row.status,
+    file_url: row.file_url,
+    cohort_id: row.cohort_id,
+    content_type: row.content_type,
+    source_type: row.source_type,
+    requested_evaluation_mode: row.requested_evaluation_mode || 'ai',
+    request_notes: row.request_notes,
+    created_at: row.created_at,
+    latest_report: latestReport,
+    reports: latestReport ? [latestReport] : [],
+  }
+}
+
+function RawDataModal({
+  deck,
+  versions,
+  reports,
+  evaluations,
   onClose,
 }: {
-  judge: string
-  content: string
+  deck: DeckWithTeam
+  versions: BranchPayload[]
+  reports: EvaluationResultsReport[]
+  evaluations: EvaluationWithJudge[]
   onClose: () => void
 }) {
+  const payload = {
+    deck: {
+      deck_id: deck.deck_id,
+      team_id: deck.team_id,
+      team_name: deck.team_id ? deck.teams?.team_name || null : null,
+      version: deck.version,
+      branch_name: deck.branch_name,
+      branch_order: deck.branch_order,
+      status: deck.status,
+      file_url: deck.file_url,
+      content_type: deck.content_type,
+      source_type: deck.source_type,
+      requested_evaluation_mode: deck.requested_evaluation_mode,
+    },
+    versions: versions.map((version) => ({
+      version_id: version.branch_id,
+      version_name: version.branch_name,
+      order: version.branch_order,
+      status: version.status,
+      score: version.latest_report?.overall_score ?? null,
+      file_url: version.file_url,
+      content_type: version.content_type,
+    })),
+    selected_version_reports: reports,
+    selected_version_source_rows: evaluations,
+  }
+  const json = JSON.stringify(payload, null, 2)
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
-    >
-      <div className="relative flex max-h-[88vh] w-full max-w-[720px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-6 py-4">
+    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[980px]" alignClassName="items-start overflow-y-auto py-8 sm:p-8">
+      <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-[32px] bg-[#fbfcf8]">
+        <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.12)] bg-white p-5 pr-16">
           <div>
-            <h3 className="text-xl font-black">Prompt used</h3>
-            {judge && <p className="mt-0.5 text-sm font-semibold text-[#454745]">{judge}</p>}
+            <div className="flex items-center gap-2">
+              <Braces className="size-4 text-[#454745]" />
+              <h2 className="text-2xl font-black">Raw data</h2>
+            </div>
+            <p className="mt-1 text-sm font-semibold text-[#454745]">
+              Technical payload for the selected version. This stays out of the main report.
+            </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(content)}
-              className="rounded-full font-black"
-            >
-              <Copy className="size-4" />
-              Copy
-            </Button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5]"
-            >
-              <X className="size-4" />
-            </button>
-          </div>
+          <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}>
+            <Copy className="size-4" />
+            Copy
+          </Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-6">
-          <pre className="whitespace-pre-wrap break-words rounded-[18px] bg-[#fbfcf8] p-5 text-xs font-semibold leading-relaxed text-[#0e0f0c]">
-            {content}
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Version</div>
+              <div className="mt-1 text-xl font-black">{formatVersionName(deck.branch_name, deck.branch_order)}</div>
+            </div>
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Reports</div>
+              <div className="mt-1 text-xl font-black">{reports.length}</div>
+            </div>
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Versions</div>
+              <div className="mt-1 text-xl font-black">{versions.length}</div>
+            </div>
+          </div>
+          <pre className="mt-4 max-h-[520px] overflow-auto rounded-[24px] bg-[#0e0f0c] p-5 text-xs font-semibold leading-relaxed text-white/80">
+            {json}
           </pre>
         </div>
       </div>
-    </div>
+    </SubmissionDetailModal>
+  )
+}
+
+function AddVersionModal({
+  branchName,
+  branchNotes,
+  branchFile,
+  inputRef,
+  adding,
+  onNameChange,
+  onNotesChange,
+  onFileChange,
+  onCancel,
+  onSubmit,
+}: {
+  branchName: string
+  branchNotes: string
+  branchFile: File | null
+  inputRef: RefObject<HTMLInputElement | null>
+  adding: boolean
+  onNameChange: (value: string) => void
+  onNotesChange: (value: string) => void
+  onFileChange: (file: File | null) => void
+  onCancel: () => void
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
+}) {
+  return (
+    <SubmissionDetailModal onClose={onCancel}>
+      <div className="p-8">
+        <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
+        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised pitch</h2>
+        <p className="mt-2 text-sm font-semibold text-[#454745]">
+          Upload the revised file here; it will be tracked as another version of this submission.
+        </p>
+        <form className="mt-7 space-y-5" onSubmit={onSubmit}>
+          <SubmissionFormSection title="Version label" description="Use a label that makes comparison easy.">
+            <Input value={branchName} onChange={(event) => onNameChange(event.target.value)} placeholder="Version 2, investor revision..." className="h-12 rounded-2xl px-4 text-sm font-semibold" />
+          </SubmissionFormSection>
+          <SubmissionFormSection title="What changed" description="Optional short note for the version history.">
+            <Input value={branchNotes} onChange={(event) => onNotesChange(event.target.value)} placeholder="Updated traction, pricing, customer proof..." className="h-12 rounded-2xl px-4 text-sm font-semibold" />
+          </SubmissionFormSection>
+          <SubmissionFormSection title="Revised file" description="Upload the updated PDF or image.">
+            <input ref={inputRef} type="file" accept={DOCUMENT_UPLOAD_ACCEPT} className="hidden" onChange={(event) => onFileChange(event.target.files?.[0] || null)} />
+            <SubmissionUploadDropzone
+              title="Choose a file"
+              actionLabel="Choose file"
+              fileLabel={branchFile ? branchFile.name : undefined}
+              description={branchFile ? `${materialTitle(resolveFileContentType(branchFile))} · ${(branchFile.size / 1024 / 1024).toFixed(2)} MB` : 'Upload the revised PDF or image file.'}
+              onClick={() => inputRef.current?.click()}
+            />
+          </SubmissionFormSection>
+          <SubmissionDetailFooter
+            primaryLabel={adding ? 'Creating...' : 'Create version'}
+            primaryDisabled={adding}
+            primaryType="submit"
+            secondaryLabel="Cancel"
+            secondaryAction={onCancel}
+          />
+        </form>
+      </div>
+    </SubmissionDetailModal>
   )
 }
 
@@ -441,46 +649,49 @@ function PromptModal({
 
 export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params)
+  const router = useRouter()
   const { checking, authorized } = useRequireRole(['super_admin'])
   const searchParams = useSearchParams()
   const autoGenerateRequested = searchParams.get('auto_generate') === '1'
   const autoGenerateTriggeredRef = useRef(false)
   const defaultProviderLoadedRef = useRef(false)
+  const versionInputRef = useRef<HTMLInputElement>(null)
 
   const [deck, setDeck] = useState<DeckWithTeam | null>(null)
+  const [versions, setVersions] = useState<BranchPayload[]>([])
   const [evaluations, setEvaluations] = useState<EvaluationWithJudge[]>([])
   const [loading, setLoading] = useState(true)
   const [generating, setGenerating] = useState(false)
   const [reEvaluating, setReEvaluating] = useState(false)
+  const [addingVersion, setAddingVersion] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt4')
   const [assignmentCount, setAssignmentCount] = useState(0)
   const [pendingAiAssignmentCount, setPendingAiAssignmentCount] = useState(0)
   const [failedAssignments, setFailedAssignments] = useState<AssignmentWithJudgeLite[]>([])
   const [selectedEvaluationId, setSelectedEvaluationId] = useState<string | null>(null)
-  const [showPromptModal, setShowPromptModal] = useState(false)
-  const [promptContent, setPromptContent] = useState('')
-  const [promptJudge, setPromptJudge] = useState('')
+  const [showDeckPanel, setShowDeckPanel] = useState(false)
+  const [showVersionsPanel, setShowVersionsPanel] = useState(false)
+  const [showAddVersion, setShowAddVersion] = useState(false)
+  const [showRawData, setShowRawData] = useState(false)
+  const [branchName, setBranchName] = useState('')
+  const [branchNotes, setBranchNotes] = useState('')
+  const [branchFile, setBranchFile] = useState<File | null>(null)
 
   const selectedEvaluation = useMemo(
     () => evaluations.find((e) => e.evaluation_id === selectedEvaluationId) || evaluations[0] || null,
     [evaluations, selectedEvaluationId]
   )
 
-  const versionSummary = useMemo(() => {
-    const passCount = evaluations.filter((e) => e.pass_fail).length
-    const avgScore = evaluations.length
-      ? evaluations.reduce((sum, e) => sum + e.overall_score, 0) / evaluations.length
-      : null
-    return {
-      count: evaluations.length,
-      avgScore,
-      passCount,
-      passRate: evaluations.length ? `${passCount}/${evaluations.length}` : '—',
-      passPercent: evaluations.length ? `${Math.round((passCount / evaluations.length) * 100)}%` : '—',
-    }
+  const selectedBranch = useMemo(
+    () => versions.find((version) => version.branch_id === deck?.deck_id) || versions[0] || null,
+    [deck?.deck_id, versions]
+  )
+
+  const resultReports = useMemo(() => {
+    return evaluations.map(toEvaluationResultsReport)
   }, [evaluations])
 
-  const fetchResults = async () => {
+  const fetchResults = useCallback(async () => {
     try {
       const { data: deckData, error: deckError } = await supabase
         .from('decks')
@@ -490,10 +701,112 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
       if (deckError) throw deckError
 
-      setDeck({
+      const normalizedDeck = {
         ...deckData,
         teams: Array.isArray(deckData.teams) ? deckData.teams[0] : deckData.teams,
-      })
+      } as DeckWithTeam
+
+      setDeck(normalizedDeck)
+
+      const rootDeckId = normalizedDeck.branch_created_from_deck_id || normalizedDeck.deck_id
+      let versionQuery = supabase
+        .from('decks')
+        .select(`
+          deck_id,
+          team_id,
+          status,
+          file_url,
+          requested_evaluation_mode,
+          request_notes,
+          created_at,
+          branch_name,
+          branch_notes,
+          branch_order,
+          branch_created_from_deck_id,
+          cohort_id,
+          content_type,
+          source_type
+        `)
+        .order('branch_order', { ascending: true })
+        .order('created_at', { ascending: true })
+
+      versionQuery = normalizedDeck.team_id
+        ? versionQuery.eq('team_id', normalizedDeck.team_id)
+        : versionQuery.or(`deck_id.eq.${rootDeckId},branch_created_from_deck_id.eq.${rootDeckId}`)
+
+      const { data: versionRowsData } = await versionQuery
+      const versionRows = ([...((versionRowsData || []) as DeckVersionRow[])]).sort((left, right) =>
+        (left.branch_order || 1) === (right.branch_order || 1)
+          ? new Date(left.created_at).getTime() - new Date(right.created_at).getTime()
+          : (left.branch_order || 1) - (right.branch_order || 1)
+      )
+
+      if (!versionRows.some((row) => row.deck_id === normalizedDeck.deck_id)) {
+        versionRows.push({
+          deck_id: normalizedDeck.deck_id,
+          team_id: normalizedDeck.team_id,
+          status: normalizedDeck.status,
+          file_url: normalizedDeck.file_url,
+          requested_evaluation_mode: normalizedDeck.requested_evaluation_mode,
+          request_notes: normalizedDeck.request_notes,
+          created_at: normalizedDeck.created_at || new Date().toISOString(),
+          branch_name: normalizedDeck.branch_name,
+          branch_notes: normalizedDeck.branch_notes,
+          branch_order: normalizedDeck.branch_order,
+          branch_created_from_deck_id: normalizedDeck.branch_created_from_deck_id,
+          cohort_id: normalizedDeck.cohort_id,
+          content_type: normalizedDeck.content_type,
+          source_type: normalizedDeck.source_type,
+        })
+      }
+
+      const versionDeckIds = versionRows.map((row) => row.deck_id)
+      const latestReportByDeckId = new Map<string, EvaluationReport>()
+
+      if (versionDeckIds.length > 0) {
+        const { data: versionAgentReports } = await supabase
+          .from('evaluation_reports')
+          .select(`
+            report_id,
+            deck_id,
+            average_score,
+            decision,
+            created_at,
+            evaluation_jobs (
+              evaluation_depth
+            )
+          `)
+          .in('deck_id', versionDeckIds)
+          .order('created_at', { ascending: false })
+
+        for (const report of ((versionAgentReports || []) as AgentReport[])) {
+          if (!report.deck_id || latestReportByDeckId.has(report.deck_id)) continue
+          const latest = makeVersionReportFromAgent(report)
+          if (latest) latestReportByDeckId.set(report.deck_id, latest)
+        }
+
+        const { data: versionLegacyEvaluations } = await supabase
+          .from('evaluations')
+          .select(`
+            evaluation_id,
+            overall_score,
+            pass_fail,
+            recommend_vote,
+            created_at,
+            assignments!inner (deck_id)
+          `)
+          .in('assignments.deck_id', versionDeckIds)
+          .order('created_at', { ascending: false })
+
+        for (const evaluation of ((versionLegacyEvaluations || []) as VersionLegacyEvaluationRow[])) {
+          const assignment = asOne(evaluation.assignments)
+          const deckId = assignment?.deck_id
+          if (!deckId || latestReportByDeckId.has(deckId)) continue
+          latestReportByDeckId.set(deckId, makeVersionReportFromLegacy(evaluation))
+        }
+      }
+
+      setVersions(versionRows.map((row) => toBranchPayload(row, latestReportByDeckId.get(row.deck_id) || null)))
 
       const { data: evaluationsData } = await supabase
         .from('evaluations')
@@ -513,7 +826,9 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         .select(`
           report_id,
           created_at,
-          evaluation_jobs (prompt_snapshot, model_snapshot, rubric_snapshot),
+          evaluation_jobs (
+            evaluation_depth
+          ),
           reviewer_evaluations (
             reviewer_evaluation_id,
             judge_id,
@@ -528,7 +843,25 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
             pros,
             cons,
             recommendations,
-            prompt_used,
+            raw_response,
+            reviewer_rubric_evaluations (
+              rubric_id,
+              rubric_name,
+              run_mode,
+              overall_score,
+              recommendation,
+              strengths,
+              concerns,
+              recommendations,
+              judge_specific_take,
+              visual_grounding,
+              criterion_scores,
+              criterion_reasoning,
+              slide_references,
+              repaired_json,
+              error,
+              raw_response
+            ),
             created_at,
             judges (judge_id, name, title, firm, years_in_vc, expertise, personality)
           )
@@ -536,11 +869,55 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         .eq('deck_id', resolvedParams.id)
         .order('created_at', { ascending: false })
 
-      const agentEvaluations = ((agentReportsData || []) as AgentReport[]).flatMap((report) =>
-        (report.reviewer_evaluations || []).map((reviewer) => mapAgentReviewerToEvaluation(reviewer, report))
-      )
+      const reviewerIds = ((agentReportsData || []) as AgentReport[])
+        .flatMap((report) => report.reviewer_evaluations || [])
+        .map((reviewer) => reviewer.reviewer_evaluation_id)
+      const rubricRowsByReviewerId = new Map<string, AgentRubricEvaluationRow[]>()
 
-      const allEvaluations = [...agentEvaluations, ...legacyEvaluations]
+      if (reviewerIds.length > 0) {
+        const { data: rubricRows } = await supabase
+          .from('reviewer_rubric_evaluations')
+          .select(`
+            reviewer_evaluation_id,
+            rubric_id,
+            rubric_name,
+            run_mode,
+            overall_score,
+            recommendation,
+            strengths,
+            concerns,
+            recommendations,
+            judge_specific_take,
+            visual_grounding,
+            criterion_scores,
+            criterion_reasoning,
+            slide_references,
+            repaired_json,
+            error,
+            raw_response
+          `)
+          .in('reviewer_evaluation_id', reviewerIds)
+
+        for (const row of ((rubricRows || []) as AgentRubricEvaluationRow[])) {
+          const current = rubricRowsByReviewerId.get(row.reviewer_evaluation_id) || []
+          current.push(row)
+          rubricRowsByReviewerId.set(row.reviewer_evaluation_id, current)
+        }
+      }
+
+      const agentEvaluations = ((agentReportsData || []) as AgentReport[]).flatMap((report) => {
+        const reportJob = asOne(report.evaluation_jobs)
+        const evaluationDepth = normalizeEvaluationReportMode(reportJob?.evaluation_depth) || null
+        return (report.reviewer_evaluations || []).map((reviewer) => mapAgentReviewerToEvaluation({
+          ...reviewer,
+          reviewer_rubric_evaluations: rubricRowsByReviewerId.get(reviewer.reviewer_evaluation_id) || reviewer.reviewer_rubric_evaluations,
+        }, evaluationDepth))
+      })
+
+      const allEvaluations = [...agentEvaluations, ...legacyEvaluations.map((evaluation) => ({
+        ...evaluation,
+        evaluation_depth: 'fast' as const,
+      }))]
       setEvaluations(allEvaluations)
 
       const { data: assignmentsData } = await supabase
@@ -559,13 +936,12 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     } finally {
       setLoading(false)
     }
-  }
+  }, [resolvedParams.id])
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!authorized) return
     fetchResults()
-  }, [authorized, resolvedParams.id])
+  }, [authorized, fetchResults])
 
   useEffect(() => {
     if (!authorized) return
@@ -573,8 +949,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       const id = setInterval(() => { fetchResults() }, 3000)
       return () => clearInterval(id)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authorized, deck?.status])
+  }, [authorized, deck?.status, fetchResults])
 
   useEffect(() => {
     if (!authorized || defaultProviderLoadedRef.current) return
@@ -678,6 +1053,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       'Judge ID', 'Judge Name', 'Title', 'Firm', 'Years in VC',
       'Overall Score', 'Recommend Vote', 'Decision',
       'Feedback Pros', 'Feedback Cons', 'Recommendations',
+      'Rubric Scores', 'Rubric Rows',
     ]
     const rows = evaluations.map((e) => [
       e.assignments?.judges?.judge_id || '',
@@ -686,45 +1062,97 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       e.assignments?.judges?.firm || '',
       e.assignments?.judges?.years_in_vc || '',
       e.overall_score,
-      e.recommend_vote || (e.pass_fail ? 'Y' : 'N'),
+      legacyVoteLabel(e.recommend_vote, e.pass_fail),
       e.pass_fail ? 'Pass' : 'Fail',
       e.feedback_pros,
       e.feedback_cons,
       e.feedback_recommendations,
+      JSON.stringify(Object.fromEntries((e.visual_evidence || []).map((row) => [row.rubric_id, row.score ?? null]))),
+      JSON.stringify(e.visual_evidence || []),
     ])
     const csv = [headers, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')
     const url = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = `results-${deck.teams.team_name}-${deck.version}-${new Date().toISOString().split('T')[0]}.csv`
+    const teamName = deck.team_id && deck.teams?.team_name?.trim() ? deck.teams.team_name.trim() : 'Independent'
+    a.download = `results-${teamName}-${deck.version}-${new Date().toISOString().split('T')[0]}.csv`
     a.click()
     window.URL.revokeObjectURL(url)
   }
 
-  const exportToJSON = () => {
-    if (evaluations.length === 0 || !deck) return
-    const data = {
-      deck_info: { team_name: deck.teams.team_name, version: deck.version, exported_at: new Date().toISOString() },
-      summary: {
-        total_evaluations: evaluations.length,
-        average_score: (evaluations.reduce((sum, e) => sum + e.overall_score, 0) / evaluations.length).toFixed(2),
-        pass_rate: `${evaluations.filter((e) => e.pass_fail).length}/${evaluations.length}`,
-      },
-      evaluations: evaluations.map((e) => ({
-        judge: { ...e.assignments?.judges },
-        overall_score: e.overall_score,
-        pass_fail: e.pass_fail,
-        recommend_vote: e.recommend_vote,
-        criterion_scores: getDisplayScores(e),
-        feedback: { pros: e.feedback_pros, cons: e.feedback_cons, recommendations: e.feedback_recommendations },
-      })),
+  const resetVersionForm = () => {
+    setBranchName('')
+    setBranchNotes('')
+    setBranchFile(null)
+    if (versionInputRef.current) versionInputRef.current.value = ''
+  }
+
+  const openAddVersionModal = () => {
+    setBranchName(getNextVersionName(versions.length))
+    setBranchNotes('')
+    setBranchFile(null)
+    if (versionInputRef.current) versionInputRef.current.value = ''
+    setShowAddVersion(true)
+  }
+
+  const handleAddVersion = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!deck) return
+    if (!branchName.trim()) {
+      toast.error('Name this version')
+      return
     }
-    const url = window.URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `results-${deck.teams.team_name}-${deck.version}-${new Date().toISOString().split('T')[0]}.json`
-    a.click()
-    window.URL.revokeObjectURL(url)
+    if (!branchFile) {
+      toast.error('Choose a PDF or image file')
+      return
+    }
+
+    setAddingVersion(true)
+    try {
+      const contentType = resolveFileContentType(branchFile)
+      if (contentType !== 'pdf' && contentType !== 'image') {
+        toast.error('Choose a PDF or image file')
+        return
+      }
+
+      const extension = branchFile.name.split('.').pop() || (contentType === 'image' ? 'png' : 'pdf')
+      const baseName = branchFile.name.replace(`.${extension}`, '')
+      const fileName = `admin-versions/${deck.deck_id}/${contentType}s/${Date.now()}-${safeFilePart(baseName)}.${extension}`
+
+      const { error: uploadError } = await supabase.storage
+        .from('pitch-decks')
+        .upload(fileName, branchFile)
+
+      if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+
+      const { data: urlData } = supabase.storage
+        .from('pitch-decks')
+        .getPublicUrl(fileName)
+
+      const response = await authFetch(`/api/user/team-submissions/${deck.deck_id}/versions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          version_name: branchName.trim(),
+          notes: branchNotes.trim() || null,
+          file_url: urlData.publicUrl,
+          content_type: contentType,
+          requested_evaluation_mode: deck.requested_evaluation_mode || 'ai',
+        }),
+      })
+
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Could not create version')
+
+      resetVersionForm()
+      setShowAddVersion(false)
+      toast.success('Version created')
+      router.push(`/admin/decks/${payload.version_id}/results`)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not create version')
+    } finally {
+      setAddingVersion(false)
+    }
   }
 
   if (checking) return <PageLoader label="Checking access" />
@@ -741,33 +1169,47 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     )
   }
 
-  return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-4 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <div className="mx-auto w-full max-w-[1760px] space-y-3">
+  const teamName = deck.team_id && deck.teams?.team_name?.trim() ? deck.teams.team_name.trim() : 'Independent'
+  const selectedVersionName = formatVersionName(deck.branch_name, deck.branch_order)
+  const deckTitle = deck.team_id
+    ? teamName
+    : deck.branch_name && deck.branch_name !== 'Main branch'
+      ? deck.branch_name
+      : compactFileName(deck.file_url)
+  const selectedReportModeLabel = getEvaluationReportModeLabel(
+    selectedEvaluation?.evaluation_depth || getReportModeFromEvidence(selectedEvaluation?.visual_evidence)
+  )
 
-        {/* Header */}
-        <header className="rounded-[26px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-          <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-center 2xl:justify-between">
-            <div className="min-w-0 flex-1">
-              <Link href="/admin/submissions" className="inline-flex items-center gap-1.5 text-sm font-black text-[#454745] transition hover:text-[#0e0f0c]">
+  return (
+    <div className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
+      <section className="bg-[#0e0f0c] px-5 py-5 text-white sm:px-8 lg:px-10">
+        <div className="mx-auto w-full max-w-[1760px]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0">
+              <Link href="/admin/submissions" className="inline-flex items-center gap-1.5 text-sm font-black text-white/55 transition hover:text-white">
                 <ArrowLeft className="size-4" />
-                Submissions
+                Current results
               </Link>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <h1 className="max-w-[620px] truncate text-2xl font-black tracking-normal md:text-3xl">
-                  {deck.teams.team_name}
-                </h1>
-                <Badge variant="outline" className="rounded-full font-black">
-                  {deck.version}
+              <h1 className="mt-4 max-w-[760px] text-4xl font-black leading-[0.9] text-white md:text-6xl">
+                {deckTitle}
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+                  {selectedVersionName}
+                </Badge>
+                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+                  {selectedReportModeLabel}
+                </Badge>
+                <Badge className="border-transparent bg-white/12 text-white hover:bg-white/12">
+                  Team: {teamName}
                 </Badge>
                 <Badge
-                  variant="outline"
-                  className={`rounded-full font-black ${
+                  className={`border-transparent ${
                     deck.status === 'completed'
-                      ? 'border-[#c8efb1] bg-[#e2f6d5] text-[#163300]'
+                      ? 'bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]'
                       : deck.status === 'failed'
-                        ? 'border-[#f4c7c7] bg-[#fde8e8] text-[#8a1f1f]'
-                        : 'border-[#f0dda0] bg-[#fff7d6] text-[#5a4700]'
+                        ? 'bg-[#f6ecd2] text-[#5f4200] hover:bg-[#f6ecd2]'
+                        : 'bg-white text-[#0e0f0c] hover:bg-white'
                   }`}
                 >
                   {deck.status}
@@ -775,24 +1217,28 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-wrap gap-2">
-              {deck.file_url && (
-                <Button asChild variant="outline" className="rounded-full font-black">
-                  <a href={deck.file_url} target="_blank" rel="noreferrer">
-                    <FileText className="size-4" />
-                    Deck
-                  </a>
-                </Button>
-              )}
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" onClick={openAddVersionModal} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                <Plus className="size-4" />
+                New version
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95] disabled:scale-100 disabled:opacity-50">
+                <FileText className="size-4" />
+                Deck
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setShowVersionsPanel(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                <Layers3 className="size-4" />
+                Versions
+              </Button>
               {evaluations.length > 0 && (
                 <>
-                  <Button variant="outline" onClick={exportToCSV} className="rounded-full font-black">
-                    <Download className="size-4" />
-                    CSV
+                  <Button type="button" variant="outline" onClick={() => setShowRawData(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                    <Braces className="size-4" />
+                    Raw data
                   </Button>
-                  <Button variant="outline" onClick={exportToJSON} className="rounded-full font-black">
+                  <Button variant="outline" onClick={exportToCSV} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
                     <Download className="size-4" />
-                    JSON
+                    Export
                   </Button>
                 </>
               )}
@@ -800,31 +1246,19 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                 <Button
                   onClick={handleReEvaluate}
                   disabled={reEvaluating}
-                  variant="outline"
-                  className="rounded-full font-black"
+                  className="border-[#9fe870] bg-[#9fe870] text-[#163300] transition hover:scale-[1.05] hover:bg-[#9fe870] active:scale-[0.95] disabled:scale-100 disabled:opacity-80"
                 >
-                  <RotateCcw className="size-4" />
-                  {reEvaluating ? 'Re-evaluating…' : 'Re-evaluate'}
+                  <RotateCcw className={reEvaluating ? 'size-4 animate-spin' : 'size-4'} />
+                  {reEvaluating ? 'Re-evaluating' : 'Re-evaluate'}
                 </Button>
               )}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Metrics row */}
-          <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-4">
-            <OverviewMetric label="Evaluations" value={String(versionSummary.count)} />
-            <OverviewMetric
-              label="Average score"
-              value={formatScore(versionSummary.avgScore)}
-            />
-            <OverviewMetric
-              label="Pass rate"
-              value={versionSummary.passPercent}
-              detail={versionSummary.count ? `${versionSummary.passRate} recommended` : undefined}
-            />
-            <OverviewMetric label="Assignments" value={String(assignmentCount)} />
-          </div>
-        </header>
+      <main className="px-5 py-5 sm:px-8 lg:px-10">
+        <div className="mx-auto w-full max-w-[1760px] space-y-5">
 
         {/* Generate evaluations panel */}
         {deck.status === 'assigned' && pendingAiAssignmentCount > 0 && (
@@ -842,7 +1276,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   disabled={generating}
                   className="shrink-0 rounded-full px-6 font-black"
                 >
-                  {generating ? 'Generating…' : `Generate ${pendingAiAssignmentCount} evaluation${pendingAiAssignmentCount !== 1 ? 's' : ''}`}
+                  <RefreshCw className={generating ? 'size-4 animate-spin' : 'size-4'} />
+                  {generating ? 'Generating...' : `Generate ${pendingAiAssignmentCount} evaluation${pendingAiAssignmentCount !== 1 ? 's' : ''}`}
                 </Button>
               </div>
             </CardContent>
@@ -894,8 +1329,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   className="shrink-0 rounded-full font-black"
                   variant="outline"
                 >
-                  <RefreshCw className="size-4" />
-                  {reEvaluating ? 'Resuming…' : 'Resume failed only'}
+                  <RefreshCw className={reEvaluating ? 'size-4 animate-spin' : 'size-4'} />
+                  {reEvaluating ? 'Resuming...' : 'Resume failed only'}
                 </Button>
               </div>
             </CardContent>
@@ -904,109 +1339,11 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
 
         {/* Evaluation workspace */}
         {evaluations.length > 0 && (
-          <Card className="rounded-[28px] border-[rgba(14,15,12,0.10)] bg-white">
-            <CardContent className="p-5">
-              {/* Header + judge tabs */}
-              <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] pb-5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="min-w-0">
-                  <h2 className="text-2xl font-black">Evaluation reports</h2>
-                  <p className="mt-1 text-sm font-semibold text-[#454745]">
-                    {evaluations.length} {evaluations.length === 1 ? 'report' : 'reports'} · Select a judge to view their assessment.
-                  </p>
-                </div>
-                <div className="flex max-w-full gap-2 overflow-x-auto">
-                  {evaluations.map((evaluation, index) => {
-                    const selected = (selectedEvaluationId || evaluations[0]?.evaluation_id) === evaluation.evaluation_id
-                    const judgeName = evaluation.assignments?.judges?.name || `Review ${index + 1}`
-                    return (
-                      <button
-                        key={evaluation.evaluation_id}
-                        type="button"
-                        onClick={() => setSelectedEvaluationId(evaluation.evaluation_id)}
-                        className={`shrink-0 rounded-full px-4 py-2 text-xs font-black transition ${
-                          selected
-                            ? 'bg-[#0e0f0c] text-white'
-                            : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                        }`}
-                      >
-                        {judgeName}
-                        <span className={selected ? 'ml-2 text-[#9fe870]' : 'ml-2 text-[#0e0f0c]'}>
-                          {formatScore(evaluation.overall_score)}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Selected evaluation */}
-              {selectedEvaluation ? (
-                <div className="pt-5">
-                  {/* Summary bar */}
-                  <EvaluationSummaryBar evaluation={selectedEvaluation} />
-
-                  <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
-                    {/* Overall score panel */}
-                    <OverallScorePanel evaluation={selectedEvaluation} />
-
-                    <div className="space-y-4">
-                      {/* Criteria */}
-                      <CriteriaOverview evaluation={selectedEvaluation} />
-
-                      {/* Feedback */}
-                      <div className="grid gap-4 xl:grid-cols-3">
-                        <ReportText title="Strengths" value={selectedEvaluation.feedback_pros} />
-                        <ReportText title="Concerns" value={selectedEvaluation.feedback_cons} />
-                        <ReportText title="Recommendations" value={selectedEvaluation.feedback_recommendations} />
-                      </div>
-
-                      {/* Comments + rejection reasons */}
-                      {(selectedEvaluation.comments || (selectedEvaluation.rejection_reasons && selectedEvaluation.rejection_reasons.length > 0)) && (
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          {selectedEvaluation.comments && (
-                            <div className="rounded-[22px] bg-[#fff7d6] p-5">
-                              <div className="text-xs font-black uppercase text-[#5a4700]">Comments</div>
-                              <p className="mt-2 text-sm font-semibold leading-6 text-[#5a4700]">{selectedEvaluation.comments}</p>
-                            </div>
-                          )}
-                          {selectedEvaluation.rejection_reasons && selectedEvaluation.rejection_reasons.length > 0 && (
-                            <div className="rounded-[22px] bg-[#fde8e8] p-5">
-                              <div className="text-xs font-black uppercase text-[#8a1f1f]">Rejection reasons</div>
-                              <div className="mt-2 flex flex-wrap gap-2">
-                                {selectedEvaluation.rejection_reasons.map((reason, i) => (
-                                  <span key={i} className="rounded-full bg-[#f4c7c7] px-3 py-1 text-xs font-black text-[#8a1f1f]">
-                                    {reason}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Prompt button */}
-                      {selectedEvaluation.prompt_used && (
-                        <div className="flex justify-end">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => {
-                              setPromptContent(selectedEvaluation.prompt_used || '')
-                              setPromptJudge(selectedEvaluation.assignments?.judges?.name || '')
-                              setShowPromptModal(true)
-                            }}
-                            className="rounded-full font-black"
-                          >
-                            View prompt
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-            </CardContent>
-          </Card>
+          <EvaluationResultsView
+            reports={resultReports}
+            selectedReportId={selectedEvaluation?.evaluation_id || selectedEvaluationId}
+            onReportSelect={setSelectedEvaluationId}
+          />
         )}
 
         {/* No evaluations yet */}
@@ -1041,8 +1378,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
                   variant="outline"
                   className="shrink-0 rounded-full font-black"
                 >
-                  <RefreshCw className="size-4" />
-                  {reEvaluating ? 'Resuming…' : 'Resume failed'}
+                  <RefreshCw className={reEvaluating ? 'size-4 animate-spin' : 'size-4'} />
+                  {reEvaluating ? 'Resuming...' : 'Resume failed'}
                 </Button>
               </div>
               <div className="mt-4 space-y-2">
@@ -1090,15 +1427,50 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
             </CardContent>
           </Card>
         )}
-      </div>
+        </div>
+      </main>
 
-      {showPromptModal && (
-        <PromptModal
-          judge={promptJudge}
-          content={promptContent}
-          onClose={() => setShowPromptModal(false)}
+      {showDeckPanel ? (
+        <DeckModal branch={selectedBranch} onClose={() => setShowDeckPanel(false)} />
+      ) : null}
+
+      {showVersionsPanel ? (
+        <SubmissionDetailDrawer title="Versions" onClose={() => setShowVersionsPanel(false)}>
+          <BranchRail
+            branches={versions}
+            selectedBranchId={deck.deck_id}
+            onSelect={(branchId) => {
+              setShowVersionsPanel(false)
+              if (branchId !== deck.deck_id) router.push(`/admin/decks/${branchId}/results`)
+            }}
+          />
+        </SubmissionDetailDrawer>
+      ) : null}
+
+      {showAddVersion ? (
+        <AddVersionModal
+          branchName={branchName}
+          branchNotes={branchNotes}
+          branchFile={branchFile}
+          inputRef={versionInputRef}
+          adding={addingVersion}
+          onNameChange={setBranchName}
+          onNotesChange={setBranchNotes}
+          onFileChange={setBranchFile}
+          onCancel={() => setShowAddVersion(false)}
+          onSubmit={handleAddVersion}
         />
-      )}
+      ) : null}
+
+      {showRawData ? (
+        <RawDataModal
+          deck={deck}
+          versions={versions}
+          reports={resultReports}
+          evaluations={evaluations}
+          onClose={() => setShowRawData(false)}
+        />
+      ) : null}
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { getDefaultSettings, type EffectiveEvaluationSettings } from '@/lib/sett
 import type { EvaluationMetric, Judge, LLMProvider } from '@/lib/types'
 import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm-providers'
 import { UNTRUSTED_CONTENT_WARNING } from './constants'
+import { runCalibratedReviewerPanel } from './calibrated-reviewer'
 import { runReviewerPanel } from './reviewer-panel'
 import type { ReviewerEvaluationResult, SanitizedEvidencePackage } from './types'
 
@@ -16,6 +17,7 @@ type LabRunInput = {
   runsPerFile?: number
   maxFiles?: number
   maxTextChars?: number
+  pipeline?: string
 }
 
 type ScoreStats = {
@@ -60,6 +62,7 @@ type LabFileResult = {
 
 type LabResult = {
   provider: LLMProvider
+  pipeline: 'standard' | 'calibrated'
   judge_count: number
   runs_per_file: number
   files: LabFileResult[]
@@ -136,34 +139,15 @@ Grade the final infographic using Christelle's rubric:
 
 The output should be useful to an instructor. Give clear score reasoning, identify factual concerns separately from design concerns, and provide concise student-facing feedback.`
 
-const LAB_JUDGES: Judge[] = [
-  {
-    judge_id: 'LAB_STRICT_GROWTH',
-    name: 'Strict Growth Partner',
-    title: 'Managing Partner',
-    firm: 'Growth Discipline Ventures',
-    expertise: 'B2B SaaS, market expansion, GTM, revenue quality',
-    personality: 'Conservative, analytical, data-driven',
-    investment_strategy: 'Series A growth investing with a high bar for business development evidence',
-    years_in_vc: 16,
-    strictness_sd: 0.18,
-    variability_sd_multiplier: 0.8,
-    current_workload: 0,
-    traits: {
-      strictness: 5,
-      risk_tolerance: 2,
-      industry_focus: ['B2B SaaS', 'Enterprise', 'GTM'],
-      experience_level: 5,
-    },
-  },
+export const LAB_JUDGES: Judge[] = [
   {
     judge_id: 'LAB_EARLY_VISION',
-    name: 'Early-Stage Vision Investor',
+    name: 'Maya (Early-Stage Vision Investor)',
     title: 'Seed Investor',
-    firm: 'Frontier Seed Fund',
+    firm: 'Synthetic Pilot Panel',
     expertise: 'AI, consumer, early-stage products, founder insight',
-    personality: 'Visionary, creative, aggressive',
-    investment_strategy: 'Pre-seed and seed bets where differentiated insight can outweigh incomplete traction',
+    personality: 'Visionary, creative, aggressive, willing to accept early incompleteness when upside is credible',
+    investment_strategy: 'Pre-seed and seed bets where differentiated insight and founder-market fit can outweigh incomplete traction.',
     years_in_vc: 7,
     strictness_sd: -0.08,
     variability_sd_multiplier: 1.25,
@@ -176,13 +160,32 @@ const LAB_JUDGES: Judge[] = [
     },
   },
   {
+    judge_id: 'LAB_FINANCIAL_RISK',
+    name: 'Daniel (Financial Risk Reviewer)',
+    title: 'Investment Committee Member',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Financial model quality, business model, pricing, unit economics',
+    personality: 'Risk-averse, methodical, conservative, skeptical of unsupported market and monetization claims',
+    investment_strategy: 'Rejects unclear monetization, weak financial logic, unsupported market sizing, and missing traction evidence.',
+    years_in_vc: 18,
+    strictness_sd: 0.22,
+    variability_sd_multiplier: 0.75,
+    current_workload: 0,
+    traits: {
+      strictness: 5,
+      risk_tolerance: 1,
+      industry_focus: ['Fintech', 'Business Model', 'Pricing'],
+      experience_level: 5,
+    },
+  },
+  {
     judge_id: 'LAB_TECHNICAL_DILIGENCE',
-    name: 'Technical Diligence Partner',
+    name: 'Priya (Technical Diligence Partner)',
     title: 'Technical Partner',
-    firm: 'Deep Systems Capital',
-    expertise: 'AI, infrastructure, R&D, technical defensibility',
-    personality: 'Technical, scientific, methodical',
-    investment_strategy: 'Invests when product claims are technically plausible and defensible',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'AI, infrastructure, R&D, technical defensibility, product feasibility',
+    personality: 'Technical, scientific, precise, methodical',
+    investment_strategy: 'Invests when product claims are technically plausible, defensible, and executable by the team.',
     years_in_vc: 12,
     strictness_sd: 0.1,
     variability_sd_multiplier: 1.05,
@@ -196,12 +199,12 @@ const LAB_JUDGES: Judge[] = [
   },
   {
     judge_id: 'LAB_DESIGN_STORY',
-    name: 'Design Story Operator',
+    name: 'Elena (Design Story Operator)',
     title: 'Operating Partner',
-    firm: 'Narrative Operators',
+    firm: 'Synthetic Pilot Panel',
     expertise: 'Pitch clarity, customer storytelling, design quality, user experience',
-    personality: 'Creative, operator-minded, direct',
-    investment_strategy: 'Looks for clear customer pain, sharp narrative, and credible execution sequence',
+    personality: 'Creative, operator-minded, direct, customer-empathetic',
+    investment_strategy: 'Looks for clear customer pain, sharp narrative, usable product explanation, and credible execution sequence.',
     years_in_vc: 9,
     design_sensitivity_persd: 0.22,
     variability_sd_multiplier: 1.15,
@@ -214,33 +217,86 @@ const LAB_JUDGES: Judge[] = [
     },
   },
   {
-    judge_id: 'LAB_FINANCIAL_RISK',
-    name: 'Financial Risk Reviewer',
-    title: 'Investment Committee Member',
-    firm: 'Risk Ledger Capital',
-    expertise: 'Financial model quality, business model, pricing, unit economics',
-    personality: 'Risk-averse, methodical, conservative',
-    investment_strategy: 'Rejects unclear monetization and unsupported market claims',
-    years_in_vc: 18,
-    strictness_sd: 0.22,
-    variability_sd_multiplier: 0.75,
+    judge_id: 'LAB_MARKET_ADOPTION',
+    name: 'Marcus (Market Adoption Reviewer)',
+    title: 'GTM Partner',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Customer adoption, distribution, sales motion, partnerships, market entry',
+    personality: 'Practical, adoption-focused, skeptical of hand-wavy growth claims',
+    investment_strategy: 'Invests when the deck shows specific users, repeatable channels, willingness to pay, and a credible path to scale.',
+    years_in_vc: 11,
+    variability_sd_multiplier: 1.05,
     current_workload: 0,
     traits: {
-      strictness: 5,
-      risk_tolerance: 1,
-      industry_focus: ['Fintech', 'Business Model', 'Pricing'],
+      strictness: 4,
+      risk_tolerance: 3,
+      industry_focus: ['GTM', 'Customer Adoption', 'Sales'],
+      experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'LAB_PRODUCT_GROWTH',
+    name: 'Nora (Product-Led Growth Reviewer)',
+    title: 'Growth Partner',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Product adoption loops, activation, retention, onboarding, PLG metrics',
+    personality: 'Experiment-driven, user-focused, optimistic when product usage signals are specific',
+    investment_strategy: 'Rewards clear product value, usage proof, activation loops, and credible paths from early users to scalable growth.',
+    years_in_vc: 8,
+    variability_sd_multiplier: 1.15,
+    current_workload: 0,
+    traits: {
+      strictness: 3,
+      risk_tolerance: 4,
+      industry_focus: ['Product', 'Growth', 'Retention'],
+      experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'LAB_ENTERPRISE_SALES',
+    name: 'Isaac (Enterprise Sales Operator)',
+    title: 'Revenue Partner',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Enterprise sales, procurement, pilots, pipeline quality, sales cycle risk',
+    personality: 'Commercial, pragmatic, detail-oriented, skeptical of vague pipeline claims',
+    investment_strategy: 'Looks for buyer clarity, concrete sales process, pilot conversion evidence, and realistic revenue timing.',
+    years_in_vc: 14,
+    variability_sd_multiplier: 0.9,
+    current_workload: 0,
+    traits: {
+      strictness: 4,
+      risk_tolerance: 2,
+      industry_focus: ['Enterprise', 'Revenue', 'Sales'],
       experience_level: 5,
     },
   },
   {
-    judge_id: 'LAB_FOUNDER_OPERATOR',
-    name: 'Founder Operator Judge',
-    title: 'Venture Partner',
-    firm: 'Builder Angels',
-    expertise: 'Founder-market fit, team competency, execution milestones',
-    personality: 'Operator, practical, balanced',
+    judge_id: 'LAB_IMPACT_MISSION',
+    name: 'Sofia (Impact & Mission Reviewer)',
+    title: 'Impact Investor',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Climate, education, healthcare access, social impact, stakeholder value',
+    personality: 'Mission-driven, patient, evidence-aware, willing to reward strong problem urgency',
+    investment_strategy: 'Values meaningful outcomes, urgency, stakeholder trust, measurable impact, and ethical execution plans.',
+    years_in_vc: 10,
+    variability_sd_multiplier: 1.1,
+    current_workload: 0,
+    traits: {
+      strictness: 3,
+      risk_tolerance: 4,
+      industry_focus: ['Impact', 'Climate', 'Healthcare', 'Education'],
+      experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'LAB_FOUNDER_RESILIENCE',
+    name: 'Omar (Founder Resilience Reviewer)',
+    title: 'Former Founder / Operator',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Founder-market fit, team grit, operating cadence, hiring, execution under uncertainty',
+    personality: 'Operator-minded, empathetic but direct, tolerant of early messiness when execution signals are real',
     founder_exp: true,
-    investment_strategy: 'Backs teams with credible execution plans even when the deck is imperfect',
+    investment_strategy: 'Invests when founders show speed, learning, domain insight, resilience, and credible next milestones.',
     years_in_vc: 10,
     variability_sd_multiplier: 1,
     current_workload: 0,
@@ -249,6 +305,24 @@ const LAB_JUDGES: Judge[] = [
       risk_tolerance: 4,
       industry_focus: ['Team', 'Operations', 'Execution'],
       experience_level: 4,
+    },
+  },
+  {
+    judge_id: 'LAB_DATA_METRICS',
+    name: 'Lina (Data & Metrics Reviewer)',
+    title: 'Analytics Partner',
+    firm: 'Synthetic Pilot Panel',
+    expertise: 'Metrics quality, experiment design, dashboards, cohort data, evidence integrity',
+    personality: 'Quantitative, precise, skeptical of vanity metrics, generous toward clean measurable proof',
+    investment_strategy: 'Rewards specific numbers, denominators, time windows, retention/usage quality, and honest measurement discipline.',
+    years_in_vc: 13,
+    variability_sd_multiplier: 0.85,
+    current_workload: 0,
+    traits: {
+      strictness: 4,
+      risk_tolerance: 3,
+      industry_focus: ['Metrics', 'Analytics', 'Evidence'],
+      experience_level: 5,
     },
   },
 ]
@@ -396,7 +470,7 @@ async function extractPdfText(filePath: string, maxTextChars: number): Promise<s
   return String(pdfData?.text || '').trim().slice(0, maxTextChars)
 }
 
-function buildEvidencePackage(deckText: string, mode: 'pitch' | 'infographic'): SanitizedEvidencePackage {
+export function buildEvidencePackage(deckText: string, mode: 'pitch' | 'infographic'): SanitizedEvidencePackage {
   const text = `${UNTRUSTED_CONTENT_WARNING}
 
 ${mode === 'infographic' ? 'Infographic evidence' : 'Pitch deck evidence'}:
@@ -429,6 +503,10 @@ ${deckText}`
 
 function labMode(value: string | undefined): 'pitch' | 'infographic' {
   return value === 'infographic' ? 'infographic' : 'pitch'
+}
+
+function labPipeline(value: string | undefined): 'standard' | 'calibrated' {
+  return value === 'calibrated' ? 'calibrated' : 'standard'
 }
 
 function selectJudges(runIndex: number, judgeCount: number, mode: 'pitch' | 'infographic'): Judge[] {
@@ -546,6 +624,7 @@ function buildCrossFileFlags(files: LabFileResult[]): string[] {
 export async function runEvaluationLab(input: LabRunInput = {}): Promise<LabResult> {
   const provider = normalizeProvider(input.provider)
   const mode = labMode(input.mode)
+  const pipeline = labPipeline(input.pipeline)
   const judgePoolSize = mode === 'infographic' ? INFOGRAPHIC_JUDGES.length : LAB_JUDGES.length
   const judgeCount = Math.max(1, Math.min(input.judgeCount || 3, judgePoolSize))
   const runsPerFile = Math.max(1, Math.min(input.runsPerFile || 2, 4))
@@ -569,7 +648,8 @@ export async function runEvaluationLab(input: LabRunInput = {}): Promise<LabResu
     const runs: LabFileRun[] = []
     for (let runIndex = 0; runIndex < runsPerFile; runIndex += 1) {
       const judges = selectJudges(runIndex, judgeCount, mode)
-      const reports = await runReviewerPanel({
+      const runner = pipeline === 'calibrated' ? runCalibratedReviewerPanel : runReviewerPanel
+      const reports = await runner({
         judges,
         evidence: buildEvidencePackage(deckText, mode),
         settings,
@@ -591,6 +671,7 @@ export async function runEvaluationLab(input: LabRunInput = {}): Promise<LabResu
 
   return {
     provider,
+    pipeline,
     judge_count: judgeCount,
     runs_per_file: runsPerFile,
     files,

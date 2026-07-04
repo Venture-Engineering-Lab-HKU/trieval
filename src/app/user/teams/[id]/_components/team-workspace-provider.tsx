@@ -18,6 +18,7 @@ export type AiEvaluator = {
   reviewer_id: string
   custom_judge_id?: string
   name: string
+  role_label?: string | null
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -32,6 +33,9 @@ export type AiEvaluator = {
   prompt_override?: string | null
   source: 'system' | 'custom'
   status?: string | null
+  is_default_pool?: boolean | null
+  display_order?: number | null
+  persona_type?: string | null
   training_examples?: Array<{
     id?: string
     title?: string | null

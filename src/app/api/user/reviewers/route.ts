@@ -32,7 +32,10 @@ export async function GET(request: NextRequest) {
 
     const { data, error } = await db
       .from('judges')
-      .select('judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload')
+      .select('judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload, status, is_default_pool, display_order, persona_type')
+      .neq('status', 'archived')
+      .eq('is_default_pool', true)
+      .order('display_order', { ascending: true, nullsFirst: false })
       .order('current_workload', { ascending: true })
       .order('judge_id', { ascending: true })
 
@@ -86,9 +89,11 @@ export async function GET(request: NextRequest) {
 
     const { data: customJudges, error: customError } = await db
       .from('custom_judges')
-      .select('custom_judge_id, owner_user_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, is_default_pool')
+      .select('custom_judge_id, owner_user_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, is_default_pool, display_order, persona_type')
+      .in('owner_user_id', customJudgeOwnerIds)
       .neq('status', 'archived')
       .order('is_default_pool', { ascending: false })
+      .order('display_order', { ascending: true, nullsFirst: false })
       .order('updated_at', { ascending: false })
 
     if (customError) {
@@ -107,6 +112,7 @@ export async function GET(request: NextRequest) {
           .map((judge) => ({
           reviewer_id: `custom:${judge.custom_judge_id}`,
           name: judge.name,
+          role_label: judge.role_label,
           title: judge.title,
           firm: judge.firm,
           expertise: judge.expertise,
@@ -115,10 +121,13 @@ export async function GET(request: NextRequest) {
           years_in_vc: judge.years_in_vc,
           source: 'custom',
           is_default_pool: judge.is_default_pool,
+          display_order: judge.display_order,
+          persona_type: judge.persona_type || 'custom',
         })),
         ...(data || []).map((judge) => ({
           reviewer_id: judge.judge_id,
           name: judge.name,
+          role_label: judge.role_label,
           title: judge.title,
           firm: judge.firm,
           expertise: judge.expertise,
@@ -126,6 +135,9 @@ export async function GET(request: NextRequest) {
           investment_strategy: judge.investment_strategy,
           years_in_vc: judge.years_in_vc,
           source: 'system',
+          is_default_pool: judge.is_default_pool,
+          display_order: judge.display_order,
+          persona_type: judge.persona_type || 'synthetic',
         })),
       ],
     })

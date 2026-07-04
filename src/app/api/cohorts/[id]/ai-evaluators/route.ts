@@ -7,6 +7,7 @@ type JudgeAuthoringMode = 'form' | 'prompt'
 type CustomJudgeRow = {
   custom_judge_id: string
   name: string | null
+  role_label?: string | null
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -17,6 +18,9 @@ type CustomJudgeRow = {
   authoring_mode?: string | null
   prompt_override?: string | null
   status?: string | null
+  is_default_pool?: boolean | null
+  display_order?: number | null
+  persona_type?: string | null
 }
 
 function text(value: unknown): string | null {
@@ -101,6 +105,7 @@ function serializeCustomJudge(judge: CustomJudgeRow) {
     reviewer_id: `custom:${judge.custom_judge_id}`,
     custom_judge_id: judge.custom_judge_id,
     name: judge.name,
+    role_label: judge.role_label,
     title: judge.title,
     firm: judge.firm,
     expertise: judge.expertise,
@@ -119,6 +124,9 @@ function serializeCustomJudge(judge: CustomJudgeRow) {
         : null,
     training_examples: Array.isArray(traits.training_examples) ? traits.training_examples : [],
     status: judge.status,
+    is_default_pool: judge.is_default_pool !== false,
+    display_order: judge.display_order,
+    persona_type: judge.persona_type || 'custom',
     source: 'custom',
   }
 }
@@ -142,14 +150,19 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   const [systemResult, customResult] = await Promise.all([
     auth.supabase
       .from('judges')
-      .select('judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload')
+      .select('judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload, status, is_default_pool, display_order, persona_type')
+      .neq('status', 'archived')
+      .eq('is_default_pool', true)
+      .order('display_order', { ascending: true, nullsFirst: false })
       .order('current_workload', { ascending: true })
       .order('judge_id', { ascending: true }),
     auth.supabase
       .from('custom_judges')
-      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, updated_at')
+      .select('custom_judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, is_default_pool, display_order, persona_type, updated_at')
       .eq('owner_user_id', auth.user.id)
       .neq('status', 'archived')
+      .order('is_default_pool', { ascending: false })
+      .order('display_order', { ascending: true, nullsFirst: false })
       .order('updated_at', { ascending: false }),
   ])
 
@@ -164,12 +177,16 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       ...(systemResult.data || []).map((judge) => ({
         reviewer_id: judge.judge_id,
         name: judge.name,
+        role_label: judge.role_label,
         title: judge.title,
         firm: judge.firm,
         expertise: judge.expertise,
         personality: judge.personality,
         investment_strategy: judge.investment_strategy,
         years_in_vc: judge.years_in_vc,
+        is_default_pool: judge.is_default_pool,
+        display_order: judge.display_order,
+        persona_type: judge.persona_type || 'synthetic',
         source: 'system',
       })),
     ],
@@ -202,6 +219,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       owner_user_id: auth.user.id,
       source_judge_id: text(body.source_judge_id),
       name,
+      role_label: text(body.role_label),
       title: text(body.title),
       firm: text(body.firm),
       expertise: text(body.expertise),
@@ -213,8 +231,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       prompt_override: behaviorFields.prompt_override,
       is_default_pool: true,
       status: 'active',
+      display_order: integer(body.display_order),
+      persona_type: 'custom',
     })
-    .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status')
+    .select('custom_judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, is_default_pool, display_order, persona_type')
     .single()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -278,6 +298,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 
     const updates: Record<string, unknown> = {
       name,
+      role_label: text(body.role_label),
       title: text(body.title),
       firm: text(body.firm),
       expertise: text(body.expertise),
@@ -297,7 +318,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       .update(updates)
       .eq('custom_judge_id', customJudgeId)
       .eq('owner_user_id', auth.user.id)
-      .select('custom_judge_id, name, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status')
+      .select('custom_judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, is_default_pool, display_order, persona_type')
       .single()
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })

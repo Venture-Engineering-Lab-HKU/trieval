@@ -14,6 +14,7 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { formatEvaluationMode } from '@/lib/branches'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import {
@@ -45,6 +46,8 @@ import type { BranchPayload, EvaluationReport } from '@/components/submission-re
 type ReviewerOption = {
   reviewer_id: string
   name: string
+  role_label?: string | null
+  source?: 'custom' | 'system'
   title?: string | null
   firm?: string | null
   expertise?: string | null
@@ -54,6 +57,7 @@ type ReviewerOption = {
 }
 
 type ReviewerSelection = 'random' | 'manual'
+type EvaluationDepth = 'fast' | 'detailed'
 
 type EvaluationJobEvent = {
   event_id: string
@@ -100,7 +104,7 @@ export default function UserTeamSubmissionDetailPage({
   const [showBranchesPanel, setShowBranchesPanel] = useState(false)
   const [showEvaluationPanel, setShowEvaluationPanel] = useState(false)
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
-  const [advancedResearch, setAdvancedResearch] = useState(false)
+  const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [reviewerSelection, setReviewerSelection] = useState<ReviewerSelection>('random')
   const [selectedReviewerIds, setSelectedReviewerIds] = useState<string[]>([])
   const [useDifferentJudges, setUseDifferentJudges] = useState(false)
@@ -231,7 +235,7 @@ export default function UserTeamSubmissionDetailPage({
       const payload = await response.json()
       resetBranchForm()
       setShowAddBranch(false)
-      setAdvancedResearch(false)
+      setEvaluationDepth('fast')
       setReviewerSelection('random')
       setSelectedReviewerIds([])
       setEvaluationNotes('')
@@ -288,7 +292,7 @@ export default function UserTeamSubmissionDetailPage({
   }, [activeJobId, activeJob?.status])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 10) {
       toast.error('Choose exactly 3 judges')
       return
     }
@@ -299,7 +303,8 @@ export default function UserTeamSubmissionDetailPage({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mode: advancedResearch ? 'research' : 'standard',
+          mode: 'standard',
+          evaluation_depth: evaluationDepth,
           reviewer_selection: reviewerSelection,
           judge_ids: reviewerSelection === 'manual' ? selectedReviewerIds : [],
           avoid_previous_judges: useDifferentJudges,
@@ -485,14 +490,14 @@ export default function UserTeamSubmissionDetailPage({
           <EvaluationSetupPanel
             version={selectedBranch}
             judges={reviewers}
-            advancedResearch={advancedResearch}
+            evaluationDepth={evaluationDepth}
             judgeSelection={reviewerSelection}
             selectedJudgeIds={selectedReviewerIds}
             useDifferentJudges={useDifferentJudges}
             hasPreviousVersionsEvaluated={branches.some((b) => b.branch_id !== selectedBranch.branch_id && b.latest_report !== null)}
             notes={evaluationNotes}
             starting={runningBranchId === selectedBranch.branch_id}
-            onAdvancedResearchChange={setAdvancedResearch}
+            onEvaluationDepthChange={setEvaluationDepth}
             onJudgeSelectionChange={setReviewerSelection}
             onSelectedJudgeIdsChange={setSelectedReviewerIds}
             onUseDifferentJudgesChange={setUseDifferentJudges}
@@ -622,21 +627,21 @@ function AddVersionPanel({
 // ─── Evaluation Setup Panel ───────────────────────────────────────────────────
 
 function EvaluationSetupPanel({
-  version, judges, advancedResearch, judgeSelection, selectedJudgeIds,
+  version, judges, evaluationDepth, judgeSelection, selectedJudgeIds,
   useDifferentJudges, hasPreviousVersionsEvaluated, notes, starting,
-  onAdvancedResearchChange, onJudgeSelectionChange, onSelectedJudgeIdsChange,
+  onEvaluationDepthChange, onJudgeSelectionChange, onSelectedJudgeIdsChange,
   onUseDifferentJudgesChange, onNotesChange, onCancel, onStart,
 }: {
   version: BranchPayload
   judges: ReviewerOption[]
-  advancedResearch: boolean
+  evaluationDepth: EvaluationDepth
   judgeSelection: ReviewerSelection
   selectedJudgeIds: string[]
   useDifferentJudges: boolean
   hasPreviousVersionsEvaluated: boolean
   notes: string
   starting: boolean
-  onAdvancedResearchChange: (v: boolean) => void
+  onEvaluationDepthChange: (v: EvaluationDepth) => void
   onJudgeSelectionChange: (v: ReviewerSelection) => void
   onSelectedJudgeIdsChange: (ids: string[]) => void
   onUseDifferentJudgesChange: (v: boolean) => void
@@ -700,9 +705,9 @@ function EvaluationSetupPanel({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-black">{judge.name}</div>
+                          <div className="truncate text-sm font-black">{formatJudgeDisplayName(judge)}</div>
                           <div className={`mt-0.5 truncate text-xs font-bold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                            {[judge.title, judge.firm].filter(Boolean).join(' · ') || 'Judge'}
+                            {formatJudgeSubtitle(judge)}
                           </div>
                         </div>
                         {selected && <CheckCircle2 className="size-4 shrink-0 text-[#163300]" />}
@@ -732,13 +737,20 @@ function EvaluationSetupPanel({
             </label>
           )}
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-[18px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-[#f2fde8]">
-            <input type="checkbox" checked={advancedResearch} onChange={(e) => onAdvancedResearchChange(e.target.checked)} className="mt-0.5 size-4 accent-[#9fe870]" />
-            <div>
-              <div className="text-sm font-black text-[#0e0f0c]">Advanced research</div>
-              <p className="mt-0.5 text-xs font-semibold text-[#454745]">Checks market, competitors, and external context before judges score.</p>
-            </div>
-          </label>
+          <SubmissionFormSection
+            title="Evaluation depth"
+            description="Choose this before running. Fast returns concise results; Detailed asks the same judges for fuller reasoning."
+          >
+            <SubmissionOptionCards
+              value={evaluationDepth}
+              onChange={onEvaluationDepthChange}
+              columnsClassName="sm:grid-cols-2"
+              options={[
+                { value: 'fast', label: 'Fast', description: 'Required scores and concise judge feedback.' },
+                { value: 'detailed', label: 'Detailed', description: 'Fuller judge reasoning and recommendations.' },
+              ]}
+            />
+          </SubmissionFormSection>
 
           <SubmissionFormSection title="Notes for judges" description="Add context or areas you want judges to focus on.">
             <Textarea value={notes} onChange={(e) => onNotesChange(e.target.value)} placeholder="Add context or focus areas for judges." rows={3} className="rounded-[16px] px-4 py-3 text-sm font-semibold" />

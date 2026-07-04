@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/cohort-utils'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
-import { normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
+import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
@@ -53,6 +53,7 @@ export async function POST(
         teamId: deck.team_id,
         createdByUserId: auth.user.id,
         mode: normalizeEvaluationMode(body.mode),
+        evaluationDepth: normalizeEvaluationDepth(body.evaluation_depth),
         reviewerSelection: normalizeReviewerSelection(body.reviewer_selection),
         requestedJudgeIds: stringArray(body.judge_ids),
         avoidPreviousJudges: Boolean(body.avoid_previous_judges),

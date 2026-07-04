@@ -20,6 +20,8 @@ const superAdminNavItems = [
   { href: '/admin/judges', label: 'Judges' },
   { href: '/admin/human-assignments', label: 'Human Review' },
   { href: '/admin/analytics', label: 'Analytics' },
+  { href: '/admin/quality-lab', label: 'Quality Lab' },
+  { href: '/admin/gemini-pdf-lab', label: 'Gemini Lab' },
   { href: '/admin/settings/evaluation', label: 'Settings' },
   { href: '/admin/shortlist', label: 'Shortlist' },
 ] as const
@@ -144,11 +146,10 @@ export function Navigation() {
                 href={item.href}
                 prefetch={false}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-5 py-3 text-sm font-black transition ${
-                  isActive(item.href)
-                    ? 'bg-[#0e0f0c] text-white shadow-[rgba(14,15,12,0.12)_0_10px_30px]'
-                    : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                }`}
+                className={`whitespace-nowrap rounded-[14px] px-5 py-3 text-sm font-black transition ${isActive(item.href)
+                  ? 'bg-[#0e0f0c] text-white shadow-[rgba(14,15,12,0.12)_0_10px_30px]'
+                  : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                  }`}
               >
                 {item.label}
               </Link>
@@ -209,11 +210,10 @@ export function Navigation() {
                   href={item.href}
                   prefetch={false}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`rounded-[18px] px-4 py-3 text-sm font-black transition ${
-                    isActive(item.href)
-                      ? 'bg-[#0e0f0c] text-white'
-                      : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                  }`}
+                  className={`rounded-[18px] px-4 py-3 text-sm font-black transition ${isActive(item.href)
+                    ? 'bg-[#0e0f0c] text-white'
+                    : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                    }`}
                 >
                   {item.label}
                 </Link>
