@@ -304,7 +304,7 @@ export async function selectReviewers(input: {
     ? ownerUserIds
     : fallbackOwnerId ? [fallbackOwnerId] : []
 
-  let systemQuery = input.db
+  const systemQuery = input.db
     .from('judges')
     .select('*')
     .neq('status', 'archived')
