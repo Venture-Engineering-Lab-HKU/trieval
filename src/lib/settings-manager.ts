@@ -257,8 +257,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
   }
 
   // Check maximum length
-  if (metrics.length > 15) {
-    errors.push('Maximum 15 metrics allowed')
+  if (metrics.length > 100) {
+    errors.push('Maximum 100 metrics allowed')
   }
 
   // Check weights sum to 100

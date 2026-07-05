@@ -217,6 +217,7 @@ interface DeckWithTeam {
   request_notes?: string | null
   created_at?: string | null
   teams?: { team_name?: string | null } | null
+  cohorts?: { name?: string | null } | null
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -695,7 +696,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     try {
       const { data: deckData, error: deckError } = await supabase
         .from('decks')
-        .select('*, teams(team_name)')
+        .select('*, teams(team_name), cohorts(name)')
         .eq('deck_id', resolvedParams.id)
         .single()
 
@@ -704,6 +705,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
       const normalizedDeck = {
         ...deckData,
         teams: Array.isArray(deckData.teams) ? deckData.teams[0] : deckData.teams,
+        cohorts: Array.isArray(deckData.cohorts) ? deckData.cohorts[0] : deckData.cohorts,
       } as DeckWithTeam
 
       setDeck(normalizedDeck)
@@ -1074,8 +1076,10 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     const url = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
     const a = document.createElement('a')
     a.href = url
-    const teamName = deck.team_id && deck.teams?.team_name?.trim() ? deck.teams.team_name.trim() : 'Independent'
-    a.download = `results-${teamName}-${deck.version}-${new Date().toISOString().split('T')[0]}.csv`
+    const fileLabel = deck.teams?.team_name?.trim()
+      || deck.branch_name?.trim()
+      || 'Independent'
+    a.download = `results-${fileLabel}-${deck.version}-${new Date().toISOString().split('T')[0]}.csv`
     a.click()
     window.URL.revokeObjectURL(url)
   }
@@ -1169,13 +1173,13 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     )
   }
 
-  const teamName = deck.team_id && deck.teams?.team_name?.trim() ? deck.teams.team_name.trim() : 'Independent'
+  const deckName = deck.team_id && deck.teams?.team_name?.trim() ? deck.teams.team_name.trim() : null
+  const teamName = deck.cohort_id && deck.cohorts?.name?.trim() ? deck.cohorts.name.trim() : 'Independent'
   const selectedVersionName = formatVersionName(deck.branch_name, deck.branch_order)
-  const deckTitle = deck.team_id
-    ? teamName
-    : deck.branch_name && deck.branch_name !== 'Main branch'
+  const deckTitle = deckName
+    || (deck.branch_name && deck.branch_name !== 'Main branch'
       ? deck.branch_name
-      : compactFileName(deck.file_url)
+      : compactFileName(deck.file_url))
   const selectedReportModeLabel = getEvaluationReportModeLabel(
     selectedEvaluation?.evaluation_depth || getReportModeFromEvidence(selectedEvaluation?.visual_evidence)
   )

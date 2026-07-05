@@ -77,6 +77,9 @@ type SubmissionPayload = {
   title: string
   track?: string | null
   created_at: string
+  team_context?: {
+    name?: string | null
+  } | null
 }
 
 export default function UserTeamSubmissionPage({
@@ -170,6 +173,7 @@ export default function UserTeamSubmissionPage({
     ),
     [selectedReport]
   )
+  const teamLabel = submission?.team_context?.name?.trim() || 'Independent'
 
   const resetBranchForm = () => {
     setBranchName('')
@@ -410,7 +414,7 @@ export default function UserTeamSubmissionPage({
                   {selectedReportModeLabel}
                 </Badge>
                 <Badge className="border-transparent bg-white/12 text-white hover:bg-white/12">
-                  Team: {submission.title?.trim() || 'Independent'}
+                  Team: {teamLabel}
                 </Badge>
                 {selectedBranch ? (
                   <Badge

@@ -2,18 +2,17 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/page-loader'
 import { CohortSelector } from '@/components/cohort-selector'
 import {
-  SubmissionStatusBadge,
+  EntrepreneurSubmissionCard,
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
@@ -22,7 +21,6 @@ import {
 } from '@/components/submissions-overview'
 import { formatVersionName, formatVersionStatus } from '@/lib/versions/version-format'
 import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
-import { materialTitle } from '@/lib/materials'
 
 type ReviewMode = 'ai' | 'human' | 'hybrid'
 type MaterialType = 'pdf' | 'image' | 'video'
@@ -30,8 +28,11 @@ type SourceType = 'upload' | 'external_url'
 
 interface DeckWithTeamAndScore {
   deck_id: string
+  team_id?: string | null
+  cohort_id?: string | null
   version: string
   branch_name?: string | null
+  branch_created_from_deck_id?: string | null
   branch_order?: number | null
   status: string
   requested_evaluation_mode?: ReviewMode | null
@@ -39,50 +40,77 @@ interface DeckWithTeamAndScore {
   source_type?: SourceType | null
   created_at: string
   file_url?: string | null
-  teams: { team_name: string }
+  teams?: { team_name?: string | null } | null
+  cohorts?: { name?: string | null } | null
   average_score?: number
   pass_rate?: string
   scale_max?: number
 }
 
+type AdminSubmissionRow = {
+  submission_id: string
+  title: string
+  track: string
+  latest_status: string
+  latest_score: number | null
+  updated_at: string
+  latest_deck_id: string
+  branches: Array<{
+    branch_id: string
+    branch_name: string
+    branch_order: number
+    status: string
+    latest_score: number | null
+    created_at: string
+  }>
+}
+
 type StatusFilter = 'all' | 'uploaded' | 'assigned' | 'evaluating' | 'completed' | 'failed'
 type ModeFilter = 'all' | ReviewMode
-
-function statusTone(status: string) {
-  switch (status) {
-    case 'completed':
-      return 'bg-[#e2f6d5] text-[#163300] border-[#c8efb1]'
-    case 'evaluating':
-    case 'assigned':
-      return 'bg-[#fff7d6] text-[#5a4700] border-[#f0dda0]'
-    case 'failed':
-      return 'bg-[#fde8e8] text-[#8a1f1f] border-[#f4c7c7]'
-    default:
-      return 'bg-white text-[#454745] border-[rgba(14,15,12,0.12)]'
-  }
-}
-
-function formatReviewMode(mode?: ReviewMode | null) {
-  switch (mode) {
-    case 'human': return 'Human'
-    case 'hybrid': return 'AI + Human'
-    case 'ai':
-    default: return 'AI'
-  }
-}
-
-function formatMaterial(contentType?: MaterialType | null, sourceType?: SourceType | null) {
-  if (contentType === 'video') return sourceType === 'external_url' ? 'Video link' : 'Video'
-  return materialTitle(contentType)
-}
-
-function supportsAiAssignment(mode?: ReviewMode | null) {
-  return mode === 'ai' || mode === 'hybrid' || !mode
-}
 
 function scoreLabel(deck: DeckWithTeamAndScore) {
   if (typeof deck.average_score !== 'number') return '—'
   return `${deck.average_score}/${deck.scale_max || 7}`
+}
+
+function branchSortValue(deck: Pick<DeckWithTeamAndScore, 'branch_order' | 'created_at'>) {
+  return `${String(deck.branch_order || 1).padStart(5, '0')}:${deck.created_at}`
+}
+
+function submissionKey(deck: DeckWithTeamAndScore) {
+  return deck.team_id || deck.branch_created_from_deck_id || deck.deck_id
+}
+
+function toSubmissionRows(decks: DeckWithTeamAndScore[]): AdminSubmissionRow[] {
+  const groups = new Map<string, DeckWithTeamAndScore[]>()
+
+  for (const deck of decks) {
+    const key = submissionKey(deck)
+    groups.set(key, [...(groups.get(key) || []), deck])
+  }
+
+  return Array.from(groups.entries()).map(([key, group]) => {
+    const branches = [...group].sort((left, right) => branchSortValue(left).localeCompare(branchSortValue(right)))
+    const latest = branches[branches.length - 1]
+
+    return {
+      submission_id: key,
+      title: latest.teams?.team_name?.trim() || latest.branch_name?.trim() || 'Untitled submission',
+      track: latest.cohorts?.name?.trim() || 'Independent',
+      latest_status: latest.status,
+      latest_score: typeof latest.average_score === 'number' ? latest.average_score : null,
+      updated_at: latest.created_at,
+      latest_deck_id: latest.deck_id,
+      branches: branches.map((branch) => ({
+        branch_id: branch.deck_id,
+        branch_name: formatVersionName(branch.branch_name, branch.branch_order),
+        branch_order: branch.branch_order || 1,
+        status: branch.status,
+        latest_score: typeof branch.average_score === 'number' ? branch.average_score : null,
+        created_at: branch.created_at,
+      })),
+    }
+  }).sort((left, right) => new Date(right.updated_at).getTime() - new Date(left.updated_at).getTime())
 }
 
 export default function SubmissionsPage() {
@@ -104,8 +132,11 @@ export default function SubmissionsPage() {
         .from('decks')
         .select(`
           deck_id,
+          team_id,
+          cohort_id,
           version,
           branch_name,
+          branch_created_from_deck_id,
           branch_order,
           status,
           requested_evaluation_mode,
@@ -115,6 +146,9 @@ export default function SubmissionsPage() {
           created_at,
           teams (
             team_name
+          ),
+          cohorts (
+            name
           )
         `)
         .order('created_at', { ascending: false })
@@ -137,6 +171,7 @@ export default function SubmissionsPage() {
         return {
           ...deck,
           teams: Array.isArray(deck.teams) ? deck.teams[0] : deck.teams,
+          cohorts: Array.isArray(deck.cohorts) ? deck.cohorts[0] : deck.cohorts,
           file_url: deck.file_url,
           average_score: summary?.average_score,
           pass_rate: summary?.pass_rate,
@@ -165,6 +200,7 @@ export default function SubmissionsPage() {
       const matchesQuery =
         normalizedQuery.length === 0 ||
         deck.teams?.team_name?.toLowerCase().includes(normalizedQuery) ||
+        deck.cohorts?.name?.toLowerCase().includes(normalizedQuery) ||
         deck.deck_id.toLowerCase().includes(normalizedQuery) ||
         formatVersionName(deck.branch_name, deck.branch_order).toLowerCase().includes(normalizedQuery)
       const matchesStatus = statusFilter === 'all' || deck.status === statusFilter
@@ -173,12 +209,15 @@ export default function SubmissionsPage() {
     })
   }, [decks, modeFilter, query, statusFilter])
 
-  const totalPages = Math.max(1, Math.ceil(filteredDecks.length / pageSize))
+  const submissionRows = useMemo(() => toSubmissionRows(decks), [decks])
+  const filteredSubmissionRows = useMemo(() => toSubmissionRows(filteredDecks), [filteredDecks])
+
+  const totalPages = Math.max(1, Math.ceil(filteredSubmissionRows.length / pageSize))
   const startIndex = (currentPage - 1) * pageSize
   const endIndex = startIndex + pageSize
-  const paginatedDecks = filteredDecks.slice(startIndex, endIndex)
-  const firstItem = filteredDecks.length === 0 ? 0 : startIndex + 1
-  const lastItem = filteredDecks.length === 0 ? 0 : Math.min(endIndex, filteredDecks.length)
+  const paginatedSubmissions = filteredSubmissionRows.slice(startIndex, endIndex)
+  const firstItem = filteredSubmissionRows.length === 0 ? 0 : startIndex + 1
+  const lastItem = filteredSubmissionRows.length === 0 ? 0 : Math.min(endIndex, filteredSubmissionRows.length)
 
   useEffect(() => { setCurrentPage(1) }, [modeFilter, query, statusFilter])
 
@@ -187,16 +226,13 @@ export default function SubmissionsPage() {
   }, [currentPage, totalPages])
 
   const summary = useMemo(() => {
-    const scored = decks.filter((d) => typeof d.average_score === 'number')
-    const completed = decks.filter((d) => d.status === 'completed').length
-    const inReview = decks.filter((d) => d.status === 'assigned' || d.status === 'evaluating').length
-    const failed = decks.filter((d) => d.status === 'failed').length
-    const average =
-      scored.length > 0
-        ? (scored.reduce((sum, d) => sum + (d.average_score || 0), 0) / scored.length).toFixed(1)
-        : '—'
-    return { total: decks.length, completed, inReview, failed, average }
-  }, [decks])
+    const readyReports = submissionRows.filter((row) => row.latest_score !== null).length
+    return {
+      submissions: submissionRows.length,
+      versions: decks.length,
+      readyReports,
+    }
+  }, [decks.length, submissionRows])
 
   const handleBulkExport = async () => {
     setExporting(true)
@@ -224,58 +260,39 @@ export default function SubmissionsPage() {
   if (loading) return <PageLoader label="Loading submissions" />
 
   return (
-    <SubmissionsPageShell>
+    <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
       <SubmissionsHero
-        eyebrow="Admin control"
         title="Submissions"
-        description="Track uploaded pitch files, evaluation readiness, reviewer routing, and generated reports."
+        description="Manage pitch materials, versions, scores, and reports from one place."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <CohortSelector
-              value={cohortFilter}
-              onChange={(id) => { setCohortFilter(id); setCurrentPage(1) }}
-              placeholder="All Teams"
-              includeAll
-              className="w-44"
-            />
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleBulkExport}
-              disabled={exporting}
-              className="h-10 rounded-full px-5 font-black"
-            >
-              {exporting ? 'Exporting…' : 'Export CSV'}
+          <Link href="/admin/new-submission">
+            <Button>
+              <Plus className="size-4" />
+              New submission
             </Button>
-            <Link href="/admin/new-submission">
-              <Button className="h-10 rounded-full px-5 font-black">New submission</Button>
-            </Link>
-          </div>
+          </Link>
         }
       >
         <SubmissionsStatsGrid
-          columnsClassName="sm:grid-cols-5"
           items={[
-            { label: 'Submissions', value: summary.total },
-            { label: 'Reports ready', value: summary.completed, tone: 'success' },
-            { label: 'In review', value: summary.inReview },
-            { label: 'Avg score', value: summary.average },
-            { label: 'Needs attention', value: summary.failed },
+            { label: 'Submissions', value: summary.submissions },
+            { label: 'Versions', value: summary.versions },
+            { label: 'Reports ready', value: summary.readyReports, tone: 'success' },
           ]}
         />
       </SubmissionsHero>
 
       <SubmissionsSection
         title="Submission list"
-        description={`${filteredDecks.length} ${filteredDecks.length === 1 ? 'result' : 'results'}${statusFilter !== 'all' || modeFilter !== 'all' || query ? ' (filtered)' : ''}`}
+        description={`${filteredSubmissionRows.length} ${filteredSubmissionRows.length === 1 ? 'result' : 'results'}${statusFilter !== 'all' || modeFilter !== 'all' || cohortFilter || query ? ' (filtered)' : ''}`}
         actions={
-          <div className="grid gap-2 md:grid-cols-[minmax(220px,1fr)_160px_160px]">
+          <div className="grid gap-2 md:grid-cols-[minmax(220px,1fr)_160px_160px_170px_auto]">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search team or version…"
+                placeholder="Search submission or team…"
                 className="h-10 rounded-full pl-10 font-semibold"
               />
             </div>
@@ -301,24 +318,27 @@ export default function SubmissionsPage() {
               <option value="human">Human</option>
               <option value="hybrid">AI + Human</option>
             </select>
+            <CohortSelector
+              value={cohortFilter}
+              onChange={(id) => { setCohortFilter(id); setCurrentPage(1) }}
+              placeholder="All teams"
+              includeAll
+              className="w-full"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleBulkExport}
+              disabled={exporting}
+              className="h-10 rounded-full px-5 font-black"
+            >
+              {exporting ? 'Exporting...' : 'Export CSV'}
+            </Button>
           </div>
         }
       >
-
-            {/* Column headers */}
-            {paginatedDecks.length > 0 && (
-              <div className="mt-5 hidden grid-cols-[minmax(0,1fr)_90px_90px_120px_auto] gap-4 px-4 lg:grid">
-                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Submission</div>
-                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Score</div>
-                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Pass rate</div>
-                <div className="text-xs font-black uppercase tracking-wide text-[#545752]">Review type</div>
-                <div />
-              </div>
-            )}
-
-            {/* Rows */}
             <div className="mt-2 space-y-2">
-              {paginatedDecks.length === 0 ? (
+              {paginatedSubmissions.length === 0 ? (
                 <SubmissionsEmptyState
                   title="No submissions found"
                   description="Upload a PDF or clear filters to see existing submissions."
@@ -329,82 +349,28 @@ export default function SubmissionsPage() {
                   )}
                 />
               ) : (
-                paginatedDecks.map((deck) => {
-                  const versionLabel = formatVersionName(deck.branch_name, deck.branch_order)
+                paginatedSubmissions.map((row) => {
+                  const latestBranch = row.branches[row.branches.length - 1]
+                  const latestDeck = filteredDecks.find((deck) => deck.deck_id === row.latest_deck_id)
                   return (
-                    <article
-                      key={deck.deck_id}
-                      className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 transition hover:border-[#9fe870] lg:grid-cols-[minmax(0,1fr)_90px_90px_120px_auto]"
-                    >
-                      {/* Name + meta */}
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-xs font-black">
-                            {versionLabel}
-                          </Badge>
-                          <SubmissionStatusBadge label={formatVersionStatus(deck.status)} toneClassName={statusTone(deck.status)} />
-                          <Badge variant="secondary" className="rounded-full px-2.5 py-0.5 text-xs font-black">
-                            {formatMaterial(deck.content_type, deck.source_type)}
-                          </Badge>
-                        </div>
-                        <h3 className="mt-1.5 truncate text-base font-black leading-tight">
-                          {deck.teams?.team_name || 'Untitled submission'}
-                        </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#545752]">
-                          {new Date(deck.created_at).toLocaleDateString()}
-                        </p>
-                      </div>
-
-                      {/* Score */}
-                      <div className="hidden lg:block">
-                        <div className="text-lg font-black">{scoreLabel(deck)}</div>
-                      </div>
-
-                      {/* Pass rate */}
-                      <div className="hidden lg:block">
-                        <div className="text-lg font-black">{deck.pass_rate || '—'}</div>
-                      </div>
-
-                      {/* Review type */}
-                      <div className="hidden lg:block">
-                        <div className="text-sm font-black">{formatReviewMode(deck.requested_evaluation_mode)}</div>
-                      </div>
-
-                      {/* Actions */}
-                      <div className="flex flex-wrap items-center gap-1.5 lg:justify-end">
-                        {deck.file_url && (
-                          <Button asChild variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
-                            <a href={deck.file_url} target="_blank" rel="noreferrer">Open</a>
-                          </Button>
-                        )}
-                        {supportsAiAssignment(deck.requested_evaluation_mode) && (
-                          <Link href={`/admin/decks/${deck.deck_id}/assign`}>
-                            <Button variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
-                              Assign
-                            </Button>
-                          </Link>
-                        )}
-                        {(deck.requested_evaluation_mode === 'human' || deck.requested_evaluation_mode === 'hybrid') && (
-                          <Link href="/admin/human-assignments">
-                            <Button variant="outline" size="sm" className="h-8 rounded-full px-3 font-black text-xs">
-                              Review
-                            </Button>
-                          </Link>
-                        )}
-                        <Link href={`/admin/decks/${deck.deck_id}/results`}>
-                          <Button size="sm" className="h-8 rounded-full px-3 font-black text-xs">
-                            Results
-                          </Button>
-                        </Link>
-                      </div>
-                    </article>
+                    <EntrepreneurSubmissionCard
+                      key={row.submission_id}
+                      href={`/admin/decks/${row.latest_deck_id}/results`}
+                      title={row.title}
+                      track={row.track}
+                      versionCount={row.branches.length}
+                      latestVersionLabel={latestBranch?.branch_name}
+                      statusLabel={formatVersionStatus(row.latest_status)}
+                      scoreLabel={latestDeck ? scoreLabel(latestDeck) : row.latest_score === null ? 'Not scored' : row.latest_score.toFixed(2)}
+                      updatedAt={new Date(row.updated_at).toLocaleDateString()}
+                    />
                   )
                 })
               )}
             </div>
 
             {/* Pagination */}
-            {filteredDecks.length > 0 && (
+            {filteredSubmissionRows.length > 0 && (
               <div className="mt-5 flex flex-col gap-3 border-t border-[rgba(14,15,12,0.10)] pt-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#454745]">
                   <span>Rows</span>
@@ -417,7 +383,7 @@ export default function SubmissionsPage() {
                     <option value={20}>20</option>
                     <option value={50}>50</option>
                   </select>
-                  <span>Showing {firstItem}–{lastItem} of {filteredDecks.length}</span>
+                  <span>Showing {firstItem}-{lastItem} of {filteredSubmissionRows.length}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Button

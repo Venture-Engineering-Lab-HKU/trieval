@@ -323,7 +323,7 @@ export default function JudgesAdminPage() {
     }
 
     if (editor.authoring_mode === 'prompt' && !promptOverride) {
-      toast.error('Raw prompt is required in prompt mode')
+      toast.error('Advanced instructions require evaluator-specific text')
       return
     }
 
@@ -486,7 +486,7 @@ export default function JudgesAdminPage() {
                           <div className="mt-1 text-xs font-bold text-[#454745]">{judge.judge_id}</div>
                         </div>
                         <Badge variant={authoringMode === 'prompt' ? 'secondary' : 'outline'} className="rounded-full px-2.5 py-1 text-[11px] font-black">
-                          {authoringMode}
+                          {authoringMode === 'prompt' ? 'Advanced' : 'Profile'}
                         </Badge>
                       </div>
                       <div className="mt-3 line-clamp-2 text-sm font-semibold leading-6 text-[#454745]">
@@ -532,7 +532,7 @@ export default function JudgesAdminPage() {
                         {selectedJudge.judge_id}
                       </Badge>
                       <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">
-                        {getAuthoringMode(selectedJudge)} mode
+                        {getAuthoringMode(selectedJudge) === 'prompt' ? 'Advanced instructions' : 'Profile builder'}
                       </Badge>
                     </div>
                     <h2 className="mt-4 text-4xl font-black leading-none tracking-normal">{formatJudgeDisplayName(selectedJudge)}</h2>
@@ -724,7 +724,7 @@ export default function JudgesAdminPage() {
                     </Field>
                   </EditorSection>
 
-                  <EditorSection title="Authoring" subtitle="Use structured fields or add raw judge-specific prompt instructions.">
+                  <EditorSection title="Evaluator instructions" subtitle="Use the profile builder by default. Add advanced instructions only when this evaluator needs special behavior.">
                     <div className="flex flex-wrap gap-2">
                       {(['form', 'prompt'] as JudgeAuthoringMode[]).map((mode) => {
                         const selected = editor.authoring_mode === mode
@@ -736,13 +736,13 @@ export default function JudgesAdminPage() {
                             onClick={() => updateEditor('authoring_mode', mode)}
                             className="rounded-full font-black"
                           >
-                            {mode === 'form' ? 'Form mode' : 'Prompt mode'}
+                            {mode === 'form' ? 'Profile builder' : 'Advanced instructions'}
                           </Button>
                         )
                       })}
                     </div>
                     {editor.authoring_mode === 'prompt' ? (
-                      <Field label="Judge prompt" htmlFor="prompt-override">
+                      <Field label="Advanced evaluator instructions" htmlFor="prompt-override">
                         <Textarea
                           id="prompt-override"
                           value={editor.prompt_override}

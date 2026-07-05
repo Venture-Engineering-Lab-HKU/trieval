@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { ArrowLeft, Users } from 'lucide-react'
+import { ArrowLeft, ChevronDown, Users } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -26,14 +26,35 @@ export default function NewTeamPage() {
   const { checking, authorized } = useRequireRole(['super_admin'])
   const router = useRouter()
   const [saving, setSaving] = useState(false)
+  const [adminUsers, setAdminUsers] = useState<Array<{ user_id: string; full_name: string | null }>>([])
   const [form, setForm] = useState({
     name: '',
     description: '',
     program_type: '' as ProgramType | '',
+    admin_user_id: '',
   })
 
   const update = (key: keyof typeof form, value: string) =>
     setForm((prev) => ({ ...prev, [key]: value }))
+
+  useEffect(() => {
+    if (!authorized) return
+    const loadAdminUsers = async () => {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession()
+        const token = sessionData.session?.access_token
+        const res = await fetch('/api/admin/users?role=admin', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        if (!res.ok) return
+        const { users } = await res.json()
+        setAdminUsers(users ?? [])
+      } catch {
+        // Program lead can still be assigned later from team settings.
+      }
+    }
+    void loadAdminUsers()
+  }, [authorized])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -52,6 +73,7 @@ export default function NewTeamPage() {
           name: form.name.trim(),
           description: form.description.trim() || null,
           program_type: form.program_type || null,
+          admin_user_id: form.admin_user_id || null,
         }),
       })
       if (!res.ok) {
@@ -61,7 +83,7 @@ export default function NewTeamPage() {
       }
       const { cohort } = await res.json()
       toast.success(`"${cohort.name}" created`)
-      router.push(`/admin/teams/${cohort.cohort_id}`)
+      router.push(`/admin/teams/${cohort.cohort_id}?tab=setup`)
     } finally {
       setSaving(false)
     }
@@ -102,7 +124,7 @@ export default function NewTeamPage() {
         {/* Form */}
         <form onSubmit={handleSubmit}>
           <section className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-6 space-y-6">
-            <h2 className="text-xl font-black">Team details</h2>
+            <h2 className="text-xl font-black">Team workspace</h2>
 
             <div className="space-y-2">
               <Label htmlFor="team-name" className="text-sm font-black">
@@ -154,6 +176,31 @@ export default function NewTeamPage() {
                   )
                 })}
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="program-lead" className="text-sm font-black">
+                Program lead
+              </Label>
+              <div className="relative max-w-lg">
+                <select
+                  id="program-lead"
+                  value={form.admin_user_id}
+                  onChange={(event) => update('admin_user_id', event.target.value)}
+                  className="h-12 w-full appearance-none rounded-xl border border-[rgba(14,15,12,0.14)] bg-white pl-4 pr-10 font-semibold text-[#0e0f0c] focus:outline-none focus:ring-2 focus:ring-[#9fe870]"
+                >
+                  <option value="">Assign later</option>
+                  {adminUsers.map((user) => (
+                    <option key={user.user_id} value={user.user_id}>
+                      {user.full_name ?? user.user_id}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
+              </div>
+              <p className="text-xs font-semibold text-[#454745]">
+                This person can manage people, rubrics, AI instructions, and evaluator setup.
+              </p>
             </div>
           </section>
 

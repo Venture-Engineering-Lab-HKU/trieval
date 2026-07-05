@@ -762,6 +762,7 @@ export function ReportWorkspace({
   selectedReport: EvaluationReport | null
   selectedReportId: string | null
   onReportSelect: (reportId: string) => void
+  viewMode?: ReportViewMode
 }) {
   if (branch.reports.length === 0) {
     return (

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, use } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
 import {
   ArrowLeft,
@@ -11,6 +12,9 @@ import {
   LayoutDashboard,
   Save,
   ChevronDown,
+  SlidersHorizontal,
+  CalendarClock,
+  FileText,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,6 +23,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { PageLoader } from '@/components/page-loader'
 import { CohortMemberTable } from '@/components/cohort-member-table'
+import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/team-settings-panel'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
@@ -29,13 +34,20 @@ import {
   TeamManagementStats,
 } from '@/components/team-management'
 
-type Tab = 'overview' | 'members' | 'settings' | 'activity'
+type Tab = 'overview' | 'people' | 'setup' | 'settings' | 'activity'
 
 const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { key: 'members', label: 'Members', icon: Users },
+  { key: 'people', label: 'People', icon: Users },
+  { key: 'setup', label: 'Setup', icon: SlidersHorizontal },
   { key: 'settings', label: 'Settings', icon: Settings },
   { key: 'activity', label: 'Activity', icon: BarChart2 },
+]
+
+const SETUP_SECTIONS: Array<{ key: TeamSettingsTab; label: string; description: string; icon: React.ElementType }> = [
+  { key: 'workflow', label: 'Submission rules', description: 'Review type and submission window.', icon: CalendarClock },
+  { key: 'rubric', label: 'Rubrics', description: 'Scoring criteria, weights, and active rubric.', icon: SlidersHorizontal },
+  { key: 'prompt', label: 'AI instructions', description: 'Evaluator and visual-evidence guidance.', icon: FileText },
 ]
 
 const PROGRAM_TYPE_OPTIONS: { value: ProgramType | ''; label: string }[] = [
@@ -56,6 +68,10 @@ interface Profile {
 interface CohortDetail extends Omit<Cohort, 'admin_profile'> {
   admin_profile?: { full_name: string | null; user_id: string } | null
   member_count: number
+  evaluation_mode_policy?: TeamSettingsCohort['evaluation_mode_policy']
+  locked_evaluation_mode?: TeamSettingsCohort['locked_evaluation_mode']
+  submission_opens_at?: string | null
+  submission_closes_at?: string | null
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -72,10 +88,12 @@ function ProfileMetric({ label, value }: { label: string; value: string | number
 export default function TeamDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
   const { checking, authorized } = useRequireRole(['super_admin'])
+  const searchParams = useSearchParams()
   const [cohort, setCohort] = useState<CohortDetail | null>(null)
   const [adminUsers, setAdminUsers] = useState<Profile[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<Tab>('overview')
+  const [activeSetupSection, setActiveSetupSection] = useState<TeamSettingsTab>('workflow')
 
   // Settings form state
   const [editName, setEditName] = useState('')
@@ -127,6 +145,13 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
     void fetchAdminUsers()
   }, [authorized, fetchCohort, fetchAdminUsers])
 
+  useEffect(() => {
+    const requestedTab = searchParams.get('tab')
+    if (requestedTab === 'overview' || requestedTab === 'people' || requestedTab === 'setup' || requestedTab === 'settings' || requestedTab === 'activity') {
+      setActiveTab(requestedTab)
+    }
+  }, [searchParams])
+
   const handleSaveSettings = async () => {
     if (!editName.trim()) {
       toast.error('Team name is required')
@@ -157,6 +182,10 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
     }
   }
 
+  const handleCohortSettingsUpdate = (updated: TeamSettingsCohort) => {
+    setCohort((current) => current ? { ...current, ...updated } : current)
+  }
+
   if (checking) return <PageLoader label="Opening team…" />
   if (!authorized) return null
   if (loading) return <PageLoader label="Loading team…" />
@@ -175,7 +204,7 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
 
   const isArchived = cohort.status === 'archived'
   const stats = [
-    ProfileMetric({ label: 'Members', value: cohort.member_count ?? 0 }),
+    ProfileMetric({ label: 'People', value: cohort.member_count ?? 0 }),
     ProfileMetric({ label: 'Program lead', value: cohort.admin_profile?.full_name ?? '—' }),
     ProfileMetric({
       label: 'Created',
@@ -228,7 +257,7 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
           <div>
             <p className="text-sm font-black uppercase tracking-wider text-[#454745]">Team workspace</p>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
-              Manage members, settings, and lead ownership from a single team detail view.
+              Manage people, setup, and lead ownership from a single team detail view.
             </p>
           </div>
         </div>
@@ -287,31 +316,73 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button
                   variant="outline"
-                  onClick={() => setActiveTab('members')}
+                  onClick={() => setActiveTab('people')}
                   className="rounded-full border-white/20 font-black text-white hover:bg-white/10"
                 >
                   <Users className="size-4" />
-                  Manage members
+                  Manage people
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => setActiveTab('settings')}
+                  onClick={() => setActiveTab('setup')}
                   className="rounded-full border-white/20 font-black text-white hover:bg-white/10"
                 >
-                  <Settings className="size-4" />
-                  Edit settings
+                  <SlidersHorizontal className="size-4" />
+                  Configure setup
                 </Button>
               </div>
             </div>
           </TeamManagementSection>
         )}
 
-        {activeTab === 'members' && (
+        {activeTab === 'people' && (
           <TeamManagementSection
-            title="Members"
+            title="People"
             description="Add entrepreneurs and evaluators to this team workspace."
           >
             <CohortMemberTable cohortId={id} />
+          </TeamManagementSection>
+        )}
+
+        {activeTab === 'setup' && (
+          <TeamManagementSection
+            title="Setup"
+            description="Manage submission rules, rubrics, and AI instructions for this team."
+          >
+            <div className="grid gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
+              <aside className="h-fit rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-2 xl:sticky xl:top-6">
+                {SETUP_SECTIONS.map((section) => {
+                  const Icon = section.icon
+                  return (
+                    <button
+                      key={section.key}
+                      type="button"
+                      onClick={() => setActiveSetupSection(section.key)}
+                      className={`block w-full rounded-[18px] px-4 py-3 text-left transition ${
+                        activeSetupSection === section.key
+                          ? 'bg-[#0e0f0c] text-white'
+                          : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-sm font-black">
+                        <Icon className="size-4" />
+                        {section.label}
+                      </span>
+                      <span className="mt-1 block text-xs font-semibold opacity-70">{section.description}</span>
+                    </button>
+                  )
+                })}
+              </aside>
+
+              <div className="min-w-0 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+                <TeamSettingsPanel
+                  cohort={cohort}
+                  onCohortUpdate={handleCohortSettingsUpdate}
+                  activeTab={activeSetupSection}
+                  hideTabs
+                />
+              </div>
+            </div>
           </TeamManagementSection>
         )}
 

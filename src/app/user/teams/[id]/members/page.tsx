@@ -90,22 +90,22 @@ export default function TeamMembersPage() {
     return { total: members.length, entrepreneurs, evaluators, pendingInvites }
   }, [invitations, members])
 
-  if (cohortLoading) return <PageLoader label="Loading members" />
+  if (cohortLoading) return <PageLoader label="Loading people" />
   if (!cohort) return <TeamNotFound />
 
   return (
     <TeamDetailShell cohort={cohort} active="members">
-      <SectionHeader title="Members" description="Entrepreneurs and evaluators assigned to this team." />
-      {membersLoading && members.length === 0 ? <EmptyState message="Loading members..." /> : null}
+      <SectionHeader title="People" description="Entrepreneurs and evaluators assigned to this team." />
+      {membersLoading && members.length === 0 ? <EmptyState message="Loading people..." /> : null}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricTile label="Members" value={summary.total} detail="Active team members" tone="accent" />
+        <MetricTile label="People" value={summary.total} detail="Active team roster" tone="accent" />
         <MetricTile label="Entrepreneurs" value={summary.entrepreneurs} detail="Submission owners" />
         <MetricTile label="Evaluators" value={summary.evaluators} detail="Assigned reviewers" />
         <MetricTile label="Pending invites" value={summary.pendingInvites} detail="Awaiting signup" />
       </section>
 
-      <Panel title="Invite members" description="Add entrepreneurs or evaluators by email. Multiple emails are supported.">
+      <Panel title="Invite people" description="Add entrepreneurs or evaluators by email. Multiple emails are supported.">
         <form onSubmit={inviteMembers} className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_180px_auto]">
           <Textarea
             value={inviteEmails}

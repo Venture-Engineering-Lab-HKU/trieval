@@ -71,7 +71,7 @@ function buildBehaviorFields(input: {
     : existingTraits.industry_focus ?? input.body.expertise
 
   if (mode === 'prompt' && !promptOverride) {
-    throw new Error('Prompt mode requires evaluator prompt override text')
+    throw new Error('Advanced instructions require evaluator-specific text')
   }
 
   const existingExamples = Array.isArray(existingTraits.training_examples) ? existingTraits.training_examples : []

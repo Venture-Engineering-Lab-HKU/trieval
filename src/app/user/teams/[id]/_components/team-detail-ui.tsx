@@ -84,8 +84,8 @@ export type Member = {
 const sections: Array<{ key: TeamSection; label: string; href: (id: string) => string }> = [
   { key: 'analysis', label: 'Analysis', href: (id) => `/user/teams/${id}` },
   { key: 'submissions', label: 'Submissions', href: (id) => `/user/teams/${id}/submissions` },
-  { key: 'members', label: 'Members', href: (id) => `/user/teams/${id}/members` },
-  { key: 'settings', label: 'Settings', href: (id) => `/user/teams/${id}/settings` },
+  { key: 'members', label: 'People', href: (id) => `/user/teams/${id}/members` },
+  { key: 'settings', label: 'Setup', href: (id) => `/user/teams/${id}/settings` },
 ]
 
 export function TeamDetailShell({

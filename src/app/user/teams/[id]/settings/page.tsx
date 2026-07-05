@@ -12,7 +12,6 @@ import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/team-settings-panel'
 import {
   EmptyState,
-  MetricTile,
   Panel,
   SectionHeader,
   StatePill,
@@ -41,7 +40,7 @@ type JudgeForm = {
   prompt_override: string
 }
 
-type SettingsSection = TeamSettingsTab | 'ai'
+type SettingsSection = Exclude<TeamSettingsTab, 'workflow'> | 'ai'
 
 const emptyJudgeForm: JudgeForm = {
   source_judge_id: undefined,
@@ -62,9 +61,8 @@ const emptyJudgeForm: JudgeForm = {
 }
 
 const settingsSections: Array<{ key: SettingsSection; label: string; description: string }> = [
-  { key: 'workflow', label: 'Workflow', description: 'Review mode and submission window.' },
-  { key: 'rubric', label: 'Rubric', description: 'Team scoring dimensions and weights.' },
-  { key: 'prompt', label: 'Prompts', description: 'Evaluator and visual-analysis instructions.' },
+  { key: 'rubric', label: 'Rubrics', description: 'Scoring criteria, weights, and active rubric.' },
+  { key: 'prompt', label: 'AI instructions', description: 'Evaluator and visual-evidence guidance.' },
   { key: 'ai', label: 'AI evaluators', description: 'System and custom evaluator profiles.' },
 ]
 
@@ -80,7 +78,7 @@ export default function TeamSettingsPage() {
   } = useTeamWorkspace()
   const [judgeForm, setJudgeForm] = useState<JudgeForm>(emptyJudgeForm)
   const [creatingJudge, setCreatingJudge] = useState(false)
-  const [activeSection, setActiveSection] = useState<SettingsSection>('workflow')
+  const [activeSection, setActiveSection] = useState<SettingsSection>('rubric')
   const [editingCustomJudgeId, setEditingCustomJudgeId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -94,7 +92,7 @@ export default function TeamSettingsPage() {
   }, [aiEvaluators])
 
   const teamSettingsTab: TeamSettingsTab | null =
-    activeSection === 'workflow' || activeSection === 'rubric' || activeSection === 'prompt'
+    activeSection === 'rubric' || activeSection === 'prompt'
       ? activeSection
       : null
 
@@ -106,7 +104,7 @@ export default function TeamSettingsPage() {
     event.preventDefault()
     if (!judgeForm.name.trim()) return
     if (judgeForm.authoring_mode === 'prompt' && !judgeForm.prompt_override.trim()) {
-      toast.error('Prompt mode requires evaluator prompt override text')
+      toast.error('Advanced instructions require evaluator-specific text')
       return
     }
 
@@ -250,32 +248,43 @@ export default function TeamSettingsPage() {
   return (
     <TeamDetailShell cohort={cohort} active="settings">
       <SectionHeader
-        title="Settings"
-        description="Workflow, rubric, prompts, and AI evaluators for this team."
+        title="Setup"
+        description="Configure the rubric, AI instructions, and evaluator profiles used by this team."
       />
 
-      <section className="grid gap-3 sm:grid-cols-3">
-        <MetricTile label="AI evaluators" value={evaluatorSummary.total} detail="System and custom" tone="accent" />
-        <MetricTile label="Custom judges" value={evaluatorSummary.custom} detail="Created by this admin" />
-        <MetricTile label="System judges" value={evaluatorSummary.system} detail="Available pool" />
-      </section>
-
-      <section className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
-        <aside className="h-fit rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-2 xl:sticky xl:top-4">
-          {settingsSections.map((section) => (
-            <button
-              key={section.key}
-              type="button"
-              onClick={() => setActiveSection(section.key)}
-              className={`block w-full rounded-[18px] px-4 py-3 text-left transition ${
-                activeSection === section.key ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-              }`}
-            >
-              <span className="block text-sm font-black">{section.label}</span>
-              <span className="mt-1 block text-xs font-semibold opacity-70">{section.description}</span>
-            </button>
-          ))}
-        </aside>
+      <section className="space-y-4">
+        <div className="rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-2">
+          <div className="grid gap-2 md:grid-cols-3">
+            {settingsSections.map((section) => (
+              <button
+                key={section.key}
+                type="button"
+                onClick={() => setActiveSection(section.key)}
+                className={`rounded-[18px] px-5 py-4 text-left transition ${
+                  activeSection === section.key
+                    ? 'bg-[#0e0f0c] text-white'
+                    : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                }`}
+              >
+                <span className="flex items-center justify-between gap-3 text-sm font-black">
+                  {section.label}
+                  {section.key === 'ai' ? (
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] ${
+                      activeSection === section.key ? 'bg-white text-[#0e0f0c]' : 'bg-white text-[#454745]'
+                    }`}>
+                      {evaluatorSummary.total}
+                    </span>
+                  ) : null}
+                </span>
+                <span className={`mt-1 block text-xs font-semibold leading-5 ${
+                  activeSection === section.key ? 'text-[#cfd5cc]' : 'text-[#5f645d]'
+                }`}>
+                  {section.description}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="min-w-0">
           {teamSettingsTab ? (
@@ -445,7 +454,7 @@ export default function TeamSettingsPage() {
                   <div className="grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
                     <div>
                       <h3 className="text-sm font-black text-[#0e0f0c]">Evaluator behavior</h3>
-                      <p className="mt-1 text-xs font-semibold text-[#454745]">Use these to tune how this evaluator scores. Prompt mode lets you add evaluator-specific instructions.</p>
+                      <p className="mt-1 text-xs font-semibold text-[#454745]">Use these to tune how this evaluator scores. Advanced instructions let you add evaluator-specific guidance.</p>
                     </div>
                     <div className="grid gap-3 md:grid-cols-3">
                       <label className="grid gap-1">
@@ -512,7 +521,7 @@ export default function TeamSettingsPage() {
                           disabled={creatingJudge}
                           className="rounded-full font-black"
                         >
-                          {mode === 'form' ? 'Form mode' : 'Prompt mode'}
+                          {mode === 'form' ? 'Profile builder' : 'Advanced instructions'}
                         </Button>
                       ))}
                     </div>
@@ -520,7 +529,7 @@ export default function TeamSettingsPage() {
                       <Textarea
                         value={judgeForm.prompt_override}
                         onChange={(event) => setJudgeForm((current) => ({ ...current, prompt_override: event.target.value }))}
-                        placeholder="Paste the evaluator-specific prompt here. It is added before the team evaluation prompt."
+                        placeholder="Add evaluator-specific instructions here. These are applied before the team AI instructions."
                         className="min-h-[180px] rounded-[14px] font-mono text-sm"
                         disabled={creatingJudge}
                       />

@@ -132,8 +132,8 @@ function parseRubricJson(value: string): EvaluationMetric[] {
   }
 
   const metrics = rawMetrics.map(normalizeMetric)
-  if (metrics.length > 15) {
-    throw new Error('Maximum 15 metrics allowed')
+  if (metrics.length > 100) {
+    throw new Error('Maximum 100 metrics allowed')
   }
   const ids = new Set<string>()
   for (const metric of metrics) {
@@ -205,9 +205,9 @@ export function RubricJsonImporter({ metrics: currentMetrics, onImport }: Rubric
     <div className="rounded-[18px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-black text-[#0e0f0c]">Temporary JSON import</h3>
+          <h3 className="text-sm font-black text-[#0e0f0c]">Rubric JSON import</h3>
           <p className="mt-1 text-xs font-semibold text-[#454745]">
-            Edit or paste a metrics array or a JSON object with `metrics`. This replaces the current unsaved rubric.
+            Paste a metrics array or an object with metrics. This replaces the unsaved rubric draft.
           </p>
         </div>
         <Button variant="outline" onClick={toggleOpen} className="rounded-full font-black">

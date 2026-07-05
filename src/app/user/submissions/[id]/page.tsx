@@ -78,6 +78,9 @@ type SubmissionPayload = {
   title: string
   track?: string | null
   created_at: string
+  team_context?: {
+    name?: string | null
+  } | null
 }
 
 function preferredReviewerIds(reviewers: ReviewerOption[]): string[] {
@@ -192,6 +195,7 @@ export default function UserSubmissionDetailsPage({
     ),
     [selectedReport]
   )
+  const teamLabel = submission?.team_context?.name?.trim() || 'Independent'
 
   const resetBranchForm = () => {
     setBranchName('')
@@ -495,7 +499,7 @@ export default function UserSubmissionDetailsPage({
                   {selectedReportModeLabel}
                 </Badge>
                 <Badge className="border-transparent bg-white/12 text-white hover:bg-white/12">
-                  Team: {submission.title?.trim() || 'Independent'}
+                  Team: {teamLabel}
                 </Badge>
                 {selectedBranch ? (
                   <Badge
