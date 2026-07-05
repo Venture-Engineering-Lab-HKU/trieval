@@ -8,7 +8,7 @@ import {
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-export const maxDuration = 900
+export const maxDuration = 300
 
 const MAX_FILE_BYTES = 80 * 1024 * 1024
 
