@@ -62,7 +62,7 @@ const emptyJudgeForm: JudgeForm = {
 
 const settingsSections: Array<{ key: SettingsSection; label: string; description: string }> = [
   { key: 'rubric', label: 'Rubrics', description: 'Scoring criteria, weights, and active rubric.' },
-  { key: 'prompt', label: 'AI instructions', description: 'Evaluator and visual-evidence guidance.' },
+  { key: 'prompt', label: 'AI instructions', description: 'Evaluator prompt and scoring guidance.' },
   { key: 'ai', label: 'AI evaluators', description: 'System and custom evaluator profiles.' },
 ]
 

@@ -138,15 +138,11 @@ function inferRejectionReasonsFromScores(
   }
 
   const candidateReasonsByMetricId: Record<string, string[]> = {
-    team_competency: ['Lack of team competency', 'Weak team'],
-    innovativeness: ['Insufficient innovativeness', 'Low product differentiation'],
-    research_development: ['Insufficient tech content'],
-    research_and_development: ['Insufficient tech content'],
-    business_development_potential: [
-      'Unconvincing business development potential',
-      'Insufficient market opportunity',
-      'Unclear business model',
-    ],
+    investor_readiness: ['Unclear investment case', 'Weak investor readiness'],
+    evidence_traction: ['Insufficient traction evidence', 'Weak customer validation'],
+    narrative_emotion: ['Unclear narrative', 'Weak problem urgency'],
+    risk_execution: ['Unresolved execution risk', 'Weak risk mitigation'],
+    visual_deck_quality: ['Weak deck communication', 'Insufficient visual evidence'],
   }
 
   const rankedMetrics = metrics

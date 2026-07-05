@@ -28,10 +28,11 @@ interface FlatRow {
   pass_fail: string
   recommend_vote: string
   duration_sec: number | ''
-  score_team_competency: number | ''
-  score_business_development_potential: number | ''
-  score_innovativeness: number | ''
-  score_research_and_development: number | ''
+  score_investor_readiness: number | ''
+  score_evidence_traction: number | ''
+  score_narrative_emotion: number | ''
+  score_risk_execution: number | ''
+  score_visual_deck_quality: number | ''
   metrics_count: number
   feedback_pros: string
   feedback_cons: string
@@ -162,10 +163,6 @@ function scoreFrom(criteria: Record<string, unknown> | null | undefined, key: st
   return Number.isFinite(num) ? num : ''
 }
 
-function firstScore(...values: Array<number | ''>): number | '' {
-  return values.find((value) => value !== '') ?? ''
-}
-
 function joinList(value: string[] | null | undefined): string {
   return Array.isArray(value) ? value.filter(Boolean).join(' ') : ''
 }
@@ -275,10 +272,11 @@ export async function GET(request: NextRequest) {
         pass_fail: row.pass_fail ? 'PASS' : 'FAIL',
         recommend_vote: row.recommend_vote || (row.pass_fail ? 'Y' : 'N'),
         duration_sec: row.duration_sec || '',
-        score_team_competency: scoreFrom(criteria, 'team_competency'),
-        score_business_development_potential: scoreFrom(criteria, 'business_development_potential'),
-        score_innovativeness: scoreFrom(criteria, 'innovativeness'),
-        score_research_and_development: scoreFrom(criteria, 'research_and_development'),
+        score_investor_readiness: scoreFrom(criteria, 'investor_readiness'),
+        score_evidence_traction: scoreFrom(criteria, 'evidence_traction'),
+        score_narrative_emotion: scoreFrom(criteria, 'narrative_emotion'),
+        score_risk_execution: scoreFrom(criteria, 'risk_execution'),
+        score_visual_deck_quality: scoreFrom(criteria, 'visual_deck_quality'),
         metrics_count: Array.isArray(row.metrics_config) ? row.metrics_config.length : 0,
         feedback_pros: row.feedback_pros || '',
         feedback_cons: row.feedback_cons || '',
@@ -405,13 +403,11 @@ export async function GET(request: NextRequest) {
           pass_fail: reviewer.pass_fail ? 'PASS' : 'FAIL',
           recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
           duration_sec: '',
-          score_team_competency: scoreFrom(criteria, 'team_competency'),
-          score_business_development_potential: scoreFrom(criteria, 'business_development_potential'),
-          score_innovativeness: scoreFrom(criteria, 'innovativeness'),
-          score_research_and_development: firstScore(
-            scoreFrom(criteria, 'research_and_development'),
-            scoreFrom(criteria, 'research_development')
-          ),
+          score_investor_readiness: scoreFrom(criteria, 'investor_readiness'),
+          score_evidence_traction: scoreFrom(criteria, 'evidence_traction'),
+          score_narrative_emotion: scoreFrom(criteria, 'narrative_emotion'),
+          score_risk_execution: scoreFrom(criteria, 'risk_execution'),
+          score_visual_deck_quality: scoreFrom(criteria, 'visual_deck_quality'),
           metrics_count: Array.isArray(metrics) ? metrics.length : 0,
           feedback_pros: joinList(reviewer.pros),
           feedback_cons: joinList(reviewer.cons),
@@ -451,10 +447,11 @@ export async function GET(request: NextRequest) {
       'pass_fail',
       'recommend_vote',
       'duration_sec',
-      'score_team_competency',
-      'score_business_development_potential',
-      'score_innovativeness',
-      'score_research_and_development',
+      'score_investor_readiness',
+      'score_evidence_traction',
+      'score_narrative_emotion',
+      'score_risk_execution',
+      'score_visual_deck_quality',
       'metrics_count',
       'feedback_pros',
       'feedback_cons',

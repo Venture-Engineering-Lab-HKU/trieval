@@ -47,7 +47,7 @@ const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
 const SETUP_SECTIONS: Array<{ key: TeamSettingsTab; label: string; description: string; icon: React.ElementType }> = [
   { key: 'workflow', label: 'Submission rules', description: 'Review type and submission window.', icon: CalendarClock },
   { key: 'rubric', label: 'Rubrics', description: 'Scoring criteria, weights, and active rubric.', icon: SlidersHorizontal },
-  { key: 'prompt', label: 'AI instructions', description: 'Evaluator and visual-evidence guidance.', icon: FileText },
+  { key: 'prompt', label: 'AI instructions', description: 'Evaluator prompt and scoring guidance.', icon: FileText },
 ]
 
 const PROGRAM_TYPE_OPTIONS: { value: ProgramType | ''; label: string }[] = [

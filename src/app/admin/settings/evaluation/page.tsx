@@ -49,7 +49,6 @@ export default function EvaluationSettingsPage() {
   const [tab, setTab] = useState<Tab>('rubric')
   const [metrics, setMetrics] = useState<EvaluationMetric[]>([])
   const [promptTemplate, setPromptTemplate] = useState('')
-  const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
   const [guidancePrompt, setGuidancePrompt] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -75,7 +74,6 @@ export default function EvaluationSettingsPage() {
       const data = await settingsRes.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
-      setVisualPromptTemplate(data.visualPromptTemplate || '')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(data.activeRubricGroupId || null)
       setJudgePool(data.judgePool || [])
@@ -139,11 +137,7 @@ export default function EvaluationSettingsPage() {
       toast.error('Evaluation prompt must include {{criteria_list}}')
       return
     }
-    if (!visualPromptTemplate.includes('{{deck_content}}')) {
-      toast.error('Visual prompt must include {{deck_content}}')
-      return
-    }
-    await callSave({ promptTemplate, visualPromptTemplate }, 'Default prompts saved')
+    await callSave({ promptTemplate }, 'Default prompt saved')
   }
 
   const saveGuidance = async () => {
@@ -170,7 +164,6 @@ export default function EvaluationSettingsPage() {
       const data = await response.json()
       setMetrics(data.metrics || [])
       setPromptTemplate(data.promptTemplate || '')
-      setVisualPromptTemplate(data.visualPromptTemplate || '')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(null)
       setRubricGroups((prev) => prev.map((g) => ({ ...g, is_active: false })))
@@ -448,24 +441,6 @@ export default function EvaluationSettingsPage() {
                     value={promptTemplate}
                     onChange={setPromptTemplate}
                   />
-                </div>
-                <div className="rounded-[22px] border border-[rgba(14,15,12,0.10)] p-5 space-y-3">
-                  <div>
-                    <h3 className="font-black text-base">Visual Analysis Prompt</h3>
-                    <p className="mt-1 text-sm font-semibold text-[#454745]">
-                      Sent to GPT Vision for slide design reviews. Must include{' '}
-                      <code className="rounded bg-[#fbfcf8] px-1.5 py-0.5 font-mono text-xs">{'{{deck_content}}'}</code>
-                      {' '}and optionally{' '}
-                      <code className="rounded bg-[#fbfcf8] px-1.5 py-0.5 font-mono text-xs">{'{{deck_url}}'}</code>.
-                    </p>
-                  </div>
-                  <Textarea
-                    value={visualPromptTemplate}
-                    onChange={(e) => setVisualPromptTemplate(e.target.value)}
-                    rows={10}
-                    className="min-h-[200px] rounded-[18px] font-mono text-sm"
-                  />
-                  <p className="text-xs font-semibold text-[#454745] text-right">{visualPromptTemplate.length} characters</p>
                 </div>
                 <div className="pt-2 border-t border-[rgba(14,15,12,0.08)]">
                   <Button

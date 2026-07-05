@@ -15,15 +15,17 @@ type RubricJsonImporterProps = {
 const examplePayload = {
   metrics: [
     {
-      id: 'business_development_potential',
-      name: 'Business Development Potential',
-      description: 'Problem significance, market need, GTM credibility, and commercial upside.',
-      weight: 25,
+      id: 'investor_readiness',
+      name: 'Investor Readiness',
+      description: 'Would an investor understand the opportunity, proof, business model, team, and ask?',
+      weight: 20,
       subcriteria: [
-        { id: 'problem_significance', name: 'Problem significance', description: 'The problem is clear, urgent, and consequential.', weight: 25 },
-        { id: 'market_evidence', name: 'Market evidence', description: 'The deck provides specific market, customer, or demand evidence.', weight: 30 },
-        { id: 'gtm_credibility', name: 'GTM credibility', description: 'The go-to-market path is specific and plausible.', weight: 25 },
-        { id: 'positioning_advantage', name: 'Positioning advantage', description: 'The team has a credible reason to win.', weight: 20 },
+        { id: 'market_scale', name: 'Market scale', description: 'Market size, segment clarity, beachhead, and venture-scale potential.', weight: 18 },
+        { id: 'traction_validation', name: 'Traction / validation', description: 'Revenue, pilots, customers, LOIs, growth, retention, or demand proof.', weight: 24 },
+        { id: 'business_model', name: 'Business model', description: 'Pricing, monetization, margins, sales model, and commercial logic.', weight: 18 },
+        { id: 'team_execution', name: 'Team execution', description: 'Founder-market fit, team capability, relevant experience, and execution credibility.', weight: 16 },
+        { id: 'fundraising_ask', name: 'Fundraising ask', description: 'Round, use of funds, milestones, and financing logic.', weight: 14 },
+        { id: 'moat_competition', name: 'Moat / competition', description: 'Competitive differentiation, defensibility, IP, data advantage, or switching costs.', weight: 10 },
       ],
     },
   ],

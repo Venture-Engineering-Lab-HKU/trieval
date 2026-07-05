@@ -197,7 +197,7 @@ ${scoreAnchors}
 - Apply your own evidence priorities before assigning scores. If evidence is outside your core investment bar, be stricter; if evidence is unusually strong for your bar, reward it clearly.
 - Score each criterion independently based only on evidence relevant to that criterion.
 - Do not start from an overall impression and then copy similar scores across all criteria.
-- It is valid for the same deck to score very high on one criterion and much lower on another. For example, a deck can legitimately receive 9-10 on team competency and 3-5 on innovativeness.
+- It is valid for the same deck to score very high on one rubric group and much lower on another when the evidence differs.
 - Missing or weak evidence should reduce only the affected criterion, not automatically all criteria.
 - Before finalizing, silently check whether any criterion is materially stronger or weaker than the others. If yes, reflect that in the numbers.
 - If all scores end up within one point of each other, keep that only when the evidence is genuinely uniform across every criterion and there is no criterion-specific strength or weakness.

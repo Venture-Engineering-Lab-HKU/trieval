@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AdminEvaluationSettings, EvaluationMetric, LLMProvider, UserSettings } from './types'
+import { getVenturePitchReviewMetrics, isLegacyVenturePitchReviewMetricSet } from './default-venture-profile'
 import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from './llm-providers'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
@@ -86,33 +87,49 @@ export function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): Evaluat
   }))
 }
 
+export function isLegacyEvaluationMetrics(metrics: EvaluationMetric[] | null | undefined): boolean {
+  return isLegacyVenturePitchReviewMetricSet(metrics)
+}
+
+export function resolveEvaluationMetrics(metrics: EvaluationMetric[] | null | undefined): EvaluationMetric[] {
+  const sourceMetrics = metrics?.length ? metrics : getVenturePitchReviewMetrics()
+  return normalizeEvaluationMetrics(
+    isLegacyEvaluationMetrics(sourceMetrics)
+      ? getVenturePitchReviewMetrics()
+      : sourceMetrics
+  )
+}
+
 export async function getEffectiveEvaluationSettings(
   teamId?: string,
   dbClient: SupabaseClient = supabase
 ): Promise<EffectiveEvaluationSettings> {
+  const defaults = getDefaultSettings()
   const adminSettings = await getAdminEvaluationSettings(dbClient)
   if (adminSettings) {
     const activeRubricGroup = await fetchRubricGroup(adminSettings.active_rubric_group_id, dbClient)
-    const metrics = activeRubricGroup?.metrics?.length
+    const sourceMetrics = activeRubricGroup?.metrics?.length
       ? activeRubricGroup.metrics
       : adminSettings.evaluation_metrics
+    const hasLegacyMetrics = isLegacyEvaluationMetrics(sourceMetrics)
     return {
-      evaluation_metrics: normalizeEvaluationMetrics(metrics),
-      evaluation_prompt_template: adminSettings.evaluation_prompt_template,
-      visual_analysis_prompt_template: adminSettings.visual_analysis_prompt_template,
+      evaluation_metrics: resolveEvaluationMetrics(sourceMetrics),
+      evaluation_prompt_template: hasLegacyMetrics ? defaults.evaluation_prompt_template : adminSettings.evaluation_prompt_template,
+      visual_analysis_prompt_template: hasLegacyMetrics ? defaults.visual_analysis_prompt_template : adminSettings.visual_analysis_prompt_template,
       default_llm_provider: adminSettings.default_llm_provider || DEFAULT_LLM_PROVIDER,
       guidance_prompt: adminSettings.guidance_prompt || '',
-      rejection_reasons: activeRubricGroup?.rejection_reasons ?? [],
+      rejection_reasons: hasLegacyMetrics ? [] : activeRubricGroup?.rejection_reasons ?? [],
     }
   }
 
   if (teamId) {
     const fallback = await getUserSettings(teamId, dbClient)
     if (fallback) {
+      const hasLegacyMetrics = isLegacyEvaluationMetrics(fallback.evaluation_metrics)
       return {
-        evaluation_metrics: normalizeEvaluationMetrics(fallback.evaluation_metrics),
-        evaluation_prompt_template: fallback.evaluation_prompt_template,
-        visual_analysis_prompt_template: fallback.visual_analysis_prompt_template,
+        evaluation_metrics: resolveEvaluationMetrics(fallback.evaluation_metrics),
+        evaluation_prompt_template: hasLegacyMetrics ? defaults.evaluation_prompt_template : fallback.evaluation_prompt_template,
+        visual_analysis_prompt_template: hasLegacyMetrics ? defaults.visual_analysis_prompt_template : fallback.visual_analysis_prompt_template,
         default_llm_provider: fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
         guidance_prompt: fallback.guidance_prompt || '',
         rejection_reasons: [],
@@ -120,9 +137,8 @@ export async function getEffectiveEvaluationSettings(
     }
   }
 
-  const defaults = getDefaultSettings()
   return {
-    evaluation_metrics: defaults.evaluation_metrics,
+    evaluation_metrics: resolveEvaluationMetrics(defaults.evaluation_metrics),
     evaluation_prompt_template: defaults.evaluation_prompt_template,
     visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
     default_llm_provider: defaults.default_llm_provider || DEFAULT_LLM_PROVIDER,
@@ -254,6 +270,10 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
   // Check minimum length
   if (metrics.length === 0) {
     errors.push('At least 1 metric is required')
+  }
+
+  if (isLegacyEvaluationMetrics(metrics)) {
+    errors.push('This rubric uses the retired 4-criterion setup. Use the 5-part Venture Pitch Review rubric instead.')
   }
 
   // Check maximum length
@@ -471,98 +491,35 @@ export function validateVisualPromptTemplate(template: string): ValidationResult
  */
 export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'created_at' | 'updated_at'> {
   return {
-    evaluation_metrics: [
-      {
-        id: 'team_competency',
-        name: 'Team Competency',
-        description: 'Team capability, complementary skills, execution quality, and domain expertise',
-        weight: 40,
-        order: 1,
-        min_score: 1,
-        max_score: 10,
-        score_step: 0.1,
-      },
-      {
-        id: 'business_development_potential',
-        name: 'Business Development Potential',
-        description: 'Market expansion potential, partnerships, GTM strength, and commercial viability',
-        weight: 20,
-        order: 2,
-        min_score: 1,
-        max_score: 10,
-        score_step: 0.1,
-      },
-      {
-        id: 'innovativeness',
-        name: 'Innovativeness',
-        description: 'Originality, differentiation, and defensibility of the idea or solution',
-        weight: 25,
-        order: 3,
-        min_score: 1,
-        max_score: 10,
-        score_step: 0.1,
-      },
-      {
-        id: 'research_and_development',
-        name: 'Research & Development',
-        description: 'Technical depth, R&D maturity, and ability to sustain product improvement',
-        weight: 15,
-        order: 4,
-        min_score: 1,
-        max_score: 10,
-        score_step: 0.1,
-      },
-    ],
-    evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} at {{judge_firm}} with {{judge_years}} years of experience in venture capital.
+    evaluation_metrics: getVenturePitchReviewMetrics(),
+    evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} evaluating the submitted pitch material.
 
 Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
 Your investment focus: {{judge_investment_strategy}}
 
-Evaluate the following pitch deck on these criteria (use a 1-10 scale for each, with one decimal place when useful):
+Evaluate the real submitted artifact directly when it is attached. Use visible slide/page evidence, charts, screenshots, diagrams, layout hierarchy, sequencing, and user notes.
+
+Selected Venture Pitch Review rubric groups:
 
 {{criteria_list}}
 
-Pitch Deck Content:
+Supporting deck context:
 {{deck_content}}
 
-Based on your analysis, provide a structured evaluation in the following JSON format:
+Global guidance:
+{{guidance_prompt}}
+
+Return a structured evaluation using this JSON shape:
 {{example_scores_json}}
 
 Important:
-- Each score must be between 1-10
-- Use one decimal place when useful
-- Use the EXACT criterion IDs shown in the example above (not the criterion names)
-- Score each criterion independently; do not give similar scores across the board just because the deck feels generally good or generally weak
-- It is valid for one criterion to be 9-10 and another to be 3-5 for the same deck when the evidence differs
-- First assign the criterion scores, then let the weighted total determine the final pass/fail outcome
-- Provide specific, actionable feedback in pros, cons, and recommendations
-- Use low scores freely when the evidence is weak, broad, or unconvincing
-- Treat 55/100 as the pass threshold and reject when the weighted score falls below that bar
-- Be critical and thorough in your evaluation`,
-    visual_analysis_prompt_template: `You are an expert venture design partner evaluating the presentation quality of startup pitch decks.
-
-Use this JSON structure:
-{
-  "overall_visual_score": 0-10 number,
-  "summary": "1-2 sentences",
-  "themes": ["theme 1", "theme 2"],
-  "recommendations": ["action 1", "action 2"],
-  "slides": [
-    {
-      "slide_number": number,
-      "title_guess": "optional name",
-      "issues": ["issue 1", "issue 2"],
-      "highlights": ["positive note"],
-      "severity": "low|medium|high"
-    }
-  ]
-}
-
-Deck text:
-{{deck_content}}
-
-Deck URL (use if you can inspect slides): {{deck_url}}`,
+- Score each rubric group independently using its criteria.
+- Use the exact metric IDs shown in the example.
+- Do not invent facts.
+- Cite visible evidence when it affects the score.
+- Keep feedback concise and useful for the report.`,
+    visual_analysis_prompt_template: '',
     default_llm_provider: DEFAULT_LLM_PROVIDER,
     guidance_prompt: '',
   }
@@ -637,22 +594,27 @@ export async function getEffectiveCohortEvaluationSettings(
   const activeRubricGroup = await fetchRubricGroup(activeRubricGroupId, dbClient)
 
   // Merge: active rubric group > cohort inline override > system > defaults
-  const metrics =
+  const sourceMetrics =
     activeRubricGroup?.metrics?.length
       ? activeRubricGroup.metrics
       : (cohortSettings as { evaluation_metrics?: EvaluationMetric[] } | null)?.evaluation_metrics ??
         systemSettings?.evaluation_metrics ??
         defaults.evaluation_metrics
+  const hasLegacyMetrics = isLegacyEvaluationMetrics(sourceMetrics)
 
   const promptTemplate =
-    (cohortSettings as { evaluation_prompt_template?: string } | null)?.evaluation_prompt_template ??
-    systemSettings?.evaluation_prompt_template ??
-    defaults.evaluation_prompt_template
+    hasLegacyMetrics
+      ? defaults.evaluation_prompt_template
+      : (cohortSettings as { evaluation_prompt_template?: string } | null)?.evaluation_prompt_template ??
+        systemSettings?.evaluation_prompt_template ??
+        defaults.evaluation_prompt_template
 
   const visualPromptTemplate =
-    (cohortSettings as { visual_analysis_prompt_template?: string } | null)?.visual_analysis_prompt_template ??
-    systemSettings?.visual_analysis_prompt_template ??
-    defaults.visual_analysis_prompt_template
+    hasLegacyMetrics
+      ? defaults.visual_analysis_prompt_template
+      : (cohortSettings as { visual_analysis_prompt_template?: string } | null)?.visual_analysis_prompt_template ??
+        systemSettings?.visual_analysis_prompt_template ??
+        defaults.visual_analysis_prompt_template
 
   const llmProvider =
     (cohortSettings as { default_llm_provider?: LLMProvider } | null)?.default_llm_provider ??
@@ -667,11 +629,11 @@ export async function getEffectiveCohortEvaluationSettings(
     ''
 
   return {
-    evaluation_metrics: normalizeEvaluationMetrics(metrics),
+    evaluation_metrics: resolveEvaluationMetrics(sourceMetrics),
     evaluation_prompt_template: promptTemplate,
     visual_analysis_prompt_template: visualPromptTemplate,
     default_llm_provider: llmProvider,
     guidance_prompt: guidancePrompt,
-    rejection_reasons: activeRubricGroup?.rejection_reasons ?? [],
+    rejection_reasons: hasLegacyMetrics ? [] : activeRubricGroup?.rejection_reasons ?? [],
   }
 }

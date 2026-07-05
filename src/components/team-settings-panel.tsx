@@ -57,7 +57,7 @@ type RubricCopySource = {
   name: string
 }
 
-type InstructionSection = 'evaluator' | 'visual' | 'guidance'
+type InstructionSection = 'evaluator' | 'guidance'
 
 const STARTER_METRIC: EvaluationMetric = {
   id: 'new_criterion',
@@ -141,7 +141,6 @@ export function TeamSettingsPanel({
   const [copySourceCohortId, setCopySourceCohortId] = useState('')
   const [newRubricName, setNewRubricName] = useState('')
   const [promptTemplate, setPromptTemplate] = useState('')
-  const [visualPromptTemplate, setVisualPromptTemplate] = useState('')
   const [guidancePrompt, setGuidancePrompt] = useState('')
   const [instructionSection, setInstructionSection] = useState<InstructionSection>('evaluator')
   const [evaluationModePolicy, setEvaluationModePolicy] = useState<'entrepreneur_choice' | 'locked'>('entrepreneur_choice')
@@ -176,7 +175,6 @@ export function TeamSettingsPanel({
       setRubricCopySources([])
       setCopySourceCohortId('')
       setPromptTemplate('')
-      setVisualPromptTemplate('')
       setGuidancePrompt('')
       return
     }
@@ -195,7 +193,6 @@ export function TeamSettingsPanel({
         setSource(settings._source ?? 'system')
         setMetrics(settings.evaluation_metrics ?? [])
         setPromptTemplate(settings.evaluation_prompt_template ?? '')
-        setVisualPromptTemplate(settings.visual_analysis_prompt_template ?? '')
         setGuidancePrompt(settings.guidance_prompt ?? '')
 
         if (groupsRes.ok) {
@@ -273,15 +270,6 @@ export function TeamSettingsPanel({
       rows: 16,
     },
     {
-      key: 'visual' as const,
-      title: 'Visual evidence instructions',
-      description: 'Instructions used when visual deck content is reviewed.',
-      required: '{{deck_content}}',
-      value: visualPromptTemplate,
-      onChange: setVisualPromptTemplate,
-      rows: 14,
-    },
-    {
       key: 'guidance' as const,
       title: 'Scoring guidance',
       description: 'Plain-language rules appended to the team evaluation run.',
@@ -290,7 +278,7 @@ export function TeamSettingsPanel({
       onChange: setGuidancePrompt,
       rows: 12,
     },
-  ], [guidancePrompt, promptTemplate, visualPromptTemplate])
+  ], [guidancePrompt, promptTemplate])
   const selectedInstruction = instructionSections.find((section) => section.key === instructionSection) ?? instructionSections[0]
 
   const saveWorkflow = async () => {
@@ -470,11 +458,6 @@ export function TeamSettingsPanel({
       toast.error('Evaluator instructions must include {{criteria_list}}')
       return
     }
-    if (visualPromptTemplate && !visualPromptTemplate.includes('{{deck_content}}')) {
-      toast.error('Visual prompt must include {{deck_content}}')
-      return
-    }
-
     setSaving(true)
     try {
       const res = await authFetch(`/api/cohorts/${cohort.cohort_id}/settings`, {
@@ -482,7 +465,6 @@ export function TeamSettingsPanel({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           evaluation_prompt_template: promptTemplate,
-          visual_analysis_prompt_template: visualPromptTemplate,
           guidance_prompt: guidancePrompt,
         }),
       })

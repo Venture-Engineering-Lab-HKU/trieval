@@ -280,7 +280,7 @@ export default function UserTeamSubmissionPage({
   }, [activeJobId, activeJob?.status])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 10) {
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
       toast.error('Choose exactly 3 judges')
       return
     }

@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AppRole } from '@/lib/auth'
 import type { AdminEvaluationSettings, CohortEvaluationSettings, EvaluationMetric, LLMProvider } from '@/lib/types'
+import { getDefaultSettings, isLegacyEvaluationMetrics, resolveEvaluationMetrics } from '@/lib/settings-manager'
 
 // ─────────────────────────────────────────────────────────────
 // Cohort scoping helpers
@@ -182,6 +183,9 @@ export async function getEffectiveCohortSettings(
 
   const sys = systemSettings as AdminEvaluationSettings | null
   const coh = cohortSettings as CohortEvaluationSettings | null
+  const defaults = getDefaultSettings()
+  const sourceMetrics = coh?.evaluation_metrics ?? sys?.evaluation_metrics ?? defaults.evaluation_metrics
+  const hasLegacyMetrics = isLegacyEvaluationMetrics(sourceMetrics)
 
   // Determine if any cohort override exists
   const hasCohortOverride = !!(
@@ -194,18 +198,17 @@ export async function getEffectiveCohortSettings(
   )
 
   return {
-    evaluation_metrics:
-      coh?.evaluation_metrics ?? sys?.evaluation_metrics ?? null,
+    evaluation_metrics: resolveEvaluationMetrics(sourceMetrics),
     evaluation_prompt_template:
-      coh?.evaluation_prompt_template ?? sys?.evaluation_prompt_template ?? null,
+      hasLegacyMetrics ? defaults.evaluation_prompt_template : coh?.evaluation_prompt_template ?? sys?.evaluation_prompt_template ?? defaults.evaluation_prompt_template,
     visual_analysis_prompt_template:
-      coh?.visual_analysis_prompt_template ?? sys?.visual_analysis_prompt_template ?? null,
+      hasLegacyMetrics ? defaults.visual_analysis_prompt_template ?? null : coh?.visual_analysis_prompt_template ?? sys?.visual_analysis_prompt_template ?? defaults.visual_analysis_prompt_template ?? null,
     default_llm_provider:
-      (coh?.default_llm_provider ?? sys?.default_llm_provider ?? null) as LLMProvider | null,
+      (coh?.default_llm_provider ?? sys?.default_llm_provider ?? defaults.default_llm_provider ?? null) as LLMProvider | null,
     guidance_prompt:
-      coh?.guidance_prompt ?? sys?.guidance_prompt ?? null,
+      coh?.guidance_prompt ?? sys?.guidance_prompt ?? defaults.guidance_prompt ?? null,
     active_rubric_group_id:
-      coh?.active_rubric_group_id ?? sys?.active_rubric_group_id ?? null,
+      hasLegacyMetrics ? null : coh?.active_rubric_group_id ?? sys?.active_rubric_group_id ?? null,
     _source: hasCohortOverride ? 'cohort' : 'system',
   }
 }
