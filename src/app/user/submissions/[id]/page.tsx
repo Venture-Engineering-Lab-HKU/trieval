@@ -4,7 +4,7 @@ import { use, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { CheckCircle2, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
+import { ArrowLeft, Braces, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -13,9 +13,9 @@ import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/components/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { formatEvaluationMode } from '@/lib/branches'
 import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
 import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation-report-mode'
 import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
 import {
   SubmissionFormSection,
@@ -24,9 +24,7 @@ import {
 } from '@/components/submission-wizard'
 import {
   SubmissionsEmptyState,
-  SubmissionsHero,
   SubmissionsPageShell,
-  SubmissionsStatsGrid,
 } from '@/components/submissions-overview'
 import {
   SubmissionDetailDrawer,
@@ -38,9 +36,9 @@ import {
   BranchRail,
   DeckModal,
   ReportWorkspace,
-  formatScore,
   isVideoUrl,
   safeFilePart,
+  SubmissionRawDataModal,
 } from '@/components/submission-report-workspace'
 import type { BranchPayload } from '@/components/submission-report-workspace'
 
@@ -114,6 +112,7 @@ export default function UserSubmissionDetailsPage({
   const [runningBranchId, setRunningBranchId] = useState<string | null>(null)
   const [showDeckPanel, setShowDeckPanel] = useState(false)
   const [showBranchesPanel, setShowBranchesPanel] = useState(false)
+  const [showRawData, setShowRawData] = useState(false)
   const [showEvaluationPanel, setShowEvaluationPanel] = useState(false)
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
@@ -187,32 +186,12 @@ export default function UserSubmissionDetailsPage({
     setSelectedReportId(null)
   }, [selectedBranchId])
 
-  const summary = useMemo(() => {
-    const scored = branches.filter((branch) => branch.latest_report)
-    const allReports = branches.flatMap((branch) => branch.reports)
-    const best = scored.reduce<BranchPayload | null>((current, branch) => {
-      if (!current) return branch
-      return (branch.latest_report?.overall_score || 0) > (current.latest_report?.overall_score || 0) ? branch : current
-    }, null)
-
-    return {
-      fileCount: branches.length,
-      totalReportCount: allReports.length,
-      best,
-    }
-  }, [branches])
-
-  const versionSummary = useMemo(() => {
-    const reports = selectedBranch?.reports || []
-    const scoreTotal = reports.reduce((sum, r) => sum + r.overall_score, 0)
-    const passCount = reports.filter((r) => r.pass_fail).length
-    return {
-      reportCount: reports.length,
-      averageScore: reports.length ? scoreTotal / reports.length : null,
-      passRate: reports.length ? `${passCount}/${reports.length}` : '-',
-      passPercent: reports.length ? `${Math.round((passCount / reports.length) * 100)}%` : '-',
-    }
-  }, [selectedBranch])
+  const selectedReportModeLabel = useMemo(
+    () => getEvaluationReportModeLabel(
+      selectedReport?.evaluation_depth || getReportModeFromEvidence(selectedReport?.visual_evidence)
+    ),
+    [selectedReport]
+  )
 
   const resetBranchForm = () => {
     setBranchName('')
@@ -422,6 +401,51 @@ export default function UserSubmissionDetailsPage({
     }
   }
 
+  const exportToCSV = () => {
+    if (!submission || !selectedBranch || selectedBranch.reports.length === 0) return
+    const headers = [
+      'Judge ID',
+      'Judge Name',
+      'Title',
+      'Firm',
+      'Years in VC',
+      'Overall Score',
+      'Recommend Vote',
+      'Decision',
+      'Strengths',
+      'Concerns',
+      'Actions',
+      'Comment',
+      'Rubric Scores',
+      'Rubric Rows',
+    ]
+    const rows = selectedBranch.reports.map((report) => [
+      report.judge_id || '',
+      report.judge_name || '',
+      report.judge_title || '',
+      report.judge_firm || '',
+      report.judge_years_in_vc || '',
+      report.overall_score,
+      report.recommend_vote === 'Y' ? 'Yes' : report.recommend_vote === 'N' ? 'No' : '',
+      report.pass_fail ? 'Recommended' : 'Not recommended',
+      report.feedback_pros || '',
+      report.feedback_cons || '',
+      report.feedback_recommendations || '',
+      report.comments || '',
+      JSON.stringify(report.criterion_scores || {}),
+      JSON.stringify(report.visual_evidence || []),
+    ])
+    const csv = [headers, ...rows]
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n')
+    const url = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `results-${safeFilePart(submission.title)}-${safeFilePart(selectedBranch.branch_name)}-${new Date().toISOString().split('T')[0]}.csv`
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
   if (authLoading) {
     return <PageLoader label="Opening submission" />
   }
@@ -451,62 +475,95 @@ export default function UserSubmissionDetailsPage({
   }
 
   return (
-    <SubmissionsPageShell maxWidthClassName="max-w-[1760px]">
-      <div className="space-y-3">
-        <SubmissionsHero
-          eyebrow="Submission workspace"
-          title={submission.title}
-          description={selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
-          actions={(
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
-                <FileText className="size-4" />
-                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
-              </Button>
-              <Button variant="outline" onClick={() => setShowBranchesPanel(true)}>
-                <Layers3 className="size-4" />
-                Versions
-              </Button>
-              <Button variant="outline" onClick={() => setShowAddBranch(true)}>
+    <div className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
+      <section className="bg-[#0e0f0c] px-5 py-5 text-white sm:px-8 lg:px-10">
+        <div className="mx-auto w-full max-w-[1760px]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0">
+              <Link href="/user/submissions" className="inline-flex items-center gap-1.5 text-sm font-black text-white/55 transition hover:text-white">
+                <ArrowLeft className="size-4" />
+                Current results
+              </Link>
+              <h1 className="mt-4 max-w-[760px] text-4xl font-black leading-[0.9] text-white md:text-6xl">
+                {submission.title}
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+                  {selectedBranch?.branch_name || 'Version'}
+                </Badge>
+                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+                  {selectedReportModeLabel}
+                </Badge>
+                <Badge className="border-transparent bg-white/12 text-white hover:bg-white/12">
+                  Team: {submission.title?.trim() || 'Independent'}
+                </Badge>
+                {selectedBranch ? (
+                  <Badge
+                    className={`border-transparent ${
+                      selectedBranch.status === 'completed'
+                        ? 'bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]'
+                        : selectedBranch.status === 'failed'
+                          ? 'bg-[#f6ecd2] text-[#5f4200] hover:bg-[#f6ecd2]'
+                          : 'bg-white text-[#0e0f0c] hover:bg-white'
+                    }`}
+                  >
+                    {selectedBranch.status}
+                  </Badge>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" onClick={() => setShowAddBranch(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
                 <Plus className="size-4" />
                 New version
               </Button>
+              <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95] disabled:scale-100 disabled:opacity-50">
+                <FileText className="size-4" />
+                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                <Layers3 className="size-4" />
+                Versions
+              </Button>
+              {selectedBranch && selectedBranch.reports.length > 0 ? (
+                <>
+                  <Button type="button" variant="outline" onClick={() => setShowRawData(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                    <Braces className="size-4" />
+                    Raw data
+                  </Button>
+                  <Button type="button" variant="outline" onClick={exportToCSV} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                    <Download className="size-4" />
+                    Export
+                  </Button>
+                </>
+              ) : null}
               {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
                 <Button
+                  type="button"
                   onClick={() => setShowEvaluationPanel(true)}
                   disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
+                  className="border-[#9fe870] bg-[#9fe870] text-[#163300] transition hover:scale-[1.05] hover:bg-[#9fe870] active:scale-[0.95] disabled:scale-100 disabled:opacity-80"
                 >
+                  <RotateCcw className={runningBranchId === selectedBranch.branch_id ? 'size-4 animate-spin' : 'size-4'} />
                   {runningBranchId === selectedBranch.branch_id
-                    ? 'Starting...'
+                    ? 'Starting'
                     : selectedBranch.latest_report
                       ? 'Re-evaluate'
                       : 'Run evaluation'}
                 </Button>
               ) : selectedBranch && selectedBranch.requested_evaluation_mode === 'human' ? (
-                <Button variant="outline" disabled>
+                <Button type="button" variant="outline" disabled className="border-white/20 bg-transparent text-white disabled:opacity-50">
                   Awaiting human review
                 </Button>
               ) : null}
             </div>
-          )}
-        >
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <Badge variant="outline">{summary.fileCount} versions</Badge>
-            <Badge variant="outline">{summary.totalReportCount} assessments</Badge>
           </div>
-          <SubmissionsStatsGrid
-            columnsClassName="md:grid-cols-2 xl:grid-cols-4"
-            items={[
-              { label: 'Average score', value: formatScore(versionSummary.averageScore), tone: 'success' },
-              {
-                label: 'Pass rate',
-                value: versionSummary.passPercent,
-              },
-              { label: 'Assessments', value: String(versionSummary.reportCount) },
-              { label: 'Best version', value: summary.best?.branch_name || '-' },
-            ]}
-          />
-        </SubmissionsHero>
+        </div>
+      </section>
+
+      <main className="px-5 py-5 sm:px-8 lg:px-10">
+        <div className="mx-auto w-full max-w-[1760px] space-y-5">
 
         {showAddBranch ? (
           <AddFilePanel
@@ -591,8 +648,18 @@ export default function UserSubmissionDetailsPage({
             />
           </SubmissionDetailDrawer>
         ) : null}
+
+        {showRawData && selectedBranch ? (
+          <SubmissionRawDataModal
+            title={submission.title}
+            branch={selectedBranch}
+            selectedReport={selectedReport}
+            onClose={() => setShowRawData(false)}
+          />
+        ) : null}
       </div>
-    </SubmissionsPageShell>
+      </main>
+    </div>
   )
 }
 

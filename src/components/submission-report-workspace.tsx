@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Download, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, Braces, Copy, Download, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -757,13 +757,11 @@ export function ReportWorkspace({
   selectedReport,
   selectedReportId,
   onReportSelect,
-  viewMode = 'detailed',
 }: {
   branch: BranchPayload
   selectedReport: EvaluationReport | null
   selectedReportId: string | null
   onReportSelect: (reportId: string) => void
-  viewMode?: ReportViewMode
 }) {
   if (branch.reports.length === 0) {
     return (
@@ -780,19 +778,80 @@ export function ReportWorkspace({
   }
 
   return (
-    <SubmissionDetailWorkspace
-      title="Evaluation report"
-      badges={<SubmissionDetailBadgeRow items={[branch.branch_name, reportModeLabel(selectedReport || branch.latest_report), formatBranchStatus(branch.status)]} />}
-      description={viewMode === 'compact'
-        ? 'Compact summary with reviewer scores and shortened notes.'
-        : 'Reviewer scores, rubric details, evidence, and comparison tables for the selected version.'}
-    >
-      <EvaluationResultsView
-        reports={branch.reports}
-        selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
-        onReportSelect={onReportSelect}
-      />
-    </SubmissionDetailWorkspace>
+    <EvaluationResultsView
+      reports={branch.reports}
+      selectedReportId={selectedReportId || selectedReport?.evaluation_id || null}
+      onReportSelect={onReportSelect}
+    />
+  )
+}
+
+export function SubmissionRawDataModal({
+  title,
+  branch,
+  selectedReport,
+  onClose,
+}: {
+  title: string
+  branch: BranchPayload
+  selectedReport: EvaluationReport | null
+  onClose: () => void
+}) {
+  const payload = {
+    submission: {
+      title,
+      selected_version: branch.branch_name,
+      status: branch.status,
+      file_url: branch.file_url,
+      content_type: branch.content_type,
+      source_type: branch.source_type,
+      requested_evaluation_mode: branch.requested_evaluation_mode,
+      request_notes: branch.request_notes,
+    },
+    selected_report: selectedReport,
+    reports: branch.reports,
+  }
+  const json = JSON.stringify(payload, null, 2)
+
+  return (
+    <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[980px]" alignClassName="items-start overflow-y-auto py-8 sm:p-8">
+      <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-[32px] bg-[#fbfcf8]">
+        <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.12)] bg-white p-5 pr-16">
+          <div>
+            <div className="flex items-center gap-2">
+              <Braces className="size-4 text-[#454745]" />
+              <h2 className="text-2xl font-black">Raw data</h2>
+            </div>
+            <p className="mt-1 text-sm font-semibold text-[#454745]">
+              Technical payload for the selected version. It stays out of the main report.
+            </p>
+          </div>
+          <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}>
+            <Copy className="size-4" />
+            Copy
+          </Button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Version</div>
+              <div className="mt-1 text-xl font-black">{branch.branch_name}</div>
+            </div>
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Reports</div>
+              <div className="mt-1 text-xl font-black">{branch.reports.length}</div>
+            </div>
+            <div className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="text-xs font-black uppercase text-[#454745]">Status</div>
+              <div className="mt-1 text-xl font-black capitalize">{branch.status.replace(/_/g, ' ')}</div>
+            </div>
+          </div>
+          <pre className="mt-4 max-h-[520px] overflow-auto rounded-[24px] bg-[#0e0f0c] p-5 text-xs font-semibold leading-relaxed text-white/80">
+            {json}
+          </pre>
+        </div>
+      </div>
+    </SubmissionDetailModal>
   )
 }
 
