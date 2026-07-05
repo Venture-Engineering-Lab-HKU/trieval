@@ -49,14 +49,10 @@ Other Groq candidates worth comparing:
 --provider qwen-qwen3-32b
 ```
 
-The API route is unauthenticated but dev-only:
+The API route is local-development only:
 
 ```text
 POST /api/dev/evaluation-lab
 ```
 
-It is enabled in local development and can be explicitly enabled with:
-
-```text
-EVALUATION_LAB_ENABLED=1
-```
+It is intentionally disabled in production because it scans local PDF directories and would otherwise force the deployment bundle to trace the filesystem lab workspace.

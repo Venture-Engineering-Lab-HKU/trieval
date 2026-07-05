@@ -1,17 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { runEvaluationLab } from '@/lib/evaluation-agent/evaluation-lab'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 function labIsEnabled(): boolean {
-  return process.env.NODE_ENV !== 'production' || process.env.EVALUATION_LAB_ENABLED === '1'
+  return process.env.NODE_ENV !== 'production'
 }
 
 export async function POST(request: NextRequest) {
   if (!labIsEnabled()) {
     return NextResponse.json(
-      { error: 'Evaluation lab is disabled. Set EVALUATION_LAB_ENABLED=1 to enable it.' },
+      { error: 'Evaluation lab is only available in local development.' },
       { status: 404 }
     )
   }
@@ -19,6 +18,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}))
 
   try {
+    const { runEvaluationLab } = await import('@/lib/evaluation-agent/evaluation-lab')
     const result = await runEvaluationLab({
       paths: Array.isArray(body.paths) ? body.paths : undefined,
       directory: typeof body.directory === 'string' ? body.directory : undefined,
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   if (!labIsEnabled()) {
     return NextResponse.json(
-      { error: 'Evaluation lab is disabled. Set EVALUATION_LAB_ENABLED=1 to enable it.' },
+      { error: 'Evaluation lab is only available in local development.' },
       { status: 404 }
     )
   }
