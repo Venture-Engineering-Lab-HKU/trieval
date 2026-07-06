@@ -32,6 +32,7 @@ const baseUserNavItems = [
   { href: '/user/submissions', label: 'Submissions' },
   { href: '/user/teams', label: 'Teams' },
   { href: '/user/reviews', label: 'Reviews' },
+  { href: '/user/evaluation-profiles', label: 'Profiles' },
   { href: '/user/settings', label: 'Settings' },
 ] as const
 

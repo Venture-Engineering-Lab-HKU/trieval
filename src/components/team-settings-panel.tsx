@@ -43,6 +43,8 @@ import type {
 
 export type TeamSettingsTab = 'workflow' | 'rubric' | 'prompt'
 
+const SYSTEM_PROFILE_ID = 'venture-pitch-review'
+
 export type TeamSettingsCohort = {
   cohort_id: string
   name: string
@@ -55,6 +57,32 @@ export type TeamSettingsCohort = {
 type RubricCopySource = {
   cohort_id: string
   name: string
+}
+
+type EvaluationProfileOption = {
+  profile_id: string
+  name: string
+  description?: string | null
+  purpose?: string | null
+  rubric_version_id?: string | null
+  prompt_version_id?: string | null
+  judge_selection: 'random' | 'manual'
+  default_system_judge_ids: string[]
+  default_custom_judge_ids: string[]
+  source_type: 'system' | 'custom'
+}
+
+const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
+  profile_id: SYSTEM_PROFILE_ID,
+  name: 'Venture Pitch Review',
+  description: 'Default review setup for startup pitch decks.',
+  purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
+  rubric_version_id: null,
+  prompt_version_id: null,
+  judge_selection: 'random',
+  default_system_judge_ids: [],
+  default_custom_judge_ids: [],
+  source_type: 'system',
 }
 
 type InstructionSection = 'evaluator' | 'guidance'
@@ -147,6 +175,9 @@ export function TeamSettingsPanel({
   const [lockedEvaluationMode, setLockedEvaluationMode] = useState<'ai' | 'human' | 'hybrid'>('ai')
   const [submissionOpensAt, setSubmissionOpensAt] = useState('')
   const [submissionClosesAt, setSubmissionClosesAt] = useState('')
+  const [profiles, setProfiles] = useState<EvaluationProfileOption[]>([DEFAULT_PROFILE_OPTION])
+  const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
+  const [savingProfile, setSavingProfile] = useState(false)
   const selectedTab = activeTab ?? tab
 
   const selectTab = (nextTab: TeamSettingsTab) => {
@@ -176,16 +207,19 @@ export function TeamSettingsPanel({
       setCopySourceCohortId('')
       setPromptTemplate('')
       setGuidancePrompt('')
+      setProfiles([DEFAULT_PROFILE_OPTION])
+      setSelectedProfileId(SYSTEM_PROFILE_ID)
       return
     }
 
     const loadSettings = async () => {
       setLoading(true)
       try {
-        const [settingsRes, groupsRes, cohortsRes] = await Promise.all([
+        const [settingsRes, groupsRes, cohortsRes, profilesRes] = await Promise.all([
           authFetch(`/api/cohorts/${cohort.cohort_id}/settings`),
           authFetch(`/api/cohorts/${cohort.cohort_id}/rubric-groups`),
           authFetch('/api/cohorts?status=active'),
+          authFetch('/api/user/evaluation-profiles'),
         ])
 
         if (!settingsRes.ok) throw new Error('Failed to load team settings')
@@ -194,6 +228,7 @@ export function TeamSettingsPanel({
         setMetrics(settings.evaluation_metrics ?? [])
         setPromptTemplate(settings.evaluation_prompt_template ?? '')
         setGuidancePrompt(settings.guidance_prompt ?? '')
+        setSelectedProfileId(settings.evaluation_profile_id || SYSTEM_PROFILE_ID)
 
         if (groupsRes.ok) {
           const { groups } = await groupsRes.json()
@@ -224,6 +259,14 @@ export function TeamSettingsPanel({
         } else {
           setRubricCopySources([])
           setCopySourceCohortId('')
+        }
+
+        if (profilesRes.ok) {
+          const profilesPayload = await profilesRes.json()
+          const nextProfiles = (profilesPayload.profiles || []) as EvaluationProfileOption[]
+          setProfiles(nextProfiles.length ? nextProfiles : [DEFAULT_PROFILE_OPTION])
+        } else {
+          setProfiles([DEFAULT_PROFILE_OPTION])
         }
       } catch (error) {
         console.error(error)
@@ -258,6 +301,7 @@ export function TeamSettingsPanel({
   const totalWeight = rubricWeightTotal(metrics)
   const weightIsValid = Math.abs(totalWeight - 100) <= 0.01
   const activeRubricGroup = rubricGroups.find((group) => group.group_id === activeRubricGroupId)
+  const activeProfile = profiles.find((profile) => profile.profile_id === selectedProfileId) || profiles[0]
 
   const instructionSections = useMemo(() => [
     {
@@ -304,6 +348,39 @@ export function TeamSettingsPanel({
       toast.error(error instanceof Error ? error.message : 'Failed to save submission rules')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const saveTeamProfile = async () => {
+    if (!cohort) return
+    setSavingProfile(true)
+    try {
+      const useSystemProfile = selectedProfileId === SYSTEM_PROFILE_ID
+      const res = await authFetch(`/api/cohorts/${cohort.cohort_id}/settings`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          evaluation_profile_id: useSystemProfile ? null : selectedProfileId,
+          ...(useSystemProfile ? {
+            evaluation_metrics: null,
+            evaluation_prompt_template: null,
+            visual_analysis_prompt_template: null,
+            guidance_prompt: null,
+            active_rubric_group_id: null,
+          } : {}),
+        }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Failed to save team profile')
+      if (useSystemProfile) {
+        setSource('system')
+        setActiveRubricGroupId(null)
+      }
+      toast.success('Team profile saved')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to save team profile')
+    } finally {
+      setSavingProfile(false)
     }
   }
 
@@ -758,6 +835,66 @@ export function TeamSettingsPanel({
         </div>
       ) : selectedTab === 'workflow' ? (
         <div className="space-y-5">
+          <section className="rounded-[24px] bg-[#0e0f0c] p-5 text-white">
+            <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">
+                  <SlidersHorizontal className="size-4" />
+                  Evaluation profile
+                </div>
+                <h3 className="mt-3 text-3xl font-black tracking-tight">
+                  {activeProfile?.name || 'Venture Pitch Review'}
+                </h3>
+                <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+                  Team submissions use this fixed profile. Submitters can choose the evaluation type only when team rules allow it.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <select
+                  value={selectedProfileId}
+                  onChange={(event) => setSelectedProfileId(event.target.value)}
+                  className="h-11 min-w-[260px] rounded-full border border-white/20 bg-white px-4 text-sm font-black text-[#0e0f0c]"
+                  aria-label="Select evaluation profile"
+                >
+                  {profiles.map((profile) => (
+                    <option key={profile.profile_id} value={profile.profile_id}>
+                      {profile.name}
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  type="button"
+                  onClick={saveTeamProfile}
+                  disabled={savingProfile}
+                  className="bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]"
+                >
+                  {savingProfile ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                  Save profile
+                </Button>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-2 md:grid-cols-3">
+              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+                <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Rubric</span>
+                <span className="mt-1 block text-lg font-black">
+                  {activeProfile?.rubric_version_id ? 'Custom rubric' : 'Venture Pitch Review'}
+                </span>
+              </div>
+              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+                <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Instructions</span>
+                <span className="mt-1 block text-lg font-black">
+                  {activeProfile?.prompt_version_id ? 'Custom instructions' : 'Default instructions'}
+                </span>
+              </div>
+              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+                <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Judges</span>
+                <span className="mt-1 block text-lg font-black">
+                  {activeProfile?.judge_selection === 'manual' ? 'Fixed group' : 'Auto-selected'}
+                </span>
+              </div>
+            </div>
+          </section>
+
           <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
             <h3 className="text-lg font-black">Evaluation mode</h3>
             <p className="mt-1 text-sm font-semibold text-[#454745]">

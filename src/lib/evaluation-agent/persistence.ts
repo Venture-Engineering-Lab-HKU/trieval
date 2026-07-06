@@ -37,6 +37,7 @@ export async function createEvaluationJob(input: {
   payload: StartEvaluationInput
   settings: EffectiveEvaluationSettings
   selectedJudgeIds: string[]
+  profileSnapshot?: Record<string, unknown>
 }): Promise<string> {
   const reviewerProvider = resolveReviewerProvider(input.settings.default_llm_provider)
   const reviewerEngine = resolveProductionReviewerEngine()
@@ -55,6 +56,8 @@ export async function createEvaluationJob(input: {
       selected_judge_ids: input.selectedJudgeIds,
       avoid_previous_judges: input.payload.avoidPreviousJudges,
       user_notes: input.payload.userNotes || null,
+      evaluation_profile_id: input.payload.evaluationProfileId || null,
+      evaluation_profile_snapshot: input.profileSnapshot || {},
       rubric_snapshot: {
         metrics: input.settings.evaluation_metrics,
         rejection_reasons: input.settings.rejection_reasons,
@@ -106,6 +109,9 @@ export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promi
     selected_judge_ids: stringArray(data.selected_judge_ids),
     avoid_previous_judges: Boolean(data.avoid_previous_judges),
     user_notes: data.user_notes,
+    prompt_snapshot: data.prompt_snapshot,
+    evaluation_profile_id: data.evaluation_profile_id,
+    evaluation_profile_snapshot: jsonObject(data.evaluation_profile_snapshot),
     rubric_snapshot: data.rubric_snapshot,
   }
 }

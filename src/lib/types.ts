@@ -170,6 +170,24 @@ export interface AdminEvaluationSettings {
   updated_at: string
 }
 
+export interface EvaluationProfile {
+  profile_id: string
+  owner_user_id: string
+  name: string
+  description?: string | null
+  purpose?: string | null
+  rubric_version_id?: string | null
+  prompt_version_id?: string | null
+  judge_selection: 'random' | 'manual'
+  default_system_judge_ids: string[]
+  default_custom_judge_ids: string[]
+  status: 'draft' | 'active' | 'archived'
+  is_default: boolean
+  source_profile_id?: string | null
+  created_at: string
+  updated_at: string
+}
+
 export interface Evaluation {
   evaluation_id: string
   assignment_id: string
@@ -345,6 +363,7 @@ export interface CohortEvaluationSettings {
   default_llm_provider: LLMProvider | null
   guidance_prompt: string | null
   active_rubric_group_id: string | null
+  evaluation_profile_id: string | null
   updated_at: string
 }
 

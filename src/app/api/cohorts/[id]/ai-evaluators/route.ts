@@ -161,6 +161,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       .select('custom_judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, authoring_mode, prompt_override, status, is_default_pool, display_order, persona_type, updated_at')
       .eq('owner_user_id', auth.user.id)
       .neq('status', 'archived')
+      .eq('is_default_pool', true)
       .order('is_default_pool', { ascending: false })
       .order('display_order', { ascending: true, nullsFirst: false })
       .order('updated_at', { ascending: false }),

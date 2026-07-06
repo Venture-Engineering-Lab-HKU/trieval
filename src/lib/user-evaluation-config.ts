@@ -49,6 +49,7 @@ export type CustomJudge = {
   custom_judge_id: string
   owner_user_id: string
   team_id?: string | null
+  evaluation_profile_id?: string | null
   source_judge_id?: string | null
   name: string
   role_label?: string | null
@@ -106,8 +107,8 @@ export function getVirtualSystemRubric(ownerUserId: string): RubricVersion {
     owner_user_id: ownerUserId,
     team_id: null,
     source_type: 'system',
-    name: 'System default rubric',
-    description: 'Balanced venture evaluation rubric maintained by the platform.',
+    name: 'Venture Pitch Review rubric',
+    description: 'Default pitch-deck scoring rubric maintained by the platform.',
     metrics: defaults.evaluation_metrics,
     rejection_reasons: [],
     status: 'active',
@@ -124,7 +125,7 @@ export function getVirtualSystemPrompt(ownerUserId: string): PromptVersion {
     owner_user_id: ownerUserId,
     team_id: null,
     source_type: 'system',
-    name: 'System default prompt',
+    name: 'Venture Pitch Review instructions',
     description: 'Default reviewer instructions maintained by the platform.',
     prompt_template: defaults.evaluation_prompt_template,
     visual_prompt_template: defaults.visual_analysis_prompt_template,
@@ -166,7 +167,7 @@ export async function listUserEvaluationConfiguration(input: {
       .from('judges')
       .select('judge_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, current_workload, traits, status, is_default_pool, display_order, persona_type')
       .neq('status', 'archived')
-      .order('is_default_pool', { ascending: false })
+      .eq('is_default_pool', true)
       .order('display_order', { ascending: true, nullsFirst: false })
       .order('judge_id', { ascending: true }),
   ])
@@ -232,15 +233,36 @@ export async function upsertGlobalPreferences(input: {
   ownerUserId: string
   updates: Partial<EvaluationPreferences>
 }) {
+  const useSystemRubric = input.updates.default_rubric_version_id === SYSTEM_RUBRIC_ID
+  const useSystemPrompt = input.updates.default_prompt_version_id === SYSTEM_PROMPT_ID
+
+  if (useSystemRubric) {
+    const { error } = await input.db
+      .from('evaluation_rubric_versions')
+      .update({ is_default: false })
+      .eq('owner_user_id', input.ownerUserId)
+      .is('team_id', null)
+    if (error) throw new Error(error.message)
+  }
+
+  if (useSystemPrompt) {
+    const { error } = await input.db
+      .from('evaluation_prompt_versions')
+      .update({ is_default: false })
+      .eq('owner_user_id', input.ownerUserId)
+      .is('team_id', null)
+    if (error) throw new Error(error.message)
+  }
+
   const row = {
     team_id: null,
     owner_user_id: input.ownerUserId,
     default_rubric_version_id:
-      input.updates.default_rubric_version_id === SYSTEM_RUBRIC_ID
+      useSystemRubric
         ? null
         : input.updates.default_rubric_version_id,
     default_prompt_version_id:
-      input.updates.default_prompt_version_id === SYSTEM_PROMPT_ID
+      useSystemPrompt
         ? null
         : input.updates.default_prompt_version_id,
     advanced_research_default: Boolean(input.updates.advanced_research_default),
@@ -281,7 +303,7 @@ export async function createRubricVersion(input: {
   metrics: EvaluationMetric[]
   rejectionReasons?: string[]
   makeDefault?: boolean
-}) {
+}): Promise<RubricVersion> {
   const validation = validateMetrics(input.metrics)
   if (!validation.valid) throw new Error(validation.errors.join(', '))
 
@@ -293,7 +315,7 @@ export async function createRubricVersion(input: {
       .is('team_id', null)
   }
 
-  const { error } = await input.db.from('evaluation_rubric_versions').insert({
+  const { data, error } = await input.db.from('evaluation_rubric_versions').insert({
     owner_user_id: input.ownerUserId,
     team_id: null,
     source_type: 'custom',
@@ -303,9 +325,10 @@ export async function createRubricVersion(input: {
     rejection_reasons: input.rejectionReasons || [],
     status: 'active',
     is_default: Boolean(input.makeDefault),
-  })
+  }).select('*').single()
 
   if (error) throw new Error(error.message)
+  return data as RubricVersion
 }
 
 export async function updateRubricVersion(input: {
@@ -355,7 +378,7 @@ export async function createPromptVersion(input: {
   visualPromptTemplate?: string | null
   guidancePrompt?: string
   makeDefault?: boolean
-}) {
+}): Promise<PromptVersion> {
   const promptValidation = validatePromptTemplate(input.promptTemplate)
   if (!promptValidation.valid) throw new Error(promptValidation.errors.join(', '))
   if (input.visualPromptTemplate) {
@@ -371,7 +394,7 @@ export async function createPromptVersion(input: {
       .is('team_id', null)
   }
 
-  const { error } = await input.db.from('evaluation_prompt_versions').insert({
+  const { data, error } = await input.db.from('evaluation_prompt_versions').insert({
     owner_user_id: input.ownerUserId,
     team_id: null,
     source_type: 'custom',
@@ -382,9 +405,10 @@ export async function createPromptVersion(input: {
     guidance_prompt: input.guidancePrompt || '',
     status: 'active',
     is_default: Boolean(input.makeDefault),
-  })
+  }).select('*').single()
 
   if (error) throw new Error(error.message)
+  return data as PromptVersion
 }
 
 export async function updatePromptVersion(input: {

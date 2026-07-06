@@ -92,6 +92,7 @@ export async function GET(request: NextRequest) {
       .select('custom_judge_id, owner_user_id, name, role_label, title, firm, expertise, personality, investment_strategy, years_in_vc, traits, is_default_pool, display_order, persona_type')
       .in('owner_user_id', customJudgeOwnerIds)
       .neq('status', 'archived')
+      .eq('is_default_pool', true)
       .order('is_default_pool', { ascending: false })
       .order('display_order', { ascending: true, nullsFirst: false })
       .order('updated_at', { ascending: false })

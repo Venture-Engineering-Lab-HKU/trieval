@@ -146,6 +146,7 @@ type EffectiveSettings = {
   default_llm_provider: LLMProvider | null
   guidance_prompt: string | null
   active_rubric_group_id: string | null
+  evaluation_profile_id: string | null
   /**
    * Indicates where each value was sourced from.
    * 'cohort' = the cohort has an explicit override for this field.
@@ -194,7 +195,8 @@ export async function getEffectiveCohortSettings(
     coh?.visual_analysis_prompt_template ||
     coh?.default_llm_provider ||
     coh?.guidance_prompt ||
-    coh?.active_rubric_group_id
+    coh?.active_rubric_group_id ||
+    coh?.evaluation_profile_id
   )
 
   return {
@@ -209,6 +211,7 @@ export async function getEffectiveCohortSettings(
       coh?.guidance_prompt ?? sys?.guidance_prompt ?? defaults.guidance_prompt ?? null,
     active_rubric_group_id:
       hasLegacyMetrics ? null : coh?.active_rubric_group_id ?? sys?.active_rubric_group_id ?? null,
+    evaluation_profile_id: coh?.evaluation_profile_id ?? null,
     _source: hasCohortOverride ? 'cohort' : 'system',
   }
 }

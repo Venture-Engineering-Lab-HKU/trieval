@@ -5,7 +5,8 @@ import {
   type EffectiveEvaluationSettings,
 } from '@/lib/settings-manager'
 import { getUserEffectiveEvaluationSettings } from '@/lib/user-evaluation-config'
-import type { Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
+import { resolveEvaluationProfileRuntime } from '@/lib/evaluation-profiles'
+import type { EvaluationMetric, Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
 import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
@@ -27,6 +28,7 @@ import {
   runGeminiDirectPdfLab,
   type GeminiDirectJudge,
   type GeminiDirectLabResult,
+  type GeminiDirectRubric,
   type GeminiDirectReviewRow,
 } from './gemini-direct-pdf-lab'
 import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
@@ -102,6 +104,37 @@ async function getAgentEvaluationSettings(
     ownerUserId,
     teamId,
   })
+}
+
+function directRubricsFromEvaluationMetrics(metrics: EvaluationMetric[]): GeminiDirectRubric[] {
+  if (!metrics.length) return GEMINI_DIRECT_RUBRICS
+  const defaultIds = new Set(GEMINI_DIRECT_RUBRICS.map((rubric) => rubric.id))
+  const metricIds = new Set(metrics.map((metric) => metric.id))
+  const defaultMatches = GEMINI_DIRECT_RUBRICS.filter((rubric) => metricIds.has(rubric.id)).length
+  if (defaultMatches === GEMINI_DIRECT_RUBRICS.length && metrics.length === GEMINI_DIRECT_RUBRICS.length) {
+    return GEMINI_DIRECT_RUBRICS
+  }
+
+  return metrics.map((metric) => {
+    const subcriteria = metric.subcriteria?.length ? metric.subcriteria : [{
+      id: metric.id,
+      name: metric.name,
+      weight: 100,
+      description: metric.description,
+    }]
+
+    return {
+      id: metric.id || metric.name.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+      name: metric.name,
+      purpose: metric.description,
+      criteria: subcriteria.map((criterion) => ({
+        id: criterion.id || criterion.name.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+        name: criterion.name,
+        weight: Number(criterion.weight ?? Math.round(100 / subcriteria.length)),
+        description: criterion.description || metric.description,
+      })),
+    }
+  }).filter((rubric) => rubric.id && !defaultIds.has(`legacy_${rubric.id}`))
 }
 
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
@@ -433,6 +466,7 @@ async function runDirectLabProductionPipeline(input: {
   material: GeminiProductionReviewMaterial
   judges: Judge[]
   evaluationDepth: EvaluationDepth
+  settings: EffectiveEvaluationSettings
 }): Promise<{
   result: GeminiDirectLabResult
   reviewerEvaluations: ReviewerEvaluationResult[]
@@ -444,7 +478,7 @@ async function runDirectLabProductionPipeline(input: {
     fileName: input.material.fileName,
     mimeType: input.material.mimeType,
     runMode: input.evaluationDepth === 'detailed' ? 'full' : 'fast',
-    rubrics: GEMINI_DIRECT_RUBRICS,
+    rubrics: directRubricsFromEvaluationMetrics(input.settings.evaluation_metrics),
     judges: directJudges,
   })
   const reviewerEvaluations = directRowsToReviewerEvaluations({
@@ -465,13 +499,24 @@ export async function startEvaluationJob(input: {
   payload: StartEvaluationInput
 }): Promise<string> {
   const deck = await getDeckForEvaluation(input.db, input.payload.deckId)
-  const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+  const profileRuntime = await resolveEvaluationProfileRuntime({
+    db: input.db,
+    ownerUserId: deck.submitted_by_user_id,
+    teamId: deck.team_id,
+    cohortId: deck.cohort_id,
+    explicitProfileId: input.payload.evaluationProfileId,
+  })
+  const settings = profileRuntime?.settings
+    ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+  const reviewerSelection = profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
+  const requestedJudgeIds = profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
   const judges = await selectReviewers({
     db: input.db,
     teamId: deck.team_id,
     cohortId: deck.cohort_id ?? null,
-    mode: input.payload.reviewerSelection,
-    requestedJudgeIds: input.payload.requestedJudgeIds,
+    mode: reviewerSelection,
+    requestedJudgeIds,
+    candidateJudgeIds: profileRuntime?.candidateJudgeIds,
     avoidPreviousJudges: input.payload.avoidPreviousJudges,
   })
   const jobId = await createEvaluationJob({
@@ -480,9 +525,13 @@ export async function startEvaluationJob(input: {
       ...input.payload,
       teamId: deck.team_id,
       cohortId: deck.cohort_id ?? null,
+      evaluationProfileId: profileRuntime?.profile.source_type === 'custom' ? profileRuntime.profile.profile_id : null,
+      reviewerSelection,
+      requestedJudgeIds,
     },
     settings,
     selectedJudgeIds: judges.map((judge) => judge.judge_id),
+    profileSnapshot: profileRuntime?.snapshot,
   })
 
   await incrementReviewerWorkloads(input.db, judges)
@@ -511,7 +560,25 @@ export async function runEvaluationJob(input: {
 
     const deck = await getDeckForEvaluation(input.db, job.deck_id)
     await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
-    const settings = await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+    const profileRuntime = await resolveEvaluationProfileRuntime({
+      db: input.db,
+      ownerUserId: deck.submitted_by_user_id,
+      teamId: deck.team_id,
+      cohortId: deck.cohort_id,
+      explicitProfileId: job.evaluation_profile_id,
+    })
+    const liveSettings = profileRuntime?.settings
+      ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+    const settings = {
+      ...liveSettings,
+      evaluation_metrics: Array.isArray(job.rubric_snapshot?.metrics) && job.rubric_snapshot.metrics.length > 0
+        ? job.rubric_snapshot.metrics
+        : liveSettings.evaluation_metrics,
+      rejection_reasons: Array.isArray(job.rubric_snapshot?.rejection_reasons)
+        ? job.rubric_snapshot.rejection_reasons
+        : liveSettings.rejection_reasons,
+      evaluation_prompt_template: job.prompt_snapshot || liveSettings.evaluation_prompt_template,
+    }
     const judges = await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids)
 
     await updateJobProgress({
@@ -583,6 +650,7 @@ export async function runEvaluationJob(input: {
         material: directReviewMaterial,
         judges,
         evaluationDepth: job.evaluation_depth,
+        settings,
       })
       directLabResult = directRun.result
       reviewerEvaluations = directRun.reviewerEvaluations

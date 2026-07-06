@@ -72,6 +72,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     default_llm_provider,
     guidance_prompt,
     active_rubric_group_id,
+    evaluation_profile_id,
   } = body
 
   if (auth.role === 'admin') {
@@ -120,6 +121,26 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     }
   }
 
+  if (evaluation_profile_id) {
+    const { data: profile, error: profileError } = await auth.supabase
+      .from('evaluation_profiles')
+      .select('profile_id, owner_user_id')
+      .eq('profile_id', evaluation_profile_id)
+      .neq('status', 'archived')
+      .maybeSingle()
+
+    if (profileError || !profile) {
+      return NextResponse.json({ error: 'Evaluation profile not found' }, { status: 404 })
+    }
+
+    if (auth.role !== 'super_admin' && profile.owner_user_id !== auth.user.id) {
+      return NextResponse.json(
+        { error: 'Team admins can only assign profiles they own' },
+        { status: 403 }
+      )
+    }
+  }
+
   const upsertPayload: Record<string, unknown> = {
     cohort_id: id,
     updated_at: new Date().toISOString(),
@@ -131,6 +152,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   if (default_llm_provider !== undefined) upsertPayload.default_llm_provider = default_llm_provider
   if (guidance_prompt !== undefined) upsertPayload.guidance_prompt = guidance_prompt
   if (active_rubric_group_id !== undefined) upsertPayload.active_rubric_group_id = active_rubric_group_id
+  if (evaluation_profile_id !== undefined) upsertPayload.evaluation_profile_id = evaluation_profile_id || null
 
   const { data, error } = await auth.supabase
     .from('cohort_evaluation_settings')

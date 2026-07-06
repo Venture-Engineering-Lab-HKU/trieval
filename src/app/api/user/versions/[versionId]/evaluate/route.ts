@@ -77,6 +77,7 @@ export async function POST(
         requestedJudgeIds: stringArray(body.judge_ids),
         avoidPreviousJudges: Boolean(body.avoid_previous_judges),
         userNotes: typeof body.user_notes === 'string' ? body.user_notes.trim() : null,
+        evaluationProfileId: typeof body.evaluation_profile_id === 'string' ? body.evaluation_profile_id : null,
       },
     })
 

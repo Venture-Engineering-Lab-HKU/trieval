@@ -227,11 +227,13 @@ export async function selectReviewers(input: {
   cohortId?: string | null
   mode: ReviewerSelectionMode
   requestedJudgeIds?: string[]
+  candidateJudgeIds?: string[]
   avoidPreviousJudges?: boolean
   count?: number
 }): Promise<Judge[]> {
   const count = input.count || DEFAULT_REVIEWER_COUNT
   const requestedJudgeIds = Array.from(new Set(input.requestedJudgeIds || [])).filter(Boolean)
+  const candidateJudgeIds = Array.from(new Set(input.candidateJudgeIds || [])).filter(Boolean)
 
   if (input.mode === 'manual') {
     if (requestedJudgeIds.length !== count) {
@@ -326,11 +328,32 @@ export async function selectReviewers(input: {
     ? await customQuery
     : { data: [], error: null }
 
-  if (error || customError || !data) {
+  const candidateCustomIds = candidateJudgeIds
+    .filter((id) => id.startsWith('custom:'))
+    .map((id) => id.replace(/^custom:/, ''))
+
+  const { data: candidateCustomData, error: candidateCustomError } = candidateCustomIds.length > 0
+    ? await input.db
+        .from('custom_judges')
+        .select('*')
+        .in('custom_judge_id', candidateCustomIds)
+        .neq('status', 'archived')
+    : { data: [], error: null }
+
+  if (error || customError || candidateCustomError || !data) {
     throw new EvaluationAgentError('Failed to load reviewers', 'Reviewers are unavailable right now')
   }
 
-  const scopedCustomData = ((customData || []) as Record<string, unknown>[])
+  const customRowsById = new Map<string, Record<string, unknown>>()
+  for (const row of [
+    ...((customData || []) as Record<string, unknown>[]),
+    ...((candidateCustomData || []) as Record<string, unknown>[]),
+  ]) {
+    const id = typeof row.custom_judge_id === 'string' ? row.custom_judge_id : null
+    if (id) customRowsById.set(id, row)
+  }
+
+  const scopedCustomData = Array.from(customRowsById.values())
     .filter((judge) => customJudgeIsAllowed(judge, customOwnerIds, input.cohortId))
 
   const allReviewers = [
@@ -338,7 +361,12 @@ export async function selectReviewers(input: {
     ...scopedCustomData.map((judge) => normalizeCustomJudge(judge)),
   ]
 
-  const available = allReviewers.filter((judge) => !previousJudgeIds.has(judge.judge_id))
+  const candidateSet = new Set(candidateJudgeIds)
+  const candidateReviewers = candidateSet.size > 0
+    ? allReviewers.filter((judge) => candidateSet.has(judge.judge_id))
+    : allReviewers
+
+  const available = candidateReviewers.filter((judge) => !previousJudgeIds.has(judge.judge_id))
   if (input.avoidPreviousJudges && available.length < count) {
     throw new EvaluationAgentError(
       'Not enough fresh reviewers are available',
@@ -347,7 +375,7 @@ export async function selectReviewers(input: {
     )
   }
 
-  const candidatePool = input.avoidPreviousJudges ? available : allReviewers
+  const candidatePool = input.avoidPreviousJudges ? available : candidateReviewers
   const selected = selectCohortAwareReviewers(candidatePool, count, input.cohortId)
 
   if (selected.length < count) {

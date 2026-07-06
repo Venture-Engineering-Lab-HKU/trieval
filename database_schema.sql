@@ -77,6 +77,28 @@ CREATE TABLE public.assignments (
   CONSTRAINT assignments_assigned_by_user_id_fkey FOREIGN KEY (assigned_by_user_id) REFERENCES auth.users(id),
   CONSTRAINT assignments_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
 );
+CREATE TABLE public.evaluation_profiles (
+  profile_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  owner_user_id uuid NOT NULL,
+  name text NOT NULL,
+  description text,
+  purpose text,
+  rubric_version_id uuid,
+  prompt_version_id uuid,
+  judge_selection text NOT NULL DEFAULT 'random'::text CHECK (judge_selection = ANY (ARRAY['random'::text, 'manual'::text])),
+  default_system_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  default_custom_judge_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['draft'::text, 'active'::text, 'archived'::text])),
+  is_default boolean NOT NULL DEFAULT false,
+  source_profile_id uuid,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT evaluation_profiles_pkey PRIMARY KEY (profile_id),
+  CONSTRAINT evaluation_profiles_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
+  CONSTRAINT evaluation_profiles_rubric_version_id_fkey FOREIGN KEY (rubric_version_id) REFERENCES public.evaluation_rubric_versions(rubric_version_id),
+  CONSTRAINT evaluation_profiles_prompt_version_id_fkey FOREIGN KEY (prompt_version_id) REFERENCES public.evaluation_prompt_versions(prompt_version_id),
+  CONSTRAINT evaluation_profiles_source_profile_id_fkey FOREIGN KEY (source_profile_id) REFERENCES public.evaluation_profiles(profile_id)
+);
 CREATE TABLE public.cohort_evaluation_settings (
   settings_id uuid NOT NULL DEFAULT gen_random_uuid(),
   cohort_id uuid NOT NULL UNIQUE,
@@ -86,10 +108,12 @@ CREATE TABLE public.cohort_evaluation_settings (
   default_llm_provider character varying,
   guidance_prompt text,
   active_rubric_group_id uuid,
+  evaluation_profile_id uuid,
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT cohort_evaluation_settings_pkey PRIMARY KEY (settings_id),
   CONSTRAINT cohort_evaluation_settings_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id),
-  CONSTRAINT cohort_evaluation_settings_active_rubric_group_id_fkey FOREIGN KEY (active_rubric_group_id) REFERENCES public.rubric_groups(group_id)
+  CONSTRAINT cohort_evaluation_settings_active_rubric_group_id_fkey FOREIGN KEY (active_rubric_group_id) REFERENCES public.rubric_groups(group_id),
+  CONSTRAINT cohort_evaluation_settings_evaluation_profile_id_fkey FOREIGN KEY (evaluation_profile_id) REFERENCES public.evaluation_profiles(profile_id)
 );
 CREATE TABLE public.cohort_members (
   cohort_member_id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -147,6 +171,7 @@ CREATE TABLE public.custom_judges (
   custom_judge_id uuid NOT NULL DEFAULT gen_random_uuid(),
   owner_user_id uuid NOT NULL,
   team_id uuid,
+  evaluation_profile_id uuid,
   source_judge_id character varying,
   name text NOT NULL,
   role_label text,
@@ -168,6 +193,7 @@ CREATE TABLE public.custom_judges (
   CONSTRAINT custom_judges_pkey PRIMARY KEY (custom_judge_id),
   CONSTRAINT custom_judges_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES auth.users(id),
   CONSTRAINT custom_judges_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
+  CONSTRAINT custom_judges_evaluation_profile_id_fkey FOREIGN KEY (evaluation_profile_id) REFERENCES public.evaluation_profiles(profile_id),
   CONSTRAINT custom_judges_source_judge_id_fkey FOREIGN KEY (source_judge_id) REFERENCES public.judges(judge_id)
 );
 CREATE TABLE public.deck_ocr_pages (
@@ -269,6 +295,8 @@ CREATE TABLE public.evaluation_jobs (
   user_notes text,
   rubric_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
   prompt_snapshot text,
+  evaluation_profile_id uuid,
+  evaluation_profile_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
   model_snapshot jsonb NOT NULL DEFAULT '{}'::jsonb,
   error_message text,
   started_at timestamp with time zone,
@@ -280,7 +308,8 @@ CREATE TABLE public.evaluation_jobs (
   CONSTRAINT evaluation_jobs_deck_id_fkey FOREIGN KEY (deck_id) REFERENCES public.decks(deck_id),
   CONSTRAINT evaluation_jobs_team_id_fkey FOREIGN KEY (team_id) REFERENCES public.teams(team_id),
   CONSTRAINT evaluation_jobs_created_by_user_id_fkey FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id),
-  CONSTRAINT evaluation_jobs_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id)
+  CONSTRAINT evaluation_jobs_cohort_id_fkey FOREIGN KEY (cohort_id) REFERENCES public.cohorts(cohort_id),
+  CONSTRAINT evaluation_jobs_evaluation_profile_id_fkey FOREIGN KEY (evaluation_profile_id) REFERENCES public.evaluation_profiles(profile_id)
 );
 CREATE TABLE public.evaluation_prompt_versions (
   prompt_version_id uuid NOT NULL DEFAULT gen_random_uuid(),

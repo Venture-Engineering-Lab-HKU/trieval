@@ -31,6 +31,7 @@ export type StartEvaluationInput = {
   requestedJudgeIds: string[]
   avoidPreviousJudges: boolean
   userNotes?: string | null
+  evaluationProfileId?: string | null
 }
 
 export type DeckEvidence = {
@@ -152,6 +153,9 @@ export type EvaluationJobSnapshot = {
   selected_judge_ids: string[]
   avoid_previous_judges: boolean
   user_notes?: string | null
+  prompt_snapshot?: string | null
+  evaluation_profile_id?: string | null
+  evaluation_profile_snapshot?: Record<string, unknown>
   rubric_snapshot?: {
     metrics?: EvaluationMetric[]
     rejection_reasons?: string[]
