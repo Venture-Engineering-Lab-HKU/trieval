@@ -4,17 +4,17 @@ import { useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { MetricCard } from '@/components/metric-card'
-import { WeightValidator } from '@/components/weight-validator'
-import { PromptEditor } from '@/components/prompt-editor'
-import { RubricGroupSelector } from '@/components/rubric-group-selector'
-import { RubricJsonImporter } from '@/components/rubric-json-importer'
+import { MetricCard } from '@/components/settings/metric-card'
+import { WeightValidator } from '@/components/settings/weight-validator'
+import { PromptEditor } from '@/components/settings/prompt-editor'
+import { RubricGroupSelector } from '@/components/settings/rubric-group-selector'
+import { RubricJsonImporter } from '@/components/settings/rubric-json-importer'
 import { Textarea } from '@/components/ui/textarea'
 import { EvaluationMetric, RubricGroup } from '@/lib/types'
 import { authFetch } from '@/lib/api-client'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   SettingsHero,
   SettingsPageShell,
@@ -23,7 +23,7 @@ import {
   SettingsSidebarButton,
   SettingsSurface,
   SettingsWorkspace,
-} from '@/components/settings-shell'
+} from '@/components/settings/settings-shell'
 import { toast } from 'sonner'
 import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
 

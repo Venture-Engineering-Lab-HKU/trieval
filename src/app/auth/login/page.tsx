@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { ROLE_HOME_ROUTE } from '@/lib/auth'
 import { toast } from 'sonner'
 

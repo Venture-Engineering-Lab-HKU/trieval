@@ -21,9 +21,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
-import { PageLoader } from '@/components/page-loader'
-import { CohortMemberTable } from '@/components/cohort-member-table'
-import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/team-settings-panel'
+import { PageLoader } from '@/components/layout/page-loader'
+import { CohortMemberTable } from '@/components/teams/cohort-member-table'
+import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/teams/team-settings-panel'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
@@ -32,7 +32,7 @@ import {
   TeamManagementSection,
   TeamManagementShell,
   TeamManagementStats,
-} from '@/components/team-management'
+} from '@/components/teams/team-management'
 
 type Tab = 'overview' | 'people' | 'setup' | 'settings' | 'activity'
 

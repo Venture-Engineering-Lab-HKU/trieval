@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Info, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation-report-mode'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
 import { cn } from '@/lib/utils'
 
 export type EvaluationResultsRubric = {

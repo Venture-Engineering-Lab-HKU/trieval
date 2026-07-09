@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   judgeMatchesComparisonTrack,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
+} from '@/lib/workspace/comparison-track'
 
 export const AUTO_ASSIGNMENT_PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const
 

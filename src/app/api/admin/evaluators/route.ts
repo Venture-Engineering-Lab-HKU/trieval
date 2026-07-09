@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { getAdminCohortIds } from '@/lib/cohort-utils'
+import { getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 type EvaluatorProfile = {
   user_id: string

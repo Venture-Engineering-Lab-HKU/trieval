@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { authFetch } from '@/lib/api-client'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   SubmissionStatusBadge,
   SubmissionsEmptyState,
@@ -16,7 +16,7 @@ import {
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 
 type ReviewMode = 'ai' | 'human' | 'hybrid'
 

@@ -118,7 +118,7 @@ evaluator     →  Assigned to a cohort: review assigned decks
 entrepreneur  →  Member of a cohort: submit decks, view own results
 ```
 
-See [team-system-plan.md](team-system-plan.md) for the full design and implementation plan.
+See [team-system-plan.md](plans/team-system-plan.md) for the full design and implementation plan.
 
 ---
 
@@ -149,4 +149,4 @@ See [team-system-plan.md](team-system-plan.md) for the full design and implement
 
 The immediate next milestone is the **Team System** — introducing the `admin` (program lead) role that sits between `entrepreneur`/`evaluator` and `super_admin`. This unlocks the core use case: a course instructor or incubator director managing their own cohort independently, without needing platform-level access.
 
-See `team-system-plan.md` for the full specification, flowcharts, and implementation phases.
+See `plans/team-system-plan.md` for the full specification, flowcharts, and implementation phases.

@@ -24,32 +24,32 @@ import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import type { LLMProvider } from '@/lib/types'
-import { isKnownLLMProvider } from '@/lib/llm-providers'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
-import { getEvaluationReportModeLabel, getReportModeFromEvidence, normalizeEvaluationReportMode } from '@/lib/evaluation-report-mode'
+import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence, normalizeEvaluationReportMode } from '@/lib/evaluation/evaluation-report-mode'
 import { getNextVersionName, formatVersionName } from '@/lib/versions/version-format'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   EvaluationResultsView,
   type EvaluationResultsReport,
-} from '@/components/evaluation-results-view'
+} from '@/components/evaluation/evaluation-results-view'
 import {
   BranchRail,
   DeckModal,
   safeFilePart,
   type BranchPayload,
   type EvaluationReport,
-} from '@/components/submission-report-workspace'
+} from '@/components/submissions/submission-report-workspace'
 import {
   SubmissionDetailDrawer,
   SubmissionDetailFooter,
   SubmissionDetailModal,
-} from '@/components/submission-detail'
+} from '@/components/submissions/submission-detail'
 import {
   SubmissionFormSection,
   SubmissionUploadDropzone,
-} from '@/components/submission-wizard'
+} from '@/components/submissions/submission-wizard'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 

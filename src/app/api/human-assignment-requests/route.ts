@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { getAdminCohortIds } from '@/lib/cohort-utils'
+import { getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 /**
  * GET /api/human-assignment-requests?status=pending

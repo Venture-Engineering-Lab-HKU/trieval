@@ -9,11 +9,11 @@ import {
   normalizeComparisonGroupJudgeAssignmentMode,
   type ComparisonGroupJudgeRow,
   type ComparisonGroupRow,
-} from '@/lib/comparison-groups'
+} from '@/lib/workspace/comparison-groups'
 import {
   normalizeComparisonTrack,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
+} from '@/lib/workspace/comparison-track'
 
 type DeckRow = {
   deck_id: string
@@ -356,7 +356,7 @@ export async function POST(
         targetAssignments = existingAiAssignments
 
         if (targetAssignments.length === 0) {
-          const { selectAutoAssignmentJudges } = await import('@/lib/judge-assignment')
+          const { selectAutoAssignmentJudges } = await import('@/lib/evaluation/judge-assignment')
           const selectedJudges = await selectAutoAssignmentJudges(db, deck.deck_id, {
             track: selectedTrack,
             limit: 3,

@@ -36,7 +36,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
@@ -44,13 +44,13 @@ import type { DeckContentType } from '@/lib/types'
 import {
   resolveJudgeComparisonTracks,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
+} from '@/lib/workspace/comparison-track'
 import {
   getQueueDuplicateKey,
   normalizeSubmissionFiles,
   type SubmissionQueueItem,
   type UploadVersion,
-} from '@/lib/comparison-group-submissions'
+} from '@/lib/workspace/comparison-group-submissions'
 
 type GroupDetailsPayload = {
   group: {

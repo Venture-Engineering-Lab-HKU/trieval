@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { supabase } from '@/lib/supabase'
 import type { AppRole } from '@/lib/auth'
 import {
@@ -16,7 +16,7 @@ import {
   AdminOperationsSection,
   AdminOperationsShell,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 
 interface UserRow {
   user_id: string

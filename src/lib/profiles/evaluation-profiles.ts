@@ -4,8 +4,8 @@ import {
   getEffectiveCohortEvaluationSettings,
   getEffectiveEvaluationSettings,
   type EffectiveEvaluationSettings,
-} from '@/lib/settings-manager'
-import { DEFAULT_LLM_PROVIDER } from '@/lib/llm-providers'
+} from '@/lib/profiles/settings-manager'
+import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, EvaluationProfile } from '@/lib/types'
 import type { ReviewerSelectionMode } from '@/lib/evaluation-agent/types'
 

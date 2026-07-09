@@ -7,14 +7,14 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   AdminOperationsHero,
   AdminOperationsPanel,
   AdminOperationsShell,
   AdminOperationsSplitLayout,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 import {
   FIELD_LABELS,
   MANUAL_TEST_FIXTURES,

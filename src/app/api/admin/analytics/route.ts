@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
+import { assertCohortOwnership, getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 type ReportRow = {
   report_id: string

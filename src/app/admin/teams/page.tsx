@@ -7,7 +7,7 @@ import { Plus, Search, Archive, ExternalLink, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
@@ -17,7 +17,7 @@ import {
   TeamManagementSection,
   TeamManagementShell,
   TeamManagementStats,
-} from '@/components/team-management'
+} from '@/components/teams/team-management'
 
 const PROGRAM_TYPE_LABELS: Record<ProgramType, string> = {
   incubator: 'Incubator',

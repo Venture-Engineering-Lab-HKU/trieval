@@ -6,10 +6,10 @@ import { useRouter, usePathname } from 'next/navigation'
 import { ArrowRight, LogOut, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { isPublicAuthRoute } from '@/lib/auth'
 import { authFetch } from '@/lib/api-client'
-import { InlineLoader } from '@/components/page-loader'
+import { InlineLoader } from '@/components/layout/page-loader'
 
 const superAdminNavItems = [
   { href: '/admin/new-submission', label: 'New Submission' },

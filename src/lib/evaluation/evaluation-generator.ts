@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { evaluateWithOpenAI } from './openai'
-import { evaluateWithDeepSeek } from './deepseek'
-import { evaluateWithGroq, getGroqModel } from './groq'
-import { supabase } from './supabase'
+import { evaluateWithOpenAI } from '../llm/openai'
+import { evaluateWithDeepSeek } from '../llm/deepseek'
+import { evaluateWithGroq, getGroqModel } from '../llm/groq'
+import { supabase } from '../supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
-import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from './settings-manager'
-import { ensureVideoAnalysisForDeck } from './gemini-video'
-import { ensureDeckOcrText } from './ocr/deck-ocr'
+import { getEffectiveCohortEvaluationSettings, getEffectiveEvaluationSettings, type EffectiveEvaluationSettings } from '../profiles/settings-manager'
+import { ensureVideoAnalysisForDeck } from '../media/gemini-video'
+import { ensureDeckOcrText } from '../ocr/deck-ocr'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   generatePromptFromTemplate,
@@ -15,8 +15,8 @@ import {
   generateEvaluationSchema,
   calculatePassingScoreThreshold,
 } from './prompt-generator'
-import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from './types'
-import { generateVisualAnalysisReport } from './visual-analysis'
+import type { Judge, DetailedEvaluationResult, LLMProvider, EvaluationMetric } from '../types'
+import { generateVisualAnalysisReport } from '../media/visual-analysis'
 
 const DEFAULT_EVALUATION_CONCURRENCY = 4
 const ENABLE_SCORE_COMPRESSION_RETRY = process.env.SCORE_COMPRESSION_RETRY !== '0'

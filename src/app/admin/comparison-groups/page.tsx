@@ -10,27 +10,27 @@ import { Badge } from '@/components/ui/badge'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
-import { CohortSelector } from '@/components/cohort-selector'
+import { CohortSelector } from '@/components/teams/cohort-selector'
 import type { JudgeAssignmentMode, LLMProvider } from '@/lib/types'
-import { normalizeComparisonGroupJudgeAssignmentMode } from '@/lib/comparison-groups'
-import { PageLoader } from '@/components/page-loader'
+import { normalizeComparisonGroupJudgeAssignmentMode } from '@/lib/workspace/comparison-groups'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   AdminOperationsHero,
   AdminOperationsSection,
   AdminOperationsShell,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 import {
   COMPARISON_TRACKS,
   resolveJudgeComparisonTracks,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
+} from '@/lib/workspace/comparison-track'
 import {
   getQueueDuplicateKey,
   normalizeSubmissionFiles,
   type SubmissionQueueItem,
   type UploadVersion,
-} from '@/lib/comparison-group-submissions'
+} from '@/lib/workspace/comparison-group-submissions'
 
 type JudgeOption = {
   judge_id: string

@@ -1,4 +1,4 @@
-import type { VideoTranscript, VideoTranscriptSegment } from './types'
+import type { VideoTranscript, VideoTranscriptSegment } from '../types'
 
 type YoutubeTranscriptItem = {
   text: string

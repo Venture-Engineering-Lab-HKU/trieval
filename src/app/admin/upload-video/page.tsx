@@ -9,13 +9,13 @@ import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   SubmissionFormSection,
   SubmissionWizardPage,
   SubmissionWizardSidebar,
   SubmissionWizardSurface,
-} from '@/components/submission-wizard'
+} from '@/components/submissions/submission-wizard'
 
 type VideoSource = 'url' | 'file'
 
@@ -73,7 +73,7 @@ export default function UploadVideoPage() {
     // Extract audio in browser using ffmpeg.wasm
     try {
       setAudioPhase('loading-ffmpeg')
-      const { extractAudioFromVideo } = await import('@/lib/audio-extractor')
+      const { extractAudioFromVideo } = await import('@/lib/media/audio-extractor')
       const blob = await extractAudioFromVideo(file, {
         onProgress: ({ phase, ratio }) => {
           if (phase === 'loading') setAudioPhase('loading-ffmpeg')

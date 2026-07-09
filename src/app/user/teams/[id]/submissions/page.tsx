@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { formatVersionName } from '@/lib/versions/version-format'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
 import {
   EmptyState,

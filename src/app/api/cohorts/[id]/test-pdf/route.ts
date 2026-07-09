@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/cohort-utils'
-import { generateDynamicEvaluation } from '@/lib/evaluation-generator'
+import { assertCohortOwnership, getEffectiveCohortSettings } from '@/lib/workspace/cohort-utils'
+import { generateDynamicEvaluation } from '@/lib/evaluation/evaluation-generator'
 import type { LLMProvider, Judge } from '@/lib/types'
-import { DEFAULT_LLM_PROVIDER } from '@/lib/llm-providers'
+import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
 
 type RouteParams = { params: Promise<{ id: string }> }
 

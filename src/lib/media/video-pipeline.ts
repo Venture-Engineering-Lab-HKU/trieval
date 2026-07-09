@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { VideoTranscript, VideoAnalysisNormalizedOutput } from './types'
+import type { VideoTranscript, VideoAnalysisNormalizedOutput } from '../types'
 import { analyzeVideoPitch } from './gemini-video'
 import { formatVideoEvidenceText, normalizeVideoAnalysisOutput, detectVideoProvider } from './video-utils'
 import { getYouTubeTranscript } from './youtube-adapter'

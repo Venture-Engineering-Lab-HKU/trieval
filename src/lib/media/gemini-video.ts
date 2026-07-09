@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { DeckSourceType, VideoAnalysisNormalizedOutput, VideoAnalysisStatus } from './types'
+import type { DeckSourceType, VideoAnalysisNormalizedOutput, VideoAnalysisStatus } from '../types'
 import {
   detectVideoProvider,
   formatVideoEvidenceText,

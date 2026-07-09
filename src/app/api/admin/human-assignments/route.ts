@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { assertCohortOwnership, canAccessDeck, getAdminCohortIds } from '@/lib/cohort-utils'
+import { assertCohortOwnership, canAccessDeck, getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 /**
  * GET /api/admin/human-assignments?deck_id=<uuid>

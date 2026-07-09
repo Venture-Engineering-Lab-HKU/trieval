@@ -1,6 +1,6 @@
-import { normalizeVideoUrl } from '@/lib/video-utils'
+import { normalizeVideoUrl } from '@/lib/media/video-utils'
 import type { DeckContentType, DeckSourceType } from '@/lib/types'
-import { resolveFileContentType } from '@/lib/materials'
+import { resolveFileContentType } from '@/lib/workspace/materials'
 
 export type UploadVersion = 'before' | 'after'
 export type SubmissionQueueStatus =

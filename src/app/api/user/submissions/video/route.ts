@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
-import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
-import { normalizeVideoUrl, detectVideoProvider } from '@/lib/video-utils'
+import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/workspace/branches'
+import { normalizeVideoUrl, detectVideoProvider } from '@/lib/media/video-utils'
 import { getNextVersionName } from '@/lib/versions/version-format'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'

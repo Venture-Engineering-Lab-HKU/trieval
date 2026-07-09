@@ -3,9 +3,9 @@ import {
   getEffectiveCohortEvaluationSettings,
   getEffectiveEvaluationSettings,
   type EffectiveEvaluationSettings,
-} from '@/lib/settings-manager'
-import { getUserEffectiveEvaluationSettings } from '@/lib/user-evaluation-config'
-import { resolveEvaluationProfileRuntime } from '@/lib/evaluation-profiles'
+} from '@/lib/profiles/settings-manager'
+import { getUserEffectiveEvaluationSettings } from '@/lib/profiles/user-evaluation-config'
+import { resolveEvaluationProfileRuntime } from '@/lib/profiles/evaluation-profiles'
 import type { EvaluationMetric, Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
@@ -225,7 +225,7 @@ async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<D
     (existing?.normalized_output as VideoAnalysisNormalizedOutput | null) ?? null
 
   if (!normalizedOutput) {
-    const { runVideoPipeline } = await import('@/lib/video-pipeline')
+    const { runVideoPipeline } = await import('@/lib/media/video-pipeline')
     const result = await runVideoPipeline(deck.deck_id, db)
     normalizedOutput = result.normalizedOutput
   }

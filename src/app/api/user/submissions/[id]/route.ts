@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName } from '@/lib/versions/version-format'
-import { formatJudgeDisplayName } from '@/lib/judge-utils'
+import { formatJudgeDisplayName } from '@/lib/evaluation/judge-utils'
 import type { EvaluationMetric } from '@/lib/types'
 
 type JudgeProfile = {

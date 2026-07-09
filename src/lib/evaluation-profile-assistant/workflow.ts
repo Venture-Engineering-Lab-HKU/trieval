@@ -18,7 +18,7 @@ import type {
   AssistantWorkingBrief,
 } from '@/lib/evaluation-profile-assistant/types'
 
-type ProductAssistantInput = {
+type EvaluationProfileAssistantWorkflowInput = {
   sessionId: string
   message: string
   history: AssistantHistoryItem[]
@@ -683,7 +683,7 @@ function proposedActionsForState(input: {
   return actions
 }
 
-export async function runProductAssistantWorkflow(input: ProductAssistantInput): Promise<AssistantRunResponse> {
+export async function runEvaluationProfileAssistantWorkflow(input: EvaluationProfileAssistantWorkflowInput): Promise<AssistantRunResponse> {
   const surface = surfaceFromContext(input.surfaceContext)
   const previous = input.taskState || initialTaskState(input.surfaceContext)
   const conversationalReply = smallTalkReply(input.message, surface)

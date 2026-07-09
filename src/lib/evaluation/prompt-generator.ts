@@ -1,4 +1,4 @@
-import { EvaluationMetric, EvaluationSubcriterion, Judge } from './types'
+import { EvaluationMetric, EvaluationSubcriterion, Judge } from '../types'
 
 function getMetricRange(): { min: number; max: number } {
   return { min: 1, max: 10 }

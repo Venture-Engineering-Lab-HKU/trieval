@@ -1,4 +1,4 @@
-import { getVenturePitchReviewRubrics } from '@/lib/default-venture-profile'
+import { getVenturePitchReviewRubrics } from '@/lib/profiles/default-venture-profile'
 
 export type GeminiDirectCriterion = {
   id: string

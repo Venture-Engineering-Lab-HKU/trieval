@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { getNextVersionName, normalizeVersionName } from '@/lib/versions/version-format'
-import { parseDeckContentType } from '@/lib/materials'
+import { parseDeckContentType } from '@/lib/workspace/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 

@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles, superAdminOnly } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import {
   getPanelName,
   isComparisonGroupJudgeAssignmentMode,
   isAllowedComparisonProvider,
   normalizeComparisonGroupJudgeAssignmentMode,
   fetchComparisonGroupSummary,
-} from '@/lib/comparison-groups'
+} from '@/lib/workspace/comparison-groups'
 import {
   isComparisonTrack,
   normalizeComparisonTrack,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
+} from '@/lib/workspace/comparison-track'
 
 export async function GET(request: NextRequest) {
   const auth = await requireRole(request, adminRoles())

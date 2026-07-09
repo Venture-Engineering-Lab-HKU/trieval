@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireRole } from '@/lib/server-auth'
 import { detectPromptInjectionSignals } from '@/lib/evaluation-agent/prompt-security'
-import { runProductAssistantWorkflow } from '@/lib/product-assistant/workflow'
+import { runEvaluationProfileAssistantWorkflow } from '@/lib/evaluation-profile-assistant/workflow'
 import type {
   AssistantArtifact,
   AssistantHistoryItem,
@@ -295,7 +295,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Message or material is required' }, { status: 400 })
     }
 
-    const response = await runProductAssistantWorkflow({
+    const response = await runEvaluationProfileAssistantWorkflow({
       sessionId,
       message: message || 'I attached material. Inspect it first and ask me what you need before drafting.',
       history,

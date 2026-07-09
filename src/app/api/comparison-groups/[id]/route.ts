@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
-import { fetchComparisonGroupSummary } from '@/lib/comparison-groups'
+import { fetchComparisonGroupSummary } from '@/lib/workspace/comparison-groups'
 
 export async function GET(
   request: NextRequest,

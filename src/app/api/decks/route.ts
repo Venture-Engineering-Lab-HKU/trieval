@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth, requireRole, adminRoles } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { assertCohortOwnership, getAdminCohortIds } from '@/lib/cohort-utils'
-import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
-import { parseDeckContentType } from '@/lib/materials'
+import { assertCohortOwnership, getAdminCohortIds } from '@/lib/workspace/cohort-utils'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/evaluation/admin-evaluation-results'
+import { parseDeckContentType } from '@/lib/workspace/materials'
 
 type RelatedTeam = { team_name?: string | null } | Array<{ team_name?: string | null }> | null
 type RelatedCohort = { name?: string | null } | Array<{ name?: string | null }> | null

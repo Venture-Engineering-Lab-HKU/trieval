@@ -4,12 +4,12 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Pencil, Plus, Save, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
-import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/team-settings-panel'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
+import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/teams/team-settings-panel'
 import {
   EmptyState,
   Panel,

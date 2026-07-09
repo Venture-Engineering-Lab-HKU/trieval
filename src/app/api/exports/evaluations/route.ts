@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
 
 interface FlatRow {

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
-import { calculateWeightedScore } from '@/lib/prompt-generator'
-import { getDefaultSettings, getEffectiveCohortEvaluationSettings } from '@/lib/settings-manager'
+import { calculateWeightedScore } from '@/lib/evaluation/prompt-generator'
+import { getDefaultSettings, getEffectiveCohortEvaluationSettings } from '@/lib/profiles/settings-manager'
 
 function parseMetricScore(value: unknown): number | null {
   const parsed = typeof value === 'number' ? value : Number(value)

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-import { parseDeckContentType } from '@/lib/materials'
+import { parseDeckContentType } from '@/lib/workspace/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 type DeckVersion = 'before' | 'after'

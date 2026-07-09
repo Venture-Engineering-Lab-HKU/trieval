@@ -18,9 +18,9 @@ import {
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Textarea } from '@/components/ui/textarea'
-import { EvaluationProfileAssistantModal } from '@/components/evaluation-profile-assistant/evaluation-profile-assistant-modal'
+import { EvaluationProfileAssistantModal } from '@/components/assistant/evaluation-profile-assistant-modal'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
@@ -29,7 +29,7 @@ import {
   SettingsPageShell,
   SettingsSectionHeader,
   SettingsSurface,
-} from '@/components/settings-shell'
+} from '@/components/settings/settings-shell'
 
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 const NEW_PROFILE_ID = '__new_profile__'

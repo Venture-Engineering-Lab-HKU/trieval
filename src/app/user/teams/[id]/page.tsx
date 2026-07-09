@@ -15,7 +15,7 @@ import {
   YAxis,
 } from 'recharts'
 import { Mail } from 'lucide-react'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
 import {
   EmptyState,

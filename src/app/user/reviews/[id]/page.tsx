@@ -9,18 +9,18 @@ import { Textarea } from '@/components/ui/textarea'
 import {
   ReviewFieldBlock,
   ReviewMetricCard,
-} from '@/components/review-workspace'
+} from '@/components/evaluation/review-workspace'
 import {
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
-import { useAuth } from '@/components/auth-provider'
+} from '@/components/submissions/submissions-overview'
+import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
-import { isImageContentType, materialTitle } from '@/lib/materials'
+import { isImageContentType, materialTitle } from '@/lib/workspace/materials'
 import { toast } from 'sonner'
 
 type AssignmentPayload = {

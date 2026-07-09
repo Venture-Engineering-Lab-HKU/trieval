@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
-import { ReviewQueueCard } from '@/components/review-workspace'
+import { ReviewQueueCard } from '@/components/evaluation/review-workspace'
 import {
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 
 type EvaluatorAssignment = {
   assignment_id: string

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
 

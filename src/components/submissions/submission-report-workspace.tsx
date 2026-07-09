@@ -5,18 +5,18 @@ import { ArrowUpRight, Braces, Copy, Download, FileText, Image as ImageIcon, Lay
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import type { CustomerEvaluationMode } from '@/lib/branches'
+import type { CustomerEvaluationMode } from '@/lib/workspace/branches'
 import type { EvaluationMetric } from '@/lib/types'
-import { formatBranchStatus } from '@/lib/branches'
-import { detectVideoProvider } from '@/lib/video-utils'
-import { isImageContentType, materialDownloadName, materialTitle } from '@/lib/materials'
-import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation-report-mode'
+import { formatBranchStatus } from '@/lib/workspace/branches'
+import { detectVideoProvider } from '@/lib/media/video-utils'
+import { isImageContentType, materialDownloadName, materialTitle } from '@/lib/workspace/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
 import {
   SubmissionDetailBadgeRow,
   SubmissionDetailModal,
   SubmissionDetailWorkspace,
-} from '@/components/submission-detail'
-import { EvaluationResultsView } from '@/components/evaluation-results-view'
+} from '@/components/submissions/submission-detail'
+import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 

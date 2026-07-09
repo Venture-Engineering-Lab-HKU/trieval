@@ -7,7 +7,7 @@ Dev-only evaluation benchmark for testing whether AI judge panels produce useful
 Run the app dev server, then run:
 
 ```bash
-pnpm evaluation:lab --provider openai-gpt-oss-120b --max-files 2 --runs 2 --judge-count 3 --out evaluation-lab-report.json
+pnpm evaluation:lab --provider openai-gpt-oss-120b --max-files 2 --runs 2 --judge-count 3 --out reports/evaluation-lab/evaluation-lab-report.json
 ```
 
 Default PDF directory:

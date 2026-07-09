@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 

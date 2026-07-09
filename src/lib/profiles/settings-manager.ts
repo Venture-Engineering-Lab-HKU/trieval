@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { AdminEvaluationSettings, EvaluationMetric, LLMProvider, UserSettings } from './types'
+import type { AdminEvaluationSettings, EvaluationMetric, LLMProvider, UserSettings } from '../types'
 import { getVenturePitchReviewMetrics, isLegacyVenturePitchReviewMetricSet } from './default-venture-profile'
-import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from './llm-providers'
+import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '../llm/llm-providers'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!

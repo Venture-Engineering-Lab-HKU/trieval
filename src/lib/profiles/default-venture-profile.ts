@@ -1,4 +1,4 @@
-import type { EvaluationMetric } from './types'
+import type { EvaluationMetric } from '../types'
 
 export type VenturePitchReviewCriterion = {
   id: string

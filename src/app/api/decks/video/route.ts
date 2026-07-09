@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { normalizeVideoUrl, detectVideoProvider } from '@/lib/video-utils'
+import { normalizeVideoUrl, detectVideoProvider } from '@/lib/media/video-utils'
 
 export const runtime = 'nodejs'
 

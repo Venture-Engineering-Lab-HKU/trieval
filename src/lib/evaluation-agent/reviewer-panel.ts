@@ -3,8 +3,8 @@ import {
   calculateWeightedScore,
   generateEvaluationSchema,
   parseDynamicEvaluation,
-} from '@/lib/prompt-generator'
-import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
+} from '@/lib/evaluation/prompt-generator'
+import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric, Judge } from '@/lib/types'
 import { evaluateReviewerPrompt, resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import { buildReviewerPrompt } from './reviewer-prompt'

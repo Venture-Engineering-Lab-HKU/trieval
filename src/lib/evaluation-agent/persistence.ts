@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import { INTERNAL_VISION_MODEL } from './constants'
 import { resolveGeminiDirectModel } from './gemini-direct-pdf-lab'
 import { resolveProductionReviewerEngine } from './reviewer-engine'

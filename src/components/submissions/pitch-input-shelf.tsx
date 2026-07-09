@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { sanitizeTeamName } from '@/lib/comparison-group-submissions'
-import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/materials'
+import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
+import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -297,7 +297,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
   const extractAudio = async (id: string, file: File) => {
     setExtractionAndNotify(id, { phase: 'loading' })
     try {
-      const { extractAudioFromVideo } = await import('@/lib/audio-extractor')
+      const { extractAudioFromVideo } = await import('@/lib/media/audio-extractor')
       const blob = await extractAudioFromVideo(file, {
         onProgress: ({ phase, ratio }: { phase: string; ratio: number }) => {
           if (phase === 'loading') setExtractionAndNotify(id, { phase: 'loading' })

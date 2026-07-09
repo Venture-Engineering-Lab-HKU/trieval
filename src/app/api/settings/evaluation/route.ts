@@ -3,8 +3,8 @@ import {
   getEffectiveEvaluationSettings,
   getAdminEvaluationSettings,
   updateAdminEvaluationSettings,
-} from '@/lib/settings-manager'
-import { isKnownLLMProvider } from '@/lib/llm-providers'
+} from '@/lib/profiles/settings-manager'
+import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
 import { EvaluationMetric, LLMProvider } from '@/lib/types'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'

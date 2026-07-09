@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
-import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/branches'
-import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/workspace/branches'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/evaluation/admin-evaluation-results'
 import { formatVersionName, getNextVersionName } from '@/lib/versions/version-format'
-import { parseDeckContentType } from '@/lib/materials'
+import { parseDeckContentType } from '@/lib/workspace/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 

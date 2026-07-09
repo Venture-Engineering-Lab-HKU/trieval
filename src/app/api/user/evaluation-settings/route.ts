@@ -12,7 +12,7 @@ import {
   updatePromptVersion,
   updateRubricVersion,
   upsertGlobalPreferences,
-} from '@/lib/user-evaluation-config'
+} from '@/lib/profiles/user-evaluation-config'
 import type { EvaluationMetric } from '@/lib/types'
 
 function asMetrics(value: unknown): EvaluationMetric[] {

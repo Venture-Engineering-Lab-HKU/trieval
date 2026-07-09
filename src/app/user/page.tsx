@@ -14,10 +14,10 @@ import {
   UsersRound,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
-import { formatBranchStatus } from '@/lib/branches'
-import { PageLoader } from '@/components/page-loader'
+import { formatBranchStatus } from '@/lib/workspace/branches'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   EntrepreneurSubmissionCard,
   SubmissionsEmptyState,
@@ -25,7 +25,7 @@ import {
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 
 type SubmissionRow = {
   submission_id: string

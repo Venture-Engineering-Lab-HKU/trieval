@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Badge } from '@/components/ui/badge'
-import { CohortSelector } from '@/components/cohort-selector'
+import { CohortSelector } from '@/components/teams/cohort-selector'
 import {
   AnalyticsChartPanel as ChartPanel,
   AnalyticsEmptyChart as EmptyChart,
@@ -16,7 +16,7 @@ import {
   AnalyticsRangeTabs,
   AnalyticsUnavailableState,
   analyticsTooltipStyle,
-} from '@/components/analytics-shell'
+} from '@/components/analytics/analytics-shell'
 import {
   Bar,
   BarChart,

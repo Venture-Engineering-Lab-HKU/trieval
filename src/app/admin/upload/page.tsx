@@ -12,11 +12,11 @@ import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
-import { CohortSelector } from '@/components/cohort-selector'
-import { useAuth } from '@/components/auth-provider'
+import { PageLoader } from '@/components/layout/page-loader'
+import { CohortSelector } from '@/components/teams/cohort-selector'
+import { useAuth } from '@/components/layout/auth-provider'
 import { getNextVersionName } from '@/lib/versions/version-format'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import type { DeckContentType } from '@/lib/types'
 import {
   SubmissionFormSection,
@@ -25,7 +25,7 @@ import {
   SubmissionWizardSidebar,
   SubmissionWizardStats,
   SubmissionWizardSurface,
-} from '@/components/submission-wizard'
+} from '@/components/submissions/submission-wizard'
 
 type UploadStatus = 'pending' | 'uploading' | 'success' | 'failed'
 

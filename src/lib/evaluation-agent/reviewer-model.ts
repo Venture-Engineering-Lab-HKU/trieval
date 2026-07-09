@@ -1,7 +1,7 @@
-import { evaluateWithDeepSeek } from '@/lib/deepseek'
-import { evaluateWithGroq, getGroqModel } from '@/lib/groq'
-import { isKnownLLMProvider } from '@/lib/llm-providers'
-import { evaluateWithOpenAI } from '@/lib/openai'
+import { evaluateWithDeepSeek } from '@/lib/llm/deepseek'
+import { evaluateWithGroq, getGroqModel } from '@/lib/llm/groq'
+import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { evaluateWithOpenAI } from '@/lib/llm/openai'
 import type { LLMProvider } from '@/lib/types'
 
 export function resolveReviewerProvider(configuredProvider: LLMProvider): LLMProvider {

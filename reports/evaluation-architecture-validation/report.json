@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-06-27T18:34:11.398Z",
+    "generated_at": "2026-07-09T08:23:55.721Z",
     "harness": "offline deterministic validation",
     "claims_validated": [
       "A document-type gate changes behavior before judging starts.",

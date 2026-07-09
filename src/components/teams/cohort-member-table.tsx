@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import type { CohortMember } from '@/lib/types'
-import { TeamManagementEmptyState, TeamRoleBadge } from '@/components/team-management'
+import { TeamManagementEmptyState, TeamRoleBadge } from '@/components/teams/team-management'
 
 interface Profile {
   user_id: string

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Gauge, Layers3, UsersRound } from 'lucide-react'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { ROLE_HOME_ROUTE } from '@/lib/auth'
 
 export default function HomePage() {

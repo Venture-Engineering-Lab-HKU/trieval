@@ -6,7 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AppRole } from '@/lib/auth'
 import type { AdminEvaluationSettings, CohortEvaluationSettings, EvaluationMetric, LLMProvider } from '@/lib/types'
-import { getDefaultSettings, isLegacyEvaluationMetrics, resolveEvaluationMetrics } from '@/lib/settings-manager'
+import { getDefaultSettings, isLegacyEvaluationMetrics, resolveEvaluationMetrics } from '@/lib/profiles/settings-manager'
 
 // ─────────────────────────────────────────────────────────────
 // Cohort scoping helpers

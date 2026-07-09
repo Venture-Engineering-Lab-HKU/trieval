@@ -4,17 +4,17 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import {
   SettingsHero,
   SettingsPageShell,
   SettingsStatsGrid,
   SettingsSurface,
-} from '@/components/settings-shell'
+} from '@/components/settings/settings-shell'
 
 type TeamContext = {
   team_id: string

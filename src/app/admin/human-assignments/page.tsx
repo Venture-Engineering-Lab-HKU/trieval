@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { toast } from 'sonner'
 import { formatVersionName } from '@/lib/versions/version-format'
 import {
@@ -20,7 +20,7 @@ import {
   AdminOperationsShell,
   AdminOperationsSplitLayout,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 
 type DeckRow = {
   deck_id: string

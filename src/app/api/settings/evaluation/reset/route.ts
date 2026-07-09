@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import {
   getEffectiveEvaluationSettings,
   resetAdminEvaluationSettingsToDefaults,
-} from '@/lib/settings-manager'
+} from '@/lib/profiles/settings-manager'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 
 /**

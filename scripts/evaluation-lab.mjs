@@ -65,7 +65,7 @@ Options:
   --out <path>             Save full JSON report.
 
 Example:
-  node scripts/evaluation-lab.mjs --provider openai-gpt-oss-120b --max-files 2 --runs 2 --out evaluation-lab-report.json`)
+  node scripts/evaluation-lab.mjs --provider openai-gpt-oss-120b --max-files 2 --runs 2 --out reports/evaluation-lab/evaluation-lab-report.json`)
 }
 
 function printSummary(report) {

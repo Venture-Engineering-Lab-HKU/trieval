@@ -15,13 +15,13 @@ import {
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   AdminOperationsHero,
   AdminOperationsSection,
   AdminOperationsShell,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 
 type ShortlistRow = {
   team_id: string

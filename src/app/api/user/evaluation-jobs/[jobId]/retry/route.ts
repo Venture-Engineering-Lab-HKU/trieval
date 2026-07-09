@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { canAccessDeck } from '@/lib/cohort-utils'
+import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { requireAuth } from '@/lib/server-auth'
 import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeAppRole } from '@/lib/auth'

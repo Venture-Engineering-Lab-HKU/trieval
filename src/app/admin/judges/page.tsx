@@ -10,12 +10,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { supabase } from '@/lib/supabase'
-import type { ComparisonTrack } from '@/lib/comparison-track'
-import { COMPARISON_TRACKS } from '@/lib/comparison-track'
-import { formatJudgeDisplayName, formatJudgeSubtitle, sortJudgesById } from '@/lib/judge-utils'
+import type { ComparisonTrack } from '@/lib/workspace/comparison-track'
+import { COMPARISON_TRACKS } from '@/lib/workspace/comparison-track'
+import { formatJudgeDisplayName, formatJudgeSubtitle, sortJudgesById } from '@/lib/evaluation/judge-utils'
 import type { Judge, JudgeAuthoringMode } from '@/lib/types'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import {
   AdminOperationsEmptyState,
   AdminOperationsHero,
@@ -23,7 +23,7 @@ import {
   AdminOperationsShell,
   AdminOperationsSplitLayout,
   AdminOperationsStats,
-} from '@/components/admin-operations'
+} from '@/components/admin/admin-operations'
 
 type JudgeEditorState = {
   judge_id: string

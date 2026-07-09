@@ -4,14 +4,14 @@ import { requireRole } from '@/lib/server-auth'
 import {
   listEvaluationProfiles,
   SYSTEM_EVALUATION_PROFILE_ID,
-} from '@/lib/evaluation-profiles'
+} from '@/lib/profiles/evaluation-profiles'
 import {
   createPromptVersion,
   createRubricVersion,
   listUserEvaluationConfiguration,
   updatePromptVersion,
   updateRubricVersion,
-} from '@/lib/user-evaluation-config'
+} from '@/lib/profiles/user-evaluation-config'
 import type { EvaluationMetric } from '@/lib/types'
 
 function strings(value: unknown): string[] {

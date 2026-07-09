@@ -1,7 +1,7 @@
 import {
   getVenturePitchReviewMetrics,
   isLegacyVenturePitchReviewMetricSet,
-} from '@/lib/default-venture-profile'
+} from '@/lib/profiles/default-venture-profile'
 import type { EvaluationMetric, EvaluationSubcriterion } from '@/lib/types'
 import type {
   AssistantExtractionDraft,

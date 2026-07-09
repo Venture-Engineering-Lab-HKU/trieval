@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm-providers'
-import { getDefaultSettings, normalizeEvaluationMetrics, type EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { getDefaultSettings, normalizeEvaluationMetrics, type EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric, Judge, LLMProvider } from '@/lib/types'
 import { runCalibratedReviewerPanel } from '@/lib/evaluation-agent/calibrated-reviewer'
 import { buildEvidencePackage, LAB_JUDGES } from '@/lib/evaluation-agent/lab-fixtures'

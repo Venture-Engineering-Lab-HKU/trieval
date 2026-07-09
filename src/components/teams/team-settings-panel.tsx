@@ -31,7 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { RubricJsonImporter } from '@/components/rubric-json-importer'
+import { RubricJsonImporter } from '@/components/settings/rubric-json-importer'
 import { authFetch } from '@/lib/api-client'
 import type {
   EvaluationCalibrationExample,

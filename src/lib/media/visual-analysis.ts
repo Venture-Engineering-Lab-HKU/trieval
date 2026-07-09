@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { evaluateWithOpenAI } from './openai'
-import { supabase } from './supabase'
-import { getEffectiveEvaluationSettings } from './settings-manager'
-import { DEFAULT_LLM_PROVIDER, LLM_CONFIGS, isKnownLLMProvider } from './llm-providers'
-import type { LLMProvider, VisualAnalysisSlideFinding } from './types'
+import { evaluateWithOpenAI } from '../llm/openai'
+import { supabase } from '../supabase'
+import { getEffectiveEvaluationSettings } from '../profiles/settings-manager'
+import { DEFAULT_LLM_PROVIDER, LLM_CONFIGS, isKnownLLMProvider } from '../llm/llm-providers'
+import type { LLMProvider, VisualAnalysisSlideFinding } from '../types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 const DEFAULT_VISUAL_PROMPT = `You are an expert venture design partner who evaluates the visual quality of startup pitch decks. Review the deck content below plus the file reference and provide JSON feedback describing overall design strengths/weaknesses along with detailed slide notes.

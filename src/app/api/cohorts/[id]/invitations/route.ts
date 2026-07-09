@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 type InviteRole = 'entrepreneur' | 'evaluator' | 'team_admin'
 
 function normalizeInviteRole(value: unknown): InviteRole | null {

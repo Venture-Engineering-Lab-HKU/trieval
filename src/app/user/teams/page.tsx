@@ -6,12 +6,12 @@ import { useRouter } from 'next/navigation'
 import { ArrowUpRight, Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
-import { PageLoader } from '@/components/page-loader'
+import { PageLoader } from '@/components/layout/page-loader'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import { useAuth } from '@/components/auth-provider'
-import { fetchUserTeamCohorts, type UserTeamCohortRow } from '@/lib/user-team-cohorts-client'
+import { useAuth } from '@/components/layout/auth-provider'
+import { fetchUserTeamCohorts, type UserTeamCohortRow } from '@/lib/workspace/user-team-cohorts-client'
 
 function TeamRowCard({ cohort }: { cohort: UserTeamCohortRow }) {
   const description = cohort.description?.trim()

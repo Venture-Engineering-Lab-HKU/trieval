@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/cohort-utils'
-import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/settings-manager'
+import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
 
 type Params = { params: Promise<{ id: string }> }

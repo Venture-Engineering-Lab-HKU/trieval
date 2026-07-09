@@ -491,7 +491,7 @@ export function VideoSourceSelector({
     onChange({ kind: 'file', file, audioBlob: null })
 
     try {
-      const { extractAudioFromVideo } = await import('@/lib/audio-extractor')
+      const { extractAudioFromVideo } = await import('@/lib/media/audio-extractor')
       const blob = await extractAudioFromVideo(file, {
         onProgress: ({ phase, ratio }) => {
           if (phase === 'loading') setAudioState({ phase: 'loading' })

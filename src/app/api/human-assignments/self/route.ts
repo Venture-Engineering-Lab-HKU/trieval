@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { assertCohortOwnership, canAccessDeck } from '@/lib/cohort-utils'
+import { assertCohortOwnership, canAccessDeck } from '@/lib/workspace/cohort-utils'
 
 type DeckRow = {
   deck_id: string

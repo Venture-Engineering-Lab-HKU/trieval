@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
-import type { TeamSettingsCohort } from '@/components/team-settings-panel'
+import type { TeamSettingsCohort } from '@/components/teams/team-settings-panel'
 
 export type TeamSection = 'analysis' | 'submissions' | 'members' | 'settings'
 

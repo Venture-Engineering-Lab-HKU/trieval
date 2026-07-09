@@ -1,6 +1,6 @@
-import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
+import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { Judge, LLMProvider } from '@/lib/types'
-import { generatePromptFromTemplate } from '@/lib/prompt-generator'
+import { generatePromptFromTemplate } from '@/lib/evaluation/prompt-generator'
 import { buildJudgeCalibrationAddendum } from './reviewer-calibration'
 import type { SanitizedEvidencePackage } from './types'
 

@@ -2,7 +2,7 @@ import type {
   VideoAnalysisNormalizedOutput,
   VideoEvidenceTimestamp,
   VideoProvider,
-} from './types'
+} from '../types'
 
 const DIRECT_VIDEO_EXTENSION_REGEX = /\.(mp4|mov|webm|m4v)$/i
 

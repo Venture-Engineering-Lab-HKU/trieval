@@ -10,9 +10,9 @@ import {
   normalizeComparisonTrack,
   resolveJudgeComparisonTracks,
   type ComparisonTrack,
-} from '@/lib/comparison-track'
-import { isKnownLLMProvider } from '@/lib/llm-providers'
-import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+} from '@/lib/workspace/comparison-track'
+import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/evaluation/admin-evaluation-results'
 
 /** @deprecated - use getPanelName(index) for dynamic N-judge support */
 export const COMPARISON_GROUP_PANEL_NAMES = ['Panel 1', 'Panel 2', 'Panel 3'] as const

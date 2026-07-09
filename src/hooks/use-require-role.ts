@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import type { AppRole } from '@/lib/auth'
 import { profileHasRole, ROLE_HOME_ROUTE } from '@/lib/auth'
 

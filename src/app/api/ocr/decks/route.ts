@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
-import { formatPitchFileName } from '@/lib/branches'
+import { formatPitchFileName } from '@/lib/workspace/branches'
 
 type DeckRow = {
   deck_id: string

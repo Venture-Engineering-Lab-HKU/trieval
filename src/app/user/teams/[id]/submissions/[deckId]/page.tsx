@@ -13,26 +13,26 @@ import { Textarea } from '@/components/ui/textarea'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { formatEvaluationMode } from '@/lib/branches'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
-import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
+import { formatEvaluationMode } from '@/lib/workspace/branches'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
+import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
   SubmissionUploadDropzone,
-} from '@/components/submission-wizard'
+} from '@/components/submissions/submission-wizard'
 import {
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 import {
   SubmissionDetailDrawer,
   SubmissionDetailFooter,
   SubmissionDetailModal,
-} from '@/components/submission-detail'
+} from '@/components/submissions/submission-detail'
 import {
   BranchRail,
   DeckModal,
@@ -40,8 +40,8 @@ import {
   formatScore,
   isVideoUrl,
   safeFilePart,
-} from '@/components/submission-report-workspace'
-import type { BranchPayload, EvaluationReport } from '@/components/submission-report-workspace'
+} from '@/components/submissions/submission-report-workspace'
+import type { BranchPayload, EvaluationReport } from '@/components/submissions/submission-report-workspace'
 
 type ReviewerOption = {
   reviewer_id: string

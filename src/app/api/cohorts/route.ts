@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { getAdminCohortIds } from '@/lib/cohort-utils'
+import { getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
 // GET /api/cohorts — list all cohorts with member counts + admin profile
 // super_admin: sees all cohorts; admin: RLS scopes to their own cohort automatically

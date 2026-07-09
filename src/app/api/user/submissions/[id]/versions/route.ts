@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName, getNextVersionName, normalizeVersionName } from '@/lib/versions/version-format'
-import { parseDeckContentType } from '@/lib/materials'
+import { parseDeckContentType } from '@/lib/workspace/materials'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 

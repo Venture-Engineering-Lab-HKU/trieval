@@ -7,8 +7,8 @@ import {
   validatePromptTemplate,
   validateVisualPromptTemplate,
   type EffectiveEvaluationSettings,
-} from '@/lib/settings-manager'
-import { DEFAULT_LLM_PROVIDER } from '@/lib/llm-providers'
+} from '@/lib/profiles/settings-manager'
+import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, Judge } from '@/lib/types'
 
 export type VersionStatus = 'draft' | 'active' | 'archived'

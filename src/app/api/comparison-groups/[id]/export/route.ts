@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
-import { asSingle, fetchComparisonGroupSummary } from '@/lib/comparison-groups'
+import { asSingle, fetchComparisonGroupSummary } from '@/lib/workspace/comparison-groups'
 
 type MetricConfigItem = {
   id?: unknown

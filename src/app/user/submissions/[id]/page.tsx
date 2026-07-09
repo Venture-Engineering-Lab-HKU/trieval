@@ -10,27 +10,27 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
-import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/materials'
-import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation-report-mode'
-import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
+import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
+import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
+import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
   SubmissionUploadDropzone,
-} from '@/components/submission-wizard'
+} from '@/components/submissions/submission-wizard'
 import {
   SubmissionsEmptyState,
   SubmissionsPageShell,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 import {
   SubmissionDetailDrawer,
   SubmissionDetailFooter,
   SubmissionDetailModal,
-} from '@/components/submission-detail'
+} from '@/components/submissions/submission-detail'
 import { Card, CardContent } from '@/components/ui/card'
 import {
   BranchRail,
@@ -39,8 +39,8 @@ import {
   isVideoUrl,
   safeFilePart,
   SubmissionRawDataModal,
-} from '@/components/submission-report-workspace'
-import type { BranchPayload } from '@/components/submission-report-workspace'
+} from '@/components/submissions/submission-report-workspace'
+import type { BranchPayload } from '@/components/submissions/submission-report-workspace'
 
 type ReviewerOption = {
   reviewer_id: string

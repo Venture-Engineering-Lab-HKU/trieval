@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { Judge, DetailedEvaluationResult } from './types'
+import type { Judge, DetailedEvaluationResult } from '../types'
 
 interface ScoringContext {
   judge: Judge

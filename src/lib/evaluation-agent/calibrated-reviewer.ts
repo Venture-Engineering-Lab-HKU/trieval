@@ -1,8 +1,8 @@
 import {
   calculatePassingScoreThreshold,
   calculateWeightedScore,
-} from '@/lib/prompt-generator'
-import type { EffectiveEvaluationSettings } from '@/lib/settings-manager'
+} from '@/lib/evaluation/prompt-generator'
+import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric, EvaluationScoreAnchor, Judge } from '@/lib/types'
 import { evaluateReviewerPrompt, resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import type { ReviewerEvaluationResult, SanitizedEvidencePackage } from './types'

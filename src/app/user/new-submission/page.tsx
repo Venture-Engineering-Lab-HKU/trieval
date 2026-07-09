@@ -6,21 +6,21 @@ import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { useAuth } from '@/components/auth-provider'
+import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
-import { BranchLoaderIcon, PageLoader } from '@/components/page-loader'
-import { formatEvaluationMode } from '@/lib/branches'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/judge-utils'
-import { resolveFileContentType } from '@/lib/materials'
+import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
+import { formatEvaluationMode } from '@/lib/workspace/branches'
+import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
+import { resolveFileContentType } from '@/lib/workspace/materials'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
   SubmissionWizardPage,
   SubmissionWizardSidebar,
   SubmissionWizardSurface,
-} from '@/components/submission-wizard'
-import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/pitch-input-shelf'
+} from '@/components/submissions/submission-wizard'
+import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
 
 type JudgeOption = {
   reviewer_id: string

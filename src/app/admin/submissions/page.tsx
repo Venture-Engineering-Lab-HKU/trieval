@@ -9,8 +9,8 @@ import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
-import { PageLoader } from '@/components/page-loader'
-import { CohortSelector } from '@/components/cohort-selector'
+import { PageLoader } from '@/components/layout/page-loader'
+import { CohortSelector } from '@/components/teams/cohort-selector'
 import {
   EntrepreneurSubmissionCard,
   SubmissionsEmptyState,
@@ -18,9 +18,9 @@ import {
   SubmissionsPageShell,
   SubmissionsSection,
   SubmissionsStatsGrid,
-} from '@/components/submissions-overview'
+} from '@/components/submissions/submissions-overview'
 import { formatVersionName, formatVersionStatus } from '@/lib/versions/version-format'
-import { fetchAdminDeckEvaluationSummaries } from '@/lib/admin-evaluation-results'
+import { fetchAdminDeckEvaluationSummaries } from '@/lib/evaluation/admin-evaluation-results'
 
 type ReviewMode = 'ai' | 'human' | 'hybrid'
 type MaterialType = 'pdf' | 'image' | 'video'
