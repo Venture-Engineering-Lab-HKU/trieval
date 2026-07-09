@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PageLoader } from '@/components/page-loader'
 import { Textarea } from '@/components/ui/textarea'
+import { EvaluationProfileAssistantModal } from '@/components/evaluation-profile-assistant/evaluation-profile-assistant-modal'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
@@ -412,6 +413,7 @@ export default function EvaluationProfilesPage() {
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
   const [draft, setDraft] = useState<ProfileDraft | null>(null)
   const [createModalOpen, setCreateModalOpen] = useState(false)
+  const [assistantModalOpen, setAssistantModalOpen] = useState(false)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [judgeModalOpen, setJudgeModalOpen] = useState(false)
   const [editorTab, setEditorTab] = useState<EditorTab>('overview')
@@ -696,6 +698,7 @@ export default function EvaluationProfilesPage() {
         customProfileCount={customProfiles.length}
         readyMadeJudgeCount={payload.systemJudges.length}
         activeProfileLabel={lockedSystem ? 'Default profile' : 'Custom profile'}
+        onBuildWithAssistant={() => setAssistantModalOpen(true)}
       />
 
       <div className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)] xl:items-start">
@@ -1391,6 +1394,15 @@ export default function EvaluationProfilesPage() {
           </div>
         </ProfileModal>
       ) : null}
+
+      <EvaluationProfileAssistantModal
+        open={assistantModalOpen}
+        onClose={() => setAssistantModalOpen(false)}
+        onProfileSaved={async (profileId) => {
+          setAssistantModalOpen(false)
+          await loadProfiles(profileId)
+        }}
+      />
     </SettingsPageShell>
   )
 }
@@ -1400,11 +1412,13 @@ function ProfileLibraryToolbar({
   customProfileCount,
   readyMadeJudgeCount,
   activeProfileLabel,
+  onBuildWithAssistant,
 }: {
   profileCount: number
   customProfileCount: number
   readyMadeJudgeCount: number
   activeProfileLabel: string
+  onBuildWithAssistant: () => void
 }) {
   return (
     <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white px-5 py-4">
@@ -1427,10 +1441,16 @@ function ProfileLibraryToolbar({
           </p>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-3 lg:min-w-[460px]">
-          <ProfileToolbarStat label="Ready-made judges" value={String(readyMadeJudgeCount)} />
-          <ProfileToolbarStat label="Custom profiles" value={String(customProfileCount)} />
-          <ProfileToolbarStat label="Editing" value={activeProfileLabel} />
+        <div className="grid gap-3 lg:min-w-[500px]">
+          <div className="grid gap-2 sm:grid-cols-3">
+            <ProfileToolbarStat label="Ready-made judges" value={String(readyMadeJudgeCount)} />
+            <ProfileToolbarStat label="Custom profiles" value={String(customProfileCount)} />
+            <ProfileToolbarStat label="Editing" value={activeProfileLabel} />
+          </div>
+          <Button onClick={onBuildWithAssistant} className="w-full justify-center">
+            <Sparkles className="size-4" />
+            Build with assistant
+          </Button>
         </div>
       </div>
     </section>
