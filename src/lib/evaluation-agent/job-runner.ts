@@ -22,6 +22,7 @@ import { updateJobProgress } from './progress'
 import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
 import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
+import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import {
   GEMINI_DIRECT_JUDGES,
   GEMINI_DIRECT_RUBRICS,
@@ -498,45 +499,92 @@ export async function startEvaluationJob(input: {
   db: SupabaseClient
   payload: StartEvaluationInput
 }): Promise<string> {
-  const deck = await getDeckForEvaluation(input.db, input.payload.deckId)
-  const profileRuntime = await resolveEvaluationProfileRuntime({
-    db: input.db,
-    ownerUserId: deck.submitted_by_user_id,
-    teamId: deck.team_id,
-    cohortId: deck.cohort_id,
-    explicitProfileId: input.payload.evaluationProfileId,
-  })
-  const settings = profileRuntime?.settings
-    ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
-  const reviewerSelection = profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
-  const requestedJudgeIds = profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
-  const judges = await selectReviewers({
-    db: input.db,
-    teamId: deck.team_id,
-    cohortId: deck.cohort_id ?? null,
-    mode: reviewerSelection,
-    requestedJudgeIds,
-    candidateJudgeIds: profileRuntime?.candidateJudgeIds,
-    avoidPreviousJudges: input.payload.avoidPreviousJudges,
-  })
-  const jobId = await createEvaluationJob({
-    db: input.db,
-    payload: {
-      ...input.payload,
+  return withOpikTrace({
+    project: 'trieval-evaluation-agent',
+    name: 'evaluation_agent.start_job',
+    tags: ['trieval-evaluation-agent', 'job-start'],
+    input: {
+      deck_id: input.payload.deckId,
+      mode: input.payload.mode,
+      evaluation_depth: input.payload.evaluationDepth,
+      reviewer_selection: input.payload.reviewerSelection,
+      requested_judge_count: input.payload.requestedJudgeIds.length,
+      evaluation_profile_id: input.payload.evaluationProfileId || null,
+    },
+    metadata: {
+      deck_id: input.payload.deckId,
+      mode: input.payload.mode,
+      evaluation_depth: input.payload.evaluationDepth,
+    },
+    output: (jobId) => ({ job_id: jobId }),
+  }, async () => {
+    const deck = await withOpikSpan({
+      name: 'evaluation.start.load_deck',
+      type: 'tool',
+      input: { deck_id: input.payload.deckId },
+      output: (row) => ({
+        deck_id: row.deck_id,
+        team_id: row.team_id,
+        cohort_id: row.cohort_id || null,
+        content_type: row.content_type || null,
+        status: row.status,
+      }),
+    }, () => getDeckForEvaluation(input.db, input.payload.deckId))
+    const profileRuntime = await resolveEvaluationProfileRuntime({
+      db: input.db,
+      ownerUserId: deck.submitted_by_user_id,
+      teamId: deck.team_id,
+      cohortId: deck.cohort_id,
+      explicitProfileId: input.payload.evaluationProfileId,
+    })
+    const settings = profileRuntime?.settings
+      ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+    const reviewerSelection = profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
+    const requestedJudgeIds = profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
+    const judges = await withOpikSpan({
+      name: 'evaluation.start.select_reviewers',
+      type: 'tool',
+      input: {
+        team_id: deck.team_id,
+        cohort_id: deck.cohort_id || null,
+        reviewer_selection: reviewerSelection,
+        requested_judge_ids: requestedJudgeIds,
+        candidate_judge_ids: profileRuntime?.candidateJudgeIds,
+        avoid_previous_judges: input.payload.avoidPreviousJudges,
+      },
+      output: (selected) => ({
+        judge_count: selected.length,
+        judge_ids: selected.map((judge) => judge.judge_id),
+        judge_names: selected.map((judge) => judge.name),
+      }),
+    }, () => selectReviewers({
+      db: input.db,
       teamId: deck.team_id,
       cohortId: deck.cohort_id ?? null,
-      evaluationProfileId: profileRuntime?.profile.source_type === 'custom' ? profileRuntime.profile.profile_id : null,
-      reviewerSelection,
+      mode: reviewerSelection,
       requestedJudgeIds,
-    },
-    settings,
-    selectedJudgeIds: judges.map((judge) => judge.judge_id),
-    profileSnapshot: profileRuntime?.snapshot,
+      candidateJudgeIds: profileRuntime?.candidateJudgeIds,
+      avoidPreviousJudges: input.payload.avoidPreviousJudges,
+    }))
+    const jobId = await createEvaluationJob({
+      db: input.db,
+      payload: {
+        ...input.payload,
+        teamId: deck.team_id,
+        cohortId: deck.cohort_id ?? null,
+        evaluationProfileId: profileRuntime?.profile.source_type === 'custom' ? profileRuntime.profile.profile_id : null,
+        reviewerSelection,
+        requestedJudgeIds,
+      },
+      settings,
+      selectedJudgeIds: judges.map((judge) => judge.judge_id),
+      profileSnapshot: profileRuntime?.snapshot,
+    })
+
+    await incrementReviewerWorkloads(input.db, judges)
+
+    return jobId
   })
-
-  await incrementReviewerWorkloads(input.db, judges)
-
-  return jobId
 }
 
 export async function runEvaluationJob(input: {
@@ -544,11 +592,53 @@ export async function runEvaluationJob(input: {
   jobId: string
   resetArtifacts?: boolean
 }): Promise<void> {
+  return withOpikTrace({
+    project: 'trieval-evaluation-agent',
+    name: 'evaluation_agent.job',
+    threadId: input.jobId,
+    tags: ['trieval-evaluation-agent', 'evaluation-job'],
+    input: {
+      job_id: input.jobId,
+      reset_artifacts: Boolean(input.resetArtifacts),
+    },
+    metadata: {
+      job_id: input.jobId,
+      reset_artifacts: Boolean(input.resetArtifacts),
+    },
+    output: () => ({
+      job_id: input.jobId,
+      status: 'completed',
+    }),
+  }, () => runEvaluationJobInner(input))
+}
+
+async function runEvaluationJobInner(input: {
+  db: SupabaseClient
+  jobId: string
+  resetArtifacts?: boolean
+}): Promise<void> {
   if (input.resetArtifacts) {
-    await clearEvaluationJobArtifacts(input.db, input.jobId)
+    await withOpikSpan({
+      name: 'evaluation.clear_artifacts',
+      type: 'tool',
+      input: { job_id: input.jobId },
+      output: () => ({ cleared: true }),
+    }, () => clearEvaluationJobArtifacts(input.db, input.jobId))
   }
 
-  const job = await getEvaluationJob(input.db, input.jobId)
+  const job = await withOpikSpan({
+    name: 'evaluation.load_job',
+    type: 'tool',
+    input: { job_id: input.jobId },
+    output: (loadedJob) => ({
+      job_id: loadedJob.job_id,
+      deck_id: loadedJob.deck_id,
+      mode: loadedJob.mode,
+      evaluation_depth: loadedJob.evaluation_depth,
+      selected_judge_count: loadedJob.selected_judge_ids.length,
+      evaluation_profile_id: loadedJob.evaluation_profile_id || null,
+    }),
+  }, () => getEvaluationJob(input.db, input.jobId))
 
   try {
     await updateJobProgress({
@@ -558,15 +648,41 @@ export async function runEvaluationJob(input: {
       status: 'running',
     })
 
-    const deck = await getDeckForEvaluation(input.db, job.deck_id)
+    const deck = await withOpikSpan({
+      name: 'evaluation.load_deck',
+      type: 'tool',
+      input: { deck_id: job.deck_id },
+      output: (row) => ({
+        deck_id: row.deck_id,
+        team_id: row.team_id,
+        team_name: row.team_name,
+        cohort_id: row.cohort_id || null,
+        content_type: row.content_type || null,
+      }),
+    }, () => getDeckForEvaluation(input.db, job.deck_id))
     await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
-    const profileRuntime = await resolveEvaluationProfileRuntime({
+    const profileRuntime = await withOpikSpan({
+      name: 'evaluation.resolve_profile_runtime',
+      type: 'tool',
+      input: {
+        owner_user_id: deck.submitted_by_user_id || null,
+        team_id: deck.team_id,
+        cohort_id: deck.cohort_id || null,
+        evaluation_profile_id: job.evaluation_profile_id || null,
+      },
+      output: (runtime) => ({
+        has_profile_runtime: Boolean(runtime),
+        profile_id: runtime?.profile.profile_id || null,
+        source_type: runtime?.profile.source_type || null,
+        candidate_judge_count: runtime?.candidateJudgeIds?.length || 0,
+      }),
+    }, () => resolveEvaluationProfileRuntime({
       db: input.db,
       ownerUserId: deck.submitted_by_user_id,
       teamId: deck.team_id,
       cohortId: deck.cohort_id,
       explicitProfileId: job.evaluation_profile_id,
-    })
+    }))
     const liveSettings = profileRuntime?.settings
       ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
     const settings = {
@@ -579,7 +695,20 @@ export async function runEvaluationJob(input: {
         : liveSettings.rejection_reasons,
       evaluation_prompt_template: job.prompt_snapshot || liveSettings.evaluation_prompt_template,
     }
-    const judges = await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids)
+    const judges = await withOpikSpan({
+      name: 'evaluation.load_selected_judges',
+      type: 'tool',
+      input: {
+        team_id: deck.team_id,
+        cohort_id: deck.cohort_id || null,
+        selected_judge_ids: job.selected_judge_ids,
+      },
+      output: (loadedJudges) => ({
+        judge_count: loadedJudges.length,
+        judge_ids: loadedJudges.map((judge) => judge.judge_id),
+        judge_names: loadedJudges.map((judge) => judge.name),
+      }),
+    }, () => getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids))
 
     await updateJobProgress({
       db: input.db,
@@ -592,7 +721,20 @@ export async function runEvaluationJob(input: {
       : undefined
     const deckRead = directReviewMaterial
       ? buildDirectMaterialDeckRead(deck)
-      : await readEvidenceForDeck(input.db, deck)
+      : await withOpikSpan({
+        name: 'evaluation.read_evidence',
+        type: 'tool',
+        input: {
+          deck_id: deck.deck_id,
+          content_type: deck.content_type || null,
+        },
+        output: (read) => ({
+          model: read.model,
+          duration_ms: read.durationMs,
+          evidence_summary: read.evidence.summary,
+          missing_information_count: read.evidence.missing_information.length,
+        }),
+      }, () => readEvidenceForDeck(input.db, deck))
 
     let researchEvidence = null
     if (job.mode === 'research') {
@@ -604,7 +746,18 @@ export async function runEvaluationJob(input: {
       })
 
       try {
-        researchEvidence = await runResearchAgent(deckRead.evidence)
+        researchEvidence = await withOpikSpan({
+          name: 'evaluation.research_agent',
+          type: 'tool',
+          input: {
+            startup_name: deckRead.evidence.startup_name,
+            summary: deckRead.evidence.summary,
+          },
+          output: (evidence) => ({
+            configured: Boolean(evidence),
+            summary: evidence ? String(evidence).slice(0, 500) : null,
+          }),
+        }, () => runResearchAgent(deckRead.evidence))
         if (!researchEvidence) {
           await input.db
             .from('evaluation_job_events')
@@ -646,29 +799,69 @@ export async function runEvaluationJob(input: {
     let summary: EvaluationReportSummary
 
     if (directReviewMaterial) {
-      const directRun = await runDirectLabProductionPipeline({
+      const directRun = await withOpikSpan({
+        name: 'evaluation.gemini_direct_original_material',
+        type: 'tool',
+        input: {
+          file_name: directReviewMaterial.fileName,
+          mime_type: directReviewMaterial.mimeType,
+          judge_count: judges.length,
+          evaluation_depth: job.evaluation_depth,
+          metric_count: settings.evaluation_metrics.length,
+        },
+        output: (run) => ({
+          row_count: run.result.rows.length,
+          valid_count: run.result.summary.valid_count,
+          error_count: run.result.summary.error_count,
+          mean_score: run.result.summary.mean,
+          reviewer_count: run.reviewerEvaluations.length,
+          decision: run.summary.decision,
+        }),
+      }, () => runDirectLabProductionPipeline({
         material: directReviewMaterial,
         judges,
         evaluationDepth: job.evaluation_depth,
         settings,
-      })
+      }))
       directLabResult = directRun.result
       reviewerEvaluations = directRun.reviewerEvaluations
       summary = directRun.summary
     } else {
-      reviewerEvaluations = await runProductionReviewerPanel({
+      reviewerEvaluations = await withOpikSpan({
+        name: 'evaluation.production_reviewer_panel',
+        type: 'tool',
+        input: {
+          judge_count: judges.length,
+          metric_count: settings.evaluation_metrics.length,
+          evaluation_depth: job.evaluation_depth,
+        },
+        output: (evaluations) => ({
+          reviewer_count: evaluations.length,
+          scores: evaluations.map((evaluation) => evaluation.overall_score),
+          pass_count: evaluations.filter((evaluation) => evaluation.pass_fail).length,
+        }),
+      }, () => runProductionReviewerPanel({
         judges,
         evidence: sanitizedEvidence,
         settings,
         evaluationDepth: job.evaluation_depth,
-      })
+      }))
       summary = aggregateReviewerReports({
         reviewerEvaluations,
         metrics: settings.evaluation_metrics,
       })
     }
 
-    await saveEvaluationEvidence({
+    await withOpikSpan({
+      name: 'evaluation.save_evidence',
+      type: 'tool',
+      input: {
+        job_id: input.jobId,
+        deck_id: deck.deck_id,
+        prompt_injection_findings: sanitizedEvidence.promptInjectionFindings,
+      },
+      output: () => ({ saved: true }),
+    }, () => saveEvaluationEvidence({
       db: input.db,
       jobId: input.jobId,
       deckId: deck.deck_id,
@@ -682,7 +875,7 @@ export async function runEvaluationJob(input: {
         deck_reader_raw: deckRead.rawOutput,
         direct_gemini_lab_result: directLabResult,
       },
-    })
+    }))
 
     await updateJobProgress({
       db: input.db,
@@ -691,14 +884,26 @@ export async function runEvaluationJob(input: {
       status: 'running',
     })
 
-    await saveEvaluationReport({
+    await withOpikSpan({
+      name: 'evaluation.save_report',
+      type: 'tool',
+      input: {
+        job_id: input.jobId,
+        deck_id: deck.deck_id,
+        team_id: deck.team_id,
+        decision: summary.decision,
+        average_score: summary.average_score,
+        reviewer_count: summary.reviewer_count,
+      },
+      output: () => ({ saved: true }),
+    }, () => saveEvaluationReport({
       db: input.db,
       jobId: input.jobId,
       deckId: deck.deck_id,
       teamId: deck.team_id,
       summary,
       reviewerEvaluations,
-    })
+    }))
 
     await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', deck.deck_id)
     await updateJobProgress({

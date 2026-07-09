@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole } from '@/lib/server-auth'
+import { withOpikTrace } from '@/lib/observability/opik'
 
 function text(value: unknown, fallback = '') {
   return typeof value === 'string' ? value.trim() : fallback
@@ -27,20 +28,41 @@ export async function POST(request: NextRequest) {
     if (!actionType) return NextResponse.json({ error: 'Unsupported approval action' }, { status: 400 })
     if (!approvalText) return NextResponse.json({ error: 'Approval text is required' }, { status: 400 })
 
-    const { data, error } = await auth.supabase
-      .from('agent_approvals')
-      .insert({
+    const approvalId = await withOpikTrace({
+      project: 'trieval-scout',
+      name: 'trieval_scout.hitl.approval',
+      threadId: sessionId,
+      tags: ['trieval-scout', 'hitl', 'approval'],
+      input: {
         session_id: sessionId,
         action_type: actionType,
         approval_text: approvalText,
-        approved_by_user_id: auth.user.id,
         result_ref: resultRef,
-      })
-      .select('approval_id')
-      .single()
+      },
+      metadata: {
+        session_id: sessionId,
+        action_type: actionType,
+        result_ref: resultRef,
+      },
+      output: (id) => ({ approval_id: id }),
+    }, async () => {
+      const { data, error } = await auth.supabase
+        .from('agent_approvals')
+        .insert({
+          session_id: sessionId,
+          action_type: actionType,
+          approval_text: approvalText,
+          approved_by_user_id: auth.user.id,
+          result_ref: resultRef,
+        })
+        .select('approval_id')
+        .single()
 
-    if (error) throw new Error(error.message)
-    return NextResponse.json({ approval_id: data.approval_id })
+      if (error) throw new Error(error.message)
+      return data.approval_id as string
+    })
+
+    return NextResponse.json({ approval_id: approvalId })
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Failed to record approval' },

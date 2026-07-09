@@ -28,6 +28,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { ReviewQueuePanel } from '@/components/assistant/hitl/review-queue-panel'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
@@ -61,6 +62,8 @@ const profileAssistantSurfaceContext: AssistantSurfaceContext = {
   pageTitle: 'Evaluation profiles',
   availableActions: ['create_profile', 'edit_profile', 'create_rubric', 'edit_rubric', 'create_judges'],
 }
+
+const SCOUT_GREETING = 'Hi. I am Trieval Scout. I can answer questions, discuss attached material, recommend an evaluation workflow, or prepare profile, rubric, and judge drafts for your approval.'
 
 function uid() {
   return crypto.randomUUID()
@@ -204,7 +207,7 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
     {
       id: uid(),
       role: 'assistant',
-      content: 'Hi. Tell me what you want to review, or attach a PDF. I can draft the profile, show the criteria and judges, and wait for your approval before saving anything.',
+      content: SCOUT_GREETING,
       tags: ['Needs goal'],
     },
   ])
@@ -216,6 +219,8 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
   const [editableProfile, setEditableProfile] = useState<AssistantProfileDraft | null>(null)
   const [taskState, setTaskState] = useState<AssistantTaskState | null>(null)
   const [proposedActions, setProposedActions] = useState<AssistantProposedAction[]>([])
+  const [skippedActionIds, setSkippedActionIds] = useState<string[]>([])
+  const [reviewPanelHidden, setReviewPanelHidden] = useState(false)
   const [running, setRunning] = useState(false)
   const [saving, setSaving] = useState(false)
   const [approvalOpen, setApprovalOpen] = useState(false)
@@ -242,7 +247,7 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
       {
         id: uid(),
         role: 'assistant',
-        content: 'Hi. Tell me what you want to review, or attach a PDF. I can draft the profile, show the criteria and judges, and wait for your approval before saving anything.',
+        content: SCOUT_GREETING,
         tags: ['Needs goal'],
       },
     ])
@@ -254,9 +259,57 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
     setEditableProfile(null)
     setTaskState(null)
     setProposedActions([])
+    setSkippedActionIds([])
+    setReviewPanelHidden(false)
     setApprovalOpen(false)
     setMaterialsOpen(false)
     setRightPanelTab('draft')
+  }
+
+  const visibleProposedActions = proposedActions.filter((action) => !skippedActionIds.includes(action.id))
+
+  const acceptReviewAction = (action?: AssistantProposedAction) => {
+    if (action && action.target !== 'evaluation_profile') {
+      toast.error('This proposal type is not executable in the profile-page test surface yet')
+      return
+    }
+    if (!editableProfile) {
+      toast.error('No editable profile draft is available')
+      return
+    }
+    setApprovalOpen(true)
+  }
+
+  const editReviewAction = () => {
+    setRightPanelTab('draft')
+    setReviewPanelHidden(false)
+  }
+
+  const skipReviewAction = (action?: AssistantProposedAction) => {
+    if (action) {
+      setSkippedActionIds((current) => [...new Set([...current, action.id])])
+    }
+    setReviewPanelHidden(true)
+    toast.message('Proposal skipped')
+  }
+
+  const rejectReviewAction = () => {
+    setArtifact(null)
+    setEditableProfile(null)
+    setProposedActions([])
+    setSkippedActionIds([])
+    setReviewPanelHidden(false)
+    setApprovalOpen(false)
+    setMessages((current) => [
+      ...current,
+      {
+        id: uid(),
+        role: 'assistant',
+        content: 'Rejected the current draft locally. Nothing was saved.',
+        created_at: new Date().toISOString(),
+        tags: ['Review required'],
+      },
+    ])
   }
 
   const sendMessage = async () => {
@@ -306,6 +359,8 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
       setToolEvents(response.tool_events || [])
       setTaskState(response.task_state || null)
       setProposedActions(response.proposed_actions || [])
+      setSkippedActionIds([])
+      setReviewPanelHidden(false)
       if (response.sources?.length) {
         setSources((current) => mergeSourceSummaries(current, response.sources))
       }
@@ -436,9 +491,9 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#454745]">
                 <Sparkles className="size-3.5" />
-                Profile assistant
+                Trieval Scout
               </div>
-              <h2 id="assistant-modal-title" className="truncate text-xl font-black text-[#0e0f0c] sm:text-2xl">Build with assistant</h2>
+              <h2 id="assistant-modal-title" className="truncate text-xl font-black text-[#0e0f0c] sm:text-2xl">Workspace assistant</h2>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -464,19 +519,34 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
                 {running ? (
                   <div className="mr-auto flex items-center gap-2 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white px-4 py-3 text-sm font-black text-[#454745] shadow-sm">
                     <Loader2 className="size-4 animate-spin" />
-                    Assistant is working
+                    Trieval Scout is working
                   </div>
                 ) : null}
                 <div className="lg:hidden">
                   {editableProfile && validation ? (
-                    <ProfileArtifactEditor
-                      draft={editableProfile}
-                      validation={validation}
-                      onChange={setEditableProfile}
-                      onApprove={() => setApprovalOpen(true)}
-                      canSave={canSave}
-                      saving={saving}
-                    />
+                    <div className="grid gap-4">
+                      {!reviewPanelHidden ? (
+                        <ReviewQueuePanel
+                          artifact={artifact}
+                          actions={visibleProposedActions}
+                          validation={validation}
+                          canSave={canSave}
+                          saving={saving}
+                          onAccept={acceptReviewAction}
+                          onEdit={editReviewAction}
+                          onSkip={skipReviewAction}
+                          onReject={rejectReviewAction}
+                        />
+                      ) : null}
+                      <ProfileArtifactEditor
+                        draft={editableProfile}
+                        validation={validation}
+                        onChange={setEditableProfile}
+                        onApprove={() => setApprovalOpen(true)}
+                        canSave={canSave}
+                        saving={saving}
+                      />
+                    </div>
                   ) : artifact?.type === 'extraction_draft' ? (
                     <ExtractionArtifact artifact={artifact} />
                   ) : taskState ? (
@@ -530,7 +600,7 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
                         void sendMessage()
                       }
                     }}
-                    placeholder="Message the assistant. Ask for a profile, revise the draft, or attach material."
+                    placeholder="Message Trieval Scout. Ask a question, discuss material, or request a draft."
                     className="max-h-32 min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm font-semibold shadow-none focus-visible:ring-0"
                   />
                   <Button
@@ -573,7 +643,7 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
                   )}
                 >
                   <ClipboardList className="size-4" />
-                  Draft
+                  Review
                 </button>
                 <button
                   type="button"
@@ -592,14 +662,29 @@ export function EvaluationProfileAssistantModal({ open, onClose, onProfileSaved 
               {rightPanelTab === 'trace' ? (
                 <RunStatusPanel toolEvents={toolEvents} sources={sources} />
               ) : editableProfile && validation ? (
-                <ProfileArtifactEditor
-                  draft={editableProfile}
-                  validation={validation}
-                  onChange={setEditableProfile}
-                  onApprove={() => setApprovalOpen(true)}
-                  canSave={canSave}
-                  saving={saving}
-                />
+                <div className="grid gap-4">
+                  {!reviewPanelHidden ? (
+                    <ReviewQueuePanel
+                      artifact={artifact}
+                      actions={visibleProposedActions}
+                      validation={validation}
+                      canSave={canSave}
+                      saving={saving}
+                      onAccept={acceptReviewAction}
+                      onEdit={editReviewAction}
+                      onSkip={skipReviewAction}
+                      onReject={rejectReviewAction}
+                    />
+                  ) : null}
+                  <ProfileArtifactEditor
+                    draft={editableProfile}
+                    validation={validation}
+                    onChange={setEditableProfile}
+                    onApprove={() => setApprovalOpen(true)}
+                    canSave={canSave}
+                    saving={saving}
+                  />
+                </div>
               ) : artifact?.type === 'extraction_draft' ? (
                 <ExtractionArtifact artifact={artifact} />
               ) : taskState ? (
@@ -1174,7 +1259,7 @@ function EmptyArtifact({ sources }: { sources: AssistantSourceSummary[] }) {
         </div>
         <h3 className="mt-4 text-xl font-black">Material checked</h3>
         <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
-          I am waiting for the review requirements before creating a profile draft.
+          This material is available for discussion or profile drafting when you ask.
         </p>
         <div className="mt-4 grid gap-2">
           {sources.map((source) => (
@@ -1204,7 +1289,7 @@ function EmptyArtifact({ sources }: { sources: AssistantSourceSummary[] }) {
         </div>
         <h3 className="mt-4 text-xl font-black">No draft yet</h3>
         <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
-          Start with a clear review goal, or attach material. Draft controls will appear here only after the assistant has something concrete to review.
+          Ask a question, attach material, discuss an evaluation problem, or request a draft. Draft controls appear only after there is an artifact to review.
         </p>
       </div>
     </section>

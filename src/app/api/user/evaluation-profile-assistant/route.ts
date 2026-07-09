@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireRole } from '@/lib/server-auth'
+import { runWorkspaceAssistant } from '@/lib/assistant/graph/runtime'
 import { detectPromptInjectionSignals } from '@/lib/evaluation-agent/prompt-security'
-import { runEvaluationProfileAssistantWorkflow } from '@/lib/evaluation-profile-assistant/workflow'
+import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import type {
   AssistantArtifact,
   AssistantHistoryItem,
@@ -288,32 +289,105 @@ export async function POST(request: NextRequest) {
       pageTitle: 'Evaluation profiles',
       availableActions: ['create_profile', 'edit_profile', 'create_rubric', 'create_judges'],
     })
-    const currentSources = await collectSources(formData)
-    const sources = mergeSourceSummaries([...knownSources, ...currentSources])
 
-    if (!message && currentSources.length === 0) {
+    const fileCount = formData.getAll('files').filter((item): item is File => item instanceof File && item.size > 0).length
+    const linkCount = safeJson<Array<{ url: string; name?: string }>>(formData.get('links'), []).length
+    const exampleCount = safeJson<Array<{ name: string; fileUrl: string; contentType?: string }>>(formData.get('examples'), []).length
+
+    if (!message && fileCount === 0 && linkCount === 0 && exampleCount === 0) {
       return NextResponse.json({ error: 'Message or material is required' }, { status: 400 })
     }
 
-    const response = await runEvaluationProfileAssistantWorkflow({
-      sessionId,
-      message: message || 'I attached material. Inspect it first and ask me what you need before drafting.',
-      history,
-      sources,
-      currentSourceCount: currentSources.length,
-      taskState,
-      surfaceContext,
-    })
+    const response = await withOpikTrace({
+      project: 'trieval-scout',
+      name: 'trieval_scout.api_request',
+      threadId: sessionId,
+      tags: ['trieval-scout', surfaceContext.surface || 'unknown'],
+      input: {
+        session_id: sessionId,
+        message,
+        history_count: history.length,
+        known_source_count: knownSources.length,
+        file_count: fileCount,
+        link_count: linkCount,
+        example_count: exampleCount,
+        surface_context: surfaceContext,
+        task_state: taskState,
+      },
+      metadata: {
+        session_id: sessionId,
+        surface: surfaceContext.surface || 'unknown',
+        file_count: fileCount,
+        link_count: linkCount,
+        example_count: exampleCount,
+      },
+      output: (assistantResponse) => ({
+        status: assistantResponse.status,
+        approval_required: assistantResponse.approval_required,
+        message_count: assistantResponse.messages.length,
+        tool_event_count: assistantResponse.tool_events.length,
+        source_count: assistantResponse.sources.length,
+        artifact_type: assistantResponse.artifact?.type || null,
+        proposed_action_count: assistantResponse.proposed_actions?.length || 0,
+      }),
+    }, async () => {
+      const currentSources = await withOpikSpan({
+        name: 'assistant.source_ingestion',
+        type: 'tool',
+        input: {
+          file_count: fileCount,
+          link_count: linkCount,
+          example_count: exampleCount,
+        },
+        output: (collected) => ({
+          source_count: collected.length,
+          sources: collected.map((source) => ({
+            id: source.id,
+            kind: source.kind,
+            name: source.name,
+            summary: source.summary,
+            risk_tags: source.risk_tags,
+            text_excerpt_length: source.text_excerpt?.length || 0,
+          })),
+        }),
+      }, () => collectSources(formData))
+      const sources = mergeSourceSummaries([...knownSources, ...currentSources])
+      const currentSourceIds = currentSources.map((source) => source.id)
 
-    await persistAssistantRun({
-      db: auth.supabase,
-      ownerUserId: auth.user.id,
-      sessionId,
-      userMessage: message || '[attached material]',
-      assistantMessages: response.messages,
-      toolEvents: response.tool_events,
-      sources: response.sources,
-      artifact: response.artifact,
+      const assistantResponse = await runWorkspaceAssistant({
+        sessionId,
+        message: message || 'I attached material. Inspect it first and ask me what you need before drafting.',
+        history,
+        sources,
+        currentSourceCount: currentSources.length,
+        currentSourceIds,
+        taskState,
+        surfaceContext,
+      })
+
+      await withOpikSpan({
+        name: 'assistant.persist_run',
+        type: 'tool',
+        input: {
+          session_id: sessionId,
+          assistant_message_count: assistantResponse.messages.length,
+          tool_event_count: assistantResponse.tool_events.length,
+          source_count: assistantResponse.sources.length,
+          artifact_type: assistantResponse.artifact?.type || null,
+        },
+        output: () => ({ persisted: true }),
+      }, () => persistAssistantRun({
+        db: auth.supabase,
+        ownerUserId: auth.user.id,
+        sessionId,
+        userMessage: message || '[attached material]',
+        assistantMessages: assistantResponse.messages,
+        toolEvents: assistantResponse.tool_events,
+        sources: assistantResponse.sources,
+        artifact: assistantResponse.artifact,
+      }))
+
+      return assistantResponse
     })
 
     return NextResponse.json(response)

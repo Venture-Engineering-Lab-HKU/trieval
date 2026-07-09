@@ -5,6 +5,7 @@ import {
 } from '@/lib/evaluation/prompt-generator'
 import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric, Judge } from '@/lib/types'
+import { withOpikSpan } from '@/lib/observability/opik'
 import type { EvaluationDepth, ReviewerEvaluationResult, SanitizedEvidencePackage } from './types'
 
 type GeminiReviewerResponse = {
@@ -292,7 +293,31 @@ async function callGeminiJson(input: {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const label = attempt === 1 ? input.label : `${input.label} JSON retry`
     try {
-      return await withRetries(label, async () => {
+      return await withOpikSpan({
+        name: 'evaluation.llm.gemini_json',
+        type: 'llm',
+        provider: 'gemini',
+        model: input.model,
+        input: {
+          label,
+          prompt,
+          has_material: Boolean(input.material),
+          material_mime_type: input.material?.mimeType || null,
+          response_schema: responseSchema ? 'provided' : null,
+          temperature,
+          max_output_tokens: maxOutputTokens,
+        },
+        metadata: {
+          label,
+          attempt,
+          has_material: Boolean(input.material),
+          material_file_name: input.material?.fileName || null,
+        },
+        output: (parsed) => ({
+          label,
+          parsed,
+        }),
+      }, () => withRetries(label, async () => {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${input.model}:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -330,7 +355,7 @@ async function callGeminiJson(input: {
           .trim()
         if (!text) throw new Error(`Gemini returned empty response${candidate?.finishReason ? ` (${candidate.finishReason})` : ''}`)
         return extractJson(text)
-      })
+      }))
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       const schemaError = message.includes('400') && message.toLowerCase().includes('schema')

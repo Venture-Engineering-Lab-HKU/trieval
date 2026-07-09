@@ -1,4 +1,5 @@
 import { getVenturePitchReviewRubrics } from '@/lib/profiles/default-venture-profile'
+import { withOpikSpan } from '@/lib/observability/opik'
 
 export type GeminiDirectCriterion = {
   id: string
@@ -819,7 +820,31 @@ async function callGeminiWithFile(input: {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const label = attempt === 1 ? input.label : `${input.label} JSON retry`
     try {
-      return await withRetries(label, async () => {
+      return await withOpikSpan({
+        name: 'evaluation.llm.gemini_direct_file',
+        type: 'llm',
+        provider: 'gemini',
+        model: input.model,
+        input: {
+          label,
+          prompt,
+          mime_type: input.mimeType,
+          has_response_schema: Boolean(responseSchema),
+          temperature,
+          max_output_tokens: maxOutputTokens,
+        },
+        metadata: {
+          label,
+          attempt,
+          mime_type: input.mimeType,
+          has_response_schema: Boolean(responseSchema),
+        },
+        output: (parsed) => ({
+          label,
+          repaired: parsed.repaired,
+          parsed: parsed.parsed,
+        }),
+      }, () => withRetries(label, async () => {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${input.model}:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -852,7 +877,7 @@ async function callGeminiWithFile(input: {
           .trim()
         if (!text) throw new Error(`Gemini returned empty response${candidate?.finishReason ? ` (${candidate.finishReason})` : ''}`)
         return parseOrRepairJson({ model: input.model, text, label })
-      })
+      }))
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       if (attempt < 2 && shouldRetryJsonGeneration(message)) {
