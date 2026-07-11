@@ -63,7 +63,7 @@ type GroupListItem = {
   }
 }
 
-const DEFAULT_PROVIDER: LLMProvider = 'openai-gpt4'
+const DEFAULT_PROVIDER: LLMProvider = 'openai-gpt-oss-120b'
 const INTERNAL_VERSION: UploadVersion = 'before'
 
 function isQueueItemPending(item: SubmissionQueueItem) {

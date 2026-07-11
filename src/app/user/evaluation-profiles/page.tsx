@@ -9,7 +9,7 @@ import {
   LibraryBig,
   Plus,
   Save,
-  Sparkles,
+  Search,
   Trash2,
   UserRound,
   Users,
@@ -20,15 +20,15 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Textarea } from '@/components/ui/textarea'
-import { EvaluationProfileAssistantModal } from '@/components/assistant/evaluation-profile-assistant-modal'
+import { ProfileScoutPanel } from '@/components/assistant/surfaces/profile-editor/profile-scout-panel'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
 import type { EvaluationMetric, EvaluationSubcriterion } from '@/lib/types'
+import type { ProfilePatch, ToolName } from '@/lib/assistant/runtime/state'
+import type { ProfileEditorState } from '@/lib/assistant/surfaces/profile-editor/state'
 import {
   SettingsPageShell,
-  SettingsSectionHeader,
-  SettingsSurface,
 } from '@/components/settings/settings-shell'
 
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
@@ -143,7 +143,7 @@ type ProfileDraft = {
   judges: ProfileJudgeDraft[]
 }
 
-type EditorTab = 'overview' | 'rubric' | 'instructions' | 'judges'
+type EditorTab = 'rubric' | 'instructions' | 'judges' | 'details'
 
 const STARTER_PROMPT = `You are {{judge_name}}, a careful evaluator reviewing the submitted deck.
 
@@ -194,7 +194,7 @@ function cloneMetrics(metrics: EvaluationMetric[]) {
 function starterMetric(): EvaluationMetric {
   return {
     id: `criterion_${Date.now()}`,
-    name: 'Main criterion',
+    name: 'Main metric',
     description: 'Describe what this profile should evaluate.',
     weight: 100,
     order: 1,
@@ -363,12 +363,12 @@ function newBlankDraft(): ProfileDraft {
     source_type: 'custom',
     name: 'New evaluation profile',
     description: '',
-    purpose: 'Describe what this profile should evaluate.',
+    purpose: '',
     rubric_version_id: null,
     prompt_version_id: null,
     rubricName: 'New rubric',
     rubricDescription: '',
-    metrics: [starterMetric()],
+    metrics: [],
     rejectionReasons: '',
     promptName: 'New instructions',
     promptDescription: '',
@@ -405,6 +405,28 @@ function lines(value: string) {
     .filter(Boolean)
 }
 
+function draftToAssistantState(draft: ProfileDraft): ProfileEditorState {
+  return {
+    profile_id: draft.profile_id,
+    source_type: draft.source_type,
+    name: draft.name,
+    description: draft.description,
+    purpose: draft.purpose,
+    rubric_version_id: draft.rubric_version_id,
+    prompt_version_id: draft.prompt_version_id,
+    rubricName: draft.rubricName,
+    rubricDescription: draft.rubricDescription,
+    metrics: cloneMetrics(draft.metrics),
+    rejectionReasons: draft.rejectionReasons,
+    promptName: draft.promptName,
+    promptDescription: draft.promptDescription,
+    promptTemplate: draft.promptTemplate,
+    visualPromptTemplate: draft.visualPromptTemplate,
+    guidancePrompt: draft.guidancePrompt,
+    judges: draft.judges.map((judge) => ({ ...judge })),
+  }
+}
+
 export default function EvaluationProfilesPage() {
   const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'team_admin', 'admin'])
   const [loading, setLoading] = useState(true)
@@ -413,17 +435,35 @@ export default function EvaluationProfilesPage() {
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
   const [draft, setDraft] = useState<ProfileDraft | null>(null)
   const [createModalOpen, setCreateModalOpen] = useState(false)
-  const [assistantModalOpen, setAssistantModalOpen] = useState(false)
+  const [scoutDrawerOpen, setScoutDrawerOpen] = useState(false)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [judgeModalOpen, setJudgeModalOpen] = useState(false)
-  const [editorTab, setEditorTab] = useState<EditorTab>('overview')
+  const [editorTab, setEditorTab] = useState<EditorTab>('rubric')
+  const [profileSearch, setProfileSearch] = useState('')
 
   const profiles = payload?.profiles || []
-  const customProfiles = profiles.filter((profile) => profile.source_type === 'custom')
+  const normalizedProfileSearch = profileSearch.trim().toLowerCase()
+  const visibleProfiles = normalizedProfileSearch
+    ? profiles.filter((profile) => {
+      const haystack = [
+        profile.name,
+        profile.description || '',
+        profile.purpose || '',
+        profile.source_type,
+      ].join(' ').toLowerCase()
+      return haystack.includes(normalizedProfileSearch)
+    })
+    : profiles
   const totalWeight = draft ? weightTotal(draft.metrics) : 0
   const promptReady = Boolean(draft?.promptTemplate.includes('{{criteria_list}}'))
   const lockedSystem = draft?.source_type === 'system'
   const judgeGroupReady = lockedSystem || (draft?.judges.length ?? 0) >= 3
+
+  useEffect(() => {
+    if (lockedSystem && scoutDrawerOpen) {
+      setScoutDrawerOpen(false)
+    }
+  }, [lockedSystem, scoutDrawerOpen])
 
   const loadProfiles = async (preferredProfileId?: string) => {
     setLoading(true)
@@ -443,7 +483,7 @@ export default function EvaluationProfilesPage() {
       if (nextProfile) {
         setSelectedProfileId(nextProfile.profile_id)
         setDraft(profileToDraft(nextProfile, nextPayload))
-        setEditorTab('overview')
+        setEditorTab('rubric')
       }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not load profiles')
@@ -464,22 +504,28 @@ export default function EvaluationProfilesPage() {
     setCreateModalOpen(false)
     setDeleteModalOpen(false)
     setJudgeModalOpen(false)
-    setEditorTab('overview')
+    setEditorTab('rubric')
+  }
+
+  const enterScoutEditMode = () => {
+    setCreateModalOpen(false)
+    setDeleteModalOpen(false)
+    setJudgeModalOpen(false)
+    setEditorTab('rubric')
+    setScoutDrawerOpen(true)
   }
 
   const startBlank = () => {
     setSelectedProfileId(NEW_PROFILE_ID)
     setDraft(newBlankDraft())
-    setCreateModalOpen(false)
-    setEditorTab('overview')
+    enterScoutEditMode()
   }
 
   const copyProfile = (profile: EvaluationProfile) => {
     if (!payload) return
     setSelectedProfileId(NEW_PROFILE_ID)
     setDraft(copyDraftFromProfile(profile, payload))
-    setCreateModalOpen(false)
-    setEditorTab('overview')
+    enterScoutEditMode()
   }
 
   const updateMetric = (metricId: string, updates: Partial<EvaluationMetric>) => {
@@ -502,7 +548,7 @@ export default function EvaluationProfilesPage() {
           {
             ...starterMetric(),
             id: `criterion_${Date.now()}`,
-            name: `Criterion ${nextOrder}`,
+            name: `Metric ${nextOrder}`,
             weight: 0,
             order: nextOrder,
           },
@@ -513,7 +559,7 @@ export default function EvaluationProfilesPage() {
 
   const removeMetric = (metricId: string) => {
     setDraft((current) => {
-      if (!current || current.metrics.length <= 1) return current
+      if (!current) return current
       return {
         ...current,
         metrics: current.metrics
@@ -580,12 +626,16 @@ export default function EvaluationProfilesPage() {
       toast.error('Profile name is required')
       return
     }
+    if (draft.metrics.length === 0) {
+      toast.error('Add at least one rubric metric')
+      return
+    }
     if (Math.abs(totalWeight - 100) > 0.01) {
       toast.error('Rubric weights must add up to 100%')
       return
     }
     if (!promptReady) {
-      toast.error('Instructions must include {{criteria_list}}')
+      toast.error('Evaluator prompt needs the rubric placeholder')
       return
     }
     if (draft.judges.length < 3) {
@@ -603,7 +653,7 @@ export default function EvaluationProfilesPage() {
       const normalizedMetrics = orderedMetrics(draft.metrics).map((metric, index) => ({
         ...metric,
         id: slug(metric.name || metric.id, `criterion_${index + 1}`),
-        name: metric.name.trim() || `Criterion ${index + 1}`,
+        name: metric.name.trim() || `Metric ${index + 1}`,
         description: metric.description.trim() || 'No description provided.',
         weight: Number(metric.weight) || 0,
         order: index + 1,
@@ -679,375 +729,472 @@ export default function EvaluationProfilesPage() {
     }
   }
 
+  const applyScoutPatch = (patch: ProfilePatch, sourceTool?: ToolName | null) => {
+    if (lockedSystem) {
+      toast.error('Make an editable copy before changing the default profile')
+      return
+    }
+
+    setDraft((current) => {
+      if (!current) return current
+      return {
+        ...current,
+        ...(typeof patch.name === 'string' ? { name: patch.name } : {}),
+        ...(typeof patch.description === 'string' ? { description: patch.description } : {}),
+        ...(typeof patch.purpose === 'string' ? { purpose: patch.purpose } : {}),
+        ...(typeof patch.rubricName === 'string' ? { rubricName: patch.rubricName } : {}),
+        ...(typeof patch.rubricDescription === 'string' ? { rubricDescription: patch.rubricDescription } : {}),
+        ...(Array.isArray(patch.metrics) ? { metrics: cloneMetrics(patch.metrics) } : {}),
+        ...(typeof patch.rejectionReasons === 'string' ? { rejectionReasons: patch.rejectionReasons } : {}),
+        ...(typeof patch.promptName === 'string' ? { promptName: patch.promptName } : {}),
+        ...(typeof patch.promptDescription === 'string' ? { promptDescription: patch.promptDescription } : {}),
+        ...(typeof patch.promptTemplate === 'string' ? { promptTemplate: patch.promptTemplate } : {}),
+        ...(typeof patch.visualPromptTemplate === 'string' ? { visualPromptTemplate: patch.visualPromptTemplate } : {}),
+        ...(typeof patch.guidancePrompt === 'string' ? { guidancePrompt: patch.guidancePrompt } : {}),
+        ...(Array.isArray(patch.judges) ? { judges: patch.judges.map((judge) => ({ ...judge })) } : {}),
+      }
+    })
+
+    if (sourceTool === 'update_rubric') setEditorTab('rubric')
+    if (sourceTool === 'update_evaluator_prompt') setEditorTab('instructions')
+    if (sourceTool === 'update_judges') setEditorTab('judges')
+    if (sourceTool === 'update_profile_details') setEditorTab('details')
+  }
+
   const selectedProfile = profiles.find((profile) => profile.profile_id === selectedProfileId)
   const systemProfile = profiles.find((profile) => profile.profile_id === SYSTEM_PROFILE_ID)
+  const metricCount = draft?.metrics.length || 0
+  const metricCountLabel = `${metricCount} metric${metricCount === 1 ? '' : 's'}`
+  const judgeCount = draft?.judges.length || 0
+  const judgeCountLabel = lockedSystem ? 'Official pool' : `${judgeCount} in group`
   const editorTabs: Array<{ key: EditorTab; label: string; helper: string }> = [
-    { key: 'overview', label: 'Overview', helper: 'Name and purpose' },
-    { key: 'rubric', label: 'Rubric', helper: `${draft?.metrics.length || 0} criteria` },
-    { key: 'instructions', label: 'Instructions', helper: promptReady ? 'Prompt ready' : 'Prompt missing token' },
-    { key: 'judges', label: 'Judges', helper: lockedSystem ? '10 official judges' : `${draft?.judges.length || 0} in group` },
+    { key: 'rubric', label: 'Rubric', helper: metricCountLabel },
+    { key: 'instructions', label: 'Evaluator prompt', helper: promptReady ? 'Ready' : 'Needs rubric placeholder' },
+    { key: 'judges', label: 'Judges', helper: judgeCountLabel },
+    { key: 'details', label: 'Details', helper: 'Goal and description' },
   ]
 
   if (checking || loading) return <PageLoader label="Loading profiles" />
   if (!authorized || !payload || !draft) return null
 
   return (
-    <SettingsPageShell maxWidthClassName="max-w-[1560px]">
-      <ProfileLibraryToolbar
-        profileCount={profiles.length}
-        customProfileCount={customProfiles.length}
-        readyMadeJudgeCount={payload.systemJudges.length}
-        activeProfileLabel={lockedSystem ? 'Default profile' : 'Custom profile'}
-        onBuildWithAssistant={() => setAssistantModalOpen(true)}
-      />
+    <SettingsPageShell maxWidthClassName="max-w-none">
+      <div className={cn(
+        'flex min-h-0 flex-col',
+        scoutDrawerOpen
+          ? 'h-[calc(100vh-72px)] -mx-6 -my-6 sm:-mx-8 lg:-mx-10'
+          : 'h-[calc(100vh-120px)] gap-4'
+      )}
+      >
+        {!scoutDrawerOpen ? (
+        <header className="shrink-0 px-1">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-widest text-[#454745]">
+                <LibraryBig className="size-4" />
+                Evaluation profiles
+                <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{profiles.length} profiles</span>
+                <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{payload.systemJudges.length} judge starters</span>
+              </div>
+              <h1 className="mt-2 truncate text-3xl font-black leading-none text-[#0e0f0c] md:text-4xl">
+                Reviewer setup workbench
+              </h1>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2 rounded-[8px] bg-white p-1 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <Button variant="outline" onClick={() => setCreateModalOpen(true)} className="rounded-[8px]">
+                <Plus className="size-4" />
+                New profile
+              </Button>
+              {!lockedSystem ? (
+                <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[8px]">
+                  Edit with Scout
+                </Button>
+              ) : null}
+              {lockedSystem ? (
+                <Button className="rounded-[8px]" onClick={() => {
+                  if (systemProfile) copyProfile(systemProfile)
+                }}>
+                  <Copy className="size-4" />
+                  Make editable copy
+                </Button>
+              ) : (
+                <>
+                  {draft.profile_id ? (
+                    <Button variant="outline" className="rounded-[8px]" onClick={() => setDeleteModalOpen(true)} disabled={saving}>
+                      <Trash2 className="size-4" />
+                      Delete
+                    </Button>
+                  ) : null}
+                  <Button className="rounded-[8px]" onClick={saveProfile} disabled={saving}>
+                    <Save className="size-4" />
+                    Save profile
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
+        </header>
+        ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)] xl:items-start">
-        <div className="xl:sticky xl:top-24">
-          <SettingsSurface>
-            <ProfileListHeader
+        <div className={cn(
+          'grid min-h-0 flex-1 transition-[grid-template-columns] duration-300 ease-out',
+          scoutDrawerOpen
+            ? 'gap-0 xl:grid-cols-[minmax(0,1fr)_460px] 2xl:grid-cols-[minmax(0,1fr)_520px]'
+            : 'gap-4 xl:grid-cols-[320px_minmax(0,1fr)]'
+        )}
+        >
+          {!scoutDrawerOpen ? (
+            <ProfileLibraryPanel
+              profiles={visibleProfiles}
+              totalProfiles={profiles.length}
+              query={profileSearch}
+              onQueryChange={setProfileSearch}
+              selectedProfileId={selectedProfileId}
+              onSelect={selectProfile}
               onCreate={() => setCreateModalOpen(true)}
             />
+          ) : null}
 
-            <div className="mt-5 space-y-2">
-              {profiles.map((profile) => (
-                <button
-                  key={profile.profile_id}
-                  type="button"
-                  onClick={() => selectProfile(profile)}
-                  className={cn(
-                    'w-full rounded-[18px] border px-4 py-3 text-left transition',
-                    selectedProfileId === profile.profile_id
-                      ? 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
-                      : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] hover:bg-[#e2f6d5]'
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-black">{profile.name}</span>
-                    <span className={cn(
-                      'rounded-full px-2 py-1 text-[10px] font-black uppercase',
-                      selectedProfileId === profile.profile_id ? 'bg-white/10 text-white' : 'bg-white text-[#454745]'
-                    )}
-                    >
-                      {profile.source_type === 'system' ? 'Default' : 'Custom'}
+          <section className={cn(
+            'flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-white',
+            scoutDrawerOpen
+              ? 'rounded-none border-r border-[rgba(14,15,12,0.10)]'
+              : 'rounded-[10px] shadow-[rgba(14,15,12,0.10)_0_0_0_1px,rgba(14,15,12,0.04)_0_18px_44px]'
+          )}
+          >
+            <div className="shrink-0 px-4 py-3 md:px-5">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#454745]">
+                    {lockedSystem ? 'Default profile' : draft.profile_id ? 'Editing profile' : 'New profile'}
+                    <span className="rounded-[8px] bg-[#f4f7f0] px-2 py-0.5 tracking-normal text-[#454745]">
+                      {lockedSystem ? 'Read only' : 'Editable'}
                     </span>
                   </div>
-                  <p className={cn(
-                    'mt-1 line-clamp-2 text-xs font-semibold',
-                    selectedProfileId === profile.profile_id ? 'text-white/65' : 'text-[#454745]'
+                  {lockedSystem ? (
+                    <h2 className="mt-1 truncate text-2xl font-black leading-tight text-[#0e0f0c] md:text-3xl">{draft.name || 'Untitled profile'}</h2>
+                  ) : (
+                    <Input
+                      value={draft.name}
+                      onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+                      placeholder="Profile name"
+                      className="mt-1 h-11 max-w-3xl rounded-[8px] border-transparent bg-[#f6f8f3] px-3 text-xl font-black shadow-none focus-visible:bg-white md:text-2xl"
+                    />
                   )}
-                  >
-                    {profile.purpose || profile.description || 'Reusable evaluation setup.'}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </SettingsSurface>
-        </div>
-
-        <div className="space-y-5">
-          <SettingsSurface>
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#454745]">
-                  <LibraryBig className="size-4" />
-                  {lockedSystem ? 'Default profile' : draft.profile_id ? 'Edit profile' : 'New profile'}
                 </div>
-                {lockedSystem ? (
-                  <h2 className="mt-2 text-4xl font-black">{draft.name || 'Untitled profile'}</h2>
-                ) : (
-                  <Input
-                    value={draft.name}
-                    onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                    placeholder="Profile name"
-                    className="mt-2 h-14 max-w-3xl rounded-[18px] border-[rgba(14,15,12,0.12)] px-4 text-3xl font-black"
-                  />
-                )}
-                <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
-                  {lockedSystem
-                    ? 'The platform default is locked. Copy it to create your own rubric, prompts, and judges.'
-                    : 'This custom profile saves its own rubric, prompts, and judge pool.'}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {lockedSystem ? (
-                  <Button onClick={() => {
-                    if (systemProfile) copyProfile(systemProfile)
-                  }}>
-                    <Copy className="size-4" />
-                    Make editable copy
-                  </Button>
-                ) : (
-                  <>
+                {scoutDrawerOpen ? (
+                  <div className="flex shrink-0 flex-wrap gap-2">
                     {draft.profile_id ? (
-                      <Button variant="outline" onClick={() => setDeleteModalOpen(true)} disabled={saving}>
+                      <Button variant="outline" onClick={() => setDeleteModalOpen(true)} disabled={saving} className="rounded-[8px]">
                         <Trash2 className="size-4" />
                         Delete
                       </Button>
                     ) : null}
-                    <Button onClick={saveProfile} disabled={saving}>
+                    <Button onClick={saveProfile} disabled={saving} className="rounded-[8px]">
                       <Save className="size-4" />
                       Save profile
                     </Button>
-                  </>
-                )}
+                  </div>
+                ) : null}
               </div>
             </div>
-            <div className="mt-5 grid gap-2 md:grid-cols-4">
+
+            <div className="shrink-0 border-y border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] px-3 py-2 md:px-5">
+              <div className="flex max-w-full gap-1 overflow-x-auto">
               {editorTabs.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setEditorTab(tab.key)}
                   className={cn(
-                    'rounded-[18px] px-4 py-3 text-left transition',
+                    'shrink-0 rounded-[8px] px-4 py-2 text-left transition',
                     editorTab === tab.key
                       ? 'bg-[#0e0f0c] text-white'
-                      : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                      : 'text-[#454745] hover:bg-[#eef3e9] hover:text-[#0e0f0c]'
                   )}
                 >
-                  <span className="block text-sm font-black">{tab.label}</span>
-                  <span className={cn('mt-1 block text-xs font-semibold', editorTab === tab.key ? 'text-white/65' : 'text-[#454745]')}>
+                  <span className="text-sm font-black">{tab.label}</span>
+                  <span className={cn('ml-2 text-xs font-semibold', editorTab === tab.key ? 'text-white/65' : 'text-[#777b75]')}>
                     {tab.helper}
                   </span>
                 </button>
               ))}
+              </div>
             </div>
-          </SettingsSurface>
 
-          {editorTab === 'overview' ? (
-          <SettingsSurface>
-            <SettingsSectionHeader
-              title="Overview"
-              subtitle="Name the profile and describe what kind of material it reviews."
-            />
-            <div className="mt-5 grid gap-4">
-              <label className="space-y-2">
-                <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Short description</span>
-                <Input
-                  value={draft.description}
-                  disabled={lockedSystem}
-                  onChange={(event) => setDraft({ ...draft, description: event.target.value })}
-                  className="h-11 font-semibold"
-                />
-              </label>
-              <label className="space-y-2 lg:col-span-2">
-                <span className="text-xs font-black uppercase tracking-wide text-[#454745]">What should this profile evaluate?</span>
-                <Textarea
-                  value={draft.purpose}
-                  disabled={lockedSystem}
-                  onChange={(event) => setDraft({ ...draft, purpose: event.target.value })}
-                  className="min-h-[96px] font-semibold"
-                />
-              </label>
-            </div>
-          </SettingsSurface>
-          ) : null}
-
-          {editorTab === 'rubric' ? (
-          <SettingsSurface>
-            <SettingsSectionHeader
-              title="Rubric"
-              subtitle="Each criterion gets a score. Keep the criteria small, clear, and weighted to 100%."
-              action={
-                <div className={cn(
-                  'rounded-full px-4 py-2 text-sm font-black',
-                  Math.abs(totalWeight - 100) <= 0.01 ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
-                )}
-                >
-                  {totalWeight}% total
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-5">
+              {editorTab === 'details' ? (
+                <div className="mx-auto max-w-[1180px] space-y-5">
+                  <EditorSectionHeader
+                    title="Details"
+                    subtitle="Store the profile goal and short description outside the main rubric and prompt workflow."
+                  />
+                  <div className="grid gap-4 rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Short description</span>
+                      <Input
+                        value={draft.description}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">What should this profile evaluate?</span>
+                      <Textarea
+                        value={draft.purpose}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, purpose: event.target.value })}
+                        className="min-h-[132px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
                 </div>
-              }
-            />
-            <div className="mt-5 grid gap-4">
-              <div className="grid gap-4 lg:grid-cols-2">
-                <label className="space-y-2">
-                  <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Rubric name</span>
-                  <Input
-                    value={draft.rubricName}
-                    disabled={lockedSystem}
-                    onChange={(event) => setDraft({ ...draft, rubricName: event.target.value })}
-                    className="h-11 font-semibold"
-                  />
-                </label>
-                <label className="space-y-2">
-                  <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Rubric note</span>
-                  <Input
-                    value={draft.rubricDescription}
-                    disabled={lockedSystem}
-                    onChange={(event) => setDraft({ ...draft, rubricDescription: event.target.value })}
-                    className="h-11 font-semibold"
-                  />
-                </label>
-              </div>
-
-              <div className="grid gap-3">
-                {orderedMetrics(draft.metrics).map((metric, index) => (
-                  <article key={metric.id} className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
-                    <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="grid size-9 place-items-center rounded-full bg-[#0e0f0c] text-sm font-black text-white">
-                          {index + 1}
-                        </div>
-                        <div>
-                          <div className="text-sm font-black">{metric.name || `Criterion ${index + 1}`}</div>
-                          <div className="text-xs font-semibold text-[#454745]">{Number(metric.weight) || 0}% weight</div>
-                        </div>
-                      </div>
-                      {!lockedSystem && draft.metrics.length > 1 ? (
-                        <Button variant="outline" size="sm" onClick={() => removeMetric(metric.id)}>
-                          <Trash2 className="size-4" />
-                          Remove
-                        </Button>
-                      ) : null}
-                    </div>
-
-                    <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_120px]">
-                      <label className="space-y-2">
-                        <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Criterion name</span>
-                        <Input
-                          value={metric.name}
-                          disabled={lockedSystem}
-                          onChange={(event) => updateMetric(metric.id, { name: event.target.value })}
-                          className="h-11 font-semibold"
-                        />
-                      </label>
-                      <label className="space-y-2">
-                        <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Weight</span>
-                        <Input
-                          type="number"
-                          value={metric.weight}
-                          disabled={lockedSystem}
-                          onChange={(event) => updateMetric(metric.id, { weight: Number(event.target.value) || 0 })}
-                          className="h-11 font-semibold"
-                        />
-                      </label>
-                      <label className="space-y-2 lg:col-span-2">
-                        <span className="text-xs font-black uppercase tracking-wide text-[#454745]">What this criterion checks</span>
-                        <Textarea
-                          value={metric.description}
-                          disabled={lockedSystem}
-                          onChange={(event) => updateMetric(metric.id, { description: event.target.value })}
-                          className="min-h-[84px] font-semibold"
-                        />
-                      </label>
-                      <label className="space-y-2 lg:col-span-2">
-                        <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Signals inside this criterion</span>
-                        <Textarea
-                          value={subcriteriaToLines(metric.subcriteria)}
-                          disabled={lockedSystem}
-                          onChange={(event) => updateMetric(metric.id, { subcriteria: linesToSubcriteria(event.target.value) })}
-                          placeholder="One signal per line. Example: Customer proof: named pilots, users, or revenue."
-                          className="min-h-[88px] font-semibold"
-                        />
-                      </label>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {!lockedSystem ? (
-                <Button variant="outline" onClick={addMetric} className="w-fit">
-                  <Plus className="size-4" />
-                  Add criterion
-                </Button>
               ) : null}
-            </div>
-          </SettingsSurface>
-          ) : null}
 
-          {editorTab === 'instructions' ? (
-          <SettingsSurface>
-            <SettingsSectionHeader
-              title="Instructions"
-              subtitle="These prompts are sent to each judge with the full PDF."
-              action={
-                <div className={cn(
-                  'flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black',
-                  promptReady ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
-                )}
-                >
-                  <FileText className="size-4" />
-                  {promptReady ? 'Ready' : 'Needs {{criteria_list}}'}
-                </div>
-              }
-            />
-            <div className="mt-5 grid gap-4">
-              <div className="grid gap-4 lg:grid-cols-2">
-                <label className="space-y-2">
-                  <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Instruction name</span>
-                  <Input
-                    value={draft.promptName}
-                    disabled={lockedSystem}
-                    onChange={(event) => setDraft({ ...draft, promptName: event.target.value })}
-                    className="h-11 font-semibold"
+              {editorTab === 'rubric' ? (
+                <div className="mx-auto max-w-[1280px] space-y-5">
+                  <EditorSectionHeader
+                    title="Rubric"
+                    subtitle="Metrics are the scored parts of the evaluator rubric."
+                    action={
+                      <div className={cn(
+                        'rounded-[8px] px-3 py-1.5 text-xs font-black',
+                        Math.abs(totalWeight - 100) <= 0.01 ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
+                      )}
+                      >
+                        {totalWeight}% total
+                      </div>
+                    }
                   />
-                </label>
-                <label className="space-y-2">
-                  <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Instruction note</span>
-                  <Input
-                    value={draft.promptDescription}
-                    disabled={lockedSystem}
-                    onChange={(event) => setDraft({ ...draft, promptDescription: event.target.value })}
-                    className="h-11 font-semibold"
-                  />
-                </label>
-              </div>
-              <label className="space-y-2">
-                <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Main prompt</span>
-                <Textarea
-                  value={draft.promptTemplate}
-                  disabled={lockedSystem}
-                  onChange={(event) => setDraft({ ...draft, promptTemplate: event.target.value })}
-                  className="min-h-[260px] font-mono text-sm"
-                />
-              </label>
-              <label className="space-y-2">
-                <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Extra guidance</span>
-                <Textarea
-                  value={draft.guidancePrompt}
-                  disabled={lockedSystem}
-                  onChange={(event) => setDraft({ ...draft, guidancePrompt: event.target.value })}
-                  placeholder="Optional: add tone, evidence, or scoring rules."
-                  className="min-h-[110px] font-semibold"
-                />
-              </label>
-            </div>
-          </SettingsSurface>
-          ) : null}
+                  <div className="grid gap-4 rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] lg:grid-cols-2">
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Rubric name</span>
+                      <Input
+                        value={draft.rubricName}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, rubricName: event.target.value })}
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Rubric note</span>
+                      <Input
+                        value={draft.rubricDescription}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, rubricDescription: event.target.value })}
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
 
-          {editorTab === 'judges' ? (
-          <SettingsSurface>
-            <SettingsSectionHeader
-              title="Judge group"
-              subtitle="Create a judge pool for this profile. Evaluations select the needed panel from this group."
-              action={
-                <div className={cn(
-                  'flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black',
-                  judgeGroupReady ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
-                )}
-                >
-                  <Users className="size-4" />
-                  {lockedSystem ? '10 official judges' : `${draft.judges.length} judges`}
+                  {draft.metrics.length === 0 ? (
+                    <div className="rounded-[8px] bg-[#fbfcf8] p-5 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
+                      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                        <div>
+                          <h3 className="text-lg font-black leading-tight text-[#0e0f0c]">No rubric metrics yet</h3>
+                          <p className="mt-1 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
+                            Start with the actual scoring dimensions. Scout can help draft them, but this profile will not pretend a metric already exists.
+                          </p>
+                        </div>
+                        {!lockedSystem ? (
+                          <Button onClick={addMetric} className="w-fit rounded-[8px]">
+                            <Plus className="size-4" />
+                            Add first metric
+                          </Button>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid gap-3">
+                    {orderedMetrics(draft.metrics).map((metric, index) => (
+                      <article key={metric.id} className="rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
+                        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-[#0e0f0c] text-xs font-black text-white">
+                              {index + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="truncate text-base font-black">{metric.name || `Metric ${index + 1}`}</div>
+                              <div className="mt-0.5 text-xs font-semibold text-[#454745]">{Number(metric.weight) || 0}% weight</div>
+                            </div>
+                          </div>
+                          {!lockedSystem ? (
+                            <Button variant="outline" size="sm" onClick={() => removeMetric(metric.id)} className="self-start rounded-[8px]">
+                              <Trash2 className="size-4" />
+                              Remove
+                            </Button>
+                          ) : null}
+                        </div>
+
+                        <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_132px]">
+                          <label className="space-y-1.5">
+                            <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Metric name</span>
+                            <Input
+                              value={metric.name}
+                              disabled={lockedSystem}
+                              onChange={(event) => updateMetric(metric.id, { name: event.target.value })}
+                              className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                            />
+                          </label>
+                          <label className="space-y-1.5">
+                            <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Weight</span>
+                            <Input
+                              type="number"
+                              value={metric.weight}
+                              disabled={lockedSystem}
+                              onChange={(event) => updateMetric(metric.id, { weight: Number(event.target.value) || 0 })}
+                              className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                            />
+                          </label>
+                          <label className="space-y-1.5 lg:col-span-2">
+                            <span className="text-xs font-black uppercase tracking-wide text-[#454745]">What this metric checks</span>
+                            <Textarea
+                              value={metric.description}
+                              disabled={lockedSystem}
+                              onChange={(event) => updateMetric(metric.id, { description: event.target.value })}
+                              className="min-h-[88px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                            />
+                          </label>
+                          <label className="space-y-1.5 lg:col-span-2">
+                            <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Evidence signals</span>
+                            <Textarea
+                              value={subcriteriaToLines(metric.subcriteria)}
+                              disabled={lockedSystem}
+                              onChange={(event) => updateMetric(metric.id, { subcriteria: linesToSubcriteria(event.target.value) })}
+                              placeholder="One signal per line. Example: Customer proof: named pilots, users, or revenue."
+                              className="min-h-[88px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                            />
+                          </label>
+                        </div>
+                      </article>
+                    ))}
+                    </div>
+                  )}
+
+                  <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start">
+                    {!lockedSystem && draft.metrics.length > 0 ? (
+                      <Button variant="outline" onClick={addMetric} className="w-fit rounded-[8px]">
+                        <Plus className="size-4" />
+                        Add metric
+                      </Button>
+                    ) : <span />}
+                    <label className="space-y-1.5 rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Automatic rejection reasons</span>
+                      <Textarea
+                        value={draft.rejectionReasons}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, rejectionReasons: event.target.value })}
+                        placeholder="One reason per line. Example: No product, customer, or business evidence is present."
+                        className="min-h-[104px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
                 </div>
-              }
-            />
+              ) : null}
 
-            <div className="mt-5 grid gap-5">
+              {editorTab === 'instructions' ? (
+                <div className="mx-auto max-w-[1280px] space-y-5">
+                  <EditorSectionHeader
+                    title="Evaluator prompt"
+                    subtitle="Main instructions sent to every AI judge with the deck evidence and rubric."
+                    action={
+                      <div className={cn(
+                        'flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-xs font-black',
+                        promptReady ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
+                      )}
+                      >
+                        <FileText className="size-4" />
+                        {promptReady ? 'Ready' : 'Needs rubric placeholder'}
+                      </div>
+                    }
+                  />
+                  <div className="grid gap-4 rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] lg:grid-cols-2">
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Instruction name</span>
+                      <Input
+                        value={draft.promptName}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, promptName: event.target.value })}
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Instruction note</span>
+                      <Input
+                        value={draft.promptDescription}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, promptDescription: event.target.value })}
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
+                  <label className="space-y-1.5">
+                    <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Evaluator prompt template</span>
+                    <Textarea
+                      value={draft.promptTemplate}
+                      disabled={lockedSystem}
+                      onChange={(event) => setDraft({ ...draft, promptTemplate: event.target.value })}
+                      className="min-h-[320px] rounded-[8px] border-transparent bg-[#fbfcf8] font-mono text-sm leading-6 text-[#0e0f0c] shadow-[inset_0_0_0_1px_rgba(14,15,12,0.10)] placeholder:text-[#777b75] focus-visible:ring-[#0e0f0c]/15"
+                    />
+                  </label>
+                  <div className="grid gap-4 lg:grid-cols-2">
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Visual evidence prompt</span>
+                      <Textarea
+                        value={draft.visualPromptTemplate}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, visualPromptTemplate: event.target.value })}
+                        placeholder="Optional instructions for reading slide visuals, screenshots, charts, diagrams, or product imagery."
+                        className="min-h-[144px] rounded-[8px] border-transparent bg-[#fbfcf8] font-mono text-sm shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Extra guidance</span>
+                      <Textarea
+                        value={draft.guidancePrompt}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, guidancePrompt: event.target.value })}
+                        placeholder="Optional: add tone, evidence, or scoring rules that apply across all judges."
+                        className="min-h-[144px] rounded-[8px] border-transparent bg-[#fbfcf8] font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : null}
+
+              {editorTab === 'judges' ? (
+                <div className="mx-auto max-w-[1360px] space-y-5">
+                  <EditorSectionHeader
+                    title="Judge group"
+                    subtitle="Create a judge pool for this profile. Evaluations select the needed panel from this group."
+                    action={
+                      <div className={cn(
+                        'flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-xs font-black',
+                        judgeGroupReady ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-[#fff3cf] text-[#6a4a00]'
+                      )}
+                      >
+                        <Users className="size-4" />
+                        {lockedSystem ? '10 official judges' : `${draft.judges.length} judges`}
+                      </div>
+                    }
+                  />
+                  <div className="grid gap-4">
               {!lockedSystem ? (
-                <div className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
+                <div className="rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-start gap-3">
-                      <div className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+                      <div className="grid size-10 shrink-0 place-items-center rounded-[8px] bg-[#e2f6d5] text-[#163300]">
                         <Users className="size-5" />
                       </div>
                       <div>
-                        <h3 className="text-base font-black">Judge pool builder</h3>
-                        <p className="mt-1 max-w-2xl text-xs font-semibold leading-5 text-[#454745]">
+                        <h3 className="text-lg font-black leading-tight">Judge pool builder</h3>
+                        <p className="mt-1 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
                           Create judges yourself, or start from one of the 10 ready-made judges and edit it.
                         </p>
                       </div>
                     </div>
-                    <Button onClick={() => setJudgeModalOpen(true)}>
+                    <Button onClick={() => setJudgeModalOpen(true)} className="rounded-[8px]">
                       <Plus className="size-4" />
                       Add judge
                     </Button>
@@ -1058,7 +1205,7 @@ export default function EvaluationProfilesPage() {
               {lockedSystem ? (
                 <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-5">
                   {payload.systemJudges.map((judge) => (
-                    <article key={judge.judge_id} className="rounded-[16px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-3">
+                    <article key={judge.judge_id} className="rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
                       <div className="text-sm font-black">{judge.name}</div>
                       <div className="mt-1 text-xs font-semibold leading-5 text-[#454745]">
                         {judge.role_label || judge.title || 'Ready-made judge'}
@@ -1074,7 +1221,7 @@ export default function EvaluationProfilesPage() {
                       title="No judges in this profile"
                       description="Add at least 3 judges. You can write them yourself or start from ready-made judges and edit them."
                       action={
-                        <Button onClick={() => setJudgeModalOpen(true)}>
+                        <Button onClick={() => setJudgeModalOpen(true)} className="rounded-[8px]">
                           <Plus className="size-4" />
                           Add judge
                         </Button>
@@ -1083,18 +1230,18 @@ export default function EvaluationProfilesPage() {
                   ) : null}
 
                   {draft.judges.map((judge, index) => (
-                    <article key={`${judge.custom_judge_id || judge.source_judge_id || 'new'}-${index}`} className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4">
+                    <article key={`${judge.custom_judge_id || judge.source_judge_id || 'new'}-${index}`} className="rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
                       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="grid size-9 place-items-center rounded-full bg-[#0e0f0c] text-sm font-black text-white">
+                          <div className="grid size-8 place-items-center rounded-[8px] bg-[#0e0f0c] text-xs font-black text-white">
                             {index + 1}
                           </div>
                           <div>
-                            <div className="text-sm font-black">{judge.name || `Judge ${index + 1}`}</div>
+                            <div className="text-base font-black">{judge.name || `Judge ${index + 1}`}</div>
                             <div className="text-xs font-semibold text-[#454745]">{judge.role_label || judge.title || 'Custom profile judge'}</div>
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" onClick={() => removeJudge(index)}>
+                        <Button variant="outline" size="sm" onClick={() => removeJudge(index)} className="rounded-[8px]">
                           <Trash2 className="size-4" />
                           Remove
                         </Button>
@@ -1105,31 +1252,31 @@ export default function EvaluationProfilesPage() {
                           value={judge.name}
                           onChange={(event) => updateJudge(index, { name: event.target.value })}
                           placeholder="Judge name"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Input
                           value={judge.role_label}
                           onChange={(event) => updateJudge(index, { role_label: event.target.value })}
                           placeholder="Judge lens, e.g. Environmental Data Reviewer"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Input
                           value={judge.title}
                           onChange={(event) => updateJudge(index, { title: event.target.value })}
                           placeholder="Role/title"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Input
                           value={judge.firm}
                           onChange={(event) => updateJudge(index, { firm: event.target.value })}
                           placeholder="Organization/background"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Input
                           value={judge.expertise}
                           onChange={(event) => updateJudge(index, { expertise: event.target.value })}
                           placeholder="Expertise"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Input
                           value={judge.years_in_vc}
@@ -1137,23 +1284,23 @@ export default function EvaluationProfilesPage() {
                           placeholder="Years of experience"
                           type="number"
                           min="0"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <Textarea
                           value={judge.personality}
                           onChange={(event) => updateJudge(index, { personality: event.target.value })}
                           placeholder="Personality and judging style"
-                          className="min-h-[92px] font-semibold lg:col-span-2"
+                          className="min-h-[104px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] lg:col-span-2"
                         />
                         <Textarea
                           value={judge.investment_strategy}
                           onChange={(event) => updateJudge(index, { investment_strategy: event.target.value })}
                           placeholder="How this judge evaluates submissions"
-                          className="min-h-[104px] font-semibold lg:col-span-2"
+                          className="min-h-[104px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] lg:col-span-2"
                         />
                       </div>
 
-                      <div className="mt-4 grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+                      <div className="mt-4 grid gap-3 rounded-[8px] bg-white p-3 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
                         <div className="grid gap-3 md:grid-cols-3">
                           <label className="grid gap-1">
                             <span className="text-xs font-black text-[#454745]">Strictness</span>
@@ -1163,7 +1310,7 @@ export default function EvaluationProfilesPage() {
                               type="number"
                               min="1"
                               max="5"
-                              className="h-11 font-semibold"
+                              className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                             />
                           </label>
                           <label className="grid gap-1">
@@ -1174,7 +1321,7 @@ export default function EvaluationProfilesPage() {
                               type="number"
                               min="1"
                               max="5"
-                              className="h-11 font-semibold"
+                              className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                             />
                           </label>
                           <label className="grid gap-1">
@@ -1185,7 +1332,7 @@ export default function EvaluationProfilesPage() {
                               type="number"
                               min="1"
                               max="5"
-                              className="h-11 font-semibold"
+                              className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                             />
                           </label>
                         </div>
@@ -1193,7 +1340,7 @@ export default function EvaluationProfilesPage() {
                           value={judge.industry_focus}
                           onChange={(event) => updateJudge(index, { industry_focus: event.target.value })}
                           placeholder="Focus areas, comma separated"
-                          className="h-11 font-semibold"
+                          className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                         />
                         <div className="flex flex-wrap gap-2">
                           {(['form', 'prompt'] as const).map((mode) => (
@@ -1202,7 +1349,7 @@ export default function EvaluationProfilesPage() {
                               type="button"
                               variant={judge.authoring_mode === mode ? 'default' : 'outline'}
                               onClick={() => updateJudge(index, { authoring_mode: mode })}
-                              className="rounded-full font-black"
+                              className="rounded-[8px] font-black"
                             >
                               {mode === 'form' ? 'Profile fields' : 'Advanced judge prompt'}
                             </Button>
@@ -1213,7 +1360,7 @@ export default function EvaluationProfilesPage() {
                             value={judge.prompt_override}
                             onChange={(event) => updateJudge(index, { prompt_override: event.target.value })}
                             placeholder="Judge-specific instructions applied before the profile prompt."
-                            className="min-h-[170px] font-mono text-sm"
+                            className="min-h-[170px] rounded-[8px] border-transparent bg-[#fbfcf8] font-mono text-sm leading-6 text-[#0e0f0c] shadow-[inset_0_0_0_1px_rgba(14,15,12,0.10)]"
                           />
                         ) : null}
                       </div>
@@ -1221,17 +1368,20 @@ export default function EvaluationProfilesPage() {
                   ))}
                 </div>
               )}
+                  </div>
+                </div>
+              ) : null}
             </div>
-          </SettingsSurface>
-          ) : null}
+          </section>
 
-          {!lockedSystem ? (
-            <div className="sticky bottom-4 z-10 flex justify-end rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white/95 p-3 shadow-[0_18px_50px_rgba(14,15,12,0.12)] backdrop-blur">
-              <Button onClick={saveProfile} disabled={saving}>
-                <Save className="size-4" />
-                Save profile
-              </Button>
-            </div>
+          {scoutDrawerOpen ? (
+            <ProfileScoutPanel
+              open={scoutDrawerOpen}
+              mode={draft.profile_id ? 'edit_profile' : 'create_profile'}
+              profileState={draftToAssistantState(draft)}
+              onApplyPatch={applyScoutPatch}
+              onClose={() => setScoutDrawerOpen(false)}
+            />
           ) : null}
         </div>
       </div>
@@ -1240,10 +1390,10 @@ export default function EvaluationProfilesPage() {
         <ProfileModal
           eyebrow="Create profile"
           title="How do you want to start?"
-          description="Choose the starting point first. You can rename the profile and edit rubrics, prompts, and judges in the workbench right after this."
+          description="Choose a starting point. Scout opens next to the editable profile so you can shape the rubric, evaluator prompt, and judges immediately."
           onClose={() => setCreateModalOpen(false)}
           footer={
-            <Button variant="outline" onClick={() => setCreateModalOpen(false)}>
+            <Button variant="outline" onClick={() => setCreateModalOpen(false)} className="rounded-[8px]">
               Cancel
             </Button>
           }
@@ -1256,9 +1406,9 @@ export default function EvaluationProfilesPage() {
               onClick={startBlank}
             />
             <ModalChoice
-              icon={<Sparkles className="size-5" />}
+              icon={<FileText className="size-5" />}
               title="Start from default"
-              description="Copy Venture Pitch Review with 5 criteria, one instruction set, and the 10 ready-made judges."
+              description="Copy Venture Pitch Review with 5 rubric metrics, one evaluator prompt, and the 10 ready-made judges."
               onClick={() => {
                 if (systemProfile) copyProfile(systemProfile)
               }}
@@ -1286,26 +1436,26 @@ export default function EvaluationProfilesPage() {
           maxWidthClassName="max-w-[1080px]"
           footer={
             <>
-              <div className="mr-auto rounded-full bg-[#e2f6d5] px-4 py-2 text-sm font-black text-[#163300]">
+              <div className="mr-auto rounded-[8px] bg-[#e2f6d5] px-4 py-2 text-sm font-black text-[#163300]">
                 {draft.judges.length} judges in group
               </div>
-              <Button variant="outline" onClick={() => setJudgeModalOpen(false)}>
+              <Button variant="outline" onClick={() => setJudgeModalOpen(false)} className="rounded-[8px]">
                 Done
               </Button>
             </>
           }
         >
-          <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
-            <div className="rounded-[26px] bg-[#0e0f0c] p-5 text-white">
-              <div className="grid size-12 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
+          <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
+            <div className="rounded-[8px] bg-[#0e0f0c] p-4 text-white">
+              <div className="grid size-10 place-items-center rounded-[8px] bg-[#9fe870] text-[#163300]">
                 <UserRound className="size-6" />
               </div>
-              <h3 className="mt-5 text-2xl font-black">Create a new judge</h3>
+              <h3 className="mt-4 text-xl font-black">Create a new judge</h3>
               <p className="mt-2 text-sm font-semibold leading-6 text-white/70">
                 Start with blank fields, then define the judge lens, expertise, personality, and scoring behavior.
               </p>
               <Button
-                className="mt-5 bg-white text-[#0e0f0c] hover:bg-[#9fe870]"
+                className="mt-5 rounded-[8px] bg-white text-[#0e0f0c] hover:bg-[#9fe870]"
                 onClick={() => {
                   addBlankJudge()
                   setJudgeModalOpen(false)
@@ -1316,7 +1466,7 @@ export default function EvaluationProfilesPage() {
               </Button>
             </div>
 
-            <div className="rounded-[26px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+            <div className="rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h3 className="text-xl font-black">Ready-made judge starters</h3>
@@ -1324,17 +1474,17 @@ export default function EvaluationProfilesPage() {
                     Add ready-made judges to this profile, then edit their role, expertise, and judging style.
                   </p>
                 </div>
-                <Button variant="outline" onClick={addAllOfficialJudges}>
+                <Button variant="outline" onClick={addAllOfficialJudges} className="rounded-[8px]">
                   <Copy className="size-4" />
                   Add all
                 </Button>
               </div>
 
-              <div className="mt-5 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
                 {payload.systemJudges.map((judge) => {
                   const alreadyAdded = draft.judges.some((item) => item.source_judge_id === judge.judge_id)
                   return (
-                    <article key={judge.judge_id} className="rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white p-3">
+                    <article key={judge.judge_id} className="rounded-[8px] bg-white p-3 shadow-[rgba(14,15,12,0.08)_0_0_0_1px]">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="text-sm font-black">{judge.name}</div>
@@ -1343,7 +1493,7 @@ export default function EvaluationProfilesPage() {
                           </div>
                         </div>
                         {alreadyAdded ? (
-                          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+                          <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-[#e2f6d5] text-[#163300]">
                             <Check className="size-4" />
                           </span>
                         ) : null}
@@ -1351,7 +1501,7 @@ export default function EvaluationProfilesPage() {
                       <Button
                         variant={alreadyAdded ? 'secondary' : 'outline'}
                         size="sm"
-                        className="mt-3 w-full"
+                        className="mt-3 w-full rounded-[8px]"
                         onClick={() => addTemplateJudge(judge)}
                         disabled={alreadyAdded}
                       >
@@ -1376,17 +1526,17 @@ export default function EvaluationProfilesPage() {
           maxWidthClassName="max-w-[620px]"
           footer={
             <>
-              <Button variant="outline" onClick={() => setDeleteModalOpen(false)} disabled={saving}>
+              <Button variant="outline" onClick={() => setDeleteModalOpen(false)} disabled={saving} className="rounded-[8px]">
                 Cancel
               </Button>
-              <Button variant="destructive" onClick={deleteProfile} disabled={saving}>
+              <Button variant="destructive" onClick={deleteProfile} disabled={saving} className="rounded-[8px]">
                 <Trash2 className="size-4" />
                 Delete profile
               </Button>
             </>
           }
         >
-          <div className="flex gap-3 rounded-[22px] border border-[#f2d48b] bg-[#fff7d8] p-4 text-[#6a4a00]">
+          <div className="flex gap-3 rounded-[8px] bg-[#fff7d8] p-4 text-[#6a4a00] shadow-[inset_0_0_0_1px_#f2d48b]">
             <AlertTriangle className="mt-0.5 size-5 shrink-0" />
             <p className="text-sm font-semibold leading-6">
               If a team or draft submission is using this profile, choose a different profile there before running a new evaluation.
@@ -1395,101 +1545,122 @@ export default function EvaluationProfilesPage() {
         </ProfileModal>
       ) : null}
 
-      <EvaluationProfileAssistantModal
-        open={assistantModalOpen}
-        onClose={() => setAssistantModalOpen(false)}
-        onProfileSaved={async (profileId) => {
-          setAssistantModalOpen(false)
-          await loadProfiles(profileId)
-        }}
-      />
     </SettingsPageShell>
   )
 }
 
-function ProfileLibraryToolbar({
-  profileCount,
-  customProfileCount,
-  readyMadeJudgeCount,
-  activeProfileLabel,
-  onBuildWithAssistant,
+function EditorSectionHeader({
+  title,
+  subtitle,
+  action,
 }: {
-  profileCount: number
-  customProfileCount: number
-  readyMadeJudgeCount: number
-  activeProfileLabel: string
-  onBuildWithAssistant: () => void
+  title: string
+  subtitle: string
+  action?: ReactNode
 }) {
   return (
-    <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white px-5 py-4">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#454745]">
-            <LibraryBig className="size-4" />
-            Evaluation library
-          </div>
-          <div className="mt-2 flex flex-wrap items-end gap-3">
-            <h1 className="text-3xl font-black leading-none text-[#0e0f0c] md:text-4xl">
-              Evaluation profiles
-            </h1>
-            <span className="rounded-full bg-[#e2f6d5] px-3 py-1 text-xs font-black text-[#163300]">
-              {profileCount} profiles
-            </span>
-          </div>
-          <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
-            Build reusable review setups. Each profile owns a rubric, prompts, and a judge group.
-          </p>
-        </div>
-
-        <div className="grid gap-3 lg:min-w-[500px]">
-          <div className="grid gap-2 sm:grid-cols-3">
-            <ProfileToolbarStat label="Ready-made judges" value={String(readyMadeJudgeCount)} />
-            <ProfileToolbarStat label="Custom profiles" value={String(customProfileCount)} />
-            <ProfileToolbarStat label="Editing" value={activeProfileLabel} />
-          </div>
-          <Button onClick={onBuildWithAssistant} className="w-full justify-center">
-            <Sparkles className="size-4" />
-            Build with assistant
-          </Button>
-        </div>
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <h2 className="text-2xl font-black leading-none text-[#0e0f0c]">{title}</h2>
+        <p className="mt-1 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{subtitle}</p>
       </div>
-    </section>
-  )
-}
-
-function ProfileToolbarStat({
-  label,
-  value,
-}: {
-  label: string
-  value: string
-}) {
-  return (
-    <div className="rounded-[18px] bg-[#fbfcf8] px-4 py-3">
-      <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">{label}</div>
-      <div className="mt-1 truncate text-base font-black text-[#0e0f0c]">{value}</div>
+      {action}
     </div>
   )
 }
 
-function ProfileListHeader({
+function ProfileLibraryPanel({
+  profiles,
+  totalProfiles,
+  query,
+  onQueryChange,
+  selectedProfileId,
+  onSelect,
   onCreate,
 }: {
+  profiles: EvaluationProfile[]
+  totalProfiles: number
+  query: string
+  onQueryChange: (value: string) => void
+  selectedProfileId: string
+  onSelect: (profile: EvaluationProfile) => void
   onCreate: () => void
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-[rgba(14,15,12,0.10)] pb-5">
-      <div>
-        <h2 className="text-2xl font-black">Profiles</h2>
-        <p className="mt-1 max-w-[220px] text-sm font-semibold leading-5 text-[#454745]">
-          Select one to edit, or create a new review setup.
-        </p>
-      </div>
-      <Button size="sm" onClick={onCreate}>
-        <Plus className="size-4" />
-        New
-      </Button>
-    </div>
+    <aside className="h-full min-h-0">
+      <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[10px] bg-white shadow-[rgba(14,15,12,0.10)_0_0_0_1px,rgba(14,15,12,0.04)_0_18px_44px]">
+        <div className="shrink-0 p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#454745]">
+                <LibraryBig className="size-4" />
+                Library
+              </div>
+              <h2 className="mt-1 text-2xl font-black leading-none">Profiles</h2>
+            </div>
+            <Button size="icon-sm" onClick={onCreate} aria-label="Create profile" className="size-9 rounded-[8px]">
+              <Plus className="size-4" />
+            </Button>
+          </div>
+          <label className="mt-4 flex h-10 items-center gap-2 rounded-[8px] bg-[#f6f8f3] px-3 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]">
+            <Search className="size-4 shrink-0 text-[#777b75]" />
+            <input
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
+              placeholder="Search profiles"
+              className="h-full min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0e0f0c] outline-none placeholder:text-[#777b75]"
+            />
+          </label>
+        </div>
+
+        <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-3">
+          {profiles.length === 0 ? (
+            <div className="rounded-[8px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-4 text-sm font-semibold leading-6 text-[#454745]">
+              No profiles match this search.
+            </div>
+          ) : null}
+          {profiles.map((profile) => {
+            const active = selectedProfileId === profile.profile_id
+            return (
+              <button
+                key={profile.profile_id}
+                type="button"
+                onClick={() => onSelect(profile)}
+                className={cn(
+                  'group relative w-full rounded-[8px] px-3 py-3 text-left transition',
+                  active
+                    ? 'bg-[#0e0f0c] text-white shadow-[rgba(14,15,12,0.14)_0_10px_30px]'
+                    : 'text-[#0e0f0c] hover:bg-[#f1f5eb]'
+                )}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="min-w-0 text-sm font-black leading-5">{profile.name}</span>
+                  <span className={cn(
+                    'shrink-0 rounded-[8px] px-2 py-1 text-[10px] font-black uppercase',
+                    active ? 'bg-white/10 text-white' : 'bg-[#eef3e9] text-[#454745]'
+                  )}
+                  >
+                    {profile.source_type === 'system' ? 'Default' : 'Custom'}
+                  </span>
+                </div>
+                <p className={cn(
+                  'mt-2 line-clamp-3 text-xs font-semibold leading-5',
+                  active ? 'text-white/65' : 'text-[#454745]'
+                )}
+                >
+                  {profile.purpose || profile.description || 'Reusable evaluation setup.'}
+                </p>
+              </button>
+            )
+          })}
+          {profiles.length < totalProfiles ? (
+            <div className="px-2 pt-1 text-xs font-black uppercase tracking-wide text-[#777b75]">
+              Showing {profiles.length} of {totalProfiles}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    </aside>
   )
 }
 
@@ -1521,7 +1692,7 @@ function ProfileModal({
       }}
     >
       <div className={cn(
-        'relative w-full overflow-hidden rounded-[32px] border border-[rgba(14,15,12,0.10)] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]',
+        'relative w-full overflow-hidden rounded-[10px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]',
         maxWidthClassName
       )}
       >
@@ -1529,20 +1700,20 @@ function ProfileModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
+          className="absolute right-5 top-5 grid size-9 place-items-center rounded-[8px] bg-[#fbfcf8] text-[#454745] shadow-[rgba(14,15,12,0.10)_0_0_0_1px] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
         >
           <X className="size-4" />
         </button>
-        <div className="border-b border-[rgba(14,15,12,0.10)] p-7 pr-16">
+        <div className="p-6 pr-16">
           <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
-          <h2 id="profile-modal-title" className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">
+          <h2 id="profile-modal-title" className="mt-2 text-3xl font-black leading-none text-[#0e0f0c]">
             {title}
           </h2>
           {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
         </div>
-        <div className="p-7">{children}</div>
+        <div className="px-6 pb-6">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[rgba(14,15,12,0.10)] bg-[#f6f8f3] px-7 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2 bg-[#f6f8f3] px-6 py-4">
             {footer}
           </div>
         ) : null}
@@ -1569,13 +1740,13 @@ function ModalChoice({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="min-h-[220px] rounded-[26px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#0e0f0c] hover:bg-[#e2f6d5] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-[rgba(14,15,12,0.10)] disabled:hover:bg-[#fbfcf8]"
+      className="min-h-[176px] rounded-[8px] bg-[#fbfcf8] p-4 text-left shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] transition hover:bg-[#e2f6d5] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#fbfcf8]"
     >
-      <span className="grid size-12 place-items-center rounded-full bg-[#0e0f0c] text-white">
+      <span className="grid size-10 place-items-center rounded-[8px] bg-[#0e0f0c] text-white">
         {icon}
       </span>
-      <span className="mt-5 block text-xl font-black leading-tight text-[#0e0f0c]">{title}</span>
-      <span className="mt-3 block text-sm font-semibold leading-6 text-[#454745]">{description}</span>
+      <span className="mt-4 block text-lg font-black leading-tight text-[#0e0f0c]">{title}</span>
+      <span className="mt-2 block text-sm font-semibold leading-6 text-[#454745]">{description}</span>
     </button>
   )
 }
@@ -1592,8 +1763,8 @@ function ProfileEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-[26px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] p-10 text-center">
-      <div className="mx-auto grid size-14 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+    <div className="rounded-[8px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] p-8 text-center">
+      <div className="mx-auto grid size-12 place-items-center rounded-[8px] bg-[#e2f6d5] text-[#163300]">
         {icon}
       </div>
       <h3 className="mt-4 text-xl font-black text-[#0e0f0c]">{title}</h3>

@@ -5,16 +5,7 @@ import { buildJudgeCalibrationAddendum } from './reviewer-calibration'
 import type { SanitizedEvidencePackage } from './types'
 
 function getReviewerEvidenceLimit(provider: LLMProvider): number {
-  switch (provider) {
-    case 'openai-gpt4':
-    case 'openai-gpt3.5':
-      return 12000
-    case 'openai-gpt4o':
-    case 'openai-gpt4o-mini':
-      return 32000
-    default:
-      return 24000
-  }
+  return provider === 'openai-gpt-oss-120b' ? 32000 : 24000
 }
 
 function trimReviewerEvidence(text: string, provider: LLMProvider): string {

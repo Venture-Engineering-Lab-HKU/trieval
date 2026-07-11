@@ -1,23 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireRole } from '@/lib/server-auth'
-import { runWorkspaceAssistant } from '@/lib/assistant/graph/runtime'
+import { runAssistant } from '@/lib/assistant/runtime/runner'
 import { detectPromptInjectionSignals } from '@/lib/evaluation-agent/prompt-security'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import type {
-  AssistantArtifact,
-  AssistantHistoryItem,
-  AssistantMessage,
-  AssistantSourceSummary,
-  AssistantSurfaceContext,
-  AssistantTaskState,
-  AssistantToolEvent,
-  RiskTag,
-} from '@/lib/evaluation-profile-assistant/types'
+  ApprovalDecision,
+  HistoryItem,
+  Message,
+  SourceSummary,
+  SurfaceContext,
+  ToolEvent,
+} from '@/lib/assistant/runtime/state'
 
 const MAX_PDF_TEXT_CHARS = 12000
 const SOURCE_KINDS = new Set(['pdf', 'image', 'video', 'url', 'example'])
-const RISK_TAGS = new Set<RiskTag>([
+const RISK_TAGS = new Set([
   'Low confidence',
   'Missing purpose',
   'Unsupported file',
@@ -43,19 +41,19 @@ function sourceId() {
   return `source_${crypto.randomUUID()}`
 }
 
-function sanitizeKnownSources(value: unknown): AssistantSourceSummary[] {
+function sanitizeKnownSources(value: unknown): SourceSummary[] {
   if (!Array.isArray(value)) return []
 
   return value
     .slice(0, 12)
-    .map((item): AssistantSourceSummary | null => {
+    .map((item): SourceSummary | null => {
       if (!item || typeof item !== 'object') return null
       const candidate = item as Record<string, unknown>
       const id = typeof candidate.id === 'string' ? candidate.id.trim() : ''
       const name = typeof candidate.name === 'string' ? candidate.name.trim() : ''
       const summary = typeof candidate.summary === 'string' ? candidate.summary.trim() : ''
       const kind = typeof candidate.kind === 'string' && SOURCE_KINDS.has(candidate.kind)
-        ? candidate.kind as AssistantSourceSummary['kind']
+        ? candidate.kind as SourceSummary['kind']
         : null
 
       if (!id || !name || !summary || !kind) return null
@@ -69,22 +67,22 @@ function sanitizeKnownSources(value: unknown): AssistantSourceSummary[] {
           ? candidate.text_excerpt.slice(0, MAX_PDF_TEXT_CHARS)
           : undefined,
         risk_tags: Array.isArray(candidate.risk_tags)
-          ? candidate.risk_tags.filter((tag): tag is RiskTag => typeof tag === 'string' && RISK_TAGS.has(tag as RiskTag))
+          ? candidate.risk_tags.filter((tag): tag is string => typeof tag === 'string' && RISK_TAGS.has(tag))
           : [],
       }
     })
-    .filter((source): source is AssistantSourceSummary => Boolean(source))
+    .filter((source): source is SourceSummary => Boolean(source))
 }
 
-function mergeSourceSummaries(sources: AssistantSourceSummary[]) {
-  const byId = new Map<string, AssistantSourceSummary>()
+function mergeSourceSummaries(sources: SourceSummary[]) {
+  const byId = new Map<string, SourceSummary>()
   for (const source of sources) {
     byId.set(source.id, source)
   }
   return Array.from(byId.values())
 }
 
-async function summarizePdf(file: File): Promise<AssistantSourceSummary> {
+async function summarizePdf(file: File): Promise<SourceSummary> {
   const buffer = Buffer.from(await file.arrayBuffer())
   const { default: pdfParse } = await import('pdf-parse-fork')
   const data = await pdfParse(buffer)
@@ -104,7 +102,7 @@ async function summarizePdf(file: File): Promise<AssistantSourceSummary> {
   }
 }
 
-async function summarizeFile(file: File): Promise<AssistantSourceSummary> {
+async function summarizeFile(file: File): Promise<SourceSummary> {
   const lowerName = file.name.toLowerCase()
   if (file.type === 'application/pdf' || lowerName.endsWith('.pdf')) {
     try {
@@ -149,7 +147,7 @@ async function summarizeFile(file: File): Promise<AssistantSourceSummary> {
   }
 }
 
-async function collectSources(formData: FormData): Promise<AssistantSourceSummary[]> {
+async function collectSources(formData: FormData): Promise<SourceSummary[]> {
   const files = formData
     .getAll('files')
     .filter((item): item is File => item instanceof File && item.size > 0)
@@ -157,7 +155,7 @@ async function collectSources(formData: FormData): Promise<AssistantSourceSummar
   const links = safeJson<Array<{ url: string; name?: string }>>(formData.get('links'), [])
   const examples = safeJson<Array<{ name: string; fileUrl: string; contentType?: string }>>(formData.get('examples'), [])
   const fileSources = await Promise.all(files.map(summarizeFile))
-  const linkSources: AssistantSourceSummary[] = links
+  const linkSources: SourceSummary[] = links
     .filter((item) => typeof item.url === 'string' && item.url.trim())
     .map((item) => ({
       id: sourceId(),
@@ -167,7 +165,7 @@ async function collectSources(formData: FormData): Promise<AssistantSourceSummar
       text_excerpt: item.url,
       risk_tags: [],
     }))
-  const exampleSources: AssistantSourceSummary[] = examples
+  const exampleSources: SourceSummary[] = examples
     .filter((item) => typeof item.name === 'string' && typeof item.fileUrl === 'string')
     .map((item) => ({
       id: sourceId(),
@@ -186,10 +184,9 @@ async function persistAssistantRun(input: {
   ownerUserId: string
   sessionId: string
   userMessage: string
-  assistantMessages: AssistantMessage[]
-  toolEvents: AssistantToolEvent[]
-  sources: AssistantSourceSummary[]
-  artifact: AssistantArtifact | null
+  assistantMessages: Message[]
+  toolEvents: ToolEvent[]
+  sources: SourceSummary[]
 }) {
   try {
     await input.db
@@ -243,28 +240,6 @@ async function persistAssistantRun(input: {
         })))
     }
 
-    if (input.artifact) {
-      const title = input.artifact.type === 'profile_draft'
-        ? input.artifact.profile.name
-        : input.artifact.extraction.name
-      const payload = input.artifact.type === 'profile_draft'
-        ? input.artifact.profile
-        : input.artifact.extraction
-      const validation = input.artifact.validation
-
-      await input.db
-        .from('agent_artifacts')
-        .insert({
-          session_id: input.sessionId,
-          artifact_type: input.artifact.type,
-          title,
-          payload,
-          validation_status: validation.status,
-          validation_errors: [...validation.errors, ...validation.warnings],
-          source_refs: input.sources.map((source) => source.id),
-          created_by_agent: true,
-        })
-    }
   } catch (error) {
     console.warn('[evaluation-profile-assistant] persistence skipped or failed', error)
   }
@@ -277,24 +252,21 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData()
     const message = text(formData.get('message'))
-    const history = safeJson<AssistantHistoryItem[]>(formData.get('history'), [])
+    const history = safeJson<HistoryItem[]>(formData.get('history'), [])
       .filter((item) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string')
       .slice(-12)
     const sessionId = text(formData.get('session_id'), crypto.randomUUID())
     const knownSources = sanitizeKnownSources(safeJson<unknown>(formData.get('known_sources'), []))
-    const taskState = safeJson<AssistantTaskState | null>(formData.get('task_state'), null)
-    const surfaceContext = safeJson<AssistantSurfaceContext>(formData.get('surface_context'), {
-      surface: 'profiles',
-      entityType: 'profile',
-      pageTitle: 'Evaluation profiles',
-      availableActions: ['create_profile', 'edit_profile', 'create_rubric', 'create_judges'],
+    const approvalDecision = safeJson<ApprovalDecision | null>(formData.get('approval_decision'), null)
+    const surfaceContext = safeJson<SurfaceContext>(formData.get('surface_context'), {
+      surface: 'profile-editor',
     })
 
     const fileCount = formData.getAll('files').filter((item): item is File => item instanceof File && item.size > 0).length
     const linkCount = safeJson<Array<{ url: string; name?: string }>>(formData.get('links'), []).length
     const exampleCount = safeJson<Array<{ name: string; fileUrl: string; contentType?: string }>>(formData.get('examples'), []).length
 
-    if (!message && fileCount === 0 && linkCount === 0 && exampleCount === 0) {
+    if (!message && fileCount === 0 && linkCount === 0 && exampleCount === 0 && !approvalDecision) {
       return NextResponse.json({ error: 'Message or material is required' }, { status: 400 })
     }
 
@@ -312,7 +284,7 @@ export async function POST(request: NextRequest) {
         link_count: linkCount,
         example_count: exampleCount,
         surface_context: surfaceContext,
-        task_state: taskState,
+        approval_decision: approvalDecision?.decision || null,
       },
       metadata: {
         session_id: sessionId,
@@ -327,8 +299,8 @@ export async function POST(request: NextRequest) {
         message_count: assistantResponse.messages.length,
         tool_event_count: assistantResponse.tool_events.length,
         source_count: assistantResponse.sources.length,
-        artifact_type: assistantResponse.artifact?.type || null,
-        proposed_action_count: assistantResponse.proposed_actions?.length || 0,
+        approval_count: assistantResponse.approval_requests.length,
+        applied_tool: assistantResponse.applied_tool || null,
       }),
     }, async () => {
       const currentSources = await withOpikSpan({
@@ -352,17 +324,14 @@ export async function POST(request: NextRequest) {
         }),
       }, () => collectSources(formData))
       const sources = mergeSourceSummaries([...knownSources, ...currentSources])
-      const currentSourceIds = currentSources.map((source) => source.id)
 
-      const assistantResponse = await runWorkspaceAssistant({
+      const assistantResponse = await runAssistant({
         sessionId,
-        message: message || 'I attached material. Inspect it first and ask me what you need before drafting.',
+        message: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : 'I attached material. Inspect it first and ask me what you need before drafting.'),
         history,
         sources,
-        currentSourceCount: currentSources.length,
-        currentSourceIds,
-        taskState,
         surfaceContext,
+        approvalDecision,
       })
 
       await withOpikSpan({
@@ -373,18 +342,17 @@ export async function POST(request: NextRequest) {
           assistant_message_count: assistantResponse.messages.length,
           tool_event_count: assistantResponse.tool_events.length,
           source_count: assistantResponse.sources.length,
-          artifact_type: assistantResponse.artifact?.type || null,
+          approval_count: assistantResponse.approval_requests.length,
         },
         output: () => ({ persisted: true }),
       }, () => persistAssistantRun({
         db: auth.supabase,
         ownerUserId: auth.user.id,
         sessionId,
-        userMessage: message || '[attached material]',
+        userMessage: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : '[attached material]'),
         assistantMessages: assistantResponse.messages,
         toolEvents: assistantResponse.tool_events,
         sources: assistantResponse.sources,
-        artifact: assistantResponse.artifact,
       }))
 
       return assistantResponse

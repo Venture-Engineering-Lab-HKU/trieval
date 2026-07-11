@@ -4,7 +4,7 @@ import {
   getAdminEvaluationSettings,
   updateAdminEvaluationSettings,
 } from '@/lib/profiles/settings-manager'
-import { isKnownLLMProvider } from '@/lib/llm/llm-providers'
+import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '@/lib/llm/llm-providers'
 import { EvaluationMetric, LLMProvider } from '@/lib/types'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
       metrics: settings?.evaluation_metrics || [],
       promptTemplate: settings?.evaluation_prompt_template || '',
       visualPromptTemplate: settings?.visual_analysis_prompt_template || '',
-      defaultLlmProvider: settings?.default_llm_provider || 'openai-gpt4',
+      defaultLlmProvider: settings?.default_llm_provider || DEFAULT_LLM_PROVIDER,
       guidancePrompt: settings?.guidance_prompt || '',
       activeRubricGroupId: (adminSettings as (typeof adminSettings & { active_rubric_group_id?: string }) | null)?.active_rubric_group_id ?? null,
       judgePool: judgePool || [],

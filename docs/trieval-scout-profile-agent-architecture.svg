@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1220" viewBox="0 0 1800 1220" role="img" aria-labelledby="title desc">
+  <title id="title">Trieval Scout Profile Agent Architecture</title>
+  <desc id="desc">Current architecture for Trieval Scout in evaluation profile create and edit surfaces. The profile page sends visible editor state, allowed tools, pending proposals, and chat history to the agent. The agent decides, calls silent tools, observes structured outputs, composes the user answer, and returns chat messages, proposal cards, direct patches, proposal status updates, and trace metadata.</desc>
+
+  <defs>
+    <marker id="arrow-black" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#11140f"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#3f7f30"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#256d9b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#a84733"/>
+    </marker>
+
+    <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#11140f" flood-opacity="0.11"/>
+    </filter>
+
+    <style>
+      .bg { fill: #f7f8f3; }
+      .page-title { font: 900 54px Inter, Arial, sans-serif; fill: #07351f; letter-spacing: -1px; }
+      .page-subtitle { font: 600 20px Inter, Arial, sans-serif; fill: #4d534b; }
+      .lane-title { font: 900 20px Inter, Arial, sans-serif; fill: #2f342d; letter-spacing: 4px; }
+      .block-title { font: 900 28px Inter, Arial, sans-serif; fill: #11140f; }
+      .block-title-small { font: 900 21px Inter, Arial, sans-serif; fill: #11140f; }
+      .copy { font: 650 16px Inter, Arial, sans-serif; fill: #41473f; }
+      .copy-small { font: 650 14px Inter, Arial, sans-serif; fill: #555b53; }
+      .mono { font: 800 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #283026; }
+      .tag { font: 900 12px Inter, Arial, sans-serif; fill: #394036; letter-spacing: 1.4px; }
+      .white-card { fill: #ffffff; stroke: rgba(17,20,15,0.12); stroke-width: 2; filter: url(#card-shadow); }
+      .soft-card { fill: #fbfcf8; stroke: rgba(17,20,15,0.10); stroke-width: 2; }
+      .green-card { fill: #edf9e7; stroke: #8fc56d; stroke-width: 2.5; }
+      .blue-card { fill: #edf7fb; stroke: #72a9c8; stroke-width: 2.5; }
+      .orange-card { fill: #fff4e8; stroke: #e6a660; stroke-width: 2.5; }
+      .red-card { fill: #fff0ec; stroke: #d17962; stroke-width: 2.5; }
+      .dark-card { fill: #11140f; stroke: #11140f; stroke-width: 2; }
+      .lane { fill: #fbfcf8; stroke: rgba(17,20,15,0.11); stroke-width: 2; }
+      .dashed { fill: none; stroke: #858b82; stroke-width: 2.5; stroke-dasharray: 8 8; }
+      .arrow { fill: none; stroke: #11140f; stroke-width: 3.4; marker-end: url(#arrow-black); }
+      .arrow-green { fill: none; stroke: #3f7f30; stroke-width: 3.4; marker-end: url(#arrow-green); }
+      .arrow-blue { fill: none; stroke: #256d9b; stroke-width: 3.4; marker-end: url(#arrow-blue); }
+      .arrow-red { fill: none; stroke: #a84733; stroke-width: 3.4; marker-end: url(#arrow-red); }
+      .arrow-soft { fill: none; stroke: #92988f; stroke-width: 3; marker-end: url(#arrow-black); }
+      .chip-green { fill: #dff5d5; stroke: none; }
+      .chip-blue { fill: #dceff7; stroke: none; }
+      .chip-orange { fill: #ffe8c7; stroke: none; }
+      .chip-red { fill: #ffe0d8; stroke: none; }
+      .chip-neutral { fill: #eff2eb; stroke: none; }
+      .white-text { fill: #ffffff; }
+      .white-subtle { fill: rgba(255,255,255,0.72); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="1220"/>
+
+  <text class="page-title" x="64" y="82">Trieval Scout Profile Agent</text>
+  <text class="page-subtitle" x="66" y="118">Current create/edit profile architecture: surface-bound agent, silent tools, in-chat human review, real editor patches.</text>
+
+  <g transform="translate(1318 42)">
+    <rect class="dark-card" x="0" y="0" width="410" height="88" rx="10"/>
+    <text class="tag white-subtle" x="24" y="32">CORE RULE</text>
+    <text class="copy white-text" x="24" y="62">Tools do work. Only the agent talks.</text>
+  </g>
+
+  <!-- Lanes -->
+  <rect class="lane" x="54" y="154" width="1692" height="170" rx="10"/>
+  <text class="lane-title" x="80" y="190">FRONTEND SURFACE CONTRACT</text>
+
+  <rect class="lane" x="54" y="356" width="1692" height="306" rx="10"/>
+  <text class="lane-title" x="80" y="392">AGENT RUNTIME</text>
+
+  <rect class="lane" x="54" y="694" width="1692" height="292" rx="10"/>
+  <text class="lane-title" x="80" y="730">SILENT TOOLS AND REAL EDITOR STATE</text>
+
+  <rect class="lane" x="54" y="1020" width="1692" height="136" rx="10"/>
+  <text class="lane-title" x="80" y="1056">OBSERVABILITY AND SAVING BOUNDARY</text>
+
+  <!-- Surface cards -->
+  <g transform="translate(92 215)">
+    <rect class="green-card" x="0" y="0" width="245" height="76" rx="8"/>
+    <text class="block-title-small" x="24" y="33">Create profile</text>
+    <text class="copy-small" x="24" y="56">empty or copied draft</text>
+  </g>
+
+  <g transform="translate(365 215)">
+    <rect class="green-card" x="0" y="0" width="245" height="76" rx="8"/>
+    <text class="block-title-small" x="24" y="33">Edit profile</text>
+    <text class="copy-small" x="24" y="56">current visible draft</text>
+  </g>
+
+  <g transform="translate(652 190)">
+    <rect class="white-card" x="0" y="0" width="430" height="128" rx="10"/>
+    <text class="tag" x="24" y="31">SURFACE CONTEXT</text>
+    <text class="copy" x="24" y="61">visible profile state</text>
+    <text class="copy" x="24" y="86">allowed tools for this location</text>
+    <text class="copy" x="24" y="111">pending in-chat proposals</text>
+    <rect class="chip-green" x="286" y="47" width="112" height="27" rx="7"/>
+    <text class="mono" x="303" y="65">profiles</text>
+  </g>
+
+  <g transform="translate(1132 190)">
+    <rect class="blue-card" x="0" y="0" width="252" height="128" rx="10"/>
+    <text class="tag" x="24" y="31">CHAT INPUT</text>
+    <text class="copy" x="24" y="62">message</text>
+    <text class="copy" x="24" y="88">history</text>
+    <text class="copy" x="24" y="114">attachments</text>
+  </g>
+
+  <g transform="translate(1432 190)">
+    <rect class="soft-card" x="0" y="0" width="252" height="128" rx="10"/>
+    <text class="tag" x="24" y="31">FUTURE SURFACES</text>
+    <text class="copy" x="24" y="62">dashboard: helper only</text>
+    <text class="copy" x="24" y="88">teams: judge tools</text>
+    <text class="copy" x="24" y="114">submissions: read tools</text>
+  </g>
+
+  <path class="arrow" d="M337 253 H640"/>
+  <path class="arrow" d="M610 253 H640"/>
+  <path class="arrow-blue" d="M1082 253 H1120"/>
+  <path class="arrow-soft" d="M1384 253 H1420"/>
+
+  <!-- Agent runtime -->
+  <g transform="translate(114 440)">
+    <circle cx="54" cy="54" r="54" fill="#fff4ef" stroke="#d17962" stroke-width="2.5"/>
+    <text class="block-title-small" x="30" y="62">User</text>
+  </g>
+
+  <g transform="translate(260 420)">
+    <rect class="dark-card" x="0" y="0" width="255" height="148" rx="10"/>
+    <text class="tag white-subtle" x="24" y="34">LOAD CONTEXT</text>
+    <text class="copy white-text" x="24" y="67">profile surface?</text>
+    <text class="copy white-text" x="24" y="94">if yes, bypass old</text>
+    <text class="copy white-text" x="24" y="121">profile workflow</text>
+  </g>
+
+  <g transform="translate(574 398)">
+    <rect class="green-card" x="0" y="0" width="325" height="192" rx="10"/>
+    <text class="tag" x="25" y="34">LLM CALL 1</text>
+    <text class="block-title" x="25" y="72">Decider</text>
+    <text class="copy" x="25" y="106">answer, read, direct edit,</text>
+    <text class="copy" x="25" y="132">proposal, validate, or apply</text>
+    <rect class="chip-neutral" x="25" y="151" width="158" height="28" rx="7"/>
+    <text class="mono" x="39" y="170">one action only</text>
+  </g>
+
+  <g transform="translate(965 398)">
+    <rect class="orange-card" x="0" y="0" width="332" height="192" rx="10"/>
+    <text class="tag" x="25" y="34">SILENT TOOL CALL</text>
+    <text class="block-title" x="25" y="72">Observation</text>
+    <text class="copy" x="25" y="106">structured result only</text>
+    <text class="copy" x="25" y="132">no user-facing reply</text>
+    <rect class="chip-orange" x="25" y="151" width="220" height="28" rx="7"/>
+    <text class="mono" x="39" y="170">patch | proposal | validation</text>
+  </g>
+
+  <g transform="translate(1360 398)">
+    <rect class="green-card" x="0" y="0" width="315" height="192" rx="10"/>
+    <text class="tag" x="25" y="34">LLM CALL 2</text>
+    <text class="block-title" x="25" y="72">Composer</text>
+    <text class="copy" x="25" y="106">final natural answer</text>
+    <text class="copy" x="25" y="132">uses observed result</text>
+    <rect class="chip-green" x="25" y="151" width="186" height="28" rx="7"/>
+    <text class="mono" x="39" y="170">agent speaks here</text>
+  </g>
+
+  <path class="arrow" d="M222 494 H248"/>
+  <path class="arrow" d="M515 494 H560"/>
+  <path class="arrow-green" d="M899 494 H950"/>
+  <path class="arrow-green" d="M1297 494 H1346"/>
+
+  <g transform="translate(574 608)">
+    <rect class="soft-card" x="0" y="0" width="1101" height="36" rx="8"/>
+    <text class="copy-small" x="20" y="24">Prompts in this path: profiles/agent-decider chooses the action; profiles/agent-composer writes the answer after tool observation.</text>
+  </g>
+
+  <!-- Tool grid -->
+  <g transform="translate(92 760)">
+    <rect class="white-card" x="0" y="0" width="360" height="172" rx="10"/>
+    <text class="tag" x="22" y="31">READ TOOL</text>
+    <text class="block-title-small" x="22" y="65">read_current_profile</text>
+    <text class="copy" x="22" y="96">Returns the visible editor draft.</text>
+    <text class="copy" x="22" y="122">Used for “show current rubric”,</text>
+    <text class="copy" x="22" y="148">“what is in this profile?”</text>
+  </g>
+
+  <g transform="translate(486 760)">
+    <rect class="blue-card" x="0" y="0" width="360" height="172" rx="10"/>
+    <text class="tag" x="22" y="31">DIRECT PATCH TOOL</text>
+    <text class="block-title-small" x="22" y="65">patch_profile_details</text>
+    <text class="copy" x="22" y="96">Minor changes only:</text>
+    <text class="copy" x="22" y="122">name, short description, purpose.</text>
+    <text class="copy" x="22" y="148">Returns direct_patch.</text>
+  </g>
+
+  <g transform="translate(880 760)">
+    <rect class="orange-card" x="0" y="0" width="410" height="172" rx="10"/>
+    <text class="tag" x="22" y="31">HUMAN-IN-THE-LOOP TOOLS</text>
+    <text class="block-title-small" x="22" y="65">proposal tools</text>
+    <text class="copy" x="22" y="96">propose_rubric_patch</text>
+    <text class="copy" x="22" y="122">propose_evaluator_prompt_patch</text>
+    <text class="copy" x="22" y="148">propose_judge_group_patch</text>
+  </g>
+
+  <g transform="translate(1324 760)">
+    <rect class="red-card" x="0" y="0" width="360" height="172" rx="10"/>
+    <text class="tag" x="22" y="31">APPROVAL TOOL</text>
+    <text class="block-title-small" x="22" y="65">apply_approved_patch</text>
+    <text class="copy" x="22" y="96">Applies a pending card only after</text>
+    <text class="copy" x="22" y="122">the user accepts, approves,</text>
+    <text class="copy" x="22" y="148">or says “finalize/apply”.</text>
+  </g>
+
+  <g transform="translate(92 948)">
+    <rect class="soft-card" x="0" y="0" width="360" height="60" rx="8"/>
+    <text class="tag" x="22" y="26">VALIDATION TOOL</text>
+    <text class="copy-small" x="22" y="47">validate_profile_state checks missing name, rubric, prompt placeholder, judge count.</text>
+  </g>
+
+  <g transform="translate(486 948)">
+    <rect class="soft-card" x="0" y="0" width="798" height="60" rx="8"/>
+    <text class="tag" x="22" y="26">STRICT TOOL OUTPUT CONTRACT</text>
+    <text class="copy-small" x="22" y="47">Every tool returns structured data only: changedFields, directPatch, directPatchKind, proposal, appliedProposalId, validation.</text>
+  </g>
+
+  <g transform="translate(1324 948)">
+    <rect class="soft-card" x="0" y="0" width="360" height="60" rx="8"/>
+    <text class="tag" x="22" y="26">NOT A SAVE</text>
+    <text class="copy-small" x="22" y="47">Patches update editor draft. Save profile remains the explicit commit action.</text>
+  </g>
+
+  <path class="arrow-blue" d="M1046 590 C1046 648 666 692 666 748"/>
+  <path class="arrow-green" d="M1046 590 C1046 648 1086 692 1086 748"/>
+  <path class="arrow-red" d="M1046 590 C1046 648 1504 692 1504 748"/>
+
+  <!-- Return UI -->
+  <g transform="translate(82 1068)">
+    <rect class="blue-card" x="0" y="0" width="318" height="64" rx="8"/>
+    <text class="block-title-small" x="22" y="30">Chat response</text>
+    <text class="copy-small" x="22" y="52">natural answer from composer</text>
+  </g>
+
+  <g transform="translate(436 1050)">
+    <rect class="orange-card" x="0" y="0" width="342" height="98" rx="8"/>
+    <text class="block-title-small" x="22" y="32">In-chat proposal card</text>
+    <text class="copy-small" x="22" y="58">Accept / Reject / Revise</text>
+    <g transform="translate(22 70)">
+      <rect class="chip-green" x="0" y="0" width="70" height="22" rx="6"/>
+      <text class="mono" x="12" y="15">Accept</text>
+      <rect class="chip-red" x="82" y="0" width="67" height="22" rx="6"/>
+      <text class="mono" x="96" y="15">Reject</text>
+      <rect class="chip-neutral" x="161" y="0" width="67" height="22" rx="6"/>
+      <text class="mono" x="174" y="15">Revise</text>
+    </g>
+  </g>
+
+  <g transform="translate(814 1050)">
+    <rect class="green-card" x="0" y="0" width="328" height="98" rx="8"/>
+    <text class="block-title-small" x="22" y="32">Editor draft patch</text>
+    <text class="copy-small" x="22" y="58">rubric, prompt, judges, details</text>
+    <text class="copy-small" x="22" y="82">updates the real profile page</text>
+  </g>
+
+  <g transform="translate(1178 1050)">
+    <rect class="white-card" x="0" y="0" width="236" height="98" rx="8"/>
+    <text class="block-title-small" x="22" y="34">Save profile</text>
+    <text class="copy-small" x="22" y="60">deterministic API</text>
+    <text class="copy-small" x="22" y="82">explicit user action</text>
+  </g>
+
+  <g transform="translate(1450 1050)">
+    <rect class="dark-card" x="0" y="0" width="254" height="98" rx="8"/>
+    <text class="block-title-small white-text" x="22" y="34">Opik traces</text>
+    <text class="copy-small white-subtle" x="22" y="60">surface, mode, tools,</text>
+    <text class="copy-small white-subtle" x="22" y="82">patch/proposal metadata</text>
+  </g>
+
+  <path class="arrow-blue" d="M1518 590 C1518 764 242 1002 242 1058"/>
+  <path class="arrow-green" d="M1518 590 C1518 766 610 1000 610 1040"/>
+  <path class="arrow-green" d="M1504 932 C1504 1002 978 1006 978 1040"/>
+  <path class="arrow" d="M1142 1099 H1164"/>
+  <path class="arrow-soft" d="M1414 1099 H1436"/>
+
+  <!-- Guardrail badges -->
+  <g transform="translate(1140 212)">
+    <rect class="chip-blue" x="0" y="0" width="204" height="30" rx="7"/>
+    <text class="mono" x="12" y="20">disabled while running</text>
+  </g>
+
+  <g transform="translate(1368 604)">
+    <rect class="chip-green" x="0" y="0" width="238" height="30" rx="7"/>
+    <text class="mono" x="12" y="20">no internal words in answer</text>
+  </g>
+
+  <g transform="translate(902 936)">
+    <rect class="chip-orange" x="0" y="0" width="256" height="30" rx="7"/>
+    <text class="mono" x="12" y="20">important changes need review</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(86 1166)">
+    <rect class="chip-green" x="0" y="0" width="24" height="24" rx="5"/>
+    <text class="copy-small" x="34" y="18">agent/approved path</text>
+    <rect class="chip-orange" x="190" y="0" width="24" height="24" rx="5"/>
+    <text class="copy-small" x="224" y="18">human review required</text>
+    <rect class="chip-blue" x="420" y="0" width="24" height="24" rx="5"/>
+    <text class="copy-small" x="454" y="18">read or direct edit</text>
+    <rect class="chip-red" x="628" y="0" width="24" height="24" rx="5"/>
+    <text class="copy-small" x="662" y="18">approval boundary</text>
+  </g>
+</svg>

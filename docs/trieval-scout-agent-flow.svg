@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Trieval Scout Website Agent Flow</title>
+  <desc id="desc">A visual architecture flowchart for the Trieval Scout website-level agent showing agent planning, typed tools, human review, apply tools, deterministic commit workflows, memory, and product data.</desc>
+
+  <defs>
+    <marker id="arrow-dark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#20221f"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#386f2f"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#b44d35"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f7f2; }
+      .title { font: 800 58px Inter, Arial, sans-serif; fill: #07351f; letter-spacing: -1px; }
+      .subtitle { font: 500 21px Inter, Arial, sans-serif; fill: #4c514c; }
+      .label { font: 700 30px Inter, Arial, sans-serif; fill: #171916; }
+      .small { font: 600 18px Inter, Arial, sans-serif; fill: #3d413d; }
+      .tiny { font: 700 15px Inter, Arial, sans-serif; fill: #515851; letter-spacing: .8px; }
+      .white { fill: #fbfbf7; stroke: #20221f; stroke-width: 2; }
+      .green { fill: #edf7e8; stroke: #78a95f; stroke-width: 2; }
+      .orange { fill: #fff3e7; stroke: #e3914a; stroke-width: 2; }
+      .red { fill: #fff1ee; stroke: #d27058; stroke-width: 2; }
+      .blue { fill: #eef7fb; stroke: #28749a; stroke-width: 2; }
+      .dashed { fill: none; stroke: #555b55; stroke-width: 2.5; stroke-dasharray: 8 7; }
+      .panel-fill { fill: #fbfbf7; stroke: #555b55; stroke-width: 2.5; stroke-dasharray: 8 7; }
+      .arrow { fill: none; stroke: #20221f; stroke-width: 3; marker-end: url(#arrow-dark); }
+      .arrow-green { fill: none; stroke: #386f2f; stroke-width: 3; marker-end: url(#arrow-green); }
+      .arrow-red { fill: none; stroke: #b44d35; stroke-width: 3; marker-end: url(#arrow-red); }
+      .muted-arrow { fill: none; stroke: #8b8f89; stroke-width: 3; marker-end: url(#arrow-dark); }
+      .soft-line { fill: none; stroke: #9ba098; stroke-width: 3; }
+      .pill-text { font: 800 21px Inter, Arial, sans-serif; fill: #943c27; letter-spacing: .5px; }
+      .note { font: 700 18px Inter, Arial, sans-serif; fill: #6b4832; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="980"/>
+
+  <text class="title" x="58" y="82">Trieval Scout Agent</text>
+  <text class="subtitle" x="61" y="122">Website-level agent: plans with tools, waits for human review, commits through guarded workflows.</text>
+
+  <!-- Long-term workspace memory -->
+  <rect class="panel-fill" x="505" y="80" width="565" height="175" rx="28"/>
+  <text class="label" x="603" y="134">Workspace Memory</text>
+  <text class="small" x="573" y="175">profiles</text>
+  <text class="small" x="714" y="175">teams</text>
+  <text class="small" x="840" y="175">reports</text>
+  <text class="small" x="965" y="175">pending actions</text>
+
+  <!-- simple memory blocks -->
+  <rect x="575" y="199" width="52" height="24" rx="6" fill="#f0c232" stroke="#222" stroke-width="1.5"/>
+  <rect x="640" y="199" width="52" height="24" rx="6" fill="#e98c1f" stroke="#222" stroke-width="1.5"/>
+  <rect x="705" y="199" width="52" height="24" rx="6" fill="#c8cac8" stroke="#222" stroke-width="1.5"/>
+  <rect x="770" y="199" width="52" height="24" rx="6" fill="#3e3f42" stroke="#222" stroke-width="1.5"/>
+  <rect x="835" y="199" width="52" height="24" rx="6" fill="#d93027" stroke="#222" stroke-width="1.5"/>
+  <rect x="900" y="199" width="52" height="24" rx="6" fill="#f0c232" stroke="#222" stroke-width="1.5"/>
+  <rect x="965" y="199" width="52" height="24" rx="6" fill="#e98c1f" stroke="#222" stroke-width="1.5"/>
+
+  <!-- Input -->
+  <circle cx="90" cy="508" r="56" fill="#fff4ef" stroke="#d27058" stroke-width="2"/>
+  <text class="pill-text" x="70" y="518">In</text>
+  <text class="tiny" x="46" y="597">USER INTENT</text>
+
+  <!-- Scout agent -->
+  <rect class="green" x="210" y="418" width="250" height="180" rx="3"/>
+  <text class="label" x="270" y="486">Scout</text>
+  <text class="label" x="268" y="526">Agent</text>
+  <text class="small" x="257" y="562">plan + choose tools</text>
+
+  <!-- Arrow input to agent -->
+  <path class="arrow" d="M146 508 H198"/>
+
+  <!-- Context pack into agent -->
+  <path class="muted-arrow" d="M627 255 C520 295 455 341 414 412"/>
+  <text class="tiny" x="455" y="314">SCOPED CONTEXT</text>
+
+  <!-- Tools panel -->
+  <rect class="panel-fill" x="520" y="326" width="335" height="360" rx="28"/>
+  <text class="label" x="590" y="382">Typed Tools</text>
+
+  <rect class="blue" x="575" y="420" width="225" height="64" rx="8"/>
+  <text class="small" x="622" y="459">Read Tools</text>
+
+  <rect class="orange" x="575" y="506" width="225" height="64" rx="8"/>
+  <text class="small" x="612" y="545">Draft / Patch</text>
+
+  <rect class="red" x="575" y="592" width="225" height="64" rx="8"/>
+  <text class="small" x="610" y="631">Validate Tools</text>
+
+  <!-- Agent to tools and back -->
+  <path class="arrow" d="M460 508 H510"/>
+  <path class="arrow" d="M855 453 C910 453 930 464 961 491"/>
+  <path class="arrow" d="M855 538 H960"/>
+  <path class="arrow" d="M855 624 C910 624 930 606 961 576"/>
+
+  <!-- Proposal builder LLM -->
+  <rect class="green" x="970" y="438" width="260" height="160" rx="3"/>
+  <text class="label" x="1028" y="505">Proposal</text>
+  <text class="label" x="1035" y="545">Builder</text>
+  <text class="small" x="1020" y="580">artifact + diff</text>
+
+  <!-- Human review -->
+  <rect class="orange" x="1340" y="408" width="190" height="205" rx="38"/>
+  <text class="label" x="1376" y="480">Human</text>
+  <text class="label" x="1377" y="520">Review</text>
+  <text class="small" x="1393" y="557">approve?</text>
+
+  <path class="arrow" d="M1230 518 H1328"/>
+
+  <!-- Reject feedback loop -->
+  <path class="arrow-red" d="M1390 618 C1338 748 1070 815 757 760 C535 721 407 650 362 602"/>
+  <text class="note" x="780" y="810">Rejected or needs changes: feedback returns to the agent loop</text>
+
+  <!-- Approved path -->
+  <path class="arrow-green" d="M1435 614 V714"/>
+  <text class="tiny" x="1454" y="671">APPROVED</text>
+
+  <!-- Apply tool -->
+  <rect class="red" x="1315" y="728" width="240" height="92" rx="8"/>
+  <text class="label" x="1360" y="766">Apply Tool</text>
+  <text class="small" x="1346" y="800">checks action + approval</text>
+
+  <!-- Commit workflow -->
+  <rect class="white" x="960" y="728" width="260" height="92" rx="3"/>
+  <text class="label" x="1005" y="766">Commit</text>
+  <text class="small" x="1000" y="800">deterministic workflow</text>
+  <path class="arrow-green" d="M1315 774 H1232"/>
+
+  <!-- Data + audit -->
+  <rect class="panel-fill" x="520" y="724" width="315" height="145" rx="24"/>
+  <text class="label" x="574" y="776">Product Data</text>
+  <text class="small" x="565" y="817">profiles, rubrics, judges</text>
+  <text class="small" x="582" y="845">teams, jobs, reports</text>
+  <path class="arrow-green" d="M960 774 H847"/>
+
+  <!-- Output -->
+  <circle cx="1460" cy="900" r="56" fill="#fff4ef" stroke="#d27058" stroke-width="2"/>
+  <text class="pill-text" x="1431" y="910">Out</text>
+  <path class="arrow-green" d="M676 870 C760 927 1262 930 1391 904"/>
+  <text class="tiny" x="880" y="935">RESULT + AUDIT TRAIL</text>
+
+  <!-- Data readback to tools -->
+  <path class="muted-arrow" d="M676 724 V696"/>
+  <text class="tiny" x="720" y="715">READ STATE</text>
+
+  <!-- audit back to memory -->
+  <path class="muted-arrow" d="M566 724 C474 575 463 348 585 258"/>
+  <text class="tiny" x="332" y="710">UPDATE MEMORY</text>
+
+  <!-- lower legend -->
+  <rect x="60" y="828" width="340" height="86" rx="16" fill="#fbfbf7" stroke="#d0d2cc" stroke-width="2"/>
+  <text class="tiny" x="88" y="860">CONTROL RULE</text>
+  <text class="small" x="88" y="892">Agent controls planning. Tools control writes.</text>
+</svg>

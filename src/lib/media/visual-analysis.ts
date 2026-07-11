@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { evaluateWithOpenAI } from '../llm/openai'
+import { evaluateWithGroq, getGroqModel } from '../llm/groq'
 import { supabase } from '../supabase'
 import { getEffectiveEvaluationSettings } from '../profiles/settings-manager'
-import { DEFAULT_LLM_PROVIDER, LLM_CONFIGS, isKnownLLMProvider } from '../llm/llm-providers'
+import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '../llm/llm-providers'
 import type { LLMProvider, VisualAnalysisSlideFinding } from '../types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -102,14 +102,12 @@ export async function generateVisualAnalysisReport(params: {
   const requestedModel = isKnownLLMProvider(llmModel) ? llmModel : null
   const defaultModel = settings?.default_llm_provider || DEFAULT_LLM_PROVIDER
   const selectedModel = requestedModel || defaultModel
-  const model = LLM_CONFIGS[selectedModel as LLMProvider]?.supportsVision
-    ? selectedModel
-    : process.env.VISUAL_ANALYSIS_MODEL || 'openai-gpt4o-mini'
+  const model: LLMProvider = selectedModel === 'openai-gpt-oss-20b'
+    ? 'openai-gpt-oss-20b'
+    : 'openai-gpt-oss-120b'
 
   try {
-    const response: any = await evaluateWithOpenAI(prompt, model, VISUAL_ANALYSIS_SCHEMA, {
-      schemaName: 'visual_analysis'
-    })
+    const response: any = await evaluateWithGroq(prompt, getGroqModel(model), VISUAL_ANALYSIS_SCHEMA)
     const slideFindings: VisualAnalysisSlideFinding[] = Array.isArray(response?.slides)
       ? response.slides
       : []

@@ -665,7 +665,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const [generating, setGenerating] = useState(false)
   const [reEvaluating, setReEvaluating] = useState(false)
   const [addingVersion, setAddingVersion] = useState(false)
-  const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt4')
+  const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt-oss-120b')
   const [assignmentCount, setAssignmentCount] = useState(0)
   const [pendingAiAssignmentCount, setPendingAiAssignmentCount] = useState(0)
   const [failedAssignments, setFailedAssignments] = useState<AssignmentWithJudgeLite[]>([])

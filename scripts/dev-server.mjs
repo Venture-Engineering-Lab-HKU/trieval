@@ -19,6 +19,20 @@ const child = spawn(process.execPath, args, {
 
 let ready = false
 let outputTail = ''
+let shuttingDown = false
+
+function stopChild(signal = 'SIGTERM') {
+  if (shuttingDown) return
+  shuttingDown = true
+  clearTimeout(timer)
+
+  if (child.exitCode === null && !child.killed) {
+    child.kill(signal)
+    setTimeout(() => {
+      if (child.exitCode === null) child.kill('SIGKILL')
+    }, 5000).unref()
+  }
+}
 
 function remember(chunk) {
   const text = chunk.toString()
@@ -63,4 +77,16 @@ child.on('error', (error) => {
   clearTimeout(timer)
   process.stderr.write(`[dev-server] failed to start Next: ${error.message}\n`)
   process.exit(1)
+})
+
+process.on('SIGINT', () => {
+  stopChild('SIGINT')
+})
+
+process.on('SIGTERM', () => {
+  stopChild('SIGTERM')
+})
+
+process.on('SIGHUP', () => {
+  stopChild('SIGHUP')
 })

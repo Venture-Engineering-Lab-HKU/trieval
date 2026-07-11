@@ -18,6 +18,102 @@ const source = {
   risk_tags: [],
 }
 
+const sampleProfile = {
+  profile_id: 'scenario_profile',
+  source_type: 'custom',
+  name: 'Scenario evaluation profile',
+  description: 'Draft profile used by the assistant scenario runner.',
+  purpose: 'Evaluate submissions with evidence-led scoring.',
+  rubricName: 'Scenario rubric',
+  rubricDescription: 'Five metric rubric.',
+  metrics: [
+    {
+      id: 'problem_clarity',
+      name: 'Problem clarity',
+      description: 'Evaluates whether the material clearly explains the problem and audience.',
+      weight: 20,
+      order: 1,
+      min_score: 1,
+      max_score: 10,
+      score_step: 0.1,
+      subcriteria: [],
+      evidence_requirements: [],
+      score_anchors: [],
+      calibration_examples: [],
+    },
+    {
+      id: 'solution_quality',
+      name: 'Solution quality',
+      description: 'Evaluates whether the solution is clear, differentiated, and credible.',
+      weight: 20,
+      order: 2,
+      min_score: 1,
+      max_score: 10,
+      score_step: 0.1,
+      subcriteria: [],
+      evidence_requirements: [],
+      score_anchors: [],
+      calibration_examples: [],
+    },
+    {
+      id: 'evidence_quality',
+      name: 'Evidence quality',
+      description: 'Evaluates whether claims are backed by visible evidence.',
+      weight: 20,
+      order: 3,
+      min_score: 1,
+      max_score: 10,
+      score_step: 0.1,
+      subcriteria: [],
+      evidence_requirements: [],
+      score_anchors: [],
+      calibration_examples: [],
+    },
+    {
+      id: 'execution_feasibility',
+      name: 'Execution feasibility',
+      description: 'Evaluates whether the plan is realistic and actionable.',
+      weight: 20,
+      order: 4,
+      min_score: 1,
+      max_score: 10,
+      score_step: 0.1,
+      subcriteria: [],
+      evidence_requirements: [],
+      score_anchors: [],
+      calibration_examples: [],
+    },
+    {
+      id: 'risk_clarity',
+      name: 'Risk clarity',
+      description: 'Evaluates whether material surfaces important risks and gaps.',
+      weight: 20,
+      order: 5,
+      min_score: 1,
+      max_score: 10,
+      score_step: 0.1,
+      subcriteria: [],
+      evidence_requirements: [],
+      score_anchors: [],
+      calibration_examples: [],
+    },
+  ],
+  promptName: 'Evaluator instructions',
+  promptDescription: 'Evidence-led scoring prompt.',
+  promptTemplate: [
+    'You are {{judge_name}}, a careful evaluator reviewing submitted material.',
+    '',
+    'Score the submission using the rubric below.',
+    '',
+    '{{criteria_list}}',
+    '',
+    'Use visible evidence from the material. Separate evidence from assumptions.',
+  ].join('\n'),
+  visualPromptTemplate: '',
+  guidancePrompt: '',
+  judges: [],
+}
+
 const scenarios = [
   {
     name: 'general conversation',
@@ -50,6 +146,15 @@ const scenarios = [
       { message: 'Recommend the workflow first. Do not draft yet.' },
     ],
   },
+  {
+    name: 'criteria revision memory',
+    turns: [
+      { message: 'I want to work on evaluations of fashion startups' },
+      { message: 'First, I want to decide the evaluation criteria.' },
+      { message: 'I think we should need 7 criteria for evaluation' },
+      { message: 'Why are you still giving me 8 criteria? I said I need 7 criteria.' },
+    ],
+  },
 ]
 
 function headers() {
@@ -65,12 +170,21 @@ async function postTurn(state, turn) {
   form.append('message', turn.message)
   form.append('history', JSON.stringify(state.history))
   form.append('known_sources', JSON.stringify(state.knownSources))
-  form.append('task_state', JSON.stringify(state.taskState))
   form.append('surface_context', JSON.stringify({
-    surface: 'profiles',
-    entityType: 'profile',
-    pageTitle: 'Evaluation profiles',
-    availableActions: ['create_profile', 'edit_profile', 'create_rubric', 'edit_rubric', 'create_judges'],
+    surface: 'profile-editor',
+    mode: 'edit_profile',
+    entityId: state.profile.profile_id,
+    entityName: state.profile.name,
+    visibleState: state.profile,
+    allowedTools: [
+      'read_profile',
+      'update_profile_details',
+      'update_rubric',
+      'update_evaluator_prompt',
+      'update_judges',
+      'validate_profile',
+    ],
+    pendingApprovals: state.pendingApprovals,
   }))
 
   const response = await fetch(`${baseUrl}/api/user/evaluation-profile-assistant`, {
@@ -92,7 +206,8 @@ async function runScenario(scenario) {
     sessionId: `scenario_${crypto.randomUUID()}`,
     history: [],
     knownSources: scenario.knownSources || [],
-    taskState: null,
+    profile: structuredClone(sampleProfile),
+    pendingApprovals: [],
   }
 
   console.log(`\n=== ${scenario.name} ===`)
@@ -103,8 +218,8 @@ async function runScenario(scenario) {
     const assistantText = (body.messages || []).map((message) => message.content).join('\n\n')
     console.log(`ASSISTANT: ${assistantText}`)
     console.log(`STATUS: ${body.status}`)
-    if (body.artifact?.type) console.log(`ARTIFACT: ${body.artifact.type}`)
-    if (body.proposed_actions?.length) console.log(`ACTIONS: ${body.proposed_actions.map((action) => action.label).join(', ')}`)
+    if (body.approval_requests?.length) console.log(`APPROVALS: ${body.approval_requests.map((request) => request.title).join(', ')}`)
+    if (body.applied_tool) console.log(`APPLIED TOOL: ${body.applied_tool}`)
 
     state.history.push({ role: 'user', content: turn.message })
     for (const message of body.messages || []) {
@@ -112,7 +227,8 @@ async function runScenario(scenario) {
     }
     state.history = state.history.slice(-12)
     state.knownSources = body.sources || state.knownSources
-    state.taskState = body.task_state || state.taskState
+    state.pendingApprovals = body.approval_requests || state.pendingApprovals
+    if (body.applied_patch) state.profile = { ...state.profile, ...body.applied_patch }
   }
 }
 

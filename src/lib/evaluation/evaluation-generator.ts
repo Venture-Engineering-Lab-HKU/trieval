@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { evaluateWithOpenAI } from '../llm/openai'
-import { evaluateWithDeepSeek } from '../llm/deepseek'
 import { evaluateWithGroq, getGroqModel } from '../llm/groq'
 import { supabase } from '../supabase'
 import { generateAdvancedEvaluation } from './advanced-scoring'
@@ -20,6 +18,11 @@ import { generateVisualAnalysisReport } from '../media/visual-analysis'
 
 const DEFAULT_EVALUATION_CONCURRENCY = 4
 const ENABLE_SCORE_COMPRESSION_RETRY = process.env.SCORE_COMPRESSION_RETRY !== '0'
+const DEFAULT_GROQ_GPT_OSS_PROVIDER: LLMProvider = 'openai-gpt-oss-120b'
+
+function resolveGroqGptOssProvider(provider: LLMProvider): LLMProvider {
+  return provider === 'openai-gpt-oss-20b' ? provider : DEFAULT_GROQ_GPT_OSS_PROVIDER
+}
 
 function resolveEvaluationConcurrency(
   llmProvider: LLMProvider,
@@ -30,16 +33,7 @@ function resolveEvaluationConcurrency(
     return Math.min(totalAssignments, configured)
   }
 
-  const providerDefault =
-    llmProvider === 'openai-gpt4o-mini'
-      ? 6
-      : llmProvider === 'openai-gpt4o'
-        ? 5
-        : llmProvider === 'openai-gpt4'
-          ? 3
-          : DEFAULT_EVALUATION_CONCURRENCY
-
-  return Math.max(1, Math.min(totalAssignments, providerDefault))
+  return Math.max(1, Math.min(totalAssignments, DEFAULT_EVALUATION_CONCURRENCY))
 }
 
 async function mapWithConcurrency<T, R>(
@@ -75,26 +69,8 @@ async function evaluateStructuredPrompt(
   llmProvider: LLMProvider,
   schema: any
 ): Promise<any> {
-  switch (llmProvider) {
-    case 'openai-gpt4':
-    case 'openai-gpt3.5':
-      return evaluateWithOpenAI(
-        prompt,
-        llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4',
-        schema
-      )
-    case 'openai-gpt4o':
-    case 'openai-gpt4o-mini':
-      return evaluateWithOpenAI(
-        prompt,
-        llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o',
-        schema
-      )
-    case 'deepseek':
-      return evaluateWithDeepSeek(prompt, schema)
-    default:
-      return evaluateWithGroq(prompt, getGroqModel(llmProvider), schema)
-  }
+  const provider = resolveGroqGptOssProvider(llmProvider)
+  return evaluateWithGroq(prompt, getGroqModel(provider), schema)
 }
 
 function shouldRetryCompressedScores(
@@ -174,7 +150,7 @@ export async function generateDynamicEvaluation(
   judge: Judge,
   deckText: string,
   teamId: string,
-  llmProvider: LLMProvider = 'openai-gpt4',
+  llmProvider: LLMProvider = DEFAULT_GROQ_GPT_OSS_PROVIDER,
   evaluationOrder: number = 0,
   dbClient: SupabaseClient = supabase,
   providedSettings?: EffectiveEvaluationSettings
@@ -218,7 +194,8 @@ export async function generateDynamicEvaluation(
 
   try {
     // Call LLM with schema for structured outputs (reusing existing provider logic)
-    const llmResult: any = await evaluateStructuredPrompt(prompt, llmProvider, schema)
+    const resolvedProvider = resolveGroqGptOssProvider(llmProvider)
+    const llmResult: any = await evaluateStructuredPrompt(prompt, resolvedProvider, schema)
 
     // no-op
 
@@ -239,7 +216,7 @@ export async function generateDynamicEvaluation(
       )
       const retryPrompt = buildScoreCompressionRetryPrompt(prompt)
       try {
-        const retriedResult = await evaluateStructuredPrompt(retryPrompt, llmProvider, schema)
+        const retriedResult = await evaluateStructuredPrompt(retryPrompt, resolvedProvider, schema)
         const retriedParsed = parseDynamicEvaluation(retriedResult, metrics, rejectionReasons)
         console.log('[DEBUG] Retry parsed scores:', retriedParsed.scores)
         finalParsed = retriedParsed
@@ -284,7 +261,7 @@ export async function generateDynamicEvaluation(
       criterion_scores: finalParsed.scores,
       metrics_config: metrics,
       prompt_used: promptUsed,
-      llm_model: llmProvider,
+      llm_model: resolvedProvider,
       overall_score: Number(overallScore.toFixed(2)),
       feedback_pros: Array.isArray(finalParsed.pros) ? finalParsed.pros.join('. ') + '.' : finalParsed.pros,
       feedback_cons: Array.isArray(finalParsed.cons) ? finalParsed.cons.join('. ') + '.' : finalParsed.cons,
@@ -308,78 +285,30 @@ export async function generateEvaluation(
   assignmentId: string,
   judge: Judge,
   deckText: string,
-  llmProvider: LLMProvider = 'openai-gpt4',
+  llmProvider: LLMProvider = DEFAULT_GROQ_GPT_OSS_PROVIDER,
   evaluationOrder: number = 0
 ): Promise<DetailedEvaluationResult> {
   const prompt = createEvaluationPrompt(judge, deckText)
+  const provider = resolveGroqGptOssProvider(llmProvider)
 
   try {
-    let llmResult: any
-
-    // Use specified LLM provider
-    switch (llmProvider) {
-      case 'openai-gpt4':
-      case 'openai-gpt3.5':
-        llmResult = await evaluateWithOpenAI(prompt, llmProvider === 'openai-gpt3.5' ? 'gpt-3.5-turbo' : 'gpt-4')
-        break
-      case 'openai-gpt4o':
-      case 'openai-gpt4o-mini':
-        llmResult = await evaluateWithOpenAI(prompt, llmProvider === 'openai-gpt4o-mini' ? 'gpt-4o-mini' : 'gpt-4o')
-        break
-      case 'deepseek':
-        llmResult = await evaluateWithDeepSeek(prompt)
-        break
-      case 'grok-beta':
-        // Use Groq API for Grok models
-        llmResult = await evaluateWithGroq(prompt, getGroqModel(llmProvider))
-        break
-      case 'openai-gpt-oss-120b':
-      case 'openai-gpt-oss-20b':
-        // Use exact Groq model IDs via mapping
-        llmResult = await evaluateWithGroq(prompt, getGroqModel(llmProvider))
-        break
-      case 'qwen-qwen3-32b':
-        // Use Groq API with mapped model for Qwen
-        llmResult = await evaluateWithGroq(prompt, getGroqModel('qwen-qwen3-32b'))
-        break
-      case 'moonshot-kimi-k2-instruct':
-        // Use Groq API with instruction-tuned model
-        llmResult = await evaluateWithGroq(prompt, 'llama-3.1-8b-instant')
-        break
-      case 'meta-llama-guard-4-12b':
-        // Use Groq API with Llama model
-        llmResult = await evaluateWithGroq(prompt, 'llama-3.1-70b-versatile')
-        break
-      default:
-        throw new Error(`Unknown LLM provider: ${llmProvider}`)
-    }
+    const llmResult: any = await evaluateWithGroq(prompt, getGroqModel(provider))
 
     // Apply advanced scoring algorithm
     return generateAdvancedEvaluation(judge, deckText, llmResult, evaluationOrder)
 
   } catch (llmError) {
-    console.error(`${llmProvider} failed:`, llmError)
+    console.error(`${provider} failed:`, llmError)
 
-    // Try fallback providers if primary fails
-    if (llmProvider !== 'deepseek') {
-      try {
-        console.log('Trying DeepSeek fallback...')
-        const fallbackResult = await evaluateWithDeepSeek(prompt)
-        return generateAdvancedEvaluation(judge, deckText, fallbackResult, evaluationOrder)
-      } catch (fallbackError) {
-        console.error('DeepSeek fallback failed:', fallbackError)
-      }
-    }
-
-    // Try Groq as final fallback
-    if (llmProvider !== 'grok-beta') {
-      try {
-        console.log('Trying Groq fallback...')
-        const groqFallbackResult = await evaluateWithGroq(prompt, 'llama-3.1-70b-versatile')
-        return generateAdvancedEvaluation(judge, deckText, groqFallbackResult, evaluationOrder)
-      } catch (groqFallbackError) {
-        console.error('Groq fallback also failed:', groqFallbackError)
-      }
+    const fallbackProvider: LLMProvider = provider === 'openai-gpt-oss-120b'
+      ? 'openai-gpt-oss-20b'
+      : 'openai-gpt-oss-120b'
+    try {
+      console.log(`Trying ${fallbackProvider} fallback...`)
+      const fallbackResult = await evaluateWithGroq(prompt, getGroqModel(fallbackProvider))
+      return generateAdvancedEvaluation(judge, deckText, fallbackResult, evaluationOrder)
+    } catch (fallbackError) {
+      console.error(`${fallbackProvider} fallback failed:`, fallbackError)
     }
 
     // Generate a sophisticated fallback evaluation
@@ -579,7 +508,7 @@ type EvaluationOptions = {
 
 export async function generateAllEvaluations(
   deckId: string,
-  llmProvider: LLMProvider = 'openai-gpt4',
+  llmProvider: LLMProvider = DEFAULT_GROQ_GPT_OSS_PROVIDER,
   options: EvaluationOptions = {},
   dbClient: SupabaseClient = supabase
 ): Promise<void> {

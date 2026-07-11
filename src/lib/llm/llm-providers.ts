@@ -1,6 +1,6 @@
 import type { LLMConfig, LLMProvider } from '@/lib/types'
 
-export const DEFAULT_LLM_PROVIDER: LLMProvider = 'openai-gpt4'
+export const DEFAULT_LLM_PROVIDER: LLMProvider = 'openai-gpt-oss-120b'
 
 export const LLM_CONFIGS: Record<LLMProvider, LLMConfig> = {
   'openai-gpt4': {
@@ -63,20 +63,10 @@ export const LLM_CONFIGS: Record<LLMProvider, LLMConfig> = {
 }
 
 export const LLM_PROVIDER_ORDER: LLMProvider[] = [
-  'openai-gpt4',
-  'openai-gpt4o',
-  'openai-gpt4o-mini',
-  'openai-gpt3.5',
-  'deepseek',
-  'grok-beta',
   'openai-gpt-oss-120b',
   'openai-gpt-oss-20b',
-  'qwen-qwen3-32b',
-  'moonshot-kimi-k2-instruct',
-  'meta-llama-guard-4-12b',
 ]
 
 export function isKnownLLMProvider(value: unknown): value is LLMProvider {
   return typeof value === 'string' && value in LLM_CONFIGS
 }
-
