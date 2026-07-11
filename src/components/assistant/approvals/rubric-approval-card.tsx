@@ -2,9 +2,12 @@ import type { ApprovalRequest } from '@/lib/assistant/runtime/state'
 import type { EvaluationMetric } from '@/lib/types'
 
 export function RubricApprovalCard({ request }: { request: ApprovalRequest }) {
+  const metric = request.toolCall.arguments.metric
   const metrics = Array.isArray(request.toolCall.arguments.metrics)
     ? request.toolCall.arguments.metrics as EvaluationMetric[]
-    : []
+    : metric && typeof metric === 'object'
+      ? [metric as EvaluationMetric]
+      : []
 
   return (
     <div className="mt-3 grid gap-2">

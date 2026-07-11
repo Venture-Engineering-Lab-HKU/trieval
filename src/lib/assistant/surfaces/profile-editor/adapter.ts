@@ -15,6 +15,7 @@ export function profileFromSurface(context: SurfaceContext): ProfileEditorState 
 export function toProfileSurfaceContext(input: {
   mode: 'create_profile' | 'edit_profile'
   profile: ProfileEditorState
+  allowedTools?: SurfaceContext['allowedTools']
   pendingApprovals?: SurfaceContext['pendingApprovals']
 }): SurfaceContext {
   return {
@@ -23,11 +24,13 @@ export function toProfileSurfaceContext(input: {
     entityId: input.profile.profile_id || null,
     entityName: input.profile.name || null,
     visibleState: input.profile as unknown as Record<string, unknown>,
-    allowedTools: [
+    allowedTools: input.allowedTools || [
       'read_profile',
       'update_profile_details',
+      'add_rubric_metric',
       'update_rubric',
       'update_evaluator_prompt',
+      'add_judge',
       'update_judges',
       'validate_profile',
     ],

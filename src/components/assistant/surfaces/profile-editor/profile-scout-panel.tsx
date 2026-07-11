@@ -29,6 +29,7 @@ type Props = {
   open: boolean
   mode: 'create_profile' | 'edit_profile'
   profileState: ProfileEditorState
+  allowedTools?: ToolName[]
   onApplyPatch: (patch: ProfilePatch, sourceTool?: ToolName | null) => void
   onClose: () => void
 }
@@ -57,7 +58,7 @@ function mergeSources(current: SourceSummary[], incoming: SourceSummary[]) {
   return Array.from(byId.values())
 }
 
-export function ProfileScoutPanel({ open, mode, profileState, onApplyPatch, onClose }: Props) {
+export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onApplyPatch, onClose }: Props) {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -90,6 +91,7 @@ export function ProfileScoutPanel({ open, mode, profileState, onApplyPatch, onCl
   const surfaceContext = () => toProfileSurfaceContext({
     mode,
     profile: profileState,
+    allowedTools,
     pendingApprovals: pendingApprovalsFromMessages(messages),
   })
 

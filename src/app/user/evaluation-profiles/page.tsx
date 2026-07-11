@@ -33,6 +33,7 @@ import {
 
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 const NEW_PROFILE_ID = '__new_profile__'
+const READ_ONLY_SCOUT_TOOLS: ToolName[] = ['read_profile', 'validate_profile']
 
 type EvaluationProfile = {
   profile_id: string
@@ -319,13 +320,24 @@ function findSystemPrompt(payload: ProfilesPayload) {
 
 function profileJudges(profile: EvaluationProfile, payload: ProfilesPayload) {
   const ids = new Set((profile.default_custom_judge_ids || []).map((id) => id.replace(/^custom:/, '')))
-  return (payload.customJudges || [])
+  const customJudges = (payload.customJudges || [])
     .filter((judge) =>
       judge.evaluation_profile_id === profile.profile_id ||
       ids.has(judge.custom_judge_id)
     )
     .sort((left, right) => (left.display_order ?? 999) - (right.display_order ?? 999))
     .map(customJudgeToDraft)
+
+  if (customJudges.length > 0) return customJudges
+
+  const systemIds = new Set(profile.default_system_judge_ids || [])
+  const systemJudges = systemIds.size > 0
+    ? payload.systemJudges.filter((judge) => systemIds.has(judge.judge_id))
+    : profile.source_type === 'system'
+      ? payload.systemJudges
+      : []
+
+  return systemJudges.map(officialTemplateToJudge)
 }
 
 function profileToDraft(profile: EvaluationProfile, payload: ProfilesPayload): ProfileDraft {
@@ -353,7 +365,7 @@ function profileToDraft(profile: EvaluationProfile, payload: ProfilesPayload): P
     promptTemplate: prompt?.prompt_template || STARTER_PROMPT,
     visualPromptTemplate: prompt?.visual_prompt_template || '',
     guidancePrompt: prompt?.guidance_prompt || '',
-    judges: profile.source_type === 'system' ? [] : profileJudges(profile, payload),
+    judges: profileJudges(profile, payload),
   }
 }
 
@@ -436,6 +448,7 @@ export default function EvaluationProfilesPage() {
   const [draft, setDraft] = useState<ProfileDraft | null>(null)
   const [createModalOpen, setCreateModalOpen] = useState(false)
   const [scoutDrawerOpen, setScoutDrawerOpen] = useState(false)
+  const [scoutPanelKey, setScoutPanelKey] = useState(0)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [judgeModalOpen, setJudgeModalOpen] = useState(false)
   const [editorTab, setEditorTab] = useState<EditorTab>('rubric')
@@ -459,12 +472,6 @@ export default function EvaluationProfilesPage() {
   const lockedSystem = draft?.source_type === 'system'
   const judgeGroupReady = lockedSystem || (draft?.judges.length ?? 0) >= 3
 
-  useEffect(() => {
-    if (lockedSystem && scoutDrawerOpen) {
-      setScoutDrawerOpen(false)
-    }
-  }, [lockedSystem, scoutDrawerOpen])
-
   const loadProfiles = async (preferredProfileId?: string) => {
     setLoading(true)
     try {
@@ -484,6 +491,7 @@ export default function EvaluationProfilesPage() {
         setSelectedProfileId(nextProfile.profile_id)
         setDraft(profileToDraft(nextProfile, nextPayload))
         setEditorTab('rubric')
+        setScoutPanelKey((current) => current + 1)
       }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not load profiles')
@@ -505,6 +513,7 @@ export default function EvaluationProfilesPage() {
     setDeleteModalOpen(false)
     setJudgeModalOpen(false)
     setEditorTab('rubric')
+    setScoutPanelKey((current) => current + 1)
   }
 
   const enterScoutEditMode = () => {
@@ -518,6 +527,7 @@ export default function EvaluationProfilesPage() {
   const startBlank = () => {
     setSelectedProfileId(NEW_PROFILE_ID)
     setDraft(newBlankDraft())
+    setScoutPanelKey((current) => current + 1)
     enterScoutEditMode()
   }
 
@@ -525,6 +535,7 @@ export default function EvaluationProfilesPage() {
     if (!payload) return
     setSelectedProfileId(NEW_PROFILE_ID)
     setDraft(copyDraftFromProfile(profile, payload))
+    setScoutPanelKey((current) => current + 1)
     enterScoutEditMode()
   }
 
@@ -755,9 +766,9 @@ export default function EvaluationProfilesPage() {
       }
     })
 
-    if (sourceTool === 'update_rubric') setEditorTab('rubric')
+    if (sourceTool === 'update_rubric' || sourceTool === 'add_rubric_metric') setEditorTab('rubric')
     if (sourceTool === 'update_evaluator_prompt') setEditorTab('instructions')
-    if (sourceTool === 'update_judges') setEditorTab('judges')
+    if (sourceTool === 'update_judges' || sourceTool === 'add_judge') setEditorTab('judges')
     if (sourceTool === 'update_profile_details') setEditorTab('details')
   }
 
@@ -805,11 +816,9 @@ export default function EvaluationProfilesPage() {
                 <Plus className="size-4" />
                 New profile
               </Button>
-              {!lockedSystem ? (
-                <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[8px]">
-                  Edit with Scout
-                </Button>
-              ) : null}
+              <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[8px]">
+                {lockedSystem ? 'Ask Scout' : 'Edit with Scout'}
+              </Button>
               {lockedSystem ? (
                 <Button className="rounded-[8px]" onClick={() => {
                   if (systemProfile) copyProfile(systemProfile)
@@ -884,16 +893,27 @@ export default function EvaluationProfilesPage() {
                 </div>
                 {scoutDrawerOpen ? (
                   <div className="flex shrink-0 flex-wrap gap-2">
-                    {draft.profile_id ? (
-                      <Button variant="outline" onClick={() => setDeleteModalOpen(true)} disabled={saving} className="rounded-[8px]">
-                        <Trash2 className="size-4" />
-                        Delete
+                    {lockedSystem ? (
+                      <Button onClick={() => {
+                        if (systemProfile) copyProfile(systemProfile)
+                      }} className="rounded-[8px]">
+                        <Copy className="size-4" />
+                        Make editable copy
                       </Button>
-                    ) : null}
-                    <Button onClick={saveProfile} disabled={saving} className="rounded-[8px]">
-                      <Save className="size-4" />
-                      Save profile
-                    </Button>
+                    ) : (
+                      <>
+                        {draft.profile_id ? (
+                          <Button variant="outline" onClick={() => setDeleteModalOpen(true)} disabled={saving} className="rounded-[8px]">
+                            <Trash2 className="size-4" />
+                            Delete
+                          </Button>
+                        ) : null}
+                        <Button onClick={saveProfile} disabled={saving} className="rounded-[8px]">
+                          <Save className="size-4" />
+                          Save profile
+                        </Button>
+                      </>
+                    )}
                   </div>
                 ) : null}
               </div>
@@ -1376,9 +1396,11 @@ export default function EvaluationProfilesPage() {
 
           {scoutDrawerOpen ? (
             <ProfileScoutPanel
+              key={scoutPanelKey}
               open={scoutDrawerOpen}
-              mode={draft.profile_id ? 'edit_profile' : 'create_profile'}
+              mode={draft.profile_id || lockedSystem ? 'edit_profile' : 'create_profile'}
               profileState={draftToAssistantState(draft)}
+              allowedTools={lockedSystem ? READ_ONLY_SCOUT_TOOLS : undefined}
               onApplyPatch={applyScoutPatch}
               onClose={() => setScoutDrawerOpen(false)}
             />

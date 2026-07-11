@@ -38,9 +38,13 @@ export function ApprovalCard({ request, onApprove, onReject, onRevise }: Props) 
         </span>
       </div>
 
-      {request.toolCall.name === 'update_rubric' ? <RubricApprovalCard request={request} /> : null}
+      {request.toolCall.name === 'update_rubric' || request.toolCall.name === 'add_rubric_metric'
+        ? <RubricApprovalCard request={request} />
+        : null}
       {request.toolCall.name === 'update_evaluator_prompt' ? <PromptApprovalCard request={request} /> : null}
-      {request.toolCall.name === 'update_judges' ? <JudgesApprovalCard request={request} /> : null}
+      {request.toolCall.name === 'update_judges' || request.toolCall.name === 'add_judge'
+        ? <JudgesApprovalCard request={request} />
+        : null}
 
       <div className="mt-3 flex flex-wrap justify-end gap-2 border-t border-[rgba(14,15,12,0.08)] pt-3">
         <Button type="button" size="sm" variant="outline" onClick={() => onReject(request)} disabled={disabled} className="rounded-[8px]">

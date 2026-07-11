@@ -68,8 +68,10 @@ const toolCallSchema = z.object({
   name: z.enum([
     'read_profile',
     'update_profile_details',
+    'add_rubric_metric',
     'update_rubric',
     'update_evaluator_prompt',
+    'add_judge',
     'update_judges',
     'validate_profile',
   ]),
@@ -129,11 +131,77 @@ function summarizeContext(context: Record<string, unknown>) {
 }
 
 function jsonInstruction(schemaName: string) {
-  return [
+  const common = [
     `Return exactly one valid JSON object for ${schemaName}.`,
     'Do not include markdown fences or prose outside JSON.',
     'Use empty arrays instead of null for list fields.',
-  ].join('\n')
+  ]
+
+  if (schemaName === 'profile_editor_plan') {
+    return [
+      ...common,
+      'Required shape:',
+      '{"mode":"answer","answer":"plain user-facing answer","tool_call":null}',
+      'or',
+      '{"mode":"tool_call","answer":"","tool_call":{"name":"tool_name","arguments":{}}}',
+      'Allowed tool_call.name values: read_profile, update_profile_details, add_rubric_metric, update_rubric, update_evaluator_prompt, add_judge, update_judges, validate_profile.',
+      'Never return tool_calls, function_call, actions, commentary, or nested arrays of tool calls.',
+      'For requests to add one rubric/criterion/metric, including references like "that rubric" or "the rubric you recommended", use add_rubric_metric with arguments.metric.',
+      'For requests to add one judge/reviewer/persona, use add_judge with arguments.judge.',
+      'For full rubric replacement, use update_rubric with the complete replacement metrics array.',
+      'For full judge group replacement, use update_judges with the complete replacement judges array.',
+    ].join('\n')
+  }
+
+  if (schemaName === 'profile_editor_response') {
+    return [
+      ...common,
+      'Required shape:',
+      '{"answer":"plain user-facing answer","tags":["Discussing"]}',
+    ].join('\n')
+  }
+
+  return common.join('\n')
+}
+
+function coerceStructuredOutput(schemaName: string, candidate: unknown): unknown {
+  if (schemaName !== 'profile_editor_plan' || !candidate || typeof candidate !== 'object') return candidate
+
+  const value = candidate as Record<string, unknown>
+  if (typeof value.mode === 'string') return value
+
+  if (Array.isArray(value.tool_calls) && value.tool_calls[0] && typeof value.tool_calls[0] === 'object') {
+    return {
+      mode: 'tool_call',
+      answer: '',
+      tool_call: value.tool_calls[0],
+    }
+  }
+
+  if (value.tool_call && typeof value.tool_call === 'object') {
+    return {
+      mode: 'tool_call',
+      answer: '',
+      tool_call: value.tool_call,
+    }
+  }
+
+  const answer = typeof value.answer === 'string'
+    ? value.answer
+    : typeof value.response === 'string'
+      ? value.response
+      : typeof value.message === 'string'
+        ? value.message
+        : ''
+  if (answer) {
+    return {
+      mode: 'answer',
+      answer,
+      tool_call: null,
+    }
+  }
+
+  return candidate
 }
 
 const GROQ_MODELS = [
@@ -152,7 +220,6 @@ async function callGroq<T>(input: CompleteJsonInput<T>, model: string) {
     ],
     temperature: input.temperature ?? 0.2,
     max_tokens: 4500,
-    response_format: { type: 'json_object' },
   })
   const content = response.choices[0]?.message?.content
   if (!content) throw new Error('Groq returned no content')
@@ -187,8 +254,9 @@ async function completeJson<T>(input: CompleteJsonInput<T>): Promise<T> {
         },
         output: (value) => ({ schema_name: input.schemaName, parsed: value }),
       }, () => callGroq(input, model))
-      const parsed = input.schema.safeParse(candidate)
+      const parsed = input.schema.safeParse(coerceStructuredOutput(input.schemaName, candidate))
       if (parsed.success) return parsed.data
+      console.warn('[assistant] schema parse failed', parsed.error.flatten())
     } catch (error) {
       console.warn('[assistant] model attempt failed', error)
     }
@@ -212,17 +280,6 @@ function assistantMessage(content: string, tags: MessageTag[] = ['Discussing'], 
 
 function normalizeText(value: string) {
   return value.toLowerCase().replace(/\s+/g, ' ').trim()
-}
-
-function requestedCount(message: string) {
-  const text = normalizeText(message)
-  const digit = text.match(/\b(\d{1,2})\s+(criteria|criterias|metrics|judges|reviewers)\b/)
-  if (digit?.[1]) return Number(digit[1])
-  const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }
-  for (const [word, count] of Object.entries(words)) {
-    if (new RegExp(`\\b${word}\\s+(criteria|criterias|metrics|judges|reviewers)\\b`).test(text)) return count
-  }
-  return null
 }
 
 function slug(value: string, fallback: string) {
@@ -298,6 +355,15 @@ function normalizeToolCall(call: z.infer<typeof toolCallSchema>): ToolCall {
       judges: judges?.success ? judges.data.map(normalizeJudge) : [],
     }
   }
+  if (call.name === 'add_judge') {
+    const judge = args.judge && typeof args.judge === 'object'
+      ? judgeSchema.safeParse(args.judge)
+      : judgeSchema.safeParse(args)
+    args = {
+      ...args,
+      judge: judge.success ? normalizeJudge(judge.data, 0) : args.judge,
+    }
+  }
   return {
     id: uid('tool_call'),
     name: call.name as ToolName,
@@ -305,111 +371,7 @@ function normalizeToolCall(call: z.infer<typeof toolCallSchema>): ToolCall {
   }
 }
 
-function fallbackRubric(message: string): ToolCall {
-  const count = requestedCount(message) || 5
-  const names = [
-    'Customer problem and segment clarity',
-    'Product differentiation and defensibility',
-    'Market opportunity and timing',
-    'Traction and demand evidence',
-    'Business model and unit economics',
-    'Go-to-market strategy',
-    'Team execution capability',
-  ].slice(0, Math.max(1, Math.min(count, 7)))
-  const base = Math.floor(100 / names.length)
-  const metrics = names.map((name, index): EvaluationMetric => ({
-    id: slug(name, `metric_${index + 1}`),
-    name,
-    description: `Evaluates ${name.toLowerCase()} using specific evidence from the submitted material.`,
-    weight: index === names.length - 1 ? 100 - base * (names.length - 1) : base,
-    order: index + 1,
-    min_score: 1,
-    max_score: 10,
-    score_step: 0.1,
-    subcriteria: [
-      {
-        id: `${slug(name, `metric_${index + 1}`)}_signal_1`,
-        name: 'Visible evidence quality',
-        description: 'Claims are supported by concrete visible evidence.',
-        weight: 0,
-      },
-    ],
-    evidence_requirements: [],
-    score_anchors: [
-      { score: 3, label: 'Weak', description: 'Evidence is missing, vague, or not convincing.' },
-      { score: 7, label: 'Strong', description: 'Evidence is specific and mostly convincing.' },
-      { score: 10, label: 'Excellent', description: 'Evidence is specific, complete, and decision-grade.' },
-    ],
-    calibration_examples: [],
-  }))
-  return {
-    id: uid('tool_call'),
-    name: 'update_rubric',
-    arguments: {
-      rubricName: 'Evaluation rubric',
-      rubricDescription: `${metrics.length} metrics for this profile.`,
-      metrics,
-      rejectionReasons: '',
-    },
-  }
-}
-
-function fallbackJudges(message: string): ToolCall {
-  const count = requestedCount(message) || 3
-  const roles = [
-    ['Market reviewer', 'Market and demand evidence'],
-    ['Product reviewer', 'Product differentiation and usability'],
-    ['Business model reviewer', 'Business model and unit economics'],
-    ['Execution reviewer', 'Team and operating risk'],
-    ['Brand reviewer', 'Positioning and audience fit'],
-  ].slice(0, Math.max(1, Math.min(count, 5)))
-  return {
-    id: uid('tool_call'),
-    name: 'update_judges',
-    arguments: {
-      judges: roles.map(([name, expertise], index) => normalizeJudge({
-        name,
-        role_label: expertise,
-        title: expertise,
-        firm: 'Profile-owned reviewer',
-        expertise,
-        years_in_vc: '',
-        investment_strategy: 'Use the active rubric and visible evidence. Call out missing evidence clearly.',
-        personality: 'Direct, evidence-led, and practical.',
-        strictness: index === 0 ? '4' : '3',
-        risk_tolerance: '3',
-        experience_level: '4',
-        industry_focus: expertise,
-        authoring_mode: 'form',
-        prompt_override: '',
-      }, index)),
-    },
-  }
-}
-
-function fallbackPrompt(): ToolCall {
-  return {
-    id: uid('tool_call'),
-    name: 'update_evaluator_prompt',
-    arguments: {
-      promptName: 'Evaluator instructions',
-      promptDescription: 'Evidence-led scoring prompt for AI judges.',
-      promptTemplate: [
-        'You are {{judge_name}}, an evaluator reviewing submitted material.',
-        '',
-        'Score the submission using the rubric below.',
-        '',
-        '{{criteria_list}}',
-        '',
-        'Use only visible evidence. Separate evidence from assumptions. If evidence is missing, say what is missing and lower the relevant score. Return concise strengths, concerns, and next actions.',
-      ].join('\n'),
-      visualPromptTemplate: '',
-      guidancePrompt: '',
-    },
-  }
-}
-
-function fallbackPlan(input: RunInput): Plan {
+function deterministicPlan(input: RunInput): Plan | null {
   const text = normalizeText(input.message)
   if (/^(hi|hello|hey|yo)$/.test(text)) {
     return { mode: 'answer', answer: 'Hi. I can help review or edit this profile, including the rubric, evaluator prompt, and judges.', tool_call: null }
@@ -420,42 +382,18 @@ function fallbackPlan(input: RunInput): Plan {
   if (/\b(what can you do|give me your intro|introduce yourself|who are you)\b/.test(text)) {
     return { mode: 'answer', answer: 'I am Trieval Scout. In this profile editor, I can discuss the setup, review the current profile, and help prepare rubric, evaluator prompt, or judge changes for your approval.', tool_call: null }
   }
-  if (!/\b(profile|rubric|judge|judges|prompt|evaluation|evaluate|review|startup|deck|criteria|metric|score|rename|description|purpose)\b/.test(text)) {
-    return { mode: 'answer', answer: 'That is outside the profile work here, but I can still answer briefly if you want. I did not change the profile.', tool_call: null }
-  }
-  if (/\b(think|opinion|review|assess|look at|current|what.*profile|what.*rubric|what.*prompt|what.*judges)\b/.test(text)) {
+  if (/\b(think|opinion|review|assess|look at|current|what.*profile|what.*rubric|what.*rubrics|what.*criteria|what.*metric|what.*prompt|what.*judges|read|show|summarize|summarise)\b/.test(text)) {
     return { mode: 'tool_call', answer: '', tool_call: { name: 'read_profile', arguments: {} } }
   }
-  const rename = input.message.match(/\b(?:rename|call|name)\s+(?:it|this profile)?\s*(?:to|as)?\s*["“]?([^"”\n.]+)["”]?/i)
-  if (rename?.[1]?.trim()) {
-    return { mode: 'tool_call', answer: '', tool_call: { name: 'update_profile_details', arguments: { name: rename[1].trim() } } }
-  }
-  if (/\b(rubric|criteria|criterias|metrics|scoring)\b/.test(text) && /\b(make|create|change|update|improve|revise|finalize|finalise)\b/.test(text)) {
-    return { mode: 'tool_call', answer: '', tool_call: fallbackRubric(input.message) }
-  }
-  if (/\b(prompt|instruction|instructions|evaluator)\b/.test(text) && /\b(make|create|change|update|improve|revise)\b/.test(text)) {
-    return { mode: 'tool_call', answer: '', tool_call: fallbackPrompt() }
-  }
-  if (/\b(judge|judges|reviewer|reviewers|panel)\b/.test(text) && /\b(make|create|change|update|improve|revise|tune|add)\b/.test(text)) {
-    return { mode: 'tool_call', answer: '', tool_call: fallbackJudges(input.message) }
-  }
-  if (/\b(validate|ready|missing|check)\b/.test(text)) {
-    return { mode: 'tool_call', answer: '', tool_call: { name: 'validate_profile', arguments: {} } }
-  }
-  return { mode: 'answer', answer: 'I can help with that. Tell me whether you want a direct opinion, a rubric change, a prompt change, or judge changes.', tool_call: null }
+  return null
 }
 
-function shouldUseDeterministicPlan(input: RunInput, fallback: Plan) {
-  const text = normalizeText(input.message)
-  if (/^(hi|hello|hey|yo|how are you|how are you doing|what's up|whats up)\??$/.test(text)) return true
-  if (/\b(what can you do|give me your intro|introduce yourself|who are you)\b/.test(text)) return true
-  if (!/\b(profile|rubric|judge|judges|prompt|evaluation|evaluate|review|startup|deck|criteria|metric|score|rename|description|purpose)\b/.test(text)) return true
-  if (fallback.mode === 'tool_call' && (
-    fallback.tool_call?.name === 'read_profile' ||
-    fallback.tool_call?.name === 'validate_profile' ||
-    fallback.tool_call?.name === 'update_profile_details'
-  )) return true
-  return false
+function plannerUnavailablePlan(): Plan {
+  return {
+    mode: 'answer',
+    answer: 'I cannot safely plan that change because the LLM planner is unavailable or returned an invalid plan. I did not change the profile.',
+    tool_call: null,
+  }
 }
 
 function profileDigest(input: RunInput) {
@@ -485,8 +423,8 @@ function profileDigest(input: RunInput) {
 }
 
 async function plan(input: RunInput): Promise<Plan> {
-  const fallback = fallbackPlan(input)
-  if (shouldUseDeterministicPlan(input, fallback)) return fallback
+  const deterministic = deterministicPlan(input)
+  if (deterministic) return deterministic
 
   return completeJson({
     prompt: profileEditorPlannerInstructions,
@@ -504,7 +442,7 @@ async function plan(input: RunInput): Promise<Plan> {
     },
     schema: planSchema,
     schemaName: 'profile_editor_plan',
-    fallback,
+    fallback: plannerUnavailablePlan(),
     temperature: 0.2,
   })
 }
@@ -533,8 +471,12 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
     }
   }
   if (observation.execution_status === 'failed') {
+    const result = observation.tool_result && typeof observation.tool_result === 'object'
+      ? observation.tool_result as { error?: unknown }
+      : null
+    const detail = typeof result?.error === 'string' ? ` ${result.error}` : ''
     return {
-      answer: 'I could not apply that change. Review the issue and ask me to revise it.',
+      answer: `I could not apply that change.${detail}`,
       tags: ['Blocked'],
     }
   }
@@ -553,13 +495,29 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
     }
   }
   if (observation.execution_status === 'executed') {
+    if (observation.tool_call?.name === 'validate_profile') {
+      const result = observation.tool_result && typeof observation.tool_result === 'object'
+        ? observation.tool_result as { data?: { valid?: boolean; errors?: string[]; warnings?: string[] } }
+        : null
+      const validation = result?.data
+      if (!validation) return { answer: 'I checked the profile, but no validation result was returned.', tags: ['Review required'] }
+      if (validation.valid) {
+        const warnings = validation.warnings?.length ? ` Warnings: ${validation.warnings.join(' ')}` : ''
+        return { answer: `The profile passes validation.${warnings}`, tags: ['Discussing'] }
+      }
+      return {
+        answer: `The profile is not ready yet. ${validation.errors?.join(' ') || 'Review the required fields.'}`,
+        tags: ['Review required'],
+      }
+    }
     return {
       answer: 'Done. I applied the change to the editor.',
       tags: ['Applied'],
     }
   }
   if (observation.plan.mode === 'answer' && observation.plan.answer) {
-    return { answer: observation.plan.answer, tags: ['Discussing'] }
+    const blocked = /llm planner is unavailable|invalid plan|cannot safely plan/i.test(observation.plan.answer)
+    return { answer: observation.plan.answer, tags: blocked ? ['Blocked'] : ['Discussing'] }
   }
   return { answer: 'I can help with that. Tell me what you want to review or change.', tags: ['Discussing'] }
 }

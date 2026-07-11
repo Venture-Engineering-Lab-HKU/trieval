@@ -1,9 +1,12 @@
 import type { ApprovalRequest, ProfileJudge } from '@/lib/assistant/runtime/state'
 
 export function JudgesApprovalCard({ request }: { request: ApprovalRequest }) {
+  const judge = request.toolCall.arguments.judge
   const judges = Array.isArray(request.toolCall.arguments.judges)
     ? request.toolCall.arguments.judges as ProfileJudge[]
-    : []
+    : judge && typeof judge === 'object'
+      ? [judge as ProfileJudge]
+      : []
 
   return (
     <div className="mt-3 grid gap-2">
