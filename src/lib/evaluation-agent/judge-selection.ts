@@ -244,6 +244,18 @@ export async function selectReviewers(input: {
       )
     }
 
+    if (candidateJudgeIds.length > 0) {
+      const candidateSet = new Set(candidateJudgeIds)
+      const outsideProfilePool = requestedJudgeIds.filter((id) => !candidateSet.has(id))
+      if (outsideProfilePool.length > 0) {
+        throw new EvaluationAgentError(
+          'One or more selected judges are outside the profile pool',
+          'Choose reviewers from the selected profile',
+          400
+        )
+      }
+    }
+
     const systemJudgeIds = requestedJudgeIds.filter((id) => !id.startsWith('custom:'))
     const customJudgeIds = requestedJudgeIds
       .filter((id) => id.startsWith('custom:'))

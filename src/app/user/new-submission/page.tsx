@@ -103,11 +103,11 @@ function preferredJudgeIds(judges: JudgeOption[]): string[] {
 }
 
 function profileJudgeIds(profile?: EvaluationProfileOption | null) {
-  if (!profile || profile.judge_selection !== 'manual') return []
+  if (!profile) return []
   return [
     ...(profile.default_system_judge_ids || []),
     ...(profile.default_custom_judge_ids || []).map((id) => id.startsWith('custom:') ? id : `custom:${id}`),
-  ].slice(0, 3)
+  ]
 }
 
 export default function UserNewSubmissionPage() {
@@ -155,12 +155,20 @@ export default function UserNewSubmissionPage() {
     () => profiles.find((profile) => profile.profile_id === selectedProfileId) || profiles[0] || DEFAULT_PROFILE_OPTION,
     [profiles, selectedProfileId]
   )
+  const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
+  const independentJudgePool = useMemo(() => {
+    if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
+    const candidateIds = new Set(selectedProfileJudgeIds)
+    return judges.filter((judge) => candidateIds.has(judge.reviewer_id))
+  }, [judges, selectedProfileJudgeIds, selectedTeamId])
 
   useEffect(() => {
     if (phase !== 'setup' || !userId) return
     const reviewerUrl = selectedTeamId !== 'independent'
       ? `/api/user/reviewers?cohort_id=${encodeURIComponent(selectedTeamId)}`
-      : '/api/user/reviewers'
+      : selectedProfileId !== SYSTEM_PROFILE_ID
+        ? `/api/user/reviewers?profile_id=${encodeURIComponent(selectedProfileId)}`
+        : '/api/user/reviewers'
     authFetch(reviewerUrl)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => {
@@ -173,7 +181,7 @@ export default function UserNewSubmissionPage() {
         }
       })
       .catch(() => setJudges([]))
-  }, [phase, selectedTeamId, userId])
+  }, [phase, selectedProfileId, selectedTeamId, userId])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -238,7 +246,20 @@ export default function UserNewSubmissionPage() {
       setEvaluationType(lockedMode)
     }
     setSelectedJudgeIds([])
-  }, [lockedMode])
+  }, [lockedMode, selectedTeamId])
+
+  useEffect(() => {
+    if (selectedTeamId !== 'independent') return
+
+    if (selectedProfileJudgeIds.length > 0) {
+      setJudgeSelection('manual')
+      setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
+      return
+    }
+
+    setJudgeSelection('random')
+    setSelectedJudgeIds([])
+  }, [selectedProfileJudgeIds, selectedTeamId])
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -392,18 +413,14 @@ export default function UserNewSubmissionPage() {
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) {
       setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else if (selectedJudgeIds.length < 10) {
+    } else if (selectedJudgeIds.length < 3) {
       setSelectedJudgeIds([...selectedJudgeIds, id])
     }
   }
 
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
-    if (selectedTeamId === 'independent' && selectedProfile.judge_selection === 'manual' && profileJudgeIds(selectedProfile).length !== 3) {
-      toast.error('This profile needs exactly 3 fixed judges. Choose another profile or update it in Profiles.')
-      return
-    }
-    if (selectedTeamId !== 'independent' && judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
+    if (judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
       toast.error('Choose exactly 3 judges')
       return
     }
@@ -413,10 +430,8 @@ export default function UserNewSubmissionPage() {
       const body = {
         mode: 'standard',
         evaluation_depth: evaluationDepth,
-        reviewer_selection: selectedTeamId === 'independent' ? selectedProfile.judge_selection : judgeSelection,
-        judge_ids: selectedTeamId === 'independent'
-          ? profileJudgeIds(selectedProfile)
-          : judgeSelection === 'manual' ? selectedJudgeIds : [],
+        reviewer_selection: judgeSelection,
+        judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
         avoid_previous_judges: false,
         user_notes: evaluationNotes.trim() || null,
         evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
@@ -499,6 +514,93 @@ export default function UserNewSubmissionPage() {
       router.push('/user/submissions')
     }
   }
+
+  const renderManualJudgePicker = (availableJudges: JudgeOption[], description: string, emptyMessage: string) => (
+    <SubmissionFormSection
+      title="Select judges"
+      description={description}
+    >
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-[#454745]">
+          {selectedJudgeIds.length}/3 selected
+        </span>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {availableJudges.length === 0 ? (
+          <div className="col-span-2 rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
+            {emptyMessage}
+          </div>
+        ) : availableJudges.map((judge) => {
+          const selected = selectedJudgeIds.includes(judge.reviewer_id)
+          const disabled = !selected && selectedJudgeIds.length >= 3
+          const expertiseTags = judge.expertise
+            ? judge.expertise.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3)
+            : []
+          return (
+            <button
+              key={judge.reviewer_id}
+              type="button"
+              onClick={() => toggleJudge(judge.reviewer_id)}
+              disabled={disabled}
+              className={`rounded-[22px] border p-4 text-left transition ${selected
+                ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
+                : disabled
+                  ? 'cursor-not-allowed border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] opacity-40'
+                  : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
+                }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="truncate text-base font-black">{formatJudgeDisplayName(judge)}</div>
+                  <div className={`mt-0.5 truncate text-sm font-bold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
+                    {formatJudgeSubtitle(judge)}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  {judge.source === 'custom' ? (
+                    <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase ${selected ? 'bg-[#163300]/15 text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'}`}>
+                      Custom
+                    </span>
+                  ) : null}
+                  {selected && (
+                    <div className="grid size-6 place-items-center rounded-full bg-[#163300]">
+                      <CheckCircle2 className="size-4 text-[#9fe870]" />
+                    </div>
+                  )}
+                </div>
+              </div>
+              {judge.personality && (
+                <div className={`mt-2 text-xs font-semibold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
+                  {judge.personality}
+                  {judge.years_in_vc ? ` · ${judge.years_in_vc}yr VC` : ''}
+                </div>
+              )}
+              {judge.investment_strategy && (
+                <div className={`mt-1 text-xs font-semibold italic ${selected ? 'text-[#163300]/60' : 'text-[#454745]/70'}`}>
+                  {judge.investment_strategy}
+                </div>
+              )}
+              {expertiseTags.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {expertiseTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`rounded-full px-2.5 py-1 text-xs font-black ${selected
+                        ? 'bg-[#163300]/15 text-[#163300]'
+                        : 'bg-white text-[#454745]'
+                        }`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </SubmissionFormSection>
+  )
 
   if (authLoading) return <PageLoader label="Opening form" />
   if (!user) return null
@@ -676,39 +778,80 @@ export default function UserNewSubmissionPage() {
         >
               <div className="space-y-8">
                 {selectedTeamId === 'independent' ? (
-                  <SubmissionFormSection
-                    title="Evaluation profile"
-                    description="Choose the reusable review setup after your pitch material has been created."
-                  >
-                    <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-5">
-                      <select
-                        value={selectedProfileId}
-                        onChange={(event) => setSelectedProfileId(event.target.value)}
-                        className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
-                        aria-label="Select evaluation profile"
-                      >
-                        {profiles.map((profile) => (
-                          <option key={profile.profile_id} value={profile.profile_id}>
-                            {profile.name}
-                          </option>
-                        ))}
-                      </select>
-                      <div className="rounded-[18px] bg-white p-4">
-                        <div className="text-xl font-black">{selectedProfile.name}</div>
-                        <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
-                          {selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
-                        </p>
-                        <p className="mt-2 text-xs font-black uppercase tracking-wide text-[#6b6f69]">
-                          {selectedProfile.judge_selection === 'manual'
-                            ? `Uses ${profileJudgeIds(selectedProfile).length} fixed judges from the profile.`
-                            : 'Uses automatic selection from the available evaluator pool.'}
-                        </p>
+                  <>
+                    <SubmissionFormSection
+                      title="Evaluation profile"
+                      description="Choose the reusable review setup after your pitch material has been created."
+                    >
+                      <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-5">
+                        <select
+                          value={selectedProfileId}
+                          onChange={(event) => setSelectedProfileId(event.target.value)}
+                          className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
+                          aria-label="Select evaluation profile"
+                        >
+                          {profiles.map((profile) => (
+                            <option key={profile.profile_id} value={profile.profile_id}>
+                              {profile.name}
+                            </option>
+                          ))}
+                        </select>
+                        <div className="rounded-[18px] bg-white p-4">
+                          <div className="text-xl font-black">{selectedProfile.name}</div>
+                          <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                            {selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
+                          </p>
+                          <p className="mt-2 text-xs font-black uppercase tracking-wide text-[#6b6f69]">
+                            {selectedProfileJudgeIds.length > 0
+                              ? `Profile pool: ${selectedProfileJudgeIds.length} judge${selectedProfileJudgeIds.length === 1 ? '' : 's'} available for this submission.`
+                              : 'No fixed profile pool; use the available evaluator pool.'}
+                          </p>
+                        </div>
+                        <Button asChild variant="outline" className="w-fit rounded-full font-black">
+                          <Link href="/user/evaluation-profiles">Manage profiles</Link>
+                        </Button>
                       </div>
-                      <Button asChild variant="outline" className="w-fit rounded-full font-black">
-                        <Link href="/user/evaluation-profiles">Manage profiles</Link>
-                      </Button>
-                    </div>
-                  </SubmissionFormSection>
+                    </SubmissionFormSection>
+
+                    <SubmissionFormSection
+                      title="Judge selection"
+                      description={selectedProfileJudgeIds.length > 0
+                        ? 'Choose whether to auto-select from the profile pool or pick the exact three judges yourself.'
+                        : 'Choose whether the system should balance the panel automatically or let you pick the reviewers.'}
+                    >
+                      <SubmissionOptionCards
+                        value={judgeSelection}
+                        onChange={setJudgeSelection}
+                        columnsClassName="md:grid-cols-2"
+                        options={[
+                          {
+                            value: 'random',
+                            label: selectedProfileJudgeIds.length > 0 ? 'Auto-select 3 from profile' : 'Auto-select 3 judges',
+                            description: selectedProfileJudgeIds.length > 0
+                              ? 'Balanced selection from the judges saved in this profile.'
+                              : 'Balanced selection with workload awareness.',
+                          },
+                          {
+                            value: 'manual',
+                            label: 'Choose judges',
+                            description: selectedProfileJudgeIds.length > 0
+                              ? 'Pick exactly 3 judges from the profile pool.'
+                              : 'Pick exactly 3 judges from the available panel.',
+                          },
+                        ]}
+                      />
+                    </SubmissionFormSection>
+
+                    {judgeSelection === 'manual' ? renderManualJudgePicker(
+                      independentJudgePool,
+                      selectedProfileJudgeIds.length > 0
+                        ? 'Pick exactly three judges from the selected profile.'
+                        : 'Pick exactly three judges from the available panel.',
+                      selectedProfileJudgeIds.length > 0
+                        ? 'This profile does not have any available judges right now. Update the profile or choose another profile.'
+                        : 'Judges are not available right now. Use auto-select or try again.'
+                    ) : null}
+                  </>
                 ) : (
                   <>
                     <SubmissionFormSection
@@ -734,92 +877,11 @@ export default function UserNewSubmissionPage() {
                       />
                     </SubmissionFormSection>
 
-                    {judgeSelection === 'manual' && (
-                      <SubmissionFormSection
-                        title="Select judges"
-                        description="Pick exactly three judges from the available panel."
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-bold text-[#454745]">
-                            {selectedJudgeIds.length}/3 selected
-                          </span>
-                        </div>
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          {judges.length === 0 ? (
-                            <div className="col-span-2 rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                              Judges are not available right now. Use auto-select or try again.
-                            </div>
-                          ) : judges.map((judge) => {
-                            const selected = selectedJudgeIds.includes(judge.reviewer_id)
-                            const disabled = !selected && selectedJudgeIds.length >= 3
-                            const expertiseTags = judge.expertise
-                              ? judge.expertise.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3)
-                              : []
-                            return (
-                              <button
-                                key={judge.reviewer_id}
-                                type="button"
-                                onClick={() => toggleJudge(judge.reviewer_id)}
-                                disabled={disabled}
-                                className={`rounded-[22px] border p-4 text-left transition ${selected
-                                  ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
-                                  : disabled
-                                    ? 'cursor-not-allowed border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] opacity-40'
-                                    : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                                  }`}
-                              >
-                                <div className="flex items-start justify-between gap-2">
-                                  <div className="min-w-0">
-                                    <div className="truncate text-base font-black">{formatJudgeDisplayName(judge)}</div>
-                                    <div className={`mt-0.5 truncate text-sm font-bold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                                      {formatJudgeSubtitle(judge)}
-                                    </div>
-                                  </div>
-                                  <div className="flex shrink-0 items-center gap-2">
-                                    {judge.source === 'custom' ? (
-                                      <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase ${selected ? 'bg-[#163300]/15 text-[#163300]' : 'bg-[#e2f6d5] text-[#163300]'}`}>
-                                        Custom
-                                      </span>
-                                    ) : null}
-                                    {selected && (
-                                      <div className="grid size-6 place-items-center rounded-full bg-[#163300]">
-                                        <CheckCircle2 className="size-4 text-[#9fe870]" />
-                                      </div>
-                                    )}
-                                  </div>
-                                </div>
-                                {judge.personality && (
-                                  <div className={`mt-2 text-xs font-semibold ${selected ? 'text-[#163300]/70' : 'text-[#454745]'}`}>
-                                    {judge.personality}
-                                    {judge.years_in_vc ? ` · ${judge.years_in_vc}yr VC` : ''}
-                                  </div>
-                                )}
-                                {judge.investment_strategy && (
-                                  <div className={`mt-1 text-xs font-semibold italic ${selected ? 'text-[#163300]/60' : 'text-[#454745]/70'}`}>
-                                    {judge.investment_strategy}
-                                  </div>
-                                )}
-                                {expertiseTags.length > 0 && (
-                                  <div className="mt-3 flex flex-wrap gap-1.5">
-                                    {expertiseTags.map((tag) => (
-                                      <span
-                                        key={tag}
-                                        className={`rounded-full px-2.5 py-1 text-xs font-black ${selected
-                                          ? 'bg-[#163300]/15 text-[#163300]'
-                                          : 'bg-white text-[#454745]'
-                                          }`}
-                                      >
-                                        {tag}
-                                      </span>
-                                    ))}
-                                  </div>
-                                )}
-                              </button>
-                            )
-                          })}
-                        </div>
-                      </SubmissionFormSection>
-                    )}
+                    {judgeSelection === 'manual' ? renderManualJudgePicker(
+                      judges,
+                      'Pick exactly three judges from the available panel.',
+                      'Judges are not available right now. Use auto-select or try again.'
+                    ) : null}
                   </>
                 )}
 

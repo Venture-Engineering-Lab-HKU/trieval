@@ -539,8 +539,14 @@ export async function startEvaluationJob(input: {
     })
     const settings = profileRuntime?.settings
       ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
-    const reviewerSelection = profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
-    const requestedJudgeIds = profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
+    const hasManualPayloadSelection =
+      input.payload.reviewerSelection === 'manual' && input.payload.requestedJudgeIds.length > 0
+    const reviewerSelection = hasManualPayloadSelection
+      ? input.payload.reviewerSelection
+      : profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
+    const requestedJudgeIds = hasManualPayloadSelection
+      ? input.payload.requestedJudgeIds
+      : profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
     const judges = await withOpikSpan({
       name: 'evaluation.start.select_reviewers',
       type: 'tool',
