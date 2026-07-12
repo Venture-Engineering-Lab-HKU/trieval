@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   BookOpen,
   Braces,
@@ -361,21 +362,20 @@ export function TeamSettingsPanel({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           evaluation_profile_id: useSystemProfile ? null : selectedProfileId,
-          ...(useSystemProfile ? {
-            evaluation_metrics: null,
-            evaluation_prompt_template: null,
-            visual_analysis_prompt_template: null,
-            guidance_prompt: null,
-            active_rubric_group_id: null,
-          } : {}),
+          evaluation_metrics: null,
+          evaluation_prompt_template: null,
+          visual_analysis_prompt_template: null,
+          guidance_prompt: null,
+          active_rubric_group_id: null,
         }),
       })
       const payload = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(payload.error || 'Failed to save team profile')
-      if (useSystemProfile) {
-        setSource('system')
-        setActiveRubricGroupId(null)
-      }
+      setSource(useSystemProfile ? 'system' : 'cohort')
+      setMetrics([])
+      setPromptTemplate('')
+      setGuidancePrompt('')
+      setActiveRubricGroupId(null)
       toast.success('Team profile saved')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Failed to save team profile')
@@ -781,7 +781,7 @@ export function TeamSettingsPanel({
       <div className="rounded-[22px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-8 text-center">
         <h3 className="text-lg font-black">No team selected</h3>
         <p className="mt-2 text-sm font-semibold text-[#454745]">
-          Create or select a team before configuring submission rules and rubrics.
+          Create or select a team before assigning an evaluation profile and submission rules.
         </p>
       </div>
     )
@@ -800,31 +800,11 @@ export function TeamSettingsPanel({
               }`}
             >
               <CalendarClock className="size-4" />
-              Submission rules
-            </button>
-            <button
-              type="button"
-              onClick={() => selectTab('rubric')}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
-                selectedTab === 'rubric' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-              }`}
-            >
-              <SlidersHorizontal className="size-4" />
-              Rubrics
-            </button>
-            <button
-              type="button"
-              onClick={() => selectTab('prompt')}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
-                selectedTab === 'prompt' ? 'bg-[#0e0f0c] text-white' : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-              }`}
-            >
-              <FileText className="size-4" />
-              AI instructions
+              Profile and rules
             </button>
           </div>
           <span className="w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-white px-3 py-1.5 text-xs font-black text-[#454745]">
-            {source === 'cohort' ? 'Team rubric active' : 'Using system rubric'}
+            {selectedProfileId === SYSTEM_PROFILE_ID ? 'System profile' : 'Team profile selected'}
           </span>
         </div>
       ) : null}
@@ -846,14 +826,14 @@ export function TeamSettingsPanel({
                   {activeProfile?.name || 'Venture Pitch Review'}
                 </h3>
                 <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-white/65">
-                  Team submissions use this fixed profile. Submitters can choose the evaluation type only when team rules allow it.
+                  Team submissions use this fixed profile. Create or edit profiles in Evaluation Profiles, then assign one here.
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <select
                   value={selectedProfileId}
                   onChange={(event) => setSelectedProfileId(event.target.value)}
-                  className="h-11 min-w-[260px] rounded-full border border-white/20 bg-white px-4 text-sm font-black text-[#0e0f0c]"
+                  className="h-11 w-full rounded-full border border-white/20 bg-white px-4 text-sm font-black text-[#0e0f0c] sm:w-auto sm:min-w-[260px]"
                   aria-label="Select evaluation profile"
                 >
                   {profiles.map((profile) => (
@@ -870,6 +850,13 @@ export function TeamSettingsPanel({
                 >
                   {savingProfile ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
                   Save profile
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/20 bg-white/10 text-white hover:bg-white/15 hover:text-white"
+                >
+                  <Link href="/user/evaluation-profiles">Manage profiles</Link>
                 </Button>
               </div>
             </div>

@@ -199,7 +199,7 @@ export default function NewTeamPage() {
                 <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
               </div>
               <p className="text-xs font-semibold text-[#454745]">
-                This person can manage people, rubrics, AI instructions, and evaluator setup.
+                This person can manage people, assign an evaluation profile, and configure submission rules.
               </p>
             </div>
           </section>

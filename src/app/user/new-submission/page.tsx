@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
@@ -513,7 +514,7 @@ export default function UserNewSubmissionPage() {
             description="Upload your pitch deck or pick an example. Each item becomes a scored version in your evaluation."
             steps={[
               { label: 'Add pitch materials', detail: 'Upload a PDF deck or choose one of the example decks.' },
-              { label: 'Select judges and settings', detail: 'Choose how the evaluation should run.' },
+              { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
               { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
             ]}
           />
@@ -545,32 +546,6 @@ export default function UserNewSubmissionPage() {
                     : 'You can choose AI, human, or hybrid evaluation.'}
                 </p>
               ) : null}
-            </SubmissionFormSection>
-
-            <SubmissionFormSection
-              title="Evaluation profile"
-              description={selectedTeamId === 'independent'
-                ? 'Choose the reusable review setup for this submission.'
-                : 'Team submissions use the profile fixed in Team Settings.'}
-            >
-              {selectedTeamId === 'independent' ? (
-                <select
-                  value={selectedProfileId}
-                  onChange={(event) => setSelectedProfileId(event.target.value)}
-                  className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
-                  aria-label="Select evaluation profile"
-                >
-                  {profiles.map((profile) => (
-                    <option key={profile.profile_id} value={profile.profile_id}>
-                      {profile.name}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <div className="rounded-[22px] bg-[#fbfcf8] p-4 text-sm font-semibold text-[#454745]">
-                  This team controls the rubric, judge instructions, and judge group. Change it from Team Settings if you manage this team.
-                </div>
-              )}
             </SubmissionFormSection>
 
             <SubmissionFormSection
@@ -678,8 +653,8 @@ export default function UserNewSubmissionPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="Evaluation setup"
-            title="Configure your judge panel."
-            description="Choose which judges evaluate your pitch and how deep the analysis should go."
+            title="Choose profile and evaluation settings."
+            description="Independent submissions choose the reusable review setup here; team submissions use the team profile."
             steps={[
               { label: 'Read deck', detail: 'The system extracts pitch facts, visuals, charts, and missing information.' },
               {
@@ -702,16 +677,36 @@ export default function UserNewSubmissionPage() {
               <div className="space-y-8">
                 {selectedTeamId === 'independent' ? (
                   <SubmissionFormSection
-                    title="Profile judge group"
-                    description="The selected profile controls the judge group for this independent submission."
+                    title="Evaluation profile"
+                    description="Choose the reusable review setup after your pitch material has been created."
                   >
-                    <div className="rounded-[22px] bg-[#fbfcf8] p-5">
-                      <div className="text-xl font-black">{selectedProfile.name}</div>
-                      <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
-                        {selectedProfile.judge_selection === 'manual'
-                          ? `Uses ${profileJudgeIds(selectedProfile).length} fixed judges from the profile.`
-                          : 'Uses automatic selection from the available evaluator pool.'}
-                      </p>
+                    <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-5">
+                      <select
+                        value={selectedProfileId}
+                        onChange={(event) => setSelectedProfileId(event.target.value)}
+                        className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
+                        aria-label="Select evaluation profile"
+                      >
+                        {profiles.map((profile) => (
+                          <option key={profile.profile_id} value={profile.profile_id}>
+                            {profile.name}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="rounded-[18px] bg-white p-4">
+                        <div className="text-xl font-black">{selectedProfile.name}</div>
+                        <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                          {selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
+                        </p>
+                        <p className="mt-2 text-xs font-black uppercase tracking-wide text-[#6b6f69]">
+                          {selectedProfile.judge_selection === 'manual'
+                            ? `Uses ${profileJudgeIds(selectedProfile).length} fixed judges from the profile.`
+                            : 'Uses automatic selection from the available evaluator pool.'}
+                        </p>
+                      </div>
+                      <Button asChild variant="outline" className="w-fit rounded-full font-black">
+                        <Link href="/user/evaluation-profiles">Manage profiles</Link>
+                      </Button>
                     </div>
                   </SubmissionFormSection>
                 ) : (

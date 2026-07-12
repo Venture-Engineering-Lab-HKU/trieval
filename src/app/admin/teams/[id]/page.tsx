@@ -13,8 +13,6 @@ import {
   Save,
   ChevronDown,
   SlidersHorizontal,
-  CalendarClock,
-  FileText,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -23,7 +21,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { PageLoader } from '@/components/layout/page-loader'
 import { CohortMemberTable } from '@/components/teams/cohort-member-table'
-import { TeamSettingsPanel, type TeamSettingsCohort, type TeamSettingsTab } from '@/components/teams/team-settings-panel'
+import { TeamSettingsPanel, type TeamSettingsCohort } from '@/components/teams/team-settings-panel'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
@@ -42,12 +40,6 @@ const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: 'setup', label: 'Setup', icon: SlidersHorizontal },
   { key: 'settings', label: 'Settings', icon: Settings },
   { key: 'activity', label: 'Activity', icon: BarChart2 },
-]
-
-const SETUP_SECTIONS: Array<{ key: TeamSettingsTab; label: string; description: string; icon: React.ElementType }> = [
-  { key: 'workflow', label: 'Submission rules', description: 'Review type and submission window.', icon: CalendarClock },
-  { key: 'rubric', label: 'Rubrics', description: 'Scoring criteria, weights, and active rubric.', icon: SlidersHorizontal },
-  { key: 'prompt', label: 'AI instructions', description: 'Evaluator prompt and scoring guidance.', icon: FileText },
 ]
 
 const PROGRAM_TYPE_OPTIONS: { value: ProgramType | ''; label: string }[] = [
@@ -93,7 +85,6 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
   const [adminUsers, setAdminUsers] = useState<Profile[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<Tab>('overview')
-  const [activeSetupSection, setActiveSetupSection] = useState<TeamSettingsTab>('workflow')
 
   // Settings form state
   const [editName, setEditName] = useState('')
@@ -347,41 +338,15 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
         {activeTab === 'setup' && (
           <TeamManagementSection
             title="Setup"
-            description="Manage submission rules, rubrics, and AI instructions for this team."
+            description="Choose the evaluation profile and submission rules for this team."
           >
-            <div className="grid gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
-              <aside className="h-fit rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-2 xl:sticky xl:top-6">
-                {SETUP_SECTIONS.map((section) => {
-                  const Icon = section.icon
-                  return (
-                    <button
-                      key={section.key}
-                      type="button"
-                      onClick={() => setActiveSetupSection(section.key)}
-                      className={`block w-full rounded-[18px] px-4 py-3 text-left transition ${
-                        activeSetupSection === section.key
-                          ? 'bg-[#0e0f0c] text-white'
-                          : 'text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 text-sm font-black">
-                        <Icon className="size-4" />
-                        {section.label}
-                      </span>
-                      <span className="mt-1 block text-xs font-semibold opacity-70">{section.description}</span>
-                    </button>
-                  )
-                })}
-              </aside>
-
-              <div className="min-w-0 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
-                <TeamSettingsPanel
-                  cohort={cohort}
-                  onCohortUpdate={handleCohortSettingsUpdate}
-                  activeTab={activeSetupSection}
-                  hideTabs
-                />
-              </div>
+            <div className="min-w-0 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+              <TeamSettingsPanel
+                cohort={cohort}
+                onCohortUpdate={handleCohortSettingsUpdate}
+                activeTab="workflow"
+                hideTabs
+              />
             </div>
           </TeamManagementSection>
         )}
