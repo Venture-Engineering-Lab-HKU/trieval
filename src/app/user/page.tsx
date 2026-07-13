@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   ClipboardCheck,
   FileText,
+  MessageCircle,
   Plus,
   Settings,
   UserCheck,
@@ -26,6 +27,7 @@ import {
   SubmissionsSection,
   SubmissionsStatsGrid,
 } from '@/components/submissions/submissions-overview'
+import { DashboardScoutPanel } from '@/components/assistant/surfaces/dashboard/dashboard-scout-panel'
 
 type SubmissionRow = {
   submission_id: string
@@ -216,6 +218,7 @@ export default function UserWorkspacePage() {
   const userId = user?.id ?? null
   const [data, setData] = useState<DashboardData>(emptyDashboard)
   const [loading, setLoading] = useState(true)
+  const [scoutOpen, setScoutOpen] = useState(false)
 
   useEffect(() => {
     if (authLoading) return
@@ -282,6 +285,42 @@ export default function UserWorkspacePage() {
 
   const hasTeamAccess = data.managedTeams.length > 0 || data.memberships.length > 0
   const recentTeamActivity = data.analytics?.recentActivity?.slice(0, 4) || []
+  const assistantVisibleState = useMemo(() => ({
+    counts: {
+      submissions: data.submissions.length,
+      versions: stats.versions,
+      reportsReady: stats.reports,
+      openReviews: stats.openReviews,
+      managedTeams: data.managedTeams.length,
+      teamMemberships: data.memberships.length,
+      pendingReviewRequests: data.pendingRequests.length,
+    },
+    recentSubmissions: data.submissions.slice(0, 4).map((submission) => ({
+      title: submission.title,
+      status: formatBranchStatus(submission.latest_status),
+      score: submission.latest_score,
+      href: `/user/submissions/${submission.submission_id}`,
+    })),
+    assignedReviews: data.reviews.slice(0, 4).map((review) => ({
+      title: teamNameFromReview(review),
+      status: review.status,
+      href: `/user/reviews/${review.assignment_id}`,
+    })),
+    teams: [
+      ...data.managedTeams.slice(0, 3).map((team) => ({
+        name: team.name,
+        role: 'manager',
+        mode: modeLabel(team),
+        href: `/user/teams/${team.cohort_id}`,
+      })),
+      ...data.memberships.slice(0, 3).map((team) => ({
+        name: team.name,
+        role: 'member',
+        mode: modeLabel(team),
+        href: '/user/new-submission',
+      })),
+    ],
+  }), [data, stats])
 
   if (authLoading) return <PageLoader label="Opening workspace" />
   if (!user) return null
@@ -307,6 +346,10 @@ export default function UserWorkspacePage() {
                 Reviews
               </Button>
             </Link>
+            <Button type="button" variant="outline" onClick={() => setScoutOpen(true)}>
+              <MessageCircle className="size-4" />
+              Ask Scout
+            </Button>
             {hasTeamAccess ? (
               <Link href="/user/teams">
                 <Button variant="outline">
@@ -519,6 +562,12 @@ export default function UserWorkspacePage() {
           </div>
         </SubmissionsSection>
       </section>
+
+      <DashboardScoutPanel
+        open={scoutOpen}
+        visibleState={assistantVisibleState}
+        onClose={() => setScoutOpen(false)}
+      />
     </SubmissionsPageShell>
   )
 }

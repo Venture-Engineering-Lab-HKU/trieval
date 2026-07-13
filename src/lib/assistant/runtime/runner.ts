@@ -1,4 +1,5 @@
 import { runProfileEditorAgent } from '@/lib/assistant/surfaces/profile-editor/agent'
+import { runDashboardAgent } from '@/lib/assistant/surfaces/dashboard/agent'
 import type { RunInput, RunResponse } from '@/lib/assistant/runtime/state'
 import { withOpikTrace } from '@/lib/observability/opik'
 
@@ -36,6 +37,10 @@ export async function runAssistant(input: RunInput): Promise<RunResponse> {
   }, async () => {
     if (input.surfaceContext.surface === 'profile-editor') {
       return runProfileEditorAgent(input)
+    }
+
+    if (input.surfaceContext.surface === 'dashboard') {
+      return runDashboardAgent(input)
     }
 
     return {

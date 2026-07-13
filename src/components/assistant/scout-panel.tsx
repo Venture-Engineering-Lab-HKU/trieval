@@ -33,6 +33,8 @@ type Props = {
   onReject: (request: ApprovalRequest) => void
   onRevise: (request: ApprovalRequest) => void
   emptyState: ReactNode
+  inputPlaceholder?: string
+  attachmentsEnabled?: boolean
 }
 
 export function ScoutPanel({
@@ -56,6 +58,8 @@ export function ScoutPanel({
   onReject,
   onRevise,
   emptyState,
+  inputPlaceholder = 'Ask Scout to review or edit this profile.',
+  attachmentsEnabled = true,
 }: Props) {
   return (
     <aside
@@ -111,17 +115,19 @@ export function ScoutPanel({
             onSubmit()
           }}
         >
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept="application/pdf,image/*,video/*"
-            className="hidden"
-            onChange={(event) => {
-              onAttachFiles(event.target.files)
-              event.target.value = ''
-            }}
-          />
+          {attachmentsEnabled ? (
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept="application/pdf,image/*,video/*"
+              className="hidden"
+              onChange={(event) => {
+                onAttachFiles(event.target.files)
+                event.target.value = ''
+              }}
+            />
+          ) : null}
 
           <div className="mx-auto max-w-4xl rounded-[8px] bg-white p-2 shadow-[rgba(14,15,12,0.12)_0_0_0_1px,rgba(14,15,12,0.06)_0_12px_32px]">
             {attachedFiles.length ? (
@@ -132,20 +138,22 @@ export function ScoutPanel({
               </div>
             ) : null}
             <div className="flex items-end gap-2">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={running}
-                className={cn(
-                  'grid size-10 shrink-0 place-items-center rounded-[8px] transition',
-                  attachedFiles.length
-                    ? 'bg-[#e2f6d5] text-[#163300]'
-                    : 'bg-[#f4f7f0] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#163300]'
-                )}
-                aria-label="Attach file"
-              >
-                <Paperclip className="size-4" />
-              </button>
+              {attachmentsEnabled ? (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={running}
+                  className={cn(
+                    'grid size-10 shrink-0 place-items-center rounded-[8px] transition',
+                    attachedFiles.length
+                      ? 'bg-[#e2f6d5] text-[#163300]'
+                      : 'bg-[#f4f7f0] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#163300]'
+                  )}
+                  aria-label="Attach file"
+                >
+                  <Paperclip className="size-4" />
+                </button>
+              ) : null}
               <Textarea
                 ref={inputRef}
                 value={input}
@@ -156,7 +164,7 @@ export function ScoutPanel({
                     onSubmit()
                   }
                 }}
-                placeholder="Ask Scout to review or edit this profile."
+                placeholder={inputPlaceholder}
                 disabled={running}
                 className="max-h-32 min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm font-semibold shadow-none focus-visible:ring-0"
               />
