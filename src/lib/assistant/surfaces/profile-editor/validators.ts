@@ -1,6 +1,7 @@
 import type { ProfilePatch } from '@/lib/assistant/runtime/state'
 import type { ProfileEditorState, ProfileEditorValidation } from '@/lib/assistant/surfaces/profile-editor/state'
 import type { EvaluationMetric } from '@/lib/types'
+import { missingEvaluatorPromptPlaceholders } from '@/lib/evaluation/prompt-template'
 
 export function validateMetrics(metrics: EvaluationMetric[] = []) {
   const errors: string[] = []
@@ -28,6 +29,10 @@ export function validateProfile(profile: ProfileEditorState | null): ProfileEdit
   if (!profile.promptTemplate?.includes('{{criteria_list}}')) {
     errors.push('Evaluator prompt must include {{criteria_list}}.')
   }
+  const missingPromptPlaceholders = missingEvaluatorPromptPlaceholders(profile.promptTemplate || '')
+  if (profile.promptTemplate?.trim() && missingPromptPlaceholders.length) {
+    warnings.push(`Evaluator prompt is incomplete: ${missingPromptPlaceholders.map((placeholder) => `{{${placeholder}}}`).join(', ')}.`)
+  }
   if ((profile.judges || []).length > 0 && profile.judges.length < 3) {
     warnings.push('Judge group has fewer than 3 judges.')
   }
@@ -42,8 +47,11 @@ export function validateProfile(profile: ProfileEditorState | null): ProfileEdit
 export function validatePatch(patch: ProfilePatch) {
   const errors: string[] = []
   if (patch.metrics) errors.push(...validateMetrics(patch.metrics))
-  if (typeof patch.promptTemplate === 'string' && !patch.promptTemplate.includes('{{criteria_list}}')) {
-    errors.push('Evaluator prompt must include {{criteria_list}}.')
+  if (typeof patch.promptTemplate === 'string') {
+    const missing = missingEvaluatorPromptPlaceholders(patch.promptTemplate)
+    if (missing.length) {
+      errors.push(`Evaluator prompt is incomplete. Include these runtime placeholders: ${missing.map((placeholder) => `{{${placeholder}}}`).join(', ')}.`)
+    }
   }
   if (patch.judges && patch.judges.some((judge) => !judge.name?.trim())) {
     errors.push('Every judge needs a name.')

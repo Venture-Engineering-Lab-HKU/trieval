@@ -9,4 +9,10 @@ export const requiredProfileEditorScenarios = [
   'approval accept executes interrupted tool',
   'approval reject does not mutate editor state',
   'unrelated chat does not call profile tools',
+  'attached PDF summary is grounded in source text, not profile state',
+  'source-only review never calls a profile update tool',
+  'source review never exposes evaluator templates or placeholder variables',
+  'unreadable PDFs are identified without claiming they were summarized',
+  'assistant-authored evaluator prompts include the complete judge and evidence runtime contract',
+  'incomplete evaluator prompts are blocked before approval',
 ]

@@ -330,6 +330,7 @@ export async function POST(request: NextRequest) {
         message: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : 'I attached material. Inspect it first and ask me what you need before drafting.'),
         history,
         sources,
+        currentSourceIds: currentSources.map((source) => source.id),
         surfaceContext,
         approvalDecision,
       })

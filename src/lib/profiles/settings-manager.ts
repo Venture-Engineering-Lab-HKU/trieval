@@ -1,5 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AdminEvaluationSettings, EvaluationMetric, LLMProvider, UserSettings } from '../types'
+import {
+  EVALUATOR_PROMPT_PLACEHOLDERS,
+  missingEvaluatorPromptPlaceholders,
+} from '../evaluation/prompt-template'
 import { getVenturePitchReviewMetrics, isLegacyVenturePitchReviewMetricSet } from './default-venture-profile'
 import { DEFAULT_LLM_PROVIDER, isKnownLLMProvider } from '../llm/llm-providers'
 
@@ -417,26 +421,13 @@ export function validatePromptTemplate(template: string): ValidationResult {
     errors.push('Prompt template cannot be empty')
   }
 
-  // Check for required placeholder
-  if (!template.includes('{{criteria_list}}')) {
-    errors.push('Prompt template must include {{criteria_list}} placeholder')
+  const missingRequired = missingEvaluatorPromptPlaceholders(template)
+  if (missingRequired.length) {
+    errors.push(`Prompt template is missing required runtime placeholders: ${missingRequired.map((placeholder) => `{{${placeholder}}}`).join(', ')}`)
   }
 
   // Check for unknown placeholders
-  const knownPlaceholders = [
-    'judge_name',
-    'judge_title',
-    'judge_firm',
-    'judge_years',
-    'judge_expertise',
-    'judge_personality',
-    'judge_investment_strategy',
-    'judge_traits',
-    'criteria_list',
-    'deck_content',
-    'guidance_prompt',
-    'example_scores_json',
-  ]
+  const knownPlaceholders: string[] = EVALUATOR_PROMPT_PLACEHOLDERS.map((placeholder) => placeholder.name)
 
   const placeholderRegex = /\{\{(\w+)\}\}/g
   let match
@@ -497,6 +488,9 @@ export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'cre
 Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
 Your investment focus: {{judge_investment_strategy}}
+
+Your judge-specific instruction:
+{{judge_prompt}}
 
 Evaluate the real submitted artifact directly when it is attached. Use visible slide/page evidence, charts, screenshots, diagrams, layout hierarchy, sequencing, and user notes.
 

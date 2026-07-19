@@ -437,7 +437,6 @@ function judgeProfileText(judge: Judge) {
     `Strictness: ${judge.traits?.strictness ?? 3}/5`,
     `Risk tolerance: ${judge.traits?.risk_tolerance ?? 3}/5`,
     judge.traits?.industry_focus?.length ? `Industry focus: ${judge.traits.industry_focus.join(', ')}` : null,
-    judge.traits?.prompt_override ? `Additional judge instruction: ${judge.traits.prompt_override}` : null,
     judge.traits?.form_notes ? `Judge notes: ${judge.traits.form_notes}` : null,
   ].filter(Boolean).join('\n')
 }

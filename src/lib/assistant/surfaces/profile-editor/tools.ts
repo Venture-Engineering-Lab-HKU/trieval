@@ -195,13 +195,21 @@ export const profileEditorTools: ToolDefinition[] = [
     name: 'update_evaluator_prompt',
     label: 'Update evaluator prompt',
     description: 'Replace evaluator prompt fields after human approval.',
-    execute: (args) => {
+    execute: (args, context) => {
+      const profile = profileFromSurface(context.surfaceContext)
+      if (!profile) return failure('No profile is visible to update.')
       const nextPatch = {
-        promptName: text(args.promptName) || 'Evaluator instructions',
-        promptDescription: text(args.promptDescription),
+        promptName: text(args.promptName) || profile.promptName || 'Evaluator instructions',
+        promptDescription: typeof args.promptDescription === 'string'
+          ? text(args.promptDescription)
+          : profile.promptDescription,
         promptTemplate: text(args.promptTemplate),
-        visualPromptTemplate: text(args.visualPromptTemplate),
-        guidancePrompt: text(args.guidancePrompt),
+        visualPromptTemplate: typeof args.visualPromptTemplate === 'string'
+          ? text(args.visualPromptTemplate)
+          : profile.visualPromptTemplate,
+        guidancePrompt: typeof args.guidancePrompt === 'string'
+          ? text(args.guidancePrompt)
+          : profile.guidancePrompt,
       }
       const errors = validatePatch(nextPatch)
       if (errors.length) return failure(errors.join(' '))

@@ -19,15 +19,9 @@ import { authFetch } from '@/lib/api-client'
 import type { EvaluationMetric } from '@/lib/types'
 import type { ProfileJudge, ProfilePatch, ToolName } from '@/lib/assistant/runtime/state'
 import type { ProfileEditorState } from '@/lib/assistant/surfaces/profile-editor/state'
+import { DEFAULT_EVALUATOR_PROMPT_TEMPLATE } from '@/lib/evaluation/prompt-template'
 
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
-const STARTER_PROMPT = `You are {{judge_name}}, a careful evaluator reviewing the submitted deck.
-
-Score the deck using the rubric below.
-
-{{criteria_list}}
-
-Return clear strengths, concerns, and actions. Use visible evidence from the deck.`
 
 type EvaluationProfile = {
   profile_id: string
@@ -240,7 +234,7 @@ function profileToPlaygroundState(profile: EvaluationProfile, payload: ProfilesP
     rejectionReasons: (rubric?.rejection_reasons || []).join('\n'),
     promptName: prompt?.name || `${profile.name} instructions`,
     promptDescription: prompt?.description || '',
-    promptTemplate: prompt?.prompt_template || STARTER_PROMPT,
+    promptTemplate: prompt?.prompt_template || DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
     visualPromptTemplate: prompt?.visual_prompt_template || '',
     guidancePrompt: prompt?.guidance_prompt || '',
     judges: profileJudges(profile, payload),

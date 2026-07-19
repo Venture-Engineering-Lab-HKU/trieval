@@ -17,6 +17,13 @@ import {
 } from '@/lib/assistant/runtime/state'
 import { profileFromSurface } from '@/lib/assistant/surfaces/profile-editor/adapter'
 import {
+  buildSourceContext,
+  enforceSourceReviewReadOnly,
+  isSourceReviewRequest,
+  isUnsafeSourceReviewAnswer,
+  safeSourceReviewFallback,
+} from '@/lib/assistant/surfaces/profile-editor/guardrails'
+import {
   profileEditorComposerInstructions,
   profileEditorPlannerInstructions,
   type PromptSpec,
@@ -99,6 +106,7 @@ type CompleteJsonInput<T> = {
   schemaName: string
   fallback: T
   temperature?: number
+  semanticValidator?: (value: T) => boolean
 }
 
 function parseJson(content: string): unknown {
@@ -150,6 +158,8 @@ function jsonInstruction(schemaName: string) {
       'For requests to add one judge/reviewer/persona, use add_judge with arguments.judge.',
       'For full rubric replacement, use update_rubric with the complete replacement metrics array.',
       'For full judge group replacement, use update_judges with the complete replacement judges array.',
+      'For update_evaluator_prompt, arguments.promptTemplate must be a complete reusable template containing: {{judge_name}}, {{judge_title}}, {{judge_expertise}}, {{judge_personality}}, {{judge_investment_strategy}}, {{judge_prompt}}, {{criteria_list}}, {{deck_content}}, {{guidance_prompt}}, and {{example_scores_json}}.',
+      'Use {{judge_prompt}} for the assigned judge custom prompt. Do not replace runtime placeholders with made-up judge details.',
     ].join('\n')
   }
 
@@ -255,8 +265,12 @@ async function completeJson<T>(input: CompleteJsonInput<T>): Promise<T> {
         output: (value) => ({ schema_name: input.schemaName, parsed: value }),
       }, () => callGroq(input, model))
       const parsed = input.schema.safeParse(coerceStructuredOutput(input.schemaName, candidate))
-      if (parsed.success) return parsed.data
-      console.warn('[assistant] schema parse failed', parsed.error.flatten())
+      if (parsed.success) {
+        if (!input.semanticValidator || input.semanticValidator(parsed.data)) return parsed.data
+        console.warn('[assistant] semantic output guard rejected model response')
+      } else {
+        console.warn('[assistant] schema parse failed', parsed.error.flatten())
+      }
     } catch (error) {
       console.warn('[assistant] model attempt failed', error)
     }
@@ -382,6 +396,7 @@ function deterministicPlan(input: RunInput): Plan | null {
   if (/\b(what can you do|give me your intro|introduce yourself|who are you)\b/.test(text)) {
     return { mode: 'answer', answer: 'I am Trieval Scout. In this profile editor, I can discuss the setup, review the current profile, and help prepare rubric, evaluator prompt, or judge changes for your approval.', tool_call: null }
   }
+  if (isSourceReviewRequest(input)) return null
   if (/\b(think|opinion|review|assess|look at|current|what.*profile|what.*rubric|what.*rubrics|what.*criteria|what.*metric|what.*prompt|what.*judges|read|show|summarize|summarise)\b/.test(text)) {
     return { mode: 'tool_call', answer: '', tool_call: { name: 'read_profile', arguments: {} } }
   }
@@ -422,23 +437,31 @@ function profileDigest(input: RunInput) {
   }
 }
 
+function historyForModel(input: RunInput, sourceReview: boolean) {
+  const history = input.history.slice(-8)
+  if (!sourceReview) return history
+
+  // Source-only turns do not need previous assistant output. Omitting it prevents
+  // an earlier bad response or template disclosure from being repeated.
+  return history
+    .filter((item) => item.role === 'user')
+    .map((item) => ({ ...item, content: item.content.slice(0, 2_000) }))
+}
+
 async function plan(input: RunInput): Promise<Plan> {
   const deterministic = deterministicPlan(input)
   if (deterministic) return deterministic
+  const sourceReview = isSourceReviewRequest(input)
 
   return completeJson({
     prompt: profileEditorPlannerInstructions,
     context: {
       user_message: input.message,
-      history: input.history.slice(-8),
-      visible_profile: profileDigest(input),
+      history: historyForModel(input, sourceReview),
+      ...(sourceReview ? {} : { visible_profile: profileDigest(input) }),
       allowed_tools: input.surfaceContext.allowedTools || [],
       pending_approvals: input.surfaceContext.pendingApprovals || [],
-      source_summaries: input.sources.map((source) => ({
-        name: source.name,
-        summary: source.summary,
-        excerpt: source.text_excerpt?.slice(0, 1000),
-      })),
+      source_documents: buildSourceContext(input.sources, input.currentSourceIds),
     },
     schema: planSchema,
     schemaName: 'profile_editor_plan',
@@ -464,6 +487,15 @@ function observedPayload(input: {
 }
 
 function fallbackCompose(input: RunInput, observation: ReturnType<typeof observedPayload>): ComposeResult {
+  if (isSourceReviewRequest(input)) {
+    if (observation.plan.mode === 'answer'
+      && observation.plan.answer
+      && !/llm planner is unavailable|invalid plan|cannot safely plan/i.test(observation.plan.answer)
+      && !isUnsafeSourceReviewAnswer(observation.plan.answer)) {
+      return { answer: observation.plan.answer, tags: ['Discussing'] }
+    }
+    return { answer: safeSourceReviewFallback(input.sources), tags: ['Review required'] }
+  }
   if (observation.execution_status === 'interrupted') {
     return {
       answer: 'I prepared the change. Review it before applying it to the profile.',
@@ -524,19 +556,23 @@ function fallbackCompose(input: RunInput, observation: ReturnType<typeof observe
 
 async function compose(input: RunInput, observation: ReturnType<typeof observedPayload>): Promise<ComposeResult> {
   const fallback = fallbackCompose(input, observation)
-  return completeJson({
+  const sourceReview = isSourceReviewRequest(input)
+  const composed = await completeJson({
     prompt: profileEditorComposerInstructions,
     context: {
       user_message: input.message,
-      history: input.history.slice(-8),
-      visible_profile: profileDigest(input),
+      history: historyForModel(input, sourceReview),
+      ...(sourceReview ? {} : { visible_profile: profileDigest(input) }),
+      source_documents: buildSourceContext(input.sources, input.currentSourceIds),
       observation,
     },
     schema: composeSchema,
     schemaName: 'profile_editor_response',
     fallback,
     temperature: 0.25,
+    semanticValidator: (value) => !sourceReview || !isUnsafeSourceReviewAnswer(value.answer),
   })
+  return sourceReview && isUnsafeSourceReviewAnswer(composed.answer) ? fallback : composed
 }
 
 async function runApprovalDecision(input: RunInput, decision: ApprovalDecision) {
@@ -595,7 +631,9 @@ export async function runProfileEditorAgent(input: RunInput): Promise<RunRespons
   }
 
   const registry = registryForSurface(input.surfaceContext)
-  const planned = await plan(input)
+  const sourceReview = isSourceReviewRequest(input)
+  const candidatePlan = await plan(input)
+  const planned: Plan = enforceSourceReviewReadOnly(sourceReview, candidatePlan)
   const toolCall = planned.mode === 'tool_call' && planned.tool_call
     ? normalizeToolCall(planned.tool_call)
     : null

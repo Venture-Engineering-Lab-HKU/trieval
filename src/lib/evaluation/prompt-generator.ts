@@ -1,11 +1,17 @@
-import { EvaluationMetric, EvaluationSubcriterion, Judge } from '../types'
+import type { EvaluationMetric, EvaluationSubcriterion, Judge } from '../types'
 
-function getMetricRange(): { min: number; max: number } {
-  return { min: 1, max: 10 }
+function getMetricRange(metric?: EvaluationMetric): { min: number; max: number } {
+  const min = Number(metric?.min_score ?? 1)
+  const max = Number(metric?.max_score ?? 10)
+  return {
+    min: Number.isFinite(min) ? min : 1,
+    max: Number.isFinite(max) && max > min ? max : 10,
+  }
 }
 
-function getMetricScoreStep(): number | null {
-  return 0.1
+function getMetricScoreStep(metric?: EvaluationMetric): number | null {
+  const step = Number(metric?.score_step ?? 0.1)
+  return Number.isFinite(step) && step > 0 ? step : 0.1
 }
 
 function metricPrefersIntegerScores(): boolean {
@@ -13,9 +19,9 @@ function metricPrefersIntegerScores(): boolean {
 }
 
 function normalizeMetricScore(metric: EvaluationMetric, score: number): number {
-  const { min, max } = getMetricRange()
+  const { min, max } = getMetricRange(metric)
   const clamped = Math.max(min, Math.min(max, Number(score)))
-  const scoreStep = getMetricScoreStep()
+  const scoreStep = getMetricScoreStep(metric)
 
   if (scoreStep !== null) {
     const decimals = scoreStep.toString().includes('.')
@@ -38,31 +44,12 @@ function normalizeId(value: string): string {
 }
 
 function defaultSubcriteria(metric: EvaluationMetric): EvaluationSubcriterion[] {
-  const baseDescription = metric.description || `Evidence quality for ${metric.name}`
   return [
     {
-      id: 'evidence_specificity',
-      name: 'Evidence specificity',
-      description: `How specific and verifiable the submission evidence is for ${metric.name}. ${baseDescription}`,
-      weight: 35,
-    },
-    {
-      id: 'execution_credibility',
-      name: 'Execution credibility',
-      description: `How credible, realistic, and internally consistent the case is for ${metric.name}.`,
-      weight: 25,
-    },
-    {
-      id: 'differentiation_or_strength',
-      name: 'Differentiation or strength',
-      description: `Whether this criterion shows a meaningful advantage, strength, or unusually strong signal.`,
-      weight: 25,
-    },
-    {
-      id: 'risk_and_missing_evidence',
-      name: 'Risk and missing evidence',
-      description: `Whether important gaps, unsupported claims, or unresolved risks weaken this criterion.`,
-      weight: 15,
+      id: 'criterion_fulfillment',
+      name: 'Criterion fulfillment',
+      description: metric.description || `How fully the submission satisfies ${metric.name} using visible evidence.`,
+      weight: 100,
     },
   ]
 }
@@ -123,13 +110,13 @@ function scoreFromSubscores(
   }
 
   if (totalWeight <= 0) return null
-  const { min, max } = getMetricRange()
+  const { min, max } = getMetricRange(metric)
   const normalized = weightedSum / totalWeight / 4
   return normalizeMetricScore(metric, min + (max - min) * normalized)
 }
 
 const LANGUAGE_HANDLING_ADDENDUM = `Language handling:
-- The deck content may be in Chinese or mixed Chinese/English.
+- The submission content may be in Chinese or mixed Chinese/English.
 - Translate internally as needed, but keep ALL output fields in English.
 - Preserve numeric facts exactly when translating.`
 
@@ -143,7 +130,7 @@ function getOverallScoreRange(metrics: EvaluationMetric[]): { min: number; max: 
   let totalWeight = 0
 
   for (const metric of metrics) {
-    const { min, max } = getMetricRange()
+    const { min, max } = getMetricRange(metric)
     weightedMin += min * metric.weight
     weightedMax += max * metric.weight
     totalWeight += metric.weight
@@ -174,18 +161,17 @@ function buildScoreCalibrationAddendum(
 ): string {
   const passThreshold = calculatePassingScoreThreshold(metrics)
   const scoreStepSummary = Array.from(
-    new Set(metrics.map(() => getMetricScoreStep()).filter((step): step is number => step !== null))
+    new Set(metrics.map((metric) => getMetricScoreStep(metric)).filter((step): step is number => step !== null))
   )
   const scoreIncrementRule = scoreStepSummary.length === 0
     ? ''
     : `\n- Use these score increments when assigning criterion scores: ${scoreStepSummary.map((step) => `${step}`).join(', ')}.`
-  const scoreAnchors = `- Use the fixed 1-10 scale with 0.1 increments.
-- A score of 1-2 means the case is weak, unconvincing, or unsupported by evidence.
-- A score of 3 means materially below the bar with major gaps.
-- A score of 5 means borderline: understandable, but not yet convincing.
-- A score of 7 means strong, credible, and above the normal applicant bar.
-- A score of 9 means exceptional, clearly differentiated, and backed by specific evidence.
-- A score of 10 is rare but valid for a truly outstanding criterion even if the overall deck is weaker.`
+  const scoreAnchors = `- Use each criterion's configured score range, increment, and anchors exactly as rendered in the rubric.
+- The minimum score means the criterion is absent, contradicted, or wholly unsupported.
+- A score near the lower quarter means materially below the bar with major gaps.
+- A midpoint score means partially successful or borderline, with meaningful strengths and weaknesses.
+- A score near the upper quarter means strong, credible, and well supported.
+- The maximum score is rare but valid when the criterion is outstanding and fully supported, even if another criterion is weaker.`
   const rejectionReasonRule =
     rejectionReasons.length > 0
       ? `- If you return "fail", include one or more exact rejection reasons from this list only: ${rejectionReasons.map((reason) => `"${reason}"`).join(', ')}.`
@@ -193,21 +179,21 @@ function buildScoreCalibrationAddendum(
 
   return `Scoring calibration and decision rules:
 ${scoreAnchors}
-- Evaluate as this specific judge, using your stated expertise, personality, and investment strategy as your bar. A risk-focused judge, technical judge, market judge, and founder-quality judge should not automatically value the same evidence equally.
-- Apply your own evidence priorities before assigning scores. If evidence is outside your core investment bar, be stricter; if evidence is unusually strong for your bar, reward it clearly.
+- Evaluate as this specific judge, using your stated expertise, personality, and evaluation priorities as your bar. Judges with different roles or specialist lenses should not automatically value the same evidence equally.
+- Apply your own evidence priorities before assigning scores. Be stricter where the submission is weak against your specialist bar; reward unusually strong evidence clearly.
 - Score each criterion independently based only on evidence relevant to that criterion.
 - Do not start from an overall impression and then copy similar scores across all criteria.
-- It is valid for the same deck to score very high on one rubric group and much lower on another when the evidence differs.
+- It is valid for the same submission to score very high on one rubric group and much lower on another when the evidence differs.
 - Missing or weak evidence should reduce only the affected criterion, not automatically all criteria.
 - Before finalizing, silently check whether any criterion is materially stronger or weaker than the others. If yes, reflect that in the numbers.
-- If all scores end up within one point of each other, keep that only when the evidence is genuinely uniform across every criterion and there is no criterion-specific strength or weakness.
+- If all scores end up in a very narrow band, keep that only when the evidence is genuinely uniform across every criterion and there is no criterion-specific strength or weakness.
 - Do not artificially spread scores, add randomness, or force disagreement. The goal is decisive evidence-based scoring, not manufactured variance.
-- Do not avoid high scores just because they are rare. Use 9 or 10 when a criterion has specific, exceptional evidence that would make you actively advocate for the team on that dimension.
-- Reward evidence, focus, differentiation, and execution realism. Do not give high scores for vision alone.
+- Do not avoid top-end scores just because they are rare. Use them when a criterion has specific, exceptional evidence.
+- Reward evidence, clarity, and genuine criterion fulfillment. Do not give high scores for polish or stated intent alone.
 - First identify criterion evidence, missing evidence, risks, and 0-4 subratings. Criterion scores are then computed from those subratings, and the weighted overall score and pass/fail outcome are derived mechanically from the criterion scores.
 - Do not back-solve criterion scores to force a desired pass/fail result.
 - The passing bar is ${passThreshold} on this rubric (equivalent to 55/100).
-- If the deck has major unresolved weaknesses, use low scores freely.
+- If the submission has major unresolved weaknesses, use low scores freely.
 ${scoreIncrementRule}
 ${rejectionReasonRule}`
 }
@@ -216,18 +202,27 @@ ${rejectionReasonRule}`
  * Generate a list of criteria from metrics
  */
 export function generateCriteriaList(metrics: EvaluationMetric[]): string {
-  return metrics
+  return [...metrics]
     .sort((a, b) => a.order - b.order)
     .map((m) => {
+      const { min, max } = getMetricRange(m)
+      const scoreStep = getMetricScoreStep(m)
       const subcriteria = metricSubcriteria(m)
         .map((subcriterion) => {
           const weightText = typeof subcriterion.weight === 'number' ? `, weight ${subcriterion.weight}` : ''
           return `   - ${subcriterion.id}: ${subcriterion.name}${weightText} - ${subcriterion.description}`
         })
         .join('\n')
+      const evidenceRequirements = m.evidence_requirements?.length
+        ? `\n   Evidence requirements: ${m.evidence_requirements.join('; ')}`
+        : ''
+      const scoreAnchors = m.score_anchors?.length
+        ? `\n   Score anchors: ${m.score_anchors.map((anchor) => `${anchor.score}=${anchor.label} - ${anchor.description}`).join('; ')}`
+        : ''
       return `${m.order}. **${m.name}** (${m.weight}% weight): ${m.description}
+   Score range: ${min}-${max}${scoreStep ? ` in ${scoreStep} increments` : ''}
    Subcriteria to rate from 0-4:
-${subcriteria}`
+${subcriteria}${evidenceRequirements}${scoreAnchors}`
     })
     .join('\n')
 }
@@ -256,13 +251,14 @@ export function generatePromptFromTemplate(
   const placeholderMap: Record<string, string> = {
     judge_name: judgeDisplayName || 'Anonymous Judge',
     judge_role: judge.role_label || '',
-    judge_title: judge.title || 'Venture Capitalist',
-    judge_firm: judge.firm || 'Venture Capital Firm',
-    judge_years: String(judge.years_in_vc || 5),
-    judge_expertise: judge.expertise || 'General',
+    judge_title: judge.title || 'Evaluator',
+    judge_firm: judge.firm || 'Not specified',
+    judge_years: String(judge.years_in_vc || 0),
+    judge_expertise: judge.expertise || 'General evaluation',
     judge_personality: judge.personality || 'Analytical',
-    judge_investment_strategy: judge.investment_strategy || 'Balanced growth and value',
+    judge_investment_strategy: judge.investment_strategy || 'Apply the active rubric using visible evidence',
     judge_traits: JSON.stringify(judge.traits || {}),
+    judge_prompt: judgePromptOverride || 'No additional judge-specific instruction provided.',
     criteria_list: criteriaList,
     deck_content: deckContent,
     guidance_prompt: resolvedGuidancePrompt || 'No additional global guidance provided.',
@@ -277,7 +273,7 @@ export function generatePromptFromTemplate(
   // Replace all placeholders
   let prompt = replacePlaceholders(template)
 
-  if (judgePromptOverride.length > 0) {
+  if (judgePromptOverride.length > 0 && !template.includes('{{judge_prompt}}')) {
     const renderedJudgePrompt = replacePlaceholders(judgePromptOverride)
     prompt = `${renderedJudgePrompt}\n\n${prompt}`
   }
@@ -304,7 +300,7 @@ function generateExampleScoresJson(metrics: EvaluationMetric[], rejectionReasons
   const illustrativeFractions = [0.85, 0.45, 0.7, 0.3, 0.8, 0.4]
   const exampleScores = metrics
     .map((m, index) => {
-      const { min, max } = getMetricRange()
+      const { min, max } = getMetricRange(m)
       const fraction = illustrativeFractions[index % illustrativeFractions.length]
       const rawExample = min + (max - min) * fraction
       const exampleScore = normalizeMetricScore(m, rawExample)
@@ -314,7 +310,7 @@ function generateExampleScoresJson(metrics: EvaluationMetric[], rejectionReasons
   const criterionReasoning = metrics
     .map(
       (m) =>
-        `    "${m.id}": "one short sentence explaining the score for ${m.name.toLowerCase()} based on deck evidence"`
+        `    "${m.id}": "one short sentence explaining the score for ${m.name.toLowerCase()} based on submission evidence"`
     )
     .join(',\n')
   const subscoreBlocks = metrics
@@ -334,7 +330,7 @@ ${subScores}
   const evidenceLedger = metrics
     .map((m) => {
       return `    "${m.id}": {
-      "supporting_evidence": ["specific evidence visible in the deck"],
+      "supporting_evidence": ["specific evidence visible in the submission"],
       "missing_evidence": ["important evidence not found"],
       "risk_flags": ["criterion-specific risk or unsupported claim"],
       "confidence": "medium"
@@ -515,7 +511,7 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
     description: string
   }> = {}
   metrics.forEach(m => {
-    const { min, max } = getMetricRange()
+    const { min, max } = getMetricRange(m)
     const subcriteria = metricSubcriteria(m)
     const subscoreMetricProperties: Record<string, { type: 'number'; minimum: number; maximum: number; description: string }> = {}
     subcriteria.forEach((subcriterion) => {
@@ -534,7 +530,7 @@ export function generateEvaluationSchema(metrics: EvaluationMetric[], rejectionR
     }
     criterionReasoningProperties[m.id] = {
       type: 'string',
-      description: `One short sentence explaining the score for ${m.name} using deck evidence.`,
+      description: `One short sentence explaining the score for ${m.name} using submission evidence.`,
     }
     subscoreProperties[m.id] = {
       type: 'object',

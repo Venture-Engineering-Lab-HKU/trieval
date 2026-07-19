@@ -131,6 +131,7 @@ export type RunInput = {
   message: string
   history: HistoryItem[]
   sources: SourceSummary[]
+  currentSourceIds?: string[]
   surfaceContext: SurfaceContext
   approvalDecision?: ApprovalDecision | null
 }

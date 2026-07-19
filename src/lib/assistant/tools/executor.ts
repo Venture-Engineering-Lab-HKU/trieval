@@ -1,6 +1,7 @@
 import { approvalSummary, approvalTitle, requiresApproval } from '@/lib/assistant/approvals/policy'
 import { now, uid } from '@/lib/assistant/runtime/state'
 import { failure } from '@/lib/assistant/tools/results'
+import { evaluatorPromptContractError } from '@/lib/evaluation/prompt-template'
 import type { ToolExecution, ToolExecutorInput } from '@/lib/assistant/tools/types'
 
 export async function executeTool(input: ToolExecutorInput): Promise<ToolExecution> {
@@ -20,6 +21,22 @@ export async function executeTool(input: ToolExecutorInput): Promise<ToolExecuti
   }
 
   if (requiresApproval(input.call)) {
+    if (input.call.name === 'update_evaluator_prompt') {
+      const contractError = evaluatorPromptContractError(input.call.arguments.promptTemplate)
+      if (contractError) {
+        return {
+          status: 'executed',
+          result: failure(contractError),
+          event: {
+            id: uid('tool'),
+            name: input.call.name,
+            label: tool.label,
+            status: 'failed',
+            detail: contractError,
+          },
+        }
+      }
+    }
     const request = {
       id: uid('approval'),
       toolCall: input.call,

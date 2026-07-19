@@ -28,6 +28,11 @@ import type { EvaluationMetric, EvaluationSubcriterion } from '@/lib/types'
 import type { ProfilePatch, ToolName } from '@/lib/assistant/runtime/state'
 import type { ProfileEditorState } from '@/lib/assistant/surfaces/profile-editor/state'
 import {
+  DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
+  REQUIRED_EVALUATOR_PROMPT_PLACEHOLDERS,
+  missingEvaluatorPromptPlaceholders,
+} from '@/lib/evaluation/prompt-template'
+import {
   SettingsPageShell,
 } from '@/components/settings/settings-shell'
 
@@ -145,14 +150,6 @@ type ProfileDraft = {
 }
 
 type EditorTab = 'rubric' | 'instructions' | 'judges' | 'details'
-
-const STARTER_PROMPT = `You are {{judge_name}}, a careful evaluator reviewing the submitted deck.
-
-Score the deck using the rubric below.
-
-{{criteria_list}}
-
-Return clear strengths, concerns, and actions. Use visible evidence from the deck.`
 
 function traitsObject(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
@@ -362,7 +359,7 @@ function profileToDraft(profile: EvaluationProfile, payload: ProfilesPayload): P
     rejectionReasons: (rubric?.rejection_reasons || []).join('\n'),
     promptName: prompt?.name || `${profile.name} instructions`,
     promptDescription: prompt?.description || '',
-    promptTemplate: prompt?.prompt_template || STARTER_PROMPT,
+    promptTemplate: prompt?.prompt_template || DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
     visualPromptTemplate: prompt?.visual_prompt_template || '',
     guidancePrompt: prompt?.guidance_prompt || '',
     judges: profileJudges(profile, payload),
@@ -384,7 +381,7 @@ function newBlankDraft(): ProfileDraft {
     rejectionReasons: '',
     promptName: 'New instructions',
     promptDescription: '',
-    promptTemplate: STARTER_PROMPT,
+    promptTemplate: DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
     visualPromptTemplate: '',
     guidancePrompt: '',
     judges: [],
@@ -468,7 +465,8 @@ export default function EvaluationProfilesPage() {
     })
     : profiles
   const totalWeight = draft ? weightTotal(draft.metrics) : 0
-  const promptReady = Boolean(draft?.promptTemplate.includes('{{criteria_list}}'))
+  const missingPromptPlaceholders = missingEvaluatorPromptPlaceholders(draft?.promptTemplate || '')
+  const promptReady = Boolean(draft?.promptTemplate.trim()) && missingPromptPlaceholders.length === 0
   const lockedSystem = draft?.source_type === 'system'
   const judgeGroupReady = lockedSystem || (draft?.judges.length ?? 0) >= 3
 
@@ -646,7 +644,7 @@ export default function EvaluationProfilesPage() {
       return
     }
     if (!promptReady) {
-      toast.error('Evaluator prompt needs the rubric placeholder')
+      toast.error(`Evaluator prompt is missing: ${missingPromptPlaceholders.map((placeholder) => `{{${placeholder}}}`).join(', ')}`)
       return
     }
     if (draft.judges.length < 3) {
@@ -780,7 +778,7 @@ export default function EvaluationProfilesPage() {
   const judgeCountLabel = lockedSystem ? 'Official pool' : `${judgeCount} in group`
   const editorTabs: Array<{ key: EditorTab; label: string; helper: string }> = [
     { key: 'rubric', label: 'Rubric', helper: metricCountLabel },
-    { key: 'instructions', label: 'Evaluator prompt', helper: promptReady ? 'Ready' : 'Needs rubric placeholder' },
+    { key: 'instructions', label: 'Evaluator prompt', helper: promptReady ? 'Ready' : `${missingPromptPlaceholders.length} variables missing` },
     { key: 'judges', label: 'Judges', helper: judgeCountLabel },
     { key: 'details', label: 'Details', helper: 'Goal and description' },
   ]
@@ -1125,7 +1123,7 @@ export default function EvaluationProfilesPage() {
                       )}
                       >
                         <FileText className="size-4" />
-                        {promptReady ? 'Ready' : 'Needs rubric placeholder'}
+                        {promptReady ? 'Ready' : `${missingPromptPlaceholders.length} variables missing`}
                       </div>
                     }
                   />
@@ -1157,6 +1155,9 @@ export default function EvaluationProfilesPage() {
                       onChange={(event) => setDraft({ ...draft, promptTemplate: event.target.value })}
                       className="min-h-[320px] rounded-[8px] border-transparent bg-[#fbfcf8] font-mono text-sm leading-6 text-[#0e0f0c] shadow-[inset_0_0_0_1px_rgba(14,15,12,0.10)] placeholder:text-[#777b75] focus-visible:ring-[#0e0f0c]/15"
                     />
+                    <span className="block text-xs font-semibold leading-5 text-[#687068]">
+                      Required runtime variables: {REQUIRED_EVALUATOR_PROMPT_PLACEHOLDERS.map((placeholder) => `{{${placeholder}}}`).join(', ')}
+                    </span>
                   </label>
                   <div className="grid gap-4 lg:grid-cols-2">
                     <label className="space-y-1.5">

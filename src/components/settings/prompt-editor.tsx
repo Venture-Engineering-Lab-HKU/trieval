@@ -6,26 +6,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Eye } from 'lucide-react'
+import { EVALUATOR_PROMPT_PLACEHOLDERS } from '@/lib/evaluation/prompt-template'
 
 interface PromptEditorProps {
   value: string
   onChange: (value: string) => void
 }
-
-const AVAILABLE_PLACEHOLDERS = [
-  { name: 'judge_name', description: "Judge's full name" },
-  { name: 'judge_title', description: "Judge's job title" },
-  { name: 'judge_firm', description: "Judge's firm name" },
-  { name: 'judge_years', description: 'Years of experience in VC' },
-  { name: 'judge_expertise', description: 'Comma-separated expertise areas' },
-  { name: 'judge_personality', description: 'Personality description' },
-  { name: 'judge_investment_strategy', description: 'Investment strategy/focus' },
-  { name: 'judge_traits', description: 'Personality traits summary' },
-  { name: 'criteria_list', description: 'Auto-generated list of evaluation criteria (required)', required: true },
-  { name: 'deck_content', description: 'Extracted text from the pitch deck' },
-  { name: 'guidance_prompt', description: 'Global admin guidance appended to every evaluation run' },
-  { name: 'example_scores_json', description: 'Structured JSON example matching the active rubric' },
-]
 
 export function PromptEditor({ value, onChange }: PromptEditorProps) {
   const [showPreview, setShowPreview] = useState(false)
@@ -72,7 +58,7 @@ export function PromptEditor({ value, onChange }: PromptEditorProps) {
           <CardContent className="p-6 md:p-8">
             <h4 className="text-sm font-semibold text-[#0e0f0c] mb-4">Available Placeholders</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {AVAILABLE_PLACEHOLDERS.map((placeholder) => (
+              {EVALUATOR_PROMPT_PLACEHOLDERS.map((placeholder) => (
                 <div
                   key={placeholder.name}
                   className="flex items-start gap-2 text-sm cursor-pointer hover:bg-white p-3 rounded-xl border border-gray-200 transition-all"

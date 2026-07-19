@@ -18,6 +18,7 @@
     "lint": "node node_modules/eslint/bin/eslint.js",
     "evaluation:lab": "node scripts/evaluation-lab.mjs",
     "assistant:scenarios": "node scripts/run-workspace-assistant-scenarios.mjs",
+    "assistant:guardrails": "node --experimental-strip-types --test scripts/profile-assistant-guardrails.test.mjs",
     "opik:scout:playground": "node scripts/run-opik-scout-playground.mjs",
     "validate:evaluation-architecture": "node scripts/validate-evaluation-architecture.mjs"
   },
