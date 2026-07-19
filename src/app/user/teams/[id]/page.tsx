@@ -22,6 +22,7 @@ import {
   ExportCsvButton,
   MetricTile,
   Panel,
+  SectionHeader,
   StatePill,
   TeamDetailShell,
   TeamNotFound,
@@ -86,37 +87,10 @@ export default function UserTeamAnalysisPage() {
         </>
       }
     >
-      <section className="relative overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.12)] bg-[#0e0f0c] p-5 text-white md:p-7">
-        <div className="absolute -right-20 -top-24 size-56 rounded-full bg-[#9fe870] opacity-20 blur-2xl" />
-        <div className="relative">
-          <h1 className="max-w-5xl text-[clamp(2.5rem,5vw,4.75rem)] font-black leading-[0.88] tracking-[-0.07em]">
-            {cohort.name}
-          </h1>
-          {cohort.description?.trim() ? (
-            <p className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-white/65 md:text-base">
-              {cohort.description.trim()}
-            </p>
-          ) : null}
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[22px] border border-white/10 bg-white/[0.07] p-4">
-              <div className="text-3xl font-black leading-none tracking-[-0.05em]">{analytics?.totalDecks ?? 0}</div>
-              <div className="mt-2 text-[11px] font-black uppercase tracking-wide text-white/55">Submissions</div>
-            </div>
-            <div className="rounded-[22px] border border-white/10 bg-white/[0.07] p-4">
-              <div className="text-3xl font-black leading-none tracking-[-0.05em]">{analytics?.totalReports ?? 0}</div>
-              <div className="mt-2 text-[11px] font-black uppercase tracking-wide text-white/55">Reports</div>
-            </div>
-            <div className="rounded-[22px] border border-white/10 bg-white/[0.07] p-4">
-              <div className="text-3xl font-black leading-none tracking-[-0.05em]">{formatScore(analytics?.averageScore)}</div>
-              <div className="mt-2 text-[11px] font-black uppercase tracking-wide text-white/55">Mean / {scoreScaleMax}</div>
-            </div>
-            <div className="rounded-[22px] border border-white/10 bg-white/[0.07] p-4">
-              <div className="text-3xl font-black leading-none tracking-[-0.05em]">{formatScore(analytics?.scoreStdDev, 2)}</div>
-              <div className="mt-2 text-[11px] font-black uppercase tracking-wide text-white/55">Std dev</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SectionHeader
+        title={cohort.name}
+        description={cohort.description?.trim() || 'Team performance, evaluation quality, and recent report activity.'}
+      />
       {analyticsLoading && !analytics ? <EmptyState message="Loading analysis..." /> : null}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

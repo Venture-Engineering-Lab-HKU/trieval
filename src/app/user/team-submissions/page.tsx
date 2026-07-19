@@ -116,15 +116,13 @@ export default function UserTeamSubmissionsPage() {
         eyebrow="All teams"
         title="Submissions"
         description="Cohort-scoped pitch submissions and evaluation status."
-        tone="dark"
         actions={(
           <Link href="/user/new-submission">
-            <Button className="h-10 rounded-full px-6 font-black">New submission</Button>
+            <Button>New submission</Button>
           </Link>
         )}
       >
         <SubmissionsStatsGrid
-          tone="dark"
           items={[
             { label: 'Submissions', value: summary.total },
             { label: 'Report ready', value: summary.completed, tone: 'success' },

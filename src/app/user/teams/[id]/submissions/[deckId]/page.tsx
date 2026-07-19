@@ -414,7 +414,7 @@ export default function UserTeamSubmissionDetailPage({
           title={submission.title}
           description={selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
           actions={(
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex shrink-0 flex-wrap gap-2">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
                 {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
@@ -452,7 +452,7 @@ export default function UserTeamSubmissionDetailPage({
             </div>
           )}
         >
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="outline">{summary.fileCount} versions</Badge>
             <Badge variant="outline">{summary.totalReportCount} assessments</Badge>
             {submission.track ? <Badge variant="outline">{submission.track}</Badge> : null}

@@ -24,22 +24,28 @@ export async function getAdminCohortId(
 ): Promise<string | null> {
   if (role === 'super_admin') return null
 
-  const { data: owned } = await db
-    .from('cohorts')
-    .select('cohort_id')
-    .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
-    .eq('status', 'active')
-    .maybeSingle()
+  const [ownedResult, adminMembershipsResult] = await Promise.all([
+    db
+      .from('cohorts')
+      .select('cohort_id')
+      .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
+      .eq('status', 'active')
+      .limit(1)
+      .maybeSingle(),
+    db
+      .from('cohort_admins')
+      .select('cohort_id, cohorts!inner(status)')
+      .eq('user_id', userId)
+      .eq('cohorts.status', 'active')
+      .limit(1)
+      .maybeSingle(),
+  ])
+
+  const { data: owned } = ownedResult
 
   if (owned?.cohort_id) return owned.cohort_id
 
-  const { data: adminMembership } = await db
-    .from('cohort_admins')
-    .select('cohort_id, cohorts!inner(status)')
-    .eq('user_id', userId)
-    .eq('cohorts.status', 'active')
-    .limit(1)
-    .maybeSingle()
+  const { data: adminMembership } = adminMembershipsResult
 
   return adminMembership?.cohort_id ?? null
 }
@@ -57,21 +63,26 @@ export async function getAdminCohortIds(
 
   const ids = new Set<string>()
 
-  const { data: owned } = await db
-    .from('cohorts')
-    .select('cohort_id')
-    .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
-    .eq('status', 'active')
+  const [ownedResult, adminMembershipsResult] = await Promise.all([
+    db
+      .from('cohorts')
+      .select('cohort_id')
+      .or(`admin_user_id.eq.${userId},created_by.eq.${userId}`)
+      .eq('status', 'active'),
+    db
+      .from('cohort_admins')
+      .select('cohort_id, cohorts!inner(status)')
+      .eq('user_id', userId)
+      .eq('cohorts.status', 'active'),
+  ])
+
+  const { data: owned } = ownedResult
 
   for (const row of owned ?? []) {
     if (row.cohort_id) ids.add(row.cohort_id)
   }
 
-  const { data: adminMemberships } = await db
-    .from('cohort_admins')
-    .select('cohort_id, cohorts!inner(status)')
-    .eq('user_id', userId)
-    .eq('cohorts.status', 'active')
+  const { data: adminMemberships } = adminMembershipsResult
 
   for (const row of adminMemberships ?? []) {
     if (row.cohort_id) ids.add(row.cohort_id)

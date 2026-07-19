@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
+import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
+import { authFetch } from '@/lib/api-client'
+import { isGoogleDriveLink } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
 import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
@@ -13,11 +15,23 @@ export type ShelfItem =
   | { kind: 'image-file'; id: string; file: File }
   | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
   | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
+  | {
+      kind: 'drive'
+      id: string
+      url: string
+      status: 'importing' | 'ready' | 'error'
+      name?: string
+      fileUrl?: string
+      contentType?: 'pdf' | 'image'
+      sizeBytes?: number
+      error?: string
+    }
   | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'image' | 'video' }
 
 type ExtractionState =
   | { phase: 'idle' }
   | { phase: 'loading' }
+  | { phase: 'importing' }
   | { phase: 'extracting'; progress: number }
   | { phase: 'done'; sizeKb: number }
   | { phase: 'error' }
@@ -26,6 +40,7 @@ type PitchInputShelfProps = {
   items: ShelfItem[]
   onChange: (items: ShelfItem[]) => void
   onExtractingChange?: (extracting: boolean) => void
+  enableGoogleDrive?: boolean
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -52,6 +67,9 @@ export function getShelfItemName(item: ShelfItem): string {
   if (item.kind === 'pdf-file' || item.kind === 'image-file' || item.kind === 'video-file') {
     return sanitizeTeamName(item.file.name)
   }
+  if (item.kind === 'drive') {
+    return sanitizeTeamName(item.name || 'Google Drive pitch')
+  }
   if (item.kind === 'example') {
     return item.name
   }
@@ -73,7 +91,8 @@ export function getShelfItemName(item: ShelfItem): string {
   }
 }
 
-function detectProvider(url: string): 'youtube' | 'loom' | 'direct' {
+function detectProvider(url: string): 'youtube' | 'loom' | 'google-drive' | 'direct' {
+  if (isGoogleDriveLink(url)) return 'google-drive'
   try {
     const host = new URL(url).hostname.toLowerCase()
     if (host.includes('youtube.com') || host === 'youtu.be') return 'youtube'
@@ -120,7 +139,11 @@ function ShelfItemCard({
   onRemove: () => void
 }) {
   const isExtracting =
-    extraction && (extraction.phase === 'loading' || extraction.phase === 'extracting')
+    extraction && (
+      extraction.phase === 'loading' ||
+      extraction.phase === 'importing' ||
+      extraction.phase === 'extracting'
+    )
 
   let icon: React.ReactNode
   let label: string
@@ -146,6 +169,18 @@ function ShelfItemCard({
     sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
     badgeLabel = 'Video'
     badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+  } else if (item.kind === 'drive') {
+    icon = <Cloud className="size-4 text-[#1a73e8]" />
+    label = item.name || 'Google Drive pitch'
+    sub = item.status === 'importing'
+      ? 'Checking access and importing the pitch…'
+      : item.status === 'error'
+        ? item.error || 'Could not import this Drive file.'
+        : `${item.contentType === 'image' ? 'Image' : 'PDF'} · ${((item.sizeBytes || 0) / 1024 / 1024).toFixed(1)} MB · Ready`
+    badgeLabel = item.status === 'error' ? 'Drive error' : 'Google Drive'
+    badgeClass = item.status === 'error'
+      ? 'bg-red-50 text-red-700'
+      : 'bg-blue-50 text-blue-700'
   } else if (item.kind === 'url') {
     icon = <Link2 className="size-4 text-[#163300]" />
     if (item.resolvedTitle) {
@@ -197,10 +232,10 @@ function ShelfItemCard({
         <p className="truncate text-sm font-black text-[#0e0f0c]">{label}</p>
         <p className="truncate text-xs font-semibold text-[#454745]">{sub}</p>
 
-        {extraction?.phase === 'loading' && (
+        {item.kind !== 'drive' && extraction?.phase === 'loading' && (
           <p className="mt-0.5 text-xs font-semibold text-[#454745]">Loading ffmpeg…</p>
         )}
-        {extraction?.phase === 'extracting' && (
+        {item.kind !== 'drive' && extraction?.phase === 'extracting' && (
           <div className="mt-1.5">
             <span className="text-xs font-semibold text-[#454745]">
               Extracting audio… {extraction.progress}%
@@ -213,12 +248,12 @@ function ShelfItemCard({
             </div>
           </div>
         )}
-        {extraction?.phase === 'done' && (
+        {item.kind !== 'drive' && extraction?.phase === 'done' && (
           <p className="mt-0.5 text-xs font-semibold text-[#163300]">
             Audio ready · {extraction.sizeKb} KB
           </p>
         )}
-        {extraction?.phase === 'error' && (
+        {item.kind !== 'drive' && extraction?.phase === 'error' && (
           <p className="mt-0.5 text-xs font-semibold text-red-500">
             Audio extraction failed — visual-only
           </p>
@@ -244,7 +279,12 @@ function ShelfItemCard({
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchInputShelfProps) {
+export function PitchInputShelf({
+  items,
+  onChange,
+  onExtractingChange,
+  enableGoogleDrive = false,
+}: PitchInputShelfProps) {
   const [activeTab, setActiveTab] = useState<'upload' | 'links' | 'example'>('upload')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [previewName, setPreviewName] = useState<string>('')
@@ -265,6 +305,9 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
     const p = detectProvider(urlInput.trim())
     if (p === 'youtube') return { label: 'YouTube', className: 'bg-red-50 text-red-700' }
     if (p === 'loom') return { label: 'Loom', className: 'bg-violet-50 text-violet-700' }
+    if (enableGoogleDrive && p === 'google-drive') {
+      return { label: 'Google Drive', className: 'bg-blue-50 text-blue-700' }
+    }
     if (urlInput.trim().startsWith('http'))
       return { label: 'Direct URL', className: 'bg-[#e2f6d5] text-[#163300]' }
     return null
@@ -274,7 +317,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
     setExtractionStates((prev) => {
       const next = { ...prev, [id]: state }
       const anyExtracting = Object.values(next).some(
-        (s) => s.phase === 'loading' || s.phase === 'extracting'
+        (s) => s.phase === 'loading' || s.phase === 'importing' || s.phase === 'extracting'
       )
       onExtractingChangeRef.current?.(anyExtracting)
       return next
@@ -287,7 +330,7 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
       const next = { ...prev }
       delete next[id]
       const anyExtracting = Object.values(next).some(
-        (s) => s.phase === 'loading' || s.phase === 'extracting'
+        (s) => s.phase === 'loading' || s.phase === 'importing' || s.phase === 'extracting'
       )
       onExtractingChangeRef.current?.(anyExtracting)
       return next
@@ -340,16 +383,82 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
     }
   }
 
+  const importDriveItem = async (id: string, url: string) => {
+    setExtractionAndNotify(id, { phase: 'importing' })
+
+    try {
+      const response = await authFetch('/api/user/drive-import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+      })
+      const payload = await response.json().catch(() => ({})) as {
+        error?: string
+        file_url?: string
+        name?: string
+        content_type?: 'pdf' | 'image'
+        size_bytes?: number
+      }
+
+      if (
+        !response.ok ||
+        !payload.file_url ||
+        !payload.name ||
+        (payload.content_type !== 'pdf' && payload.content_type !== 'image')
+      ) {
+        throw new Error(payload.error || 'Could not import this Google Drive file.')
+      }
+
+      const nextItems = itemsRef.current.map((item): ShelfItem =>
+        item.id === id && item.kind === 'drive'
+          ? {
+              ...item,
+              status: 'ready',
+              name: payload.name,
+              fileUrl: payload.file_url,
+              contentType: payload.content_type,
+              sizeBytes: payload.size_bytes || 0,
+              error: undefined,
+            }
+          : item
+      )
+      itemsRef.current = nextItems
+      onChangeRef.current(nextItems)
+      setExtractionAndNotify(id, { phase: 'idle' })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Could not import this Google Drive file.'
+      const nextItems = itemsRef.current.map((item): ShelfItem =>
+        item.id === id && item.kind === 'drive'
+          ? { ...item, status: 'error', error: message }
+          : item
+      )
+      itemsRef.current = nextItems
+      onChangeRef.current(nextItems)
+      setExtractionAndNotify(id, { phase: 'error' })
+    }
+  }
+
   const handleAddUrl = () => {
     const url = urlInput.trim()
     if (!url) return
     try { new URL(url) } catch { return }
     const id = uid()
     const provider = detectProvider(url)
-    onChange([...items, { kind: 'url', id, url, provider }])
+
+    if (enableGoogleDrive && provider === 'google-drive') {
+      const nextItems: ShelfItem[] = [...items, { kind: 'drive', id, url, status: 'importing' }]
+      itemsRef.current = nextItems
+      onChange(nextItems)
+      setUrlInput('')
+      void importDriveItem(id, url)
+      return
+    }
+
+    const videoProvider = provider === 'google-drive' ? 'direct' : provider
+    onChange([...items, { kind: 'url', id, url, provider: videoProvider }])
     setUrlInput('')
-    if (provider === 'youtube' || provider === 'loom') {
-      fetchOEmbedTitle(url, provider).then((resolvedTitle) => {
+    if (videoProvider === 'youtube' || videoProvider === 'loom') {
+      fetchOEmbedTitle(url, videoProvider).then((resolvedTitle) => {
         if (resolvedTitle) {
           onChangeRef.current(
             itemsRef.current.map((i) =>
@@ -459,7 +568,11 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
                   : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
               )}
             >
-              {tab === 'upload' ? 'Upload' : tab === 'links' ? 'Links' : 'Example'}
+              {tab === 'upload'
+                ? 'Upload'
+                : tab === 'links'
+                  ? enableGoogleDrive ? 'Drive & links' : 'Links'
+                  : 'Example'}
             </button>
           ))}
         </div>
@@ -503,31 +616,38 @@ export function PitchInputShelf({ items, onChange, onExtractingChange }: PitchIn
 
           {/* ── Links tab ── */}
           {activeTab === 'links' && (
-            <div className="flex items-center gap-2 rounded-[22px] border border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-4 py-3">
-              <Link2 className="size-4 shrink-0 text-[#454745]" />
-              <input
-                type="url"
-                value={urlInput}
-                onChange={(e) => setUrlInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') { e.preventDefault(); handleAddUrl() }
-                }}
-                placeholder="YouTube, Loom, or direct video URL"
-                className="flex-1 bg-transparent text-sm font-semibold text-[#0e0f0c] outline-none placeholder:text-[#454745]/60"
-              />
-              {providerBadge && (
-                <span className={cn('shrink-0 rounded-full px-2.5 py-1 text-xs font-black', providerBadge.className)}>
-                  {providerBadge.label}
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={handleAddUrl}
-                disabled={!urlInput.trim()}
-                className="shrink-0 rounded-full bg-[#9fe870] px-3.5 py-1.5 text-xs font-black text-[#163300] transition hover:bg-[#8fe060] disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Add
-              </button>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 rounded-[22px] border border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-4 py-3">
+                <Link2 className="size-4 shrink-0 text-[#454745]" />
+                <input
+                  type="url"
+                  value={urlInput}
+                  onChange={(e) => setUrlInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); handleAddUrl() }
+                  }}
+                  placeholder={enableGoogleDrive ? 'Google Drive, YouTube, Loom, or direct video URL' : 'YouTube, Loom, or direct video URL'}
+                  className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0e0f0c] outline-none placeholder:text-[#454745]/60"
+                />
+                {providerBadge && (
+                  <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-black sm:inline-flex', providerBadge.className)}>
+                    {providerBadge.label}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={handleAddUrl}
+                  disabled={!urlInput.trim()}
+                  className="shrink-0 rounded-full bg-[#9fe870] px-3.5 py-1.5 text-xs font-black text-[#163300] transition hover:bg-[#8fe060] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Add
+                </button>
+              </div>
+              {enableGoogleDrive ? (
+                <p className="px-1 text-xs font-semibold leading-5 text-[#454745]">
+                  Drive files must use “Anyone with the link” access. Google Slides are imported as PDF.
+                </p>
+              ) : null}
             </div>
           )}
 

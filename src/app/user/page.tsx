@@ -128,9 +128,13 @@ function asOne<T>(value: T | T[] | null | undefined): T | null {
 }
 
 async function fetchJson<T>(url: string, fallback: T): Promise<T> {
-  const response = await authFetch(url)
-  if (!response.ok) return fallback
-  return response.json().catch(() => fallback) as Promise<T>
+  try {
+    const response = await authFetch(url)
+    if (!response.ok) return fallback
+    return response.json().catch(() => fallback) as Promise<T>
+  } catch {
+    return fallback
+  }
 }
 
 function teamNameFromReview(review: ReviewAssignment) {
@@ -232,31 +236,45 @@ export default function UserWorkspacePage() {
     const load = async () => {
       setLoading(true)
       try {
+        const submissionsPromise = fetchJson<{ data?: SubmissionRow[] }>('/api/user/submissions', { data: [] })
+        const reviewsPromise = fetchJson<{ data?: ReviewAssignment[] }>('/api/user/review-assignments?limit=6', { data: [] })
+        const teamsPromise = fetchJson<{ cohorts?: TeamRow[] }>('/api/cohorts?status=active', { cohorts: [] })
+        const membershipsPromise = fetchJson<{ teams?: TeamContext[] }>('/api/user/team-contexts', { teams: [] })
+        const requestsPromise = fetchJson<{ data?: AssignmentRequest[] }>('/api/human-assignment-requests?status=pending', { data: [] })
+        const analyticsPromise = fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null)
+
         const [
           submissionsPayload,
           reviewsPayload,
-          teamsPayload,
           membershipsPayload,
-          requestsPayload,
-          analyticsPayload,
         ] = await Promise.all([
-          fetchJson<{ data?: SubmissionRow[] }>('/api/user/submissions', { data: [] }),
-          fetchJson<{ data?: ReviewAssignment[] }>('/api/user/review-assignments?limit=6', { data: [] }),
-          fetchJson<{ cohorts?: TeamRow[] }>('/api/cohorts?status=active', { cohorts: [] }),
-          fetchJson<{ teams?: TeamContext[] }>('/api/user/team-contexts', { teams: [] }),
-          fetchJson<{ data?: AssignmentRequest[] }>('/api/human-assignment-requests?status=pending', { data: [] }),
-          fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null),
+          submissionsPromise,
+          reviewsPromise,
+          membershipsPromise,
         ])
 
         if (!mounted) return
-        setData({
+        setData((current) => ({
+          ...current,
           submissions: submissionsPayload.data || [],
           reviews: reviewsPayload.data || [],
-          managedTeams: teamsPayload.cohorts || [],
           memberships: membershipsPayload.teams || [],
+        }))
+        setLoading(false)
+
+        const [teamsPayload, requestsPayload, analyticsPayload] = await Promise.all([
+          teamsPromise,
+          requestsPromise,
+          analyticsPromise,
+        ])
+
+        if (!mounted) return
+        setData((current) => ({
+          ...current,
+          managedTeams: teamsPayload.cohorts || [],
           pendingRequests: requestsPayload.data || [],
           analytics: analyticsPayload,
-        })
+        }))
       } finally {
         if (mounted) setLoading(false)
       }

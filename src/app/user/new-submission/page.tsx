@@ -119,7 +119,7 @@ export default function UserNewSubmissionPage() {
 
   // Form state
   const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
-  const [shelfExtracting, setShelfExtracting] = useState(false)
+  const [shelfPreparing, setShelfPreparing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
@@ -296,6 +296,29 @@ export default function UserNewSubmissionPage() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...common, file_url: urlData.publicUrl, content_type: contentType }),
+          })
+          if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
+          const p = await res.json()
+          if (!firstSubmissionId) firstSubmissionId = p.submission_id
+          const deckId = p.branch_id || p.version_id
+          if (deckId) collectedBranchIds.push(deckId)
+
+        } else if (item.kind === 'drive') {
+          if (
+            item.status !== 'ready' ||
+            !item.fileUrl ||
+            (item.contentType !== 'pdf' && item.contentType !== 'image')
+          ) {
+            throw new Error(item.error || 'Wait for the Google Drive pitch to finish importing.')
+          }
+          const res = await authFetch('/api/user/submissions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...common,
+              file_url: item.fileUrl,
+              content_type: item.contentType,
+            }),
           })
           if (!res.ok) { const p = await res.json().catch(() => ({})); throw new Error(p.error || 'Could not create submission') }
           const p = await res.json()
@@ -613,9 +636,9 @@ export default function UserNewSubmissionPage() {
           <SubmissionWizardSidebar
             eyebrow="New submission"
             title="Add your pitch materials."
-            description="Upload your pitch deck or pick an example. Each item becomes a scored version in your evaluation."
+            description="Upload your pitch deck, paste a shared Google Drive link, or pick an example. Each item becomes a scored version in your evaluation."
             steps={[
-              { label: 'Add pitch materials', detail: 'Upload a PDF deck or choose one of the example decks.' },
+              { label: 'Add pitch materials', detail: 'Upload a file, import a shared Google Drive pitch, or choose an example.' },
               { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
               { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
             ]}
@@ -684,17 +707,18 @@ export default function UserNewSubmissionPage() {
               <PitchInputShelf
                 items={shelfItems}
                 onChange={setShelfItems}
-                onExtractingChange={setShelfExtracting}
+                onExtractingChange={setShelfPreparing}
+                enableGoogleDrive
               />
             </div>
 
             <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
               <Button
                 type="submit"
-                disabled={submitting || shelfExtracting}
+                disabled={submitting || shelfPreparing}
                 className="h-12 px-8 text-base"
               >
-                {submitting ? 'Uploading...' : shelfExtracting ? 'Extracting audio...' : 'Continue to evaluation setup'}
+                {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing material...' : 'Continue to evaluation setup'}
               </Button>
               <Button
                 type="button"

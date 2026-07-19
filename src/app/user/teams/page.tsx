@@ -12,6 +12,11 @@ import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/components/layout/auth-provider'
 import { fetchUserTeamCohorts, type UserTeamCohortRow } from '@/lib/workspace/user-team-cohorts-client'
+import {
+  SubmissionsHero,
+  SubmissionsPageShell,
+  SubmissionsStatsGrid,
+} from '@/components/submissions/submissions-overview'
 
 function TeamRowCard({ cohort }: { cohort: UserTeamCohortRow }) {
   const description = cohort.description?.trim()
@@ -117,51 +122,44 @@ export default function UserTeamsPage() {
   if (loading) return <PageLoader label="Loading teams" />
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <main className="mx-auto w-full max-w-[1680px] space-y-4">
-        <header className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-4 md:p-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex min-w-0 items-center gap-5">
-              <h1 className="shrink-0 text-3xl font-black leading-none md:text-4xl">My teams</h1>
-              <div className="hidden h-9 w-px bg-[rgba(14,15,12,0.10)] md:block" />
-              <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-                <div className="rounded-[16px] bg-[#f6f8f3] px-3 py-2">
-                  <dt className="text-[10px] font-black uppercase tracking-wide text-[#545752]">Teams</dt>
-                  <dd className="mt-0.5 text-lg font-black leading-none">{totals.teams}</dd>
-                </div>
-                <div className="rounded-[16px] bg-[#f6f8f3] px-3 py-2">
-                  <dt className="text-[10px] font-black uppercase tracking-wide text-[#545752]">Members</dt>
-                  <dd className="mt-0.5 text-lg font-black leading-none">{totals.members}</dd>
-                </div>
-              </dl>
-            </div>
-            <Button type="button" onClick={() => setShowCreateModal(true)}>
-              <Plus className="size-4" />
-              New team
-            </Button>
-          </div>
-        </header>
+    <SubmissionsPageShell>
+      <SubmissionsHero
+        title="My teams"
+        actions={(
+          <Button type="button" onClick={() => setShowCreateModal(true)}>
+            <Plus className="size-4" />
+            New team
+          </Button>
+        )}
+      >
+        <SubmissionsStatsGrid
+          columnsClassName="grid-cols-2"
+          items={[
+            { label: 'Teams', value: totals.teams },
+            { label: 'Members', value: totals.members },
+          ]}
+        />
+      </SubmissionsHero>
 
-        <section>
-          {cohorts.length === 0 ? (
-            <div className="rounded-[30px] border border-dashed border-[rgba(14,15,12,0.18)] bg-white px-6 py-12 text-center">
-              <h2 className="text-xl font-black">No teams yet</h2>
-              <div className="mt-5">
-                <Button type="button" onClick={() => setShowCreateModal(true)}>
-                  <Plus className="size-4" />
-                  New team
-                </Button>
-              </div>
+      <section>
+        {cohorts.length === 0 ? (
+          <div className="rounded-[30px] border border-dashed border-[rgba(14,15,12,0.18)] bg-white px-6 py-12 text-center">
+            <h2 className="text-xl font-black">No teams yet</h2>
+            <div className="mt-5">
+              <Button type="button" onClick={() => setShowCreateModal(true)}>
+                <Plus className="size-4" />
+                New team
+              </Button>
             </div>
-          ) : (
-            <div className="grid gap-4">
-              {cohorts.map((cohort) => (
-                <TeamRowCard key={cohort.cohort_id} cohort={cohort} />
-              ))}
-            </div>
-          )}
-        </section>
-      </main>
+          </div>
+        ) : (
+          <div className="grid gap-4">
+            {cohorts.map((cohort) => (
+              <TeamRowCard key={cohort.cohort_id} cohort={cohort} />
+            ))}
+          </div>
+        )}
+      </section>
 
       {showCreateModal ? (
         <div
@@ -224,6 +222,6 @@ export default function UserTeamsPage() {
           </form>
         </div>
       ) : null}
-    </div>
+    </SubmissionsPageShell>
   )
 }

@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { UserPageHeader, UserPageHeaderStats } from '@/components/layout/user-page-header'
 import { cn } from '@/lib/utils'
 
 export function SettingsPageShell({
@@ -13,8 +14,8 @@ export function SettingsPageShell({
   maxWidthClassName?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <main className={cn('mx-auto w-full space-y-5', maxWidthClassName)}>{children}</main>
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <main className={cn('mx-auto w-full space-y-4', maxWidthClassName)}>{children}</main>
     </div>
   )
 }
@@ -33,52 +34,25 @@ export function SettingsHero({
   children?: ReactNode
 }) {
   return (
-    <section className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
-      <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-        <div>
-          {eyebrow ? (
-            <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
-          ) : null}
-          <h1 className="mt-2 text-5xl font-black leading-none tracking-normal">{title}</h1>
-          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p>
-        </div>
-        {actions}
-      </div>
-      {children ? <div className="mt-5">{children}</div> : null}
-    </section>
+    <UserPageHeader
+      eyebrow={eyebrow}
+      title={title}
+      description={description}
+      actions={actions}
+    >
+      {children}
+    </UserPageHeader>
   )
 }
 
 export function SettingsStatsGrid({
   items,
-  columnsClassName = 'sm:grid-cols-2 xl:grid-cols-4',
+  columnsClassName = 'sm:grid-cols-3',
 }: {
   items: Array<{ label: string; value: ReactNode; tone?: 'default' | 'success' }>
   columnsClassName?: string
 }) {
-  return (
-    <div className={cn('grid gap-2', columnsClassName)}>
-      {items.map((item) => (
-        <div
-          key={item.label}
-          className={cn(
-            'rounded-[20px] p-4',
-            item.tone === 'success' ? 'bg-[#e2f6d5]' : 'bg-[#fbfcf8]'
-          )}
-        >
-          <div
-            className={cn(
-              'text-xs font-black uppercase tracking-wide',
-              item.tone === 'success' ? 'text-[#163300]' : 'text-[#454745]'
-            )}
-          >
-            {item.label}
-          </div>
-          <div className="mt-2 text-2xl font-black">{item.value}</div>
-        </div>
-      ))}
-    </div>
-  )
+  return <UserPageHeaderStats items={items} columnsClassName={columnsClassName} />
 }
 
 export function SettingsWorkspace({

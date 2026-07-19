@@ -395,25 +395,25 @@ export default function UserTeamSubmissionPage({
 
   return (
     <div className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
-      <section className="bg-[#0e0f0c] px-5 py-5 text-white sm:px-8 lg:px-10">
+      <section className="px-5 pt-5 sm:px-8 lg:px-10">
         <div className="mx-auto w-full max-w-[1760px]">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-4 md:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <Link href="/user/team-submissions" className="inline-flex items-center gap-1.5 text-sm font-black text-white/55 transition hover:text-white">
+              <Link href="/user/team-submissions" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.12em] text-[#454745] transition hover:text-[#0e0f0c]">
                 <ArrowLeft className="size-4" />
                 Current results
               </Link>
-              <h1 className="mt-4 max-w-[760px] text-4xl font-black leading-[0.9] text-white md:text-6xl">
+              <h1 className="mt-1.5 max-w-[760px] truncate text-3xl font-black leading-none md:text-4xl" title={submission.title}>
                 {submission.title}
               </h1>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <Badge variant="outline">
                   {selectedBranch?.branch_name || 'Version'}
                 </Badge>
-                <Badge className="border-transparent bg-white text-[#0e0f0c] hover:bg-white">
+                <Badge variant="outline">
                   {selectedReportModeLabel}
                 </Badge>
-                <Badge className="border-transparent bg-white/12 text-white hover:bg-white/12">
+                <Badge variant="outline">
                   Team: {teamLabel}
                 </Badge>
                 {selectedBranch ? (
@@ -423,7 +423,7 @@ export default function UserTeamSubmissionPage({
                         ? 'bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]'
                         : selectedBranch.status === 'failed'
                           ? 'bg-[#f6ecd2] text-[#5f4200] hover:bg-[#f6ecd2]'
-                          : 'bg-white text-[#0e0f0c] hover:bg-white'
+                          : 'bg-[#f6f8f3] text-[#0e0f0c] hover:bg-[#f6f8f3]'
                     }`}
                   >
                     {selectedBranch.status}
@@ -433,25 +433,25 @@ export default function UserTeamSubmissionPage({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <Button type="button" variant="outline" onClick={() => setShowAddBranch(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+              <Button type="button" variant="outline" onClick={() => setShowAddBranch(true)}>
                 <Plus className="size-4" />
                 New version
               </Button>
-              <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95] disabled:scale-100 disabled:opacity-50">
+              <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
                 {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
               </Button>
-              <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+              <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
                 Versions
               </Button>
               {selectedBranch && selectedBranch.reports.length > 0 ? (
                 <>
-                  <Button type="button" variant="outline" onClick={() => setShowRawData(true)} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                  <Button type="button" variant="outline" onClick={() => setShowRawData(true)}>
                     <Braces className="size-4" />
                     Raw data
                   </Button>
-                  <Button type="button" variant="outline" onClick={exportToCSV} className="border-white/20 bg-transparent text-white transition hover:scale-[1.05] hover:bg-white hover:text-[#0e0f0c] active:scale-[0.95]">
+                  <Button type="button" variant="outline" onClick={exportToCSV}>
                     <Download className="size-4" />
                     Export
                   </Button>
@@ -462,7 +462,6 @@ export default function UserTeamSubmissionPage({
                   type="button"
                   onClick={() => setShowEvaluationPanel(true)}
                   disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
-                  className="border-[#9fe870] bg-[#9fe870] text-[#163300] transition hover:scale-[1.05] hover:bg-[#9fe870] active:scale-[0.95] disabled:scale-100 disabled:opacity-80"
                 >
                   <RotateCcw className={runningBranchId === selectedBranch.branch_id ? 'size-4 animate-spin' : 'size-4'} />
                   {runningBranchId === selectedBranch.branch_id
@@ -470,7 +469,7 @@ export default function UserTeamSubmissionPage({
                     : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}
                 </Button>
               ) : selectedBranch?.requested_evaluation_mode === 'human' ? (
-                <Button type="button" variant="outline" disabled className="border-white/20 bg-transparent text-white disabled:opacity-50">Awaiting human review</Button>
+                <Button type="button" variant="outline" disabled>Awaiting human review</Button>
               ) : null}
             </div>
           </div>

@@ -1,16 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import type { SupabaseClient, User } from '@supabase/supabase-js'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { normalizeAppRole, normalizeRoles, profileHasRole, type AppRole, type Profile } from '@/lib/auth'
 
+type AuthenticatedUser = {
+  id: string
+  email?: string
+}
+
 type AuthSuccess = {
-  user: User
+  user: AuthenticatedUser
   token: string
   supabase: SupabaseClient
 }
 
 type RoleAuthSuccess = {
-  user: User
+  user: AuthenticatedUser
   role: AppRole
   roles: AppRole[]
   activeRole: AppRole
@@ -81,14 +86,24 @@ export async function requireAuth(request: NextRequest): Promise<AuthSuccess | A
     }
   }
 
-  const { data, error } = await userClient.auth.getUser(token)
-  if (error || !data?.user) {
+  // getClaims verifies the JWT against Supabase's cached JWKS when the project
+  // uses asymmetric signing. Unlike getUser, it avoids an Auth server round trip
+  // on every API request while retaining signature and expiry validation.
+  const { data, error } = await userClient.auth.getClaims(token)
+  if (error || !data?.claims?.sub) {
     return {
       response: NextResponse.json({ error: 'Unauthorized: invalid token' }, { status: 401 }),
     }
   }
 
-  return { user: data.user, token, supabase: userClient }
+  return {
+    user: {
+      id: data.claims.sub,
+      email: typeof data.claims.email === 'string' ? data.claims.email : undefined,
+    },
+    token,
+    supabase: userClient,
+  }
 }
 
 export async function requireRole(

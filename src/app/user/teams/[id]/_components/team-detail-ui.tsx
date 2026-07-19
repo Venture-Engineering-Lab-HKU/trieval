@@ -156,8 +156,8 @@ export function SectionHeader({
 }) {
   return (
     <div className="flex flex-col gap-3 rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-[1.75rem] font-black leading-none tracking-[-0.035em] md:text-[2.15rem]">{title}</h1>
+      <div className="min-w-0">
+        <h1 className="truncate text-[1.75rem] font-black leading-none tracking-[-0.035em] md:text-[2.15rem]" title={title}>{title}</h1>
         {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
       </div>
       {actions}

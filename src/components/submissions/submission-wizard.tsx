@@ -19,8 +19,8 @@ export function SubmissionWizardPage({
   className?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-6 py-8 text-[#0e0f0c] sm:px-8 lg:px-12">
-      <div className={cn('mx-auto grid w-full max-w-[1720px] gap-8 xl:grid-cols-[minmax(420px,0.88fr)_minmax(680px,1.12fr)]', className)}>
+    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
+      <div className={cn('mx-auto grid w-full max-w-[1720px] gap-4 xl:grid-cols-[minmax(380px,0.78fr)_minmax(680px,1.22fr)]', className)}>
         {sidebar}
         {children}
       </div>
@@ -47,13 +47,13 @@ export function SubmissionWizardSidebar({
       : 'bg-[#0e0f0c] text-white'
 
   return (
-    <section className={cn('flex min-h-[700px] flex-col justify-between rounded-[36px] p-8 md:p-10 xl:sticky xl:top-28 xl:h-[calc(100vh-144px)]', toneClassName)}>
+    <section className={cn('flex min-h-[580px] flex-col justify-between rounded-[30px] p-6 md:p-7 xl:sticky xl:top-24 xl:h-[calc(100vh-116px)]', toneClassName)}>
       <div>
-        <p className="text-sm font-black text-[#9fe870]">{eyebrow}</p>
-        <h1 className="mt-8 max-w-[760px] text-6xl font-black leading-[0.9] tracking-normal md:text-7xl">
+        <p className="text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">{eyebrow}</p>
+        <h1 className="mt-4 max-w-[760px] text-3xl font-black leading-none tracking-normal md:text-4xl">
           {title}
         </h1>
-        <p className="mt-8 max-w-[620px] text-lg font-bold leading-8 text-white/70">
+        <p className="mt-4 max-w-[620px] text-base font-semibold leading-6 text-white/70">
           {description}
         </p>
       </div>
@@ -62,7 +62,7 @@ export function SubmissionWizardSidebar({
         {steps.map((step, index) => (
           <div
             key={step.label}
-            className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/[0.02] px-5 py-5 text-base font-black text-white/75"
+            className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm font-black text-white/75"
           >
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
               {index + 1}
@@ -92,16 +92,16 @@ export function SubmissionWizardSurface({
   children: ReactNode
 }) {
   return (
-    <div className="rounded-[36px] bg-white">
-      <div className="p-7 md:p-10 xl:p-12">
-        <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+    <div className="rounded-[30px] bg-white">
+      <div className="p-5 md:p-7 xl:p-8">
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-sm font-black uppercase text-[#454745]">{eyebrow}</p>
-            <h2 className="mt-3 text-4xl font-black leading-none tracking-normal md:text-5xl">
+            <p className="text-xs font-black uppercase tracking-[0.12em] text-[#454745]">{eyebrow}</p>
+            <h2 className="mt-1.5 text-3xl font-black leading-none tracking-normal md:text-4xl">
               {title}
             </h2>
             {description ? (
-              <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-[#454745]">
+              <p className="mt-2 max-w-2xl text-sm font-semibold leading-5 text-[#454745]">
                 {description}
               </p>
             ) : null}

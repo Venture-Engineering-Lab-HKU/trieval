@@ -19,36 +19,37 @@ export async function GET(request: NextRequest) {
   const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
 
-  const memberRows = await auth.supabase
-    .from('cohort_members')
-    .select(`
-      role,
-      cohorts!inner(
-        cohort_id,
-        name,
-        description,
-        evaluation_mode_policy,
-        locked_evaluation_mode,
-        submission_opens_at,
-        submission_closes_at
-      )
-    `)
-    .eq('user_id', auth.user.id)
-
-  const adminRows = await auth.supabase
-    .from('cohort_admins')
-    .select(`
-      cohorts!inner(
-        cohort_id,
-        name,
-        description,
-        evaluation_mode_policy,
-        locked_evaluation_mode,
-        submission_opens_at,
-        submission_closes_at
-      )
-    `)
-    .eq('user_id', auth.user.id)
+  const [memberRows, adminRows] = await Promise.all([
+    auth.supabase
+      .from('cohort_members')
+      .select(`
+        role,
+        cohorts!inner(
+          cohort_id,
+          name,
+          description,
+          evaluation_mode_policy,
+          locked_evaluation_mode,
+          submission_opens_at,
+          submission_closes_at
+        )
+      `)
+      .eq('user_id', auth.user.id),
+    auth.supabase
+      .from('cohort_admins')
+      .select(`
+        cohorts!inner(
+          cohort_id,
+          name,
+          description,
+          evaluation_mode_policy,
+          locked_evaluation_mode,
+          submission_opens_at,
+          submission_closes_at
+        )
+      `)
+      .eq('user_id', auth.user.id),
+  ])
 
   if (memberRows.error) {
     return NextResponse.json({ error: memberRows.error.message }, { status: 500 })

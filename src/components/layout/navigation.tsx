@@ -132,11 +132,21 @@ export function Navigation() {
     router.replace('/')
   }
 
+  const prefetchRoute = (href: string) => {
+    router.prefetch(href)
+  }
+
   return (
     <nav className="sticky top-0 z-40 border-b border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]/95 backdrop-blur-xl">
       <div className="mx-auto flex min-h-[72px] w-full max-w-[1720px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
         <div className="flex min-w-0 items-center gap-8">
-          <Link href="/" prefetch={false} className="shrink-0 text-3xl font-black leading-none tracking-normal text-[#0e0f0c]">
+          <Link
+            href="/"
+            prefetch={false}
+            onMouseEnter={() => prefetchRoute('/')}
+            onFocus={() => prefetchRoute('/')}
+            className="shrink-0 text-3xl font-black leading-none tracking-normal text-[#0e0f0c]"
+          >
             TriEval
           </Link>
 
@@ -146,6 +156,8 @@ export function Navigation() {
                 key={item.href}
                 href={item.href}
                 prefetch={false}
+                onMouseEnter={() => prefetchRoute(item.href)}
+                onFocus={() => prefetchRoute(item.href)}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`whitespace-nowrap rounded-[14px] px-5 py-3 text-sm font-black transition ${isActive(item.href)
                   ? 'bg-[#0e0f0c] text-white shadow-[rgba(14,15,12,0.12)_0_10px_30px]'
@@ -210,6 +222,8 @@ export function Navigation() {
                   key={item.href}
                   href={item.href}
                   prefetch={false}
+                  onTouchStart={() => prefetchRoute(item.href)}
+                  onFocus={() => prefetchRoute(item.href)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`rounded-[18px] px-4 py-3 text-sm font-black transition ${isActive(item.href)
                     ? 'bg-[#0e0f0c] text-white'

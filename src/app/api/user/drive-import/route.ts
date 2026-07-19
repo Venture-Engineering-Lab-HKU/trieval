@@ -1,0 +1,261 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { requireAuth } from '@/lib/server-auth'
+import {
+  googleDriveDownloadUrl,
+  isGoogleDriveLink,
+  parseGoogleDriveResource,
+  type GoogleDriveResource,
+} from '@/lib/google-drive'
+
+export const runtime = 'nodejs'
+export const maxDuration = 60
+
+const MAX_IMPORT_BYTES = 30 * 1024 * 1024
+const FETCH_TIMEOUT_MS = 30_000
+const STORAGE_BUCKET = 'pitch-decks'
+
+type ImportedContentType = 'pdf' | 'image'
+
+class DriveImportError extends Error {
+  constructor(
+    message: string,
+    readonly status = 400
+  ) {
+    super(message)
+  }
+}
+
+function contentDispositionFilename(header: string | null): string | null {
+  if (!header) return null
+
+  const utf8Match = header.match(/filename\*=UTF-8''([^;]+)/i)
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^"|"$/g, ''))
+    } catch {
+      return utf8Match[1].trim().replace(/^"|"$/g, '')
+    }
+  }
+
+  const filenameMatch = header.match(/filename="([^"]+)"/i) || header.match(/filename=([^;]+)/i)
+  return filenameMatch?.[1]?.trim().replace(/^"|"$/g, '') || null
+}
+
+function safeFilename(name: string): string {
+  return name
+    .replace(/[\\/\0]/g, '-')
+    .replace(/[^a-zA-Z0-9._() -]/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 140)
+}
+
+function safeStoragePart(name: string): string {
+  return name.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/_+/g, '_').slice(0, 120)
+}
+
+function hasPrefix(bytes: Uint8Array, prefix: number[]): boolean {
+  return prefix.every((value, index) => bytes[index] === value)
+}
+
+function detectImportedType(
+  bytes: Uint8Array,
+  responseContentType: string,
+  responseFilename: string | null,
+  resource: GoogleDriveResource
+): { contentType: ImportedContentType; mimeType: string; extension: string } {
+  const normalizedMime = responseContentType.split(';', 1)[0].trim().toLowerCase()
+  const filename = responseFilename?.toLowerCase() || ''
+
+  if (
+    resource.kind !== 'file' ||
+    normalizedMime === 'application/pdf' ||
+    filename.endsWith('.pdf') ||
+    hasPrefix(bytes, [0x25, 0x50, 0x44, 0x46])
+  ) {
+    return { contentType: 'pdf', mimeType: 'application/pdf', extension: 'pdf' }
+  }
+
+  if (normalizedMime === 'image/png' || filename.endsWith('.png') || hasPrefix(bytes, [0x89, 0x50, 0x4e, 0x47])) {
+    return { contentType: 'image', mimeType: 'image/png', extension: 'png' }
+  }
+
+  if (
+    normalizedMime === 'image/jpeg' ||
+    filename.endsWith('.jpg') ||
+    filename.endsWith('.jpeg') ||
+    hasPrefix(bytes, [0xff, 0xd8, 0xff])
+  ) {
+    return { contentType: 'image', mimeType: 'image/jpeg', extension: 'jpg' }
+  }
+
+  const isWebp = bytes.length >= 12 &&
+    String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' &&
+    String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP'
+  if (normalizedMime === 'image/webp' || filename.endsWith('.webp') || isWebp) {
+    return { contentType: 'image', mimeType: 'image/webp', extension: 'webp' }
+  }
+
+  throw new DriveImportError(
+    'This Drive file is not a supported pitch format. Use a PDF, PNG, JPG, WEBP, or a Google Slides link.'
+  )
+}
+
+async function readLimitedBody(response: Response): Promise<Uint8Array> {
+  const declaredSize = Number(response.headers.get('content-length') || 0)
+  if (Number.isFinite(declaredSize) && declaredSize > MAX_IMPORT_BYTES) {
+    throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+  }
+
+  if (!response.body) {
+    throw new DriveImportError('Google Drive returned an empty file.')
+  }
+
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (!value) continue
+
+    totalBytes += value.byteLength
+    if (totalBytes > MAX_IMPORT_BYTES) {
+      await reader.cancel()
+      throw new DriveImportError('This Drive file is larger than the 30 MB import limit.', 413)
+    }
+    chunks.push(value)
+  }
+
+  if (totalBytes === 0) {
+    throw new DriveImportError('Google Drive returned an empty file.')
+  }
+
+  const output = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    output.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return output
+}
+
+async function fetchDriveFile(resource: GoogleDriveResource): Promise<{
+  bytes: Uint8Array
+  filename: string | null
+  responseContentType: string
+}> {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
+
+  try {
+    const response = await fetch(googleDriveDownloadUrl(resource), {
+      cache: 'no-store',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/pdf,image/png,image/jpeg,image/webp,application/octet-stream',
+      },
+    })
+
+    if (!response.ok) {
+      throw new DriveImportError(
+        response.status === 401 || response.status === 403 || response.status === 404
+          ? 'The Drive file is not publicly accessible. Set General access to “Anyone with the link” and try again.'
+          : 'Google Drive could not provide this file right now.',
+        response.status === 404 ? 404 : 400
+      )
+    }
+
+    const responseContentType = response.headers.get('content-type') || ''
+    if (responseContentType.toLowerCase().includes('text/html')) {
+      throw new DriveImportError(
+        'The Drive file is not publicly downloadable. Set General access to “Anyone with the link” and allow viewers to download it.'
+      )
+    }
+
+    return {
+      bytes: await readLimitedBody(response),
+      filename: contentDispositionFilename(response.headers.get('content-disposition')),
+      responseContentType,
+    }
+  } catch (error) {
+    if (error instanceof DriveImportError) throw error
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new DriveImportError('Google Drive took too long to return this file. Please try again.', 504)
+    }
+    throw new DriveImportError('Google Drive could not provide this file. Check the sharing settings and try again.')
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const auth = await requireAuth(request)
+  if ('response' in auth) return auth.response
+
+  try {
+    const body = await request.json()
+    const sourceUrl = typeof body?.url === 'string' ? body.url.trim() : ''
+
+    if (!sourceUrl || !isGoogleDriveLink(sourceUrl)) {
+      return NextResponse.json({ error: 'Paste a valid Google Drive or Google Slides link.' }, { status: 400 })
+    }
+
+    const resource = parseGoogleDriveResource(sourceUrl)
+    if (!resource) {
+      return NextResponse.json(
+        { error: 'Use a link to one Drive file, Google Slides deck, or Google Doc. Folder links are not supported.' },
+        { status: 400 }
+      )
+    }
+
+    const imported = await fetchDriveFile(resource)
+    const detected = detectImportedType(
+      imported.bytes,
+      imported.responseContentType,
+      imported.filename,
+      resource
+    )
+    const fallbackName = resource.kind === 'presentation'
+      ? 'Google Slides pitch.pdf'
+      : resource.kind === 'document'
+        ? 'Google Doc pitch.pdf'
+        : `Drive pitch.${detected.extension}`
+    const originalName = safeFilename(imported.filename || fallbackName) || fallbackName
+    const nameWithoutExtension = originalName.replace(/\.[^.]+$/, '') || 'Drive pitch'
+    const storedFilename = `${safeStoragePart(nameWithoutExtension) || 'drive-pitch'}.${detected.extension}`
+    const storagePath = `customer-submissions/drive/${auth.user.id}/${Date.now()}-${crypto.randomUUID()}-${storedFilename}`
+
+    const { error: uploadError } = await auth.supabase.storage
+      .from(STORAGE_BUCKET)
+      .upload(storagePath, imported.bytes, {
+        contentType: detected.mimeType,
+        upsert: false,
+      })
+
+    if (uploadError) {
+      return NextResponse.json({ error: uploadError.message || 'Could not store the Drive file.' }, { status: 500 })
+    }
+
+    const { data: publicUrlData } = auth.supabase.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(storagePath)
+
+    return NextResponse.json({
+      success: true,
+      file_url: publicUrlData.publicUrl,
+      storage_path: storagePath,
+      name: originalName,
+      content_type: detected.contentType,
+      mime_type: detected.mimeType,
+      size_bytes: imported.bytes.byteLength,
+    })
+  } catch (error) {
+    if (error instanceof DriveImportError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
+    return NextResponse.json({ error: 'Could not import this Google Drive file.' }, { status: 500 })
+  }
+}
