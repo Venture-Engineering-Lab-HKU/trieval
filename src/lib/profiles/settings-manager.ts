@@ -312,8 +312,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
       warnings.push(`Metric ${index + 1}: Description is recommended for better LLM evaluation`)
     }
 
-    if (metric.weight < 1 || metric.weight > 50) {
-      errors.push(`Metric ${index + 1}: Weight must be between 1-50% (current: ${metric.weight}%)`)
+    if (metric.weight < 1 || metric.weight > 100) {
+      errors.push(`Metric ${index + 1}: Weight must be between 1-100% (current: ${metric.weight}%)`)
     }
 
     if (typeof metric.order !== 'number') {

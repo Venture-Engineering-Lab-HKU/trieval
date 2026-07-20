@@ -139,7 +139,7 @@ function parseRubricJson(value: string): EvaluationMetric[] {
   }
   const ids = new Set<string>()
   for (const metric of metrics) {
-    if (metric.weight > 50) throw new Error(`Metric ${metric.name} weight cannot exceed 50`)
+    if (metric.weight > 100) throw new Error(`Metric ${metric.name} weight cannot exceed 100`)
     if (ids.has(metric.id)) throw new Error(`Duplicate metric id: ${metric.id}`)
     ids.add(metric.id)
   }

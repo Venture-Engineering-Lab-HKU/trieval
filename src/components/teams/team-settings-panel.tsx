@@ -1133,7 +1133,7 @@ export function TeamSettingsPanel({
                       <Input
                         type="number"
                         min="1"
-                        max="50"
+                        max="100"
                         step="0.1"
                         value={selectedMetric.weight}
                         onChange={(event) => updateSelectedMetricPatch({ weight: scoreNumber(event.target.value, selectedMetric.weight) })}

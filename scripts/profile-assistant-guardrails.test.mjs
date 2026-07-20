@@ -14,6 +14,10 @@ import {
   missingEvaluatorPromptPlaceholders,
 } from '../src/lib/evaluation/prompt-template.ts'
 import { generatePromptFromTemplate } from '../src/lib/evaluation/prompt-generator.ts'
+import {
+  profileEditorComposerInstructions,
+  profileEditorPlannerInstructions,
+} from '../src/lib/assistant/surfaces/profile-editor/instructions.ts'
 
 const sources = [
   {
@@ -152,4 +156,27 @@ test('complete evaluator template binds judge, evidence, rubric, guidance, and o
   assert.doesNotMatch(rendered, /execution credibility|differentiation or strength/i)
   assert.match(rendered, /"scientific_content"/)
   assert.doesNotMatch(rendered, /\{\{[a-z_]+\}\}/i)
+})
+
+test('planner instructions turn approved rubric discussion into a complete action', () => {
+  const prompt = profileEditorPlannerInstructions.system
+  assert.match(prompt, /"yes", "proceed", "implement these", "apply that", and "do it"/i)
+  assert.match(prompt, /Never call update_rubric with an empty metrics array/i)
+  assert.match(prompt, /The user does not need to write the criteria for you/i)
+  assert.match(prompt, /restate the complete metric objects inside update_rubric\.arguments\.metrics/i)
+  assert.match(prompt, /Never respond to an implementation request with future-tense promises/i)
+})
+
+test('planner instructions require behavioral judges and complete advanced prompts', () => {
+  const prompt = profileEditorPlannerInstructions.system
+  assert.match(prompt, /Personality must explain how the judge behaves in the assigned role/i)
+  assert.match(prompt, /one-line adjective list/i)
+  assert.match(prompt, /advanced prompt must bind the judge's mandate, evidence hierarchy, scoring behavior, boundaries, and feedback style/i)
+})
+
+test('composer cannot claim an implementation happened without an observed action', () => {
+  assert.match(
+    profileEditorComposerInstructions.system,
+    /Never say you will apply, retry, or implement something unless the observation shows/i
+  )
 })

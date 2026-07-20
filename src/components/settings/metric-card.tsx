@@ -102,12 +102,12 @@ export function MetricCard({
                   type="range"
                   id={`weight-${metric.id}`}
                   min="1"
-                  max="50"
+                  max="100"
                   value={metric.weight}
                   onChange={(e) => handleWeightChange(e.target.value)}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#163300]"
                   style={{
-                    background: `linear-gradient(to right, #163300 0%, #163300 ${(metric.weight / 50) * 100}%, #E5E7EB ${(metric.weight / 50) * 100}%, #E5E7EB 100%)`
+                    background: `linear-gradient(to right, #163300 0%, #163300 ${metric.weight}%, #E5E7EB ${metric.weight}%, #E5E7EB 100%)`
                   }}
                 />
                 <Input
@@ -115,7 +115,7 @@ export function MetricCard({
                   value={metric.weight}
                   onChange={(e) => handleWeightChange(e.target.value)}
                   min="1"
-                  max="50"
+                  max="100"
                   className="w-20 text-center h-10 border-gray-200 focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-0"
                 />
               </div>
