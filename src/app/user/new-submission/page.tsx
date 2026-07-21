@@ -220,10 +220,14 @@ export default function UserNewSubmissionPage() {
       .then((payload) => {
         const teams = (payload.teams || []) as TeamContext[]
         setTeamContexts(teams)
-        if (teams.length === 1) {
-          setSelectedTeamId(teams[0].team_id)
-          if (teams[0].evaluation_mode_policy === 'locked' && teams[0].locked_evaluation_mode) {
-            setEvaluationType(teams[0].locked_evaluation_mode)
+        const requestedTeamId = new URLSearchParams(window.location.search).get('team_id')
+        const requestedTeam = teams.find((team) => team.team_id === requestedTeamId)
+        const initialTeam = requestedTeam || (teams.length === 1 ? teams[0] : null)
+
+        if (initialTeam) {
+          setSelectedTeamId(initialTeam.team_id)
+          if (initialTeam.evaluation_mode_policy === 'locked' && initialTeam.locked_evaluation_mode) {
+            setEvaluationType(initialTeam.locked_evaluation_mode)
           }
         }
       })

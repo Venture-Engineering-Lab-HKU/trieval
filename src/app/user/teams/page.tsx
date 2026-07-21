@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowUpRight, Plus, X } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, Plus, RefreshCw, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/layout/page-loader'
@@ -21,28 +21,40 @@ import {
 
 function TeamRowCard({ cohort }: { cohort: UserTeamCohortRow }) {
   const description = cohort.description?.trim()
+  const role = cohort.can_manage
+    ? 'Manager'
+    : cohort.access_role === 'evaluator'
+      ? 'Evaluator'
+      : cohort.access_role === 'entrepreneur'
+        ? 'Submitter'
+        : 'Member'
 
   return (
     <Link href={`/user/teams/${cohort.cohort_id}`} className="group block">
       <article className="overflow-hidden rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-[rgba(14,15,12,0.08)_0_16px_40px]">
-        <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_130px_auto] lg:items-center">
+        <div className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center lg:grid-cols-[minmax(0,1fr)_150px_130px_auto]">
           <div className="min-w-0">
             <h2 className="truncate text-xl font-black">{cohort.name}</h2>
-            {description ? (
-              <p className="mt-2 truncate text-sm font-semibold text-[#454745]">
-                {description}
-              </p>
-            ) : null}
+            <p className="mt-2 line-clamp-2 text-sm font-semibold leading-6 text-[#454745]">
+              {description || 'Team submissions, reviews, and shared evaluation work.'}
+            </p>
           </div>
 
-          <div>
+          <div className="sm:col-start-1 lg:col-start-auto">
+            <div className="text-xs font-bold uppercase text-[#454745]">Your access</div>
+            <div className="mt-1 inline-flex rounded-full bg-[#e2f6d5] px-2.5 py-1 text-xs font-black text-[#163300]">
+              {role}
+            </div>
+          </div>
+
+          <div className="sm:col-start-2 sm:row-start-1 sm:text-right lg:col-start-auto lg:row-start-auto lg:text-left">
             <div className="text-xs font-bold uppercase text-[#454745]">Members</div>
             <div className="mt-1 text-sm font-black">
               {cohort.member_count ?? 0} {(cohort.member_count ?? 0) === 1 ? 'member' : 'members'}
             </div>
           </div>
 
-          <div className="justify-self-start lg:justify-self-end">
+          <div className="hidden justify-self-end lg:block">
             <div className="grid size-11 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
               <ArrowUpRight className="size-5" />
             </div>
@@ -62,6 +74,20 @@ export default function UserTeamsPage() {
   const [newTeamDescription, setNewTeamDescription] = useState('')
   const [creatingTeam, setCreatingTeam] = useState(false)
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setLoadError(null)
+    try {
+      setCohorts(await fetchUserTeamCohorts())
+    } catch (error) {
+      console.error(error)
+      setLoadError(error instanceof Error ? error.message : 'Teams could not be loaded')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
     if (authLoading) return
@@ -70,19 +96,7 @@ export default function UserTeamsPage() {
       return
     }
     void load()
-  }, [authLoading, router, user])
-
-  const load = async () => {
-    setLoading(true)
-    try {
-      setCohorts(await fetchUserTeamCohorts())
-    } catch (error) {
-      console.error(error)
-      toast.error('Failed to load teams')
-    } finally {
-      setLoading(false)
-    }
-  }
+  }, [authLoading, load, router, user])
 
   const createTeam = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -115,7 +129,7 @@ export default function UserTeamsPage() {
 
   const totals = useMemo(() => ({
     teams: cohorts.length,
-    members: cohorts.reduce((sum, cohort) => sum + (cohort.member_count ?? 0), 0),
+    managed: cohorts.filter((cohort) => cohort.can_manage).length,
   }), [cohorts])
 
   if (authLoading) return <PageLoader label="Loading teams" />
@@ -132,6 +146,7 @@ export default function UserTeamsPage() {
     <SubmissionsPageShell>
       <SubmissionsHero
         title="My teams"
+        description="Open teams you manage or have joined from one place."
         actions={(
           <Button type="button" onClick={() => setShowCreateModal(true)}>
             <Plus className="size-4" />
@@ -143,15 +158,34 @@ export default function UserTeamsPage() {
           columnsClassName="grid-cols-2"
           items={[
             { label: 'Teams', value: totals.teams },
-            { label: 'Members', value: totals.members },
+            { label: 'Managed by you', value: totals.managed },
           ]}
         />
       </SubmissionsHero>
 
+      {loadError ? (
+        <div className="flex flex-col gap-4 rounded-[22px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-[#4d3d00] sm:flex-row sm:items-center sm:justify-between" role="alert">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+            <div>
+              <p className="text-sm font-black">Teams could not be loaded</p>
+              <p className="mt-1 text-sm font-semibold">{loadError}</p>
+            </div>
+          </div>
+          <Button type="button" variant="outline" size="sm" className="min-h-10 bg-white" onClick={() => void load()}>
+            <RefreshCw className="size-4" />
+            Try again
+          </Button>
+        </div>
+      ) : null}
+
       <section>
-        {cohorts.length === 0 ? (
+        {!loadError && cohorts.length === 0 ? (
           <div className="rounded-[30px] border border-dashed border-[rgba(14,15,12,0.18)] bg-white px-6 py-12 text-center">
             <h2 className="text-xl font-black">No teams yet</h2>
+            <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-6 text-[#454745]">
+              Create a team for shared submissions, or accept an invitation to join an existing team.
+            </p>
             <div className="mt-5">
               <Button type="button" onClick={() => setShowCreateModal(true)}>
                 <Plus className="size-4" />

@@ -3,8 +3,7 @@ import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
 import { getAdminCohortIds } from '@/lib/workspace/cohort-utils'
 
-// GET /api/cohorts — list all cohorts with member counts + admin profile
-// super_admin: sees all cohorts; admin: RLS scopes to their own cohort automatically
+// GET /api/cohorts — list every team the requester manages or has joined.
 export async function GET(request: NextRequest) {
   const auth = await requireAuth(request)
   if ('response' in auth) return auth.response
@@ -23,73 +22,119 @@ export async function GET(request: NextRequest) {
     const role = normalizeAppRole(profile.role)
     const { searchParams } = new URL(request.url)
     const status = searchParams.get('status') ?? 'active'
+    const includeMemberships = searchParams.get('scope') === 'accessible'
 
-  let query = auth.supabase
-    .from('cohorts')
-    .select(`
-      cohort_id,
-      name,
-      description,
-      program_type,
-      status,
-      created_by,
-      admin_user_id,
-      evaluation_mode_policy,
-      locked_evaluation_mode,
-      submission_opens_at,
-      submission_closes_at,
-      created_at,
-      updated_at
-    `)
-    .order('created_at', { ascending: false })
+    let managedCohortIds: string[] | null = null
+    const membershipRoles = new Map<string, string>()
 
-  if (status !== 'all') {
-    query = query.eq('status', status)
-  }
+    if (role !== 'super_admin') {
+      const [managedIds, membershipsResult] = await Promise.all([
+        getAdminCohortIds(auth.user.id, role, auth.supabase),
+        includeMemberships
+          ? auth.supabase
+              .from('cohort_members')
+              .select('cohort_id, role')
+              .eq('user_id', auth.user.id)
+          : Promise.resolve({ data: [], error: null }),
+      ])
 
-  if (role !== 'super_admin') {
-    const cohortIds = await getAdminCohortIds(auth.user.id, role, auth.supabase)
-    if (!cohortIds?.length) {
-      return NextResponse.json({ cohorts: [] })
-    }
-    query = query.in('cohort_id', cohortIds)
-  }
+      if (membershipsResult.error) {
+        console.error('[GET /api/cohorts memberships]', membershipsResult.error)
+        return NextResponse.json({ error: 'Failed to load team memberships' }, { status: 500 })
+      }
 
-  const { data, error } = await query
-
-  if (error) {
-    console.error('[GET /api/cohorts]', error)
-    return NextResponse.json({ cohorts: [] })
-  }
-
-  const rows = data ?? []
-  const cohortIds = rows.map((row) => row.cohort_id).filter(Boolean)
-  const memberCounts = new Map<string, number>()
-
-  if (cohortIds.length > 0) {
-    const { data: members, error: membersError } = await auth.supabase
-      .from('cohort_members')
-      .select('cohort_id')
-      .in('cohort_id', cohortIds)
-
-    if (membersError) {
-      console.error('[GET /api/cohorts member counts]', membersError)
-    } else {
-      for (const member of members ?? []) {
-        memberCounts.set(member.cohort_id, (memberCounts.get(member.cohort_id) ?? 0) + 1)
+      managedCohortIds = managedIds ?? []
+      for (const membership of membershipsResult.data ?? []) {
+        if (membership.cohort_id && !membershipRoles.has(membership.cohort_id)) {
+          membershipRoles.set(membership.cohort_id, membership.role)
+        }
       }
     }
-  }
 
-  const cohorts = rows.map((row) => ({
-    ...row,
-    member_count: memberCounts.get(row.cohort_id) ?? 0,
-  }))
+    const accessibleCohortIds = role === 'super_admin'
+      ? null
+      : Array.from(new Set([
+          ...(managedCohortIds ?? []),
+          ...membershipRoles.keys(),
+        ]))
 
-  return NextResponse.json({ cohorts })
+    if (accessibleCohortIds?.length === 0) {
+      return NextResponse.json({ cohorts: [] })
+    }
+
+    const readDb = createServiceRoleClient() ?? auth.supabase
+    let query = readDb
+      .from('cohorts')
+      .select(`
+        cohort_id,
+        name,
+        description,
+        program_type,
+        status,
+        created_by,
+        admin_user_id,
+        evaluation_mode_policy,
+        locked_evaluation_mode,
+        submission_opens_at,
+        submission_closes_at,
+        created_at,
+        updated_at
+      `)
+      .order('created_at', { ascending: false })
+
+    if (status !== 'all') {
+      query = query.eq('status', status)
+    }
+
+    if (accessibleCohortIds) {
+      query = query.in('cohort_id', accessibleCohortIds)
+    }
+
+    const { data, error } = await query
+
+    if (error) {
+      console.error('[GET /api/cohorts]', error)
+      return NextResponse.json({ error: 'Failed to load teams' }, { status: 500 })
+    }
+
+    const rows = data ?? []
+    const cohortIds = rows.map((row) => row.cohort_id).filter(Boolean)
+    const memberCounts = new Map<string, number>()
+
+    if (cohortIds.length > 0) {
+      const { data: members, error: membersError } = await readDb
+        .from('cohort_members')
+        .select('cohort_id')
+        .in('cohort_id', cohortIds)
+
+      if (membersError) {
+        console.error('[GET /api/cohorts member counts]', membersError)
+      } else {
+        for (const member of members ?? []) {
+          memberCounts.set(member.cohort_id, (memberCounts.get(member.cohort_id) ?? 0) + 1)
+        }
+      }
+    }
+
+    const managedIds = new Set(managedCohortIds ?? [])
+    const cohorts = rows.map((row) => {
+      const canManage = role === 'super_admin' || managedIds.has(row.cohort_id)
+      return {
+        ...row,
+        member_count: memberCounts.get(row.cohort_id) ?? 0,
+        can_manage: canManage,
+        access_role: role === 'super_admin'
+          ? 'super_admin'
+          : canManage
+            ? 'team_admin'
+            : membershipRoles.get(row.cohort_id) ?? 'member',
+      }
+    })
+
+    return NextResponse.json({ cohorts })
   } catch (error) {
     console.error('[GET /api/cohorts]', error)
-    return NextResponse.json({ cohorts: [] })
+    return NextResponse.json({ error: 'Failed to load teams' }, { status: 500 })
   }
 }
 

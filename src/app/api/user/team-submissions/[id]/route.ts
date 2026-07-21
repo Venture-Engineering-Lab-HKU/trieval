@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireRole, adminRoles } from '@/lib/server-auth'
-import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
+import { getCohortUserAccess } from '@/lib/workspace/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
 import { formatJudgeDisplayName } from '@/lib/evaluation/judge-utils'
 import type { EvaluationMetric } from '@/lib/types'
@@ -233,9 +233,9 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, adminRoles())
+  const auth = await requireRole(request, ['user', 'entrepreneur', 'evaluator', ...adminRoles()])
   if ('response' in auth) return auth.response
-  const db = auth.supabase
+  const db = createServiceRoleClient() ?? auth.supabase
 
   try {
     const { id: deckId } = await params
@@ -251,8 +251,8 @@ export async function GET(
     }
 
     if (auth.role !== 'super_admin' && deck.cohort_id) {
-      const owned = await assertCohortOwnership(deck.cohort_id, auth.user.id, db)
-      if (!owned) {
+      const access = await getCohortUserAccess(deck.cohort_id, auth.user.id, auth.supabase)
+      if (!access.canRead) {
         return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
       }
     }

@@ -2,18 +2,21 @@
 
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, Download } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Download, LockKeyhole, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { authFetch } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import type { TeamSettingsCohort } from '@/components/teams/team-settings-panel'
 
-export type TeamSection = 'analysis' | 'submissions' | 'members' | 'settings'
+export type TeamSection = 'overview' | 'submissions' | 'analysis' | 'members' | 'settings'
 
 export type CohortDetail = TeamSettingsCohort & {
   description?: string | null
   member_count?: number
+  access_role?: 'super_admin' | 'team_admin' | 'entrepreneur' | 'evaluator' | 'member' | null
+  can_manage?: boolean
 }
 
 export type AnalyticsSummary = {
@@ -82,11 +85,20 @@ export type Member = {
 }
 
 const sections: Array<{ key: TeamSection; label: string; href: (id: string) => string }> = [
-  { key: 'analysis', label: 'Analysis', href: (id) => `/user/teams/${id}` },
+  { key: 'overview', label: 'Overview', href: (id) => `/user/teams/${id}` },
   { key: 'submissions', label: 'Submissions', href: (id) => `/user/teams/${id}/submissions` },
+  { key: 'analysis', label: 'Analysis', href: (id) => `/user/teams/${id}/analysis` },
   { key: 'members', label: 'People', href: (id) => `/user/teams/${id}/members` },
   { key: 'settings', label: 'Setup', href: (id) => `/user/teams/${id}/settings` },
 ]
+
+function accessLabel(cohort: CohortDetail) {
+  if (cohort.access_role === 'super_admin') return 'System admin'
+  if (cohort.can_manage || cohort.access_role === 'team_admin') return 'Manager'
+  if (cohort.access_role === 'evaluator') return 'Evaluator'
+  if (cohort.access_role === 'entrepreneur') return 'Submitter'
+  return 'Member'
+}
 
 export function TeamDetailShell({
   cohort,
@@ -99,27 +111,42 @@ export function TeamDetailShell({
   actions?: ReactNode
   children: ReactNode
 }) {
+  const visibleSections = cohort.can_manage
+    ? sections
+    : sections.filter((section) => section.key === 'overview' || section.key === 'submissions')
+
   return (
     <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
       <main className="mx-auto w-full max-w-[1540px] space-y-4">
-        <header className="rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white px-3 py-3">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <Link
-                href="/user/teams"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[rgba(14,15,12,0.14)] bg-white text-[#0e0f0c] transition hover:scale-[1.05] hover:bg-[#e2f6d5]"
-                aria-label="Back to my teams"
-              >
-                <ArrowLeft className="size-4" />
-              </Link>
-              <div className="min-w-0 text-sm font-black text-[#454745]">
-                <span className="hidden sm:inline">My teams / </span>
-                <span className="truncate text-[#0e0f0c]">{cohort.name}</span>
+        <header className="rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 items-center gap-3">
+                <Link
+                  href="/user/teams"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[rgba(14,15,12,0.14)] bg-white text-[#0e0f0c] transition hover:scale-[1.05] hover:bg-[#e2f6d5]"
+                  aria-label="Back to my teams"
+                >
+                  <ArrowLeft className="size-4" />
+                </Link>
+                <div className="min-w-0">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <h1 className="truncate text-xl font-black tracking-[-0.025em] text-[#0e0f0c]">{cohort.name}</h1>
+                    <span className="inline-flex rounded-full bg-[#e2f6d5] px-2.5 py-1 text-[11px] font-black text-[#163300]">
+                      {accessLabel(cohort)}
+                    </span>
+                  </div>
+                  {cohort.description?.trim() ? (
+                    <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#545752]">{cohort.description}</p>
+                  ) : null}
+                </div>
               </div>
+
+              {actions ? <div className="flex flex-wrap justify-start gap-2 lg:justify-end">{actions}</div> : null}
             </div>
 
-            <nav className="flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#f2f4ee] p-1">
-              {sections.map((section) => (
+            <nav className="flex max-w-full items-center gap-1 overflow-x-auto rounded-[16px] bg-[#f2f4ee] p-1" aria-label="Team navigation">
+              {visibleSections.map((section) => (
                 <Link
                   key={section.key}
                   href={section.href(cohort.cohort_id)}
@@ -135,8 +162,6 @@ export function TeamDetailShell({
                 </Link>
               ))}
             </nav>
-
-            {actions ? <div className="flex flex-wrap justify-start gap-2 lg:justify-end">{actions}</div> : <div className="hidden lg:block" />}
           </div>
         </header>
         {children}
@@ -155,7 +180,7 @@ export function SectionHeader({
   actions?: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-3 px-1 py-2 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         <h1 className="truncate text-[1.75rem] font-black leading-none tracking-[-0.035em] md:text-[2.15rem]" title={title}>{title}</h1>
         {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
@@ -245,6 +270,24 @@ export function EmptyState({ message }: { message: string }) {
   )
 }
 
+export function TeamDataError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div className="flex flex-col gap-4 rounded-[20px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-[#4d3d00] sm:flex-row sm:items-center sm:justify-between" role="alert">
+      <div className="flex items-start gap-3">
+        <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+        <div>
+          <p className="text-sm font-black">This information could not be loaded</p>
+          <p className="mt-1 text-sm font-semibold">{message}</p>
+        </div>
+      </div>
+      <Button type="button" variant="outline" size="sm" className="min-h-10 bg-white" onClick={onRetry}>
+        <RefreshCw className="size-4" />
+        Try again
+      </Button>
+    </div>
+  )
+}
+
 export function ExportCsvButton({ cohortId }: { cohortId: string }) {
   const [exporting, setExporting] = useState(false)
 
@@ -281,21 +324,64 @@ export function ExportCsvButton({ cohortId }: { cohortId: string }) {
   )
 }
 
-export function TeamNotFound() {
+export function TeamNotFound({
+  message = 'This team could not be opened.',
+  onRetry,
+}: {
+  message?: string
+  onRetry?: () => void
+}) {
   return (
     <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c]">
       <main className="mx-auto w-full max-w-[960px]">
         <Panel>
           <div className="py-10 text-center">
-            <h1 className="text-2xl font-black">Team not found</h1>
-            <p className="mt-2 text-sm font-semibold text-[#454745]">This team could not be opened.</p>
-            <Button asChild className="mt-5">
-              <Link href="/user/teams">Back to my teams</Link>
-            </Button>
+            <h1 className="text-2xl font-black">Unable to open team</h1>
+            <p className="mt-2 text-sm font-semibold text-[#454745]">{message}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {onRetry ? (
+                <Button type="button" variant="outline" onClick={onRetry}>
+                  <RefreshCw className="size-4" />
+                  Try again
+                </Button>
+              ) : null}
+              <Button asChild>
+                <Link href="/user/teams">Back to my teams</Link>
+              </Button>
+            </div>
           </div>
         </Panel>
       </main>
     </div>
+  )
+}
+
+export function TeamManagerOnly({ cohort }: { cohort: CohortDetail }) {
+  return (
+    <TeamDetailShell cohort={cohort} active="overview">
+      <Panel>
+        <div className="py-10 text-center">
+          <div className="mx-auto grid size-12 place-items-center rounded-full bg-[#f2f4ee] text-[#454745]">
+            <LockKeyhole className="size-5" />
+          </div>
+          <h1 className="mt-4 text-2xl font-black">Manager access required</h1>
+          <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-6 text-[#454745]">
+            Team setup, people, and analytics are available to team managers. You can still open the overview and submissions.
+          </p>
+          <Button asChild className="mt-5">
+            <Link href={`/user/teams/${cohort.cohort_id}`}>Back to overview</Link>
+          </Button>
+        </div>
+      </Panel>
+    </TeamDetailShell>
+  )
+}
+
+export function TeamPageSkeleton({ label }: { label: string }) {
+  return (
+    <PageLoadingSkeleton label={label} maxWidthClassName="max-w-[1540px]" statCount={4} actionCount={1}>
+      <SkeletonPanel rows={3} />
+    </PageLoadingSkeleton>
   )
 }
 
@@ -316,7 +402,7 @@ export function formatDate(value?: string | null) {
 }
 
 export function roleLabel(role: string) {
-  if (role === 'entrepreneur') return 'Entrepreneur'
+  if (role === 'entrepreneur') return 'Submitter'
   if (role === 'evaluator') return 'Evaluator'
   return role
 }

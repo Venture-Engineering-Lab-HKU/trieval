@@ -6,17 +6,20 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   ArrowUpRight,
+  AlertTriangle,
   ClipboardCheck,
   FileText,
+  ListChecks,
   MessageCircle,
   Plus,
-  Settings,
+  RefreshCw,
   UserCheck,
   UsersRound,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
+import { isAdminTier } from '@/lib/auth'
 import { formatBranchStatus } from '@/lib/workspace/branches'
 import { PageLoader } from '@/components/layout/page-loader'
 import {
@@ -132,20 +135,29 @@ function asOne<T>(value: T | T[] | null | undefined): T | null {
   return Array.isArray(value) ? value[0] || null : value
 }
 
-async function fetchJson<T>(url: string, fallback: T): Promise<T> {
+type FetchResult<T> = {
+  value: T
+  ok: boolean
+}
+
+async function fetchJson<T>(url: string, fallback: T): Promise<FetchResult<T>> {
   try {
     const response = await authFetch(url)
-    if (!response.ok) return fallback
-    return response.json().catch(() => fallback) as Promise<T>
+    if (!response.ok) return { value: fallback, ok: false }
+    try {
+      return { value: await response.json() as T, ok: true }
+    } catch {
+      return { value: fallback, ok: false }
+    }
   } catch {
-    return fallback
+    return { value: fallback, ok: false }
   }
 }
 
 function teamNameFromReview(review: ReviewAssignment) {
   const deck = asOne(review.decks)
   const team = asOne(deck?.teams)
-  return team?.team_name || 'Assigned pitch'
+  return team?.team_name || 'Assigned submission'
 }
 
 function reviewActionLabel(status: ReviewAssignment['status']) {
@@ -223,10 +235,15 @@ function WorkItem({
 
 export default function UserWorkspacePage() {
   const router = useRouter()
-  const { loading: authLoading, user } = useAuth()
+  const { loading: authLoading, user, profile } = useAuth()
   const userId = user?.id ?? null
+  const isAdminUser = Boolean(
+    profile && (isAdminTier(profile.role) || profile.roles.some(isAdminTier))
+  )
   const [data, setData] = useState<DashboardData>(emptyDashboard)
   const [loading, setLoading] = useState(true)
+  const [loadWarning, setLoadWarning] = useState<string | null>(null)
+  const [reloadVersion, setReloadVersion] = useState(0)
   const [scoutOpen, setScoutOpen] = useState(false)
 
   useEffect(() => {
@@ -240,13 +257,16 @@ export default function UserWorkspacePage() {
 
     const load = async () => {
       setLoading(true)
+      setLoadWarning(null)
       try {
         const submissionsPromise = fetchJson<{ data?: SubmissionRow[] }>('/api/user/submissions', { data: [] })
         const reviewsPromise = fetchJson<{ data?: ReviewAssignment[] }>('/api/user/review-assignments?limit=6', { data: [] })
         const teamsPromise = fetchJson<{ cohorts?: TeamRow[] }>('/api/cohorts?status=active', { cohorts: [] })
         const membershipsPromise = fetchJson<{ teams?: TeamContext[] }>('/api/user/team-contexts', { teams: [] })
         const requestsPromise = fetchJson<{ data?: AssignmentRequest[] }>('/api/human-assignment-requests?status=pending', { data: [] })
-        const analyticsPromise = fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null)
+        const analyticsPromise: Promise<FetchResult<AnalyticsData | null>> = isAdminUser
+          ? fetchJson<AnalyticsData | null>('/api/admin/analytics?compact=1', null)
+          : Promise.resolve({ value: null, ok: true })
 
         const [
           submissionsPayload,
@@ -261,10 +281,12 @@ export default function UserWorkspacePage() {
         if (!mounted) return
         setData((current) => ({
           ...current,
-          submissions: submissionsPayload.data || [],
-          reviews: reviewsPayload.data || [],
-          memberships: membershipsPayload.teams || [],
+          submissions: submissionsPayload.value.data || [],
+          reviews: reviewsPayload.value.data || [],
+          memberships: membershipsPayload.value.teams || [],
         }))
+        let hadFailure = !submissionsPayload.ok || !reviewsPayload.ok || !membershipsPayload.ok
+        setLoadWarning(hadFailure ? 'Some workspace sections could not be loaded. Available information is shown below.' : null)
         setLoading(false)
 
         const [teamsPayload, requestsPayload, analyticsPayload] = await Promise.all([
@@ -276,10 +298,12 @@ export default function UserWorkspacePage() {
         if (!mounted) return
         setData((current) => ({
           ...current,
-          managedTeams: teamsPayload.cohorts || [],
-          pendingRequests: requestsPayload.data || [],
-          analytics: analyticsPayload,
+          managedTeams: teamsPayload.value.cohorts || [],
+          pendingRequests: requestsPayload.value.data || [],
+          analytics: analyticsPayload.value,
         }))
+        hadFailure = hadFailure || !teamsPayload.ok || !requestsPayload.ok || !analyticsPayload.ok
+        setLoadWarning(hadFailure ? 'Some workspace sections could not be loaded. Available information is shown below.' : null)
       } finally {
         if (mounted) setLoading(false)
       }
@@ -290,7 +314,7 @@ export default function UserWorkspacePage() {
     return () => {
       mounted = false
     }
-  }, [authLoading, router, userId])
+  }, [authLoading, isAdminUser, reloadVersion, router, userId])
 
   const stats = useMemo(() => {
     const versions = data.submissions.reduce((sum, item) => sum + item.branches.length, 0)
@@ -353,7 +377,7 @@ export default function UserWorkspacePage() {
         label="Loading workspace"
         maxWidthClassName="max-w-[1720px]"
         statCount={4}
-        actionCount={3}
+        actionCount={2}
       >
         <SkeletonCardGrid />
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
@@ -369,33 +393,19 @@ export default function UserWorkspacePage() {
       <SubmissionsHero
         eyebrow="Workspace"
         title="Your evaluation workspace"
-        description="Submissions, reviews, and team operations are organized by what you can actually do in the system."
+        description="Start a new submission, continue assigned reviews, or open a team from one clear starting point."
         actions={
-          <div className="flex flex-wrap gap-3">
-            <Link href="/user/new-submission">
-              <Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link href="/user/new-submission">
                 <Plus className="size-4" />
                 New submission
-              </Button>
-            </Link>
-            <Link href="/user/reviews">
-              <Button variant="outline">
-                <ClipboardCheck className="size-4" />
-                Reviews
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Button type="button" variant="outline" onClick={() => setScoutOpen(true)}>
               <MessageCircle className="size-4" />
               Ask Scout
             </Button>
-            {hasTeamAccess ? (
-              <Link href="/user/teams">
-                <Button variant="outline">
-                  <UsersRound className="size-4" />
-                  Teams
-                </Button>
-              </Link>
-            ) : null}
           </div>
         }
       >
@@ -410,10 +420,23 @@ export default function UserWorkspacePage() {
         />
       </SubmissionsHero>
 
+      {loadWarning ? (
+        <div className="flex flex-col gap-4 rounded-[22px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-[#4d3d00] sm:flex-row sm:items-center sm:justify-between" role="alert">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+            <p className="text-sm font-bold leading-6">{loadWarning}</p>
+          </div>
+          <Button type="button" variant="outline" size="sm" className="min-h-10 bg-white" onClick={() => setReloadVersion((version) => version + 1)}>
+            <RefreshCw className="size-4" />
+            Try again
+          </Button>
+        </div>
+      ) : null}
+
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <DashboardCard
           title="Submissions"
-          description="Track your pitch versions, reports, and evaluation state."
+          description="Track submitted materials, versions, reports, and evaluation progress."
           href="/user/submissions"
           icon={<FileText className="size-5" />}
         />
@@ -425,15 +448,15 @@ export default function UserWorkspacePage() {
         />
         <DashboardCard
           title="Teams"
-          description="Open team analytics, submissions, members, and team-specific settings."
+          description="Open team submissions, people, activity, and evaluation setup."
           href="/user/teams"
           icon={<UsersRound className="size-5" />}
         />
         <DashboardCard
-          title="Account"
-          description="Update your account details, security, and team membership context."
-          href="/user/settings"
-          icon={<Settings className="size-5" />}
+          title="Evaluation templates"
+          description="Choose how materials are scored, reviewed, and explained."
+          href="/user/evaluation-profiles"
+          icon={<ListChecks className="size-5" />}
         />
       </section>
 
@@ -449,10 +472,10 @@ export default function UserWorkspacePage() {
           {data.submissions.length === 0 ? (
             <SubmissionsEmptyState
               title="No submissions yet"
-              description="Create an independent or team submission to start an evaluation."
+              description="Add independent or team materials to start an evaluation."
               action={
                 <Link href="/user/new-submission" className="inline-flex">
-                  <Button>Create submission</Button>
+                  <Button>New submission</Button>
                 </Link>
               }
             />
@@ -487,7 +510,7 @@ export default function UserWorkspacePage() {
           {data.reviews.length === 0 ? (
             <SubmissionsEmptyState
               title="No review assignments"
-              description="Assigned reviews will appear here when a deck is routed to you."
+              description="Assigned reviews will appear here when materials are routed to you."
             />
           ) : (
             <div className="grid gap-3">
@@ -522,7 +545,7 @@ export default function UserWorkspacePage() {
           {!hasTeamAccess ? (
             <SubmissionsEmptyState
               title="No team context yet"
-              description="You can still create independent submissions. Team analytics and settings appear after you create or join a team."
+              description="You can still evaluate materials independently. Team activity and setup appear after you create or join a team."
             />
           ) : (
             <div className="grid gap-3">

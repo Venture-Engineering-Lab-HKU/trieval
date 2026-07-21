@@ -17,6 +17,7 @@ import { formatEvaluationMode } from '@/lib/workspace/branches'
 import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
 import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -42,6 +43,7 @@ import {
   safeFilePart,
 } from '@/components/submissions/submission-report-workspace'
 import type { BranchPayload, EvaluationReport } from '@/components/submissions/submission-report-workspace'
+import { useTeamWorkspace } from '../../_components/team-workspace-provider'
 
 type ReviewerOption = {
   reviewer_id: string
@@ -87,7 +89,9 @@ export default function UserTeamSubmissionDetailPage({
   params: Promise<{ id: string; deckId: string }>
 }) {
   const resolvedParams = use(params)
-  const { checking, authorized } = useRequireRole(['user', 'team_admin', 'admin', 'super_admin'])
+  const { checking, authorized } = useRequireRole(['user', 'entrepreneur', 'evaluator', 'team_admin', 'admin', 'super_admin'])
+  const { cohort } = useTeamWorkspace()
+  const canManageSubmission = Boolean(cohort?.can_manage)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
@@ -143,12 +147,12 @@ export default function UserTeamSubmissionDetailPage({
   }, [authorized, resolvedParams.deckId])
 
   useEffect(() => {
-    if (!authorized) return
+    if (!authorized || !canManageSubmission) return
     authFetch(`/api/user/reviewers?cohort_id=${encodeURIComponent(resolvedParams.id)}`)
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((payload) => setReviewers(payload.data || []))
       .catch(() => setReviewers([]))
-  }, [authorized, resolvedParams.id])
+  }, [authorized, canManageSubmission, resolvedParams.id])
 
   const selectedBranch = useMemo(
     () => branches.find((b) => b.branch_id === selectedBranchId) || branches[0] || null,
@@ -292,7 +296,7 @@ export default function UserTeamSubmissionDetailPage({
   }, [activeJobId, activeJob?.status])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 10) {
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
       toast.error('Choose exactly 3 judges')
       return
     }
@@ -380,7 +384,13 @@ export default function UserTeamSubmissionDetailPage({
 
   if (checking) return <PageLoader label="Opening submission" />
   if (!authorized) return null
-  if (loading) return <PageLoader label="Loading submission" />
+  if (loading) {
+    return (
+      <PageLoadingSkeleton label="Loading submission" maxWidthClassName="max-w-[1760px]" statCount={4} actionCount={3}>
+        <SkeletonPanel rows={4} />
+      </PageLoadingSkeleton>
+    )
+  }
 
   if (!submission) {
     return (
@@ -417,17 +427,19 @@ export default function UserTeamSubmissionDetailPage({
             <div className="flex shrink-0 flex-wrap gap-2">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
-                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
+                {isVideoUrl(selectedBranch) ? 'Video' : 'Material'}
               </Button>
               <Button variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
                 Versions
               </Button>
-              <Button variant="outline" onClick={() => setShowAddBranch(true)}>
-                <Plus className="size-4" />
-                New version
-              </Button>
-              {selectedBranch ? (
+              {canManageSubmission ? (
+                <Button variant="outline" onClick={() => setShowAddBranch(true)}>
+                  <Plus className="size-4" />
+                  New version
+                </Button>
+              ) : null}
+              {canManageSubmission && selectedBranch ? (
                 <Button
                   variant="destructive"
                   onClick={() => handleRemoveVersion(selectedBranch)}
@@ -437,7 +449,7 @@ export default function UserTeamSubmissionDetailPage({
                   {removingBranchId === selectedBranch.branch_id ? 'Removing...' : 'Remove version'}
                 </Button>
               ) : null}
-              {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
+              {canManageSubmission && selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
                 <Button
                   onClick={() => setShowEvaluationPanel(true)}
                   disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
@@ -446,7 +458,7 @@ export default function UserTeamSubmissionDetailPage({
                     ? 'Starting...'
                     : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}
                 </Button>
-              ) : selectedBranch?.requested_evaluation_mode === 'human' ? (
+              ) : canManageSubmission && selectedBranch?.requested_evaluation_mode === 'human' ? (
                 <Button variant="outline" disabled>Awaiting human review</Button>
               ) : null}
             </div>
@@ -576,11 +588,11 @@ function AddVersionPanel({
     <SubmissionDetailModal onClose={onCancel}>
       <div className="p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised pitch</h2>
+        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised version</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">Each version is tracked separately so you can compare results over time.</p>
         <form className="mt-7 space-y-5" onSubmit={onSubmit}>
           <SubmissionFormSection title="Version label" description="Name this revision clearly.">
-            <Input value={branchName} onChange={(e) => onNameChange(e.target.value)} placeholder="Investor revision, seed deck..." className="h-12 rounded-2xl px-4 text-sm font-semibold" />
+            <Input value={branchName} onChange={(e) => onNameChange(e.target.value)} placeholder="Updated evidence, final revision…" className="h-12 rounded-2xl px-4 text-sm font-semibold" />
           </SubmissionFormSection>
           <SubmissionFormSection title="What changed" description="Capture the main differences.">
             <Input value={branchNotes} onChange={(e) => onNotesChange(e.target.value)} placeholder="What did you improve or update?" className="h-12 rounded-2xl px-4 text-sm font-semibold" />

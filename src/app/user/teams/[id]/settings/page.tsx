@@ -1,19 +1,26 @@
 'use client'
 
-import { PageLoader } from '@/components/layout/page-loader'
 import { TeamSettingsPanel, type TeamSettingsCohort } from '@/components/teams/team-settings-panel'
-import { Panel, SectionHeader, TeamDetailShell, TeamNotFound } from '../_components/team-detail-ui'
+import {
+  Panel,
+  SectionHeader,
+  TeamDetailShell,
+  TeamManagerOnly,
+  TeamNotFound,
+  TeamPageSkeleton,
+} from '../_components/team-detail-ui'
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
 export default function TeamSettingsPage() {
-  const { cohort, cohortLoading, setCohort } = useTeamWorkspace()
+  const { cohort, cohortLoading, cohortError, loadCohort, setCohort } = useTeamWorkspace()
 
   const updateCohort = (updated: TeamSettingsCohort) => {
     setCohort((current) => current ? { ...current, ...updated } : current)
   }
 
-  if (cohortLoading) return <PageLoader label="Loading settings" />
-  if (!cohort) return <TeamNotFound />
+  if (cohortLoading) return <TeamPageSkeleton label="Loading team setup" />
+  if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
+  if (!cohort.can_manage) return <TeamManagerOnly cohort={cohort} />
 
   return (
     <TeamDetailShell cohort={cohort} active="settings">

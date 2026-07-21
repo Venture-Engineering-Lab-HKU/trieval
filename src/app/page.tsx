@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Gauge, Layers3, UsersRound } from 'lucide-react'
 import { useAuth } from '@/components/layout/auth-provider'
+import { PageLoader } from '@/components/layout/page-loader'
 import { ROLE_HOME_ROUTE } from '@/lib/auth'
 
 export default function HomePage() {
@@ -16,11 +17,7 @@ export default function HomePage() {
         : null
 
   if (loading) {
-    return (
-      <section className="flex min-h-screen items-center justify-center bg-[#fbfcf8]">
-        <p className="text-sm font-semibold text-[#163300]">Loading...</p>
-      </section>
-    )
+    return <PageLoader label="Opening TriEval" />
   }
 
   return (
@@ -45,11 +42,11 @@ export default function HomePage() {
           <main className="flex flex-1 items-center">
             <div className="w-full max-w-[820px] py-10">
               <h1 className="trieval-display max-w-5xl text-6xl sm:text-7xl lg:text-[7rem] xl:text-[8rem]">
-                Pitch evaluations you can defend.
+                Evaluations you can defend.
               </h1>
 
               <p className="mt-7 max-w-2xl text-xl font-semibold leading-8 text-[#454745] sm:text-2xl">
-                TriEval turns startup submissions into clear, rubric-backed decisions across AI review, human panels, and final selection.
+                TriEval turns documents, images, video, and other submissions into clear, rubric-backed decisions across AI review, human panels, and final selection.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -67,14 +64,14 @@ export default function HomePage() {
                       href="/auth/signup"
                       className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
                     >
-                      Start a submission
+                      Start an evaluation
                       <ArrowRight className="h-5 w-5" />
                     </Link>
                     <Link
                       href="/auth/login"
                       className="inline-flex items-center rounded-full border border-[rgba(14,15,12,0.16)] bg-white px-7 py-3.5 text-base font-black text-[#0e0f0c] transition-all hover:scale-[1.05] hover:bg-[#e2f6d5] active:scale-[0.95]"
                     >
-                      Sign In
+                      Sign in
                     </Link>
                   </>
                 )}
@@ -82,9 +79,9 @@ export default function HomePage() {
 
               <div className="mt-14 grid max-w-2xl gap-5 border-t border-[rgba(14,15,12,0.12)] pt-8 sm:grid-cols-3">
                 {[
-                  ['Upload', 'PDF and video pitches'],
-                  ['Review', 'AI and human panels'],
-                  ['Decide', 'Scores, reasons, exports'],
+                  ['Upload', 'Documents, images, and video'],
+                  ['Review', 'AI, human, or hybrid panels'],
+                  ['Decide', 'Scores, evidence, and exports'],
                 ].map(([label, text]) => (
                   <div key={label}>
                     <div className="text-lg font-black text-[#0e0f0c]">{label}</div>
@@ -129,7 +126,7 @@ function EvaluationReportPreview() {
           <div className="grid gap-6 p-6 sm:p-7 xl:p-8">
             <div className="flex items-start justify-between gap-5">
               <div>
-                <p className="text-sm font-bold text-[#454745]">Panel-ready report</p>
+                <p className="text-sm font-bold text-[#454745]">Panel-ready evaluation</p>
                 <h2 className="mt-2 text-4xl font-black leading-none text-[#0e0f0c]">
                   Clear signal,
                   <br />
@@ -152,7 +149,7 @@ function EvaluationReportPreview() {
               </div>
 
               <div className="flex min-w-0 flex-col justify-center gap-5">
-                <MetricBar label="Evidence strength" value="High" width="86%" />
+                <MetricBar label="Evidence quality" value="High" width="86%" />
                 <MetricBar label="Panel agreement" value="Strong" width="78%" />
               </div>
             </div>
@@ -164,7 +161,7 @@ function EvaluationReportPreview() {
                   Review panel
                 </div>
                 <p className="text-sm font-semibold leading-6 text-[#454745]">
-                  AI scoring and human comments are merged into one defensible view.
+                  AI scoring and human feedback are merged into one defensible view.
                 </p>
               </div>
 

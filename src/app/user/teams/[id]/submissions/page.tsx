@@ -2,9 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, FilePlus2 } from 'lucide-react'
 import { formatVersionName } from '@/lib/versions/version-format'
-import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
 import {
   EmptyState,
@@ -13,13 +12,14 @@ import {
   Panel,
   SectionHeader,
   StatePill,
+  TeamDataError,
   TeamDetailShell,
   TeamNotFound,
+  TeamPageSkeleton,
   deckMaterialLabel,
   deckTeamName,
   formatDate,
   formatScore,
-  pitchVideoStatus,
   reviewModeLabel,
   submissionStatusLabel,
   submissionStatusTone,
@@ -27,153 +27,133 @@ import {
 import { useTeamWorkspace } from '../_components/team-workspace-provider'
 
 export default function TeamSubmissionsPage() {
-  const { cohort, cohortLoading, submissions, submissionsLoading, members, loadSubmissions, loadMembers } = useTeamWorkspace()
+  const {
+    cohort,
+    cohortLoading,
+    cohortError,
+    submissions,
+    submissionsLoading,
+    submissionsError,
+    loadCohort,
+    loadSubmissions,
+  } = useTeamWorkspace()
 
   useEffect(() => {
     void loadSubmissions()
-    void loadMembers()
-  }, [loadMembers, loadSubmissions])
+  }, [loadSubmissions])
 
   const summary = useMemo(() => {
-    const reportReady = submissions.filter((deck) => deck.status === 'completed' || typeof deck.average_score === 'number').length
-    const assigned = submissions.filter((deck) => deck.status === 'assigned').length
-    const evaluating = submissions.filter((deck) => deck.status === 'evaluating').length
-    const missingVideos = submissions.filter((deck) => pitchVideoStatus(deck) === 'missing').length
-    const failed = submissions.filter((deck) => deck.status === 'failed').length
-    return { total: submissions.length, reportReady, assigned, evaluating, missingVideos, failed }
+    const reportReady = submissions.filter((submission) => (
+      submission.status === 'completed' || typeof submission.average_score === 'number'
+    )).length
+    const inProgress = submissions.filter((submission) => (
+      submission.status === 'assigned' || submission.status === 'evaluating'
+    )).length
+    const failed = submissions.filter((submission) => submission.status === 'failed').length
+    return { total: submissions.length, reportReady, inProgress, failed }
   }, [submissions])
 
-  const entrepreneurEmails = useMemo(() => (
-    members
-      .filter((member) => member.role === 'entrepreneur')
-      .map((member) => member.profiles?.email)
-      .filter((email): email is string => Boolean(email))
-  ), [members])
-
-  const missingUrlMailto = useMemo(() => {
-    if (!cohort || summary.missingVideos === 0 || entrepreneurEmails.length === 0) return null
-    const subject = encodeURIComponent(`Pitch video URL needed for ${cohort.name}`)
-    const body = encodeURIComponent([
-      `Hello,`,
-      ``,
-      `Please submit the YouTube URL for your pitch video for ${cohort.name}.`,
-      `We are missing pitch video URLs for ${summary.missingVideos} submission${summary.missingVideos === 1 ? '' : 's'}.`,
-      ``,
-      `Thank you.`,
-    ].join('\n'))
-    return `mailto:${entrepreneurEmails.join(',')}?subject=${subject}&body=${body}`
-  }, [cohort, entrepreneurEmails, summary.missingVideos])
-
-  if (cohortLoading) return <PageLoader label="Loading submissions" />
-  if (!cohort) return <TeamNotFound />
+  if (cohortLoading) return <TeamPageSkeleton label="Loading team submissions" />
+  if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
 
   return (
     <TeamDetailShell
       cohort={cohort}
       active="submissions"
       actions={
-        <>
-          {missingUrlMailto ? (
-            <Button asChild>
-              <a href={missingUrlMailto}>
-                <Mail className="size-4" />
-                Email missing URLs
-              </a>
-            </Button>
-          ) : null}
-          <ExportCsvButton cohortId={cohort.cohort_id} />
-        </>
+        <div className="flex flex-wrap gap-2">
+          {cohort.can_manage ? <ExportCsvButton cohortId={cohort.cohort_id} /> : null}
+          <Button asChild>
+            <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
+              <FilePlus2 className="size-4" />
+              New submission
+            </Link>
+          </Button>
+        </div>
       }
     >
       <SectionHeader
         title="Submissions"
-        description="Deck files, pitch video coverage, evaluation status, and report availability."
+        description="Documents, images, videos, and other submitted materials with their evaluation progress."
       />
-      {submissionsLoading && submissions.length === 0 ? <EmptyState message="Loading submissions..." /> : null}
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <MetricTile label="Submitted" value={summary.total} detail="Deck rows" tone="accent" />
-        <MetricTile label="Video missing" value={summary.missingVideos} detail="Pitch URL not attached" />
-        <MetricTile label="Assigned" value={summary.assigned} detail="Waiting evaluation" />
-        <MetricTile label="Evaluating" value={summary.evaluating} detail="In progress" />
-        <MetricTile label="Reports" value={summary.reportReady} detail="Report available" />
-        <MetricTile label="Failed" value={summary.failed} detail="Needs attention" />
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricTile label="Submissions" value={summary.total} detail="All materials" tone="accent" />
+        <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
+        <MetricTile label="Reports ready" value={summary.reportReady} detail="Results available" />
+        <MetricTile label="Needs attention" value={summary.failed} detail="Failed evaluations" />
       </section>
 
-      <Panel>
-        {submissions.length === 0 ? (
-          <EmptyState message="No submissions yet." />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] border-separate border-spacing-y-2">
-              <thead>
-                <tr className="text-left text-[11px] font-black uppercase text-[#454745]">
-                  <th className="px-3 py-1">Team</th>
-                  <th className="px-3 py-1">Material</th>
-                  <th className="px-3 py-1">Pitch video</th>
-                  <th className="px-3 py-1">Review status</th>
-                  <th className="px-3 py-1">Mode</th>
-                  <th className="px-3 py-1">Report</th>
-                  <th className="px-3 py-1">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {submissions.map((deck) => {
-                  const videoSubmitted = pitchVideoStatus(deck) === 'submitted'
+      {submissionsError ? (
+        <TeamDataError message={submissionsError} onRetry={() => void loadSubmissions(true)} />
+      ) : null}
 
-                  return (
-                    <tr key={deck.deck_id} className="bg-[#fbfcf8] text-sm font-bold">
-                      <td className="rounded-l-[16px] px-3 py-3 font-black">{deckTeamName(deck)}</td>
-                      <td className="px-3 py-3">
-                        {deckMaterialLabel(deck)}
-                        <span className="block text-xs font-semibold text-[#454745]">
-                          {formatVersionName(deck.branch_name, deck.branch_order)}
-                        </span>
-                      </td>
-                      <td className="px-3 py-3">
-                        {videoSubmitted && deck.pitch_video_url ? (
-                          <a href={deck.pitch_video_url} target="_blank" rel="noreferrer" className="font-black text-[#163300] hover:text-[#0e0f0c]">
-                            Submitted
-                          </a>
-                        ) : (
-                          <StatePill tone={videoSubmitted ? 'good' : 'warn'}>{videoSubmitted ? 'Submitted' : 'Missing'}</StatePill>
-                        )}
-                      </td>
-                      <td className="px-3 py-3">
-                        <StatePill tone={submissionStatusTone(deck.status)}>{submissionStatusLabel(deck.status)}</StatePill>
-                      </td>
-                      <td className="px-3 py-3">{reviewModeLabel(deck.requested_evaluation_mode)}</td>
-                      <td className="px-3 py-3">
-                        {typeof deck.average_score === 'number'
-                          ? `${formatScore(deck.average_score)} / ${deck.scale_max ?? 10}`
-                          : '-'}
-                        {deck.evaluation_count ? (
-                          <span className="block text-xs font-semibold text-[#454745]">{deck.evaluation_count} evaluations</span>
-                        ) : null}
-                      </td>
-                      <td className="rounded-r-[16px] px-3 py-3">
-                        <Link
-                          href={`/user/teams/${cohort.cohort_id}/submissions/${deck.deck_id}`}
-                          className="grid size-9 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
-                          aria-label="Open report"
-                        >
-                          <ArrowUpRight className="size-4" />
-                        </Link>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+      <Panel>
+        {submissionsLoading && submissions.length === 0 ? (
+          <EmptyState message="Loading submissions…" />
+        ) : submissions.length === 0 ? (
+          <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] p-8 text-center">
+            <h2 className="text-xl font-black">No submissions yet</h2>
+            <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-6 text-[#454745]">
+              Start a submission to evaluate a document, image, video, or other supported material.
+            </p>
+            <Button asChild className="mt-4">
+              <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
+                <FilePlus2 className="size-4" />
+                New submission
+              </Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="grid gap-3">
+            {submissions.map((submission) => (
+              <article
+                key={submission.deck_id}
+                className="grid gap-4 rounded-[20px] bg-[#fbfcf8] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center xl:grid-cols-[minmax(0,1.2fr)_150px_150px_150px_90px_auto]"
+              >
+                <div className="min-w-0">
+                  <h2 className="truncate text-sm font-black">{deckTeamName(submission)}</h2>
+                  <p className="mt-1 text-xs font-semibold text-[#454745]">
+                    {deckMaterialLabel(submission)} · {formatVersionName(submission.branch_name, submission.branch_order)} · Added {formatDate(submission.created_at)}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wide text-[#6b6f68]">Status</div>
+                  <StatePill tone={submissionStatusTone(submission.status)}>
+                    {submissionStatusLabel(submission.status)}
+                  </StatePill>
+                </div>
+
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wide text-[#6b6f68]">Review mode</div>
+                  <div className="mt-1 text-sm font-black">{reviewModeLabel(submission.requested_evaluation_mode)}</div>
+                </div>
+
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wide text-[#6b6f68]">Result</div>
+                  <div className="mt-1 text-sm font-black">
+                    {typeof submission.average_score === 'number'
+                      ? `${formatScore(submission.average_score)} / ${submission.scale_max ?? 10}`
+                      : 'Not ready'}
+                  </div>
+                </div>
+
+                <div className="hidden xl:block">
+                  <div className="text-[10px] font-black uppercase tracking-wide text-[#6b6f68]">Reviews</div>
+                  <div className="mt-1 text-sm font-black">{submission.evaluation_count ?? 0}</div>
+                </div>
+
+                <Button asChild size="icon" className="justify-self-start sm:justify-self-end" aria-label="Open submission">
+                  <Link href={`/user/teams/${cohort.cohort_id}/submissions/${submission.deck_id}`}>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Button>
+              </article>
+            ))}
           </div>
         )}
       </Panel>
-
-      {submissions.length > 0 ? (
-        <p className="text-xs font-semibold text-[#454745]">
-          Last updated from submission and report records on {formatDate(new Date().toISOString())}.
-        </p>
-      ) : null}
     </TeamDetailShell>
   )
 }

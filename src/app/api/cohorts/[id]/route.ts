@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth, requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth, requireRole } from '@/lib/server-auth'
 import { normalizeAppRole } from '@/lib/auth'
-import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { assertCohortOwnership, getCohortUserAccess } from '@/lib/workspace/cohort-utils'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -22,12 +22,16 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   }
 
   const role = normalizeAppRole(profile.role)
-  if (role !== 'super_admin') {
-    const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
-    if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const access = role === 'super_admin'
+    ? { canRead: true, canManage: true, role: 'super_admin' as const }
+    : await getCohortUserAccess(id, auth.user.id, auth.supabase)
+
+  if (!access.canRead) {
+    return NextResponse.json({ error: 'You do not have access to this team' }, { status: 403 })
   }
 
-  const { data, error } = await auth.supabase
+  const readDb = createServiceRoleClient() ?? auth.supabase
+  const { data, error } = await readDb
     .from('cohorts')
     .select(`
       cohort_id,
@@ -50,7 +54,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     .single()
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: error.code === 'PGRST116' ? 404 : 500 })
+    const notFound = error.code === 'PGRST116'
+    return NextResponse.json(
+      { error: notFound ? 'Team not found' : 'Failed to load team' },
+      { status: notFound ? 404 : 500 }
+    )
   }
 
   const cohort = {
@@ -58,6 +66,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     member_count: Array.isArray((data as Record<string, unknown>).member_count)
       ? ((data as Record<string, unknown>).member_count as { count: number }[])[0]?.count ?? 0
       : 0,
+    access_role: access.role,
+    can_manage: access.canManage,
   }
 
   return NextResponse.json({ cohort })

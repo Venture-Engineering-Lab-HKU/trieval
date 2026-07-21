@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { AlertCircle, ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
+import { AuthFormSurface, AuthPageShell } from '@/components/layout/auth-page-shell'
+import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -17,81 +19,128 @@ export default function LoginPage() {
   const { user, profile, loading } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!loading && user && profile?.role) {
-      router.replace(ROLE_HOME_ROUTE[profile.role])
-    }
-  }, [loading, profile?.role, router, user])
+    if (loading || !user || !profile?.role) return
+
+    const destination = profile.role === 'super_admin'
+      ? ROLE_HOME_ROUTE.super_admin
+      : profile.active_role
+        ? ROLE_HOME_ROUTE[profile.active_role]
+        : ROLE_HOME_ROUTE[profile.role]
+
+    router.replace(destination)
+  }, [loading, profile?.active_role, profile?.role, router, user])
 
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSubmitting(true)
+    setErrorMessage(null)
+
     try {
       const { error } = await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim(),
         password,
       })
 
       if (error) throw error
-      toast.success('Logged in successfully')
+      toast.success('Signed in successfully')
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to login'
+      const message = error instanceof Error ? error.message : 'Unable to sign in'
+      setErrorMessage(message)
       toast.error(message)
     } finally {
       setSubmitting(false)
     }
   }
 
+  if (loading || (user && profile?.role)) {
+    return <PageLoader label={user ? 'Opening workspace' : 'Opening sign in'} />
+  }
+
   return (
-    <div className="trieval-page flex items-center justify-center">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <p className="trieval-pill w-fit">TriEval</p>
-          <CardTitle className="mt-4 text-3xl font-black">Sign in</CardTitle>
-          <CardDescription>Sign in to access your role workspace.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form className="space-y-4" onSubmit={handleLogin}>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+    <AuthPageShell
+      eyebrow="Evaluation workspace"
+      title="Return to the decisions that matter."
+      description="Continue evaluating materials, coordinating reviewers, and turning evidence into clear next steps."
+    >
+      <AuthFormSurface
+        eyebrow="Welcome back"
+        title="Sign in"
+        description="Use the email and password connected to your TriEval workspace."
+        footer={(
+          <p>
+            New to TriEval?{' '}
+            <Link href="/auth/signup" className="font-black text-[#163300] underline-offset-4 hover:underline">
+              Create an account
+            </Link>
+          </p>
+        )}
+      >
+        <form className="space-y-5" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
+          {errorMessage ? (
+            <div id="login-error" role="alert" className="flex gap-3 rounded-[18px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
+              <AlertCircle className="mt-0.5 size-5 shrink-0" />
+              <span>{errorMessage}</span>
+            </div>
+          ) : null}
+
+          <div className="space-y-2">
+            <Label htmlFor="email" className="font-black text-[#454745]">Email address</Label>
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#71756f]" />
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
+                autoComplete="email"
+                autoCapitalize="none"
+                inputMode="email"
+                placeholder="you@example.com"
+                className="h-14 rounded-[18px] pl-12 pr-4 text-base font-semibold"
+                aria-invalid={Boolean(errorMessage)}
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password" className="font-black text-[#454745]">Password</Label>
+            <div className="relative">
+              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#71756f]" />
               <Input
                 id="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                className="h-14 rounded-[18px] pl-12 pr-14 text-base font-semibold"
+                aria-invalid={Boolean(errorMessage)}
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="absolute right-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#545752] transition hover:bg-[#e2f6d5] hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe870]"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+              </button>
             </div>
+          </div>
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={submitting}
-            >
-              {submitting ? 'Signing in...' : 'Sign In'}
-            </Button>
-          </form>
-
-          <p className="text-sm text-gray-600 mt-4">
-            Don&apos;t have an account?{' '}
-            <Link href="/auth/signup" className="font-semibold text-[#163300] hover:underline">
-              Create one
-            </Link>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+          <Button type="submit" size="lg" className="mt-2 w-full" disabled={submitting}>
+            {submitting ? <BranchLoaderIcon sizeClassName="size-5" /> : <ArrowRight className="size-5" />}
+            {submitting ? 'Signing in' : 'Open workspace'}
+          </Button>
+        </form>
+      </AuthFormSurface>
+    </AuthPageShell>
   )
 }

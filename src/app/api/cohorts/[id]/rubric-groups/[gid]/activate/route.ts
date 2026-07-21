@@ -15,7 +15,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
   const { id, gid } = await params
 
-  if (auth.role === 'admin') {
+  if (auth.role !== 'super_admin') {
     const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
     if (!owned) {
       return NextResponse.json({ error: 'Forbidden: cohort not assigned to you' }, { status: 403 })

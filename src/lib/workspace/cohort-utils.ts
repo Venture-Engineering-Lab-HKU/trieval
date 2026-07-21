@@ -120,6 +120,55 @@ export async function assertCohortOwnership(
   return !!adminMembership
 }
 
+export type CohortAccessRole = 'team_admin' | 'entrepreneur' | 'evaluator' | 'member'
+
+export type CohortUserAccess = {
+  canRead: boolean
+  canManage: boolean
+  role: CohortAccessRole | null
+}
+
+/**
+ * Resolves access for user-facing team workspaces. Management and ordinary
+ * membership are intentionally separate so read access never grants settings,
+ * invitation, or other management permissions.
+ */
+export async function getCohortUserAccess(
+  cohortId: string,
+  userId: string,
+  db: SupabaseClient
+): Promise<CohortUserAccess> {
+  const [canManage, membershipResult] = await Promise.all([
+    assertCohortOwnership(cohortId, userId, db),
+    db
+      .from('cohort_members')
+      .select('role')
+      .eq('cohort_id', cohortId)
+      .eq('user_id', userId)
+      .order('joined_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ])
+
+  if (canManage) {
+    return { canRead: true, canManage: true, role: 'team_admin' }
+  }
+
+  const membershipRole = membershipResult.data?.role
+  const role: CohortAccessRole | null =
+    membershipRole === 'entrepreneur' || membershipRole === 'evaluator'
+      ? membershipRole
+      : membershipResult.data
+        ? 'member'
+        : null
+
+  return {
+    canRead: Boolean(role),
+    canManage: false,
+    role,
+  }
+}
+
 type DeckAccessInput = {
   authRole: AppRole
   authUserId: string

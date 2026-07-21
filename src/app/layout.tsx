@@ -4,7 +4,7 @@ import { AppShell } from "@/components/layout/app-shell";
 
 export const metadata: Metadata = {
   title: "TriEval",
-  description: "AI and human evaluation workspace for startup submissions",
+  description: "AI and human evaluation workspace for evidence-backed decisions",
 };
 
 export default function RootLayout({

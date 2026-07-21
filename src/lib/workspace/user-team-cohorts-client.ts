@@ -9,10 +9,13 @@ export type UserTeamCohortRow = {
   member_count?: number
   evaluation_mode_policy?: string | null
   locked_evaluation_mode?: string | null
+  status?: string | null
+  access_role?: 'super_admin' | 'team_admin' | 'entrepreneur' | 'evaluator' | 'member'
+  can_manage?: boolean
 }
 
 export async function fetchUserTeamCohorts(): Promise<UserTeamCohortRow[]> {
-  const response = await authFetch('/api/cohorts?status=active')
+  const response = await authFetch('/api/cohorts?status=active&scope=accessible')
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}))
     throw new Error(payload.error || 'Failed to load teams')

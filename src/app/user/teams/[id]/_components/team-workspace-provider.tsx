@@ -51,10 +51,12 @@ type WorkspaceState = {
   cohortId: string
   cohort: CohortDetail | null
   cohortLoading: boolean
+  cohortError: string | null
   analytics: AnalyticsSummary | null
   analyticsLoading: boolean
   submissions: DeckRow[]
   submissionsLoading: boolean
+  submissionsError: string | null
   members: Member[]
   invitations: Invitation[]
   membersLoading: boolean
@@ -74,12 +76,14 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
   const [cohort, setCohort] = useState<CohortDetail | null>(null)
   const [cohortLoading, setCohortLoading] = useState(true)
   const [cohortLoaded, setCohortLoaded] = useState(false)
+  const [cohortError, setCohortError] = useState<string | null>(null)
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null)
   const [analyticsLoading, setAnalyticsLoading] = useState(false)
   const [analyticsLoaded, setAnalyticsLoaded] = useState(false)
   const [submissions, setSubmissions] = useState<DeckRow[]>([])
   const [submissionsLoading, setSubmissionsLoading] = useState(false)
   const [submissionsLoaded, setSubmissionsLoaded] = useState(false)
+  const [submissionsError, setSubmissionsError] = useState<string | null>(null)
   const [members, setMembers] = useState<Member[]>([])
   const [invitations, setInvitations] = useState<Invitation[]>([])
   const [membersLoading, setMembersLoading] = useState(false)
@@ -91,6 +95,7 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
   const loadCohort = useCallback(async (force = false) => {
     if (cohortLoaded && !force) return
     setCohortLoading(true)
+    setCohortError(null)
     try {
       const res = await authFetch(`/api/cohorts/${cohortId}`)
       const payload = await res.json().catch(() => ({}))
@@ -98,7 +103,8 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
       setCohort(payload.cohort)
       setCohortLoaded(true)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to load team')
+      const message = error instanceof Error ? error.message : 'Failed to load team'
+      setCohortError(message)
       setCohort(null)
       setCohortLoaded(true)
     } finally {
@@ -124,6 +130,7 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
   const loadSubmissions = useCallback(async (force = false) => {
     if (submissionsLoaded && !force) return
     setSubmissionsLoading(true)
+    setSubmissionsError(null)
     try {
       const res = await authFetch(`/api/decks?cohort_id=${cohortId}`)
       const payload = await res.json().catch(() => [])
@@ -131,7 +138,7 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
       setSubmissions((Array.isArray(payload) ? payload : payload.data ?? []) as DeckRow[])
       setSubmissionsLoaded(true)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to load submissions')
+      setSubmissionsError(error instanceof Error ? error.message : 'Failed to load submissions')
       setSubmissions([])
     } finally {
       setSubmissionsLoading(false)
@@ -185,10 +192,12 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
     cohortId,
     cohort,
     cohortLoading,
+    cohortError,
     analytics,
     analyticsLoading,
     submissions,
     submissionsLoading,
+    submissionsError,
     members,
     invitations,
     membersLoading,
@@ -206,6 +215,7 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
     analytics,
     analyticsLoading,
     cohort,
+    cohortError,
     cohortId,
     cohortLoading,
     invitations,
@@ -217,6 +227,7 @@ export function TeamWorkspaceProvider({ cohortId, children }: { cohortId: string
     members,
     membersLoading,
     submissions,
+    submissionsError,
     submissionsLoading,
   ])
 

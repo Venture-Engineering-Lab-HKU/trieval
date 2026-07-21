@@ -17,8 +17,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
   const { id } = await params
 
-  // If caller is admin (program lead), verify they own this cohort
-  if (auth.role === 'admin') {
+  if (auth.role !== 'super_admin') {
     const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
     if (!owned) {
       return NextResponse.json({ error: 'Forbidden: cohort not assigned to you' }, { status: 403 })
@@ -56,8 +55,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
   const { id } = await params
 
-  // If caller is admin, verify they own this cohort
-  if (auth.role === 'admin') {
+  if (auth.role !== 'super_admin') {
     const owned = await assertCohortOwnership(id, auth.user.id, auth.supabase)
     if (!owned) {
       return NextResponse.json({ error: 'Forbidden: cohort not assigned to you' }, { status: 403 })
@@ -75,7 +73,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     evaluation_profile_id,
   } = body
 
-  if (auth.role === 'admin') {
+  if (auth.role !== 'super_admin') {
     const forbiddenFields = [
       'default_llm_provider',
     ].filter((field) => body[field] !== undefined)

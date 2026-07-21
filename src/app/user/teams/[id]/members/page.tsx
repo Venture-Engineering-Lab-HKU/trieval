@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
-import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -15,7 +14,9 @@ import {
   SectionHeader,
   StatePill,
   TeamDetailShell,
+  TeamManagerOnly,
   TeamNotFound,
+  TeamPageSkeleton,
   formatDate,
   roleLabel,
 } from '../_components/team-detail-ui'
@@ -30,15 +31,25 @@ function parseEmails(value: string) {
 }
 
 export default function TeamMembersPage() {
-  const { cohort, cohortId, cohortLoading, members, invitations, membersLoading, loadMembers } = useTeamWorkspace()
+  const {
+    cohort,
+    cohortId,
+    cohortLoading,
+    cohortError,
+    members,
+    invitations,
+    membersLoading,
+    loadCohort,
+    loadMembers,
+  } = useTeamWorkspace()
   const [inviteEmails, setInviteEmails] = useState('')
   const [inviteRole, setInviteRole] = useState<'entrepreneur' | 'evaluator'>('entrepreneur')
   const [inviting, setInviting] = useState(false)
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    void loadMembers()
-  }, [loadMembers])
+    if (cohort?.can_manage) void loadMembers()
+  }, [cohort?.can_manage, loadMembers])
 
   const inviteMembers = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -90,22 +101,23 @@ export default function TeamMembersPage() {
     return { total: members.length, entrepreneurs, evaluators, pendingInvites }
   }, [invitations, members])
 
-  if (cohortLoading) return <PageLoader label="Loading people" />
-  if (!cohort) return <TeamNotFound />
+  if (cohortLoading) return <TeamPageSkeleton label="Loading team people" />
+  if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
+  if (!cohort.can_manage) return <TeamManagerOnly cohort={cohort} />
 
   return (
     <TeamDetailShell cohort={cohort} active="members">
-      <SectionHeader title="People" description="Entrepreneurs and evaluators assigned to this team." />
+      <SectionHeader title="People" description="Submitters and evaluators assigned to this team." />
       {membersLoading && members.length === 0 ? <EmptyState message="Loading people..." /> : null}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <MetricTile label="People" value={summary.total} detail="Active team roster" tone="accent" />
-        <MetricTile label="Entrepreneurs" value={summary.entrepreneurs} detail="Submission owners" />
+        <MetricTile label="Submitters" value={summary.entrepreneurs} detail="Submission owners" />
         <MetricTile label="Evaluators" value={summary.evaluators} detail="Assigned reviewers" />
         <MetricTile label="Pending invites" value={summary.pendingInvites} detail="Awaiting signup" />
       </section>
 
-      <Panel title="Invite people" description="Add entrepreneurs or evaluators by email. Multiple emails are supported.">
+      <Panel title="Invite people" description="Add submitters or evaluators by email. Multiple emails are supported.">
         <form onSubmit={inviteMembers} className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_180px_auto]">
           <Textarea
             value={inviteEmails}
@@ -121,7 +133,7 @@ export default function TeamMembersPage() {
             className="h-11 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
             disabled={inviting}
           >
-            <option value="entrepreneur">Entrepreneur</option>
+            <option value="entrepreneur">Submitter</option>
             <option value="evaluator">Evaluator</option>
           </select>
           <Button type="submit" disabled={inviting || parseEmails(inviteEmails).length === 0}>
@@ -148,29 +160,34 @@ export default function TeamMembersPage() {
         {filteredMembers.length === 0 ? (
           <EmptyState message="No members match this view." />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-separate border-spacing-y-2">
-              <thead>
-                <tr className="text-left text-[11px] font-black uppercase text-[#454745]">
-                  <th className="px-3 py-1">Email</th>
-                  <th className="px-3 py-1">Role</th>
-                  <th className="px-3 py-1">Organization</th>
-                  <th className="px-3 py-1">Joined</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredMembers.map((member) => (
-                  <tr key={member.member_id} className="bg-[#fbfcf8] text-sm font-bold">
-                    <td className="rounded-l-[16px] px-3 py-3 font-black">{member.profiles?.email || 'Email unavailable'}</td>
-                    <td className="px-3 py-3">
-                      <StatePill tone={member.role === 'evaluator' ? 'neutral' : 'good'}>{roleLabel(member.role)}</StatePill>
-                    </td>
-                    <td className="px-3 py-3">{member.profiles?.organization || '-'}</td>
-                    <td className="rounded-r-[16px] px-3 py-3">{formatDate(member.joined_at)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid gap-3 md:grid-cols-2">
+            {filteredMembers.map((member) => (
+              <article key={member.member_id} className="rounded-[18px] bg-[#fbfcf8] p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-black">
+                      {member.profiles?.full_name || member.profiles?.email || 'Team member'}
+                    </h3>
+                    {member.profiles?.full_name ? (
+                      <p className="mt-1 truncate text-xs font-semibold text-[#454745]">
+                        {member.profiles?.email || 'Email unavailable'}
+                      </p>
+                    ) : null}
+                  </div>
+                  <StatePill tone={member.role === 'evaluator' ? 'neutral' : 'good'}>{roleLabel(member.role)}</StatePill>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 text-xs font-semibold text-[#454745]">
+                  <div>
+                    <div className="font-black uppercase tracking-wide">Organization</div>
+                    <div className="mt-1 text-[#0e0f0c]">{member.profiles?.organization || 'Not provided'}</div>
+                  </div>
+                  <div>
+                    <div className="font-black uppercase tracking-wide">Joined</div>
+                    <div className="mt-1 text-[#0e0f0c]">{formatDate(member.joined_at)}</div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </Panel>
@@ -179,31 +196,22 @@ export default function TeamMembersPage() {
         {invitations.length === 0 ? (
           <EmptyState message="No pending invitations." />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-separate border-spacing-y-2">
-              <thead>
-                <tr className="text-left text-[11px] font-black uppercase text-[#454745]">
-                  <th className="px-3 py-1">Email</th>
-                  <th className="px-3 py-1">Role</th>
-                  <th className="px-3 py-1">Status</th>
-                  <th className="px-3 py-1">Created</th>
-                </tr>
-              </thead>
-              <tbody>
-                {invitations.map((invite) => (
-                  <tr key={invite.invitation_id} className="bg-[#fbfcf8] text-sm font-bold">
-                    <td className="rounded-l-[16px] px-3 py-3 font-black">{invite.email}</td>
-                    <td className="px-3 py-3">{roleLabel(invite.invited_role)}</td>
-                    <td className="px-3 py-3">
-                      <StatePill tone={invite.status === 'pending' ? 'warn' : invite.status === 'accepted' ? 'good' : 'neutral'}>
-                        {invite.status}
-                      </StatePill>
-                    </td>
-                    <td className="rounded-r-[16px] px-3 py-3">{formatDate(invite.created_at)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid gap-3 md:grid-cols-2">
+            {invitations.map((invite) => (
+              <article key={invite.invitation_id} className="rounded-[18px] bg-[#fbfcf8] p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-black">{invite.email}</h3>
+                    <p className="mt-1 text-xs font-semibold text-[#454745]">
+                      {roleLabel(invite.invited_role)} · Invited {formatDate(invite.created_at)}
+                    </p>
+                  </div>
+                  <StatePill tone={invite.status === 'pending' ? 'warn' : invite.status === 'accepted' ? 'good' : 'neutral'}>
+                    {invite.status}
+                  </StatePill>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </Panel>

@@ -2,237 +2,193 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { Mail } from 'lucide-react'
-import { PageLoader } from '@/components/layout/page-loader'
+import { ArrowRight, BarChart3, FilePlus2, Settings2, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { formatVersionName } from '@/lib/versions/version-format'
+import { formatEvaluationMode } from '@/lib/workspace/branches'
 import {
   EmptyState,
-  ExportCsvButton,
   MetricTile,
   Panel,
   SectionHeader,
   StatePill,
+  TeamDataError,
   TeamDetailShell,
   TeamNotFound,
+  TeamPageSkeleton,
+  deckMaterialLabel,
+  deckTeamName,
   formatDate,
-  formatPercent,
-  formatScore,
+  submissionStatusLabel,
+  submissionStatusTone,
 } from './_components/team-detail-ui'
 import { useTeamWorkspace } from './_components/team-workspace-provider'
 
-const chartTooltipStyle = {
-  border: '1px solid rgba(14,15,12,0.12)',
-  borderRadius: 14,
-  boxShadow: 'rgba(14,15,12,0.12) 0 0 0 1px',
-  fontSize: 12,
-  fontWeight: 700,
-} as const
-
-function maxCount(items: Array<{ count: number }>) {
-  return Math.max(1, ...items.map((item) => item.count))
+function accessDescription(role?: string | null) {
+  if (role === 'evaluator') return 'You can open team submissions and complete review work assigned to you.'
+  if (role === 'entrepreneur') return 'You can create submissions, follow evaluation progress, and open completed reports.'
+  return 'You can open team submissions and follow shared evaluation progress.'
 }
 
-function decisionTone(decision: string): 'good' | 'warn' | 'bad' {
-  if (decision === 'recommended') return 'good'
-  if (decision === 'partial') return 'warn'
-  return 'bad'
-}
-
-function decisionLabel(value?: string | null) {
-  if (value === 'recommended') return 'Recommended'
-  if (value === 'partial') return 'Borderline'
-  if (value === 'not_recommended') return 'Not recommended'
-  return '-'
-}
-
-export default function UserTeamAnalysisPage() {
-  const { cohort, cohortLoading, analytics, analyticsLoading, loadAnalytics } = useTeamWorkspace()
+export default function UserTeamOverviewPage() {
+  const {
+    cohort,
+    cohortLoading,
+    cohortError,
+    submissions,
+    submissionsLoading,
+    submissionsError,
+    loadCohort,
+    loadSubmissions,
+  } = useTeamWorkspace()
 
   useEffect(() => {
-    void loadAnalytics()
-  }, [loadAnalytics])
+    void loadSubmissions()
+  }, [loadSubmissions])
 
-  const distributionMax = useMemo(() => maxCount(analytics?.scoreDistribution ?? []), [analytics?.scoreDistribution])
+  const summary = useMemo(() => {
+    const reports = submissions.filter((submission) => (
+      submission.status === 'completed' || typeof submission.average_score === 'number'
+    )).length
+    const inProgress = submissions.filter((submission) => (
+      submission.status === 'assigned' || submission.status === 'evaluating'
+    )).length
+    const needsAttention = submissions.filter((submission) => submission.status === 'failed').length
+    return { total: submissions.length, reports, inProgress, needsAttention }
+  }, [submissions])
 
-  if (cohortLoading) return <PageLoader label="Loading team" />
-  if (!cohort) return <TeamNotFound />
+  if (cohortLoading) return <TeamPageSkeleton label="Loading team overview" />
+  if (!cohort) return <TeamNotFound message={cohortError ?? undefined} onRetry={() => void loadCohort(true)} />
 
-  const scoreScaleMax = analytics?.scoreScaleMax ?? 5
+  const reviewMode = cohort.evaluation_mode_policy === 'locked' && cohort.locked_evaluation_mode
+    ? formatEvaluationMode(cohort.locked_evaluation_mode)
+    : 'Chosen per submission'
 
   return (
     <TeamDetailShell
       cohort={cohort}
-      active="analysis"
+      active="overview"
       actions={
-        <>
-          <ExportCsvButton cohortId={cohort.cohort_id} />
-          <Button asChild>
-            <Link href={`/user/teams/${cohort.cohort_id}/members`}>
-              <Mail className="size-4" />
-              Invite evaluator
-            </Link>
-          </Button>
-        </>
+        <Button asChild>
+          <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
+            <FilePlus2 className="size-4" />
+            New submission
+          </Link>
+        </Button>
       }
     >
       <SectionHeader
-        title={cohort.name}
-        description={cohort.description?.trim() || 'Team performance, evaluation quality, and recent report activity.'}
+        title="Overview"
+        description="The quickest view of this team’s submissions and current work."
       />
-      {analyticsLoading && !analytics ? <EmptyState message="Loading analysis..." /> : null}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricTile label="Mean score" value={formatScore(analytics?.averageScore)} detail={`Scale / ${scoreScaleMax}`} />
-        <MetricTile label="Std dev" value={formatScore(analytics?.scoreStdDev, 2)} detail="Score spread" />
-        <MetricTile label="Recommended" value={formatPercent(analytics?.recommendedRate)} detail="Decision rate" />
-        <MetricTile label="Evaluators" value={analytics?.evaluatorCount ?? 0} detail="Team members" />
+        <MetricTile label="Submissions" value={summary.total} detail="All team materials" tone="accent" />
+        <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
+        <MetricTile label="Reports ready" value={summary.reports} detail="Results available" />
+        <MetricTile label="Needs attention" value={summary.needsAttention} detail="Failed evaluations" />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(360px,0.85fr)]">
-        <Panel title="Mean score trend" description="Daily average from completed reports.">
-          {!analytics?.scoreTrend?.length ? (
-            <EmptyState message="No completed reports yet." />
-          ) : (
-            <div className="rounded-[20px] bg-[#fbfcf8] p-3">
-              <ResponsiveContainer width="100%" height={250}>
-                <LineChart data={analytics.scoreTrend}>
-                  <CartesianGrid stroke="rgba(14,15,12,0.08)" strokeDasharray="3 3" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fontWeight: 800 }} />
-                  <YAxis domain={[0, scoreScaleMax]} tick={{ fontSize: 11, fontWeight: 800 }} />
-                  <Tooltip contentStyle={chartTooltipStyle} />
-                  <Line
-                    type="monotone"
-                    dataKey="avgScore"
-                    name="Mean score"
-                    stroke="#0e0f0c"
-                    strokeWidth={4}
-                    dot={{ r: 4, fill: '#9fe870', stroke: '#0e0f0c', strokeWidth: 2 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+      {submissionsError ? (
+        <TeamDataError message={submissionsError} onRetry={() => void loadSubmissions(true)} />
+      ) : null}
+
+      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
+        <Panel
+          title="Recent submissions"
+          description="Latest materials added to this team."
+          actions={
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/user/teams/${cohort.cohort_id}/submissions`}>
+                View all
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          }
+        >
+          {submissionsLoading && submissions.length === 0 ? (
+            <EmptyState message="Loading submissions…" />
+          ) : submissions.length === 0 ? (
+            <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] p-6 text-center">
+              <h3 className="text-lg font-black">No submissions yet</h3>
+              <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-6 text-[#454745]">
+                Add a document, image, video, or other supported material to begin an evaluation.
+              </p>
+              <Button asChild className="mt-4">
+                <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
+                  <FilePlus2 className="size-4" />
+                  New submission
+                </Link>
+              </Button>
             </div>
-          )}
-        </Panel>
-
-        <Panel title="Score distribution" description="Completed reports by score bucket.">
-          {!analytics?.scoreDistribution?.length ? (
-            <EmptyState message="No score distribution yet." />
-          ) : (
-            <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={analytics.scoreDistribution}>
-                <CartesianGrid stroke="rgba(14,15,12,0.08)" strokeDasharray="3 3" />
-                <XAxis dataKey="range" tick={{ fontSize: 11, fontWeight: 800 }} />
-                <YAxis tick={{ fontSize: 11, fontWeight: 800 }} />
-                <Tooltip contentStyle={chartTooltipStyle} />
-                <Bar dataKey="count" name="Reports" radius={[12, 12, 0, 0]}>
-                  {analytics.scoreDistribution.map((bucket) => (
-                    <Cell key={bucket.range} fill={bucket.count === distributionMax ? '#0e0f0c' : '#9fe870'} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          )}
-        </Panel>
-      </section>
-
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(360px,0.85fr)]">
-        <Panel title="Rubric analytics" description="Mean and standard deviation by scored criterion.">
-          {!analytics?.criteriaPerformance?.length ? (
-            <EmptyState message="No rubric-level evaluator data yet." />
           ) : (
             <div className="grid gap-3">
-              {analytics.criteriaPerformance.slice(0, 14).map((criterion) => (
-                <div key={criterion.criterion} className="grid gap-2 lg:grid-cols-[190px_minmax(0,1fr)_92px] lg:items-center">
-                  <div className="truncate text-sm font-black">{criterion.label}</div>
-                  <div className="h-3 rounded-full bg-[#e8ebe1]">
-                    <div
-                      className="h-3 rounded-full bg-[#0e0f0c]"
-                      style={{ width: `${Math.max(4, ((criterion.average ?? 0) / scoreScaleMax) * 100)}%` }}
-                    />
+              {submissions.slice(0, 5).map((submission) => (
+                <Link
+                  key={submission.deck_id}
+                  href={`/user/teams/${cohort.cohort_id}/submissions/${submission.deck_id}`}
+                  className="grid gap-3 rounded-[18px] bg-[#fbfcf8] p-4 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-black">{deckTeamName(submission)}</div>
+                    <div className="mt-1 text-xs font-semibold text-[#454745]">
+                      {deckMaterialLabel(submission)} · {formatVersionName(submission.branch_name, submission.branch_order)}
+                    </div>
                   </div>
-                  <div className="text-right text-xs font-black text-[#454745]">
-                    {formatScore(criterion.average)} / {formatScore(criterion.stdDev, 2)}
-                  </div>
-                </div>
+                  <StatePill tone={submissionStatusTone(submission.status)}>
+                    {submissionStatusLabel(submission.status)}
+                  </StatePill>
+                  <span className="text-xs font-bold text-[#454745]">{formatDate(submission.created_at)}</span>
+                </Link>
               ))}
             </div>
           )}
         </Panel>
 
-        <Panel title="Evaluator comparison" description="Recorded evaluator sources only.">
-          {!analytics?.evaluatorComparison?.length ? (
-            <EmptyState message="No evaluator comparison data yet." />
+        <div className="grid content-start gap-4">
+          <Panel title="Team workflow" description="Rules applied when new materials are submitted.">
+            <dl className="grid gap-3">
+              <div className="rounded-[16px] bg-[#fbfcf8] p-3">
+                <dt className="text-[11px] font-black uppercase tracking-wide text-[#6b6f68]">Evaluation mode</dt>
+                <dd className="mt-1 text-sm font-black">{reviewMode}</dd>
+              </div>
+              <div className="rounded-[16px] bg-[#fbfcf8] p-3">
+                <dt className="text-[11px] font-black uppercase tracking-wide text-[#6b6f68]">People</dt>
+                <dd className="mt-1 text-sm font-black">{cohort.member_count ?? 0} team members</dd>
+              </div>
+            </dl>
+          </Panel>
+
+          {cohort.can_manage ? (
+            <Panel title="Manage this team" description="Manager tools stay separate from everyday submission work.">
+              <div className="grid gap-2">
+                <Button asChild variant="outline" className="justify-between">
+                  <Link href={`/user/teams/${cohort.cohort_id}/analysis`}>
+                    <span className="inline-flex items-center gap-2"><BarChart3 className="size-4" />Analysis</span>
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="justify-between">
+                  <Link href={`/user/teams/${cohort.cohort_id}/members`}>
+                    <span className="inline-flex items-center gap-2"><UsersRound className="size-4" />People</span>
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="justify-between">
+                  <Link href={`/user/teams/${cohort.cohort_id}/settings`}>
+                    <span className="inline-flex items-center gap-2"><Settings2 className="size-4" />Setup</span>
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+              </div>
+            </Panel>
           ) : (
-            <div className="space-y-3">
-              {analytics.evaluatorComparison.map((item) => (
-                <div key={item.key} className="rounded-[20px] bg-[#fbfcf8] p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-sm font-black">{item.label}</div>
-                      <div className="mt-1 text-xs font-semibold text-[#454745]">{item.evaluations} evaluations</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-black tracking-[-0.04em]">{formatScore(item.average)}</div>
-                      <div className="text-xs font-bold text-[#454745]">std {formatScore(item.stdDev, 2)}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Panel title="Your team access">
+              <p className="text-sm font-semibold leading-6 text-[#454745]">{accessDescription(cohort.access_role)}</p>
+            </Panel>
           )}
-        </Panel>
+        </div>
       </section>
-
-      <Panel title="Recent reports" description="Latest completed evaluation reports for this team.">
-        {!analytics?.recentReports?.length ? (
-          <EmptyState message="No reports yet." />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-separate border-spacing-y-2">
-              <thead>
-                <tr className="text-left text-[11px] font-black uppercase text-[#454745]">
-                  <th className="px-3 py-1">Submission</th>
-                  <th className="px-3 py-1">Mean</th>
-                  <th className="px-3 py-1">Pass rate</th>
-                  <th className="px-3 py-1">Decision</th>
-                  <th className="px-3 py-1">Updated</th>
-                  <th className="px-3 py-1">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {analytics.recentReports.map((report) => (
-                  <tr key={report.report_id} className="bg-[#fbfcf8] text-sm font-bold">
-                    <td className="rounded-l-[16px] px-3 py-3 font-black">{report.team_name || report.deck_id.slice(0, 8)}</td>
-                    <td className="px-3 py-3">{formatScore(report.average_score)}</td>
-                    <td className="px-3 py-3">{formatPercent(report.pass_rate)}</td>
-                    <td className="px-3 py-3">
-                      <StatePill tone={decisionTone(report.decision)}>{decisionLabel(report.decision)}</StatePill>
-                    </td>
-                    <td className="px-3 py-3">{formatDate(report.created_at)}</td>
-                    <td className="rounded-r-[16px] px-3 py-3">
-                      <Link href={`/user/teams/${cohort.cohort_id}/submissions/${report.deck_id}`} className="font-black text-[#163300] hover:text-[#0e0f0c]">
-                        Open
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Panel>
     </TeamDetailShell>
   )
 }
