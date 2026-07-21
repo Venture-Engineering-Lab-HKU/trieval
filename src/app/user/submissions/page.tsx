@@ -9,6 +9,7 @@ import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { formatBranchStatus } from '@/lib/workspace/branches'
 import { PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonList } from '@/components/layout/page-loading-skeleton'
 import {
   EntrepreneurSubmissionCard,
   SubmissionsEmptyState,
@@ -82,7 +83,11 @@ export default function UserSubmissionsPage() {
   }
 
   if (loading) {
-    return <PageLoader label="Loading submissions" />
+    return (
+      <PageLoadingSkeleton label="Loading submissions" statCount={3} actionCount={1}>
+        <SkeletonList rows={3} />
+      </PageLoadingSkeleton>
+    )
   }
 
   return (

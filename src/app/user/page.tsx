@@ -20,6 +20,11 @@ import { authFetch } from '@/lib/api-client'
 import { formatBranchStatus } from '@/lib/workspace/branches'
 import { PageLoader } from '@/components/layout/page-loader'
 import {
+  PageLoadingSkeleton,
+  SkeletonCardGrid,
+  SkeletonPanel,
+} from '@/components/layout/page-loading-skeleton'
+import {
   EntrepreneurSubmissionCard,
   SubmissionsEmptyState,
   SubmissionsHero,
@@ -342,7 +347,22 @@ export default function UserWorkspacePage() {
 
   if (authLoading) return <PageLoader label="Opening workspace" />
   if (!user) return null
-  if (loading) return <PageLoader label="Loading workspace" />
+  if (loading) {
+    return (
+      <PageLoadingSkeleton
+        label="Loading workspace"
+        maxWidthClassName="max-w-[1720px]"
+        statCount={4}
+        actionCount={3}
+      >
+        <SkeletonCardGrid />
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
+          <SkeletonPanel />
+          <SkeletonPanel />
+        </div>
+      </PageLoadingSkeleton>
+    )
+  }
 
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1720px]">

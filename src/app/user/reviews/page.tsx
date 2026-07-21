@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/layout/auth-provider'
+import { PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { authFetch } from '@/lib/api-client'
 import { ReviewQueueCard } from '@/components/evaluation/review-workspace'
 import {
@@ -93,15 +95,7 @@ export default function EvaluatorPage() {
   }, [assignments])
 
   if (authLoading) {
-    return (
-      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-        <SubmissionsHero
-          eyebrow="Human review"
-          title="Review queue"
-          description="Checking your access and loading your assigned reviews."
-        />
-      </SubmissionsPageShell>
-    )
+    return <PageLoader label="Opening review queue" />
   }
 
   if (!user) {
@@ -110,13 +104,14 @@ export default function EvaluatorPage() {
 
   if (loading) {
     return (
-      <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">
-        <SubmissionsHero
-          eyebrow="Human review"
-          title="Review queue"
-          description="Loading your assigned decks and review workload."
-        />
-      </SubmissionsPageShell>
+      <PageLoadingSkeleton
+        label="Loading review queue"
+        maxWidthClassName="max-w-[1440px]"
+        statCount={3}
+        actionCount={0}
+      >
+        <SkeletonPanel rows={4} />
+      </PageLoadingSkeleton>
     )
   }
 

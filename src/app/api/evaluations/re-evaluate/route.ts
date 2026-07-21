@@ -3,6 +3,7 @@ import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-a
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
+import { SYSTEM_EVALUATION_PROFILE_ID } from '@/lib/profiles/evaluation-profiles'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
@@ -27,6 +28,7 @@ export async function POST(request: NextRequest) {
       use_same_judges = true,
       visual_analysis,
       evaluation_depth,
+      evaluation_profile_id,
       resume_failed_only = false,
     } = body
 
@@ -36,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     const { data: deck, error: deckFetchError } = await db
       .from('decks')
-      .select('status, enable_visual_analysis, team_id, cohort_id, requested_evaluation_mode')
+      .select('status, enable_visual_analysis, team_id, cohort_id, submitted_by_user_id, requested_evaluation_mode')
       .eq('deck_id', deck_id)
       .single()
 
@@ -69,16 +71,46 @@ export async function POST(request: NextRequest) {
         .eq('deck_id', deck_id)
     }
 
-    const shouldReuseJudges = Boolean(use_same_judges || resume_failed_only)
-    const { data: latestJob } = shouldReuseJudges
-      ? await db
-          .from('evaluation_jobs')
-          .select('selected_judge_ids')
-          .eq('deck_id', deck_id)
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle()
-      : { data: null }
+    const { data: latestJob } = await db
+      .from('evaluation_jobs')
+      .select('selected_judge_ids, evaluation_profile_id')
+      .eq('deck_id', deck_id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    const requestedProfileId = typeof evaluation_profile_id === 'string' && evaluation_profile_id.trim()
+      ? evaluation_profile_id.trim()
+      : null
+    const previousProfileId = typeof latestJob?.evaluation_profile_id === 'string'
+      ? latestJob.evaluation_profile_id
+      : null
+    const effectiveProfileId = requestedProfileId ?? previousProfileId
+
+    if (effectiveProfileId && effectiveProfileId !== SYSTEM_EVALUATION_PROFILE_ID) {
+      let profileQuery = db
+        .from('evaluation_profiles')
+        .select('profile_id')
+        .eq('profile_id', effectiveProfileId)
+        .neq('status', 'archived')
+
+      if (!deck.cohort_id && deck.submitted_by_user_id) {
+        profileQuery = profileQuery.eq('owner_user_id', deck.submitted_by_user_id)
+      }
+
+      const { data: selectedProfile, error: profileError } = await profileQuery.maybeSingle()
+      if (profileError || !selectedProfile) {
+        return NextResponse.json(
+          { error: 'The selected evaluation profile is unavailable for this submission' },
+          { status: 400 }
+        )
+      }
+    }
+
+    const canonicalPreviousProfileId = previousProfileId || SYSTEM_EVALUATION_PROFILE_ID
+    const canonicalSelectedProfileId = effectiveProfileId || SYSTEM_EVALUATION_PROFILE_ID
+    const profileChanged = canonicalSelectedProfileId !== canonicalPreviousProfileId
+    const shouldReuseJudges = Boolean((use_same_judges || resume_failed_only) && !profileChanged)
 
     const selectedJudgeIds = stringArray(latestJob?.selected_judge_ids)
     const reviewerSelection = shouldReuseJudges && selectedJudgeIds.length > 0 ? 'manual' : 'random'
@@ -94,8 +126,9 @@ export async function POST(request: NextRequest) {
         evaluationDepth: normalizeEvaluationDepth(evaluation_depth),
         reviewerSelection,
         requestedJudgeIds: reviewerSelection === 'manual' ? selectedJudgeIds : [],
-        avoidPreviousJudges: !shouldReuseJudges,
+        avoidPreviousJudges: !shouldReuseJudges && !profileChanged,
         userNotes: null,
+        evaluationProfileId: effectiveProfileId,
       },
     })
 
@@ -111,6 +144,7 @@ export async function POST(request: NextRequest) {
       reviewer_engine: resolveProductionReviewerEngine(),
       job_id: jobId,
       new_judges: reviewerSelection !== 'manual',
+      evaluation_profile_id: effectiveProfileId,
       resume_failed_only,
     })
   } catch (error: unknown) {

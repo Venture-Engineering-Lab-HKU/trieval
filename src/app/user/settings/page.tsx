@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
@@ -88,8 +89,24 @@ export default function UserSettingsPage() {
     }
   }
 
-  if (checking || loading) return <PageLoader label="Loading account settings" />
+  if (checking) return <PageLoader label="Opening account settings" />
   if (!authorized) return null
+  if (loading) {
+    return (
+      <PageLoadingSkeleton
+        label="Loading account settings"
+        maxWidthClassName="max-w-[1760px]"
+        statCount={3}
+        actionCount={0}
+      >
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <SkeletonPanel rows={3} />
+          <SkeletonPanel rows={2} />
+          <SkeletonPanel rows={2} className="xl:col-span-2" />
+        </div>
+      </PageLoadingSkeleton>
+    )
+  }
 
   return (
     <SettingsPageShell>

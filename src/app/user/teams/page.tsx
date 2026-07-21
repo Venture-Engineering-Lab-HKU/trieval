@@ -7,6 +7,7 @@ import { ArrowUpRight, Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonList } from '@/components/layout/page-loading-skeleton'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
@@ -119,7 +120,13 @@ export default function UserTeamsPage() {
 
   if (authLoading) return <PageLoader label="Loading teams" />
   if (!user) return null
-  if (loading) return <PageLoader label="Loading teams" />
+  if (loading) {
+    return (
+      <PageLoadingSkeleton label="Loading teams" statCount={2} actionCount={1}>
+        <SkeletonList rows={3} columns={2} />
+      </PageLoadingSkeleton>
+    )
+  }
 
   return (
     <SubmissionsPageShell>

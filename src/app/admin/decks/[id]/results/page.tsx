@@ -48,6 +48,7 @@ import {
 } from '@/components/submissions/submission-detail'
 import {
   SubmissionFormSection,
+  SubmissionOptionCards,
   SubmissionUploadDropzone,
 } from '@/components/submissions/submission-wizard'
 
@@ -71,6 +72,7 @@ interface EvaluationWithJudge {
   rejection_reasons?: string[]
   recommend_vote?: 'Y' | 'N'
   evaluation_depth?: 'fast' | 'detailed' | null
+  evaluation_profile_id?: string | null
   pass_fail: boolean
   created_at?: string
   visual_evidence?: EvaluationResultsReport['visual_evidence']
@@ -160,8 +162,10 @@ type AgentReport = {
   decision?: 'recommended' | 'not_recommended' | 'partial'
   evaluation_jobs?: {
     evaluation_depth?: 'fast' | 'detailed' | null
+    evaluation_profile_id?: string | null
   } | Array<{
     evaluation_depth?: 'fast' | 'detailed' | null
+    evaluation_profile_id?: string | null
   }> | null
   reviewer_evaluations?: AgentReviewerEvaluation[] | null
 }
@@ -214,10 +218,30 @@ interface DeckWithTeam {
   content_type?: 'pdf' | 'image' | 'video' | null
   source_type?: 'upload' | 'external_url' | null
   requested_evaluation_mode?: 'ai' | 'human' | 'hybrid' | null
+  submitted_by_user_id?: string | null
   request_notes?: string | null
   created_at?: string | null
   teams?: { team_name?: string | null } | null
   cohorts?: { name?: string | null } | null
+}
+
+type EvaluationDepth = 'fast' | 'detailed'
+
+type EvaluationProfileOption = {
+  profile_id: string
+  name: string
+  description?: string | null
+  purpose?: string | null
+  is_default?: boolean
+}
+
+const SYSTEM_PROFILE_ID = 'venture-pitch-review'
+const SYSTEM_PROFILE_OPTION: EvaluationProfileOption = {
+  profile_id: SYSTEM_PROFILE_ID,
+  name: 'Venture Pitch Review',
+  description: 'Default review setup for startup pitch decks.',
+  purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
+  is_default: true,
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -344,7 +368,8 @@ function mapRawResponseRows(rawResponse: unknown): EvaluationResultsReport['visu
 
 function mapAgentReviewerToEvaluation(
   reviewer: AgentReviewerEvaluation,
-  evaluationDepth?: 'fast' | 'detailed' | null
+  evaluationDepth?: 'fast' | 'detailed' | null,
+  evaluationProfileId?: string | null
 ): EvaluationWithJudge {
   const systemJudge = asOne(reviewer.judges)
   const snapshot = reviewer.judge_snapshot || {}
@@ -366,6 +391,7 @@ function mapAgentReviewerToEvaluation(
     evaluation_depth: evaluationDepth || normalizeEvaluationReportMode(
       reviewer.reviewer_rubric_evaluations?.find((row) => row.run_mode)?.run_mode
     ) || 'fast',
+    evaluation_profile_id: evaluationProfileId || null,
     pass_fail: reviewer.pass_fail,
     assignments: {
       judges: {
@@ -646,6 +672,115 @@ function AddVersionModal({
   )
 }
 
+function ReEvaluationModal({
+  profiles,
+  selectedProfileId,
+  currentProfileId,
+  evaluationDepth,
+  starting,
+  onProfileChange,
+  onEvaluationDepthChange,
+  onCancel,
+  onStart,
+}: {
+  profiles: EvaluationProfileOption[]
+  selectedProfileId: string
+  currentProfileId: string
+  evaluationDepth: EvaluationDepth
+  starting: boolean
+  onProfileChange: (profileId: string) => void
+  onEvaluationDepthChange: (depth: EvaluationDepth) => void
+  onCancel: () => void
+  onStart: () => void
+}) {
+  const selectedProfile = profiles.find((profile) => profile.profile_id === selectedProfileId)
+    || SYSTEM_PROFILE_OPTION
+  const profileChanged = selectedProfileId !== currentProfileId
+
+  return (
+    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-start overflow-y-auto py-10 sm:p-8">
+      <div className="p-8">
+        <p className="text-xs font-black uppercase tracking-widest text-[#454745]">Re-evaluate</p>
+        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Choose the evaluation setup</h2>
+        <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+          The current report profile is selected by default. Choose another profile if this run needs a different rubric, prompt, or judge group.
+        </p>
+
+        <div className="mt-7 space-y-5">
+          <SubmissionFormSection
+            title="Evaluation profile"
+            description="The selected profile controls the rubric, evaluator instructions, and available judges."
+          >
+            <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-5">
+              <select
+                value={selectedProfileId}
+                onChange={(event) => onProfileChange(event.target.value)}
+                className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
+                aria-label="Select evaluation profile"
+              >
+                {profiles.map((profile) => (
+                  <option key={profile.profile_id} value={profile.profile_id}>
+                    {profile.name}{profile.profile_id === currentProfileId ? ' · current report' : ''}
+                  </option>
+                ))}
+              </select>
+              <div className="rounded-[18px] bg-white p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="text-xl font-black">{selectedProfile.name}</div>
+                  {selectedProfileId === currentProfileId ? (
+                    <Badge className="border-transparent bg-[#e2f6d5] text-[#163300] hover:bg-[#e2f6d5]">
+                      Current report profile
+                    </Badge>
+                  ) : null}
+                </div>
+                <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                  {selectedProfile.description || selectedProfile.purpose || 'This profile controls the rubric, evaluator instructions, and judge group.'}
+                </p>
+                {profileChanged ? (
+                  <p className="mt-2 text-xs font-black uppercase tracking-wide text-[#6b6f69]">
+                    Judges will be selected from this profile instead of reusing the previous panel.
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          </SubmissionFormSection>
+
+          <SubmissionFormSection
+            title="Evaluation depth"
+            description="Fast returns concise results. Detailed uses the same selected profile with fuller reasoning."
+          >
+            <SubmissionOptionCards
+              value={evaluationDepth}
+              onChange={onEvaluationDepthChange}
+              columnsClassName="sm:grid-cols-2"
+              options={[
+                {
+                  value: 'fast',
+                  label: 'Fast',
+                  description: 'Required scores and concise judge feedback.',
+                },
+                {
+                  value: 'detailed',
+                  label: 'Detailed',
+                  description: 'Fuller judge reasoning and recommendations.',
+                },
+              ]}
+            />
+          </SubmissionFormSection>
+
+          <SubmissionDetailFooter
+            primaryLabel={starting ? 'Starting...' : 'Start re-evaluation'}
+            primaryDisabled={starting}
+            primaryAction={onStart}
+            secondaryLabel="Cancel"
+            secondaryAction={onCancel}
+          />
+        </div>
+      </div>
+    </SubmissionDetailModal>
+  )
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function ResultsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -664,6 +799,10 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
   const [loading, setLoading] = useState(true)
   const [generating, setGenerating] = useState(false)
   const [reEvaluating, setReEvaluating] = useState(false)
+  const [showReEvaluation, setShowReEvaluation] = useState(false)
+  const [evaluationProfiles, setEvaluationProfiles] = useState<EvaluationProfileOption[]>([SYSTEM_PROFILE_OPTION])
+  const [selectedReEvaluationProfileId, setSelectedReEvaluationProfileId] = useState(SYSTEM_PROFILE_ID)
+  const [reEvaluationDepth, setReEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [addingVersion, setAddingVersion] = useState(false)
   const [selectedLLMProvider, setSelectedLLMProvider] = useState<LLMProvider>('openai-gpt-oss-120b')
   const [assignmentCount, setAssignmentCount] = useState(0)
@@ -682,6 +821,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     () => evaluations.find((e) => e.evaluation_id === selectedEvaluationId) || evaluations[0] || null,
     [evaluations, selectedEvaluationId]
   )
+  const currentReportProfileId = selectedEvaluation?.evaluation_profile_id || SYSTEM_PROFILE_ID
 
   const selectedBranch = useMemo(
     () => versions.find((version) => version.branch_id === deck?.deck_id) || versions[0] || null,
@@ -775,7 +915,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
             decision,
             created_at,
             evaluation_jobs (
-              evaluation_depth
+              evaluation_depth,
+              evaluation_profile_id
             )
           `)
           .in('deck_id', versionDeckIds)
@@ -829,7 +970,8 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           report_id,
           created_at,
           evaluation_jobs (
-            evaluation_depth
+            evaluation_depth,
+            evaluation_profile_id
           ),
           reviewer_evaluations (
             reviewer_evaluation_id,
@@ -871,7 +1013,52 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         .eq('deck_id', resolvedParams.id)
         .order('created_at', { ascending: false })
 
-      const reviewerIds = ((agentReportsData || []) as AgentReport[])
+      const agentReports = (agentReportsData || []) as AgentReport[]
+      const reportProfileIds = Array.from(new Set(
+        agentReports
+          .map((report) => asOne(report.evaluation_jobs)?.evaluation_profile_id)
+          .filter((profileId): profileId is string => typeof profileId === 'string' && profileId.length > 0)
+      ))
+      const profileRowsById = new Map<string, EvaluationProfileOption>()
+
+      if (normalizedDeck.submitted_by_user_id) {
+        const { data: ownerProfileRows, error: ownerProfilesError } = await supabase
+          .from('evaluation_profiles')
+          .select('profile_id, name, description, purpose, is_default')
+          .eq('owner_user_id', normalizedDeck.submitted_by_user_id)
+          .neq('status', 'archived')
+          .order('is_default', { ascending: false })
+          .order('updated_at', { ascending: false })
+
+        if (ownerProfilesError) {
+          console.error('Error loading evaluation profiles:', ownerProfilesError)
+        } else {
+          for (const profile of (ownerProfileRows || []) as EvaluationProfileOption[]) {
+            profileRowsById.set(profile.profile_id, profile)
+          }
+        }
+      }
+
+      const missingReportProfileIds = reportProfileIds.filter((profileId) => !profileRowsById.has(profileId))
+      if (missingReportProfileIds.length > 0) {
+        const { data: reportProfileRows, error: reportProfilesError } = await supabase
+          .from('evaluation_profiles')
+          .select('profile_id, name, description, purpose, is_default')
+          .in('profile_id', missingReportProfileIds)
+          .neq('status', 'archived')
+
+        if (reportProfilesError) {
+          console.error('Error loading report evaluation profiles:', reportProfilesError)
+        } else {
+          for (const profile of (reportProfileRows || []) as EvaluationProfileOption[]) {
+            profileRowsById.set(profile.profile_id, profile)
+          }
+        }
+      }
+
+      setEvaluationProfiles([SYSTEM_PROFILE_OPTION, ...profileRowsById.values()])
+
+      const reviewerIds = agentReports
         .flatMap((report) => report.reviewer_evaluations || [])
         .map((reviewer) => reviewer.reviewer_evaluation_id)
       const rubricRowsByReviewerId = new Map<string, AgentRubricEvaluationRow[]>()
@@ -907,13 +1094,13 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         }
       }
 
-      const agentEvaluations = ((agentReportsData || []) as AgentReport[]).flatMap((report) => {
+      const agentEvaluations = agentReports.flatMap((report) => {
         const reportJob = asOne(report.evaluation_jobs)
         const evaluationDepth = normalizeEvaluationReportMode(reportJob?.evaluation_depth) || null
         return (report.reviewer_evaluations || []).map((reviewer) => mapAgentReviewerToEvaluation({
           ...reviewer,
           reviewer_rubric_evaluations: rubricRowsByReviewerId.get(reviewer.reviewer_evaluation_id) || reviewer.reviewer_rubric_evaluations,
-        }, evaluationDepth))
+        }, evaluationDepth, reportJob?.evaluation_profile_id))
       })
 
       const allEvaluations = [...agentEvaluations, ...legacyEvaluations.map((evaluation) => ({
@@ -996,6 +1183,15 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
     }
   }
 
+  const openReEvaluationModal = () => {
+    const availableProfileId = evaluationProfiles.some((profile) => profile.profile_id === currentReportProfileId)
+      ? currentReportProfileId
+      : SYSTEM_PROFILE_ID
+    setSelectedReEvaluationProfileId(availableProfileId)
+    setReEvaluationDepth(selectedEvaluation?.evaluation_depth === 'detailed' ? 'detailed' : 'fast')
+    setShowReEvaluation(true)
+  }
+
   const handleReEvaluate = async () => {
     if (!deck) return
     setReEvaluating(true)
@@ -1006,17 +1202,22 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
         body: JSON.stringify({
           deck_id: deck.deck_id,
           llm_provider: selectedLLMProvider,
-          use_same_judges: true,
+          use_same_judges: selectedReEvaluationProfileId === currentReportProfileId,
           visual_analysis: false,
+          evaluation_depth: reEvaluationDepth,
+          evaluation_profile_id: selectedReEvaluationProfileId,
         }),
       })
+      const payload = await response.json().catch(() => ({}))
       if (!response.ok) {
-        const err = await response.json()
-        throw new Error(err.error || 'Failed to re-evaluate')
+        throw new Error(payload.error || 'Failed to re-evaluate')
       }
+      setShowReEvaluation(false)
+      toast.success(payload.message || 'Re-evaluation started')
       setTimeout(() => { fetchResults() }, 2000)
     } catch (error) {
       console.error('Error re-evaluating:', error)
+      toast.error(error instanceof Error ? error.message : 'Failed to re-evaluate')
     } finally {
       setReEvaluating(false)
     }
@@ -1248,7 +1449,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
               )}
               {evaluations.length > 0 && deck.status !== 'evaluating' && (
                 <Button
-                  onClick={handleReEvaluate}
+                  onClick={openReEvaluationModal}
                   disabled={reEvaluating}
                   className="border-[#9fe870] bg-[#9fe870] text-[#163300] transition hover:scale-[1.05] hover:bg-[#9fe870] active:scale-[0.95] disabled:scale-100 disabled:opacity-80"
                 >
@@ -1463,6 +1664,20 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           onFileChange={setBranchFile}
           onCancel={() => setShowAddVersion(false)}
           onSubmit={handleAddVersion}
+        />
+      ) : null}
+
+      {showReEvaluation ? (
+        <ReEvaluationModal
+          profiles={evaluationProfiles}
+          selectedProfileId={selectedReEvaluationProfileId}
+          currentProfileId={currentReportProfileId}
+          evaluationDepth={reEvaluationDepth}
+          starting={reEvaluating}
+          onProfileChange={setSelectedReEvaluationProfileId}
+          onEvaluationDepthChange={setReEvaluationDepth}
+          onCancel={() => setShowReEvaluation(false)}
+          onStart={handleReEvaluate}
         />
       ) : null}
 
