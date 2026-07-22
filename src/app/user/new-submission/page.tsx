@@ -4,13 +4,14 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { CheckCircle2, RotateCcw } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
 import { supabase } from '@/lib/supabase'
 import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
 import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
 import { resolveFileContentType } from '@/lib/workspace/materials'
@@ -65,6 +66,8 @@ type TeamContext = {
   locked_evaluation_mode: 'ai' | 'human' | 'hybrid' | null
   submission_opens_at?: string | null
   submission_closes_at?: string | null
+  access_role?: 'team_admin' | 'entrepreneur' | 'evaluator' | 'member'
+  can_manage?: boolean
 }
 
 type EvaluationProfileOption = {
@@ -80,9 +83,9 @@ type EvaluationProfileOption = {
 
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
   profile_id: SYSTEM_PROFILE_ID,
-  name: 'Venture Pitch Review',
-  description: 'Default review setup for startup pitch decks.',
-  purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
+  name: 'General Evaluation',
+  description: 'A flexible review setup for documents, images, videos, and other submitted material.',
+  purpose: 'Evaluate evidence quality, clarity, reasoning, completeness, and execution risk.',
   judge_selection: 'random',
   default_system_judge_ids: [],
   default_custom_judge_ids: [],
@@ -122,6 +125,8 @@ export default function UserNewSubmissionPage() {
   const [shelfPreparing, setShelfPreparing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
+  const [teamContextsLoading, setTeamContextsLoading] = useState(true)
+  const [teamContextsError, setTeamContextsError] = useState<string | null>(null)
   const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
   const [profiles, setProfiles] = useState<EvaluationProfileOption[]>([DEFAULT_PROFILE_OPTION])
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
@@ -218,7 +223,9 @@ export default function UserNewSubmissionPage() {
     authFetch('/api/user/team-contexts')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((payload) => {
-        const teams = (payload.teams || []) as TeamContext[]
+        const teams = ((payload.teams || []) as TeamContext[]).filter((team) => (
+          team.can_manage || team.access_role === 'entrepreneur'
+        ))
         setTeamContexts(teams)
         const requestedTeamId = new URLSearchParams(window.location.search).get('team_id')
         const requestedTeam = teams.find((team) => team.team_id === requestedTeamId)
@@ -231,7 +238,11 @@ export default function UserNewSubmissionPage() {
           }
         }
       })
-      .catch(() => setTeamContexts([]))
+      .catch(() => {
+        setTeamContexts([])
+        setTeamContextsError('Teams could not be loaded. You can still create an independent submission.')
+      })
+      .finally(() => setTeamContextsLoading(false))
   }, [authLoading, router, userId])
 
   useEffect(() => {
@@ -279,7 +290,7 @@ export default function UserNewSubmissionPage() {
         const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
         const common = {
           team_name: getShelfItemName(item),
-          branch_name: 'Initial pitch',
+          branch_name: 'Initial version',
           cohort_id: cohortId,
           requested_evaluation_mode: requestedMode,
           request_notes: null,
@@ -313,7 +324,7 @@ export default function UserNewSubmissionPage() {
             !item.fileUrl ||
             (item.contentType !== 'pdf' && item.contentType !== 'image')
           ) {
-            throw new Error(item.error || 'Wait for the Google Drive pitch to finish importing.')
+            throw new Error(item.error || 'Wait for the Google Drive file to finish importing.')
           }
           const res = await authFetch('/api/user/submissions', {
             method: 'POST',
@@ -535,6 +546,10 @@ export default function UserNewSubmissionPage() {
   }
 
   const goToSubmission = () => {
+    if (branchIds.length > 1) {
+      router.push('/user/submissions')
+      return
+    }
     if (submissionId) {
       router.push(`/user/submissions/${submissionId}`)
     } else {
@@ -631,6 +646,13 @@ export default function UserNewSubmissionPage() {
 
   if (authLoading) return <PageLoader label="Opening form" />
   if (!user) return null
+  if (teamContextsLoading) {
+    return (
+      <PageLoadingSkeleton label="Preparing submission form" maxWidthClassName="max-w-[1720px]" statCount={0} actionCount={0}>
+        <SkeletonPanel rows={4} />
+      </PageLoadingSkeleton>
+    )
+  }
 
   // ─── PHASE: FORM ────────────────────────────────────────────────────────────
   if (phase === 'form') {
@@ -639,10 +661,10 @@ export default function UserNewSubmissionPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="New submission"
-            title="Add your pitch materials."
-            description="Upload your pitch deck, paste a shared Google Drive link, or pick an example. Each item becomes a scored version in your evaluation."
+            title="Add material to evaluate."
+            description="Upload documents, images, or videos; paste a supported link; or try an example. Each item becomes its own submission."
             steps={[
-              { label: 'Add pitch materials', detail: 'Upload a file, import a shared Google Drive pitch, or choose an example.' },
+              { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
               { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
               { label: 'Get your evaluation report', detail: 'Review scores, pass rate, and judge feedback in one place.' },
             ]}
@@ -650,10 +672,16 @@ export default function UserNewSubmissionPage() {
         }
       >
         <SubmissionWizardSurface
-          eyebrow="Pitch material"
+          eyebrow="Submission material"
           title="Create the submission"
         >
           <form className="space-y-6" onSubmit={handleSubmit}>
+            {teamContextsError ? (
+              <div className="flex items-start gap-3 rounded-[18px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-sm font-semibold text-[#4d3d00]" role="alert">
+                <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+                <p>{teamContextsError}</p>
+              </div>
+            ) : null}
             <SubmissionFormSection title="Team (optional)">
               <select
                 value={selectedTeamId}
@@ -701,7 +729,7 @@ export default function UserNewSubmissionPage() {
 
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <div className="text-base font-black">Pitch input</div>
+                <div className="text-base font-black">Material</div>
                 <span
                   className={`rounded-full bg-[#9fe870] px-2 py-0.5 text-xs font-black text-[#163300] transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
                 >
@@ -716,11 +744,11 @@ export default function UserNewSubmissionPage() {
               />
             </div>
 
-            <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
+            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-5 py-4 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
               <Button
                 type="submit"
                 disabled={submitting || shelfPreparing}
-                className="h-12 px-8 text-base"
+                className="h-12 w-full px-8 text-base sm:w-auto"
               >
                 {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing material...' : 'Continue to evaluation setup'}
               </Button>
@@ -728,7 +756,7 @@ export default function UserNewSubmissionPage() {
                 type="button"
                 variant="outline"
                 onClick={() => router.push('/user/submissions')}
-                className="h-12 px-8 text-base"
+                className="h-12 w-full px-8 text-base sm:w-auto"
               >
                 Cancel
               </Button>
@@ -746,13 +774,13 @@ export default function UserNewSubmissionPage() {
         sidebar={
           <SubmissionWizardSidebar
             eyebrow="Human review"
-            title="Your pitch is in the queue."
-            description="Human reviewers will be assigned to evaluate your pitch. You will be notified when their assessment is ready."
+            title="Your submission is in the queue."
+            description="Human reviewers will be assigned to evaluate the submitted material. You will be notified when their assessment is ready."
             tone="green"
             steps={[
-              { label: 'Submitted', detail: 'Your pitch deck has been received and queued for review.' },
+              { label: 'Submitted', detail: 'Your material has been received and queued for review.' },
               { label: 'Assignment', detail: 'A reviewer panel will be assigned by the program team.' },
-              { label: 'Review', detail: 'Human reviewers evaluate your pitch using the active rubric.' },
+              { label: 'Review', detail: 'Human reviewers evaluate the material using the active rubric.' },
               { label: 'Report ready', detail: 'You will see scores and feedback on your submission page.' },
             ]}
           />
@@ -760,8 +788,8 @@ export default function UserNewSubmissionPage() {
       >
         <SubmissionWizardSurface
           eyebrow="Submitted"
-          title="Pitch received"
-          description="Your pitch deck has been submitted for human review. There is nothing else you need to do right now."
+          title="Submission received"
+          description="Your material has been submitted for human review. There is nothing else you need to do right now."
         >
           <div className="flex min-h-[540px] flex-col items-center justify-center p-4 text-center">
               <div className="grid size-20 place-items-center rounded-full bg-[#e2f6d5]">
@@ -786,7 +814,7 @@ export default function UserNewSubmissionPage() {
             title="Choose profile and evaluation settings."
             description="Independent submissions choose the reusable review setup here; team submissions use the team profile."
             steps={[
-              { label: 'Read deck', detail: 'The system extracts pitch facts, visuals, charts, and missing information.' },
+              { label: 'Read material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
               {
                 label: evaluationDepth === 'detailed' ? 'Detailed review' : 'Fast review',
                 detail: evaluationDepth === 'detailed'
@@ -802,14 +830,14 @@ export default function UserNewSubmissionPage() {
         <SubmissionWizardSurface
           eyebrow="Judge panel"
           title="Set up evaluation"
-          description={`Evaluating ${shelfItems.length} pitch${shelfItems.length !== 1 ? 'es' : ''}`}
+          description={`Evaluating ${shelfItems.length} submission${shelfItems.length !== 1 ? 's' : ''}`}
         >
               <div className="space-y-8">
                 {selectedTeamId === 'independent' ? (
                   <>
                     <SubmissionFormSection
                       title="Evaluation profile"
-                      description="Choose the reusable review setup after your pitch material has been created."
+                      description="Choose the reusable review setup for this submission."
                     >
                       <div className="grid gap-3 rounded-[22px] bg-[#fbfcf8] p-5">
                         <select
@@ -940,13 +968,13 @@ export default function UserNewSubmissionPage() {
                 {/* Context notes */}
                 <SubmissionFormSection
                   title="Context notes (optional)"
-                  description="Add anything the judges should know about your pitch."
+                  description="Add anything the judges should know about the submitted material."
                 >
                   <Textarea
                     id="evaluationNotes"
                     value={evaluationNotes}
                     onChange={(e) => setEvaluationNotes(e.target.value)}
-                    placeholder="Add anything the judges should know about your pitch."
+                    placeholder="Add context, instructions, or areas the judges should focus on."
                     rows={4}
                     className="rounded-[24px] px-5 py-4 text-base font-semibold"
                   />
@@ -991,13 +1019,15 @@ export default function UserNewSubmissionPage() {
               ? 'Evaluation could not complete.'
               : done
                 ? 'Your report is ready.'
-                : 'Judges are reviewing your pitch.'
+                : 'Judges are reviewing your submission.'
           }
           description={
             failed
               ? activeJob?.error_message || 'Something went wrong. You can retry below.'
               : done
-                ? 'The panel has finished scoring. View your full report on the submission page.'
+                ? branchIds.length > 1
+                  ? 'The first report is ready. Open Submissions to follow every evaluation.'
+                  : 'The panel has finished scoring. View your full report on the submission page.'
                 : 'This usually takes about a minute. You can wait here or come back later.'
           }
           tone={done ? 'green' : 'dark'}
@@ -1008,7 +1038,7 @@ export default function UserNewSubmissionPage() {
               }))
             : [
                 { label: 'Preparing', detail: 'The system is preparing the evaluation run.' },
-                { label: 'Evidence', detail: 'Pitch material is being organized for the panel.' },
+                { label: 'Evidence', detail: 'Submitted material is being organized for the panel.' },
                 { label: 'Scoring', detail: 'Judges score the same evidence using the active rubric.' },
                 { label: 'Report', detail: 'The report becomes available on your submission page.' },
               ]}
@@ -1033,7 +1063,7 @@ export default function UserNewSubmissionPage() {
               </>
             ) : done ? (
               <Button type="button" onClick={goToSubmission} className="h-12 px-8">
-                View report
+                {branchIds.length > 1 ? 'View submissions' : 'View report'}
               </Button>
             ) : (
               <Button type="button" variant="outline" onClick={goToSubmission}>
@@ -1088,7 +1118,7 @@ export default function UserNewSubmissionPage() {
                     </span>
                     <span className={`shrink-0 text-xs font-black uppercase ${event.status === 'failed' ? 'text-red-400' : event.status === 'completed' ? 'text-[#9fe870]' : 'text-[#454745]'
                       }`}>
-                      {event.status === 'completed' ? 'Done' : event.status === 'failed' ? 'Error' : '...'}
+                      {event.status === 'completed' ? 'Done' : event.status === 'failed' ? 'Error' : 'Working'}
                     </span>
                   </div>
                 ))}

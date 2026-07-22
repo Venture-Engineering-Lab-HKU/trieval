@@ -68,7 +68,7 @@ export function getShelfItemName(item: ShelfItem): string {
     return sanitizeTeamName(item.file.name)
   }
   if (item.kind === 'drive') {
-    return sanitizeTeamName(item.name || 'Google Drive pitch')
+    return sanitizeTeamName(item.name || 'Google Drive file')
   }
   if (item.kind === 'example') {
     return item.name
@@ -87,7 +87,7 @@ export function getShelfItemName(item: ShelfItem): string {
     if (last) return sanitizeTeamName(last) || u.hostname.replace('www.', '')
     return u.hostname.replace('www.', '')
   } catch {
-    return 'Video pitch'
+    return 'Video submission'
   }
 }
 
@@ -171,9 +171,9 @@ function ShelfItemCard({
     badgeClass = 'bg-[#e2f6d5] text-[#163300]'
   } else if (item.kind === 'drive') {
     icon = <Cloud className="size-4 text-[#1a73e8]" />
-    label = item.name || 'Google Drive pitch'
+    label = item.name || 'Google Drive file'
     sub = item.status === 'importing'
-      ? 'Checking access and importing the pitch…'
+      ? 'Checking access and importing the file…'
       : item.status === 'error'
         ? item.error || 'Could not import this Drive file.'
         : `${item.contentType === 'image' ? 'Image' : 'PDF'} · ${((item.sizeBytes || 0) / 1024 / 1024).toFixed(1)} MB · Ready`
@@ -555,7 +555,7 @@ export function PitchInputShelf({
         )}
 
         {/* Tab bar */}
-        <div className="flex items-center gap-2 border-b border-[rgba(14,15,12,0.08)] px-3 py-2.5">
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-[rgba(14,15,12,0.08)] px-3 py-2.5">
           {(['upload', 'links', 'example'] as const).map((tab) => (
             <button
               key={tab}

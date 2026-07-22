@@ -288,39 +288,111 @@ export async function GET(
     let agentReportsByDeckId = new Map<string, AgentReportRow[]>()
 
     if (deckIds.length > 0) {
-      const { data: evaluations, error: evaluationsError } = await db
-        .from('evaluations')
-        .select(`
-          evaluation_id,
-          overall_score,
-          pass_fail,
-          recommend_vote,
-          feedback_pros,
-          feedback_cons,
-          feedback_recommendations,
-          created_at,
-          criterion_scores,
-          metrics_config,
-          assignments!inner (
-            assignment_id,
-            deck_id,
-            panel_name,
-            status,
-            assignment_type,
-            judges (
-              judge_id,
-              name,
-              role_label,
-              title,
-              firm,
-              expertise,
-              personality,
-              years_in_vc
+      const [
+        { data: evaluations, error: evaluationsError },
+        { data: agentReports, error: agentReportsError },
+      ] = await Promise.all([
+        db
+          .from('evaluations')
+          .select(`
+            evaluation_id,
+            overall_score,
+            pass_fail,
+            recommend_vote,
+            feedback_pros,
+            feedback_cons,
+            feedback_recommendations,
+            created_at,
+            criterion_scores,
+            metrics_config,
+            assignments!inner (
+              assignment_id,
+              deck_id,
+              panel_name,
+              status,
+              assignment_type,
+              judges (
+                judge_id,
+                name,
+                role_label,
+                title,
+                firm,
+                expertise,
+                personality,
+                years_in_vc
+              )
             )
-          )
-        `)
-        .in('assignments.deck_id', deckIds)
-        .order('created_at', { ascending: false })
+          `)
+          .in('assignments.deck_id', deckIds)
+          .order('created_at', { ascending: false }),
+        db
+          .from('evaluation_reports')
+          .select(`
+            report_id,
+            deck_id,
+            average_score,
+            decision,
+            criteria_averages,
+            strengths,
+            concerns,
+            recommendations,
+            reviewer_count,
+            created_at,
+            evaluation_jobs (
+              rubric_snapshot,
+              evaluation_depth,
+              model_snapshot
+            ),
+            reviewer_evaluations (
+              reviewer_evaluation_id,
+              judge_id,
+              custom_judge_id,
+              judge_snapshot,
+              overall_score,
+              pass_fail,
+              recommend_vote,
+              criterion_scores,
+              comments,
+              rejection_reasons,
+              pros,
+              cons,
+              recommendations,
+              raw_response,
+              reviewer_rubric_evaluations (
+                reviewer_rubric_evaluation_id,
+                rubric_id,
+                rubric_name,
+                run_mode,
+                overall_score,
+                recommendation,
+                strengths,
+                concerns,
+                recommendations,
+                judge_specific_take,
+                visual_grounding,
+                criterion_scores,
+                criterion_reasoning,
+                slide_references,
+                repaired_json,
+                error,
+                raw_response
+              ),
+              created_at,
+              judges (
+                judge_id,
+                name,
+                role_label,
+                title,
+                firm,
+                expertise,
+                personality,
+                years_in_vc
+              )
+            )
+          `)
+          .in('deck_id', deckIds)
+          .order('created_at', { ascending: false }),
+      ])
 
       if (evaluationsError) {
         return NextResponse.json({ error: 'Failed to load reports' }, { status: 500 })
@@ -334,74 +406,6 @@ export async function GET(
         current.push(evaluation)
         evaluationsByDeckId.set(assignment.deck_id, current)
       })
-
-      const { data: agentReports, error: agentReportsError } = await db
-        .from('evaluation_reports')
-        .select(`
-          report_id,
-          deck_id,
-          average_score,
-          decision,
-          criteria_averages,
-          strengths,
-          concerns,
-          recommendations,
-          reviewer_count,
-          created_at,
-          evaluation_jobs (
-            rubric_snapshot,
-            evaluation_depth,
-            model_snapshot
-          ),
-          reviewer_evaluations (
-            reviewer_evaluation_id,
-            judge_id,
-            custom_judge_id,
-            judge_snapshot,
-            overall_score,
-            pass_fail,
-            recommend_vote,
-            criterion_scores,
-            comments,
-            rejection_reasons,
-            pros,
-            cons,
-            recommendations,
-            raw_response,
-            reviewer_rubric_evaluations (
-              reviewer_rubric_evaluation_id,
-              rubric_id,
-              rubric_name,
-              run_mode,
-              overall_score,
-              recommendation,
-              strengths,
-              concerns,
-              recommendations,
-              judge_specific_take,
-              visual_grounding,
-              criterion_scores,
-              criterion_reasoning,
-              slide_references,
-              repaired_json,
-              error,
-              raw_response
-            ),
-            created_at,
-            judges (
-              judge_id,
-              name,
-              role_label,
-              title,
-              firm,
-              expertise,
-              personality,
-              years_in_vc
-            )
-          )
-        `)
-        .in('deck_id', deckIds)
-        .order('created_at', { ascending: false })
 
       if (agentReportsError) {
         return NextResponse.json({ error: 'Failed to load agent reports' }, { status: 500 })

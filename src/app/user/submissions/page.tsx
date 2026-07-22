@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Plus } from 'lucide-react'
+import { AlertTriangle, Plus, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/components/layout/auth-provider'
 import { authFetch } from '@/lib/api-client'
@@ -11,7 +11,7 @@ import { formatBranchStatus } from '@/lib/workspace/branches'
 import { PageLoader } from '@/components/layout/page-loader'
 import { PageLoadingSkeleton, SkeletonList } from '@/components/layout/page-loading-skeleton'
 import {
-  EntrepreneurSubmissionCard,
+  SubmissionCard,
   SubmissionsEmptyState,
   SubmissionsHero,
   SubmissionsPageShell,
@@ -33,6 +33,9 @@ type SubmissionRow = {
     latest_score: number | null
     created_at: string
   }>
+  team_context?: {
+    name?: string | null
+  } | null
 }
 
 export default function UserSubmissionsPage() {
@@ -40,6 +43,22 @@ export default function UserSubmissionsPage() {
   const { loading: authLoading, user } = useAuth()
   const [rows, setRows] = useState<SubmissionRow[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setLoadError(null)
+    try {
+      const response = await authFetch('/api/user/submissions')
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Failed to load submissions')
+      setRows(payload.data || [])
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Failed to load submissions')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
     if (authLoading) return
@@ -48,21 +67,8 @@ export default function UserSubmissionsPage() {
       return
     }
 
-    const load = async () => {
-      try {
-        const response = await authFetch('/api/user/submissions')
-        if (!response.ok) throw new Error('Failed to load submissions')
-        const payload = await response.json()
-        setRows(payload.data || [])
-      } catch {
-        setRows([])
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    load()
-  }, [authLoading, router, user])
+    void load()
+  }, [authLoading, load, router, user])
 
   const stats = useMemo(() => {
     const versionCount = rows.reduce((sum, row) => sum + row.branches.length, 0)
@@ -94,14 +100,14 @@ export default function UserSubmissionsPage() {
     <SubmissionsPageShell>
       <SubmissionsHero
         title="Submissions"
-        description="Manage pitch materials, versions, scores, and reports from one place."
+        description="Track submitted materials, evaluation progress, versions, and completed reports."
         actions={(
-          <Link href="/user/new-submission">
-            <Button>
+          <Button asChild>
+            <Link href="/user/new-submission">
               <Plus className="size-4" />
               New submission
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         )}
       >
         <SubmissionsStatsGrid
@@ -113,15 +119,31 @@ export default function UserSubmissionsPage() {
         />
       </SubmissionsHero>
 
+      {loadError ? (
+        <div className="flex flex-col gap-4 rounded-[22px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-[#4d3d00] sm:flex-row sm:items-center sm:justify-between" role="alert">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+            <div>
+              <p className="text-sm font-black">Submissions could not be loaded</p>
+              <p className="mt-1 text-sm font-semibold">{loadError}</p>
+            </div>
+          </div>
+          <Button type="button" variant="outline" size="sm" className="min-h-10 bg-white" onClick={() => void load()}>
+            <RefreshCw className="size-4" />
+            Try again
+          </Button>
+        </div>
+      ) : null}
+
       <div className="space-y-4">
-        {rows.length === 0 ? (
+        {!loadError && rows.length === 0 ? (
           <SubmissionsEmptyState
             title="Create your first submission"
-            description="Upload the first pitch deck, then add new versions as the material changes."
+            description="Submit a document, image, video, or link, then compare new versions as the material changes."
             action={(
-              <Link href="/user/new-submission">
-                <Button>Start</Button>
-              </Link>
+              <Button asChild>
+                <Link href="/user/new-submission">New submission</Link>
+              </Button>
             )}
           />
         ) : (
@@ -129,7 +151,7 @@ export default function UserSubmissionsPage() {
             {rows.map((row) => {
               const latestBranch = row.branches[row.branches.length - 1]
               return (
-                <EntrepreneurSubmissionCard
+                <SubmissionCard
                   key={row.submission_id}
                   href={`/user/submissions/${row.submission_id}`}
                   title={row.title}
@@ -139,6 +161,7 @@ export default function UserSubmissionsPage() {
                   statusLabel={formatBranchStatus(row.latest_status)}
                   scoreLabel={row.latest_score === null ? 'Not scored' : row.latest_score.toFixed(2)}
                   updatedAt={new Date(row.updated_at).toLocaleDateString()}
+                  contextLabel={row.team_context?.name ? `Team: ${row.team_context.name}` : 'Independent'}
                 />
               )
             })}

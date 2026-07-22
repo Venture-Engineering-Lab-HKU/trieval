@@ -1,10 +1,10 @@
 'use client'
 
-import { use, useEffect, useMemo, useRef, useState } from 'react'
+import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, Braces, CheckCircle2, Download, FileText, Layers3, Plus, RotateCcw } from 'lucide-react'
+import { ArrowLeft, Braces, CheckCircle2, Download, FileText, Layers3, MoreHorizontal, Plus, RefreshCw, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -17,6 +17,8 @@ import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/ju
 import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import { getEvaluationReportModeLabel, getReportModeFromEvidence } from '@/lib/evaluation/evaluation-report-mode'
 import { BranchLoaderIcon, PageLoader } from '@/components/layout/page-loader'
+import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
+import { formatBranchStatus } from '@/lib/workspace/branches'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -107,6 +109,7 @@ export default function UserSubmissionDetailsPage({
   const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null)
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [showAddBranch, setShowAddBranch] = useState(false)
   const [branchName, setBranchName] = useState('')
   const [branchNotes, setBranchNotes] = useState('')
@@ -128,22 +131,29 @@ export default function UserSubmissionDetailsPage({
   const [jobEvents, setJobEvents] = useState<EvaluationJobEvent[]>([])
   const [retryingJob, setRetryingJob] = useState(false)
 
-  const loadSubmission = async () => {
+  const loadSubmission = useCallback(async () => {
+    setLoading(true)
+    setLoadError(null)
     try {
       const response = await authFetch(`/api/user/submissions/${resolvedParams.id}`)
-      if (!response.ok) throw new Error('Failed to load submission')
-      const payload = await response.json()
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Failed to load submission')
       const nextBranches = payload.branches || []
       setSubmission(payload.submission || null)
       setBranches(nextBranches)
-      setSelectedBranchId((current) => current || nextBranches[nextBranches.length - 1]?.branch_id || null)
-    } catch {
+      setSelectedBranchId((current) => (
+        nextBranches.some((branch: BranchPayload) => branch.branch_id === current)
+          ? current
+          : nextBranches[nextBranches.length - 1]?.branch_id || null
+      ))
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Failed to load submission')
       setSubmission(null)
       setBranches([])
     } finally {
       setLoading(false)
     }
-  }
+  }, [resolvedParams.id])
 
   useEffect(() => {
     if (authLoading) return
@@ -151,9 +161,8 @@ export default function UserSubmissionDetailsPage({
       router.replace('/auth/login')
       return
     }
-    loadSubmission()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authLoading, resolvedParams.id, router, user])
+    void loadSubmission()
+  }, [authLoading, loadSubmission, router, user])
 
   const selectedBranch = useMemo(
     () => branches.find((branch) => branch.branch_id === selectedBranchId) || branches[0] || null,
@@ -319,7 +328,7 @@ export default function UserSubmissionDetailsPage({
   }, [activeJobId, activeJob?.status])
 
   const handleRunEvaluation = async (branchId: string) => {
-    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 10) {
+    if (reviewerSelection === 'manual' && selectedReviewerIds.length !== 3) {
       toast.error('Choose exactly 3 judges')
       return
     }
@@ -459,19 +468,29 @@ export default function UserSubmissionDetailsPage({
   }
 
   if (loading) {
-    return <PageLoader label="Loading submission" />
+    return (
+      <PageLoadingSkeleton label="Loading submission" maxWidthClassName="max-w-[1760px]" statCount={4} actionCount={3}>
+        <SkeletonPanel rows={4} />
+      </PageLoadingSkeleton>
+    )
   }
 
   if (!submission) {
     return (
       <SubmissionsPageShell>
         <SubmissionsEmptyState
-          title="Submission not found"
-          description="This submission could not be loaded or is no longer available."
+          title="Unable to open submission"
+          description={loadError || 'This submission could not be loaded or is no longer available.'}
           action={(
-            <Link href="/user/submissions">
-              <Button variant="outline">Back to submissions</Button>
-            </Link>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button type="button" variant="outline" onClick={() => void loadSubmission()}>
+                <RefreshCw className="size-4" />
+                Try again
+              </Button>
+              <Button asChild>
+                <Link href="/user/submissions">Back to submissions</Link>
+              </Button>
+            </div>
           )}
         />
       </SubmissionsPageShell>
@@ -486,7 +505,7 @@ export default function UserSubmissionDetailsPage({
             <div className="min-w-0">
               <Link href="/user/submissions" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.12em] text-[#454745] transition hover:text-[#0e0f0c]">
                 <ArrowLeft className="size-4" />
-                Current results
+                Submissions
               </Link>
               <h1 className="mt-1.5 max-w-[760px] truncate text-3xl font-black leading-none md:text-4xl" title={submission.title}>
                 {submission.title}
@@ -499,7 +518,7 @@ export default function UserSubmissionDetailsPage({
                   {selectedReportModeLabel}
                 </Badge>
                 <Badge variant="outline">
-                  Team: {teamLabel}
+                  {submission.team_context?.name ? `Team: ${teamLabel}` : 'Independent'}
                 </Badge>
                 {selectedBranch ? (
                   <Badge
@@ -511,7 +530,7 @@ export default function UserSubmissionDetailsPage({
                           : 'bg-[#f6f8f3] text-[#0e0f0c] hover:bg-[#f6f8f3]'
                     }`}
                   >
-                    {selectedBranch.status}
+                    {formatBranchStatus(selectedBranch.status)}
                   </Badge>
                 ) : null}
               </div>
@@ -524,23 +543,29 @@ export default function UserSubmissionDetailsPage({
               </Button>
               <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
-                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
+                {isVideoUrl(selectedBranch) ? 'Video' : 'Material'}
               </Button>
               <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
                 Versions
               </Button>
               {selectedBranch && selectedBranch.reports.length > 0 ? (
-                <>
-                  <Button type="button" variant="outline" onClick={() => setShowRawData(true)}>
-                    <Braces className="size-4" />
-                    Raw data
-                  </Button>
-                  <Button type="button" variant="outline" onClick={exportToCSV}>
-                    <Download className="size-4" />
-                    Export
-                  </Button>
-                </>
+                <details className="relative">
+                  <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black transition hover:bg-[#f2f4ee] [&::-webkit-details-marker]:hidden">
+                    <MoreHorizontal className="size-4" />
+                    More
+                  </summary>
+                  <div className="absolute right-0 top-12 z-20 grid min-w-48 gap-1 rounded-[18px] border border-[rgba(14,15,12,0.12)] bg-white p-2 shadow-xl">
+                    <button type="button" onClick={() => setShowRawData(true)} className="flex items-center gap-2 rounded-[12px] px-3 py-2 text-left text-sm font-black hover:bg-[#f2f4ee]">
+                      <Braces className="size-4" />
+                      View raw data
+                    </button>
+                    <button type="button" onClick={exportToCSV} className="flex items-center gap-2 rounded-[12px] px-3 py-2 text-left text-sm font-black hover:bg-[#f2f4ee]">
+                      <Download className="size-4" />
+                      Export CSV
+                    </button>
+                  </div>
+                </details>
               ) : null}
               {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
                 <Button
@@ -693,7 +718,7 @@ function AddFilePanel({
     <SubmissionDetailModal onClose={onCancel}>
       <div className="p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised pitch</h2>
+        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised version</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">
           Each version is tracked separately so you can compare results over time.
         </p>
@@ -707,7 +732,7 @@ function AddFilePanel({
               id="branchName"
               value={branchName}
               onChange={(e) => onNameChange(e.target.value)}
-              placeholder="Investor revision, seed deck, technical pitch..."
+              placeholder="Updated evidence, final revision…"
               aria-label="Version label"
               className="h-12 rounded-2xl px-4 text-sm font-semibold"
             />
@@ -929,7 +954,7 @@ function EvaluationSetupPanel({
                 <div>
                   <div className="text-sm font-black text-[#0e0f0c]">Use fresh judges</div>
                   <p className="mt-0.5 text-xs font-semibold text-[#454745]">
-                    Avoids judges who already evaluated any previous version of this pitch.
+                    Avoids judges who already evaluated an earlier version of this submission.
                   </p>
                 </div>
               </label>

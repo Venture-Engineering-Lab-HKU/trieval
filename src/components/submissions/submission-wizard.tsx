@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { CheckCircle2, FileText, Film, Link2, UploadCloud, X } from 'lucide-react'
+import { Film, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type WizardStep = {
@@ -47,10 +47,10 @@ export function SubmissionWizardSidebar({
       : 'bg-[#0e0f0c] text-white'
 
   return (
-    <section className={cn('flex min-h-[580px] flex-col justify-between rounded-[30px] p-6 md:p-7 xl:sticky xl:top-24 xl:h-[calc(100vh-116px)]', toneClassName)}>
+    <section className={cn('flex flex-col gap-6 rounded-[30px] p-5 sm:p-6 md:p-7 xl:sticky xl:top-24 xl:h-[calc(100vh-116px)] xl:justify-between', toneClassName)}>
       <div>
         <p className="text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">{eyebrow}</p>
-        <h1 className="mt-4 max-w-[760px] text-3xl font-black leading-none tracking-normal md:text-4xl">
+        <h1 className="mt-3 max-w-[760px] text-2xl font-black leading-none tracking-normal sm:text-3xl md:text-4xl">
           {title}
         </h1>
         <p className="mt-4 max-w-[620px] text-base font-semibold leading-6 text-white/70">
@@ -58,11 +58,11 @@ export function SubmissionWizardSidebar({
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-2 sm:grid-cols-2 xl:block xl:space-y-3">
         {steps.map((step, index) => (
           <div
             key={step.label}
-            className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm font-black text-white/75"
+            className="flex items-start gap-3 rounded-[18px] border border-white/10 bg-white/[0.02] px-3 py-3 text-sm font-black text-white/75 sm:px-4 xl:items-center xl:py-3.5"
           >
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
               {index + 1}

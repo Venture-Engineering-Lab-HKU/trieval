@@ -335,7 +335,7 @@ export function VisualEvidenceSection({ report }: { report: EvaluationReport }) 
     <section className="rounded-[28px] bg-[#fbfcf8] p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-sm font-black text-[#454745]">Deck evidence</div>
+          <div className="text-sm font-black text-[#454745]">Submission evidence</div>
           <p className="mt-1 text-sm font-semibold text-[#454745]">
             Visual grounding, slide references, and criterion reasoning from the PDF review.
           </p>
@@ -504,8 +504,9 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
 
 function scoreTone(score?: number | null) {
   if (score === null || score === undefined) return 'bg-[#f5f2e8] text-[#454745]'
-  if (score >= 75) return 'bg-[#e2f6d5] text-[#163300]'
-  if (score >= 60) return 'bg-[#fff6cc] text-[#7a5a00]'
+  const normalizedScore = score <= 10 ? score * 10 : score
+  if (normalizedScore >= 75) return 'bg-[#e2f6d5] text-[#163300]'
+  if (normalizedScore >= 60) return 'bg-[#fff6cc] text-[#7a5a00]'
   return 'bg-[#ffe1df] text-[#8a1f1f]'
 }
 
@@ -529,9 +530,9 @@ export function GeminiRubricMatrix({ reports }: { reports: EvaluationReport[] })
     <section className="mb-4 rounded-[28px] bg-[#fbfcf8] p-5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-sm font-black text-[#454745]">Judge rubric matrix</div>
+          <div className="text-sm font-black text-[#454745]">Evaluator score matrix</div>
           <p className="mt-1 text-sm font-semibold text-[#454745]">
-            Gemini-direct scores by reviewer and rubric.
+            Scores by evaluator and review criterion.
           </p>
         </div>
         <div className="text-xs font-bold text-[#454745]">{geminiReports.length} reviewers</div>
@@ -621,10 +622,10 @@ export function GeminiNativeReportView({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-xl font-black text-[#0e0f0c]">{getReportReviewer(report)}</h3>
               <Badge className="bg-[#0e0f0c] text-white hover:bg-[#0e0f0c]">{depthLabel}</Badge>
-              <Badge variant="outline">Gemini direct</Badge>
+              <Badge variant="outline">AI evaluation</Badge>
             </div>
             <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
-              Original material review with five Gemini rubrics. This is the production view of the Gemini lab output.
+              Review of the submitted material using the active evaluation criteria.
             </p>
           </div>
           <div className="grid gap-2 sm:grid-cols-3">
@@ -703,7 +704,7 @@ export function GeminiNativeReportView({
                     <div className="mt-3 flex flex-wrap gap-2">
                       {item.slide_references.slice(0, 8).map((slide, index) => (
                         <span key={`${slide.slide_number}-${index}`} className="rounded-full border border-[rgba(14,15,12,0.12)] bg-white px-3 py-1 text-xs font-bold text-[#454745]">
-                          Slide {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
+                          Reference {slide.slide_number ?? '?'}{slide.reason ? `: ${slide.reason}` : ''}
                         </span>
                       ))}
                     </div>
@@ -1056,7 +1057,7 @@ export function DeckModal({
           <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
             <div className="aspect-video w-full overflow-hidden rounded-[24px] border border-white/10">
               <iframe
-                title={`${branch?.branch_name || 'Pitch'} video`}
+                title={`${branch?.branch_name || 'Submission'} video`}
                 src={videoProvider === 'youtube' ? `${hostedVideoEmbedUrl}?rel=0&modestbranding=1` : hostedVideoEmbedUrl}
                 className="h-full w-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

@@ -130,7 +130,7 @@ export function SubmissionStatusBadge({
   )
 }
 
-export function EntrepreneurSubmissionCard({
+export function SubmissionCard({
   href,
   title,
   track,
@@ -139,6 +139,7 @@ export function EntrepreneurSubmissionCard({
   statusLabel,
   scoreLabel,
   updatedAt,
+  contextLabel,
 }: {
   href: string
   title: string
@@ -148,13 +149,14 @@ export function EntrepreneurSubmissionCard({
   statusLabel: string
   scoreLabel: string
   updatedAt: string
+  contextLabel?: string
 }) {
   return (
     <Link href={href} className="group block">
       <article className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-lg">
-        <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_170px_170px_150px_auto] lg:items-center">
+        <div className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_minmax(330px,0.8fr)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)_auto] lg:items-center">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate text-xl font-black">{title}</h3>
               {track ? <Badge variant="outline">{track}</Badge> : null}
             </div>
@@ -164,25 +166,26 @@ export function EntrepreneurSubmissionCard({
                 {versionCount} {versionCount === 1 ? 'version' : 'versions'}
               </span>
               {latestVersionLabel ? <span>Latest version: {latestVersionLabel}</span> : null}
+              {contextLabel ? <span>{contextLabel}</span> : null}
             </div>
           </div>
 
-          <div>
-            <div className="text-xs font-bold uppercase text-[#454745]">Latest status</div>
-            <div className="mt-1 text-sm font-black">{statusLabel}</div>
+          <div className="grid grid-cols-3 gap-3 rounded-[18px] bg-[#fbfcf8] p-3">
+            <div>
+              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Status</div>
+              <div className="mt-1 text-sm font-black">{statusLabel}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Score</div>
+              <div className="mt-1 text-sm font-black">{scoreLabel}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Updated</div>
+              <div className="mt-1 text-sm font-black">{updatedAt}</div>
+            </div>
           </div>
 
-          <div>
-            <div className="text-xs font-bold uppercase text-[#454745]">Latest score</div>
-            <div className="mt-1 text-sm font-black">{scoreLabel}</div>
-          </div>
-
-          <div>
-            <div className="text-xs font-bold uppercase text-[#454745]">Updated</div>
-            <div className="mt-1 text-sm font-black">{updatedAt}</div>
-          </div>
-
-          <div className="justify-self-start lg:justify-self-end">
+          <div className="hidden justify-self-end lg:block">
             <div className="grid size-11 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
               <ArrowUpRight className="size-5" />
             </div>
@@ -192,3 +195,6 @@ export function EntrepreneurSubmissionCard({
     </Link>
   )
 }
+
+// Kept for the dashboard and admin list while they transition to the neutral name.
+export const EntrepreneurSubmissionCard = SubmissionCard
