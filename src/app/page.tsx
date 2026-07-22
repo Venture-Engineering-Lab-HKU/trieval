@@ -22,8 +22,8 @@ export default function HomePage() {
 
   return (
     <section className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
-      <div className="grid min-h-screen lg:grid-cols-[minmax(0,58%)_minmax(440px,42%)]">
-        <div className="flex min-w-0 flex-col px-5 py-6 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
+      <div className="grid min-h-[100svh] xl:grid-cols-[minmax(0,58%)_minmax(440px,42%)]">
+        <div className="flex min-w-0 flex-col px-4 py-5 sm:px-8 sm:py-6 lg:px-10 xl:px-14 2xl:px-20">
           <header className="flex items-center justify-between gap-4">
             <Link href="/" className="text-3xl font-black leading-none tracking-normal">
               TriEval
@@ -31,61 +31,70 @@ export default function HomePage() {
             {user && dashboardHref ? (
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95] lg:hidden"
+                className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-5 py-2.5 text-sm font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95] xl:hidden"
               >
-                Open Workspace
+                <span className="sm:hidden">Workspace</span>
+                <span className="hidden sm:inline">Open Workspace</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : null}
           </header>
 
           <main className="flex flex-1 items-center">
-            <div className="w-full max-w-[820px] py-10">
-              <h1 className="trieval-display max-w-5xl text-6xl sm:text-7xl lg:text-[7rem] xl:text-[8rem]">
-                Evaluations you can defend.
-              </h1>
+            <div className="w-full max-w-[980px] py-8 sm:py-10 xl:max-w-[820px]">
+              <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(280px,0.72fr)] md:items-center md:gap-8 xl:block">
+                <div>
+                  <h1 className="trieval-display max-w-5xl text-[3.25rem] sm:text-6xl md:text-[4rem] lg:text-[4.5rem] xl:text-[7rem] 2xl:text-[8rem]">
+                    Evaluations you can defend.
+                  </h1>
 
-              <p className="mt-7 max-w-2xl text-xl font-semibold leading-8 text-[#454745] sm:text-2xl">
-                TriEval turns documents, images, video, and other submissions into clear, rubric-backed decisions across AI review, human panels, and final selection.
-              </p>
+                  <p className="mt-5 max-w-2xl text-lg font-semibold leading-7 text-[#454745] sm:mt-6 sm:text-xl sm:leading-8 xl:mt-7 xl:text-2xl">
+                    TriEval turns documents, images, video, and other submissions into clear, rubric-backed decisions across AI review, human panels, and final selection.
+                  </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                {user && dashboardHref ? (
-                  <Link
-                    href={dashboardHref}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
-                  >
-                    Open Workspace
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
-                ) : (
-                  <>
-                    <Link
-                      href="/auth/signup"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.05] active:scale-[0.95]"
-                    >
-                      Start an evaluation
-                      <ArrowRight className="h-5 w-5" />
-                    </Link>
-                    <Link
-                      href="/auth/login"
-                      className="inline-flex items-center rounded-full border border-[rgba(14,15,12,0.16)] bg-white px-7 py-3.5 text-base font-black text-[#0e0f0c] transition-all hover:scale-[1.05] hover:bg-[#e2f6d5] active:scale-[0.95]"
-                    >
-                      Sign in
-                    </Link>
-                  </>
-                )}
+                  <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4 xl:mt-9">
+                    {user && dashboardHref ? (
+                      <Link
+                        href={dashboardHref}
+                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
+                      >
+                        Open Workspace
+                        <ArrowRight className="h-5 w-5" />
+                      </Link>
+                    ) : (
+                      <>
+                        <Link
+                          href="/auth/signup"
+                          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#9fe870] px-7 py-3.5 text-base font-black text-[#163300] transition-all hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
+                        >
+                          Start an evaluation
+                          <ArrowRight className="h-5 w-5" />
+                        </Link>
+                        <Link
+                          href="/auth/login"
+                          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[rgba(14,15,12,0.16)] bg-white px-7 py-3.5 text-base font-black text-[#0e0f0c] transition-all hover:scale-[1.03] hover:bg-[#e2f6d5] active:scale-[0.98] sm:w-auto"
+                        >
+                          Sign in
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-8 md:mt-0 xl:hidden">
+                  <CompactEvaluationReportPreview />
+                </div>
               </div>
 
-              <div className="mt-14 grid max-w-2xl gap-5 border-t border-[rgba(14,15,12,0.12)] pt-8 sm:grid-cols-3">
+              <div className="mt-8 grid grid-cols-3 gap-2 border-t border-[rgba(14,15,12,0.12)] pt-6 sm:mt-10 sm:gap-5 sm:pt-7 xl:mt-14 xl:max-w-2xl xl:pt-8">
                 {[
                   ['Upload', 'Documents, images, and video'],
                   ['Review', 'AI, human, or hybrid panels'],
                   ['Decide', 'Scores, evidence, and exports'],
                 ].map(([label, text]) => (
-                  <div key={label}>
-                    <div className="text-lg font-black text-[#0e0f0c]">{label}</div>
-                    <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{text}</p>
+                  <div key={label} className="min-w-0">
+                    <div className="text-sm font-black text-[#0e0f0c] sm:text-lg">{label}</div>
+                    <p className="mt-1 text-xs font-semibold leading-4 text-[#454745] sm:text-sm sm:leading-6">{text}</p>
                   </div>
                 ))}
               </div>
@@ -93,7 +102,7 @@ export default function HomePage() {
           </main>
         </div>
 
-        <aside className="relative flex min-w-0 flex-col overflow-hidden bg-[#0e0f0c] px-6 py-8 sm:px-10 lg:px-8 xl:px-12">
+        <aside className="relative hidden min-w-0 flex-col overflow-hidden bg-[#0e0f0c] px-12 py-8 xl:flex">
           <header className="flex justify-end">
             {user && dashboardHref ? (
               <Link
@@ -112,6 +121,41 @@ export default function HomePage() {
         </aside>
       </div>
     </section>
+  )
+}
+
+function CompactEvaluationReportPreview() {
+  return (
+    <div className="overflow-hidden rounded-[28px] bg-[#0e0f0c] p-3 shadow-[rgba(14,15,12,0.18)_0_18px_48px]">
+      <div className="rounded-[21px] bg-[#fbfcf8] p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold text-[#545752]">Panel-ready evaluation</p>
+            <h2 className="mt-1 text-xl font-black leading-tight text-[#0e0f0c] sm:text-2xl">
+              Clear signal, not noise.
+            </h2>
+          </div>
+          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
+            <Gauge className="size-5" />
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-[84px_minmax(0,1fr)] items-center gap-4 border-t border-[rgba(14,15,12,0.10)] pt-4">
+          <div className="rounded-[18px] bg-[#e2f6d5] px-3 py-4 text-center text-[#163300]">
+            <div className="text-3xl font-black leading-none">8.7</div>
+            <div className="mt-1 text-[9px] font-black uppercase tracking-wide">Score</div>
+          </div>
+          <div className="space-y-3">
+            <MetricBar label="Evidence" value="High" width="86%" />
+            <MetricBar label="Agreement" value="Strong" width="78%" />
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center gap-2 px-3 pb-1 pt-3 text-sm font-black text-[#9fe870]">
+        <CheckCircle2 className="size-5 shrink-0" />
+        Selection pack ready
+      </div>
+    </div>
   )
 }
 

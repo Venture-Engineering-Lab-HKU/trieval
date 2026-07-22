@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Plus,
   RefreshCw,
+  Settings2,
   UserCheck,
   UsersRound,
 } from 'lucide-react'
@@ -220,7 +221,7 @@ function WorkItem({
   return (
     <Link
       href={href}
-      className="grid gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-white md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 transition hover:border-[#9fe870] hover:bg-white"
     >
       <div className="min-w-0">
         <div className="truncate text-base font-black">{title}</div>
@@ -229,6 +230,26 @@ function WorkItem({
       <span className="w-fit rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-wide text-[#454745]">
         {status}
       </span>
+    </Link>
+  )
+}
+
+function MobileQuickLink({
+  title,
+  href,
+  icon,
+}: {
+  title: string
+  href: string
+  icon: ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex min-w-[150px] shrink-0 items-center gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white p-3.5"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">{icon}</span>
+      <span className="text-sm font-black">{title}</span>
     </Link>
   )
 }
@@ -395,8 +416,8 @@ export default function UserWorkspacePage() {
         title="Your evaluation workspace"
         description="Start a new submission, continue assigned reviews, or open a team from one clear starting point."
         actions={
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
+          <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap">
+            <Button asChild className="hidden md:inline-flex">
               <Link href="/user/new-submission">
                 <Plus className="size-4" />
                 New submission
@@ -410,7 +431,7 @@ export default function UserWorkspacePage() {
         }
       >
         <SubmissionsStatsGrid
-          columnsClassName="sm:grid-cols-2 xl:grid-cols-4"
+          columnsClassName="grid-cols-2 xl:grid-cols-4"
           items={[
             { label: 'Submissions', value: data.submissions.length },
             { label: 'Versions', value: stats.versions },
@@ -433,7 +454,14 @@ export default function UserWorkspacePage() {
         </div>
       ) : null}
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-1 md:hidden">
+        <MobileQuickLink title="Submissions" href="/user/submissions" icon={<FileText className="size-5" />} />
+        <MobileQuickLink title="Reviews" href="/user/reviews" icon={<ClipboardCheck className="size-5" />} />
+        <MobileQuickLink title="Templates" href="/user/evaluation-profiles" icon={<ListChecks className="size-5" />} />
+        <MobileQuickLink title="Settings" href="/user/settings" icon={<Settings2 className="size-5" />} />
+      </section>
+
+      <section className="hidden gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
         <DashboardCard
           title="Submissions"
           description="Track submitted materials, versions, reports, and evaluation progress."
@@ -573,22 +601,23 @@ export default function UserWorkspacePage() {
           )}
         </SubmissionsSection>
 
-        <SubmissionsSection
-          title="Team operations"
-          description="Human-review requests and recent team activity."
-          actions={
-            data.pendingRequests.length > 0 ? (
-              <Link href="/user/human-review">
-                <Button variant="outline">
-                  <UserCheck className="size-4" />
-                  Review requests
-                </Button>
-              </Link>
-            ) : null
-          }
-        >
-          <div className="grid gap-4">
-            <div className="grid gap-3 sm:grid-cols-3">
+        <div className="hidden md:block">
+          <SubmissionsSection
+            title="Team operations"
+            description="Human-review requests and recent team activity."
+            actions={
+              data.pendingRequests.length > 0 ? (
+                <Link href="/user/human-review">
+                  <Button variant="outline">
+                    <UserCheck className="size-4" />
+                    Review requests
+                  </Button>
+                </Link>
+              ) : null
+            }
+          >
+            <div className="grid gap-4">
+              <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-[18px] bg-[#fbfcf8] p-4">
                 <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Managed teams</div>
                 <div className="mt-2 text-3xl font-black">{data.managedTeams.length}</div>
@@ -601,27 +630,28 @@ export default function UserWorkspacePage() {
                 <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Requests</div>
                 <div className="mt-2 text-3xl font-black">{data.pendingRequests.length}</div>
               </div>
-            </div>
+              </div>
 
-            {recentTeamActivity.length > 0 ? (
-              <div className="grid gap-3">
-                {recentTeamActivity.map((item) => (
-                  <WorkItem
-                    key={item.deck_id}
-                    href={`/user/team-submissions/${item.deck_id}`}
-                    title={item.team_name}
-                    detail={`${item.version} / ${formatDate(item.created_at)}`}
-                    status={item.status}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-[18px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                Recent team activity will appear once managed team submissions start moving through review.
-              </div>
-            )}
-          </div>
-        </SubmissionsSection>
+              {recentTeamActivity.length > 0 ? (
+                <div className="grid gap-3">
+                  {recentTeamActivity.map((item) => (
+                    <WorkItem
+                      key={item.deck_id}
+                      href={`/user/team-submissions/${item.deck_id}`}
+                      title={item.team_name}
+                      detail={`${item.version} / ${formatDate(item.created_at)}`}
+                      status={item.status}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-[18px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
+                  Recent team activity will appear once managed team submissions start moving through review.
+                </div>
+              )}
+            </div>
+          </SubmissionsSection>
+        </div>
       </section>
 
       <DashboardScoutPanel

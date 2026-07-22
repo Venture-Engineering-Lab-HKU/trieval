@@ -428,7 +428,7 @@ export function EvaluationSummarySection({ report }: { report: EvaluationReport 
   return (
     <section className="mb-4 rounded-[24px] bg-[#fbfcf8] p-4">
       <div className="text-sm font-black text-[#454745]">Evaluation summary</div>
-      <div className="mt-3 grid gap-3 md:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         <MetricSummary label="Decision" value={report.pass_fail ? 'Recommended' : 'Not recommended'} />
         <MetricSummary label="Criteria average" value={formatScore(average)} />
         <MetricSummary label="Strongest signal" value={strongest ? strongest.label : '-'} />
@@ -444,10 +444,10 @@ export function OverallScorePanel({ report }: { report: EvaluationReport }) {
     : 10
 
   return (
-    <div className="rounded-[28px] bg-[#0e0f0c] p-6 text-white">
+    <div className="rounded-[22px] bg-[#0e0f0c] p-4 text-white sm:rounded-[28px] sm:p-6">
       <div className="text-sm font-black text-white/55">Overall score</div>
       <div className="mt-5 flex justify-center">
-        <ScoreDonut score={report.overall_score} maxScore={maxScore} sizeClassName="size-44" valueClassName="text-5xl" />
+        <ScoreDonut score={report.overall_score} maxScore={maxScore} sizeClassName="size-36 sm:size-44" valueClassName="text-4xl sm:text-5xl" />
       </div>
       <Badge className="mt-5 bg-[#9fe870] text-[#163300] hover:bg-[#9fe870]">
         {report.pass_fail ? 'Recommended' : 'Not recommended'}
@@ -478,14 +478,14 @@ export function CriteriaOverview({ report }: { report: EvaluationReport }) {
   }
 
   return (
-    <div className="rounded-[28px] bg-[#fbfcf8] p-5">
+    <div className="rounded-[22px] bg-[#fbfcf8] p-4 sm:rounded-[28px] sm:p-5">
       <div className="flex items-center justify-between">
         <div className="text-sm font-black text-[#454745]">Criteria scores</div>
         <div className="text-xs font-bold text-[#454745]">out of {maxScore}</div>
       </div>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-1 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-5">
         {rows.map((row) => (
-          <div key={row.id} className="flex min-h-28 items-center gap-4 rounded-[22px] bg-white p-4">
+          <div key={row.id} className="flex min-h-28 min-w-[250px] shrink-0 items-center gap-4 rounded-[22px] bg-white p-4 md:min-w-0">
             <ScoreDonut score={row.value} maxScore={row.maxScore} sizeClassName="size-20 shrink-0" valueClassName="text-xl" />
             <div className="min-w-0">
               <div className="truncate text-sm font-black capitalize text-[#0e0f0c]">
@@ -628,7 +628,7 @@ export function GeminiNativeReportView({
               Review of the submitted material using the active evaluation criteria.
             </p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2">
             <ReportMetaBadge label="Judge avg" value={formatScore(report.overall_score)} />
             <ReportMetaBadge label="Rubrics" value={String(evidence.length || 5)} />
             <ReportMetaBadge label="Model" value={report.reviewer_model || 'Gemini'} />
@@ -1006,8 +1006,8 @@ export function DeckModal({
 
   return (
     <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[1180px]" showCloseButton={false}>
-      <div className="flex max-h-[92vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-        <div className="flex flex-col gap-4 border-b border-[rgba(14,15,12,0.10)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex max-h-[92dvh] w-full max-w-[1180px] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[32px]">
+        <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               {isImage ? (
@@ -1015,7 +1015,7 @@ export function DeckModal({
               ) : (
                 <FileText className="size-5 text-[#454745]" />
               )}
-              <h2 className="truncate text-2xl font-black">
+              <h2 className="truncate text-xl font-black sm:text-2xl">
                 {isVideo ? 'Video preview' : `${materialTitle(branch?.content_type)} preview`}
               </h2>
             </div>
@@ -1023,7 +1023,7 @@ export function DeckModal({
               {branch?.branch_name || 'Selected version'}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 sm:flex sm:shrink-0 sm:flex-wrap">
             {branch?.file_url ? (
               <>
                 <Button asChild variant="outline">
@@ -1045,7 +1045,7 @@ export function DeckModal({
             <button
               type="button"
               onClick={onClose}
-              className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
+              className="grid size-11 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-white text-[#0e0f0c] shadow-sm transition hover:bg-[#e2f6d5]"
               aria-label="Close preview"
             >
               <X className="size-5" />
@@ -1054,8 +1054,8 @@ export function DeckModal({
         </div>
 
         {hostedVideoEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
-            <div className="aspect-video w-full overflow-hidden rounded-[24px] border border-white/10">
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
+            <div className="aspect-video w-full overflow-hidden rounded-[18px] border border-white/10 sm:rounded-[24px]">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} video`}
                 src={videoProvider === 'youtube' ? `${hostedVideoEmbedUrl}?rel=0&modestbranding=1` : hostedVideoEmbedUrl}
@@ -1066,8 +1066,8 @@ export function DeckModal({
             </div>
           </div>
         ) : isVideo ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
-            <div className="flex h-[72vh] min-h-[520px] items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-black">
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
+            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-black sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
               {directVideoUrl ? (
                 <video
                   key={directVideoUrl}
@@ -1086,8 +1086,8 @@ export function DeckModal({
             </div>
           </div>
         ) : imagePreviewUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
-            <div className="flex h-[72vh] min-h-[520px] items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-[#111]">
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
+            <div className="flex h-[calc(92dvh-9rem)] min-h-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-[#111] sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagePreviewUrl}
@@ -1097,8 +1097,8 @@ export function DeckModal({
             </div>
           </div>
         ) : pdfEmbedUrl ? (
-          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-4">
-            <div className="h-[72vh] min-h-[520px] overflow-hidden rounded-[24px] border border-white/10 bg-[#fbfcf8]">
+          <div className="min-h-0 flex-1 bg-[#0e0f0c] p-2 sm:p-4">
+            <div className="h-[calc(92dvh-9rem)] min-h-0 overflow-hidden rounded-[18px] border border-white/10 bg-[#fbfcf8] sm:h-[72vh] sm:min-h-[520px] sm:rounded-[24px]">
               <iframe
                 title={`${branch?.branch_name || 'Submission'} PDF preview`}
                 src={pdfEmbedUrl}
@@ -1107,11 +1107,11 @@ export function DeckModal({
             </div>
           </div>
         ) : objectPreviewState === 'loading' ? (
-          <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
+          <div className="grid min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-[#454745] sm:min-h-[520px] sm:p-8">
             Loading {materialTitle(branch?.content_type).toLowerCase()} preview…
           </div>
         ) : (
-          <div className="grid min-h-[520px] place-items-center p-8 text-center text-sm font-semibold text-[#454745]">
+          <div className="grid min-h-[320px] place-items-center p-6 text-center text-sm font-semibold text-[#454745] sm:min-h-[520px] sm:p-8">
             {isVideo ? 'Video preview not available.' : `No ${materialTitle(branch?.content_type).toLowerCase()} is attached to this version.`}
           </div>
         )}

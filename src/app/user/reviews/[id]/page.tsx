@@ -233,7 +233,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
 
     return [
       { label: 'Assignment', value: formatStatusLabel(assignment.status) },
-      { label: 'Deck status', value: deck.status || 'Unknown' },
+      { label: 'Submission status', value: deck.status || 'Unknown' },
       { label: 'Rubric', value: `${metrics.length} metrics` },
       {
         label: existingEvaluation ? 'Submitted score' : 'Decision target',
@@ -303,7 +303,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
         actions={
           <div className="flex flex-wrap gap-2">
             {deck.file_url ? (
-              <Button asChild variant="outline" className="rounded-full">
+              <Button asChild variant="outline" className="hidden rounded-full xl:inline-flex">
                 <a href={deck.file_url} target="_blank" rel="noreferrer">
                   Open {materialTitle(deck.content_type)}
                 </a>
@@ -315,11 +315,26 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
           </div>
         }
       >
-        <SubmissionsStatsGrid items={stats} columnsClassName="sm:grid-cols-2 xl:grid-cols-4" />
+        <SubmissionsStatsGrid items={stats} columnsClassName="grid-cols-2 xl:grid-cols-4" />
       </SubmissionsHero>
 
+      <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#0e0f0c] p-4 text-white xl:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#9fe870]">Review source</p>
+            <h2 className="mt-1 truncate text-lg font-black">{getTeamName(deck.teams)}</h2>
+            <p className="mt-1 text-xs font-semibold text-white/60">Open the submitted material in a separate view while scoring.</p>
+          </div>
+          {deck.file_url ? (
+            <Button asChild className="shrink-0 bg-[#9fe870] text-[#163300] hover:bg-[#8fe060]">
+              <a href={deck.file_url} target="_blank" rel="noreferrer">Open</a>
+            </Button>
+          ) : null}
+        </div>
+      </section>
+
       <div className="grid gap-5 xl:grid-cols-[minmax(420px,0.9fr)_minmax(0,1.1fr)]">
-        <section className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white">
+        <section className="hidden overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white xl:block">
           <div className="border-b border-[rgba(14,15,12,0.10)] px-5 py-4">
             <h2 className="text-xl font-black">Submission {materialTitle(deck.content_type)}</h2>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
@@ -399,13 +414,13 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
             <div className="grid gap-4">
               <ReviewFieldBlock
                 title="Strengths"
-                description="Call out what is strongest in the pitch so the team understands why the deck is working."
+                description="Call out what is strongest so the team understands what is working."
               >
                 <Textarea
                   id="feedbackPros"
                   value={feedbackPros}
                   onChange={(event) => setFeedbackPros(event.target.value)}
-                  rows={5}
+                  rows={4}
                   className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
               </ReviewFieldBlock>
@@ -418,20 +433,20 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
                   id="feedbackCons"
                   value={feedbackCons}
                   onChange={(event) => setFeedbackCons(event.target.value)}
-                  rows={5}
+                  rows={4}
                   className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
               </ReviewFieldBlock>
 
               <ReviewFieldBlock
                 title="Recommendations"
-                description="Give the founder clear next-step guidance instead of generic comments."
+                description="Give the submitter clear next-step guidance instead of generic comments."
               >
                 <Textarea
                   id="feedbackRecommendations"
                   value={feedbackRecommendations}
                   onChange={(event) => setFeedbackRecommendations(event.target.value)}
-                  rows={5}
+                  rows={4}
                   className="rounded-[22px] border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-5 py-4 text-base"
                 />
               </ReviewFieldBlock>
@@ -461,12 +476,12 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
               </ReviewFieldBlock>
             </div>
 
-            <div className="flex flex-wrap justify-between gap-3 border-t border-[rgba(14,15,12,0.10)] pt-5">
+            <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-4 grid grid-cols-2 gap-2 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 pb-4 pt-3 backdrop-blur sm:-mx-5 sm:-mb-5 sm:px-5 md:static md:mx-0 md:mb-0 md:flex md:flex-wrap md:justify-between md:bg-transparent md:px-0 md:pb-0 md:pt-5">
               <Button type="button" variant="outline" onClick={() => void persistReview(true)} disabled={saving} className="rounded-full font-black">
                 Save draft
               </Button>
-              <div className="flex flex-wrap gap-3">
-                <Button type="button" variant="outline" onClick={() => router.push(returnHref)} className="rounded-full font-black">
+              <div className="contents md:flex md:flex-wrap md:gap-3">
+                <Button type="button" variant="outline" onClick={() => router.push(returnHref)} className="hidden rounded-full font-black md:inline-flex">
                   Back to workspace
                 </Button>
                 <Button type="submit" disabled={saving} className="rounded-full font-black">

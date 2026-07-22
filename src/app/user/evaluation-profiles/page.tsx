@@ -791,8 +791,8 @@ export default function EvaluationProfilesPage() {
       <div className={cn(
         'flex min-h-0 flex-col',
         scoutDrawerOpen
-          ? 'h-[calc(100vh-72px)] -mx-6 -my-6 sm:-mx-8 lg:-mx-10'
-          : 'h-[calc(100vh-120px)] gap-4'
+          ? 'h-[calc(100dvh-9.5rem)] -mx-3 -my-3 sm:h-[calc(100dvh-72px)] sm:-mx-6 sm:-my-5 lg:-mx-10'
+          : 'h-[calc(100dvh-11rem)] gap-3 sm:h-[calc(100dvh-8rem)] sm:gap-4'
       )}
       >
         {!scoutDrawerOpen ? (
@@ -805,11 +805,11 @@ export default function EvaluationProfilesPage() {
                 <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{profiles.length} profiles</span>
                 <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{payload.systemJudges.length} judge starters</span>
               </div>
-              <h1 className="mt-2 truncate text-3xl font-black leading-none text-[#0e0f0c] md:text-4xl">
+              <h1 className="mt-2 text-2xl font-black leading-tight text-[#0e0f0c] sm:text-3xl md:text-4xl md:leading-none">
                 Reviewer setup workbench
               </h1>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2 rounded-[8px] bg-white p-1 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+            <div className="hidden shrink-0 flex-wrap gap-2 rounded-[8px] bg-white p-1 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] md:flex">
               <Button variant="outline" onClick={() => setCreateModalOpen(true)} className="rounded-[8px]">
                 <Plus className="size-4" />
                 New profile
@@ -840,6 +840,55 @@ export default function EvaluationProfilesPage() {
               )}
             </div>
           </div>
+
+          <div className="mt-3 grid gap-2 md:hidden">
+            <label className="grid gap-1.5">
+              <span className="text-[10px] font-black uppercase tracking-[0.12em] text-[#626461]">Current profile</span>
+              <select
+                value={selectedProfileId}
+                onChange={(event) => {
+                  const profile = profiles.find((item) => item.profile_id === event.target.value)
+                  if (profile) selectProfile(profile)
+                }}
+                className="h-11 w-full rounded-[10px] border border-[rgba(14,15,12,0.12)] bg-white px-3 text-sm font-black text-[#0e0f0c]"
+              >
+                {!selectedProfile && <option value={NEW_PROFILE_ID}>New unsaved profile</option>}
+                {profiles.map((profile) => (
+                  <option key={profile.profile_id} value={profile.profile_id}>{profile.name}</option>
+                ))}
+              </select>
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="outline" onClick={() => setCreateModalOpen(true)} className="rounded-[10px]">
+                <Plus className="size-4" />
+                New profile
+              </Button>
+              <Button variant="outline" onClick={() => setScoutDrawerOpen(true)} className="rounded-[10px]">
+                {lockedSystem ? 'Ask Scout' : 'Edit with Scout'}
+              </Button>
+              {lockedSystem ? (
+                <Button className="col-span-2 rounded-[10px]" onClick={() => {
+                  if (systemProfile) copyProfile(systemProfile)
+                }}>
+                  <Copy className="size-4" />
+                  Make editable copy
+                </Button>
+              ) : (
+                <>
+                  {draft.profile_id ? (
+                    <Button variant="outline" className="rounded-[10px]" onClick={() => setDeleteModalOpen(true)} disabled={saving}>
+                      <Trash2 className="size-4" />
+                      Delete
+                    </Button>
+                  ) : null}
+                  <Button className={cn('rounded-[10px]', !draft.profile_id && 'col-span-2')} onClick={saveProfile} disabled={saving}>
+                    <Save className="size-4" />
+                    Save profile
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
         </header>
         ) : null}
 
@@ -851,21 +900,23 @@ export default function EvaluationProfilesPage() {
         )}
         >
           {!scoutDrawerOpen ? (
-            <ProfileLibraryPanel
-              profiles={visibleProfiles}
-              totalProfiles={profiles.length}
-              query={profileSearch}
-              onQueryChange={setProfileSearch}
-              selectedProfileId={selectedProfileId}
-              onSelect={selectProfile}
-              onCreate={() => setCreateModalOpen(true)}
-            />
+            <div className="hidden min-h-0 xl:block">
+              <ProfileLibraryPanel
+                profiles={visibleProfiles}
+                totalProfiles={profiles.length}
+                query={profileSearch}
+                onQueryChange={setProfileSearch}
+                selectedProfileId={selectedProfileId}
+                onSelect={selectProfile}
+                onCreate={() => setCreateModalOpen(true)}
+              />
+            </div>
           ) : null}
 
           <section className={cn(
             'flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-white',
             scoutDrawerOpen
-              ? 'rounded-none border-r border-[rgba(14,15,12,0.10)]'
+              ? 'hidden rounded-none border-r border-[rgba(14,15,12,0.10)] xl:flex'
               : 'rounded-[10px] shadow-[rgba(14,15,12,0.10)_0_0_0_1px,rgba(14,15,12,0.04)_0_18px_44px]'
           )}
           >
@@ -932,7 +983,7 @@ export default function EvaluationProfilesPage() {
                   )}
                 >
                   <span className="text-sm font-black">{tab.label}</span>
-                  <span className={cn('ml-2 text-xs font-semibold', editorTab === tab.key ? 'text-white/65' : 'text-[#777b75]')}>
+                  <span className={cn('ml-2 hidden text-xs font-semibold sm:inline', editorTab === tab.key ? 'text-white/65' : 'text-[#777b75]')}>
                     {tab.helper}
                   </span>
                 </button>
@@ -1115,7 +1166,7 @@ export default function EvaluationProfilesPage() {
                 <div className="mx-auto max-w-[1280px] space-y-5">
                   <EditorSectionHeader
                     title="Evaluator prompt"
-                    subtitle="Main instructions sent to every AI judge with the deck evidence and rubric."
+                    subtitle="Main instructions sent to every AI judge with the submitted evidence and rubric."
                     action={
                       <div className={cn(
                         'flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-xs font-black',
@@ -1425,7 +1476,7 @@ export default function EvaluationProfilesPage() {
             <ModalChoice
               icon={<Plus className="size-5" />}
               title="Start from scratch"
-              description="Empty rubric, prompt, and judge group. Best when the evaluation is not a pitch deck review."
+              description="Empty rubric, prompt, and judge group. Best for creating a review beyond the default venture profile."
               onClick={startBlank}
             />
             <ModalChoice
@@ -1706,7 +1757,7 @@ function ProfileModal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0e0f0c]/55 p-4 py-8 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-[#0e0f0c]/55 p-0 backdrop-blur-sm sm:items-start sm:p-6 sm:py-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby="profile-modal-title"
@@ -1715,7 +1766,7 @@ function ProfileModal({
       }}
     >
       <div className={cn(
-        'relative w-full overflow-hidden rounded-[10px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]',
+        'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[10px]',
         maxWidthClassName
       )}
       >
@@ -1723,20 +1774,20 @@ function ProfileModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-[8px] bg-[#fbfcf8] text-[#454745] shadow-[rgba(14,15,12,0.10)_0_0_0_1px] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
+          className="absolute right-4 top-4 grid size-11 place-items-center rounded-[10px] bg-[#fbfcf8] text-[#454745] shadow-[rgba(14,15,12,0.10)_0_0_0_1px] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c] sm:right-5 sm:top-5"
         >
           <X className="size-4" />
         </button>
-        <div className="p-6 pr-16">
+        <div className="p-4 pr-16 sm:p-6 sm:pr-16">
           <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
-          <h2 id="profile-modal-title" className="mt-2 text-3xl font-black leading-none text-[#0e0f0c]">
+          <h2 id="profile-modal-title" className="mt-2 text-2xl font-black leading-tight text-[#0e0f0c] sm:text-3xl sm:leading-none">
             {title}
           </h2>
           {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
         </div>
-        <div className="px-6 pb-6">{children}</div>
+        <div className="px-4 pb-4 sm:px-6 sm:pb-6">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 bg-[#f6f8f3] px-6 py-4">
+          <div className="grid grid-cols-2 items-center gap-2 bg-[#f6f8f3] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:flex sm:flex-wrap sm:justify-end sm:px-6 sm:pb-4">
             {footer}
           </div>
         ) : null}
@@ -1763,7 +1814,7 @@ function ModalChoice({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="min-h-[176px] rounded-[8px] bg-[#fbfcf8] p-4 text-left shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] transition hover:bg-[#e2f6d5] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#fbfcf8]"
+      className="min-h-[132px] rounded-[10px] bg-[#fbfcf8] p-4 text-left shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] transition hover:bg-[#e2f6d5] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#fbfcf8] sm:min-h-[176px] sm:rounded-[8px]"
     >
       <span className="grid size-10 place-items-center rounded-[8px] bg-[#0e0f0c] text-white">
         {icon}

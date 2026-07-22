@@ -15,7 +15,7 @@ export function SubmissionsPageShell({
   maxWidthClassName?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
       <div className={cn('mx-auto w-full space-y-4', maxWidthClassName)}>
         {children}
       </div>
@@ -53,7 +53,7 @@ export function SubmissionsHero({
 
 export function SubmissionsStatsGrid({
   items,
-  columnsClassName = 'sm:grid-cols-3',
+  columnsClassName = 'grid-cols-3',
   tone = 'light',
 }: {
   items: Array<{ label: string; value: ReactNode; tone?: 'default' | 'success' }>
@@ -77,7 +77,7 @@ export function SubmissionsSection({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 md:p-7">
+    <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 md:p-7">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <h2 className="text-2xl font-black tracking-normal">{title}</h2>
@@ -102,7 +102,7 @@ export function SubmissionsEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-[24px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] px-6 py-12 text-center">
+    <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] px-4 py-8 text-center sm:rounded-[24px] sm:px-6 sm:py-12">
       <div className="mx-auto grid size-12 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
         <FileText className="size-6" />
       </div>
@@ -153,8 +153,8 @@ export function SubmissionCard({
 }) {
   return (
     <Link href={href} className="group block">
-      <article className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-lg">
-        <div className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_minmax(330px,0.8fr)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)_auto] lg:items-center">
+      <article className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-lg sm:rounded-[28px]">
+        <div className="grid gap-3 p-4 sm:gap-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(330px,0.8fr)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)_auto] lg:items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate text-xl font-black">{title}</h3>
@@ -170,7 +170,7 @@ export function SubmissionCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 rounded-[18px] bg-[#fbfcf8] p-3">
+          <div className="grid grid-cols-3 gap-1.5 rounded-[16px] bg-[#fbfcf8] p-2.5 sm:gap-3 sm:rounded-[18px] sm:p-3">
             <div>
               <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Status</div>
               <div className="mt-1 text-sm font-black">{statusLabel}</div>

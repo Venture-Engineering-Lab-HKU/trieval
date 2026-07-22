@@ -221,7 +221,7 @@ function ShelfItemCard({
 
   return (
     <div
-      className="flex items-start gap-3 rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-[#f4f7f0] px-4 py-3"
+      className="relative flex items-start gap-3 rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-[#f4f7f0] py-3 pl-3 pr-12 sm:px-4"
       style={{ animation: 'shelfSlideIn 0.22s ease-out' }}
     >
       <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white shadow-sm">
@@ -260,7 +260,7 @@ function ShelfItemCard({
         )}
       </div>
 
-      <span className={cn('mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-xs font-black', badgeClass)}>
+      <span className={cn('mt-0.5 hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-black sm:inline-flex', badgeClass)}>
         {badgeLabel}
       </span>
 
@@ -268,7 +268,7 @@ function ShelfItemCard({
         type="button"
         onClick={onRemove}
         disabled={!!isExtracting}
-        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.10)] hover:text-[#0e0f0c] disabled:opacity-30"
+        className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.10)] hover:text-[#0e0f0c] disabled:opacity-30 sm:static sm:mt-0.5 sm:size-8 sm:translate-y-0"
         aria-label="Remove"
       >
         <X className="size-3.5" />
@@ -496,27 +496,26 @@ export function PitchInputShelf({
       {/* File preview modal */}
       {previewUrl && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 sm:p-4"
           onClick={() => setPreviewUrl(null)}
         >
           <div
-            className="flex w-full max-w-4xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl"
-            style={{ height: '85vh' }}
+            className="flex h-[calc(100dvh-1rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl sm:h-[85vh] sm:rounded-[24px]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-4 py-3 sm:px-6 sm:py-4">
               <div className="flex min-w-0 items-center gap-2">
                 {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
                   <ImageIcon className="size-4 shrink-0 text-[#163300]" />
                 ) : (
                   <FileText className="size-4 shrink-0 text-[#163300]" />
                 )}
-                <span className="text-sm font-black text-[#0e0f0c]">{previewName}</span>
+                <span className="truncate text-sm font-black text-[#0e0f0c]">{previewName}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewUrl(null)}
-                className="grid size-8 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]"
+                className="grid size-11 shrink-0 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]"
                 aria-label="Close preview"
               >
                 <X className="size-4" />
@@ -562,7 +561,7 @@ export function PitchInputShelf({
               type="button"
               onClick={() => setActiveTab(tab)}
               className={cn(
-                'h-[38px] rounded-full border px-4 text-sm font-black transition',
+                'min-h-11 shrink-0 rounded-full border px-4 text-sm font-black transition',
                 activeTab === tab
                   ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
                   : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
@@ -601,7 +600,7 @@ export function PitchInputShelf({
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className="flex w-full flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-6 py-8 text-center transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+                className="flex w-full flex-col items-center justify-center gap-3 rounded-[20px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-4 py-6 text-center transition hover:border-[#9fe870] hover:bg-[#f2fde8] sm:rounded-[22px] sm:px-6 sm:py-8"
               >
                 <div className="grid size-10 place-items-center rounded-full bg-[#e2f6d5]">
                   <UploadCloud className="size-5 text-[#163300]" />

@@ -11,7 +11,7 @@ export function SubmissionDetailModal({
   children,
   onClose,
   maxWidthClassName = 'max-w-[640px]',
-  alignClassName = 'items-center',
+  alignClassName = 'items-end sm:items-center',
   showCloseButton = true,
 }: {
   children: ReactNode
@@ -22,16 +22,16 @@ export function SubmissionDetailModal({
 }) {
   return (
     <div
-      className={cn('fixed inset-0 z-50 flex justify-center p-4 sm:p-6', alignClassName)}
+      className={cn('fixed inset-0 z-50 flex justify-center p-0 sm:p-6', alignClassName)}
       style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
     >
-      <div className={cn('relative w-full overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]', maxWidthClassName)}>
+      <div className={cn('relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[32px]', maxWidthClassName)}>
         {showCloseButton ? (
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
+            className="absolute right-3 top-3 grid size-11 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c] sm:right-5 sm:top-5"
           >
             <X className="size-4" />
           </button>
@@ -52,8 +52,8 @@ export function SubmissionDetailDrawer({
   onClose: () => void
 }) {
   return (
-    <div className="fixed inset-0 z-50 bg-[#0e0f0c]/45 p-4 backdrop-blur-sm sm:p-6">
-      <div className="ml-auto flex h-full w-full max-w-[720px] flex-col overflow-hidden rounded-[28px] bg-[#fbfcf8] shadow-[rgba(14,15,12,0.22)_0_24px_70px]">
+    <div className="fixed inset-0 z-50 bg-[#0e0f0c]/45 p-0 backdrop-blur-sm sm:p-6">
+      <div className="ml-auto flex h-full w-full max-w-[720px] flex-col overflow-hidden bg-[#fbfcf8] shadow-[rgba(14,15,12,0.22)_0_24px_70px] sm:rounded-[28px]">
         <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] bg-white px-5 py-4">
           <h2 className="text-xl font-black">{title}</h2>
           <button
@@ -65,7 +65,7 @@ export function SubmissionDetailDrawer({
             <X className="size-5" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
           {children}
         </div>
       </div>

@@ -120,7 +120,7 @@ export default function EvaluatorPage() {
       <SubmissionsHero
         eyebrow="Human review"
         title="Review queue"
-        description="Review assigned decks, open the source PDF, and submit consistent rubric-backed evaluations."
+        description="Review assigned materials and submit consistent rubric-backed evaluations."
       >
         <SubmissionsStatsGrid items={stats} />
       </SubmissionsHero>
@@ -132,7 +132,7 @@ export default function EvaluatorPage() {
         {assignments.length === 0 ? (
           <SubmissionsEmptyState
             title="No assignments yet"
-            description="New review work will appear here once a deck is assigned to your panel."
+            description="New review work will appear here once material is assigned to your panel."
           />
         ) : (
           <div className="space-y-3">

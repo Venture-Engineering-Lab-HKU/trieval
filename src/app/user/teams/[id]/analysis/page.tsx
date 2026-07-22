@@ -83,7 +83,7 @@ export default function TeamAnalysisPage() {
 
       {analyticsLoading && !analytics ? <EmptyState message="Loading analysis…" /> : null}
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricTile label="Mean score" value={formatScore(analytics?.averageScore)} detail={`Scale / ${scoreScaleMax}`} tone="accent" />
         <MetricTile label="Reports" value={analytics?.totalReports ?? 0} detail="Completed evaluations" />
         <MetricTile label="Recommended" value={formatPercent(analytics?.recommendedRate)} detail="Decision rate" />
@@ -133,13 +133,13 @@ export default function TeamAnalysisPage() {
               <Link
                 key={report.report_id}
                 href={`/user/teams/${cohort.cohort_id}/submissions/${report.deck_id}`}
-                className="grid gap-3 rounded-[18px] bg-[#fbfcf8] p-4 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center"
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-[18px] bg-[#fbfcf8] p-3.5 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-4"
               >
                 <div className="min-w-0">
                   <div className="truncate text-sm font-black">{report.team_name || 'Submission report'}</div>
                   <div className="mt-1 text-xs font-semibold text-[#454745]">Updated {formatDate(report.created_at)}</div>
                 </div>
-                <div className="text-sm font-black">{formatScore(report.average_score)} / {scoreScaleMax}</div>
+                <div className="text-right text-sm font-black sm:text-left">{formatScore(report.average_score)} / {scoreScaleMax}</div>
                 <StatePill tone={decisionTone(report.decision)}>{decisionLabel(report.decision)}</StatePill>
               </Link>
             ))}

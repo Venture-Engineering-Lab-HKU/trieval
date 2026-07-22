@@ -14,7 +14,7 @@ export function SettingsPageShell({
   maxWidthClassName?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
       <main className={cn('mx-auto w-full space-y-4', maxWidthClassName)}>{children}</main>
     </div>
   )
@@ -47,7 +47,7 @@ export function SettingsHero({
 
 export function SettingsStatsGrid({
   items,
-  columnsClassName = 'sm:grid-cols-3',
+  columnsClassName = 'grid-cols-3',
 }: {
   items: Array<{ label: string; value: ReactNode; tone?: 'default' | 'success' }>
   columnsClassName?: string
@@ -118,7 +118,7 @@ export function SettingsSurface({
 }: {
   children: ReactNode
 }) {
-  return <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 md:p-6">{children}</section>
+  return <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 md:p-6">{children}</section>
 }
 
 export function SettingsSectionHeader({
@@ -133,7 +133,7 @@ export function SettingsSectionHeader({
   return (
     <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] pb-5 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h2 className="text-3xl font-black">{title}</h2>
+        <h2 className="text-2xl font-black sm:text-3xl">{title}</h2>
         <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">{subtitle}</p>
       </div>
       {action}

@@ -82,7 +82,7 @@ export default function UserTeamOverviewPage() {
         description="The quickest view of this team’s submissions and current work."
       />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricTile label="Submissions" value={summary.total} detail="All team materials" tone="accent" />
         <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
         <MetricTile label="Reports ready" value={summary.reports} detail="Results available" />
@@ -127,18 +127,19 @@ export default function UserTeamOverviewPage() {
                 <Link
                   key={submission.deck_id}
                   href={`/user/teams/${cohort.cohort_id}/submissions/${submission.deck_id}`}
-                  className="grid gap-3 rounded-[18px] bg-[#fbfcf8] p-4 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-[18px] bg-[#fbfcf8] p-3.5 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-4"
                 >
                   <div className="min-w-0">
                     <div className="truncate text-sm font-black">{deckTeamName(submission)}</div>
                     <div className="mt-1 text-xs font-semibold text-[#454745]">
                       {deckMaterialLabel(submission)} · {formatVersionName(submission.branch_name, submission.branch_order)}
+                      <span className="sm:hidden"> · {formatDate(submission.created_at)}</span>
                     </div>
                   </div>
                   <StatePill tone={submissionStatusTone(submission.status)}>
                     {submissionStatusLabel(submission.status)}
                   </StatePill>
-                  <span className="text-xs font-bold text-[#454745]">{formatDate(submission.created_at)}</span>
+                  <span className="hidden text-xs font-bold text-[#454745] sm:block">{formatDate(submission.created_at)}</span>
                 </Link>
               ))}
             </div>
@@ -160,7 +161,7 @@ export default function UserTeamOverviewPage() {
           </Panel>
 
           {cohort.can_manage ? (
-            <Panel title="Manage this team" description="Manager tools stay separate from everyday submission work.">
+            <Panel className="hidden md:block" title="Manage this team" description="Manager tools stay separate from everyday submission work.">
               <div className="grid gap-2">
                 <Button asChild variant="outline" className="justify-between">
                   <Link href={`/user/teams/${cohort.cohort_id}/analysis`}>

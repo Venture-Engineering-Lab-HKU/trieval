@@ -99,10 +99,10 @@ export default function UserSettingsPage() {
         statCount={3}
         actionCount={0}
       >
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="grid gap-4 md:grid-cols-2">
           <SkeletonPanel rows={3} />
           <SkeletonPanel rows={2} />
-          <SkeletonPanel rows={2} className="xl:col-span-2" />
+          <SkeletonPanel rows={2} className="md:col-span-2" />
         </div>
       </PageLoadingSkeleton>
     )
@@ -116,6 +116,7 @@ export default function UserSettingsPage() {
         description="Manage your account identity, password, and team membership context. Team rubrics and evaluator settings live inside each team."
       >
         <SettingsStatsGrid
+          columnsClassName="grid-cols-2 sm:grid-cols-3"
           items={[
             { label: 'Account', value: profile?.full_name ? 'Named' : 'Unnamed' },
             { label: 'Teams', value: String(teams.length), tone: teams.length > 0 ? 'success' : 'default' },
@@ -124,7 +125,7 @@ export default function UserSettingsPage() {
         />
       </SettingsHero>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid gap-4 md:grid-cols-2">
         <SettingsSurface>
           <div className="space-y-6">
             <div>
@@ -162,7 +163,7 @@ export default function UserSettingsPage() {
                 />
               </div>
             </div>
-            <Button onClick={saveProfile} disabled={saving} className="rounded-full font-black">
+            <Button onClick={saveProfile} disabled={saving} className="w-full rounded-full font-black sm:w-auto">
               {saving ? 'Saving...' : 'Save profile'}
             </Button>
           </div>
@@ -187,13 +188,14 @@ export default function UserSettingsPage() {
                 className="mt-2 h-12 rounded-[18px] font-semibold"
               />
             </div>
-            <Button onClick={updatePassword} disabled={saving || !password} className="rounded-full font-black">
+            <Button onClick={updatePassword} disabled={saving || !password} className="w-full rounded-full font-black sm:w-auto">
               {saving ? 'Saving...' : 'Update password'}
             </Button>
           </div>
         </SettingsSurface>
 
-        <SettingsSurface>
+        <div className="md:col-span-2">
+          <SettingsSurface>
           <div className="space-y-5">
             <div>
               <h2 className="text-2xl font-black">Team memberships</h2>
@@ -220,7 +222,8 @@ export default function UserSettingsPage() {
               </div>
             )}
           </div>
-        </SettingsSurface>
+          </SettingsSurface>
+        </div>
       </div>
     </SettingsPageShell>
   )

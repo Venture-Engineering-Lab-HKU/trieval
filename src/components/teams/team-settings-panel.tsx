@@ -10,7 +10,6 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
-  FileText,
   ListChecks,
   Loader2,
   Plus,
@@ -76,8 +75,8 @@ type EvaluationProfileOption = {
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
   profile_id: SYSTEM_PROFILE_ID,
   name: 'Venture Pitch Review',
-  description: 'Default review setup for startup pitch decks.',
-  purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
+  description: 'Default review setup for submitted materials.',
+  purpose: 'Evaluate readiness, evidence quality, communication, execution risk, and overall strength.',
   rubric_version_id: null,
   prompt_version_id: null,
   judge_selection: 'random',
@@ -788,7 +787,7 @@ export function TeamSettingsPanel({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {!hideTabs ? (
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="inline-flex w-fit rounded-full border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-1">
@@ -815,14 +814,14 @@ export function TeamSettingsPanel({
         </div>
       ) : selectedTab === 'workflow' ? (
         <div className="space-y-5">
-          <section className="rounded-[24px] bg-[#0e0f0c] p-5 text-white">
+          <section className="rounded-[20px] bg-[#0e0f0c] p-4 text-white sm:rounded-[24px] sm:p-5">
             <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">
                   <SlidersHorizontal className="size-4" />
                   Evaluation profile
                 </div>
-                <h3 className="mt-3 text-3xl font-black tracking-tight">
+                <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
                   {activeProfile?.name || 'Venture Pitch Review'}
                 </h3>
                 <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-white/65">
@@ -860,29 +859,29 @@ export function TeamSettingsPanel({
                 </Button>
               </div>
             </div>
-            <div className="mt-5 grid gap-2 md:grid-cols-3">
-              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+            <div className="mt-5 grid grid-cols-3 gap-2">
+              <div className="min-w-0 rounded-[14px] bg-white/10 px-2.5 py-3 sm:rounded-[18px] sm:px-4">
                 <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Rubric</span>
-                <span className="mt-1 block text-lg font-black">
+                <span className="mt-1 block text-xs font-black leading-4 sm:text-lg">
                   {activeProfile?.rubric_version_id ? 'Custom rubric' : 'Venture Pitch Review'}
                 </span>
               </div>
-              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+              <div className="min-w-0 rounded-[14px] bg-white/10 px-2.5 py-3 sm:rounded-[18px] sm:px-4">
                 <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Instructions</span>
-                <span className="mt-1 block text-lg font-black">
+                <span className="mt-1 block text-xs font-black leading-4 sm:text-lg">
                   {activeProfile?.prompt_version_id ? 'Custom instructions' : 'Default instructions'}
                 </span>
               </div>
-              <div className="rounded-[18px] bg-white/10 px-4 py-3">
+              <div className="min-w-0 rounded-[14px] bg-white/10 px-2.5 py-3 sm:rounded-[18px] sm:px-4">
                 <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Judges</span>
-                <span className="mt-1 block text-lg font-black">
+                <span className="mt-1 block text-xs font-black leading-4 sm:text-lg">
                   {activeProfile?.judge_selection === 'manual' ? 'Fixed group' : 'Auto-selected'}
                 </span>
               </div>
             </div>
           </section>
 
-          <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+          <section className="rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 sm:rounded-[22px] sm:p-5">
             <h3 className="text-lg font-black">Evaluation mode</h3>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
               Decide whether submissions use one review type or let submitters choose when they upload.
@@ -928,7 +927,7 @@ export function TeamSettingsPanel({
             ) : null}
           </section>
 
-          <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+          <section className="rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 sm:rounded-[22px] sm:p-5">
             <h3 className="text-lg font-black">Submission window</h3>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
               Leave either date empty if submissions should not be constrained by that side of the window.
@@ -957,7 +956,7 @@ export function TeamSettingsPanel({
             </div>
           </section>
 
-          <Button onClick={saveWorkflow} disabled={saving} className="rounded-full font-black">
+          <Button onClick={saveWorkflow} disabled={saving} className="w-full rounded-full font-black sm:w-auto">
             {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
             Save submission rules
           </Button>

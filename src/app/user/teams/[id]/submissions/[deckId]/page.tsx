@@ -424,7 +424,7 @@ export default function UserTeamSubmissionDetailPage({
           title={submission.title}
           description={selectedBranch ? `${selectedBranch.branch_name} · ${formatEvaluationMode(selectedBranch.requested_evaluation_mode)}` : 'No version selected'}
           actions={(
-            <div className="flex shrink-0 flex-wrap gap-2">
+            <div className="hidden shrink-0 flex-wrap gap-2 md:flex">
               <Button variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
                 {isVideoUrl(selectedBranch) ? 'Video' : 'Material'}
@@ -470,7 +470,7 @@ export default function UserTeamSubmissionDetailPage({
             {submission.track ? <Badge variant="outline">{submission.track}</Badge> : null}
           </div>
           <SubmissionsStatsGrid
-            columnsClassName="md:grid-cols-2 xl:grid-cols-4"
+            columnsClassName="grid-cols-2 xl:grid-cols-4"
             items={[
               { label: 'Average score', value: formatScore(versionSummary.averageScore), tone: 'success' },
               { label: 'Pass rate', value: versionSummary.passPercent },
@@ -479,6 +479,38 @@ export default function UserTeamSubmissionDetailPage({
             ]}
           />
         </SubmissionsHero>
+
+        <div className="grid grid-cols-3 gap-2 md:hidden">
+          <Button variant="outline" className="min-w-0 px-2" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
+            <FileText className="size-4" />
+            <span className="truncate">Material</span>
+          </Button>
+          <Button variant="outline" className="min-w-0 px-2" onClick={() => setShowBranchesPanel(true)}>
+            <Layers3 className="size-4" />
+            <span className="truncate">Versions</span>
+          </Button>
+          {canManageSubmission ? (
+            <Button variant="outline" className="min-w-0 px-2" onClick={() => setShowAddBranch(true)}>
+              <Plus className="size-4" />
+              <span className="truncate">New version</span>
+            </Button>
+          ) : (
+            <div />
+          )}
+          {canManageSubmission && selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
+            <Button
+              className="col-span-3"
+              onClick={() => setShowEvaluationPanel(true)}
+              disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
+            >
+              {runningBranchId === selectedBranch.branch_id
+                ? 'Starting...'
+                : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}
+            </Button>
+          ) : canManageSubmission && selectedBranch?.requested_evaluation_mode === 'human' ? (
+            <Button className="col-span-3" variant="outline" disabled>Awaiting human review</Button>
+          ) : null}
+        </div>
 
         {showAddBranch ? (
           <AddVersionPanel
@@ -586,11 +618,11 @@ function AddVersionPanel({
 }) {
   return (
     <SubmissionDetailModal onClose={onCancel}>
-      <div className="p-8">
+      <div className="p-4 sm:p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised version</h2>
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">Add a revised version</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">Each version is tracked separately so you can compare results over time.</p>
-        <form className="mt-7 space-y-5" onSubmit={onSubmit}>
+        <form className="mt-5 space-y-5 sm:mt-7" onSubmit={onSubmit}>
           <SubmissionFormSection title="Version label" description="Name this revision clearly.">
             <Input value={branchName} onChange={(e) => onNameChange(e.target.value)} placeholder="Updated evidence, final revision…" className="h-12 rounded-2xl px-4 text-sm font-semibold" />
           </SubmissionFormSection>
@@ -671,15 +703,15 @@ function EvaluationSetupPanel({
   }
 
   return (
-    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-start overflow-y-auto py-10 sm:p-8">
-      <div className="p-8">
+    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-end sm:items-start sm:overflow-y-auto sm:py-8">
+      <div className="p-4 sm:p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">
           {isReEvaluation ? 'Re-evaluate' : 'Evaluation setup'} · {version.branch_name}
         </p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">
           {isReEvaluation ? 'Re-evaluate this version' : 'Start evaluation'}
         </h2>
-        <div className="mt-7 space-y-5">
+        <div className="mt-5 space-y-5 sm:mt-7">
           <SubmissionFormSection title="Judge selection" description="Choose whether the system should balance the panel automatically or let you pick.">
             <SubmissionOptionCards
               value={judgeSelection}
@@ -798,7 +830,7 @@ function EvaluationProgressPanel({
 
   return (
     <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[480px]" showCloseButton={canClose}>
-      <div className="flex flex-col items-center px-8 pb-8 pt-10">
+      <div className="flex flex-col items-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-8 sm:pt-10">
         {failed ? (
           <div className="grid size-20 place-items-center rounded-full bg-red-50">
             <span className="text-4xl font-black text-red-500">✕</span>

@@ -18,7 +18,7 @@ export function PageLoadingSkeleton({
 }) {
   return (
     <div
-      className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10"
+      className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10"
       role="status"
       aria-live="polite"
       aria-busy="true"

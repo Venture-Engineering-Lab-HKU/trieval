@@ -395,15 +395,15 @@ export default function UserTeamSubmissionPage({
 
   return (
     <div className="min-h-screen bg-[#fbfcf8] text-[#0e0f0c]">
-      <section className="px-5 pt-5 sm:px-8 lg:px-10">
+      <section className="px-3 pt-3 sm:px-8 sm:pt-5 lg:px-10">
         <div className="mx-auto w-full max-w-[1760px]">
-          <div className="flex flex-col gap-4 rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-4 md:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[30px] md:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <Link href="/user/team-submissions" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.12em] text-[#454745] transition hover:text-[#0e0f0c]">
                 <ArrowLeft className="size-4" />
                 Current results
               </Link>
-              <h1 className="mt-1.5 max-w-[760px] truncate text-3xl font-black leading-none md:text-4xl" title={submission.title}>
+              <h1 className="mt-1.5 max-w-[760px] break-words text-2xl font-black leading-tight sm:text-3xl md:text-4xl md:leading-none" title={submission.title}>
                 {submission.title}
               </h1>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -432,14 +432,14 @@ export default function UserTeamSubmissionPage({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="hidden flex-wrap gap-2 md:flex">
               <Button type="button" variant="outline" onClick={() => setShowAddBranch(true)}>
                 <Plus className="size-4" />
                 New version
               </Button>
               <Button type="button" variant="outline" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
                 <FileText className="size-4" />
-                {isVideoUrl(selectedBranch) ? 'Video' : 'Deck'}
+                {isVideoUrl(selectedBranch) ? 'Video' : 'Material'}
               </Button>
               <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
@@ -473,10 +473,40 @@ export default function UserTeamSubmissionPage({
               ) : null}
             </div>
           </div>
+
+          <div className="mt-3 grid grid-cols-3 gap-2 md:hidden">
+            <Button type="button" variant="outline" className="min-w-0 px-2" onClick={() => setShowAddBranch(true)}>
+              <Plus className="size-4" />
+              <span className="truncate">New version</span>
+            </Button>
+            <Button type="button" variant="outline" className="min-w-0 px-2" onClick={() => setShowDeckPanel(true)} disabled={!selectedBranch?.file_url}>
+              <FileText className="size-4" />
+              <span className="truncate">Material</span>
+            </Button>
+            <Button type="button" variant="outline" className="min-w-0 px-2" onClick={() => setShowBranchesPanel(true)}>
+              <Layers3 className="size-4" />
+              <span className="truncate">Versions</span>
+            </Button>
+            {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
+              <Button
+                type="button"
+                className="col-span-3"
+                onClick={() => setShowEvaluationPanel(true)}
+                disabled={runningBranchId === selectedBranch.branch_id || selectedBranch.status === 'evaluating'}
+              >
+                <RotateCcw className={runningBranchId === selectedBranch.branch_id ? 'size-4 animate-spin' : 'size-4'} />
+                {runningBranchId === selectedBranch.branch_id
+                  ? 'Starting'
+                  : selectedBranch.latest_report ? 'Re-evaluate' : 'Run evaluation'}
+              </Button>
+            ) : selectedBranch?.requested_evaluation_mode === 'human' ? (
+              <Button type="button" className="col-span-3" variant="outline" disabled>Awaiting human review</Button>
+            ) : null}
+          </div>
         </div>
       </section>
 
-      <main className="px-5 py-5 sm:px-8 lg:px-10">
+      <main className="px-3 py-3 sm:px-8 sm:py-5 lg:px-10">
         <div className="mx-auto w-full max-w-[1760px] space-y-5">
 
         {showAddBranch ? (
@@ -593,13 +623,13 @@ function AddVersionPanel({
 }) {
   return (
     <SubmissionDetailModal onClose={onCancel}>
-      <div className="p-8">
+      <div className="p-4 sm:p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">Add a revised pitch</h2>
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">Add a revised version</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">Each version is tracked separately so you can compare results over time.</p>
-        <form className="mt-7 space-y-5" onSubmit={onSubmit}>
+        <form className="mt-5 space-y-5 sm:mt-7" onSubmit={onSubmit}>
           <SubmissionFormSection title="Version label" description="Name this revision clearly.">
-            <Input value={branchName} onChange={(e) => onNameChange(e.target.value)} placeholder="Investor revision, seed deck..." className="h-12 rounded-2xl px-4 text-sm font-semibold" />
+            <Input value={branchName} onChange={(e) => onNameChange(e.target.value)} placeholder="Updated evidence, final revision..." className="h-12 rounded-2xl px-4 text-sm font-semibold" />
           </SubmissionFormSection>
           <SubmissionFormSection title="What changed" description="Capture the main differences.">
             <Input value={branchNotes} onChange={(e) => onNotesChange(e.target.value)} placeholder="What did you improve or update?" className="h-12 rounded-2xl px-4 text-sm font-semibold" />
@@ -678,15 +708,15 @@ function EvaluationSetupPanel({
   }
 
   return (
-    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-start overflow-y-auto py-10 sm:p-8">
-      <div className="p-8">
+    <SubmissionDetailModal onClose={onCancel} maxWidthClassName="max-w-[680px]" alignClassName="items-end sm:items-start sm:overflow-y-auto sm:py-8">
+      <div className="p-4 sm:p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">
           {isReEvaluation ? 'Re-evaluate' : 'Evaluation setup'} · {version.branch_name}
         </p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-[#0e0f0c]">
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">
           {isReEvaluation ? 'Re-evaluate this version' : 'Start evaluation'}
         </h2>
-        <div className="mt-7 space-y-5">
+        <div className="mt-5 space-y-5 sm:mt-7">
           <SubmissionFormSection title="Judge selection" description="Choose whether the system should balance the panel automatically or let you pick.">
             <SubmissionOptionCards
               value={judgeSelection}
@@ -805,7 +835,7 @@ function EvaluationProgressPanel({
 
   return (
     <SubmissionDetailModal onClose={onClose} maxWidthClassName="max-w-[480px]" showCloseButton={canClose}>
-      <div className="flex flex-col items-center px-8 pb-8 pt-10">
+      <div className="flex flex-col items-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-8 sm:pt-10">
         {failed ? (
           <div className="grid size-20 place-items-center rounded-full bg-red-50">
             <span className="text-4xl font-black text-red-500">✕</span>

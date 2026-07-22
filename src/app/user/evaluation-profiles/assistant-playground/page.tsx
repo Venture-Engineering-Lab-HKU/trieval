@@ -355,23 +355,23 @@ export default function EvaluationProfileAssistantPlaygroundPage() {
   const totalWeight = weightTotal(profileState.metrics)
 
   return (
-    <main className="h-screen overflow-hidden bg-[#f4f7f0] text-[#0e0f0c]">
+    <main className="h-[calc(100dvh-9.5rem)] overflow-hidden bg-[#f4f7f0] text-[#0e0f0c] md:h-[calc(100dvh-72px)]">
       <div className="flex h-full min-h-0">
         <section className="flex min-w-0 flex-1 flex-col">
-          <header className="shrink-0 border-b border-[rgba(14,15,12,0.08)] bg-white px-5 py-4">
+          <header className="shrink-0 border-b border-[rgba(14,15,12,0.08)] bg-white px-3 py-3 sm:px-5 sm:py-4">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div>
                 <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#454745]">
                   <TestTube2 className="size-4" />
                   Assistant playground
                 </div>
-                <h1 className="mt-1 text-3xl font-black leading-none">Route evaluation profiles into Scout</h1>
-                <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+                <h1 className="mt-1 text-2xl font-black leading-tight sm:text-3xl sm:leading-none">Route profiles into Scout</h1>
+                <p className="mt-2 hidden max-w-3xl text-sm font-semibold leading-6 text-[#454745] sm:block">
                   Test-only page. It loads a real profile into local state, routes that state to the existing assistant,
                   and applies approved patches locally without saving them.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 <Button variant="outline" onClick={resetSandbox} className="rounded-[8px]">
                   <RefreshCcw className="size-4" />
                   Reset sandbox
@@ -384,7 +384,7 @@ export default function EvaluationProfileAssistantPlaygroundPage() {
             </div>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-5">
+          <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5">
             <div className="grid gap-5 2xl:grid-cols-[360px_minmax(0,1fr)]">
               <aside className="space-y-4">
                 <section className="rounded-[8px] bg-white p-4 shadow-[rgba(14,15,12,0.08)_0_0_0_1px]">
@@ -413,7 +413,7 @@ export default function EvaluationProfileAssistantPlaygroundPage() {
 
                 <section className="rounded-[8px] bg-white p-4 shadow-[rgba(14,15,12,0.08)_0_0_0_1px]">
                   <div className="text-sm font-black">Routed state</div>
-                  <div className="mt-3 grid gap-2">
+                  <div className="mt-3 grid grid-cols-2 gap-2 2xl:grid-cols-1">
                     <StatCard icon={<FileText className="size-4" />} label="Rubric metrics" value={String(profileState.metrics.length)} />
                     <StatCard icon={<Users className="size-4" />} label="Judges routed" value={String(profileState.judges.length)} />
                     <StatCard icon={<Route className="size-4" />} label="Rubric weight" value={`${Math.round(totalWeight * 100) / 100}%`} />
@@ -512,7 +512,7 @@ export default function EvaluationProfileAssistantPlaygroundPage() {
         </section>
 
         {panelOpen ? (
-          <div className="w-[min(560px,42vw)] min-w-[420px] max-w-[640px] border-l border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]">
+          <div className="fixed inset-0 z-50 w-full bg-[#fbfcf8] md:static md:z-auto md:w-[min(560px,42vw)] md:min-w-[420px] md:max-w-[640px] md:border-l md:border-[rgba(14,15,12,0.10)]">
             <ProfileScoutPanel
               key={panelKey}
               open={panelOpen}

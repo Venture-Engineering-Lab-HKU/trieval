@@ -663,6 +663,8 @@ export default function UserNewSubmissionPage() {
             eyebrow="New submission"
             title="Add material to evaluate."
             description="Upload documents, images, or videos; paste a supported link; or try an example. Each item becomes its own submission."
+            currentStep={1}
+            stepCount={3}
             steps={[
               { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
               { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
@@ -744,7 +746,7 @@ export default function UserNewSubmissionPage() {
               />
             </div>
 
-            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-5 py-4 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
+            <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:px-6 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
               <Button
                 type="submit"
                 disabled={submitting || shelfPreparing}
@@ -776,6 +778,8 @@ export default function UserNewSubmissionPage() {
             eyebrow="Human review"
             title="Your submission is in the queue."
             description="Human reviewers will be assigned to evaluate the submitted material. You will be notified when their assessment is ready."
+            currentStep={3}
+            stepCount={3}
             tone="green"
             steps={[
               { label: 'Submitted', detail: 'Your material has been received and queued for review.' },
@@ -791,7 +795,7 @@ export default function UserNewSubmissionPage() {
           title="Submission received"
           description="Your material has been submitted for human review. There is nothing else you need to do right now."
         >
-          <div className="flex min-h-[540px] flex-col items-center justify-center p-4 text-center">
+          <div className="flex min-h-[340px] flex-col items-center justify-center p-4 text-center sm:min-h-[460px]">
               <div className="grid size-20 place-items-center rounded-full bg-[#e2f6d5]">
                 <CheckCircle2 className="size-10 text-[#163300]" />
               </div>
@@ -813,6 +817,8 @@ export default function UserNewSubmissionPage() {
             eyebrow="Evaluation setup"
             title="Choose profile and evaluation settings."
             description="Independent submissions choose the reusable review setup here; team submissions use the team profile."
+            currentStep={2}
+            stepCount={3}
             steps={[
               { label: 'Read material', detail: 'The system extracts text, visuals, evidence, and missing information.' },
               {
@@ -1030,6 +1036,8 @@ export default function UserNewSubmissionPage() {
                   : 'The panel has finished scoring. View your full report on the submission page.'
                 : 'This usually takes about a minute. You can wait here or come back later.'
           }
+          currentStep={3}
+          stepCount={3}
           tone={done ? 'green' : 'dark'}
           steps={jobEvents.length > 0
             ? jobEvents.slice(0, 4).map((event) => ({
@@ -1073,18 +1081,18 @@ export default function UserNewSubmissionPage() {
           </div>
         }
       >
-        <div className="flex min-h-[600px] flex-col items-center justify-center p-4 xl:p-6">
+        <div className="flex min-h-[400px] flex-col items-center justify-center p-4 sm:min-h-[540px] xl:min-h-[600px] xl:p-6">
             {/* Spinner or done state */}
             {failed ? (
-              <div className="grid size-28 place-items-center rounded-full bg-red-50">
+              <div className="grid size-24 place-items-center rounded-full bg-red-50 sm:size-28">
                 <span className="text-5xl">✕</span>
               </div>
             ) : done ? (
-              <div className="grid size-28 place-items-center rounded-full bg-[#e2f6d5]">
-                <CheckCircle2 className="size-14 text-[#163300]" />
+              <div className="grid size-24 place-items-center rounded-full bg-[#e2f6d5] sm:size-28">
+                <CheckCircle2 className="size-12 text-[#163300] sm:size-14" />
               </div>
             ) : (
-              <BranchLoaderIcon sizeClassName="size-28" />
+              <BranchLoaderIcon sizeClassName="size-24 sm:size-28" />
             )}
 
             {/* Current step */}

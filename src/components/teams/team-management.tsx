@@ -13,7 +13,7 @@ export function TeamManagementShell({
   maxWidthClassName?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-6 text-[#0e0f0c] sm:px-8 lg:px-10">
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
       <main className={cn('mx-auto w-full space-y-5', maxWidthClassName)}>{children}</main>
     </div>
   )
@@ -33,13 +33,13 @@ export function TeamManagementHero({
   children?: ReactNode
 }) {
   return (
-    <header className="rounded-[30px] border border-[rgba(14,15,12,0.10)] bg-white p-6 md:p-7">
+    <header className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-6 md:p-7">
       <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
         <div>
           {eyebrow ? (
             <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
           ) : null}
-          <h1 className="mt-2 text-4xl font-black leading-none md:text-5xl">{title}</h1>
+          <h1 className="mt-2 text-3xl font-black leading-none sm:text-4xl md:text-5xl">{title}</h1>
           {description ? (
             <div className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{description}</div>
           ) : null}
@@ -53,7 +53,7 @@ export function TeamManagementHero({
 
 export function TeamManagementStats({
   items,
-  columnsClassName = 'sm:grid-cols-3',
+  columnsClassName = 'grid-cols-3',
 }: {
   items: Array<{ label: string; value: ReactNode; tone?: 'default' | 'success' }>
   columnsClassName?: string
@@ -64,7 +64,7 @@ export function TeamManagementStats({
         <div
           key={item.label}
           className={cn(
-            'rounded-[20px] p-4',
+            'rounded-[16px] p-3 sm:rounded-[20px] sm:p-4',
             item.tone === 'success' ? 'bg-[#e2f6d5]' : 'bg-[#fbfcf8]'
           )}
         >
@@ -76,7 +76,7 @@ export function TeamManagementStats({
           >
             {item.label}
           </div>
-          <div className="mt-2 text-3xl font-black">{item.value}</div>
+          <div className="mt-1.5 text-2xl font-black sm:mt-2 sm:text-3xl">{item.value}</div>
         </div>
       ))}
     </div>
@@ -95,7 +95,7 @@ export function TeamManagementSection({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+    <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-2xl font-black">{title}</h2>
@@ -118,7 +118,7 @@ export function TeamManagementEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-[22px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-10 text-center">
+    <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] p-7 text-center sm:rounded-[22px] sm:p-10">
       <div className="mx-auto grid size-12 place-items-center rounded-full bg-[#e2f6d5]">
         <Users className="size-6 text-[#163300]" />
       </div>

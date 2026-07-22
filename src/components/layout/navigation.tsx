@@ -1,9 +1,9 @@
 'use client'
 
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { ArrowRight, LogOut, Menu, Plus, X } from 'lucide-react'
+import { ArrowRight, FileText, Home, LogOut, Menu, MoreHorizontal, Plus, UsersRound, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/components/layout/auth-provider'
@@ -68,6 +68,20 @@ export function Navigation() {
     setMobileMenuOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [mobileMenuOpen])
+
   const isAdminUser = Boolean(
     profile?.role === 'super_admin' || profile?.role === 'admin' || profile?.roles.includes('super_admin')
   )
@@ -124,7 +138,13 @@ export function Navigation() {
         { label: 'Work', items: navItems.filter((item) => item.group === 'work') },
         { label: 'Configure', items: navItems.filter((item) => item.group === 'configure') },
       ]
-
+  const showUserBottomNav = Boolean(
+    user &&
+    profile &&
+    !isAdminUser &&
+    pathname.startsWith('/user') &&
+    pathname !== '/user/new-submission'
+  )
   if (publicRoute) {
     return null
   }
@@ -142,6 +162,13 @@ export function Navigation() {
 
     return pathname === href || pathname.startsWith(`${href}/`)
   }
+  const submissionsBottomActive = isActive('/user/submissions') || pathname.startsWith('/user/team-submissions')
+  const moreBottomActive = [
+    '/user/reviews',
+    '/user/evaluation-profiles',
+    '/user/settings',
+    '/user/human-review',
+  ].some((href) => pathname === href || pathname.startsWith(`${href}/`))
 
   const handleSignOut = async () => {
     await supabase.auth.signOut()
@@ -153,15 +180,16 @@ export function Navigation() {
   }
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]/95 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[72px] w-full max-w-[1720px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
+    <>
+      <nav className="sticky top-0 z-40 border-b border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]/95 backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 w-full max-w-[1720px] items-center justify-between gap-4 px-4 sm:min-h-[72px] sm:px-8 lg:px-12">
         <div className="flex min-w-0 items-center gap-8">
           <Link
             href="/"
             prefetch={false}
             onMouseEnter={() => prefetchRoute('/')}
             onFocus={() => prefetchRoute('/')}
-            className="shrink-0 text-3xl font-black leading-none tracking-normal text-[#0e0f0c]"
+            className="shrink-0 text-2xl font-black leading-none tracking-normal text-[#0e0f0c] sm:text-3xl"
           >
             TriEval
           </Link>
@@ -190,13 +218,13 @@ export function Navigation() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {navItems.length > 0 ? (
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              className="xl:hidden"
+              className="hidden size-11 md:inline-flex xl:hidden"
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
@@ -208,9 +236,9 @@ export function Navigation() {
           {loading ? (
             <InlineLoader />
           ) : user ? (
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 xl:flex">
               {!isAdminUser ? (
-                <Button asChild className="hidden xl:inline-flex">
+                <Button asChild>
                   <Link href="/user/new-submission">
                     <Plus className="size-4" />
                     New submission
@@ -241,52 +269,120 @@ export function Navigation() {
             </>
           )}
         </div>
-      </div>
+        </div>
+      </nav>
       {mobileMenuOpen && navItems.length > 0 ? (
-        <div id="mobile-navigation" className="border-t border-[rgba(14,15,12,0.10)] bg-white px-6 py-4 shadow-[rgba(14,15,12,0.08)_0_16px_40px] xl:hidden">
-          <div className="mx-auto w-full max-w-[1720px] space-y-4">
-            {!isAdminUser ? (
-              <Button asChild className="w-full">
-                <Link href="/user/new-submission">
-                  <Plus className="size-4" />
-                  New submission
-                </Link>
-              </Button>
-            ) : null}
-            {mobileNavGroups.map((group) => (
-              <div key={group.label}>
-                <div className="mb-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#71756f]">
-                  {group.label}
-                </div>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      prefetch={false}
-                      onTouchStart={() => prefetchRoute(item.href)}
-                      onFocus={() => prefetchRoute(item.href)}
-                      aria-current={isActive(item.href) ? 'page' : undefined}
-                      className={`rounded-[18px] px-4 py-3 text-sm font-black transition ${isActive(item.href)
-                        ? 'bg-[#0e0f0c] text-white'
-                        : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                        }`}
-                    >
-                      {item.label}
+        <>
+          <button
+            type="button"
+            className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] top-16 z-40 bg-[#0e0f0c]/25 backdrop-blur-[2px] sm:bottom-0 sm:top-[72px] xl:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close navigation menu"
+          />
+          <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 max-h-[78dvh] overflow-y-auto rounded-t-[28px] border-t border-[rgba(14,15,12,0.10)] bg-white px-4 py-5 shadow-[rgba(14,15,12,0.16)_0_24px_70px] sm:bottom-0 sm:left-auto sm:top-[72px] sm:max-h-none sm:w-[420px] sm:rounded-none sm:border-l sm:px-6 xl:hidden">
+            <div className="mx-auto flex min-h-full w-full max-w-[1720px] flex-col">
+              <div className="space-y-5">
+                {!isAdminUser ? (
+                  <Button asChild className="hidden h-12 w-full text-base sm:inline-flex">
+                    <Link href="/user/new-submission">
+                      <Plus className="size-5" />
+                      New submission
                     </Link>
-                  ))}
+                  </Button>
+                ) : null}
+                {mobileNavGroups.map((group) => (
+                  <div key={group.label}>
+                    <div className="mb-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#71756f]">
+                      {group.label}
+                    </div>
+                    <div className="grid gap-2">
+                      {group.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          prefetch={false}
+                          onTouchStart={() => prefetchRoute(item.href)}
+                          onFocus={() => prefetchRoute(item.href)}
+                          aria-current={isActive(item.href) ? 'page' : undefined}
+                          className={`${['/user', '/user/submissions', '/user/teams'].includes(item.href) ? 'hidden sm:flex' : 'flex'} min-h-12 items-center rounded-[18px] px-4 py-3 text-base font-black transition ${isActive(item.href)
+                            ? 'bg-[#0e0f0c] text-white'
+                            : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
+                            }`}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {user ? (
+                <div className="mt-auto space-y-3 border-t border-[rgba(14,15,12,0.10)] pt-5">
+                  <div className="rounded-[20px] bg-[#fbfcf8] px-4 py-3">
+                    <div className="text-xs font-black uppercase tracking-wide text-[#71756f]">Signed in as</div>
+                    <div className="mt-1 truncate text-sm font-black text-[#0e0f0c]">{userLabel}</div>
+                  </div>
+                  <Button variant="outline" className="h-12 w-full" onClick={handleSignOut}>
+                    <LogOut className="size-4" />
+                    Log out
+                  </Button>
                 </div>
-              </div>
-            ))}
-            {user ? (
-              <div className="rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] px-4 py-3">
-                <div className="text-xs font-black uppercase tracking-wide text-[#454745]">Signed in as</div>
-                <div className="mt-1 truncate text-sm font-black text-[#0e0f0c]">{userLabel}</div>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
+          </div>
+        </>
+      ) : null}
+
+      {showUserBottomNav ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-2 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[rgba(14,15,12,0.12)_0_-12px_34px] backdrop-blur-xl md:hidden">
+          <div className="mx-auto grid max-w-md grid-cols-5 items-end gap-1">
+            <MobileBottomLink href="/user" label="Home" active={isActive('/user')} icon={<Home className="size-5" />} />
+            <MobileBottomLink href="/user/submissions" label="Submissions" active={submissionsBottomActive} icon={<FileText className="size-5" />} />
+            <Link
+              href="/user/new-submission"
+              aria-label="New submission"
+              className="mx-auto -mt-5 grid size-14 place-items-center rounded-full border-4 border-white bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.22)_0_10px_28px]"
+            >
+              <Plus className="size-6" />
+            </Link>
+            <MobileBottomLink href="/user/teams" label="Teams" active={isActive('/user/teams')} icon={<UsersRound className="size-5" />} />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? 'Close more navigation' : 'Open more navigation'}
+              aria-expanded={mobileMenuOpen}
+              className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-[14px] text-[10px] font-black ${mobileMenuOpen || moreBottomActive ? 'bg-[#e2f6d5] text-[#163300]' : 'text-[#545752]'}`}
+            >
+              {mobileMenuOpen ? <X className="size-5" /> : <MoreHorizontal className="size-5" />}
+              More
+            </button>
           </div>
         </div>
       ) : null}
-    </nav>
+    </>
+  )
+}
+
+function MobileBottomLink({
+  href,
+  label,
+  active,
+  icon,
+}: {
+  href: string
+  label: string
+  active: boolean
+  icon: ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-[14px] text-[10px] font-black ${active ? 'bg-[#e2f6d5] text-[#163300]' : 'text-[#545752]'}`}
+    >
+      {icon}
+      {label}
+    </Link>
   )
 }

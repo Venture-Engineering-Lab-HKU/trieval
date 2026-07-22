@@ -518,21 +518,24 @@ function JudgeProfileModal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
       style={{ background: 'rgba(14,15,12,0.55)', backdropFilter: 'blur(6px)' }}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Judge profile"
     >
-      <div className="relative w-full max-w-[620px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
+      <div className="relative max-h-[90dvh] w-full max-w-[620px] overflow-y-auto rounded-t-[28px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[32px]">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close judge profile"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c]"
+          className="absolute right-3 top-3 grid size-11 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] transition hover:bg-[#e2f6d5] hover:text-[#0e0f0c] sm:right-5 sm:top-5"
         >
           <X className="size-4" />
         </button>
-        <div className="p-6">
+        <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6">
           <div className="text-xs font-black uppercase text-[#454745]">{report.judge_id || 'Reviewer'}</div>
-          <h2 className="mt-2 pr-12 text-3xl font-black leading-none text-[#0e0f0c]">{reviewerName(report, index)}</h2>
+          <h2 className="mt-2 pr-12 text-2xl font-black leading-tight text-[#0e0f0c] sm:text-3xl sm:leading-none">{reviewerName(report, index)}</h2>
           <div className="mt-5 grid gap-0">
             <InfoRow label="Role" value={firstText(report.judge_title, report.assignment_type === 'human' ? 'Human reviewer' : 'Reviewer')} />
             <InfoRow label="Firm" value={report.judge_firm} />
@@ -832,7 +835,7 @@ export function EvaluationResultsView({
 
   if (!reports.length) {
     return (
-      <section className="rounded-[40px] bg-white p-6 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+      <section className="rounded-[22px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:rounded-[32px] sm:p-6 xl:rounded-[40px]">
         <h2 className="text-2xl font-black">Evaluation report</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">No evaluations have been generated yet.</p>
       </section>
@@ -841,7 +844,7 @@ export function EvaluationResultsView({
 
   return (
     <div className="space-y-5">
-      <section className="rounded-[40px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+      <section className="rounded-[22px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:rounded-[32px] sm:p-4 xl:rounded-[40px]">
         {header}
         <div className={cn('flex flex-col gap-3 border-b border-[rgba(14,15,12,0.12)] pb-4 xl:flex-row xl:items-center xl:justify-between', header && 'mt-4')}>
           <div className="flex max-w-full gap-2 overflow-x-auto">
@@ -916,7 +919,9 @@ export function EvaluationResultsView({
         ) : null}
       </section>
 
-      <JudgeComparison reports={reports} />
+      <div className="hidden md:block">
+        <JudgeComparison reports={reports} />
+      </div>
       {selectedReport && profileOpen ? (
         <JudgeProfileModal report={selectedReport} index={selectedIndex} onClose={() => setProfileOpen(false)} />
       ) : null}

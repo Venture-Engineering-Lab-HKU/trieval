@@ -58,7 +58,7 @@ export function UserPageHeader({
           ) : null}
           <h1
             className={cn(
-              'truncate text-3xl font-black leading-none tracking-normal md:text-4xl',
+              'break-words text-2xl font-black leading-tight tracking-normal sm:text-3xl md:text-4xl md:leading-none',
               eyebrow && 'mt-1.5'
             )}
             title={title}
@@ -77,7 +77,7 @@ export function UserPageHeader({
           ) : null}
         </div>
         {children ? <div className="min-w-0">{children}</div> : null}
-        {actions ? <div className="flex shrink-0 flex-wrap gap-2 xl:justify-end">{actions}</div> : null}
+        {actions ? <div className="grid shrink-0 gap-2 sm:flex sm:flex-wrap xl:justify-end">{actions}</div> : null}
       </div>
     </header>
   )
@@ -85,7 +85,7 @@ export function UserPageHeader({
 
 export function UserPageHeaderStats({
   items,
-  columnsClassName = 'sm:grid-cols-3',
+  columnsClassName = 'grid-cols-3',
   tone = 'light',
 }: {
   items: Array<{ label: string; value: ReactNode; tone?: 'default' | 'success' }>

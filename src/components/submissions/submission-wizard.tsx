@@ -19,8 +19,8 @@ export function SubmissionWizardPage({
   className?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-5 py-5 text-[#0e0f0c] sm:px-8 lg:px-10">
-      <div className={cn('mx-auto grid w-full max-w-[1720px] gap-4 xl:grid-cols-[minmax(380px,0.78fr)_minmax(680px,1.22fr)]', className)}>
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
+      <div className={cn('mx-auto grid w-full max-w-[1720px] gap-3 sm:gap-4 xl:grid-cols-[minmax(380px,0.78fr)_minmax(680px,1.22fr)]', className)}>
         {sidebar}
         {children}
       </div>
@@ -33,48 +33,87 @@ export function SubmissionWizardSidebar({
   title,
   description,
   steps,
+  currentStep,
+  stepCount,
   tone = 'dark',
 }: {
   eyebrow: string
   title: string
   description: string
   steps: WizardStep[]
+  currentStep?: number
+  stepCount?: number
   tone?: 'dark' | 'green'
 }) {
+  const mobileStepCount = stepCount || steps.length
   const toneClassName =
     tone === 'green'
       ? 'bg-[#163300] text-white'
       : 'bg-[#0e0f0c] text-white'
 
   return (
-    <section className={cn('flex flex-col gap-6 rounded-[30px] p-5 sm:p-6 md:p-7 xl:sticky xl:top-24 xl:h-[calc(100vh-116px)] xl:justify-between', toneClassName)}>
-      <div>
-        <p className="text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">{eyebrow}</p>
-        <h1 className="mt-3 max-w-[760px] text-2xl font-black leading-none tracking-normal sm:text-3xl md:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-[620px] text-base font-semibold leading-6 text-white/70">
+    <>
+      <section className={cn('rounded-[22px] px-4 py-3.5 text-white sm:rounded-[26px] sm:px-5 sm:py-4 xl:hidden', toneClassName)}>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#9fe870]">{eyebrow}</p>
+            <h1 className="mt-1 text-xl font-black leading-tight tracking-normal sm:text-2xl">{title}</h1>
+          </div>
+          {currentStep ? (
+            <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.08] px-3 py-1.5 text-xs font-black text-white/75">
+              {currentStep}/{mobileStepCount}
+            </span>
+          ) : null}
+        </div>
+
+        <p className="mt-2 hidden max-w-3xl text-sm font-semibold leading-5 text-white/62 sm:block">
           {description}
         </p>
-      </div>
 
-      <div className="grid gap-2 sm:grid-cols-2 xl:block xl:space-y-3">
-        {steps.map((step, index) => (
-          <div
-            key={step.label}
-            className="flex items-start gap-3 rounded-[18px] border border-white/10 bg-white/[0.02] px-3 py-3 text-sm font-black text-white/75 sm:px-4 xl:items-center xl:py-3.5"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
-              {index + 1}
-            </span>
-            <div>
-              <div>{step.label}</div>
-              <div className="mt-1 text-xs font-semibold leading-5 text-white/50">{step.detail}</div>
-            </div>
+        {currentStep ? (
+          <div className="mt-3 flex gap-1.5" aria-label={`Step ${currentStep} of ${mobileStepCount}`}>
+            {Array.from({ length: mobileStepCount }).map((_, index) => (
+              <span
+                key={index}
+                className={cn(
+                  'h-1.5 flex-1 rounded-full',
+                  index < currentStep ? 'bg-[#9fe870]' : 'bg-white/15'
+                )}
+              />
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        ) : null}
+      </section>
+
+      <section className={cn('hidden flex-col justify-between gap-6 rounded-[30px] p-7 xl:sticky xl:top-24 xl:flex xl:h-[calc(100vh-116px)]', toneClassName)}>
+        <div>
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-[#9fe870]">{eyebrow}</p>
+          <h1 className="mt-3 max-w-[760px] text-4xl font-black leading-none tracking-normal">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-[620px] text-base font-semibold leading-6 text-white/70">
+            {description}
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {steps.map((step, index) => (
+            <div
+              key={step.label}
+              className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm font-black text-white/75"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9fe870] text-sm text-[#163300]">
+                {index + 1}
+              </span>
+              <div>
+                <div>{step.label}</div>
+                <div className="mt-1 text-xs font-semibold leading-5 text-white/50">{step.detail}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   )
 }
 
@@ -92,12 +131,12 @@ export function SubmissionWizardSurface({
   children: ReactNode
 }) {
   return (
-    <div className="rounded-[30px] bg-white">
-      <div className="p-5 md:p-7 xl:p-8">
-        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+    <div className="rounded-[22px] bg-white sm:rounded-[28px] xl:rounded-[30px]">
+      <div className="p-4 sm:p-6 md:p-7 xl:p-8">
+        <div className="mb-5 flex flex-col gap-3 sm:mb-6 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.12em] text-[#454745]">{eyebrow}</p>
-            <h2 className="mt-1.5 text-3xl font-black leading-none tracking-normal md:text-4xl">
+            <h2 className="mt-1.5 text-2xl font-black leading-none tracking-normal sm:text-3xl md:text-4xl">
               {title}
             </h2>
             {description ? (
@@ -170,7 +209,7 @@ export function SubmissionOptionCards<T extends string>({
   value,
   onChange,
   options,
-  columnsClassName = 'lg:grid-cols-3',
+  columnsClassName = 'md:grid-cols-3',
 }: {
   value: T
   onChange: (value: T) => void

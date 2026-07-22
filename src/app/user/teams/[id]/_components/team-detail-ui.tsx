@@ -116,9 +116,9 @@ export function TeamDetailShell({
     : sections.filter((section) => section.key === 'overview' || section.key === 'submissions')
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-4 lg:px-8">
       <main className="mx-auto w-full max-w-[1540px] space-y-4">
-        <header className="rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4">
+        <header className="rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-white p-3.5 sm:rounded-[24px] sm:p-4">
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex min-w-0 items-center gap-3">
@@ -131,7 +131,7 @@ export function TeamDetailShell({
                 </Link>
                 <div className="min-w-0">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <h1 className="truncate text-xl font-black tracking-[-0.025em] text-[#0e0f0c]">{cohort.name}</h1>
+                    <h1 className="break-words text-xl font-black tracking-[-0.025em] text-[#0e0f0c]">{cohort.name}</h1>
                     <span className="inline-flex rounded-full bg-[#e2f6d5] px-2.5 py-1 text-[11px] font-black text-[#163300]">
                       {accessLabel(cohort)}
                     </span>
@@ -142,7 +142,7 @@ export function TeamDetailShell({
                 </div>
               </div>
 
-              {actions ? <div className="flex flex-wrap justify-start gap-2 lg:justify-end">{actions}</div> : null}
+              {actions ? <div className="grid gap-2 sm:flex sm:flex-wrap sm:justify-start lg:justify-end">{actions}</div> : null}
             </div>
 
             <nav className="flex max-w-full items-center gap-1 overflow-x-auto rounded-[16px] bg-[#f2f4ee] p-1" aria-label="Team navigation">
@@ -180,12 +180,12 @@ export function SectionHeader({
   actions?: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-3 px-1 py-2 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-3 px-1 py-2 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
-        <h1 className="truncate text-[1.75rem] font-black leading-none tracking-[-0.035em] md:text-[2.15rem]" title={title}>{title}</h1>
+        <h1 className="break-words text-[1.6rem] font-black leading-tight tracking-[-0.035em] sm:text-[1.75rem] md:text-[2.15rem] md:leading-none" title={title}>{title}</h1>
         {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
       </div>
-      {actions}
+      {actions ? <div className="grid gap-2 sm:flex sm:flex-wrap">{actions}</div> : null}
     </div>
   )
 }
@@ -206,12 +206,12 @@ export function Panel({
   return (
     <section className={cn('rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 md:p-5', className)}>
       {(title || description || actions) ? (
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div>
             {title ? <h2 className="text-xl font-black leading-tight tracking-[-0.02em]">{title}</h2> : null}
             {description ? <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
           </div>
-          {actions}
+          {actions ? <div className="grid gap-2 sm:flex sm:flex-wrap">{actions}</div> : null}
         </div>
       ) : null}
       {children}
@@ -233,15 +233,15 @@ export function MetricTile({
   return (
     <div
       className={cn(
-        'rounded-[20px] p-4',
+        'min-w-0 rounded-[18px] p-3 sm:rounded-[20px] sm:p-4',
         tone === 'accent'
           ? 'bg-[#9fe870] text-[#163300]'
           : 'border border-[rgba(14,15,12,0.10)] bg-white text-[#0e0f0c]'
       )}
     >
-      <div className="text-[11px] font-black uppercase tracking-wide opacity-75">{label}</div>
-      <div className="mt-2 text-[1.8rem] font-black leading-none tracking-[-0.045em]">{value}</div>
-      {detail ? <div className="mt-2 text-xs font-bold opacity-75">{detail}</div> : null}
+      <div className="truncate text-[9px] font-black uppercase tracking-wide opacity-75 sm:text-[11px]">{label}</div>
+      <div className="mt-2 text-[1.45rem] font-black leading-none tracking-[-0.045em] sm:text-[1.8rem]">{value}</div>
+      {detail ? <div className="mt-1.5 line-clamp-2 text-[10px] font-bold leading-4 opacity-75 sm:mt-2 sm:text-xs">{detail}</div> : null}
     </div>
   )
 }

@@ -115,7 +115,7 @@ export default function UserTeamSubmissionsPage() {
       <SubmissionsHero
         eyebrow="All teams"
         title="Submissions"
-        description="Cohort-scoped pitch submissions and evaluation status."
+        description="Submitted materials and evaluation status across your teams."
         actions={(
           <Link href="/user/new-submission">
             <Button>New submission</Button>
@@ -135,20 +135,20 @@ export default function UserTeamSubmissionsPage() {
         title="Submission list"
         description={`${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}`}
         actions={(
-          <div className="flex gap-2">
-            <div className="relative">
+          <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-2 sm:w-auto">
+            <div className="relative min-w-0">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search team or submission…"
-                className="h-10 rounded-full pl-10 font-semibold"
+                className="h-11 w-full rounded-full pl-10 font-semibold sm:w-[240px]"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black"
+              className="h-11 min-w-0 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black sm:px-4"
             >
               <option value="all">All status</option>
               <option value="uploaded">Ready</option>
@@ -171,7 +171,7 @@ export default function UserTeamSubmissionsPage() {
               filtered.map((deck) => (
                 <article
                   key={deck.deck_id}
-                  className="grid items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-4 py-3 transition hover:border-[#9fe870] md:grid-cols-[minmax(0,1fr)_120px_auto]"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] px-3.5 py-3 transition hover:border-[#9fe870] sm:px-4"
                 >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -201,20 +201,22 @@ export default function UserTeamSubmissionsPage() {
                       <span>{new Date(deck.created_at).toLocaleDateString()}</span>
                     </div>
                   </div>
-                  <div className="text-lg font-black">
-                    {deck.average_score !== null && deck.average_score !== undefined
-                      ? deck.average_score.toFixed(1)
-                      : '—'}
+                  <div className="flex items-center gap-2">
+                    <div className="text-lg font-black">
+                      {deck.average_score !== null && deck.average_score !== undefined
+                        ? deck.average_score.toFixed(1)
+                        : '—'}
+                    </div>
+                    <Link
+                      href={deck.cohort_id
+                        ? `/user/teams/${deck.cohort_id}/submissions/${deck.deck_id}`
+                        : `/user/team-submissions/${deck.deck_id}`}
+                      className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
+                      aria-label="Open report"
+                    >
+                      <ArrowUpRight className="size-5" />
+                    </Link>
                   </div>
-                  <Link
-                    href={deck.cohort_id
-                      ? `/user/teams/${deck.cohort_id}/submissions/${deck.deck_id}`
-                      : `/user/team-submissions/${deck.deck_id}`}
-                    className="grid size-11 shrink-0 place-items-center rounded-full bg-[#9fe870] text-[#163300] transition hover:bg-[#8fe060] hover:scale-105"
-                    aria-label="Open report"
-                  >
-                    <ArrowUpRight className="size-5" />
-                  </Link>
                 </article>
               ))
             )}

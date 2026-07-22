@@ -110,7 +110,7 @@ export default function TeamMembersPage() {
       <SectionHeader title="People" description="Submitters and evaluators assigned to this team." />
       {membersLoading && members.length === 0 ? <EmptyState message="Loading people..." /> : null}
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricTile label="People" value={summary.total} detail="Active team roster" tone="accent" />
         <MetricTile label="Submitters" value={summary.entrepreneurs} detail="Submission owners" />
         <MetricTile label="Evaluators" value={summary.evaluators} detail="Assigned reviewers" />
@@ -136,7 +136,7 @@ export default function TeamMembersPage() {
             <option value="entrepreneur">Submitter</option>
             <option value="evaluator">Evaluator</option>
           </select>
-          <Button type="submit" disabled={inviting || parseEmails(inviteEmails).length === 0}>
+          <Button type="submit" className="w-full lg:w-auto" disabled={inviting || parseEmails(inviteEmails).length === 0}>
             {inviting ? 'Sending...' : 'Send invite'}
           </Button>
         </form>
@@ -146,13 +146,13 @@ export default function TeamMembersPage() {
         title="Member list"
         description={`${filteredMembers.length} visible member${filteredMembers.length === 1 ? '' : 's'}`}
         actions={
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search members"
-              className="h-10 rounded-full pl-10 font-semibold"
+              className="h-11 w-full rounded-full pl-10 font-semibold sm:w-[220px]"
             />
           </div>
         }

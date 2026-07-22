@@ -191,7 +191,7 @@ export default function UserHumanReviewPage() {
 
   const handleAssign = async () => {
     if (!selectedDeckId || !selectedEvaluatorId) {
-      toast.error('Select both a deck and an evaluator')
+      toast.error('Select both a submission and an evaluator')
       return
     }
     setSubmitting(true)
@@ -249,7 +249,7 @@ export default function UserHumanReviewPage() {
   if (loading) return <PageLoader label="Loading assignments" />
 
   return (
-    <div className="min-h-screen bg-[#fbfcf8] px-4 py-4 text-[#0e0f0c] sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-4 lg:px-8">
       <main className="mx-auto w-full max-w-[1440px] space-y-4">
 
         {/* Header */}
@@ -257,12 +257,12 @@ export default function UserHumanReviewPage() {
           <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
             <div>
               <p className="text-xs font-black uppercase text-[#454745]">Program Lead</p>
-              <h1 className="mt-1 text-3xl font-black leading-none">Human Review</h1>
+              <h1 className="mt-1 text-2xl font-black leading-tight sm:text-3xl sm:leading-none">Human review</h1>
             </div>
             <div className="relative">
               <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
               <Input
-                placeholder="Search deck, status, notes…"
+                placeholder="Search submission, status, notes…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="h-12 rounded-full pl-11 font-semibold"
@@ -271,7 +271,7 @@ export default function UserHumanReviewPage() {
             <Button
               onClick={() => setPanelOpen(true)}
               disabled={!selectedDeck || evaluators.length === 0}
-              className="h-12 rounded-full px-5 font-black"
+              className="h-12 w-full rounded-full px-5 font-black xl:w-auto"
             >
               <Plus className="size-4" />
               Assign evaluator
@@ -281,17 +281,17 @@ export default function UserHumanReviewPage() {
 
         <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
           {/* Queue */}
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
+          <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)]">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-2xl font-black">Review queue</h2>
               <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
-                {decks.length} decks
+                {decks.length} submissions
               </Badge>
             </div>
-            <div className="mt-5 max-h-[calc(100vh-210px)] space-y-3 overflow-y-auto pr-1">
+            <div className="mt-4 flex snap-x gap-3 overflow-x-auto pb-1 xl:mt-5 xl:block xl:max-h-[calc(100vh-210px)] xl:space-y-3 xl:overflow-y-auto xl:pr-1">
               {filteredDecks.length === 0 ? (
                 <div className="rounded-[22px] bg-[#fbfcf8] p-5 text-sm font-semibold text-[#454745]">
-                  No decks match the search.
+                  No submissions match the search.
                 </div>
               ) : (
                 filteredDecks.map((deck) => {
@@ -301,7 +301,7 @@ export default function UserHumanReviewPage() {
                       key={deck.deck_id}
                       type="button"
                       onClick={() => setSelectedDeckId(deck.deck_id)}
-                      className={`w-full rounded-[22px] border p-4 text-left transition ${
+                      className={`w-[min(82vw,320px)] shrink-0 snap-start rounded-[20px] border p-3.5 text-left transition sm:w-[360px] xl:w-full xl:p-4 ${
                         isSelected
                           ? 'border-[#163300] bg-[#e2f6d5]'
                           : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
@@ -327,7 +327,7 @@ export default function UserHumanReviewPage() {
           </section>
 
           {/* Detail */}
-          <section className="rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white p-6">
+          <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-6">
             {selectedDeck ? (
               <div className="space-y-6">
                 {pendingRequests.length > 0 ? (
@@ -352,7 +352,7 @@ export default function UserHumanReviewPage() {
                         return (
                           <div key={request.request_id} className="grid gap-3 rounded-[18px] bg-white p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
                             <div className="min-w-0">
-                              <div className="truncate font-black">{team?.team_name ?? cohort?.name ?? 'Team pitch'}</div>
+                              <div className="truncate font-black">{team?.team_name ?? cohort?.name ?? 'Team submission'}</div>
                               <div className="mt-1 text-xs font-bold text-[#454745]">
                                 {versionLabel({
                                   branch_name: deck?.branch_name ?? null,
@@ -360,7 +360,7 @@ export default function UserHumanReviewPage() {
                                 })} / {ev?.email ?? ev?.full_name ?? request.evaluator_user_id}
                               </div>
                             </div>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                               <Button
                                 size="sm"
                                 onClick={() => decideRequest(request.request_id, 'approve')}
@@ -394,7 +394,7 @@ export default function UserHumanReviewPage() {
                     </div>
                     <h2 className="mt-4 text-3xl font-black leading-none">{teamName(selectedDeck.teams)}</h2>
                   </div>
-                  <Button onClick={() => setPanelOpen(true)} className="h-11 rounded-full px-5 font-black">
+                  <Button onClick={() => setPanelOpen(true)} className="hidden h-11 rounded-full px-5 font-black sm:inline-flex">
                     Assign evaluator
                   </Button>
                 </div>
@@ -409,7 +409,7 @@ export default function UserHumanReviewPage() {
                 <section className="rounded-[22px] bg-[#fbfcf8] p-5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-black">Assignments</h3>
-                    <Button variant="outline" size="sm" onClick={() => setPanelOpen(true)} className="rounded-full font-black">
+                    <Button variant="outline" size="sm" onClick={() => setPanelOpen(true)} className="hidden rounded-full font-black sm:inline-flex">
                       Add evaluator
                     </Button>
                   </div>
@@ -438,11 +438,11 @@ export default function UserHumanReviewPage() {
                 </section>
               </div>
             ) : (
-              <div className="grid min-h-[400px] place-items-center rounded-[22px] bg-[#fbfcf8] p-8 text-center">
+              <div className="grid min-h-[280px] place-items-center rounded-[22px] bg-[#fbfcf8] p-6 text-center sm:min-h-[400px] sm:p-8">
                 <div>
                   <FileText className="mx-auto size-8 text-[#454745]" />
-                  <h2 className="mt-4 text-2xl font-black">No deck selected</h2>
-                  <p className="mt-2 text-sm font-semibold text-[#454745]">Select a deck from the queue.</p>
+                  <h2 className="mt-4 text-2xl font-black">No submission selected</h2>
+                  <p className="mt-2 text-sm font-semibold text-[#454745]">Select a submission from the queue.</p>
                 </div>
               </div>
             )}
@@ -452,9 +452,9 @@ export default function UserHumanReviewPage() {
 
       {/* Assign modal */}
       {panelOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0f0c]/55 p-4 backdrop-blur-sm">
-          <section className="w-full max-w-[560px] overflow-hidden rounded-[32px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px]">
-            <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.10)] p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#0e0f0c]/55 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+          <section className="max-h-[92dvh] w-full max-w-[560px] overflow-y-auto rounded-t-[28px] bg-white shadow-[rgba(14,15,12,0.28)_0_32px_80px] sm:rounded-[32px]">
+            <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.10)] p-4 sm:p-6">
               <div>
                 <p className="text-xs font-black uppercase text-[#454745]">Human review</p>
                 <h2 className="mt-1 text-2xl font-black">Assign evaluator</h2>
@@ -462,16 +462,17 @@ export default function UserHumanReviewPage() {
               <button
                 type="button"
                 onClick={() => setPanelOpen(false)}
-                className="grid size-10 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5]"
+                className="grid size-11 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5]"
+                aria-label="Close assignment form"
               >
                 <X className="size-5" />
               </button>
             </div>
-            <div className="space-y-4 p-6">
+            <div className="space-y-4 p-4 sm:p-6">
               <div className="space-y-2">
-                <Label className="text-sm font-black">Deck</Label>
+                <Label className="text-sm font-black">Submission</Label>
                 <Select value={selectedDeckId} onValueChange={setSelectedDeckId}>
-                  <SelectTrigger><SelectValue placeholder="Select deck" /></SelectTrigger>
+                  <SelectTrigger><SelectValue placeholder="Select submission" /></SelectTrigger>
                   <SelectContent>
                     {decks.map((d) => (
                       <SelectItem key={d.deck_id} value={d.deck_id}>
@@ -503,7 +504,7 @@ export default function UserHumanReviewPage() {
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-3 border-t border-[rgba(14,15,12,0.10)] p-5">
+            <div className="grid grid-cols-2 gap-3 border-t border-[rgba(14,15,12,0.10)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex sm:justify-end sm:p-5">
               <Button variant="outline" onClick={() => setPanelOpen(false)} className="rounded-full font-black">
                 Cancel
               </Button>
