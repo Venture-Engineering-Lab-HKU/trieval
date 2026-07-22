@@ -403,7 +403,7 @@ export default function UserTeamSubmissionPage({
                 <ArrowLeft className="size-4" />
                 Current results
               </Link>
-              <h1 className="mt-1.5 max-w-[760px] break-words text-2xl font-black leading-tight sm:text-3xl md:text-4xl md:leading-none" title={submission.title}>
+              <h1 className="mt-1.5 max-w-[760px] break-words text-xl font-black leading-tight sm:text-2xl md:text-[1.75rem]" title={submission.title}>
                 {submission.title}
               </h1>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -625,7 +625,7 @@ function AddVersionPanel({
     <SubmissionDetailModal onClose={onCancel}>
       <div className="p-4 sm:p-8">
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">New version</p>
-        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">Add a revised version</h2>
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0">Add a revised version</h2>
         <p className="mt-2 text-sm font-semibold text-[#454745]">Each version is tracked separately so you can compare results over time.</p>
         <form className="mt-5 space-y-5 sm:mt-7" onSubmit={onSubmit}>
           <SubmissionFormSection title="Version label" description="Name this revision clearly.">
@@ -713,7 +713,7 @@ function EvaluationSetupPanel({
         <p className="text-xs font-black uppercase tracking-widest text-[#454745]">
           {isReEvaluation ? 'Re-evaluate' : 'Evaluation setup'} · {version.branch_name}
         </p>
-        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0 sm:text-3xl">
+        <h2 className="mt-2 pr-10 text-2xl font-black leading-tight text-[#0e0f0c] sm:pr-0">
           {isReEvaluation ? 'Re-evaluate this version' : 'Start evaluation'}
         </h2>
         <div className="mt-5 space-y-5 sm:mt-7">

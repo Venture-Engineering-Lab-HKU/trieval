@@ -309,7 +309,7 @@ export default function EvaluatorAssignmentPage({ params }: { params: Promise<{ 
                 </a>
               </Button>
             ) : null}
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline" className="hidden rounded-full md:inline-flex">
               <Link href={returnHref}>Back to workspace</Link>
             </Button>
           </div>

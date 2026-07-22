@@ -365,7 +365,7 @@ export default function EvaluationProfileAssistantPlaygroundPage() {
                   <TestTube2 className="size-4" />
                   Assistant playground
                 </div>
-                <h1 className="mt-1 text-2xl font-black leading-tight sm:text-3xl sm:leading-none">Route profiles into Scout</h1>
+                <h1 className="mt-1 text-xl font-black leading-tight sm:text-2xl">Route profiles into Scout</h1>
                 <p className="mt-2 hidden max-w-3xl text-sm font-semibold leading-6 text-[#454745] sm:block">
                   Test-only page. It loads a real profile into local state, routes that state to the existing assistant,
                   and applies approved patches locally without saving them.

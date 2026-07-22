@@ -36,6 +36,7 @@ export function SubmissionWizardSidebar({
   currentStep,
   stepCount,
   tone = 'dark',
+  compactOnMobile = false,
 }: {
   eyebrow: string
   title: string
@@ -44,6 +45,7 @@ export function SubmissionWizardSidebar({
   currentStep?: number
   stepCount?: number
   tone?: 'dark' | 'green'
+  compactOnMobile?: boolean
 }) {
   const mobileStepCount = stepCount || steps.length
   const toneClassName =
@@ -54,24 +56,37 @@ export function SubmissionWizardSidebar({
   return (
     <>
       <section className={cn('rounded-[22px] px-4 py-3.5 text-white sm:rounded-[26px] sm:px-5 sm:py-4 xl:hidden', toneClassName)}>
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#9fe870]">{eyebrow}</p>
-            <h1 className="mt-1 text-xl font-black leading-tight tracking-normal sm:text-2xl">{title}</h1>
+        {compactOnMobile ? (
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-base font-black leading-tight sm:text-lg">{eyebrow}</h1>
+            {currentStep ? (
+              <span className="shrink-0 text-xs font-black text-white/65">
+                Step {currentStep} of {mobileStepCount}
+              </span>
+            ) : null}
           </div>
-          {currentStep ? (
-            <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.08] px-3 py-1.5 text-xs font-black text-white/75">
-              {currentStep}/{mobileStepCount}
-            </span>
-          ) : null}
-        </div>
+        ) : (
+          <>
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#9fe870]">{eyebrow}</p>
+                <h1 className="mt-1 text-xl font-black leading-tight tracking-normal sm:text-2xl">{title}</h1>
+              </div>
+              {currentStep ? (
+                <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.08] px-3 py-1.5 text-xs font-black text-white/75">
+                  {currentStep}/{mobileStepCount}
+                </span>
+              ) : null}
+            </div>
 
-        <p className="mt-2 hidden max-w-3xl text-sm font-semibold leading-5 text-white/62 sm:block">
-          {description}
-        </p>
+            <p className="mt-2 hidden max-w-3xl text-sm font-semibold leading-5 text-white/62 sm:block">
+              {description}
+            </p>
+          </>
+        )}
 
         {currentStep ? (
-          <div className="mt-3 flex gap-1.5" aria-label={`Step ${currentStep} of ${mobileStepCount}`}>
+          <div className={cn('flex gap-1.5', compactOnMobile ? 'mt-2' : 'mt-3')} aria-label={`Step ${currentStep} of ${mobileStepCount}`}>
             {Array.from({ length: mobileStepCount }).map((_, index) => (
               <span
                 key={index}
@@ -133,10 +148,10 @@ export function SubmissionWizardSurface({
   return (
     <div className="rounded-[22px] bg-white sm:rounded-[28px] xl:rounded-[30px]">
       <div className="p-4 sm:p-6 md:p-7 xl:p-8">
-        <div className="mb-5 flex flex-col gap-3 sm:mb-6 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
+        <div className="mb-3 flex flex-col gap-3 sm:mb-6 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-[#454745]">{eyebrow}</p>
-            <h2 className="mt-1.5 text-2xl font-black leading-none tracking-normal sm:text-3xl md:text-4xl">
+            <p className="hidden text-xs font-black uppercase tracking-[0.12em] text-[#454745] sm:block">{eyebrow}</p>
+            <h2 className="text-lg font-black leading-tight tracking-normal sm:mt-1.5 sm:text-2xl md:text-3xl">
               {title}
             </h2>
             {description ? (
@@ -193,11 +208,11 @@ export function SubmissionFormSection({
   children: ReactNode
 }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:space-y-3">
       <div>
-        <div className="text-base font-black">{title}</div>
+        <div className="text-sm font-black sm:text-base">{title}</div>
         {description ? (
-          <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p>
+          <p className="mt-1 text-xs font-semibold leading-5 text-[#454745] sm:text-sm sm:leading-6">{description}</p>
         ) : null}
       </div>
       {children}
@@ -210,6 +225,7 @@ export function SubmissionOptionCards<T extends string>({
   onChange,
   options,
   columnsClassName = 'md:grid-cols-3',
+  compactMobile = false,
 }: {
   value: T
   onChange: (value: T) => void
@@ -219,9 +235,10 @@ export function SubmissionOptionCards<T extends string>({
     description: string
   }>
   columnsClassName?: string
+  compactMobile?: boolean
 }) {
   return (
-    <div className={cn('grid gap-3', columnsClassName)}>
+    <div className={cn('grid', compactMobile ? 'grid-cols-3 gap-2 sm:gap-3' : 'gap-3', columnsClassName)}>
       {options.map((option) => {
         const active = option.value === value
         return (
@@ -230,14 +247,16 @@ export function SubmissionOptionCards<T extends string>({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              'min-h-[64px] rounded-[22px] border px-5 py-3.5 text-left transition',
+              compactMobile
+                ? 'min-h-[54px] rounded-[16px] border px-2 py-2 text-center transition sm:min-h-[64px] sm:rounded-[22px] sm:px-5 sm:py-3.5 sm:text-left'
+                : 'min-h-[64px] rounded-[22px] border px-5 py-3.5 text-left transition',
               active
                 ? 'border-[#163300] bg-[#9fe870] text-[#163300] shadow-[rgba(22,51,0,0.14)_0_14px_30px]'
                 : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
             )}
           >
-            <div className="text-base font-black">{option.label}</div>
-            <p className="mt-1 text-sm font-semibold leading-6">{option.description}</p>
+            <div className={cn('font-black', compactMobile ? 'text-xs sm:text-base' : 'text-base')}>{option.label}</div>
+            <p className={cn('mt-1 text-sm font-semibold leading-6', compactMobile && 'hidden sm:block')}>{option.description}</p>
           </button>
         )
       })}

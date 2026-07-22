@@ -133,7 +133,7 @@ export function SettingsSectionHeader({
   return (
     <div className="flex flex-col gap-3 border-b border-[rgba(14,15,12,0.10)] pb-5 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h2 className="text-2xl font-black sm:text-3xl">{title}</h2>
+        <h2 className="text-xl font-black sm:text-2xl">{title}</h2>
         <p className="mt-1 max-w-3xl text-sm font-semibold text-[#454745]">{subtitle}</p>
       </div>
       {action}

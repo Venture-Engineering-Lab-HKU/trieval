@@ -39,7 +39,7 @@ export function TeamManagementHero({
           {eyebrow ? (
             <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
           ) : null}
-          <h1 className="mt-2 text-3xl font-black leading-none sm:text-4xl md:text-5xl">{title}</h1>
+          <h1 className="mt-2 text-2xl font-black leading-tight sm:text-3xl md:text-4xl">{title}</h1>
           {description ? (
             <div className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{description}</div>
           ) : null}
@@ -98,7 +98,7 @@ export function TeamManagementSection({
     <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-2xl font-black">{title}</h2>
+          <h2 className="text-lg font-black sm:text-xl md:text-2xl">{title}</h2>
           {description ? <p className="mt-1 text-sm font-semibold text-[#454745]">{description}</p> : null}
         </div>
         {actions}

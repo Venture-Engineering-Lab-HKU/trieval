@@ -80,7 +80,7 @@ export default function LoginPage() {
           </p>
         )}
       >
-        <form className="space-y-5" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
+        <form className="space-y-4 sm:space-y-5" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
           {errorMessage ? (
             <div id="login-error" role="alert" className="flex gap-3 rounded-[18px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
               <AlertCircle className="mt-0.5 size-5 shrink-0" />
@@ -101,7 +101,7 @@ export default function LoginPage() {
                 autoCapitalize="none"
                 inputMode="email"
                 placeholder="you@example.com"
-                className="h-14 rounded-[18px] pl-12 pr-4 text-base font-semibold"
+                className="h-12 rounded-[16px] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[18px]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />
@@ -119,7 +119,7 @@ export default function LoginPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                className="h-14 rounded-[18px] pl-12 pr-14 text-base font-semibold"
+                className="h-12 rounded-[16px] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[18px]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />

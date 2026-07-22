@@ -80,7 +80,7 @@ export function SubmissionsSection({
     <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 md:p-7">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
-          <h2 className="text-2xl font-black tracking-normal">{title}</h2>
+          <h2 className="text-lg font-black tracking-normal sm:text-xl md:text-2xl">{title}</h2>
           {description ? (
             <p className="mt-1 text-sm font-semibold text-[#454745]">{description}</p>
           ) : null}
@@ -157,7 +157,7 @@ export function SubmissionCard({
         <div className="grid gap-3 p-4 sm:gap-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(330px,0.8fr)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)_auto] lg:items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate text-xl font-black">{title}</h3>
+              <h3 className="truncate text-base font-black sm:text-lg lg:text-xl">{title}</h3>
               {track ? <Badge variant="outline">{track}</Badge> : null}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-[#454745]">

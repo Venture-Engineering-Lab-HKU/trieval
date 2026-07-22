@@ -13,7 +13,6 @@ import {
   MessageCircle,
   Plus,
   RefreshCw,
-  Settings2,
   UserCheck,
   UsersRound,
 } from 'lucide-react'
@@ -234,26 +233,6 @@ function WorkItem({
   )
 }
 
-function MobileQuickLink({
-  title,
-  href,
-  icon,
-}: {
-  title: string
-  href: string
-  icon: ReactNode
-}) {
-  return (
-    <Link
-      href={href}
-      className="flex min-w-[150px] shrink-0 items-center gap-3 rounded-[18px] border border-[rgba(14,15,12,0.10)] bg-white p-3.5"
-    >
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">{icon}</span>
-      <span className="text-sm font-black">{title}</span>
-    </Link>
-  )
-}
-
 export default function UserWorkspacePage() {
   const router = useRouter()
   const { loading: authLoading, user, profile } = useAuth()
@@ -454,13 +433,6 @@ export default function UserWorkspacePage() {
         </div>
       ) : null}
 
-      <section className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-1 md:hidden">
-        <MobileQuickLink title="Submissions" href="/user/submissions" icon={<FileText className="size-5" />} />
-        <MobileQuickLink title="Reviews" href="/user/reviews" icon={<ClipboardCheck className="size-5" />} />
-        <MobileQuickLink title="Templates" href="/user/evaluation-profiles" icon={<ListChecks className="size-5" />} />
-        <MobileQuickLink title="Settings" href="/user/settings" icon={<Settings2 className="size-5" />} />
-      </section>
-
       <section className="hidden gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
         <DashboardCard
           title="Submissions"
@@ -492,7 +464,7 @@ export default function UserWorkspacePage() {
         <SubmissionsSection
           title="Recent submissions"
           actions={
-            <Link href="/user/submissions">
+            <Link href="/user/submissions" className="hidden md:inline-flex">
               <Button variant="outline">View all</Button>
             </Link>
           }
@@ -502,7 +474,7 @@ export default function UserWorkspacePage() {
               title="No submissions yet"
               description="Add independent or team materials to start an evaluation."
               action={
-                <Link href="/user/new-submission" className="inline-flex">
+                <Link href="/user/new-submission" className="hidden md:inline-flex">
                   <Button>New submission</Button>
                 </Link>
               }
@@ -530,7 +502,7 @@ export default function UserWorkspacePage() {
           title="Assigned reviews"
           description="Manual reviews assigned directly to you."
           actions={
-            <Link href="/user/reviews">
+            <Link href="/user/reviews" className="hidden md:inline-flex">
               <Button variant="outline">Open queue</Button>
             </Link>
           }
@@ -565,7 +537,7 @@ export default function UserWorkspacePage() {
               : 'Team operations appear here once you create or join a team.'
           }
           actions={
-            <Link href="/user/teams">
+            <Link href="/user/teams" className="hidden md:inline-flex">
               <Button variant="outline">Manage teams</Button>
             </Link>
           }
@@ -620,15 +592,15 @@ export default function UserWorkspacePage() {
               <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-[18px] bg-[#fbfcf8] p-4">
                 <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Managed teams</div>
-                <div className="mt-2 text-3xl font-black">{data.managedTeams.length}</div>
+                <div className="mt-2 text-2xl font-black">{data.managedTeams.length}</div>
               </div>
               <div className="rounded-[18px] bg-[#fbfcf8] p-4">
                 <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Team members</div>
-                <div className="mt-2 text-3xl font-black">{stats.managedPeople}</div>
+                <div className="mt-2 text-2xl font-black">{stats.managedPeople}</div>
               </div>
               <div className="rounded-[18px] bg-[#fbfcf8] p-4">
                 <div className="text-[11px] font-black uppercase tracking-wide text-[#454745]">Requests</div>
-                <div className="mt-2 text-3xl font-black">{data.pendingRequests.length}</div>
+                <div className="mt-2 text-2xl font-black">{data.pendingRequests.length}</div>
               </div>
               </div>
 

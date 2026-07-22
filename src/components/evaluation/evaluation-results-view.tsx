@@ -428,7 +428,7 @@ function TextList({
       <div className={cn('text-xs font-black uppercase', titleClassName || (action ? 'text-[#163300]' : 'text-[#454745]'))}>{title}</div>
       <div className="mt-3 space-y-2">
         {values.map((item, index) => (
-          <p key={`${title}-${index}`} className={cn('text-sm font-semibold leading-6', action ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
+          <p key={`${title}-${index}`} className={cn('break-words text-sm font-semibold leading-6', action ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
             {item}
           </p>
         ))}
@@ -507,6 +507,41 @@ function JudgeProfileCard({
   )
 }
 
+function CompactJudgeSummary({
+  report,
+  index,
+  onOpenProfile,
+}: {
+  report: EvaluationResultsReport
+  index: number
+  onOpenProfile: () => void
+}) {
+  return (
+    <section className="flex min-w-0 items-center gap-3 rounded-[20px] bg-[#0e0f0c] p-3.5 text-white">
+      <ScoreRing score={report.overall_score} size="size-20" dark />
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-sm font-black">{reviewerName(report, index)}</div>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          <span className={cn('rounded-full px-2 py-1 text-[10px] font-black', report.pass_fail ? 'bg-[#9fe870] text-[#163300]' : 'bg-[#f6ecd2] text-[#5f4200]')}>
+            {report.pass_fail ? 'Recommended' : 'Not recommended'}
+          </span>
+          <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] font-black text-white/70">
+            Vote {formatVote(report.recommend_vote, report.pass_fail)}
+          </span>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={onOpenProfile}
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+        aria-label="Open judge profile"
+      >
+        <Info className="size-4" />
+      </button>
+    </section>
+  )
+}
+
 function JudgeProfileModal({
   report,
   index,
@@ -566,20 +601,20 @@ function RubricCard({
       onClick={onClick}
       style={{ width: 'calc((100% - 48px) / 5)' }}
       className={cn(
-        'min-h-[176px] min-w-[220px] shrink-0 rounded-[30px] p-4 text-left shadow-[rgba(14,15,12,0.12)_0_0_0_1px] transition hover:scale-[1.02] active:scale-[0.98]',
+        'min-h-[138px] min-w-[76vw] max-w-[280px] shrink-0 rounded-[20px] p-3.5 text-left shadow-[rgba(14,15,12,0.12)_0_0_0_1px] transition active:scale-[0.98] sm:min-w-[220px] sm:rounded-[24px] xl:min-h-[176px] xl:max-w-none xl:rounded-[30px] xl:p-4 xl:hover:scale-[1.02]',
         selected ? 'bg-[#0e0f0c] text-white' : 'bg-[#fbfcf8] text-[#0e0f0c]'
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-xl font-black leading-tight">{rubric.name}</h3>
+          <h3 className="text-base font-black leading-tight sm:text-lg xl:text-xl">{rubric.name}</h3>
           <Badge className={cn('mt-2 hover:bg-[#e8ebe6]', selected ? 'bg-white/12 text-white' : 'bg-[#e8ebe6] text-[#454745]')}>
             {recommendationLabel(rubric.recommendation) || scoreLabel(rubric.score)}
           </Badge>
         </div>
         <ScoreRing score={rubric.score} size="size-16" />
       </div>
-      <p className={cn('mt-4 text-sm font-semibold leading-6', selected ? 'text-white/65' : 'text-[#454745]')}>
+      <p className={cn('mt-3 line-clamp-3 text-xs font-semibold leading-5 sm:text-sm xl:mt-4 xl:leading-6', selected ? 'text-white/65' : 'text-[#454745]')}>
         {compactText(rubric.takeaway, 150)}
       </p>
     </button>
@@ -593,11 +628,11 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
   const actions = rubricActionItems(rubric)
 
   return (
-    <div className="mt-4 rounded-[30px] bg-[#fbfcf8] p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
-      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-        <div>
-          <h2 className="text-3xl font-black leading-[0.9]">{rubric.name}</h2>
-          <p className="mt-3 text-base font-black leading-7 text-[#0e0f0c]">{rubric.takeaway}</p>
+    <div className="mt-3 min-w-0 overflow-hidden rounded-[20px] bg-[#fbfcf8] p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:mt-4 sm:rounded-[26px] sm:p-4 xl:rounded-[30px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+        <div className="min-w-0">
+          <h2 className="text-xl font-black leading-tight sm:text-2xl xl:text-3xl xl:leading-[0.9]">{rubric.name}</h2>
+          <p className="mt-2 break-words text-sm font-semibold leading-6 text-[#0e0f0c] sm:mt-3 sm:font-black sm:leading-7">{rubric.takeaway}</p>
           {rubric.visualGrounding ? (
             <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{rubric.visualGrounding}</p>
           ) : null}
@@ -605,14 +640,14 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
         <ScoreRing score={rubric.score} size="size-24" />
       </div>
 
-      <div className="mt-4 grid gap-3 lg:grid-cols-3">
-        <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+      <div className="-mx-1 mt-4 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
           <TextList title="Strengths" items={strengths} empty="No strength returned." titleClassName="text-[#163300]" />
         </div>
-        <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
           <TextList title="Concerns" items={concerns} empty="No concern returned." titleClassName="text-[#5f4200]" />
         </div>
-        <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
           <TextList title="Actions" items={actions} empty="No action returned." action />
         </div>
       </div>
@@ -647,7 +682,7 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
               <span className="rounded-full bg-[#e8ebe6] px-3 py-1 text-xs font-black text-[#454745]">No refs</span>
             )}
           </div>
-          <p className="mt-3 text-sm font-semibold leading-6 text-[#454745]">
+          <p className="mt-3 break-words text-sm font-semibold leading-6 text-[#454745]">
             {rubric.visualGrounding || 'No visual grounding returned.'}
           </p>
         </div>
@@ -843,8 +878,8 @@ export function EvaluationResultsView({
   }
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-[22px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:rounded-[32px] sm:p-4 xl:rounded-[40px]">
+    <div className="min-w-0 space-y-4 sm:space-y-5">
+      <section className="min-w-0 overflow-hidden rounded-[20px] bg-white p-3 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:rounded-[28px] sm:p-4 xl:rounded-[40px]">
         {header}
         <div className={cn('flex flex-col gap-3 border-b border-[rgba(14,15,12,0.12)] pb-4 xl:flex-row xl:items-center xl:justify-between', header && 'mt-4')}>
           <div className="flex max-w-full gap-2 overflow-x-auto">
@@ -858,15 +893,15 @@ export function EvaluationResultsView({
               </ResultPill>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {[
               ['Report', reportModeLabel(selectedReport)],
               ['Judges', reports.length],
               ['Avg', formatScore(average)],
               ['Pass', reports.length ? `${Math.round((passCount / reports.length) * 100)}%` : '-'],
               ['Rubrics', selectedRubrics.length],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-[18px] bg-[#fbfcf8] px-3 py-2">
+            ].map(([label, value], index) => (
+              <div key={label} className={cn('min-w-0 rounded-[14px] bg-[#fbfcf8] px-2.5 py-2 sm:rounded-[18px] sm:px-3', (index === 0 || index === 4) && 'hidden sm:block')}>
                 <div className="text-[10px] font-black uppercase text-[#454745]">{label}</div>
                 <div className="mt-0.5 text-base font-black">{value}</div>
               </div>
@@ -876,14 +911,18 @@ export function EvaluationResultsView({
 
         {selectedReport ? (
           <>
-            <div className="mt-4 grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
-              <div className="space-y-3 self-start">
+            <div className="mt-3 xl:hidden">
+              <CompactJudgeSummary report={selectedReport} index={selectedIndex} onOpenProfile={() => setProfileOpen(true)} />
+            </div>
+
+            <div className="mt-3 grid min-w-0 gap-3 xl:mt-4 xl:grid-cols-[320px_minmax(0,1fr)] xl:gap-4">
+              <div className="hidden space-y-3 self-start xl:block">
                 <JudgeScoreCard report={selectedReport} index={selectedIndex} />
                 <JudgeProfileCard report={selectedReport} index={selectedIndex} onOpenProfile={() => setProfileOpen(true)} />
               </div>
 
               <div className="min-w-0">
-                <div className="flex max-w-full gap-3 overflow-x-auto pb-2">
+                <div className="flex max-w-full snap-x gap-3 overflow-x-auto pb-2">
                   {selectedRubrics.map((rubric) => (
                     <RubricCard
                       key={rubric.id}
@@ -897,21 +936,21 @@ export function EvaluationResultsView({
               </div>
             </div>
 
-            <div className="mt-4 rounded-[30px] bg-[#fbfcf8] p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
+            <div className="mt-3 rounded-[18px] bg-[#fbfcf8] p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:mt-4 sm:rounded-[24px] sm:p-4 xl:rounded-[30px]">
               <div className="text-xs font-black uppercase text-[#454745]">Judge comment</div>
-              <p className="mt-2 max-w-[1180px] text-base font-black leading-7 text-[#0e0f0c]">
+              <p className="mt-2 max-w-[1180px] break-words text-sm font-semibold leading-6 text-[#0e0f0c] sm:text-base sm:font-black sm:leading-7">
                 {selectedReport.comments || selectedReport.feedback_cons || selectedReport.feedback_pros || 'No comment returned.'}
               </p>
             </div>
 
-            <div className="mt-4 grid gap-3 lg:grid-cols-3">
-              <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+            <div className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-4 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
                 <TextList title="Strengths" items={reportStrengthItems(selectedReport).slice(0, 2)} titleClassName="text-[#163300]" />
               </div>
-              <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
                 <TextList title="Concerns" items={reportConcernItems(selectedReport).slice(0, 2)} titleClassName="text-[#5f4200]" />
               </div>
-              <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.10)_0_0_0_1px]">
+              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
                 <TextList title="Actions" items={reportActionItems(selectedReport).slice(0, 2)} action />
               </div>
             </div>
@@ -919,7 +958,7 @@ export function EvaluationResultsView({
         ) : null}
       </section>
 
-      <div className="hidden md:block">
+      <div className="hidden xl:block">
         <JudgeComparison reports={reports} />
       </div>
       {selectedReport && profileOpen ? (

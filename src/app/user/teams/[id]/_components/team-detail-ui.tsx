@@ -182,7 +182,7 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-3 px-1 py-2 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
-        <h1 className="break-words text-[1.6rem] font-black leading-tight tracking-[-0.035em] sm:text-[1.75rem] md:text-[2.15rem] md:leading-none" title={title}>{title}</h1>
+        <h1 className="break-words text-[1.4rem] font-black leading-tight tracking-[-0.025em] sm:text-[1.6rem] md:text-[1.9rem]" title={title}>{title}</h1>
         {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
       </div>
       {actions ? <div className="grid gap-2 sm:flex sm:flex-wrap">{actions}</div> : null}
@@ -204,11 +204,11 @@ export function Panel({
   className?: string
 }) {
   return (
-    <section className={cn('rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4 md:p-5', className)}>
+    <section className={cn('min-w-0 overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-white p-4 sm:rounded-[24px] md:p-5', className)}>
       {(title || description || actions) ? (
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div>
-            {title ? <h2 className="text-xl font-black leading-tight tracking-[-0.02em]">{title}</h2> : null}
+            {title ? <h2 className="text-lg font-black leading-tight tracking-[-0.02em] sm:text-xl">{title}</h2> : null}
             {description ? <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
           </div>
           {actions ? <div className="grid gap-2 sm:flex sm:flex-wrap">{actions}</div> : null}

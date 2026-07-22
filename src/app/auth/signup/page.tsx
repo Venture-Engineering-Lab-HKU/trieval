@@ -88,7 +88,7 @@ function SignupForm() {
           </p>
         )}
       >
-        <form className="space-y-5" onSubmit={handleSignup} aria-describedby={errorMessage ? 'signup-error' : undefined}>
+        <form className="space-y-4 sm:space-y-5" onSubmit={handleSignup} aria-describedby={errorMessage ? 'signup-error' : undefined}>
           {errorMessage ? (
             <div id="signup-error" role="alert" className="flex gap-3 rounded-[18px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
               <AlertCircle className="mt-0.5 size-5 shrink-0" />
@@ -132,7 +132,7 @@ function SignupForm() {
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
                 minLength={8}
-                className="h-14 rounded-[18px] pl-12 pr-14 text-base font-semibold"
+                className="h-12 rounded-[16px] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[18px]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />
@@ -194,7 +194,7 @@ function AuthInput({
           autoCapitalize={type === 'email' ? 'none' : undefined}
           inputMode={type === 'email' ? 'email' : undefined}
           placeholder={placeholder}
-          className="h-14 rounded-[18px] pl-12 pr-4 text-base font-semibold"
+          className="h-12 rounded-[16px] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[18px]"
           aria-invalid={invalid}
           required
         />

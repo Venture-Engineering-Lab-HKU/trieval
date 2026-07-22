@@ -90,17 +90,17 @@ export default function TeamAnalysisPage() {
         <MetricTile label="Evaluators" value={analytics?.evaluatorCount ?? 0} detail="Active reviewers" />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)]">
-        <Panel title="Score trend" description="Daily average from completed reports.">
+      <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)]">
+        <Panel className="min-w-0" title="Score trend" description="Daily average from completed reports.">
           {!analytics?.scoreTrend?.length ? (
             <EmptyState message="Score trends will appear after reports are completed." />
           ) : (
-            <div className="rounded-[20px] bg-[#fbfcf8] p-2 sm:p-3">
-              <ResponsiveContainer width="100%" height={260}>
-                <LineChart data={analytics.scoreTrend}>
+            <div className="h-[220px] min-w-0 overflow-hidden rounded-[16px] bg-[#fbfcf8] p-1 sm:h-[260px] sm:rounded-[20px] sm:p-3">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                <LineChart data={analytics.scoreTrend} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
                   <CartesianGrid stroke="rgba(14,15,12,0.08)" strokeDasharray="3 3" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fontWeight: 800 }} />
-                  <YAxis domain={[0, scoreScaleMax]} tick={{ fontSize: 11, fontWeight: 800 }} />
+                  <XAxis dataKey="date" interval="preserveStartEnd" minTickGap={18} tick={{ fontSize: 10, fontWeight: 800 }} />
+                  <YAxis width={34} domain={[0, scoreScaleMax]} tick={{ fontSize: 10, fontWeight: 800 }} />
                   <Tooltip contentStyle={chartTooltipStyle} />
                   <Line
                     type="monotone"

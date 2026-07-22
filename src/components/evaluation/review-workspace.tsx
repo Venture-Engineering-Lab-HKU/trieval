@@ -27,7 +27,7 @@ export function ReviewQueueCard({
   actionLabel: string
 }) {
   return (
-    <article className="overflow-hidden rounded-[28px] border border-[rgba(14,15,12,0.10)] bg-white">
+    <article className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-white sm:rounded-[24px] lg:rounded-[28px]">
       <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_150px_150px_170px_auto] lg:items-center">
         <div className="min-w-0">
           <div className="flex items-center gap-3">
@@ -35,7 +35,7 @@ export function ReviewQueueCard({
               <ClipboardCheck className="size-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-xl font-black">{title}</h3>
+              <h3 className="truncate text-base font-black sm:text-lg lg:text-xl">{title}</h3>
               <p className="mt-1 truncate text-sm font-semibold text-[#454745]">{subtitle}</p>
             </div>
           </div>

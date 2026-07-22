@@ -665,6 +665,7 @@ export default function UserNewSubmissionPage() {
             description="Upload documents, images, or videos; paste a supported link; or try an example. Each item becomes its own submission."
             currentStep={1}
             stepCount={3}
+            compactOnMobile
             steps={[
               { label: 'Add material', detail: 'Upload files, import a shared Google Drive file, paste a link, or choose an example.' },
               { label: 'Choose profile and settings', detail: 'Independent submissions choose a profile after upload; team submissions use the team profile.' },
@@ -677,7 +678,7 @@ export default function UserNewSubmissionPage() {
           eyebrow="Submission material"
           title="Create the submission"
         >
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
             {teamContextsError ? (
               <div className="flex items-start gap-3 rounded-[18px] border border-[#e4c86a] bg-[#fff8d9] p-4 text-sm font-semibold text-[#4d3d00]" role="alert">
                 <AlertTriangle className="mt-0.5 size-5 shrink-0" />
@@ -688,7 +689,7 @@ export default function UserNewSubmissionPage() {
               <select
                 value={selectedTeamId}
                 onChange={(event) => setSelectedTeamId(event.target.value)}
-                className="h-14 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-5 text-base font-black text-[#0e0f0c]"
+                className="h-11 w-full rounded-2xl border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c] sm:h-14 sm:px-5 sm:text-base"
                 aria-label="Select team"
               >
                 <option value="independent">No team — submit independently</option>
@@ -699,7 +700,7 @@ export default function UserNewSubmissionPage() {
                 ))}
               </select>
               {selectedTeam ? (
-                <p className="text-sm font-semibold text-[#454745]">
+                <p className="hidden text-sm font-semibold text-[#454745] sm:block">
                   {selectedTeam.evaluation_mode_policy === 'locked' && selectedTeam.locked_evaluation_mode
                     ? `Locked to ${formatEvaluationMode(selectedTeam.locked_evaluation_mode)} evaluation.`
                     : 'You can choose AI, human, or hybrid evaluation.'}
@@ -716,6 +717,7 @@ export default function UserNewSubmissionPage() {
                 onChange={(mode) => {
                   if (!lockedMode) setEvaluationType(mode)
                 }}
+                compactMobile
                 options={(lockedMode ? [lockedMode] : ['ai', 'human', 'hybrid'] as const).map((item) => ({
                   value: item,
                   label: formatEvaluationMode(item),
@@ -729,14 +731,14 @@ export default function UserNewSubmissionPage() {
               />
             </SubmissionFormSection>
 
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               <div className="flex items-center gap-2">
-                <div className="text-base font-black">Material</div>
-                <span
-                  className={`rounded-full bg-[#9fe870] px-2 py-0.5 text-xs font-black text-[#163300] transition-opacity ${shelfItems.length > 0 ? 'opacity-100' : 'opacity-0'}`}
-                >
-                  {shelfItems.length}
-                </span>
+                <div className="text-sm font-black sm:text-base">Material</div>
+                {shelfItems.length > 0 ? (
+                  <span className="text-xs font-semibold text-[#454745]">
+                    · {shelfItems.length} added
+                  </span>
+                ) : null}
               </div>
               <PitchInputShelf
                 items={shelfItems}
@@ -746,19 +748,24 @@ export default function UserNewSubmissionPage() {
               />
             </div>
 
-            <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:px-6 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
+            <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-1 flex flex-nowrap items-center gap-2 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:-mb-6 sm:mt-2 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
               <Button
                 type="submit"
                 disabled={submitting || shelfPreparing}
-                className="h-12 w-full px-8 text-base sm:w-auto"
+                className="h-11 min-w-0 flex-1 px-4 text-sm sm:h-12 sm:flex-none sm:px-8 sm:text-base"
               >
-                {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing material...' : 'Continue to evaluation setup'}
+                {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing...' : (
+                  <>
+                    <span className="sm:hidden">Continue</span>
+                    <span className="hidden sm:inline">Continue to evaluation setup</span>
+                  </>
+                )}
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => router.push('/user/submissions')}
-                className="h-12 w-full px-8 text-base sm:w-auto"
+                className="h-11 px-4 text-sm sm:h-12 sm:px-8 sm:text-base"
               >
                 Cancel
               </Button>

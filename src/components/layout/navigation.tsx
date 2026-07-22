@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { ArrowRight, FileText, Home, LogOut, Menu, MoreHorizontal, Plus, UsersRound, X } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, FileText, Home, LogOut, Menu, MoreHorizontal, Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/components/layout/auth-provider'
@@ -163,8 +163,9 @@ export function Navigation() {
     return pathname === href || pathname.startsWith(`${href}/`)
   }
   const submissionsBottomActive = isActive('/user/submissions') || pathname.startsWith('/user/team-submissions')
+  const reviewsBottomActive = pathname === '/user/reviews' || pathname.startsWith('/user/reviews/')
   const moreBottomActive = [
-    '/user/reviews',
+    '/user/teams',
     '/user/evaluation-profiles',
     '/user/settings',
     '/user/human-review',
@@ -304,7 +305,7 @@ export function Navigation() {
                           onTouchStart={() => prefetchRoute(item.href)}
                           onFocus={() => prefetchRoute(item.href)}
                           aria-current={isActive(item.href) ? 'page' : undefined}
-                          className={`${['/user', '/user/submissions', '/user/teams'].includes(item.href) ? 'hidden sm:flex' : 'flex'} min-h-12 items-center rounded-[18px] px-4 py-3 text-base font-black transition ${isActive(item.href)
+                          className={`${['/user', '/user/submissions', '/user/reviews'].includes(item.href) ? 'hidden sm:flex' : 'flex'} min-h-12 items-center rounded-[18px] px-4 py-3 text-base font-black transition ${isActive(item.href)
                             ? 'bg-[#0e0f0c] text-white'
                             : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
                             }`}
@@ -346,7 +347,7 @@ export function Navigation() {
             >
               <Plus className="size-6" />
             </Link>
-            <MobileBottomLink href="/user/teams" label="Teams" active={isActive('/user/teams')} icon={<UsersRound className="size-5" />} />
+            <MobileBottomLink href="/user/reviews" label="Reviews" active={reviewsBottomActive} icon={<ClipboardCheck className="size-5" />} />
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}

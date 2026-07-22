@@ -554,14 +554,14 @@ export function PitchInputShelf({
         )}
 
         {/* Tab bar */}
-        <div className="flex items-center gap-2 overflow-x-auto border-b border-[rgba(14,15,12,0.08)] px-3 py-2.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[rgba(14,15,12,0.08)] px-2 py-1.5 sm:gap-2 sm:px-3 sm:py-2.5">
           {(['upload', 'links', 'example'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
               className={cn(
-                'min-h-11 shrink-0 rounded-full border px-4 text-sm font-black transition',
+                'min-h-9 shrink-0 rounded-full border px-3 text-xs font-black transition sm:min-h-11 sm:px-4 sm:text-sm',
                 activeTab === tab
                   ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
                   : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
@@ -577,7 +577,7 @@ export function PitchInputShelf({
         </div>
 
         {/* Tab content */}
-        <div className="p-3">
+        <div className="p-2 sm:p-3">
 
           {/* ── Upload tab ── */}
           {activeTab === 'upload' && (
@@ -600,14 +600,14 @@ export function PitchInputShelf({
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className="flex w-full flex-col items-center justify-center gap-3 rounded-[20px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-4 py-6 text-center transition hover:border-[#9fe870] hover:bg-[#f2fde8] sm:rounded-[22px] sm:px-6 sm:py-8"
+                className="flex w-full items-center justify-start gap-3 rounded-[18px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-3 py-3 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8] sm:rounded-[22px] sm:px-5 sm:py-4"
               >
-                <div className="grid size-10 place-items-center rounded-full bg-[#e2f6d5]">
-                  <UploadCloud className="size-5 text-[#163300]" />
+                <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e2f6d5] sm:size-10">
+                  <UploadCloud className="size-4 text-[#163300] sm:size-5" />
                 </div>
-                <div>
-                  <p className="text-sm font-black text-[#0e0f0c]">Click to choose or drag files here</p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#454745]">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-black text-[#0e0f0c] sm:text-sm">Choose files or drag them here</p>
+                  <p className="mt-0.5 truncate text-[10px] font-semibold text-[#454745] sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
                 </div>
               </button>
             </>

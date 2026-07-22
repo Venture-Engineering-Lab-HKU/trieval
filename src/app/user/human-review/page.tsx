@@ -257,7 +257,7 @@ export default function UserHumanReviewPage() {
           <div className="grid gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(340px,0.9fr)_auto] xl:items-center">
             <div>
               <p className="text-xs font-black uppercase text-[#454745]">Program Lead</p>
-              <h1 className="mt-1 text-2xl font-black leading-tight sm:text-3xl sm:leading-none">Human review</h1>
+              <h1 className="mt-1 text-2xl font-black leading-tight">Human review</h1>
             </div>
             <div className="relative">
               <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
@@ -392,7 +392,7 @@ export default function UserHumanReviewPage() {
                       <Badge variant="outline" className="rounded-full px-3 py-1 font-black">{versionLabel(selectedDeck)}</Badge>
                       <Badge variant="secondary" className="rounded-full px-3 py-1 font-black">{reviewModeLabel(selectedDeck.requested_evaluation_mode)}</Badge>
                     </div>
-                    <h2 className="mt-4 text-3xl font-black leading-none">{teamName(selectedDeck.teams)}</h2>
+                    <h2 className="mt-3 text-xl font-black leading-tight sm:mt-4 sm:text-2xl">{teamName(selectedDeck.teams)}</h2>
                   </div>
                   <Button onClick={() => setPanelOpen(true)} className="hidden h-11 rounded-full px-5 font-black sm:inline-flex">
                     Assign evaluator

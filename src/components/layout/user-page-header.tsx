@@ -58,7 +58,7 @@ export function UserPageHeader({
           ) : null}
           <h1
             className={cn(
-              'break-words text-2xl font-black leading-tight tracking-normal sm:text-3xl md:text-4xl md:leading-none',
+              'break-words text-[1.55rem] font-black leading-tight tracking-normal sm:text-[1.75rem] md:text-[2rem] md:leading-tight lg:text-[2.25rem]',
               eyebrow && 'mt-1.5'
             )}
             title={title}

@@ -805,7 +805,7 @@ export default function EvaluationProfilesPage() {
                 <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{profiles.length} profiles</span>
                 <span className="rounded-[8px] bg-[#eef3e9] px-2 py-0.5 tracking-normal">{payload.systemJudges.length} judge starters</span>
               </div>
-              <h1 className="mt-2 text-2xl font-black leading-tight text-[#0e0f0c] sm:text-3xl md:text-4xl md:leading-none">
+              <h1 className="mt-2 text-xl font-black leading-tight text-[#0e0f0c] sm:text-2xl md:text-3xl">
                 Reviewer setup workbench
               </h1>
             </div>
@@ -930,7 +930,7 @@ export default function EvaluationProfilesPage() {
                     </span>
                   </div>
                   {lockedSystem ? (
-                    <h2 className="mt-1 truncate text-2xl font-black leading-tight text-[#0e0f0c] md:text-3xl">{draft.name || 'Untitled profile'}</h2>
+                    <h2 className="mt-1 truncate text-xl font-black leading-tight text-[#0e0f0c] md:text-2xl">{draft.name || 'Untitled profile'}</h2>
                   ) : (
                     <Input
                       value={draft.name}
@@ -1780,7 +1780,7 @@ function ProfileModal({
         </button>
         <div className="p-4 pr-16 sm:p-6 sm:pr-16">
           <p className="text-xs font-black uppercase tracking-widest text-[#454745]">{eyebrow}</p>
-          <h2 id="profile-modal-title" className="mt-2 text-2xl font-black leading-tight text-[#0e0f0c] sm:text-3xl sm:leading-none">
+          <h2 id="profile-modal-title" className="mt-2 text-2xl font-black leading-tight text-[#0e0f0c]">
             {title}
           </h2>
           {description ? <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">{description}</p> : null}
