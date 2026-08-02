@@ -18,13 +18,12 @@ const nextConfig: NextConfig = {
   },
   // Keep heavyweight Node-only SDKs out of the dev bundle graph.
   serverExternalPackages: ['@google/genai', 'groq-sdk', 'openai', 'opik', 'pdf-parse', 'pdf-parse-fork', 'pdfjs-dist'],
-  // Exclude heavy packages from file tracing to prevent network timeouts during build.
-  // Do not exclude @google/genai: Gemini video evaluation imports it at runtime in
-  // production serverless functions, so it must be present in the traced output.
+  // Exclude heavy packages that are not needed by deployed server functions.
+  // Runtime SDKs such as @google/genai and openai must remain traceable so
+  // Next/Vercel includes them with the serverless routes that import them.
   outputFileTracingExcludes: {
     '*': [
       'node_modules/groq-sdk/**',
-      'node_modules/openai/**',
       'node_modules/pdf-parse/**',
       'node_modules/pdf-parse-fork/**',
       'node_modules/pdfjs-dist/**',
