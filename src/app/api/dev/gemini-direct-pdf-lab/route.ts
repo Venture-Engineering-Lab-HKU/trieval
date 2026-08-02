@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminRoles, requireRole } from '@/lib/server-auth'
 import {
   GEMINI_DIRECT_JUDGES,
+  GEMINI_DIRECT_PROMPT_VARIANTS,
   GEMINI_DIRECT_RUBRICS,
   runGeminiDirectPdfLab,
 } from '@/lib/evaluation-agent/gemini-direct-pdf-lab'
@@ -45,6 +46,7 @@ export async function GET() {
     ok: true,
     endpoint: '/api/dev/gemini-direct-pdf-lab',
     run_modes: ['fast', 'full'],
+    prompt_variants: GEMINI_DIRECT_PROMPT_VARIANTS,
     rubrics: GEMINI_DIRECT_RUBRICS.map((rubric) => ({
       id: rubric.id,
       name: rubric.name,
@@ -99,6 +101,9 @@ export async function POST(request: NextRequest) {
       mimeType: 'application/pdf',
       model,
       runMode: parseRunMode(formData.get('run_mode')),
+      promptVariant: typeof formData.get('prompt_variant') === 'string'
+        ? String(formData.get('prompt_variant')) as Parameters<typeof runGeminiDirectPdfLab>[0]['promptVariant']
+        : undefined,
       rubricIds: parseList(formData.get('rubric_ids')),
       judgeIds: parseList(formData.get('judge_ids')),
     })

@@ -32,6 +32,7 @@ import {
   type GeminiDirectRubric,
   type GeminiDirectReviewRow,
 } from './gemini-direct-pdf-lab'
+import { runOpenAIDirectPdfLab } from './openai-direct-pdf-lab'
 import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
 
 type DeckRow = {
@@ -186,7 +187,7 @@ function buildDirectMaterialDeckRead(deck: DeckRow): DeckReadResult {
   return {
     evidence: normalizeDeckEvidence({
       startup_name: deck.team_name,
-      summary: 'The original uploaded material is reviewed directly by Gemini in the reviewer step.',
+      summary: 'The original uploaded material is reviewed directly by the configured vision model in the reviewer step.',
       problem: 'Reviewed directly from the attached original material.',
       solution: 'Reviewed directly from the attached original material.',
       market: 'Reviewed directly from the attached original material.',
@@ -201,18 +202,18 @@ function buildDirectMaterialDeckRead(deck: DeckRow): DeckReadResult {
       risks: [],
       missing_information: [],
     }),
-    model: 'gemini-direct-original-material',
+    model: 'direct-original-material',
     durationMs: 0,
     rawOutput: {
-      pipeline: 'gemini_direct_original_material',
-      note: 'Deck reader extraction was bypassed so Gemini judges can inspect the original uploaded asset directly.',
+      pipeline: 'direct_original_material',
+      note: 'Deck reader extraction was bypassed so the selected reviewers can inspect the original uploaded asset directly.',
     },
   }
 }
 
 async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<DeckReadResult> {
   if ((deck.content_type ?? 'pdf') !== 'video') {
-    throw new Error('PDF and image evaluations must use the Gemini direct original-material lab pipeline.')
+    throw new Error('PDF and image evaluations must use the direct original-material reviewer pipeline.')
   }
 
   // For video decks, pull the existing analysis. If not ready, run the pipeline inline.
@@ -380,6 +381,7 @@ function directRowsToReviewerEvaluations(input: {
   sourceJudges: Judge[]
   directJudges: GeminiDirectJudge[]
 }): ReviewerEvaluationResult[] {
+  const provider = input.result.model.startsWith('gpt-') ? 'openai' : 'gemini'
   const sourceJudgeByDirectId = new Map(input.directJudges.map((directJudge, index) => [
     directJudge.id,
     input.sourceJudges[index],
@@ -388,7 +390,7 @@ function directRowsToReviewerEvaluations(input: {
   return [...directRowsByJudge(input.result.rows).entries()].map(([directJudgeId, rows]) => {
     const sourceJudge = sourceJudgeByDirectId.get(directJudgeId)
     if (!sourceJudge) {
-      throw new Error(`Gemini direct result returned unknown judge id: ${directJudgeId}`)
+      throw new Error(`Direct PDF result returned unknown judge id: ${directJudgeId}`)
     }
     const validScores = rows
       .map((row) => row.overall_score)
@@ -418,14 +420,14 @@ function directRowsToReviewerEvaluations(input: {
       criterion_reasoning: criterionReasoning,
       comments: rows
         .map((row) => row.judge_specific_take || row.overall_visual_grounding)
-        .find((text): text is string => Boolean(text?.trim())) || `${sourceJudge.name} completed a Gemini direct review.`,
+        .find((text): text is string => Boolean(text?.trim())) || `${sourceJudge.name} completed a direct PDF review.`,
       rejection_reasons: passFail ? [] : rows.flatMap((row) => row.error ? [row.error] : []),
       pros: uniqueTop(rows.flatMap((row) => row.strengths || [])),
       cons: uniqueTop(rows.flatMap((row) => row.concerns?.length ? row.concerns : row.error ? [row.error] : [])),
       recommendations: uniqueTop(rows.flatMap((row) => row.recommendations || [])),
-      prompt_used: 'gemini-direct-pdf-lab',
+      prompt_used: `${provider}-direct-pdf-lab`,
       raw_response: {
-        pipeline: 'gemini_direct_pdf_lab',
+        pipeline: `${provider}_direct_pdf_lab`,
         direct_judge_id: directJudgeId,
         run_mode: input.result.run_mode,
         rows,
@@ -474,13 +476,17 @@ async function runDirectLabProductionPipeline(input: {
   summary: EvaluationReportSummary
 }> {
   const directJudges = input.judges.map(directJudgeForSourceJudge)
-  const result = await runGeminiDirectPdfLab({
+  const runDirectPdfLab = input.material.mimeType === 'application/pdf'
+    ? runOpenAIDirectPdfLab
+    : runGeminiDirectPdfLab
+  const result = await runDirectPdfLab({
     fileBytes: await fetchOriginalMaterialBytes(input.material.fileUrl),
     fileName: input.material.fileName,
     mimeType: input.material.mimeType,
     runMode: input.evaluationDepth === 'detailed' ? 'full' : 'fast',
     rubrics: directRubricsFromEvaluationMetrics(input.settings.evaluation_metrics),
     judges: directJudges,
+    guidancePrompt: input.settings.guidance_prompt,
   })
   const reviewerEvaluations = directRowsToReviewerEvaluations({
     result,
@@ -585,6 +591,7 @@ export async function startEvaluationJob(input: {
       settings,
       selectedJudgeIds: judges.map((judge) => judge.judge_id),
       profileSnapshot: profileRuntime?.snapshot,
+      materialContentType: deck.content_type ?? 'pdf',
     })
 
     await incrementReviewerWorkloads(input.db, judges)
@@ -805,8 +812,9 @@ async function runEvaluationJobInner(input: {
     let summary: EvaluationReportSummary
 
     if (directReviewMaterial) {
+      const directProvider = directReviewMaterial.mimeType === 'application/pdf' ? 'openai' : 'gemini'
       const directRun = await withOpikSpan({
-        name: 'evaluation.gemini_direct_original_material',
+        name: `evaluation.${directProvider}_direct_original_material`,
         type: 'tool',
         input: {
           file_name: directReviewMaterial.fileName,
@@ -879,7 +887,7 @@ async function runEvaluationJobInner(input: {
         deck_reader_model: deckRead.model,
         deck_reader_duration_ms: deckRead.durationMs,
         deck_reader_raw: deckRead.rawOutput,
-        direct_gemini_lab_result: directLabResult,
+        direct_pdf_lab_result: directLabResult,
       },
     }))
 

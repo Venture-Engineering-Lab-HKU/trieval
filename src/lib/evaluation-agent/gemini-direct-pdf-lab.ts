@@ -27,6 +27,45 @@ export type GeminiDirectJudge = {
 
 export type GeminiDirectRunMode = 'fast' | 'full'
 
+export type GeminiDirectPromptVariant =
+  | 'p1_plain'
+  | 'p2_anchored'
+  | 'p3_structured'
+  | 'p4_evidence_first'
+  | 'p5_engineered'
+
+export const GEMINI_DIRECT_PROMPT_VARIANTS: Array<{
+  id: GeminiDirectPromptVariant
+  name: string
+  description: string
+}> = [
+  {
+    id: 'p1_plain',
+    name: 'Plain English',
+    description: 'Minimal plain-English review instruction with the required JSON fields.',
+  },
+  {
+    id: 'p2_anchored',
+    name: 'Anchored scoring',
+    description: 'Adds explicit score anchors and missing-evidence handling.',
+  },
+  {
+    id: 'p3_structured',
+    name: 'Structured TriEval',
+    description: 'The current structured TriEval instruction and visual-review rules.',
+  },
+  {
+    id: 'p4_evidence_first',
+    name: 'Evidence first',
+    description: 'Requires visible evidence identification before assigning a score.',
+  },
+  {
+    id: 'p5_engineered',
+    name: 'Engineered with self-check',
+    description: 'Adds evidence checks, missing-evidence penalties, grounding, and a consistency self-check.',
+  },
+]
+
 export type GeminiDirectReviewRow = {
   file: string
   rubric_id: string
@@ -71,6 +110,7 @@ export type GeminiDirectLabResult = {
   file_name: string
   model: string
   run_mode: GeminiDirectRunMode
+  prompt_variant: GeminiDirectPromptVariant
   duration_ms: number
   rows: GeminiDirectReviewRow[]
   summary: GeminiDirectLabSummary
@@ -210,6 +250,29 @@ function normalizeRunMode(value: unknown): GeminiDirectRunMode {
   return value === 'full' ? 'full' : 'fast'
 }
 
+function normalizePromptVariant(value: unknown): GeminiDirectPromptVariant {
+  return GEMINI_DIRECT_PROMPT_VARIANTS.some((variant) => variant.id === value)
+    ? value as GeminiDirectPromptVariant
+    : 'p3_structured'
+}
+
+function generationConfigForModel(input: {
+  model: string
+  responseSchema?: unknown
+  temperature?: number
+  maxOutputTokens: number
+}) {
+  const omitLegacySampling = /^gemini-(?:3\.5|3\.6)(?:-|$)/i.test(input.model)
+  return {
+    responseMimeType: 'application/json',
+    responseSchema: input.responseSchema,
+    ...(!omitLegacySampling && typeof input.temperature === 'number'
+      ? { temperature: input.temperature }
+      : {}),
+    maxOutputTokens: input.maxOutputTokens,
+  }
+}
+
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
@@ -347,9 +410,11 @@ async function repairJsonWithGemini(input: {
         }],
       }],
       generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0,
-        maxOutputTokens: 4096,
+        ...generationConfigForModel({
+          model: input.model,
+          temperature: 0,
+          maxOutputTokens: 4096,
+        }),
       },
     }),
   })
@@ -453,12 +518,39 @@ function scoreFields(rubric: GeminiDirectRubric) {
   return rubric.criteria.map((criterion) => `"${criterion.id}": number`).join(', ')
 }
 
-function directGeminiReviewPrompt(input: {
+function reviewMethodInstructions(variant: GeminiDirectPromptVariant) {
+  if (variant === 'p1_plain') {
+    return 'Review the PDF pitch deck and score only what is present in the file.'
+  }
+  if (variant === 'p2_anchored') {
+    return 'Review the PDF pitch deck. Apply the score anchors consistently and score missing or unsupported evidence low.'
+  }
+  if (variant === 'p4_evidence_first') {
+    return [
+      'Review the original PDF as a visual artifact, not only as extracted text.',
+      'For each rubric, first identify the visible evidence and the important missing evidence; only then assign the score.',
+      'Use text, charts, screenshots, diagrams, hierarchy, and slide sequence when they affect the judgment.',
+    ].join('\n')
+  }
+  if (variant === 'p5_engineered') {
+    return [
+      'Review the original PDF as a visual artifact, not only as extracted text.',
+      'Use this internal sequence for every rubric: inventory visible evidence; distinguish claims from demonstrated evidence; identify missing evidence; assign the score; verify that the reasoning and recommendation agree with the score.',
+      'Use text, charts, screenshots, diagrams, hierarchy, and slide sequence. Never infer facts that are not visible in the file.',
+    ].join('\n')
+  }
+  return 'You are seeing the original PDF pitch deck. Evaluate the real artifact, not only text. Use visible slide evidence, charts, design, product screenshots, diagrams, layout hierarchy, and sequencing.'
+}
+
+export function directGeminiReviewPrompt(input: {
   fileName: string
   rubric: GeminiDirectRubric
   judge: GeminiDirectJudge
+  promptVariant: GeminiDirectPromptVariant
+  guidancePrompt?: string
 }) {
-  const { fileName, judge, rubric } = input
+  const { fileName, judge, rubric, promptVariant } = input
+  const guidance = input.guidancePrompt?.trim()
   return `You are ${judge.name}, a ${judge.role}.
 
 Judge profile:
@@ -468,8 +560,11 @@ Judge profile:
 - Personality: ${judge.personality}
 - Investment strategy / scoring bar: ${judge.strategy}
 
-You are seeing the original PDF pitch deck. Evaluate the real artifact, not only text. Use visible slide evidence, charts, design, product screenshots, diagrams, layout hierarchy, and sequencing.
+${promptVariant === 'p3_structured'
+    ? 'You are seeing the original PDF pitch deck. Evaluate the real artifact, not only text. Use visible slide evidence, charts, design, product screenshots, diagrams, layout hierarchy, and sequencing.'
+    : reviewMethodInstructions(promptVariant)}
 
+${guidance ? `Profile-wide evaluation guidance:\n${guidance}\n` : ''}
 Rubric: ${rubric.name}
 Purpose: ${rubric.purpose}
 Criteria:
@@ -664,8 +759,9 @@ function directGeminiJudgeBatchPrompt(input: {
   fileName: string
   rubrics: GeminiDirectRubric[]
   judge: GeminiDirectJudge
+  promptVariant: GeminiDirectPromptVariant
 }) {
-  const { fileName, judge, rubrics } = input
+  const { fileName, judge, rubrics, promptVariant } = input
   return `You are ${judge.name}, a ${judge.role}.
 
 Judge profile:
@@ -675,7 +771,9 @@ Judge profile:
 - Personality: ${judge.personality}
 - Investment strategy / scoring bar: ${judge.strategy}
 
-You are seeing the original PDF pitch deck once. Evaluate the real artifact, not only text. Use visible slide evidence, charts, design, product screenshots, diagrams, layout hierarchy, and sequencing.
+${promptVariant === 'p3_structured'
+    ? 'You are seeing the original PDF pitch deck once. Evaluate the real artifact, not only text. Use visible slide evidence, charts, design, product screenshots, diagrams, layout hierarchy, and sequencing.'
+    : reviewMethodInstructions(promptVariant)}
 
 Review the deck separately for each selected rubric, but keep the same judge personality and investment strategy across all rubric reviews.
 
@@ -724,12 +822,35 @@ Rules:
 File name: ${fileName}`
 }
 
-function directGeminiFastJudgeBatchPrompt(input: {
+export function directGeminiFastJudgeBatchPrompt(input: {
   fileName: string
   rubrics: GeminiDirectRubric[]
   judge: GeminiDirectJudge
+  promptVariant: GeminiDirectPromptVariant
+  guidancePrompt?: string
 }) {
-  const { fileName, judge, rubrics } = input
+  const { fileName, judge, rubrics, promptVariant } = input
+  const guidance = input.guidancePrompt?.trim()
+  const scoreGuidance = promptVariant === 'p1_plain'
+    ? 'Score each selected rubric from 0 to 100 using only the PDF.'
+    : promptVariant === 'p2_anchored'
+      ? `Scoring scale:
+- 0-49: weak
+- 50-69: average / mixed
+- 70-79: strong
+- 80-89: very strong
+- 90-100: exceptional
+
+Score missing or unsupported evidence low.`
+      : `Scoring scale:
+- 0-49: weak
+- 50-69: average / mixed
+- 70-79: strong
+- 80-89: very strong
+- 90-100: exceptional`
+  const finalChecks = promptVariant === 'p5_engineered'
+    ? '\n- Before responding, silently verify that every score is supported by visible evidence and agrees with its recommendation.'
+    : ''
   return `You are ${judge.name}, a ${judge.role}.
 
 Judge profile:
@@ -739,20 +860,18 @@ Judge profile:
 - Personality: ${judge.personality}
 - Investment strategy / scoring bar: ${judge.strategy}
 
-You are seeing the original PDF pitch deck. Evaluate the real artifact, including visible text, visuals, charts, screenshots, diagrams, hierarchy, and design quality.
+${promptVariant === 'p3_structured'
+    ? 'You are seeing the original PDF pitch deck. Evaluate the real artifact, including visible text, visuals, charts, screenshots, diagrams, hierarchy, and design quality.'
+    : reviewMethodInstructions(promptVariant)}
 
+${guidance ? `Profile-wide evaluation guidance:\n${guidance}\n` : ''}
 FAST MODE:
 Return only the minimum data needed for the product's fast report. Do not return subcriterion scores, long evidence, criterion reasoning, or detailed slide notes.
 
 Selected rubric scores to return:
 ${rubrics.map((rubric) => `- ${rubric.id}: ${rubric.name}. ${rubric.purpose}`).join('\n')}
 
-Scoring scale:
-- 0-49: weak
-- 50-69: average / mixed
-- 70-79: strong
-- 80-89: very strong
-- 90-100: exceptional
+${scoreGuidance}
 
 Return JSON only:
 {
@@ -776,7 +895,7 @@ Rules:
 - Keep each array to one item.
 - Keep each text field under 140 characters.
 - Do not include markdown.
-- Do not invent facts.
+- Do not invent facts.${finalChecks}
 File name: ${fileName}`
 }
 
@@ -855,12 +974,12 @@ async function callGeminiWithFile(input: {
                 { text: prompt },
               ],
             }],
-            generationConfig: {
-              responseMimeType: 'application/json',
+            generationConfig: generationConfigForModel({
+              model: input.model,
               responseSchema,
               temperature,
               maxOutputTokens,
-            },
+            }),
           }),
         })
         const payload = await response.json().catch(() => null)
@@ -902,11 +1021,13 @@ async function callGeminiJudgeBatchWithFile(input: {
   fileName: string
   judge: GeminiDirectJudge
   rubrics: GeminiDirectRubric[]
+  promptVariant: GeminiDirectPromptVariant
 }) {
   const prompt = directGeminiJudgeBatchPrompt({
     fileName: input.fileName,
     judge: input.judge,
     rubrics: input.rubrics,
+    promptVariant: input.promptVariant,
   })
   const label = `judge batch ${input.judge.id}`
   try {
@@ -941,11 +1062,13 @@ async function callGeminiFastJudgeBatchWithFile(input: {
   fileName: string
   judge: GeminiDirectJudge
   rubrics: GeminiDirectRubric[]
+  promptVariant: GeminiDirectPromptVariant
 }) {
   const prompt = directGeminiFastJudgeBatchPrompt({
     fileName: input.fileName,
     judge: input.judge,
     rubrics: input.rubrics,
+    promptVariant: input.promptVariant,
   })
   const label = `fast judge batch ${input.judge.id}`
   try {
@@ -982,6 +1105,7 @@ async function callGeminiRubricCellWithFile(input: {
   fileName: string
   judge: GeminiDirectJudge
   rubric: GeminiDirectRubric
+  promptVariant: GeminiDirectPromptVariant
   labelSuffix?: string
 }) {
   const label = `${input.rubric.id} ${input.judge.id} ${input.labelSuffix || 'full cell'}`
@@ -994,6 +1118,7 @@ async function callGeminiRubricCellWithFile(input: {
         fileName: input.fileName,
         rubric: input.rubric,
         judge: input.judge,
+        promptVariant: input.promptVariant,
       }),
       label,
       responseSchema: singleRubricResponseSchema(input.rubric),
@@ -1012,6 +1137,7 @@ async function callGeminiRubricCellWithFile(input: {
         fileName: input.fileName,
         rubric: input.rubric,
         judge: input.judge,
+        promptVariant: input.promptVariant,
       }),
       label: `${label} without schema`,
       maxOutputTokens: 3200,
@@ -1057,7 +1183,7 @@ function weightedOverall(scores: Record<string, unknown> | undefined, rubric: Ge
   return Number(((total / weight) * 10).toFixed(1))
 }
 
-function buildRow(input: {
+export function buildRow(input: {
   fileName: string
   rubric: GeminiDirectRubric
   judge: GeminiDirectJudge
@@ -1138,7 +1264,7 @@ function normalizeRubricId(value: unknown, rubrics: GeminiDirectRubric[]) {
   return rubric?.id || null
 }
 
-function extractRubricReviewMap(parsed: unknown, rubrics: GeminiDirectRubric[]) {
+export function extractRubricReviewMap(parsed: unknown, rubrics: GeminiDirectRubric[]) {
   const reviewsByRubric = new Map<string, unknown>()
   const candidates: unknown[] = []
 
@@ -1168,12 +1294,12 @@ function extractRubricReviewMap(parsed: unknown, rubrics: GeminiDirectRubric[]) 
   return reviewsByRubric
 }
 
-function unwrapSingleRubricReview(parsed: unknown, rubric: GeminiDirectRubric) {
+export function unwrapSingleRubricReview(parsed: unknown, rubric: GeminiDirectRubric) {
   const reviewsByRubric = extractRubricReviewMap(parsed, [rubric])
   return reviewsByRubric.get(rubric.id) || parsed
 }
 
-function rowCompletenessIssues(row: GeminiDirectReviewRow, rubric: GeminiDirectRubric) {
+export function rowCompletenessIssues(row: GeminiDirectReviewRow, rubric: GeminiDirectRubric) {
   const issues: string[] = []
   if (row.error) issues.push(row.error)
   if (typeof row.overall_score !== 'number') issues.push('missing overall score')
@@ -1278,6 +1404,7 @@ export async function runGeminiDirectPdfLab(input: {
   mimeType?: string
   model?: string
   runMode?: GeminiDirectRunMode
+  promptVariant?: GeminiDirectPromptVariant
   rubricIds?: string[]
   judgeIds?: string[]
   rubrics?: GeminiDirectRubric[]
@@ -1286,6 +1413,7 @@ export async function runGeminiDirectPdfLab(input: {
   const startedAt = performance.now()
   const model = normalizeGeminiModel(input.model || resolveGeminiDirectModel())
   const runMode = normalizeRunMode(input.runMode)
+  const promptVariant = normalizePromptVariant(input.promptVariant)
   const mimeType = input.mimeType || 'application/pdf'
   const sourceRubrics = input.rubrics?.length ? input.rubrics : GEMINI_DIRECT_RUBRICS
   const sourceJudges = input.judges?.length ? input.judges : GEMINI_DIRECT_JUDGES
@@ -1315,6 +1443,7 @@ export async function runGeminiDirectPdfLab(input: {
             fileName: input.fileName,
             judge,
             rubrics,
+            promptVariant,
           })
           const reviewsByRubric = extractRubricReviewMap(parsed.parsed, rubrics)
           return rubrics.map((rubric) => {
@@ -1354,9 +1483,10 @@ export async function runGeminiDirectPdfLab(input: {
             fileUri: uploaded.uri,
             mimeType,
             fileName: input.fileName,
-            judge,
-            rubric,
-            labelSuffix: 'full cell',
+          judge,
+          rubric,
+          promptVariant,
+          labelSuffix: 'full cell',
           })
           return buildRow({
             fileName: input.fileName,
@@ -1395,6 +1525,7 @@ export async function runGeminiDirectPdfLab(input: {
               fileName: input.fileName,
               judge,
               rubrics: [rubric],
+              promptVariant,
             })
             : await callGeminiRubricCellWithFile({
               model,
@@ -1403,6 +1534,7 @@ export async function runGeminiDirectPdfLab(input: {
               fileName: input.fileName,
               rubric,
               judge,
+              promptVariant,
               labelSuffix: 'cell retry',
             })
           const replacement = buildRow({
@@ -1434,6 +1566,7 @@ export async function runGeminiDirectPdfLab(input: {
     file_name: input.fileName,
     model,
     run_mode: runMode,
+    prompt_variant: promptVariant,
     duration_ms: Math.round(performance.now() - startedAt),
     rows,
     summary: summarizeGeminiDirectRows(rows),

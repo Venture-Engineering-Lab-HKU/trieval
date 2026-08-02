@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.trieval-venv/
 /.pnp
 .pnp.*
 .yarn/*
@@ -13,6 +14,10 @@
 .env.local
 # testing
 /coverage
+/tmp/
+__pycache__/
+/reports/
+*.pyc
 /downloads
 evaluation-lab-*.json
 # next.js
