@@ -4434,7 +4434,7 @@ dependencies = [
 
 [[package]]
 name = "trieval-experiment-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "calamine",
  "chrono",
