@@ -19,5 +19,8 @@
     "research:model-reliability": "pnpm --dir apps/web run trieval:analyze-full",
     "research:a5-a8:plan": "pnpm --dir apps/web run cohort:a5-a8",
     "research:architecture": "pnpm --dir apps/web run validate:evaluation-architecture"
+  },
+  "devDependencies": {
+    "vercel": "^58.5.1"
   }
 }

@@ -1,10 +1,10 @@
 #!/bin/sh
 set -eu
 
-app_path="src-tauri/target/release/bundle/macos/TriEval Experiment Desktop.app"
-signed_zip="src-tauri/target/release/bundle/macos/TriEval Experiment Desktop-signed.zip"
+app_path="src-tauri/target/release/bundle/macos/Trieval Desktop.app"
+signed_zip="src-tauri/target/release/bundle/macos/Trieval Desktop-signed.zip"
 staging_dir="$(mktemp -d /private/tmp/trieval-signing.XXXXXX)"
-staged_app="$staging_dir/TriEval Experiment Desktop.app"
+staged_app="$staging_dir/Trieval Desktop.app"
 verify_dir="$staging_dir/verify"
 
 trap 'rm -rf "$staging_dir"' EXIT
@@ -19,4 +19,4 @@ codesign --verify --deep --strict "$staged_app"
 ditto -c -k --keepParent "$staged_app" "$signed_zip"
 mkdir -p "$verify_dir"
 ditto -x -k "$signed_zip" "$verify_dir"
-codesign --verify --deep --strict "$verify_dir/TriEval Experiment Desktop.app"
+codesign --verify --deep --strict "$verify_dir/Trieval Desktop.app"

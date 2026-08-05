@@ -1,4 +1,4 @@
-# TriEval Experiment Desktop — Product and Interface Design
+# Trieval Desktop — Product and Interface Design
 
 ## Design goal
 
@@ -36,7 +36,7 @@ Purpose: begin work immediately.
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│ TriEval Experiment Desktop                                  │
+│ Trieval Desktop                                             │
 ├──────────────┬──────────────────────────────────────────────┤
 │ New          │ What do you want to evaluate today?          │
 │ Experiments  │                                              │

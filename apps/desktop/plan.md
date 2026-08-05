@@ -1,4 +1,4 @@
-# TriEval Experiment Desktop — Final Product Plan
+# Trieval Desktop — Final Product Plan
 
 ## Status
 
@@ -124,7 +124,7 @@ The product must let her:
 
 ## Product definition
 
-TriEval Experiment Desktop is a local-first Tauri application for designing and running repeatable PDF evaluation experiments. macOS owns the initial evaluation runner. Android initially provides monitoring and lightweight controls for a paired Mac runner.
+Trieval Desktop is a local-first Tauri application for designing and running repeatable PDF evaluation experiments. macOS owns the initial evaluation runner. Android initially provides monitoring and lightweight controls for a paired Mac runner.
 
 It is not a desktop copy of the existing TriEval website. The website supplies the established evaluation concepts, default profile, algorithm semantics, and visual direction. Website-only systems such as teams, cohorts, submissions, administration, and Supabase are not copied.
 

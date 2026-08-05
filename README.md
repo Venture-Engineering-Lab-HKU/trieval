@@ -34,6 +34,11 @@ not make either application a runtime dependency of the other.
 ## Common commands
 
 ```bash
+make help
+make check
+make desktop-installer
+make deploy-web
+
 pnpm install -r
 pnpm check
 pnpm run test:desktop:rust
@@ -60,7 +65,6 @@ See `docs/research/README.md` and `data/README.md` for the exact boundary.
 
 ## Migration status
 
-This repository is being assembled non-destructively from the existing
-`vcdeck` Git history. The original web, desktop, and research workspaces remain
-untouched until this monorepo passes validation and is explicitly accepted as
-the replacement.
+This repository is the canonical Trieval monorepo. It was assembled
+non-destructively from the existing `vcdeck` workspaces, which remain available
+as migration provenance.

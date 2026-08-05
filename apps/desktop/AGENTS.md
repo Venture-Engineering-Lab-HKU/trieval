@@ -1,4 +1,4 @@
-# TriEval Experiment Desktop — Agent Instructions
+# Trieval Desktop — Agent Instructions
 
 ## Purpose
 

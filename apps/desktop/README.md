@@ -1,6 +1,6 @@
-# TriEval Experiment Desktop
+# Trieval Desktop
 
-TriEval is a local-first research workbench for creating Evaluation Profiles, running repeatable PDF evaluation experiments, and comparing or exporting structured results.
+Trieval Desktop is a local-first research workbench for creating Evaluation Profiles, running repeatable PDF evaluation experiments, and comparing or exporting structured results.
 
 The initial implementation targets macOS. The same Tauri application is designed to provide an Android companion experience for monitoring a paired Mac runner.
 
@@ -79,7 +79,7 @@ pnpm tauri dev
 Scout uses the same provider configuration as the website. It does not use Codex.
 
 For normal development, copy `.env.example` to `.env.local`, add your own keys locally, and restart
-TriEval. Those values override the internal distribution defaults.
+Trieval Desktop. Those values override the internal distribution defaults.
 
 ```dotenv
 GROQ_API_KEY=
@@ -109,7 +109,7 @@ pnpm build:internal:mac
 ```
 
 The internal build stops before packaging if either the Scout or Opik key is blank. It creates and
-verifies `src-tauri/target/release/bundle/macos/TriEval Experiment Desktop-signed.zip`.
+verifies `src-tauri/target/release/bundle/macos/Trieval Desktop-signed.zip`.
 Double-click that ZIP and move the contained app to Applications. The app is ad-hoc signed after
 the private resource is bundled and reads that configuration automatically, so the recipient does
 not enter keys, edit
@@ -139,19 +139,19 @@ pnpm tauri build --debug --bundles app
 The current debug bundle is generated at:
 
 ```text
-src-tauri/target/debug/bundle/macos/TriEval Experiment Desktop.app
+src-tauri/target/debug/bundle/macos/Trieval Desktop.app
 ```
 
 The current release bundle is generated at:
 
 ```text
-src-tauri/target/release/bundle/macos/TriEval Experiment Desktop.app
+src-tauri/target/release/bundle/macos/Trieval Desktop.app
 ```
 
 The verified internal distribution ZIP is generated at:
 
 ```text
-src-tauri/target/release/bundle/macos/TriEval Experiment Desktop-signed.zip
+src-tauri/target/release/bundle/macos/Trieval Desktop-signed.zip
 ```
 
 The DMG step can require an interactive macOS packaging session; the `.app` bundle is independently

@@ -17,6 +17,8 @@ how the monorepo fits together.
   and dependency direction.
 - [`decisions/0001-trieval-monorepo.md`](decisions/0001-trieval-monorepo.md) — the
   accepted monorepo and Trieval naming decision.
+- [`operations/releases-and-deployment.md`](operations/releases-and-deployment.md)
+  — desktop installers, GitHub Releases, Vercel deployment, and Make targets.
 
 ## Detailed application documentation
 

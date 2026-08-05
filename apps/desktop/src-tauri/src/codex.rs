@@ -1054,7 +1054,7 @@ impl AppServerSession {
             json!({
                 "clientInfo": {
                     "name": "trieval_experiment_desktop",
-                    "title": "TriEval Experiment Desktop",
+                    "title": "Trieval Desktop",
                     "version": env!("CARGO_PKG_VERSION")
                 },
                 "capabilities": {

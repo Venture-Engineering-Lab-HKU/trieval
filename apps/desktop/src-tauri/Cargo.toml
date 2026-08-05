@@ -2,7 +2,7 @@
 name = "trieval-experiment-desktop"
 version = "0.1.0"
 description = "Local-first evaluation experiment workbench"
-authors = ["TriEval"]
+authors = ["Trieval"]
 edition = "2021"
 
 [lib]

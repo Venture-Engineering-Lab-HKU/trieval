@@ -55,5 +55,5 @@ pub fn run() {
             commands::export_experiment,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running TriEval Experiment Desktop");
+        .expect("error while running Trieval Desktop");
 }

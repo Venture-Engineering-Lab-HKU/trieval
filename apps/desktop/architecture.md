@@ -1,4 +1,4 @@
-# TriEval Experiment Desktop — Architecture
+# Trieval Desktop — Architecture
 
 ## Architectural goal
 
@@ -471,7 +471,7 @@ working memory; Reset, leaving Evaluation Profiles, or application startup purge
 Suggested application-data layout:
 
 ```text
-TriEval Experiment Desktop/
+Trieval Desktop/
 ├── trieval.sqlite3
 ├── trieval.sqlite3-wal
 ├── trieval.sqlite3-shm
