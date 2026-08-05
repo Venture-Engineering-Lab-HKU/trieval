@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 46287,
+  "deck": {
+    "key": "e1c60432fe6de04a",
+    "cohort": "1",
+    "team_id": "2",
+    "team_name": "DC Globe",
+    "version": "A8",
+    "file_title": "Team DC Globe-cohort 1- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a8/team_dc_globe-cohort_1-_a8_1qrdydjf5ghjhghyc4ql8kdzilcd4kxwz.pdf",
+    "page_count": "33",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Fynspace",
+    "version": "A8",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "minor omissions of checkmarks and logos"
+    },
+    "deck_text_summary": "Fynspace is a social media platform for art lovers, enabling users to create auctions, showcase collections, and provide credentials for artists. It addresses problems in the fine art market like lack of beginner opportunities, payment commitment issues, and intellectual property violations, especially exacerbated by COVID-19. The solution involves AI checks, smart contracts, real-time bidding, and secure money transfers. Fynspace aims to differentiate itself with features like bidding, NFT integration, and multimedia support, targeting young artists, art lovers, and collectors. The business model includes subscription fees, commissions, and intellectual property fees, with a focus on expanding from Thailand to global markets.",
+    "section_summaries": {
+      "problem": "The fine art market suffered from COVID-19, facing issues like no payment commitment, lack of opportunities for new artists, difficulty showing physical art online, intellectual property violations, damaged artwork, no added value in local markets, and exclusivity of top-end galleries.",
+      "solution": "Fynspace's solution involves a 7-step process: Digital Art asset upload, AI check for violations, Smart Contract, Artist e-signature, Realtime Bidding, holding money until shipping is verified, and money transfer/refund, leading to art asset changes.",
+      "customer": "The target market includes Young Artists, Art Lovers, and Collectors. The beachhead market focuses on tech-savvy art buyers (25-40 years old) who discover artists on social media (80% on Instagram) and young amateur artists/graduates (23-26 years old) seeking establishment and networking.",
+      "market": "The online art market is growing, with estimated sales reaching $9.32 billion by 2024. Paintings, prints, and drawings are the most common mediums bought online, with significant percentages purchased via social media during COVID-19.",
+      "business_model": "Fynspace generates revenue from subscription fees (฿99/mth or ฿990/yr), commission fees (5-60%), intellectual property fees (3-15%), fund raising (VC+ICO), and crypto stamps. The model focuses on \"Store Value\" (bidding, IP) and \"Life Time Value\" (daily active users), with expansion plans from Thailand to APAC, Europe, North America, and ROW.",
+      "traction": "Fynspace projects 10,000 subscribers for its MVP stage, generating ฿9.9M from subscriptions. Commission fees are estimated across Top End, Medium End, and Low End assets, projecting ฿50K, ฿50K, and ฿250K per year respectively from these tiers.",
+      "competition": "Direct competition is Instagram. Indirect competitors include Pinterest, Facebook, Etsy, and eBay. Fynspace differentiates itself with features like bidding, NFT integration, and multimedia support, which other social media platforms lack.",
+      "team": "The team consists of Co-Founder Kreingkrai Kanjanapokin (CEO of Index Creative Village), Co-Founder Kannika Butphrom (10+ years in PR for tech startups), Software Engineer Thayakorn Sriwongsa (experience in software development), and UX UI Rujirapran Indravichien (5+ years in graphic/UX UI design).",
+      "financials_ask": "The market valuation projects ฿10M in the 1st year and ฿100M in the 3rd year, with a 1st year valuation PE of ฿500M (฿10M x 50). Revenue streams include subscriptions, commissions, IP fees, fundraising, and crypto stamps."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 6,
+      "photo_count": 5,
+      "decorative_photo_count": 9,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 31,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous screenshots of the Fynspace platform, including an explore page, art detail page, sign-up, user dashboard, and asset upload interface. It uses bar charts to illustrate market size and art medium preferences, and diagrams to explain the solution process and competitive advantages. The deck also includes a feature comparison table and various text cards to highlight problems, solutions, and business model components. Team photos are present.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Pages 8-12 are counted as visual-heavy due to large icons and minimal text. Pages 25 and 26 are text-heavy. All other pages are visual-heavy."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:12:52.283Z"
+}

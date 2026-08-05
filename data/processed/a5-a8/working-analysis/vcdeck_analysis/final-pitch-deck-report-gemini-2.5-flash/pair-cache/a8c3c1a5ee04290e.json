@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15570,
+  "pair_key": "a8c3c1a5ee04290e",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant evolution from A5, expanding from 20 to 24 pages with a slight increase in word count. The most critical update in A8 is the introduction of a clear Seed Round funding ask of 3M THB for 15% equity, complete with detailed allocation plans, which was entirely absent in A5. A8 also refines the problem statement with more specific local data, redefines the customer section to focus on journey transformation, and provides more granular market projections. Furthermore, the visual presentation was enhanced with a notable increase in infographics and diagrams.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 deck adds a specific statistic for Thailand, stating 'over 40 people per hour' die from NCDs, and explicitly mentions 'leading to inaction' as a consequence of health data struggles.",
+      "solution": "The A8 deck refines the solution description to emphasize ease of understanding results graphically, data comparison, and personalized AI health assistance for behavior adjustment, replacing the 'Healthy Cycle' concept from A5.",
+      "customer": "The A8 deck significantly shifts its focus from defining target customer segments (individuals and corporates) to describing a transformed customer journey, moving from 'confusion and inaction' to 'well-understood results, happiness, and healthy living'.",
+      "market": "The A8 deck provides specific financial projections for its targeted early adopters (130 million THB within 5 years) and companies with over 100 employees (12.8 billion THB), which were not present in A5, and removes the mention of SMEs as a specific segment.",
+      "business_model": "The A8 deck adds 'promoting in hospitals' as a B2C strategy and clarifies 'large healthcare packages' for the B2B model, while maintaining the core structure and margin percentages.",
+      "traction": "No change; the traction section remains empty in both A5 and A8.",
+      "competition": "The A8 deck explicitly names specific competitors (AGNOS, Dietz, Joey Doctor, MeDiSee, and Health Smile) within its 2x2 matrix, which were not mentioned in A5.",
+      "team": "The A8 deck removes the concluding phrase about the team 'bringing engineering and medical expertise,' making the description slightly more concise.",
+      "financials_ask": "The A8 deck introduces a clear Seed Round funding ask of 3M THB for 15% equity, detailing its allocation (50% team expansion, 30% technology development, 20% marketing/customer acquisition), and also seeks network and business advice. A5 explicitly stated no specific funding ask was presented."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, notably adding 4 infographics and 1 diagram flow, while completely removing all 4 text box cards present in A5. This shift resulted in an increase of 5 visual-heavy pages and 3 text-heavy pages, indicating a more balanced and visually rich presentation in A8. Other visual elements like comparison matrices, charts, screenshots, and photos remained consistent.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in 'customer' section content from target audience to customer journey transformation.",
+      "Introduction of a specific funding ask with detailed allocation, which was previously absent.",
+      "Substantial increase in infographics and complete removal of text box cards, indicating a visual redesign."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:48.082Z"
+}

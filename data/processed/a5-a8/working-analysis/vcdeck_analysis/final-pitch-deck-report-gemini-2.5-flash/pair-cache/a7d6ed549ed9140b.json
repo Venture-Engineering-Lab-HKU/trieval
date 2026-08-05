@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15607,
+  "pair_key": "a7d6ed549ed9140b",
+  "analysis": {
+    "overall_change_summary": "The Myclass.me pitch deck underwent a major transformation from A5 to A8. The scope narrowed significantly from a global platform for diverse local activities and courses to specifically targeting adventure tourists seeking outdoor activities in Thailand. The problem statement shifted from a fragmented booking process to addressing boredom and difficulty finding suitable outdoor experiences. The solution evolved to include a suggestion filter system and a blog, moving away from a broad content buying/course booking platform. Financials transitioned from a revenue projection to an explicit ask for VC funding for development and user awareness.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from a general issue of complex, multi-platform discovery for local activities to the specific issue of boredom and difficulty finding suitable outdoor activities, requiring long search hours.",
+      "solution": "The solution evolved from a global platform for diverse activities and content buying to a more focused offering with a suggestion filter system for outdoor activities and an expert content blog.",
+      "customer": "The target customer base was significantly narrowed from a broad range including retirees, foreign tourists, and handicapped children to specifically \"adventure tourists\" who enjoy outdoor activities and seek local wisdom.",
+      "market": "The market focus changed from general local activities (cooking, outdoor, water) with specific revenue projections to the growing \"adventure tourism market in Thailand\" post-COVID-19, highlighting 'slow-life' trends and listing major competitors.",
+      "business_model": "The core business model of commissions and advertising remained, but specific details changed, such as adding Google Advertisements and sponsor advertising, while removing the specific blogger revenue share mentioned in A5.",
+      "traction": "The detailed traction data from A5, including user interest and partner readiness, was entirely removed, resulting in an empty section in A8.",
+      "competition": "While still identifying KLOOK and TripAdvisor, A8 added Airbnb and Eventpop as competitors and refined the differentiation strategy to focus on unique local character and reasonable prices.",
+      "team": "The team size remained eight members, but A8 provided more specific roles (e.g., Founder, Co-Founders, Full-stack Developer) compared to the broader expertise areas listed in A5.",
+      "financials_ask": "A5 projected revenue without an explicit ask, whereas A8 clearly stated the company's plan to seek VC funding for platform development and user awareness after its release."
+    },
+    "visual_change_summary": "The A8 deck is significantly more concise, reducing from 19 pages to 5. This reduction was accompanied by a drastic decrease in visual elements: comparison matrices, charts/graphs, screenshots, decorative photos, and infographics were all eliminated. The number of general photos and diagrams also saw a substantial drop. Despite fewer pages and visuals, the word count slightly increased, suggesting a denser, more text-heavy presentation in A8, which is also reflected in the shift from 15 visual-heavy pages to just 1, and the introduction of 1 text-heavy page.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section content was entirely removed in A8",
+      "Word count increased despite significant reduction in page count and visual elements, indicating denser text presentation"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:06.607Z"
+}

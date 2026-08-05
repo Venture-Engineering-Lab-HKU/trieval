@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 18551,
+  "deck": {
+    "key": "352e2a9a7a3f703d",
+    "cohort": "1",
+    "team_id": "56",
+    "team_name": "Lukthamdai",
+    "version": "A5",
+    "file_title": "Lukthamdai_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/lukthamdai_2021katalyst-w5_19scy-im_hiur7hyjyeyfb76epsqanswb.pdf",
+    "page_count": "2",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LUKTHAMDAI",
+    "version": "A5",
+    "page_count_observed": 2,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "Lukthamdai is a service built on the LINE OA platform designed to track, identify, alert, and support early-stage child development in Thailand, where 1 in 5 children face developmental delays. The service offers customized daily activities and milestone notifications at key ages without requiring users to download a separate app. Their business model includes a free B2C tier for parents and a B2B licensing model for government public health offices. The team features Dr. Khwan Ross, a clinical psychologist with over 15 years of experience, to audit content accuracy.",
+    "section_summaries": {
+      "problem": "Parents worry about their child's development, and 1 out of 5 children has a delayed development condition.",
+      "solution": "Lukthamdai offers a tracking, identification, alert, and fulfillment service for early-stage child development directly on the popular LINE OA platform, requiring no separate app download.",
+      "customer": "New parents working full-time, aged 25-35, living in big cities and suburbs, who are active in online parenting groups.",
+      "market": "In 2020, there were 1.2 million new parents in Thailand. The beachhead market targets a parenting Facebook page with 825,000 followers.",
+      "business_model": "A two-perspective model: B2C offering the service free of charge to end-users, and B2B licensing the platform to government offices of public health.",
+      "traction": "Currently communicating via a Facebook page with roughly 1,500 followers, a website for credibility, and LINE Timeline.",
+      "competition": "",
+      "team": "Features Dr. Khwan Ross, a clinical psychologist and early childhood education expert with over 15 years of experience, who audits all content for accuracy.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 2
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "problem",
+        "primary_layout": "text_heavy",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 350,
+        "text_density": "high",
+        "visual_density": "none",
+        "confidence": "high",
+        "visible_text_excerpt": "Video file: https://drive.google.com/file/d/1-8Y_F ahdHJ4NeI9p5x9YT26S1wNIWxH/view?usp=sharing\n5 minutes video pitching _ 056 LukThamDai\nTwo things are significant for parents\n1. How could I do the best for my child?\n2. How do they meet or excel in their developmental milestone?",
+        "page_text_summary": "Introduces the problem of child developmental delays (affecting 1 in 5 children) and presents Lukthamdai, a LINE OA-based tracking and alert service that helps parents monitor milestones at key intervals.",
+        "key_claims": [
+          "1 out of 5 children has a delayed development condition.",
+          "Lukthamdai tracks, identifies, alerts, and fulfills early-stage child development on the LINE OA platform.",
+          "No app download is required; users simply add the service via a QR code."
+        ],
+        "evidence": "The page is entirely text-based with no visual elements.",
+        "ambiguity_note": ""
+      },
+      {
+        "page_number": 2,
+        "likely_section": "market",
+        "primary_layout": "text_heavy",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 350,
+        "text_density": "high",
+        "visual_density": "none",
+        "confidence": "high",
+        "visible_text_excerpt": "Overall, we track, identify, alert, and fulfill the early stage of children's development efficiently – Playing is a child's best development.\nIn the Year 2020, there are about 1.2 M new parents in Thailand, based on the information of the National Statistical Office of Thailand.",
+        "page_text_summary": "Details the target market of 1.2 million new parents in Thailand, outlines the B2C (free) and B2B (government licensing) business models, and introduces clinical psychologist Dr. Khwan Ross as a key team member.",
+        "key_claims": [
+          "There are approximately 1.2 million new parents in Thailand (as of 2020).",
+          "The business model includes free B2C access and B2B licensing to public health offices.",
+          "Dr. Khwan Ross, with over 15 years of experience, audits all content for accuracy."
+        ],
+        "evidence": "The page is entirely text-based with no visual elements.",
+        "ambiguity_note": ""
+      }
+    ],
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "This document is a text-only pitch script/transcript rather than a visual slide deck, resulting in zero counts for all visual elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T12:40:35.656Z"
+}

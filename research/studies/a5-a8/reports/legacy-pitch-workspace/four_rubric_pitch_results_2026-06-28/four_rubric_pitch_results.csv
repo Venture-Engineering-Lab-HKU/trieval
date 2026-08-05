@@ -1,0 +1,29 @@
+pair_id,team_name,a5_narrative,a8_narrative,rubric_id,rubric_name,a5_score,a8_score,delta,a5_grade,a8_grade,verdict
+C3-035,Ecolotech,problem-solution,investment-readiness,investor_readiness,Investor Readiness,32.0,76.7,44.7,thin,good,major improvement
+C3-035,Ecolotech,problem-solution,investment-readiness,evidence_traction,Evidence & Traction,27.9,71.7,43.8,thin,good,major improvement
+C3-035,Ecolotech,problem-solution,investment-readiness,narrative_emotion,Narrative & Emotion,23.3,55.3,32.0,thin,mixed,major improvement
+C3-035,Ecolotech,problem-solution,investment-readiness,risk_execution,Risk & Execution,15.9,65.6,49.7,thin,good,major improvement
+C3-027,ROLLBOX TEAM,problem-solution,investment-readiness,investor_readiness,Investor Readiness,22.9,87.2,64.3,thin,strong,major improvement
+C3-027,ROLLBOX TEAM,problem-solution,investment-readiness,evidence_traction,Evidence & Traction,23.7,79.3,55.6,thin,good,major improvement
+C3-027,ROLLBOX TEAM,problem-solution,investment-readiness,narrative_emotion,Narrative & Emotion,17.2,73.0,55.8,thin,good,major improvement
+C3-027,ROLLBOX TEAM,problem-solution,investment-readiness,risk_execution,Risk & Execution,5.8,66.1,60.3,thin,good,major improvement
+Cohort_1_12,Kaspy,problem-solution,investment-readiness,investor_readiness,Investor Readiness,46.1,86.6,40.5,weak,strong,major improvement
+Cohort_1_12,Kaspy,problem-solution,investment-readiness,evidence_traction,Evidence & Traction,42.6,69.3,26.7,weak,good,major improvement
+Cohort_1_12,Kaspy,problem-solution,investment-readiness,narrative_emotion,Narrative & Emotion,57.5,79.6,22.1,mixed,good,major improvement
+Cohort_1_12,Kaspy,problem-solution,investment-readiness,risk_execution,Risk & Execution,33.4,65.8,32.4,thin,good,major improvement
+C4_040,SATI,technical-product,investment-readiness,investor_readiness,Investor Readiness,20.1,60.9,40.8,thin,mixed,major improvement
+C4_040,SATI,technical-product,investment-readiness,evidence_traction,Evidence & Traction,30.1,55.3,25.2,thin,mixed,major improvement
+C4_040,SATI,technical-product,investment-readiness,narrative_emotion,Narrative & Emotion,22.7,68.5,45.8,thin,good,major improvement
+C4_040,SATI,technical-product,investment-readiness,risk_execution,Risk & Execution,9.1,37.3,28.2,thin,weak,major improvement
+C4_034,PreceptorAI,evidence-led,investment-readiness,investor_readiness,Investor Readiness,65.5,74.2,8.7,good,good,clear improvement
+C4_034,PreceptorAI,evidence-led,investment-readiness,evidence_traction,Evidence & Traction,44.6,63.0,18.4,weak,mixed,major improvement
+C4_034,PreceptorAI,evidence-led,investment-readiness,narrative_emotion,Narrative & Emotion,45.4,53.0,7.6,weak,mixed,clear improvement
+C4_034,PreceptorAI,evidence-led,investment-readiness,risk_execution,Risk & Execution,41.5,52.9,11.4,weak,mixed,major improvement
+C4_013,Fuzik Connex,customer-story,investment-readiness,investor_readiness,Investor Readiness,84.7,42.6,-42.1,strong,weak,regression
+C4_013,Fuzik Connex,customer-story,investment-readiness,evidence_traction,Evidence & Traction,77.3,35.3,-42.0,good,weak,regression
+C4_013,Fuzik Connex,customer-story,investment-readiness,narrative_emotion,Narrative & Emotion,70.0,25.2,-44.8,good,thin,regression
+C4_013,Fuzik Connex,customer-story,investment-readiness,risk_execution,Risk & Execution,47.8,13.5,-34.3,weak,thin,regression
+C2-07,Digital4Peace,problem-solution,evidence-led,investor_readiness,Investor Readiness,57.9,30.0,-27.9,mixed,thin,regression
+C2-07,Digital4Peace,problem-solution,evidence-led,evidence_traction,Evidence & Traction,46.7,25.1,-21.6,weak,thin,regression
+C2-07,Digital4Peace,problem-solution,evidence-led,narrative_emotion,Narrative & Emotion,34.2,25.3,-8.9,thin,thin,regression
+C2-07,Digital4Peace,problem-solution,evidence-led,risk_execution,Risk & Execution,34.5,19.4,-15.1,thin,thin,regression

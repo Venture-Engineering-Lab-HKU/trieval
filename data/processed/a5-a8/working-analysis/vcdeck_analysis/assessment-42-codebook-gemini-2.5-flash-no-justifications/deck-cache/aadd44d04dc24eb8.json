@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32635,
+  "deck": {
+    "key": "aadd44d04dc24eb8",
+    "cohort": "4",
+    "team_id": "136",
+    "team_name": "Meya",
+    "version": "A8",
+    "file_title": "Team Meya-cohort 4- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_meya-cohort_4-_a8_1iwiuua_yqem0ataim5uo_iencr0vh9od.pdf",
+    "page_count": "13",
+    "match_confidence": "resolved_with_non_assignment_a5_replacement",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Meya",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Meya aims to assist local drug store entrepreneurs by improving supply chain management through a web solution. The platform creates a community for product exchange, offering services like listing, payment, and delivery. The pitch highlights customer needs through interview data and market analysis, including TAM, SAM, and SOM figures. Meya's go-to-market strategy involves both offline and online access, with a clear business model canvas outlining key partners, activities, value proposition, and revenue streams. The deck also presents traction data showing projected user growth and commission revenue, and introduces the founding team.",
+    "section_summaries": {
+      "problem": "Local drug stores face challenges in supply chain management, leading to needs for better product exchange, listing, payment, and delivery solutions. Customer interviews and data confirm these pain points.",
+      "solution": "Meya provides a web-based platform to connect drug stores, facilitating product exchange and improving supply chain efficiency. The solution includes escrow services, item listing, secure payments, and delivery, aiming to differentiate from existing social network-based methods by offering more safety and a streamlined workflow.",
+      "customer": "The target customers are drug store owners with licenses in Thailand (Type 1 and 2). Customer needs are validated through interviews, revealing demographics of pharmacists and owners, and their current purchasing behaviors.",
+      "market": "The total addressable market (TAM) for medicine in Thailand is THB 233 Billion (2022), with a serviceable available market (SAM) of THB 35.7 Billion for the drugstore channel. Meya targets a serviceable obtainable market (SOM) of THB 700 Million by gaining 700 drugstores as users.",
+      "business_model": "Meya's business model canvas outlines key partners (payment gateway, transportation), key activities (escrow, listing), and a value proposition of saving time, easy supply chain, and more safety. Revenue streams include a 2% dividend from sellers and 92% additional delivery price from buyers.",
+      "traction": "The pitch includes a chart projecting user growth from 100 to 700 users, alongside corresponding revenue commission growth from THB 2.02 Million to THB 14.11 Million, indicating early-stage projections.",
+      "competition": "",
+      "team": "The team consists of Ratthanon S. (Business Development) with over 20 years in the drugstore market, Rujipat C. (Marketing & Brand) with 8 years in chain stores and as a drugstore owner, and Krit D. (Developer) experienced in management systems and commercial websites.",
+      "financials_ask": "The deck presents revenue projections based on user acquisition and commission, outlining revenue streams from sellers and delivery fees. While a specific fundraising ask is mentioned in the assignment instructions, it is not explicitly detailed in the slides."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 11,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information, including a workflow diagram illustrating the improved purchasing process. Customer needs are supported by two charts (spider and pie) showing demographics and status. Market size is presented with clear text boxes for TAM, SAM, and SOM. Traction is visualized with a combined line and bar chart showing user growth and revenue. The team section features professional headshots. A website screenshot demonstrates the product, and decorative cartoon bags add a friendly brand element.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes 6 small cartoon bags on page 4 and 2 larger ones on pages 11 and 13. Text box card count includes 3 market size boxes on page 7 and 9 BMC boxes on page 10."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:59:11.347Z"
+}

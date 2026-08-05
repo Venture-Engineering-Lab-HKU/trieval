@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16350,
+  "pair_key": "0043ead7ef030dd7",
+  "analysis": {
+    "overall_change_summary": "The Mammon pitch deck evolved from A5 to A8 with an increased page count (20 to 21) and significantly higher word count (573 to 900), while maintaining high readability. The core concept of gamified saving for Thais remained, but the solution was refined to an \"e-wallet\" and explicitly stated \"no risk of losing principal.\" The A8 deck introduced a more specific customer persona and market segmentation, detailed a go-to-market strategy within the business model, and formalized the competition analysis with a matrix. Notably, the lending interest rate was specified as quarterly in A8, a significant change from annual in A5, and a team member's role shifted. The financial ask section became explicitly empty in A8.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement reinforced the \"instant gratification\" aspect of lotteries and explicitly mentioned \"low win rates,\" adding nuance to the existing problem of low savings and boredom.",
+      "solution": "The solution was rebranded as an \"e-wallet application\" in A8, clarifying the platform type. Crucially, A8 explicitly stated that users have \"no risk of losing their principal,\" addressing a potential concern not explicitly mentioned in A5.",
+      "customer": "A5 broadly targeted Thais struggling with saving. A8 introduced a specific persona, \"Mr. A,\" a 25-year-old office worker, and segmented the market further by identifying 9 million \"Cheetah\" Thais seeking high returns and excitement, making the target audience more concrete.",
+      "market": "A8 provided more specific market numbers, detailing \"over 10 million Thais with less than 500 Thai Baht in savings\" and \"9 million Thais who play lotteries,\" building upon A5's general mention of \"over 10 million\" with low savings.",
+      "business_model": "A8 refined the revenue model by specifying lending loans at an \"8% quarterly rate\" instead of \"8% annually\" (a significant change in terms). It also explicitly introduced a \"go-to-market strategy focused on social media and customer relationships,\" which was absent in A5.",
+      "traction": "Remained an empty section in both A5 and A8.",
+      "competition": "A5 implicitly presented the Thai government lottery as competition. A8 significantly enhanced this section by including a \"2x2 matrix\" that explicitly compares Mammon against two competitors based on interest rate and ease of use, providing a structured competitive analysis.",
+      "team": "Fir's role changed from CFO in A5 to CTO in A8, indicating a shift in the team's internal structure or responsibilities.",
+      "financials_ask": "While A5 stated a 5-year projection was provided but \"no specific ask is stated,\" A8's section content for financials_ask is simply empty, implying no ask or projection details were present in the summary."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual emphasis, with visual-heavy pages rising from 6 to 19. It introduced 4 infographics, 1 data table, and a comparison matrix, which were absent in A5. While the number of screenshots decreased from 20 to 15 and charts/graphs from 1 to 0, decorative photos saw a notable increase from 1 to 6, contributing to a more visually diverse presentation.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant change in lending interest rate from 8% annually to 8% quarterly.",
+      "Fir's role changed from CFO to CTO.",
+      "Financials_ask section content became empty in A8, implying less detail or removal of projection summary."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:55.143Z"
+}

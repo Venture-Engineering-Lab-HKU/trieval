@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 10759,
+  "pair_key": "fb272e7f70a6873b",
+  "analysis": {
+    "overall_change_summary": "The A5 deck for Avalon was comprehensive, featuring 9 distinct sections detailing problem, solution, customer, market, business model, traction, team, and an empty competition/financials_ask. In contrast, the provided data for the A8 deck indicates no identified sections, suggesting a complete restructuring or an absence of detailed content information for A8. This makes a direct comparison of content evolution challenging based solely on the supplied data.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "The 'problem' section, present in A5, is not identified in the A8 data.",
+      "solution": "The 'solution' section, present in A5, is not identified in the A8 data.",
+      "customer": "The 'customer' section, present in A5, is not identified in the A8 data.",
+      "market": "The 'market' section, present in A5, is not identified in the A8 data.",
+      "business_model": "The 'business_model' section, present in A5, is not identified in the A8 data.",
+      "traction": "The 'traction' section, present in A5, is not identified in the A8 data.",
+      "competition": "The 'competition' section, present in A5, is not identified in the A8 data.",
+      "team": "The 'team' section, present in A5, is not identified in the A8 data.",
+      "financials_ask": "The 'financials_ask' section, present in A5, is not identified in the A8 data."
+    },
+    "visual_change_summary": "The A5 deck incorporated a variety of visuals, including 1 data table, 2 screenshots, 3 photos, 1 decorative photo, 1 diagram/flow, 1 infographic, and 3 text box cards. The A8 deck, based on the supplied data, shows no identified visual elements, implying a significant reduction in visual content or a lack of visual data for A8.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 data for sections and totals is empty, making a direct comparison of content and visual changes impossible.",
+      "All A5 sections and visuals appear 'removed' based on the provided A8 empty data."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:06.080Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 52040,
+  "deck": {
+    "key": "4ed398524ba45c1f",
+    "cohort": "3",
+    "team_id": "2",
+    "team_name": "BACCOM",
+    "version": "A5",
+    "file_title": "BACCOM_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/baccom_2022katalyst-w5_1h-v-de9js9wdczi76qhnefhqofw9jxfh.pdf",
+    "page_count": "33",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BACCOM",
+    "version": "A5",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "BACCOM is a service that helps international students, expats, and domestic people find suitable accommodation, particularly in the UK. The problem it addresses is the difficulty of renting remotely, where conditions might differ from advertisements, leading to no refunds for large deposits. BACCOM acts as a third-party representative, offering services like onsite inspections, contract reviews, and reliable advice to ensure fair deals. The platform provides a client interface for finding spotters, booking appointments, chatting, video tours, and receiving detailed reports. BACCOM's revenue model includes basic and premium service fees, commission from partners, and advertising fees. The company has already placed over 100 international students and has a roadmap for expansion.",
+    "section_summaries": {
+      "problem": "Renting accommodation, especially remotely, involves significant financial commitment (large deposits) without guarantees that the actual condition matches advertisements. Unlike online shopping where returns are possible, rental agreements often offer no refunds if the accommodation is unsatisfactory upon moving in, leading to distress and financial loss. Existing issues include information overload, scams, misleading photos, and incomplete agency information.",
+      "solution": "BACCOM offers a one-stop service to help clients find their favorite home by acting as a third-party representative. They provide sincere advice, reliable opinions, transparent processes, and fair deals. Services include checking and viewing real conditions onsite, accommodation inspection, contract reviews, and checking all conditions. The client interface allows users to find and book \"spotters\" for these services, communicate via chat and video calls, and receive detailed reports.",
+      "customer": "BACCOM targets international students (primary), expats, and domestic people. Personas include May (23, master's student, new to UK, worried about deposits), Beer (33, expat, busy with work, values time), and Dai (30, domestic, needs time management and specific conditions). Key customer concerns are reliability, insight, parents' concerns, time value, and specific accommodation needs.",
+      "market": "The market opportunity is significant, with growing numbers of international students (605,130, +8.71%), expats (172,045, +19%), and domestic people relocating (over 33m, +30%) in the UK. These figures indicate a large and expanding target audience for BACCOM's services.",
+      "business_model": "BACCOM's revenue model is multi-tiered. It includes basic service fees for calling and viewing services, premium service fees for dealing and consulting services, commission fees from partnerships with lawyers, moving companies, and cleaning services, and advertising fees from accommodation providers, real estate agencies, airlines, and restaurants.",
+      "traction": "BACCOM has successfully placed over 100 international students this year. Their roadmap outlines a soft launch for UK Thais in June 2023, aiming for a full launch for UK Thais by October 2023, and a full English version launch by April 2024, with goals to increase customers by over 40% and become a top 5 prop-tech platform.",
+      "competition": "Not explicitly detailed with a dedicated slide or matrix. The problem slides imply that existing methods (online search, Airbnb, agencies) are inadequate due to scams, bad conditions, and incomplete information, positioning BACCOM as a superior alternative.",
+      "team": "The team consists of 8 members with roles in Business & Sales, UK Operation, Marketing, Design Director, Branding & Design, Finance, Strategies & Tech, and Business Development (two members). Each member's photo is shown with country flags, suggesting an international team.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 7,
+      "photo_count": 24,
+      "decorative_photo_count": 14,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 23,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck is visually rich, using illustrations to effectively convey the problem and solution, such as the online shopping analogy and the distressed renter. It features multiple product screenshots demonstrating the client interface for finding spotters, booking, chatting, video tours, and viewing reports. Persona photos and team headshots add a human element. A market opportunity chart visually represents growth, and a roadmap timeline outlines future plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The grid of student photos on page 11 was counted as decorative due to its collage-like nature and small individual photo size, not providing specific individual evidence. The problem icons on page 12 and service icons on page 14 are grouped as single decorative photo counts as they form a cohesive explanatory illustration. The market opportunity on page 17 is a chart/graph due to its quantitative nature and visual representation of growth."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:57.864Z"
+}

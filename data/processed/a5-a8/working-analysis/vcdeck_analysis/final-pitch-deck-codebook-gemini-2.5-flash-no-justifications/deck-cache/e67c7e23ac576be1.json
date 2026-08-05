@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31094,
+  "deck": {
+    "key": "e67c7e23ac576be1",
+    "cohort": "3",
+    "team_id": "22",
+    "team_name": "HealthTAG",
+    "version": "A8",
+    "file_title": "A8_022_Healthtag_23102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_022_healthtag_23102022_1f1tbjwptc_f_c3d5bgpjqkpgowm38fpv.pdf",
+    "page_count": "28",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HealthTAG",
+    "version": "A8",
+    "page_count_observed": 28,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "HealthTAG proposes a patient-centric decentralized health data integration solution to address data silos in healthcare. Utilizing Web 3.0 architecture and blockchain, their platform aims to provide seamless interoperability, allowing patients to own and access their health data securely. The solution includes data standardization via HL7 FHIR, a 'Connect Care' network, and a dApp Health Wallet accessible via NFC devices. They target 707 hospitals and 40 million patients in Thailand, projecting significant growth and revenue, and are seeking $4M USD in pre-seed funding.",
+    "section_summaries": {
+      "problem": "The healthcare system suffers from 'Data Silos,' leading to duplicated workload, poor quality of care, wasted time and cost due to lack of interoperability. This impacts patients (medication errors, lack of awareness), providers (communication failures, administrative burden), and government (increased IT and healthcare costs). Quantified issues include >95% vaccination recall failure, 5% drug allergy hospitalizations, 9,000 annual medical error deaths costing $40 billion, and 40% provider time spent on data/documentation.",
+      "solution": "HealthTAG offers a 'Patient-centric decentralized Health Data integration solution' built on Web 3.0 healthcare infrastructure with blockchain technology. It enables seamless interoperability, patient data ownership, and secure access. The solution comprises Data Standardization (HL7 FHIR), a 'Connect Care' network for healthcare stakeholders, and a 'Health Wallet' dApp. Patients can access their records via NFC-enabled devices like cards, wristbands, and watches, ensuring data is trusted, secured, and transparent.",
+      "customer": "HealthTAG segments customers based on 'Brand Royalty' and 'Potential' (number of beds/patients), prioritizing Class A and B hospitals. Their target market includes 707 potential hospitals in Thailand, covering 40 million populations. This breaks down into 13 University Hospitals, 34 Regional Hospitals, 458 General Hospitals, and 202 Private Hospitals, with a focus on those with high influence and innovation leadership.",
+      "market": "The E-Health market size in Thailand is projected at 0.9 USD billion, with an 18.5% CAGR (2022-2027), reaching US$1,126 million by 2027. A bottom-up perspective identifies 256 million USD in potential customers, with a beachhead market of 707 hospitals (79M USD market size) and 40 million patients (177M USD market size).",
+      "business_model": "HealthTAG operates on a B2G2C2B model. Hospitals pay an installation fee and maintenance fee (500K-7M++). Patients subscribe for premium features. Healthcare Services (3rd party applications, AI, global market) pay a transaction fee (API per call) of 3-25%. The core is a 'Decentralized Health Information Exchange' powered by 'Blockchain's Spine'.",
+      "traction": "HealthTAG provides 'Blockchain as a service' and has achieved >50,000 transactions/month (from 15,000 patients), with a projected growth to >2.7 million in Q4'2023. They manage 400k Healthcare Data, projected to grow to >21.6 million in Q4'2023. A pilot project was successfully conducted with the Siriraj Group, demonstrating privacy preservation, infrastructure sharing, 85% cost reduction, and 8x faster operations.",
+      "competition": "HealthTAG positions itself as the 'First Blockchain-based PHR' that enables patient data ownership and connection to any healthcare platform for a 'one care plan'. In a 2x2 matrix, HealthTAG is in the 'Decentralized platform' and 'Connected with others healthcare platform data base' quadrant, differentiating from 'Health Link' and 'หมอพร้อม+' which are centralized and not connected.",
+      "team": "The 'Super Team' consists of six members: Dechowat Promda (Founder & CEO, M.D.), Nawarat (COO, Pharm.D.), Wara (Senior Blockchain Developer, Computer Engineer), Nattakorn (Health Informatician, Pharm.D., MSc.), Chanon Chatchaluay (Business Development, Bachelor of Engineering), and Suttisak Denduangchai (Tech coordinator, M.D., MSc.). The team has experience in R&D of digital health products, global pharmaceutical companies, and telemedicine startups.",
+      "financials_ask": "HealthTAG is seeking Pre-Seed Round Funding of 4M USD for 15% equity. The funds will be allocated as follows: 65% for technology & platform development, 15% for team expansion, 15% for marketing and customer acquisition, and 5% for certificates (ISO, Intellectual Property). They are also looking for connections, network within the VC portfolio, and business advice."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 4,
+      "screenshot_count": 6,
+      "photo_count": 14,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 9,
+      "infographic_count": 3,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 26,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous diagrams to illustrate complex concepts like data silos, data flow, and the 'Connect Care' network. Product screenshots of the web and mobile applications, along with various NFC-enabled access devices, provide clear evidence of the solution. Infographics highlight key statistics and competitive advantages, while team headshots and a map of Thailand with project areas add credibility and context.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The '4,000,000 millions populations' on page 20 was interpreted as 40 million populations, as 'millions' is likely a typo. Executive summary on page 2 was counted as a data table due to its structured, bulleted format with clear headings. Page 23 and 24 text boxes were counted as text box cards due to their distinct, bounded presentation of key points."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:22.565Z"
+}

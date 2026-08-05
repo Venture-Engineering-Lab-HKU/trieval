@@ -1,0 +1,175 @@
+Smart energy for energy price crisis
+Normally average electricity energy loss in electric system is
+more than 10%. Business and Industrial paidmore than ฿40 Bn
+higher than real usage annually.
+฿13 Bn฿27Bn
+Our smart energy can reduce
+electricity energy loss in electric
+system to 1%. Especially in
+energy price crisis the amount
+of saving will be increase.
+
+Pain point
+•Ratio between kW and kVA
+•kVARcurrent indicator
+•more PF less kVARcurrent
+•Perfect PF is 0.99
+PowerFactor(PF)
+Business and Industrial normally paid
+5-30% higher bill from kVARcurrent
+kVARloads
+•Motor, cooling/refrigerating
+•Consume kW and kVAR
+•Total power increase to kVA
+Electrical theory
+•kW generate real usage current (blueline)
+•kVARgenerate wasted current (redline)
+•Total current increase to kVA current
+•Bill charge increase
+“What are the current solutions? Are they effective?” is in completion slide
+
+Solution
+Smart Energy
+•Advanced Electrical Theory + IoT
+•Reduce kVARcurrent to 1% (PF = 0.99)
+•Smart energy generate saving current
+(yellow line) to system
+•Total current to system not change
+•Total current from provider reduce
+•Bill charge reduce
+“How does your solution differentiate or compete over existing solutions?” is in competition slide
+
+Competitive landscape
+Limitation of existing solution (Cap bank)
+•Efficiency for ฿1M bill charged system
+•Power loss5-15%
+•PF average < 0.90
+0.75
+0.8
+0.85
+0.9
+0.95
+1
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+PF
+year
+Smart energy
+Existing solution
+Competitive
+Cap bank is existing solution with limitation to
+reduce kVAR. Our smart energy is only one
+service in market that can work with cap bank
+and work standalone to enhance maximum
+saving from existing limitation(pain) in electricity
+system , so our smart energy has no competitive
+players or startups.
+Position
+Our product will be image/brand for Smart cap.
+Smart cap will be 1
+st
+in market and instead of
+cap bank in future.
+Smartenergy/energy saving trend
+•Energy price crisis
+•Climate change crisis
+Smart energy& Existing technology
+•Co-work with cap bank
+•increasePFto0.99
+•saving5-15+%
+Smart Energy (Stand alone)
+•Efficiency for ฿50k bill charged system
+•PFis 0.99
+•Saving 5-30%
+
+Market size & Beachhead
+TAM
+฿40 Bn
+SAM
+฿10 Bn
+SOM
+฿1 Bn
+Beachheadmarket
+•industrial/business that pay electric
+bill more than ฿1 M per month
+Beachheadreached
+•Linkedin decision maker search
+•Energy consult connection
+
+Energy Saving as a Service
+•Energy saving service
+•Zero cost investment for customer
+•Earn by profit sharing: saving shared
+•Maintenance servicesincluded
+•Free extra maintenance service (existing cap)
+Business revenue model
+Revenue model
+Why our service
+•Only one smart energy service in market
+•No cost investment
+•Perfect kVARcurrent saving
+•IoT platform include
+•Extra maintenance service
+
+Go to market Strategy
+Go to market Stage
+Awareness
+Connection from energy consultant
+Linkedin Sale Navigator
+Facebook: Customer list advertising
+Consideration
+Energy saving estimation report from bill analysis
+(value proposition)
+DecisionEnergy saving as a service campaign
+Linkedin Sale Navigator
+decision maker search
+Inmail
+message
+List of not read
+list of read/answer
+Facebook
+Customer list advertising
+Dicisionmaker connected
+list of feedback
+Connection from
+energy consultant
+
+Fundraising strategy
+Fundraising when beachhead reached ฿100 M or revenue
+more than ฿50 M per year
+•new factory(cost reduced)
+•new service team
+Funding source
+•potential partner
+•VC
+•NIA project(นวัตกรรมดีไม่มีดอกเบี
+้
+ย
+)
+
+JirayuttSuputtipanich
+IoT Product Specialist
+Energy of Thing Company Limited
+KittisakJunpech
+Energy Consultant Expert
+Advance Energy Saving Co., Ltd.
+Team

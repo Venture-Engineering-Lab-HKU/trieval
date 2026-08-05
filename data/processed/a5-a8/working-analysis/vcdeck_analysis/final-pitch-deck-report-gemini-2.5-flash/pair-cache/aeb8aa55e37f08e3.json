@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17356,
+  "pair_key": "aeb8aa55e37f08e3",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is notably more concise, reducing from 18 to 13 pages and 1605 to 950 words. The core problem of undetected mental health issues and work stress persists, but A8 introduces 'social distancing effects' while removing 'COVID-19's impact on youth'. The solution evolved from broad art-based activities and passive/active methods to a specific app for mental tracking, smart device integration, and a gamified community centered on a 'Smart Flower'. The target market narrowed to 'women aged 15-50 in large Thai cities', shifting the age demographic and removing corporate clients. The business model transitioned from freemium/subscription/craft sets to 'smart flower sales and in-app purchases', and the 'financials_ask' section was removed.",
+    "sections_added": [],
+    "sections_removed": [
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "A8 reframes the COVID-19 impact from 'children and young people' to 'social distancing' and 'chronic stress from work', while maintaining the focus on undetected issues.",
+      "solution": "A8 significantly refines the solution, moving from broad 'passive/active methods' and 'art-based activities' to a more concrete 'app for mental tracking, smart devices', and a 'gamified community' centered around 'watering virtual flowers'. The 'virtual exhibition' and 'craft sets' from A5 are no longer mentioned.",
+      "customer": "A8 narrows the target from a broader group including corporate clients and disease-associated persons to primarily 'women aged 15-50 in large cities of Thailand', with a specific persona. The age range shifted from 25-60 to 15-50.",
+      "market": "A8 replaces the 'art therapy market' with a much larger 'mobile gamification market' (17,044 million THB), indicating a shift in market focus and a significantly larger perceived total market.",
+      "business_model": "A8 updates key partners to include 'Fitbit', reflecting the smart device integration. Activities shift from 'craft set design' to 'product development'. The unique value proposition now explicitly mentions 'smart device tracking' and 'personalized flower'. Revenue streams changed from 'freemium, subscriptions, craft set sales' to 'smart flower, in-app purchase'.",
+      "traction": "A8 shifts from past testing and MVP description to future 'go-to-market strategies', specifically mentioning a freemium model with 'smart flowers' for 'office workers'. The 'virtual art exhibition' MVP is no longer mentioned.",
+      "competition": "A8 explicitly states competitive advantages (Smart Flower, interactive community, team) and lists specific competitors (Calm, Unmind, Betterhelp, Daylio, Moodistory) instead of broader categories. The matrix dimensions are not specified in A8's summary.",
+      "team": "A8 provides a more concise description of team roles, omitting some specific background details mentioned in A5.",
+      "financials_ask": "The 'financials_ask' section was removed in A8."
+    },
+    "visual_change_summary": "The A8 deck is shorter in pages and word count but features a notable increase in visual-heavy pages (from 3 to 8) and text-heavy pages (from 2 to 4). There was a significant reduction in screenshots (from 9 to 3) and decorative photos (from 10 to 0), and the diagram flow was removed. However, the number of photos slightly increased, and text box cards remained consistent.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift in core product/solution from art-based therapy/virtual exhibition to app-based tracking with smart devices and gamified 'Smart Flower'.",
+      "Significant change in target market demographics (age range, removal of corporate clients).",
+      "Change in market focus from art therapy to mobile gamification.",
+      "Change in revenue model from freemium/subscription/craft sets to smart flower sales/in-app purchases.",
+      "Removal of 'financials_ask' section."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:11.682Z"
+}

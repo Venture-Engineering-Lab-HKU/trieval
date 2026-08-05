@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 17374,
+  "pair_key": "4054e4f5107cdf17",
+  "analysis": {
+    "overall_change_summary": "Nabsolute's pitch deck underwent a major expansion from A5 to A8, with the page count increasing from 12 to 29 pages and the word count growing from 750 to 2,800 words. The core focus shifted from a primary emphasis on premium beauty and skincare in Thailand to a broader medical application, specifically targeting conventional chemotherapy. The problem definition was updated from a 10-50% active ingredient loss to a more specific 72% loss, with estimated financial waste increasing from up to $6.5 billion to $92.16 billion. The business model and market size sections were significantly expanded to include global skincare figures and three distinct pharmaceutical commercialization models. Additionally, the A8 deck introduced a formal competition section, a detailed $500k fundraising ask for chemotherapy R&D, and updated team members, including a new COO and CFO.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Changed active ingredient loss from 10-50% ($1.3B-$6.5B loss) to 72% drug loss/dispersion ($92.16B waste) due to poor permeability and stability in conventional medicines.",
+      "solution": "Added details specifying the use of a simple, stable, single-component nanogel method to protect active ingredients and improve delivery.",
+      "customer": "Expanded target users from general Pharma, F&B, and Beauty to include early adopters in Thai premium beauty and a mainstream target of conventional chemotherapy patients (e.g., Rheumatoid Arthritis and cancer).",
+      "market": "Expanded from a local Thai skincare TAM of $1.8M to a global skincare TAM of $27.8B (SAM $10.8B, SOM $1.8M) and introduced a $1.92T pharmaceutical and medical device market opportunity.",
+      "business_model": "Added three specific pharmaceutical business models (licensing fees, raw material sales, and finished product sales/profit sharing) alongside the existing B2B direct and distributor model.",
+      "traction": "Updated milestones to show scaling to 50 clients ($0.3M) in 2022 (previously 150 clients and $0.9M in 2025) and added new partnerships (Osotspa, Tigerplast, PTTEP) and research collaborations (Chulalongkorn University).",
+      "competition": "Added this section to contrast Nabsolute's stable, single-component nanogel with existing complex, unstable delivery platforms that require special tools.",
+      "team": "Replaced COO Pin Nichaphat with COO Karn Phountong, added CFO 'Map' Tanach, and updated titles/credentials for the CEO and CMO.",
+      "financials_ask": "Added this section, introducing a $500k fundraising ask for the Conventional Chemotherapy R&D Project and forecasting revenue growth up to $500M by 2030."
+    },
+    "visual_change_summary": "The visual presentation shifted significantly, with visual-heavy pages increasing from 3 to 12 and text-heavy pages rising from 2 to 3. The number of photos increased from 8 to 20 (while decorative photos dropped from 3 to 0), and diagram flows grew substantially from 3 to 14. Conversely, text box cards decreased from 30 to 22, and the single infographic from A5 was removed in A8.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "COO changed from Pin Nichaphat in A5 to Karn Phountong in A8, and CFO 'Map' Tanach was added.",
+      "Traction milestones changed: A5 projected 150 clients ($0.9M) in 2025, while A8 projected 50 clients ($0.3M) in 2022 and introduced new corporate partnerships.",
+      "The problem metrics changed significantly, increasing the stated drug loss from 10-50% to 72% and financial waste from $1.3B-$6.5B to $92.16B."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:24.756Z"
+}

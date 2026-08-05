@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31060,
+  "deck": {
+    "key": "325dcaa320f9a089",
+    "cohort": "4",
+    "team_id": "7",
+    "team_name": "BKK Management Group",
+    "version": "A8",
+    "file_title": "A8_007_BKK Management Group_103023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_007_bkk_management_group_103023_18hhr8vjblg3wpbmr6eubkrlt8x7bn9i0.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BLUEHIVE ERP",
+    "version": "A8",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "competition",
+      "team",
+      "fundraising_strategy"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The deck introduces BLUEHIVE ERP, an order fulfillment solution designed to simplify and automate order management and prevent return fraud. It highlights the growing problem of online shopping returns and the associated costs, noting that existing platforms fail to address key return reasons. BLUEHIVE ERP offers features like automated pick and pack records, order management, mobile picking, and a leaderboard for efficiency tracking. The target market is local medium online retailers without existing ERP systems, and the deck outlines a go-to-market and fundraising strategy. The team's diverse background and the modular ERP solution are presented as key differentiators.",
+    "section_summaries": {
+      "problem": "Online shopping returns are increasing, leading to significant costs in merchandise returns and fraud. Existing platforms fail to prevent top return reasons like wrong items, broken goods, and late delivery, and lack detailed pick/pack processes. Traditional ERP systems are too expensive and time-consuming for SMEs to adopt.",
+      "solution": "BLUEHIVE ERP offers an order fulfillment system to simplify and automate orders, prevent return fraud with pick and pack records, and manage orders efficiently. Key features include automated order fulfillment, pick lists, record pack processes, record backup, mobile picking, and a leaderboard to track work efficiency. The solution breaks down a \"BIG ERP\" into a \"ONE Retails Package\" with MicroApps, a Dashboard, and an E-Commerce Website.",
+      "customer": "The target customer is \"Local Medium Online Retailer without old ERP system,\" facing challenges like limited operational efficiency, inaccurate decision-making, customer dissatisfaction, and competition struggles.",
+      "market": "The Total Addressable Market is estimated at 270 Million Baht for local medium online retailers without an old ERP system.",
+      "business_model": "Not explicitly detailed, but the solution is presented as a modular ERP package. No pricing or revenue model is provided.",
+      "traction": "No past traction is presented. Expected goals for the go-to-market strategy include increasing website traffic by 25%, acquiring 50 clients, and achieving 90% customer satisfaction.",
+      "competition": "Competitors like ZORT, Xselly, Shiphero, and ZOHO are compared against BLUEHIVE ERP. BLUEHIVE ERP differentiates itself by offering multi-level warehouse, bin location barcode management, assign pick/pack tasks, mobile pick, and record packing video clips, which competitors often lack.",
+      "team": "The team consists of a CEO, CTO, COO, and two Board of Directors, with diverse work experience from companies like Minor, Abbott, BCG, PwC, Google, and Microsoft, and educational backgrounds from Chulalongkorn, Mahidol, Silpakorn, Carnegie Mellon, and Cambridge Universities.",
+      "financials_ask": "A fundraising strategy is outlined with steps to identify investors, develop a compelling pitch, engage and negotiate, and close the deal, but no specific financial ask or projections are provided."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 7,
+      "screenshot_count": 4,
+      "photo_count": 7,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 6,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 23,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the BLUEHIVE ERP interface for order management, mobile picking, packing, and a leaderboard, providing concrete evidence of the product's functionality. Infographics are effectively used to explain problems, solutions, and strategies, such as the hexagon charts for return reasons and the Gantt chart for the go-to-market plan. A competitive matrix and feature comparison table clearly position BLUEHIVE against competitors. The team page includes professional headshots, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Awards' section on page 22 was counted as part of the team photos, not a data table, as it primarily lists logos and achievements rather than structured data. The market size circle on page 15 was counted as a chart/graph."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:48.621Z"
+}

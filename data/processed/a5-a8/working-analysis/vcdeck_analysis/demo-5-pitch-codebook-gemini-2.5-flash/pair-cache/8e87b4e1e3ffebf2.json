@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 52455,
+  "pair_key": "8e87b4e1e3ffebf2",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'problem' section in their deck summaries and section lists."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'solution' section in their deck summaries and section lists."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'customer' section in their deck summaries and section lists."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'market' section in their deck summaries and section lists."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'competition' section in their deck summaries and section lists."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'business_model' section in their deck summaries and section lists."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'traction' section in their deck summaries and section lists."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a 'financials_ask' section in their deck summaries and section lists."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "While the main problem statement remains similar, A8's appendix (pages 9-12) provides extensive new details, justifications, and customer insights regarding the pain points and the ineffectiveness of current solutions, significantly expanding on the problem's context and depth."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 9-10) significantly elaborates on the solution's mechanics, how it addresses customer pain points, and quantifies its impact on reducing return rates and saving costs in Thailand, which is a material change from A5."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 9, 12, 13, 15, 16, 17) provides extensive new details and justifications for the target customer, specifying them as 'high incomers, mid-level management, B, B+ up, mid Gen X, late Gen Y' with particular lifestyle and body concerns, significantly clarifying the customer profile."
+      },
+      "market_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The core market size and target spending figures remain identical between A5 and A8. While A8's appendix adds some discussion on market trends, it does not materially change or reframe the market definition or size."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 13-15) significantly expands on the competitive landscape, detailing DESIGN-XP's first-mover advantage in Thailand/Asia for virtual styling and differentiating its niche approach from general marketplaces, which is a material clarification of its competitive position."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 1,
+        "justification": "While the core commission rate and revenue projections remain the same, A8's appendix (page 17) clarifies the operational mechanism of the business model as a 'Merchant' model, which is a material clarification of how the revenue is generated."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 18-20) introduces extensive new details regarding phased marketing campaigns, influencer outreach, specific budgets, and a product launch timeline (early December 2021), which significantly expands on the traction strategy."
+      },
+      "team_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 21-22) provides extensive new details on each team member's specific roles, qualifications, and personal contributions, significantly expanding on the team's profile and expertise."
+      },
+      "customer_evidence_added": {
+        "answer": 1,
+        "justification": "A8's appendix (pages 11-12) explicitly mentions customer interviews ('interview with customers,' 'past interview around 20-30 customers and another 10 more customers this time') as a source of data for understanding pain points."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds new quantitative data, including estimated savings for the Thailand market (THB 11,000 million) from reduced returns (appendix page 10) and specific budgets for marketing campaigns (THB 40,000, THB 30,000, THB 160,000) in the go-to-market strategy (appendix pages 18-20)."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "A5 already included a competitor comparison matrix (page 10) and named competitors in its competition section. A8 repeats this matrix and discusses competitors in more detail but does not add new named competitors or a new comparison structure."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 1,
+        "justification": "While the core problem-solution remains, A8 substantially revises the framing of the value proposition by adding benefits like 'IMPROVE IMAGE & CONFIDENT,' emphasizing time/resource savings, and highlighting the 'free expert styling service' (appendix pages 2, 9-10, 18)."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 significantly narrows and specifies the target customer beyond A5's description, detailing them as 'high incomers, mid-level management, B, B+ up, mid Gen X, late Gen Y' with specific lifestyle, career, and body concerns (appendix pages 9, 12, 13, 15, 16, 17)."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8 adds extensive and material details to the go-to-market strategy, including specific action plans, timelines, budgets, target early adopters (celebrities/hiso), and influencer campaigns (appendix pages 18-20), which was only vaguely mentioned in A5."
+      },
+      "visual_design_overhauled": {
+        "answer": 0,
+        "justification": "While A8 introduces more text-heavy appendix pages and some new visual elements like diagrams and infographics, the core visual design, template, and layout system of the main pitch deck pages do not appear to be overhauled."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 1,
+        "justification": "A8 includes 3 decorative photos compared to A5's 2, indicating the addition of at least one new decorative photo."
+      },
+      "slide_order_reorganized": {
+        "answer": 1,
+        "justification": "The slide sequence of the main deck is reorganized, with sections like Problem, Solution, Traction, Market, Business Model, and Competition appearing in a different order between A5 and A8."
+      },
+      "cover_slide_redesigned": {
+        "answer": 1,
+        "justification": "A8's cover slide (page 1) is visually redesigned, changing its primary layout from 'photo_led' to 'mixed_visual' and incorporating problem statements and an infographic, which were not present on A5's cover."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The provided text excerpts and summaries do not contain sufficient detail to determine if bullet/paragraph formatting changes occurred without substantive content changes."
+      },
+      "a5_slide_count": {
+        "answer": 16,
+        "justification": "A5 has a total of 16 pages as indicated by 'page_count'."
+      },
+      "a8_slide_count": {
+        "answer": 23,
+        "justification": "A8 has a total of 23 pages as indicated by 'page_count'."
+      },
+      "slides_added_net": {
+        "answer": 7,
+        "justification": "A8 has 23 pages, and A5 has 16 pages, resulting in a net addition of 7 slides."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 17,
+        "justification": "A8 includes 15 new appendix pages (9-23) containing extensive detailed explanations, customer evidence, and strategic plans. Additionally, A8 page 1 (cover) and page 2 (problem/solution) incorporate substantive new content like problem statements, infographics, and refined value propositions."
+      },
+      "overall_change_magnitude": {
+        "answer": 5,
+        "justification": "There are extensive changes across multiple dimensions, including substantial revisions to most sections, the addition of a large appendix with detailed content, new quantitative data, customer evidence, and a reorganized slide order."
+      },
+      "substantive_change_magnitude": {
+        "answer": 5,
+        "justification": "The deck underwent significant substantive changes, including detailed elaborations on the problem, solution, customer, competition, business model, traction, and team, along with the addition of extensive customer evidence, new quantitative data, and a comprehensive go-to-market strategy."
+      },
+      "surface_change_magnitude": {
+        "answer": 4,
+        "justification": "The surface changes are substantial, including a significant increase in slide count, a redesigned cover, a reorganized slide order, and the introduction of more diagrams and infographics, alongside a shift towards more text-heavy pages in the appendix."
+      },
+      "change_summary": {
+        "answer": "A8 significantly expands upon A5 by adding a comprehensive appendix (15 pages) that provides detailed justifications, customer evidence from interviews, and an elaborate go-to-market strategy with specific budgets and timelines. Most core sections (problem, solution, customer, competition, business model, traction, team) are substantially revised and clarified with new information. The target customer is more narrowly defined, and the value proposition is refined. The deck also features a redesigned cover and a reorganized slide order."
+      }
+    },
+    "overall_change_summary": "The A8 deck represents a substantial evolution from A5, primarily through the addition of a comprehensive 15-page appendix that deeply elaborates on nearly every aspect of the business. This includes detailed justifications for the problem, an in-depth explanation of the solution's mechanics, a much more specified target customer profile, and a thoroughly detailed go-to-market strategy with budgets and timelines. The team section is also significantly expanded with individual member details. Furthermore, A8 incorporates new quantitative data and explicit customer evidence from interviews, enhancing the credibility and depth of the pitch.",
+    "section_change_summaries": {
+      "problem": "The problem section was substantially revised with extensive new details and justifications in the appendix, including customer insights and deeper analysis of waste and return rates.",
+      "solution": "The solution section was substantially revised, with the appendix elaborating on AI/AR technology, streamlining the buying process, and quantifying the impact on return rates and cost savings in Thailand.",
+      "customer": "The customer section was substantially revised and specified, defining the target as 'high incomers, mid-level management, Mid Gen X, Late Gen Y' with specific lifestyle and body concerns, supported by customer interview data.",
+      "market": "The market section's core numbers remained the same, but the appendix added context on market trends and re-emphasized the niche market strategy.",
+      "business_model": "The business model's core commission and revenue projections remained, but the appendix clarified the operational mechanism as a 'Merchant' model.",
+      "traction": "The traction section was substantially revised with extensive new details in the appendix regarding phased marketing campaigns, influencer outreach, specific budgets, and a product launch timeline.",
+      "competition": "The competition section was substantially revised, with the appendix providing extensive detail on DESIGN-XP's first-mover advantage in Thailand/Asia and differentiating its niche approach from general marketplaces.",
+      "team": "The team section was substantially revised, with the appendix providing extensive new details on each team member's specific roles, qualifications, and personal contributions.",
+      "financials_ask": "The financials/ask section was expanded in the appendix to include a fundraising strategy targeting Katalyst, DEPA, and VCs, beyond the high-level strategy in A5."
+    },
+    "visual_change_summary": "A8 features a redesigned cover slide that integrates problem statements and an infographic, shifting its layout. The overall slide count increased significantly due to the addition of 15 text-heavy appendix pages. While the main deck's visual style remains similar, A8 introduces more diagram flows and infographics, and reorganizes the slide order, leading to a noticeable structural and layout change.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:07:27.912Z"
+}

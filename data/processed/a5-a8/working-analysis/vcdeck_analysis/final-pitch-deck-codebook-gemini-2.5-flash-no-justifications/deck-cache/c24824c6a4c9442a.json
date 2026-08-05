@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27955,
+  "deck": {
+    "key": "c24824c6a4c9442a",
+    "cohort": "4",
+    "team_id": "49",
+    "team_name": "Sense Info Tech",
+    "version": "A5",
+    "file_title": "A5_049_SENSEINFOTECH_100623.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_049_senseinfotech_100623_18pud_q0t5qpmu9tf_fsfbrjhi7l201h.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Sense Infotech",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 520,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Sense Infotech presents a pitching deck for a Legal System web application. The problem stems from an economic downturn, leading to increased household debt, bad bank debt (NPL), and difficulties in tracking information. The solution is a web application platform for banks, debtors, lawyers, and asset management companies to manage bad debt, reduce paper documents, and streamline processes. The target market includes all financial and loan businesses, with revenue models based on implementation, maintenance, and subscriptions. The deck concludes with financial projections and an introduction to the team.",
+    "section_summaries": {
+      "problem": "The country faces an economic downturn, resulting in banks having significant bad debt (NPL) and people experiencing increased household debt, leading to defaults on bank repayments. The existing system used by banks is inadequate for tracking various information related to these issues.",
+      "solution": "The solution is a web application platform designed to reduce and manage bad debt (NPL) by converting it to good debt. It offers features for banks to reduce bad debt and streamline processes, for lawyers to reduce paper documents using templates, and for debtors to facilitate tracking and monitoring of their debt management. The platform records case processes, monitors status, verifies debt documents online with e-signatures, and manages case appointment information.",
+      "customer": "Customer personas include the CEO of Debt Management, who aims to reduce bad debt; the Business Owner, who seeks to generate income for the company; and the Lawyer, who wants to reduce paper documents and streamline the working process by digitizing documents and using templates.",
+      "market": "The beachhead market encompasses all financial and loan businesses, specifically targeting banks, finance companies, and asset management companies.",
+      "business_model": "Revenue models include income from system implementation and development in the first year, maintenance and extra support in the second year, and a subscription model for users starting from the third year. Customer acquisition channels include marketing, social media, website, and seminars.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of Miss Patsorn Bhavabhutanonda na Mahasarakham (CEO & CFO & CLO), Mr. Ruangdech Kurunat (CTO), Mr. Nontapat Srihapol (CAO), and Mr. Santhanaphong Wongthongdee (CDO).",
+      "financials_ask": "Financial projections for four years show anticipated revenue contributions from banks, finance companies, asset management debt, and the subscription model, with a clear upward trend in total revenue over the period."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 3,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 1,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes a decorative photo of a gavel and scales of justice, and several infographic-style visuals using icons to represent solutions, market segments, and business model components. A key visual is a bar chart projecting financial performance over four years, showing revenue from different customer segments. Team headshots are provided on the 'Our Team' slide.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 5's 'Need' section is counted as text_box_card_count due to its distinct, bounded content blocks for Bank, Lawyer, and Debtor. Pages 7, 8, and 10 feature icons with explanatory text, categorized as infographics. Page 9's customer personas are structured text, not distinct visual cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:31.881Z"
+}

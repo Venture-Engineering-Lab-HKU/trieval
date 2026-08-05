@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 9416,
+  "pair_key": "30db811ef76c493a",
+  "analysis": {
+    "overall_change_summary": "A5 was a single-page placeholder document providing only a title and a link to a video, containing a minimal word count and no traditional pitch deck content. A8 represents a complete transformation into a comprehensive 25-page pitch deck, expanding to 2500 words. It fully articulates Blue Oak's deep tech solution for elderly fall detection, detailing the problem, solution, market, business model, traction, competition, team, and financial ask. The shift is from a non-content document to a fully developed and detailed pitch presentation.",
+    "sections_added": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 had no content; A8 introduced the problem of elderly falls and the rejection of existing solutions due to privacy and lifestyle intrusion.",
+      "solution": "A5 had no content; A8 detailed Blue Oak's innovative hardware design for capturing clean floor vibration data, enabling high-performance AI for fall detection, distress calls, and health tracking.",
+      "customer": "A5 had no content; A8 identified target customers as residential management firms, hospitals & nursing homes, and direct households, each with distinct buyer personas.",
+      "market": "A5 had no content; A8 presented the growing market for fall prevention and detection, driven by the aging population, noting a 39.8% annual growth rate.",
+      "business_model": "A5 had no content; A8 outlined two recurring revenue models: a monthly subscription for institutions and a device sales plus monthly fee model for property firms and households.",
+      "traction": "A5 had no content; A8 showcased significant traction including 170+ electronic configurations tested, 10 cloud API integrations, 1,000+ simulated fall data, 1 patent pending, and multiple awards and grants.",
+      "competition": "A5 had no content; A8 compared Blue Oak's vibration tech, highlighting its advantages over wearables, video cameras, and radar in terms of privacy, continuous use, and avoiding interference.",
+      "team": "A5 had no content; A8 introduced the founding team's expertise in analog circuit design, data analytics, and technology business, supported by advisors in manufacturing, product design, risk management, medicine, and IoT business development.",
+      "financials_ask": "A5 had no content; A8 specified the plan to raise an $800K seed/pre-A round by Q1 2024 to fund IP filings, scale operations, production, and sales & marketing, with a Series A planned by 2026."
+    },
+    "visual_change_summary": "A5 contained no visual elements whatsoever. A8 significantly enhanced the deck visually, incorporating 2 comparison matrices, 2 charts/graphs, 21 photos, 4 diagrams/flows, 1 infographic, and 27 text box cards. This transformation moved from a purely textual placeholder to a visually rich and informative presentation, with 19 visual-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A5 was a placeholder, A8 is a complete pitch deck"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:34.775Z"
+}

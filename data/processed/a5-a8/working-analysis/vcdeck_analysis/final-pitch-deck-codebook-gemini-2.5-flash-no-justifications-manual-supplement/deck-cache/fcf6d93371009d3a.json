@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13760,
+  "deck": {
+    "key": "fcf6d93371009d3a",
+    "cohort": "4",
+    "team_id": "45",
+    "team_name": "S C M Technologies Co., Ltd.",
+    "version": "A8",
+    "file_title": "A8_045_SCM.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_045_scm_1pxttkbmq2rhpmc363qagfoo4xfv6uffo.pdf",
+    "page_count": "1",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "S C M Technologies Co., Ltd.",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 35,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email from Bundith Munsub of SCM Technologies Co., Ltd. to nate.crr and warunya2206. The email, dated October 30, 2023, sends a link to a pitching video for SCM. The subject line indicates it's for 'Pitching video SCM (45)'.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "This document is an email and contains no visual evidence such as charts, photos, or diagrams typically found in a pitch deck.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Document is an email, not a pitch deck."
+    ],
+    "counting_notes": "Document is an email, not a pitch deck, so no pitch sections or typical pitch deck visuals are present."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:45.770Z"
+}

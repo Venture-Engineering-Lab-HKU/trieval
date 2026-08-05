@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source": "legacy research-papers directory",
+  "import_policy": "indexed_not_copied_pending_license_and_size_review",
+  "files": [
+    {
+      "filename": "1-s2.0-S0377221724007136-main.pdf",
+      "bytes": 1044784,
+      "sha256": "7f778d758ad349f5587b5eb244ed1f953c4894e20e60607aa92da6b814c0d71a"
+    },
+    {
+      "filename": "2306.05685.pdf",
+      "bytes": 1580141,
+      "sha256": "1574982845157569b85c1214bfa9987000384d7a5e3b5fbdcc5a29afec59cb81"
+    },
+    {
+      "filename": "2409.04109v1.pdf",
+      "bytes": 942188,
+      "sha256": "fc1d14afd403c19bebb1c8ede9e74ed9aa3de0ee3a1f8656a6dcd6c7da90f79c"
+    },
+    {
+      "filename": "2506.20803v1.pdf",
+      "bytes": 8663529,
+      "sha256": "a0e8327e44d2a0d5e212fbc8a94efcd3d9ff5aac44b504dafed1941c8b5daa96"
+    },
+    {
+      "filename": "kleinert-urbig-2026-startup-evaluations-with-generative-artificial-intelligence-an-exploratory-study-on-early-stage.pdf",
+      "bytes": 1692353,
+      "sha256": "78ab1bf2fecc07b4c90dd4adab3acf02ffd02549f7107d845fc6a501a616a34a"
+    }
+  ]
+}

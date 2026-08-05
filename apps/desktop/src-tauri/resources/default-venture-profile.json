@@ -1,0 +1,104 @@
+{
+  "profile_id": "venture-pitch-review",
+  "name": "Venture Pitch Review",
+  "purpose": "Evaluate whether a pitch deck communicates an investable opportunity with credible evidence, an effective narrative, executable plans, and professional visual quality.",
+  "version": 1,
+  "read_only": true,
+  "dimensions": [
+    {
+      "dimension_id": "investor_readiness",
+      "name": "Investor Readiness",
+      "description": "Would an investor understand the opportunity, proof, business model, team, and ask?",
+      "weight": 20,
+      "score_min": 1,
+      "score_max": 10,
+      "score_step": 0.1,
+      "subcriteria": [
+        { "id": "market_scale", "name": "Market scale", "weight": 18, "description": "Market size, segment clarity, beachhead, and venture-scale potential." },
+        { "id": "traction_validation", "name": "Traction / validation", "weight": 24, "description": "Revenue, pilots, customers, LOIs, growth, retention, or demand proof." },
+        { "id": "business_model", "name": "Business model", "weight": 18, "description": "Pricing, monetization, margins, sales model, and commercial logic." },
+        { "id": "team_execution", "name": "Team execution", "weight": 16, "description": "Founder-market fit, team capability, relevant experience, and execution credibility." },
+        { "id": "fundraising_ask", "name": "Fundraising ask", "weight": 14, "description": "Round, use of funds, milestones, and financing logic." },
+        { "id": "moat_competition", "name": "Moat / competition", "weight": 10, "description": "Competitive differentiation, defensibility, IP, data advantage, or switching costs." }
+      ]
+    },
+    {
+      "dimension_id": "evidence_traction",
+      "name": "Evidence & Traction",
+      "description": "Does the deck prove demand with metrics, customers, pilots, revenue, or repeatable validation?",
+      "weight": 20,
+      "score_min": 1,
+      "score_max": 10,
+      "score_step": 0.1,
+      "subcriteria": [
+        { "id": "quant_metrics", "name": "Quantified metrics", "weight": 22, "description": "Specific financial, usage, conversion, growth, or market numbers." },
+        { "id": "customer_validation", "name": "Customer validation", "weight": 24, "description": "Specific customer, user, pilot, LOI, waitlist, feedback, or case-study evidence." },
+        { "id": "commercial_proof", "name": "Commercial proof", "weight": 20, "description": "Revenue, paid contracts, pricing, margins, pipeline, or unit economics." },
+        { "id": "experiment_proof", "name": "Experiment proof", "weight": 18, "description": "MVP, prototype, trials, tests, retention, conversion, or validated learning." },
+        { "id": "repeatability", "name": "Repeatability", "weight": 16, "description": "Repeatable GTM, channels, partnerships, and scalable acquisition." }
+      ]
+    },
+    {
+      "dimension_id": "narrative_emotion",
+      "name": "Narrative & Emotion",
+      "description": "Does the deck make the problem emotionally legible while remaining confident and clear?",
+      "weight": 20,
+      "score_min": 1,
+      "score_max": 10,
+      "score_step": 0.1,
+      "subcriteria": [
+        { "id": "pain_urgency", "name": "Pain and urgency", "weight": 22, "description": "Clear pain, urgency, stakes, or cost of inaction." },
+        { "id": "customer_empathy", "name": "Customer empathy", "weight": 18, "description": "Specific user understanding and lived-problem clarity." },
+        { "id": "story_flow", "name": "Story flow", "weight": 20, "description": "Coherent arc from problem to solution, market, proof, team, and ask." },
+        { "id": "confidence", "name": "Investor confidence", "weight": 20, "description": "Credible, proof-backed confidence and readiness." },
+        { "id": "clarity", "name": "Clarity", "weight": 20, "description": "Plain explanation of the product, customer, and value." }
+      ]
+    },
+    {
+      "dimension_id": "risk_execution",
+      "name": "Risk & Execution",
+      "description": "Does the team show how it will execute, reduce risk, and defend the business?",
+      "weight": 20,
+      "score_min": 1,
+      "score_max": 10,
+      "score_step": 0.1,
+      "subcriteria": [
+        { "id": "gtm", "name": "Go-to-market", "weight": 24, "description": "Sales channels, acquisition, launch motion, partnerships, and sequencing." },
+        { "id": "milestones", "name": "Milestones", "weight": 18, "description": "Roadmap, timeline, use of funds, and next milestones." },
+        { "id": "feasibility", "name": "Operational feasibility", "weight": 18, "description": "Technical, product, regulatory, supply, or delivery feasibility." },
+        { "id": "risk_mitigation", "name": "Risk mitigation", "weight": 22, "description": "Named risks and credible mitigation plans." },
+        { "id": "defensibility", "name": "Defensibility", "weight": 18, "description": "Moat, proprietary technology or data, and durable advantage." }
+      ]
+    },
+    {
+      "dimension_id": "visual_deck_quality",
+      "name": "Visual Deck Quality",
+      "description": "Does the deck communicate professionally through design, hierarchy, visual proof, and demo clarity?",
+      "weight": 20,
+      "score_min": 1,
+      "score_max": 10,
+      "score_step": 0.1,
+      "subcriteria": [
+        { "id": "slide_design", "name": "Slide design", "weight": 22, "description": "Typography, spacing, layout quality, polish, and presentation." },
+        { "id": "information_hierarchy", "name": "Information hierarchy", "weight": 22, "description": "Whether important facts are easy to scan and compare." },
+        { "id": "demo_quality", "name": "Demo / product proof", "weight": 20, "description": "Screenshots, mockups, workflows, diagrams, or live proof." },
+        { "id": "visual_evidence", "name": "Visual evidence", "weight": 20, "description": "Charts, customer proof, traction visuals, photos, or partner logos." },
+        { "id": "brand_trust", "name": "Brand trust", "weight": 16, "description": "Consistency, credibility, and investor-ready visual trust." }
+      ]
+    }
+  ],
+  "judges": [
+    { "judge_id": "early_vision", "name": "Maya", "role": "Early-Stage Vision Investor", "expertise": "AI, consumer, early-stage products, and founder insight", "personality": "Visionary, creative, and willing to accept early incompleteness when upside is credible", "strictness": 2, "risk_tolerance": 5 },
+    { "judge_id": "financial_risk", "name": "Daniel", "role": "Financial Risk Reviewer", "expertise": "Financial models, business models, pricing, and unit economics", "personality": "Methodical, conservative, and skeptical of unsupported claims", "strictness": 5, "risk_tolerance": 1 },
+    { "judge_id": "technical_diligence", "name": "Priya", "role": "Technical Diligence Partner", "expertise": "AI, infrastructure, R&D, defensibility, and product feasibility", "personality": "Technical, scientific, precise, and methodical", "strictness": 4, "risk_tolerance": 3 },
+    { "judge_id": "design_story", "name": "Elena", "role": "Design Story Operator", "expertise": "Pitch clarity, customer storytelling, design quality, and user experience", "personality": "Creative, direct, operator-minded, and customer-empathetic", "strictness": 3, "risk_tolerance": 4 },
+    { "judge_id": "market_adoption", "name": "Marcus", "role": "Market Adoption Reviewer", "expertise": "Customer adoption, distribution, sales motion, partnerships, and market entry", "personality": "Practical and skeptical of hand-wavy growth claims", "strictness": 4, "risk_tolerance": 3 },
+    { "judge_id": "product_growth", "name": "Nora", "role": "Product-Led Growth Reviewer", "expertise": "Activation, retention, onboarding, product loops, and growth metrics", "personality": "Experiment-driven, user-focused, and optimistic when signals are specific", "strictness": 3, "risk_tolerance": 4 },
+    { "judge_id": "enterprise_sales", "name": "Isaac", "role": "Enterprise Sales Operator", "expertise": "Enterprise sales, procurement, pilots, pipelines, and sales-cycle risk", "personality": "Commercial, pragmatic, and detail-oriented", "strictness": 4, "risk_tolerance": 2 },
+    { "judge_id": "impact_mission", "name": "Sofia", "role": "Impact & Mission Reviewer", "expertise": "Climate, education, healthcare access, impact, and stakeholder value", "personality": "Mission-driven, patient, and evidence-aware", "strictness": 3, "risk_tolerance": 4 },
+    { "judge_id": "founder_resilience", "name": "Omar", "role": "Founder Resilience Reviewer", "expertise": "Founder-market fit, team grit, operating cadence, hiring, and execution", "personality": "Operator-minded, empathetic, direct, and tolerant of credible early messiness", "strictness": 3, "risk_tolerance": 4 },
+    { "judge_id": "data_metrics", "name": "Lina", "role": "Data & Metrics Reviewer", "expertise": "Metric quality, experiment design, cohort data, and evidence integrity", "personality": "Quantitative, precise, and skeptical of vanity metrics", "strictness": 4, "risk_tolerance": 3 }
+  ],
+  "evaluator_instructions": "Evaluate only the selected dimensions. Use the assigned judge persona, cite evidence from the document, distinguish missing evidence from negative evidence, and return only the requested structured fields.",
+  "default_output_fields": ["score", "evidence", "reasoning", "recommendations"]
+}

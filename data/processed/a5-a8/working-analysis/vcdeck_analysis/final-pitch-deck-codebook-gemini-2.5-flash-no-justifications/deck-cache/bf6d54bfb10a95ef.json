@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37105,
+  "deck": {
+    "key": "bf6d54bfb10a95ef",
+    "cohort": "4",
+    "team_id": "43",
+    "team_name": "Remotion",
+    "version": "A8",
+    "file_title": "A8_043_Remotion_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_043_remotion_103123_1bvctmlnw1utjuzmyj2--ktkjfiof6deh.pdf",
+    "page_count": "57",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Remotion",
+    "version": "A8",
+    "page_count_observed": 57,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Remotion is a fortunetelling matching platform targeting business people and salespersons in Thailand. The platform addresses pain points for both customers (difficulty finding trusted fortune-tellers, no history records) and fortune-tellers (no schedule management, limited remote consultation). It offers features like certified fortune-tellers, booking, history records, reviews, and online/on-site consultations. The market size for horoscopes in Thailand is significant, with high belief and engagement. Remotion aims to reach breakeven in its third stage of growth, expanding across Asia and utilizing AI for translation. The team comprises individuals with backgrounds in economics, IT, and creative direction, specializing in various astrological methods.",
+    "section_summaries": {
+      "problem": "80% of Thai people believe in horoscopes, and 95% read horoscope content monthly. Business people use horoscopes for decisions like business type, opening times, investments, and awareness. However, they struggle to find trusted, certified fortune-tellers, manage schedules, or access remote consultations.",
+      "solution": "Remotion is a fortunetelling matching platform connecting solution seekers (customers) with solution providers (fortune-tellers). Key features include certified fortune-tellers, query data, booking schedules, text & audio history records, customer reviews/ratings, a payment system, choice of fortune-teller, online/on-site consultation options, and video call backgrounds.",
+      "customer": "The target market includes business people and salespersons in Thailand aged 30-40, interested in finding partners, investment opportunities, and believing in horoscope-matching. The beachhead market prioritizes managers (6 people, >35000 THB, 30-45 years old) and business owners (2 people, >55000 THB, 30-45 years old). User feedback highlights interest in history records, certified fortune-tellers, and diverse divination methods.",
+      "market": "The TAM is 4 billion THB (10 million customers * 400 baht/customer) with a 9.14% Y-Y growth rate. The SAM is 0.4 billion THB, and SOM is 20 million THB (5% market share). The horoscope market in Thailand was 4.2 billion THB in 2022. Detailed market segmentation by type, age, gender, income, and region is provided, showing a significant market for horoscope services.",
+      "business_model": "The platform connects customers (users) with fortune-tellers. Customers present pain points and pay a service fee to the company. Fortune-tellers present solutions and receive payment from the company, with a 5% commission withheld as a service fee.",
+      "traction": "Milestones are set for 1st, 2nd, and 3rd years. The 1st year aims for 600 successful matches, focusing on online matching and social media marketing. The 2nd year targets 1200 matches in Thailand, including exhibition events and partnerships. The 3rd year aims for 3000 matches in Asia, expanding cross-countries and using AI for machine translation.",
+      "competition": "The competitor analysis matrix positions Remotion in the 'middle-high customer income' and 'business focus' quadrant, emphasizing certified fortune-tellers and a platform model. Competitors include other platforms (ลดวง), personal channels (Facebook, Tiktok), and free automated horoscope services (Sanook, MyHora, Thairath).",
+      "team": "The team consists of Jay (CEO), Big (CTO), and Bobby (CMO). Jay specializes in Uranian, Thai, Chinese Feng Shui, and Thai 7 Numbers 9 Base astrology, with experience in economics, data science, and AI. Big specializes in Thai Astrology and Tarot, with experience as a website developer and manager. Bobby specializes in creative direction, art direction, and digital marketing.",
+      "financials_ask": "The estimated financial plan projects reaching the breakeven point in the 3rd stage (Early Majority, Jan-Jun 2024). This stage involves a budget of 40,000 THB (AWS credit + marketing + platform development) to generate 70,000 THB in revenue, resulting in a 20,000 THB cashflow. Subsequent stages show increasing positive cashflow."
+    },
+    "totals": {
+      "data_table_count": 12,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 7,
+      "photo_count": 22,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 29,
+      "text_heavy_page_count": 24
+    },
+    "visual_evidence_summary": "The deck features numerous UI screenshots of the Remotion platform, showcasing the landing page, user registration, history records, fortune-teller query, booking schedule, payment system, and video call interface. Several data tables present market segmentation and financial projections. A competitor matrix visually positions Remotion, and a business model diagram illustrates the platform's operational flow. Team member profiles include headshots and detailed backgrounds, while user persona pages feature customer photos alongside their comments and suggestions.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 46 is a duplicate of page 45 and was not counted separately for tables or page type."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:30.879Z"
+}

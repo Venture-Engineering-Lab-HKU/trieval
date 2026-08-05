@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25945,
+  "deck": {
+    "key": "2b3d5aaec78a9a2e",
+    "cohort": "4",
+    "team_id": "52",
+    "team_name": "SMART SENSE INDUSTRIAL DESIGN (SMARTSense)",
+    "version": "A5",
+    "file_title": "A5_052_SMARTSense_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_052_smartsense_100823_1nf2uzqtntkutb4jfklp2ocpgqhjiwfyr.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SMART SENSE INDUSTRIAL DESIGN CO., LTD.",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SMART Sense Industrial Design offers a Digital Lean Transformation Visualization Dashboard System and Modular GHG Realization as a Service (MGR-aaS) to B2B industrial manufacturing businesses. The solutions address challenges like production planning, high energy consumption, machine breakdowns, and GHG emission regulations. The MGR-aaS platform provides modular dashboards for digitization, digital lean transformation, and general reporting, ready for launch in Q1 2024. The company targets a beachhead market of companies needing to upgrade to Carbon reduction labels, projecting significant revenue growth from 2024 to 2026. Sales strategies involve starting with Proof of Concept (PoC) systems and expanding through continuous improvement, with revenue from deployment fees and recurring annual service fees. The deck also details customer personas, decision-making units, and the team.",
+    "section_summaries": {
+      "problem": "B2B industrial manufacturing businesses face challenges including production planning issues, high energy consumption, machine breakdowns, and emerging GHG emission regulations. Many lack access to modern production monitoring technologies and data visualization tools, leading to missed deadlines and defective products. A real-life example of a leather tanning tank highlights unscheduled machine breakdowns, utilization issues, and high energy consumption.",
+      "solution": "SMART Sense Industrial Design offers a Digital Lean Transformation Visualization Dashboard System and a Modular GHG Realization as a Service (MGR-aaS) solution. These tools empower manufacturers to optimize machine utilization, reduce energy consumption, mitigate bottlenecks, and enhance sustainability. The MGR-aaS platform provides modular dashboards for overall summaries, digitization (e.g., vibration analysis, monitoring & counting), digital lean transformation (e.g., statistical process control, energy consumption), and general reporting (e.g., machine status, breakdown, notification system).",
+      "customer": "The beachhead market consists of companies needing to upgrade from Carbon footprint to Carbon reduction labels. Three customer personas are identified: 'Owner' (entrepreneur/business owner) focused on deadlines, cost reduction, and minimizing human errors; 'Executive' (public company) focused on competitiveness, productivity, and sustainability; and 'Senior Plant Manager' focused on operational efficiency, resource utilization, and reporting. Key Decision Making Units (DMUs) are identified as CEOs and Plant Managers.",
+      "market": "The total addressable market includes companies that have received Carbon Footprint Labels from the Thai GHG Organization (TGO). The beachhead market is projected to grow from 1% (10 companies, 3M THB) in 2024 to 5% (50 companies, 15M THB) in 2026, with a 10% increase in the total number of companies each year.",
+      "business_model": "Revenue sources include a System Deployment Fee (100K - 300K THB depending on size) and a Recurring Annual Service Fee (approximately 25% of the Initial Deployment Fee). The sales strategy involves new customers starting with a small Proof of Concept (PoC) deployment of IoT systems and MGR-aaS dashboards, then continuously improving and expanding their monitoring needs by deploying more systems.",
+      "traction": "",
+      "competition": "SMART Sense positions its MGR-aaS solution as a 'Niche Player' in a 2x2 matrix, indicating high scalability and fast deployment speed. Competitors are categorized as 'Market Leaders' (few large SI companies), 'Challengers' (most SI companies), and 'Visionaries' (few small SI companies).",
+      "team": "The team consists of a Management Team (CEO, CDO, CMO), an Expert Team (CTO and IoT System Expert, AI & Optimization Expert), and a Developer Team (Data Engineer/Cloud Architecture, AI/ML/Fullstack, Data/AI Analyst/Preventive Maintenance, IoT System Engineer, Hardware Engineer, AI Computer Vision).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 9,
+      "photo_count": 13,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 17,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a 2x2 positioning matrix for competition, a market growth chart, and a continuous improvement cycle diagram. There are numerous dashboard component screenshots showcasing the MVP, along with an industrial photo of a tanning tank. The team and persona sections are supported by multiple headshots and illustrative persona cards, respectively. Problem and DMU sections use icon-based text box cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 9 screenshots on page 7 are counted as distinct dashboard components. The growth diagram on page 11 is counted as a diagram/flow. The illustration on page 12 is counted as a decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:24:07.834Z"
+}

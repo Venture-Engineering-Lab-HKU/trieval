@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24850,
+  "deck": {
+    "key": "ff408401a04e37f9",
+    "cohort": "1",
+    "team_id": "5",
+    "team_name": "DeepInvest",
+    "version": "A5",
+    "file_title": "DeepInvest_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/deepinvest_2021katalyst-w5_15xy_4ylzlxw-ni0lsblydh5acswgju_x.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DeepInvest",
+    "version": "A5",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DeepInvest is an intelligent investment advisor leveraging AI for cryptocurrency fund management. The startup addresses the challenges of high market volatility, overwhelming data, and the 24-hour market by providing AI-driven analysis, buy/sell point predictions, and asset price forecasts. Their business model includes a 1% management fee and a 20% performance fee from profit. DeepInvest aims to grow its crypto fund significantly, targeting a $360M fund with $21.6M in performance fees by the fifth year. The team comprises individuals with backgrounds in computer engineering, AI, UX/UI design, and business development, supported by experienced advisors.",
+    "section_summaries": {
+      "problem": "The problem section highlights the high volatility of the cryptocurrency market, the overwhelming amount of data, and the continuous 24-hour market operation, making it challenging for human investors.",
+      "solution": "DeepInvest A.I. offers solutions by providing analysis similar to an investor, predicting buy/sell points and asset prices, and reducing the time commitment for users. The AI processes asset info, news, social media, and other signals to generate investment actions.",
+      "customer": "",
+      "market": "The market section presents the cryptocurrency market cap at $2T, with the cryptocurrency fund market at $25B. Deep Invest Crypto Fund currently holds $10M, indicating a significant growth opportunity within this market.",
+      "business_model": "The business model involves AI-managed crypto funds, charging a 1% management fee and a 20% performance fee from profit. Future plans include subscription models (monthly/yearly), direct investment using AI, and B2B services for broker customers.",
+      "traction": "Traction is demonstrated through a back test in 2021 showing a 35% difference in profit compared to a baseline. The 'Our Credential' section lists partnerships with institutions like AIAT and NSTDA, and awards received in various competitions.",
+      "competition": "DeepInvest positions itself in the AI Fund and Cryptocurrency space, competing with traditional stock and fund platforms like Jitta, Deepscope, and FINNOMENA.",
+      "team": "The team consists of Patarakorn Nicharankun (CEO & CTO), Wildan Longluwa (AI Scientist), Chinnawat Chanket (UX/UI Design), Bukorree Madthing (Application Developer), and Srisanga Chotrueangnapa (Business Development). Advisors include Niran Pravithana, Ramade Silapapom, Thanarak Phongphatar, and Dr. Sanparith Marukatat.",
+      "financials_ask": "The revenue model shows a $10M fund generating $3M in profit (30%), leading to $0.6M in income (20% performance fee). The growth plan projects the fund to reach $360M by the fifth year, generating $21.6M in performance fees."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 13,
+      "screenshot_count": 4,
+      "photo_count": 13,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 4,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple charts and graphs to illustrate market data, AI performance, and financial projections. It includes four mobile app screenshots showcasing the product's user interface and functionalities. The team and advisor sections are supported by professional headshots, and the traction section highlights awards with event photos. Infographics are used to explain the value proposition, business model, revenue model, and business plan.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 10 was counted as visual-heavy due to prominent logos despite minimal text. The photo on page 5 was classified as decorative."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:47:39.628Z"
+}

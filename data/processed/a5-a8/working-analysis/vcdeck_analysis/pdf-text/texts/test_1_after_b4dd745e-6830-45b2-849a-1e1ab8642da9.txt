@@ -1,0 +1,361 @@
+GeoX Painter
+油漆裝修產業的AI革命
+多地勢智能建造塗裝機械人
+HKU TEC SEED Programme• 2026
+
+Project Summary
+What is your product?
+GeoX Painter 是AI 驅動的自動化油漆機器人，融合深度學習與機器人技術，為傳統油漆裝修產業帶來智
+能化解決方案。
+Target Customers:香港及大灣區油漆裝修公司、建築承包商、物業管理公司
+Problem to Solve:人手短缺、工人勞損、施工質量不穩定、油漆浪費與環境污染
+
+Product Features：智能識別校準
+Technology:YOLOv8 深度學習模型+ LIDAR 360°掃描
+如何達到目的？
+•LIDAR 掃描：360°環境掃描建立3D 點雲地圖，精度達±2cm
+•YOLOv8 辨識：AI 模型識別牆面、門窗、開關等物件，避開障礙物
+•自動校準：計算牆面平整度與傾斜角度，調整噴漆角度與距離
+•實時追蹤：持續監測機器人位置，確保路徑精準無偏移
+成效：定位誤差<2cm，比人手測量快5 倍，減少前期準備時間60%
+
+Product Features：高效精準噴漆
+Technology:5 自由度機械臂+ 智能噴塗系統
+如何減少人力需求70%？
+•自主作業：機器人可獨立完成牆面噴漆，無需持續人手監督
+•連續工作：2-3 小時續航，工作效率不受疲勞影響
+•多區域覆蓋：一台機器人可覆蓋150-200㎡/天（人手約60-80㎡）
+•夜間施工：可在非繁忙時段作業，加快項目進度
+成效：原需5 人10 天完成的項目，1 台機器人+ 2 人監督可於6 天完成
+
+Product Features：環保節約
+Technology:AI 精算用量+ 視覺監控系統
+如何減少油漆浪費40%？
+•精準測算：LIDAR 掃描計算實際牆面面積，扣除門窗位置
+•智能噴塗：AI 控制噴漆流量與速度，避免過度噴塗
+•即時監控：視覺感測器檢測塗層厚度，達標即停止
+•零浪費：優化噴漆路線，避免重複覆蓋與滴漏
+成效：100㎡項目平均節省8-12 公升油漆（價值HK$2,000-3,000）
+
+問題根源：真實案例
+匯豐銀行保險庫裝修項目
+項目背景：匯豐銀行總部保險庫區域全面裝修，涉及防火漆、防潮塗層及高標準安全要求。原定4 個月工期因
+銀行營運需要壓縮至2 個月內完成。
+人力挑戰：現有8 名油漆師傅已全面投入，但仍無法滿足進度要求。市場招聘新人需時至少2-3 週，且經驗不
+足影響品質。
+實際情況：工人每日工作12-14 小時，連續加班多日，出現肩頸勞損與疲勞失誤。項目最終延遲3 週交付，損
+失HK$200,000 罰款。
+啟示：若當時配備2 台GeoX Painter，可節省70% 人力，按時交付並避免罰款
+
+香港建築業人手短缺數據
+建造業議會預測（2023-2027）：
+•油漆及裝飾工（Painter & Decorator）被列入短缺工種清單
+•2027年預計整體建築業短缺40,000 技術工人
+•2028年香港整體人力短缺將達180,000人
+行業影響：
+•項目延誤導致經濟發展瓶頸
+•勞動力老化，缺乏新血加入
+•政府推出輸入勞工計劃作補充措施
+數據來源：Construction Industry Council (CIC) -Manpower Forecast 2023-2027; Labour and Welfare Bureau -Manpower Projection to 2028
+
+GeoX Painter 運作流程
+1. 環境掃描
+LIDAR + 超聲波感測器掃描牆面
+2. AI 辨識
+YOLOv8 模型計算牆面形狀與障礙物
+3. 路徑規劃
+自主導航系統計算最佳噴漆路線
+4. 精準施工
+5自由度機械臂執行噴漆工序
+LIDAR Sensor
+主控制器
+5-Axis  Robotic Arm
+
+LIDAR 如何配合機械臂降低成本
+LIDAR + 機械臂協作流程
+•①LIDAR 建立3D 地圖：掃描牆面形狀、高度、障礙物位置（精度±2cm）
+•②計算最優路徑：AI 規劃機械臂移動軌跡，避開門窗、開關
+•③機械臂精準執行：根據LIDAR 數據調整噴漆角度與距離
+•④即時校正：LIDAR 持續監測，機械臂動態調整避免偏差
+•透過LIDARSensor 收集圖像，配合machinelearnin自動學習。實地勘察時，AI根據系統自動分析調整噴射系統。按
+牆面的情況，可配合其他自動化工序加工，例如自動轉換批灰手臀修整牆面。
+減少材料浪費
+精準測算面積，機械臂控制流量減少40% 油漆浪費
+避免損壞賠償
+LIDAR 識別障礙物，機械臂自動迴避減少損壞
+
+創新功能：智能品質監控系統
+即時品質檢測(Real-time Quality Monitoring)
+整合視覺感測器與AI 分析，施工過程中自動檢測塗層厚度與均勻度
+技術特點
+•電腦視覺即時分析塗層厚度
+•AI 偵測漏塗或不均勻區域
+•自動補漆功能
+商業價值
+•減少返工率80%
+•客戶滿意度提升
+•建立品質保證數據庫
+市場差異化：市場首創施工與品檢同步進行，大幅提升工程可靠性
+
+Technical Challenges & Solutions
+Challenge 1: LIDAR Dust Interference
+Problem:牆面鏟底與打磨產生大量粉塵，干擾LIDAR 掃描，導致定位失準
+Solution:
+•密封式LIDAR 外殼設計（IP65 防塵等級）
+•加裝氣壓清潔系統（自動吹走鏡頭粉塵）
+•整合超聲波感測器作備用導航
+Challenge 2: Heavy Dust Environment
+Problem:打磨工序粉塵濃度極高，視覺與感測系統失效
+Solution:
+•分階段作業：打磨後待粉塵沉降再啟動LIDAR
+•配合吸塵系統減少環境粉塵
+•慣性導航系統（IMU）短暫替代LIDAR
+
+GeoX Painter 機械人外觀
+移動式油漆機器人
+5 軸工業機械臂
+機械人規格
+
+尺寸
+120cm ×80cm ×180cm (高)
+⚖
+️
+重量
+約150kg
+
+續航時間
+2-3 小時連續作業
+️
+工作範圍
+機械臂最大伸展900mm
+
+系統架構圖(System Architecture)
+LIDAR
+360°掃描
+超聲波×4超聲波×4
+主控制器
+Jetson Xavier
+Motor
+Driver
+Camera
+5軸機械臂
+Spray Module
+六輪避震底盤
+①感測層(Sensing Layer)
+LIDAR + 8×超聲波感測器+ Camera
+環境掃描、障礙物識別、品質監控
+②處理層(Processing Layer)
+Xavier NX + AI 模型+ Motor Driver
+YOLOv8 辨識、路徑規劃、動作控制
+③執行層(Execution Layer)
+5軸機械臂+ 噴塗模組+ 六輪底盤
+精準噴漆、移動定位、自主導航
+
+ComponentSpecificationCost (HKD)
+主控制器
+NVIDIA Jetson Xavier NX (8GB RAM,
+384 CUDA Cores)
+$3,500
+LIDAR Sensor
+RPLIDAR A3 (360°scan, 25m range,
+16K samples/sec)
+$5,000
+Ultrasonic Sensors
+8×HC-SR04 (2cm-4m range, blind spot
+coverage)
+$400
+Vision Camera
+Raspberry Pi Camera v2 (8MP, quality
+monitoring)
+$300
+IMU (慣性測量)
+MPU-6050 (6-axis gyroscope +
+accelerometer)
+$200
+Motor DriversL298N ×6 + PCA9685 Servo Controller$2,500
+Battery System
+48V 30Ah Li-ion (2-3hr runtime, fast
+charge)
+$12,000
+Subtotal (Control & Sensing)$23,900
+成本拆解（一）：核心硬件
+
+ComponentSpecificationCost (HKD)
+5-Axis Robotic Arm
+Aluminum alloy, 900mm reach, 5×servo
+motors (20kg payload)
+$80,000
+Mobile Platform
+6-wheel chassis, suspension system,
+30°slope capability
+$30,000
+Spray Module
+Pneumatic spray gun + air compressor
+(adjustable flow)
+$15,000
+Structural Frame
+Aluminum extrusion frame, IP65
+enclosure
+$12,000
+Wiring & Connectors
+Industrial-grade cables, waterproof
+connectors
+$3,800
+Assembly & TestingLabor cost, calibration, quality control$4,000
+Subtotal (Mechanical)$144,800
+Total Hardware Cost$168,700
+成本拆解（二）：機械結構
+
+Perceptual Mapping
+Higher Quality
+Lower Quality
+Lower PriceHigher Price
+GeoX Painter
+進口機器人
+傳統人手
+
+Sales & Marketing Plan
+Target Customers (付費者):香港及大灣區中小型油漆裝修公司（200+ 家）、建築承包商
+End Users (使用者):油漆工人、工程項目經理
+Market Size:香港建築業年產值HK$3,000 億，油漆裝修佔8-10%（HK$240-300 億）
+Marketing Channels:HKSTP 展覽、建築業協會合作、行業展會、數碼營銷（LinkedIn、WeChat）
+
+Business Model（一）：收入結構
+核心收入：設備銷售
+定價：HK$250,000-300,000/台（包含基礎培訓8 小時+ 1 年保養）
+首年目標
+•銷售數量：15 台
+•總收入：HK$3,750,000-4,500,000
+•硬件成本：HK$169K ×15 = $2,535K
+•毛利率：約40-45%
+第二年目標
+•銷售數量：30 台
+•總收入：HK$7,500,000-9,000,000
+•規模效應降低成本10%
+•毛利率提升至50%
+附加服務收入
+•延長保養合約：HK$30,000/年（預估50% 客戶續約）
+•進階培訓課程：HK$8,000/人（技術員認證）
+•備用零件銷售：年均$20K/台（LIDAR、Servo 更換）
+
+Business Model（二）：市場策略
+客戶分類策略
+Tier 1：大型承包商（年均5+ 項目）
+•購買2-3 台設備
+•提供定制化培訓
+Tier 2：中小型裝修公司
+•購買1 台設備
+•標準培訓套餐
+競爭優勢
+•價格優勢：進口機器人1/4 價格
+•本地化服務：香港團隊即時支援
+•快速交付：訂單後4-6 週交貨
+•靈活付款：分期付款選項
+
+PhaseTimelineKey FeaturesExpected Outcomes
+Phase 1PrototypeQ1(M1-M3)
+• 基礎LIDAR 導航• 機械臂控制系
+統• 手動路徑規劃• 底盤組裝測試
+完成功能性原型，內部測試通過移
+動速度：0.5m/s定位精度：±5cm
+Phase 2AI IntegrationQ2(M4-M6)
+• YOLOv8 牆面辨識• 自主導航系統•
+超聲波感測器融合• 噴漆系統整合
+實現自動化操作牆面辨識準確率：
+85%自主導航成功率：80%
+Phase 3OptimizationQ3(M7-M9)
+• 智能品質監控• 材料用量優化• 障
+礙物迴避算法• IP65 防塵處理
+性能提升30%減少油漆浪費40%工
+作效率：150㎡/天
+Phase 4Pre-ProductionQ4(M10-M12)
+• 安全認證功能• 遠程監控系統•
+Beta 測試（5 家公司）• 培訓教材
+開發
+通過CE 認證Beta 測試滿意度
+>85%準備量產
+Development Timeline：Year 1 (2026)
+
+PhaseTimelineKey MilestonesExpected Outcomes
+Phase 5ProductionQ1(M13-M15)
+• 設立生產線（深圳）• 首批15 台
+生產• 建立售後服務團隊• 正式市場
+推出
+完成首批訂單交付建立3 人技術支
+援團隊收入：HK$7.5M
+Phase 6Market ExpansionQ2-Q3(M16-M21)
+• 參加建築業展會• 開發大灣區市場•
+客戶案例研究• 產品迭代（v2.0）
+累計銷售30 台市佔率達8-10%客
+戶滿意度>90%
+Phase 7Scale & OptimizeQ4(M22-M24)
+• 規模化生產（50 台/季）• 降低成
+本10%• 開發新功能模組• 申請更多
+專利
+年度總銷售：50 台年收入：
+HK$25M毛利率提升至70%
+Development Timeline：Year 2 (2027)
+
+Product Compliance & Safety
+Machine Directives
+•CE Marking:符合歐盟機械安全指令
+•ISO 10218:工業機器人安全標準
+•EMC Directive:電磁兼容性認證
+Trained Personnel
+•操作員培訓:8 小時基礎課程
+•技術員認證:40 小時進階維護課程
+•安全主任:工地安全監督培訓
+
+認證/文件責任方
+產品安全測試報告
+GeoX Painter + 第三方測試機構
+使用手冊與安全指引GeoX Painter 技術團隊
+定期維護記錄客戶方指定技術員
+工地風險評估客戶方項目經理+ 安全主任
+Product Compliance & Safety
+Required Certifications & Responsibilities
+
+Marketing Plan（一）：市場分析
+Why This Market?（外部機遇）
+•人手短缺：油漆工短缺15-20%，2027年缺40,000 技術工人
+•政策支持：政府推動建築科技創新（Construction 2.0）
+•市場規模：香港油漆裝修年產值HK$240-300 億
+•數碼轉型：傳統行業積極尋求自動化解決方案
+•客戶痛點：項目延誤、成本上升、質量不穩定
+Why Us?（內部優勢）
+•Domain Expertise:20年行業經驗，深刻理解客戶需求
+•Cost Leadership:進口機器人1/4 價格，打破高價壁壘
+•Technology Edge:AI + LIDAR 整合，市場首創智能品檢
+•Local Advantage:香港團隊即時支援，溝通無障礙
+•Speed to Market:12個月開發週期，快速響應市場
+
+Marketing Plan（二）：推廣策略
+Marketing Channels
+①直接銷售（B2B）
+•拜訪香港200+ 油漆裝修公司
+•提供免費現場Demo
+•ROI 計算工具協助決策
+②行業展會
+•建造業議會年度展覽
+•HKSTP 創科博覽
+•亞洲建築科技峰會
+③數碼營銷
+•LinkedIn 精準廣告
+•WeChat 行業社群
+•YouTube Demo 影片
+
+Join Our AI Revolution
+GeoX Painter：以創新科技推動傳統產業升級
+70%
+減少人力需求
+40%
+減少油漆浪費
+HK$250K-300K
+可負擔定價
+HKSTP SEED Programme Application • 2026
+
+Thank You!
+Questions & Discussion
+Team Member:
+Paul Fung • paul@geoxpainter.com
+CloofSiu• cloof@geoxpainter.com

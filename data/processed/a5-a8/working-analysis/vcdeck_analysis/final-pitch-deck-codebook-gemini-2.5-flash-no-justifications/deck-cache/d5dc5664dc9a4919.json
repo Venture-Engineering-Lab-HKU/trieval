@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40170,
+  "deck": {
+    "key": "d5dc5664dc9a4919",
+    "cohort": "3",
+    "team_id": "40",
+    "team_name": "PetPaw",
+    "version": "A5",
+    "file_title": "PetPaw_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/petpaw_2022katalyst-w5_1_lnxqsnkgk-uy2c-awbhc_059mutulcy.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PetPaw",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PetPaw offers a seamless solution for pet businesses, addressing the rapidly growing pet industry in Thailand, which is the 7th largest globally. The company provides a digital infrastructure to reduce costs and increase efficiency for pet businesses, focusing on pain points like supplier contact, order size, and inventory risks. Their service solutions include a B2B Catalogue & POS system, a PetPaw Commerce Fulfillment Service, a Franchise Store model, and an Online Marketplace service. PetPaw targets existing pet stores (vet and small pet shops) and prospective pet store owners, with a revenue model based on logistic margins, service fees, subscription fees, franchise fees, and product sale margins. The team, led by CEO Ken, has strong experience in the pet business and technology.",
+    "section_summaries": {
+      "problem": "Pet businesses face challenges with increasing competitiveness, requiring more time to contact suppliers, reduced negotiation power due to varied product orders, and inventory risks like out-of-stock or dead stock from managing many SKUs.",
+      "solution": "PetPaw offers a comprehensive service solution including a B2B Catalogue & POS system for managing stores and transactions, a Fulfillment Service (storage, supply chain software, pick & pack, shipping), a Franchise Store model for smart pet stores, and an Online Marketplace service to help brands distribute products and market them online.",
+      "customer": "PetPaw targets existing pet store owners (vet pet stores and small pet shops) who need better management systems, and prospective pet store owners (e.g., office workers who are pet lovers) looking for a complete, easy-to-start business operation. Personas highlight needs for easier operations, stock management, and business monitoring.",
+      "market": "The pet industry is fast-growing (18-20% YOY), driven by trends like urban living, LGBT, single households, small families, aging society, and the digital economy. Thailand is the 7th largest pet market globally at 50,000 M THB, with pet food (41%), pet hospital (29%), and pet accessories (19%) being the largest spending segments.",
+      "business_model": "PetPaw's revenue streams include logistic margins and service fees from its Fulfillment Service, subscription fees and product sale margins from its B2B Catalogue & POS, and franchise fees and product sale margins from its Franchise Store model.",
+      "traction": "The deck outlines a market entry strategy for subscriptions, offering a 3-month free trial and free shipping promotions. A business projection chart forecasts user growth for Vet Pet Stores, Pet Shop Stores, and Franchisee & Flagship Stores from Q4-22 to Q3-26, showing significant user acquisition.",
+      "competition": "",
+      "team": "The PetPaw team is led by Ken (CEO) with 15 years of pet business experience and strong networks. Key members include Cheer (Product Manager/UI/UX), Kao (Technical Lead), Nat (Business/Marketing), and Jean (Business/Marketing), bringing expertise in full-stack development, POS systems, retail, digital marketing, and e-commerce.",
+      "financials_ask": "The \"Business Projection\" chart (page 14) provides financial projections in terms of user growth, implying future revenue, but there is no explicit ask for funding."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 5,
+      "photo_count": 17,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck uses a pie chart to illustrate market spending segments and a bar chart to project business user growth over several quarters. Product screenshots of the B2B Catalogue & POS system are featured prominently across multiple pages. Various photos depict target customer demographics, existing pet stores, and the PetPaw franchise store model. The team section includes headshots of all key members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Segment By Pet' on page 3 is an illustration with percentages, not counted as a formal chart. The POS system appears as a screenshot on pages 6, 7, 8, 12, and 13."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:00.674Z"
+}

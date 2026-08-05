@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 17984,
+  "pair_key": "4b221edaa1907f18",
+  "analysis": {
+    "overall_change_summary": "The ATELO team expanded their pitch deck from 17 pages (1,200 words) in A5 to 24 pages (2,800 words) in A8, maintaining high readability. The business model evolved from a pure B2B model to a hybrid B2B subscription and B2C pay-per-portfolio model, increasing the registration fee from 60 THB to 90 THB per user per year and adding a 50 THB portfolio fee. This model shift expanded their Total Addressable Market (TAM) from 99M Baht in Thailand to a $206.04M USD (7,406M THB) market across ASEAN. The team added previously empty sections for Competition, detailing rivals like Power School, School Bright, and Next School, and Financials/Ask, requesting $42K in pre-seed funding from the TED Fund. Customer targeting shifted from general high school personas to a specific beachhead market of science schools and their affiliates. Traction details were updated from a general roadmap to include specific validation interviews at Princess Chulabhorn Science High School, Horwang, and Mater Dei. Additionally, the team added two academic advisors to support their core 7-member team.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added environmental impact (2,709 tons of carbon annually) and highlighted teachers' inability to track historical activity data, alongside the existing 438M Baht cost and student workload.",
+      "solution": "Shifted focus from a mobile app with basic workflows to a platform that enables teachers to analyze student activities and helps students generate standardized e-portfolios.",
+      "customer": "Refined target personas from general students, teachers, and directors to a specific beachhead market of Thailand science schools and affiliates, followed by provincial capital schools with over 200 students.",
+      "market": "Expanded TAM from 99M Baht in Thailand (based on 1,552 schools) to 7,406M THB ($206.04M USD) in ASEAN, incorporating school installation, student registration, and portfolio generation fees.",
+      "business_model": "Transitioned from a B2B model (40,000 THB installation + 60 THB registration fee) to a hybrid model: B2B (40,000 THB installation + 90 THB/user/year registration on a 3-year contract) and B2C (50 THB per generated portfolio for students).",
+      "traction": "Replaced the general 3-phase roadmap validation (which originally aimed to validate in 20 schools) with completed onsite validation interviews at Princess Chulabhorn Science High School, Horwang, and Mater Dei, while adjusting the 3-year roadmap to scale from 2 to 150 schools.",
+      "competition": "Added this section, positioning SAMA as a highly customizable, data-driven analytics platform compared to competitors Power School, School Bright, and Next School.",
+      "team": "Retained the 7-member core team led by CEO Chayangoorn Sonsena and CTO Phudis Tansakul, while adding academic advisors Asst. Prof. Piyawan Visessuvanapoom and Assoc. Prof. Atiwong Suchato.",
+      "financials_ask": "Added this section, seeking $42K in pre-seed funding from the TED Fund Thailand, broken down into team costs ($24K), marketing ($7.7K), operations ($4.9K), tech product ($4.1K), and UX/UI design ($1.3K)."
+    },
+    "visual_change_summary": "The deck's visual elements increased significantly, with text box cards rising from 24 to 44, screenshots from 11 to 15, photos from 10 to 14, and diagram flows doubling from 3 to 6. The team introduced 1 comparison matrix and increased chart/graph counts from 3 to 5, while removing 2 data tables and 1 infographic. The overall page composition shifted slightly, introducing 2 text-heavy pages while visual-heavy pages decreased from 11 to 10.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:14.659Z"
+}

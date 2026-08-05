@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28242,
+  "deck": {
+    "key": "3db6dc2805a18a72",
+    "cohort": "1",
+    "team_id": "33",
+    "team_name": "PlanIT",
+    "version": "A5",
+    "file_title": "PlanIT_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/planit_2021katalyst-w5_1falpuutwhkpnk7j5jp1yzndmc9xxqkbr.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PlanIT",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 620,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PlanIT offers a personalized trip planning service, aiming to reduce the 12 weeks travelers spend on planning. Their solution includes 1-minute planning, group itineraries, hyper-personalization, and 1-stop service, leveraging rule-based and ML-based recommendations. The revenue model is based on affiliate commissions from booking referrals for both individual products and full group tours. They target inbound tourists in Thailand, aged 35-55, who are busy group travelers. The team comprises experienced professionals in product, engineering, operations, and customer/partnership roles.",
+    "section_summaries": {
+      "problem": "Travelers spend an average of 12 weeks planning trips, leading to time constraints and dissatisfaction with generic options or the need to pay for services.",
+      "solution": "PlanIT provides a solution for personalized trip planning in one minute, offering group itineraries, hyper-personalization through rule-based and ML-based recommendations, and a 1-stop booking service.",
+      "customer": "The target customer persona is inbound tourists in Thailand, aged 35-55, who are busy, prefer scheduled activities, plan before booking, travel in groups, and are English-speaking.",
+      "market": "The primary market size for PlanIT (SOM) is estimated at 14 MUSD, derived from 2.4 BnUSD spending by inbound tourists fitting the persona, assuming an 8.4% market share and 7% affiliate commission.",
+      "business_model": "PlanIT's revenue model is based on booking referrals, earning affiliate commissions (4-10%) from service providers like Agoda, inbound/outbound operators, and other suppliers for individual products (FIT) and whole trip packages (Group Tour). Their go-to-market strategy involves share & referrals, partners, travel communities, and travel organizations.",
+      "traction": "Milestones include achieving 1k signup users and $1k income in 2021 (validation), targeting 60k users and $60k income in 2022 (launch), and 300k users and $300k income in 2023 (growth), with plans for UX/UI improvements, marketing, and exploring secondary markets.",
+      "competition": "",
+      "team": "The PlanIT team consists of Nitsawan Katerattanakul (Product & Analytics), Passakorn Hengprasert (Engineering), Natcha Katerattanakul (Operations), and Patana Nitipatanapanya (Customer / Partnership), bringing diverse experience from companies like Agoda, Accenture, LSEG, Ernst & Young, and with significant travel industry and social media presence.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 10,
+      "photo_count": 4,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 3,
+      "infographic_count": 4,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots demonstrating the user journey from interest selection to itinerary generation and booking. Infographics illustrate the problem, solution components, and go-to-market strategy. A nested circle chart effectively visualizes the market size (TAM, SAM, SOM). A comparison matrix highlights flexible pricing advantages. The team slide includes professional headshots and logos of previous employers.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Flexible Pricing' table was counted as a comparison matrix. Several pages combine text with icons, diagrams, and screenshots, leading to them being classified as infographics or visual-heavy."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:58:37.638Z"
+}

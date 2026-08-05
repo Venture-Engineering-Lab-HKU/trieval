@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34148,
+  "deck": {
+    "key": "44139a544c0dbc21",
+    "cohort": "4",
+    "team_id": "14",
+    "team_name": "FutureFund",
+    "version": "A5",
+    "file_title": "A5_014_Futurefund_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_014_futurefund_100823_1n9ylnem3co0ayz6olsow8obortwddmfx.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FutureFund",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "FutureFund proposes a web platform to connect investors with SMEs, addressing challenges like decreasing SME funding access, foreign capital penetration, and environmental initiative incentives. The platform offers globally verified ratings, facilitates fundraising, and fosters innovation. It aims to bridge the gap between investors and SMEs, allowing users to find opportunities, make money, and access reliable ratings. The business model includes free access for SMEs initially, followed by monthly subscriptions and transaction fees. Financial projections show positive NPV and IRR, with a payback period of 3.39 years, and outlines growth potential across short, medium, and long terms.",
+    "section_summaries": {
+      "problem": "SMEs face decreasing debt repayment ability and accessible funding, increased market penetration of foreign capital, and a lack of incentive forces for environmental initiatives like ESG and Net Zero goals.",
+      "solution": "FutureFund offers a web platform that connects investors with SMEs, providing globally verified ratings (FutureFund Rating) for informed investment decisions, facilitating SME fundraising, and fostering innovation. The platform allows users to find opportunities, make money, and access these ratings. App screenshots demonstrate project details, rating breakdowns (Business Model, Environment Conscious, Human Resource), and investor portfolio views.",
+      "customer": "The target customer persona is 'Uncle Daeng,' a 60-year-old Thai restaurant owner with a successful business but unable to secure traditional bank loans for expansion due to age and income documentation constraints. He seeks additional funding sources to enhance operations.",
+      "market": "The beachhead market is 'Small Enterprise' SMEs, defined by income not exceeding 50 million baht per year and employment of no more than 30 people. This market segment has the largest number of businesses lacking funding access, a substantial number of profitable businesses capable of paying for assistance, and diverse business types that the platform can support.",
+      "business_model": "The sales strategy involves offering free SME platform access for the first year to attract investors. After the first year, SMEs transition to an equity-based transaction model with a 1,099 Baht monthly subscription. An alternative End User model for SMEs with revenues below 50 million baht is 799 Baht monthly. FutureFund also charges transaction fees (1% for Reward Based, 1.5% for Equity Based investments) and includes a donation fee option.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of Kanwara Jitmat (Business, Global Investment Product Management, KKPS) and Teerapat Phengchuay (Design, Junior UX/UI Designer, Ignite Innovation Lab).",
+      "financials_ask": "The initial investment in the platform (Year 0) is ฿4,456,000.00. Financial projections show an NPV of ฿371,497.36 (at a 30% discount rate), an IRR of 32.61%, and a payback period of 3.39 years. User projections for both 'Reward Based' and 'Sustainable Business' models show consistent growth over 5 years, with detailed cash flow projections provided."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 5,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots (4 pages) demonstrating the platform's interface for SMEs and investors. Key visuals include a 'Pain Points' diagram, a sales strategy flow diagram, and multiple team and persona photos. Financial data is presented in structured tables, including user projections, cash flow, and investment results. Page 4 also includes screenshots of news articles related to market needs, which are not product screenshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The sales strategy diagram is counted as 1 core diagram, despite being shown with slight variations across three pages. News article screenshots on page 4 are not included in 'screenshot_count' as they are not product/UI screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:16.295Z"
+}

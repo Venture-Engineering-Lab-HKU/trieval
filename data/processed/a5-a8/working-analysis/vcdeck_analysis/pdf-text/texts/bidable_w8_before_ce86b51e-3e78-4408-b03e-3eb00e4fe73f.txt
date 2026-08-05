@@ -1,0 +1,249 @@
+Bidable
+The Table Bidding
+Application
+1
+Pitch video link :
+https://drive.google.com/file/d/1M6nqA
+VgQ6FskWjr-
+IXDDxOSLtlwGNEKC/view?usp=sharing
+
+An application that
+lets you reserve
+tables by Bidding
+Discover unique and
+trendy places
+Get a table anywhere,
+anytime
+Reach out and Connect
+with the right customers
+Maximize profits with
+limited seating
+CustomersRestaurants
+2
+
+Customer
+Persona
+Always looking for new
+experiences
+Restaurant owner
+Persona
+Expresses themselves with
+experiences they share with
+others
+Convenience and  Privilege
+orientated
+Give the best service to high value
+customers
+cannot expand but wants more
+revenue
+Constantly looking for ways to
+spread reputation
+Restaurants (Well established)
+Restaurants (New)
+Constantly enhancing  existing
+reputation
+Give the best service to early
+customer base
+Generatemore revenue from
+expanded customer base
+
+Customer
+Painpoint
+Restaurant
+Painpoint
+Change of plans due to
+individual circumstances
+Unable to reserve
+in time
+Connecting with the right
+people
+Don’twant to expand
+services , but want to
+generate more revenue
+Discoverability for
+business expansion
+Restaurants (Well established)
+Restaurants (New)
+
+Solution for
+Customer
+Solution for
+Restaurant
+Discover
+find your desired place
+easily
+Bid
+Easy to book
+Have fun
+Enjoy your experiences
+and share with others!
+Differentiate
+Help your diners make
+the right choice
+Maximize profits
+Gain more money while
+having serving same
+number of tables
+Serve the right people
+Active diners who will tell
+their friends what a blast
+they had and is willing to pay
+
+Players
+•Only solution that guarantees a
+table regardless of timing and
+reservation status
+•Only platform curated to target
+high end establishments
+Traditionalfirst come first
+serve reservations and
+mass restaurants only
+Only food
+ordering
+Only food
+discovery
+6
+
+Top down
+Bottom up
+Total millennial
+Market Value =280M THB (16K tables  x 1500 THB x 12 month)
+Willing to spend 10 -20% of meal
+costs for a table
+( approx. 1500THB )
+10% of tables are reserved last
+minute , 900tables per day ,
+across300 bars & restaurants
+Respondent avg. spending per
+meal at high end restaurant is
+5,000 –15,000 THB per meal
+Upper income
+300Kmillennial
+42% ofwhich goesto
+High end restaurant
+127K
+Potential usersmonthly
+Kasikorn, SCB , Krungsriresearch [1]
+Data from in-depth interviews conducted by Bidable [2]
+16K
+Serviceable reservations monthly
+
+1. In app bids
+80 Bidable : 20 restaurant
+Revenue sharing model
+8
+50THB for boosting listings
+per 7 days period
+If not bids occur on listing
+Listing BoostsSales, Bidding
+5% extra revenueshared asfee
+If listing leads to successful reservation
+
+Channels
+Own website contents , connecting users
+with information they are looking for
+Physical ads at selected places
+users frequent
+Restaurants : social media page and
+partners
+Exclusive membership clubs : exclusive
+deals for special members
+Partners
+
+RevenueProjection
+Growth of Full service , fine dining sector in TH extrapolated with growth of food services app rate [2]
+Revenue Model
+Y2023Y2024Y2025
+5%10%
+Bidding Fee (per txn)140,000,000147,420,000162,162,000
+Bidding Fee from boosted listings20%28,080,00029,484,00032.432,400
+Bidding Fee from non-boosting
+lists
+80.0%112,320,000117,936,000129,729,600
+boostedbut no bids fees468,000491,400540,540
+Rev share Biddable
+From boosted listings85%23,868,00025,061,40027,567,540
+From normallistings80%89,856,00094,348,800103,783,680
+Rev share Restaurant
+From boosted listings15%4,212,0004,422,0004,864,860
+From normallistings 20%24,464,00023,587,20025,945,920
+Total Rev share of Biddable14,192,000119,901,600131,891,760
+Total Rev share of Restaurant26,676,00028,009,80030,810,780
+Overall Total Rev share
+140,868,000147,911,400162,702,540
+114
+120
+132
+272831
+140
+148
+163
+0
+20
+40
+60
+80
+100
+120
+140
+160
+180
+Y2023 (MB)Y2024 (MB) YoY 5%Y2025 (MB) YoY 10%
+Total Rev share of Biddable(80-85%)Total Rev share of Restaurant (15-20%)
+Overall Total Rev share
+First year projected targets :
+•50% of last minute reservations at
+300 establishments
+•94K winning bids
+•18K boosted listings
+•1500 THB per winning bids
+163M THB 3rd year revenue
+
+Bidable Team
+CFOCEO & CTOCOOCDOCMO
+Sanphot
+Thiewprasertkul
+Nina
+Charusilawong
+Thitipha
+Sasing
+Aphinya
+Chokwareephorn
+Nipattha
+Parnkhow
+Extensive knowledge  and
+competency the field
+Access to AIS startup
+funding and resources
+Front end is completed,
+Back end waiting for
+implementation
+
+See Bidable in action!
+12
+access our walkthrough with this link :
+https://drive.google.com/file/d/1hoE7_mRO
+CY85weYyOPKItqOwUeAL_voJ/view?usp=sha
+ring
+
+Bidable
+The Table Bidding
+Application
+13
+Thank you
+
+14
+References
+•[1]
+•data from Kaskornresearch center study 2018, Siam Commercial Bank’s Economic Intelligence Center on Thai Millennial habits titled “iInsightinto capturing Gen Y consumers”,
+https://www.thairath.co.th/newspaper/columns/1618326
+•https://digital.library.tu.ac.th/tu_dc/frontend/Info/item/dc:177879
+•study conducted in 2021 by the Hong Kong trade and development council (HKTDC) on an undisclosed sample size
+•https://business.time.com/2012/08/15/why-gen-y-loves-restaurants-and-restaurants-love-them-even-more/
+[2]
+Focus group studies conducted in April 2021 by Bidable , remote interviews with 25 respondents targeting beach head market (5 initial interview for JUMP + 20 extra follow-up
+interviews)
+[3]
+Research into Thai restaurant sectors conducted by the Global ArgriculturalInsight network for USDA , 2021 , titled  “Food Service -Hotel Restaurant Institutional (Thailand) ”
+https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food%20Service%20-%20Hotel%20Restaurant%20Institutional_Bangkok_Thailand_09-30-
+2021.pdf

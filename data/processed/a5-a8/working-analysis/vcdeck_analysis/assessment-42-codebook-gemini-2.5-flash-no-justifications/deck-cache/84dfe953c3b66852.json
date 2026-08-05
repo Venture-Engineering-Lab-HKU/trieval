@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30955,
+  "deck": {
+    "key": "84dfe953c3b66852",
+    "cohort": "3",
+    "team_id": "74",
+    "team_name": "EVO (M.A.A.S TEC)",
+    "version": "A8",
+    "file_title": "Team EVO (M.A.A.S TEC)-cohort 3- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_3-_a8/team_evo_m.a.a.s_tec_-cohort_3-_a8_15fa1-ei0_wc6-frowv8w_hxp_9ebsckl.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "EVO (M.A.A.S TEC)",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "EVO (M.A.A.S TEC) offers a Fleet Management System to address high costs in logistics, such as admin staff, technology, and future EV customization. Their solution provides a paperless digital writing process, RPA & automation, and support for electric vehicles without high initial investment, starting at 699 baht/month/vehicle. The system includes route creation, monitoring, and auto-billing. They target the small and medium-sized roadway logistics market, especially companies transitioning to EVs. EVO has 9 customers, 600+ vehicles on their platform, and projects 9M THB in revenue by year-end 2022, seeking business partners for expansion.",
+    "section_summaries": {
+      "problem": "Logistics companies face tough competition and need to manage efficient costs, specifically high costs for admin staff, technology, and future EV customization.",
+      "solution": "EVO's Fleet Management System offers a digital, paperless process, RPA & automation, support for electric vehicles with free updates, and eliminates the need for high initial investment, with packages starting at 699 baht/month/vehicle. The system includes features for creating routes, monitoring trips, and auto-generating billing.",
+      "customer": "Key customers include ThaiBev, SCG Express, Thailand Post (Smartpost), and ITL, utilizing EVO's system for IOT Telematics, express logistics management, self-service parcel drop-off, and EV charging station management.",
+      "market": "The total roadway logistics market in Thailand is ~10 billion baht (23,657 companies), with small & medium-sized logistics accounting for ~5 billion baht (11,828 companies). EVO targets 1,000 companies (10,000 vehicles) by 2025, aiming for ~80 million baht from logistics companies adopting EVs or using their partners.",
+      "business_model": "EVO operates on a subscription model, providing its Fleet Management System for 699 Baht/Vehicle/month, Smart GPS Telematics for 299 Baht/Vehicle/month, and Charging Software Management for 799 Baht/Vehicle/month.",
+      "traction": "EVO has 9 customers and 600+ vehicles on its platform, with an average ticket size of 335K THB per customer. Current revenue as of July 2022 is 3M THB, with a projected year-end revenue of 9M THB in 2022.",
+      "competition": "The deck presents a comparison of shipping company prices and service durations from 2019-2022, showing various competitors like Thailand Post, Kerry Express, Flash Express, DHL, Lalamove, J&T Express, and CJ Logistics.",
+      "team": "EVO operates within an ecosystem of partners including THAIEV (EV import/sales/maintenance), SIKOR e-Business (battery pack/BMS), ITL (logistics services with EV bikes/vans/trucks), and TOPGEAR (electric motorcycle manufacturing).",
+      "financials_ask": "EVO is looking for business partners to expand its operations, offering a model profit sharing of 10% for logistic, retail, and warehouse businesses."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 11,
+      "photo_count": 14,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck heavily uses product screenshots to demonstrate the Fleet Management System's UI for route creation, monitoring, and billing. Several photos of electric trucks and various vehicle types illustrate the target market and product application. Market data is presented with a bar chart and a concentric circle diagram. Customer logos and detailed descriptions of their use cases provide strong social proof. The business model is clearly laid out with pricing cards, and an ecosystem diagram shows EVO's partnerships.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The concentric circles on page 10 were counted as a diagram. The numbered solution points on page 5 were not counted as text box cards. Small images within competitor ads on page 2 were counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:47:47.870Z"
+}

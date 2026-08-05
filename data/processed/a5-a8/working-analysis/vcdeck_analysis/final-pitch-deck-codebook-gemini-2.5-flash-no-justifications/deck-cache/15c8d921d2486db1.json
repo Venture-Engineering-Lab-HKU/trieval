@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 49492,
+  "deck": {
+    "key": "15c8d921d2486db1",
+    "cohort": "3",
+    "team_id": "18",
+    "team_name": "Gaorai",
+    "version": "A8",
+    "file_title": "A8_018_gaorai_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_018_gaorai_231022_1bk6w3vrz53obt04wrmi6ijvabmqhpf4n.pdf",
+    "page_count": "33",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Gaorai",
+    "version": "A8",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 5000,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Gaorai is Thailand's first drone hauling application for agricultural use, empowering precision farming in Southeast Asia. The platform connects farmers with drone services for spraying and data collection, addressing issues like climate change, insufficient funds, urbanization, and chemical abuse in agriculture. Gaorai aims to evolve into a full farm management solution by integrating satellite intelligence and expanding its services. The business model leverages a matching platform and an owned fleet, targeting new generation farmers, young smart farmers, and corporate clients. The company is currently fundraising 55 Million Baht for 17% equity to support its growth and roadmap.",
+    "section_summaries": {
+      "problem": "The world faces increasing population and agricultural consumption, leading to challenges like climate change affecting yields, insufficient funds for farmers, urbanization causing labor shortages, and chemical abuse damaging soil. The global food supply chain is experiencing massive disruptions, with rising food prices and acute hunger. In Thailand specifically, there's low efficiency, low technology adoption (only 6% of farmers), and an aging farming society.",
+      "solution": "Gaorai provides drone agricultural services and on-ground data collection via a matching platform and its own fleet, making new technology accessible for precision farming. The platform allows farmers to book services, select crops and chemicals, and manage bookings. For pilots, it enables accepting jobs and uploading data. The future vision includes integrating satellite intelligence for a full farm management solution and remote farming.",
+      "customer": "Gaorai targets \"New Generations of Farmers\" (middle-class, tech-savvy individuals & investors), \"Young Smart Farmers\" (existing and upcoming generations), and \"Corporate Clients\" (B2B). Customer personas for beachhead markets (Sugarcane and Palm Oil) are detailed, highlighting their age, land ownership, business approach, and key issues.",
+      "market": "The total addressable market (TAM) in SEA is estimated at $50B USD, with Thailand's TAM at $8.5B USD. The serviceable available market (SAM) is $30B USD, and the serviceable obtainable market (SOM) is $1.3B USD. Key opportunities include available technology and 8 million hectares of untouched cultivable land. Market segmentation covers Cassava, Sugarcane, Palm, Fruit Tree, and Cannabis farmers, detailing their end-user profiles, application needs, and benefits from Gaorai's services.",
+      "business_model": "Gaorai operates a matching platform connecting farmers and corporate farms with its own fleet of drones. The platform facilitates drone agricultural services (spraying) and data collection. Revenue is generated through these services, providing easy access to technology and data for R&D.",
+      "traction": "Gaorai has a finished MVP for farmers, drone pilots, agents, and admins, accessible via a web application. The company has implemented a \"Hybrid Strategy\" (online and offline) for customer acquisition, finding early adopters among small-medium newer generation farmers. Growth hacking findings indicate TikTok is more effective than Facebook for reaching early adopters, and the service demand is tied to crop cycles. A detailed timeline outlines future milestones, including satellite intelligence integration, IoT monitoring, and a full farm management software by Q3 2024.",
+      "competition": "The Thai Agritech Ecosystem is in an early stage, with most competitors being drone hardware distributors or platforms focused solely on sky data. Gaorai's competitive advantage lies in its know-how of operating agriculture services, on-ground data collection, and strong partnerships with satellite intelligence providers. It aims to merge the gap between problem identification (sky data) and solution application (drone services).",
+      "team": "The team consists of 9 core members: Matas Danielevicius (CEO), Dr. Korsak Towantakawanich (BDO), Sittinon Sukhaya (CTO, COO), Kastytis Kemezys (CFO), Kanpraechat Chuayjuljit (Business Development Manager), Thitipong Siriwat (Operations Manager), Phurichya Jirayutat (Junior Entrepreneur in Residence), Pitchakorn Chaisirithanya (Marketing Content Creator), and Ann Punyajaray (Graphic Designer). The team also includes 10+ Drone Pilots and Co-Pilots.",
+      "financials_ask": "Gaorai is seeking a new round of investment, asking for 55 Million Baht for 17% equity. Current investors are committed to co-investing in this round."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 20,
+      "photo_count": 9,
+      "decorative_photo_count": 25,
+      "diagram_flow_count": 4,
+      "infographic_count": 7,
+      "text_box_card_count": 29,
+      "visual_heavy_page_count": 22,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a consistent landscape and drone motif throughout. Key visuals include multiple app screenshots demonstrating the user journey for both farmers and pilots, infographics detailing global and local agricultural problems, and market size breakdowns. The team page presents clear headshots, and the competitive landscape is illustrated with an ecosystem map. Diagrams show the business model and a detailed product roadmap.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Large numbers presented as key data points (population, consumption increase) were counted as charts/graphs. The pervasive landscape/drone/farmer illustrations were counted as decorative photos on each page they appeared as a primary visual or background."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:07.410Z"
+}

@@ -1,0 +1,163 @@
+pair_id,team_name,cohort,actual_a8_deck_slot,ai_guessed_a8_deck_slot,ai_correct,ai_confidence_1to5,ai_confidence_label,human_guessed_a8_deck_slot,human_correct,ai_human_agree,ai_x_informational_1to7,human_x_informational_1to7,ai_x_logical_1to7,human_x_logical_1to7,ai_x_presentational_1to7,human_x_presentational_1to7,ai_x_overall_1to7,human_x_overall_1to7,ai_y_informational_1to7,human_y_informational_1to7,ai_y_logical_1to7,human_y_logical_1to7,ai_y_presentational_1to7,human_y_presentational_1to7,ai_y_overall_1to7,human_y_overall_1to7
+P001,Davoy Tech,1,X,X,true,3,Moderate,X,true,true,5,6,5,5,5,5,4,6,4,5,5,4,5,4,4,5
+P002,DC Globe,1,X,X,true,4,Confident,Y,false,false,4,5,4,5,4,3,4,4,4,5,4,5,4,4,3,4
+P003,DeepInvest,1,X,Y,false,3,Moderate,Y,false,true,4,6,4,5,5,4,3,5,4,6,4,5,5,4,4,5
+P004,Design XP,1,Y,Y,true,5,Very confident,X,false,false,4,5,4,4,4,4,4,4,5,6,4,4,3,3,3,3
+P005,Edsy,1,X,X,true,4,Confident,X,true,true,6,6,6,5,4,6,5,6,5,6,5,5,5,5,4,5
+P006,Envichain,1,X,Y,false,4,Confident,Y,false,true,4,6,4,5,4,6,4,6,4,6,4,5,4,7,4,6
+P007,Goconnext,1,X,X,true,5,Very confident,Y,false,false,6,7,4,3,3,1,4,2,5,7,4,3,4,2,4,2
+P008,GSF Robotics & AI,1,X,Y,false,3,Moderate,X,true,false,4,5,4,4,4,4,4,5,4,5,3,4,3,2,4,5
+P009,Hangles,1,Y,X,false,4,Confident,X,false,true,5,6,5,6,5,7,4,6,4,6,4,5,5,4,4,4
+P010,HIGHSKILL,1,Y,Y,true,5,Very confident,Y,true,true,4,3,4,4,5,2,4,3,4,5,4,5,4,3,4,4
+P011,JaitaladCoLtd,1,Y,Y,true,4,Confident,X,false,false,4,2,4,3,4,4,3,3,4,3,4,3,3,1,3,2
+P012,Kaspy,1,Y,X,false,4,Confident,X,false,true,4,6,4,5,5,5,4,6,5,6,3,6,2,5,3,4
+P013,Keenary,1,Y,Y,true,3,Moderate,Y,true,true,3,1,3,2,4,1,3,1,4,3,4,2,4,2,4,2
+P014,Lenkila,1,X,X,true,5,Very confident,X,true,true,5,4,4,3,5,4,4,4,5,3,5,2,5,3,4,4
+P015,LUMOS,1,Y,Y,true,4,Confident,Y,true,true,4,2,4,1,3,1,4,1,4,3,4,2,4,2,3,2
+P016,Mammon,1,Y,X,false,4,Confident,Y,true,false,3,3,4,4,4,2,2,2,4,4,4,5,4,3,4,3
+P017,MarvelousStudio,1,Y,Y,true,5,Very confident,Y,true,true,5,5,4,5,5,4,4,5,5,5,5,6,5,4,4,5
+P018,Myclass.me,1,Y,Y,true,5,Very confident,X,false,false,4,4,4,3,3,4,4,3,4,1,4,1,3,1,4,1
+P019,Nabsolute,1,Y,Y,true,5,Very confident,Y,true,true,4,5,4,5,4,3,4,4,5,6,4,6,4,4,4,5
+P020,Painted mind,1,Y,X,false,4,Confident,X,false,true,4,6,4,6,5,7,4,6,4,6,5,6,5,6,4,6
+P021,PlanIT,1,Y,Y,true,4,Confident,X,false,false,4,7,5,5,5,6,4,6,5,6,4,3,5,6,4,4
+P022,PRIMO,1,Y,Y,true,5,Very confident,Y,true,true,5,6,5,5,5,6,4,5,4,6,4,5,4,5,4,6
+P023,PUKA,1,X,X,true,4,Confident,Y,false,false,4,5,4,5,3,3,3,4,4,5,4,5,4,6,3,5
+P024,Q-Chang,1,X,X,true,4,Confident,X,true,true,4,6,5,6,5,6,4,6,4,6,5,5,5,6,4,5
+P025,SnapPink,1,X,Y,false,3,Moderate,Y,false,true,5,3,4,2,4,1,3,1,4,5,4,4,4,5,4,4
+P026,STUDATA,1,Y,X,false,3,Moderate,X,false,true,4,5,4,4,5,5,4,5,4,4,4,2,4,2,3,2
+P027,Studie,1,X,X,true,5,Very confident,X,true,true,4,5,4,6,4,7,3,6,1,1,1,1,3,1,1,1
+P028,TheOmelet,1,Y,Y,true,3,Moderate,Y,true,true,6,7,5,6,5,5,5,5,5,6,5,6,5,6,4,5
+P029,THE WISE EDUCATION,1,X,X,true,4,Confident,Y,false,false,4,6,4,6,4,5,4,5,4,7,4,6,4,6,3,5
+P030,Tistek,1,X,X,true,5,Very confident,X,true,true,4,5,4,6,4,5,3,6,4,5,4,3,4,5,3,6
+P031,WangDataMarket,1,X,X,true,4,Confident,Y,false,false,5,6,5,5,5,6,4,5,5,6,5,4,5,5,4,5
+P032,Wellfine Tech,1,X,X,true,3,Moderate,X,true,true,5,5,4,6,5,5,4,5,4,5,4,5,5,5,4,5
+P033,Whaleness application,1,X,X,true,5,Very confident,X,true,true,4,6,4,5,4,4,4,5,4,6,4,4,4,5,4,5
+P034,Yhudee,1,Y,Y,true,5,Very confident,X,false,false,4,6,4,6,4,7,3,6,4,5,4,5,4,5,3,5
+P035,YooHoo,1,X,X,true,4,Confident,Y,false,false,4,6,3,5,4,5,3,5,4,6,4,5,4,6,3,6
+P036,Lukthamdai,1,Y,Y,true,3,Moderate,Y,true,true,4,1,4,1,3,1,3,1,5,5,4,5,4,6,4,6
+P037,Nith,1,X,X,true,4,Confident,X,true,true,4,4,4,3,4,5,4,3,4,2,4,2,4,3,4,2
+P038,Thailand Freelance,1,X,X,true,4,Confident,X,true,true,4,5,4,4,4,3,3,4,4,3,4,2,3,3,4,3
+P039,TidTor Platform,1,Y,Y,true,3,Moderate,Y,true,true,4,6,4,6,4,4,4,6,5,6,4,5,4,4,3,6
+P040,21Lab,2,X,Y,false,3,Moderate,X,true,false,5,6,4,5,5,6,4,6,5,6,4,5,4,6,4,5
+P041,ABBY,2,X,Y,false,4,Confident,Y,false,true,4,5,5,4,5,5,4,4,4,5,4,4,5,6,4,5
+P042,BA BA BEARS,2,X,Y,false,3,Moderate,X,true,false,3,6,4,5,4,6,3,5,4,5,4,5,5,4,3,5
+P043,Bidable - AIS Product Team,2,X,X,true,5,Very confident,Y,false,false,5,6,4,6,4,4,3,6,4,6,4,5,5,5,4,4
+P044,Digital4Peace,2,X,X,true,4,Confident,Y,false,false,4,5,4,5,5,4,4,4,4,6,4,5,5,5,4,4
+P045,Fika & Sustainabilitie,2,X,X,true,3,Moderate,X,true,true,4,5,3,5,3,5,3,4,4,5,4,6,4,5,4,4
+P046,Food Busters,2,Y,Y,true,4,Confident,Y,true,true,4,5,4,6,5,5,4,6,5,6,4,5,5,4,4,5
+P047,GIFTINY,2,X,Y,false,3,Moderate,X,true,false,4,6,3,5,4,6,3,4,4,2,3,2,2,1,4,2
+P048,InDistinct,2,Y,Y,true,4,Confident,Y,true,true,4,4,4,5,4,4,4,4,5,6,4,5,4,4,4,5
+P049,Last Words,2,X,X,true,3,Moderate,X,true,true,4,5,4,4,4,5,3,5,4,5,4,4,4,4,3,4
+P050,LUNAR,2,Y,X,false,3,Moderate,Y,true,false,4,5,4,4,5,5,4,4,4,6,4,6,5,6,4,5
+P051,MERGE,2,X,X,true,5,Very confident,X,true,true,5,6,5,7,5,5,4,6,4,4,4,5,4,4,3,4
+P052,nicetynine,2,X,X,true,5,Very confident,X,true,true,5,5,4,4,4,7,4,6,5,4,5,4,4,6,5,5
+P053,Pingkaii,2,Y,Y,true,5,Very confident,Y,true,true,4,5,4,6,3,4,3,4,4,6,4,6,3,7,3,6
+P054,PuifAI,2,Y,Y,true,3,Moderate,Y,true,true,4,4,4,5,3,5,3,5,4,4,4,5,3,5,3,5
+P055,Quadoptical,2,Y,X,false,4,Confident,X,false,true,3,6,4,5,4,5,4,5,2,5,4,4,3,5,3,4
+P056,Rapiddle,2,Y,Y,true,5,Very confident,X,false,false,2,5,4,3,4,4,2,4,4,4,4,3,4,2,3,3
+P057,Room 32,2,Y,Y,true,5,Very confident,Y,true,true,4,5,4,4,4,4,4,4,4,5,4,5,5,5,3,5
+P058,SOPet,2,Y,Y,true,4,Confident,Y,true,true,5,6,4,4,4,5,5,5,5,5,4,6,5,5,4,5
+P059,Team Success,2,X,X,true,3,Moderate,X,true,true,4,5,4,4,4,4,4,4,5,4,4,4,3,4,4,4
+P060,Uprank,2,X,X,true,4,Confident,Y,false,false,3,4,3,3,3,2,3,3,3,4,4,4,4,4,2,4
+P061,VRMed,2,Y,X,false,2,Somewhat uncertain,X,false,true,4,6,4,6,4,6,4,5,4,6,4,5,4,5,3,5
+P062,Wang,2,Y,Y,true,5,Very confident,Y,true,true,4,1,4,1,3,1,3,1,5,6,5,4,4,5,4,5
+P063,Monoceros,2,Y,Y,true,5,Very confident,X,false,false,3,5,4,4,4,5,4,5,4,5,5,4,4,4,4,4
+P064,Aunjai IoT (อุ่นใจ IoT),2,X,X,true,5,Very confident,X,true,true,4,5,4,4,4,3,4,3,4,4,4,3,4,4,4,3
+P065,@WISE,2,X,X,true,4,Confident,Y,false,false,5,5,5,4,5,4,4,4,4,5,4,4,5,4,4,3
+P066,Advisable,3,X,X,true,3,Moderate,X,true,true,5,4,4,4,4,3,4,4,5,4,4,3,4,4,4,4
+P067,BACCOM,3,Y,Y,true,4,Confident,Y,true,true,4,5,5,5,5,6,4,4,5,5,4,5,4,6,4,5
+P068,BeautyBestFriends,3,Y,X,false,4,Confident,Y,true,false,4,4,5,5,4,3,4,5,4,5,4,5,4,5,4,5
+P069,Botio.io,3,Y,X,false,4,Confident,Y,true,false,4,5,4,5,4,4,4,5,3,6,4,4,4,5,4,5
+P070,Cleartoo,3,X,X,true,3,Moderate,X,true,true,5,5,5,6,4,5,4,5,4,5,4,6,5,5,4,4
+P071,Decarb,3,X,X,true,4,Confident,Y,false,false,4,5,4,5,4,5,4,5,4,6,4,4,4,5,3,5
+P072,Digix,3,Y,Y,true,5,Very confident,Y,true,true,4,6,4,6,4,5,4,5,4,5,4,6,4,5,3,6
+P073,Ecolotech,3,Y,Y,true,4,Confident,X,false,false,3,6,4,5,4,5,3,5,4,6,4,5,4,2,4,5
+P074,Energy of Thing,3,Y,X,false,3,Moderate,X,false,true,4,3,4,5,4,2,3,3,4,4,4,3,3,2,4,3
+P075,EVO (M.A.A.S TEC),3,X,X,true,4,Confident,X,true,true,4,4,4,4,4,3,4,4,5,3,4,3,4,4,4,4
+P076,Finddive,3,X,X,true,5,Very confident,X,true,true,5,4,5,4,4,3,4,4,4,4,4,4,4,3,4,4
+P077,FitSloth,3,X,X,true,3,Moderate,Y,false,false,5,5,4,4,4,6,4,5,5,4,5,4,4,5,4,4
+P078,FlowAccount - Mobile POS,3,Y,Y,true,3,Moderate,Y,true,true,4,4,4,5,4,4,4,5,4,4,5,5,5,6,4,5
+P079,FoodDee Delivery and Booking,3,Y,Y,true,4,Confident,Y,true,true,4,5,4,5,4,4,4,5,5,4,4,5,5,4,4,5
+P080,Gaorai,3,Y,Y,true,4,Confident,Y,true,true,4,6,5,5,5,7,4,6,4,6,4,6,5,7,4,6
+P081,GoTrekking,3,X,X,true,4,Confident,Y,false,false,5,6,4,5,4,4,3,6,4,6,5,6,4,6,4,6
+P082,HealthTAG,3,Y,Y,true,4,Confident,Y,true,true,5,6,4,6,4,5,4,6,5,5,4,6,4,6,4,6
+P083,Homie More,3,Y,Y,true,4,Confident,X,false,false,4,6,4,5,5,5,3,5,4,6,4,6,5,5,3,6
+P084,iFaem,3,Y,Y,true,5,Very confident,X,false,false,4,5,4,6,4,6,4,5,4,5,4,5,4,6,4,5
+P085,Iflowtech,3,Y,X,false,3,Moderate,X,false,true,5,5,4,6,4,4,4,5,5,5,4,4,3,5,3,4
+P086,Joy Ride Thailand,3,X,X,true,3,Moderate,Y,false,false,4,6,4,5,4,4,4,6,4,5,4,5,3,6,4,6
+P087,Keramos Technology,3,Y,Y,true,5,Very confident,Y,true,true,4,5,4,4,5,5,4,4,4,6,4,5,5,4,3,5
+P088,LEET CARBON,3,X,X,true,4,Confident,Y,false,false,5,6,4,5,4,4,4,5,5,5,4,6,4,5,4,5
+P089,LikeLaw,3,Y,X,false,4,Confident,X,false,true,4,4,4,5,4,5,4,4,4,4,4,5,4,4,4,4
+P090,LocoPack,3,Y,Y,true,5,Very confident,Y,true,true,4,4,4,5,3,4,3,5,5,5,5,5,4,6,4,6
+P091,Mooz,3,X,X,true,4,Confident,X,true,true,4,5,4,5,4,6,3,5,4,5,4,4,6,5,4,4
+P092,Nextate Technology,3,X,X,true,4,Confident,X,true,true,4,4,4,5,4,3,4,5,4,5,4,5,4,3,4,4
+P093,Oho Chat,3,X,Y,false,4,Confident,Y,false,true,5,7,4,3,5,3,4,4,5,7,4,6,4,5,4,6
+P094,OLDK,3,X,X,true,5,Very confident,X,true,true,6,5,6,6,5,4,5,5,5,5,6,3,6,4,4,4
+P095,Pacific 5,3,X,X,true,5,Very confident,X,true,true,4,6,4,5,4,4,3,6,4,5,4,4,4,5,3,4
+P096,PetPaw,3,X,X,true,4,Confident,X,true,true,4,6,4,5,5,4,4,5,4,6,4,5,4,4,4,4
+P097,ROLLBOX TEAM,3,X,X,true,4,Confident,X,true,true,4,7,4,4,3,3,3,2,3,2,4,2,2,1,2,2
+P098,Songholder,3,Y,X,false,4,Confident,X,false,true,4,4,4,3,3,5,4,4,4,1,4,1,3,1,3,1
+P099,SwagOn,3,Y,Y,true,4,Confident,X,false,false,5,6,5,6,5,7,4,7,5,6,4,6,5,7,4,6
+P100,Swoop Buddy,3,X,X,true,5,Very confident,X,true,true,4,5,5,5,5,3,4,5,5,5,4,4,4,3,4,4
+P101,Talk to PEACH,3,X,X,true,5,Very confident,Y,false,false,5,6,4,5,5,7,4,6,5,6,5,6,5,7,4,7
+P102,ThaiHand Massage,3,X,X,true,4,Confident,Y,false,false,5,6,4,4,5,5,4,4,4,6,5,4,5,5,4,5
+P103,The KPI Plus,3,X,X,true,3,Moderate,Y,false,false,4,5,4,3,4,1,3,2,4,4,4,4,3,1,3,3
+P104,Unizorn,3,X,X,true,4,Confident,Y,false,false,4,4,4,5,4,4,3,4,4,4,4,3,4,5,4,4
+P105,Volutist,3,Y,Y,true,4,Confident,X,false,false,4,5,4,4,3,5,3,4,4,5,3,4,3,5,3,4
+P106,Vulcan Coalition,3,X,X,true,5,Very confident,X,true,true,4,5,5,4,5,4,4,5,5,5,4,4,5,4,4,4
+P107,Wolf Spirit,3,X,X,true,3,Moderate,Y,false,false,5,5,4,5,4,3,4,5,5,5,4,5,4,3,4,5
+P108,Work@,3,Y,Y,true,3,Moderate,Y,true,true,4,4,4,3,3,2,3,3,4,4,3,3,3,2,4,4
+P109,Yakya™ (แยะหยะ) by Smart Environment,3,X,X,true,5,Very confident,Y,false,false,5,4,4,4,4,2,4,4,4,4,4,4,4,5,4,5
+P110,Young In Heart,3,Y,Y,true,4,Confident,Y,true,true,3,4,3,4,3,2,3,4,4,4,4,4,3,2,4,4
+P111,Athena,3,Y,Y,true,5,Very confident,Y,true,true,4,6,4,5,5,6,4,5,4,7,4,6,5,7,4,6
+P112,Avalon,3,X,X,true,4,Confident,X,true,true,3,5,3,5,3,3,2,5,4,4,3,4,4,2,4,4
+P113,EV,3,X,X,true,4,Confident,X,true,true,5,5,4,5,4,4,4,4,4,5,4,4,4,4,4,3
+P114,Aden,4,X,X,true,4,Confident,X,true,true,4,6,4,5,4,3,4,4,5,6,5,5,4,5,4,5
+P115,ArokaGO,4,X,X,true,5,Very confident,X,true,true,4,4,4,5,4,4,3,4,4,4,4,5,5,4,4,4
+P116,Artmosphere,4,X,X,true,5,Very confident,Y,false,false,4,5,4,5,4,4,4,5,4,5,4,5,4,4,4,4
+P117,ATELO,4,Y,Y,true,5,Very confident,Y,true,true,5,4,5,3,5,3,4,5,5,4,5,4,5,4,4,5
+P118,Berry,4,Y,Y,true,5,Very confident,Y,true,true,4,5,4,5,5,4,4,5,5,5,4,5,5,4,4,5
+P119,"Bio ink Co.,Ltd.",4,X,X,true,5,Very confident,Y,false,false,4,5,5,4,4,5,4,5,4,5,4,4,4,3,3,5
+P120,BKK Management Group,4,X,X,true,5,Very confident,X,true,true,5,5,4,4,5,3,3,5,4,4,4,3,5,4,4,4
+P121,Blue Oak,4,Y,Y,true,3,Moderate,Y,true,true,4,5,4,5,5,3,4,4,5,5,5,5,5,4,4,4
+P122,CERT+,4,X,X,true,5,Very confident,Y,false,false,4,5,4,4,4,4,4,5,3,5,4,4,3,2,3,5
+P123,Eyequila,4,Y,X,false,3,Moderate,X,false,true,4,5,4,5,4,5,4,4,5,5,4,5,4,5,4,4
+P124,Favpo,4,Y,Y,true,5,Very confident,Y,true,true,5,5,5,4,4,5,4,4,5,5,4,4,4,5,4,5
+P125,FutureFund,4,Y,Y,true,3,Moderate,Y,true,true,4,5,4,4,5,5,3,5,4,5,4,3,4,5,4,5
+P126,Fuzik Connex,4,X,X,true,3,Moderate,Y,false,false,4,2,4,3,5,2,4,3,4,4,3,4,3,2,3,3
+P127,GATI Team,4,X,X,true,4,Confident,X,true,true,4,3,4,5,5,3,4,3,4,4,5,4,4,3,4,3
+P128,Geerang,4,X,Y,false,3,Moderate,Y,false,true,3,5,3,4,4,3,3,4,3,5,4,4,3,5,3,5
+P129,Global R&D,4,Y,Y,true,5,Very confident,Y,true,true,3,5,4,5,4,4,3,5,5,5,4,5,3,4,4,5
+P130,Greennex,4,Y,Y,true,5,Very confident,Y,true,true,4,5,5,4,4,3,4,4,4,5,4,4,4,3,4,4
+P131,HEKA (ThaiFit),4,X,X,true,4,Confident,Y,false,false,4,4,4,3,4,2,3,3,4,4,4,4,4,3,4,4
+P132,Hospify,4,X,X,true,4,Confident,Y,false,false,5,6,4,5,4,7,4,6,4,5,4,6,5,7,4,7
+P133,Jaifull by NEXEP Health Solutions,4,Y,Y,true,4,Confident,Y,true,true,5,6,4,5,4,6,4,5,5,6,4,5,4,6,4,5
+P134,Kaona application,4,Y,X,false,4,Confident,Y,true,false,3,5,4,5,5,3,3,5,4,4,3,4,4,3,3,5
+P135,Keen Profile,4,X,X,true,5,Very confident,X,true,true,4,4,4,3,4,2,4,3,4,4,4,3,3,2,4,3
+P136,Link Together,4,Y,Y,true,3,Moderate,X,false,false,5,4,4,5,4,5,4,5,4,5,4,5,4,1,4,4
+P137,Meya,4,Y,Y,true,4,Confident,Y,true,true,4,5,4,4,3,1,4,2,4,5,4,4,4,4,4,4
+P138,Modgut,4,Y,Y,true,4,Confident,Y,true,true,4,5,4,5,4,4,4,4,5,5,4,5,4,3,4,5
+P139,MorOnline,4,X,Y,false,3,Moderate,Y,false,true,5,4,4,4,4,3,4,4,5,4,4,4,4,3,4,4
+P140,Orderkub,4,X,X,true,5,Very confident,X,true,true,5,4,5,4,5,4,4,4,4,2,4,2,5,4,4,4
+P141,OsseoLabs,4,Y,Y,true,4,Confident,Y,true,true,5,4,4,4,5,2,4,3,5,4,4,4,5,2,5,3
+P142,PAC MAN,4,X,X,true,5,Very confident,X,true,true,5,3,4,5,4,3,4,4,5,4,4,4,4,3,4,3
+P143,PairCare,4,X,Y,false,4,Confident,Y,false,true,4,4,4,5,4,2,4,3,5,6,4,5,5,6,4,5
+P144,Planet C,4,X,Y,false,3,Moderate,Y,false,true,4,5,4,4,5,5,4,4,4,5,4,4,5,5,3,4
+P145,Plant Origin,4,X,Y,false,3,Moderate,Y,false,true,4,6,4,5,4,4,4,5,4,6,4,5,5,6,4,6
+P146,PolarBear100X,4,X,X,true,4,Confident,X,true,true,4,5,4,5,3,4,3,5,4,5,3,5,3,4,3,4
+P147,PreceptorAI,4,X,X,true,4,Confident,X,true,true,5,5,4,5,4,3,5,4,5,5,4,5,4,4,4,4
+P148,Remotion,4,Y,Y,true,4,Confident,X,false,false,4,6,4,5,3,6,3,5,5,6,4,3,3,4,3,5
+P149,Roller Truck,4,Y,X,false,5,Very confident,Y,true,false,4,4,4,4,5,2,4,4,4,4,4,4,4,2,3,5
+P150,S C M Technologies,4,X,X,true,5,Very confident,X,true,true,5,6,4,5,4,4,3,4,4,6,4,5,4,3,4,4
+P151,S2S Selected,4,Y,X,false,4,Confident,Y,true,false,4,4,4,3,3,1,3,2,4,4,4,3,3,3,3,4
+P152,SABLE,4,X,Y,false,3,Moderate,Y,false,true,4,5,4,4,4,4,3,5,4,5,4,5,4,4,4,5
+P153,SATI,4,Y,Y,true,4,Confident,Y,true,true,4,6,5,5,5,4,4,2,4,6,4,5,5,5,3,4
+P154,Sense Info Tech,4,Y,Y,true,5,Very confident,Y,true,true,3,6,4,5,5,4,3,3,4,6,4,5,4,4,3,5
+P155,Simply Creation,4,Y,X,false,4,Confident,Y,true,false,4,4,4,6,4,1,3,3,5,4,4,6,4,1,4,3
+P156,SMART SENSE,4,Y,Y,true,4,Confident,Y,true,true,5,5,4,5,4,4,4,5,4,4,5,5,4,4,4,5
+P157,Talent Wizard,4,X,X,true,4,Confident,X,true,true,4,6,4,6,4,7,4,7,4,6,4,6,5,7,4,6
+P158,Tambaan.co,4,X,X,true,4,Confident,X,true,true,5,6,5,5,5,5,4,5,5,5,4,4,4,3,4,3
+P159,UNWRAP,4,Y,Y,true,4,Confident,Y,true,true,4,6,5,5,5,6,4,5,4,6,4,5,5,6,4,6
+P160,View Passion,4,X,Y,false,5,Very confident,Y,false,true,4,6,5,5,5,6,4,4,5,6,5,5,5,6,4,5
+P161,Wake Up Waste,4,Y,Y,true,4,Confident,Y,true,true,6,5,6,6,5,5,5,4,6,5,5,6,5,5,5,5
+P162,Wellios,4,Y,X,false,3,Moderate,X,false,true,4,6,4,5,4,5,4,5,4,4,4,5,5,4,4,4

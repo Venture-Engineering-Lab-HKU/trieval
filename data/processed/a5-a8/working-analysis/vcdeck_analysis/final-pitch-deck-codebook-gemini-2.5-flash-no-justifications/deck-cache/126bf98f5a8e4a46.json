@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35683,
+  "deck": {
+    "key": "126bf98f5a8e4a46",
+    "cohort": "1",
+    "team_id": "28",
+    "team_name": "Nabsolute",
+    "version": "A8",
+    "file_title": "[x] - Puttimon - A8_028_Nabsolute_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_puttimon_-_a8_028_nabsolute_090521_1xxry8fo7te_rgffivq6gzi7xcoeozpdn.pdf",
+    "page_count": "29",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Nabsolute",
+    "version": "A8",
+    "page_count_observed": 29,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2300,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Nabsolute presents a new delivery platform as a drug booster, aiming to solve issues like bad permeability, stability, and side effects in existing medicines. Their Bio-Booster 'Nanogel' offers a simple, stable, and effective solution for drug delivery, reducing drug loss and improving cellular uptake. The company targets early adopters in beauty & skin care and early majority in chemotherapy medicine, with a focus on the Thai premium beauty and skincare market initially. They outline a business model involving direct sales, distributors, and partnerships with pharmaceutical companies, with a clear revenue forecast and fundraising strategy. The team comprises experienced scientists and business professionals, supported by advisors and a network of partners.",
+    "section_summaries": {
+      "problem": "Existing medicines suffer from significant drug loss (72%), bad permeability, and stability, leading to side effects and high costs for alternative treatments. This results in substantial drug waste and unwanted effects, costing billions annually.",
+      "solution": "Nabsolute offers a 'Bio-Booster' delivery platform using nano-modification of biopolymers to protect active ingredients, improve cellular uptake, permeability, and stability. This 'Nanogel' is a simple, one-component, stable solution that enhances drug efficacy and reduces toxicity across various applications, including pharmaceuticals, food, and cosmetics.",
+      "customer": "Early adopters are identified in beauty & skin care, seeking to improve product efficacy and stability. The early majority includes chemotherapy patients suffering from side effects and high costs, and rheumatoid arthritis patients. Personas include research-based companies, premium goods sellers, and RA patients needing better treatment outcomes.",
+      "market": "The market includes Pharmaceutical & Medical Device ($1.92T), Food & Beverage ($102B), and Global Skin Care ($139B). The beachhead market is the Thai Premium Beauty & Skincare market ($1.8M SOM), with a larger global TAM of $27.8B. Significant patient populations exist for chemotherapy (9.8M in 2018) and rheumatoid arthritis (20.0M in 2017).",
+      "business_model": "Nabsolute plans direct B2B sales and utilizes distributors like BJC and Iwase Cosfa for market reach. Revenue models include licensing fees after in vitro/animal/clinical proven stages, and medicine sales after FDA approval. Development duration for products is 4-7 years, with revenue generation starting 6 months to 7 years out. They also outline models for partnership and profit sharing.",
+      "traction": "Preliminary results show improved performance across various applications: 1.2x toxicity reduction and 2.7x efficacy increase for conventional chemotherapy, 3x toxicity reduction for immunotherapy, 1.5x absorption for whey protein, 1.2x efficacy for FGF, 100x solubility for curcumin, and 11x penetration for Vit C. Milestones include skincare product launch in 2021 ($48k revenue) and medical product licensing by 2025-2026.",
+      "competition": "The solution addresses the shortcomings of existing delivery platforms, which are often complex, require special tools, and are unstable. The go-to-market strategy involves partnering with major drug companies (e.g., Pfizer, Roche, Johnson & Johnson, AstraZeneca) that invest heavily in R&D and licensing to improve their product pipelines.",
+      "team": "The team consists of a CMO (Asst. Prof. Jittima), CEO (Porkaew Puttimon), COO (Karn Phountong), CFO (Tanach), and a broader team of 10+ scientists, pharmacists, researchers, and marketers. Advisors include Qian Wang (distinguished professor) and Gana Naik (corporate strategy expert). The company also lists numerous clients, business partners, research institutions, legal support, and accelerator/government benefits.",
+      "financials_ask": "The company seeks to raise $500k for their Conventional Chemotherapy R&D Project. Revenue forecasts show a progression from $0.2M (Founded) to $2M (Sustainable), $30M (Growth), and $500M (S curve) by 2030, with a goal of 1% market share in TH/Global for finished product sales ($3M/year)."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 9,
+      "screenshot_count": 0,
+      "photo_count": 22,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 13,
+      "infographic_count": 3,
+      "text_box_card_count": 62,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of team members, product applications, and patient scenarios. It effectively uses charts and graphs to present market data, revenue forecasts, and scientific results, including bar charts for efficacy and solubility, and a pie chart for drug loss. Diagrams, such as Venn diagrams for market segmentation and timelines for milestones, clearly illustrate complex information and strategic plans. The use of text box cards helps organize key information and pain points.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on the title page and executive summary were counted as decorative photos. The 'Project outcome' page's ribbon was also counted as decorative. The 'Partner' page (P27) with many logos was counted as a visual-heavy page, but individual logos were not counted as photos due to their high number and small size, instead contributing to the overall visual density."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:58:23.424Z"
+}

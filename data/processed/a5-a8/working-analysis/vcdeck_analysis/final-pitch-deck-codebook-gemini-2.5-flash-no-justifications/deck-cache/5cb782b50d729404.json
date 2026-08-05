@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24294,
+  "deck": {
+    "key": "5cb782b50d729404",
+    "cohort": "3",
+    "team_id": "61",
+    "team_name": "Young In Heart Topia Social Business Company Limited",
+    "version": "A5",
+    "file_title": "Copy of A5_061_YoungInHeart_100222.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_061_younginheart_100222_1aayk4i_zwwaqowke2suu_xqvqx-7b1eg.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "WeWake Tech",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "WeWake Tech offers mental technology for working people to manage chronic stress systematically. It's an active learning platform that transforms concentration into soft assets and digital tokens. The technology focuses on subconscious awareness, differentiating it from competitors like Muse and Headspace. The solution involves an IOT device (WeWakeband) to detect pulse rates and an application for AI processing, performance display, concentration calculation, and a challenge/reward system. The business targets health tech and fintech verticals, with a freemium model and plans for digital tokens and cryptocurrency.",
+    "section_summaries": {
+      "problem": "The problem stems from co-founder's direct experience with chronic stress, mind and body exhaustion, and mental health issues due to long years of working hard. It also highlights the difficulties in meditation practice due to a lack of know-how, motivation, and discipline, leading to insufficient outcomes.",
+      "solution": "WeWake Tech's solution is an innovation based on neuroscience, identifying serotonin release during subconscious meditation. It comprises the WeWakeband IOT device to detect pulse rates and an application for AI processing, performance display, subconscious concentration calculation, and transforming soft assets into digital tokens with challenge and reward functions. The technology aims to improve wellness by focusing on subconscious awareness, encouraging effective and consistent practice for tranquility and happiness.",
+      "customer": "Target customers include a group of people trying to improve their wellness life, those in meditation practicing trends, and working people facing depressive issues. The B2C market is segmented into general people and personas, while the B2B market targets companies.",
+      "market": "The total addressable market (TAM) is calculated for both B2C and B2B segments. For B2C, it's estimated at 4,000 customers from general outreach and 66,000 personas based on interviews. For B2B, one-third of target companies are considered TAM. The deck projects business growth and market value for B2C (general people and personas) and B2B over three years.",
+      "business_model": "The revenue model includes selling the WeWake IOT device with a user ID to personas who don't have a smartwatch. A freemium mode is offered, with two kinds of premium subscriptions: one for smartwatch owners and another for those interested in Challenge & Reward features and future DEFI investment opportunities.",
+      "traction": "Traction is presented through projected business growth over three years for B2C and B2B markets, including estimated customer numbers and market value. Milestones include WeWake Tech credit creation in the 1st year, WeWake digital token creation in the 3rd year, and making WeWake cryptocurrency trustworthy and practical in Fintech by the 5th year.",
+      "competition": "",
+      "team": "The WeWake team includes Sermsak Kongyoo (Co-founder & CEO) with a background in police studies and management, Monkarn Dhanajira (Co-founder & CPO) with experience in mass media, meditation instruction, and business investment, and Tanakorn Singpolngam (Partner & CTO) with an M. Eng. in Applied Electronics and expertise in computer science and electrical circuit development.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 7,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 35,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck heavily uses flow diagrams with connected text boxes to explain concepts like the initiative idea, problem causes, and solution components across multiple slides (P2, P3, P4, P5, P6). A product photo of the WeWakeband device and a screenshot of its application are shown on P5. Team member headshots are provided on P13. Several pages (P7, P8, P9, P10, P11, P12) feature structured data tables for market analysis, growth projections, revenue models, and project plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text boxes within flow diagrams were counted as both text_box_card_count and contributing to diagram_flow_count. The eye logo is considered part of the template, not a decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:58.431Z"
+}

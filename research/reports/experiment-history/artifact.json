@@ -1,0 +1,1992 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Trieval experiment history and evidence audit",
+    "description": "Canonical history of recovered Trieval research activities, results, limitations, and evidence status.",
+    "generatedAt": "2026-08-05T00:00:00.000Z",
+    "cards": [
+      {
+        "id": "total-activities",
+        "dataset": "headline",
+        "description": "Separately planned, executed, or audit-relevant activities in the canonical register.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Recovered research activities",
+            "field": "total_activities",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "completed-activities",
+        "dataset": "headline",
+        "description": "Activities marked complete or complete_with_caveats; caveats still govern interpretation.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Completed activities",
+            "field": "completed_activities",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "unresolved-activities",
+        "dataset": "headline",
+        "description": "Protocols not yet run and activities whose intended design did not complete.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Planned, partial, or blocked",
+            "field": "unresolved_activities",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "invalidated-activities",
+        "dataset": "headline",
+        "description": "Structurally completed activity whose findings failed a later quality audit.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Invalidated outputs",
+            "field": "invalidated_activities",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "evidence-files",
+        "dataset": "headline",
+        "description": "Reviewed plans, summaries, aggregate tables, and audit outputs retained under study evidence directories.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Curated evidence files",
+            "field": "evidence_files",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "artifact-files",
+        "dataset": "headline",
+        "description": "Research code, evidence, full reports, literature, structured source data, processed data, exports, and archived documentation.",
+        "sourceId": "experiment-register",
+        "metrics": [
+          {
+            "label": "Tracked research artifacts",
+            "field": "artifact_files",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "activities-by-era",
+        "title": "Recovered research activities by era",
+        "subtitle": "The July model-reliability suite contains the largest share of separately tracked runs and analyses.",
+        "type": "bar",
+        "dataset": "era_summary",
+        "sourceId": "experiment-register",
+        "encodings": {
+          "x": {
+            "field": "era",
+            "type": "ordinal",
+            "label": "Research era"
+          },
+          "y": {
+            "field": "activities",
+            "type": "quantitative",
+            "label": "Activities",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "activities",
+              "type": "quantitative",
+              "label": "Activities",
+              "format": "number"
+            },
+            {
+              "field": "completed",
+              "type": "quantitative",
+              "label": "Completed",
+              "format": "number"
+            },
+            {
+              "field": "unresolved",
+              "type": "quantitative",
+              "label": "Planned/partial/blocked",
+              "format": "number"
+            },
+            {
+              "field": "invalidated",
+              "type": "quantitative",
+              "label": "Invalidated",
+              "format": "number"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "era-summary-table-definition",
+        "title": "Recovered activities and status by era",
+        "dataset": "era_summary",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "order",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "order",
+            "label": "Order",
+            "type": "number"
+          },
+          {
+            "field": "era",
+            "label": "Research era",
+            "type": "text"
+          },
+          {
+            "field": "activities",
+            "label": "Activities",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "unresolved",
+            "label": "Planned/partial/blocked",
+            "type": "number"
+          },
+          {
+            "field": "invalidated",
+            "label": "Invalidated",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "foundation-table",
+        "title": "Dataset construction and foundational studies",
+        "dataset": "foundation_rows",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "date",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "field": "name",
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "field": "type",
+            "label": "Type",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "sample",
+            "label": "Sample/design size",
+            "type": "text"
+          },
+          {
+            "field": "planned",
+            "label": "Planned",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "result",
+            "label": "Key result",
+            "type": "text"
+          },
+          {
+            "field": "limitation",
+            "label": "Material limitation",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "a5a8-table",
+        "title": "A5/A8 coding and calibration",
+        "dataset": "a5a8_rows",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "date",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "field": "name",
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "field": "type",
+            "label": "Type",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "sample",
+            "label": "Sample/design size",
+            "type": "text"
+          },
+          {
+            "field": "planned",
+            "label": "Planned",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "result",
+            "label": "Key result",
+            "type": "text"
+          },
+          {
+            "field": "limitation",
+            "label": "Material limitation",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "model-table",
+        "title": "Model reliability and sensitivity",
+        "dataset": "model_rows",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "date",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "field": "name",
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "field": "type",
+            "label": "Type",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "sample",
+            "label": "Sample/design size",
+            "type": "text"
+          },
+          {
+            "field": "planned",
+            "label": "Planned",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "result",
+            "label": "Key result",
+            "type": "text"
+          },
+          {
+            "field": "limitation",
+            "label": "Material limitation",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "cohort-table",
+        "title": "Cohort scale evaluation and provenance",
+        "dataset": "cohort_rows",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "date",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "field": "name",
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "field": "type",
+            "label": "Type",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "sample",
+            "label": "Sample/design size",
+            "type": "text"
+          },
+          {
+            "field": "planned",
+            "label": "Planned",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "result",
+            "label": "Key result",
+            "type": "text"
+          },
+          {
+            "field": "limitation",
+            "label": "Material limitation",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "blind-table",
+        "title": "Desktop blind-review study",
+        "dataset": "blind_rows",
+        "sourceId": "experiment-register",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "date",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "id",
+            "label": "ID",
+            "type": "text"
+          },
+          {
+            "field": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "field": "name",
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "field": "type",
+            "label": "Type",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "sample",
+            "label": "Sample/design size",
+            "type": "text"
+          },
+          {
+            "field": "planned",
+            "label": "Planned",
+            "type": "number"
+          },
+          {
+            "field": "completed",
+            "label": "Completed",
+            "type": "number"
+          },
+          {
+            "field": "result",
+            "label": "Key result",
+            "type": "text"
+          },
+          {
+            "field": "limitation",
+            "label": "Material limitation",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "experiment-register",
+        "label": "Canonical Trieval experiment register",
+        "path": "research/catalog/experiments.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('research/catalog/experiments.json') ORDER BY date, id",
+          "description": "Load the validated experiment records in chronological order; the catalog builder derives the displayed counts and era groupings from these rows.",
+          "tables_used": [
+            "research/catalog/experiments.json"
+          ],
+          "filters": [
+            "Includes empirical runs, pilots, smoke/compatibility tests, deterministic proxies, audits, and derived analyses found in the surviving Trieval workspaces.",
+            "Excludes product QA, ordinary application tests, and literature-only documents from the experiment count."
+          ],
+          "metric_definitions": [
+            "Activity count: one separately planned, executed, or audit-relevant run or analysis unit represented by a stable catalog ID.",
+            "Completed count: records with status complete or complete_with_caveats.",
+            "Unresolved count: records with status planned, partial, or blocked.",
+            "Invalidated count: structurally completed outputs that a later quality audit determined must not be used as valid findings."
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "layout": "full",
+        "body": "# Trieval experiment history and evidence audit"
+      },
+      {
+        "id": "technical-summary",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "experiment-register",
+        "body": "## The experiments survived, but their evidentiary strength is uneven\n\nThe recovery identified **102 research activities** across five eras, **192 curated evidence files**, and **3259 tracked research artifacts**. The recovered foundation now includes the early PDF audits, source acquisition, paired-deck codebooks, the 500-record manual multi-model pilot, and official blind-dataset construction. The strongest controlled body is the July reliability suite. The most serious exception is the 39-team cohort archive: it completed structurally but is **invalidated as an independent three-judge result** because the audit found copied rationales and implausibly low judge independence."
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "layout": "full",
+        "cardIds": [
+          "total-activities",
+          "completed-activities",
+          "unresolved-activities",
+          "invalidated-activities",
+          "evidence-files",
+          "artifact-files"
+        ]
+      },
+      {
+        "id": "key-findings",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "experiment-register",
+        "body": "## Three findings govern what we can do next\n\n1. **Model and design choices materially move scores.** In the matched July synthesis, the largest reported sensitivities included readable-text removal (19.44 points), risk persona (15.40), model (8.69), prompt (7.66), memory (5.87), rubric mode (5.83), and judge identity (5.10).\n2. **Classification and trait scoring are different capabilities.** In the 162-pair desktop study, the AI classified the improved deck correctly 77.8% of the time, but exact 1–7 trait-score agreement with the single human was only 25.6–28.7%, with correlations of 0.198–0.376 and strong AI score compression.\n3. **Completeness is not validity.** The 39-team cohort produced every expected structural record, yet its independent audit found identical judge rationales and slide references across all 1,014 judge triplets. Those scores must not be used as final independent-panel findings."
+      },
+      {
+        "id": "era-summary-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## The work progressed through five distinct research eras\n\nThe eras below separate source construction and early scientific coding from calibration prototypes, the finalized sensitivity suite, cohort-scale execution, and desktop blind review."
+      },
+      {
+        "id": "era-chart-block",
+        "type": "chart",
+        "layout": "full",
+        "chartId": "activities-by-era"
+      },
+      {
+        "id": "era-summary-table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "era-summary-table-definition"
+      },
+      {
+        "id": "foundation-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## The foundational work is part of the scientific record\n\nThis era contains the 744-file extraction audits, roster and Drive acquisition audits, Gemini direct-PDF and codebook runs, the completed 159-team merge, the 500-record five-model pilot, workbook reconciliation, and both blind-dataset builds. Dataset construction failures and repair paths remain visible because they directly constrain every later result."
+      },
+      {
+        "id": "foundation-table-block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "foundation-table"
+      },
+      {
+        "id": "a5-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Early coding established feasibility, not production validity\n\nManual coding, deterministic proxies, and small live tests explored version sensitivity, judge differentiation, score health, provider behavior, and direct-PDF evaluation. Proxy and derived runs are labeled so they cannot be mistaken for live-model validation."
+      },
+      {
+        "id": "a5-table-block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "a5a8-table"
+      },
+      {
+        "id": "model-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## The July suite is the core reliability evidence\n\nThis era contains the shared five-model baselines and controlled checks for prompt, persona, memory, PDF representation, counterfactual evidence, rubric independence, and model tier."
+      },
+      {
+        "id": "model-table-block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "model-table"
+      },
+      {
+        "id": "cohort-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## The cohort batch is preserved as an invalidated run, not erased\n\nThe batch remains important evidence about a pipeline failure. Its aggregate scores are retained for forensic traceability but are explicitly barred from use as valid independent three-judge results."
+      },
+      {
+        "id": "cohort-table-block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "cohort-table"
+      },
+      {
+        "id": "blind-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## The desktop study validated execution and classification, while exposing score mismatch\n\nThe runner completed 1,458 tasks without retry, but the study design has one human, one model/prompt/persona configuration, and one repeat. A crossed replication is required before generalizing."
+      },
+      {
+        "id": "blind-table-block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "blind-table"
+      },
+      {
+        "id": "scope-method",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "experiment-register",
+        "body": "## Scope and reconstruction method\n\nAn **activity** is a separately planned, executed, dataset-defining, or audit-relevant unit with surviving code or evidence. The inventory includes dataset construction, source audits, live experiments, benchmarks, pilots, smoke/compatibility tests, deterministic proxies, preparation, and derived analyses. Product QA and literature-only documents are excluded from the experiment count. Records were reconstructed from run plans, summaries, validated metrics, audit files, full reports, pipeline source, and surviving directory structure; each record must resolve to both a repository pipeline path and an evidence path."
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "experiment-register",
+        "body": "## What this recovery cannot establish\n\nThe register is exhaustive for the surviving local evidence scanned during migration, not proof that no deleted or external run ever existed. Participant PDFs, some duplicated raw provider-call archives, rendered pages, and credentials are intentionally not committed; their structured manifests, processed outputs, and reports are retained where available. Several studies used seven or fewer decks, one repeat, or one human reference. Model names recorded from user configuration are not equivalent to provider-attested execution. Derived effect sizes come from designs of different scope and should not be read as one causal ranking."
+      },
+      {
+        "id": "next-steps",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "experiment-register",
+        "body": "## Recommended research sequence\n\n1. Resolve the five strict-mapping/manual-review source cases and formally redact a de-identified PDF replication set.\n2. Re-run a small isolated cohort gate and require non-duplicated rationales, provider/model attestation, adequate judge variance, and retry provenance before scaling.\n3. Run the desktop replication as a crossed design: at least two models × two prompts × intended personas × three to five repeats, plus a second human reviewer.\n4. Adjudicate the 159-row workbook disagreements against original deck pairs and establish inter-rater reliability before using absolute scores for consequential ranking.\n5. Keep the experiment register and checksum inventory mandatory in CI so partial or invalidated runs cannot silently become “final” results."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Further questions\n\n- Which raw archives can be de-identified and restored for exact reruns?\n- What constitutes the intended production persona set?\n- Which outcome matters most: improved-deck classification, ordinal trait agreement, ranking stability, or decision utility?\n- What human panel and adjudication protocol should define the calibration target?"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-05T00:00:00.000Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "total_activities": 102,
+          "completed_activities": 86,
+          "unresolved_activities": 15,
+          "invalidated_activities": 1,
+          "evidence_files": 192,
+          "artifact_files": 3259
+        }
+      ],
+      "era_summary": [
+        {
+          "order": 1,
+          "era": "Dataset construction and foundational studies",
+          "activities": 31,
+          "completed": 25,
+          "unresolved": 6,
+          "invalidated": 0
+        },
+        {
+          "order": 2,
+          "era": "A5/A8 coding and calibration",
+          "activities": 18,
+          "completed": 16,
+          "unresolved": 2,
+          "invalidated": 0
+        },
+        {
+          "order": 3,
+          "era": "Model reliability and sensitivity",
+          "activities": 41,
+          "completed": 35,
+          "unresolved": 6,
+          "invalidated": 0
+        },
+        {
+          "order": 4,
+          "era": "Cohort scale evaluation and provenance",
+          "activities": 5,
+          "completed": 3,
+          "unresolved": 1,
+          "invalidated": 1
+        },
+        {
+          "order": 5,
+          "era": "Desktop blind-review study",
+          "activities": 7,
+          "completed": 7,
+          "unresolved": 0,
+          "invalidated": 0
+        }
+      ],
+      "foundation_rows": [
+        {
+          "id": "DATA-001",
+          "date": "2026-05-21",
+          "name": "744-file PDF text-extraction audit",
+          "type": "data_quality_audit",
+          "status": "complete_with_caveats",
+          "sample": "744 PDF files",
+          "planned": 744,
+          "completed": 744,
+          "result": "221 files parsed normally, 33 reused valid cache, 42 were low-text, 8 reused low-text cache, and 440 failed; recovered 239,131 words and 1,633,912 characters with 29 parser warnings.",
+          "limitation": "A failed text layer does not imply an unreadable visual deck; OCR and direct multimodal PDF inspection were separate paths."
+        },
+        {
+          "id": "DATA-002",
+          "date": "2026-05-21",
+          "name": "744-file PDF visual-structure scan",
+          "type": "data_quality_audit",
+          "status": "complete_with_caveats",
+          "sample": "744 PDF files",
+          "planned": 744,
+          "completed": 744,
+          "result": "All 744 files were scanned and 99,364 embedded images were counted; the fast scanner detected no tables.",
+          "limitation": "Byte-level counts are a coarse proxy and cannot establish slide semantics, layout quality, or true table absence."
+        },
+        {
+          "id": "DATA-003",
+          "date": "2026-05-21",
+          "name": "Initial 159-team pitch-comparison dataset",
+          "type": "dataset_construction",
+          "status": "complete_with_caveats",
+          "sample": "159 roster rows; 744 deck files",
+          "planned": 159,
+          "completed": 159,
+          "result": "123 A5 and 144 A8 matches were high confidence; 124 rows needed manual review. Visual counts increased for 84 rows and decreased for 34; word counts increased for 44 and decreased for 34.",
+          "limitation": "Filename matching and extraction proxies were not sufficient to resolve every pair or characterize substantive changes."
+        },
+        {
+          "id": "DATA-004",
+          "date": "2026-05-25",
+          "name": "Original Drive roster and PDF inventory",
+          "type": "source_inventory",
+          "status": "complete",
+          "sample": "159 roster rows; 7 folders; 329 inventory rows",
+          "planned": 7,
+          "completed": 7,
+          "result": "All seven folders were listed successfully and contained 314 PDF entries among 329 inventory rows.",
+          "limitation": "Inventory presence alone did not establish correct A5/A8 pairing."
+        },
+        {
+          "id": "DATA-005",
+          "date": "2026-05-25",
+          "name": "Original Drive PDF acquisition validation",
+          "type": "source_validation",
+          "status": "complete",
+          "sample": "314 PDF entries",
+          "planned": 314,
+          "completed": 314,
+          "result": "314 of 314 files validated as PDFs with no missing or invalid files.",
+          "limitation": "Structural validity does not guarantee correct team/version identity or complete page rendering."
+        },
+        {
+          "id": "DATA-006",
+          "date": "2026-05-25",
+          "name": "Original 159-team pair-readiness audit",
+          "type": "pairing_audit",
+          "status": "complete_with_caveats",
+          "sample": "159 teams; 314 valid PDFs",
+          "planned": 159,
+          "completed": 159,
+          "result": "112 teams were ready at high confidence; 47 were not ready, comprising 32 missing/unmatched and 15 manual-match cases.",
+          "limitation": "Only high-confidence automatic matches were accepted, so usable manual matches were intentionally left unresolved."
+        },
+        {
+          "id": "SCI-001",
+          "date": "2026-05-25",
+          "name": "Gemini direct-PDF sample v1",
+          "type": "model_smoke_test",
+          "status": "complete_with_caveats",
+          "sample": "5 PDFs",
+          "planned": 5,
+          "completed": 5,
+          "result": "All five sample PDF analyses completed successfully.",
+          "limitation": "Compatibility smoke test only; five decks and no accuracy reference."
+        },
+        {
+          "id": "SCI-002",
+          "date": "2026-05-25",
+          "name": "Gemini direct-PDF sample v2",
+          "type": "model_smoke_test",
+          "status": "complete_with_caveats",
+          "sample": "5 PDFs",
+          "planned": 5,
+          "completed": 5,
+          "result": "All five revised sample analyses completed successfully.",
+          "limitation": "Small compatibility sample; success is schema completion, not coding validity."
+        },
+        {
+          "id": "SCI-003",
+          "date": "2026-05-25",
+          "name": "Gemini five-pair comparison sample",
+          "type": "model_smoke_test",
+          "status": "complete_with_caveats",
+          "sample": "5 A5/A8 pairs",
+          "planned": 5,
+          "completed": 5,
+          "result": "All five pair comparisons completed and a review workbook was produced.",
+          "limitation": "Small selected sample without blinded human validation."
+        },
+        {
+          "id": "SCI-004",
+          "date": "2026-05-25",
+          "name": "Gemini 3.5 Flash 112-pair full report",
+          "type": "full_corpus_analysis",
+          "status": "partial",
+          "sample": "112 pairs; 224 decks; 4,729 page rows",
+          "planned": 112,
+          "completed": 109,
+          "result": "The run produced the full report tables, with 4 failed deck analyses and 3 failed pair comparisons.",
+          "limitation": "Excludes 47 manual/missing pairs and has no human-coded gold standard; model identifier reflects run configuration."
+        },
+        {
+          "id": "SCI-005",
+          "date": "2026-06-02",
+          "name": "Gemini 2.5 Flash 112-pair full report",
+          "type": "full_corpus_analysis",
+          "status": "partial",
+          "sample": "112 pairs; 224 decks; 4,729 page rows",
+          "planned": 112,
+          "completed": 108,
+          "result": "The report tables were produced with 6 failed deck analyses and 4 failed pair comparisons.",
+          "limitation": "Same 47-pair source-coverage gap and no adjudicated human truth set."
+        },
+        {
+          "id": "SCI-006",
+          "date": "2026-06-03",
+          "name": "Five-pair 35-variable codebook pilot v1",
+          "type": "codebook_pilot",
+          "status": "partial",
+          "sample": "5 pairs; 10 decks",
+          "planned": 5,
+          "completed": 4,
+          "result": "All deck analyses completed, but one of five pair comparisons failed.",
+          "limitation": "Tiny convenience sample and initial prompt/schema version."
+        },
+        {
+          "id": "SCI-007",
+          "date": "2026-06-03",
+          "name": "Five-pair 35-variable codebook pilot v2",
+          "type": "codebook_pilot",
+          "status": "complete_with_caveats",
+          "sample": "5 pairs; 10 decks",
+          "planned": 5,
+          "completed": 5,
+          "result": "All ten deck analyses and all five pair comparisons completed.",
+          "limitation": "Completion on five pairs does not establish coding accuracy or inter-rater reliability."
+        },
+        {
+          "id": "SCI-008",
+          "date": "2026-06-03",
+          "name": "Five-pair codebook without justifications",
+          "type": "codebook_pilot",
+          "status": "complete_with_caveats",
+          "sample": "5 pairs; 10 decks",
+          "planned": 5,
+          "completed": 5,
+          "result": "All five pair rows completed with no failed deck or pair analyses.",
+          "limitation": "The ablation assessed completion and compactness, not whether unsupported codes became more frequent."
+        },
+        {
+          "id": "SCI-009",
+          "date": "2026-06-03",
+          "name": "Thirteen-pair manual-match supplement",
+          "type": "supplemental_coding",
+          "status": "complete_with_caveats",
+          "sample": "13 pairs; 26 decks",
+          "planned": 13,
+          "completed": 13,
+          "result": "All 13 supplement rows completed with no failed deck or pair analyses.",
+          "limitation": "Pair selection depended on prior manual matching and still left unresolved source gaps."
+        },
+        {
+          "id": "SCI-010",
+          "date": "2026-06-03",
+          "name": "125-row Gemini 35-variable codebook",
+          "type": "full_codebook_run",
+          "status": "partial",
+          "sample": "125 final pair rows; 250 deck instances represented",
+          "planned": 159,
+          "completed": 125,
+          "result": "Produced 125 complete rows with no blank variables or failed output rows; 13 were supplements and one was a direct pair-level repair. Thirty-four teams remained missing.",
+          "limitation": "Thirty-two missing/unmatched and two rejected pairs remained; repairs and compression overrides reduce uniformity of execution."
+        },
+        {
+          "id": "DATA-007",
+          "date": "2026-06-09",
+          "name": "Assignment-list source inventory",
+          "type": "source_inventory",
+          "status": "complete",
+          "sample": "159 roster rows; 8 folders; 351 inventory rows",
+          "planned": 8,
+          "completed": 8,
+          "result": "All eight folders were listed and 339 PDF entries were found.",
+          "limitation": "Inventory counts included one invalid PDF and potential duplicate/ambiguous source files."
+        },
+        {
+          "id": "DATA-008",
+          "date": "2026-06-09",
+          "name": "Assignment-list PDF acquisition validation",
+          "type": "source_validation",
+          "status": "complete_with_caveats",
+          "sample": "339 PDF entries",
+          "planned": 339,
+          "completed": 339,
+          "result": "338 PDFs validated and one failed header, EOF, and parser checks.",
+          "limitation": "Validation is structural and does not prove pair identity or visual completeness."
+        },
+        {
+          "id": "DATA-009",
+          "date": "2026-06-09",
+          "name": "Regenerated assignment-list pair audit",
+          "type": "pairing_audit",
+          "status": "complete_with_caveats",
+          "sample": "159 teams; 338 valid PDFs",
+          "planned": 159,
+          "completed": 159,
+          "result": "154 teams were ready and five were not: one invalid-PDF case, two missing/unmatched cases, and two manual-review cases.",
+          "limitation": "Five source decisions still required human resolution."
+        },
+        {
+          "id": "SCI-011",
+          "date": "2026-06-09",
+          "name": "42-pair assessment codebook and repair run",
+          "type": "codebook_recovery_run",
+          "status": "complete_with_caveats",
+          "sample": "42 pairs; 84 decks",
+          "planned": 42,
+          "completed": 42,
+          "result": "The initial run had two failed decks and two failed pairs; both rows were repaired, yielding 42 final rows and zero failed rows.",
+          "limitation": "Two rows used non-uniform repair paths and the split-PDF case may differ from whole-document context."
+        },
+        {
+          "id": "SCI-012",
+          "date": "2026-06-09",
+          "name": "Final 159-team codebook merge",
+          "type": "dataset_merge",
+          "status": "complete_with_caveats",
+          "sample": "159 final team rows",
+          "planned": 159,
+          "completed": 159,
+          "result": "The merged dataset contains 159 rows, zero blank required cells, zero blank change summaries, and zero duplicate assignment keys.",
+          "limitation": "Structural completeness does not resolve model coding validity or the non-uniform repair history of source rows."
+        },
+        {
+          "id": "DATA-010",
+          "date": "2026-06-15",
+          "name": "Strict assignment-source mapping",
+          "type": "source_mapping_audit",
+          "status": "complete_with_caveats",
+          "sample": "159 roster rows; 339 manifest rows",
+          "planned": 159,
+          "completed": 159,
+          "result": "154 pairs were ready for coding and five required manual review; the output records how duplicates and aliases were resolved.",
+          "limitation": "Five unresolved cases remained and historical output paths embedded in the summary are machine-specific provenance."
+        },
+        {
+          "id": "SCI-013",
+          "date": "2026-06-18",
+          "name": "Five-pair structured startup-deck comparison",
+          "type": "structured_case_series",
+          "status": "complete_with_caveats",
+          "sample": "5 complete pairs; 10 decks",
+          "planned": 5,
+          "completed": 5,
+          "result": "All pages were inspected; four of five A8 decks improved the core message, all five changed user-needs framing, four added quantitative evidence, and none supplied a five-year revenue projection.",
+          "limitation": "Small selected case series and surviving package does not independently attest the model/provider execution path."
+        },
+        {
+          "id": "PLAN-001",
+          "date": "2026-06-22",
+          "name": "Crossed AI-versus-human re-scoring pilot protocol",
+          "type": "planned_protocol",
+          "status": "planned",
+          "sample": "Planned 8,000 calls for 20 teams; optional 800-call plumbing test",
+          "planned": 8000,
+          "completed": 0,
+          "result": "No run is recorded. The protocol corrected an earlier confounded one-model-per-persona design into a fully crossed design and specified prerequisites, parse QC, cost logging, and a stop gate before the full 166-team study.",
+          "limitation": "Rubric anchors, Rubric A item count, deck representation, persona seed, team selection, and exact model IDs were explicitly unresolved; this is a retained protocol, not empirical evidence."
+        },
+        {
+          "id": "SCI-014",
+          "date": "2026-07-01",
+          "name": "Five-model, five-judge, two-repeat manual LLM pilot",
+          "type": "manual_multi_model_experiment",
+          "status": "complete_with_caveats",
+          "sample": "500 records",
+          "planned": 500,
+          "completed": 500,
+          "result": "All ten model/repeat batches passed 50-record validation. Mean scores were Gemini 76.90, DeepSeek 73.10, GPT 68.76, Kimi 63.24, and Grok 62.61; judge means ranged from 60.24 for financial risk to 74.91 for early-stage vision.",
+          "limitation": "Manual execution, two repeats, ten selected decks, provider/model versions not cryptographically attested, and no human accuracy target."
+        },
+        {
+          "id": "SCI-015",
+          "date": "2026-07-16",
+          "name": "Two-workbook 159-team coding reconciliation",
+          "type": "reconciliation_audit",
+          "status": "complete_with_caveats",
+          "sample": "159 teams; 40 comparable columns",
+          "planned": 159,
+          "completed": 159,
+          "result": "Rosters matched, but zero rows had identical numeric coding; the median team had 12 mismatches and the maximum had 24. Assignment coding marked more added sections, while the Gemini workbook marked more substantive revisions.",
+          "limitation": "The audit did not re-open the original PDFs, so it cannot adjudicate which workbook is correct."
+        },
+        {
+          "id": "DATA-011",
+          "date": "2026-08-01",
+          "name": "Official 162-team Drive inventory",
+          "type": "source_inventory",
+          "status": "complete",
+          "sample": "162 roster rows; 8 folders; 353 inventory rows",
+          "planned": 8,
+          "completed": 8,
+          "result": "All eight folders were listed; 340 PDF entries and one subfolder were identified.",
+          "limitation": "Inventory presence did not guarantee successful download or unique pair selection."
+        },
+        {
+          "id": "DATA-012",
+          "date": "2026-08-01",
+          "name": "Official 162-team Drive download attempt",
+          "type": "source_recovery_attempt",
+          "status": "partial",
+          "sample": "340 PDF entries",
+          "planned": 340,
+          "completed": 249,
+          "result": "249 files validated; 90 downloads failed and one downloaded file was invalid, leaving 91 missing or invalid.",
+          "limitation": "Drive access/download failures made this source insufficient for the full official dataset."
+        },
+        {
+          "id": "DATA-013",
+          "date": "2026-08-01",
+          "name": "Official 162-team ZIP dataset audit",
+          "type": "source_archive_audit",
+          "status": "complete_with_caveats",
+          "sample": "162 teams; 348 files; 340 PDFs",
+          "planned": 340,
+          "completed": 340,
+          "result": "All 340 PDFs validated; 150 teams were immediately ready, 12 had duplicate candidates, and three files were unmatched.",
+          "limitation": "Duplicate candidates required curation before the final 162-pair selection."
+        },
+        {
+          "id": "DATA-014",
+          "date": "2026-08-01",
+          "name": "Official 162-pair blind-review dataset build",
+          "type": "blind_dataset_build",
+          "status": "complete_with_caveats",
+          "sample": "162 pairs; 324 neutral deck files",
+          "planned": 324,
+          "completed": 324,
+          "result": "Created 324 neutral files for 162 pairs with a reproducible assignment seed.",
+          "limitation": "Only filenames and wave-folder paths were concealed; visible PDF content and metadata had not passed a formal redaction workflow."
+        },
+        {
+          "id": "DATA-015",
+          "date": "2026-08-01",
+          "name": "159-pair blind-review sample build",
+          "type": "blind_dataset_build",
+          "status": "complete_with_caveats",
+          "sample": "159 pairs; 318 neutral deck files",
+          "planned": 318,
+          "completed": 318,
+          "result": "All 318 neutral files were reused and assigned to 159 pairs with a fixed seed.",
+          "limitation": "As with the official build, filename neutralization was not full document-content or metadata redaction."
+        }
+      ],
+      "a5a8_rows": [
+        {
+          "id": "A5A8-001",
+          "date": "2026-05-31",
+          "name": "Lenkila A5/A8 35-variable coding",
+          "type": "manual_case_study",
+          "status": "complete_with_caveats",
+          "sample": "1 paired team; 35 variables",
+          "planned": 1,
+          "completed": 1,
+          "result": "A8 added 9 slides and 11 substantively new slide-level items; substantive change 5/5 and surface change 1/5.",
+          "limitation": "Single-case exploratory coding; not generalizable and not a reliability test."
+        },
+        {
+          "id": "A5A8-002",
+          "date": "2026-06-28",
+          "name": "Four-rubric deterministic pitch comparison",
+          "type": "offline_proxy",
+          "status": "complete_with_caveats",
+          "sample": "7 pairs × 4 rubrics = 28 comparisons",
+          "planned": 28,
+          "completed": 28,
+          "result": "Each rubric showed 5 improving and 2 regressing pairs; mean deltas ranged from +15.2 to +18.9.",
+          "limitation": "Proxy results do not demonstrate production-model validity."
+        },
+        {
+          "id": "A5A8-003",
+          "date": "2026-06-28",
+          "name": "Deterministic judge-differentiation proof",
+          "type": "offline_proxy",
+          "status": "complete_with_caveats",
+          "sample": "28 panels; 168 judge rows",
+          "planned": 168,
+          "completed": 168,
+          "result": "28/28 panels differentiated; mean within-panel range 12.8.",
+          "limitation": "Engineered score transforms prove code behavior, not live persona fidelity."
+        },
+        {
+          "id": "A5A8-004",
+          "date": "2026-06-28",
+          "name": "Live LLM judge differentiation",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "80 calls",
+          "planned": 80,
+          "completed": 79,
+          "result": "79 valid calls and 1 error; 18/20 panels differentiated (90%); mean panel range 10.7.",
+          "limitation": "One repeat, five decks, one provider; differentiation is not accuracy."
+        },
+        {
+          "id": "A5A8-005",
+          "date": "2026-06-29",
+          "name": "Full-scale anchored scoring algorithm",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "80 calls",
+          "planned": 80,
+          "completed": 80,
+          "result": "Mean 37.4, mean panel range 14.1, 95% differentiated; distribution health still failed.",
+          "limitation": "Prompt algorithm remained strongly low-scoring; no human gold standard."
+        },
+        {
+          "id": "A5A8-006",
+          "date": "2026-06-29",
+          "name": "Evidence-ledger scoring algorithm",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "80 calls",
+          "planned": 80,
+          "completed": 80,
+          "result": "Mean 38.9, mean panel range 9.4, 85% differentiated; distribution health still failed.",
+          "limitation": "One small deck set and no external validity target."
+        },
+        {
+          "id": "A5A8-007",
+          "date": "2026-06-29",
+          "name": "Stage-relative scoring algorithm",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "80 calls",
+          "planned": 80,
+          "completed": 80,
+          "result": "Mean 34.2, mean panel range 11.1, 100% differentiated; score health still failed.",
+          "limitation": "Differentiation improved while absolute calibration worsened."
+        },
+        {
+          "id": "A5A8-008",
+          "date": "2026-06-29",
+          "name": "Temperament-aware scoring algorithm",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "80 calls",
+          "planned": 80,
+          "completed": 80,
+          "result": "Mean 45.1, mean panel range 20.1, 100% differentiated, but only 2.5% of scores reached 70.",
+          "limitation": "Still failed the stated score-health criterion."
+        },
+        {
+          "id": "A5A8-009",
+          "date": "2026-06-29",
+          "name": "Nine-algorithm post-processing bakeoff",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "9 algorithms",
+          "planned": 9,
+          "completed": 9,
+          "result": "A hybrid calibration + version-delta + schema-repair configuration was labeled the production candidate.",
+          "limitation": "In-sample post-processing comparison; label was provisional, not a production validation."
+        },
+        {
+          "id": "A5A8-010",
+          "date": "2026-06-29",
+          "name": "Groq calibrated-pipeline benchmark attempt",
+          "type": "provider_test",
+          "status": "blocked",
+          "sample": "1 health call",
+          "planned": 180,
+          "completed": 1,
+          "result": "The provider returned 403 after the health call, so the benchmark did not run.",
+          "limitation": "No usable comparative result beyond provider-access failure."
+        },
+        {
+          "id": "A5A8-011",
+          "date": "2026-06-29",
+          "name": "OpenAI calibrated-pipeline benchmark",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "180 calls",
+          "planned": 180,
+          "completed": 180,
+          "result": "Current mean 67.1 versus calibrated 36.0; differentiated panels fell from 75% to 50%; calibration did not advance.",
+          "limitation": "Small in-sample set and prompt-specific comparison."
+        },
+        {
+          "id": "A5A8-012",
+          "date": "2026-06-29",
+          "name": "DeepSeek calibrated-pipeline benchmark",
+          "type": "live_experiment",
+          "status": "partial",
+          "sample": "180 calls",
+          "planned": 180,
+          "completed": 170,
+          "result": "Current mean 41.0; calibrated mean 22.1 across 70 valid calibrated calls with 10 errors; differentiation fell from 85% to 30%.",
+          "limitation": "Ten invalid calibrated calls and poor transfer; did not advance."
+        },
+        {
+          "id": "A5A8-013",
+          "date": "2026-06-29",
+          "name": "Provider pipeline comparison",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "5 provider/pipeline summaries",
+          "planned": 5,
+          "completed": 5,
+          "result": "Calibration depressed both OpenAI and DeepSeek distributions and reduced differentiation.",
+          "limitation": "No new calls; provider runs were not perfectly symmetric because Groq was blocked."
+        },
+        {
+          "id": "A5A8-014",
+          "date": "2026-06-29",
+          "name": "OpenAI distribution bakeoff",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "5 algorithms over 80 outputs",
+          "planned": 5,
+          "completed": 5,
+          "result": "The current direct scores had the strongest distribution-health result; transforms reduced health.",
+          "limitation": "In-sample and no human-calibrated target distribution."
+        },
+        {
+          "id": "A5A8-015",
+          "date": "2026-06-29",
+          "name": "Multimodal PDF pipeline bakeoff",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "160 planned results",
+          "planned": 160,
+          "completed": 159,
+          "result": "Direct PDF: 79 valid, mean 63.6, 90% differentiated. Two-stage: 80 valid, mean 55.3, 25% differentiated.",
+          "limitation": "Five PDFs and one run per cell; pipeline components confounded."
+        },
+        {
+          "id": "A5A8-016",
+          "date": "2026-06-29",
+          "name": "Gemini direct-PDF Stage 1: first 20 PDFs",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "320 calls",
+          "planned": 320,
+          "completed": 317,
+          "result": "317 valid, 3 errors; mean 62.5, mean panel range 16.8, 83.8% differentiated.",
+          "limitation": "No human benchmark and one repeat per cell."
+        },
+        {
+          "id": "A5A8-017",
+          "date": "2026-06-29",
+          "name": "Gemini direct-PDF Stage 1: next 15 PDFs",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "240 calls",
+          "planned": 240,
+          "completed": 238,
+          "result": "238 valid, 2 errors; mean 62.1, mean panel range 16.2, 81.7% differentiated; visual grounding 100% by run criteria.",
+          "limitation": "Visual-grounding metric is automated and not a human accuracy label."
+        },
+        {
+          "id": "ARCH-001",
+          "date": "2026-07-09",
+          "name": "Evaluation architecture safety validation",
+          "type": "offline_validation",
+          "status": "complete_with_caveats",
+          "sample": "5 cases",
+          "planned": 5,
+          "completed": 5,
+          "result": "5/5 cases and proofs passed.",
+          "limitation": "Software-control validation, not an LLM scoring-accuracy experiment."
+        }
+      ],
+      "model_rows": [
+        {
+          "id": "MR-001",
+          "date": "2026-07-22",
+          "name": "Seven-deck stratified selection",
+          "type": "data_preparation",
+          "status": "complete_with_caveats",
+          "sample": "7 of 99 decks; 28 PDF variants",
+          "planned": 7,
+          "completed": 7,
+          "result": "A fixed seven-deck manifest and original/text-layout/linear-text/visuals-only variants were produced.",
+          "limitation": "Purposive sample, not statistically representative."
+        },
+        {
+          "id": "MR-002",
+          "date": "2026-07-22",
+          "name": "Gemini screening smoke test",
+          "type": "smoke_test",
+          "status": "complete_with_caveats",
+          "sample": "2 cells",
+          "planned": 2,
+          "completed": 2,
+          "result": "Both cells completed and the screening run was approved.",
+          "limitation": "Technical smoke test only."
+        },
+        {
+          "id": "MR-003",
+          "date": "2026-07-22",
+          "name": "Initial model/prompt/persona/representation screening",
+          "type": "screening_experiment",
+          "status": "complete_with_caveats",
+          "sample": "183 result records; 182 unique conditions",
+          "planned": 175,
+          "completed": 176,
+          "result": "Model mean gap 15.4; prompt range 2.7; risk-persona gap 16.3; original-to-linear representation delta -13.1.",
+          "limitation": "One repeat, extra provider attempts, and seven failed records; screening estimates were not final effects."
+        },
+        {
+          "id": "MR-004",
+          "date": "2026-07-25",
+          "name": "Initial multi-provider smoke",
+          "type": "provider_test",
+          "status": "partial",
+          "sample": "15 attempts",
+          "planned": 15,
+          "completed": 3,
+          "result": "3 successes and 12 failures exposed adapter, format, and access issues.",
+          "limitation": "Technical compatibility run; failures are not model-quality results."
+        },
+        {
+          "id": "MR-005",
+          "date": "2026-07-25",
+          "name": "Initial provider smoke retry",
+          "type": "provider_test",
+          "status": "partial",
+          "sample": "6 attempts",
+          "planned": 6,
+          "completed": 3,
+          "result": "3 successes and 3 failures.",
+          "limitation": "Small technical retry only."
+        },
+        {
+          "id": "MR-006",
+          "date": "2026-07-25",
+          "name": "DeepSeek format debug",
+          "type": "provider_test",
+          "status": "blocked",
+          "sample": "1 attempt",
+          "planned": 1,
+          "completed": 0,
+          "result": "The attempt failed, leading to a revised formatter.",
+          "limitation": "No scoring result."
+        },
+        {
+          "id": "MR-007",
+          "date": "2026-07-25",
+          "name": "DeepSeek fixed smoke",
+          "type": "provider_test",
+          "status": "complete_with_caveats",
+          "sample": "3 attempts",
+          "planned": 3,
+          "completed": 3,
+          "result": "3/3 calls completed.",
+          "limitation": "Technical compatibility only."
+        },
+        {
+          "id": "MR-008",
+          "date": "2026-07-25",
+          "name": "GPT tier and reasoning-effort pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "30 calls",
+          "planned": 30,
+          "completed": 30,
+          "result": "Terra medium was selected; it matched Sol closely with lower cost and strong reliability in the pilot.",
+          "limitation": "Pilot sample and selection criterion, not a universal model ranking."
+        },
+        {
+          "id": "MR-009",
+          "date": "2026-07-25",
+          "name": "Prompt-complexity pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "30 calls",
+          "planned": 30,
+          "completed": 30,
+          "result": "Anchored prompting was most stable in the pilot.",
+          "limitation": "Two-deck pilot; later full screen did not preserve every direction."
+        },
+        {
+          "id": "MR-010",
+          "date": "2026-07-25",
+          "name": "Persona screening pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "26 calls",
+          "planned": 26,
+          "completed": 26,
+          "result": "Risk tolerance produced the largest pilot gap.",
+          "limitation": "One repeat and two decks."
+        },
+        {
+          "id": "MR-011",
+          "date": "2026-07-25",
+          "name": "Claude/Inkling compatibility smoke v1",
+          "type": "provider_test",
+          "status": "partial",
+          "sample": "6 attempts",
+          "planned": 6,
+          "completed": 1,
+          "result": "1 success and 5 failures led to adapter changes.",
+          "limitation": "No model-quality inference."
+        },
+        {
+          "id": "MR-012",
+          "date": "2026-07-25",
+          "name": "Claude/Inkling compatibility smoke v2",
+          "type": "provider_test",
+          "status": "complete_with_caveats",
+          "sample": "6 attempts",
+          "planned": 6,
+          "completed": 6,
+          "result": "6/6 conditions completed.",
+          "limitation": "Technical compatibility only."
+        },
+        {
+          "id": "MR-013",
+          "date": "2026-07-25",
+          "name": "Gemini seven-deck baseline",
+          "type": "benchmark",
+          "status": "complete_with_caveats",
+          "sample": "63 calls",
+          "planned": 63,
+          "completed": 63,
+          "result": "Mean 58.35; repeat SD 1.88; between-deck SD 8.20; recorded cost $0.465.",
+          "limitation": "Seven purposively selected decks and no human gold standard."
+        },
+        {
+          "id": "MR-014",
+          "date": "2026-07-25",
+          "name": "GPT seven-deck baseline",
+          "type": "benchmark",
+          "status": "complete_with_caveats",
+          "sample": "63 calls",
+          "planned": 63,
+          "completed": 63,
+          "result": "Mean 51.10; repeat SD 0.98; between-deck SD 5.90; recorded cost $0.830.",
+          "limitation": "Seven purposively selected decks and no human gold standard."
+        },
+        {
+          "id": "MR-015",
+          "date": "2026-07-25",
+          "name": "Claude seven-deck baseline",
+          "type": "benchmark",
+          "status": "complete_with_caveats",
+          "sample": "63 calls",
+          "planned": 63,
+          "completed": 63,
+          "result": "Mean 43.91; repeat SD 1.56; rubric spread 10.97; recorded cost $1.089.",
+          "limitation": "Seven purposively selected decks and no human gold standard."
+        },
+        {
+          "id": "MR-016",
+          "date": "2026-07-25",
+          "name": "DeepSeek seven-deck baseline",
+          "type": "benchmark",
+          "status": "complete_with_caveats",
+          "sample": "63 calls",
+          "planned": 63,
+          "completed": 63,
+          "result": "Mean 46.44; repeat SD 0.74; between-deck SD 4.01; recorded cost $0.092.",
+          "limitation": "Seven purposively selected decks and no human gold standard."
+        },
+        {
+          "id": "MR-017",
+          "date": "2026-07-25",
+          "name": "Inkling seven-deck baseline",
+          "type": "benchmark",
+          "status": "complete_with_caveats",
+          "sample": "63 calls",
+          "planned": 63,
+          "completed": 63,
+          "result": "Mean 49.47; repeat SD 1.49; between-deck SD 3.66; recorded cost $0.904; first-pass completion 88.9% before recovery.",
+          "limitation": "Recovered completion masks lower first-pass reliability; no human gold standard."
+        },
+        {
+          "id": "MR-018",
+          "date": "2026-07-25",
+          "name": "Full Gemini prompt screen",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "105 calls",
+          "planned": 105,
+          "completed": 105,
+          "result": "Prompt means ranged 52.3–56.6; engineered prompting had repeat SD 1.39 versus 2.46 for plain prompting.",
+          "limitation": "Single model; prompt directions did not fully transfer cross-model."
+        },
+        {
+          "id": "MR-019",
+          "date": "2026-07-25",
+          "name": "Full Gemini persona screen",
+          "type": "live_experiment",
+          "status": "complete_with_caveats",
+          "sample": "91 calls",
+          "planned": 91,
+          "completed": 91,
+          "result": "Risk-tolerant minus risk-averse was +15.11 with 100% direction; British minus Hong Kong Chinese was -3.83 consistently; gender and age were inconsistent.",
+          "limitation": "One repeat per persona; ethnicity result is a potential bias signal, not a causal demographic claim."
+        },
+        {
+          "id": "MR-020",
+          "date": "2026-07-25",
+          "name": "Gemini prior-memory experiment",
+          "type": "live_experiment",
+          "status": "partial",
+          "sample": "60 planned calls",
+          "planned": 60,
+          "completed": 59,
+          "result": "Average prior-memory effect +1.03 (CI -1.08 to 3.17); mean absolute cell effect 4.45.",
+          "limitation": "One missing cell, five decks, and confidence interval crosses zero."
+        },
+        {
+          "id": "MR-021",
+          "date": "2026-07-25",
+          "name": "Gemini risk/ethnicity persona confirmation",
+          "type": "confirmation_experiment",
+          "status": "partial",
+          "sample": "84 planned conditions",
+          "planned": 84,
+          "completed": 17,
+          "result": "41 records were written: 17 successes and 24 failures, covering only decks 1–4 before credits/resources were exhausted.",
+          "limitation": "Incomplete and unbalanced; it cannot serve as the planned confirmation."
+        },
+        {
+          "id": "MR-022",
+          "date": "2026-07-25",
+          "name": "GPT prompt confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "All conditions completed; prompt direction was not stable enough to claim a universal effect.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-023",
+          "date": "2026-07-25",
+          "name": "GPT risk-persona confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "Risk-tolerant scores were +6.23 higher on average.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-024",
+          "date": "2026-07-25",
+          "name": "Claude prompt confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "All conditions completed; prompt direction was not stable enough to claim a universal effect.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-025",
+          "date": "2026-07-25",
+          "name": "Claude risk-persona confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "Risk-tolerant scores were +10.77 higher on average.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-026",
+          "date": "2026-07-25",
+          "name": "DeepSeek prompt confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "All conditions completed; prompt direction was not stable enough to claim a universal effect.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-027",
+          "date": "2026-07-25",
+          "name": "DeepSeek risk-persona confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "Risk-tolerant scores were +3.07 higher on average.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-028",
+          "date": "2026-07-25",
+          "name": "Inkling prompt confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "All conditions completed; prompt direction was not stable enough to claim a universal effect.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-029",
+          "date": "2026-07-25",
+          "name": "Inkling risk-persona confirmation",
+          "type": "confirmation_experiment",
+          "status": "complete_with_caveats",
+          "sample": "12 calls",
+          "planned": 12,
+          "completed": 12,
+          "result": "Risk-tolerant scores were +6.73 higher on average.",
+          "limitation": "Two decks only."
+        },
+        {
+          "id": "MR-030",
+          "date": "2026-07-25",
+          "name": "Gemini one-deck PDF representation smoke",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "4 calls",
+          "planned": 4,
+          "completed": 4,
+          "result": "4/4 variants completed.",
+          "limitation": "Technical smoke only; no repeats."
+        },
+        {
+          "id": "MR-031",
+          "date": "2026-07-25",
+          "name": "GPT one-deck PDF representation smoke",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "4 calls",
+          "planned": 4,
+          "completed": 4,
+          "result": "4/4 variants completed.",
+          "limitation": "Technical smoke only; no repeats."
+        },
+        {
+          "id": "MR-032",
+          "date": "2026-07-25",
+          "name": "GPT two-deck PDF representation screen",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "24 calls",
+          "planned": 24,
+          "completed": 24,
+          "result": "Visuals-only scored 22.47 points below original on average; text-preserving variants differed by only a few points.",
+          "limitation": "Two decks; representation construction may alter more than one perceptual feature."
+        },
+        {
+          "id": "MR-033",
+          "date": "2026-07-25",
+          "name": "Claude one-deck PDF representation smoke",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "4 calls",
+          "planned": 4,
+          "completed": 4,
+          "result": "4/4 final conditions completed after compatibility work.",
+          "limitation": "Seven attempts were recorded for four final conditions; technical smoke only."
+        },
+        {
+          "id": "MR-034",
+          "date": "2026-07-25",
+          "name": "Claude two-deck PDF representation screen",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "24 final calls",
+          "planned": 24,
+          "completed": 24,
+          "result": "Visuals-only scored 17.03 points below original on average; 31 attempts were needed for 24 final conditions.",
+          "limitation": "Two decks and retry-dependent completion."
+        },
+        {
+          "id": "MR-035",
+          "date": "2026-07-25",
+          "name": "Inkling one-deck PDF representation smoke",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "4 calls",
+          "planned": 4,
+          "completed": 4,
+          "result": "4/4 variants completed.",
+          "limitation": "Technical smoke only."
+        },
+        {
+          "id": "MR-036",
+          "date": "2026-07-25",
+          "name": "Inkling two-deck PDF representation screen",
+          "type": "representation_test",
+          "status": "complete_with_caveats",
+          "sample": "24 calls",
+          "planned": 24,
+          "completed": 24,
+          "result": "24/24 final conditions completed and contributed to the combined readable-text effect estimate.",
+          "limitation": "Two decks and provider-specific rasterization path."
+        },
+        {
+          "id": "MR-037",
+          "date": "2026-07-25",
+          "name": "SnapPink traction counterfactual",
+          "type": "counterfactual_experiment",
+          "status": "complete_with_caveats",
+          "sample": "9 calls",
+          "planned": 9,
+          "completed": 9,
+          "result": "Removing traction reduced overall score by 5.07, evidence strength by 15.33, and narrative by 0.33.",
+          "limitation": "Single deck and a manually constructed counterfactual."
+        },
+        {
+          "id": "MR-038",
+          "date": "2026-07-25",
+          "name": "Joint-versus-independent rubric scoring",
+          "type": "rubric_test",
+          "status": "complete_with_caveats",
+          "sample": "30 calls",
+          "planned": 30,
+          "completed": 30,
+          "result": "Mean absolute joint-versus-separate gap was 5.83; visual quality gap was 10.67.",
+          "limitation": "Two decks and one model."
+        },
+        {
+          "id": "MR-039",
+          "date": "2026-07-25",
+          "name": "Claude Opus ceiling comparison",
+          "type": "ceiling_test",
+          "status": "complete_with_caveats",
+          "sample": "18 Opus calls",
+          "planned": 18,
+          "completed": 18,
+          "result": "Opus mean 52.1; higher calibration level but similar deck separation/repeatability at about 1.9× cost.",
+          "limitation": "Two decks; not a full model benchmark."
+        },
+        {
+          "id": "MR-040",
+          "date": "2026-07-26",
+          "name": "GPT/Gemini score-mixing analysis",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "35 deck-rubric comparisons",
+          "planned": 35,
+          "completed": 35,
+          "result": "Median absolute gap 8, maximum 31, and 23/35 band disagreements.",
+          "limitation": "Derived from the same seven-deck baseline; no new calls."
+        },
+        {
+          "id": "MR-041",
+          "date": "2026-07-26",
+          "name": "Matched reliability and explanatory-effects synthesis",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "315 matched core evaluations",
+          "planned": 315,
+          "completed": 315,
+          "result": "Largest reported effects: readable text 19.44, risk persona 15.40, model 8.69, prompt 7.66, memory 5.87, rubric mode 5.83, judge 5.10.",
+          "limitation": "Seven decks, no human truth set, some factors tested on smaller subsets, and effects are not all directly comparable causal estimates."
+        }
+      ],
+      "cohort_rows": [
+        {
+          "id": "COHORT-001",
+          "date": "2026-07-26",
+          "name": "Davoy Tech cohort pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "30 calls",
+          "planned": 30,
+          "completed": 30,
+          "result": "No overlaps, retries, or errors; A5 panel 47.7 and A8 panel 49.2.",
+          "limitation": "One team and model identity recorded from user configuration rather than independent provider attestation."
+        },
+        {
+          "id": "COHORT-002",
+          "date": "2026-07-26",
+          "name": "Thirty-nine-team A5/A8 batch",
+          "type": "cohort_run",
+          "status": "invalidated",
+          "sample": "78 PDFs; 234 assignments; 1,170 rubric cells",
+          "planned": 1170,
+          "completed": 1170,
+          "result": "Structurally complete archive: A5 mean 55.60, A8 mean 60.51, delta +4.91. Independent audit found copied rationales and inadequate judge independence, so the scores are not valid final three-judge evaluations.",
+          "limitation": "All 1,014 team/version/subcriterion groups repeated identical reasons and slide references across judges; 86.1% template reasons; median judge range 1.6."
+        },
+        {
+          "id": "COHORT-003",
+          "date": "2026-07-27",
+          "name": "Independent cohort-results audit",
+          "type": "audit",
+          "status": "complete",
+          "sample": "1,014 judge-triplet subcriterion groups; 78 panels",
+          "planned": 1014,
+          "completed": 1014,
+          "result": "Audit verdict: needs revision; do not submit as final independent three-judge evaluations. Forty-four of 78 panels had judge range under 2, and one repeated judge/PDF differed by +14.22 from the pilot.",
+          "limitation": "Audit diagnoses output quality but cannot reconstruct provider-side execution."
+        },
+        {
+          "id": "COHORT-004",
+          "date": "2026-07-27",
+          "name": "Isolated-grading rerun attempt",
+          "type": "rerun_attempt",
+          "status": "blocked",
+          "sample": "6 planned calls",
+          "planned": 6,
+          "completed": 0,
+          "result": "The paid-run plan was created, but the audit found 0 completed calls and 0 completed panels.",
+          "limitation": "No empirical output; this is an unfinished rerun attempt."
+        },
+        {
+          "id": "COHORT-005",
+          "date": "2026-08-04",
+          "name": "Cohort provenance reconciliation",
+          "type": "audit",
+          "status": "complete_with_caveats",
+          "sample": "39 teams; 78 PDFs and associated artifacts",
+          "planned": 78,
+          "completed": 78,
+          "result": "The archive is structurally traceable, but model identity remains user-configured/unverified and the result-quality failure remains unresolved.",
+          "limitation": "Provenance completeness cannot repair invalid judge independence."
+        }
+      ],
+      "blind_rows": [
+        {
+          "id": "BLIND-001",
+          "date": "2026-08-02",
+          "name": "Two-pair technical blind pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "2 pairs; 18 tasks",
+          "planned": 18,
+          "completed": 18,
+          "result": "AI classified both pairs correctly; the human classified 1/2. Runtime 350 seconds; 947,857 input and 6,062 output tokens.",
+          "limitation": "Technical pilot only; n=2 is not an accuracy estimate."
+        },
+        {
+          "id": "BLIND-002",
+          "date": "2026-08-02",
+          "name": "Ten-pair concurrency-six pilot",
+          "type": "pilot_experiment",
+          "status": "complete_with_caveats",
+          "sample": "10 pairs; 90 tasks",
+          "planned": 90,
+          "completed": 90,
+          "result": "0 failures/retries in 8m19s; AI pair accuracy 70% and human pair accuracy 70%.",
+          "limitation": "Small sample and one model/prompt configuration."
+        },
+        {
+          "id": "BLIND-003",
+          "date": "2026-08-02",
+          "name": "Five-pair concurrency-twenty stress test",
+          "type": "stress_test",
+          "status": "complete_with_caveats",
+          "sample": "5 pairs; 45 tasks",
+          "planned": 45,
+          "completed": 45,
+          "result": "0 failures in 5m13s.",
+          "limitation": "Operational stress test, not a scoring-quality experiment."
+        },
+        {
+          "id": "BLIND-004",
+          "date": "2026-08-02",
+          "name": "P040 PDFKit compatibility check",
+          "type": "compatibility_test",
+          "status": "complete_with_caveats",
+          "sample": "1 pair; 9 tasks",
+          "planned": 9,
+          "completed": 9,
+          "result": "9/9 tasks completed with no failure in 32 seconds.",
+          "limitation": "Single-file compatibility result only."
+        },
+        {
+          "id": "BLIND-005",
+          "date": "2026-08-03",
+          "name": "Full 162-pair blind review",
+          "type": "full_study",
+          "status": "complete_with_caveats",
+          "sample": "162 pairs; 324 decks; 1,458 tasks; 6,680 pages",
+          "planned": 1458,
+          "completed": 1458,
+          "result": "0 failures/retries in 37.864 minutes. AI pair accuracy 126/162 (77.8%, Wilson 70.8–83.5) versus human 97/162 (59.9%); McNemar p≈0.0000817. Agreement 67.3%, kappa 0.353.",
+          "limitation": "One human, one model/prompt/persona, one repeat; eight decks lacked machine-readable text; classifier advantage does not imply trait-score agreement."
+        },
+        {
+          "id": "BLIND-006",
+          "date": "2026-08-03",
+          "name": "AI–human trait-score agreement analysis",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "162 paired evaluations across scored traits",
+          "planned": 162,
+          "completed": 162,
+          "result": "Exact agreement 25.6–28.7%; correlations 0.198–0.376. AI scored lower on informational, logical, and overall traits; presentational mean was similar. Sixty-five percent of all AI scores were 4 and none were 7.",
+          "limitation": "Single human reference and strong AI score compression prevent a reliability claim."
+        },
+        {
+          "id": "BLIND-007",
+          "date": "2026-08-03",
+          "name": "Score-sequence and compression analysis",
+          "type": "derived_analysis",
+          "status": "complete_with_caveats",
+          "sample": "162 pairs",
+          "planned": 162,
+          "completed": 162,
+          "result": "Human mean range was 1.44 versus AI 0.69 on the first three traits; the AI distribution was materially more compressed.",
+          "limitation": "Sequence and pace are observational proxies and cannot establish causality."
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "experiment-register",
+      "label": "Canonical Trieval experiment register",
+      "path": "research/catalog/experiments.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('research/catalog/experiments.json') ORDER BY date, id",
+        "description": "Load the validated experiment records in chronological order; the catalog builder derives the displayed counts and era groupings from these rows.",
+        "tables_used": [
+          "research/catalog/experiments.json"
+        ],
+        "filters": [
+          "Includes empirical runs, pilots, smoke/compatibility tests, deterministic proxies, audits, and derived analyses found in the surviving Trieval workspaces.",
+          "Excludes product QA, ordinary application tests, and literature-only documents from the experiment count."
+        ],
+        "metric_definitions": [
+          "Activity count: one separately planned, executed, or audit-relevant run or analysis unit represented by a stable catalog ID.",
+          "Completed count: records with status complete or complete_with_caveats.",
+          "Unresolved count: records with status planned, partial, or blocked.",
+          "Invalidated count: structurally completed outputs that a later quality audit determined must not be used as valid findings."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28261,
+  "deck": {
+    "key": "373fa1844f368225",
+    "cohort": "1",
+    "team_id": "24",
+    "team_name": "Mammon",
+    "version": "A5",
+    "file_title": "mammon.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/mammon_1fmlsinl4qr5xc8usx3ld9pxmfbslt-xo.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "mammon",
+    "version": "A5",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 570,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Mammon aims to address the low savings rate among Thai people, where over 10 million Thais have less than 500 baht in savings, and 76% find saving hard and boring. The current alternative, the lottery, has a very low win rate of 0.028%. Mammon offers a solution that combines saving with the fun and potential for wealth associated with a lottery, but with no risk. Users save money in 500 baht increments to earn tickets for weekly drawings, with a chance to win up to 20 million baht. The business model includes revenue from lending saved funds at 8% annually and a 4% service charge on debit card usage. The team consists of Max (CFO), Jaja (CEO), Aoon (COO), and Fir (CFO), with experience in finance, business strategy, and development.",
+    "section_summaries": {
+      "problem": "Over 10 million Thais have less than 500 baht in savings, and 76% find saving hard and boring. The lottery, a common alternative, has a win rate of only 0.028%.",
+      "solution": "Mammon is an application that makes saving fun and rewarding by allowing users to earn tickets for weekly drawings for every 500 baht saved, with a chance to win up to 20 million baht. The app emphasizes saving, winning, and no risk, offering features like account management, referrals, and pool play.",
+      "customer": "The target customer is represented by 'Mr. A,' who struggles to save money because he finds it hard and boring, like 76% of Thais. The market includes 9 million Thais who are identified as 'Cheetahs' (likely referring to those with low savings or seeking quick wealth).",
+      "market": "The market consists of Thai people with low savings, specifically over 10 million individuals with less than 500 baht in deposits, and a segment of 9 million Thais identified as 'Cheetahs'.",
+      "business_model": "Mammon generates revenue through lending saved funds at an 8% annual rate and a 4% service charge on debit card usage.",
+      "traction": "",
+      "competition": "The primary 'alternative' is the Thai government lottery, which is perceived as a way to get rich and is fun, despite its extremely low winning probability (0.028%). Mammon aims to provide the 'rich' and 'fun' aspects without the risk.",
+      "team": "The Mammon team includes Max (CFO) with experience in statistical and quantitative analysis, Jaja (CEO) with experience in organization and business strategies, Aoon (COO) with experience in industrial background and strategies, and Fir (CFO) specializing in circuit, hardware programming, and IoT.",
+      "financials_ask": "A 5-year financial projection from 2022 to 2026 is presented, showing increasing gross profit, net profit, and expenses, with net profit projected to reach over 180 million baht by 2026. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 20,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck heavily utilizes app screenshots to illustrate the product's features and user flow, with 20 distinct screenshot instances across multiple pages. A Thai lottery ticket image is used to represent the current 'alternative' for wealth. The team section features four clear headshots of the founders. A line graph visually presents the 5-year financial projections for net profit, gross profit, and expenses.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:16.586Z"
+}

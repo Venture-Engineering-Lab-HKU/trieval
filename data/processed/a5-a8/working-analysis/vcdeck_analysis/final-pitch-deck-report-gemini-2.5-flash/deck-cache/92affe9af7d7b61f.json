@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22071,
+  "deck": {
+    "key": "92affe9af7d7b61f",
+    "cohort": "4",
+    "team_id": "17",
+    "team_name": "Geerang",
+    "version": "A8",
+    "file_title": "A8_017_Geerang.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_017_geerang_1sibdy9d5mkyzp63xbnczxpj0oqpec9-s.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 135,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email from Songklod V. of Geerang, confirming the submission of 'A8_017_Geerang_10312023.pdf' and providing two Canva design links. The email also notes issues encountered during system upload and mentions sending evidence as an attachment.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "unknown",
+        "primary_layout": "text_only",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 135,
+        "text_density": "medium",
+        "visual_density": "low",
+        "confidence": "high",
+        "visible_text_excerpt": "From: songklod at geerang.com\nSubject: Re: [Katalyst 2023] Incomplete Submissions\nI was send A8_017_geerang_10312023.pdf by here and\nlink==>https://www.canva.com/design/DAFxS2pBZFc/J0hq9t1QVo_OMxYhYGPkwQ/view?",
+        "page_text_summary": "An email from Songklod V. of Geerang confirms submission of a PDF and provides Canva links, noting upload errors.",
+        "key_claims": [
+          "Submitted A8_017_Geerang_10312023.pdf",
+          "Provided Canva design links"
+        ],
+        "evidence": "Email content, file name, links.",
+        "ambiguity_note": "Content is an email, not a pitch deck slide."
+      }
+    ],
+    "confidence": "low",
+    "manual_review_flags": [
+      "Content is an email, not a pitch deck slide"
+    ],
+    "counting_notes": "All visual counts are zero as the content is an email, not a pitch deck slide."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:21:15.810Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26491,
+  "deck": {
+    "key": "08e616f5f393e777",
+    "cohort": "1",
+    "team_id": "34",
+    "team_name": "PRIMO",
+    "version": "A8",
+    "file_title": "[x] - veesira - A8_034_PRIMO_09052021.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_veesira_-_a8_034_primo_09052021_1ubiej4zl6itb8fw4ijwjqm1klxa-quj4.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PRIMO",
+    "version": "A8",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1450,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "PRIMO presents a Retail Partnership Platform designed for shopping malls to expand their membership programs to merchants. The platform addresses the pain points of manual loyalty point redemption and lack of data-driven marketing tools for both malls and tenants. PRIMO's solution includes merchant tools for data collection, a mall portal for data centralization, and an advertisement portal for data monetization. The business model involves a one-time implementation fee and a monthly license fee (SaaS). PRIMO aims to reach beachhead customers like Central and Siam Piwat, focusing on data-driven companies with existing membership programs. The team consists of a CEO, CTO, CMO, and CPO, with experience in banking, software development, marketing technology, and product management.",
+    "section_summaries": {
+      "problem": "Shopping malls struggle to expand membership programs to merchants due to a lack of internal tech teams and tools for data collection, data-driven marketing, and utilizing customer data.",
+      "solution": "PRIMO offers a Retail Partnership Platform that replaces manual loyalty point redemption, connects shopping malls, merchants, and members, and mitigates losses in data acquisition and monetization. It includes merchant tools to collect data, a portal for shopping malls to centralize data, and an advertisement portal to utilize and monetize data.",
+      "customer": "The beachhead customers are shopping malls, specifically early adopters like Central, Siam Piwat, and The Mall group, who are data-driven and have existing membership programs. The strategy involves screening for value matching, sizing (technology, number of members), and affordability.",
+      "market": "The retail industry increasingly relies on data, but shopping mall owners face challenges in collecting customer shopping data from partner stores. Many malls seek technology solutions like partnership platforms but are unsure which tools can solve their problems.",
+      "business_model": "PRIMO's business model consists of a one-time implementation fee and a monthly license fee (Software-as-a-service).",
+      "traction": "The go-to-market strategy involves defining, identifying, direct marketing, screening, sales, and planning. Online channels include cold calls, cold emails, website (www.primo.mobi), and SEO/content marketing to showcase capabilities, increase credibility, and generate leads.",
+      "competition": "Direct competitors are international tech companies (CRM) like Perx, Soho, and Commarch, offering reward, merchant, campaign, and loyalty management. Local tech competitors like Buzzbees offer CRM solutions with potential to expand. PRIMO's strengths include good reputation, engineering team, and ecosystem integration, while weaknesses are high price and low local market knowledge.",
+      "team": "The team comprises Vee Sirasoontorn (CEO) with banking and quantitative analysis experience, Art Chanakarn (CTO) with full-stack enterprise software development experience, Yok Piyapun (CMO) with marketing technology implementation strategy experience, and Praw Yingwan (CPO) with business tax consulting and product management passion.",
+      "financials_ask": "PRIMO has received funding from Venture Capital and is ready to sell to large enterprises. The strategy is to seek Corporate Venture Capital (CVC) to contribute cash, goods, and services to increase PRIMO's market access."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 3,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck features several product screenshots showcasing the merchant tool, campaign manager, and advertisement portal UIs, providing concrete evidence of the platform's functionality. Diagrams illustrate the platform's architecture and the connection between malls, merchants, and members. The team page includes headshots of the four key members. A competitor analysis is presented in a structured table, and the go-to-market strategy is also laid out in a table format.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 3's image of a counter was counted as a diagram illustrating a manual process. Page 1 and Page 16's background images were counted as photos as they are substantive and relevant to the context."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:06.945Z"
+}

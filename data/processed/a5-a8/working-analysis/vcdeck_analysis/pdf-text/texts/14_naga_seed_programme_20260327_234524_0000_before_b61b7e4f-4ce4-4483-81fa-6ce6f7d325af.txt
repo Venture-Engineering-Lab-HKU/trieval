@@ -1,0 +1,193 @@
+NĀGA
+HKU IDEATION PROGRAMME 2026#1
+SZE PAK YAN, LI CHUN HONG
+27.3.2026
+FLOOD BEACON SYSTEM
+Autonomous Nighttime Flood Navigation for
+Off-Grid Communities
+
+Kalmaegi generated
+strong winds and
+flooding that left at
+least 269 dead, 523
+injured and 113
+missing in the
+Philippines.
+The major causes of
+deaths were
+drowning and
+being struck by
+trees.
+Cebu, the Philippines
+5am, 4.11.2025
+Residents woke up
+to rising floodwaters
+within their home.
+Typhoon Kalmaegi
+11.2025
+
+SystemCostProblem
+Government
+sensors
+$5K-50K
+Warning
+reaches
+officials, not
+people
+SMS/mobile
+alerts
+Varies
+Macro-level
+only; requires
+smartphones
+Community
+relay
+$6.4K/year
+Humans
+asleep at 3am;
+systems
+collapse
+50-75% of flood deaths occur at night
+1.36 billion people live in flood-prone
+areas (South & East Asia)
+Less than half of at-risk communities
+have early warning systems
+Statistics show,
+The Gap
+
+CURRENT R&DCURRENT R&D
+
+NĀGANĀGA
+
+NĀGANĀGA
+Solar-powered visual flood marker
+✓ Lights up when water reaches it
+✓ No power grid, no internet, no operator
+✓ Works 365 days on solar alone
+Normal:
+Beacon anchored on riverbank/path.
+Solar charges battery.
+Flood:
+Water rises → sensor triggers → LEDs activate
+Evacuation:
+Resident sees lit beacon = flooded path.
+Dark beacon = safe route.
+
+NĀGANĀGA
+Target communities:
+Populated and rural Asian communities that lack
+warning infrastructure for flooding
+Riverbanks
+Path junctions
+Low-lying areas
+Installation can be done within the day without
+technical knowledge, and can operate
+independently year-long.
+Low-cost. Low tech.
+Low infrastructure.
+
+BUSINESS MODELBUSINESS MODEL
+Community BeaconsMunicipal Networks
+Per-unit salesConnected system
+(beacons + gateway + dashboard)
+Price: $200 HKD/beacon (~$26 USD), min. 20 units
+Margin: 75%
+Price: $100,000-300,000 HKD (150 beacons+platform)
+Margin: 85%
+Typical deployment:
+Small village (20 beacons): $4,000 HKD
+Medium community (40 beacons): $8,000 HKD
+Large community (80 beacons): $16,000 HKD
+Customers:
+NGOs, climate funds, small communities
+Maintenance:
+$20 HKD/beacon/year (~$3 USD)
+What's added:
+LoRaWAN/cellular connectivity (~$10-20/beacon)
+Gateway hub (~$500)
+Cloud dashboard (real-time maps, SMS alerts)
+Customers:
+Municipalities, development agencies, insurers
+Annual subscription:
+$25,000-50,000 HKD/year (90% margin)
+
+MARKET ANALYSISMARKET ANALYSIS
+$62.5M serviceable market (5 years)
+Target communities:
+50,000 high-risk (annual flooding)
+150,000 moderate-risk (every 2-3 years)
+Focus: Philippines, Bangladesh, Vietnam, Nepal
+Market drivers:
+Green Climate Fund: $13.5B for adaptation
+ADB: $100B climate commitment
+Flood frequency increasing 5-10% per decade
+
+Developed-country road
+systems
+IoT platformsHuman relayNāga
+Works off-grid
+✗ (needs road
+infrastructure)
+✗ (needs internet)✓✓
+No human operator
+✓Partial✗✓
+Visual (no smartphone)
+✓ (for cars)✗Partial✓
+Priced for developing world
+✗ ($2K–8K+/unit)
+✗ ($200–
+500/sensor+)
+✗ (dependent)✓ ($25/unit)
+Community pedestrian
+focus
+✗✗✓✓
+Commercially deployable
+now
+✓✓✓6–9 months
+COMPETITORSCOMPETITORS
+Most measures currently rely on
+government systems + the Internet.
+
+Q1 (Feb–Apr)Q2 (May–Jul)Q3 (Aug–Oct)Q4 (Nov–Jan)
+FocusEngineering IterationPrototype LockdownLocal HK PilotsMVP Launch
+Key Activities
+Fix circuit logic; waterproofing
++ durability tests; lock BOM;
+sign manufacturer
+Lock BOM; sign manufacturer
+Perform testing in local villages
+and flood prone areas during
+flood season
+Produce case studies; build
+sales pipeline
+DeliverableValidated, manufacturable product specProof it works in the field
+Fully functional MVP +
+marketable product
+Beacons in Field10 (pre-production test units)40100+
+Key RiskCircuit / waterproof failureBOM cost too highSite access obstructionNGO partnership failure
+ROADMAPROADMAP
+
+Ryan Sze ventures in spatial and
+crossdisciplinary designs, his works focuses
+at the materiality and composition of crafts,
+in aid of  architectural technology, such as
+computational design and fabrication, and
+other dialogues  between traditional
+crafting techniques and innovations
+LI Chun Hong explores the interdisciplinary
+intersection of human cognition and
+design, with a previous work on body
+sensing and wearables.
+He is the founder of HKU startup EidoSync
+that works on consumer-grade
+electroencephalography products .
+SZE Pak Yan
+BASc(Design+),
+Architecture IV
+Supervisor:
+Prof. Xia Heng,
+Faculty of Architecture,
+Sustainable Building Technology Specialist
+LI Chun Hong
+BASc(Design+),
+Neuroscience IV

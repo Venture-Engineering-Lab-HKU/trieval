@@ -1,0 +1,114 @@
+MOOZ — Full Text Extraction Version
+Customize trips from shared trips, save planning time
+(Total: 14 pages)
+
+PAGE 1 — Cover
+MOOZ — Pitch deck
+Customize trips from shared trips, save planning time
+（背景：一群年轻人徒步旅行）
+
+PAGE 2 — Problem
+Trip was canceled because...
+Wasting time
+on researching and gathering all the information together.
+No easy way
+to finish planning a trip in an hour or less.
+No idea
+where to go on a trip.
+（来自图标：时钟、难过表情、问号）
+
+PAGE 3 — Case Study
+Case study
+Name: Par
+Status: Full-time employee
+Age: 25
+This is how the trip was never going to happen.
+Par was going to study in the USA next year, so she and her high school friends planned a
+reunion trip before she left. They wanted to spend eight days in Phuket, but no one organized the
+
+meeting. Everyone suggested what they would like to see, but no one had time to book
+accommodation.
+（左侧照片：Par 在海边拿饮料）
+
+PAGE 4 — Solution
+A platform where users can customize itineraries and share trips with other users.
+• Save time when planning. Make money when sharing.
+• Makes planning easiest.
+• Suggest trips matching travelers' styles.
+（图标：地图、thumbs up、location pin）
+
+PAGE 5 — Section Title
+Customer
+（背景：朋友们在山顶拥抱）
+
+PAGE 6 — Beachhead Market
+20–30
+2+ people groups
+Thai employees age 20–30 who love to travel by group
+and travel more than 2 days.
+（背景：年轻人奔跑旅行）
+
+PAGE 7 — Persona
+Ice, 23-year-old woman
+Representative of the first jobber who loves to go out, live a life and be happy every day.
+• Race: Thai
+
+• Income: 30K Baht/month
+• Status: Single
+• Location selection is challenging due to different preferences among trip members.
+• Being content and happy daily instead of being highly passionate and stressed.
+（背景：Ice 微笑照片）
+
+PAGE 8 — Product
+Product — Mooz
+Travel partner platform
+（背景：地图、相机、背包及旅行道具）
+
+PAGE 9 — How to Use (Step 1)
+1. Watch trip preview
+Watch overview video and full trip review.
+（两台手机：Trip preview & detailed trip page）
+
+PAGE 10 — How to Use (Step 2)
+2. Customize to your own
+Customize more locations, hotels, and transportation
+to perfectly fit your trip mates.
+（手机界面：Routes 编辑）
+
+PAGE 11 — How to Use (Step 3)
+3. Purchase all of booking
+Pay for hotel and transportation in one click.
+
+（手机界面：全部预订项目汇总）
+
+PAGE 12 — Business Model
+10% commission
+From every hotel and transport transaction.
+Advertising
+Allow companies to promote their brands on the platform.
+3% commission
+Pay back to creators who share trips on the platform.
+（图标：钱包、广告喇叭、相机/创作者）
+
+PAGE 13 — 3-Year Projection
+Customers: Thai | Expat | Foreigner
+Revenue projection (graph):
+• 2023 Q1 → Q4: steady early growth
+• 2024 Q1 → Q4: rising steeply
+• 2025 Q1 → Q4: rapid climb to approx. 100M+ Baht
+（黄色面积图：Revenue upward trend）
+
+PAGE 14 — Team
+Anon Saelee — Business Development
+CFO at Wucon, an offline platform for farmers and B2B.
+Sorawit Sakarín — Fullstack Developer
+Founder of GoDrive (car sharing).
+Master’s degree in Cyber Physical System @ Chulalongkorn University.
+
+Pumniti Pinthongpun — UX/UI Designer
+Lotus’s Management Trainee.
+Digital specialist at Glaxier Asia.
+Dulpreede Komolvanich — Key Account Manager
+Co-founder of Zolution Agency Co., Ltd. (online marketing & consultant).
+Bachelor’s degree in Design Business Technology Management.
+（团队成员照片一字排开）

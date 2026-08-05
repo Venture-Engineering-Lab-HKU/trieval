@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 51325,
+  "deck": {
+    "key": "f6cb66341a04f12d",
+    "cohort": "3",
+    "team_id": "29",
+    "team_name": "Keramos Technology",
+    "version": "A8",
+    "file_title": "A8_029_Keramos_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_029_keramos_102322_11_9cvopvd82yaqhexw03pm8r_7grwtfw.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Keramos Technology",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "executive_summary",
+      "problem",
+      "solution",
+      "market",
+      "competition",
+      "customer",
+      "business_model",
+      "traction",
+      "financials_ask",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1400,
+      "ocr_risk": "low factual note"
+    },
+    "deck_text_summary": "Keramos.Tech is a next-generation decentralized finance platform offering high-frequency automation for derivative trading, lending, multi-swaps, and arbitrage on the Solana network. It addresses pain points like bear market losses, asset control, and slow transactions with its multi-strategy approach, direct wallet connection, and lightning-fast, low-fee operations. The market opportunity is significant, with crypto adoption growing and a large derivatives market. Keramos.Tech positions itself as a comprehensive solution against competitors, with a B2C commission model and a B2B tailor-made service. The team comprises experienced professionals in entrepreneurship, product design, and blockchain engineering, seeking $6M in seed funding.",
+    "section_summaries": {
+      "problem": "Traders face severe pain points in bear markets, often switching platforms and incurring fees. Centralized platforms take control of assets, leading to frequent withdrawals and fees. Slow transactions on existing networks cause large slippage and long waiting times for approvals.",
+      "solution": "Keramos.Tech offers a multi-strategies DEX with arbitrage swap, derivatives trade, and borrow/lending all in one place, allowing strategy adjustments without platform switching or fees. It enables direct wallet connection to the Solana network, giving users full control of their assets. The platform boasts lightning-fast transactions (400ms block time, 65,000 TPS) and super low fees ($0.0000025) on Solana, reducing slippage and waiting times.",
+      "customer": "Keramos.Tech targets both retail (B2C) and institutional (B2B) customers. B2C strategies include airdrops, referral programs, NFT community building, social media engagement, SEO, content, and influencer marketing. B2B strategies involve social media engagement and direct calls to brokers, offering tailor-made services for proprietary trading and asset management firms.",
+      "market": "The crypto market capital was $1.76T in 2022, projected to reach $11T by end of 2023. DEX trading volume is $7.8B, with approximately $112B in transactions made per day. Crypto adoption is on an exponential curve, following the path of the internet, but still represents a fraction of the total global equity market. The overall crypto derivatives market is substantial at $3.12T, making up 69% of total crypto volumes, with the DeFi derivatives market growing 15x from $2.6B to $39.23B between April 2021 and June 2022.",
+      "business_model": "Keramos.Tech employs two revenue models: B2C and B2B. The B2C model charges a 0.00025% commission on platform transactions. The B2B model offers tailor-made services for Proprietary Trading and Alternative Asset Management Firms, including a 2% management fee, 20% carry interest, and a $1M minimum ticket.",
+      "traction": "The deck outlines expected goals and measurements across a funnel: Awareness (1.3M content views, 100K followers, 3000% search increase), Interest (1M website visits, 10% activation, 100K wallet addresses), Consideration (30% conversion, 30% user activities, 30% keyword search, 3K articles share), Purchase ($100K fees collected), and Retention (10% unique visitors).",
+      "competition": "The derivatives market includes competitors like Synthetix (liquidity protocol), Wrapped Bitcoin (Ethereum derivative), Hegic (options trading), and DyDx (perpetual contracts). Keramos.Tech differentiates itself by offering multi-strategies (Derivative Trading, Lending Borrowing, On chain Orderbook AMM, Arbitrage) all in one place, unlike competitors who lack some of these features. It also highlights superior pricing and speed by building on the Solana network, offering significantly lower transaction fees and faster block times compared to Ethereum and BNB-based platforms.",
+      "team": "The team consists of Miranda Son (CEO), a serial entrepreneur, VC, and quant trader; Serin C (CPO), an UX/UI product designer with digital transformation expertise; and Parit Dadach (CTO), a software engineer specializing in blockchain and Web3.",
+      "financials_ask": "Keramos.Tech is seeking $6M in seed funding for a $50M seed round valuation (10X growth from $5M angel round valuation), representing 12% dilution. The funds will be allocated across platform development (17%), business development (12%), ecosystem growth (11%), partnerships (10%), marketing operations (18%), and other areas like legal, audits, and events. The fundraising timeline spans 16 weeks, including fund raising, due diligence, investment committee approval, and final closing."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 3,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 33,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. A product screenshot on page 2 immediately shows the platform's UI. Market opportunity and estimation are presented with large numbers, a line chart, and circle diagrams. Competitor analysis includes a clear comparison matrix and a data table highlighting Keramos.Tech's speed advantage. Marketing strategies are illustrated with social media logos and screenshots, while the team is introduced with professional headshots. Financials are supported by a revenue projection graph, a fund allocation pie chart, and a fundraising timeline.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 10's comparison matrix was also a data table, counted as comparison matrix. Page 16's go-to-market strategy was counted as a diagram flow due to its structured box layout, and individual boxes as text box cards. Page 18's funnel with metrics was counted as an infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:08:29.218Z"
+}

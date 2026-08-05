@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24407,
+  "deck": {
+    "key": "3d352e5c6508e8b6",
+    "cohort": "1",
+    "team_id": "36",
+    "team_name": "Q-Chang",
+    "version": "A8",
+    "file_title": "A08_036_Q-Chang_090621.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/a08_036_q-chang_090621_1ybllc42evxvhjj0qzd_d24hzeggrdmbt.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Q-Chang",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 960,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Q-Chang for Business offers an on-demand home and living services booking system to help businesses serve their customers beyond their core offerings. The platform addresses problems like loss of sales, scheduling inefficiencies, lack of transparency, and poor job tracking in home service management. It provides a comprehensive service portfolio and a user-friendly technology platform for clients, contractors, and back-office operations. Q-Chang targets the home product and appliance retailers market in Southeast Asia, with a significant total addressable market. The business model involves Q-Chang collecting a commission fee from transactions facilitated through its platform, with a clear traction target for orders, GMV, and store count. The team comprises experienced professionals in product, technology, executive, finance, and data roles, and the company is actively engaged in fundraising.",
+    "section_summaries": {
+      "problem": "Businesses face challenges in home service request management, including loss of sales by passing consumers to outside contractors, time-consuming scheduling, lack of transparency in service scope and pricing, and limited visibility on job progress and quality, leading to customer dissatisfaction.",
+      "solution": "Q-Chang provides a service booking and tracking system for businesses to offer home and living services. It includes a client operation website, an admin portal for back-office functions like contractor availability and job assignment, and a mobile app for contractors to manage jobs and track income.",
+      "customer": "The client personas include Salespersons who need quick access to service fees and schedules to close sales, Sales Administrators who require order details for customer support, and Shop Managers who monitor sales volume and order status for business planning. The beachhead market is Home & Living stores in Thailand.",
+      "market": "The total addressable market for home product and appliance retailers in Thailand, Indonesia, Vietnam, and the Philippines is estimated at 5 billion USD, with 34,000 companies and a 7% growth rate. Q-Chang aims for a service GMV of 150,000 USD per company per year.",
+      "business_model": "Q-Chang's business model involves advising consumers on products and services, with store sales reps and building material stores acting as champions. Q-Chang provides a commission fee to the store and sales rep, while collecting 10-20% fee on each transaction value after settlement with contractors.",
+      "traction": "Q-Chang projects significant growth in orders and GMV, targeting 621,450 orders and 79.15 million USD GMV by 2026, up from 2,500 orders and 0.33 million USD GMV in 2021. The number of stores is projected to grow from 66 in 2021 to 1,100 in 2026.",
+      "competition": "Key competitors include Home service by HomePro (15M USD revenue), 24 FIX™ (0.7M USD revenue), and Servis Hero Thailand (0.18M USD revenue). Major building material stores have their own service units. Q-Chang focuses on user-friendly tools and a comprehensive service portfolio to compete.",
+      "team": "The Q-Chang team consists of Burachat T (Chief Product Officer), Thanakrit A (Chief Technology Officer), Saranwit P (Chief Executive Officer), Thanabodee Y (Chief Financial Officer), and Atthaphon T (Chief Data Officer), all with relevant experience in digital transformation, product launch, retail management, finance, and data analytics.",
+      "financials_ask": "Q-Chang is in the process of fundraising, having completed a Seed round in 2020 with SCG Home. They are targeting a Series A round in Q1/2022 and a Series B round in Q3/2023, involving SCG Home, VC, and CVC investors."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 12,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features several photos of Q-Chang service personnel and team members, providing a human element. Screenshots of the Q-Chang website, admin portal, and mobile app demonstrate the product's functionality. A business model diagram illustrates the sales strategy, and a traction chart visually represents projected growth in orders and GMV. Market size figures are presented in distinct text boxes with icons, and client personas are detailed with photos and descriptions.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 5's market size metrics are counted as text box cards due to their distinct, card-like presentation with icons and numbers. Page 4's system layout with connecting lines is counted as a diagram/flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:39.103Z"
+}

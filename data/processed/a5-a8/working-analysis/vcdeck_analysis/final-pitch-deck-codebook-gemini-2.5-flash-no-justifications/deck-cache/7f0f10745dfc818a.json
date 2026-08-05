@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38122,
+  "deck": {
+    "key": "7f0f10745dfc818a",
+    "cohort": "1",
+    "team_id": "50",
+    "team_name": "Yhudee",
+    "version": "A8",
+    "file_title": "050_Yhudee .pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/050_yhudee_18ktt6wwmwvbj4pl4cuxtiahyvw5dyvsy.pdf",
+    "page_count": "26",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "YHUDEE",
+    "version": "A8",
+    "page_count_observed": 26,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "YHUDEE introduces a digital platform to connect owners seeking construction and interior/architectural designers. The platform aims to solve pain points like inconsistent job offerings for designers and difficulties in finding trustworthy, style-matching designers for owners. It offers features like a photo pool, requirement processing, designer profiles, chat, and a secure payment system. The business model is based on a 5% transaction fee within a Thai design market valued at 59.3 Billion Baht. The team comprises a CEO, CFO, IT Consultant, and Interior-Arch Consultant.",
+    "section_summaries": {
+      "problem": "Designers face inconsistent job offerings (90%), inflexible working schedules (70%), and vague career paths (60%). Owners struggle to find designers (80%), communicate effectively (70%), and avoid style mismatches (60%).",
+      "solution": "YHUDEE proposes a digital platform to match owners and designers, offering tools like a photo pool, requirement forms, designer profiles, chat, and a secure payment system. For designers, it provides advertising channels, planning optimization, and portfolio optimization features.",
+      "customer": "The target customers include Andrew, a 25-year-old architect freelancer seeking stable income and portfolio development, and Mint, a 30-year-old owner looking for a trustworthy designer for her marriage home, avoiding swindling and communication issues.",
+      "market": "The Thai design market value is 59.3 Billion Thai Baht, with residential accommodation accounting for 54%. The market is projected to grow by 5% annually. The Total Addressable Market (TAM) is estimated at 1,009,800,000 Baht, based on 38,250 customers and an average project value of 26,400 Baht.",
+      "business_model": "The platform's revenue model is a 5% transaction fee. The average price for designing is 10% of the construction cost, with an average construction cost of 10,000 Baht per square meter and an average housing size of 132 square meters, leading to an average design price of 132,000 Baht.",
+      "traction": "",
+      "competition": "Competitors include Facebook Groups (no fees, mass users, but unspecialized, risky, unstandardized pricing), Fastwork (specialized for freelancers, secure, but high transaction fees, not specialized for housing design), and traditional Connection (convenient, trustworthy, but undependable for designers, less variety, unstandardized pricing).",
+      "team": "The team consists of Phranai Danthanachai (CEO), Patitta Ekviriyakij (CFO), Sorakris Chaladlamsakul (IT Consultant), and Panas Ekviriyakij (Interior-Arch Consultant).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 7,
+      "decorative_photo_count": 55,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck extensively uses decorative mood boards and interior design photos to establish a brand aesthetic. Infographics clearly illustrate the platform's workflow and designer features. Market data is visualized with pie and bar charts, and a comparison matrix highlights the competitive landscape. The team is introduced with professional headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'How Does It Work?' and 'Feature for Designers' pages are counted as infographics. The 'Positioning' table is counted as a comparison matrix. Screenshots are counted as distinct UI elements shown on pages 7 and 8. Photos are limited to actual people or specific project images, excluding icons and decorative background images. Text box cards include persona, problem, feature, competitor, and marketing strategy cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:24.988Z"
+}

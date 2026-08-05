@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-08-01T10:36:20.375Z",
+  "sourceManifest": "pitch_deck_pdf_evaluation_workspace/downloads/official-162-pairs-v1/selection-manifest.json",
+  "reviewAppDirectory": "pitch_deck_pdf_evaluation_workspace/sample_blind_review",
+  "neutralDeckDirectory": "pitch_deck_pdf_evaluation_workspace/sample_blind_review/deck-files-official-v1",
+  "restrictedKey": "pitch_deck_pdf_evaluation_workspace/working_analysis/blind-review-official-v1/admin-pair-key.csv",
+  "assignmentSeed": "TRIEVAL-BLIND-REVIEW-OFFICIAL-162-V1",
+  "pairCount": 162,
+  "deckCount": 324,
+  "neutralFilesCreated": 324,
+  "neutralFilesReused": 0,
+  "warning": "The neutral files conceal filenames and wave-folder paths only. Visible PDF content and PDF metadata have not yet passed the formal redaction workflow."
+}

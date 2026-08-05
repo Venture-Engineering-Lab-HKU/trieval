@@ -1,0 +1,12 @@
+{
+  "roster_source": "notes/assignment_list_roster_from_xlsx.csv",
+  "roster_fetch_status": "local",
+  "roster_rows": 159,
+  "unique_drive_folders": 8,
+  "listed_folders": 8,
+  "failed_folders": 0,
+  "total_inventory_rows": 351,
+  "folder_entry_rows": 343,
+  "pdf_entry_rows": 339,
+  "subfolder_entry_rows": 0
+}

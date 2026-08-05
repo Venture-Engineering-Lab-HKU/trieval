@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26715,
+  "deck": {
+    "key": "b7d3f0d5ea9e00a5",
+    "cohort": "3",
+    "team_id": "17",
+    "team_name": "FoodDee Delivery and Booking",
+    "version": "A5",
+    "file_title": "FoodDee_Delivery_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/fooddee_delivery_2022katalyst-w5_1rlamxyzqjj27nkwudylq93_bse_eprvq.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FoodDee Delivery",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "FoodDee Delivery aims to be the next SEA Super App, offering food delivery, express services, hotel booking, and car booking. The company addresses the pain points of high commissions for businesses and high prices for customers, particularly in smaller cities where major apps are not concentrated. FoodDee targets these underserved markets with a comprehensive local alternative. Their business model includes sales commissions, advertisement fees, and licensing. They have achieved significant traction with 2500+ daily orders and $2.2M+ GMV. The team, including experienced professionals, is seeking $1.25M for 15% shares to achieve 10x growth by 2023.",
+    "section_summaries": {
+      "problem": "Both customers and business owners in smaller cities need more local alternatives, as existing big apps are concentrated in major cities, leading to high commissions for businesses and high prices for customers, difficulty in promotion, and lack of recommendations.",
+      "solution": "FoodDee expands beyond food delivery to offer food/mart delivery, express/car booking, and hotel booking, specifically targeting smaller cities with less competition but high transaction potential.",
+      "customer": "The target customers are end users, economic buyers, and champions living in small and medium-sized cities in Thailand, such as Mae Sai and Chiang Rai, who seek fast delivery, variety of stores, and good service.",
+      "market": "FoodDee operates in a large market in Thailand, with over 600K restaurants and 6K+ hotels. The delivery and hotel market size is estimated at $3 billion USD with a 60% growth rate. Detailed TAM is provided for food delivery ($80M), mart delivery ($8M), express ($0.9M), hotel booking ($30.4M), and car booking ($8.1M).",
+      "business_model": "FoodDee generates revenue through sales commissions (15-30%) from restaurants/hotels, advertisement fees, subscriptions for business intelligence tools & services, and profit sharing through a licensing platform.",
+      "traction": "In the last 18 months, FoodDee has achieved 2500+ daily orders, 10K+ restaurant partners, 100K+ monthly active users (MAU), and $2.2M+ Gross Merchandise Value (GMV).",
+      "competition": "FoodDee competes with major players like Robinhood, Grab Food, foodpanda, and M. FoodDee positions itself with a focus on hyper-locality and a strong growth rate, differentiating from competitors concentrated in major cities.",
+      "team": "The team includes Miss Wiyada Pattapongwat (Founder, CEO of Advanced Solution and Platform Corporation) and Mr. Sathoon Cheawpanitch (CTO, CEO of SC Spark Solution, former Software Engineer at LinkedIn). The company currently has 8 employees.",
+      "financials_ask": "FoodDee presents GMV and Profit goals from 2021 to 2025, projecting significant growth. They are seeking an investment of USD 1.25 million for 15% shares to achieve a 10x growth by 2023."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 2,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 1,
+      "infographic_count": 7,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots demonstrating the platform's functionality across various services. Infographics are frequently used to illustrate pain points, market concentration, market size, revenue streams, and traction metrics. A competitive landscape matrix and a bar chart for financial projections provide quantitative visual evidence. Team photos are included, and decorative background images are used on the title and closing slides.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The pain points on page 2 and traction metrics on page 13 were counted as infographics due to their integrated design with icons and structured layout. The maps on pages 3 and 4 were also counted as infographics as they combine geographic data with app presence."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:31.938Z"
+}

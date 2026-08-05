@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39895,
+  "deck": {
+    "key": "3213b6fd4ba0afdc",
+    "cohort": "4",
+    "team_id": "41",
+    "team_name": "PreceptorAI",
+    "version": "A8",
+    "file_title": "A8_041_PreceptoAI_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_041_preceptoai_103123_1tv5tlegbinrq4nv4ytomjlcgvkt2k3ba.pdf",
+    "page_count": "34",
+    "match_confidence": "low",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PreceptorAI",
+    "version": "A8",
+    "page_count_observed": 34,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PreceptorAI offers a world-class medical AI providing a \"pocket 2nd opinion\" for medical professionals, finely tuned to Thai clinical guidelines. It addresses problems like medical errors, misdiagnosis, and doctor burnout caused by overworked conditions. The solution is an accurate, up-to-date, 24/7 AI accessible via Line OA, supporting multiple modalities and optimized for the medical domain. The beachhead market is Thai medical students, with expansion to medical professionals and B2B2C hospital integrations. PreceptorAI demonstrates strong traction with thousands of users and interest from major hospital chains, projecting significant financial growth.",
+    "section_summaries": {
+      "problem": "Overworked medical professionals lead to medical errors, misdiagnosis, and unsafe care, affecting 400K visits/year and costing 9.6 billion THB. This results in doctor burnout, high quit rates (~400 doctors/year), and severe depression among medical students.",
+      "solution": "PreceptorAI is a world-class medical AI providing a top-level clinical consult and a pocket 2nd opinion for medical professionals. It offers accurate, up-to-date information, is easy to use via Line OA, available 24/7, and optimized for the medical domain, finely tuned to Thai clinical guidelines. It supports multiple modalities including text, image, and audio input.",
+      "customer": "The beachhead market is medical students in Thailand (27k students), who are early adopters and provide feedback. Target markets include medical professionals in Thailand and ASEAN. Personas include Joe (final-year student seeking consultation), Jane (5th-year student preparing for exams), and John (4th-year student on clinical rotation needing guideline summaries).",
+      "market": "The B2C TAM for ASEAN Medical Professionals is 53.9B THB, with a SAM of 2.5B THB for Thai Medical Professionals and a SOM of 0.6B THB. The beachhead market of Thai Medical Students is 0.1B THB. The B2B2C market projection for ASEAN medical spendings by 2025 is 2.65T THB, with PreceptorAI aiming for at least 1% of this market.",
+      "business_model": "PreceptorAI uses a B2C Freemium model with monthly subscriptions: 299 THB/mo for medical students and 749 THB/mo for medical professionals. It plans to expand with a B2B2C model for medical schools/hospitals and B2B for Thai medical device industries, offering auto diagnosis suggestions without typing.",
+      "traction": "B2C traction shows 5,796 users by September, equivalent to 22% market share of Thai medical students. For B2B2C, 2 top hospital chains (~60 hospitals) have reached out for integration. Other traction includes multiple hackathon and competition wins, and positive press coverage.",
+      "competition": "Existing solutions like Google, PDFs, ChatGPT, and Bard are either information dumps, inaccurate, or not based on Thai clinical guidelines. PreceptorAI is the only product offering accurate summarized diagnosis and treatment based on Thai clinical guidelines, is the 1st Medical LLM model in process for Thai FDA approval, and is supported by Thai AI association and top Thai universities. It performs at ~98 percentile on NL exams, compared to ~60 percentile for the best market product.",
+      "team": "The multidisciplinary team includes MDs, an Entrepreneur in Residence, Machine Learning Engineers, Data Scientists, and Marketing and NLP experts. Team members are from top-tier institutes such as King's College London, MIT, Mahidol University, and Chulalongkorn University. They have strong partnerships with BDMS, Cariva, and Siriraj Hospital.",
+      "financials_ask": "PreceptorAI projects a 4-year ambition with a CAGR of 300%, targeting a valuation of 2,200 Million THB (60.7 Million USD). The fundraising strategy includes a pre-seed round ($300k) and a seed round ($2M) from VCs like Cariva, BDMS, PTTEP, SeaXVenture, SCB 10X, and Innospace, complemented by government research grants."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 5,
+      "photo_count": 22,
+      "decorative_photo_count": 28,
+      "diagram_flow_count": 8,
+      "infographic_count": 0,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 32,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous diagrams to illustrate pain points, value proposition, technology, and business model expansion. App screenshots demonstrate the product's interface and multi-modal capabilities. Charts effectively visualize market size, financial projections, and user traction. Photos include team headshots, customer personas, and evidence of press coverage and competition wins, enhancing credibility and engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include logos, background gradients, and illustrative icons that do not provide direct evidence of product, team, or market beyond branding or conceptual representation. Visual heavy pages are those where images, charts, or diagrams occupy a significant portion of the layout, often with minimal text."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:48:02.146Z"
+}

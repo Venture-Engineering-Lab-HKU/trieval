@@ -1,0 +1,6 @@
+prompt_variant,completed_conditions,mean_score,deck_mean_range,between_deck_sd,mean_within_deck_repeat_sd,worst_within_deck_repeat_range
+p1_plain,21,56.65,35.2,14.43,2.46,15
+p2_anchored,21,52.27,20.47,7.44,2.01,11
+p3_structured,21,55.05,29.8,12.97,3.86,16
+p4_evidence_first,21,53.35,43.8,13.62,3.31,13
+p5_engineered,21,55.45,37,10.78,1.39,7

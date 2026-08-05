@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36515,
+  "deck": {
+    "key": "4d380b7fcd739178",
+    "cohort": "3",
+    "team_id": "1",
+    "team_name": "Advisable",
+    "version": "A8",
+    "file_title": "A8_001_Advizable.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_001_advizable_1_5hsmq6gynlvlcxu6s3-wxcpxipigvw0.pdf",
+    "page_count": "22",
+    "match_confidence": "low",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Advizable",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Advizable offers a CRM and Robo-Advisor solution for financial advisors and private bankers, specifically tailored for the Thai market. The platform aims to boost productivity by streamlining workflows and providing end-to-end client management, portfolio tracking, and compliance features. It positions itself as a localized, affordable, and convenient alternative to existing foreign CRMs or in-house solutions. Advizable targets medium to large financial firms and projects significant revenue growth, seeking a $600,000 seed round for product development, marketing, and operations. The team comprises experienced professionals in startup, finance, and software development.",
+    "section_summaries": {
+      "problem": "Financial advisors and private bankers face struggles with repeatable tasks, inefficient workflows, and managing client relationships, leading to difficulties in asset management, customer profiling, service, collaboration, and reporting. In Thailand, suitable software is lacking, and manual asset management is common, resulting in missed opportunities with a growing retail investor base.",
+      "solution": "Advizable provides an end-to-end CRM and Robo-Advisor software to enhance productivity for financial-facing roles by eliminating redundant workflows. Key features include contact management, client profiles, trading order, opportunity tracking, workflow customization, PDPA compliance, and integration. It aims to be a cheaper, more convenient, and localized solution for the Thai market.",
+      "customer": "Advizable targets medium to large financial firms in Thailand, including private banks, asset management companies, large financial advisor firms, large insurance companies, and financial brokerage firms. The beachhead customers are those with assets over $10,000M, seeking localized solutions, reduced development costs, and efficient workflows for their relationship managers.",
+      "market": "The wealth management software market was $4.27 billion in 2022, with a projected CAGR of 13.9% from 2022 to 2030. Advizable identifies a total available market of 98 financial firms in Thailand (฿245 million/year), a serviceable available market of large financial firms (฿80 million/year), and an obtainable early adopter market of private banks and asset management companies (฿8 million/year).",
+      "business_model": "Advizable operates on a subscription model, charging financial firms per user per month for CRM software access. The initial price is 1500 THB/user/month, offering unlimited access or client data/pipeline. The software aims to help financial firms increase their Assets Under Management (AUM).",
+      "traction": "The deck projects first-year revenue of ฿25.28 million, with plans to acquire secondary target audiences (small firms, independent financial advisors) in subsequent years. It projects an acquired market of 10% in year 1, 30% in year 2, and 50% from year 3 onwards, leading to an accrued revenue of ฿480,396,000.00 by year 5.",
+      "competition": "Advizable competes with solutions like Ugru, Practifi, AdvisorEngine, Redtail, Envestnet Tamarac, i, and Salesforce. It highlights its competitive advantages in pricing, comprehensive features for mid to large firms, and localization for the Thai context, positioning itself as an easy-to-use alternative to expensive foreign CRMs or complex in-house solutions.",
+      "team": "The team consists of K.Siwat Posai (CEO), K.Chotima Sitthichaiviset (CSO), and K.Pongsathon Paolanwat (CTO). K.Siwat has startup and business development experience. K.Chotima is Head of Venture Builder at MFEC and an ex-Senior Analyst at Bank of Thailand. K.Pongsathon has over 19 years of experience in software development for large enterprises.",
+      "financials_ask": "Advizable is seeking $600,000 in seed funding, expected to cover 15 months of operations. The funds will be allocated primarily to product development (60%), marketing (20%), operations (10%), and other expenses (10%). They aim to reach strategic investors through accelerator programs, VC networking events, management connections, and cold outreach via email and LinkedIn."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 5,
+      "screenshot_count": 3,
+      "photo_count": 5,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck effectively uses product screenshots to showcase the CRM dashboard and UI. Competitive advantages and market positioning are clearly illustrated through comparison matrices and a 2x2 quadrant map. Financial projections are presented in a data table, and funding allocation is visualized with a pie chart. Team headshots provide a personal touch, while decorative background images maintain a consistent brand aesthetic.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three circles on page 7 representing market segments are counted as charts. The icons on page 6 are considered decorative. The 'Identified Beachhead' box on page 12 and the three summary boxes on page 20 are counted as text boxes/cards. The icons on page 2 and 13 are counted as diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:44:14.481Z"
+}

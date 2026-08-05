@@ -1,0 +1,67 @@
+cohort,coding_team_id,team_name,coding_template_match_status,confirmed_assignment_team_id,confirmed_status,coding_a5_slide_count,confirmed_a5_page_count,coding_a8_slide_count,confirmed_a8_page_count,slide_count_note,a5_file_title,a8_file_title,needs_user_policy_decision
+1,3,DeepInvest,matched_confirmed_pair,3,confirmed_assignment_folder,21,21,20,20,,Team DeepInvest-cohort 1- A5.pdf,Team DeepInvest-cohort 1- A8.pdf,0
+1,5,Edsy,matched_confirmed_pair,5,confirmed_assignment_folder,15,15,20,20,,Team Edsy-cohort 1- A5.pdf,Team Edsy-cohort 1- A8.pdf,0
+1,7,Goconnext,matched_confirmed_pair,7,confirmed_assignment_folder,74,74,131,131,,Team Goconnext-cohort 1- A5.pdf,Team Goconnext-cohort 1- A8.pdf,0
+1,10,HIGHSKILL,matched_pair_slide_count_differs,10,confirmed_assignment_folder,15,16,26,27,a5 coded 15 vs pdf 16; a8 coded 26 vs pdf 27,Team HIGHSKILL-cohort 1- A5.pdf,Team HIGHSKILL-cohort 1- A8.pdf,0
+1,14,Lenkila,matched_confirmed_pair,14,confirmed_assignment_folder,13,13,22,22,,Team Lenkila-cohort 1- A5.pdf,Team Lenkila-cohort 1- A8.pdf,0
+1,20,Painted mind,matched_confirmed_pair,20,confirmed_assignment_folder,18,18,13,13,,Team Painted mind-cohort 1- A5.pdf,Team Painted mind-cohort 1- A8.pdf,0
+1,28,TheOmelet,matched_confirmed_pair,28,confirmed_assignment_folder,44,44,22,22,,Team TheOmelet-cohort 1- A5.pdf,Team TheOmelet-cohort 1- A8.pdf,0
+1,32,Wellfine Tech,matched_confirmed_pair,32,confirmed_assignment_folder,18,18,22,22,,Team Wellfine Tech-cohort 1- A5.pdf,Team Wellfine Tech-cohort 1- A8.pdf,0
+1,36,Lukthamdai,matched_confirmed_pair,36,confirmed_assignment_folder,2,2,36,36,,Team Lukthamdai-cohort 1- A5.pdf,Team Lukthamdai-cohort 1- A8.pdf,0
+2,44,Digital4Peace,matched_confirmed_pair,44,confirmed_assignment_folder,14,14,17,17,,Team Digital4Peace-cohort 2- A5.pdf,Team Digital4Peace-cohort 2- A8.pdf,0
+2,47,GIFTINY,matched_confirmed_pair,47,confirmed_assignment_folder,3,3,18,18,,Team GIFTINY-cohort 2- A5.pdf,Team GIFTINY-cohort 2- A8.pdf,0
+2,49,Last Words,matched_confirmed_pair,49,confirmed_assignment_folder,12,12,13,13,,Team Last Words-cohort 2- A5.pdf,Team Last Words-cohort 2- A8.pdf,0
+2,51,MERGE,matched_confirmed_pair,51,confirmed_assignment_folder,10,10,19,19,,Team MERGE-cohort 2- A5.pdf,Team MERGE-cohort 2- A8.pdf,0
+3,67,BeautyBestFriends,matched_confirmed_pair,67,confirmed_assignment_folder,14,14,14,14,,Team BeautyBestFriends-cohort 3- A5.pdf,Team BeautyBestFriends-cohort 3- A8.pdf,0
+3,82,Homie More,matched_confirmed_pair,82,confirmed_assignment_folder,13,13,21,21,,Team Homie More-cohort 3- A5.pdf,Team Homie More-cohort 3- A8.pdf,0
+3,84,Iflowtech,matched_confirmed_pair,84,confirmed_assignment_folder,16,16,15,15,,Team Iflowtech-cohort 3- A5.pdf,Team Iflowtech-cohort 3- A8.pdf,0
+3,86,Keramos Technology,matched_confirmed_pair,86,confirmed_assignment_folder,25,25,24,24,,Team Keramos Technology-cohort 3- A5.pdf,Team Keramos Technology-cohort 3- A8.pdf,0
+3,92,Oho Chat,matched_confirmed_pair,92,confirmed_assignment_folder,23,23,62,62,,Team Oho Chat-cohort 3- A5.pdf,Team Oho Chat-cohort 3- A8.pdf,0
+3,98,SwagOn,matched_confirmed_pair,98,confirmed_with_valid_replacement,14,14,22,22,,Team SwagOn-cohort 3- A5.pdf,A8_049_SwagOn_102322.pdf,1
+3,112,EV,matched_confirmed_pair,112,confirmed_assignment_folder_manual_exact_title,10,10,16,16,,Team EV -cohort 3- A5.pdf,Team EV -cohort 3- A8.pdf,0
+4,118,"Bio ink Co.,Ltd.",matched_confirmed_pair,118,confirmed_assignment_folder,14,14,18,18,,"Team Bio ink Co.,Ltd.-cohort 4- A5.pdf","Team Bio ink Co.,Ltd.-cohort 4- A8 (2).pdf",0
+4,122,Eyequila,matched_confirmed_pair,122,confirmed_assignment_folder,15,15,14,14,,Team Eyequila-cohort 4- A5.pdf,Team Eyequila-cohort 4- A8.pdf,0
+4,125,Fuzik Connex,matched_confirmed_pair,125,confirmed_assignment_folder,52,52,20,20,,Team Fuzik Connex-cohort 4- A5.pdf,Team Fuzik Connex-cohort 4- A8.pdf,0
+4,129,Greennex,matched_confirmed_pair,129,confirmed_assignment_folder,15,15,22,22,,Team Greennex-cohort 4- A5.pdf,Team Greennex-cohort 4- A8.pdf,0
+4,135,Link Together,matched_confirmed_pair,135,confirmed_assignment_folder,23,23,34,34,,Team Link Together-cohort 4- A5.pdf,Team Link Together-cohort 4- A8.pdf,0
+4,144,Plant Origin,matched_confirmed_pair,144,confirmed_assignment_folder,18,18,21,21,,Team Plant Origin-cohort 4- A5.pdf,Team Plant Origin-cohort 4- A8.pdf,0
+4,148,Roller Truck,matched_confirmed_pair,148,confirmed_assignment_folder,12,12,11,11,,Team Roller Truck-cohort 4- A5.pdf,Team Roller Truck-cohort 4- A8.pdf,0
+4,150,S2S Selected,matched_confirmed_pair,150,confirmed_assignment_folder,19,19,63,63,,Team S2S Selected-cohort 4- A5.pdf,Team S2S Selected-cohort 4- A8.pdf,0
+4,152,SATI,matched_confirmed_pair,152,confirmed_assignment_folder,17,17,13,13,,Team SATI-cohort 4- A5.pdf,Team SATI-cohort 4- A8.pdf,0
+4,154,Simply Creation,matched_confirmed_pair,154,confirmed_assignment_folder,29,29,33,33,,Team Simply Creation-cohort 4- A5.pdf,Team Simply Creation-cohort 4- A8.pdf,0
+4,156,Talent Wizard,matched_confirmed_pair,156,confirmed_assignment_folder,13,13,14,14,,Team Talent Wizard-cohort 4- A5.pdf,Team Talent Wizard-cohort 4- A8.pdf,0
+4,157,Tambaan.co,matched_confirmed_pair,157,confirmed_assignment_folder,51,51,47,47,,Team Tambaan.co-cohort 4- A5.pdf,Team Tambaan.co-cohort 4- A8.pdf,0
+1,9,Hangles,matched_confirmed_pair,9,confirmed_assignment_folder,25,25,19,19,,Team Hangles-cohort 1- A5.pdf,Team Hangles-cohort 1- A8.pdf,0
+1,12,Kaspy,matched_confirmed_pair,12,confirmed_assignment_folder,20,20,103,103,,Team Kaspy-cohort 1- A5.pdf,Team Kaspy-cohort 1- A8.pdf,0
+1,21,PlanIT,matched_confirmed_pair,21,confirmed_assignment_folder,14,14,18,18,,Team PlanIT-cohort 1- A5.pdf,Team PlanIT-cohort 1- A8.pdf,0
+1,23,PUKA,matched_confirmed_pair,23,confirmed_assignment_folder,30,30,35,35,,Team PUKA-cohort 1- A5.pdf,Team PUKA-cohort 1- A8.pdf,0
+1,24,Q-Chang,matched_confirmed_pair,24,confirmed_assignment_folder,11,11,13,13,,Team Q-Chang-cohort 1- A5.pdf,Team Q-Chang-cohort 1- A8.pdf,0
+1,30,Tistek,matched_confirmed_pair,30,confirmed_assignment_folder,12,12,18,18,,Team Tistek-cohort 1- A5.pdf,Team Tistek-cohort 1- A8.pdf,0
+1,33,Whaleness application,matched_confirmed_pair,33,confirmed_assignment_folder,20,20,24,24,,Team Whaleness application-cohort 1- A5.pdf,Team Whaleness application-cohort 1- A8.pdf,0
+1,37,Nith,matched_confirmed_pair,37,confirmed_assignment_folder,11,11,12,12,,Team Nith-cohort 1- A5.pdf,Team Nith-cohort 1- A8.pdf,0
+1,39,TidTor Platform,matched_confirmed_pair,39,confirmed_assignment_folder,10,10,13,13,,Team TidTor Platform-cohort 1- A5.pdf,Team TidTor Platform-cohort 1- A8.pdf,0
+2,42,BA BA BEARS,matched_pair_slide_count_differs,42,confirmed_assignment_folder,14,14,18,19,a8 coded 18 vs pdf 19,Team BA BA BEARS-cohort 2- A5.pdf,Team BA BA BEARS-cohort 2- A8.pdf,0
+2,48,InDistinct,matched_confirmed_pair,48,confirmed_assignment_folder,17,17,41,41,,Team InDistinct-cohort 2- A5.pdf,Team InDistinct-cohort 2- A8.pdf,0
+2,52,nicetynine,matched_confirmed_pair,52,confirmed_assignment_folder,35,35,42,42,,Team nicetynine-cohort 2- A5.pdf,Team nicetynine-cohort 2- A8.pdf,0
+3,66,BACCOM,matched_confirmed_pair,66,confirmed_assignment_folder,33,33,38,38,,Team BACCOM-cohort 3- A5.pdf,Team BACCOM-cohort 3- A8.pdf,0
+3,70,Decarb,matched_confirmed_pair,70,confirmed_assignment_folder,18,18,23,23,,Team Decarb-cohort 3- A5.pdf,Team Decarb-cohort 3- A8.pdf,0
+3,79,Gaorai,matched_confirmed_pair,79,confirmed_assignment_folder,24,24,33,33,,Team Gaorai-cohort 3- A5.pdf,Team Gaorai-cohort 3- A8.pdf,0
+3,89,LocoPack,matched_confirmed_pair,89,confirmed_assignment_folder,8,8,15,15,,Team LocoPack-cohort 3- A5.pdf,Team LocoPack-cohort 3- A8.pdf,0
+3,95,PetPaw,matched_confirmed_pair,95,confirmed_assignment_folder,15,15,25,25,,Team PetPaw-cohort 3- A5.pdf,Team PetPaw-cohort 3- A8.pdf,0
+3,96,ROLLBOX TEAM,matched_confirmed_pair,96,confirmed_assignment_folder,6,6,75,75,,Team ROLLBOX TEAM-cohort 3- A5.pdf,Team ROLLBOX TEAM-cohort 3- A8.pdf,0
+3,97,Songholder,matched_pair_slide_count_differs,97,confirmed_assignment_folder,10,13,3,3,a5 coded 10 vs pdf 13,Team Songholder-cohort 3- A5.pdf,Team Songholder-cohort 3- A8.pdf,0
+3,100,"
+Talk to PEACH
+",matched_pair_slide_count_differs,100,confirmed_assignment_folder,16,17,13,13,a5 coded 16 vs pdf 17,Team Talk to PEACH-cohort 3- A5.pdf,Team Talk to PEACH-cohort 3- A8.pdf,0
+3,103,Unizorn,matched_pair_slide_count_differs,103,confirmed_assignment_folder,18,21,25,26,a5 coded 18 vs pdf 21; a8 coded 25 vs pdf 26,Team Unizorn-cohort 3- A5.pdf,Team Unizorn-cohort 3- A8.pdf,0
+3,105,Vulcan Coalition,matched_pair_slide_count_differs,105,confirmed_assignment_folder,23,22,28,27,a5 coded 23 vs pdf 22; a8 coded 28 vs pdf 27,Team Vulcan Coalition-cohort 3- A5.pdf,Team Vulcan Coalition-cohort 3- A8.pdf,0
+3,106,Wolf Spirit,matched_confirmed_pair,106,confirmed_assignment_folder,25,25,37,37,,Team Wolf Spirit-cohort 3- A5.pdf,Team Wolf Spirit-cohort 3- A8.pdf,0
+4,114,ArokaGO,matched_confirmed_pair,114,confirmed_assignment_folder,15,15,26,26,,Team ArokaGO -cohort 4- A5.pdf,Team ArokaGO -cohort 4- A8.pdf,0
+4,117,Berry,matched_pair_slide_count_differs,117,confirmed_assignment_folder,20,26,23,23,a5 coded 20 vs pdf 26,Team Berry-cohort 4- A5.pdf,Team Berry-cohort 4- A8.pdf,0
+4,119,BKK Management Group,matched_confirmed_pair,119,confirmed_assignment_folder,20,20,23,23,,Team BKK Management Group-cohort 4- A5.pdf,Team BKK Management Group-cohort 4- A8.pdf,0
+4,123,Favpo,matched_confirmed_pair,123,confirmed_assignment_folder,20,20,25,25,,Team Favpo-cohort 4- A5.pdf,Team Favpo-cohort 4- A8.pdf,0
+4,133,Kaona application,matched_confirmed_pair,133,confirmed_assignment_folder,14,14,20,20,,Team Kaona application-cohort 4- A5.pdf,Team Kaona application-cohort 4- A8.pdf,0
+4,134,Keen Profile,matched_confirmed_pair,134,confirmed_assignment_folder,18,18,24,24,,Team Keen Profile-cohort 4- A5.pdf,Team Keen Profile-cohort 4- A8.pdf,0
+4,142,PairCare,matched_pair_slide_count_differs,142,confirmed_assignment_folder_manual_duplicate_override,26,25,25,25,a5 coded 26 vs pdf 25,Team PairCare-cohort 4- A5.pdf,Team PairCare-cohort 4- A8.pdf,0
+4,153,Sense Info Tech,matched_confirmed_pair,153,confirmed_assignment_folder,14,14,19,19,,Team Sense Info Tech-cohort 4- A5.pdf,Team Sense Info Tech-cohort 4- A8.pdf,0
+4,158,UNWRAP,matched_confirmed_pair,158,confirmed_assignment_folder,15,15,21,21,,Team UNWRAP-cohort 4- A5.pdf,Team UNWRAP-cohort 4- A8.pdf,0

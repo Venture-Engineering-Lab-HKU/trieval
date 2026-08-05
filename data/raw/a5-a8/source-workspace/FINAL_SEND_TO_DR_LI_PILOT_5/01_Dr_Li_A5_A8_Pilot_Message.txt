@@ -1,0 +1,9 @@
+Hi Dr. Li, I completed the 5-pair A5 vs A8 pilot evaluation.
+
+Headline result: 4 of 5 A8 decks improved overall. All 5 changed how user needs were explained. Quantitative evidence increased in 4 of 5. None clearly stated a 5-year revenue projection.
+
+I am attaching:
+1. Pilot summary table CSV
+2. Pilot memo PDF
+
+This is the 5-pair pilot accuracy check, not the full-sample run.

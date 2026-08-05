@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21853,
+  "deck": {
+    "key": "23638bda5a97e676",
+    "cohort": "1",
+    "team_id": "",
+    "team_name": "Thailand Freelance",
+    "version": "A8",
+    "file_title": "003_Thailandfreelance_05092021.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/003_thailandfreelance_05092021_1emeylxxhbklmksqojafnqjefudtnmrkw.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Thailand Freelance",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1600,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Thailand Freelance is a professional digital marketing freelance platform in Thailand addressing issues like job abandonment, poor quality work, and communication difficulties in online marketing. The platform offers identity verification, expert interviews, certificate requirements, a coordination system, and a payment subscription model to ensure quality and long-term engagement. Their target market includes 2.2 million+ personal SMEs and 750,000+ corporate SMEs in Thailand. The business model involves charging a 10-20% commission on transactions, with a strategic plan to achieve 10 million baht revenue per month and expand into Southeast Asian markets. They are seeking 3.3 million baht in pre-seed funding to redesign their website, hire staff, and build brand awareness.",
+    "section_summaries": {
+      "problem": "The problem in freelance employment for online marketers includes job abandonment, lack of quality work, unmet goals, and difficult communication. Clients also face high prices when hiring agencies and concerns about freelancers cheating them.",
+      "solution": "Thailand Freelance provides a web platform for clients to hire professional digital marketing freelancers, ensuring consistent work quality, easy and quick communication, cost savings compared to agencies, and building trust.",
+      "customer": "Customers are brand owners and entrepreneurs in Thailand seeking professional digital marketers. The platform aims to connect them with qualified freelancers, ensuring quality work that meets long-term goals.",
+      "market": "The market consists of SMEs in Thailand, with 2.2 million+ personal SMEs and 750,000+ corporate SMEs. The platform aims to expand into the Southeast Asian market, targeting clients from Singapore, Indonesia, and Malaysia, and attracting European clients for B2C & B2B penetration.",
+      "business_model": "The business model charges a 10-20% commission on every subscription payment made through the platform. Clients pay for services via monthly subscriptions (1, 3, 6, or 12 months) after negotiating with freelancers, ensuring recurring income.",
+      "traction": "Current traction includes 18,650+ freelance members, 1,500+ portfolios, 2057+ owner posts, and 2027+ freelance posts across 35 categories and 255 subcategories. The platform is actively testing its go-to-market strategy on Facebook and Google Adwords.",
+      "competition": "Key competitors identified are fastwork.co, fiverr.com, and upwork.com.",
+      "team": "The team consists of MAN as CEO & CMO, with ten years of experience as a business owner, digital agency programmer, co-founder of an SMS business, and certified in Facebook and Google marketing. BANK is CTO & User Interface, an MBA student and entrepreneur with an electrical engineering background.",
+      "financials_ask": "The 3-year strategic plan aims for 300,000 freelancer accounts, 3,000 daily active freelancers, and 10 million baht revenue per month. They are seeking 3.3 million baht in pre-seed funding, with 1 million baht for website redesign and data pipeline, 1.3 million baht for hiring, and 1 million baht for digital marketing. They expect 32,000+ digital marketer users and 5 million baht revenue per month within one year of funding."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 6,
+      "photo_count": 2,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 14
+    },
+    "visual_evidence_summary": "The deck includes two market size charts, one showing 2.2 million+ and 750,000+ SMEs. There are six screenshots of the platform's product search by category and review, product detail pages, and testing states on Facebook and Google Adwords. A diagram illustrates the customer-freelancer interaction with two customer photos. The business model is presented with a flow diagram and several text boxes outlining revenue and subscription details. A line chart visualizes transaction and revenue growth projections.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The two circles on page 8 are counted as one chart/graph representing market segments. The logo on page 1 and page 12 are counted as decorative photos. Speech bubbles and distinct bounded content areas are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:03.097Z"
+}

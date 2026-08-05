@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15290,
+  "pair_key": "0c6864c4fc8ecdf2",
+  "analysis": {
+    "overall_change_summary": "BeautyBestFriends maintained a 14-page deck from A5 to A8, but increased its word count from 1,100 to 1,715 words. This change shifted the deck from entirely visual-heavy pages to a mix of visual-heavy and text-heavy pages. The platform's description evolved from operating as 'BeautytoBook.com' to emphasizing a digital beauty community platform sharing real, un-advertised reviews. The problem section was updated to focus on paid advertisements and lack of transparency rather than general risks of surgery failures. The traction metrics updated their Facebook group membership from 250,000 to 280,000 members. Additionally, the A8 deck introduced a new financials and ask section detailing a three-step fundraising roadmap, which was completely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Changed from focusing on risks of unexpected surgery failures, fake products, and uncertified doctors to focusing on the issue of most online reviews being paid advertisements, making real experiences and side effects hard to find.",
+      "solution": "Shifted from discovering certified clinics and earning money on BeautytoBook.com to discovering certified clinics, qualified doctors, and authorized products, and sharing both positive and negative real experiences.",
+      "customer": "Refined from 'beauty lovers, surgery seekers, and customers who want to share reviews' to 'beauty seekers/lovers looking for reliable information, and beauty clinics/hospitals seeking transparent advertising channels.'",
+      "market": "Maintained the USD 2 billion valuation and 10% growth rate, but added that there are over 4,000 clinics.",
+      "business_model": "Shifted from merchant sponsorships, 10-20% customer introduction commissions, and 3% financing partner fees to booking commissions from clinics and sponsorships from beauty brands, clinics, and advocators.",
+      "traction": "Updated Facebook group membership from 250,000 members to 280,000 members over 5 years, and removed references to 1,000 beauty stores and weekly blogger reviews.",
+      "competition": "Refined competitor list (removing Konvy and hdmall, keeping Snap Pink, GoWabi, and hd_mall) and emphasized positioning as an informative alternative to discount-focused competitors.",
+      "team": "Updated descriptions of the three members, specifying Piyapa Poosuwan as a fashion entrepreneur, Suparat Ngamrattanagul as a beauty expert and former wealth advisor (previously investment banking), and Pongsakorn Supapanwadee as having a business computer background.",
+      "financials_ask": "Added a three-step fundraising roadmap (bootstrapping, accelerator program, and Angel/VC scaling), which was completely empty in A5."
+    },
+    "visual_change_summary": "The visual layout changed significantly, with text-heavy pages increasing from 0 to 6, while text boxes/cards decreased from 17 to 6. Visual elements shifted as photos decreased from 21 to 8 and screenshots dropped from 7 to 1, while data tables increased from 0 to 2 and diagram flows increased from 0 to 2. Chart and graph counts also dropped from 1 to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "financials_ask section was empty in A5 and populated in A8",
+      "significant shift in business model details and visual assets"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:22.612Z"
+}

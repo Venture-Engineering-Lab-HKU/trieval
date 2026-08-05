@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16577,
+  "pair_key": "eef2135397a993eb",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for FoodDee Delivery and Booking shows a refined and slightly expanded version compared to A5. The page count increased by one (from 17 to 18) and word count by 180 (from 1120 to 1300), while readability remained high. The core pitch of being a SEA Super App targeting underserved smaller cities with strong traction and seeking $1.25M for 10x growth is consistent. However, A8 clarifies the use of funds for product development, hiring, and marketing, and explicitly adds 'reviews' as a service offering, indicating a more detailed and polished presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 rephrases the problem statement to be more concise, stating 'Food delivery is limited to certain areas' and emphasizing the need for 'local alternatives' for businesses and customers, while retaining the core pain points.",
+      "solution": "A8 adds 'reviews' to the list of services offered by the super app and refines the market approach from 'targeting smaller cities with less competition but high transaction potential' to 'expanding beyond traditional food delivery to solve market gaps'.",
+      "customer": "A8 simplifies the customer description, removing specific demographic labels like 'end-users, economic buyers, and champions' and specific city examples, focusing instead on customer actions and benefits like 'local alternatives and better deals'.",
+      "market": "A8 removes the specific mention of '6K+ hotels' and the '60% growth rate' from the market description, while emphasizing FoodDee's strategy to target 'small and medium cities with less competition but high transaction potential'.",
+      "business_model": "Minor rephrasing occurred, changing 'subscriptions to business intelligence tools & services' to 'business intelligence tools/services subscriptions' and 'licensing partners' to 'a licensing platform', without altering the core revenue streams.",
+      "traction": "A8 removes the mention of specific 'pull and push strategies' and instead adds 'alongside significant growth in local business reviews', aligning with the new 'reviews' service mentioned in the solution.",
+      "competition": "A8 removes specific competitor names (Robinhood, Grab Food, foodpanda) and strengthens the differentiation statement, focusing on FoodDee's opportunity to 'dominate in smaller cities by focusing on hyper locality and a broader service offering'.",
+      "team": "A8 simplifies the team description by removing the specific count and roles of supporting employees, instead highlighting the founders' 'extensive experience in platform development and software engineering'.",
+      "financials_ask": "A8 clarifies the allocation of the $1.25 million USD investment, specifying it is 'to fund product development, new hires, and marketing activities' for 10x growth, rather than just 'for 15% shares'."
+    },
+    "visual_change_summary": "The A8 deck shows a significant shift towards a more visually heavy presentation. It increased the number of comparison matrices (from 1 to 3), charts/graphs (from 1 to 2), diagram flows (from 3 to 4), and infographics (from 3 to 4). Most notably, A8 introduced 13 text box cards, where A5 had none, and completely eliminated text-heavy pages (from 3 to 0). While data tables, screenshots, and decorative photos saw minor decreases, the overall visual density and variety increased, leading to more visual-heavy pages (from 11 to 14).",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Refined investment ask details",
+      "Addition of 'reviews' as a service offering",
+      "Significant increase in text box cards and elimination of text-heavy pages"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:56.853Z"
+}

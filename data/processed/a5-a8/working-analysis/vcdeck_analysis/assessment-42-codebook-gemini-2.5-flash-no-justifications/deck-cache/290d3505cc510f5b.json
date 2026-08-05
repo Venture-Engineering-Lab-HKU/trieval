@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 58234,
+  "deck": {
+    "key": "290d3505cc510f5b",
+    "cohort": "4",
+    "team_id": "149",
+    "team_name": "S C M Technologies",
+    "version": "A8",
+    "file_title": "Team S C M Technologies-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_s_c_m_technologies-cohort_4-_a8_2_1e-tlz7g4gyvqpumsmpwggmya0s4tt8uo.pdf",
+    "page_count": "42",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "S C M Technologies",
+    "version": "A8",
+    "page_count_observed": 42,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "S C M Technologies presents Wiz Platform, a modular and scalable business software solution targeting small to medium-sized e-commerce businesses in Thailand. The platform addresses pain points like lack of flexibility, data silos, and high customization costs by offering adaptable modules, an integrated data ecosystem, and cost-effective scalability. The business model includes subscriptions, transaction fees, and add-ons, with revenue projections of $0.1M in Year 1, $0.5M in Year 2, and $1M in Year 3, aiming for $3M market share by 2030. The deck outlines a comprehensive fundraising strategy across multiple phases and details the team behind the platform.",
+    "section_summaries": {
+      "problem": "Small to medium-sized businesses, especially in e-commerce, face challenges with traditional software due to lack of flexibility, data silos leading to poor decision-making, and high costs for customization, making solutions inaccessible or inefficient.",
+      "solution": "Wiz Platform is a modular business application platform offering adaptable modules that can be added or removed, an integrated data ecosystem for holistic insights, and cost-effective scalability with a pay-as-you-grow model. It aims to simplify business operations and is tailored for the Thai market with industry-specific solutions.",
+      "customer": "Primary target customers are small to medium-sized businesses in Thailand's e-commerce sector, including apparel, office supplies, furniture, and food production. A customer persona, Sarah, an aspiring entrepreneur, highlights the need for an easy-to-use, all-in-one platform to launch an online fashion store.",
+      "market": "The Total Addressable Market (TAM) for Platform as a Service in Thailand is $418.0M in 2023, with the Serviceable Available Market (SAM) for Software as a Service at US$344.8M. Wiz Platform aims for a Serviceable Obtainable Market (SOM) of US$3M by 2030, focusing initially on the high-growth e-commerce market.",
+      "business_model": "The revenue model includes a subscription model with Basic ($4/user/month), Standard ($10/user/month), and Enterprise ($20/user/month) plans, a 1% transaction fee, and add-ons starting from $10/module. The go-to-market strategy involves targeted advertising, content marketing, partnerships, direct sales, free trials, and referral programs. Risk analysis covers market, technology, competitive, regulatory, financial, and operational risks with mitigation strategies.",
+      "traction": "The 3-year plan projects revenue of $0.1 million in Year 1, $0.5 million in Year 2, and $1 million in Year 3, with a goal of $3 million market share by 2030. Strategic plans for each year detail sales and marketing strategies targeting end users, economic buyers, and champions to achieve these revenue targets.",
+      "competition": "Existing solutions include off-the-shelf software (limited customization), custom-built solutions (expensive), and generic SaaS platforms (lack industry-specific features). Wiz Platform differentiates itself through high customizability, integrated data, affordability, industry-specific modules, localization for the Thai market, and scalability, positioning itself as an affordable, total business application compared to Salesforce, SAP, Oracle, and Zoho.",
+      "team": "The platform is led by Bundith Munsub, Ph.D. (Founder & CEO, sales and business expertise) and Sorawit Mongkhol (General Manager, technology and solution expertise). The support team includes a Chief Technology Officer, Chief Operation Officer, Chief Marketing Officer, Chief Financial Officer, Engineering Team, Sales and Marketing Team, and Customer Support Team.",
+      "financials_ask": "The fundraising strategy outlines four phases: Pre-Seed ($100,000), Seed ($500,000), Series A ($2-5 Million), and Series B and Beyond ($10-20 Million), detailing objectives, investors, use of funds, and equity offerings. It also covers strategic partnerships, an exit strategy (IPO or acquisition), investor relations, and risk mitigation for investors, aiming for a 3x-5x ROI over 5-7 years."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 23,
+      "diagram_flow_count": 1,
+      "infographic_count": 4,
+      "text_box_card_count": 23,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 31
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. Key visuals include a 2x2 comparison matrix on page 13 to position Wiz Platform against competitors, a nested circle chart on page 12 illustrating market size (TAM, SAM, SOM), and a detailed data ecosystem diagram on page 8. Infographics are used for adaptable modules (page 7), go-to-market strategy (page 17), and potential growth (page 24). Photos of the team (page 39) and customer persona (page 15) add a personal touch, while numerous decorative photos provide visual appeal and context.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include background images, abstract graphics, and icons used for visual emphasis rather than substantive content. Text box card count includes distinct module cards and customer location cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T19:02:02.357Z"
+}

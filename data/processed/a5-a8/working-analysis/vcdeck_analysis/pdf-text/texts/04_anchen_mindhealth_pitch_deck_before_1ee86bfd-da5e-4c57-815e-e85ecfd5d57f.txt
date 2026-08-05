@@ -1,0 +1,608 @@
+Private  & Confidential.All Rights Reserved. Do not copy or distribute without written permission  from Hong Kong Science and Technology  Parks Corporation
+安宸心康智能科技
+AnChen MindHealth
+Technology
+1
+Jennifer Qian
+
+2
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECTSUMMARY& PAIN POINTS
+FamScope AI:
+A non-invasive, multimodaldetection AI
+platform that identifies anxiety and
+depression caused by family trauma
+throughfacial, vocal / textual, and bio-
+sensor analysis.It enables early,
+objective, and culturally appropriate mental
+health screening across Greater China.
+Mission:
+Illuminate family trauma —a root causeof
+anxiety and depression —and establish China’s
+first AI-driven mental health defense.
+43% of Hong Kong
+people face mental health
+challenges —yet most
+avoid therapy due to
+stigma and cost.
+“My family relationships
+affect everything —my
+grades, my social life, and
+my emotional well-being.”
+Teenagers’ talk
+Problem:
+
+3
+3.1市场分析
+Lorem ipsum dolor sit amet, consectetuer  adipiscing elit. Aenean commodo ligula eget dolor. Aenean
+massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur  ridiculus mus.
+03
+Lorem ipsum dolor sit amet,
+consectetuer  adipiscing elit.
+Aenean  commodo ligula eget
+dolor. Aenean  massa. Cum
+sociis natoque penatibus et
+magnis dis parturient montes,
+nascetur ridiculus mus.
+Lorem ipsum dolor sit amet,
+consectetuer  adipiscing elit.
+Aenean  commodo ligula eget
+dolor. Aenean  massa. Cum
+sociis natoque penatibus et
+magnis dis parturient montes,
+nascetur ridiculus mus.
+分析2
+student 3
+分析4
+OUR INSPIRATION COMES FROM...WHY WE CAN MAKE IT?
+Working as a counsellor and
+teacher in international school
+Backgound and Practice:
+“I never receive
+validation from
+my parents —
+so I rely on
+academic
+excellence for
+self-worth.”
+“My father's
+constant criticism
+still echoes in my
+head, fueling my
+perfectionism
+and low self-
+worth."
+Student 1
+Student 2
+Student 3
+Student 4
+"Overshadowed by
+my sibling, now I
+chasevalidation
+but never feel
+enough."
+“My home was a
+war zone,now
+I'm always  feel
+anxious when
+things are too
+calm."
+
+4
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+OUR INSIGHT& OPPORTUNITY
+Target custorms:
+FamScope AI targets 1.22 millionadults in Hong
+Kong whose CBT needs are hidden of which
+family trauma is a major course
+Insights：
+Our market research found that most Asian mental health
+assessment tools are part of broader telehealth platforms and
+NONE focus on trauma stemming from family issues. FamScope
+addresses this unique root cause.
+The solution is
+to heal
+psychological
+trauma.
+rooting
+happiness
+Family
+Our innovative AI
+Facial, vocal / textual, and bio-sensor
+analysis.
+
+5
+Our Team
+•Senior Teaching
+staff and student
+councilor of multiple
+international
+schools
+•Former researcher ,
+EU Centre at
+National Taiwan
+University.
+•Med. Hong Kong
+University / Nanyang
+Technological
+University (SG),
+National Taiwan
+University Alumni
+Jennifer Qian
+Founder, CEO
+Qingxin Zheng
+CTO
+Prof. Victor TSE
+Chief Scientist
+Otto LAM
+COO
+•Scientist / Chartered
+engineer / Banker
+•Part of  development
+team of CT Scanner
+at EMI (Medical) in
+the 1970s
+•40+yrs experience in
+Advanced
+Technologies &
+Financial Services.
+•Multi-Billion USD
+P&L responsibility
+•EMBA and BSc.
+Imperial College
+•Experienced full stack
+network and backend
+developer
+•Data engineering and
+ML expertise
+•RAG & Orchestration
+deployment
+•LLMOps&
+Development
+•East China University
+of Technology
+•Emeritus Clinical Prof.
+Neurosurgery, Stanford
+University.
+•Neuroscientist –76+
+peer reviewed
+publication.
+•Research in design in
+robotic surgery & ML in
+medicine
+•PhD Biochemistry –
+Imperial College,
+•MD –University of
+Cambridge
+Zhenyu Cai, Psychological
+Counseling Advisor
+Psychological Counselor, Chinese
+Academy of Sciences.
+GCDF Career Counselor.
+MBA, Hunan University.
+XiaoLingGuo,
+Marketing Consultant
+PhD Social Marketing, University of
+Western Australia.
+Member of MIT Technology Review's
+China Project.
+Siyan Chen, Counseling Advisor
+Founder of Nuo Yan Charity
+Foundation.
+Forbes China Insurance Elite Diamond
+Award Winner.
+Cheung Kong Graduate School of
+Business-Alumni.
+EMBA, National University of
+Singapore
+
+6
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES——OUR SOLUTION
+Product Features:
+1.Multimodal Fusion
+2.LLM Fine-Tuning &
+RAG
+3.Multi-Signal AI
+Analysis
+4.Scalable Microservice
+Infrastructure
+
+7
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES——OUR SOLUTION
+FamScope Al provides the following
+solutions:
+1.Early identification of hidden family
+trauma through objective assessment.
+2.Culturally calibrated for Asian and
+Chinese-centric populations.
+3.Private & efficient —a 15-minute
+digital screening process.
+1.Multimodal Fusion
+2.Adaptive Classification
+3.RAG-based Generation
+4.Collaborative Recommendation
+Product Features :
+
+8
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+Integration Innovation
+LLM
+Response
+Generator
+AnChenAPI
+MultimodalIntegration
+PHQ9
+ACE
+GAD7
+Analysis,
+validation,
+integration
+Inspection
+. Guardrail
+. User
+. System
+. Assistance
+Prompt generation
+and management
+User Interface (UI)
+Innovative
+Personalized
+Automatically adjusts for each user's age, gender,
+&other individual and social cultural factors.
+Privacy-Protected
+All data processed directly on the device—
+no cloud transfer needed.
+Cultural-Sensitive
+First family trauma detection model developed and
+validated specifically for Greater China.
+User-Friendly
+Results are explained cleanly using visual
+maps that professionals can understand.
+Actionable
+Visual Maps
+Culturally
+Validated
+On-Device
+Processing
+01
+02
+03
+04
+Adaptive &
+Context-Aware
+OUR INNOVATIVENESSAND UNIQUENESS
+
+9
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH & DEVELOPMENT CONTENTS
+AnChenMulti-modal Integration Tool (Software)
+Integrate data from multiple IoT and Biosensor devices to create an unified vector foradvanced
+processing. Optimised for FAMSCOPE AI initially:
+•Voice and text data, including standardised psychological questionnaires embedded in LLM.
+•Micro-facial expression analysis
+•Heart rate variability (HRV) analysis
+AnChenAnalytic Engine(RAG architecture)
+•Convert multi-modal integration output into text for NLP processing.
+•Apply safety checks to both the input and LLM response to ensure compliance with mental health
+regulations.
+•Merging standardised assessment questions with user input to generate an enhanced LLM prompt.
+•Deliver results to the user via aResponse Generator.
+•Provide fast assessments. Notify the properinstitution per local regulations for High-Risk users
+
+10
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROTOTYPE
+
+11
+Market Opportunity Map + Go to Market Plan
+Hong Kong Case
+Go to Market Strategy
+Initially B2B Sales Led
+Expanding into B2B2C
+Plus Partnerships
+AnChen is Digitally Native and CBT Focus
+Scalable andCost-effective access for all
+Sensitive to Asian Culturally
+Population (2026 est)7.5M
+Age 10 to 50TAM
+43% Needs helpSAM
+74% of SAM Slipped
+through CBT net
+SOM
+Average pa spend / Head
+(CBT + associated) US$
+US$1037 million
+Target to capture 5% of SOM
+within 5 years
+US$50million revenue
+3.83M heads
+1.64M heads
+1.22M heads
+Target Market –Those who slipped through the net for CBT care
+
+12
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL
+C u s t o m e r
+S t r e a m
+Ta r g e t   C u s t o m e r s
+(1
+st
+18-m o n t h   f o c u s )
+Va l u e
+P r o p o s i t i o n
+P r o d u c t sR e ve n u e   M o d e l
+R e ve n u e   M o d e l
+( B a s e d   o n   c u r r e n t
+M a r k e t   p r i c i n g )   U S D
+B2B
+Priority Year one focus
+•Corporate Wellness
+•Occupational Health
+•Schools
+•Employee/student
+mental health
+screening
+•Total Wellbeing
+•Staff productivity
+•Student welfare
+•Online Assessment
+•Privacy
+•Subscription
+•Project base fees
+•Lower than market
+pricing due to
+digitally native
+•Platform Integration
+fees
+B2B2C
+Downstream opportunity
+from B2B clients
+•Individuals / families
+•Privacy
+•24/7 Self-assessment
+•Online portal
+•Mobile apps
+•Subscription
+•Pay per use
+•Subscription
+•Tiered services
+•Pay per use
+Partnership
+Program
+Year one is Opportunistic
+•Academics
+•Mental health counsellors
+•Wellness/Self-help groups
+•Long term research
+•Rapid Client
+screening
+•Complimentary
+product/services
+•Assessment platform
+•API integration
+•Research
+collaboration
+•Commission fees
+•Joint research
+funding
+•Referral fees
+•One-time purchase
+•Monthly licence fees
+(MLC)
+•Other commissions
+
+13
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+COMPETITOR ANALYSIS
+Provider
+Properties
+AnChenWysaSerena
+Mindler
+(former ieso
+UK)
+WeDoctor
+Haodf
+(Ping An)
+OT&P
+Healthcare
+Digitally Native
+Multimodal AI
+assisted
+diagnostic
+Mental Health
+focus
+Part of private
+Healthcare
+service
+Cultural
+Attunement
+Asian cultural
+alignment
+US centricUS centric
+Operate across
+Nordic and UK
+Currently China
+centric
+China centric
+Hospital driven
+Expat Bilingual
+population
+Pricing
+structure
+(USD)
+Subscription +
+associated rev
+ARPU $1000
+Subscription
+O2O funnelling
+counselling
+Multi-tier
+subscriptions
+Contracted to
+NHS (UK)
+Free to UK
+citizen
+1-on-1 Sessions
+Expensive
+1-on-1 Sessions
+Expensive
+CBT is specialist
+service.
+Expensive
+targeting expats
+
+14
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PERCEPTUALMAPPING (CURRENT VALUATION)
+Lower Digitisation
+Higher Digitisation
+Lower Price
+Higher Price
+Serena.ai
+Wysa
+WeDoctor
+Ping An
+Gooddoctors
+Mindler
+We based our graph on est. of 5x year 5 revenue
+AnChen
+
+15
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+ANCHEN MINDHEALTHTECHNOLOGY LTD. ROAD MAP
+Q1-Q2 Year 1
+•Finalise distribution / partnership agreements
+•Ensure operational readiness
+•Build out bench strength
+Q3 –Q4 Year 1
+•Continue to buildout pipeline
+•Complete product testing, resolve technical refinement.
+•Soft launch with Beta partner, Rollout to B2B clients
+Year 2:
+•Focus on expending market share
+•Broadening our product portfolio
+Year 3:
+Beginning overseas expansion recognising that
+HK is a strong but limited domestic market
+
+16
+Private  & Confidential.All Rights Reserved.
+Do not copy or distribute  without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+DETAILED 12-MONTH SCHEDULE
+HKSTP Support Us!
+1.Ecosystem Access:
+Connections to healthcare institutions,
+potential pilot partners, and investors in the
+HKSTP network.
+2.Mentorship & Guidance:​
+Particularly on regulatory pathways and
+business strategy for innovative
+technologies.
+3.Credibility & Visibility:​
+Being affiliated with HKSTP is essential for
+building trust with corporate partners in
+Hong Kong and internationally.
+Q1Q2Q3Q4
+Business
+Development
+•Establish and finalise enterprise calling list
+•Discuss with selected university and institutions
+for collaboration and piloting
+•Recruit Business Development Manager & start
+calling program
+•Initiate pilot testing with partner from Q2
+•Target to close 1st
+sales/partnership
+agreement
+•Prioritise B2B deals
+initially
+•Beta launch of
+FamscopeAI
+platform
+•Close two more
+enterprise deals
+Technology
+Development
+•Finalise design and implementation of
+FamscopeAI.
+•Complete and optimise the chatbot and AI
+multimodal system
+•Conduct performance testing with different
+LLM.
+•Recruit professional mental health partner and
+agree piloting program
+•Develop advanced
+models and conduct
+validation and stress
+testing
+•Complete full
+system integration
+for beta testing
+•Continue beta
+testing with pilot
+partners
+•Bug fix and update
+Finance Plan
+& Others
+•Seek SEED funding
+support
+•Bank a/c opening
+•Hiring team
+•Review IP
+protection plan and
+initiate action
+•Start half yearly
+rolling business
+review and financial
+plan for next 2
+years.
+•Continue fund
+raising efforts
+•Implement payment
+gateway
+•Continue fund
+raising efforts
+
+Private  & Confidential.All Rights Reserved. Do not copy or distribute without written permission  from Hong Kong Science and Technology  Parks Corporation
+Thank You!
+17
+AnChen MindHealth
+Technology

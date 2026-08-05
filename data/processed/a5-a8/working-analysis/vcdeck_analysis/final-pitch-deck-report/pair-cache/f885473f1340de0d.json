@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12373,
+  "pair_key": "f885473f1340de0d",
+  "analysis": {
+    "overall_change_summary": "The BKK Management Group pitch deck expanded from 20 pages (800 words) in A5 to 23 pages (1,200 words) in A8, maintaining high readability. The updated deck features a major shift in market sizing, reducing the Total Addressable Market (TAM) from 1.6 Billion THB to 270 Million Baht by narrowing the target to retailers without an existing ERP. The business model section pivoted from listing revenue streams to outlining a concrete 7-month go-to-market strategy. Additionally, the traction section shifted from future scaling projections to concrete past performance metrics, and a new fundraising strategy was introduced in the financials/ask section.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added specific details explaining that existing platforms fail because they lack detailed pick/pack processes and video recording capabilities.",
+      "solution": "Introduced the concept of breaking down complex ERP systems into customizable MicroApps and dashboards.",
+      "customer": "Refined the target customer profile to focus specifically on local medium online retailers without an existing ERP system who suffer from limited operational efficiency and inaccurate decision-making.",
+      "market": "Significantly revised the TAM downward from ~1.6 Billion THB (representing 4,087 retailers) to 270 Million Baht, specifically targeting retailers without an old ERP system.",
+      "business_model": "Shifted focus from revenue generation streams (subscriptions, consulting, customization) to a 7-month go-to-market strategy utilizing Facebook ads, website optimization, and word of mouth to target 50 clients.",
+      "traction": "Completely pivoted from future scaling projections (targeting 12,000 retailers by 2025) to concrete past performance metrics, including a 42% decrease in operation times and a 90% reduction in paper use.",
+      "competition": "Added Selly and ShipHero to the competitor list alongside ZORT and Zoho, while adding high customization and localization as key differentiators.",
+      "team": "No material changes; the core leadership team and board members remain identical.",
+      "financials_ask": "Added a new four-step fundraising strategy (identifying investors, developing a pitch, negotiating, and closing) which was previously empty in A5."
+    },
+    "visual_change_summary": "The visual layout was updated by increasing comparison matrices from 2 to 3, diagram flows from 1 to 3, and adding 2 infographics. The number of text boxes or cards was reduced from 29 to 20, while screenshots, decorative photos, and the count of visual-heavy pages remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant TAM reduction from 1.6 Billion THB to 270 Million Baht",
+      "Complete pivot of traction section from future projections to past performance metrics",
+      "Addition of a fundraising strategy in the financials/ask section"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:16.477Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27795,
+  "deck": {
+    "key": "f6be68ec1603fbff",
+    "cohort": "3",
+    "team_id": "63",
+    "team_name": "Athena",
+    "version": "A5",
+    "file_title": "Athena_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/athena_2022katalyst-w5_1kdfjbb-wlzojabe44h_pakln0uwkjf4z.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Athena",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1350,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Athena is an HR Tech Solution offering a 'learn to earn' platform to gamify corporate training. It addresses pain points like low motivation, lack of feedback, and low production rates by integrating gamification and utility tokens. The platform allows employees to earn tokens through quizzes and competitions, which can be redeemed for rewards. Athena targets the food-chain restaurant industry as its beachhead market in Thailand, with a subscription-based revenue model. The team consists of a CEO, COO, CTO, and UI/UX expert, aiming for significant market share and revenue growth in the next three years.",
+    "section_summaries": {
+      "problem": "Corporate training suffers from low employee motivation and participation, lack of feedback, and low production rates due to outdated methods. 76% of companies not investing in training have lower profit margins, and 36% of talent developers find driving engagement a major challenge.",
+      "solution": "Athena provides a 'learn to earn' platform that gamifies employee learning through leaderboard competitions, game-based quizzes, and utility tokens (Athena Coin). Employees earn tokens for good performance, which can be redeemed for rewards. The platform offers insights for HR and templates for interactive quizzes.",
+      "customer": "The user persona, Mr. Somsak, is a 40-year-old male HRD of a restaurant chain in Thailand, earning 60,000 THB, married with two kids. His primary pain point is the desire for more engagement from employees during corporate training.",
+      "market": "Athena targets the food-chain restaurant industry in Thailand as its beachhead market, with connections to large food corporates. The market size for restaurant-chain training in Thailand is THB 1.17B, part of Thailand's corporate training industry (THB 60B) and the broader Southeast-Asia corporate training firms (THB 371B). E-learning in corporate training is a growing trend.",
+      "business_model": "Athena operates on a subscription-based revenue model, charging companies semi-annually or annually. Different tiers are offered based on company size and employee count. The economic buyer is HR or the company, end-users are employees, and champions include companies, HR, or employees who benefit from the product.",
+      "traction": "Growth projections for the next 3 years include obtaining over 30% of the market share in corporate training in Thailand, achieving positive cash flow and revenue over 300 million THB, capitalizing on the beachhead market to expand to other industries, and acquiring more than 100 user companies.",
+      "competition": "",
+      "team": "The team comprises Justin K. (CEO) with strong HR connections and gamification experience, Supharat T. (COO) with data studio and social media marketing experience, Thatthep C. (CTO) with 3D design and Swift/Python coding experience, and Kanyavee K. (UI/UX expert) with experience in user empathy and UI creation.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 8,
+      "screenshot_count": 8,
+      "photo_count": 8,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots demonstrating the gamified learning platform, interactive quizzes, leaderboards, and reward redemption. Decorative 3D illustrations are used throughout, particularly on the title, problem, and solution pages. Market data is presented with various charts, including bubble charts for market size and bar/line charts for market trends. Team members are introduced with professional photos and detailed profile cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box cards include percentage callouts, icon-based feature cards, persona cards, and quote boxes. Infographic count is zero as no complex, integrated visual explanations were identified beyond these cards or standard charts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:13.777Z"
+}

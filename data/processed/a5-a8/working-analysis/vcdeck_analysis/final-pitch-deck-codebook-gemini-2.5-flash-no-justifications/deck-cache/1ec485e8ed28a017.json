@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 54368,
+  "deck": {
+    "key": "1ec485e8ed28a017",
+    "cohort": "1",
+    "team_id": "35",
+    "team_name": "PUKA",
+    "version": "A5",
+    "file_title": "Puka_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/puka_2021katalyst-w5_1i33_b8szwxxegc5o_dhg1glq1kannhwg.pdf",
+    "page_count": "30",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PUKA",
+    "version": "A5",
+    "page_count_observed": 30,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PUKA addresses the problems faced by college students and lecturers with traditional textbooks, such as heavy books, hard access, ineffective learning, and outdated technology. Their solution is an e-book platform that converts textbooks, keeps them up-to-date, allows on-screen lecturing/notetaking, and offers audiobooks. The market for academic textbooks is significant, with a growing trend towards tablets and e-books. PUKA aims to capture a substantial share of this market, starting with law textbooks in Thailand. The business model involves a 50/50 revenue split with writers. The team has conducted experiments showing high satisfaction among volunteers for e-textbooks and has secured e-commerce permission.",
+    "section_summaries": {
+      "problem": "College students face inconvenience with heavy, hard-to-access physical books leading to ineffective learning. Lecturers struggle with obsolete publisher technology and unfair revenue sharing. Additionally, current technology can violate copyright, and existing e-book solutions are not compatible with the increasing number of students using tablets, leading to unmet pain points.",
+      "solution": "PUKA offers a platform to convert textbooks into e-books, ensuring they are up-to-date. It provides features for lecturing and note-taking directly on the screen, and includes audio book functionality to enhance the learning experience.",
+      "customer": "The primary customers are college students who find physical textbooks inconvenient and lecturers who face issues with outdated publishing technology and unfair revenue distribution. The platform aims to serve these users by providing a modern, accessible, and interactive e-textbook experience.",
+      "market": "The domestic market value for textbooks is 6 billion THB annually, with PUKA aiming for 33% market share (2 billion THB). The ASEAN market is much larger at 7 trillion THB annually with high growth. E-book sales are surpassing printed books, and textbook costs have significantly increased, driving demand for digital alternatives. PUKA's beachhead market is law textbooks.",
+      "business_model": "The revenue stream is generated from people buying e-books. PUKA operates on a 50/50 revenue split, with 50% of the actual price going to the writers and PUKA retaining the other 50%.",
+      "traction": "Tablet usage among students is increasing, with 70% of an experiment group using tablets for studying. An experiment with 319 volunteers showed that 85% (255/300) were satisfied with the idea of e-textbooks and willing to buy. PUKA has obtained e-commerce permission and its product is 90% finished, indicating readiness for launch.",
+      "competition": "PUKA positions itself in a business quadrant as highly specialized and accessible, differentiating from university bookstores, general e-book platforms like Ookbee and Amazon, and traditional book centers. Key competitive advantages are copyright agreements and strong relationships with writers.",
+      "team": "The team structure includes a CEO, COO, CTO, and two CDOs, with members from various faculties like Law, Engineering, and Architecture. The developer team consists of a CTO and two back-end developers, while the marketing team has a Growth Marketing specialist. The team also highlights extensive leadership and startup experiences.",
+      "financials_ask": "PUKA's long-term goal is to become one of Thailand's top 3 academic textbook providers within 3 years, achieving a company value of 2 billion BAHT. The short-term goal is to become Thailand's top law textbook e-books platform within 1 year, with a company value of 25 million BAHT. The market share goal for law textbooks in the third quarter is 50%, equating to 30,000,000 THB."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 9,
+      "screenshot_count": 4,
+      "photo_count": 13,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 7,
+      "text_box_card_count": 45,
+      "visual_heavy_page_count": 28,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics to explain problems, solutions, and market data. Key visuals include bar and pie charts illustrating tablet adoption trends, market values, and survey results on student preferences. Product screenshots demonstrate the app's UI and annotation features. Team photos and partner logos enhance credibility. A 2x2 comparison matrix clearly positions PUKA against competitors.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The calculation on page 19 is counted as a data table due to its structured presentation. Pages 2, 3, 7, 8, 9, 11, 12 are counted as infographics due to their combined use of text, icons, and charts for explanation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:36.223Z"
+}

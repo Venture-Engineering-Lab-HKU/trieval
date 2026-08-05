@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 54121,
+  "deck": {
+    "key": "b1d15f9c1a2d923e",
+    "cohort": "4",
+    "team_id": "55",
+    "team_name": "Tambaan.co",
+    "version": "A5",
+    "file_title": "A5_055_Tambaan.co_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_055_tambaan.co_100823_1edsuyzuhbr1qrogfiishscrezsvqlr3a.pdf",
+    "page_count": "51",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Tambaan.co",
+    "version": "A5",
+    "page_count_observed": 51,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Tambaan.co addresses the problem of construction fraud in Thailand, which amounts to 100 billion baht annually, often due to homeowners hiring cheap contractors directly without proper design or contracts, and lacking construction knowledge. Their solution is a \"Contractor Hiring System\" that offers one-stop services including AI-powered design, matching verified contractors, and inspection services. Tambaan.co has built a strong community of 400K+ followers, acting as a KOL, and has traction with 1,230 users and 817 project registrations. Their business model involves B2C fees from design/inspection partners and a B2B platform fee from contractors, projecting significant revenue growth. The roadmap includes expanding services across Thailand and into developing countries, with future products like loan services and insurance.",
+    "section_summaries": {
+      "problem": "Construction fraud is a significant issue in Thailand, costing 100 billion baht annually. Homeowners are often defrauded by bad contractors due to directly hiring the cheapest option, lacking proper design and BoQ, unfair contracts, and insufficient construction knowledge.",
+      "solution": "Tambaan.co offers a \"Contractor Hiring System\" as a one-stop service to solve construction fraud. This includes AI-powered design solutions, matching verified contractors, and inspection services to supervise work and approve payments, ensuring clear scope and fair contracts.",
+      "customer": "Tambaan.co targets busy individuals (e.g., online marketers, programmers, shop owners) who lack time or knowledge to manage construction projects, seeking trusted end-to-end services for renovations or new home builds in urban and rural areas.",
+      "market": "The Total Addressable Market (TAM) for residential renovation is 100,000 MB. The Serviceable Available Market (SAM) for online renovation is 20,000 MB, and Tambaan.co's Serviceable Obtainable Market (SOM) is estimated at 14,400 MB, with a business model projecting 460 MB/year.",
+      "business_model": "Tambaan.co has two revenue streams: B2C, taking 40% from partners for design and inspection services, and B2B, charging a 2.5% platform fee from contractors for matching services.",
+      "traction": "Tambaan.co has built a strong community with 400K+ followers/users across various social media platforms, becoming a Key Opinion Leader. They report 1,230 users, 247 contractors, 65 partners, 817 project registrations (1,115 MB value), and 102 ongoing projects (97 MB value).",
+      "competition": "",
+      "team": "The team consists of Mirko (CTO), Tom (CEO), Jay (Product Owner), Phanmile (Marketing), and Yam (Architect).",
+      "financials_ask": "Revenue projections show growth from 0.1M THB in 2021 to 32M THB (Tambaan.co) and 12M THB (Media) in 2026. No explicit ask is mentioned."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 91,
+      "photo_count": 30,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 7,
+      "infographic_count": 28,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 51,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous social media screenshots (91) to demonstrate community engagement, problem examples, and content strategy. There are 30 substantive photos, including team headshots, persona images, AI-generated designs, and maps for market expansion. Infographics (28) are used extensively for explaining services, pricing, roadmap, and uniqueness. Diagrams (7) illustrate problem causes and platform workflow. A bar chart shows revenue projections. The entire deck is visually heavy, with no text-heavy pages.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "No explicit ask",
+      "No explicit competition section"
+    ],
+    "counting_notes": "Social media collages were counted as multiple distinct screenshots where individual posts were clearly discernible. Video call screenshots were counted as screenshots. Logos of clients/partners and maps were counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:46:31.051Z"
+}

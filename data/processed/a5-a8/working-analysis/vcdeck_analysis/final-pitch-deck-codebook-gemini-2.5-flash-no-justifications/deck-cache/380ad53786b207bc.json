@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25700,
+  "deck": {
+    "key": "380ad53786b207bc",
+    "cohort": "4",
+    "team_id": "44",
+    "team_name": "Roller Truck",
+    "version": "A8",
+    "file_title": "A8_044_Roller Truck_ 291023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_044_roller_truck_291023_1aljls5jilw_bfl-tlsvqn0z1zjjg59dh.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Roller Truck",
+    "version": "A8",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Roller Truck offers a cloud-based platform for logistics companies, trucking fleets, and independent truck drivers to address pain points like inefficient product owner matching, high fuel costs, and lack of real-time visibility. The solution provides a marketplace, maintenance tracking, driver management, and compliance features, aiming to streamline operations and increase profitability. The market in Thailand consists of approximately 1.2 million trucks, with a focus on 'Owner Transportation' as the beachhead customer. The business model is based on monthly subscriptions and deposit charges. The team comprises a CEO, COO, CTO, and CMO, and the fundraising strategy includes seeking angel/VC funding, crowdfunding, strategic partnerships, and grants.",
+    "section_summaries": {
+      "problem": "Trucking operations face critical pain points including inefficient product owner matching leading to increased fuel costs and delivery delays, maintenance and downtime issues, challenges in driver management, complex regulations, and a lack of real-time visibility into truck and cargo status.",
+      "solution": "The Roller Truck platform is a comprehensive, cloud-based solution offering a marketplace for product and truck owners to connect, maintenance tracking, driver management tools, integrated compliance features, and real-time visibility via GPS and sensor data. This aims to streamline operations, reduce costs, and improve safety and compliance.",
+      "customer": "Target customers are logistics companies, trucking fleets, and independent truck drivers. The beachhead market is identified as 'Owner Transportation (Truck)', who are middlemen distributing work to drivers and receiving work from job owners, representing 44% (535,480) of the population and willing to pay for services.",
+      "market": "The market in Thailand comprises approximately 1.2 million trucks, with 31.7% (400K) for hire and 68.3% (800K) private. The market is segmented into 'Full truck load', 'Commission', 'Fix cost', and 'Parcels'.",
+      "business_model": "The business revenue model consists of a monthly subscription fee and an extra charge for holding deposits between job owners and truck owners.",
+      "traction": "Customers are expected to buy due to the platform's understanding of entrepreneur pain points, offering free connections, a fixed subscription cost, and required truck services through the application.",
+      "competition": "Competitors in the market include WM, Cargolink, Roller, Truck, Movemax, GIZTIX, and deliveree, categorized by service models such as full truck load, commission, fix cost, and parcels.",
+      "team": "The team consists of JEE Kullapraphat Buntitawat (CEO), MART Panuwat Ngansalung (COO), POP Watcharin Kanchanarittikrai (CTO), and TANGMO Natcha Jaiwong (CMO), each with relevant professional affiliations and experience.",
+      "financials_ask": "The fundraising strategy includes seeking investment from angel investors and venture capital firms, launching crowdfunding campaigns, forming strategic partnerships, applying for government grants and programs, and joining startup accelerators and incubators."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 12,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 1,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck includes a pie chart illustrating the market size of trucks in Thailand, distinguishing between private and for-hire vehicles. A competitive landscape visual categorizes major players in the trucking logistics sector. The team section features headshots of the four core members, and a persona card details a target customer.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Startup name on title slide includes 'Katalyst' in addition to 'RollerTruck'."
+    ],
+    "counting_notes": "Competitor landscape on page 5 is counted as a comparison matrix due to its categorical arrangement of logos, implying competitive positioning."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:32.671Z"
+}

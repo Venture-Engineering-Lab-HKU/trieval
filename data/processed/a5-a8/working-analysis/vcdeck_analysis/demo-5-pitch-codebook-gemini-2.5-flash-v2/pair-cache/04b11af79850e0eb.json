@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36594,
+  "pair_key": "04b11af79850e0eb",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "A problem section was present in both A5 and A8 decks."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "A solution section was present in both A5 and A8 decks."
+      },
+      "customer_section_added": {
+        "answer": 1,
+        "justification": "A5 had an empty customer section, while A8 added specific customer content."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "A market section was present in both A5 and A8 decks."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "A competition section was present in both A5 and A8 decks."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "A business model section was present in both A5 and A8 decks."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "A traction section was present in both A5 and A8 decks."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "A financials/ask section was present in both A5 and A8 decks."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The problem descriptions in A5 and A8 are nearly identical in content and wording."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's solution section adds the 2021 back-test result, which was not present in A5's solution description."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 0,
+        "justification": "A5 had no existing customer content to be revised; A8 added new content."
+      },
+      "market_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The market content in A5 and A8 is very similar, with no material changes."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 clarifies DeepInvest's differentiation as an AI Fund specifically for cryptocurrency, enhancing the competition context."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The business model descriptions in A5 and A8 are very similar, with no material changes."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's traction section adds more specific details about partnerships (AVA, NECTEC) and awards (AIROBIC201, JSTP#21)."
+      },
+      "team_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The team and advisor lists are consistent, with only minor reordering of team members."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "A8 adds a customer description but no interviews, surveys, quotes, or usage proof."
+      },
+      "quantitative_data_added": {
+        "answer": 0,
+        "justification": "No new quantitative claims or metrics were added; existing numbers were re-stated or re-positioned."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "The same competitors are mentioned in both decks; no new comparison format was added."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition of AI-driven crypto investment remains consistent across both decks."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 explicitly specifies the target customer in a newly added section, which was absent in A5."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 0,
+        "justification": "The mentions of future plans (subscriptions, B2B) are identical in both decks, not more detailed."
+      },
+      "visual_design_overhauled": {
+        "answer": 0,
+        "justification": "Visual element counts changed (e.g., text boxes added), but not enough to indicate a complete design overhaul."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "A8 has one fewer photo and the same number of decorative photos as A5."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "The order of existing sections remains consistent, with the customer section being an insertion."
+      },
+      "cover_slide_redesigned": {
+        "answer": 0,
+        "justification": "The provided data does not contain information to assess cover slide redesign."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The provided data does not contain information to assess bullet formatting changes."
+      },
+      "a5_slide_count": {
+        "answer": 21,
+        "justification": "A5 deck has 21 pages/slides as per input."
+      },
+      "a8_slide_count": {
+        "answer": 20,
+        "justification": "A8 deck has 20 pages/slides as per input."
+      },
+      "slides_added_net": {
+        "answer": -1,
+        "justification": "A8 has 20 slides, A5 has 21 slides, resulting in a net decrease of 1 slide."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 1,
+        "justification": "The customer section in A8 contains substantive content not present in A5."
+      },
+      "overall_change_magnitude": {
+        "answer": 3,
+        "justification": "Moderate changes including a new section, several revised sections, and shifts in visual elements."
+      },
+      "substantive_change_magnitude": {
+        "answer": 3,
+        "justification": "A new customer section and material revisions to solution, traction, and competition content."
+      },
+      "surface_change_magnitude": {
+        "answer": 3,
+        "justification": "Notable changes in visual element counts, including removal of data tables and addition of text boxes."
+      },
+      "change_summary": {
+        "answer": "A8 added a customer section and clarified target audience. Solution, traction, and competition sections were revised with more specific details or repositioned content. Visual elements shifted, with fewer charts/infographics and more text boxes."
+      }
+    },
+    "overall_change_summary": "DeepInvest's A8 deck saw moderate changes from A5. A dedicated customer section was added, specifying the target audience. The solution section was revised to include back-test results, while the traction section was updated with more specific partnership and award details. The competition section also clarified the company's differentiation. Overall slide count decreased by one, and there were notable shifts in visual elements, with data tables and infographics reduced, and text box cards introduced.",
+    "section_change_summaries": {
+      "problem": "",
+      "solution": "The solution section was revised to include the 2021 back-test results, which were previously only in the traction section.",
+      "customer": "A new customer section was added, explicitly defining the target cryptocurrency investors.",
+      "market": "",
+      "business_model": "",
+      "traction": "The traction section was substantially revised with more specific details on partnerships (AVA, NECTEC) and awards (AIROBIC201, JSTP#21).",
+      "competition": "The competition section was clarified to emphasize DeepInvest's differentiation as an AI Fund specifically for cryptocurrency.",
+      "team": "",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual design saw changes in element usage: data tables were removed, chart/graph and infographic counts decreased, while text box cards were introduced. The overall visual heavy page count remained consistent.",
+    "confidence_overall": "medium",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:33:40.042Z"
+}

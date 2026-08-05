@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run_id": "deepseek-format-debug",
+  "generated_at": "2026-07-25T17:12:15.952Z",
+  "budget_usd_per_provider": 4,
+  "condition_count": 1,
+  "successful_count": 0,
+  "failure_count": 1,
+  "missing_credentials": [],
+  "by_config": {
+    "deepseek-v4-pro": {
+      "planned_conditions": 1,
+      "completed_conditions": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0,
+      "failures": 1
+    }
+  },
+  "cumulative_provider_ledger": {
+    "gemini": {
+      "spent_usd": 0.065512,
+      "calls": 6,
+      "input_tokens": 9958,
+      "output_tokens": 1175,
+      "untracked_attempt_reserve_usd": 0.04,
+      "untracked_calls": 3
+    },
+    "openai": {
+      "spent_usd": 0.042996,
+      "calls": 3,
+      "input_tokens": 10076,
+      "output_tokens": 1187
+    },
+    "deepseek": {
+      "spent_usd": 0.013826,
+      "calls": 7,
+      "input_tokens": 12812,
+      "output_tokens": 1440,
+      "untracked_attempt_reserve_usd": 0.007,
+      "untracked_calls": 3
+    }
+  }
+}

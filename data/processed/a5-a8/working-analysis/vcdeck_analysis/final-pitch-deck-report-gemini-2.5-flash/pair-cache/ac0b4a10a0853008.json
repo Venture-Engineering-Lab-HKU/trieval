@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 5715,
+  "pair_key": "ac0b4a10a0853008",
+  "analysis": {
+    "overall_change_summary": "The A5 deck introduced DistilAI, a Smart Distillation Hybrid Optimizer by Global R&D, focusing on reducing energy consumption and addressing operator limitations. It detailed DistilAI's adaptive optimizer solution, competitive advantages in efficiency, software quality, and price, and its value proposition of energy cost reduction. The A8 deck summary is not provided, indicating a complete lack of detailed content for comparison. All specific section details present in A5, such as problem, solution, business model, and competition, are absent in the A8 summary, suggesting a significant content revision or omission in the provided data for A8.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "The A5 deck clearly defined the problem of high energy consumption and inefficient human monitoring in distillation processes. The A8 deck provides no specific problem statement.",
+      "solution": "The A5 deck presented DistilAI as an adaptive optimizer for dynamic heat input/output minimization. The A8 deck provides no specific solution details.",
+      "customer": "Both A5 and A8 decks provide no specific customer details.",
+      "market": "Both A5 and A8 decks provide no specific market details.",
+      "business_model": "The A5 deck outlined DistilAI's value proposition of 5%+ energy cost reduction, implying a service or software sale model. The A8 deck provides no specific business model details.",
+      "traction": "Both A5 and A8 decks provide no specific traction details.",
+      "competition": "The A5 deck identified major competitors like Emerson, Siemens, and Schneider, and highlighted DistilAI's differentiation in efficiency, software quality, and pricing. The A8 deck provides no specific competition details.",
+      "team": "The A5 deck mentioned 'Global R&D' as the team but lacked specific member details. The A8 deck provides no specific team details.",
+      "financials_ask": "Both A5 and A8 decks provide no specific financials or ask details."
+    },
+    "visual_change_summary": "The A5 deck included a comparison matrix, 5 photos (2 decorative), a diagram/flow, and an infographic, with 5 visual-heavy pages. The A8 deck provides no visual counts, implying a complete absence of visual elements or a lack of data for comparison.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 deck content summary and section details are entirely missing, making direct comparison difficult.",
+      "A8 deck visual counts are entirely missing."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:53.629Z"
+}

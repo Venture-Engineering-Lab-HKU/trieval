@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34316,
+  "deck": {
+    "key": "a620f2238edd0325",
+    "cohort": "2",
+    "team_id": "60",
+    "team_name": "VRMed",
+    "version": "A8",
+    "file_title": "Team VRMed-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_vrmed-cohort_2-_a8_1hbz85o4adqkugz5jhj7iyplqbj_fjfng.pdf",
+    "page_count": "24",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "VRMed",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "VRMed addresses the problem of medical students lacking practical experience, which can lead to significant risks. Their solution is a virtual reality medical training platform that offers repeatable simulations, saving costs and time while increasing accuracy. The market for VR in healthcare, particularly in Thailand, shows significant growth potential with no local competitors. VRMed's business model is a subscription service for medical schools, projecting substantial revenue. The team consists of a medical specialist, CEO, CTO, and CDO, with a clear execution plan and financial projections showing break-even within one year.",
+    "section_summaries": {
+      "problem": "Medical students often lack sufficient practical experience, leading to potential risks in patient care. Key pain points include limitations imposed by the COVID-19 pandemic, a scarcity of patient cases for practice, and a shortage of medical lecturers and trainers.",
+      "solution": "VRMed provides a virtual reality platform for medical training, offering an 'operating room in your hand' with repeatable and available simulations. This approach ensures the right theory of procedure through medical training lectures, saving costs and time for medical schools and students, while also increasing accuracy in training.",
+      "customer": "The primary customers are medical students and medical schools, who benefit from enhanced, accessible, and cost-effective training.",
+      "market": "The total available market for Digital Healthcare is 4.87 Trillion Baht worldwide. The serviceable available market for Global Virtual Reality (VR) in Healthcare is 26.6 Billion Baht. The serviceable obtainable market for Virtual Reality (VR) of Healthcare in Thailand (1st phase) is 26.6 Million Baht, with significant growth opportunity shown in a market size chart.",
+      "business_model": "VRMed operates on a subscription model, charging 100,000 Baht per procedure for 30 lessons. The target market includes 25 medical schools and 86 schools of nursing in Thailand, projecting a maximum revenue of 333 Million Baht per year.",
+      "traction": "The execution plan involves a Co-Founder, launching a Minimum Viable Product (MVP), achieving recognition as a 'Well-Known VR education' by the Medical Council, establishing a beachhead in 25 medical faculties in Thailand, and then scaling up. Milestones include market validation, product development with universities, first customer acquisition, team recruiting, raising more funds, and achieving break-even within one year.",
+      "competition": "The deck explicitly states, 'No competitor in Thailand' for VR in Healthcare.",
+      "team": "The team comprises Ploi Lakanavisid as Medical Specialist (Medical Doctor and Lecturer), Natacha Punyathanasub as CEO (Business Analytic), Jakkapat Chongsuwat as CTO (VR/Unity Developer), and Tarin Phichartphat as CDO (Designer)."
+    },
+    "financials_ask": "The financial projection shows a 1-year break-even with a revenue of 2,000,000 Baht per month. It projects reaching 70 medical schools in 3 years with 54M Baht per month, and a total of 745,000,000 Baht in 7 years. The milestones section mentions 'Raise more fund' but does not specify an ask amount."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:41:46.703Z"
+}

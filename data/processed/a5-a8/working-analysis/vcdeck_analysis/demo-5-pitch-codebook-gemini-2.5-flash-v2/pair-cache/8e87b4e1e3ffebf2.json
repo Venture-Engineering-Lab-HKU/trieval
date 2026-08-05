@@ -1,0 +1,168 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30188,
+  "pair_key": "8e87b4e1e3ffebf2",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a problem section."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a solution section."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a customer section."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a market section."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a competition section."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a business model section."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a traction section."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks include a financials/ask section."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Problem content is nearly identical in both A5 and A8 summaries."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds a quantitative goal to reduce return rates by more than half."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 specifies 'high-income, mid-level management or above' for the target customer."
+      },
+      "market_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Market content is identical in both A5 and A8 summaries."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds 'Pinkoi' and emphasizes being 'first in Thailand and Asia'."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Core business model and future revenue streams remain unchanged."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds detailed go-to-market strategy and a product launch timeline."
+      },
+      "team_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Team members and general expertise descriptions are largely consistent."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "No mention of interviews, surveys, or testimonials in either summary."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds the specific claim 'reduce return rates by more than half'."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "Both decks already include a competitor comparison matrix and named competitors."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 strengthens the value proposition with a specific, measurable outcome for return rates."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 specifies 'high-income, mid-level management or above' for the target customer."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8's traction section details a comprehensive go-to-market strategy and launch plan."
+      },
+      "visual_design_overhauled": {
+        "answer": 1,
+        "justification": "A8 shows a significant shift from visual-heavy to text-heavy pages and reduced visuals."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "Decorative photo counts are identical in both decks (2)."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "Section order is consistent across both summaries, indicating no reorganization."
+      },
+      "cover_slide_redesigned": {
+        "answer": 0,
+        "justification": "No specific information about the cover slide redesign is provided."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "Summaries do not provide this level of detail for formatting changes."
+      },
+      "a5_slide_count": {
+        "answer": 16,
+        "justification": "A5 deck has 16 pages as per input."
+      },
+      "a8_slide_count": {
+        "answer": 23,
+        "justification": "A8 deck has 23 pages as per input."
+      },
+      "slides_added_net": {
+        "answer": 7,
+        "justification": "A8 has 23 slides, A5 has 16 slides, resulting in a net addition of 7."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 7,
+        "justification": "The net increase in slides, coupled with a large word count increase, suggests all new slides are substantive."
+      },
+      "overall_change_magnitude": {
+        "answer": 5,
+        "justification": "Significant increase in slides, word count, content revisions, and visual overhaul."
+      },
+      "substantive_change_magnitude": {
+        "answer": 5,
+        "justification": "Multiple core sections (solution, customer, traction, GTM) were substantially revised and expanded."
+      },
+      "surface_change_magnitude": {
+        "answer": 5,
+        "justification": "The deck shifted from visual-heavy to text-heavy, indicating a major design change."
+      },
+      "change_summary": {
+        "answer": "A8 significantly expanded the deck by 7 slides and 6000 words. It clarified the solution's impact, narrowed the customer segment, refined competitive differentiation, and detailed the go-to-market strategy. The visual design shifted to be more text-heavy.",
+        "justification": "Summary of key changes across content, structure, and visuals."
+      }
+    },
+    "overall_change_summary": "The A8 deck is substantially expanded and revised compared to A5. It increased from 16 to 23 pages and from 1000 to 7000 words, indicating a significant content addition. Key sections like Solution, Customer, Competition, and Traction were substantially updated, with a new go-to-market strategy detailed. The overall visual design also shifted towards a more text-heavy presentation.",
+    "section_change_summaries": {
+      "problem": "No substantial changes; content remained nearly identical.",
+      "solution": "Clarified the solution's impact by adding a quantitative goal to reduce return rates by more than half.",
+      "customer": "The target customer was narrowed and specified to include 'high-income, mid-level management or above.'",
+      "market": "No substantial changes; market size and transaction details remained consistent.",
+      "business_model": "Minor rephrasing, but the core commission model and future revenue streams were unchanged.",
+      "traction": "Significantly expanded with a detailed go-to-market strategy, including market research, influencer campaigns, and a product launch timeline.",
+      "competition": "Refined competitive differentiation by adding 'Pinkoi' and emphasizing being 'first in Thailand and Asia' for virtual styling.",
+      "team": "No substantial changes; team members and their general expertise remained consistent.",
+      "financials_ask": "No explicit ask amount was added, but fundraising strategy details were mentioned in A8."
+    },
+    "visual_change_summary": "The visual design underwent an overhaul, shifting from a more visual-heavy presentation in A5 (10 visual-heavy pages) to a significantly more text-heavy one in A8 (14 text-heavy pages). There was a reduction in screenshots, photos, and text boxes.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:33:35.637Z"
+}

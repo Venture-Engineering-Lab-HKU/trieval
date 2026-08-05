@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-07-26T10:14:58.406Z",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "medium",
+  "selected_teams": 1,
+  "selected_pdfs": 2,
+  "isolated_judge_calls": 6,
+  "concurrency": 3,
+  "score_dimensions": [
+    {
+      "id": "novelty",
+      "label": "Idea novelty",
+      "description": "How novel and differentiated the business idea is in Thailand, including emerging industries, new technologies or social phenomena, and how it differs from similar startups or alternatives."
+    },
+    {
+      "id": "market_gap",
+      "label": "Market gap",
+      "description": "Whether the identified gap is realistic and existing solutions are materially unable to serve it."
+    },
+    {
+      "id": "beachhead_early_adopters",
+      "label": "Beachhead and early adopters",
+      "description": "Whether the first target segment is specific, credible, reachable, and likely to adopt or pay."
+    },
+    {
+      "id": "market_attractiveness",
+      "label": "Market size, growth and competition",
+      "description": "Market size and growth, competitive intensity, dominant players, regulation, entry barriers, and the marketing burden required to compete."
+    },
+    {
+      "id": "prototype_solution_fit",
+      "label": "Prototype and problem-solution fit",
+      "description": "Completeness and clarity of the prototype, its features and uniqueness, and how well it addresses the stated market gap."
+    },
+    {
+      "id": "launch_readiness",
+      "label": "Launch readiness",
+      "description": "Feasibility of the sales and go-to-market plan, roadmap, fundraising logic, risk management, defensibility or IP, and the evidence supporting launch."
+    },
+    {
+      "id": "team_potential",
+      "label": "Team potential",
+      "description": "The team’s networks and customer access, resources, knowledge and experience, execution discipline, complementary roles, and cohesion."
+    },
+    {
+      "id": "investment_interest",
+      "label": "Overall investment interest",
+      "description": "Whether the judge would move the team to the next fundraising phase, begin diligence, invest, or introduce the team to other investors."
+    }
+  ],
+  "assignment_audit_passed": true,
+  "paid_run": true
+}

@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13108,
+  "pair_key": "4ce12f4e913bf39e",
+  "analysis": {
+    "overall_change_summary": "Wellfine Tech's pitch deck underwent significant expansion from A5 to A8, with the page count increasing from 18 to 22 and the word count nearly doubling from 650 to 1,200 words. The most notable addition is a concrete financial ask of $200,000 for 18 months of runway, which was entirely absent in A5. The problem statement was updated to highlight data integrity issues and stagnant manual reading methods, while the target customer definition shifted toward B2B/B2G sustainability and carbon footprint reduction. Additionally, the market size was expanded from a local Thai focus to include global and Asian market valuations. Traction details were also updated to showcase validation from over 200 companies across 20+ customers.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added details about a lack of data integrity and noted that traditional manual meter reading methods have barely changed between 2000 and 2021.",
+      "solution": "Remains largely the same, focusing on an affordable, all-in-one cloud-based platform to monitor, control, and integrate devices from any brand.",
+      "customer": "Shifted focus to B2B and B2G sectors in Thailand, specifically targeting businesses and public agencies looking to manage energy and sustainably reduce carbon footprints.",
+      "market": "Expanded market scope to include global ($117+ Billion) and Asian ($29+ Billion) valuations, while retaining the $40+ Million Thai market figure. Removed the specific Smart Grid Phase 1 best/worst case estimates.",
+      "business_model": "No changes; retained the subscription model of $2 per month per user/device or a $24 per month company package.",
+      "traction": "Replaced the 1,000-device research project with validation from 20+ customers (200+ companies), while maintaining the 3,000,000 devices in the PEA Smart Grid Phase 1 project.",
+      "competition": "No changes; maintained positioning as affordable and easy-to-use compared to competitors like IBM Maximo, Oracle, Landis+Gyr, ABB, and Schneider Electric.",
+      "team": "No changes; the leadership team remains Sudsiri Koonpanich (CEO), Jirawit Thanisuwipat (CMO), and Jittisak Kullapanich (CTO).",
+      "financials_ask": "Added a new section seeking $200,000 for 18 months of runway, with a detailed allocation breakdown: Manpower (65%), Infrastructure Development (10%), Cash Flow (10%), Marketing (10%), and Certificates (5%)."
+    },
+    "visual_change_summary": "Visual elements in A8 were enhanced by adding one chart/graph and one diagram/flow, neither of which were present in A5. The number of photos increased from 5 to 8, while decorative photos decreased from 10 to 8. Additionally, text-heavy pages increased from 0 to 2, reflecting the overall increase in detailed content.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:57.280Z"
+}

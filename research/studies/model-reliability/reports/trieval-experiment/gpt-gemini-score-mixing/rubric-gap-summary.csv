@@ -1,0 +1,6 @@
+Rubric ID,Rubric,Median absolute model gap,Largest absolute model gap,Gemini higher decks,GPT higher decks,Tied decks,Band disagreements
+investor_readiness,Investor readiness,9,15,3,3,1,4
+evidence_traction,Evidence & traction,10,31,7,0,0,3
+narrative_emotion,Narrative & emotion,7,9,7,0,0,4
+risk_execution,Risk & execution,8,18,7,0,0,6
+visual_deck_quality,Visual deck quality,8,17,6,1,0,6

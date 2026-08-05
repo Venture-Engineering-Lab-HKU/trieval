@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29114,
+  "deck": {
+    "key": "cb3135a2eb33e278",
+    "cohort": "1",
+    "team_id": "8",
+    "team_name": "Edsy",
+    "version": "A8",
+    "file_title": "Edsy Pitch Deck August 2021 vF.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/edsy_pitch_deck_august_2021_vf_19nklxn7lcyxlg-s-zjfci9roxzglcdhj.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "EDSY",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Edsy aims to democratize quality English learning in Southeast Asia, initially focusing on an affordable one-on-one communicative ESL platform similar to VIPKid. They identified a gap where existing tutoring is ineffective or unaffordable, and found early product-market fit with local Millennial tutors. Key learnings revealed that traditional ESL tutoring doesn't fully address the need, leading them to pivot towards creating a new category: Outschool for English immersion. This involves structured group classes on fun topics, leveraging AI for assessment and student grouping, and pursuing both 1-on-1 and group class models. The team has strong academic and industry backgrounds, and is seeking seed funding for product development, hiring, and market expansion.",
+    "section_summaries": {
+      "problem": "Millions of students in local schools have poor English command due to test-prep focus and unaffordable/ineffective existing ESL tutoring. Traditional ESL is often painful for kids and doesn't meet parents' desires for natural, immersive learning.",
+      "solution": "Edsy initially offered an affordable, one-on-one communicative ESL platform with local Millennial tutors. They are now pivoting to an 'Outschool for English Immersion' model, offering structured group classes on fun topics, activities, and discussions, supported by AI-powered assessment for effective student grouping.",
+      "customer": "Parents want airtime for kids to speak English, preferring structured but natural, interactive, and game-based classes on topics kids are passionate about. They value relatable local tutors and find group classes highly engaging, leading to high satisfaction and willingness to pay.",
+      "market": "The total addressable market (TAM) for G1-9 affluent and established middle-class students is estimated between $1.1 billion (1.7M persons) and $5.5 billion (8.3M persons) across various regions, with a significant portion in Southeast Asia.",
+      "business_model": "Edsy pursues two complementary models: a 1-on-1 VIPKid-style course-based model ($120 for 10 lessons) with 45:55 revenue share, and a group class Outschool-style semi-marketplace model ($8-9 per student/lesson) with 55:45 revenue share, offering higher tutor pay.",
+      "traction": "Edsy has conducted over 3,000 classes, developed 200+ content pieces, and onboarded 100+ tutors, showing early product-market fit. They achieved 10% WoW growth in sales, 75% MoM student growth, 34% heavy users, and an NPS of 76.7. LTV/CAC is 5-20x, with a current weighted average LTV of $287.",
+      "competition": "The market is segmented by Grammar-Translation, Communicative, and Immersive approaches, and Offline/Online. Edsy aims to create a new 'Immersive Group Class' category, differentiating from Duolingo (self-learning), Rosetta Stone/ELSA (self-learning/standard curriculum), and VIPKid/Cambly (mostly one-on-one/standard curriculum).",
+      "team": "The team includes Co-Founders Parith Thiengtham (CEO, Yale, Wharton) and Natthida Tansirikongkol (CPO, Wharton), with expertise in growth (Sirunya Buntornvorapun), full-stack AI (Natthawat Phongchit), academic English (Derek Hopper), and AI (Pinnaree Tea-makorn).",
+      "financials_ask": "Edsy is seeking seed round fundraising to spin off a new platform, perfect AI models, hire full-stack/AI engineers, content developers, and GTM leads, build category awareness, and explore expansion into Indonesia and CLMV."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 9,
+      "screenshot_count": 7,
+      "photo_count": 11,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck effectively uses a variety of visuals. Product screenshots illustrate the user interface for booking and in-class experience, including AI assessment. Traction is clearly shown with line graphs for growth metrics and bar/pie charts for engagement and GTM breakdown. The team and advisors are presented with professional headshots and infographics detailing their impressive backgrounds and affiliations. Market sizing is supported by pie charts and data tables, while comparison matrices help position Edsy against competitors and highlight the problem.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "University/company logo grids for team/advisors and content thumbnails were counted as infographics. The 'Segmentation' table on page 2 and the 'Immersive vs Traditional ESL' table on page 19, and the 'New Category' table on page 20 were counted as comparison matrices due to their structured comparison format."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:54:49.405Z"
+}

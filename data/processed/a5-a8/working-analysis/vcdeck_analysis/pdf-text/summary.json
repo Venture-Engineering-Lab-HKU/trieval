@@ -1,0 +1,13 @@
+{
+  "total": 744,
+  "total_words": 239131,
+  "total_chars": 1633912,
+  "status_counts": {
+    "ok_cached": 33,
+    "failed": 440,
+    "low_text_cached": 8,
+    "ok": 221,
+    "low_text": 42
+  },
+  "parser_warning_count": 29
+}

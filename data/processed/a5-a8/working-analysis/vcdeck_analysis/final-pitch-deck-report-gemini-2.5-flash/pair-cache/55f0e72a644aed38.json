@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21961,
+  "pair_key": "55f0e72a644aed38",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement from A5, increasing in length by 10 pages and over 900 words while maintaining high readability. The A8 deck provides a more detailed and mature pitch, moving from a general overview to a more specific and actionable plan. Key changes include a more specific definition of the solution as 'cell-free therapy' with expanded technical benefits, and a significantly larger and more granular market analysis, including a Serviceable Available Market. The business model evolved from profit margins to a comprehensive go-to-market strategy with a detailed THB 32 million roadmap and specific FDA approval targets. A dedicated competition section was introduced with content, and the funding ask became concrete with a specified amount and fundraising approach. The `traction` section, which was detailed in A5, became empty in A8, indicating a restructuring of this information.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 elaborates on the incurability of current treatments and explicitly states the resulting 'high demand for effective solutions,' adding more detail and emphasizing the market need.",
+      "solution": "A8 redefines the product as 'cell-free therapy' and significantly expands on its benefits, detailing minimal immune response, no tumor formation risk, long-term storage stability, no ethical issues, and multiple delivery routes, providing a much more comprehensive technical explanation.",
+      "customer": "A8 explicitly adds 'pet owners' to the beachhead market and elaborates on the sales strategy, differentiating between B2C (high profit, less consistency) and B2B (high consistency, less profit) with more detail.",
+      "market": "A8 provides a much larger and more detailed market analysis, increasing the TAM estimate from THB 3.31 billion to THB 60 billion for kidney disease treatment, adding the pet population count (18.5 million), vet service usage (52%), and introducing a Serviceable Available Market (SAM) of THB 720 million with a specified unit price.",
+      "business_model": "A8 shifts focus from profit margins and disease focus to a comprehensive go-to-market strategy, detailing promotion channels (websites, online ads, direct engagement, exhibitions) and outlining a THB 32 million budget roadmap for studies, registration, IP, and FDA approval by 2026.",
+      "traction": "The traction section, which previously detailed a 3-year roadmap for studies and commercialization in A5, is now empty in A8. This information appears to have been integrated into the `business_model` section in A8.",
+      "competition": "A competition section was added in A8, outlining the market landscape for regenerative therapy, the lack of FDA approval for exosome products, and positioning Bio ink's product against stem cell-based competitors like Precision Vet Thailand based on quality, cost, and safety. This section was empty in A5.",
+      "team": "A8 adds significant detail about the team's external support, highlighting strong partnerships with academic institutions (Chulalongkorn University), animal hospitals, and FDA consultants, indicating a more robust support network.",
+      "financials_ask": "A8 specifies a concrete funding ask of THB 32,000,000 for the market strategy, studies, and FDA registration, and details the fundraising approach through networks, internal, external, and private events, moving from a general 'Round-1 fund raising' to a specific amount and strategy."
+    },
+    "visual_change_summary": "The A8 deck shows a significant shift towards more structured and detailed visuals. It substantially increased the number of comparison matrices (from 0 to 2) and infographics (from 4 to 10), while also adding screenshots and more photos. Conversely, it reduced data tables, charts/graphs, decorative photos, and text box cards. Overall, A8 became much more visually heavy, with 20 visual-heavy pages compared to A5's 12, indicating a more graphically rich presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in TAM estimate (THB 3.31 billion to THB 60 billion) in the market section.",
+      "Traction section became empty in A8, indicating a restructuring or de-emphasis of this content.",
+      "Competition section was added from scratch with detailed content in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:36.634Z"
+}

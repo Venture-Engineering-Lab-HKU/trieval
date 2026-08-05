@@ -1,0 +1,475 @@
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+BUSINESS PLAN
+ SLIDE DECK
+
+PITCHING
+VDO
+https://youtu.be/l_XJP3K5m-s?feature=shared
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+1. Executive Summary
+SMART Sense Industrial Design is developing a Modular Greenhouse gas as
+a Service (MGR-aaS) to help manufacturers build sustainable businesses by
+managing  inefficiency  in  production  to  reduce  GHG  emissions  with  our
+scalable,  and  self-fast-deployable  IoT  system  with  the  Digital  Lean
+Transformation Ecosystem.
+EXECUTIVE SUMMARY
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+2. Needs and Pain Points
+Energy
+Consumption
+Production
+Related/
+Monitoring
+Efficiency
+Analysis
+GHG Reporting
+Controlled by
+new legislation
+90%10%
+*Numbers are based on interviews and surveys
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+Level 0
+3. SMART Sense solution
+Current Methods
+Level 0Level 1
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+Usage:
+Customizable integration with existing MRP, ERP.
+MGR-aaS
+3. SMART Sense solution (cont.)
+Production Services:
+Real-time overview, insights, data analytics, and breakdowns
+monitoring on our MGR-aaS Cloud Platform
+scheduling/ planning
+floorplan
+etc
+Fast-deploying Modular Modules:
+*For further process improvement.
+Carbon Footprint (CFP):
+Real-time precise report of
+total GHG emitted from
+direct emissions.
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+3. SMART Sense solution (cont.)
+Costing OverviewReportsGHG Insight
+Machine StatusNotification
+Breakdown Diagnosis
+Statistical Process
+Control
+Camera Analysis
+Energy Consumption
+Motor AnalysisSensor Details
+Executive
+Insight
+Efficiency
+Diagnosis
+Operational
+Data
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+New Customer
+3. SMART Sense solution (cont.)
+SOLUTIONS & UNIQUE VALUE PROPOSITION
+Digitization
+using IoT
+systems
+MGR-aaS
+Digital Lean
+Transformation
+Visualization
+Dashboards
+Request for More
+Monitoring System
+25 - 40%
+Cost Reduction
+24%
+Energy Reduction
+97%
+Carbon Emissions
+Reduction
+How Industry 4.0 Can Help Manufacturers Reduce Carbon Emissions
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+4. Market & Business Revenue Model
+10 new customers
+we pursue through
+our GTM
+5 existing
+Level-1 customers
+adopt MGR-aaS
+2025
+30 Companies
+9M
+2026
+50 Companies
+15M
+THB
+TGO’s carbon label
+866 companies
+Increase 10%
+950 Companies
+Increase 10%
+1050 Companies
+1%
+3%
+5%
+*At 2023, 866 companies Who received Carbon Footprint Label from Thai GHG Organization (TGO)
+2024
+15 Companies
+4.5M
+THB
+x 300K baht
+ (as deployment fee)
+THB
+Reference (866 compnies)
+https://thaicarbonlabel.tgo.or.th/
+15 existing & paying
+B2B customers
+(Level 1)
+33%
+15 MGR-aaS
+customers
+ (as deployment fee)
+ (as deployment fee)
+**2025 The government starts
+Enforcing new GHG legislations.
++Annual Subscription Fee
+(15% - 25% of Deployment Fee)
++Annual Subscription Fee
+(15% - 25% of Deployment Fee)
+Revenue Sources:  Deployment and Annual Subscription
+Deployment Fee Approximate: 200,000 - 500,000 THB per Company
+Beachhead market : 1%, 3% and 5% of company who need to upgrade
+form Carbon footprint label to Carbon reduction label.
+TOTAL ADDRESSABLE MARKET & 3-YR GROWTH
+This is a bottom up and a very
+conservative estimation.
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+4. Market (cont.)
+Competitive Landscape of MGR-aaS in the local market
+*Based on surveys and self assessment from the Federation of Thai Industries (FTI) Industrial IoT Expo Friday, 27 Oct 2023
+Low Cost
+High Cost
+Modular
+Specific
+A
+B
+C
+D
+E
+FG
+H
+I
+J
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+4. Market (cont.)
+How Thai customers expect the services.
+Lack of understanding of Thai industrial investing culture.
+Unless they establish a local office or have setup a Thai re-seller or representative team, it’d prove
+difficult for for foreign players to enter Thai market.
+In Thailand, not many startups enter factory process monitoring business. Because this domain require
+deep technical expertises. For those who enter, they typically are spin-offs from large manufacturing
+businesses or from large system integrators.
+There are startups from abroad who attempt to enter Thai market. Some of the major barriers are
+DO MANY STARTUPS
+ENTER THE MARKET?
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+5. Beachhead Market Customers
+PERSONA 1: “OWNER”
+Business Size:
+BEACHHEAD INDUSTRIES
+INDUSTRIES: AGRO, INDUS, OR CONSUMP
+ENTREPRENEUR,
+BUSINESS OWNER
+S, M, L
+NEEDS:
+1. Meet product delivery deadlines.
+2. Reduce costs
+(energy, raw materials, losses).
+3. Minimize human errors with technology.
+GOALS:
+To deploy SMART technologies in their
+traditional production lines
+To become data-driven decision making,
+assisted by technology for accuracy
+INTERESTS:
+“ Implementing technology to drive resource
+efficiency and sustainability. “
+PERSONA 2: “EXECUTIVE”
+Business Size:
+INDUSTRIES: AGRO, INDUS, OR CONSUMP
+EXECUTIVE
+(PUBLIC
+COMPANY)
+M, L
+NEEDS:
+1. Meet company’s goals on productivity
+and sustainability (able to monitor and
+reduce carbon footprint)
+2. Dealing with various aspects of strategic
+company strategic plannings moves.
+GOALS:
+“ To stay competitive in the manufacturing
+industry. “
+INTERESTS:
+“ Always have up-to-date numbers and
+insights from operations “
+PERSONA 3: “SENIOR PLANT MANAGER”
+Business Size:
+INDUSTRIES: AGRO, INDUS, OR CONSUMP
+PLANT
+MANAGER
+M, L
+NEEDS:
+1. Report to executives or the owner
+2. Need to attend to every operational
+details and problems
+GOALS:
+To maximize operational efficiency
+To increase efficient resource utilization
+INTERESTS:
+“ Utilizing technology to track, to monitor and
+to report on daily operations and
+sustainability metrics. “
+S = Small, not over 50M baht investment
+M = Medium, > 50M baht but < 200M
+baht investment
+L = Large, > 200M baht investment
+M = Medium, > 50M baht but < 200M
+baht investment
+L = Large, > 200M baht investment
+M = Medium, > 50M baht but < 200M
+baht investment
+L = Large, > 200M baht investment
+
+Decision-Maker
+CEO / VP
+Job Performers
+Operation Worker
+Influencers
+Consultant / Advisor
+Initiators
+Section Manager
+Problem Owner
+Production Line
+/ Manager
+Gate Keepers
+OT / IT
+Budget-Owner
+CFO / Dept Head
+MAKING HIERARCHY DECISION
+DMUs
+Preferred mode: DMU Top down
+Meet the decision maker first, convince the
+person with the problems raised by problem
+owner, then it’s likely to succeed.
+HOW DO WE REACH OUR
+BEACHHEAD CUSTOMERS?
+Government Events / Incentives (50%)
+Expo / Exhibition (35%)
+Direct Contact / Referral (15%)
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+5. Beachhead Market Customers (cont.)
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+Lead
+Screening
+5. Beachhead Market Customers (cont.)
+OUR TYPICAL CUSTOMER JOURNEY
+1. Customer screening, performed by our Sales & Marketing Team
+1. New Customer Leads
+from Marketing Activities
+Customers whom we meet at our
+exhibitions, expo booths or register
+for our webinars.
+2. High Potential
+Customers
+Those who fit our persona profile or
+those who contact us from the marketing
+activities.
+Preliminary
+Meeting & Site
+Visit
+3. Target
+Customers
+Those who possess verified
+pain points and can
+set up initial budget.
+2.Technical Solution Proposal, performed by our Sales Team along with Technical & Deployment Team
+3. Target
+Customers
+Those who possess verified
+pain points and can
+set up initial budget.
+Attending a
+SMART SME
+Learning
+Factory
+@ CPL
+Technical
+Solution
+Design
+ & Budget
+Proposal
+DMUs
+negotiation
+& approval
+Solution
+Deployment
+4. Actual Paying
+Customers
+These group will very likely become our long-term
+customers through their continuous improvement
+investments, by ordering more MGR-aaS modules.
+
+S M A R T   S e n s e   I n d u s t r i a l   D e s i g n   C o . ,   L t d .
+6. Reason why customers buy us
+WHY DO CUSTOMERS WANT
+TO BUY FROM US?
+We already have existing
+customers who need
+additional analysis dashboard
+module to help them identify
+their inefficiency in their
+production processes.
+Our MGR-aaS technologies
+are specifically designed to
+suite local market, in terms
+of performance, price points,
+user experience.
+New GHG-related regulations
+will be soon enforced, customers
+can quickly deploy additional
+MGR-aaS modules to fulfil such
+regulatory requirements.
+
+S MA R T   S e n s e   I n d u s t r i a l   De s i g n   Co . ,   L t d .
+7. Go-to-Market strategy (GTM)
+ Introduction
+    Beachhead
+    Pitching
+    Launch
+    Product
+     Growth
+Oct - Dec 2023
+Jan - Mar 2024
+Apr - June 2024
+July 2024
+onward
+Budget 300,000 THB
+Budget 600,000 THB
+Budget 900,000 THB
+Budget 1M+ THB
+In  this  stage,  we  expect  to
+build  brand  awareness, gain
+access, create  a  partnership
+network and work with
+potential early adopters’
+Decision Maker Units.
+In  this  stage,  we  expect  to
+reach budget approvals from
+our  early  adopters’  Decision
+Maker   Units   and start
+development MGR-aaS.
+Begin  deploying  MGR-aaS
+to  mainstream  customers.
+as  well  as  improving  our
+core  technology  and  our
+MGR-aaS platform.
+In  this  process, we  expect
+to   expand   our   customer
+base by  using  sales  staff
+and  going  to  booths  at
+various  events  to  promote
+our products.
+GO-TO-MARKET STRATEGY
+
+S MA R T   S e n s e   I n d u s t r i a l   De s i g n   Co . ,   L t d .
+StrategyPeriodDetails
+1. Strategic Partnerships
+2016 - Present
+Currently, we have CPL public company as
+funding resources, marketing, and
+distribution channels.
+2. Accelerators and
+Incubators
+Present
+We joined the Katalyst program because
+we needed mentorship, network, and
+resources.
+3. Strategic Investors
+2024 - beyond
+We still seek for strategic investors
+especially with K-Banks and Beacon
+Venture to provide funding, valuable
+expertise and resources to SMART Sense.
+8. Fundraising Strategy
+FUNDRAISING STRATEGY
+
+S MA R T   S e n s e   I n d u s t r i a l   De s i g n   Co . ,   L t d .
+9. SMART Sense TEAM
+With 7 years of experience in industrial data acquisition using cutting-
+edge IIoT technology, and a legacy of aiding customers in managing
+production  costs  through  advanced  data  monitoring  and  process
+enhancements, we have experts as our backup who possess a wealth of
+knowledge in the field of Industrial IoT System and AI & Optimization.
+Our  team  is  composed  of  seasoned  professionals  with  a  deep
+understanding  of  how  to  harness  IoT  technology  for  improved
+productivity and cost-efficiency in all kind of industries.
+VISIONMISSION
+At  SMART  Sense,  our  mission  is  to  help
+industrial  businesses achieve  scalability
+through customized solutions that boost
+efficiency, optimize operations, and drive
+excellence toward a sustainable future.
+Our mission is to revolutionize B2B industrial
+manufacturing  by  providing  innovative,
+tailored  solutions  that  optimize  operations,
+reduce  energy  consumption,  and  enhance
+sustainability.  We  empower  our  clients  for
+success in a dynamic market.
+ABOUT US:
+ABOUT US:
+
+S MA R T   S e n s e   I n d u s t r i a l   De s i g n   Co . ,   L t d .
+Apinun T., Ph.D
+CTO and
+IOT System Expert
+Chawalit J., Ph.D
+AI & Optimization
+Expert
+Somwut
+Data Engineer, Cloud
+Architecture
+Tanawat
+AI/ ML, Fullstack
+Saran
+Data/Ai Analyst,
+Preventive Maintenance
+Varut
+IOT System Engineer
+Padya
+Hardware Engineer
+Nisit
+AI Computer Vision
+Rattanapong
+CEO
+AI & Robotics Engineer & ROS
+Christini
+CDO
+Data Strategy
+Titchaya
+CMO
+PR & Marketing
+Management Team:
+Developer Team:
+Expert Team:
+9. SMART Sense TEAM (cont.)

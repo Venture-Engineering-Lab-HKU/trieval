@@ -1,0 +1,325 @@
+study_id,rater_id,pair_id,deck_id,deck_slot,informational_1to7,logical_1to7,presentational_1to7,overall_1to7,note_optional,actual_wave,guessed_wave,actual_a8_deck_slot,guessed_a8_deck_slot,prediction_correct,guess_confidence_1to5,guess_confidence_label,pair_status,pair_updated_at,pair_completed_at,exported_at
+trieval-blind-official-162-v1,Harsimran Singh,P001,P001-X,X,6,5,5,6,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-01T11:49:58.555Z,2026-08-01T11:49:58.555Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P001,P001-Y,Y,5,4,4,5,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-01T11:49:58.555Z,2026-08-01T11:49:58.555Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P002,P002-X,X,5,5,3,4,for the startup which is based in art field the presentation has very bad design,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-01T16:09:34.088Z,2026-08-01T16:09:34.088Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P002,P002-Y,Y,5,5,4,4,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-01T16:09:34.088Z,2026-08-01T16:09:34.088Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P003,P003-X,X,6,5,4,5,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T07:17:05.896Z,2026-08-02T07:17:05.896Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P003,P003-Y,Y,6,5,4,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T07:17:05.896Z,2026-08-02T07:17:05.896Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P004,P004-X,X,5,4,4,4,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T07:27:48.969Z,2026-08-02T07:27:48.969Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P004,P004-Y,Y,6,4,3,3,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T07:27:48.969Z,2026-08-02T07:27:48.969Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P005,P005-X,X,6,5,6,6,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T10:54:07.225Z,2026-08-02T10:54:07.225Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P005,P005-Y,Y,6,5,5,5,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T10:54:07.225Z,2026-08-02T10:54:07.225Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P006,P006-X,X,6,5,6,6,,A8,A5,X,Y,FALSE,5,Very confident,complete,2026-08-02T10:55:21.019Z,2026-08-02T10:55:21.019Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P006,P006-Y,Y,6,5,7,6,,A5,A8,X,Y,FALSE,5,Very confident,complete,2026-08-02T10:55:21.019Z,2026-08-02T10:55:21.019Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P007,P007-X,X,7,3,1,2,"the deck is too long ,with some pages having too much text and some having too less",A8,A5,X,Y,FALSE,5,Very confident,complete,2026-08-02T10:56:58.291Z,2026-08-02T10:56:58.291Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P007,P007-Y,Y,7,3,2,2,,A5,A8,X,Y,FALSE,5,Very confident,complete,2026-08-02T10:56:58.291Z,2026-08-02T10:56:58.291Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P008,P008-X,X,5,4,4,5,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T10:57:48.271Z,2026-08-02T10:57:48.271Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P008,P008-Y,Y,5,4,2,5,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T10:57:48.271Z,2026-08-02T10:57:48.271Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P009,P009-X,X,6,6,7,6,,A5,A8,Y,X,FALSE,5,Very confident,complete,2026-08-02T11:00:05.714Z,2026-08-02T11:00:05.714Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P009,P009-Y,Y,6,5,4,4,,A8,A5,Y,X,FALSE,5,Very confident,complete,2026-08-02T11:00:05.714Z,2026-08-02T11:00:05.714Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P010,P010-X,X,3,4,2,3,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T11:01:38.299Z,2026-08-02T11:01:38.299Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P010,P010-Y,Y,5,5,3,4,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T11:01:38.299Z,2026-08-02T11:01:38.299Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P011,P011-X,X,2,3,4,3,,A5,A8,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T11:05:31.289Z,2026-08-02T11:05:31.289Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P011,P011-Y,Y,3,3,1,2,,A8,A5,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T11:05:31.289Z,2026-08-02T11:05:31.289Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P012,P012-X,X,6,5,5,6,,A5,A8,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T14:58:47.191Z,2026-08-02T14:58:47.191Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P012,P012-Y,Y,6,6,5,4,,A8,A5,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T14:58:47.191Z,2026-08-02T14:58:47.191Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P013,P013-X,X,1,2,1,1,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T14:59:12.451Z,2026-08-02T14:59:12.451Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P013,P013-Y,Y,3,2,2,2,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T14:59:12.451Z,2026-08-02T14:59:12.451Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P014,P014-X,X,4,3,4,4,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T15:00:32.164Z,2026-08-02T15:00:32.164Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P014,P014-Y,Y,3,2,3,4,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T15:00:32.164Z,2026-08-02T15:00:32.164Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P015,P015-X,X,2,1,1,1,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:00:57.726Z,2026-08-02T15:00:57.726Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P015,P015-Y,Y,3,2,2,2,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:00:57.726Z,2026-08-02T15:00:57.726Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P016,P016-X,X,3,4,2,2,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T15:02:34.068Z,2026-08-02T15:02:34.068Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P016,P016-Y,Y,4,5,3,3,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T15:02:34.068Z,2026-08-02T15:02:34.068Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P017,P017-X,X,5,5,4,5,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:04:26.578Z,2026-08-02T15:04:26.578Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P017,P017-Y,Y,5,6,4,5,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:04:26.578Z,2026-08-02T15:04:26.578Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P018,P018-X,X,4,3,4,3,,A5,A8,Y,X,FALSE,5,Very confident,complete,2026-08-02T15:04:54.998Z,2026-08-02T15:04:54.998Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P018,P018-Y,Y,1,1,1,1,,A8,A5,Y,X,FALSE,5,Very confident,complete,2026-08-02T15:04:54.998Z,2026-08-02T15:04:54.998Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P019,P019-X,X,5,5,3,4,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:06:47.966Z,2026-08-02T15:06:47.966Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P019,P019-Y,Y,6,6,4,5,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:06:47.966Z,2026-08-02T15:06:47.966Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P020,P020-X,X,6,6,7,6,,A5,A8,Y,X,FALSE,5,Very confident,complete,2026-08-02T15:09:38.338Z,2026-08-02T15:09:38.338Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P020,P020-Y,Y,6,6,6,6,,A8,A5,Y,X,FALSE,5,Very confident,complete,2026-08-02T15:09:38.338Z,2026-08-02T15:09:38.338Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P021,P021-X,X,7,5,6,6,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T15:11:10.605Z,2026-08-02T15:11:10.605Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P021,P021-Y,Y,6,3,6,4,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T15:11:10.605Z,2026-08-02T15:11:10.605Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P022,P022-X,X,6,5,6,5,the assignment number is already written,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:12:08.950Z,2026-08-02T15:12:07.090Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P022,P022-Y,Y,6,5,5,6,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:12:08.950Z,2026-08-02T15:12:07.090Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P023,P023-X,X,5,5,3,4,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T15:12:32.412Z,2026-08-02T15:12:32.412Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P023,P023-Y,Y,5,5,6,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T15:12:32.412Z,2026-08-02T15:12:32.412Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P024,P024-X,X,6,6,6,6,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T15:13:29.870Z,2026-08-02T15:13:29.870Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P024,P024-Y,Y,6,5,6,5,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T15:13:29.870Z,2026-08-02T15:13:29.870Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P025,P025-X,X,3,2,1,1,,A8,A5,X,Y,FALSE,5,Very confident,complete,2026-08-02T15:13:58.484Z,2026-08-02T15:13:58.484Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P025,P025-Y,Y,5,4,5,4,,A5,A8,X,Y,FALSE,5,Very confident,complete,2026-08-02T15:13:58.484Z,2026-08-02T15:13:58.484Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P026,P026-X,X,5,4,5,5,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T15:14:59.747Z,2026-08-02T15:14:59.747Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P026,P026-Y,Y,4,2,2,2,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T15:14:59.747Z,2026-08-02T15:14:59.747Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P027,P027-X,X,5,6,7,6,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T15:15:42.174Z,2026-08-02T15:15:42.174Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P027,P027-Y,Y,1,1,1,1,content blocked,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T15:15:42.174Z,2026-08-02T15:15:42.174Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P028,P028-X,X,7,6,5,5,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T15:16:16.428Z,2026-08-02T15:16:16.428Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P028,P028-Y,Y,6,6,6,5,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T15:16:16.428Z,2026-08-02T15:16:16.428Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P029,P029-X,X,6,6,5,5,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T15:16:41.179Z,2026-08-02T15:16:41.179Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P029,P029-Y,Y,7,6,6,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T15:16:41.179Z,2026-08-02T15:16:41.179Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P030,P030-X,X,5,6,5,6,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T15:18:41.146Z,2026-08-02T15:18:41.146Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P030,P030-Y,Y,5,3,5,6,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T15:18:41.146Z,2026-08-02T15:18:41.146Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P031,P031-X,X,6,5,6,5,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:19:41.268Z,2026-08-02T15:19:41.268Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P031,P031-Y,Y,6,4,5,5,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:19:41.268Z,2026-08-02T15:19:41.268Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P032,P032-X,X,5,6,5,5,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T15:22:48.045Z,2026-08-02T15:22:48.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P032,P032-Y,Y,5,5,5,5,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T15:22:48.045Z,2026-08-02T15:22:48.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P033,P033-X,X,6,5,4,5,Assignment number was clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T15:24:17.767Z,2026-08-02T15:24:17.767Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P033,P033-Y,Y,6,4,5,5,Assignment number was clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T15:24:17.767Z,2026-08-02T15:24:17.767Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P034,P034-X,X,6,6,7,6,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T15:24:43.223Z,2026-08-02T15:24:43.223Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P034,P034-Y,Y,5,5,5,5,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T15:24:43.223Z,2026-08-02T15:24:43.223Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P035,P035-X,X,6,5,5,5,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T15:43:00.700Z,2026-08-02T15:43:00.700Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P035,P035-Y,Y,6,5,6,6,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T15:43:00.700Z,2026-08-02T15:43:00.700Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P036,P036-X,X,1,1,1,1,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:43:15.571Z,2026-08-02T15:43:15.571Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P036,P036-Y,Y,5,5,6,6,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T15:43:15.571Z,2026-08-02T15:43:15.571Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P037,P037-X,X,4,3,5,3,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T15:43:47.876Z,2026-08-02T15:43:47.876Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P037,P037-Y,Y,2,2,3,2,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T15:43:47.876Z,2026-08-02T15:43:47.876Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P038,P038-X,X,5,4,3,4,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T15:46:29.171Z,2026-08-02T15:46:29.171Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P038,P038-Y,Y,3,2,3,3,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T15:46:29.171Z,2026-08-02T15:46:29.171Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P039,P039-X,X,6,6,4,6,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T15:51:09.417Z,2026-08-02T15:51:09.417Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P039,P039-Y,Y,6,5,4,6,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T15:51:09.417Z,2026-08-02T15:51:09.417Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P040,P040-X,X,6,5,6,6,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T15:51:34.888Z,2026-08-02T15:51:34.888Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P040,P040-Y,Y,6,5,6,5,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T15:51:34.888Z,2026-08-02T15:51:34.888Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P041,P041-X,X,5,4,5,4,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T15:51:56.182Z,2026-08-02T15:51:55.896Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P041,P041-Y,Y,5,4,6,5,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T15:51:56.182Z,2026-08-02T15:51:55.896Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P042,P042-X,X,6,5,6,5,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T15:52:11.602Z,2026-08-02T15:52:11.602Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P042,P042-Y,Y,5,5,4,5,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T15:52:11.602Z,2026-08-02T15:52:11.602Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P043,P043-X,X,6,6,4,6,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:52:45.661Z,2026-08-02T15:52:45.661Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P043,P043-Y,Y,6,5,5,4,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:52:45.661Z,2026-08-02T15:52:45.661Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P044,P044-X,X,5,5,4,4,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:54:15.897Z,2026-08-02T15:54:15.897Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P044,P044-Y,Y,6,5,5,4,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T15:54:15.897Z,2026-08-02T15:54:15.897Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P045,P045-X,X,5,5,5,4,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:30:45.373Z,2026-08-02T16:30:45.373Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P045,P045-Y,Y,5,6,5,4,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:30:45.373Z,2026-08-02T16:30:45.373Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P046,P046-X,X,5,6,5,6,,A5,A5,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T16:31:32.107Z,2026-08-02T16:31:32.107Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P046,P046-Y,Y,6,5,4,5,,A8,A8,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T16:31:32.107Z,2026-08-02T16:31:32.107Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P047,P047-X,X,6,5,6,4,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T16:31:49.089Z,2026-08-02T16:31:49.089Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P047,P047-Y,Y,2,2,1,2,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T16:31:49.089Z,2026-08-02T16:31:49.089Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P048,P048-X,X,4,5,4,4,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:34:43.143Z,2026-08-02T16:34:43.143Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P048,P048-Y,Y,6,5,4,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:34:43.143Z,2026-08-02T16:34:43.143Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P049,P049-X,X,5,4,5,5,,A8,A8,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:35:11.488Z,2026-08-02T16:35:11.488Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P049,P049-Y,Y,5,4,4,4,,A5,A5,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:35:11.488Z,2026-08-02T16:35:11.488Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P050,P050-X,X,5,4,5,4,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:35:47.399Z,2026-08-02T16:35:47.399Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P050,P050-Y,Y,6,6,6,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:35:47.399Z,2026-08-02T16:35:47.399Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P051,P051-X,X,6,7,5,6,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T16:36:20.176Z,2026-08-02T16:36:20.176Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P051,P051-Y,Y,4,5,4,4,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T16:36:20.176Z,2026-08-02T16:36:20.176Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P052,P052-X,X,5,4,7,6,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T16:36:53.763Z,2026-08-02T16:36:53.763Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P052,P052-Y,Y,4,4,6,5,Assignment number was clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T16:36:53.763Z,2026-08-02T16:36:53.763Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P053,P053-X,X,5,6,4,4,Assignment number was clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T16:37:28.181Z,2026-08-02T16:37:28.181Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P053,P053-Y,Y,6,6,7,6,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T16:37:28.181Z,2026-08-02T16:37:28.181Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P054,P054-X,X,4,5,5,5,,A5,A5,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T16:38:37.683Z,2026-08-02T16:38:37.683Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P054,P054-Y,Y,4,5,5,5,,A8,A8,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T16:38:37.683Z,2026-08-02T16:38:37.683Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P055,P055-X,X,6,5,5,5,,A5,A8,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:39:28.178Z,2026-08-02T16:39:28.178Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P055,P055-Y,Y,5,4,5,4,,A8,A5,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:39:28.178Z,2026-08-02T16:39:28.178Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P056,P056-X,X,5,3,4,4,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T16:40:20.761Z,2026-08-02T16:40:20.761Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P056,P056-Y,Y,4,3,2,3,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T16:40:20.761Z,2026-08-02T16:40:20.761Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P057,P057-X,X,5,4,4,4,Assignment number was clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T16:40:39.655Z,2026-08-02T16:40:39.655Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P057,P057-Y,Y,5,5,5,5,Assignment number was clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T16:40:39.655Z,2026-08-02T16:40:39.655Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P058,P058-X,X,6,4,5,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:41:01.944Z,2026-08-02T16:41:01.944Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P058,P058-Y,Y,5,6,5,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:41:01.944Z,2026-08-02T16:41:01.944Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P059,P059-X,X,5,4,4,4,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T16:41:21.498Z,2026-08-02T16:41:21.498Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P059,P059-Y,Y,4,4,4,4,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T16:41:21.498Z,2026-08-02T16:41:21.498Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P060,P060-X,X,4,3,2,3,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:41:45.335Z,2026-08-02T16:41:45.335Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P060,P060-Y,Y,4,4,4,4,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:41:45.335Z,2026-08-02T16:41:45.335Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P061,P061-X,X,6,6,6,5,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T16:42:28.213Z,2026-08-02T16:42:28.213Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P061,P061-Y,Y,6,5,5,5,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T16:42:28.213Z,2026-08-02T16:42:28.213Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P062,P062-X,X,1,1,1,1,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T16:42:44.307Z,2026-08-02T16:42:42.776Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P062,P062-Y,Y,6,4,5,5,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T16:42:44.307Z,2026-08-02T16:42:42.776Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P063,P063-X,X,5,4,5,5,,A5,A8,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:44:41.117Z,2026-08-02T16:44:41.117Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P063,P063-Y,Y,5,4,4,4,,A8,A5,Y,X,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:44:41.117Z,2026-08-02T16:44:41.117Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P064,P064-X,X,5,4,3,3,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:47:33.175Z,2026-08-02T16:47:33.175Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P064,P064-Y,Y,4,3,4,3,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:47:33.175Z,2026-08-02T16:47:33.175Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P065,P065-X,X,5,4,4,4,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:47:57.064Z,2026-08-02T16:47:57.064Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P065,P065-Y,Y,5,4,4,3,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T16:47:57.064Z,2026-08-02T16:47:57.064Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P066,P066-X,X,4,4,3,4,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:48:18.971Z,2026-08-02T16:48:18.971Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P066,P066-Y,Y,4,3,4,4,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:48:18.971Z,2026-08-02T16:48:18.971Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P067,P067-X,X,5,5,6,4,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:48:53.817Z,2026-08-02T16:48:52.507Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P067,P067-Y,Y,5,5,6,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:48:53.817Z,2026-08-02T16:48:52.507Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P068,P068-X,X,4,5,3,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:49:10.946Z,2026-08-02T16:49:10.946Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P068,P068-Y,Y,5,5,5,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:49:10.946Z,2026-08-02T16:49:10.946Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P069,P069-X,X,5,5,4,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:53:09.549Z,2026-08-02T16:53:09.549Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P069,P069-Y,Y,6,4,5,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T16:53:09.549Z,2026-08-02T16:53:09.549Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P070,P070-X,X,5,6,5,5,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:57:32.802Z,2026-08-02T16:57:31.323Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P070,P070-Y,Y,5,6,5,4,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T16:57:32.802Z,2026-08-02T16:57:31.323Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P071,P071-X,X,5,5,5,5,,A8,A5,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T16:58:19.985Z,2026-08-02T16:58:19.985Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P071,P071-Y,Y,6,4,5,5,,A5,A8,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T16:58:19.985Z,2026-08-02T16:58:19.985Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P072,P072-X,X,6,6,5,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:01:10.348Z,2026-08-02T17:01:10.348Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P072,P072-Y,Y,5,6,5,6,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:01:10.348Z,2026-08-02T17:01:10.348Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P073,P073-X,X,6,5,5,5,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T17:01:36.050Z,2026-08-02T17:01:36.050Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P073,P073-Y,Y,6,5,2,5,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T17:01:36.050Z,2026-08-02T17:01:36.050Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P074,P074-X,X,3,5,2,3,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T17:05:11.045Z,2026-08-02T17:05:11.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P074,P074-Y,Y,4,3,2,3,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T17:05:11.045Z,2026-08-02T17:05:11.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P075,P075-X,X,4,4,3,4,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T17:05:27.217Z,2026-08-02T17:05:27.217Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P075,P075-Y,Y,3,3,4,4,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T17:05:27.217Z,2026-08-02T17:05:27.217Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P076,P076-X,X,4,4,3,4,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T17:06:38.231Z,2026-08-02T17:06:38.231Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P076,P076-Y,Y,4,4,3,4,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T17:06:38.231Z,2026-08-02T17:06:38.231Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P077,P077-X,X,5,4,6,5,,A8,A5,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:07:17.590Z,2026-08-02T17:07:17.590Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P077,P077-Y,Y,4,4,5,4,,A5,A8,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:07:17.590Z,2026-08-02T17:07:17.590Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P078,P078-X,X,4,5,4,5,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T17:07:40.842Z,2026-08-02T17:07:40.842Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P078,P078-Y,Y,4,5,6,5,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T17:07:40.842Z,2026-08-02T17:07:40.842Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P079,P079-X,X,5,5,4,5,,A5,A5,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T17:08:08.711Z,2026-08-02T17:08:08.711Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P079,P079-Y,Y,4,5,4,5,,A8,A8,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T17:08:08.711Z,2026-08-02T17:08:08.711Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P080,P080-X,X,6,5,7,6,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:10:01.450Z,2026-08-02T17:10:01.450Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P080,P080-Y,Y,6,6,7,6,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:10:01.450Z,2026-08-02T17:10:01.450Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P081,P081-X,X,6,5,4,6,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:10:29.351Z,2026-08-02T17:10:29.351Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P081,P081-Y,Y,6,6,6,6,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:10:29.351Z,2026-08-02T17:10:29.351Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P082,P082-X,X,6,6,5,6,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:22:55.543Z,2026-08-02T17:22:55.543Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P082,P082-Y,Y,5,6,6,6,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:22:55.543Z,2026-08-02T17:22:55.543Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P083,P083-X,X,6,5,5,5,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T17:23:50.598Z,2026-08-02T17:23:50.331Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P083,P083-Y,Y,6,6,5,6,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T17:23:50.598Z,2026-08-02T17:23:50.331Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P084,P084-X,X,5,6,6,5,,A5,A8,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:24:10.235Z,2026-08-02T17:24:10.235Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P084,P084-Y,Y,5,5,6,5,,A8,A5,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:24:10.235Z,2026-08-02T17:24:10.235Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P085,P085-X,X,5,6,4,5,,A5,A8,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:24:42.730Z,2026-08-02T17:24:42.730Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P085,P085-Y,Y,5,4,5,4,,A8,A5,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:24:42.730Z,2026-08-02T17:24:42.730Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P086,P086-X,X,6,5,4,6,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:24:59.740Z,2026-08-02T17:24:59.740Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P086,P086-Y,Y,5,5,6,6,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:24:59.740Z,2026-08-02T17:24:59.740Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P087,P087-X,X,5,4,5,4,Assignment number was clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:25:18.347Z,2026-08-02T17:25:18.347Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P087,P087-Y,Y,6,5,4,5,Assignment number was clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:25:18.347Z,2026-08-02T17:25:18.347Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P088,P088-X,X,6,5,4,5,,A8,A5,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:26:19.970Z,2026-08-02T17:26:19.970Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P088,P088-Y,Y,5,6,5,5,,A5,A8,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:26:19.970Z,2026-08-02T17:26:19.970Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P089,P089-X,X,4,5,5,4,,A5,A8,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:26:47.741Z,2026-08-02T17:26:47.741Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P089,P089-Y,Y,4,5,4,4,,A8,A5,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:26:47.741Z,2026-08-02T17:26:47.741Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P090,P090-X,X,4,5,4,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:27:05.008Z,2026-08-02T17:27:05.008Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P090,P090-Y,Y,5,5,6,6,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:27:05.008Z,2026-08-02T17:27:05.008Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P091,P091-X,X,5,5,6,5,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T17:27:32.273Z,2026-08-02T17:27:32.273Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P091,P091-Y,Y,5,4,5,4,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T17:27:32.273Z,2026-08-02T17:27:32.273Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P092,P092-X,X,4,5,3,5,Assignment number was clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:27:50.252Z,2026-08-02T17:27:50.252Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P092,P092-Y,Y,5,5,3,4,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:27:50.252Z,2026-08-02T17:27:50.252Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P093,P093-X,X,7,3,3,4,,A8,A5,X,Y,FALSE,5,Very confident,complete,2026-08-02T17:28:20.756Z,2026-08-02T17:28:20.756Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P093,P093-Y,Y,7,6,5,6,,A5,A8,X,Y,FALSE,5,Very confident,complete,2026-08-02T17:28:20.756Z,2026-08-02T17:28:20.756Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P094,P094-X,X,5,6,4,5,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T17:28:41.011Z,2026-08-02T17:28:41.011Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P094,P094-Y,Y,5,3,4,4,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T17:28:41.011Z,2026-08-02T17:28:41.011Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P095,P095-X,X,6,5,4,6,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T17:29:04.465Z,2026-08-02T17:29:04.465Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P095,P095-Y,Y,5,4,5,4,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T17:29:04.465Z,2026-08-02T17:29:04.465Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P096,P096-X,X,6,5,4,5,,A8,A8,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:29:18.401Z,2026-08-02T17:29:18.401Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P096,P096-Y,Y,6,5,4,4,,A5,A5,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:29:18.401Z,2026-08-02T17:29:18.401Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P097,P097-X,X,7,4,3,2,,A8,A8,X,X,TRUE,1,Very uncertain,complete,2026-08-02T17:29:40.272Z,2026-08-02T17:29:40.272Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P097,P097-Y,Y,2,2,1,2,,A5,A5,X,X,TRUE,1,Very uncertain,complete,2026-08-02T17:29:40.272Z,2026-08-02T17:29:40.272Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P098,P098-X,X,4,3,5,4,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T17:30:05.398Z,2026-08-02T17:30:05.398Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P098,P098-Y,Y,1,1,1,1,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T17:30:05.398Z,2026-08-02T17:30:05.398Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P099,P099-X,X,6,6,7,7,,A5,A8,Y,X,FALSE,5,Very confident,complete,2026-08-02T17:30:33.320Z,2026-08-02T17:30:33.320Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P099,P099-Y,Y,6,6,7,6,,A8,A5,Y,X,FALSE,5,Very confident,complete,2026-08-02T17:30:33.320Z,2026-08-02T17:30:33.320Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P100,P100-X,X,5,5,3,5,Assignment number was clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:30:57.191Z,2026-08-02T17:30:57.191Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P100,P100-Y,Y,5,4,3,4,Assignment number was clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:30:57.191Z,2026-08-02T17:30:57.191Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P101,P101-X,X,6,5,7,6,Assignment number was clearly mentioned,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T17:33:31.248Z,2026-08-02T17:33:31.248Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P101,P101-Y,Y,6,6,7,7,Assignment number was clearly mentioned,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T17:33:31.248Z,2026-08-02T17:33:31.248Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P102,P102-X,X,6,4,5,4,,A8,A5,X,Y,FALSE,5,Very confident,complete,2026-08-02T17:33:59.495Z,2026-08-02T17:33:59.495Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P102,P102-Y,Y,6,4,5,5,,A5,A8,X,Y,FALSE,5,Very confident,complete,2026-08-02T17:33:59.495Z,2026-08-02T17:33:59.495Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P103,P103-X,X,5,3,1,2,The Majority of  document seems to be AI generated,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:35:18.668Z,2026-08-02T17:34:45.847Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P103,P103-Y,Y,4,4,1,3,The Majority of  document seems to be AI generated,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:35:18.668Z,2026-08-02T17:34:45.847Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P104,P104-X,X,4,5,4,4,,A8,A5,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:35:43.238Z,2026-08-02T17:35:43.238Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P104,P104-Y,Y,4,3,5,4,,A5,A8,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T17:35:43.238Z,2026-08-02T17:35:43.238Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P105,P105-X,X,5,4,5,4,,A5,A8,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:38:01.455Z,2026-08-02T17:38:01.455Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P105,P105-Y,Y,5,4,5,4,,A8,A5,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:38:01.455Z,2026-08-02T17:38:01.455Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P106,P106-X,X,5,4,4,5,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:38:24.571Z,2026-08-02T17:38:24.571Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P106,P106-Y,Y,5,4,4,4,The Majority of  document seems to be AI generated,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:38:24.571Z,2026-08-02T17:38:24.571Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P107,P107-X,X,5,5,3,5,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:38:48.030Z,2026-08-02T17:38:48.030Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P107,P107-Y,Y,5,5,3,5,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:38:48.030Z,2026-08-02T17:38:48.030Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P108,P108-X,X,4,3,2,3,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:39:05.072Z,2026-08-02T17:39:05.072Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P108,P108-Y,Y,4,3,2,4,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:39:05.072Z,2026-08-02T17:39:05.072Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P109,P109-X,X,4,4,2,4,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:40:24.928Z,2026-08-02T17:40:24.928Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P109,P109-Y,Y,4,4,5,5,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:40:24.928Z,2026-08-02T17:40:24.928Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P110,P110-X,X,4,4,2,4,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:40:48.239Z,2026-08-02T17:40:48.239Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P110,P110-Y,Y,4,4,2,4,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:40:48.239Z,2026-08-02T17:40:48.239Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P111,P111-X,X,6,5,6,5,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T17:42:51.274Z,2026-08-02T17:42:51.274Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P111,P111-Y,Y,7,6,7,6,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T17:42:51.274Z,2026-08-02T17:42:51.274Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P112,P112-X,X,5,5,3,5,,A8,A8,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:45:08.733Z,2026-08-02T17:45:08.733Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P112,P112-Y,Y,4,4,2,4,,A5,A5,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:45:08.733Z,2026-08-02T17:45:08.733Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P113,P113-X,X,5,5,4,4,,A8,A8,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:45:28.421Z,2026-08-02T17:45:28.421Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P113,P113-Y,Y,5,4,4,3,,A5,A5,X,X,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:45:28.421Z,2026-08-02T17:45:28.421Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P114,P114-X,X,6,5,3,4,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:46:02.036Z,2026-08-02T17:46:02.036Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P114,P114-Y,Y,6,5,5,5,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:46:02.036Z,2026-08-02T17:46:02.036Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P115,P115-X,X,4,5,4,4,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:46:29.599Z,2026-08-02T17:46:29.599Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P115,P115-Y,Y,4,5,4,4,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:46:29.599Z,2026-08-02T17:46:29.599Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P116,P116-X,X,5,5,4,5,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:46:47.554Z,2026-08-02T17:46:47.554Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P116,P116-Y,Y,5,5,4,4,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:46:47.554Z,2026-08-02T17:46:47.554Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P117,P117-X,X,4,3,3,5,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:47:10.250Z,2026-08-02T17:47:08.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P117,P117-Y,Y,4,4,4,5,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:47:10.250Z,2026-08-02T17:47:08.045Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P118,P118-X,X,5,5,4,5,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:47:30.269Z,2026-08-02T17:47:30.269Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P118,P118-Y,Y,5,5,4,5,The assessment number is clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:47:30.269Z,2026-08-02T17:47:30.269Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P119,P119-X,X,5,4,5,5,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:47:49.156Z,2026-08-02T17:47:49.156Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P119,P119-Y,Y,5,4,3,5,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:47:49.156Z,2026-08-02T17:47:49.156Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P120,P120-X,X,5,4,3,5,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T17:48:01.455Z,2026-08-02T17:48:01.455Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P120,P120-Y,Y,4,3,4,4,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T17:48:01.455Z,2026-08-02T17:48:01.455Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P121,P121-X,X,5,5,3,4,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:48:21.234Z,2026-08-02T17:48:21.234Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P121,P121-Y,Y,5,5,4,4,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:48:21.234Z,2026-08-02T17:48:21.234Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P122,P122-X,X,5,4,4,5,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T17:48:41.756Z,2026-08-02T17:48:41.756Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P122,P122-Y,Y,5,4,2,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T17:48:41.756Z,2026-08-02T17:48:41.756Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P123,P123-X,X,5,5,5,4,,A5,A8,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:52:39.003Z,2026-08-02T17:52:39.003Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P123,P123-Y,Y,5,5,5,4,,A8,A5,Y,X,FALSE,1,Very uncertain,complete,2026-08-02T17:52:39.003Z,2026-08-02T17:52:39.003Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P124,P124-X,X,5,4,5,4,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:52:56.057Z,2026-08-02T17:52:56.057Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P124,P124-Y,Y,5,4,5,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T17:52:56.057Z,2026-08-02T17:52:56.057Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P125,P125-X,X,5,4,5,5,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:53:11.049Z,2026-08-02T17:53:11.049Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P125,P125-Y,Y,5,3,5,5,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:53:11.049Z,2026-08-02T17:53:11.049Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P126,P126-X,X,2,3,2,3,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:53:37.669Z,2026-08-02T17:53:37.669Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P126,P126-Y,Y,4,4,2,3,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T17:53:37.669Z,2026-08-02T17:53:37.669Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P127,P127-X,X,3,5,3,3,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T17:55:02.458Z,2026-08-02T17:55:02.458Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P127,P127-Y,Y,4,4,3,3,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T17:55:02.458Z,2026-08-02T17:55:02.458Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P128,P128-X,X,5,4,3,4,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T17:55:19.237Z,2026-08-02T17:55:19.237Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P128,P128-Y,Y,5,4,5,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T17:55:19.237Z,2026-08-02T17:55:19.237Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P129,P129-X,X,5,5,4,5,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:55:34.491Z,2026-08-02T17:55:34.491Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P129,P129-Y,Y,5,5,4,5,The assessment number is clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:55:34.491Z,2026-08-02T17:55:34.491Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P130,P130-X,X,5,4,3,4,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:55:59.519Z,2026-08-02T17:55:59.519Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P130,P130-Y,Y,5,4,3,4,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T17:55:59.519Z,2026-08-02T17:55:59.519Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P131,P131-X,X,4,3,2,3,,A8,A5,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:56:16.193Z,2026-08-02T17:56:16.193Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P131,P131-Y,Y,4,4,3,4,,A5,A8,X,Y,FALSE,2,Somewhat uncertain,complete,2026-08-02T17:56:16.193Z,2026-08-02T17:56:16.193Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P132,P132-X,X,6,5,7,6,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T17:56:47.707Z,2026-08-02T17:56:47.707Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P132,P132-Y,Y,5,6,7,7,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T17:56:47.707Z,2026-08-02T17:56:47.707Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P133,P133-X,X,6,5,6,5,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:57:09.626Z,2026-08-02T17:57:09.626Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P133,P133-Y,Y,6,5,6,5,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T17:57:09.626Z,2026-08-02T17:57:09.626Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P134,P134-X,X,5,5,3,5,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:01:18.317Z,2026-08-02T18:01:18.317Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P134,P134-Y,Y,4,4,3,5,The assessment number is clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:01:18.317Z,2026-08-02T18:01:18.317Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P135,P135-X,X,4,3,2,3,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T18:03:38.847Z,2026-08-02T18:03:38.847Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P135,P135-Y,Y,4,3,2,3,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T18:03:38.847Z,2026-08-02T18:03:38.847Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P136,P136-X,X,4,5,5,5,,A5,A8,Y,X,FALSE,4,Confident,complete,2026-08-02T18:04:16.918Z,2026-08-02T18:04:16.918Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P136,P136-Y,Y,5,5,1,4,,A8,A5,Y,X,FALSE,4,Confident,complete,2026-08-02T18:04:16.918Z,2026-08-02T18:04:16.918Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P137,P137-X,X,5,4,1,2,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:04:38.714Z,2026-08-02T18:04:38.714Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P137,P137-Y,Y,5,4,4,4,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:04:38.714Z,2026-08-02T18:04:38.714Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P138,P138-X,X,5,5,4,4,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:05:23.196Z,2026-08-02T18:05:23.196Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P138,P138-Y,Y,5,5,3,5,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:05:23.196Z,2026-08-02T18:05:23.196Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P139,P139-X,X,4,4,3,4,,A8,A5,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T18:05:43.861Z,2026-08-02T18:05:43.861Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P139,P139-Y,Y,4,4,3,4,,A5,A8,X,Y,FALSE,1,Very uncertain,complete,2026-08-02T18:05:43.861Z,2026-08-02T18:05:43.861Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P140,P140-X,X,4,4,4,4,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T18:06:08.835Z,2026-08-02T18:06:08.835Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P140,P140-Y,Y,2,2,4,4,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T18:06:08.835Z,2026-08-02T18:06:08.835Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P141,P141-X,X,4,4,2,3,,A5,A5,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T18:06:45.471Z,2026-08-02T18:06:45.471Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P141,P141-Y,Y,4,4,2,3,,A8,A8,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T18:06:45.471Z,2026-08-02T18:06:45.471Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P142,P142-X,X,3,5,3,4,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T18:07:06.356Z,2026-08-02T18:07:06.356Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P142,P142-Y,Y,4,4,3,3,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T18:07:06.356Z,2026-08-02T18:07:06.356Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P143,P143-X,X,4,5,2,3,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T18:07:30.537Z,2026-08-02T18:07:30.537Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P143,P143-Y,Y,6,5,6,5,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T18:07:30.537Z,2026-08-02T18:07:30.537Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P144,P144-X,X,5,4,5,4,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:07:49.446Z,2026-08-02T18:07:49.446Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P144,P144-Y,Y,5,4,5,4,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:07:49.446Z,2026-08-02T18:07:49.446Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P145,P145-X,X,6,5,4,5,,A8,A5,X,Y,FALSE,4,Confident,complete,2026-08-02T18:08:05.706Z,2026-08-02T18:08:05.706Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P145,P145-Y,Y,6,5,6,6,,A5,A8,X,Y,FALSE,4,Confident,complete,2026-08-02T18:08:05.706Z,2026-08-02T18:08:05.706Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P146,P146-X,X,5,5,4,5,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T18:08:31.530Z,2026-08-02T18:08:31.530Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P146,P146-Y,Y,5,5,4,4,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T18:08:31.530Z,2026-08-02T18:08:31.530Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P147,P147-X,X,5,5,3,4,,A8,A8,X,X,TRUE,4,Confident,complete,2026-08-02T18:08:50.324Z,2026-08-02T18:08:50.324Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P147,P147-Y,Y,5,5,4,4,,A5,A5,X,X,TRUE,4,Confident,complete,2026-08-02T18:08:50.324Z,2026-08-02T18:08:50.324Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P148,P148-X,X,6,5,6,5,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T18:09:57.544Z,2026-08-02T18:09:57.544Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P148,P148-Y,Y,6,3,4,5,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T18:09:57.544Z,2026-08-02T18:09:57.544Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P149,P149-X,X,4,4,2,4,,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:10:18.773Z,2026-08-02T18:10:18.773Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P149,P149-Y,Y,4,4,2,5,The assessment number is clearly mentioned,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:10:18.773Z,2026-08-02T18:10:18.773Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P150,P150-X,X,6,5,4,4,The assessment number is clearly mentioned,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T18:10:39.125Z,2026-08-02T18:10:39.125Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P150,P150-Y,Y,6,5,3,4,The assessment number is clearly mentioned,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T18:10:39.125Z,2026-08-02T18:10:39.125Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P151,P151-X,X,4,3,1,2,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T18:11:10.241Z,2026-08-02T18:11:08.133Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P151,P151-Y,Y,4,3,3,4,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T18:11:10.241Z,2026-08-02T18:11:08.133Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P152,P152-X,X,5,4,4,5,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:11:27.800Z,2026-08-02T18:11:27.800Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P152,P152-Y,Y,5,5,4,5,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:11:27.800Z,2026-08-02T18:11:27.800Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P153,P153-X,X,6,5,4,2,The assessment number is clearly mentioned,A5,A5,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:11:47.316Z,2026-08-02T18:11:47.316Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P153,P153-Y,Y,6,5,5,4,,A8,A8,Y,Y,TRUE,5,Very confident,complete,2026-08-02T18:11:47.316Z,2026-08-02T18:11:47.316Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P154,P154-X,X,6,5,4,3,,A5,A5,Y,Y,TRUE,4,Confident,complete,2026-08-02T18:12:03.848Z,2026-08-02T18:12:03.848Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P154,P154-Y,Y,6,5,4,5,,A8,A8,Y,Y,TRUE,4,Confident,complete,2026-08-02T18:12:03.848Z,2026-08-02T18:12:03.848Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P155,P155-X,X,4,6,1,3,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:12:24.900Z,2026-08-02T18:12:24.900Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P155,P155-Y,Y,4,6,1,3,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:12:24.900Z,2026-08-02T18:12:24.900Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P156,P156-X,X,5,5,4,5,,A5,A5,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T18:12:38.063Z,2026-08-02T18:12:38.063Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P156,P156-Y,Y,4,5,4,5,,A8,A8,Y,Y,TRUE,2,Somewhat uncertain,complete,2026-08-02T18:12:38.063Z,2026-08-02T18:12:38.063Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P157,P157-X,X,6,6,7,7,,A8,A8,X,X,TRUE,3,Moderate,complete,2026-08-02T18:13:41.086Z,2026-08-02T18:13:41.086Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P157,P157-Y,Y,6,6,7,6,,A5,A5,X,X,TRUE,3,Moderate,complete,2026-08-02T18:13:41.086Z,2026-08-02T18:13:41.086Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P158,P158-X,X,6,5,5,5,,A8,A8,X,X,TRUE,5,Very confident,complete,2026-08-02T18:14:12.545Z,2026-08-02T18:14:12.545Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P158,P158-Y,Y,5,4,3,3,,A5,A5,X,X,TRUE,5,Very confident,complete,2026-08-02T18:14:12.545Z,2026-08-02T18:14:12.545Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P159,P159-X,X,6,5,6,5,,A5,A5,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:14:32.899Z,2026-08-02T18:14:32.899Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P159,P159-Y,Y,6,5,6,6,,A8,A8,Y,Y,TRUE,3,Moderate,complete,2026-08-02T18:14:32.899Z,2026-08-02T18:14:32.899Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P160,P160-X,X,6,5,6,4,,A8,A5,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:16:17.477Z,2026-08-02T18:16:17.477Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P160,P160-Y,Y,6,5,6,5,,A5,A8,X,Y,FALSE,3,Moderate,complete,2026-08-02T18:16:17.477Z,2026-08-02T18:16:17.477Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P161,P161-X,X,5,6,5,4,,A5,A5,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T18:16:31.503Z,2026-08-02T18:16:31.503Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P161,P161-Y,Y,5,6,5,5,,A8,A8,Y,Y,TRUE,1,Very uncertain,complete,2026-08-02T18:16:31.503Z,2026-08-02T18:16:31.503Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P162,P162-X,X,6,5,5,5,,A5,A8,Y,X,FALSE,3,Moderate,complete,2026-08-02T18:16:49.348Z,2026-08-02T18:16:49.348Z,2026-08-02T18:17:04.184Z
+trieval-blind-official-162-v1,Harsimran Singh,P162,P162-Y,Y,4,5,4,4,,A8,A5,Y,X,FALSE,3,Moderate,complete,2026-08-02T18:16:49.348Z,2026-08-02T18:16:49.348Z,2026-08-02T18:17:04.184Z

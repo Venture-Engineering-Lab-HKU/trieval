@@ -1,0 +1,6 @@
+model,record_count,mean_score,median_score,min_score,max_score,stddev_score,yes_count,borderline_count,no_count
+DeepSeek,100,73.1,74.5,44.0,92.0,11.62,40,45,15
+GPT,100,68.76,70.0,45.0,87.0,9.54,22,64,14
+Gemini,100,76.9,78.0,55.0,95.0,8.99,64,30,6
+Grok,100,62.61,63.0,40.0,82.0,9.78,17,64,19
+Kimi,100,63.24,64.0,38.0,88.0,11.29,12,75,13

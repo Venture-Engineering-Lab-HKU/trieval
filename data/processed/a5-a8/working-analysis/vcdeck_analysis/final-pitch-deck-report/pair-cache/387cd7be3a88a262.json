@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12938,
+  "pair_key": "387cd7be3a88a262",
+  "analysis": {
+    "overall_change_summary": "UNWRAP's pitch deck evolved significantly from A5 to A8, increasing in length from 15 to 21 pages and in word count from 850 to 1,100 words. The platform transitioned its positioning from a basic web-based style recommendation platform to a digital personal stylist platform, highlighting a pivot from a previous physical box-delivery service. Key sections for traction, competition, and financials/ask, which were entirely missing in A5, were fully developed in A8. The target customer base expanded from Thai female corporate professionals to include plus-size individuals and medical staff. The market sizing was updated from a flat 4.8 billion THB TAM in Thailand to a broader 2.25 trillion THB TAM for the Asian female labor force and a 3.84 billion THB SOM in Thailand. Additionally, the team names were updated with nicknames, and the business model added specific pricing details for product placements.",
+    "sections_added": [
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from general dressing dilemmas and high return rates to include lack of confidence, mental health/professional challenges, and a specific waste metric of 15 trillion Baht of garbage.",
+      "solution": "Shifted from a web platform with customized body analysis to a digital personal stylist offering personalized styling guides and item recommendations with compatibility scores.",
+      "customer": "Expanded from Thai female corporate professionals (three age-based personas) to include plus-size individuals and medical staff with busy schedules.",
+      "market": "Changed from a 4.8 billion THB TAM in Thailand to a 2.25 trillion THB TAM for the Asian female labor force (aged 30-50) and a 3.84 billion THB SOM in Thailand.",
+      "business_model": "Added a starting price of 300 THB/month for brand product placements alongside the existing 99 THB/month subscription and 10% commission.",
+      "traction": "Added traction details showing their previous physical box model achieved 51,470 registered users, 4,484 boxes sent, and a 42% keep rate in 2023.",
+      "competition": "Added competitive positioning as an affordable recommendation-focused platform against Stitch Fix, DNA Style, traditional brands, and image consultants.",
+      "team": "Updated team member names with nicknames (Pam, Nunu, Gift) and specified the names of the CMO (Chompoopat) and CTO (Anusorn).",
+      "financials_ask": "Added fundraising strategies including bootstrapping, startup grants (NIA, TED Fund), strategic partnerships (AWS, Pomelo, Central), and angel investors."
+    },
+    "visual_change_summary": "The visual layout shifted towards more structured elements, adding 1 comparison matrix, 4 diagram flows, and increasing text boxes/cards from 6 to 15. While screenshots increased slightly from 5 to 6 and decorative photos doubled from 6 to 12, standard photos decreased from 11 to 6 and infographics dropped from 1 to 0. Visual-heavy pages doubled from 3 to 6, while the single text-heavy page in A5 was eliminated in A8.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:37:20.589Z"
+}

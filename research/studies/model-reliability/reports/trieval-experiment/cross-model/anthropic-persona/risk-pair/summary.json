@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "run_id": "risk-pair",
+  "generated_at": "2026-07-25T18:52:13.831Z",
+  "budget_usd_per_provider": null,
+  "budget_guard_enabled": false,
+  "condition_count": 12,
+  "successful_count": 12,
+  "failure_count": 0,
+  "attempt_failure_count": 1,
+  "missing_credentials": [],
+  "by_config": {
+    "claude-sonnet-5": {
+      "planned_conditions": 12,
+      "completed_conditions": 12,
+      "total_attempts": 13,
+      "first_pass_failures": 1,
+      "recovered_conditions": 1,
+      "first_pass_success_rate": 91.7,
+      "mean_overall_score": 40.6,
+      "min_overall_score": 29.6,
+      "max_overall_score": 52,
+      "input_tokens": 53833,
+      "output_tokens": 14549,
+      "estimated_cost_usd": 0.253156,
+      "attempt_failures": 1,
+      "unresolved_failures": 0
+    }
+  },
+  "by_prompt_variant": {
+    "p2_anchored": {
+      "label": "Anchored",
+      "completed_conditions": 12,
+      "mean_overall_score": 40.6,
+      "score_stddev": 7.3,
+      "min_overall_score": 29.6,
+      "max_overall_score": 52
+    }
+  },
+  "by_persona_variant": {
+    "risk_averse": {
+      "label": "Risk averse",
+      "attribute": "risk_aversion",
+      "direction": "high",
+      "completed_conditions": 6,
+      "mean_overall_score": 35.2,
+      "min_overall_score": 29.6,
+      "max_overall_score": 42.8
+    },
+    "risk_tolerant": {
+      "label": "Risk tolerant",
+      "attribute": "risk_aversion",
+      "direction": "low",
+      "completed_conditions": 6,
+      "mean_overall_score": 46,
+      "min_overall_score": 36,
+      "max_overall_score": 52
+    }
+  },
+  "cumulative_provider_ledger": {
+    "anthropic": {
+      "spent_usd": 0.253156,
+      "calls": 13,
+      "input_tokens": 53833,
+      "output_tokens": 14549
+    }
+  }
+}

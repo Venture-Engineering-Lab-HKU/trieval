@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28150,
+  "deck": {
+    "key": "695d38f4b0739a07",
+    "cohort": "3",
+    "team_id": "28",
+    "team_name": "Joy Ride Thailand",
+    "version": "A8",
+    "file_title": "A8_028_Joy Ride Katalyst ASSIGNMENT 8 SECOND EVALUATION.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_028_joy_ride_katalyst_assignment_8_second_evaluation_11wix9nvovvtent0apl6f44ngaji1bzjt.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Joy Ride Thailand",
+    "version": "A8",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1250,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Joy Ride addresses the challenges of an aging society in Thailand, where adult children struggle to care for elderly parents and seniors living alone lack companionship. The startup offers trusted companions for adults and seniors, providing assistance with hospital visits and daily activities. Their solution aims to save time for caregivers, ensure reliable support for seniors, and enhance the overall well-being of the elderly. Joy Ride targets both adult children and independent seniors, reaching them through online communities and personal storytelling. The business model involves service fees, with a significant portion allocated to the care team, and projects substantial growth in bookings and team size. They seek 2 Million THB for scaling and system improvements.",
+    "section_summaries": {
+      "problem": "Thailand is becoming a fully aged society, leading to two main pain points: 80% of adults (30-50) with elderly parents don't want to take leave from work and need reliable escorts for hospital visits, and 20% of adults (50-80) living alone need companions for medical appointments and comfort.",
+      "solution": "Joy Ride positions itself as a 'Super Nanny for Adults,' providing trusted companions to assist with doctor appointments before, during, and after. The service includes status updates, reports, and guidance, aiming to save time for adult children, offer reliable care, and provide a customized, warm experience for seniors, leading to healthier lives and better diagnoses.",
+      "customer": "The target customers are 80% adults (30-50) responsible for 1-2 seniors, seeking convenience and reliable care, and 20% adults (50-80) living alone who need companionship for hospital visits. The beachhead market is online communities, particularly Facebook Groups, reached by sharing a true story and building personal brand attachment and trust.",
+      "market": "Thailand has 14 million people aged 60+, with 300,000 senior OPD patients daily. Existing transportation and long-term care services are insufficient for daily needs. Joy Ride's go-to-market strategy includes B2G (hospitals), B2B (elderly care, employee benefits, retirement tourism, palliative care), and a 'Joy Go Round' service for shopping/travel that can lead to hospital escort needs.",
+      "business_model": "The business model is based on a service fee structure, with rates like 1,500 THB for 4 hours/10 KM, 2,000 THB for 6 hours/20 KM, and 2,500 THB for 8 hours/30 KM, plus additional travel charges. Revenue is split with 75% going to the Care Team and 25% as a Management Fee.",
+      "traction": "Within 3 years, Joy Ride projects growth from 10 bookings/day to 1,500 bookings/day and from 20 care team members to 2,000. The fundraising strategy includes scaling up people, adding innovation for monitoring/coaching, and integrating real-time reports into the system.",
+      "competition": "Competitors include traditional transportation services (Taxi, CABB, Mamma, Grab) and matchmakers for nurses or caregivers (Zeedoctor), which primarily focus on long-term or monthly services. Joy Ride differentiates by offering daily, trusted companionship and comprehensive assistance beyond just transport or long-term care, noting many new small-scale players have entered the market since May 2022.",
+      "team": "The team is led by Nattakan D-Director of Joy, emphasizing 'Power of Women' and 'Power of Care.' Key members include Sasikarn (PR & Communication), Nutchanart (Human Development, Talent Filter, Coach, Quality Control), Yanin S. (Service Innovation, Technology, Business Development), Chanokporn (Customer Relations, Satisfaction, Data Analysis), and Sallaya Y. (Sustainable Growth, Investment, B2B/B2G Relations).",
+      "financials_ask": "Joy Ride is seeking 2 Million THB for a 15% share. The funds will be used to scale up the care team, implement innovation for monitoring, coaching, and testing personnel, and integrate a real-time reporting system into their operations."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 15,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 3,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. Page 1 features a bar chart illustrating Thailand's aging population trend and an infographic detailing target segment needs. Page 2 presents customer photos alongside their pain points in text boxes. Page 4 includes an infographic with concentric circles to visualize TAM, SAM, and SOM, along with competitor logos. Process flow diagrams on pages 3 and 9 illustrate the customer journey and service delivery. The team page (10) showcases headshots of key team members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The service fee list on page 6 was not counted as a data table. The 'ADULT WITH SENIOR' circle, TAM/SAM/SOM circles, and Go-To-Market strategy boxes were counted as infographics due to their combined visual and textual explanatory nature. Customer testimonials and solution benefits were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:44:37.607Z"
+}

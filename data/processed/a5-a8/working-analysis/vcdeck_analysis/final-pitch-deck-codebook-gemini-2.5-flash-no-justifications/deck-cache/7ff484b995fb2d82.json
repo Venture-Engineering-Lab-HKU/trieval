@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18873,
+  "deck": {
+    "key": "7ff484b995fb2d82",
+    "cohort": "1",
+    "team_id": "19",
+    "team_name": "Keenary",
+    "version": "A5",
+    "file_title": "Keenary_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/keenary_2021katalyst-w5_1otmej4d0_i4r1hqn0je3ztb96wboui1.pdf",
+    "page_count": "7",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Keennary",
+    "version": "A5",
+    "page_count_observed": 7,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 385,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Keenary's \"Hire Me Platform\" addresses customer pain points related to dealing with government processes, such as not knowing forms, required documents, or payment channels, and wasting time. Their solution involves an intermediary service, a tracking system, and time-saving processes. The platform targets busy professionals, exemplified by a high-level manager persona seeking more time and reliable assistance. The business model is a fixed cost per case, offering a one-stop service for land department dealings, with direct online customer channels. The deck includes financial projections for the next three years, showing growth in average transactions and estimated users, and introduces the Keenary team.",
+    "section_summaries": {
+      "problem": "Customers face difficulties with government processes, including uncertainty about forms, required documents, payment channels, and significant time waste due to lack of information and inefficient procedures.",
+      "solution": "Keenary provides an intermediary service connecting users with professionals knowledgeable about government processes, a tracking system for process status, and aims to eliminate time wasted waiting in queues.",
+      "customer": "The target customer is a high-level corporate manager, 34 years old, who values time and seeks professional assistance to handle tasks like government dealings, allowing her to spend more time with family.",
+      "market": "",
+      "business_model": "The revenue model is a fixed cost of 2,000 baht per case, offering a one-stop service to deal with the department of land. Channels to customers are directly through online platforms.",
+      "traction": "The deck presents historical data from 2015-2021 for average transactions and estimated users per year/month, along with forecasts for 2022-2024, showing a projected growth rate of 10% for transactions and 5% of total transactions for users.",
+      "competition": "",
+      "team": "The Keenary team consists of Patcharaporn Plathong (CEO), Haathaiphan Khantayaporn (CFO), Onprissaa Phuangto (CMO), and Thanaporn Thanavanichkul (CTO).",
+      "financials_ask": "Financial projections for the next three years (2022-2024) are provided, including estimated average transactions and user growth, with a reference to a report from the department of land. No explicit ask for funding is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck includes a customer persona photo on page 4, illustrating the target user. Page 6 features a line graph showing estimated customer growth per month and a data table detailing historical and forecast financial metrics. Page 7 presents headshots of the four team members, highlighting the leadership structure.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 1 is a title page and not counted as text-heavy or visual-heavy. The logo on each page is not counted as a photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:29.041Z"
+}

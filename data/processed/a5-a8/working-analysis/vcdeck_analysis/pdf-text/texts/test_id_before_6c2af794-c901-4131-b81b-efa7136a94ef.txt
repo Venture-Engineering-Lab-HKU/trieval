@@ -1,0 +1,106 @@
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+17 pages summary
+
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+1/17
+Overview HELM
+
+Winning Models HELM
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+2/17
+
+Scenarios & Models
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+3/17
+
+Metrics
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+4/17
+
+6000 World Languages
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+5/17
+
+Accuracy of Metrics
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+6/17
+
+Correlation between Metrics
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+7/17
+
+Win Rate per LLM
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+8/17
+
+Open / Closed / Limited
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+9/17
+
+Variance of Accuracy
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+10/17
+
+ Number of in-Context Examples
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+11/17
+
+Multiple-choice adaptation
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+12/17
+
+Metric spread
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+13/17
+
+Evaluation of Language
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+14/17
+
+Evaluation of Knowledge
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+15/17
+
+Evaluation of Reasoning
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+16/17
+
+Evaluation of Social Bias
+www.maryammiradi.com
+LLM
+EvaluationEvaluation
+17/17

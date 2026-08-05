@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37820,
+  "deck": {
+    "key": "9ac5296eb21acfb5",
+    "cohort": "4",
+    "team_id": "132",
+    "team_name": "Jaifull by NEXEP Health Solutions",
+    "version": "A5",
+    "file_title": "Team Jaifull by NEXEP Health Solutions-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_jaifull_by_nexep_health_solutions-cohort_4-_a5_1jwng0goqgwspoihis1b2ez3mz91hyj-d.pdf",
+    "page_count": "33",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Jaifull",
+    "version": "A5",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Jaifull by NEXEP Health Solutions offers mental health solutions for organizations, addressing the significant impact of mental health issues on employee productivity and happiness in Thailand. The pitch highlights a strong demand from both end-users and decision-makers, supported by market statistics showing growth in the mental health sector. Jaifull provides a 3D mental health assessment, online listening, and consultation services, emphasizing data-driven insights and community engagement. Their business model focuses on B2B, B2B2C, and B2G, with a clear growth roadmap and a team experienced in digital healthcare and business development.",
+    "section_summaries": {
+      "problem": "Mental health issues like stress, depression, and burnout significantly affect employee productivity and happiness, leading to substantial costs for companies in Thailand. Data shows a high percentage of employees suffer from work-related stress, and there's a global and local demand for mental health services.",
+      "solution": "Jaifull provides a comprehensive mental health solution including a 3D mental health assessment, online listening service, and online consultation with psychologists. The services are data-driven, customizable, community-driven, and utilize Neuro-Linguistic Programming (NLP) techniques for self-mastery in work and life.",
+      "customer": "The target customers include Human Resources (middle to C-level) and CEOs/MDs/GMs (C-level decision-makers) in tech & data startups, consulting firms (SME sizing), social enterprise industries, and FMCG companies.",
+      "market": "The mental health market in Thailand is projected to reach US$227.90 million by 2023, with a steady annual growth rate. The market size is estimated to be THB 60-90 million for Jaifull, with a growing number of patients across various mental health disorders.",
+      "business_model": "Jaifull operates on a B2B model ($3,000/month) as its first priority, expanding to B2B2C ($3,000/month) and B2G ($9,000/project) in subsequent years. The go-to-market strategy involves networking, referrals, content creation, and event participation.",
+      "traction": "After 7 months, Jaifull has secured early adopters including Symphony, Sithiporn Associates, CrCF, Jenosize, All Now Logistics, Taiki-Sha, MFEC, MSyne, Thai Tohken Thermo, TOG, Ub, Punchup, and Vertiv. LinkedIn polls confirm 100% necessity for mental health services among mid to C-level audiences.",
+      "competition": "",
+      "team": "The management team includes Yodspat Tohsanguanpun (Co-founder & Deputy CEO), Chalakorn Korprapakit (Co-founder & Head of Finance), Apinya Amnualskul (Co-founder & Product & Marketing Team Lead), and Chanchai Apinwatsakulchai (Advisor & Technology Team Lead), bringing diverse experience in B2B, digital healthcare, and business development.",
+      "financials_ask": "The business growth roadmap outlines targets for B2B revenue ($3,000/Q4 2023, $9,000-$12,000/Q 2024, $30,000/Q 2026), B2B2C ($15,000/Q 2026), and B2G projects by 2026, indicating a clear plan for scaling and revenue generation."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 7,
+      "screenshot_count": 11,
+      "photo_count": 20,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 6,
+      "infographic_count": 1,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of team members, customer personas, and event activities, particularly showcasing mental health talks and workshops. Several mobile app screenshots illustrate the user interface for assessments, listening, and consultation services. Charts and graphs provide data on market trends, patient statistics, and employer interest, while diagrams explain the problem-solution flow and value proposition. The consistent use of the Jaifull logo and branding elements across all pages reinforces brand identity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "LinkedIn poll results were counted as screenshots, not data tables. The woman on page 1 and 33, and personas on page 25, were counted as photos as they illustrate brand or customer aspects."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:57:40.729Z"
+}

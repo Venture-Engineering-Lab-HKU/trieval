@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 50861,
+  "deck": {
+    "key": "932513f1eaf21555",
+    "cohort": "4",
+    "team_id": "31",
+    "team_name": "MorOnline",
+    "version": "A5",
+    "file_title": "A5_031_MorOnline_10062023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_031_moronline_10062023_1hedsg_nflab4-fp1rn4u4tswijwu1ljy.pdf",
+    "page_count": "33",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MorOnline",
+    "version": "A5",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MorOnline presents itself as a healthtech ecosystem aiming to make healthcare accessible in Thailand. The platform connects users with healthcare professionals, offering AI health assessments, telemedicine, medicine delivery, and IoT health check-ups. It targets B2C users, B2B2C/B2G2C health providers, and B2B/B2G health benefit payers, addressing market gaps in health tech adoption and employee wellness. The team comprises experienced professionals in hospital management, medical, and tech fields, showing strong traction with over 10,000 active monthly users and projecting significant growth. Financials indicate a path to profitability, and a roadmap outlines expansion plans including an IPO and ASEAN expansion.",
+    "section_summaries": {
+      "problem": "Thailand faces high healthcare costs, an aging population, and a gap in urban/rural healthcare access. Consumers experience inaccurate health info, self-medication risks, high OPD/IPD costs, long waiting times, and lack of monitoring for chronic diseases. Health providers lack ready-to-use technology solutions, and B2B clients face high employee health benefit costs and lost health data.",
+      "solution": "MorOnline offers a comprehensive healthtech ecosystem with AI health screening, hotline with nurses, telemedicine, medicine delivery, and lab tests at home. It provides a virtual hospital management system, patient care programs, and compliance support. The platform includes IoT Health Check-up stations for on-site services, aiming to provide affordable, accessible, and accountable medical care for good health, simple diseases, and chronic conditions.",
+      "customer": "The platform targets B2C internet users (good health, simple disease, chronic condition, home care), B2B2C/B2G2C health providers (specialists, clinics, hospitals, drug stores, labs, medical supply chains), and B2B/B2G health benefit payers (state enterprises, organizations, insurance companies, government welfare).",
+      "market": "The Thai health tech industry has high potential, with healthcare costs being the highest in ASEAN and a rapidly aging population. The telemedicine market is projected to grow significantly, with 41 million potential users in Thailand. The digital health market is expected to reach USD 490 million by 2027, with a CAGR of 10.03%. There's a significant market gap for health tech solutions among private clinics, pharmacies, and clinical laboratories.",
+      "business_model": "MorOnline operates a hybrid business model. For B2C, it offers free AI screening and health hotlines, with revenue from telemedicine (250 THB), product/service commissions, and annual memberships. For B2B2C/B2G2C health providers, it offers backend services with implementation fees and monthly subscriptions. For B2B/B2G health benefit payers, it provides integrated solutions like Employee Health Management Systems with lump sum annual fees.",
+      "traction": "As of May 2023 (6 months), MorOnline has 36,470 downloads, 26,601 registered users, and 10,543 monthly active users. It has onboarded 60+ specialists, 3 pro nurse helplines, 4 drug stores (3,000+ medical items), and 1 lab center (108 lab mobile services). Projections show significant user growth, aiming for 202K users by 2025.",
+      "competition": "The competitive landscape is categorized by application features across Treatment Programs (AI Health Screening, Telemedicine, Tele Pharmacy, Lab Test @Home) and Wellness Programs (Mental, Food, Exercise). MorOnline positions itself as a comprehensive solution covering all these areas, with a grid showing various competitors in each segment.",
+      "team": "The leadership team includes a former MD, co-founder, and advisor with extensive experience in hospital management (Phyathai, Paolo, Bangkok Hospital). The CEO and founding director, Thana Thiramanus, and founding director Dr. Surapong Ambhanwong are highlighted. The team also includes a Chief Medical Officer, Executive Advisor, and heads of Data Science and Research, with backgrounds from institutions like Carnegie Mellon and Tokyo Institute of Technology.",
+      "financials_ask": "The Profit & Loss Statement shows projected revenue, EBITDA, and net profit growing significantly from 2022 to 2032, indicating a path to profitability. User growth projections forecast a substantial increase in users by 2025 and beyond. The roadmap outlines funding rounds (Seeding, Angel, Series A, Series B, Private Placement) leading to an IPO by 2027."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 12,
+      "screenshot_count": 13,
+      "photo_count": 18,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 8,
+      "infographic_count": 12,
+      "text_box_card_count": 18,
+      "visual_heavy_page_count": 25,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the MorOnline app and IoT health stations, demonstrating product functionality and user experience. Various charts and graphs illustrate market potential, user growth, and financial projections, providing data-driven insights. Diagrams and infographics effectively explain the system architecture, business model, and team structure, enhancing clarity and engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The choropleth map on page 3 and world map on page 23 were counted as charts. The 'Addressable Market' circle and various health station visuals were counted as infographics. Icon-based numerical summaries were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:59.511Z"
+}

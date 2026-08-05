@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-08-05T00:00:00.000Z",
+  "originals_mutated": false,
+  "tracked_research_activities": 102,
+  "tracked_research_artifacts": 3259,
+  "sources": [
+    {
+      "path": "../vcdeck",
+      "size_kib": 2863556,
+      "disposition": "Imported with Git history: web application, OCR service, Supabase infrastructure, product documentation, product reports, model-reliability pipelines, research reports, outputs, and structured imports.",
+      "excluded": ["node_modules", ".next", "local settings and credentials", ".DS_Store"]
+    },
+    {
+      "path": "../trieval-desktop",
+      "size_kib": 11454160,
+      "disposition": "Application source imported to apps/desktop; pilot, full-study, output, and submission report trees imported byte-for-byte except .DS_Store.",
+      "excluded": ["node_modules", "dist", "src-tauri/target", "temporary renders", "private shared environment"]
+    },
+    {
+      "path": "../pitch_deck_pdf_evaluation_workspace",
+      "size_kib": 23051212,
+      "disposition": "All report trees, research code, structured workbooks, instructions, OCR text, notes, processed datasets and caches, manual pilot outputs, exports, and final provenance reports imported by lifecycle.",
+      "excluded": ["participant PDFs", "duplicated downloads", "rendered pages", "deployment copies", "temporary build caches", "Python bytecode"]
+    },
+    {
+      "path": "../analysis_scripts",
+      "size_kib": 276,
+      "disposition": "All 10 scripts imported; 6 JavaScript files are byte-identical and 4 Python files were ported away from hard-coded machine paths.",
+      "excluded": []
+    },
+    {
+      "path": "../research-papers",
+      "size_kib": 13612,
+      "disposition": "All five PDFs imported byte-for-byte and checksum-indexed.",
+      "excluded": []
+    },
+    {
+      "path": "../cohort-a5-a8-work",
+      "size_kib": 2604,
+      "disposition": "The complete final export directory was imported byte-for-byte.",
+      "excluded": []
+    },
+    {
+      "path": "../cohort-a5-a8-evaluation-results.zip",
+      "size_kib": 532,
+      "disposition": "Imported byte-for-byte to data/exports/a5-a8.",
+      "excluded": []
+    },
+    {
+      "path": "../Cohorts",
+      "size_kib": 3022784,
+      "disposition": "Eight raw participant ZIPs retained in place; official extracted dataset is represented by file manifests, hashes, pair audit, curation, and blind-build metadata.",
+      "excluded": ["all eight raw ZIPs: privacy, redistribution, and 2.9 GB duplication"]
+    },
+    {
+      "path": "../vcdeck_legacy_notes",
+      "size_kib": 64,
+      "disposition": "All eight files imported to docs/archive/legacy-vcdeck.",
+      "excluded": []
+    },
+    {
+      "path": "../Hars_AI_evaluator_instructions.md",
+      "size_kib": 20,
+      "disposition": "Imported as research/protocols/ai-evaluator-rescoring-pilot.md and cataloged as planned, with zero completed calls.",
+      "excluded": []
+    },
+    {
+      "path": "../output",
+      "size_kib": 576,
+      "disposition": "Final Cohort 4 provenance PDF imported into its report package.",
+      "excluded": []
+    },
+    {
+      "path": "../tmp",
+      "size_kib": 65920,
+      "disposition": "Report-render QA workspace inspected; final PDF retained from ../output.",
+      "excluded": ["repeated page PNGs", "contact-sheet iterations", "temporary Swift renderer"]
+    },
+    {
+      "path": "../env",
+      "size_kib": 18216,
+      "disposition": "Inspected and classified as unrelated ENVS1401 coursework.",
+      "excluded": ["entire directory: out of Trieval scope"]
+    },
+    {
+      "path": "../src, ../supabase, ../temp-next",
+      "size_kib": 0,
+      "disposition": "Inspected; directories are empty.",
+      "excluded": []
+    }
+  ],
+  "verification": {
+    "a5_a8_legacy_report_tree": "byte-identical directory comparison",
+    "desktop_report_trees": "byte-identical directory comparison excluding .DS_Store",
+    "web_research_report_trees": "byte-identical directory comparison",
+    "literature_pdfs": "byte-identical file comparison",
+    "cohort_final_exports": "byte-identical directory and ZIP comparison",
+    "file_level_destination_checksums": "data/manifests/artifact-inventory.json"
+  }
+}

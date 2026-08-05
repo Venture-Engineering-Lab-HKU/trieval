@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37985,
+  "deck": {
+    "key": "861882ec7dc4f643",
+    "cohort": "4",
+    "team_id": "48",
+    "team_name": "SATI",
+    "version": "A5",
+    "file_title": "A5_048_SATI_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_048_sati_100823_106cuw8fy8qyn7h1dv2mfy0reihexf3z5.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SATI",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1150,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SATI presents a solution to inefficiencies in medical service documentation and coding. The problem highlights significant workload for doctors and medical coders, leading to errors and financial losses. SATI offers an AI-powered ecosystem with three core modules: IMPRESS for diagnosis coding, ReMED for medication validation, and Bill-In for procedure and billing item categorization. The solution aims to reduce workload, improve reimbursement income, and provide data insights. The deck showcases product accuracy, efficiency gains, and an implementation model based on subscription or API, with a strong team to deliver on its promises.",
+    "section_summaries": {
+      "problem": "The problem section highlights the heavy workload for doctors (60+ cases/day) and medical coders (100+ cases/day), leading to over 10 million in potential losses and managing over 40,000 codes, indicating a significant burden on the medical system.",
+      "solution": "SATI's solution streamlines the medical record and billing process through three modules: IMPRESS (diagnosis to standard codes), ReMED (diagnosis and medicine cross-validation), and Bill-In (procedure and billing item categorization). It automates free text records into standard codes, validates medical information, and suggests billing items, aiming to reduce manual errors and improve efficiency.",
+      "customer": "",
+      "market": "",
+      "business_model": "SATI offers an implementation model with a one-time integration cost, followed by a subscription-based model (yearly/bed base) or an API model (per visit). It supports both on-cloud and on-premise deployments.",
+      "traction": "Traction is demonstrated through hospital benefits, including an 85% reduction in refunds and a 60% reduction in workload. Product accuracy is high, with 100% for diagnosis and 90% for billing items. Efficiency data shows Chart Sum improving accuracy from 55% to 93% compared to current solutions, significantly reducing under and over-adjusted reimbursements.",
+      "competition": "",
+      "team": "The team consists of 9 members with defined roles: CEO (Rapeepat Srichan, MD), CTO (Tanapat Kahabodeekanokkul, MD), CPO (Praelada Wongsirimeteekul, MD), CMO (Nachon Paenkhumyat, MS), PM, Admin, two Data Scientists, and two Developers.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 5,
+      "screenshot_count": 4,
+      "photo_count": 21,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 9,
+      "infographic_count": 2,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of medical professionals and team members, illustrating both the problem and the solution's impact. Detailed flow diagrams explain the current journey and SATI's streamlined workflow, while UI screenshots provide a glimpse into the product's interface. Infographics highlight key benefits and features, and a data table quantifies the efficiency gains, making the presentation highly engaging and informative.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Accuracy dials on page 10 are counted as charts. Large explanation blocks on pages 6, 7, 8, and 14 are counted as text box cards. Generic stock images on page 14 are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:46:14.843Z"
+}

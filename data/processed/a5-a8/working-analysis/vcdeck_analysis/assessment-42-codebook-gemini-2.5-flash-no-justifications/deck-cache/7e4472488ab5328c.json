@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33448,
+  "deck": {
+    "key": "7e4472488ab5328c",
+    "cohort": "4",
+    "team_id": "149",
+    "team_name": "S C M Technologies",
+    "version": "A5",
+    "file_title": "Team S C M Technologies-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_s_c_m_technologies-cohort_4-_a5_1yrwobvxsva-mfg9qswyeogfsfue_ak2i.pdf",
+    "page_count": "21",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wiz Platform",
+    "version": "A5",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Wiz Platform, by SCM Technologies, offers a modular, scalable business platform to address issues of software inflexibility, data silos, and high customization costs. It provides adaptable modules, an integrated data ecosystem, and cost-effective scalability, allowing businesses to start in 4 clicks. The platform targets the e-commerce market in Thailand, with a revenue model based on subscriptions, transaction fees, and add-ons. The team consists of a sales/business expert and a technology/solution expert. The 3-year plan projects revenue growth from $0.1M to $1M, aiming for a $3M market share by 2030.",
+    "section_summaries": {
+      "problem": "Traditional software lacks flexibility, leading to data silos and inefficient decision-making, while customization incurs high costs and time.",
+      "solution": "Wiz Platform offers adaptable modules, an integrated data ecosystem for holistic insights, and cost-effective scalability through a pay-as-you-grow model.",
+      "customer": "Sarah, a 35-year-old aspiring entrepreneur, plans to launch an online fashion store and seeks an easy-to-use, all-in-one e-commerce platform.",
+      "market": "The Platform as a Service market in Thailand is $418.0M (2023), Software as a Service is $344.8M (2023). Wiz Platform targets a $3M market share by 2030, focusing on the e-commerce market ($16.41bn in 2023).",
+      "business_model": "The revenue model includes a subscription (Basic: $4/user/month, Standard: $10/user/month, Enterprise: $20/user/month), 1% transaction fees, and add-ons starting from $10/module.",
+      "traction": "A 3-year plan outlines revenue targets: $0.1M in Year 1, $0.5M in Year 2, and $1M in Year 3, with a goal of $3M market share by 2030. Strategic plans for each year focus on end users, economic buyers, and champions.",
+      "competition": "Wiz Platform positions itself as an affordable, total business application solution, contrasting with specific/expensive competitors like SAP and Oracle, and specific/affordable Salesforce, or total/expensive Zoho.",
+      "team": "The team comprises Bundith Munsub, Ph.D., Founder and Sales/Business Expert, and Sorawit Mongkhol, General Manager and Technology/Solution Expert, both in the digital industry.",
+      "financials_ask": "The deck projects revenue targets of $0.1M (Year 1), $0.5M (Year 2), and $1M (Year 3), with a Serviceable Obtainable Market share of $3M by 2030. No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 0,
+      "photo_count": 5,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 1,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck features a grid of adaptable modules, a detailed integrated data ecosystem diagram, and a 2x2 competition matrix. Market size is illustrated with concentric circles, and potential growth is shown with a staircase chart. Customer and team sections include relevant photos, while several pages use decorative background images.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 10's background graph is counted as a chart due to its substantive data representation. Page 7's application choices are considered a list with icons rather than distinct text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T19:01:03.109Z"
+}

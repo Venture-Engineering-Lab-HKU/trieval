@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22958,
+  "deck": {
+    "key": "c6c6897020f4932f",
+    "cohort": "1",
+    "team_id": "39",
+    "team_name": "TidTor Platform",
+    "version": "A8",
+    "file_title": "Team TidTor Platform-cohort 1- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a8/team_tidtor_platform-cohort_1-_a8_1opyd5zxfs0rbmcgtn9zevhxlre1yumn9.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "TidTor Platform",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "TidTor Platform presents a B2B lead generation solution for companies in Thailand. The problem addressed is the inefficiency of sales and marketing teams in connecting with decision-makers and generating quality leads. TidTor offers a sales intelligence tool with a comprehensive, PDPA-compliant contact database of over 100,000 B2B contacts and 10,000 decision-makers, boasting 90% accuracy. The target market is B2B companies with 50-500 employees in various sectors in Thailand, a market estimated at 456M THB annually. The business model is subscription-based, priced by credits, starting at 990 THB/month. The team is led by founder Tony Suppakorn, an experienced B2B sales professional. The company seeks 5M THB in its second year and 10M THB in its third year from angel investors for expansion.",
+    "section_summaries": {
+      "problem": "Sales teams spend too much time connecting with new contacts, struggle to reach decision-makers, and cold calling is inefficient. Marketing incurs high advertisement costs for low-quality leads and faces high email bounce rates, wasting time on data cleaning.",
+      "solution": "TidTor is a sales intelligence tool providing a comprehensive contact database to improve sales and marketing performance. It offers access to on-demand office or direct-dial phone numbers and business email addresses of key decision-makers. The cloud-based platform features powerful search functionality, an easy-to-use interface, and robust features, supported on laptops and desktops. It has 100K+ B2B contacts, 10K+ decision-makers, and guarantees 90% accuracy, complying with Thailand PDPA law.",
+      "customer": "Target customers are B2B companies in Thailand with 50-500 employees, specifically in business services, software, IT solutions, marketing and advertising, manufacturing, computer hardware and internet, and financial services.",
+      "market": "The Lead Generation Solution Market Size in Thailand is estimated at 456M THB annually in 2020, with a growth rate of 10-15% year by year. The company notes a lack of startups in this market in Thailand.",
+      "business_model": "TidTor operates on a subscription-based model with monthly and yearly options, allowing cancellation anytime. Pricing is based on credits, where 1 credit unlocks 1 contact detail (name, surname, business phone, and business email). The price starts at 990 THB monthly for 20 credits.",
+      "traction": "The go-to-market strategy focuses on beachhead customers through direct salesforce contact, social media, and email marketing. The plan is for slow and stable growth, hiring part-time salesforce on commission and part-time developers. The founder handles marketing. First-year funding is from the founder. User targets are 100 (Thailand only) in year 1, 200 (Thailand only) in year 2, and 500 (Thailand + Other countries) in year 3.",
+      "competition": "Major competitors include LinkedIn Sales Navigator, Zoominfo, Insideview, Uplead, Lusha, Rocketreach, and marketing digital agency companies. TidTor differentiates by providing direct office/dial phone numbers and business emails, Thailand-specific B2B contacts from multiple sources, PDPA compliance, and a lower price point (starting at 990 THB/month vs. LinkedIn's 2,700 THB/month).",
+      "team": "The founder and CEO is Tony Suppakorn, an Entrepreneur, Leader, Sales Expert & Trainer with 18 years of experience in B2B Sales Management (IT, Marketing, and Engineering). He has working experience at IBM, Huawei, Schneider Electric, Sage Software, and Zendesk, and is also a Sales Trainer, Business Coach, and Public Speaker.",
+      "financials_ask": "The company seeks 5M THB from an angel investor in the 2nd year for 20% company stock, targeting 50M revenue in 5 years. In the 3rd year, it seeks 10M THB from an angel investor for 20% company stock, targeting 100M revenue in 8 years. First-year funding comes from the founder's investment."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 9,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes several photos, such as a group of people collaborating on the title and mission pages, and a founder headshot. Page 4 features six individual headshots with names, titles, and companies, illustrating the types of decision-makers in their database. Three data tables are present: one detailing needs and pain points from interview data, another comparing TidTor Platform with LinkedIn Sales Navigator, and a third outlining the fundraising strategy. Additionally, there are three pricing cards on the revenue model page, detailing Basic, Professional, and Elite plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Group photos on pages 1 and 13 are counted as photos, as they depict people in a work context relevant to the business. The six profile cards on page 4 are counted as text box cards, as are the three pricing plans on page 8."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:17:17.818Z"
+}

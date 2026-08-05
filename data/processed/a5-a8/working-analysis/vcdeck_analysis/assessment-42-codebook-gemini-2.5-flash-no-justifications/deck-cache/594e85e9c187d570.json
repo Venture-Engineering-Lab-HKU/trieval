@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31151,
+  "deck": {
+    "key": "594e85e9c187d570",
+    "cohort": "2",
+    "team_id": "41",
+    "team_name": "ABBY",
+    "version": "A8",
+    "file_title": "Team ABBY-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_abby-cohort_2-_a8_1ohk43rv_g_ahfbnn1t7zavfx5gkdycjs.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ABBY",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ABBY is a matching platform connecting pet owners and groomers for at-home grooming services, addressing pet owner time management and pet mental health concerns. The platform targets urban millennials in Bangkok, projecting 40K monthly transactions and 18M THB revenue by 2025. ABBY differentiates itself by prioritizing pet mental health through familiar environments and matched groomers, unlike competitors focused on speed or traditional pet shop models. The team comprises a CEO, COO, CFO, and two advisors, with notable achievements in startup competitions.",
+    "section_summaries": {
+      "problem": "Pet owners face time management issues and pets experience mental health problems like nervousness and trauma from unfamiliar grooming environments and unmatched groomers. Insights show 80% find it hard to take pets outside, leading to wasted time and pets feeling unsafe.",
+      "solution": "ABBY offers at-home grooming services to solve time management, provide a familiar environment for pets, and allow owners to book matched groomers. The service includes ice-breaking, grooming, and after-service care, aiming to improve pet mental health.",
+      "customer": "Customer personas include 'Convenience seekers and pet owners in middle age' (e.g., Peachy, 24, office employee, 40K THB salary, 1 Pomeranian) and 'Part-time pet-friendly groomers' (e.g., 32, groomer, 20K THB salary). Pet owners seek convenience and good pet treatment, while groomers desire part-time jobs prioritizing pet mental health over speed.",
+      "market": "The total addressable market in Bangkok for urban millennials who have pets is estimated at 1.6 million. The serviceable available market for affording convenience seekers is 576K, with ABBY projecting 3.6K users in 3 years.",
+      "business_model": "ABBY projects 40,000 monthly transactions with an average price per service of 749 THB, including transportation. A 40% commission model is used, projecting 18M THB in revenue by 2025. Pricing varies by pet size (dog/cat) and service (bathing/grooming), with add-on services available.",
+      "traction": "ABBY has been a finalist in STL2021 (national round), achieved 3rd place in GSEA2021 (national round), and 2nd place in CCU (regional round), demonstrating early recognition and success.",
+      "competition": "Competitors include pet service applications (SNOOT, PetBacker) which are convenient but rush services, grooming truck services (PETPRO) which offer convenience but unfamiliar environments, and pet shops with home delivery (GROOM LOUNGE, CAT & DOG) which still expose pets to unfamiliar settings. ABBY differentiates by offering at-home service with a focus on pet mental health.",
+      "team": "The team consists of Wiriya Sakcharoenchai (CEO), Rossarin Vannaroekngam (COO), Kittapas Tantisuwankul (CFO), and two advisors: Jirateep Tantisuwankul (Software Engineering of SCB) and Thunyathorn Penbumrungvong (Owner of Kanonn and CEO of SNEAK).",
+      "financials_ask": "The business model projects 18M THB in revenue by 2025, based on 40K monthly transactions at an average price of 749 THB with a 40% commission. This indicates a clear financial projection for potential investors."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 15,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 4,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the user flow from search to booking and service tracking. Infographics are effectively used to convey problem insights, hidden pain points, and the business model's financial projections. Customer personas are supported by small photos, and the team section includes professional headshots. The competition analysis uses a clear 2x2 matrix, and market size is illustrated with proportional circles.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 2 is counted as text-heavy due to the density of persona descriptions within the table format. Large background images on pages 8 and 19 are counted as decorative photos as they primarily enhance aesthetics rather than providing new product/customer evidence."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:19:52.335Z"
+}

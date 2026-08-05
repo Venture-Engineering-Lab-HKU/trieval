@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 47650,
+  "deck": {
+    "key": "20626061efce8da6",
+    "cohort": "4",
+    "team_id": "31",
+    "team_name": "MorOnline",
+    "version": "A8",
+    "file_title": "A8_031_MorOnline_102723.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_031_moronline_102723_1ovquy3i9sedcb7uxxglkmqfaubuuxaqh.pdf",
+    "page_count": "33",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MorOnline",
+    "version": "A8",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MorOnline presents a healthtech ecosystem aiming to make healthcare accessible and affordable in Thailand. The platform connects users with healthcare professionals, offering AI health assessments, telemedicine, medicine delivery, and IoT health check-ups. They target B2C, B2B2C/B2G2C, and B2B/B2G segments, including employer health management systems. The market potential in Thailand is significant, with a growing demand for digital health services. MorOnline has achieved over 10,000 monthly active users and projects substantial growth, seeking 1M USD for 20% share to expand their services and reach.",
+    "section_summaries": {
+      "problem": "Thailand faces high healthcare costs, a growing elderly population, and gaps in health literacy and access, particularly in rural areas. Consumers also experience inaccurate health information, self-medication risks, high OPD/IPD costs, and long waiting times, alongside a lack of caretaker support for chronic conditions. Health benefit problems for businesses include high annual check-up costs, lost health data, and mental/physical issues among employees.",
+      "solution": "MorOnline offers a comprehensive healthtech ecosystem including AI health screening, nurse hotlines, telemedicine, medicine delivery, and at-home lab tests. The platform provides virtual hospital management, patient care programs, and compliance with legal and hospital standards. Key features include a mobile app for B2C services and IoT Health Check-up stations for on-site services, ensuring secure and efficient healthcare. For B2B/B2G, they offer an Employee Health Management System with annual check-ups, personalized solutions, and 24/7 health check-up stations.",
+      "customer": "MorOnline targets B2C internet users (good health, simple disease, chronic condition, home care), B2B2C/B2G2C health providers (specialists, clinics, hospitals, drug stores, labs, medical supply chains), and B2B/B2G health benefit payers (state enterprises, organizations, insurance companies, government welfare). Specific targets for IoT Health Check-up stations include offices, schools, factories, drug stores, tourist attractions, and remote areas.",
+      "market": "The Thai health tech industry has high potential, with the highest healthcare costs in ASEAN and a rapidly aging population. Telemedicine demand is growing significantly (50-175x visits pre-COVID-19), with 64% of physicians viewing it favorably and 76% of consumers interested. Thailand's telemedicine market has 41 million potential users, projected to reach USD 490 million by 2027. The digital health market shows a 10.03% CAGR (2022-2026), with user penetration expected to hit 29.58% by 2026. There's a significant market gap for health providers lacking ready-to-use technology solutions.",
+      "business_model": "The business model spans B2C, B2B2C/B2G2C, and B2B/B2G segments. B2C offers free health diagnosis, convenience, and value for money through an app, with revenue from telemedicine fees, product/service commissions, and annual memberships. B2B2C/B2G2C focuses on health providers, offering onsite-online channels and cost efficiency, with revenue from service implementation and monthly subscriptions. B2B/B2G targets health benefit payers, providing integrated solutions like Employee Health Management Systems, with revenue from lump sum annual check-up and EHMS subscriptions.",
+      "traction": "From Dec 2022 to May 2023 (6 months), MorOnline achieved 36,470 downloads, 26,601 registered users, and 10,543 monthly active users. User activity shows significant growth, with a 14,346.3% increase in 30 days. Short-term goals for June-Dec 2023 include reaching 80,000 downloads, 50,000 registered users, 30,000 monthly active users, and 1,000 annual membership subscriptions. The roadmap projects user growth to 80K in 2023, 150K in 2024, 300K in 2025, 600K in 2026, and 1.5M in 2027, with a projected 202K users by 2025.",
+      "competition": "MorOnline positions itself as a comprehensive platform in a competitive landscape, offering a wide range of features across AI Health Screening, Telemedicine, Tele Pharmacy, and Lab Test @ Home, as well as Mental, Food, and Exercise wellness programs. The competitive analysis matrix shows various players specializing in different aspects, but MorOnline aims to provide a more integrated and one-stop solution.",
+      "team": "The leadership team includes Thana Thiramanus (CEO & Founding Director), Dr. Surapong Ambhanwong (Co-Founder), Pornpunsa Khotchaprasert (Business Development Manager), Dr. Chuchart Vinitwatanakhun (Chief Medical Officer), Peerapong Jirasevijinda (CEO, Investors), Dr. Chittiwat Suprasongsin (Executive Advisor), Bunsak Sriprasertying (Founding Director), Korn Wichitrakorn (COO & Co-Founder), Weerakit Naowarat (CTO & Founding Director), Kwanrutai Saelim, Ph.D. (Head of Data Science), and Lakjaree Sphanurattana, Ph.D. (Head of Research).",
+      "financials_ask": "MorOnline is seeking 1M USD for a 20% share, targeting Angel Investors and Corporate Venture Capital (CVC). The funding allocation is planned with 60% for operations, 20% for marketing, and 20% for R&D."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 13,
+      "screenshot_count": 14,
+      "photo_count": 16,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 5,
+      "infographic_count": 5,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 13
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the MorOnline app and IoT Health Check-up stations, demonstrating the user interface and physical presence. Several charts and graphs illustrate market demand, user growth, and financial projections, including a world map for telemedicine growth, bar charts for market value and user adoption, and line charts for employer health benefits and user activity. Diagrams and infographics explain the system architecture, data security, and business model, while team photos introduce the leadership. A comparison matrix highlights MorOnline's competitive positioning.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Key statistics presented as large numbers within distinct text boxes on page 3 are counted as text_box_card_count. The 'data-driven' visual on page 21 is counted as a chart. The two large circles on page 27 representing user projections are counted as an infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:02.080Z"
+}

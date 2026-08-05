@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch Deck Coding Comparison</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --panel: #ffffff;
+      --ink: #202124;
+      --muted: #666c73;
+      --line: #d8d2c6;
+      --teal: #0f766e;
+      --amber: #b7791f;
+      --red: #b42318;
+      --blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1120px, calc(100vw - 40px));
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .verdict {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-left: 6px solid var(--red);
+      background: #fff7f5;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .file-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .file-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfaf7;
+    }
+
+    .file-card b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .file-card code {
+      display: block;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .verdict code,
+    .recommendation code {
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 112px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 150px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mine {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .other {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .diff-up {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .diff-down {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .plain-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .plain-list li {
+      margin: 6px 0;
+    }
+
+    .recommendation {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfaf7;
+      font-size: 17px;
+    }
+
+    .recommendation strong {
+      color: var(--red);
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        width: calc(100vw - 20px);
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .metrics,
+      .file-map,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      main {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>How the Comparison Workbook Differs From My Output</h1>
+      <p class="subtitle">Direct comparison between the two submitted Excel files</p>
+    </header>
+
+    <section class="verdict">
+      Verdict: <code>Assignment List (2).xlsx</code> is not just a small variation of <code>pitch_deck_32_vars.xlsx</code>. It codes the same deck changes in a different direction.
+    </section>
+
+    <section class="file-map" aria-label="file naming">
+      <div class="file-card">
+        <b class="mine">My output file</b>
+        <code>pitch_deck_32_vars.xlsx</code>
+      </div>
+      <div class="file-card">
+        <b class="other">Comparison file</b>
+        <code>Assignment List (2).xlsx</code>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="headline metrics">
+      <div class="metric">
+        <strong>+138</strong>
+        <span>More added-section flags in the comparison file</span>
+        <small>251 vs 113</small>
+      </div>
+      <div class="metric">
+        <strong>-471</strong>
+        <span>Fewer substantial-revision flags in the comparison file</span>
+        <small>596 vs 1,067</small>
+      </div>
+      <div class="metric">
+        <strong>-1.12</strong>
+        <span>Lower overall change rating in the comparison file</span>
+        <small>3.27 vs 4.39</small>
+      </div>
+      <div class="metric">
+        <strong>+217</strong>
+        <span>More substantive-new-content slides in the comparison file</span>
+        <small>1,583 vs 1,366</small>
+      </div>
+    </section>
+
+    <section>
+      <h2>Main Pattern</h2>
+      <div class="summary-grid">
+        <div class="note">
+          <h3 class="other">Assignment List (2).xlsx is higher on structural additions</h3>
+          <p>It marks more added sections, more slide reorganization, more cover redesigns, and more slides with substantive new content.</p>
+        </div>
+        <div class="note">
+          <h3 class="mine">pitch_deck_32_vars.xlsx is higher on substantive revisions</h3>
+          <p>It marks more traction, customer, competition, market, problem, and solution sections as substantially revised.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where the Data Moves</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data field</th>
+            <th>Assignment List (2).xlsx</th>
+            <th>pitch_deck_32_vars.xlsx</th>
+            <th>Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Added-section flags</td>
+            <td class="other">251</td>
+            <td class="mine">113</td>
+            <td class="diff-up">Comparison file +138</td>
+          </tr>
+          <tr>
+            <td>Substantial-revision flags</td>
+            <td class="other">596</td>
+            <td class="mine">1,067</td>
+            <td class="diff-down">My output +471</td>
+          </tr>
+          <tr>
+            <td>Average overall change rating</td>
+            <td class="other">3.27</td>
+            <td class="mine">4.39</td>
+            <td class="diff-down">My output +1.12</td>
+          </tr>
+          <tr>
+            <td>Slide order reorganized</td>
+            <td class="other">114</td>
+            <td class="mine">19</td>
+            <td class="diff-up">Comparison file +95</td>
+          </tr>
+          <tr>
+            <td>Visual design overhauled</td>
+            <td class="other">41</td>
+            <td class="mine">114</td>
+            <td class="diff-down">My output +73</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Biggest Variable-Level Differences</h2>
+      <div class="summary-grid">
+        <div class="note">
+          <h3 class="other">Assignment List (2).xlsx is higher</h3>
+          <ul class="plain-list">
+            <li>slides_with_substantive_new_content: +217</li>
+            <li>slide_order_reorganized: +95</li>
+            <li>cover_slide_redesigned: +45</li>
+            <li>financials_section_added: +30</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3 class="mine">pitch_deck_32_vars.xlsx is higher</h3>
+          <ul class="plain-list">
+            <li>traction_section_substantially_revised: +114</li>
+            <li>visual_design_overhauled: +73</li>
+            <li>customer_section_substantially_revised: +69</li>
+            <li>competition_section_substantially_revised: +59</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="recommendation">
+      <strong>Recommended report message:</strong>
+      <code>Assignment List (2).xlsx</code> treats more changes as additions or slide-structure changes. <code>pitch_deck_32_vars.xlsx</code> treats more changes as substantive revisions and gives higher change ratings. These are different interpretations of the same deck changes, so one final rule is needed before submitting the dataset.
+    </section>
+
+    <footer>
+      Source files: Assignment List (2).xlsx and pitch_deck_32_vars.xlsx. This report compares workbook outputs only, not the original pitch deck PDFs.
+    </footer>
+  </main>
+</body>
+</html>

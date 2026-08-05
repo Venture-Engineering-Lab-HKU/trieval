@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27210,
+  "deck": {
+    "key": "b1d8d8daab9fc741",
+    "cohort": "3",
+    "team_id": "55",
+    "team_name": "Unizorn",
+    "version": "A5",
+    "file_title": "Unizorn_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/unizorn_2022katalyst-w5_1xdid56psdfjf79ny20n1l14c7zlefdgq.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Unizorn",
+    "version": "A5",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Unizorn presents a Building Engineering Management Program aimed at addressing the challenges of manual maintenance in real estate. The problem highlights the current reliance on paper-based checking, leading to inefficiencies, damage, and high repair costs. The solution is a digital platform for equipment registration, daily checklists, work orders, and real-time reporting, accessible via a mobile app. Unizorn targets condominiums, offices, and housing estates, with a focus on the Bangkok market. The business model is subscription-based, offering different tiers based on user, asset, and unit counts. The team emphasizes its 25+ years of experience in high-rise building management and maintenance engineering.",
+    "section_summaries": {
+      "problem": "The problem section (pages 2-6) highlights the extensive number of sites and units managed in Thailand, emphasizing that equipment requires proper and regular maintenance. It points out that current checking processes are document-based, making data analysis difficult, and that incorrect maintenance leads to damage and high repair/replacement costs.",
+      "solution": "The solution (pages 7-12) is the Unizorn Building Engineering Management Program, presented as a mobile application. It offers features like equipment registration, check sheet masters, repair notifications, daily checklists, work order management, and real-time reports for electricity and water meters, aiming to digitize and streamline maintenance operations.",
+      "customer": "The customer section (page 15) identifies the target clients as Condominiums, Office For Rent, and Housing estates, indicating a focus on various types of managed properties.",
+      "market": "The market section (pages 2, 15, 17) states Unizorn manages 35,000 sites and over 1,000,000 units in Thailand. The target for 2022-2023 is 1,570 buildings in Bangkok, segmented into Grade A, Grade Local, Office, Hotel, Self Management, and Top Brand categories.",
+      "business_model": "The business model (page 14) is a subscription-based pricing table with three tiers (S, M, L) offering different monthly fees (990, 1,190, 1,390 ฿/Mo) based on the number of users, assets, and units. Each tier includes a comprehensive set of features for master data, work order functions, CM functions, meter/water recording, purchasing, and reports.",
+      "traction": "The traction section (page 13) shows that from April to September 2022, Unizorn has secured 25 condominium sites and 3,000 units. Logos of several property management companies are displayed as clients.",
+      "competition": "The competition section (page 19) broadly discusses direct and indirect competitors, stating that Unizorn aims to develop the abilities and efficiency of Thai people in real estate management, with a focus on equipment maintenance for residential buildings.",
+      "team": "The team section (page 18) highlights the competitive advantage of having a team with over 25 years of experience in high-rise building and condominium juristic person management, alongside experts in maintenance engineering and software development. Logos for FPHARRISON and FPM are shown as resources.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 10,
+      "photo_count": 6,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots (10) to demonstrate the product's interface and functionality. There are three pie charts illustrating market segmentation and operational summaries. Several photos depict the problem (e.g., rusty pipes, manual documents, equipment collage) and market context (cityscapes). Diagrams include a conceptual timeline, a cost/effectiveness diagram, and icons representing target customer segments.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 6's conceptual arrow and bars are counted as a diagram. Page 13's building illustrations are conceptual diagrams, not photos. Page 15's icons are counted as a diagram. The world map on page 19 is considered decorative as it lacks specific data points."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:44.436Z"
+}

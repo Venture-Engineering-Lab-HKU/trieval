@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14558,
+  "pair_key": "0411ce2d6d4f9fcd",
+  "analysis": {
+    "overall_change_summary": "Fuzik Connex significantly condensed and restructured its pitch deck from A5 to A8, reducing the page count from 52 to 20 pages and the word count from 2,500 to 650 words. The business model shifted from a freemium SaaS model with a 30-40% commission and future subscriptions to a freemium model charging fans $10-$50 per collaboration with a 50% revenue share with artists. The target market definition changed from targeting beginner-intermediate musicians aged 15-30 to focusing on global music app market growth and projected IAP revenue. The financial ask was converted from 5 million THB for 10% equity to $150K USD, with a newly specified allocation plan. Additionally, the traction section, which previously highlighted 400 beta users and 3,000 waiting community members, was completely removed in the A8 deck.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted focus from fans facing high costs and limited access to connect with favorite artists, to music creators facing high costs and a lack of connections to collaborate with other artists.",
+      "solution": "Changed from a web platform with video editing features for jamming and sharing to an easy-to-use video and audio collaboration platform described as convenient, accessible, and affordable.",
+      "customer": "Shifted from a specific persona (Emma, an undergraduate music enthusiast) to quantitative survey data showing 71.2% of surveyed users desire to collaborate with their favorite artists.",
+      "market": "Changed from targeting beginner-intermediate musicians aged 15-30 (aiming for 100M of TikTok's 902M users) to citing global music app market growth (9.5% annually) and projected IAP revenue exceeding $6B by 2027.",
+      "business_model": "Shifted from a freemium SaaS model with 30-40% commission on collaborations and future subscriptions to a freemium model charging fans $10-$50 per collaboration with a 50% revenue share with artists.",
+      "traction": "The traction section was completely removed in A8; A5 previously reported 400 beta users, 3,000 waiting community members, and a goal of 20,000 paid users.",
+      "competition": "Streamlined the competitor list from Jamulus, Jammer, Jamstudio, and Jamkazam (positioning as first in Thailand) to Jamkazam and Jammr, positioning Fuzik as more convenient with better artist access.",
+      "team": "Retained the same core leadership team but removed the CEO's 'Stamford MBA' credential.",
+      "financials_ask": "Changed the ask from 5 million THB for 10% equity (with 1.5 million THB for prototype/testing) to $150K USD allocated as 50% marketing, 30% team expansion, and 20% product development."
+    },
+    "visual_change_summary": "The visual elements were heavily scaled back, with text boxes/cards dropping from 44 to 8, screenshots from 22 to 6, and charts/graphs from 11 to 3. While data tables were eliminated entirely, the A8 deck introduced 1 comparison matrix, 1 infographic, and 10 decorative photos which were not present in A5. Overall, visual-heavy pages decreased from 15 to 10, and text-heavy pages dropped from 2 to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_section_removed",
+      "currency_and_ask_change",
+      "business_model_pivot"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:38.086Z"
+}

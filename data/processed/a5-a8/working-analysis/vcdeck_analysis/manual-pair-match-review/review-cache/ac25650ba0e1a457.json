@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "ac25650ba0e1a457",
+  "cohort": "3",
+  "team_id": "60",
+  "team_name": "Yakya™ (แยะหยะ) by Smart Environment",
+  "a5_file_title": "Yakya_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_060_Yakya_102322.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/yakya_2022katalyst-w5_1hebcmvoplfvxo51qxzs61vpzlgxlwbi0.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_060_yakya_102322_1r18tyadb2p3kftfppugqg714mgl1ssmw.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "Yakya by Smart Environment Project",
+    "a8_observed_company": "Yakya by Smart Environment Project",
+    "filename_signal": "Both filenames contain 'Yakya' and the A8 filename includes the team ID '060'.",
+    "preview_signal": "The first page of both A5 and A8 previews is identical, featuring the 'Yakya' logo, name, and 'Smart Environment Project' as the creator, along with the same author and event details. Subsequent pages in A8 are assignment instructions, which is typical for a submission template.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:23:40.080Z"
+}

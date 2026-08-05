@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30354,
+  "deck": {
+    "key": "bdc7bcdb9c9f9ea9",
+    "cohort": "3",
+    "team_id": "65",
+    "team_name": "EV",
+    "version": "A5",
+    "file_title": "2-A5_065_EV_100222.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/2-a5_065_ev_100222_17awupzdy6yfqzix9diqz9qssy7onrkut.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "EV",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1190,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PROJECT EV proposes converting internal combustion engine (ICE) corporate pickup fleets to electric vehicles (EVs) in Thailand, targeting a $20 billion market. The solution addresses rising fuel prices, carbon taxes, and the lack of EV options for fleets, offering a 2.5-year payback period. The business model involves a one-time conversion fee and a yearly power subscription, aiming for $110M revenue by 2025. The company has identified a beachhead market of corporate fleet operators and outlined a robust market adoption strategy involving direct approaches, partnerships, and events. The team comprises a CEO/CTO, a Technology Advisor, and a Policy Advisor with relevant expertise.",
+    "section_summaries": {
+      "problem": "Corporate fleet owners face increasing operating costs due to rising fuel prices and carbon taxes. There is no easy way to replace existing ICE fleets with new EVs, as manufacturers primarily focus on passenger vehicles.",
+      "solution": "The EV Conversion Solution allows corporate fleet owners to convert existing pickup trucks to EVs, complemented by charging stations and fleet maintenance services. This offers benefits like fuel cost savings, carbon tax reduction, prolonged vehicle life, and a 2.5-year investment payback.",
+      "customer": "The beachhead market is corporate pickup fleet operators, chosen for being well-funded, having ready access to CEOs, and needing to reduce operating costs. The decision-making unit includes end-users (drivers), economic buyers (CEOs concerned with cost and brand), and internal/external champions (COOs, CIOs, government agencies).",
+      "market": "The total addressable market in Thailand for ICE pickups used over 10 years is 1.3 million units ($20.8 billion USD). The serviceable obtainable market, targeting EEC fleet operators with government support, is 0.1 million units ($1.6 billion USD), with earlyvangelists at 10,000 units ($160 million USD).",
+      "business_model": "The business model charges a one-time EV conversion fee of $16,000 per vehicle and a yearly power subscription fee of $2,300 per vehicle. Targeting 5,000 units (50% market share in EEC with government target), the projected revenue for 2023-2025 is $110 million.",
+      "traction": "Market adoption involves direct engagement with corporate fleet operators (e.g., Thailand Post, Flash Express, DHL), strategic partnerships with government bodies, universities, and financial institutions (e.g., Ministry of Energy, EGAT, KBank), and participation in key industry events like Electric Vehicle Asia and Motor Show.",
+      "competition": "Two competitors exist in EV conversion services, but their technology currently lacks approval from the Department of Land Transport, giving PROJECT EV a competitive advantage.",
+      "team": "The team includes Pariwat Wongsamran (CEO & CTO) with an engineering background from THAIST Tokyo Tech, Nattapan Thanomsat (Technology Advisor) who is Head of Electrical Engineering at Burapha University and an EV conversion expert, and Pariphat Buranasin (Policy Advisor) an expert in industrial policy and incentives for EV development."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 32,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses bubble charts to illustrate market size segments, providing a clear visual breakdown of the target market. A detailed system diagram on page 4 explains the EV powertrain installation process. The solution benefits are presented in four distinct text box cards. Numerous company and partner logos are prominently displayed across several pages, highlighting direct approaches and strategic alliances. Team member headshots are included on the final page.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Company and partner logos were counted as photos. Pages with prominent diagrams, charts, large numbers, or multiple photos/logos were classified as visual-heavy. Pages with extensive bullet points or paragraphs were classified as text-heavy."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:46.779Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33072,
+  "deck": {
+    "key": "ee24a9c6dbb472a1",
+    "cohort": "3",
+    "team_id": "3",
+    "team_name": "BeautyBestFriends",
+    "version": "A5",
+    "file_title": "BeautyBestFriends_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/beautybestfriends_2022katalyst-w5_12d4x6tvzvfig0b2ikgheg-kvj3-dak4d.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BeautyBestFriends",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "BeautyBestFriends is a beauty community platform focused on sharing knowledge and experiences, particularly around aesthetic and surgical procedures in Thailand. The platform addresses problems like difficulty finding quality reviews, certified doctors, authentic products, and organized clinic information. Their solution is a platform where beauty lovers can discover, share experiences, and earn money, featuring certified clinics, qualified doctors, and customer reviews with commissions. The business model includes merchant sponsorships, commissions from deals/consultations, and introducer fees from financing partners. They have significant traction with over 250,000 members in private groups and aim to be the #1 surgery experience sharing platform in Southeast Asia. The team consists of a CMO, CEO/CFO, and CTO with relevant experience.",
+    "section_summaries": {
+      "problem": "The problems highlighted include unexpected and wrong surgery outcomes, untold stories of side effects, difficulty finding quality reviews from real users, challenges in identifying certified doctors and authentic products, and an unorganized list of aesthetic and surgery clinics.",
+      "solution": "The solution is a platform where beauty lovers can discover, share experiences, and earn money. It connects the community with beauty content, provides reliability and transparency through a list of certified clinics and qualified doctors, and allows customers to become promoters by reviewing and receiving commissions.",
+      "customer": "",
+      "market": "Thailand's Beauty Aesthetic & Surgery market is ranked number 10 in the world, valued at USD 2 Billion, with an annual growing rate of 10%. Key influences include friends, celebrities, confidence, career opportunities, and anti-aging.",
+      "business_model": "The revenue model consists of merchant sponsorships for marketing activities, commissions (10-20%) from introducing customers for beauty deals and consultations, and an introducer fee (3%) from financing partners for beauty loans and buy-now-pay-later services.",
+      "traction": "Current traction includes owning private surgery groups with over 250,000 members, receiving sponsorships for free reviews from top clinics, having over 1,000 beauty stores on the platform, and launching a user review portal with weekly blogger reviews and VDO content.",
+      "competition": "BeautyBestFriends positions itself as the 1st in Asia for sharing surgery experiences, where customers become promoters and earn money. The platform offers content-rich information and serves as a 3rd party consolidating information from reliable sources, differentiating itself from competitors focused on selling beauty deals.",
+      "team": "The team comprises (Oilli) Piyapa Poosuwan as CMO with a solid background in digital marketing and 15 years in fashion business; (Fang) Suparat Ngamrattanagul as CEO/CFO, a beauty expert and owner of surgery private groups with 14 years in investment banking; and (Pond) Pongsakorn Supapanwadee as CTO, a new generation with a strong passion for startups and a background in business computer and programming.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 5,
+      "photo_count": 25,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 42,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous before-and-after photos of aesthetic procedures, collages depicting negative surgery outcomes, and customer photos. Key visuals include screenshots of the BeautytoBook platform showcasing its interface for reviews and bookings. A 2x2 competitor matrix clearly positions the startup, and a line graph illustrates market growth. The solution, revenue model, and competitive advantages are presented using distinct icon-based cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photo count includes distinct individuals/scenes in collages and large photos. Text box/card count includes structured bullet points and distinct content cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:41.914Z"
+}

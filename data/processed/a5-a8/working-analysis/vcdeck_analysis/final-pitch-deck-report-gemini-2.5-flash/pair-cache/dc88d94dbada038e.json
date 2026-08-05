@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16586,
+  "pair_key": "dc88d94dbada038e",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement from A5, significantly increasing in length from 19 to 35 pages and word count from 900 to 5500. It transitioned from a general overview to a more detailed, data-driven presentation. Key additions include a comprehensive competitive analysis and a clear fundraising strategy with financial asks. The focus shifted from general problem statements and past traction to more specific customer pain points, detailed market segmentation (e.g., low-rise housing in upcountry Thailand), and recent MVP progress based on user interviews. While the core solution and business model remained consistent, A8 provided greater depth in customer needs, team structure, and market opportunity.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded on the problem by detailing specific customer pain points across various segments (e.g., slow data transmission, inability to track guards, manual entry, visitor verification), which then lead to the general issues mentioned in A5.",
+      "solution": "A8 elaborated on the solution by adding specific benefits like reducing human error, low-cost maintenance via iPads, and enhanced professional efficiency, along with practical offerings such as free trials and installation support.",
+      "customer": "A8 provided a more granular breakdown of target customers, including factories, and detailed their specific needs. It also explicitly identified beachhead markets (property development, security guard companies) and outlined a bottom-up expansion strategy, which was less defined in A5.",
+      "market": "A8 refined the market focus by specifically targeting low-rise housing in upcountry Thailand and the factory sector, providing a more precise TAM estimate (THB 5.4 billion) and projecting its growth in line with real estate trends, moving beyond the general market size estimation in A5.",
+      "business_model": "A8 maintained the core subscription model and pricing but slightly expanded the online sales channels to include SEO and SEM, indicating a minor refinement in the go-to-market strategy.",
+      "traction": "A8 significantly shifted its traction evidence from showcasing past achievements (app photos, awards) to presenting recent, data-driven insights from 10 target market interviews, outlining key needs, and detailing MVP progress with specific metrics (picture recognition accuracy) and identified challenges.",
+      "competition": "This section was empty in A5. A8 introduced a detailed competitive analysis, identifying specific competitors (MyMooban, Sansiri, Kadson), outlining Savety's differentiation, and detailing a strategy for market penetration.",
+      "team": "A8 provided a much more detailed and granular breakdown of the team structure, specifying roles within business development, sales, marketing, and product development, including specific engineering and design functions, compared to the broader organizational outline in A5.",
+      "financials_ask": "This section was empty in A5. A8 introduced a comprehensive 2023 fundraising strategy, including a timeline for investor pitches, fundraising goals (10M-20M THB for expansion), and a projected TAM by 2026."
+    },
+    "visual_change_summary": "The A8 deck significantly increased in length from 19 to 35 pages and saw a substantial rise in word count from 900 to 5500, indicating a shift towards more detailed textual content, including 10 new text-heavy pages. A8 introduced structured data visuals with 5 data tables and 2 comparison matrices, and increased chart/graph and diagram/flow counts. Conversely, it drastically reduced general visual elements like screenshots (from 18 to 1), photos (from 24 to 12), and decorative photos, while also decreasing text box/card counts.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in traction evidence from past achievements to recent user interviews and MVP technical progress.",
+      "Substantial increase in text-heavy pages, suggesting a deeper dive into details.",
+      "Introduction of structured data visuals (tables, matrices) indicates a more analytical approach."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:35.505Z"
+}

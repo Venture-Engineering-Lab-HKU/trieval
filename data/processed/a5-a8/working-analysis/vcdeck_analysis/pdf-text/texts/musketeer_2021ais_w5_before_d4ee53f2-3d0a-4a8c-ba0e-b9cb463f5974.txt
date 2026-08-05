@@ -1,0 +1,47 @@
+Musketeer
+
+Video URL
+•https://drive.google.com/file/d/1fBDYFStoh9DaeVOxe0yKYriSb8N5pZ
+38/view?usp=sharing
+
+Business Idea
+•Platform will helpcustomers who have a skin disease and
+don’t know what the disease and how to treatment and may
+dangerous if still neglect of treatment.
+
+Customer need
+•Urgent case to meet doctor
+•Risk facing a lot of people andgetanother decease
+•Don’t need to Spend  travel cost and time .
+
+Solution , Value proposition
+•We provide mobile application that can analysis picture from
+mobile and AI/ML will analysis and recommend the preliminary step
+how to treatment  and able to video call doctor for advise .Such as
+recommend stop eat some allergy food or recommend hospital and
+drug store near by customer
+
+Beachhead
+•Focus on Parent have baby  0-6 Years  (TAM 3.6 M)
+•Patient get skin decease
+•Market Baby and Kids
+https://www.boi.go.th/index.php?page=
+demographic&language=th
+
+Strategy  Business
+•companygetrevenue from customer who have case with doctor
+•cost per case (limittime20 min extend will charge )
+•promote with online channel and clinic doctor need ads.
+•Doctor from many hospital .
+
+Business in next 3 Years
+•varient medicalservices
+•customerenrollment 1M+
+•clinic on platform
+•doctoronplatform 500+
+
+Team information
+•Doctor consult –working  in hospital in bangkok
+•Programer will develop application in this project  (work develop
+application mobile )
+•business consult  -experience in health care business

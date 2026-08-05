@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13506,
+  "pair_key": "4bed3c3942b558d8",
+  "analysis": {
+    "overall_change_summary": "The HIGHSKILL pitch deck expanded significantly from A5 to A8, with the page count increasing from 16 to 27 and the word count nearly quadrupling from 850 to 3,100 words. While the core business model and leadership team remained identical, the A8 deck provides a much more detailed go-to-market strategy and expanded customer targeting. The problem and solution definitions were refined to emphasize user autonomy, such as parents setting their own fees and tutors accessing free materials. Additionally, the traction section shifted from qualitative user testimonials in A5 to concrete quantitative metrics in A8, including student/tutor counts and retention rates.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from general struggles with personalization to highlight specific pain points like high prices, inflexible schedules, lack of tutor materials, and financial/payment issues.",
+      "solution": "Shifted from a general matching app description to highlighting specific features where parents and tutors can set their own fees and schedules, and tutors get free materials with no upfront brokerage.",
+      "customer": "Expanded target audience from two specific personas to include parents aged 25-54 (K-university), high school students aiming for top universities, and office employees, while retaining the original two personas.",
+      "market": "Refined the fresh graduate tutor beachhead to 'fresh education graduates' specifically, while keeping the market size metrics identical.",
+      "business_model": "Remained identical, projecting 221M Baht in annual revenue based on a 15% commission and 5% market share.",
+      "traction": "Completely changed from qualitative user testimonials in A5 to quantitative metrics in A8, reporting over 3,500 students, 6,000 tutors, a 40% retention rate, and a 10% referral rate over 3 years.",
+      "competition": "Updated the competitor list to include specific traditional institutes (We, O-Plus) and online tutorials (At Home, Click for Clever), emphasizing live 1-on-1 teaching with no long-term commitment.",
+      "team": "Remained identical, listing the same five leadership roles.",
+      "financials_ask": "Remained empty in both decks."
+    },
+    "visual_change_summary": "The visual elements in the deck increased, with comparison matrices growing from 1 to 3 and screenshots doubling from 4 to 8. The number of text boxes or cards also more than doubled from 27 to 55, while visual-heavy pages slightly increased from 3 to 4. Photo counts remained constant at 10, and there were no charts, diagrams, or infographics in either version.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "significant_word_count_increase",
+      "traction_metric_shift"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:58.232Z"
+}

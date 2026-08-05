@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "source_deck_count": 7,
+  "source_manifest": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/deck-manifest.json",
+  "deck_variants": [
+    {
+      "source_deck_id": "01-snappink",
+      "source_team_name": "SnapPink",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_winesnappink_-_a8_039_snappink_05092021_1po61bfjv3v3fr88r8iezifnqff-ml6nb.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "01-snappink",
+          "team_name": "SnapPink",
+          "stats": {
+            "page_count": 10,
+            "text_characters": 15759,
+            "embedded_images": 2,
+            "vector_drawings": 129,
+            "file_size_bytes": 263336,
+            "sha256": "0cfe2e1692b5def32763a0d72cd6544bf68cce9775f3e52f57e6e5d214734518"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "01-snappink",
+          "team_name": "SnapPink",
+          "stats": {
+            "page_count": 10,
+            "text_characters": 15759,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 78065,
+            "sha256": "e7d0b410f845af1adcb3f001c7d2b86dc16afdbb1051ff7bb18bd838fc399b25"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "01-snappink",
+          "team_name": "SnapPink",
+          "stats": {
+            "page_count": 8,
+            "text_characters": 15880,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 71095,
+            "sha256": "5ada9691fbf8960ded1cbe7dd89872046a482eab8cfc64597c540229de3cb54c"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "01-snappink",
+          "team_name": "SnapPink",
+          "stats": {
+            "page_count": 10,
+            "text_characters": 0,
+            "embedded_images": 10,
+            "vector_drawings": 40,
+            "file_size_bytes": 1889383,
+            "sha256": "3112ef7939db7f41cc255508ae1f6102078cb731c20e67bce01b602e2ab6fc50"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "02-beautybestfriends",
+      "source_team_name": "BeautyBestFriends",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_003_beautybestfriends_102822_15mzk_b-1qcex-9l1bje8apic-x28v64v.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "02-beautybestfriends",
+          "team_name": "BeautyBestFriends",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 7783,
+            "embedded_images": 27,
+            "vector_drawings": 224,
+            "file_size_bytes": 697325,
+            "sha256": "816d007614fae98ded4c47e2698e23c23bd8555bc1ab3d465257df5e18c70a80"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "02-beautybestfriends",
+          "team_name": "BeautyBestFriends",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 7783,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 58503,
+            "sha256": "bdc90979e9957b85b1a6576f689a05431e283f170a9a9a758d1d80884d690bbd"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "02-beautybestfriends",
+          "team_name": "BeautyBestFriends",
+          "stats": {
+            "page_count": 5,
+            "text_characters": 7956,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 45768,
+            "sha256": "892e8324bf8d911f4270f61cad757f9a0c8f4029a82c57c2e26d3b3cfe751d58"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "02-beautybestfriends",
+          "team_name": "BeautyBestFriends",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 0,
+            "embedded_images": 14,
+            "vector_drawings": 115,
+            "file_size_bytes": 1953820,
+            "sha256": "bdf2483835600c3ac1f0bd3a25973dd57cf8b9be73916b5e262e5acf8912a5ad"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "03-bio-ink-co-ltd",
+      "source_team_name": "Bio ink Co.,Ltd.",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_006_bio_ink_co._ltd._103123_1lapeh5qqjg2zrjzmejjz95grke_sehuo.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "03-bio-ink-co-ltd",
+          "team_name": "Bio ink Co.,Ltd.",
+          "stats": {
+            "page_count": 24,
+            "text_characters": 13492,
+            "embedded_images": 90,
+            "vector_drawings": 3783,
+            "file_size_bytes": 3377804,
+            "sha256": "bf5557825c9cffacc3de07710c216684c08eed3b0839ad574198e93a52a42088"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "03-bio-ink-co-ltd",
+          "team_name": "Bio ink Co.,Ltd.",
+          "stats": {
+            "page_count": 24,
+            "text_characters": 13348,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 84350,
+            "sha256": "1a93cb9b9c422e5867856ff6da4685c451aa096412cb2aec7c014229ce5bcbdd"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "03-bio-ink-co-ltd",
+          "team_name": "Bio ink Co.,Ltd.",
+          "stats": {
+            "page_count": 9,
+            "text_characters": 13717,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 75841,
+            "sha256": "ae908fb830f167f34e672c1c6b5c3e5efc3cb47c8d07913abf8c307dc69b8f0c"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "03-bio-ink-co-ltd",
+          "team_name": "Bio ink Co.,Ltd.",
+          "stats": {
+            "page_count": 24,
+            "text_characters": 0,
+            "embedded_images": 24,
+            "vector_drawings": 163,
+            "file_size_bytes": 6173424,
+            "sha256": "b0cfc9661b6719b8d27aaa53f1408517c86b2c71eef541b0267d0338ba9096df"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "04-osseolabs",
+      "source_team_name": "OsseoLabs",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_035_osseolabs_103123_1ftwy4wdbzo8evm8cwm3uthcuvzdhqxfx.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "04-osseolabs",
+          "team_name": "OsseoLabs",
+          "stats": {
+            "page_count": 27,
+            "text_characters": 18089,
+            "embedded_images": 82,
+            "vector_drawings": 518,
+            "file_size_bytes": 1934263,
+            "sha256": "13d27c84c9d5a99c91169a2d6d5e1484009403d929ebbbb4f252bf04e9386909"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "04-osseolabs",
+          "team_name": "OsseoLabs",
+          "stats": {
+            "page_count": 27,
+            "text_characters": 18070,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 117905,
+            "sha256": "fc7580e52b1fd7c61d655d6781cb213c7c9ef5ed84ae935adc624b6bac8bd4e8"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "04-osseolabs",
+          "team_name": "OsseoLabs",
+          "stats": {
+            "page_count": 12,
+            "text_characters": 18396,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 100954,
+            "sha256": "6492971e510e68301c57ebf23425f0f087f54d2bc57ba59e0a27039d1477c407"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "04-osseolabs",
+          "team_name": "OsseoLabs",
+          "stats": {
+            "page_count": 27,
+            "text_characters": 0,
+            "embedded_images": 27,
+            "vector_drawings": 241,
+            "file_size_bytes": 3950863,
+            "sha256": "badd9ffde66bc2a2c01880a280273678c9a4de22277a32a3ea4bda335912d3e6"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "05-futurefund",
+      "source_team_name": "FutureFund",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_014_futurefund_102923_1meihi09c23ncno18zsqcf2fmcofgsqxf.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "05-futurefund",
+          "team_name": "FutureFund",
+          "stats": {
+            "page_count": 20,
+            "text_characters": 7411,
+            "embedded_images": 71,
+            "vector_drawings": 1979,
+            "file_size_bytes": 11241840,
+            "sha256": "c7336c4d357d38abadac8f907094ded12658cb807dbc1fd85f292c0e180cd782"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "05-futurefund",
+          "team_name": "FutureFund",
+          "stats": {
+            "page_count": 20,
+            "text_characters": 7411,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 83947,
+            "sha256": "1081c5a81d912e315ed0ac6f06ec14288390956199df30048e386d56af93fbf3"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "05-futurefund",
+          "team_name": "FutureFund",
+          "stats": {
+            "page_count": 7,
+            "text_characters": 7662,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 52488,
+            "sha256": "54f27ff078b778537ba2ec64f67f17670bd63caba7c163d405b3742018f66ff1"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "05-futurefund",
+          "team_name": "FutureFund",
+          "stats": {
+            "page_count": 20,
+            "text_characters": 0,
+            "embedded_images": 20,
+            "vector_drawings": 203,
+            "file_size_bytes": 7048991,
+            "sha256": "c3d19d001413549f76f4487524158e3a68a0c2d074bbf5364d088d9b3c1980a6"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "06-swoop-buddy",
+      "source_team_name": "Swoop Buddy",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_050_swoop_buddy_102222_1fetccabnwqfcdhsjqz2gh93m62e-zf8p.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "06-swoop-buddy",
+          "team_name": "Swoop Buddy",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 4204,
+            "embedded_images": 43,
+            "vector_drawings": 1717,
+            "file_size_bytes": 18871614,
+            "sha256": "280ca76a2e7536b85f61ad11707d42d40076f92a3f56c74913bfa4c87c6a02ea"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "06-swoop-buddy",
+          "team_name": "Swoop Buddy",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 4204,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 51710,
+            "sha256": "de7a1b06e9054628aad7e68cfe8c192a2b672cd7bb579f31147899a7af0e8cf6"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "06-swoop-buddy",
+          "team_name": "Swoop Buddy",
+          "stats": {
+            "page_count": 5,
+            "text_characters": 4377,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 34549,
+            "sha256": "e27a997e7cbfd4281f1845f7b509674de8e7cf1e1a8641ca22ca3b96fbb79743"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "06-swoop-buddy",
+          "team_name": "Swoop Buddy",
+          "stats": {
+            "page_count": 14,
+            "text_characters": 0,
+            "embedded_images": 14,
+            "vector_drawings": 151,
+            "file_size_bytes": 4778274,
+            "sha256": "0647df85503b4c040eb5668d3cc94acb5fee9066fb06f0e7e27eb91475aff4a2"
+          }
+        }
+      ]
+    },
+    {
+      "source_deck_id": "07-wake-up-waste",
+      "source_team_name": "Wake Up Waste",
+      "variants": [
+        {
+          "id": "original",
+          "name": "Original text, visuals, and layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_061_wakeupwaste_102923_1hzahnzo7swninaoescdq6zmucvdl25o8.pdf",
+          "generation": "Unmodified source PDF",
+          "deck_id": "07-wake-up-waste",
+          "team_name": "Wake Up Waste",
+          "stats": {
+            "page_count": 19,
+            "text_characters": 6605,
+            "embedded_images": 576,
+            "vector_drawings": 406,
+            "file_size_bytes": 3102916,
+            "sha256": "6b4a0db98cd3b359faa73688506b5aa90eb1cdd7b866611db0fa944ff63e3dc2"
+          }
+        },
+        {
+          "id": "text_layout",
+          "name": "Text only with spatial layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-text-with-layout.pdf",
+          "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+          "deck_id": "07-wake-up-waste",
+          "team_name": "Wake Up Waste",
+          "stats": {
+            "page_count": 19,
+            "text_characters": 6115,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 122567,
+            "sha256": "c78fe9481656b651970a6c5755e1a421e4582563be851d1e80f872f0dd8c366f"
+          }
+        },
+        {
+          "id": "text_linear",
+          "name": "Linear text without slide layout",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-text-linear.pdf",
+          "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+          "deck_id": "07-wake-up-waste",
+          "team_name": "Wake Up Waste",
+          "stats": {
+            "page_count": 7,
+            "text_characters": 6550,
+            "embedded_images": 0,
+            "vector_drawings": 0,
+            "file_size_bytes": 49846,
+            "sha256": "3616755756ce8c9371355daecf6c7b5094627831e4c9937a5a3bd009404f1589"
+          }
+        },
+        {
+          "id": "visuals_layout",
+          "name": "Visuals with layout and extractable text removed",
+          "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-visuals-with-layout.pdf",
+          "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+          "deck_id": "07-wake-up-waste",
+          "team_name": "Wake Up Waste",
+          "stats": {
+            "page_count": 19,
+            "text_characters": 0,
+            "embedded_images": 19,
+            "vector_drawings": 286,
+            "file_size_bytes": 3539768,
+            "sha256": "ab1f461e0a2ec5f9580ad83211da761329900352769a37e3d405d0ad8234d14e"
+          }
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_winesnappink_-_a8_039_snappink_05092021_1po61bfjv3v3fr88r8iezifnqff-ml6nb.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "stats": {
+        "page_count": 10,
+        "text_characters": 15759,
+        "embedded_images": 2,
+        "vector_drawings": 129,
+        "file_size_bytes": 263336,
+        "sha256": "0cfe2e1692b5def32763a0d72cd6544bf68cce9775f3e52f57e6e5d214734518"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "stats": {
+        "page_count": 10,
+        "text_characters": 15759,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 78065,
+        "sha256": "e7d0b410f845af1adcb3f001c7d2b86dc16afdbb1051ff7bb18bd838fc399b25"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "stats": {
+        "page_count": 8,
+        "text_characters": 15880,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 71095,
+        "sha256": "5ada9691fbf8960ded1cbe7dd89872046a482eab8cfc64597c540229de3cb54c"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/snappink-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "stats": {
+        "page_count": 10,
+        "text_characters": 0,
+        "embedded_images": 10,
+        "vector_drawings": 40,
+        "file_size_bytes": 1889383,
+        "sha256": "3112ef7939db7f41cc255508ae1f6102078cb731c20e67bce01b602e2ab6fc50"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_003_beautybestfriends_102822_15mzk_b-1qcex-9l1bje8apic-x28v64v.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "02-beautybestfriends",
+      "team_name": "BeautyBestFriends",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 7783,
+        "embedded_images": 27,
+        "vector_drawings": 224,
+        "file_size_bytes": 697325,
+        "sha256": "816d007614fae98ded4c47e2698e23c23bd8555bc1ab3d465257df5e18c70a80"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "02-beautybestfriends",
+      "team_name": "BeautyBestFriends",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 7783,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 58503,
+        "sha256": "bdc90979e9957b85b1a6576f689a05431e283f170a9a9a758d1d80884d690bbd"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "02-beautybestfriends",
+      "team_name": "BeautyBestFriends",
+      "stats": {
+        "page_count": 5,
+        "text_characters": 7956,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 45768,
+        "sha256": "892e8324bf8d911f4270f61cad757f9a0c8f4029a82c57c2e26d3b3cfe751d58"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/beautybestfriends-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "02-beautybestfriends",
+      "team_name": "BeautyBestFriends",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 0,
+        "embedded_images": 14,
+        "vector_drawings": 115,
+        "file_size_bytes": 1953820,
+        "sha256": "bdf2483835600c3ac1f0bd3a25973dd57cf8b9be73916b5e262e5acf8912a5ad"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_006_bio_ink_co._ltd._103123_1lapeh5qqjg2zrjzmejjz95grke_sehuo.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "03-bio-ink-co-ltd",
+      "team_name": "Bio ink Co.,Ltd.",
+      "stats": {
+        "page_count": 24,
+        "text_characters": 13492,
+        "embedded_images": 90,
+        "vector_drawings": 3783,
+        "file_size_bytes": 3377804,
+        "sha256": "bf5557825c9cffacc3de07710c216684c08eed3b0839ad574198e93a52a42088"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "03-bio-ink-co-ltd",
+      "team_name": "Bio ink Co.,Ltd.",
+      "stats": {
+        "page_count": 24,
+        "text_characters": 13348,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 84350,
+        "sha256": "1a93cb9b9c422e5867856ff6da4685c451aa096412cb2aec7c014229ce5bcbdd"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "03-bio-ink-co-ltd",
+      "team_name": "Bio ink Co.,Ltd.",
+      "stats": {
+        "page_count": 9,
+        "text_characters": 13717,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 75841,
+        "sha256": "ae908fb830f167f34e672c1c6b5c3e5efc3cb47c8d07913abf8c307dc69b8f0c"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/bio-ink-co-ltd-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "03-bio-ink-co-ltd",
+      "team_name": "Bio ink Co.,Ltd.",
+      "stats": {
+        "page_count": 24,
+        "text_characters": 0,
+        "embedded_images": 24,
+        "vector_drawings": 163,
+        "file_size_bytes": 6173424,
+        "sha256": "b0cfc9661b6719b8d27aaa53f1408517c86b2c71eef541b0267d0338ba9096df"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_035_osseolabs_103123_1ftwy4wdbzo8evm8cwm3uthcuvzdhqxfx.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "04-osseolabs",
+      "team_name": "OsseoLabs",
+      "stats": {
+        "page_count": 27,
+        "text_characters": 18089,
+        "embedded_images": 82,
+        "vector_drawings": 518,
+        "file_size_bytes": 1934263,
+        "sha256": "13d27c84c9d5a99c91169a2d6d5e1484009403d929ebbbb4f252bf04e9386909"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "04-osseolabs",
+      "team_name": "OsseoLabs",
+      "stats": {
+        "page_count": 27,
+        "text_characters": 18070,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 117905,
+        "sha256": "fc7580e52b1fd7c61d655d6781cb213c7c9ef5ed84ae935adc624b6bac8bd4e8"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "04-osseolabs",
+      "team_name": "OsseoLabs",
+      "stats": {
+        "page_count": 12,
+        "text_characters": 18396,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 100954,
+        "sha256": "6492971e510e68301c57ebf23425f0f087f54d2bc57ba59e0a27039d1477c407"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/osseolabs-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "04-osseolabs",
+      "team_name": "OsseoLabs",
+      "stats": {
+        "page_count": 27,
+        "text_characters": 0,
+        "embedded_images": 27,
+        "vector_drawings": 241,
+        "file_size_bytes": 3950863,
+        "sha256": "badd9ffde66bc2a2c01880a280273678c9a4de22277a32a3ea4bda335912d3e6"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_014_futurefund_102923_1meihi09c23ncno18zsqcf2fmcofgsqxf.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "05-futurefund",
+      "team_name": "FutureFund",
+      "stats": {
+        "page_count": 20,
+        "text_characters": 7411,
+        "embedded_images": 71,
+        "vector_drawings": 1979,
+        "file_size_bytes": 11241840,
+        "sha256": "c7336c4d357d38abadac8f907094ded12658cb807dbc1fd85f292c0e180cd782"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "05-futurefund",
+      "team_name": "FutureFund",
+      "stats": {
+        "page_count": 20,
+        "text_characters": 7411,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 83947,
+        "sha256": "1081c5a81d912e315ed0ac6f06ec14288390956199df30048e386d56af93fbf3"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "05-futurefund",
+      "team_name": "FutureFund",
+      "stats": {
+        "page_count": 7,
+        "text_characters": 7662,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 52488,
+        "sha256": "54f27ff078b778537ba2ec64f67f17670bd63caba7c163d405b3742018f66ff1"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/futurefund-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "05-futurefund",
+      "team_name": "FutureFund",
+      "stats": {
+        "page_count": 20,
+        "text_characters": 0,
+        "embedded_images": 20,
+        "vector_drawings": 203,
+        "file_size_bytes": 7048991,
+        "sha256": "c3d19d001413549f76f4487524158e3a68a0c2d074bbf5364d088d9b3c1980a6"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_050_swoop_buddy_102222_1fetccabnwqfcdhsjqz2gh93m62e-zf8p.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "06-swoop-buddy",
+      "team_name": "Swoop Buddy",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 4204,
+        "embedded_images": 43,
+        "vector_drawings": 1717,
+        "file_size_bytes": 18871614,
+        "sha256": "280ca76a2e7536b85f61ad11707d42d40076f92a3f56c74913bfa4c87c6a02ea"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "06-swoop-buddy",
+      "team_name": "Swoop Buddy",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 4204,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 51710,
+        "sha256": "de7a1b06e9054628aad7e68cfe8c192a2b672cd7bb579f31147899a7af0e8cf6"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "06-swoop-buddy",
+      "team_name": "Swoop Buddy",
+      "stats": {
+        "page_count": 5,
+        "text_characters": 4377,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 34549,
+        "sha256": "e27a997e7cbfd4281f1845f7b509674de8e7cf1e1a8641ca22ca3b96fbb79743"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/swoop-buddy-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "06-swoop-buddy",
+      "team_name": "Swoop Buddy",
+      "stats": {
+        "page_count": 14,
+        "text_characters": 0,
+        "embedded_images": 14,
+        "vector_drawings": 151,
+        "file_size_bytes": 4778274,
+        "sha256": "0647df85503b4c040eb5668d3cc94acb5fee9066fb06f0e7e27eb91475aff4a2"
+      }
+    },
+    {
+      "id": "original",
+      "name": "Original text, visuals, and layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_061_wakeupwaste_102923_1hzahnzo7swninaoescdq6zmucvdl25o8.pdf",
+      "generation": "Unmodified source PDF",
+      "deck_id": "07-wake-up-waste",
+      "team_name": "Wake Up Waste",
+      "stats": {
+        "page_count": 19,
+        "text_characters": 6605,
+        "embedded_images": 576,
+        "vector_drawings": 406,
+        "file_size_bytes": 3102916,
+        "sha256": "6b4a0db98cd3b359faa73688506b5aa90eb1cdd7b866611db0fa944ff63e3dc2"
+      }
+    },
+    {
+      "id": "text_layout",
+      "name": "Text only with spatial layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-text-with-layout.pdf",
+      "generation": "Visible text spans redrawn at their source coordinates; images and vector graphics omitted",
+      "deck_id": "07-wake-up-waste",
+      "team_name": "Wake Up Waste",
+      "stats": {
+        "page_count": 19,
+        "text_characters": 6115,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 122567,
+        "sha256": "c78fe9481656b651970a6c5755e1a421e4582563be851d1e80f872f0dd8c366f"
+      }
+    },
+    {
+      "id": "text_linear",
+      "name": "Linear text without slide layout",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-text-linear.pdf",
+      "generation": "Extracted text placed in a single-column reading order with source-slide markers",
+      "deck_id": "07-wake-up-waste",
+      "team_name": "Wake Up Waste",
+      "stats": {
+        "page_count": 7,
+        "text_characters": 6550,
+        "embedded_images": 0,
+        "vector_drawings": 0,
+        "file_size_bytes": 49846,
+        "sha256": "3616755756ce8c9371355daecf6c7b5094627831e4c9937a5a3bd009404f1589"
+      }
+    },
+    {
+      "id": "visuals_layout",
+      "name": "Visuals with layout and extractable text removed",
+      "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/vcdeck/reports/trieval-experiment/pdf-variants/wake-up-waste-visuals-with-layout.pdf",
+      "generation": "Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible",
+      "deck_id": "07-wake-up-waste",
+      "team_name": "Wake Up Waste",
+      "stats": {
+        "page_count": 19,
+        "text_characters": 0,
+        "embedded_images": 19,
+        "vector_drawings": 286,
+        "file_size_bytes": 3539768,
+        "sha256": "ab1f461e0a2ec5f9580ad83211da761329900352769a37e3d405d0ad8234d14e"
+      }
+    }
+  ]
+}

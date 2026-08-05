@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14484,
+  "pair_key": "65291ecf6f1c9597",
+  "analysis": {
+    "overall_change_summary": "The SABLE pitch deck from A5 to A8 maintained the same page count and high readability, but saw a slight reduction in word count from 1930 to 1835. The core message of an AI Marketing and Sales Automation Platform unifying customer data remained consistent. A8's summary explicitly listed the product suite and mentioned demonstrating capabilities through use cases, indicating a slightly more refined and product-focused overview. While the overall structure and key content points were preserved, there was a notable shift in the visual presentation strategy.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Minor rephrasing from 'multiple sources' to 'various platforms' and 'same person' to 'single customer', maintaining the identical core problem statement.",
+      "solution": "A8's solution description became more concise, removing the explicit list of marketing channels and sources, and adding a focus on 'features for customer reach, data connection, analysis, communication, loyalty, and enhanced experiences'.",
+      "customer": "A8 added an explicit goal for targeting B2C high-involvement businesses: 'aiming to help them increase sales through better customer understanding'.",
+      "market": "Minor rephrasing from 'a 4x global growth expectation' to 'the global market expected to grow 4x', and 'showing various sector trends' to 'showing a dynamic landscape, indicating opportunities for marketing automation'.",
+      "business_model": "A8 removed the explicit list of products (CDP, Automation, Loyalty, Analytics, Sense & AI, Search) from the business model summary and added a statement about revenue generation: 'Revenue is generated from these products and services'.",
+      "traction": "Minor rephrasing from 'reports 4 businesses currently paying for its service' to 'has secured 4 paying businesses' and 'valuing the company at' to 'achieved a pre-seed investment valuation of', with the core facts remaining identical.",
+      "competition": "A8 simplified the categorization of Thai Martech Providers from specific categories (e.g., Advertising & Promotion) to a more general 'service area'.",
+      "team": "Minor rephrasing from 'CEO and Founder' to 'the founder' and 'structured teams for' to 'structured organization including... and dedicated', with the team structure remaining identical.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The A8 deck saw a significant reduction in visual elements, with infographics decreasing drastically from 42 to 3, photos from 32 to 14, and decorative photos from 3 to 2. Data tables, charts, and screenshots also saw minor reductions. Conversely, text box cards increased from 47 to 55. This shift resulted in fewer visual-heavy pages (22 to 19) and fewer text-heavy pages (3 to 2), indicating a move towards a more text-card-centric presentation style.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant reduction in infographics and photos, coupled with an increase in text box cards, suggests a deliberate shift in visual communication strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:07.666Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37521,
+  "deck": {
+    "key": "751afd638a29cc7b",
+    "cohort": "4",
+    "team_id": "118",
+    "team_name": "Bio ink Co.,Ltd.",
+    "version": "A5",
+    "file_title": "Team Bio ink Co.,Ltd.-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_bio_ink_co._ltd.-cohort_4-_a5_19fsxzv4avur4glyht_a7tktvi_uaj-0m.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bio ink Co.,Ltd.",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 480,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bio ink Co., Ltd. presents BIO-EXOSOME Series for innovative pet health care, addressing systemic diseases like kidney, liver, and diabetes in pets. Current treatments are costly, long-term, and risky. Their solution is a high-efficiency, safe, and user-friendly exosome product for systemic injection, supported by after-sales service. The business targets veterinarians (B2C) and animal hospital owners (B2B) in Thailand, with a projected TAM of THB 3.31 billion. A 3-year roadmap outlines pre-clinical, clinical studies, and commercialization, with plans for VC fundraising. The team comprises experienced veterinarians and experts in cell technology and finance.",
+    "section_summaries": {
+      "problem": "Many pets in Thailand suffer from systemic diseases like kidney, liver, and diabetes. Current conservative treatments are high-cost, long-life, and pose high risks, burdening both veterinarians and pet owners.",
+      "solution": "Bio ink Co., Ltd. developed BIO EXOSOME Regen-cMSCs-exosome for systemic injection. This easy-to-use product offers high-efficiency and safety for treating degenerative diseases, coming as a lyophilized powder and solvent solution, with after-sales support.",
+      "customer": "The beachhead market includes licensed veterinarians working at animal hospitals and clinics (B2C) and the owners of these facilities (B2B). Veterinarians seek proper, safe, fair-priced, and easy-to-use treatments for incurable diseases.",
+      "market": "Approximately 73% of Thailand's population owns pets. Kidney disease is the most common, with 1.324 million cases. The total addressable market (TAM) for the product is estimated at THB 3.31 billion, based on 50% interest from an internal survey.",
+      "business_model": "The business model involves B2C sales to veterinarians (retail strategy, 50-70% profit, less consistency) and B2B sales to animal hospital owners (wholesale strategy, 30-50% profit, high consistency).",
+      "traction": "A 3-year roadmap includes company incubation, 1.5 years of pre-clinical study (2023-2024), 1 year of clinical study, and registration/commercialization by late 2025. Initial focus is on kidney diseases, followed by liver and diabetes.",
+      "competition": "",
+      "team": "The team includes Asst. Prof. Dr. Chenphop Sawangmake (CEO), Dr. Hiranradh Chaowapalanachoke (CMO), Dr. Watchareewan Rodprasert (CTO), Dr. Steven Dwi Purbantoro (Senior Research Veterinarian), Ms. Anatcha Thongsit (Researcher), and Ms. Kamonchanok Khampa (Financial Officer).",
+      "financials_ask": "The company plans for Round-1 fundraising from Venture Capital (VC) to support its pre-clinical and clinical studies, with a calculated Total Addressable Market (TAM) of THB 3.31 billion."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 9,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck uses a mix of illustrations and photos to convey information. Key visuals include a detailed exosome diagram, a 3-year roadmap, and infographics on pet ownership and disease statistics in Thailand. Team headshots are provided, and product visuals show the exosome vials. Photos of veterinarians with pets illustrate the customer segment.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box cards were counted for distinct, bounded information blocks like the 'Conservative treatment' points and individual team member role descriptions. Illustrations were generally considered decorative unless they directly represented the product or a specific data point."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:52:39.937Z"
+}

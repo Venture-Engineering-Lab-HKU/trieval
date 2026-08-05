@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24209,
+  "deck": {
+    "key": "9356d5b6681ee03d",
+    "cohort": "3",
+    "team_id": "65",
+    "team_name": "EV",
+    "version": "A8",
+    "file_title": "A8_065_EV_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_065_ev_102322_1slhp5z51okjusmhjpinw4ernkvhfemq4.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PROJECT EV",
+    "version": "A8",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2120,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PROJECT EV proposes converting internal combustion engine (ICE) pickup fleets to electric vehicles (EVs) for corporate clients in Thailand. The solution addresses rising fuel costs, carbon taxes, and the lack of EV options for commercial fleets, offering a 2.5-year payback period. The MVP focuses on the Isuzu D-Max Spark Single cab, including charging stations and maintenance. The business model involves a one-time EV conversion fee and a yearly power subscription, targeting a $110M revenue by 2025. The go-to-market strategy includes a website, direct sales, LinkedIn B2B marketing, and industry events, with a fundraising strategy involving bootstrapping and a seed round.",
+    "section_summaries": {
+      "problem": "Corporate fleet owners face increasing operating costs due to rising fuel prices and new carbon taxes. There is also a lack of EV options for commercial pickup fleets, as most EV manufacturers focus on passenger vehicles.",
+      "solution": "The EV Conversion Solution allows corporate fleet owners to convert existing pickup trucks to EVs, bundled with charging stations and fleet maintenance. This saves fuel costs, eliminates carbon tax, and prolongs vehicle life, with a 2.5-year payback period.",
+      "customer": "The beachhead market is corporate pickup fleet operators in Thailand. Decision-making units include end-users (drivers), economic buyers (CEOs/Country Managers concerned with cost reduction and brand), and champions (COOs/CNOs and government agencies promoting Net-Zero Emissions).",
+      "market": "The Total Addressable Market (TAM) for ICE pickups used over 10 years in Thailand is 1.3 million units ($20.8 billion USD). The Serviceable Available Market (SAM) in the EEC is 0.24 million units ($3.84 billion USD), with a Serviceable Obtainable Market (SOM) of 0.1 million units ($1.6 billion USD) with government targets. Earlyvangelists are identified as 10,000 units ($160 million USD).",
+      "business_model": "The business model charges a one-time EV conversion fee of $16,000 per vehicle and a yearly power subscription fee of $2,300 per vehicle. Targeting 5,000 units (50% of pickups for fleet operators in EEC with government target), the projected revenue for 2023-2025 is $110 million.",
+      "traction": "The go-to-market strategy includes a website for lead generation, a direct sales team with existing corporate relationships (Thailand Post, BETAGRO, PT showing interest in POC), LinkedIn B2B marketing, and industry events/press in partnership with government and academic bodies. Launching periods are December 2022 for digital channels and January 2023 for events.",
+      "competition": "The competitive landscape shows PROJECT EV positioned in the 'For Logistic' and 'Convert old vehicles' quadrant. Competitors like Panus, CTV CHO, and Energy Absolute are either building new vehicles or focusing on passenger use, or lack regulatory approval for EV conversion services.",
+      "team": "The team consists of Pariwat Wongsamran (CEO & CTO) with an engineering background in embedded systems, Nattapan Thanomsat (Technology Advisor) who is an expert in EV conversion technologies, and Pariphat Buranasin (Policy Advisor) who specializes in industrial policy and government incentives for EVs.",
+      "financials_ask": "The fundraising strategy includes bootstrapping with $300K for months 1-12 to set up a workshop, develop MVP, and secure initial deals. A seed round of $1M is planned for months 13-24 to scale operations, secure components, and develop battery technology. Strategic investors are sought for technology, EV infrastructure, and financing support."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 6,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features a competitive landscape matrix, four bubble charts illustrating market size, and a simple business model flow diagram. Product photos of pickup trucks are shown on pages 1 and 4, while team headshots are on page 16. Several pages display collections of corporate and partner logos, serving as visual evidence for beachhead markets and strategic alliances.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Beachhead market logos are counted as one infographic on page 1, despite being repeated on pages 8 and 12. Partner logos on page 14 are counted as a separate infographic. Company logos on the competitive landscape are not counted as photos or infographics, but are part of the matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:47.994Z"
+}

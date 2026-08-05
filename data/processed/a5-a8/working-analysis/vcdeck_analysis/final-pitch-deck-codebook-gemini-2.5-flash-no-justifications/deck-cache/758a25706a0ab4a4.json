@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 46029,
+  "deck": {
+    "key": "758a25706a0ab4a4",
+    "cohort": "1",
+    "team_id": "11",
+    "team_name": "Goconnext",
+    "version": "A8",
+    "file_title": "[x] - Sittha_Sriaroonnirun - A8_011_Goconnext_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_sittha_sriaroonnirun_-_a8_011_goconnext_090521_1nufnh9rtciqdwnnt4guvzzneeeyq3jnm.pdf",
+    "page_count": "131",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "IT Hero",
+    "version": "A8",
+    "page_count_observed": 131,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "medium",
+      "estimated_total_words": 22000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "IT Hero presents an IT MA Outsourcing Service and Application Platform designed to solve IT problems for SMEs. The platform connects IT experts to provide remote and onsite support, aiming to reduce IT costs and provide comprehensive IT solutions. The market analysis identifies a significant opportunity in Thailand, targeting SMEs in capital and industrial cities. The business model includes various revenue streams like contract services, case-by-case support, and IT project solutions. The team has extensive experience in IT services and application development, and the fundraising strategy outlines a plan to secure seed funding and Series A investment.",
+    "section_summaries": {
+      "problem": "SMEs face numerous IT problems, a shortage of skilled IT workforce, and high costs associated with hiring full-time IT staff. Existing solutions are often inadequate or too expensive, leading to business owners and employees struggling with IT issues.",
+      "solution": "IT Hero offers an IT MA Outsourcing Service via a central application platform, acting as an outsourced IT department for SMEs. It provides free remote support, case-by-case onsite service, and contract services, connecting SMEs with a network of IT professionals for hardware, software, network, security, and data policy issues.",
+      "customer": "The target customers are Small and Medium Businesses (SMEs) in capital and industrial districts, particularly those with 10-300 employees and revenues between 30-1,000 million baht/year. Customer personas include 'Peter' (SME Owner) who seeks to focus on core business, save IT costs, and get fast support, and 'Susan' (SME Employee) who needs quick and reliable IT problem-solving.",
+      "market": "The total addressable market (TAM) in Thailand is estimated at 3,042,670 SMEs, with a potential value of 54,768 million baht/year for IT staff costs. IT Hero targets 23,445 SMEs in its starter phase, aiming for 1,000 million baht/year. The market shows high growth potential due to IT workforce shortages and increasing IT adoption by SMEs.",
+      "business_model": "The revenue model is diversified, with 25% from Service Contracts, 20% from Case by Case services, 15% from Subscription Services, 15% from IT Project Solutions, 10% from Creative Development, 5% from Gap Profit (vendors), 5% from Government Subsidies, and 3% from Donations. The sales process involves digital and SME sales teams for one-time and contract customers.",
+      "traction": "IT Hero projects significant revenue growth, aiming for 1,000 million baht per year within 10 years, with a 6-year payback period. Customer acquisition cost (CAC) is 8,073 Baht/Customer, and customer lifetime value (LTV) ranges from 365,400 (contract only) to 752,250 (contract + other services), indicating strong LTV/CAC ratios of 45x to 93x.",
+      "competition": "Direct competitors are currently non-existent as no other platform offers the same comprehensive service. Indirect competitors include IT Maintenance Service Companies, IT Service Providers, System Integrators, large computer equipment distributors, general computer repair shops, and freelancers. IT Hero plans to consider strategic alliances with indirect competitors for expansion.",
+      "team": "The team comprises experienced professionals: PUI (CEO), TOEI (CFO), TOP (CMO), GOLF (COO), TOR (CTO), LIT (CPO), TON (Head of Programming), and BAY (Head of Experience). The team has over 10 years of experience in IT outsourcing and solution services for SMEs and 5 years in application development for government and large organizations.",
+      "financials_ask": "The total investment capital required is 58 million baht for a 2-year operation. Funding sources are planned from GOCONNEXT (50%), Venture Capital (30%), Partners (10%), Strategic Partners (5%), and Government (5%). The company values itself at 200M Baht, seeking 60M Baht from VCs for 30% sharing, with a maximum of 19% per investor and not more than 5 VCs.",
+      "empty_sections": []
+    },
+    "totals": {
+      "data_table_count": 10,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 6,
+      "screenshot_count": 63,
+      "photo_count": 35,
+      "decorative_photo_count": 131,
+      "diagram_flow_count": 19,
+      "infographic_count": 31,
+      "text_box_card_count": 370,
+      "visual_heavy_page_count": 80,
+      "text_heavy_page_count": 26
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the user interface for remote, onsite, and contract services. Infographics are extensively used to explain complex concepts like market segmentation, customer personas, revenue streams, and marketing strategies. Several data tables and charts illustrate financial forecasts, market size calculations, and LTV/CAC analysis. The consistent use of the IT Hero logo and brand colors across all visuals reinforces brand identity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes background gradients present on almost every page. Text box card count includes structured bulleted lists and numbered points that are visually distinct and bounded."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:55:21.063Z"
+}

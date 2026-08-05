@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32289,
+  "deck": {
+    "key": "a386ed5f7d061a99",
+    "cohort": "4",
+    "team_id": "127",
+    "team_name": "Geerang",
+    "version": "A8",
+    "file_title": "Team Geerang-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_geerang-cohort_4-_a8_2_1w1zogq5mlu6gnwvc4wostucdl3o8kerf.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "medium",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Geerang offers a comprehensive HR management solution, GeeHRM and GeePayroll, targeting owners, HR teams, and specialists in Thailand. The platform addresses pain points like hidden payroll information, lack of executive overview, and fragmented HR systems. Geerang's solution includes modules for HRM, HRD, Payroll, and Engagement, emphasizing efficiency and employee self-service. The market opportunity in Thailand is significant, with Geerang highlighting its faster implementation and integrated approach compared to competitors. The revenue model includes various fees and a freemium option, with fundraising strategies outlined to support growth.",
+    "section_summaries": {
+      "problem": "The problem section highlights pain points such as payroll opacity, lack of executive oversight, inadequate employee self-service, high compensation issues, and the difficulty of integrating disparate HR systems.",
+      "solution": "Geerang's solution, 'MY SOLUTION', is presented through four modules: Support HRM, Support HRD, Support Payroll, and Support Engagement, each offering multiple features like real-time notifications, smart calendars, automated payroll, KPI support, and employee relationship tools.",
+      "customer": "Customer targets are defined as Owners/CPOs, HR Teams, and Dealers/HR Specialists. Three detailed personas (Jitbandit Kruitniyom, Jareewan Kamol, Siwapat KaewManorom) are provided, along with target customer groups identified on Facebook and Line with member counts.",
+      "market": "The total addressable market in Thailand includes 3.2 million active companies and 44 million employees, with a market size of 1,000 million USD and a 95% market opportunity.",
+      "business_model": "The revenue model includes registered fees, sponsor fees, recruit credit fees, purchase insurance/product fees, payment gateway fees, training fees, and government project fees, with an estimated annual sale chance of 100M USD. A freemium model for micro SMEs (under 5 employees) is also mentioned, alongside advisory and event creator services.",
+      "traction": "Traction is indicated by marketing channels (Facebook, Tiktok, Exhibition) and campaigns showcasing the solution's features. The presence and member counts in various HR-focused Facebook groups and Line groups are presented as evidence of target customer reach.",
+      "competition": "Geerang compares GeeHRM to 'The Others' by emphasizing its 20x faster implementation (1-4 weeks vs. 8-50 weeks), total solution approach, cloud service, less complex structure, automated organization chart, and reasonable cost. Key competitors like Humanica, Tiger Soft, Bplus, and Empeo are also listed.",
+      "team": "The marketing team is introduced, consisting of G. (Business Head), FoammY (Contractor), and BIZ BOY (Marketing Outsource). Contact information for Songklod Vimolrattana is also provided.",
+      "financials_ask": "The fundraising strategy outlines methods such as participating in startup support events (Hacking by CVC), applying for government funds, pitching to investors, utilizing fundraising web platforms, and engaging with commercial bank startup programs (BE IBE)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 15,
+      "photo_count": 7,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 1,
+      "infographic_count": 16,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics that combine icons, text, and product screenshots to explain features across HRM, HRD, Payroll, and Engagement modules. A pie chart illustrates market opportunity. Customer personas are presented in a structured table with headshots. Screenshots of Facebook and Line groups demonstrate target customer engagement. The fundraising strategy and marketing channels are also depicted using icon-based infographics.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Infographics on pages 3 and 8 were counted as individual infographics for each module, and the embedded phone UIs were counted as screenshots. Text boxes on page 4 and 12 were counted as text_box_card_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:56:03.334Z"
+}

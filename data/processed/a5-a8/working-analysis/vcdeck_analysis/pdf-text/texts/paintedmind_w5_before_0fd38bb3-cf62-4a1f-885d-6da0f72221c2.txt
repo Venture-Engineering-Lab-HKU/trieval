@@ -1,0 +1,331 @@
+1.Pitching video via  painted mind.wellbeing channel
+2. Pitch deck attached in this file
+Assignment week 5
+https://www.youtube.com/watch?v=XBg6O_NcfpQ
+
+- The online creative space for mental wellbeing -
+
+Problem statements
+Most cases
+go undetected
+and untreated.
+>20%
+of the Thai population has struggled with some type
+of mental illness*. But only 3 million went to hospital
+& only 1 million get regular treatment
+Stress
+from work
+is a major cause of mental illness among urban
+population. mental wellbeing in workplace
+increasingly received resource and attention from
+the higher level executives.
+half of all mental health conditions start
+by the age of 15 but
+COVID-19
+was affecting the mental health of
+more than 7 in 10 children and
+young people in Thailand, causing
+stress, worry and anxiety.
+*Includes all mental-related symptoms
+
+Expression Therapy such as
+Online drawing gamification
+Creation Therapy such as Craft
+and kit set
+Focused Therapy
+Cheer-up and stress-dealing
+contents
+
+Mental Evaluation &
+Personality test via
+questionnaire, AI and Smart
+device to understand the
+current mental stage of user
+Monitoring feature to regularly
+monitor mental wellbeing via smart
+devices, incorporating AI, chatbot,
+and online diary
+Virtual Exhibition
+Solutions
+Mental Examination
+Mental Therapy
+Mental Prevention
+Passive methodActive method
+
+Product Prototype
+Passive methodActive method
+Mental Examination
+Mental TherapyMental Prevention
+
+https://www.who.int/mental_health/evidence/atlas/profiles-2017/THA.pdf?ua=1
+Art therapy market
+2,265 million THB
+(2,265,057,315 THB)
+Mental health market
+3,191 million  THB
+(3,191,205,248 THB)
+every level of mental-related
+symptoms ranged from mild
+to severe. Also cover non-
+reported individuals who seek
+for art relaxation activities.
+Market validation
+In Thailand (per year)
+Budget allocated to each hospital according
+to its number of registered patients (THB).
+Market
+growth
+Target
+
+Individual
+A broad spectrum of people who engage  or interested in art
+with/without skills e.g. mom and kid, burn out staff
+Beachhead market:  Women at age between 25-60 years old in large
+cities of  Thailand
+Corporate
+Human resource are the most important asset of the company.
+Positive mood and good vibes enhace work efficacy and idea generation
+.
+Disease associated person
+Patients with chronic disease suffer from symptoms  as well
+as treatment strategies. Art therapy help them to less
+concentrate in painfulness and free their mind.
+Early phase
+Later phase
+Target group and market segment
+
+Profile
+Name : Lita
+Gender : Female
+Age : 35 years old
+Occupation : Does not work since she has cancer!
+Income : Monthly support from family and life insurance
+Family : Single
+Education : Bachelor degree
+Goal/Motivation
+She wants to be happy despite being in the worst situation.
+She wants to do something that motivates and relief stress.
+Frustration
+She has a lot of free time, She lost her life goal and feel depress
+with her life journey. She also feels stressful with her cancer condition.
+Lifestyle
+Stay at home and go to hospital time to time
+Profile
+Name : Linda
+Gender : Female
+Age : 27 years old
+Occupation : Office worker (First Jobber) -Work for 3 years
+Income : >30K THB
+Family : Single
+Education : Bachelor degree from Top university
+Goal/Motivation
+ Wants to be successful in her career
+but does not really sure that she is on the right track.
+Frustration
+Stress at workplace
+and feeling burnout. Occasionally
+compare herself with her friends
+Lifestyle
+Prefers sustainable product.
+Work-Home on weekday,
+love to learn new things, Introvert
+Target persona
+1
+2
+
+Business Model
+Key Partners
+Psychologist
+Art Therapist
+Press and Media
+Art workshop
+Art Exhibition
+Giftshop
+
+Unique Value
+Proposition
+Online creative
+therapy for mental
+wellbeing
+Higher engagement
+than existing services
+Positive Community
+Personalised services
+via advanced
+technology
+Customer
+ Segments
+Office workers
+Women (25-60 yrs)
+Interested in art and
+mental wellbeing
+ >15 years old with
+Anxious and stressed
+Key activities
+ Craft set design.
+Software development.
+IT operation
+Marketing &
+Promotions
+Content creation
+
+Key Resource
+Content and agreement
+Software
+People/Employee
+Customer
+relationships
+Tips, Guided
+sessions,
+Customization,
+information on related
+events.
+Channels
+Website&Application
+Social Media
+Facebook group
+Giftshop/Workshop
+Cost Structure
+Hiring employees & Engineer, Marketing, Software
+development & IT infrastructure, Content & Product
+curation, Operation and Customer service
+Revenue Streams
+Passive method
+Freemium for standard package
+Subscription for personalised package (monthly or yearly)
+Active method
+Sale of craft set
+Business development
+partner
+
+Our product and services are alternative
+treatment with art based for the
+advantages in emotional expression and
+creativity . We also offer interactive service
+and community focus
+Products/services differentiation
+Our team combines member with  a
+variety of backgrounds ranking from
+Medical care, Art, Sustainability, and
+Innovation. We also value partnerships
+(eg. with Art theraphist, artist, event
+organiser)
+Team/ Partnership
+Our platform is designed to be user friendly,
+both UI and UX. The activities are also easy to
+practice (take only 10-15 mins). Our platform
+creates more engagement  through interactive
+services and community.
+Ease of use/ user engagement
+Our services cover all the emotional cycle
+from mental evaluation, therapy and
+prevention. We use O2O strategy connecting
+both online and offline service together
+Covering the whole emotional cycle
+Competitive Advantage
+
+Not Platform
+(Offline)
+Platform
+(Online)
+Art focus
+Health focus
+Art Exhibition/
+workshop/Class
+Art/Drawing Application
+Craftset
+Meditation/Sleep/Stress release App
+Psychiatry
+Online mental therapy
+Offline Mental therapy
+PAINTED MINDPAINTED MINDPAINTED MIND
+Competitors Analysis
+
+Painted mind journey
+Beach head
+identification
+Prototype testing
+(Interview)
+Social media
+campaign testing
+Iterate
+Mentoring
+Mentoring
+Interview more !!
+We are here
+
+Idea testing
+Active relationship Passive relationship
+Interview results (N=20)
+Social media
+campaign testing
+People with stress:
+prefer passive method which are
+mental evaluation and prevention.
+People without stress:
+prefer active method which is art
+therapy. They do and consume art in
+leisure time
+
+Minimum viable product (MVP)
+Virtual art exhibition
+ Painted mind provides art for everyone through virtual
+environment to maintain their mental-wellbeing  via multiple
+social media platforms.
+
+Contents
+- Encouraging and discovering your feeling
+- Relaxing space
++ with artworks presentation
+
+Channels
+ - Virtual exhibition platform (eg. artsteps)
+- Social media platform (eg. Facebook and Instagram)
+
+Future roadmap
+Co-organize art therapy
+workshop with artist partners
+Co-organize events/ exhibition
+with artist partners
+Expand target user to more specific
+group eg. children, student, mother
+with postpartum depression,
+menopause
+Offer art therapy course/ package
+to the corporate partners
+Mobile application
+development served as a
+community platform
+Set up wellness centre as a space
+for art therapy community
+Extend product line to other
+alternative therapy such as music,
+photograph, drama, physical
+
+Boonchanit W.
+Marketing  development
+
+Sustainable lifestyles | Marketing | Art & Design
+
+Nirada V.
+Business development
+
+Finanance | Art | Innovation
+
+Painted mind team
+Lapasrada P.
+Product development
+
+Medical research | Food | Craft
+
+Contact us
+We're ready to answer your questions.
+Email
+Paintedmind.wellbeing@gmail.com
+Website
+www.paintedmind.online
+Phone number
+ +6681-881-2266
+
+- The online creative space for mental wellbeing
+and discovering your inside -

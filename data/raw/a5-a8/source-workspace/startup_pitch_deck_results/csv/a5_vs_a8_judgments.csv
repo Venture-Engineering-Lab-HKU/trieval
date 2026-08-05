@@ -1,0 +1,51 @@
+﻿team_name,comparison_question,answer_yes_no_unclear,explanation
+Highskill,Did targeted users change?,yes,"A5 focuses mainly on parents and tutors; A8 broadens and segments users into learners/parents, students, tutors, and teachers, with a broader parent age/school range (A5 pp.4-6; A8 p.2)."
+Highskill,Did identified user needs change?,yes,"A5 gives general needs. A8 adds detailed parent and tutor pain-point categories: Thai educational system failure, prices, inflexibility, impersonality, connection, support, financial problems, and schedule inflexibility (A8 pp.3, 5)."
+Highskill,Did narrative style in explaining user needs change?,yes,A8 shifts from simple problem/persona slides to survey- and segment-based explanation.
+Highskill,Did existing solution or competitor framing change?,yes,A8 adds richer competitor matrices and feature-by-feature comparisons (A8 pp.16-19).
+Highskill,Did proposed solution change?,no,"The core tutor-matching application remains the same, but A8 explains more features."
+Highskill,Did solution demo quality improve?,yes,A8 has clearer solution pages for parents and tutors plus more positioning and GTM context.
+Highskill,Did overall aesthetics improve?,yes,A8 preserves the polished design and adds more structured layouts.
+Highskill,Did roadmap or future development change?,no,The expansion/decentralization/develop-skill roadmap is essentially the same (A5 p.13; A8 p.24).
+Highskill,Did business logic improve?,yes,"A8 better connects customer pain, solution features, traction, competition, and GTM."
+Highskill,Did quantitative evidence-supported claims increase or improve?,yes,A8 adds survey/customer and tutor-base claims plus traction claims not in A5.
+Lenkila,Did targeted users change?,no,"The same ecosystem remains: stadiums, sports enthusiasts/players, and sports managers. A8 clarifies rather than replaces them."
+Lenkila,Did identified user needs change?,yes,"A8 adds COVID/post-COVID effects, booking-channel problems, lack of central data, no-shows, and manager needs (A8 pp.1, 4, 14)."
+Lenkila,Did narrative style in explaining user needs change?,yes,"A8 adds an executive-summary narrative and research framing, while A5 is more visual and concise."
+Lenkila,Did existing solution or competitor framing change?,yes,"A8 adds alternative existing solutions and direct competitor/landscape slides (pp.5, 8-9)."
+Lenkila,Did proposed solution change?,no,The online booking marketplace remains the core solution.
+Lenkila,Did solution demo quality improve?,unclear,"A8 adds feedback and context, but product screenshots are largely the same."
+Lenkila,Did overall aesthetics improve?,yes,"A8 adds structure and more complete business slides, though the executive summary is dense."
+Lenkila,Did roadmap or future development change?,yes,A8 adds a fundraising strategy from pre-seed to seed (p.21).
+Lenkila,Did business logic improve?,yes,"A8 adds competitive, persona, validation, revenue-example, and fundraising logic."
+Lenkila,Did quantitative evidence-supported claims increase or improve?,yes,"A8 adds Kano-questionnaire data, more explicit revenue examples, and improved beta user count."
+Fynspace / Team DC Globe,Did targeted users change?,yes,"A5 targets artists, bidders, and collectors; A8 changes this to young artists, art lovers, and collectors and adds beachhead personas (A5 p.24; A8 pp.24-26)."
+Fynspace / Team DC Globe,Did identified user needs change?,yes,"A8 adds explicit needs around Instagram/social discovery, young artist exposure, ranking, and process viewing (pp.25-28)."
+Fynspace / Team DC Globe,Did narrative style in explaining user needs change?,yes,"The problem slide is the same, but A8 adds persona and UVP slides to explain needs more concretely."
+Fynspace / Team DC Globe,Did existing solution or competitor framing change?,no,The named competitors and platform comparison are essentially the same.
+Fynspace / Team DC Globe,Did proposed solution change?,no,The auction/community solution is unchanged; A8 adds value-proposition language.
+Fynspace / Team DC Globe,Did solution demo quality improve?,no,The same product screenshot sequence appears; no clearer demo flow is added.
+Fynspace / Team DC Globe,Did overall aesthetics improve?,unclear,Core design is unchanged; new A8 slides add content but are visually plainer.
+Fynspace / Team DC Globe,Did roadmap or future development change?,no,Geographic expansion remains; no new product roadmap is stated.
+Fynspace / Team DC Globe,Did business logic improve?,yes,"A8 adds beachhead targeting, UVP, and marketing strategy, improving go-to-market logic."
+Fynspace / Team DC Globe,Did quantitative evidence-supported claims increase or improve?,yes,A8 retains A5 evidence and adds persona-related quantitative claims.
+Jaitalad,Did targeted users change?,yes,"A5 lists buyers, sellers, riders broadly; A8 narrows emphasis toward sellers in fresh-food markets and riders with vehicles, especially around credit/EV loans (A5 pp.2-6; A8 pp.18, 23, 26)."
+Jaitalad,Did identified user needs change?,yes,"A8 shifts from general buyer/seller/rider pains toward credit access, registration, market adoption, and EV vehicle financing."
+Jaitalad,Did narrative style in explaining user needs change?,yes,A8 uses prompt/question divider slides and explanatory paragraphs rather than the concise visual style of A5.
+Jaitalad,Did existing solution or competitor framing change?,no,Competitor framing is mostly carried over from A5.
+Jaitalad,Did proposed solution change?,yes,"The core apps remain, but A8 expands and emphasizes Jaitalad Credit, EV motorcycle loans, EV TukTuk campaign, and franchise/partner revenue."
+Jaitalad,Did solution demo quality improve?,unclear,"A8 adds marketing/adoption visuals, but still does not show a detailed app flow."
+Jaitalad,Did overall aesthetics improve?,no,A8 is more complete but visually less polished because of many plain text/question slides.
+Jaitalad,Did roadmap or future development change?,yes,"A8 adds fundraising partners, investor support, use of funds, and EV loan campaign details."
+Jaitalad,Did business logic improve?,yes,"A8 adds revenue model, GTM, fundraising, and use-of-funds logic."
+Jaitalad,Did quantitative evidence-supported claims increase or improve?,yes,"A8 adds revenue, loan, campaign, partner, and use-of-funds numbers, although it reduces A5’s market-validation slide."
+GSF Robotics AI / RoboPark,Did targeted users change?,yes,"A5 emphasizes parents and individual users; A8 emphasizes schools and 20-student summer/semester cohorts (A5 pp.7, 11, 17; A8 pp.14, 17-19)."
+GSF Robotics AI / RoboPark,Did identified user needs change?,yes,"A5 has broad, vague problem words; A8 states lack of knowledge, expensive hardware, hard access, and labor shortage/robot adoption (A8 pp.3-4)."
+GSF Robotics AI / RoboPark,Did narrative style in explaining user needs change?,yes,"A8 is more concise and problem-driven, while A5 is scattered and backup-heavy."
+GSF Robotics AI / RoboPark,Did existing solution or competitor framing change?,yes,A5 uses a feature-comparison table; A8 uses a positioning map of traditional/simulation e-learning and solo/social axes.
+GSF Robotics AI / RoboPark,Did proposed solution change?,yes,"The product remains RoboPark, but the business packaging shifts from individual/parent subscriptions to school-based summer/semester offerings."
+GSF Robotics AI / RoboPark,Did solution demo quality improve?,yes,"A8’s main product feature slides are clearer, although A5 had more raw demo/prototype backup."
+GSF Robotics AI / RoboPark,Did overall aesthetics improve?,yes,"A8 is shorter, cleaner, and more consistent."
+GSF Robotics AI / RoboPark,Did roadmap or future development change?,yes,A8 replaces many A5 backup timelines with a simpler school-connection and monthly-active-user projection.
+GSF Robotics AI / RoboPark,Did business logic improve?,yes,"A8 provides clearer problem, product, school GTM, package pricing, and projection."
+GSF Robotics AI / RoboPark,Did quantitative evidence-supported claims increase or improve?,no,"A8 is cleaner but removes A5’s beachhead click data, TAM/SAM/SOM slide, monthly-subscription projections, and detailed traction timelines."

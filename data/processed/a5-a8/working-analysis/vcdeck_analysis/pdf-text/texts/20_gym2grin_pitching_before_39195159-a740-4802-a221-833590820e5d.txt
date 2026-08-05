@@ -1,0 +1,258 @@
+Gamified exercises for swallowing and communication —
+Anyone, Anytime, Anywhere
+Presented by :
+Joana Liu, Prof. Karen Chan
+
+Ageing population
+Muscle decline
+Medical
+conditions
+Swallowing needs
+Communication needs
+Long
+waiting time
+High costs
+Poor
+adherence
+
+Users
+exercise
+App
+captures
+data
+Real-time
+feedback
+Data
+Sync
+Data
+storage
+Model
+training
+App
+update
+
+Swallowing Gym
+吞嚥健身室
+Birdie’s Adventure
+飛鳥歷奇
+Launched on
+19 August, 2023
+# of downloads (till 12 Feb, 2026):
+3370
+Launched on
+20 May, 2025
+# of downloads (till 12 Feb, 2026):
+480
+
+Practisingwith gamified exercises is really interesting.
+I have more motivation for home practice
+It would be more suitable for elderly
+if there are more traditional food items.
+Percentage of game-based groups
+with 100%+ exercise adherence
+Nasopharyngeal
+cancer survivors
+Cognitively
+healthy adults
+Cognitively
+impaired adults
+
+Individual users
+Speech therapists
+Institutions
+
+VitalStim®
+Constant
+Therapy
+Cuespeak
+HKD98/mo
+£15/mo
+~HKD150/mo
+USD24.99/mo
+~HKD195/mo
+HKD15k-24k
+/device
+
+Assume 5% adopt
+paid subscription
+Annual revenue
+from individual users:
+30000 users x $98 x 12 mo
+≈HKD3.53 million
+34% in 65+ population
+≈600k
+Individuals with
+swallowing or
+communication needs
+
+Free features:
+•Free access to 2 games
+•Default difficulty levels
+Premium benefits:
+•Full access to all gamified exercises
+•Personalized exercise plan
+•Automatic practice log
+•Automated difficulty levels
+98/mo
+Premium benefits:
+•Premium benefits of individual user
+•Clinician dashboards
+•Up to 5 patients
+•Automatic session log
+•Session summary
+498/mo
+Premium benefits:
+•Multiple patient and clinician access
+with premium benefits
+•Every 10 users as one unit
+•Training workshops
+Custom
+Pricing
+Freemium Model
+
+Individual users
+•Greater accessibility
+•Free core features before subscription
+•Affordable and customizable home practice
+with progress tracking
+Speech-Language Pathologists
+•Streamlined workflow
+•Enhanced patient engagement
+Institutions
+•Cost-effective scaling
+•Bulk licensing and centralized management
+•Standardized protocol across teams
+•consistent service delivery and evaluation
+•Improve resource allocation
+•Reduces patients’ wait time and staff
+workload
+Business-to-customer
+(Primary)
+Business-to-business
+(Secondary)
+
+1
+st
+year2
+nd
+year3
+rd
+year
+ScaleHong Kong
+Hong Kong +
+selected Asia regions
+Asia + selected
+international regions
+Expenses
+•Product development
+•Marketing
+•Staffing
+•IT hosting
+•Business registration &
+auditing
+•Miscellaneous
+50,000
+10,000
+30,000
+4,000
+3,000
+3,000
+65,000
+20,000
+60,000
+10,000
+10,000
+10,000
+80,000
+50,000
+100,000
+15,000
+15,000
+15,000
+Budget100,000175,000275,000
+Users
+•Individuals (HKD98/mo)
+•SLPs (HKD498/mo)
+•Institutions (HKD2000/mo)
+100
+20
+2
+300
+50
+5
+600
+100
+12
+Revenues285,120771,6001,591,200
+Net profit (HKD)185,120596,6001,361,200
+
+Business
+Development
+Technology
+Development
+Finance
+Planning
+Research
+
+Ms. Joana Liu
+PhD Candidate,
+Swallowing Research Laboratory,
+HKU
+Speech-Language Pathologist
+Ms.JoanaLiuiscurrentlya3
+rd
+yearPhDcandidate.Her
+researchfocusesonapplying
+facerecognitiontechnologyin
+swallowingassessmentand
+gamificationofswallowingand
+communicationexercises.
+SwallowingGymwasher
+bachelor’sfinalyearproject.
+Dr. Alan Wong
+EdD, EDUHK
+MA (IT in Education), CUHK
+BA (Creative Media), CityUHK
+Dr.AlanWongwasalearning
+designerandlectureratThe
+HKU.Hisresearchcenteredon
+theinnovativeapplicationsof
+machinelearningineducation,
+game-basedlearning,andthe
+strategicintegrationofITto
+enhancelearningandteaching.
+Gadget of Life
+IT consultant company
+GadgetofLifespecializesin
+providingtechnological
+solutionsfortheeducation
+sector.Proudlyserving:The
+UniversityofHongKong(HKU),
+HongKongBaptistUniversity
+(HKBU),EducationalPublishing
+HouseLimited,Grwth,and
+DustyKid.
+Prof. Karen Chan
+Director, Swallowing Research
+Laboratory, HKU
+Associate Professor,
+Speech-Language Pathologist
+Prof.Chanisanexperienced
+researcherandclinicianinthe
+fieldofswallowingdisorders.
+Herresearchinterestfocuseson
+innovativeswallowing
+managementsolutionsfor
+adultsandtheircarersand
+promotingpreventive
+swallowingexercisesforall.
+Advisor
+Industry Partner
+FounderFounder
+Gamified exercises for swallowing and communication —
+Anyone, Anytime, Anywhere
+
+Thank you
+for your attention
+Gamified exercises for swallowing and communication —
+Anyone, Anytime, Anywhere

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37804,
+  "deck": {
+    "key": "8f8cdf4d3c34c76d",
+    "cohort": "3",
+    "team_id": "33",
+    "team_name": "Mooz",
+    "version": "A8",
+    "file_title": "A8_033_Mooz_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_033_mooz_231022_1dh37lh_v8vzik7skyniedljapu6jkyhd.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MOOZ",
+    "version": "A8",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Mooz addresses the problem of time-consuming trip planning due to extensive research and lack of ideas, targeting people who love to travel and see new things. Their solution is a platform that allows users to customize trips from shared itineraries, saving planning time. The business model relies on commissions from bookings and advertising, with incentives for content creators. Mooz positions itself in the travel technology market, showing revenue projections and a fundraising ask for hiring, marketing, and server costs. The team consists of individuals with backgrounds in business development, fullstack development, UX/UI design, and key account management.",
+    "section_summaries": {
+      "problem": "Travelers waste time researching and gathering information, struggle with destination ideas, and find it difficult to plan a trip quickly. The root cause is people over-planning to handle potential unsatisfied situations, with concerns ranging from pets to trip mates and seasonal events.",
+      "solution": "Mooz offers a platform that aggregates a large number of itineraries, matches them to user preferences, and provides options to easily customize and reserve destinations. This aims to save planning time and allow users to design their own trips.",
+      "customer": "The target customers are people around the world who love to travel and experience new things. The beachhead market is defined as Thai Gen Z/Gen Y who love to travel in groups with special needs, for more than one day, in upcountry regions.",
+      "market": "The global travel technology market was estimated at $9872.3 Million in 2022, projected to grow to $13,960 Million by 2028 with a CAGR of 6.0%. The Travel & Tourism Thailand market is forecast at $2,552 Million in 2022, expected to reach $3,902 Million by 2026 with an 11.20% CAGR.",
+      "business_model": "Mooz generates revenue through a 10% commission from hotel and transport booking transactions, advertising opportunities for companies, and a 3% commission paid back to creators who share trips on the platform.",
+      "traction": "Over 90% of interviewees expressed love for the Mooz solution. A 3-year revenue projection shows significant growth, reaching over 100,000,000 Baht by 2025Q4.",
+      "competition": "The deck identifies existing travel apps like Polarsteps, Wanderlog, TripNiceDay, and Tripit. Mooz positions itself in a brand positioning matrix as offering less planning time and flexible user power, differentiating from competitors.",
+      "team": "The team comprises Anon Saelee (Business development), Sorawit Sakarin (Fullstack developer), Pumitin Pinthongpun (UX/UI Designer), and Dulpreedee Komolvanich (Key account manager), each with relevant experience and backgrounds.",
+      "financials_ask": "The estimated fundraising for 1 year is 8,932,000 Baht for 2023. This capital will be allocated primarily to hiring (85% for IT and marketing personnel), marketing (12% for online ads and SEO), and server costs (3% for data rental and system operation). Monthly social media and search ad budgets are detailed."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 5,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 6,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. App screenshots on page 4 demonstrate the product's functionality, while a 2x2 brand positioning matrix on page 10 clearly places Mooz relative to competitors. Financial projections are presented with a revenue growth chart on page 21 and a pie chart on page 22 detailing fundraising allocation. The team is introduced with professional headshots on page 23. Infographics and diagrams are used throughout to explain the business model, market segmentation, go-to-market strategy, and marketing funnel.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos of competitors on page 9 were not counted as photos. The pie chart on page 22 was counted as both a chart and part of an infographic due to its integrated presentation with text explanations."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:10.991Z"
+}

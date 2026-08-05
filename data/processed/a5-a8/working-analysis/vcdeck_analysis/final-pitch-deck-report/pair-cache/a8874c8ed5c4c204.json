@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13899,
+  "pair_key": "a8874c8ed5c4c204",
+  "analysis": {
+    "overall_change_summary": "The LUMOS pitch deck underwent a major expansion from A5 to A8, growing from 5 pages (1,350 words) to 18 pages (1,850 words). The strategic focus shifted from a global market outlook and future Southeast Asian expansion plans in A5 to a localized Thailand market focus and concrete social media traction metrics in A8. Additionally, A8 introduces specific product performance claims, names direct commercial competitors, and details the individual names of the team members. A comprehensive multi-stage fundraising strategy was also introduced in A8, which was entirely absent in the A5 deck.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from a general global overview of pesticide poisoning to highlighting specific acute/chronic health risks, soil and water contamination, and high exposure risks for vulnerable groups like children.",
+      "solution": "Added specific performance metrics, claiming the edible surfactant solution removes over 95% (up to 98-100%) of toxicants in 5 minutes without altering food color, smell, or taste.",
+      "customer": "Refined the target market from general health-conscious females aged 24-40 to specifically focus on urban women in that age bracket who cook for themselves and their families.",
+      "market": "Changed from a global market projection (USD 300 million by 2026) to a localized Thailand market size estimate ($74.82 million USD) targeting working-age women, noting that 69% of Thai people are concerned about health.",
+      "business_model": "Expanded from B2C e-commerce and social media to include offline channels, direct transaction-based B2B and B2C sales, LineShop, and advertisement-based social media models.",
+      "traction": "Shifted from future expansion plans (Thailand to 11 SEA countries and B2B biodetection) to actual social media campaign metrics, including a poll where 100% of 77 respondents expressed interest and 95% of Facebook story viewers voted to introduce LUMOS to their families.",
+      "competition": "Added specific commercial competitors (BoomgreenPlus, FarmDee, Lamoon) and highlighted LUMOS's superior efficiency (>95%) and shorter soak times (5 mins) compared to traditional agents.",
+      "team": "Identified the specific team members by name (Mr. Pratchaya Watthaisong, Ms. Philaiwarong Kamutira, Ms. Vinutsada Pongsupasa, Ms. Piyanuch Anuwan, Ms. Jittima Phonbuppha) rather than just listing their roles.",
+      "financials_ask": "Introduced a detailed multi-stage fundraising strategy spanning Pre-Seed (self-funded/grants), Seed (academic/national research grants), Series A (portable device development), Series B (smartphone integration), and Series C (marketing and advertising)."
+    },
+    "visual_change_summary": "The visual complexity increased in A8 with the addition of 1 data table, 2 charts/graphs, and 2 infographics, while the single diagram/flow from A5 was removed. Photos increased from 10 to 18, and the page layout shifted from 4 text-heavy pages in A5 to a mix of 12 text-heavy and 4 visual-heavy pages in A8.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:07.165Z"
+}

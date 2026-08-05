@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35193,
+  "deck": {
+    "key": "939591ff8717d5e4",
+    "cohort": "3",
+    "team_id": "101",
+    "team_name": "ThaiHand Massage",
+    "version": "A5",
+    "file_title": "Team ThaiHand Massage-cohort 3- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_3-_a5/team_thaihand_massage-cohort_3-_a5_1hdkid9-o2xvumqnysewzztsgykeofnxl.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ThaiHand Massage",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ThaiHand Massage presents an online marketplace for massage and spa services, addressing pain points for customers, store owners, and therapists. The market size is estimated at 35,000MB+ with 7% growth, targeting Chinese, Thai, and other customers. Their solution includes a ThaiHand Application, Point of Sales (POS) system, and a Therapist Networking platform, generating revenue through commissions, subscriptions, and job matching fees. The deck showcases traction with THB 11.01 Million GMV and 20,200 total users, along with a strong team. The product positioning highlights their comprehensive wellness ecosystem.",
+    "section_summaries": {
+      "problem": "Customers face scattered information, non-seamless booking, and language barriers. Massage stores struggle with limited access to resources, attracting digital customers, and manual operations. Therapists experience a lack of credential tracking, unprogressive income ladders, and internal store politics.",
+      "solution": "ThaiHand offers a mobile application for customer bookings, a Point of Sales (POS) system for store management, and a Therapist Networking platform for hiring and job matching. This ecosystem aims to provide insightful reviews, real-time management, and autonomous therapists.",
+      "customer": "The target customer base is 30% Chinese, 25% Thai, and 45% others, as identified by the SCB Economic Intelligence Center. Customer pain points include scattered information, non-seamless booking experiences, and language barriers.",
+      "market": "The market size for massage and wellness is estimated at 35,000MB+ with a 7% growth rate, indicating a substantial and expanding opportunity.",
+      "business_model": "The business model includes transactional commissions from the ThaiHand Application, monthly subscriptions for the Point of Sales (POS) system, and job matching fees from the Therapist Networking platform.",
+      "traction": "ThaiHand has achieved THB 11.01 Million in Gross Merchandise Value and acquired 20,200 total users. Key performance indicators include an average basket size of THB 1,500, a 67.31% Net Promoter Score, 7.9% monthly retention, and a 26% repurchase rate. The POS system received ฿1,000,000 in funding and the Therapist Networking platform has 42 therapist resumes after a 2-month pilot.",
+      "competition": "The product positioning slide compares ThaiHand's Massage & Wellness Ecosystem against other lifestyle platforms, highlighting differences in discount types, community features, language support, store focus, and commission rates.",
+      "team": "The team consists of 12 members with diverse roles including Co-Founders (Nell, Gap), Marketing Lead (Ruj), Tech Lead (Boom), Partnership Lead (Bee), Sales Executive (May), Growth Marketing (BANK), Product Marketing (Punhya), UX/UI (Max), and Developers (Tuch, Jim, Jinny)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 16,
+      "photo_count": 12,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the ThaiHand app, POS system, and therapist networking platform, demonstrating the core solutions. Key data is presented through a bar chart for revenue traction and a pie chart for customer segmentation. The team section includes 12 clear headshots, providing a strong personal element. A customer journey diagram and a startup stages diagram effectively illustrate processes and strategic growth.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Problem cards were counted as text_box_card_count due to their simple icon-text format. Page 9's 'Product Positioning' was counted as a comparison_matrix_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:48:24.069Z"
+}

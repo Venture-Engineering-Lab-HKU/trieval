@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14074,
+  "pair_key": "ada948a7e59bebb6",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded from A5, increasing in page count and more than doubling its word count. The problem statement shifted from a broad climate change focus to specific pain points for Thai companies regarding carbon footprint disclosure. The solution was refined to emphasize an AI-powered, user-friendly SaaS platform. A competition section and a clear financial ask were added, which were absent in A5. Conversely, the detailed future traction roadmap present in A5 was removed, with A8 explicitly stating no specific traction metrics. The customer definition also broadened from a specific persona to general company types.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focused on global greenhouse gas emissions and reduction targets. A8 shifted to the specific pain points of Thai companies lacking knowledge, skilled personnel, and affordable services for mandated carbon footprint disclosure.",
+      "solution": "A5 outlined data collection, visualization, roadmap creation, and report validation. A8 emphasized an AI-powered, user-friendly SaaS platform for data collection, visualization, decarbonization roadmaps, and automated reporting, highlighting speed and ease.",
+      "customer": "A5 presented a detailed persona (Danai, cement company). A8 broadened the target to Thai companies, particularly those listed on the Stock Exchange and EU exporters, facing challenges with knowledge, skills, time, and cost.",
+      "market": "A5 provided a Thai total addressable market (TAM) of USD 82.32 million. A8 updated the Thai market estimate to USD 70.32 million in 2022, while maintaining the global market projection and beachhead focus.",
+      "business_model": "A5 detailed revenue streams and customer channels. A8 reiterated the subscription and service revenue streams but omitted the specific customer channels.",
+      "traction": "A5 included a detailed future plan with specific customer acquisition targets and expansion timelines. A8 explicitly stated that traction was 'not explicitly stated' and that 'no specific metrics like users, revenue, or growth are provided.'",
+      "competition": "A5 had an empty competition section. A8 introduced a competition section, identifying traditional consulting firms and emerging SaaS platforms, and outlining Decarb's differentiation by regional focus.",
+      "team": "A5 listed team members with specific years of experience in their fields. A8 listed team members with their roles and general areas of expertise, with some name changes.",
+      "financials_ask": "A5 had an empty financials_ask section. A8 explicitly stated a seed round ask of 500K USD, monthly burn rate, stock offer, and potential VCs."
+    },
+    "visual_change_summary": "The A8 deck increased in page count (18 to 23) and significantly in word count (1110 to 2500), shifting from 15 visual-heavy pages to 8, and 3 text-heavy pages to 10. It added 2 comparison matrices and 1 screenshot, while increasing data tables and diagrams. Conversely, it reduced chart/graph counts, photos, and decorative photos.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant change in 'Traction' section content, from detailed future plans to explicit statement of no metrics.",
+      "Addition of 'Competition' and 'Financials Ask' sections from empty to substantive content.",
+      "Shift from specific customer persona to broader customer definition.",
+      "Substantial increase in word count and shift towards text-heavy pages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:24.229Z"
+}

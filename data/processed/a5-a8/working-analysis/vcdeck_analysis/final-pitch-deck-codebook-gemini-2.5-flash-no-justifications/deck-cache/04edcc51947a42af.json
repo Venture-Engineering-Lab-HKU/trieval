@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36534,
+  "deck": {
+    "key": "04edcc51947a42af",
+    "cohort": "4",
+    "team_id": "58",
+    "team_name": "UNWRAP",
+    "version": "A5",
+    "file_title": "A5_058_Unwrap_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_058_unwrap_100823_1heqdpbuo24cplv0ceops4aiudghsuhur.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "UNWRAP",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Unwrap is a personalized style recommendation service that simplifies daily dressing dilemmas through a quick questionnaire and body analysis. It generates revenue via subscription fees, affiliate commissions, and product placement, targeting a 4.8 billion THB market in Thailand. The service addresses challenges like finding complementary clothes, implementing styling tips, and time-consuming outfit selection. Future plans include expanding to men, plus-size, and children, with a team experienced in global markets, psychology, styling, and marketing. Sales strategies focus on online marketing, brand partnerships, and events to reach their target audience of work professionals.",
+    "section_summaries": {
+      "problem": "Finding clothes that complement one's body type is challenging and time-consuming, leading to wasted shopping hours (100+ hours/year) and unworn clothes (15 Trillion baht of garbage). Existing styling tips are often hard to implement.",
+      "solution": "Unwrap offers a web platform for customized body analysis, provides style recommendations categorized by body type, and curates clothing options with direct shopping links. A product demo illustrates the questionnaire, body analysis, style suggestions, and shopping links.",
+      "customer": "The beachhead market is work professionals, represented by personas like Gigi (25, fresh graduate lacking professional dressing experience), Prim (34, GIS manager with a busy schedule and lack of body type understanding), and Pattama (45, Executive director balancing youthful appearance with professional maturity).",
+      "market": "The total addressable market in Thailand for female corporate employees aged 25-49 is 4,051,788 people, representing a 4.8 billion THB opportunity based on a yearly subscription fee of 1,188 baht. Market trends indicate a shift to brand websites, significant online spending growth, and high spending by younger millennials and Gen X.",
+      "business_model": "Unwrap's revenue streams include premium features (99 THB/month for full analysis), affiliate marketing (10% commission on clothing items sold), and product placement (starting at 300 THB/month for brand showcases).",
+      "traction": "Sales strategies involve online marketing (influencers, social media, SEO), brand partnerships (Thai clothing brands, stylists), and events/campaigns (free trials, promotions, fashion events). Milestones include platform setup and partnerships in Year 1, advanced analysis and complete looks in Year 2, and expansion to diverse groups in Year 3.",
+      "competition": "",
+      "team": "The team comprises Sunatta (CEO) with global market experience, Thunyaporn (COO) specializing in psychology and market research, Karima (Stylist Consultant) who is President-Elect of AICI Thailand, Chompupat (CMO), and Anusorn (CTO).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 13,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 0,
+      "infographic_count": 3,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck uses app screenshots to demonstrate the product's functionality, including body analysis and style recommendations. Persona headshots and detailed descriptions illustrate the target customer. Market validation is visually represented by large circles showing key numbers. Infographics with icons or structured photos are used to summarize solutions, market trends, and sales strategies. The team page features headshots and relevant company/university logos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Problem statements on pages 3-5 were not counted as text box cards as they are simple bullet points with bolded text, not distinct bounded cards. The market validation on page 9 is counted as one chart/graph due to its visual representation of numbers as proportional circles."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:25:06.917Z"
+}

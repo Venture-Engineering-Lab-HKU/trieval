@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17739,
+  "deck": {
+    "key": "24c51881de73c432",
+    "cohort": "1",
+    "team_id": "36",
+    "team_name": "Q-Chang",
+    "version": "A5",
+    "file_title": "Q-Chang_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/q-chang_2021katalyst-w5_1orb6ka8pgdcenoyjiwwst4j_0wczu93z.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Q-Chang",
+    "version": "A5",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Q-Chang for Business offers an on-demand home and living services booking system to address challenges faced by businesses in managing home service requests. The platform provides a service booking and tracking system, a comprehensive service portfolio, and an easily operable technology platform. It aims to solve problems like loss of sales, scheduling inefficiencies, lack of transparency, and poor job tracking. The business model involves Q-Chang collecting a 20% fee on transactions, with a focus on building materials stores as a beachhead market. The deck also presents traction targets and introduces the Q-Chang team.",
+    "section_summaries": {
+      "problem": "Businesses face challenges in home service request management, including loss of sales by passing consumers to outside contractors, time-consuming scheduling, lack of transparency in service scope and pricing, and no visibility on job progress or quality, leading to customer dissatisfaction.",
+      "solution": "Q-Chang provides a Home Service Management System comprising a business website for client operations (service catalogue, booking, payment, tracking), an admin portal for back office functions (contractor availability, job assignment, order management, payout approval), and a mobile app for contractors (availability, job acceptance, status updates, income tracking).",
+      "customer": "The deck identifies three customer personas: Salesperson (needs service fee and schedule info to close sales), Sales Administrator (needs order details for customer support), and Shop Manager (needs to monitor order status and sales volume for business planning).",
+      "market": "The total addressable market for home services in Thailand is estimated at 960 million USD, with 8,000 building materials stores, each generating 120K USD in service GMV per year, and a 5% growth in Thailand's construction sector.",
+      "business_model": "Q-Chang operates on a commission-based model, collecting approximately 20% fee on each transaction value after settlement with contractors. It advises consumers on products and services, provides commission fees to stores and sales reps (champions), and offers services through its contractor network.",
+      "traction": "Q-Chang projects significant growth in orders and GMV, starting from 2,250 orders and 0.27 million USD GMV in 2021, escalating to 98,480 orders and 19.88 million USD GMV by 2026, alongside an increase in the number of stores from 66 to 1,100.",
+      "competition": "",
+      "team": "The Q-Chang team consists of five key members: Burachat T (Chief Product Officer), Thanakrit A (Chief Technology Officer), Saranwit P (Chief Executive Officer), Thanabodee Y (Chief Financial Officer), and Atthaphon T (Chief Data Officer), each with relevant experience in digital transformation, product ownership, home & living industry, finance, and data analytics.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 3,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 15,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck features several visual elements to convey information effectively. Page 1 showcases three photos of service personnel, establishing the brand's service-oriented nature. Page 4 includes three product screenshots demonstrating the Q-Chang website, admin portal, and mobile app, connected by flow lines. Page 5 uses icons and large numbers to illustrate market size. Page 7 presents three customer persona photos. Page 8 includes a clear flow diagram illustrating the sales strategy and business model. Page 9 features a bar chart and a line graph to visualize traction targets and a small data table for store count projections. Page 10 displays five team headshots with accompanying descriptions.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes distinct problem statements, persona descriptions, and team member bios/definitions. The market size page's numerical displays with icons were not counted as charts, but the traction page's bar and line graphs were."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:28.756Z"
+}

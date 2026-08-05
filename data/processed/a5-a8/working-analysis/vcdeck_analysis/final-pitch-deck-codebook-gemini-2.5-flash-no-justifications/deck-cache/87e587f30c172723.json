@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32425,
+  "deck": {
+    "key": "87e587f30c172723",
+    "cohort": "1",
+    "team_id": "29",
+    "team_name": "Painted mind",
+    "version": "A8",
+    "file_title": "[x] - Niradavisa - A8_029_paintedmind_05092021.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_niradavisa_-_a8_029_paintedmind_05092021_1vnloy0hddxxzkq5t4b4e_j9s728wgdhh.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Painted mind",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Painted Mind addresses mental wellbeing issues like undetected problems, chronic stress, and social isolation by offering an application for mental tracking and a supportive community. Their solution includes manual and automatic emotion tracking via smart devices, alongside a gamified community where users care for virtual flowers. The target market is women aged 15-50 in large Thai cities, with a significant market opportunity in mental health and mobile gamification. The business model involves smart flower sales and in-app purchases, leveraging a unique value proposition of visualizing mental status through a \"Smart Flower\" and fostering community engagement. The team comprises members with diverse backgrounds in product, business, and marketing development.",
+    "section_summaries": {
+      "problem": "The problem statement highlights undetected and untreated mental health issues, chronic stress from work, and decreased socialization due to the COVID-19 pandemic, affecting a significant portion of the Thai population.",
+      "solution": "Painted Mind offers a two-pronged solution: mental tracking through manual input and smart device integration, and a mental community for prevention. The community features monitoring via AI, chatbots, and online diaries, alongside cheerful gaming elements like watering virtual flowers.",
+      "customer": "The target customers are a broad spectrum of people interested in mental wellbeing, specifically women aged 15-50 in large cities of Thailand. A persona for 'Linda,' a 27-year-old office worker, illustrates the typical user's goals, frustrations, and lifestyle.",
+      "market": "The market validation indicates a mental health market of 3,191 million THB and a mobile gamification market of 17,044 million THB in Thailand, with an approximate total market of 20,000 million THB per year.",
+      "business_model": "The business model outlines key partners (psychologists, Fitbit), activities (product development, marketing), a unique value proposition (gamified mental tracking, community, personalized smart flower), customer relationships (community engagement), channels (online/offline), and customer segments (women 15-50 interested in wellbeing gaming). Revenue streams include smart flower sales and in-app purchases.",
+      "traction": "Go-to-market strategies include a freemium model offering free smart flowers to WFH office workers to foster online interaction and mental wellbeing, and expanding recognition through word-of-mouth and social media.",
+      "competition": "A competitor analysis matrix positions Painted Mind in the 'Game and Community Interaction with App' and 'Mental Tracking' quadrant, differentiating it from mental therapy apps (Calm, Unmind, Betterhelp) and one-way mental tracking apps (Daylio, Moodistory).",
+      "team": "The Painted Mind team consists of Lapasrada P. (Product development), Nirada V. (Business development), and Boonchanit W. (Marketing development), bringing diverse expertise from medical research, finance, art, innovation, and sustainable lifestyles.",
+      "financials_ask": "The deck concludes with a 'Contact us' page, providing email, website, and phone number, implicitly inviting further discussion for potential investment or partnership."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 6,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals, including app screenshots demonstrating mental tracking and community features, and product photos of a physical smart flower and smartwatch integration. A persona card with a photo helps define the target customer. The market validation is presented as a clear infographic, and a 2x2 matrix visually maps competitors. Team member headshots are included, enhancing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The company logo on page 1 is an illustration, not counted as a photo. The small illustration on page 4 for 'Mental Community & Prevention' is not complex enough to be a diagram or infographic. The market validation on page 6 is counted as an infographic due to its structured visual presentation of numbers and connections."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:58:31.852Z"
+}

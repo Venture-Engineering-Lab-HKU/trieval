@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21456,
+  "pair_key": "09727e51a9781fc7",
+  "analysis": {
+    "overall_change_summary": "A8 significantly expands upon A5, increasing from 18 to 24 pages and from 2000 to 3462 words, while maintaining a high readability. The updated deck provides a more detailed and structured presentation of Keen Profile's team-building platform. Key enhancements include a more comprehensive business model, a dedicated and analytical competition section, and more elaborate traction details. The core problem, solution, customer, market, and financial projections remain consistent but are presented with greater depth and clarity in A8.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8's problem statement is consistent with A5, reiterating the pain points for corporate HR, key speakers, and hotels in organizing team-building activities.",
+      "solution": "A8 refines the solution by emphasizing Keen Profile as a connector and designer of customized, strategy-aligned activities, leveraging a database and HR consulting framework, which is a more detailed explanation than A5's general description.",
+      "customer": "A8 maintains the three customer personas (HR Assistant Director, HR Staff, HR Assistant Manager) with similar demographic details and focuses, but provides slightly more specific attributes for each.",
+      "market": "A8's market section is consistent with A5, focusing on large-size corporates in Thailand as the beachhead market, but A8 adds more detail on market size estimations and benefits for different corporate segments.",
+      "business_model": "A8 significantly expands the business model by presenting a \"business model canvas\" detailing key partners, activities, value propositions, customer relationships, channels, customer segments, cost structure, and revenue streams, whereas A5 only listed revenue streams.",
+      "traction": "A8 elaborates on traction by detailing online marketing channels (Facebook, website), campaign workflows for Facebook ads and SEM, and includes examples of ad artworks and A/B testing, providing more specific evidence than A5's general mention of paid social media.",
+      "competition": "A8 introduces a dedicated \"competition analysis\" section, utilizing 2x2 matrices to position Keen Profile in the HRD Tech-Consulting space based on market opportunity and strategic integration, a substantial addition compared to A5 which only mentioned competitors within a market segmentation table.",
+      "team": "A8 introduces five core management team members, specifying their roles (CEO, CTO, CGO, SMEs) and highlighting their extensive experience, which is a more structured presentation than A5's longer list of names.",
+      "financials_ask": "A8 presents revenue projections using a bar chart for 2024-2026, consistent with A5's projections, but A5 explicitly stated \"No explicit 'ask' is stated,\" while A8 focuses solely on the projections."
+    },
+    "visual_change_summary": "A8 shows a notable increase in visual elements, adding 1 data table and 2 comparison matrices, which were absent in A5. Screenshots increased from 10 to 14, and diagrams/flow charts grew from 4 to 6, indicating more detailed process explanations. While photos remained constant, decorative photos decreased from 15 to 9. The number of text box cards significantly increased from 31 to 52, contributing to a substantial rise in both visual-heavy pages (11 to 19) and text-heavy pages (4 to 10).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A5 explicitly states \"No explicit 'ask' is stated\" in financials, while A8 presents projections without mentioning an ask.",
+      "A8 introduces a dedicated and analytical competition section with 2x2 matrices, which was entirely absent in A5."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:28.666Z"
+}

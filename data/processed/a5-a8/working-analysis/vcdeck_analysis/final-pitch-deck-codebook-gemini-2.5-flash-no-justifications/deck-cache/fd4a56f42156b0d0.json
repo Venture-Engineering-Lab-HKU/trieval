@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36085,
+  "deck": {
+    "key": "fd4a56f42156b0d0",
+    "cohort": "3",
+    "team_id": "34",
+    "team_name": "Nextate Technology",
+    "version": "A8",
+    "file_title": "A8_034_Nextate Technology_23102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_034_nextate_technology_23102022_12ewkozf0z679fmsfhxx1z1syyhefyquo.pdf",
+    "page_count": "35",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Savety",
+    "version": "A8",
+    "page_count_observed": 35,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask",
+      "go_to_market"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Savety, by Nextate Technology, offers security management solutions for property developers, security companies, factories, and residents. The system addresses issues like slow data, human error, and lack of real-time tracking with features like visitor management and guard control. Their subscription-based model targets a growing real estate and factory market in Thailand, with a focus on low-rise housing in upcountry areas. Savety differentiates itself through comprehensive features and aims to expand its market share by leveraging its beachhead customers and a structured go-to-market strategy. The team is seeking 10M-20M THB for expansion and marketing.",
+    "section_summaries": {
+      "problem": "Property developers, security companies, factories, property management, and residents face issues like slow data transmission, inability to track guards, human error in data entry, lack of systematic visitor data, and delayed emergency response. Thefts and accidents in communities are also a concern due to low reliability of security guards.",
+      "solution": "Savety offers a security management system with visitor management, guard control, and proactive monitoring/alert features. It aims to provide real-time tracking, reduce human error, enhance staff efficiency, and increase safety standards. The system is seamlessly integrated, user-friendly, and offers free trials, equipment rental, and training.",
+      "customer": "Target customers include property developer companies, security guard companies, factories, property management, and residents. End-users range from project managers to villagers. The beachhead market initially focused on property development companies, then shifted to security guard companies due to their role as actual users and network for expansion.",
+      "market": "The total addressable market (TAM) for Savety's solutions in Thailand is estimated at THB 5.4 billion in 2021, projected to grow to THB 6.5 billion by 2026, with 2% growth for factories and 3% for real estate. The market includes ~100,000 real estate and factory projects. Key growth areas are low-rise housing in upcountry provinces.",
+      "business_model": "Savety operates on a subscription-based model, charging 4,500 THB per project per month. Sales channels include offline methods like sales representatives, demonstrations, events, and free trials, which are preferred for their B2B focus. Online channels such as website leads, SEO/SEM, and social networks also contribute to customer acquisition.",
+      "traction": "Interviews with 10 target market companies (Head of security guard, Purchaser, Executive director) revealed a strong need for real-time security guard tracking. MVP week 3 improved picture recognition accuracy to 85%, but network stability issues were noted for the Smart Gate. Next MVP steps include installing a back camera for motorcycles and ensuring network stability.",
+      "competition": "Direct competitors include MyMooban, Sansiri, and Kadson. Savety differentiates by offering comprehensive features for safety, management/monitoring, emergency assistance, and easy resident connection, while also being easy to maintain. MyMooban is a major player. Savety aims to penetrate new markets by customizing features and expanding to upcountry security guard companies.",
+      "team": "The team structure includes Business Development and Management (CEO Phavika Mongkolkittaveepol), Sales and Marketing (Account Executive Thanawat Mongkolkittaveepol), and Product Development (Product Manager Siripong Wongpinjai, Business Analyst Aleena Suwanno). The product development team includes CTO, Full-Stack Web Engineers, Mobile Developer, Quality Assurance, and UX Designer.",
+      "financials_ask": "The fundraising strategy for 2023 involves preparing for pitches to investors in Q1, followed by fundraising in Q2 to expand the sales team and marketing efforts, with an estimated budget of 10M-20M THB. Due diligence is planned for Q3 and Q4.",
+      "go_to_market": "Savety's go-to-market strategy involves a 6-step framework: Market Analysis, Savety product & service analysis, Go to market plan, Marketing plan, and Execution plan. The goal is to gain competitiveness, analyze product strengths/weaknesses, plan feature launches, create awareness, and collect customer feedback for adjustments."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 1,
+      "photo_count": 12,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 6,
+      "infographic_count": 3,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck uses a variety of visuals including data tables for customer segmentation, pains/solutions, and market sizing. Charts and graphs illustrate market opportunity, construction permits, and factory market size. Infographics, such as maps of Thailand, highlight regional market distribution. Diagrams and flowcharts depict the beachhead market strategy, go-to-market steps, fundraising timeline, and team structure. Photos include product shots, customer personas, and team headshots, providing concrete evidence of the product and team.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "News clippings on page 6 were counted as photos. The Savety Venn diagram on page 29 was counted as a diagram/flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:30.633Z"
+}

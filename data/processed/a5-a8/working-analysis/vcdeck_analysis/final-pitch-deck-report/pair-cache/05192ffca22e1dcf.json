@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11617,
+  "pair_key": "05192ffca22e1dcf",
+  "analysis": {
+    "overall_change_summary": "Project EV's pitch deck expanded significantly from A5 to A8, with the page count increasing from 10 to 16 and the word count nearly doubling from 1,150 to 2,200 words. The most notable content addition is the introduction of a detailed financials and ask section, which was completely absent in A5. The traction section shifted focus from identifying decision-making units and government partnerships to reporting direct corporate meetings and POC interest. Additionally, the competition section was updated to name specific competitors and position the startup within a quadrant matrix. Visually, the deck transitioned from having five visual-heavy pages to none, becoming more text-heavy with five text-heavy pages in A8.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Remained largely identical with only minor phrasing adjustments regarding global fuel prices and EV manufacturer focus.",
+      "solution": "Remained highly similar, changing the description of charging and maintenance services from 'complete with' to 'bundled with'.",
+      "customer": "Shortened the list of specific beachhead corporate partners to a few examples and added that they need a complete solution including charging and maintenance.",
+      "market": "Refined the market focus by omitting SAM and early adopter targets, instead detailing the SOM as focusing on fleet pickups used more than 10 years in the EEC with government targets.",
+      "business_model": "Maintained the same pricing and revenue projections with minor stylistic changes in phrasing.",
+      "traction": "Shifted from identifying decision-making units and broad government/utility partnerships to highlighting direct meetings and positive POC interest from specific corporates like Thailand Post, Betagro, and PT.",
+      "competition": "Changed from a general mention of two unnamed competitors with failing technology to naming specific competitors (Panus, CTV CHO, Energy Absolute) and positioning PROJECT EV in a unique quadrant.",
+      "team": "Updated titles and descriptions slightly, such as changing 'Nattapan Thanomsat, D.Eng' to 'Dr. Nattapan Thanomsat' and describing the policy advisor as an expert in EV regulations.",
+      "financials_ask": "Added a completely new section seeking $300K bootstrapping for months 1-12 and a $1M Seed Round for months 13-24 with specific operational milestones."
+    },
+    "visual_change_summary": "The visual layout shifted dramatically, with visual-heavy pages dropping from five to zero and text-heavy pages increasing from two to five. The deck added one comparison matrix, two photos, and one diagram flow. Other visual elements, including the single chart/graph and six text boxes/cards, remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:55.895Z"
+}

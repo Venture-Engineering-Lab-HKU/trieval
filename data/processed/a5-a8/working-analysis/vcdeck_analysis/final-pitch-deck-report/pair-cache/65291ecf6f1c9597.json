@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12534,
+  "pair_key": "65291ecf6f1c9597",
+  "analysis": {
+    "overall_change_summary": "While SABLE's pitch deck maintained a length of 25 pages from A5 to A8, the word count increased significantly from 1,200 to 1,800 words while maintaining high readability. The core business model, traction of 4 paying customers, and pre-seed valuation of 150 million baht remained identical. The market section in A8 was expanded to highlight high-potential industries in Thailand media spending, specifically food, personal care, and retail. The team structure was updated to include a Finance department, while the General Manager and Advisor roles from A5 were no longer explicitly highlighted. Visually, the deck became much more dense, with visual-heavy pages increasing from 18 to 25 and text boxes/cards nearly doubling.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem description was slightly generalized to focus on multiple offline, online, social, and marketplace channels rather than naming specific platforms like LINE, Shopee, and Lazada.",
+      "solution": "Refined to emphasize collecting, integrating, and transforming data into a unified profile with AI-driven analytics and automation, rather than focusing on automated marketing campaigns.",
+      "customer": "Remained identical, focusing on B2C Offline (houses, cars) and B2C Online (beauty products) with high customer involvement.",
+      "market": "Expanded to specify high-potential industries in Thailand media spending, namely food, personal care, and retail.",
+      "business_model": "Remained largely the same, describing platform customization and consulting services, but omitted the explicit mention of the four specific product suites (CDP, Automation, Loyalty, Analytics) in the text summary.",
+      "traction": "Remained identical, maintaining 4 paying business customers and a pre-seed valuation of 150 million baht.",
+      "competition": "Remained highly similar, positioning SABLE within the Thai Martech landscape under Marketing Automation alongside local providers.",
+      "team": "Updated to highlight a structured team that now includes Finance, while the General Manager (Phatarawadee Tanasupjinda) and Advisor mentioned in A5 are no longer explicitly listed.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The A8 deck increased its visual-heavy pages from 18 to 25, utilizing all 25 pages for visual layouts. It added 1 comparison matrix, 2 screenshots, 1 photo, 1 decorative photo, and 2 infographics. Additionally, the number of text boxes and cards increased dramatically from 41 to 77, indicating a much more detailed and structured visual presentation.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "significant_word_count_increase",
+      "visual_density_increase",
+      "team_structure_change"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:55.399Z"
+}

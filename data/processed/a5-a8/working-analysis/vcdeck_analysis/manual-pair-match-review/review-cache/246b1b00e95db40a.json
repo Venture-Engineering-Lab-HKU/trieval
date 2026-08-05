@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "246b1b00e95db40a",
+  "cohort": "3",
+  "team_id": "28",
+  "team_name": "Joy Ride Thailand",
+  "a5_file_title": "Joyride_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_028_Joy Ride Katalyst ASSIGNMENT 8 SECOND EVALUATION.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/joyride_2022katalyst-w5_1c3iigqxrk7b_r8nuiguhbqbbkmmsnyog.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_028_joy_ride_katalyst_assignment_8_second_evaluation_11wix9nvovvtent0apl6f44ngaji1bzjt.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "JOYRIDE",
+    "a8_observed_company": "JOYRIDE",
+    "filename_signal": "Both filenames contain 'Joyride' or 'Joy Ride' and the team ID matches.",
+    "preview_signal": "Both previews prominently feature the 'JOYRIDE' logo and tagline 'Trusted Companion with Convenience & Care'. The content themes of elderly care, hospital assistance, and companionship are consistent across both.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:20:29.714Z"
+}

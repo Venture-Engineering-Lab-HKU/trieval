@@ -1,0 +1,270 @@
+Whale-ness
+Application
+
+What is Whale-ness Application?
+Each year, there are around 41 Million People Die from Non-Communicable Diseases or NCDs
+globally.
+And the important way to control NCDs is to focus on reducing the risk factors associated with them
+for our people.
+We are Whale-ness Application, who intend to be the personal health advisor to give the proper
+health advices to our users based on their actual health status and possible risk of NCDs.
+
+Assignment 8
+Upload your assignment on EdX Platform on Sunday, before 11:59 p.m. Thai time. (Hard Deadline) Please name your file
+Assignment number_teamID_teamname_MMDDYY(eg.A8_001_ABCD_090521)
+Please submit your business plan slide deck in English. No pitch video is needed for submission.
+The slides should cover the following contents:
+1. Executive summary with a very clear description of your target customers, their pain points and the solution you provide.
+(page 1)
+2. The needs/pain points: why customers have that needs or pain? Can you justify by providing your interview data or
+secondary data? What are the current solutions? Are they effective?
+3. Your solution: what is your solution? How does your solution differentiate or compete over existing solutions?
+4. Market: how is big the market is? The trend? The competitive landscape? Who are the major players? Do many startups
+enter the market?
+5. Where are the beachhead market customers? How can you reach them?
+6. What is your business revenue model?
+7. Why do your customers want to buy from you?
+8. What is your go-to-market strategy?
+9. What is your fundraising strategy?
+10. Your team
+3
+
+Assignment 8
+Executive summary
+One of the most important problems every countries would like to solve worldwide is the Noncommunicable Diseases, or so
+called the NCDs. They are the number one cause of death of human and kill 41 million people each year. This number is
+equivalent to 71% of all deaths globally. The main types of NCD are Heart Attack, Stroke, Cancers and Diabetes.
+W-H-O said that the important way to control NCDs is to focus on reducing the risk factors associated with them. High impact
+essential NCD interventions can be delivered through a primary health care approach to strengthen early detection and
+timely treatment.
+In fact, NCDs are the result of a combination of genetic, physiological, environmental and behavioral factors. That means, we
+can reduce the risk of these severe diseases by understanding our health status correctly and adjusting our behaviors
+properly.
+We are Whale-ness Application, who intend to be your personal health advisor. Our goal for this project is to create a Whale-
+ness Healthy Cycle for our people with 4 steps.
+Collect and Analyze health data. Predict the risk of diseases. Adjust behaviors with health advices. And continuous monitoring
+health status.
+Without a good health, we will not be able to have a happy life. We are confident that, our application can be a good part to
+help our people to have a happy and healthy life, which will give them many possibilities to do anything they wish in their
+lives.
+4
+
+Whale-ness
+YOUR HEALTH in YOUR HAND
+
+Data from World Health Organization; www.who.int
+41 Million peopledied
+each year from
+NCDs worldwide.
+And>40 people died
+each hour in Thailand.
+Cardiovascular diseases (17.9 million), cancers (9.3 million),
+respiratory diseases (4.1 million), and diabetes (1.5 million).
+
+We can reduce the risk
+by checkup your health
+and adjust your behavior
+properly.
+
+Have you ever encountered these problems?
+Difficult to READ.
+and understand the result.
+Difficult to FIND.
+results from past years
+to compare .
+Difficult to LIVE.
+don’t know how to behave.
+Problem
+when you received your health checkup result.
+
+Customers’ Health Journey
+Now
+New
+Time
+Time
+Checkup
+Get Result
+Not Understand
+Confused
+Checkup
+Get Result
+Well Understand
+Happy
+Healthy
+Leave it!
+
+Application to interpret & collect all health data
+with OCR & AI Technology.
+Easy to READ.
+show result in graphical
+compare to older data and limit.
+Easy to USE.
+just take a photo of the result,
+all data will be collected.
+Easy to LIVE.
+with your personal
+AI health assistant.
+Solution
+OCR = Optical Character Recognition
+
+Application Dashboard
+Login
+Collect
+Health Behaviors
+Scan
+Health Result
+Get Data
+Health
+Dashboard
+
+Whale-ness Healthy Cycle
+Collect & Analyze
+Health Data
+Adjust
+Health Behavior
+Continuous
+Monitoring
+Predict the Risk
+of Diseases
+
+Business Model
+B2C: Free for use to create customer base.
+Free for useSell healthcare
+Packages
+(10-15% margin)
+Promote
+in hospitals
+
+Sell big lot
+healthcare packages
+(10-15% margin)
+Business Model
+B2B: Sell big lot healthcare packages to Corporates.
+Employees
+can use free
+Give health
+dashboard
+
+Market Size
+based on “Thailand’s mice industry report; Medical Hub".Thailand Convention & Exhibition Bureau, 2018
+THAILAND’s estimated total Healthcare market value;
+Data from the National Statistical Office Surveyed in year 2011
+360
+billion THB
+=
+Total
+Healthcare
+12.8
+billion THB
+=
+Companies
+with >100
+Employees
+130
+million THB
+=
+Early
+Adopters
+based on data in Office of Small and Medium Enterprises Promotion, 2019
+1300
+million THB
+=
+MEs in
+BKK + Surr.
+*within 5 years
+
+FinancialProjection
+0
+10,000
+20,000
+30,000
+40,000
+50,000
+60,000
+70,000
+1st Year2nd Year3rd Year4th Year5th Year
+Active Users
+Active Users
+0
+20,000
+40,000
+60,000
+80,000
+100,000
+120,000
+140,000
+1st Year2nd Year3rd Year4th Year5th Year
+Revenue x1,000 THB
+Revenue x1,000 THB
+From 650 Companies x 100 EmployeesRevenue = 2,000 THB x Employees
+Average package price = 2,000 THBWith Margin 10%-15%
+0.3%
+10%
+
+Competition in Thailand
+Universal Use
+with any Hospital
+With OCR + AI
+Direct for each Hospital
+Without OCR + AI
+With  AI
+
+1.For B2C customers, we will use social media as the main channel to
+reach the mass amountof users. At the same time, we will promote our
+application in the hospitals to reach our target users directly.
+2.For B2B customers, we will use direct contact from our sales team to
+propose our solution for them.
+3.For Hospitals, we will work with them as a partner. At this first phase,
+we do not want any patient data from them. The data will be filled into
+our system by the users themselves. What we want from the hospitals
+is bringing some of their services to sell by us, for both on the
+application and by our sales team.
+Go to Market Strategy
+
+1.Easy to start with us.
+No upfront cost for our partners.
+2.We do not sell our product,
+but our product will help us to sell other services.
+3.Free for use,
+so easier to create the customer base.
+4.Universal use for any hospitals’ customers,
+no barrier to use our product.
+Why We Are Different
+
+1.We are looking for Seed Round Funding 3M THB for 15% equity. With
+this money, we plan to use in 3 things.
+-50% for team expansion.
+-30% for technology development.
+-20% for marketing and customer acquisition.
+2.Apart from the Funding, we are also looking for connection and
+Network with other companies in VC portfolio.
+3.Another important thing is Business Advices from that VC’s expertise.
+Fundraising Strategy
+
+Team
+Parntep Phiwdamnin
+CEO & Co-founder
+B.Eng. (Mechanical)
+Chokchai Pongadisak
+COO & Co-founder
+MBA.
+B.Eng. (Mechanical)
+SittichaiHurakit
+CTO
+MITT (Information Technology)
+B.B.A. (Management)
+WarunrattWutthikul
+Medical Advisor
+Bachelor of science
+in Medical technology
+Nongkhae
+Hospital
+Pabhavej
+Hospital
+
+...THANK YOU...
+Join us !!!
+www.whale-ness.com
+
+24
+THANK YOU

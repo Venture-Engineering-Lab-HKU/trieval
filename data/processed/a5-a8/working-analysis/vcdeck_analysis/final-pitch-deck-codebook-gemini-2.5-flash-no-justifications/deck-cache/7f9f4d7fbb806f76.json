@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42833,
+  "deck": {
+    "key": "7f9f4d7fbb806f76",
+    "cohort": "1",
+    "team_id": "13",
+    "team_name": "Hangles",
+    "version": "A5",
+    "file_title": "Hangles_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/hangles_2021katalyst-w5_1lpl_p6cqfrzy4fy9qj62klbk6vi8wymp.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Hangles",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Hangles is a web platform aiming to shift to the next generation of fashion community by addressing problems like unused clothing, environmental impact of fast fashion, and difficulties in finding specific styles or avoiding online shopping frauds in Thailand. Their solution allows users to make money from used fashion, promote circular fashion, and easily discover affordable styles with full services including cleaning, photography, and selling. The platform targets Millennial and Gen Z influencers as sellers and middle-class girls as buyers. Market validation shows significant social media engagement and a growing secondhand market. Hangles operates on a service fee model and has achieved significant traction with 25,000+ users and 15,000+ listings in its first 6 months.",
+    "section_summaries": {
+      "problem": "The problem section highlights that people feel they have \"nothing to wear\" despite owning many clothes (only 30% worn), leading to environmental issues like high water usage for new clothes (2,700 liters for one T-shirt) and significant carbon emissions (10% global). In Thailand, specific challenges include difficulty finding specific styles and prevalent online shopping frauds.",
+      "solution": "Hangles offers a web platform to address these problems by enabling users to make money from used fashion, promote circular fashion, and easily discover affordable styles. It provides a full-service model including cleaning, photography, and selling, with features like social media-like interfaces, categorized products, secure payment/shipping, and automated sales.",
+      "customer": "The target customers are Millennial and Gen Z individuals (18-27 years old). Sellers are influencers with 10K+ followers, social media savvy, photo-taking lovers, and fashionable. Buyers are middle-class girls seeking affordable fashion, celeb followers, social media savvy, and enjoy cafe hopping.",
+      "market": "The market validation shows strong engagement with 11M Instagram hashtags and 8M Facebook group members related to secondhand fashion. The secondhand market is projected to grow 21 times faster than traditional markets and be 1.5 times the size of fast fashion by 2028, with a 5 billion THB secondhand fashion market in Thailand.",
+      "business_model": "Hangles operates on a service fee model. It charges 5% for \"Hangles Girls\" (presumably those who manage their own listings) and 30% for \"Busy Girls\" who opt for the end-to-end service, which includes cleaning, photo-taking, and selling.",
+      "traction": "In its first 6 months, Hangles achieved 25,000+ users, 4,400+ sellers, and 15,000+ listings. Customer success cases show high item sold rates, with examples of sellers achieving 88%, 80%, and 50% of their items sold.",
+      "competition": "The competitive landscape is mapped on a 2x2 matrix based on commission (affordable vs. high) and product focus (general vs. targeted). General product/affordable commission includes platforms like Lazada, Shopee, Instagram, Facebook, Kaidee. Targeted product/high commission includes Poshmark, ThredUp, Reebonz, Refash, Sasom, Kate Xoxo. Hangles positions itself as \"Secure & Niche\" in the targeted product/affordable commission quadrant.",
+      "team": "The team consists of Looknum (CEO), Noon (CMO), and Benz (CTO). Their backgrounds include CASS Business School, Thammasat University, ThaiBIZ Taiwan, Netflix, Dalian Medical University, TEC, and Shippop.",
+      "financials_ask": "The \"Our Next Step\" slide projects growth for \"1 Year Later\" compared to \"Now,\" aiming for 30K total items sold (from 1,500), 83K total users (from 25,000), and 9M THB in total sales (from 350,000 THB). This implicitly serves as a financial projection and potential ask for future growth."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 14,
+      "photo_count": 13,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 0,
+      "infographic_count": 14,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 22,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually heavy, utilizing a consistent teal and orange color scheme. It effectively uses a mix of stock photos to illustrate problems (overwhelmed woman, landfill) and product screenshots to demonstrate the web platform's features and user interface. Infographics are frequently used to present data and concepts, such as dress icons for clothing utilization, water bottles for environmental impact, and circles for market size. The team slide features professional headshots, and the competition analysis uses a clear 2x2 matrix with competitor logos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "P16 and P17 are counted as two comparison matrices as P17 adds a highlight, making it a distinct visual presentation. P12 and P23 contain bar charts, which are counted as chart_graph_count. Other composite visuals with text, numbers, and icons are counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:55:42.244Z"
+}

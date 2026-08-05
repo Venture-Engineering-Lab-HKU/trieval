@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16197,
+  "pair_key": "034d873b0d5149e6",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion from A5, increasing from 14 to 19 pages and from 570 to 2000 words, while maintaining a high readability. Key developments include the addition of detailed market sizing, customer reach strategies (traction), and a comprehensive competitive analysis. Crucially, A8 introduces an explicit fundraising ask with a detailed cost breakdown, which was absent in A5. The overall presentation shifted towards a more data-rich and visually structured format.",
+    "sections_added": [
+      "traction",
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem description adds 'extravagant spending leading to repayment defaults' as a contributing factor, slightly expanding on the A5 summary.",
+      "solution": "A8 refines the solution description by explicitly mentioning 'reducing transport time and cost' as a benefit, while the core features remain consistent with A5.",
+      "customer": "A8 broadens the customer definition from specific personas (CEO, Business Owner) to include wider categories like 'banks, finance companies, asset management companies, debtors, and citizens,' alongside lawyers.",
+      "market": "A8 significantly enhances the market section by providing specific market sizing figures, including global TAM ($6 billion), Thailand SAM ($435 million), and SOM ($177 million), which were entirely absent in A5.",
+      "business_model": "No significant changes were observed in the description of the business model or customer acquisition channels between A5 and A8.",
+      "traction": "This section was empty in A5 but in A8, it details customer reach strategies such as meetings, booths, seminars, and social media, specifically highlighting Facebook usage in Thailand.",
+      "competition": "This section was empty in A5 but in A8, it introduces a categorization of competitors into internal (inhouse apps, Microsoft Office tools) and external services, outlining their respective capabilities.",
+      "team": "A8 includes the full surname 'na Mahasarakham' for the CEO and uses '&' instead of ',' for role separation, representing a minor detail and formatting update.",
+      "financials_ask": "A8 explicitly states a fundraising strategy with detailed costs for developers, infrastructure, and cloud platforms totaling $2,726,600, a significant addition compared to A5 which stated 'No explicit ask is stated'."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, adding 6 data tables, 2 comparison matrices, and 3 charts/graphs, compared to none of these in A5. The number of infographics also increased from 1 to 3, and text box cards from 14 to 26. While photos slightly decreased from 5 to 4, the overall visual presentation became much more data-intensive and structured, leading to a decrease in text-heavy pages from 4 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant content addition to previously empty sections (Traction, Competition)",
+      "Introduction of detailed market sizing (TAM, SAM, SOM)",
+      "Explicit fundraising ask with detailed cost breakdown",
+      "Substantial increase in data-driven visuals (tables, matrices, charts)"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:21.043Z"
+}

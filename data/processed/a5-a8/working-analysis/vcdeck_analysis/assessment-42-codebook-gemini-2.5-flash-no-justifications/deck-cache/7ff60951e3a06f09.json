@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35176,
+  "deck": {
+    "key": "7ff60951e3a06f09",
+    "cohort": "2",
+    "team_id": "46",
+    "team_name": "Food Busters",
+    "version": "A8",
+    "file_title": "Team Food Busters-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_food_busters-cohort_2-_a8_1v-bmpxtlc0vsdxbdksk5nhi5emg0ucan.pdf",
+    "page_count": "18",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Food Busters",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1380,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Food Busters addresses the problem of inconvenient, costly, and unmotivating healthy food delivery by offering a batch sales model. Customers order weekly or monthly packages, receiving 3-7 meals at once to store and warm as needed, saving on delivery costs. The service includes app-based food tracking and allows free cancellations/changes in the first week. Their target market is middle-aged Thais with specific health needs, and they have established partnerships and an adoption strategy. The team comprises a leader, designer, marketer, and experienced programmer, aiming for significant market share by 2026.",
+    "section_summaries": {
+      "problem": "The problem highlights that healthy eating is not convenient, delivery times and costs are too high, and people become unmotivated due to a lack of clear results. This is exemplified by a customer with knee problems, who eats out, travels, and teaches long hours.",
+      "solution": "Food Busters offers a batch sales model where customers order at the beginning of a month or week, receiving 3-7 packages at once to store and warm. This saves up to 80% on delivery costs and time. The app also allows free cancellation and changes to packages or restaurants during the first week of submission, and features a food tracking system to monitor comprehensive diet progress.",
+      "customer": "The beachhead market consists of middle-aged individuals in Thailand (45-60 years old) with an annual income of 1-4 million THB. These customers cannot do full exercise due to non-serious health problems like muscle pain and joint issues, leading them to decide on cleaner diets.",
+      "market": "The Total Addressable Market (TAM) calculation shows 962,106 people aged 40-50 in Bangkok. Considering 53.32% interest in healthy food and a 4/5 beachhead market interest, this translates to 410,396 end users. The TAM is estimated at 262.637 million THB, or 7.66 million USD.",
+      "business_model": "The revenue model involves collecting a 100 THB delivery fee per round, a 50 THB order cancellation fee, and advertising costs from restaurants. The cost per 60 orders is 2,400 THB for a cold chain truck plus 400 THB for a workman. This results in a profit of 53.33 THB per month per user, totaling 639.96 THB per year per user.",
+      "traction": "Food Busters has formed partnerships with vendors like Pure Lite and Order Clean Food, offering them free delivery, no CMS, more customers, a good platform, and reliable dispatch services. They have over 100 menus in stock and gain a strong customer base through co-branding. Their adoption strategy for Dec 2022 includes discounts (20-40% for reviews/shares) and social media marketing (influencers, SEO, targeted ads). The timeline projects 2,000 customers by Dec 2022, over 10,000 by Dec 2025, and over 50,000 by June 2026, aiming for 40% clean food delivery market share.",
+      "competition": "The competitive landscape includes Uber Eats and Grab (focus on small orders, high delivery price), Amazon Fresh (sells grocery and frozen food), Green Chef and Hello Fresh (focus on delivering ingredients, not ready-to-eat food), and clean food sellers on social media (bad UX, require time to make food ready). Food Busters positions itself with low delivery price, short delivery time, and ready-to-eat meals.",
+      "team": "The team consists of W. Roongaraya (Team leader, initiator of projects, contacts with Bangkok restaurants), P. Bulsuk (Designer of an award-winning app), T. Narupiti (Marketing, experienced crowdfunder), and N. Pongtanyavichai (Tech, developer of over 30+ projects, experienced programmer).",
+      "financials_ask": "The deck presents a detailed revenue model and Total Addressable Market (TAM) calculations, indicating profitability per user and overall market size. However, there is no explicit ask for funding or specific financial projections beyond the TAM and per-user profit."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 13,
+      "photo_count": 6,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots demonstrating the 'My cart,' 'Confirm order,' 'Your order,' 'Change restaurant,' and 'Record' functionalities. A clear user experience flowchart illustrates the customer journey. Photos include a customer experiencing the problem, a customer eating a meal, and headshots of the four team members. The competition is presented using a 2x2 matrix, and a detailed comparison table highlights Food Busters' advantages. Social media screenshots showcase existing partnerships and adoption strategies, while a timeline diagram outlines future milestones.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The timeline on page 16 was counted as a diagram flow. The revenue model breakdown on page 7 and competitive advantages on page 11 were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:25:27.387Z"
+}

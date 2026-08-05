@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14085,
+  "pair_key": "c3952154f4b5ebf7",
+  "analysis": {
+    "overall_change_summary": "The Lukthamdai pitch deck underwent a massive expansion from A5 to A8, with the page count increasing from 2 to 36 pages and the word count growing from 700 to 3,200 words. In A5, the deck was entirely text-heavy with no visual elements, whereas A8 introduced a highly visual layout featuring 15 visual-heavy pages and 10 text-heavy pages. The business model shifted from a B2C free tier and B2B government licensing model in A5 to a freemium model in A8 featuring paid subscriptions, pay-per-use expert consultations, and alternative revenue streams. The target market definition was refined from 1.2 million new parents in Thailand to a total addressable market of 3 million children aged 0-3, with specific target segments. Additionally, the team expanded from only mentioning Dr. Khwan Ross to including a founder, co-founders, and a clinical director. Finally, the previously empty competition and financials/ask sections were fully populated in A8.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from a general statement about parental worry and 1 in 5 children having delayed development to a detailed description of first-time parents turning to unverified social media groups for reassurance, leading to confusion and anxiety.",
+      "solution": "Shifted from a general description of tracking, identification, alert, and fulfillment on LINE OA to a more specific description of a standardized developmental screening tool on mobile/LINE that tracks milestones, alerts parents of potential delays, and offers customized play activities.",
+      "customer": "Refined from a broad demographic of working new parents aged 25-35 in big cities/suburbs to a specific customer persona named 'Ple', a tech-savvy, working first-time mother aged 25-35 in urban/suburban Bangkok.",
+      "market": "Changed from targeting 1.2 million new parents in Thailand with a beachhead of a Facebook page with 825k followers, to a total addressable market of 3 million children aged 0-3, a serviceable addressable market of 300k active social media parents, and an initial target market of 6k.",
+      "business_model": "Shifted from a B2C free tier and B2B government licensing model to a freemium model with a free basic tracker, paid subscriptions (80-120 Baht/month) for customized play activities, pay-per-use expert consultations (150 Baht/15 mins), and alternative revenue from brand sponsorships and data usage.",
+      "traction": "Updated from communicating via a Facebook page (1,500 followers), website, and LINE Timeline to detailed marketing experiments on Facebook, landing pages, and influencer platforms (Tellscore) with projected reach, click rates, and a 2% target conversion rate to acquire 1,200 LINE accounts.",
+      "competition": "Populated from empty in A5 to listing pediatricians, public health record books, and apps like 9Yang and KhunLook, with LukThamDai differentiating on high personalization and high reliability.",
+      "team": "Expanded from only featuring Dr. Khwan Ross (clinical psychologist) to a full team including Pam (Founder, Special Education), Kay (Co-founder, Business), Yoong (Co-founder, Montessori Teacher), and Dr. Kwan Hansongkitpong (Clinical Director, Clinical Psychologist).",
+      "financials_ask": "Populated from empty in A5 to outline a fundraising strategy focused on securing grants from government departments (Thaihealth, EEF, NIA, DEPA) to scale the development monitoring tool."
+    },
+    "visual_change_summary": "In A5, the deck had zero visual elements, consisting entirely of 2 text-heavy pages. In contrast, A8 introduced a highly visual presentation containing 7 data tables, 1 comparison matrix, 21 screenshots, 6 photos, 3 diagram flows, and 46 text box cards. This transition shifted the deck's composition to include 15 visual-heavy pages alongside 10 text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Spelling variation of clinical psychologist/director: Dr. Khwan Ross in A5 vs Dr. Kwan Hansongkitpong in A8",
+      "Capitalization change of team/product name from Lukthamdai to LukThamDai"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:06.849Z"
+}

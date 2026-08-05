@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 9992,
+  "pair_key": "15ab9aaf495ef7d1",
+  "analysis": {
+    "overall_change_summary": "The A5 deck was a comprehensive 13-page pitch deck detailing Geerang's HR management ecosystem, market strategy, financial projections, and experienced team, with a word count of 1075. It included detailed sections on problem, solution, customer, market, traction, team, and financials. In stark contrast, the A8 submission is a single-page email with a word count of 135, confirming submission and noting system upload issues, rather than a pitch deck. All substantive content and sections from the A5 deck were absent in the A8 submission. The A8 document serves an administrative purpose, completely diverging from the A5's objective as a business pitch.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "The detailed problem statement from A5, highlighting HR pain points, was entirely removed in A8.",
+      "solution": "The comprehensive HR ecosystem solution presented in A5, with modules like GeeHRM and GeePayroll, was completely absent in A8.",
+      "customer": "The specific customer personas and target demographics outlined in A5 were removed in A8.",
+      "market": "The market segment and targeting strategy described in A5 were not present in A8.",
+      "business_model": "While empty in A5, this section remained absent in A8.",
+      "traction": "The portfolio of partners and clients demonstrating traction in A5 was removed in A8.",
+      "competition": "While empty in A5, this section remained absent in A8.",
+      "team": "The experienced team introduction from A5 was removed in A8.",
+      "financials_ask": "The financial projections and investment ask detailed in A5 were entirely removed in A8."
+    },
+    "visual_change_summary": "The A5 deck was visually rich, featuring one data table, one chart/graph, six screenshots, five photos (including one decorative), three diagrams/flows, four infographics, and six text box cards across eight visual-heavy pages. The A8 submission, being an email, contained no visual elements whatsoever. This represents a complete elimination of all visual aids and data representations from A5 to A8.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 is an email, not a pitch deck",
+      "All pitch deck content removed in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:52.315Z"
+}

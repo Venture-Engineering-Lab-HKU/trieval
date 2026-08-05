@@ -1,0 +1,2 @@
+pipeline,valid_count,error_count,mean,median,min,max,stddev,pct_ge_70,pct_ge_80,pct_ge_90,nonzero_bins,max_bin_share,mean_panel_range,differentiated_panel_pct
+gemini_direct_pdf_judge,317,3,62.5,63.9,19.4,88.6,16,37.5,18,0,8,21.8,16.8,83.8

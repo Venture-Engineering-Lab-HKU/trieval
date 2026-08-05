@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12248,
+  "pair_key": "92c65022237f6e0e",
+  "analysis": {
+    "overall_change_summary": "The Songholder pitch deck underwent a massive structural and strategic shift from A5 to A8, with the page count dropping from 13 pages to just 3 pages, while the word count remained relatively stable. In A5, the platform focused on helping indie artists share portfolios to get discovered by labels, whereas in A8, the focus shifted to helping artists stand on their own without a label through collaboration, fundraising, and merchandise sales. The estimated TAM increased dramatically from a beachhead of $3.67M USD in A5 to $25.48M USD per month in A8. Additionally, the business model expanded to include a premium model and advertising alongside the existing transaction and commission fees. Structurally, the team and traction sections were completely removed in A8, while new sections for competition and financials/ask were introduced. Visually, the deck transitioned from a highly visual layout with charts, screenshots, and diagrams to a text-heavy format.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "In A5, the problem focused on indie artists lacking a space to share portfolios with labels and being broke. In A8, it shifted to artists facing financial and opportunity barriers due to rejection by traditional music labels that cannot support everyone.",
+      "solution": "In A5, the solution was a platform to create and share music portfolios on social media. In A8, it expanded to an online platform and community for collaboration, knowledge sharing, merging fan clubs, fundraising, selling merchandise, and getting hired to stand on their own without a label.",
+      "customer": "In A5, the target was broad music industry workers (artists, songwriters, promoters, producers, etc.) with indie artists as the beachhead. In A8, the target narrowed to independent artists and musicians, specifically a beachhead market aged 18-28 needing audience reach and monetization.",
+      "market": "The market opportunity in A5 was based on 69,290 Thai artists (2017 data) with a beachhead TAM of $3.67M USD. In A8, the TAM was updated to $25.48M USD per month, driven by a trend of more individuals wanting to create their own songs.",
+      "business_model": "In A5, the model transitioned from free user acquisition to tipping (5% fee) and hiring (7-17% commission), with sponsor ads. In A8, it includes a 5% transaction fee on fundraising, 7-17% commission on hiring, a premium model, and advertising.",
+      "traction": "The traction section, which outlined a multi-phase roadmap in A5, was completely removed in A8.",
+      "competition": "This section was empty in A5. In A8, competitors are identified as social media, music streaming platforms, and traditional music labels, with Soundcheck differentiating by focusing on the Thai independent artist community.",
+      "team": "The team section (listing Patch, Jong, Non, and P'Frank) was present in A5 but completely removed in A8.",
+      "financials_ask": "This section was empty in A5. In A8, a fundraising strategy is introduced, focusing on building a user base first to forecast trends and then raising funds from investors, partners, and government subsidies."
+    },
+    "visual_change_summary": "The visual design of the deck changed drastically, moving from a highly visual layout in A5 to a text-heavy format in A8. A5 contained two charts/graphs, two screenshots, one decorative photo, two diagrams/flows, and one infographic, with one visual-heavy page and zero text-heavy pages. In contrast, A8 stripped away all of these visual elements, containing only a single comparison matrix, zero visual-heavy pages, and two text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:30.148Z"
+}

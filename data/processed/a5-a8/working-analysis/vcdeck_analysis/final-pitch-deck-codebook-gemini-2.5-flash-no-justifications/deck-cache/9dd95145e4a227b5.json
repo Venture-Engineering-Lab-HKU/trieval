@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39658,
+  "deck": {
+    "key": "9dd95145e4a227b5",
+    "cohort": "4",
+    "team_id": "36",
+    "team_name": "PAC MAN",
+    "version": "A8",
+    "file_title": "A8_036_PAC_MAN_102923.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_036_pac_man_102923_1ajsbh-eheifnnpmjb2oyevg5f6fbhkku.pdf",
+    "page_count": "30",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PAC MAN",
+    "version": "A8",
+    "page_count_observed": 30,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PAC MAN presents a digital water-heating and energy management system targeting hotels and resorts in Thailand. The solution addresses pain points like inconsistent hot water, high energy costs, and maintenance issues through IoT monitoring, AI-driven data, and customized integration. The business model includes direct sales and subscription services, with a focus on sustainability and energy efficiency. The team comprises experienced professionals in innovation, engineering, and research, supported by strong affiliations and customer endorsements. The deck outlines a clear market strategy, competitive advantages, and a fundraising plan for growth.",
+    "section_summaries": {
+      "problem": "Hotels and resorts face challenges with inconsistent hot water supply, outdated and inefficient systems leading to high energy costs, safety concerns (e.g., Legionnaires' disease), and frequent maintenance issues. Guest complaints related to water heating directly impact satisfaction and business reputation.",
+      "solution": "PAC MAN offers a Digital Water-Heating and Energy Management System that blends traditional water heating with cutting-edge digital technology. It provides real-time IoT monitoring, AI-driven data analytics for decision-making, customized integration for new and existing setups, automated control, fault detection, predictive maintenance, and intelligent scheduling to optimize energy efficiency and performance.",
+      "customer": "The primary target customers are hotel owners/directors and facility managers/chief engineers in luxury and eco-conscious hotels and resorts across Thailand, particularly in tourist hubs like Bangkok, Phuket, Krabi, Samui, and Hua-hin. These customers are concerned with high energy costs, guest satisfaction, maintenance issues, and the need for sustainable operations.",
+      "market": "Thailand's hotel market is booming, with a Total Addressable Market (TAM) of 32,564 hotels. The Serviceable Available Market (SAM) for M+ sized hotels is 16,540, and the Serviceable Obtainable Market (SOM) for M+ hotels in Southern and Bangkok regions is 5,000. The market shows a growing demand for eco-friendly and sustainable solutions.",
+      "business_model": "PAC MAN employs a diversified revenue model including direct sales and subscription-based growth. Subscription models offer monitoring, consulting, and maintenance services, with options for hotels to invest or utilize shared cost savings and hot-water selling models. The goal is to reduce operational costs and enhance guest satisfaction for hotels.",
+      "traction": "PAC MAN leverages its affiliation with PAC Corporation (Thailand) Co., Ltd., benefiting from their market presence, R&D, and eco-credentials. The company showcases numerous customer endorsements from major hotel chains like Centara, Sofitel, and Anantara, along with a long list of achievements and awards in innovation, energy efficiency, and sustainability.",
+      "competition": "A competitive analysis matrix compares PAC MAN against J7, Jonhson Control, and Altotech across categories like Heating Control, Heating Expertise, Reference, Energy Saving, and Brand Trust. PAC MAN demonstrates high scores in all categories, indicating a strong competitive advantage.",
+      "team": "The PAC MAN team consists of co-founders and researchers with extensive experience. Atchara Poomee (PAC Corporation's CEO) and Apichat Poomee (PAC Technovation's CEO) have over 20 years in innovation management and energy technology. Researchers Natthapong Sueviriyapan, Krai Kulpetchdara, and Papop Bannatham bring expertise in chemical engineering, IoT sensors, carbon footprint, and data science.",
+      "financials_ask": "The financial outlook includes a 5-year forecast with projected units sold and NPV at year 5. The fundraising strategy outlines a Seed Round for MVP development (Phase 2), followed by a Series A round for market expansion within Thailand. The company also actively seeks grants focused on green technology and sustainability to validate its eco-friendly commitment."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 22,
+      "photo_count": 73,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 10,
+      "infographic_count": 1,
+      "text_box_card_count": 45,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the PAC MAN dashboard and mobile UI, demonstrating real-time monitoring capabilities. There are many photos of system installations, IoT devices, and hotel exteriors/interiors, providing strong evidence of the product's application and customer base. Key diagrams illustrate the system's pathway, growth projections, and fundraising strategy, while a competition matrix and SDG infographic highlight strategic positioning and impact.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'text_box_card_count' includes bulleted lists presented within distinct, bounded boxes that function as content cards. 'Photo_count' includes product photos, team headshots, and customer/location photos, while 'screenshot_count' is reserved for UI/dashboard images."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:51.741Z"
+}

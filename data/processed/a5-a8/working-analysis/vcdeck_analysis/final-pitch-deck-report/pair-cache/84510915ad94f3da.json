@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11589,
+  "pair_key": "84510915ad94f3da",
+  "analysis": {
+    "overall_change_summary": "SwagOn's pitch deck expanded significantly from A5 to A8, with the page count increasing from 14 to 22 pages and the word count growing from 760 to 1,850 words. The A8 deck introduces a concrete financial ask of $1.5 million USD, which was completely absent in the A5 deck. The business model section was updated to specify a 45% markup model on top of COGS and sales/operational costs, whereas A5 only mentioned a simple markup model. The traction section updated its client list, replacing Amazon and Insiders with AWS, and added specific revenue projections from under $1M in 2021 to over $3M by 2024. The competition section was revised to name specific competitors like UCT (Asia), Giftwise, Gogoprint, and Custom Ink. Additionally, the team section added Pacharaporn 'Ta' as CSO and updated Tanawat's title to include former Head of Product at Hubba.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Slightly rephrased to specify HR, PR, and marketing managers wasting days or weeks, but the core pain points of expensive traditional agencies and lack of vendor support remain the same.",
+      "solution": "Updated to include flexible delivery options (bulk or 1:1 direct to users) and curated unique products, while maintaining the core features like the design generator.",
+      "customer": "Remained identical, targeting tech business professionals including HR managers, business partnership managers, and event planners.",
+      "market": "Remained identical, with TAM at $35 billion and SOM at $565 million targeting tech companies in SEA and medium-sized companies in Thailand.",
+      "business_model": "Specified a 45% markup model on top of COGS and sales/operational costs, whereas A5 only mentioned a simple markup model.",
+      "traction": "Updated premium brand partners (adding Lamy and Fellow, removing Moreloop and Lexon) and clients (replacing Amazon and Insiders with AWS). Added specific revenue projections growing from under $1M in 2021 to over $3M by 2024.",
+      "competition": "Replaced general differentiation points with specific named competitors (UCT Asia, Giftwise, Gogoprint, Custom Ink) and positioned SwagOn based on quality, speed, ease of use, and service range.",
+      "team": "Added Pacharaporn 'Ta' (CSO) to the leadership team and updated Tanawat 'Per's' title to include former Head of Product at Hubba.",
+      "financials_ask": "Added a funding ask of $1.5 million USD from Venture Capital, Private Companies, and Angel Investors by Q2 2023 to fund new hires and lead generation (previously empty in A5)."
+    },
+    "visual_change_summary": "The visual composition shifted significantly, with visual-heavy pages decreasing from 10 in A5 to 3 in A8. The A8 deck introduced 1 data table and 3 diagram flows, which were entirely absent in A5. Additionally, comparison matrices increased from 1 to 4, and text box cards increased from 12 to 22, while screenshot and photo counts remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:33.324Z"
+}

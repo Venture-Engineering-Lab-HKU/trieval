@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28211,
+  "deck": {
+    "key": "7599b19cdc25ff8b",
+    "cohort": "2",
+    "team_id": "49",
+    "team_name": "Last Words",
+    "version": "A5",
+    "file_title": "Team Last Words-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_last_words-cohort_2-_a5_17apifp7surpikoayn2kchq4mnnyg303u.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "My Port",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This pitch deck introduces \"My Port,\" an application designed to track personal portfolios and wealth in real-time. The product pivoted from a will-drafting service to an assets tracker due to legal complexities with e-signatures for wills. The deck highlights problems like scattered and forgotten assets, and unknown wealth status, offering solutions such as a one-stop dashboard and eliminating spreadsheets. It showcases an interface demo, market validation through competitor download numbers, and a detailed market size analysis. The business model includes advertisement and ad-free versions, with revenue projections. The deck concludes with a competitive analysis, go-to-market strategy, and team introduction.",
+    "section_summaries": {
+      "problem": "People face issues with scattered, forgotten, and untracked assets, leading to a lack of clarity on their overall wealth. Interview personas highlight the manual and time-consuming nature of current asset tracking methods.",
+      "solution": "My Port offers an application to track portfolio and wealth in real-time, providing a one-stop dashboard for up-to-date wealth status, eliminating the need for spreadsheets, and helping users remember their financial goals.",
+      "customer": "The beachhead market targets Gen X and Y mutual fund investors who are white-collar, familiar with financial investment, technology, and social media. Go-to-market strategies include events (Money Expo), online channels (social media, influencers), and on-site partnerships with leading financial institutions.",
+      "market": "The total addressable market (TAM) is estimated at 1.5M+ accounts, with a value of 149MB (~5 MUSD) based on investors paying an annual service fee. The beachhead market is 105MB (~3 MUSD), focusing on Gen X and Y mutual fund investors.",
+      "business_model": "The business model offers two options: an advertisement-supported version or an ad-free version for 99 THB/Year (~3 USD). Revenue projections estimate 50MB (~1.5MUSD) in 3 years, with a conservative case of 5MB (~0.15 MUSD) based on 50,000 downloads.",
+      "traction": "The deck includes an interface demo showcasing the app's consolidated portfolio, profit/loss charts, and transaction tracking. Market validation is provided by noting competitors like Wallet Story (100,000+ downloads) and Wealth Majik (50,000+ downloads) on Android.",
+      "competition": "A 2x2 matrix positions My Port as offering more variety of assets to track automatically, differentiating it from Wallet Story (manual, less variety) and WealthMajik (automatic, less variety).",
+      "team": "The team consists of Jirachote (Moo) as CEO, CTO, CFO Leader, with a background in financial/tech and data, and Nattapas (Boom) as COO, CMO, the idea initiator with experience in financial/insurance/property sectors and strong execution skills.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 5,
+      "photo_count": 2,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck uses a decorative background of numbers on the title slide. The interface demo page features three app screenshots, including a pie chart for asset breakdown and two line charts for portfolio value and profit/loss over time. Market validation is supported by two app icon screenshots with download numbers. The market size page includes a pie chart illustrating demographic distribution. A 2x2 comparison matrix visually positions My Port against competitors. The team page features two headshot photos of the founders.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The UOB advertisement on page 5 was excluded from product/traction counts. App icons on page 6 were counted as screenshots due to their role as visual evidence of competitor presence and scale. The '50MB Per Year in Revenue' on page 8 is a projection, not an ask."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:28:23.122Z"
+}

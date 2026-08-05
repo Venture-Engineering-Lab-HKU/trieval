@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12016,
+  "pair_key": "30db811ef76c493a",
+  "analysis": {
+    "overall_change_summary": "In A5, Blue Oak submitted a single-page document containing only a link to a 5-minute pitch video on Dropbox, with no traditional pitch deck slides, business information, or financial details. By A8, the team expanded this into a comprehensive 25-page pitch deck containing 1,850 words. The A8 deck introduces their floor vibration-sensing IoT device for elderly fall detection and health tracking. It details their target B2B, B2B2C, and B2C markets, along with a dual-option business model involving subscriptions and device sales. Additionally, the A8 deck outlines their traction, competitive advantages, leadership team, and an $800K seed/pre-A funding ask. This represents a complete transition from a simple video link to a fully realized business pitch.",
+    "sections_added": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added details on the problem of unnoticed elderly falls, severe health risks, and the limitations of existing wearable or camera solutions.",
+      "solution": "Introduced the Blue Oak Home Health Hub, which uses floor vibration sensing to detect falls, distress taps, and track footsteps non-intrusively.",
+      "customer": "Defined target customers including residential management firms, hospitals, nursing homes, and individual households.",
+      "market": "Added market data projecting the elderly population to reach 2.1 billion by 2050 and the fall prevention/detection market growing at 39.8% annually.",
+      "business_model": "Introduced two pricing models: a $100/month subscription for nursing homes, or a $200 device sale plus a $12/month fee for households and developers.",
+      "traction": "Added traction metrics including 170+ electronic configurations tested, 1,000+ simulated fall events, 11 pilot sites, 300+ B2B leads, and 1 patent pending.",
+      "competition": "Detailed how their vibration technology outperforms wearables, video cameras, and radar systems.",
+      "team": "Introduced the leadership team consisting of Pat Lee (CEO), Kunanon Kittipute (CTO), and Somboon Chiewcharnpipat (COO), along with 5 specialized advisors.",
+      "financials_ask": "Added an $800K seed/pre-A funding ask to fund IP filings, scale operations, production, and sales & marketing in Thailand."
+    },
+    "visual_change_summary": "While the A5 document contained zero visual elements, the A8 deck incorporates a substantial number of visuals, including 19 photos, 24 text boxes/cards, 2 diagram flows, and 2 infographics. It also adds 1 comparison matrix and 1 chart/graph to support its business case. These additions result in 8 visual-heavy pages and 3 text-heavy pages in the A8 deck.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A5 was only a video link with no slide content"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:22.524Z"
+}

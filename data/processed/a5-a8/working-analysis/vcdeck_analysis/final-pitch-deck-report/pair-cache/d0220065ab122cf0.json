@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14230,
+  "pair_key": "d0220065ab122cf0",
+  "analysis": {
+    "overall_change_summary": "In A5, Studie submitted a single-page cover document containing only the startup's name, tagline, and a Google Drive link, with no actual pitch content. By A8, the deck expanded significantly to 9 pages and 825 words, providing a comprehensive overview of the business. The updated deck introduces detailed sections covering the problem, solution, target customer, market size, business model, competition, team, and financials/ask. The A8 deck outlines Studie's school management platform designed to help Thai schools transition from manual processes to digital automation. It also details a two-person team, a circular fundraising strategy, and specific market validation metrics. This represents a major transition from a simple placeholder submission to a fully developed pitch deck.",
+    "sections_added": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added in A8: Outlines school management pain points (manual processes, lack of tech knowledge) and notes market validation where 80% of 100 schools found these interesting and 60% wanted a free trial.",
+      "solution": "Added in A8: Introduces Studie as a single platform acting as a smart electronic advisor to automate school management, replacing manual processes with online registration, payment, teaching, exam prep, and marketplace integration.",
+      "customer": "Added in A8: Identifies school management teams as target customers, with a beachhead market focusing on primary schools (33,526), secondary schools (6,211), tutoring institutes (2,422), and higher education (155) in Thailand.",
+      "market": "Added in A8: Identifies a market of 49,806 schools in Thailand, driven by COVID-19 and 'New Normal' trends increasing demand for online tools.",
+      "business_model": "Added in A8: Details a revenue model consisting of hardware and software sales alongside software subscription packages.",
+      "traction": "",
+      "competition": "Added in A8: Compares Studie against non-direct competitors (manual processes, conference tools) and direct competitor Learn Corporation, highlighting Studie's unique marketplace, content partnerships, and offline features.",
+      "team": "Added in A8: Introduces a two-person team consisting of Itsaret Boonsong (Software Architect/CTO) and Panthip Pooput (Product Manager/CEO/CMO), both formerly of Ascend Corp.",
+      "financials_ask": "Added in A8: Outlines a circular fundraising strategy involving sales, membership/alumni subscriptions, school events, private donations, and eventual VC pitching after reaching 1 million in revenue."
+    },
+    "visual_change_summary": "The A5 deck contained zero visual elements across its single page. In contrast, the A8 deck introduced 1 comparison matrix, 4 photos, 7 diagrams or flowcharts, and 15 text boxes or cards. These visual elements support the expanded 9-page structure, though both decks maintained 0 visual-heavy or text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:50.640Z"
+}

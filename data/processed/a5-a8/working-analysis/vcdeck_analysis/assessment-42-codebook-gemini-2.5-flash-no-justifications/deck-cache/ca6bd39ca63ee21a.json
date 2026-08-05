@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45486,
+  "deck": {
+    "key": "ca6bd39ca63ee21a",
+    "cohort": "2",
+    "team_id": "40",
+    "team_name": "21Lab",
+    "version": "A8",
+    "file_title": "Team 21Lab-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_21lab-cohort_2-_a8_1omznurh7h1lrug7miimp2_mce2rurvus.pdf",
+    "page_count": "20",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MomMe",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MomMe is a one-stop smart community and assistance platform for new mothers with children aged 0-3 years. It addresses the challenges new moms face, such as information overload, planning difficulties, and tracking child development. The platform aims to provide personalized plans, track developmental milestones, offer community insights, and assist with activity planning. MomMe targets new moms as its beachhead market, offering a subscription-based model complemented by advertising and commission fees from activity providers. The business projects to break even in its third year, with a clear revenue model and a team experienced in UX design, marketing, and technology.",
+    "section_summaries": {
+      "problem": "New moms struggle with redundant information from various sources, difficulty planning and recording activities, and finding suitable checklists for child development. This leads to feeling lost, consuming excessive effort and time, encountering subjective and unrelated content, and ultimately giving up. Quantitatively, 30% of Thai children suffer developmental delays, up to 80% of early-aged children's parents are busy working, and parents need to focus on the critical first 1095 days of skill development.",
+      "solution": "MomMe is presented as a one-stop smart community and assistance platform for new moms with children aged 0-3 years. It helps them find suitable activities, provides practical plans, and offers advice tailored to their preferences to enhance child development. The platform allows users to get inspired by content, receive community insights, plan better with consistent skill-learning experiences, and measure progress to stay on track with milestones.",
+      "customer": "The beachhead strategy prioritizes the 'New Mom' market segment due to its penetration size and high spending period. New moms are identified as educated, tech-savvy individuals who need in-depth information, practical advice, and quality family time for skill-developing activities. Early adopters show high potential as end-users (88%), influencers (79%), and economic buyers (81.3%).",
+      "market": "The total target customer segment is 2.6 million new moms, with an addressable market of 0.7 million (30% prioritizing child skill development). The average subscription price is slightly more than 450 THB per year. The total available market is projected to grow by 80% within three years, driven by improved living standards, expanding demand for childcare products, and omnichannel consumption patterns.",
+      "business_model": "The business model involves a freemium approach where users can access basic features for free or subscribe for premium benefits. Revenue is generated through membership fees (monthly/yearly), advertising (banner, billboard, audio ads), and a 0.4% commission fee from consumer purchases or reservations made via the platform for child skill development activities and courses.",
+      "traction": "",
+      "competition": "The competitive landscape is mapped across 'One-size-fit-all' vs 'Personalization' and 'Child healthcare' vs 'Skill-learning'. MomMe positions itself in the 'Personalization' and 'Skill-learning' quadrant. Competitors like Asianparent and A+ Genius Baby have larger market sizes but MomMe forecasts higher growth (+80%). A feature comparison matrix highlights MomMe's strengths in personalization data, development milestones, quality time planning, and community networking compared to competitors.",
+      "team": "The team consists of Nathapon A. (CEO & User experience design), Nutcha B. (Marketing & Business Strategy), and Tiwa S. (Development & technology). Nathapon has expertise in user analysis for mom & child segments. Nutcha is experienced in consumer insight and marketing for mom & baby brands. Tiwa has strong potential in development technology and data analysis for platform execution.",
+      "financials_ask": "The revenue model includes premium membership fees (59 THB/month, 599 THB/year), various ADs options (e.g., 89 THB/CPM for banner, 3,900 THB/CPM for audio ads), and a 0.4% commission fee. Business projections show revenue growing from 120 MB in 2023 to 594 MB in 2026, with a projected break-even point in the third year (2025)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 25,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 1,
+      "text_box_card_count": 31,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. Page 2 shows screenshots of existing social media and planning tools, illustrating the problem. Page 3 features an infographic of a confused mom surrounded by icons, visually representing the complexity. Page 8 provides multiple app screenshots to demonstrate product features. Pages 10, 12, and 14 utilize comparison matrices to position MomMe and analyze competitors. Page 9, 13, and 18 include charts and graphs for market opportunity, competitive market size, and business projections, respectively. Team headshots are present on page 19.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Competitor logos were counted as substantive photos on each page they appeared, as they represent distinct visual elements providing information about the competitive landscape."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:18:34.763Z"
+}

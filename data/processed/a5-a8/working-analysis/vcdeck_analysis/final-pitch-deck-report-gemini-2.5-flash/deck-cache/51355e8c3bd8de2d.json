@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 75968,
+  "deck": {
+    "key": "51355e8c3bd8de2d",
+    "cohort": "3",
+    "team_id": "64",
+    "team_name": "Avalon",
+    "version": "A8",
+    "file_title": "A8_064_Avalon Team Assignment Final.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_064_avalon_team_assignment_final_1x0eb5cezbxjse80fnyyapdl5xhj_wj0e.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Expected ',' or '}' after property value in JSON at position 425 (line 20 column 34)",
+  "analyzed_at": "2026-06-02T23:15:59.181Z"
+}

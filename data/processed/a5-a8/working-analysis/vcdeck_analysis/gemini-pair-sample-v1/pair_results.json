@@ -1,0 +1,783 @@
+[
+  {
+    "status": "ok",
+    "model": "gemini-3.5-flash",
+    "duration_ms": 37635,
+    "pair": {
+      "roster": {
+        "Cohort": "1",
+        "ID": "3",
+        "Team": "Davoy Tech",
+        "A5": "https://drive.google.com/drive/u/0/folders/1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+        "A8": "https://drive.google.com/drive/u/0/folders/1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj"
+      },
+      "a5Match": {
+        "deck": {
+          "folder_id": "1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+          "folder_title": "cohort 1 - week 5",
+          "folder_versions_in_roster": "A5",
+          "drive_file_id": "1cfzQ0uzhqqC8EO9oXE-urer1Uosb2Gho",
+          "file_title": "0-A5_003_Davoytech_081521.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1cfzQ0uzhqqC8EO9oXE-urer1Uosb2Gho/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1cfzQ0uzhqqC8EO9oXE-urer1Uosb2Gho",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_003_davoytech_081521_1cfzq0uzhqqc8eo9oxe-urer1uosb2gho.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1cfzQ0uzhqqC8EO9oXE-urer1Uosb2Gho&export=download",
+          "byte_size": "531279",
+          "page_count": "12",
+          "sha256": "8e952b0934a25af24af1e87767e354cc0e6bd1198cc484534ad567d298ea0aba",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "3952",
+          "error": "",
+          "page_count_number": 12
+        },
+        "score": 204,
+        "confidence": "high",
+        "candidates": "204:0-A5_003_Davoytech_081521.pdf | 69:Wellfine_Tech_2021katalyst-w5.pdf | 20:1-A5_044_TISTEK_081521.pdf"
+      },
+      "a8Match": {
+        "deck": {
+          "folder_id": "1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj",
+          "folder_title": "cohort 1 - week 8",
+          "folder_versions_in_roster": "A8",
+          "drive_file_id": "1uxnXaNbRuGvBr_6uw16czSMFFWstlugO",
+          "file_title": "[x] - lin_davoy - A8_003_DavoyTech_090521.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1uxnXaNbRuGvBr_6uw16czSMFFWstlugO/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1uxnXaNbRuGvBr_6uw16czSMFFWstlugO",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lin_davoy_-_a8_003_davoytech_090521_1uxnxanbrugvbr_6uw16czsmffwstlugo.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1uxnXaNbRuGvBr_6uw16czSMFFWstlugO&export=download",
+          "byte_size": "832294",
+          "page_count": "15",
+          "sha256": "3e6e08b5e60ce3aefbaa1d05295ba66d908ebdb6cfc60b3b06df5e003d22b7fe",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "6668",
+          "error": "",
+          "page_count_number": 15
+        },
+        "score": 204,
+        "confidence": "high",
+        "candidates": "204:[x] - lin_davoy - A8_003_DavoyTech_090521.pdf | 69:[x] - A8_048_Wellfine Tech_090521.pdf | 20:[x] - Adividha - A8_044_TISTEK_090521.pdf"
+      }
+    },
+    "analysis": {
+      "team_name": "Davoy Tech",
+      "a5": {
+        "detected_startup_name": "DataMate",
+        "page_count_observed": 12,
+        "estimated_word_count": 750,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "DataMate is an automated reporting and analytics platform designed for online marketers. The pitch deck highlights the pain of manual reporting, presents an automated dashboard solution, and maps out the competitive landscape where DataMate positions itself as an affordable, automated alternative. It targets online marketing agencies as its beachhead market in Thailand and outlines a SaaS subscription business model with strong projected growth through 2024.",
+        "sections": {
+          "problem": "Focuses on the pain of online marketers spending too much time creating manual PowerPoint reports (averaging 98 pages bi-weekly across 6 data sources) instead of optimizing ad performance.",
+          "solution": "Presents DataMate's fully-automated dashboard that integrates multiple data sources (social ads, analytics, storefronts) into a single, real-time reporting interface.",
+          "customer": "Identifies three target segments: Online E-commerce Sellers, In-house Marketing Departments, and Online Marketing Agencies, with agencies selected as the beachhead market due to high willingness to pay.",
+          "market": "Estimates the total addressable market size in Thailand across the three target segments to be approximately 900 million Baht per year.",
+          "business_model": "Details a SaaS monthly subscription model with three tiers: Basic (10,000 THB/month), Standard (50,000 THB/month), and Scale (100,000 THB/month), alongside add-on customization and advanced analytics services.",
+          "traction": "Projects revenue growth from 7.5 million Baht in 2022 to 58 million Baht in 2024, driven by market adoption, competitor penetration, and regional expansion.",
+          "competition": "Positions DataMate as automated and affordable compared to manual work, Supermetrics, PowerMyAnalytics, and Adverity, backed by a detailed feature comparison matrix.",
+          "team": "Led by Lin (CEO), an online marketing and data expert with experience at Shopee and aCommerce, and Zac (CTO), an IT and big data architect formerly with Sony and Central JD Fintech.",
+          "financials_ask": ""
+        },
+        "visual_counts": {
+          "data_table_count": 0,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 1,
+          "screenshot_count": 1,
+          "photo_count": 2,
+          "diagram_flow_count": 1,
+          "infographic_count": 2,
+          "text_box_card_count": 4
+        }
+      },
+      "a8": {
+        "detected_startup_name": "DataMate",
+        "page_count_observed": 15,
+        "estimated_word_count": 1100,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "DataMate's updated pitch deck provides a more robust, data-driven look at its automated marketing reporting platform. It introduces industry statistics to validate the marketer pain point, details a comprehensive platform architecture built on Microsoft Azure, and expands its market opportunity to the broader Southeast Asian region. Additionally, the deck outlines a clear go-to-market sales funnel and introduces a structured funding roadmap to scale the product and expand regionally.",
+        "sections": {
+          "problem": "Validates the problem with industry data showing that marketers spend 22% of their time on routine tasks and that the average number of data sources is growing 20% annually (projected to reach 45 sources by 2025).",
+          "solution": "Simplifies the user experience into a 3-step flow (Log in, Connect, Report) and contrasts a manual Excel report with DataMate's automated dashboard.",
+          "customer": "Maintains the same target segments (E-commerce sellers, in-house teams, and agencies) with agencies as the primary beachhead market.",
+          "market": "Expands the market scope to Southeast Asia, highlighting a $115B E-commerce market by 2025 and a $15B Digital Advertising market by 2026.",
+          "business_model": "Maintains the same SaaS monthly subscription tiers (Basic, Standard, Scale) and add-on services.",
+          "traction": "Presents the same growth prediction chart projecting 58 million Baht in revenue by 2024.",
+          "competition": "Features the same competitive positioning map and detailed feature matrix as the previous deck.",
+          "team": "Features the same leadership team of Lin (CEO) and Zac (CTO) with their respective backgrounds.",
+          "financials_ask": "Introduces a 'Funding Stages' roadmap outlining a past 500k THB self-funded phase, a current ask of 10 million THB for product development, and a future target of 50 million THB for regional market expansion."
+        },
+        "visual_counts": {
+          "data_table_count": 0,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 3,
+          "screenshot_count": 2,
+          "photo_count": 2,
+          "diagram_flow_count": 3,
+          "infographic_count": 3,
+          "text_box_card_count": 4
+        }
+      },
+      "changes": {
+        "page_count_change": 3,
+        "word_count_change": 350,
+        "word_count_percent_change": 46.67,
+        "overall_change_summary": "The pitch deck underwent significant structural and content improvements from A5 to A8. The problem slide was redesigned to incorporate external industry statistics and a growth chart of data sources. The solution section was expanded to include a simplified 3-step user flow and a highly detailed platform architecture diagram mapping out the Azure Cloud and Power BI infrastructure. A new slide was added to contextualize the expanding Southeast Asian market opportunity. The go-to-market strategy was completely overhauled from a horizontal customer journey map to a vertical sales funnel. Finally, a new funding stages roadmap was introduced to detail past, present, and future capital requirements, while the pitch video slide was removed.",
+        "sections_added": [
+          "financials_ask"
+        ],
+        "sections_removed": [],
+        "section_change_summaries": {
+          "problem": "Shifted from a simple agency-specific pain point to broader industry statistics, adding a bar chart showing the growth of data sources from 2019 to 2025.",
+          "solution": "Split the solution into two slides: a simplified 3-step user flow (Log in, Connect, Report) and a highly technical Platform Architecture diagram detailing the Azure Cloud backend.",
+          "customer": "Remained identical in terms of target segments and beachhead focus.",
+          "market": "Added a new slide focusing on the broader Southeast Asian E-commerce and Digital Advertising market sizes and growth rates.",
+          "business_model": "Remained identical with the same pricing tiers and add-on services.",
+          "traction": "The growth prediction chart and growth factors remained identical.",
+          "competition": "The competitive positioning map and feature matrix remained identical.",
+          "team": "The team slide remained identical.",
+          "financials_ask": "Added a brand new 'Funding Stages' slide detailing a 10 million THB immediate ask and a 50 million THB future ask, complete with pie charts showing fund allocation."
+        },
+        "visual_change_summary": "The visual layout became much more professional and structured. Key changes include the addition of a technical architecture diagram, a vertical sales funnel graphic, a funding roadmap timeline with pie charts, and a clean bar chart on the problem slide. The overall color scheme and branding remained consistent, but the presentation of data became significantly more visual and less text-heavy.",
+        "manual_review_flags": []
+      }
+    },
+    "error": ""
+  },
+  {
+    "status": "ok",
+    "model": "gemini-3.5-flash",
+    "duration_ms": 41143,
+    "pair": {
+      "roster": {
+        "Cohort": "1",
+        "ID": "5",
+        "Team": "DeepInvest",
+        "A5": "https://drive.google.com/drive/u/0/folders/1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+        "A8": "https://drive.google.com/drive/u/0/folders/1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj"
+      },
+      "a5Match": {
+        "deck": {
+          "folder_id": "1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+          "folder_title": "cohort 1 - week 5",
+          "folder_versions_in_roster": "A5",
+          "drive_file_id": "15xY_4YLZLXW-NI0LSblYdH5ACSwGju_x",
+          "file_title": "DeepInvest_2021katalyst-w5.pdf",
+          "file_view_url": "https://drive.google.com/file/d/15xY_4YLZLXW-NI0LSblYdH5ACSwGju_x/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=15xY_4YLZLXW-NI0LSblYdH5ACSwGju_x",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/deepinvest_2021katalyst-w5_15xy_4ylzlxw-ni0lsblydh5acswgju_x.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=15xY_4YLZLXW-NI0LSblYdH5ACSwGju_x&export=download",
+          "byte_size": "4903160",
+          "page_count": "21",
+          "sha256": "e72bcd419cbb1f88e2b476f405b1795bdbde833f9691ad5e248ac3afc1154426",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "4804",
+          "error": "",
+          "page_count_number": 21
+        },
+        "score": 200,
+        "confidence": "high",
+        "candidates": "200:DeepInvest_2021katalyst-w5.pdf | 20:0-A5_003_Davoytech_081521.pdf | 20:1-A5_044_TISTEK_081521.pdf"
+      },
+      "a8Match": {
+        "deck": {
+          "folder_id": "1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj",
+          "folder_title": "cohort 1 - week 8",
+          "folder_versions_in_roster": "A8",
+          "drive_file_id": "10ODtZZelPEFN9QjC5gEnZcOhOyYaK1iw",
+          "file_title": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+          "file_view_url": "https://drive.google.com/file/d/10ODtZZelPEFN9QjC5gEnZcOhOyYaK1iw/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=10ODtZZelPEFN9QjC5gEnZcOhOyYaK1iw",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_peth532545_-_a8_005_deepinvest_09052021_10odtzzelpefn9qjc5genzcohoyyak1iw.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=10ODtZZelPEFN9QjC5gEnZcOhOyYaK1iw&export=download",
+          "byte_size": "4902206",
+          "page_count": "20",
+          "sha256": "c78286598a1cddb5b248ec31a48b530eb1830e268976fb8f301c745e7241be1b",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "9025",
+          "error": "",
+          "page_count_number": 20
+        },
+        "score": 200,
+        "confidence": "high",
+        "candidates": "200:[x] - peth532545 - A8_005_DeepInvest_09052021.pdf | 20:[x] - A8_048_Wellfine Tech_090521.pdf | 20:[x] - Adividha - A8_044_TISTEK_090521.pdf"
+      }
+    },
+    "analysis": {
+      "team_name": "DeepInvest",
+      "a5": {
+        "detected_startup_name": "Deep Invest",
+        "page_count_observed": 21,
+        "estimated_word_count": 680,
+        "text_readability": "high",
+        "ocr_risk": "low",
+        "deck_summary": "Deep Invest is an AI-driven cryptocurrency investment advisor designed to automate trading and asset management. The deck outlines the challenges of high market volatility, overwhelming data, and 24/7 operations in the crypto space. It proposes an AI solution that analyzes market data, predicts asset prices, and executes buy/sell decisions. The business model relies on a 1% management fee and a 20% performance fee on profits, with a growth plan targeting a $360M fund size by year 5.",
+        "sections": {
+          "problem": "The cryptocurrency market is highly volatile, generates overwhelming amounts of data, and operates 24/7, making it stressful and difficult for human investors to manage effectively.",
+          "solution": "Deep Invest A.I. acts as an intelligent investment advisor that analyzes market data like an investor, predicts buy/sell points and asset prices, and reduces the time required for trading.",
+          "customer": "Targets cryptocurrency investors looking for automated AI-managed funds, as well as B2B broker customers.",
+          "market": "The cryptocurrency market cap is $2T, with cryptocurrency funds representing $25B, and Deep Invest targeting a $10M initial crypto fund size.",
+          "business_model": "Charges a 1% management fee and a 20% performance fee from profits. The business plan also includes monthly/yearly subscriptions and B2B broker integrations.",
+          "traction": "Backtesting in 2021 demonstrated a 35% performance improvement compared to standard market benchmarks.",
+          "competition": "Positions itself against stock advisory platforms (Jitta, Deepscope) and mutual fund platforms (Finnomena) by focusing specifically on AI-managed cryptocurrency funds.",
+          "team": "Led by Patarakorn Nicharankun (CEO & CTO, Computer Engineering at Chulalongkorn University) alongside AI scientists, UX/UI designers, and application developers.",
+          "financials_ask": "Presents a 5-year growth plan projecting scaling from $600k in year 1 to $21.6M in performance fees by year 5, aiming for a $360M fund size."
+        },
+        "visual_counts": {
+          "data_table_count": 0,
+          "comparison_matrix_count": 1,
+          "chart_graph_count": 3,
+          "screenshot_count": 5,
+          "photo_count": 14,
+          "diagram_flow_count": 1,
+          "infographic_count": 2,
+          "text_box_card_count": 0
+        }
+      },
+      "a8": {
+        "detected_startup_name": "Deep Invest",
+        "page_count_observed": 21,
+        "estimated_word_count": 680,
+        "text_readability": "high",
+        "ocr_risk": "low",
+        "deck_summary": "Deep Invest is an AI-driven cryptocurrency investment advisor designed to automate trading and asset management. The deck outlines the challenges of high market volatility, overwhelming data, and 24/7 operations in the crypto space. It proposes an AI solution that analyzes market data, predicts asset prices, and executes buy/sell decisions. The business model relies on a 1% management fee and a 20% performance fee on profits, with a growth plan targeting a $360M fund size by year 5.",
+        "sections": {
+          "problem": "The cryptocurrency market is highly volatile, generates overwhelming amounts of data, and operates 24/7, making it stressful and difficult for human investors to manage effectively.",
+          "solution": "Deep Invest A.I. acts as an intelligent investment advisor that analyzes market data like an investor, predicts buy/sell points and asset prices, and reduces the time required for trading.",
+          "customer": "Targets cryptocurrency investors looking for automated AI-managed funds, as well as B2B broker customers.",
+          "market": "The cryptocurrency market cap is $2T, with cryptocurrency funds representing $25B, and Deep Invest targeting a $10M initial crypto fund size.",
+          "business_model": "Charges a 1% management fee and a 20% performance fee from profits. The business plan also includes monthly/yearly subscriptions and B2B broker integrations.",
+          "traction": "Backtesting in 2021 demonstrated a 35% performance improvement compared to standard market benchmarks.",
+          "competition": "Positions itself against stock advisory platforms (Jitta, Deepscope) and mutual fund platforms (Finnomena) by focusing specifically on AI-managed cryptocurrency funds.",
+          "team": "Led by Patarakorn Nicharankun (CEO & CTO, Computer Engineering at Chulalongkorn University) alongside AI scientists, UX/UI designers, and application developers.",
+          "financials_ask": "Presents a 5-year growth plan projecting scaling from $600k in year 1 to $21.6M in performance fees by year 5, aiming for a $360M fund size."
+        },
+        "visual_counts": {
+          "data_table_count": 0,
+          "comparison_matrix_count": 1,
+          "chart_graph_count": 3,
+          "screenshot_count": 5,
+          "photo_count": 14,
+          "diagram_flow_count": 1,
+          "infographic_count": 2,
+          "text_box_card_count": 0
+        }
+      },
+      "changes": {
+        "page_count_change": 0,
+        "word_count_change": 0,
+        "word_count_percent_change": 0,
+        "overall_change_summary": "The pitch decks for A5 and A8 are completely identical in content, structure, and visual design. Both decks consist of 21 pages detailing DeepInvest's AI-driven cryptocurrency investment advisor. There are no additions, removals, or modifications to the problem, solution, business model, team, or financial slides. The visual assets, including charts, screenshots, and team photos, remain completely unchanged.",
+        "sections_added": [],
+        "sections_removed": [],
+        "section_change_summaries": {
+          "problem": "",
+          "solution": "",
+          "customer": "",
+          "market": "",
+          "business_model": "",
+          "traction": "",
+          "competition": "",
+          "team": "",
+          "financials_ask": ""
+        },
+        "visual_change_summary": "No visual changes were made; all charts, diagrams, screenshots, and photos are identical between the two versions.",
+        "manual_review_flags": []
+      }
+    },
+    "error": ""
+  },
+  {
+    "status": "ok",
+    "model": "gemini-3.5-flash",
+    "duration_ms": 43775,
+    "pair": {
+      "roster": {
+        "Cohort": "1",
+        "ID": "6",
+        "Team": "Design XP",
+        "A5": "https://drive.google.com/drive/u/0/folders/1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+        "A8": "https://drive.google.com/drive/u/0/folders/1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj"
+      },
+      "a5Match": {
+        "deck": {
+          "folder_id": "1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+          "folder_title": "cohort 1 - week 5",
+          "folder_versions_in_roster": "A5",
+          "drive_file_id": "1i-bzrwCmuYVRG9U3GhS_I4Ak147YMGfC",
+          "file_title": "Design-XP_2021katalyst-w5.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1i-bzrwCmuYVRG9U3GhS_I4Ak147YMGfC/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1i-bzrwCmuYVRG9U3GhS_I4Ak147YMGfC",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/design-xp_2021katalyst-w5_1i-bzrwcmuyvrg9u3ghs_i4ak147ymgfc.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1i-bzrwCmuYVRG9U3GhS_I4Ak147YMGfC&export=download",
+          "byte_size": "1539533",
+          "page_count": "16",
+          "sha256": "17bc5835aedd0943562bbd4232dab020e0ed2719f0b8f9cd4ad641c9ff9dc1ad",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "3178",
+          "error": "",
+          "page_count_number": 16
+        },
+        "score": 203,
+        "confidence": "high",
+        "candidates": "203:Design-XP_2021katalyst-w5.pdf | 67:Yhudee_2021katalyst-w5.pdf | 20:0-A5_003_Davoytech_081521.pdf"
+      },
+      "a8Match": {
+        "deck": {
+          "folder_id": "1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj",
+          "folder_title": "cohort 1 - week 8",
+          "folder_versions_in_roster": "A8",
+          "drive_file_id": "1gsih2NXM4NxX8FDJ3QI_2KFQ8jYZf-19",
+          "file_title": "[x] - NiyaEerkusolkul - A8_006_Design-XP_090521_pdf.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1gsih2NXM4NxX8FDJ3QI_2KFQ8jYZf-19/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1gsih2NXM4NxX8FDJ3QI_2KFQ8jYZf-19",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_niyaeerkusolkul_-_a8_006_design-xp_090521_pdf_1gsih2nxm4nxx8fdj3qi_2kfq8jyzf-19.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1gsih2NXM4NxX8FDJ3QI_2KFQ8jYZf-19&export=download",
+          "byte_size": "1443443",
+          "page_count": "23",
+          "sha256": "e5e587b64c91403c099de2456fa60cc631209e7fd1d9e9bb4a2616b5a5dd2da7",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "4033",
+          "error": "",
+          "page_count_number": 23
+        },
+        "score": 203,
+        "confidence": "high",
+        "candidates": "203:[x] - NiyaEerkusolkul - A8_006_Design-XP_090521_pdf.pdf | 67:[x] - tooonn - A8_041_Studie_090421.pdf | 20:[x] - A8_048_Wellfine Tech_090521.pdf"
+      }
+    },
+    "analysis": {
+      "team_name": "Design XP",
+      "a5": {
+        "detected_startup_name": "DESIGN-XP",
+        "page_count_observed": 16,
+        "estimated_word_count": 1100,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "Design-XP is a styling marketplace platform in Asia providing Zara-style costumes with virtual styling services for lifestyle customers. The deck outlines the pain of high return rates in online apparel shopping due to wrong sizes and styles, and proposes an AI-driven styling marketplace with virtual fitting rooms. It targets urban ladies aged 32-48, validates a THB 60,000M market in Thailand, and details a 25% commission business model. The team consists of four members with backgrounds in design, finance, IT, and business development.",
+        "sections": {
+          "problem": "High return rate of apparel from online shopping (43%) and customer dissatisfaction from wrong size & style, generating massive clothing waste.",
+          "solution": "A styling marketplace platform where shoppers buy clothes with style & size suggestions using AI and image processing to increase satisfaction, save money/time, and reduce waste.",
+          "customer": "Urban ladies aged 32-48, frequent shoppers concerned with social, lifestyle, and image, who have had bad experiences with unmatched sizes/styles.",
+          "market": "Total Thailand online fashion clothes market size is THB 60,000 M, with an estimated target market spending on their site of THB 600 M.",
+          "business_model": "25% commission on each transaction, upselling with more costumes/accessories from mix & match features, and potential subscription for VVIP styling service.",
+          "traction": "Prototype platform in progress showing mobile UI screenshots. Reputable brand partners in network (Label 31, Surreal Objects, SAAMU).",
+          "competition": "2x2 matrix showing competitors like Zeekit, Stitch Fix, Amazon, Pixibo, Etsy, Pinkoi, Shopee, Lazada. Design-XP is positioned in the high styling, affordable luxury quadrant.",
+          "team": "Niya Eerkusolkul (CEO & Designer), Nathaphol Chintana (CFO/CMO), Chavanath Chatchaiyan (CTO), Kanyanit Apipatcharasin (Business Development).",
+          "financials_ask": "Est. Revenue of THB 150 M and Est. Profit of THB 50 M by 2024. No explicit funding ask mentioned, but strategy includes IPO in year 7."
+        },
+        "visual_counts": {
+          "data_table_count": 1,
+          "comparison_matrix_count": 1,
+          "chart_graph_count": 0,
+          "screenshot_count": 3,
+          "photo_count": 15,
+          "diagram_flow_count": 2,
+          "infographic_count": 0,
+          "text_box_card_count": 10
+        }
+      },
+      "a8": {
+        "detected_startup_name": "DESIGN-XP",
+        "page_count_observed": 23,
+        "estimated_word_count": 7100,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "The A8 submission consists of the original 16-slide pitch deck (presented 2-per-page across pages 1-8) followed by a highly detailed 14-page text evaluation document. This text document provides extensive elaboration on the executive summary, customer pain points, interview data, competitive landscape, beachhead market, business model, go-to-market strategy, fundraising strategy, and team roles. It clarifies that Design-XP is a B2C marketplace model (not B2B2C) and details a phased launch plan starting in late 2021.",
+        "sections": {
+          "problem": "Elaborates on the 43% return rate, explaining that 72% of returns are due to poor fit. It details the customer pain of having to manually measure themselves, the anxiety of buying from new shops, and the time wasted chatting with sales reps.",
+          "solution": "Proposes screening shops/clothes, using AI for style/size suggestions, and implementing AR virtual fitting rooms to reduce return rates to 25%, potentially saving THB 11,000 million in Thailand.",
+          "customer": "Focuses on high-income, mid-level management urban ladies (Mid Gen X and Late Gen Y, 32-48 years old) who sit in offices, are gaining weight, care about their image, and lack time.",
+          "market": "Total addressable market is THB 600 million. Discusses the competitive landscape in Thailand (low competition for virtual styling) and mentions Style.me (Taipei) and Pixibo (Singapore) as regional players.",
+          "business_model": "Confirms a B2C 'Merchant' model taking a 25% commission from brand partners, with logistics fees paid by customers.",
+          "traction": "Mentions brand partners (Label 31, Surreal Objects, SAAMU) and details a phased go-to-market plan starting with a focus group of 'hiso' early adopters in late 2021.",
+          "competition": "Re-evaluates competitors, positioning Design-XP as a niche player in a 'blue ocean' compared to mass marketplaces like Shopee and Lazada.",
+          "team": "Provides deep bios for Niya Eerkusolkul (CEO/Designer/Legal), Nathaphol Chintana (CMO/CFO), Chavanath Chatchaiyan (CTO), and Kanyanit Apipatcharasin (Business Development).",
+          "financials_ask": "Estimates THB 150M revenue and THB 50M profit by 2024. Fundraising strategy targets the Katalyst program, founding team capital, DEPA, and future VCs."
+        },
+        "visual_counts": {
+          "data_table_count": 2,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 0,
+          "screenshot_count": 4,
+          "photo_count": 19,
+          "diagram_flow_count": 2,
+          "infographic_count": 0,
+          "text_box_card_count": 10
+        }
+      },
+      "changes": {
+        "page_count_change": 7,
+        "word_count_change": 6000,
+        "word_count_percent_change": 545.45,
+        "overall_change_summary": "The transition from A5 to A8 represents a massive expansion in textual detail, though the core visual slides remain largely identical. In A8, the 16 slides from A5 are compressed into 8 pages (2 slides per page), and a 14-page detailed text evaluation document is appended. This text document systematically addresses ten evaluation questions, providing deep qualitative insights into customer personas, interview data from 30-40 customers, market sizing calculations, competitive positioning, a phased go-to-market timeline with budgets, and comprehensive team biographies.",
+        "sections_added": [],
+        "sections_removed": [],
+        "section_change_summaries": {
+          "problem": "Vastly expanded with detailed statistics on return rates (72% of returns due to poor fit) and qualitative insights from customer interviews regarding the burden of manual measurements.",
+          "solution": "Expanded to explain how the AR virtual fitting room and AI screening will reduce return rates from 43% to 25%, saving an estimated THB 11,000 million in Thailand.",
+          "customer": "Highly detailed persona description added, focusing on high-income, mid-level management urban ladies (Gens X and Y) with weight concerns and busy schedules.",
+          "market": "Elaborates on the THB 600M target market and discusses regional competitors like Style.me and Pixibo.",
+          "business_model": "Clarifies that it is a B2C 'Merchant' model (not B2B2C) taking a 25% commission, with customers paying logistics fees.",
+          "traction": "Outlines a highly specific, phased go-to-market strategy starting with a 'hiso' celebrity focus group in late 2021 with a THB 40,000 budget.",
+          "competition": "Discusses the 'blue ocean' positioning of Design-XP compared to mass platforms like Shopee and Lazada.",
+          "team": "Provides extensive biographies and 'why him/her' justifications for all four founding team members.",
+          "financials_ask": "Adds a fundraising strategy targeting the Katalyst program, founding team capital, DEPA, and venture capital."
+        },
+        "visual_change_summary": "The visual slides themselves did not change in content, but their layout was compressed to fit two slides per page on pages 1-8 of the A8 document. The rest of the A8 document is purely text-based, with a few slides repeated inline (such as the competition matrix on page 15 and the team slide on page 23).",
+        "manual_review_flags": []
+      }
+    },
+    "error": ""
+  },
+  {
+    "status": "ok",
+    "model": "gemini-3.5-flash",
+    "duration_ms": 33984,
+    "pair": {
+      "roster": {
+        "Cohort": "1",
+        "ID": "8",
+        "Team": "Edsy",
+        "A5": "https://drive.google.com/drive/u/0/folders/1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+        "A8": "https://drive.google.com/drive/u/0/folders/1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj"
+      },
+      "a5Match": {
+        "deck": {
+          "folder_id": "1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+          "folder_title": "cohort 1 - week 5",
+          "folder_versions_in_roster": "A5",
+          "drive_file_id": "1CHo-g693z-UYiXFumU6lne-8MuPo3n55",
+          "file_title": "EDSY_2021katalyst-w5.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1CHo-g693z-UYiXFumU6lne-8MuPo3n55/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1CHo-g693z-UYiXFumU6lne-8MuPo3n55",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/edsy_2021katalyst-w5_1cho-g693z-uyixfumu6lne-8mupo3n55.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1CHo-g693z-UYiXFumU6lne-8MuPo3n55&export=download",
+          "byte_size": "2096605",
+          "page_count": "15",
+          "sha256": "050f18e37e18f5864441b15352a3ed36b075c0e77faae317653b67178c4ff135",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "4018",
+          "error": "",
+          "page_count_number": 15
+        },
+        "score": 194,
+        "confidence": "high",
+        "candidates": "194:EDSY_2021katalyst-w5.pdf | 20:0-A5_003_Davoytech_081521.pdf | 20:1-A5_044_TISTEK_081521.pdf"
+      },
+      "a8Match": {
+        "deck": {
+          "folder_id": "1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj",
+          "folder_title": "cohort 1 - week 8",
+          "folder_versions_in_roster": "A8",
+          "drive_file_id": "19nklXN7lcyXLg-s-zjFCI9RoXZgLcDhJ",
+          "file_title": "Edsy Pitch Deck August 2021 vF.pdf",
+          "file_view_url": "https://drive.google.com/file/d/19nklXN7lcyXLg-s-zjFCI9RoXZgLcDhJ/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=19nklXN7lcyXLg-s-zjFCI9RoXZgLcDhJ",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/edsy_pitch_deck_august_2021_vf_19nklxn7lcyxlg-s-zjfci9roxzglcdhj.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=19nklXN7lcyXLg-s-zjFCI9RoXZgLcDhJ&export=download",
+          "byte_size": "1913576",
+          "page_count": "20",
+          "sha256": "f79f85ce73d47e614cf579512e58b7cdbb0d5e52affd2829d8ce763494e348be",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "5156",
+          "error": "",
+          "page_count_number": 20
+        },
+        "score": 149,
+        "confidence": "high",
+        "candidates": "149:Edsy Pitch Deck August 2021 vF.pdf | 20:[x] - A8_048_Wellfine Tech_090521.pdf | 20:[x] - Adividha - A8_044_TISTEK_090521.pdf"
+      }
+    },
+    "analysis": {
+      "team_name": "Edsy",
+      "a5": {
+        "detected_startup_name": "EDSY",
+        "page_count_observed": 15,
+        "estimated_word_count": 1650,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "Edsy presents its platform designed to democratize high-quality English language learning in Southeast Asia by connecting local Millennial tutors with students. The deck outlines the transition from a VIPKid-style 1-on-1 model to an Outschool-style group immersion model. It highlights early traction, including over 3,000 classes conducted, and details the use of AI-powered speech assessment to group students effectively. The presentation concludes with team profiles and advisor credentials.",
+        "sections": {
+          "problem": "Majority of 7+ million students in local Thai schools have poor command of English due to traditional test-prep focus and unaffordable language school options.",
+          "solution": "Edsy offers structured group classes on fun, popular topics facilitated by Millennial local tutors or native speakers, utilizing AI-powered assessment to group students by proficiency.",
+          "customer": "Parents seeking English-speaking airtime for their kids, and children who prefer interactive, game-based learning over traditional academic ESL.",
+          "market": "Sizing and validation showing a TAM of $2.6 billion, SAM of $2.4 billion, and SOM of $140 million in Thailand.",
+          "business_model": "Mentions pricing of $12.5 for one-on-one classes and tests willingness to pay for group classes.",
+          "traction": "Over 3,000 classes conducted, 200+ content pieces developed, 100+ tutors, and 10+ schools/strategic partners. Shows 6-month growth in students and courses since March launch.",
+          "competition": "Compares Edsy's 'affordable proficiency' model against local Thai schools, international schools, tuition centers, online content, and traditional language schools.",
+          "team": "Led by Co-Founders Parith Thiengtham (CEO) and Natthida Tansirikongkol (CPO), alongside experts in growth, academic curriculum, AI, and full-stack development.",
+          "financials_ask": ""
+        },
+        "visual_counts": {
+          "data_table_count": 2,
+          "comparison_matrix_count": 1,
+          "chart_graph_count": 7,
+          "screenshot_count": 6,
+          "photo_count": 11,
+          "diagram_flow_count": 1,
+          "infographic_count": 1,
+          "text_box_card_count": 9
+        }
+      },
+      "a8": {
+        "detected_startup_name": "EDSY",
+        "page_count_observed": 20,
+        "estimated_word_count": 2300,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "Edsy's updated deck details its dual-model strategy, combining a VIPKid-style 1-on-1 model with an Outschool-style group immersion model. The deck emphasizes the critical importance of effective student grouping, backed by survey data, and details their automated speaking assessment technology. It outlines a clear business model with revenue-share details, GTM channels, and next steps including seed round fundraising. The appendix expands on market sizing (TAM up to $5.5B across Thailand and Indonesia) and competitive positioning.",
+        "sections": {
+          "problem": "Millions of students in local schools suffer from ineffective, test-prep-focused ESL tutoring that is painful for kids and fails to meet parents' desire for actual communication.",
+          "solution": "A virtual immersive learning experience featuring structured group classes on popular topics, activities-focused curriculum, and automated speaking assessment for optimal grouping.",
+          "customer": "Parents who want natural, immersive, and fun English-speaking airtime for their children, and kids who enjoy talking about topics they are passionate about.",
+          "market": "TAM of $1.1B in Thailand, $5.5B including Indonesia, and $4.4B including CLMV countries.",
+          "business_model": "Dual model: 1-on-1 classes at $120 for 10 lessons (45:55 revenue share) and Group classes at $8-9 per student/lesson (55:45 revenue share).",
+          "traction": "3,000+ classes conducted, 200+ content developed, 100+ tutors, and 10+ schools/partners. Shows 10% WoW growth in sales and high satisfaction metrics from pilot runs.",
+          "competition": "Positions Edsy Group Class as the only online, immersive, dynamic group class option with real interactions and creative topics compared to Duolingo, Rosetta Stone, and VIPKid.",
+          "team": "Features the same core team of co-founders and experts in growth, AI, full-stack development, and academic curriculum.",
+          "financials_ask": "Mentions seed round fundraising plans to perfect AI models, hire key personnel (engineers, content developers, GTM lead), and expand marketing."
+        },
+        "visual_counts": {
+          "data_table_count": 4,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 5,
+          "screenshot_count": 7,
+          "photo_count": 10,
+          "diagram_flow_count": 0,
+          "infographic_count": 2,
+          "text_box_card_count": 7
+        }
+      },
+      "changes": {
+        "page_count_change": 5,
+        "word_count_change": 650,
+        "word_count_percent_change": 39.39,
+        "overall_change_summary": "The Edsy pitch deck underwent a significant expansion from 15 pages in A5 to 20 pages in A8. The narrative shifted from exploring a 'small pivot' to confidently presenting a dual-model strategy that combines 1-on-1 and group classes. A8 introduces a dedicated 'Next steps' slide outlining seed round fundraising goals. It also adds a comprehensive Appendix section that details regional market sizing (expanding TAM analysis to Indonesia and CLMV), a comparison of immersive vs. traditional ESL, and a detailed competitive landscape matrix. Additionally, A8 includes new quantitative data on the importance of student grouping and clarifies the business model's pricing and revenue-share structures.",
+        "sections_added": [
+          "financials_ask"
+        ],
+        "sections_removed": [],
+        "section_change_summaries": {
+          "problem": "Refined to emphasize that traditional ESL is painful for kids and fails to meet parents' actual communication goals.",
+          "solution": "Shifted from a proposed pivot to a fully integrated dual-model solution (1-on-1 and group classes) with a stronger emphasis on automated grouping.",
+          "customer": "Updated with more structured feedback from over 100+ surveyed parents and 50+ classes in August.",
+          "market": "Significantly expanded in the appendix to include regional market sizing for Thailand, Indonesia, and CLMV, raising the total TAM up to $5.5B.",
+          "business_model": "Added a dedicated slide detailing the exact pricing, LTV, and revenue-share splits for both the 1-on-1 and group class models.",
+          "traction": "Updated to highlight 10% WoW growth in sales and added a detailed breakdown of class grouping satisfaction metrics.",
+          "competition": "Added a comprehensive competitive landscape matrix in the appendix, mapping players from grammar-translation to immersive models.",
+          "team": "Maintained the same core team but updated advisor profiles, replacing one advisor with Thomas Jeng (Head of Growth, Gnowbe).",
+          "financials_ask": "Newly added under 'Next steps', outlining the objectives for an upcoming seed round fundraising effort."
+        },
+        "visual_change_summary": "A8 replaced several conceptual slides with structured data tables, notably adding a class grouping performance table and a detailed business model comparison. The competitive matrix was moved and expanded into a clear 2D landscape map in the appendix. Quantitative charts were streamlined, and a new clustering algorithm scatter plot was introduced to illustrate the AI grouping mechanism. The class poster grid was also updated to showcase a wider variety of upcoming content.",
+        "manual_review_flags": []
+      }
+    },
+    "error": ""
+  },
+  {
+    "status": "ok",
+    "model": "gemini-3.5-flash",
+    "duration_ms": 53240,
+    "pair": {
+      "roster": {
+        "Cohort": "1",
+        "ID": "13",
+        "Team": "Hangles",
+        "A5": "https://drive.google.com/drive/u/0/folders/1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+        "A8": "https://drive.google.com/drive/u/0/folders/1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj"
+      },
+      "a5Match": {
+        "deck": {
+          "folder_id": "1f2krtuIg5eBaXfq5cUOItfDvt19yW0iR",
+          "folder_title": "cohort 1 - week 5",
+          "folder_versions_in_roster": "A5",
+          "drive_file_id": "1LpL_P6CqfrzY4fy9QJ62KLbK6vi8WYmP",
+          "file_title": "Hangles_2021katalyst-w5.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1LpL_P6CqfrzY4fy9QJ62KLbK6vi8WYmP/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1LpL_P6CqfrzY4fy9QJ62KLbK6vi8WYmP",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/hangles_2021katalyst-w5_1lpl_p6cqfrzy4fy9qj62klbk6vi8wymp.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1LpL_P6CqfrzY4fy9QJ62KLbK6vi8WYmP&export=download",
+          "byte_size": "17637535",
+          "page_count": "25",
+          "sha256": "857e48b88ab31df42b570ad259cdbdbcf6c30b4b64665603c6c64fcfb0117860",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "10291",
+          "error": "",
+          "page_count_number": 25
+        },
+        "score": 197,
+        "confidence": "high",
+        "candidates": "197:Hangles_2021katalyst-w5.pdf | 20:0-A5_003_Davoytech_081521.pdf | 20:1-A5_044_TISTEK_081521.pdf"
+      },
+      "a8Match": {
+        "deck": {
+          "folder_id": "1d78bzeLvi3MaopeeqAucAJiQ7aeOrezj",
+          "folder_title": "cohort 1 - week 8",
+          "folder_versions_in_roster": "A8",
+          "drive_file_id": "1CpqPzjF4reGdHCBGukkLklTO5KsVJ3IS",
+          "file_title": "[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf",
+          "file_view_url": "https://drive.google.com/file/d/1CpqPzjF4reGdHCBGukkLklTO5KsVJ3IS/view?usp=drive_web",
+          "downloadable_pdf_url": "https://drive.google.com/uc?export=download&id=1CpqPzjF4reGdHCBGukkLklTO5KsVJ3IS",
+          "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lkpenpitcha_-_assignment_8_013_hangles_09052021_1cpqpzjf4regdhcbgukklklto5ksvj3is.pdf",
+          "download_status": "downloaded",
+          "validation_status": "valid_pdf",
+          "validation_reasons": "",
+          "http_status": "200",
+          "content_type": "application/octet-stream",
+          "final_url": "https://drive.usercontent.google.com/download?id=1CpqPzjF4reGdHCBGukkLklTO5KsVJ3IS&export=download",
+          "byte_size": "10155130",
+          "page_count": "19",
+          "sha256": "cdb380cb3bd3fdb905bea3dcbae3d54cbdcb9489439927138f63db359a8ddb16",
+          "header_offset": "0",
+          "has_eof": "true",
+          "download_ms": "25702",
+          "error": "",
+          "page_count_number": 19
+        },
+        "score": 197,
+        "confidence": "high",
+        "candidates": "197:[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf | 20:[x] - A8_048_Wellfine Tech_090521.pdf | 20:[x] - Adividha - A8_044_TISTEK_090521.pdf"
+      }
+    },
+    "analysis": {
+      "team_name": "Hangles",
+      "a5": {
+        "detected_startup_name": "Hangles",
+        "page_count_observed": 25,
+        "estimated_word_count": 600,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "Hangles is a resale fashion marketplace platform targeting Gen Z and Millennial women in Thailand. The deck highlights the environmental problems of fast fashion, such as high water consumption and carbon emissions, alongside local market issues like online shopping fraud. It proposes a web platform with two models: a 5% service fee for self-posting and a 30% end-to-end service for busy users. The deck showcases early traction with over 25,000 users and 15,000 listings within its first six months.",
+        "sections": {
+          "problem": "Highlights the environmental impact of fast fashion (2,700 liters of water per T-shirt, 10% of global carbon emissions) and local Thai market issues, including online shopping fraud and difficulty finding specific styles.",
+          "solution": "A web platform that makes it easy to buy and sell used fashion, promoting circular fashion and sustainability through self-service or full-service options.",
+          "customer": "Targets Millennial and Gen Z women (18-27 years old) in Thailand, segmenting them into influencer sellers (10k+ followers) and middle-class girl buyers.",
+          "market": "Identifies a 5 Billion THB secondhand fashion market in Thailand, aiming to capture 0.2% (10M THB) in the first year and 8% (400M THB) within three years.",
+          "business_model": "Features a dual model: a 5% service fee for self-posting 'Hangles Girls' and a 30% end-to-end service fee (cleaning, photography, selling) for 'Busy Girls'.",
+          "traction": "Reports 25,000+ users, 4,400+ sellers, and 15,000+ listings in the first six months, with item sold rates ranging from 50% to 88% in success cases.",
+          "competition": "Positions Hangles as a 'Secure & Niche' platform with affordable commissions, contrasting it against general marketplaces (Lazada, Shopee) and high-commission luxury platforms.",
+          "team": "Features Looknum (CEO), Noon (CMO), and Benz (CTO) with backgrounds from Cass Business School, Thammasat, Netflix, CP All, and Shippop.",
+          "financials_ask": "Does not include a formal funding ask, but projects reaching 9M THB in total sales and 83,000 users within one year."
+        },
+        "visual_counts": {
+          "data_table_count": 0,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 2,
+          "screenshot_count": 12,
+          "photo_count": 6,
+          "diagram_flow_count": 0,
+          "infographic_count": 2,
+          "text_box_card_count": 2
+        }
+      },
+      "a8": {
+        "detected_startup_name": "Hangles",
+        "page_count_observed": 19,
+        "estimated_word_count": 1050,
+        "text_readability": "high",
+        "ocr_risk": "none",
+        "deck_summary": "Hangles is a resale fashion marketplace platform in Thailand targeting Gen Z and Millennial women aged 18-27. The deck outlines specific pain points for sellers (bursting closets, lack of time, brand image concerns) and buyers (fraud, difficulty finding specific items safely). It details a beachhead market of 300,000 buyers and 450,000 sellers in Bangkok, a clear competitive matrix, and a dual business model (5% self-post fee vs 30% end-to-end service).",
+        "sections": {
+          "problem": "Focuses on specific customer pain points: 90% of interviewed customers face bursting closets, influencers lack time to sell, and 20% of buyers have experienced online shopping fraud.",
+          "solution": "A resale fashion community platform that makes it easy to make money from used fashion, make fashion circular, and discover styles at affordable prices.",
+          "customer": "Defines a beachhead market of women aged 18-27 in Bangkok, segmenting them into influencer sellers and middle-class buyers with detailed behavioral profiles.",
+          "market": "Identifies a 5,000 Million THB secondhand fashion market in Thailand, aiming to capture 0.2% (10M THB) in Year 1 and 8% (400M THB) in Year 3.",
+          "business_model": "Features a dual model: a 5% service fee for self-posting 'Hangles Girls' and a 30% end-to-end service fee (cleaning, photography, selling) for 'Busy Girls'.",
+          "traction": "",
+          "competition": "Includes a detailed feature comparison matrix against Shopee and Instagram, alongside a positioning map showing Hangles as 'Secure & Niche' with affordable commissions.",
+          "team": "Features Looknum (CEO - Entrepreneurship background), Noon (CMO - Influencer connections), and Benz (CTO - Tech & Data Science background).",
+          "financials_ask": ""
+        },
+        "visual_counts": {
+          "data_table_count": 1,
+          "comparison_matrix_count": 2,
+          "chart_graph_count": 1,
+          "screenshot_count": 11,
+          "photo_count": 8,
+          "diagram_flow_count": 2,
+          "infographic_count": 0,
+          "text_box_card_count": 2
+        }
+      },
+      "changes": {
+        "page_count_change": -6,
+        "word_count_change": 450,
+        "word_count_percent_change": 75,
+        "overall_change_summary": "The Hangles deck underwent a significant restructuring to focus more on professional business analysis and less on high-level environmental problems. The environmental impact slides (water usage, carbon emissions) from A5 were completely removed. In their place, the team added highly detailed, text-rich slides explaining specific customer pain points, a comprehensive Beachhead market matrix, and step-by-step customer journey flows for both business models. Interestingly, the 6-month traction slide and the 'Next Steps' projection slide from A5 were removed in A8, shifting the focus entirely to market validation, customer definition, and product features.",
+        "sections_added": [],
+        "sections_removed": [
+          "traction"
+        ],
+        "section_change_summaries": {
+          "problem": "Removed the global environmental statistics (water usage, carbon emissions) and replaced them with highly specific, quantified local customer pain points (e.g., 90% bursting closets, 20% fraud, 60% difficulty finding items).",
+          "solution": "Kept the core solution slide but updated the subtitle from 'A WEB PLATFORM' to 'RESALE FASHION COMMUNITY'.",
+          "customer": "Added a highly detailed 'Beachhead' matrix slide (P13) detailing demographics, monthly income, behavior, lifestyle, interests, and motivators for both buyers and sellers.",
+          "market": "Kept the market size and growth slides, but updated '5 BILLION THB' to '5000 MILLION THB' for consistency.",
+          "business_model": "Added two detailed 'Customer's Journey' slides (P16 and P17) illustrating the step-by-step process for 'Hangles Girls' (Post -> Item Sold -> Pick Up -> Transfer) and 'Busy Girls' (Pack -> Send -> Relax).",
+          "traction": "Completely removed the 6-month traction slide (25k+ users, 15k+ listings) and the customer success cases slide.",
+          "competition": "Added a detailed feature comparison matrix (P9) comparing Hangles, Shopee, and Instagram across 7 key features.",
+          "team": "Added professional descriptions under each team member's name detailing their specific background and value add (e.g., 'Plenty of influencers connections').",
+          "financials_ask": "Removed the 'Our Next Step' projection slide which showed 1-year sales targets of 9M THB."
+        },
+        "visual_change_summary": "The visual layout shifted from a highly graphical, image-heavy presentation to a more structured, business-oriented deck. Key visual changes include the addition of a feature comparison matrix table, a structured beachhead data table, and two step-by-step customer journey diagram flows. Several screenshots and environmental infographics were removed, while team slides were updated with professional text descriptions.",
+        "manual_review_flags": []
+      }
+    },
+    "error": ""
+  }
+]

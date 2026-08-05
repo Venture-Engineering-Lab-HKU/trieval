@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38386,
+  "deck": {
+    "key": "d9d21ad08077a530",
+    "cohort": "4",
+    "team_id": "39",
+    "team_name": "Plant Origin",
+    "version": "A8",
+    "file_title": "A8_039_PlantOrigin_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_039_plantorigin_103123_1j1faytpmhxip3bp1aso4grjwckdtibsm.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Plant Origin",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1320,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Plant Origin introduces EXX, an egg alternative derived from rice bran protein, aimed at B2B food manufacturers. The company addresses critical industry challenges such as supply chain disruptions, health concerns, and the environmental impact of animal protein, aligning with Net Zero Goals and UN Sustainable Development Goals. EXX offers unique properties including a neutral taste, commercial scalability, and significantly reduced resource consumption (water, land, CO2). Their business model encompasses direct ingredient sales, product customization for manufacturers, and IP licensing/joint ventures in rice-rich regions. The team, boasting over 50 years of combined experience, has demonstrated traction through expert taste testing and strategic partnerships within the food industry.",
+    "section_summaries": {
+      "problem": "The food industry faces pain points including supply chain disruptions, decreased food affordability and availability due to global events (war, extreme weather, pandemics, avian flu), consumer health concerns, and the environmental impact of animal protein production.",
+      "solution": "Plant Origin offers EXX, a sustainable, low-impact, plant-based protein from rice bran that reduces waste and carbon footprint. It helps companies achieve Net Zero Goals and supports UN Sustainable Development Goals (SDG 2, 12, 13) by promoting responsible sourcing and reducing food waste.",
+      "customer": "B2B food manufacturers are seeking sustainable, high-quality, allergen-free, clean, and versatile plant-based protein alternatives to overcome sourcing challenges and meet consumer demands for eco-friendly products.",
+      "market": "The target market is B2B food manufacturers, driven by a global push for sustainability, Net Zero Goals, and adherence to UN Sustainable Development Goals. The global egg market is $200Bn, with Southeast Asia at $10Bn, and Plant Origin targeting a $200M segment.",
+      "business_model": "The revenue model includes direct sales of rice bran protein as an ingredient to food manufacturers for various applications (plant-based milk, TVP, pet foods), with customization and R&D collaboration. Additionally, IP licensing and joint ventures are planned for expansion into rice-rich countries like Japan, India, and China.",
+      "traction": "The product has been taste-tested by experts and is associated with major food industry partners including Thai Union, Nestle, Classic Fine Foods, Givaudan, and Buhler, demonstrating market acceptance and validation.",
+      "competition": "",
+      "team": "The team comprises six members: Pasakorn Niratbhand (CEO), Akkasit Jongjareonrak (CTO), Patarachet Soodsaguan (CMO), Panu Srisawasdi (Export Director), Sayan Wairangkoon (CFO), and Pawitra Inthanin (R&D), collectively possessing over 50 years of experience in the plant-based industry.",
+      "financials_ask": "The fundraising strategy involves leveraging government grants and subsidies, seeking equity financing from investors aligned with sustainability, and attracting venture capital and impact investors for scaling operations. It also includes strategic partnerships, crowdfunding, revenue generation, continuous innovation, and transparent impact reporting."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 21,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product photos showcasing the EXX egg alternative and its packaging. Several photos illustrate the problem context, such as supply chain disruptions and environmental impacts. Key visuals include diagrams for the business and go-to-market models, infographics detailing sustainability goals, and a nested circle chart for market shares. The team section includes professional headshots, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Semi-circular progress bars on page 8 are counted as charts. The brand network on page 11 is counted as a diagram. The large explanatory images on page 6 are counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:21:43.769Z"
+}

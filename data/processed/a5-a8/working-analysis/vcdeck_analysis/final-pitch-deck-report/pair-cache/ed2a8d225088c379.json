@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11537,
+  "pair_key": "ed2a8d225088c379",
+  "analysis": {
+    "overall_change_summary": "Unizorn's pitch deck evolved significantly from A5 to A8, expanding from 21 to 26 pages and increasing its word count from 850 to 1,200 words. The most material change is the addition of a concrete financial ask of 5M THB for 10% equity, which was entirely absent in A5. Additionally, the platform is explicitly rebranded as a 'CMMS software' in A8, introducing global market projections alongside local Bangkok targets. The competition and team sections were also heavily detailed, shifting from general descriptions to naming specific competitors and individual team members with their respective roles. Finally, traction partners were updated from property management firms to specific condominium brands.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added specific context that high-value building equipment and machinery are often worth over 100M Baht.",
+      "solution": "Rebranded the platform as a digital 'CMMS solution' and added 'work orders' and 'utility meter recording' to the features.",
+      "customer": "Expanded the target audience to explicitly include 'property management partners' alongside clients.",
+      "market": "Added global CMMS software market projections ($913.58M in 2020 to $1,721.02M by 2028) to complement the local Bangkok target of 1,570 buildings.",
+      "business_model": "Clarified that the tiered SaaS subscription model scales specifically by asset and unit counts.",
+      "traction": "Updated the traction partners from property management firms (FPHarrison and FPM) to specific condominium brands (Casa Condo, The Room, and Bright Wongwian Yai).",
+      "competition": "Shifted from a general positioning statement to naming specific competitors (IBM Maximo, Odoo, Facilio, Factorium, Limble CMMS, Cimco, and Simmpro) and positioning Unizorn as a high-performance, low-cost solution.",
+      "team": "Replaced a general description of collective experience with the names and roles of six specific team members, including the CEO, CFO, and CTO.",
+      "financials_ask": "Newly added section seeking a seed round of 5M THB for 10% equity, with a clear allocation breakdown: 50% for marketing, 40% for technology development, and 10% for team expansion."
+    },
+    "visual_change_summary": "The visual layout shifted in A8 by reducing data tables from 3 to 1 and introducing 1 comparison matrix and 3 infographics. Photos increased from 6 to 10 while decorative photos decreased from 5 to 2. Text boxes/cards increased from 3 to 5, helping drive an increase in visual-heavy pages from 13 to 18 and reducing text-heavy pages to zero.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "financials_ask section went from empty to fully populated",
+      "traction partners completely changed from management firms to specific condo brands",
+      "competitors changed from general positioning to a named list of seven companies"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:37.775Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23032,
+  "deck": {
+    "key": "477f8de92c6eaa28",
+    "cohort": "2",
+    "team_id": "45",
+    "team_name": "Fika & Sustainabilitie",
+    "version": "A5",
+    "file_title": "Team Fika & Sustainabilitie-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_fika_sustainabilitie-cohort_2-_a5_1vvllylg_xecq8cp-gjkkumubmqlax2i6.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Fika & Sustainabilitie",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "traction",
+      "financials_ask",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 670,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Fika & Sustainabilitie aims to disrupt business card production by offering a web application called NameME™ for self-design and ordering. The current problem is low productivity, user frustration, and wasted time due to unattractive cards, extra editing charges, and long delivery times. Their solution provides new experiences, self-design, and greener, cheaper business cards, targeting SMEs in ASEAN. The growth strategy outlines phases for web app development, market testing, online marketing, and expanding to over 21 million SMEs. Financial projections show increasing sales and EBIT over three years, supported by a team with expertise in strategic development, digital transformation, and logistics.",
+    "section_summaries": {
+      "problem": "The problem highlights issues with traditional business card production, including low productivity, user frustration due to unmet requirements, wasted time, unattractive designs, additional charges for minor edits, lack of contact with manufacturers, long delivery times, and extra costs for design files.",
+      "solution": "The solution is a web application called NameME™ that allows users to self-design business cards, offering new experiences, business cards for every success, and a greener, cheaper production process. It emphasizes web-based graphics printing, product cost reduction, green-low carbon printing, and automated production.",
+      "customer": "The beachhead market is SMEs (Small and medium-sized enterprises) who need business cards to engage with customers and present themselves professionally. A persona, Mr. M (Owner Business, 30-45), is detailed, showing a desire to expand business, be seen as professional, gain trust, and build credibility.",
+      "market": "The market opportunity in ASEAN includes 21 million SMEs, with an estimated 20 million cards printed per day (0.9 per SME/Day). Specifically, Thailand has 3.45 million cards printed per day, indicating a significant demand for business card services.",
+      "business_model": "",
+      "traction": "The growth strategy is phased: Phase 1 (1-12 months) focuses on web application development, market testing with 1000+ SMEs, and 5000+ card printings. Phase 2 (12-24 months) involves online marketing, horoscope campaigns, and targeting 3.8 million SMEs in Thailand, aiming for 12 million printings (1% of the market). Phase 3 (24-36 months) expands to online & offline marketing and an ASEAN Partnership Program, reaching over 21 million SMEs in ASEAN.",
+      "competition": "",
+      "team": "The team consists of Patcharaphon Poobanchao (CEO) specializing in Strategic Organization Development, Product, Logistics, and Supply Chain Management; Jaturong Srisawangwong (CMO) focusing on Digital Transformation and Logistics/Supply Chain Management; and Korakoach Poobanchao (COO) handling Logistics Management and Operation Improvement.",
+      "financials_ask": "Financial projections for three years show sales increasing from 60 million to 101.4 million, with a consistent average price per sale of 7 and cost per sale of 3. Gross profit rises from 34.2 million to 57.9 million. Total expenses increase from 20.8 million to 35.4 million, resulting in EBIT growing from 13.4 million to 22.4 million over the three-year period."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 13,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of business card examples, team members, and stock imagery. Key visuals include a screenshot of the NameME™ web application with a workflow diagram, an infographic illustrating market opportunity with three large circles, and a detailed customer persona card. Several pages utilize grids of text boxes with icons to present features and benefits. A financial projection table clearly outlines sales, costs, and profits over three years.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The workflow on page 7 was counted as a diagram, and the laptop image containing it as a screenshot. The three circles on page 10 were counted as an infographic due to their combined explanatory nature."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:23:53.390Z"
+}

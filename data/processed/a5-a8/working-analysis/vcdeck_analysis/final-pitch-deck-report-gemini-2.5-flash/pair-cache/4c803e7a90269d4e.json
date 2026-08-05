@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18599,
+  "pair_key": "4c803e7a90269d4e",
+  "analysis": {
+    "overall_change_summary": "The Orderkub pitch deck underwent a significant expansion from A5 to A8, growing from 10 pages and 840 words to 32 pages and 3500 words, indicating a much more detailed and comprehensive presentation. The A8 deck refined the problem statement, expanded on the solution's AI features, and broadened the customer definition to include economic buyers. It also provided more specific market sizing and detailed business model specifics. Crucially, A8 introduced concrete traction metrics and a clear financial ask, which were largely absent or projected in A5. The competition section, empty in A5, was fully developed in A8, outlining market dynamics and Orderkub's differentiation. The team section also provided more specific roles and detailed backgrounds.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 highlighted high marketing costs, poor customer retention, and content burnout. A8 refined this, emphasizing escalating marketing costs and poor retention as evolved challenges, and critiqued existing OMS solutions for failing to address these new issues, leading to a shipping price war.",
+      "solution": "A5 described OMS 2.0 with foundational features, AI-powered SmartInsights, and customer retention tools. A8 expanded on the AI component, detailing specific tools like SmartInsights, Budget Optimizer, Retain Mate, and Auto Campaign, and their direct impact on sales and cost reduction.",
+      "customer": "A5 focused solely on 'Social Marisa' as the beachhead persona. A8 broadened the scope by distinguishing 'Social Marisa' as the primary target user and introducing economic buyers such as shipping companies, digital agencies, and big sellers, explaining their benefits from the white-label OMS.",
+      "market": "A5 estimated a $800 million USD Total Addressable Market (TAM) in Thailand. A8 provided a more granular market analysis, valuing the Thai OMS market at $50M USD and the social commerce sector at $25M, with Orderkub aiming for a 36% share ($9M USD) within three years.",
+      "business_model": "A5 outlined a B2B model with shipping companies, using marked-up fees, rebates, and white-label solutions. A8 detailed a unique B2B white-label model, specifying partnerships with shipping companies, digital agencies, and big sellers, including a one-time implementation fee ($20,000 USD), a commission ($0.05 per order with a minimum), and typical 5-year contracts.",
+      "traction": "A5 presented future projections of 15 million monthly orders and 200 million baht annual revenue by 2025. A8 shifted to concrete achievements, reporting two secured white-label deals, over half a million orders processed, a transaction value exceeding $4M USD, and 50 daily active users.",
+      "competition": "A5 had an empty competition section. A8 fully developed this section, describing a crowded market of over 30 providers competing on shipping prices, and clearly differentiating Orderkub through its AI-powered sales-boosting features and B2B white-label approach.",
+      "team": "A5 listed team members (Junior, New, Nat) with their general expertise (Industry, Tech, Ops). A8 provided specific roles (Nat-COO, Junior-CEO, New-CTO) and more detailed professional backgrounds, including previous companies and specific achievements.",
+      "financials_ask": "A5 projected 200 million baht annual revenue by 2025, implying a financial goal. A8 provided detailed financial projections from $1M in 2024 to $30M by 2028, and explicitly stated a Series A funding ask of $3M USD for 20% equity, along with the allocation of funds."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content compared to A5. While data table count remained constant, A8 added a comparison matrix, quadrupled the number of charts/graphs (from 2 to 6), and substantially increased screenshots (from 1 to 9), photos (from 5 to 19), diagrams/flows (from 2 to 5), and infographics (from 1 to 2). The number of text box cards also grew from 10 to 18. A8 also introduced 6 text-heavy pages, whereas A5 had none, and saw a large increase in visual-heavy pages from 6 to 26.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:36.147Z"
+}

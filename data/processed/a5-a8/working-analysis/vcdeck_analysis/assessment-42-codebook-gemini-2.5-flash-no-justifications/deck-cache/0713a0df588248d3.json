@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30905,
+  "deck": {
+    "key": "0713a0df588248d3",
+    "cohort": "2",
+    "team_id": "54",
+    "team_name": "PuifAI",
+    "version": "A5",
+    "file_title": "Team PuifAI-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_puifai-cohort_2-_a5_1xwqd2mg-oxo0iea80ihrzseqwkiy4079.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PuifAI",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PuifAI presents an Augmented Reality Inspection Model for Intelligent Manufacturing, aiming to simplify complicated machine inspections. The problem highlights the complexity of factory inspections due to diverse machines, extensive information, varied tools, and manual note-taking. The solution involves an AR-powered tablet application integrated with a backend server for object detection, data analytics, and image training, providing inspectors with digital instructions and history. The market validation shows a significant global and regional opportunity, with a focus on small and medium-sized factories in Thailand. The business model outlines licensing, implementation, and model building charges, projecting substantial revenue. The deck also details marketing plans, competitive advantages, and introduces the founding team.",
+    "section_summaries": {
+      "problem": "The problem section identifies challenges in factory inspections, including the variety of machines, the vast amount of information required, the need for separate inspection tools for each process, and the delays caused by manual note-taking and analysis.",
+      "solution": "The solution proposes an Augmented Reality Inspection Model utilizing a tablet/mobile app with camera-based object detection and a GUI. This system integrates with a backend server for AR services, data analytics, and image training, providing inspectors with digital work instructions, inspection history, and reporting capabilities.",
+      "customer": "",
+      "market": "The market validation indicates a global industry of 9.15 million plants, with 4.2 million in East Asia & Pacific and 70,534 in Thailand. The target market is small and medium-sized factories, with a forecast share of 3,550 plants in Thailand.",
+      "business_model": "The business model projects sales of 710 plants for 2022-2024, focusing on small-medium factories. Revenue streams include software licenses, first-year implementation charges, and subsequent annual maintenance charges, totaling 70.29MB. Marketing channels include internet media, press releases, exhibitions, and direct sales.",
+      "traction": "The marketing plan outlines strategies for product launch events (social media, free trials, discounts), participation in industry exhibitions and seminars, and seeking partnerships with industry consultants and system integrators.",
+      "competition": "A comparison matrix positions PuifAI AR-CMMS as seamless and highly extensible, contrasting it with competitors like Limble cmms, Factorium (App), ODOO Maintenance S/W, Cimco cmms, and PM++ Technical-soft, which are categorized by their practicality and application scope.",
+      "team": "The team consists of Tawatchai Perdpunya (CEO/CTO & Co-Founder), Anchalee Na Changmai (CFO/CMO & Co-Founder), Komgrich Punto (Assistant CMO), and Prattakorn Kruangam (Assistant CTO), all with relevant educational backgrounds and experience in ERP, CRM, SCM, BI, Big Data, AI, and marketing.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 10,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck includes several photos illustrating the problem, such as factory floors, workers inspecting machinery, and a collection of inspection tools. The solution is visually represented by a product screenshot of the tablet UI and a detailed system architecture diagram. Market size is conveyed through two bubble charts. The business model includes a flow diagram detailing revenue calculations. A 2x2 comparison matrix visually positions the company against competitors. Team headshots are provided, and competitive advantages are presented in distinct text boxes.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The system architecture diagram is counted twice as it appears on two different pages. The market size charts are counted as two separate charts, one per page, even though they use similar bubble visuals."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:33:58.838Z"
+}

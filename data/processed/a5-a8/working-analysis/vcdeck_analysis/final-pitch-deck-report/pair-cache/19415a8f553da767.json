@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15885,
+  "pair_key": "19415a8f553da767",
+  "analysis": {
+    "overall_change_summary": "MarvelousStudio's pitch deck expanded from 17 pages in A5 to 19 pages in A8, with the word count increasing from 750 to 820 words. The core business model, target market, and problem definition remained consistent, but the traction metrics were updated to reflect growth from August to September 2021. Specifically, Facebook followers grew to 18,957, minigame users increased to 97,986, and active platform users rose to 7,140. The team section was simplified by removing specific past roles, such as former NASA software engineer, in favor of general expertise areas. Visually, the deck shifted to include more text box cards and comparison matrices, while reducing the number of visual-heavy pages, screenshots, decorative photos, and infographics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The description was slightly rephrased but retained the same core statistics of 83% of teachers facing heavy paperwork and 63% lacking subject expertise.",
+      "solution": "The solution description was streamlined, removing references to 'training before class' and 'evaluations after class' while adding 'automated' to student progress reports.",
+      "customer": "Refined the target customer definition from 'Thai schools, specifically targeting teachers and students' to 'Private general education schools and students' in Thailand.",
+      "market": "No changes; the market size metrics and target segments remained identical.",
+      "business_model": "The description was simplified to focus on a B2B subscription model of 500 THB per user/year and a limited free pack, omitting the specific list of premium features detailed in A5.",
+      "traction": "Updated traction metrics from August 14, 2021, to September 2021, showing growth in Facebook followers (from 17,500 to 18,957), minigame users (from 75,000 to 97,986), and platform users (from 5,348 to 7,140).",
+      "competition": "The positioning remained the same, though the description was slightly rephrased to emphasize a specific subject computing science platform.",
+      "team": "The team descriptions were simplified to focus on general expertise areas (full-stack development, gamification design, computer science) rather than specific past roles like former NASA software engineer or former Marvelous Studio CEO.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual layout of the deck changed by increasing comparison matrices from 1 to 2 and text box cards from 2 to 5. Conversely, visual-heavy pages decreased from 15 to 10, screenshots dropped from 20 to 19, and both decorative photos and infographics were reduced to zero. The number of charts and standard photos remained unchanged at 3 and 5, respectively.",
+    "material_change_level": "minor",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:19.328Z"
+}

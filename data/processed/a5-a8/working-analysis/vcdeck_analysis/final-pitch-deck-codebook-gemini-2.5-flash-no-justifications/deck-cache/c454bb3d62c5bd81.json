@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41673,
+  "deck": {
+    "key": "c454bb3d62c5bd81",
+    "cohort": "3",
+    "team_id": "29",
+    "team_name": "Keramos Technology",
+    "version": "A5",
+    "file_title": "Copy of A5_029_Keramos_02102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_029_keramos_02102022_1znzobk8xulsbof60swpcpvafugisywf3.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Keramos Technology",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Keramos.Tech is a high-frequency multi-strategies DeFi platform built on the Solana network, offering fast, low-fee decentralized exchange for trading, borrowing/lending, and arbitrage. The platform aims to address current DeFi issues like limited features, non-scalable technology, high fees, and security concerns. It targets a significant market opportunity in the rapidly growing crypto and derivatives markets. Keramos.Tech provides solutions through its unique value proposition, including being a top 10 TVL platform by 2025 and a leader in high-frequency trading. The business model includes B2C commissions and tailor-made B2B services, with a clear fundraising strategy and use of funds outlined.",
+    "section_summaries": {
+      "problem": "The current DeFi world suffers from limitations in features, non-scalable technology, high fees, data inaccuracy, slippage, fraud, and compromised security.",
+      "solution": "Keramos.Tech offers a comprehensive platform with all necessary features, built to scale on Solana with 400ms block times for up to 65,000 transactions per second, super low fees (0.00025%), user control over keys/coins, and quantum-resistant blockchain technology. It provides arbitrage swap, derivative trade, and borrow/lend services.",
+      "customer": "Go-to-market strategies include B2C initiatives like $KRM Airdrop & Referral Programs and NFT Community Building, and B2B tailor-made services for Proprietary Trading & AAM Firms, encompassing HFT Fund, Consulting, and Training.",
+      "market": "The crypto market presents a significant opportunity, with a $1.76T market cap in 2022 projected to reach $11T by 2023. DEX trading volume is $7.8B, with approximately $112B in daily transactions. Crypto adoption is on an exponential curve, and the DeFi derivatives market has seen 15x growth from April 2021 to June 2022.",
+      "business_model": "Keramos.Tech employs two revenue models: a B2C model with a 0.00025% commission on platform transactions, and a B2B model offering tailor-made services for proprietary trading and alternative asset management firms, with a 2% management fee, 20% carry interest, and a $1M minimum ticket.",
+      "traction": "The platform launched V1 in Q2/2022 and V2 in Q3/2022, achieving $18M TVL on its pool and covering both staking and non-staking services.",
+      "competition": "Keramos.Tech competes with platforms like Synthetix, dYdX, and Forward. It differentiates itself by offering a multi-strategy approach (derivative trading, lending/borrowing, on-chain orderbook AMM, and arbitrage) all in one place, and boasts better pricing ($0.0000025 transaction fee) and speed (400ms average block time, 50,000 transactions per second) on the Solana network compared to competitors on ETH/BNB.",
+      "team": "The team consists of Miranda Son (CEO, Serial Entrepreneur, VC, Quant Trader), Serin C (CPO, UX/UI, Product Designer, Digital Transformation), and Parit Dadach (CTO, Software Engineer, Blockchain, Web3).",
+      "financials_ask": "Keramos.Tech is seeking $6M in a Seed Round at a $50M valuation (12% dilution), led by a strategic financial institution. The funds will be allocated across platform development (17%), marketing operations (18%), business development (12%), ecosystem growth (11%), partnerships & network development (10%), and other operational areas. A timeline for fundraising, due diligence, and closing is provided."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 3,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 32,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck includes a product UI screenshot on a laptop, demonstrating the platform's interface. Market data is visualized with a line graph comparing crypto and internet user adoption, and a pie chart details the use of funds. Competitor analysis is presented through a feature comparison matrix and individual competitor cards with key statistics. The team is introduced with professional headshots, and the product and fundraising journeys are illustrated with timelines and diagrams.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes distinct bounded content areas, even if primarily text. Pages were categorized as visual or text-heavy based on the dominant element."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:08:14.241Z"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16831,
+  "pair_key": "1ec2f47c5ee7f747",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement of the A5 version, increasing from 41 to 57 pages and nearly doubling its word count from 2800 to 5000. While the core concept of Remotion as a fortunetelling matching platform for business professionals remained consistent, A8 introduced a dedicated 'financials_ask' section detailing a financial plan to breakeven. The market size estimate was updated from 3 Billion THB to 4 Billion THB, and the MVP features were expanded to include customer reviews and video calls. Traction milestones were significantly revised downwards, and the customer and market sections provided much more granular detail, including specific user personas and market segmentation.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 significantly expanded the problem statement by integrating market belief statistics upfront, detailing specific astrological applications for business, and providing more granular pain points for both customers (finding certified, trust, in-person, no records) and fortune-tellers (schedule, remote, marketing).",
+      "solution": "A8 enhanced the solution description by adding specific MVP features like a payment system, choice of fortune-teller, online/on-site consultation options, and video call backgrounds, and noted the inclusion of product demo screenshots.",
+      "customer": "A8 significantly deepened the customer understanding by broadening the target demographic, defining a beachhead market based on interviews, and introducing detailed user personas (User1-User10) with specific comments and suggestions.",
+      "market": "A8 updated the market size estimates, increasing TAM from 3 Billion to 4 Billion THB and SOM from 15 Million to 20 Million THB, and added a Y-Y growth rate. It also included a line chart for market value growth and detailed market segmentation tables in the appendix.",
+      "business_model": "A8 clarified the payment flow within the 5% commission model, specifying that customers pay the company and fortune-tellers receive payment from the company with the commission withheld.",
+      "traction": "A8 significantly revised the traction milestones, reducing the target number of successful matches for each year (e.g., 3,000 to 600 for year 1) but providing more detailed marketing and expansion strategies for each of the three stages.",
+      "competition": "A8 introduced a structured 2x2 competitor analysis matrix to visually position Remotion against specific competitors based on customer income and focus, providing a clearer differentiation strategy.",
+      "team": "A8 provided more detailed descriptions of each team member's specific expertise, including their 'Hustler/Hacker/Hipster' percentages and specific astrological specializations.",
+      "financials_ask": "This is a new section in A8, outlining a detailed financial plan with estimated costs, revenue, and cashflow across three stages (Innovator, Early Adopter, Early Majority), projecting a breakeven point in the third stage."
+    },
+    "visual_change_summary": "The A8 deck saw a significant increase in data tables (from 2 to 13), a new comparison matrix, and more diagram flows (from 3 to 9). However, it reduced the number of screenshots (from 18 to 8) and infographics (from 5 to 3). While photos increased slightly (13 to 19), decorative photos were entirely removed. The deck shifted from being entirely visual-heavy (31 pages) to incorporating 10 text-heavy pages, indicating a move towards more detailed textual content alongside visuals.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction targets significantly reduced, indicating a potential shift in initial growth strategy.",
+      "Addition of a detailed financial plan provides crucial business viability information.",
+      "Shift in deck structure to include text-heavy pages alongside visual-heavy content."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:02.844Z"
+}

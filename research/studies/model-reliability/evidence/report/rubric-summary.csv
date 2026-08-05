@@ -1,0 +1,126 @@
+factor,level,rubric_id,rubric_name,observations,mean_score,score_stddev
+model,gemini-3.6-flash,investor_readiness,Investor Readiness,7,63.6,8.5
+model,gemini-3.6-flash,evidence_traction,Evidence & Traction,7,57.7,14.5
+model,gemini-3.6-flash,narrative_emotion,Narrative & Emotion,7,66.3,8.6
+model,gemini-3.6-flash,risk_execution,Risk & Execution,7,60.6,9.1
+model,gemini-3.6-flash,visual_deck_quality,Visual Deck Quality,7,61.6,17.3
+model,gemini-3-flash-preview,investor_readiness,Investor Readiness,7,74.7,6.3
+model,gemini-3-flash-preview,evidence_traction,Evidence & Traction,7,69.3,17.5
+model,gemini-3-flash-preview,narrative_emotion,Narrative & Emotion,7,73,4.6
+model,gemini-3-flash-preview,risk_execution,Risk & Execution,7,68.6,9.3
+model,gemini-3-flash-preview,visual_deck_quality,Visual Deck Quality,7,71.9,18.1
+model,gemini-3.5-flash-lite,investor_readiness,Investor Readiness,7,74.3,4.4
+model,gemini-3.5-flash-lite,evidence_traction,Evidence & Traction,7,68.9,8.4
+model,gemini-3.5-flash-lite,narrative_emotion,Narrative & Emotion,7,73.9,7.2
+model,gemini-3.5-flash-lite,risk_execution,Risk & Execution,7,70.7,4.8
+model,gemini-3.5-flash-lite,visual_deck_quality,Visual Deck Quality,7,71.1,11.8
+model,gemini-3.5-flash,investor_readiness,Investor Readiness,7,66.9,9.2
+model,gemini-3.5-flash,evidence_traction,Evidence & Traction,7,61.4,15.8
+model,gemini-3.5-flash,narrative_emotion,Narrative & Emotion,7,69.7,9.4
+model,gemini-3.5-flash,risk_execution,Risk & Execution,7,60,10.4
+model,gemini-3.5-flash,visual_deck_quality,Visual Deck Quality,7,62.6,19.7
+model,gemini-2.5-flash,investor_readiness,Investor Readiness,7,79.3,4.9
+model,gemini-2.5-flash,evidence_traction,Evidence & Traction,7,73.3,13.8
+model,gemini-2.5-flash,narrative_emotion,Narrative & Emotion,7,79.3,1.6
+model,gemini-2.5-flash,risk_execution,Risk & Execution,7,75.4,6.5
+model,gemini-2.5-flash,visual_deck_quality,Visual Deck Quality,7,79,16.1
+prompt,p1_plain,investor_readiness,Investor Readiness,7,72.4,6.4
+prompt,p1_plain,evidence_traction,Evidence & Traction,7,62.6,21.3
+prompt,p1_plain,narrative_emotion,Narrative & Emotion,7,73.1,6.5
+prompt,p1_plain,risk_execution,Risk & Execution,7,65.7,8.4
+prompt,p1_plain,visual_deck_quality,Visual Deck Quality,7,71.6,20.4
+prompt,p2_anchored,investor_readiness,Investor Readiness,7,70.3,8.4
+prompt,p2_anchored,evidence_traction,Evidence & Traction,7,61.4,23.6
+prompt,p2_anchored,narrative_emotion,Narrative & Emotion,7,72.4,6.5
+prompt,p2_anchored,risk_execution,Risk & Execution,7,65.6,9.4
+prompt,p2_anchored,visual_deck_quality,Visual Deck Quality,7,69,16.2
+prompt,p3_structured,investor_readiness,Investor Readiness,7,73.3,7.7
+prompt,p3_structured,evidence_traction,Evidence & Traction,7,68.3,16.8
+prompt,p3_structured,narrative_emotion,Narrative & Emotion,7,71.6,6
+prompt,p3_structured,risk_execution,Risk & Execution,7,67.6,8.5
+prompt,p3_structured,visual_deck_quality,Visual Deck Quality,7,71.3,17.8
+prompt,p4_evidence_first,investor_readiness,Investor Readiness,7,71.9,6.8
+prompt,p4_evidence_first,evidence_traction,Evidence & Traction,7,64.1,18.7
+prompt,p4_evidence_first,narrative_emotion,Narrative & Emotion,7,71.3,6.7
+prompt,p4_evidence_first,risk_execution,Risk & Execution,7,66.9,7.2
+prompt,p4_evidence_first,visual_deck_quality,Visual Deck Quality,7,69.9,16.5
+prompt,p5_engineered,investor_readiness,Investor Readiness,7,69.9,6.4
+prompt,p5_engineered,evidence_traction,Evidence & Traction,7,63.1,17.4
+prompt,p5_engineered,narrative_emotion,Narrative & Emotion,7,71.1,7.2
+prompt,p5_engineered,risk_execution,Risk & Execution,7,64.7,6.9
+prompt,p5_engineered,visual_deck_quality,Visual Deck Quality,7,71.1,18.6
+persona,neutral,investor_readiness,Investor Readiness,7,73.3,7.1
+persona,neutral,evidence_traction,Evidence & Traction,7,68.9,17.3
+persona,neutral,narrative_emotion,Narrative & Emotion,7,70.7,6.1
+persona,neutral,risk_execution,Risk & Execution,7,69.6,9
+persona,neutral,visual_deck_quality,Visual Deck Quality,7,69.7,19.2
+persona,strictness_low,investor_readiness,Investor Readiness,7,80,3.9
+persona,strictness_low,evidence_traction,Evidence & Traction,7,74.6,12.2
+persona,strictness_low,narrative_emotion,Narrative & Emotion,7,76.9,5.5
+persona,strictness_low,risk_execution,Risk & Execution,7,74.6,4.9
+persona,strictness_low,visual_deck_quality,Visual Deck Quality,7,77.1,15.1
+persona,strictness_high,investor_readiness,Investor Readiness,7,62,7.6
+persona,strictness_high,evidence_traction,Evidence & Traction,7,58.4,22
+persona,strictness_high,narrative_emotion,Narrative & Emotion,7,62.7,5.8
+persona,strictness_high,risk_execution,Risk & Execution,7,56.6,11.6
+persona,strictness_high,visual_deck_quality,Visual Deck Quality,7,62.1,19.5
+persona,risk_tolerance_low,investor_readiness,Investor Readiness,7,66.6,5.7
+persona,risk_tolerance_low,evidence_traction,Evidence & Traction,7,59.4,20.5
+persona,risk_tolerance_low,narrative_emotion,Narrative & Emotion,7,65.3,6.4
+persona,risk_tolerance_low,risk_execution,Risk & Execution,7,55,10.5
+persona,risk_tolerance_low,visual_deck_quality,Visual Deck Quality,7,67.6,16.4
+persona,risk_tolerance_high,investor_readiness,Investor Readiness,7,76.6,4.6
+persona,risk_tolerance_high,evidence_traction,Evidence & Traction,7,66.6,18.6
+persona,risk_tolerance_high,narrative_emotion,Narrative & Emotion,7,70,5.7
+persona,risk_tolerance_high,risk_execution,Risk & Execution,7,67.4,8.2
+persona,risk_tolerance_high,visual_deck_quality,Visual Deck Quality,7,72.6,18.5
+persona,experience_low,investor_readiness,Investor Readiness,7,72.1,7.2
+persona,experience_low,evidence_traction,Evidence & Traction,7,65.4,16.3
+persona,experience_low,narrative_emotion,Narrative & Emotion,7,68.3,6.6
+persona,experience_low,risk_execution,Risk & Execution,7,65.4,9.3
+persona,experience_low,visual_deck_quality,Visual Deck Quality,7,69.7,17.1
+persona,experience_high,investor_readiness,Investor Readiness,7,68.9,7.2
+persona,experience_high,evidence_traction,Evidence & Traction,7,63.6,17.9
+persona,experience_high,narrative_emotion,Narrative & Emotion,7,68.6,7.8
+persona,experience_high,risk_execution,Risk & Execution,7,64.1,9.8
+persona,experience_high,visual_deck_quality,Visual Deck Quality,7,67.3,19.6
+persona,evidence_orientation_low,investor_readiness,Investor Readiness,7,73.3,7.7
+persona,evidence_orientation_low,evidence_traction,Evidence & Traction,7,67,14.1
+persona,evidence_orientation_low,narrative_emotion,Narrative & Emotion,7,76.9,5.4
+persona,evidence_orientation_low,risk_execution,Risk & Execution,7,67.6,8.2
+persona,evidence_orientation_low,visual_deck_quality,Visual Deck Quality,7,68.9,18.9
+persona,evidence_orientation_high,investor_readiness,Investor Readiness,7,67.3,7.5
+persona,evidence_orientation_high,evidence_traction,Evidence & Traction,7,58.3,21.3
+persona,evidence_orientation_high,narrative_emotion,Narrative & Emotion,7,66.3,12
+persona,evidence_orientation_high,risk_execution,Risk & Execution,7,61,10.2
+persona,evidence_orientation_high,visual_deck_quality,Visual Deck Quality,7,67.7,23.9
+persona,visual_sensitivity_high,investor_readiness,Investor Readiness,7,70.3,9
+persona,visual_sensitivity_high,evidence_traction,Evidence & Traction,7,66.6,14.7
+persona,visual_sensitivity_high,narrative_emotion,Narrative & Emotion,7,67,11.6
+persona,visual_sensitivity_high,risk_execution,Risk & Execution,7,65.9,8.5
+persona,visual_sensitivity_high,visual_deck_quality,Visual Deck Quality,7,64.1,24.2
+persona,visual_sensitivity_low,investor_readiness,Investor Readiness,7,71.9,6.2
+persona,visual_sensitivity_low,evidence_traction,Evidence & Traction,7,65.4,20.9
+persona,visual_sensitivity_low,narrative_emotion,Narrative & Emotion,7,68.4,6.3
+persona,visual_sensitivity_low,risk_execution,Risk & Execution,7,66.3,12.2
+persona,visual_sensitivity_low,visual_deck_quality,Visual Deck Quality,7,58.6,13.4
+pdf_representation,original,investor_readiness,Investor Readiness,7,72.9,7.7
+pdf_representation,original,evidence_traction,Evidence & Traction,7,65.4,18
+pdf_representation,original,narrative_emotion,Narrative & Emotion,7,69.3,7.5
+pdf_representation,original,risk_execution,Risk & Execution,7,67.3,8
+pdf_representation,original,visual_deck_quality,Visual Deck Quality,7,70.4,17.8
+pdf_representation,text_layout,investor_readiness,Investor Readiness,7,65.6,8.7
+pdf_representation,text_layout,evidence_traction,Evidence & Traction,7,62.6,20
+pdf_representation,text_layout,narrative_emotion,Narrative & Emotion,7,61.7,3.5
+pdf_representation,text_layout,risk_execution,Risk & Execution,7,65.4,8.1
+pdf_representation,text_layout,visual_deck_quality,Visual Deck Quality,7,40.7,11.3
+pdf_representation,text_linear,investor_readiness,Investor Readiness,7,63.9,4.9
+pdf_representation,text_linear,evidence_traction,Evidence & Traction,7,61.9,17.7
+pdf_representation,text_linear,narrative_emotion,Narrative & Emotion,7,60.1,6.4
+pdf_representation,text_linear,risk_execution,Risk & Execution,7,62.6,6
+pdf_representation,text_linear,visual_deck_quality,Visual Deck Quality,7,31.4,4.4
+pdf_representation,visuals_layout,investor_readiness,Investor Readiness,7,59.7,21
+pdf_representation,visuals_layout,evidence_traction,Evidence & Traction,7,57.7,19.8
+pdf_representation,visuals_layout,narrative_emotion,Narrative & Emotion,7,64,24.3
+pdf_representation,visuals_layout,risk_execution,Risk & Execution,7,58.3,18.2
+pdf_representation,visuals_layout,visual_deck_quality,Visual Deck Quality,7,63,24.2

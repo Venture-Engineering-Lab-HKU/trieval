@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27277,
+  "deck": {
+    "key": "44b1f593dcd399c1",
+    "cohort": "1",
+    "team_id": "",
+    "team_name": "Nith",
+    "version": "A5",
+    "file_title": "A5-Nith.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/a5-nith_1eexzrr8g--vtqiqk48onzugf3o2bnc96.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bonsi",
+    "version": "A5",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 420,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bonsi is a community marketplace for plant lovers, aiming to solve problems like item precision, buying/selling difficulties, and product identification. The market validation shows 1,000,000 social media followers and potential for 50,000 transactions daily. Bonsi offers an app-based solution with AI for plant identification and a marketplace. Their business model involves a 10% commission on transactions. The roadmap outlines a focus on Caladiums, expanding to other plants, and eventually the SEA plant market.",
+    "section_summaries": {
+      "problem": "The problems identified are 'What I see isn't what I get?!?' including item precision (bait and switch), difficulties in buying/selling (availability, pricing), and product identification (plant type, care, propagation).",
+      "solution": "Bonsi provides an easy and precise solution through a mobile application featuring a community marketplace, plant identification via AI, and tools for plant care and propagation knowledge.",
+      "customer": "Market adoption targets three types of users: Beginner buyers interested in collecting plants and using AI features for knowledge; Buyer/Seller Collectors expanding their collections and using the marketplace; and Seller Farm Owners using the platform as an additional outlet for their professional growing operations.",
+      "market": "Market validation indicates 1,000,000 trend followers on social media, with a potential for 50,000 transactions/day and an average basket size of ฿500, leading to ฿25M. The total available market is estimated at $9.6 Billion, serviceable available market at $3.8 Billion, and market share at $168 Million.",
+      "business_model": "Bonsi's business model is based on taking a 10% commission on each transaction. With 50,000 customers taking 10% of an average ฿500 transaction, this projects to ฿2.5 M/day or ฿900 M/Year.",
+      "traction": "The roadmap outlines growth in phases: 2021 focused on Caladiums (identification, 'My plant', 'Plant story', marketplace); 2022 expanding the plant market (more plant identification, marketplace for other plants); and 2023 targeting the SEA Plant Market.",
+      "competition": "Bonsi positions itself in a 2x2 matrix, excelling in both 'Market Community Trust' and 'Plant Knowledgebase' compared to competitors like Shopee, Lazada, The Collector (strong in listing), and Facebook (strong in community trust) and a Google Lens-like icon (strong in technology). Competitive advantages include AI technologies for plant identification, a plant community for mutual exchange, and recommendations based on community feedback and peer reviews.",
+      "team": "The 'Thank you' page provides contact information for Bonsi via Facebook (@bonsi09), LINE (@bonsi), email (bonsi.nith9@gmail.com), and website (www.bonsi.app)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 3,
+      "photo_count": 1,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features three app screenshots demonstrating the product's interface for browsing, selling, and identifying plants. A 2x2 comparison matrix visually positions Bonsi against competitors based on market community trust and plant knowledgebase. There are also two decorative photos: one of a hand holding a phone and a large illustration on the final 'Thank you' page. A grid of plant photos is used to illustrate the Caladium focus in the roadmap.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three problem statements on page 2, three market adoption descriptions on page 7, three competitive advantages on page 8, and three roadmap items on page 10 are counted as text box cards due to their distinct, bounded presentation with icons/numbers."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:55.818Z"
+}

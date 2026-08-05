@@ -1,0 +1,74 @@
+Page 41–44 — Team
+• Co-founder / CXO / CDO
+• Co-founder CTO
+Team skills:
+• Design thinking
+• System architecture
+• Blockchain research
+• Business development
+• B2B sales
+• Project operations
+
+Page 45 — END OF PITCH DECK
+
+Page 47 — Data Sources
+World Bank, NSO Thailand, Statista, RETIC, MEA, etc.
+
+Page 48–49 — Business Purpose & Pain Points
+Climate change → policies do not reach individuals
+Public → promote policies but limited reach
+Private → wants CSR but can't engage individuals
+People → aware but lack motivation
+Yakya solves this through at-source engagement + incentives
+
+Page 50 — Market Size (Top-down)
+Plastics-only market size:
+• TAM = 116B THB
+• SAM = 35B THB
+• SOM = 350M THB
+
+Page 51–52 — Pain Point (Thailand Waste Problem)
+Bangkok produces 12,214 tons/day
+Thailand sends 50%+ recyclable waste to landfills
+Compared with Sweden (only 1%)
+
+Page 53–54 — Solution Architecture (Revisited)
+• Process improvement
+• Data platform (MRV)
+• Operations
+Short-term goals:
+• Reduce carbon emissions
+• Increase volume of quality waste
+• Increase green young leaders
+
+Page 55–56 — Carbon Credit System Map
+Covers:
+• Carbon reduction data collection
+• Processing
+• Tokenization
+• Use cases (TGO, VERRA)
+• New financial models
+
+Page 57 — Technology Options
+List of 16 smart waste management technologies (IoT, GPS, automation, analytics, WTE
+simulation)
+
+Page 58–61 — Sales Process
+Tier-2 recycler → first demand-side customer
+Sales flow:
+
+1. Interest form
+2. Cold call
+3. Meeting
+4. LOI
+5. Data collection
+Success:
+• 1,500 kg/day waste
+• 10,106 kgCO2eq/month reduction
+• 340,500 THB monthly revenue potential
+
+Page 62–63 — Up-value Chain
+Two value chains:
+1. Up-value from solid waste (Waste to Energy)
+2. Up-value from data (Green Pico Loans, risk assessment, cost savings, city governance,
+banks)

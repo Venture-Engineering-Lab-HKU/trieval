@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14359,
+  "pair_key": "783f3bd600db9a8a",
+  "analysis": {
+    "overall_change_summary": "The iFlowtech pitch deck evolved from version A5 to A8 by slightly reducing its page count from 16 to 15 while increasing its word count from 1200 to 1250. The core business model, target market size ($18.6Bn TAM), and funding ask ($1.5M USD) remain consistent, but A8 introduces more precise metrics and concrete business milestones. Specifically, A8 adds quantitative data to the problem section, details the technical mechanism of the solution, and shifts the traction focus from academic lab data to corporate milestones and partnerships. Additionally, the financial ask in A8 is updated to specify a 10% equity offering and an $83K/month gross burn rate.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 introduces specific metrics, noting that agricultural yields are reduced by 25% and food production costs/CO2 are up by 120%, whereas A5 described these issues qualitatively.",
+      "solution": "A8 adds technical details explaining that Maxflow uses a permanent magnetic field to create vortex magnetized water, which increases dissolved oxygen and UV, whereas A5 focused on general chemical-free and energy-free benefits.",
+      "customer": "A5 listed specific prominent clients (CPF, KUBOTA, NOBITTER), while A8 categorizes target customers into five distinct market segments (Hydroponic, Organic/Smart, Aquaculture, Industrial, and Real Estate).",
+      "market": "A8 adds geographic targets (Thailand, Singapore, and the UK) and defines specific B2B timelines for the TAM (2027-2030) and SOM (2022-2024).",
+      "business_model": "No changes were made to the business model; both decks outline the same revenue split across the Agent, Carbon Credit, Online Service, and IoT Service models.",
+      "traction": "A5 focused on scientific lab testing data published in ScienceDirect. A8 shifts entirely to corporate milestones, detailing the company's 2021 founding grant, 2022 MVP launch with Tesco, 2023 Singapore expansion, and key partnerships.",
+      "competition": "The competitive positioning remains highly similar, though A8 slightly refines the descriptions of competitors to include 'smart chemical drones' and 'analogue chemical solutions'.",
+      "team": "A8 adds professional background details, specifying that CEO Krit Sangvichien has 18 years of tech entrepreneurship experience and VP Chanida P. has over 30 years of marketing experience, while also introducing COO Pariwat S.",
+      "financials_ask": "A8 adds that the $1.5M USD seed round is for 10% equity and specifies a gross burn rate of $83K/month, which was not detailed in A5."
+    },
+    "visual_change_summary": "The visual layout shifted toward more visual-heavy pages, which increased from 11 in A5 to 15 in A8. This was achieved by doubling the diagram flows from 2 to 4 and increasing charts/graphs from 3 to 5, while reducing data tables from 4 to 1 and completely eliminating the 3 infographics. Additionally, text box cards were halved from 24 to 12, and standard photos decreased from 19 to 12, while decorative photos increased from 13 to 18.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "traction_focus_shift_from_scientific_to_corporate",
+      "financial_equity_and_burn_rate_added"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:09.100Z"
+}

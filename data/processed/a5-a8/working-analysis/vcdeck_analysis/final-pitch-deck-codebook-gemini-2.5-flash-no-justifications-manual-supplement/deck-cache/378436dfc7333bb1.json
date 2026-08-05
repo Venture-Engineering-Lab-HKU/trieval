@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27064,
+  "deck": {
+    "key": "378436dfc7333bb1",
+    "cohort": "3",
+    "team_id": "39",
+    "team_name": "Pacific 5",
+    "version": "A5",
+    "file_title": "Pacific _2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/pacific_2022katalyst-w5_1m7d1bjdcvjgp-6np86jankm5xphohkxx.pdf",
+    "page_count": "10",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "TRIPEDIA",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "TRIPEDIA aims to solve common travel planning problems like unreliable reviews, bad routes, and scattered information by offering a single application that combines travel, accommodation, dining, and activities. The app features an 'Explore' function, a 'Planner', and 'Local Trip Templates' to provide reliable and qualified information, saving users time. Their beachhead market is salary employees in Bangkok aged 22-35 who plan their own trips. The business model is subscription-based, with projections showing significant revenue and net profit growth over three years, starting with a focus on Bangkok and expanding across Thailand. The team consists of 8 members with diverse expertise in business, technology, marketing, and finance.",
+    "section_summaries": {
+      "problem": "Travelers face issues like reviews not matching reality, bad tourist routes, bad weather, scattering and overwhelming trip information, difficulty initiating plans, and unapproachable local attractions due to lack of updates or local insights.",
+      "solution": "TRIPEDIA is a developed app that combines travel, accommodation, dining, activities, and travel plans into one application. It aims to be reliable and qualified, saving users time in searching and planning. Key features include 'Explore', 'Planner', and 'Local Trip Template' to provide insightful attractions with reliable details.",
+      "customer": "The beachhead market is office workers in Bangkok, aged 22-35, who plan trips on their own. The persona, Amy (29, Marketing), is an ESTJ who seeks to create happy memories, release work tension, and achieve work-life balance, but is frustrated by limited planning time and fear that friends won't enjoy the plan.",
+      "market": "The Total Addressable Market (TAM) for travel information in Thailand is 17.6M people (3,502 MB). The Serviceable Available Market (SAM) for tourists in Bangkok is 1.6M people (327 MB). The Serviceable Obtainable Market (SOM) for salary employees in Bangkok is 0.57M people (114 MB). TRIPEDIA targets a 30% market share, equating to 1,050,600,000 Baht.",
+      "business_model": "TRIPEDIA operates on a subscription model with pricing tiers: 1 Month for 129 Baht, 3 Months for 229 Baht, and 12 Months for 599 Baht. The end users and economic buyers are salary employees in Bangkok, with word-of-mouth from real users as a key champion, and channels including Facebook and Google.",
+      "traction": "Projection Growth shows increasing revenue and net profit over three years. Year 1 focuses on Bangkok, expanding customer awareness, and gaining experiences from preset routes. Year 2 expands to the Central Region of Thailand and online channels on Facebook. Year 3 expands to all tourists across Thailand and includes R&D for more features.",
+      "competition": "",
+      "team": "The team consists of 8 members: Pea (CEO - Business Administration, Project Management), Minaa (COO - 5+ Years Experience in Business & Technology, Human Resource), Pan (CTO - 2+ Years Experience as a Full Stack Developer), Eai (CMO - Business Administration, Digital and Content Marketing), Klao (CFO - Hotel & Tourism Management, Business & Finance), Ming (CDO - Prototype Development, UX/UI Design), Pae (CIO - 2+ Years Experience as a Data Scientist), and Fern (Digital Marketer - 2+ Years Experience in Hospitality).",
+      "financials_ask": "The deck presents financial projections for revenue and net profit over three years, showing significant growth, but does not include an explicit ask for funding."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 1,
+      "photo_count": 9,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 3,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck features several infographics illustrating problems, market needs, and market opportunity with clear icons and structured text. A key product screenshot of the TRIPEDIA app UI is shown, highlighting its 'Explore' and 'Planner' features. Financial projections are presented via a bar chart showing revenue and net profit growth. The team section includes individual headshots for all eight team members, and a persona card includes a photo of the target customer.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Problem/solution/market needs sections with icons and structured text were counted as infographics. Persona and business model elements presented as distinct bounded content blocks were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:33.774Z"
+}

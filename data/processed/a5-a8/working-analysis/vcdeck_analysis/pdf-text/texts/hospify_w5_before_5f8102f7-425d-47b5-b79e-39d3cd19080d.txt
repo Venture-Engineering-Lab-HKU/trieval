@@ -1,0 +1,239 @@
+Hospify Pitch Deck — Full Text Extraction
+Version
+
+PAGE 1 — Cover
+Hospify
+Your One-stop Platform
+For your healthcare needs
+PITCH DECK
+
+PAGE 2 — Executive Summary / Vision & Purpose
+EXECUTIVE SUMMARY
+• Overview
+• Targeted customer
+• Problem
+• Solution
+• Competitive Landscape
+• Financial Highlight
+PURPOSE
+Empower individuals to take control of their well-being seamlessly from cities to rural areas.
+VISION
+To be a trusted companion on every individual's health journey to better health with engaging
+experiences.
+Target Customer
+Formal worker, Sandwich Generation in Bangkok, Thailand.
+Common Problems
+• Time Limit
+• Difficulty in locating a clinic
+
+• Forgot the appointment time
+• Managing medical records
+Competitor Landscape Samples
+• Samitivej Virtual Hospital: hospitals in the online world
+• RAMA APP: appointment, payment, medicine delivery
+• MorDee Application: “doctor in your hand”
+• Agnos App: answer health questions
+• Ada Health: AI symptom checker
+• Doctor Anywhere: consult anywhere, anytime
+Market Gap
+• No clear leader in Medicaid app market
+• Many only offer appointments or online consults
+• Few offer appointments + diagnosis + AI
+• Limited access to rural & urban fringe areas
+• Lack of personalized and local content
+Hospify’s Advantage
+• AI Diagnosis
+• Personalize & Separate profile
+• Localization
+• More than appointment — supports daily health needs
+Financial Chart (Net Profit Forecast)
+• Years: 2023–2027
+• Break-even points shown
+• Appendix link (Google Sheet):
+https://docs.google.com/spreadsheets/d/1OD2PXr5WhmimAcO1tRjjYXyuU9NPChdTC
+3ajZL5IuIQ/edit?usp=drive_link
+
+PAGE 3 — Pitching Video
+Video link: https://youtu.be/GKTJiZrCdZg
+
+PAGE 4 — Problems Patients Are Facing
+
+• Time limit
+• Difficulty in locating a clinic
+• Forgot appointment time
+• Managing medical records
+(Visual icons appear on this page.)
+
+PAGE 5 — Traditional Solution
+Typical patient journey pain points:
+1. Research which specialist doctor to see
+2. Find phone number & call to reserve
+3. Prolonged history-taking at counter
+4. Abnormal symptoms appear
+5. Distance & reviews comparison
+6. Reception inquiries
+
+PAGE 6 — Patient–Clinic Connection
+Graphic: Patients ⇄ Hospify ⇄ Clinics
+Concept: Hospify is the connector between patients and health clinics.
+
+PAGE 7 — Solution Overview
+Two Apps:
+• Patient’s App
+• Clinic’s App
+
+PAGE 8 — Patient App Features
+Notification
+• Show upcoming medication consumption
+• Show suitable time range to take medicine
+
+• Auto-record consumption once confirmed
+Upcoming Appointment
+• Shows next appointments
+• Simplified health status summary
+• Includes doctor photo, date, time
+Companion (AI Assistant)
+• Chat-based virtual assistant
+• Initial diagnosis
+• User enters symptoms
+• Suggests booking options by date, price, distance
+Hospify Health Card
+• Virtual card for clinic check-in
+• Medical history
+• Identity verification
+Navigation Bar
+Home | Search | Appointment | Health overview | Schedule | Profile
+
+PAGE 9 — Personalized Companion System
+• Personality types: Sentinels, Diplomats, Explorers, Analysts
+• Total of 16 companion types
+• Steps 1–3 (personality-based personalization)
+
+PAGE 10 — Value Proposition
+Hospify provides:
+• Appointment notifications
+• Seamless booking
+• AI-assisted diagnoses
+• Clinic comparison
+• Personalized recommendations
+
+PAGE 11 — Clinic’s App Features
+Side Panel
+• Transfer & cancel booking
+• Calendar (daily, weekly, monthly)
+• Current doctors
+• User history
+• Clinic insight (peak hours, popular services)
+Verification
+• Reception activates camera to scan user’s virtual card
+Hospify Health Card
+Shown to clinic for registration.
+
+PAGE 12 — Market Size (TAM / SAM / SOM)
+TAM — Total Sandwich Generation in Thailand
+• 19,623,706 people
+• Revenue: ฿588,711,180
+SAM — Sandwich Generation in Bangkok
+• 1,659,542 people
+• Revenue: ฿49,786,260
+SOM — Formal Workers in Bangkok (Sandwich Gen)
+• 364,813 people
+• Revenue: ฿10,944,388
+
+PAGE 13 — Digital Health Adoption
+
+Digital health adoption by country
+Significant growth (11.4x)
+Countries listed:
+• Singapore
+• India
+• Indonesia
+• Malaysia
+• Thailand
+Source: SimilarWeb, Bain analysis (2019–2022)
+
+PAGE 14 — Persona: Sandwich Generation
+Visual of three 3D characters representing persona.
+
+PAGE 15 — Beachhead Market Personas
+Persona 1: Preeda Chernban
+• 35, CIT Manager
+• Income >50,000
+• Married, Bangkok
+• Goals: family health, premium care
+• Frustration: lack of time, stress
+• Lifestyle: active, researches health topics
+• Buying criteria:
+o Branding 90%
+o Function 90%
+o Price 10%
+o Service 80%
+o Variety 80%
+Persona 2: Kriengkrai Rtthaphrom
+• 41, IT Consultant
+• Income >50,000
+• Married, Pathum Thani
+• Needs tools to manage family health
+• Health problems due to work stress
+• Buying criteria:
+
+o Branding 60%
+o Function 90%
+o Price 10%
+o Service 80%
+o Variety 60%
+
+PAGE 16 — Sales Strategy & Revenue Model
+Recurring Revenue
+5% per transaction from clinics after user receives service.
+Marketing Channel
+• Direct-to-consumer
+• Social media
+• Digital marketing
+Revenue Forecast (2023–2027)
+(Chart similar to page 2; break-even marked)
+
+PAGE 17 — Future Implementation Timeline
+Year 1–2
+• R&D
+• Development
+• Secure clinic partnerships
+• Launch marketing in Bangkok
+• Refine platform
+• Expand partnerships
+Year 3
+• Expand into sub-cities
+• Develop POS for clinics
+• Partner with hotels, dining, tourism
+• Medical tourism packages
+• Explore hospital partnerships
+• Seek investment
+
+• Aim for more active users
+
+PAGE 18 — Team
+Kriangkai R. — Founder & CEO
+• Engineering & medicine background
+• 7+ yrs design, 5+ yrs video editing, UX/UI
+• Awards: Video competition finalist
+Paramee C. — CMO
+• Marketing + analytics
+• Award winner (Northern Thailand R2M 2021)
+Jatenipat K., MD — Co-Founder, CTO & COO
+• 5+ yrs GP
+• Software engineering expert, AI tech
+Chindaporn T. — Full-Stack Developer
+• Stats (First class honors)
+• 2+ yrs data analysis
+• Built websites for Siam Gas Group
+• Award winner (R2M)
+Jiroge S. — CMO
+• Strategy, growth, planning
+• International company experience
+
+PAGE 19 — Closing
+PURPOSE
+Empower individuals to take control of their well-being from cities to rural areas.
+VISION
+Trusted companion for everyone’s health journey.
+Thank you

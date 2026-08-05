@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18067,
+  "pair_key": "0c542f6b05dc8f55",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion from A5, increasing in length from 16 to 24 pages and nearly doubling its word count from 785 to 1737, while maintaining high readability. A8 introduces a specific pre-seed funding ask of 3.3 million baht and details the current go-to-market testing phase on Facebook and Google Adwords, which were not present in A5's summary. While the core problem, solution, market, and business model remain consistent, A8 provides enhanced detail and specificity across most sections, particularly in financials and traction.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expands the problem statement by adding that clients also experience 'high prices from agencies and freelancers cheating them,' broadening the scope beyond just freelancer-side issues.",
+      "solution": "A8 refines the solution description by explicitly highlighting additional benefits such as 'cost savings compared to agencies' and 'building trust,' alongside the existing platform features.",
+      "customer": "",
+      "market": "A8 slightly refines the market description by using '2.2 million+ personal SMEs' and '750,000+ corporate SMEs,' adding a '+' to emphasize the 'over' aspect, but the core numbers remain consistent.",
+      "business_model": "A8 provides more specific details on the service packages offered, listing them as 'monthly, 3-month, 6-month, and 1-year,' whereas A5 only mentioned 'various service packages.'",
+      "traction": "A8 introduces a new 'go-to-market strategy with testing on Facebook and Google Adwords,' indicating active marketing efforts and platform presence, which was not detailed in A5's traction summary. The core user and portfolio numbers remain consistent.",
+      "competition": "",
+      "team": "A8 adds 'e-commerce' to MAN's experience and specifies BANK's background as an 'electrical engineering graduate interested in cross-industry innovation,' providing slightly more detailed team descriptions.",
+      "financials_ask": "A8 introduces a concrete '3.3 million baht in pre-seed capital' ask, detailing its allocation for 'website redesign, data pipeline development, hiring, and digital marketing.' It also provides a one-year post-funding projection of '32,000+ users and 5 million baht monthly revenue,' which was absent in A5's more general revenue forecast."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, adding 6 screenshots, 1 decorative photo, and 2 infographics, none of which were present in A5. The number of visual-heavy pages jumped from 3 to 11, and text-heavy pages increased from 8 to 13, reflecting the overall expansion. Chart/graph and diagram/flow counts remained consistent, while text box/card count decreased from 5 to 2.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Specific funding ask and use of funds introduced",
+      "New go-to-market strategy details",
+      "Significant increase in visual content (screenshots, infographics)"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:08.152Z"
+}

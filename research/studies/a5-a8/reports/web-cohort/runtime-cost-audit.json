@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-07-26T07:36:55.045Z",
+  "team_name": "Davoy Tech",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "medium",
+  "evaluation_depth": "detailed",
+  "measured_runtime": {
+    "a5_seconds": 48.283,
+    "a8_seconds": 48.008,
+    "between_jobs_seconds": 8.237,
+    "pilot_end_to_end_seconds": 104.528
+  },
+  "full_batch_runtime_projection": {
+    "matched_teams": 39,
+    "pdfs": 78,
+    "serial_minutes_excluding_retries": 67.94,
+    "recommended_operating_window_minutes": "80-90",
+    "note": "Projection uses the measured Davoy Tech pilot duration and adds operational headroom for retries and variable PDF complexity."
+  },
+  "openai_calls": {
+    "pilot_calls": 30,
+    "full_batch_calls_excluding_retries": 1170
+  },
+  "api_pricing_usd_per_million_tokens": {
+    "input": 2.5,
+    "cached_input": 0.25,
+    "output": 15,
+    "source": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+  },
+  "cost_measurement": {
+    "pilot_exact_cost_usd": null,
+    "reason": "The official evaluation runner currently discards Responses API token usage and the completed pilot records contain no token counts.",
+    "calculation_formula": "(input_tokens / 1000000 * 2.50) + (cached_input_tokens / 1000000 * 0.25) + (output_tokens / 1000000 * 15.00)",
+    "status": "unmeasured"
+  }
+}

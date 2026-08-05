@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15094,
+  "pair_key": "eea4e5bb360b306e",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, growing from 16 to 27 pages and increasing word count from 2210 to 3700. A8 provides a more detailed and validated narrative, particularly in problem definition, solution specifics, customer validation, and market targeting. The deck shifts from general financial projections to a clear Pre-series A funding ask with specific milestones. Notably, the traction section evolved from outlining future milestones to highlighting current achievements and assets, demonstrating more concrete progress. Competitive differentiation is also much stronger in A8, explicitly naming competitors and detailing advantages.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expands the problem statement from focusing solely on non-patient-specific approaches to include broader challenges like complex procedures, limited durability, and osseointegration issues, indicating a more comprehensive understanding of the market pain points.",
+      "solution": "A8 refines the solution by explicitly mentioning \"AI-aided computational design\" and expanding the product range to include \"sacral/pelvic implants,\" emphasizing a more advanced and comprehensive \"next-generation spinal care\" approach.",
+      "customer": "A8 strengthens the customer section by adding concrete validation, stating that \"customer testimonials show high interest (90% of interviewees) and strong support\" for their devices, moving beyond just identifying the target persona.",
+      "market": "A8 shifts the market focus from a global and general Thailand TAM to a more specific \"Asia Pacific spinal implant market\" and a clearly defined \"beachhead market\" of \"22 medical schools in Thailand,\" providing a more targeted market strategy.",
+      "business_model": "A8 introduces a detailed \"go-to-market strategy\" encompassing online education, specialist engagement, conferences, government reimbursement, and strategic alliances. It also updates revenue projections with specific \"penetration\" figures for Asia Pacific, indicating a more mature commercial plan.",
+      "traction": "A8 significantly redefines traction, moving from a list of future milestones (ISO, expansion) in A5 to highlighting current strengths like \"powerful R&D, exclusive patented technology, in-house manufacturing, university support,\" and crucially, \"over 15 leading hospitals in Thailand as current users and positive customer testimonials.\"",
+      "competition": "A8 introduces explicit competitors (Orthope.Asia, restor3d) and clearly articulates OsseoLabs' differentiation based on \"fully personalized, AI-driven optimization design, continuous porous structures, and 3D-printing manufacturing,\" a substantial improvement from A5's brief claim of superiority.",
+      "team": "A8 provides more specific team composition details, noting \"20 total staff, including 6 PhDs and 5 surgeon partners,\" while retaining the \"40+ years of combined experience.\" It omits the \"48 active practitioners on the review board\" mentioned in A5.",
+      "financials_ask": "A8 clearly articulates a \"Pre-series A funding ask of 70-140M THB\" with specific milestones for its use, a significant evolution from A5's presentation of a commercial feasibility study and general revenue projections."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, with data tables growing from 2 to 5, photos from 10 to 19, infographics from 1 to 4, and text box cards from 9 to 23. While charts/graphs decreased from 5 to 2 and decorative photos from 2 to 1, the overall visual density increased, with visual-heavy pages rising from 10 to 16 and text-heavy pages from 1 to 8, suggesting a more balanced and detailed presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in traction focus from future milestones to current achievements.",
+      "Clear articulation of funding ask in A8, absent in A5.",
+      "Introduction of specific competitors and detailed differentiation in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:44.011Z"
+}

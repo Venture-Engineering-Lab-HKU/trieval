@@ -1,0 +1,321 @@
+ugmentedugmentedealityeality
+
+for Intelligent Manufacturing
+
+Makes Complicated Machine Inspections Simple
+
+Problem
+Many types of machines in factory
+It takes a lot of information
+to inspect
+There must be a separate
+inspection tools for each process
+To take notes on paper and
+delay analysis
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Solution
+ServerThird Party
+Tablet/Mobile
+App & Services
+Inspector
+/Technician
+GUI
+Camera
+Device
+Object
+Detection
+AR Service/
+Data Analytic
+DB
+Image/
+Drawing
+Inspection
+Form
+Image/
+Drawing
+Work
+Instruction
+Inspection
+History
+Web
+Application
+(Admin)
+Image (Marker)
+or QRCode
+API, Plugin and
+Library
+AR Engine
+Image Training and
+Evaluation
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Solution
+
+••
+
+in factory in factory
+that the level of education has not yet reached a that the level of education has not yet reached a
+specialist.specialist.
+••
+
+especially the small and mediumespecially the small and medium--sized factories.sized factories.
+••
+••was born in the maintenance of factory was born in the maintenance of factory
+machinery.machinery.
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Marketing
+Validation
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+9.15million
+plant
+4.2million
+plant
+70,534
+plant
+Number of factories global
+industry 2021
+From www.macrotrends.net
+
+2021
+Number of factories
+East Asia & Pacific industry
+Thailand Government Open
+Database in 2020
+Number of factories
+In Thailand
+
+Marketing Size
+9.15million
+plant
+Number of
+factories global
+industry 2021
+70,534
+plant
+Number of
+factories in
+Thailand from the
+government open
+database in 2020
+3,550
+plant
+Share forecast
+5% small-
+medium factory
+Targets small
+
+and
+
+medium
+-
+sized
+
+factories
+
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Product
+1) Buy
+
+License S/W, there are 3 levels:
+
+Small, Medium
+
+and
+
+Large
+2) Implement Charge first
+year
+
++ MA next year
+3) Build Model Charge
+* Easy to install * Easy to install
+(Cloud Service & SaaS)
+* Easy to start: * Easy to start:
+add
+
+Marker to
+
+AR Engine
+
+to learn machine
+
+and
+inspection information
+* Easy to use* Easy to use
+the system
+ServerThird Party
+Tablet/Mobile
+App & Services
+GUI
+Camera
+Device
+Object
+Detection
+AR Service/
+Data Analytic
+DB
+Image/
+Drawing
+Inspection
+Form
+API, Plugin and
+Library
+AR Engine
+Image Training and Evaluation
+Product PolicyProduct Policy
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+3,550
+plant
+Focus at factory
+small-medium
+Choose a
+Platform Small
+level.
+50,000
+40,000
+15,000
+Online service
+5Days
+
+x 8,000
+35.5MB
+28.4MB
+6.39MB
+MB
+Est. for year 2022-24 sell
+
+20% of target=710plant
+Page 10
+Machine<=500
+Business Model
+year22 30%
+
+of 710=213, year23
+30%=213 and year24 40%=284
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+Channels:
+-Internet media about industrial plants.
+-Send a press release letter.
+-Exhibition about industrial plants.
+-Sold directly.
+
+Marketing Plan
+
+1) Exhibition on the
+manufacturing industry.
+2) Leave a seminar
+3) Leave an academic
+conference
+1) Industry consultant
+2) SI
+1) Activities on
+
+social
+network such as Facebook,
+IG
+2) Send the product
+recommendation letter.
+3) Free trial customers
+4) Special discount for
+6months
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Competitors
+Limble cmms
+ODOO
+Maintenance
+S/W
+PM++
+Technical-soft
+Factorium
+(App)
+Page 12
+Cimco cmms
+AR-CMMS
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+The first to lead
+AR is used in
+Thailand
+Easy to use/can
+connect to the
+external
+Do not
+modify Real
+World
+Exchange
+Standard
+Marker
+Cover the
+machine
+inspection
+Share
+and can set
+rights
+Competitive
+Advantage
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+TeamTeam
+
+CEO/CTO & CO-FOUNDER
+SUPER CONNECTOR & BU CONSULTANT
+EDUCATION: PhD Student at KMUTNB
+EXPERIENCE: ERP, CRM, SCM, BI, Big Data
+& AI
+MOBILE:0818425139
+EMAIL:tawatchai1968@gmail.com;
+s6307011956057@email.kmutnb.ac.th
+
+CEO/CTO & CO-FOUNDER
+SUPER CONNECTOR & BU CONSULTANT
+EDUCATION: PhD Student at KMUTNB
+EXPERIENCE: ERP, CRM, SCM, BI, Big Data
+& AI
+MOBILE:0818425139
+EMAIL:tawatchai1968@gmail.com;
+s6307011956057@email.kmutnb.ac.th
+
+CFO/CMO & CO-FOUNDER
+SUPER CONNECTOR
+EDUCATION:
+EXPERIENCE: ERP & Business
+Consultant
+Prattakorn Kruangam
+Assistant CTO
+EDUCATION: PNRU
+EXPERIENCE: Programmer & Data
+Scientist
+Komgrich Punto
+Assistant CMO
+EDUCATION: RMUT
+EXPERIENCE: Marketing Skill
+Augmented RealityInspection Model
+for Intelligent Manufacturing
+
+Mr. Tawatchai Perdpunya
+802/813 Moo 12, Kukot, Lumlookka, Pathumtane12130
+Mobile:0818425139
+Email:tawatchai1968@hotmail.com;tawatchai@softpro2000.com
+www.softpro2000.com
+Thank youThank you
+ugmentedugmentedealityeality
+
+for Intelligent Manufacturing
+
+Makes Complicated Machine Inspections Simple
+Our Pitch Deck Video:https://youtu.be/Z_HLGdZZG1Q

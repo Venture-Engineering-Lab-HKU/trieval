@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42207,
+  "deck": {
+    "key": "043f125174db3460",
+    "cohort": "4",
+    "team_id": "34",
+    "team_name": "Orderkub",
+    "version": "A8",
+    "file_title": "A8_034_ORDERKUB_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_034_orderkub_103123_1qnszljnv33mwodwiw9yvoixafsjtsrea.pdf",
+    "page_count": "32",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Orderkub",
+    "version": "A8",
+    "page_count_observed": 32,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Orderkub presents an AI-powered OMS redefining e-commerce success, targeting the Thai social commerce market. The platform addresses online sellers' pain points like high marketing costs and low customer retention by offering AI-driven tools for sales boosting and cost reduction, moving beyond the current shipping price war. Their unique B2B white-label model partners with shipping companies, digital agencies, and big sellers, aiming for rapid scalability and sustainable revenue. Orderkub projects significant financial growth and has already secured traction with white-label deals and processed millions of orders.",
+    "section_summaries": {
+      "problem": "Online sellers face escalating marketing costs and poor customer retention, a shift from past challenges of basic order management. Existing OMS solutions primarily focus on shipping prices, leading to a 'race to the bottom' and failing to address these new, pressing issues, especially in social commerce where ad costs are 5.7X higher than shipping fees.",
+      "solution": "Orderkub offers an AI-powered OMS with foundational features complemented by AI marketing tools: SmartInsights for profit optimization, Budget Optimizer for real-time ad budget reallocation, Retain Mate for customer retention, and Auto Campaign for automated ad generation and A/B testing. This approach aims to enhance sales and retention while maintaining cost-effective shipping, breaking free from the shipping price war.",
+      "customer": "The primary target users are social commerce sellers, exemplified by 'Social Marisa,' a 33-year-old grappling with high ad costs and order management. The economic buyers are shipping companies, digital agencies, and big sellers, who benefit from Orderkub's white-label OMS by gaining value-added tools, boosting loyalty, and accessing a large customer pool.",
+      "market": "Thailand's OMS market is valued at $50M USD, with social commerce accounting for $25M USD (500 million parcels/year). Orderkub aims to capture a 36% share ($9M USD) of the social commerce sector within three years, leveraging its competitive 5 cents per order commission fee against competitors charging up to 6x higher.",
+      "business_model": "Orderkub employs a unique B2B white-label approach, offering its OMS to shipping companies, digital agencies, and big sellers. This model provides immediate customer access, zero marketing costs, and long-term stability through commission-based revenue per order, with a one-time implementation fee and 5-year contracts.",
+      "traction": "Orderkub has secured 2 white-label deals with top shipping companies, starting December 2023. Within just 4 months, the platform has processed over 500,000 orders, accumulating a transaction value exceeding $4,000,000 USD with 50 daily active users.",
+      "competition": "The Thai OMS market has over 30 providers with monotonous features, primarily competing on shipping prices. Orderkub differentiates itself by offering AI-powered sales-boosting features and a white-label B2B approach, moving beyond standard management tools and the price war to address evolved seller challenges like marketing costs and customer loyalty.",
+      "team": "The team consists of Nat (COO), an Operations & System Analyst with an E-Commerce background; New (CTO), a Developer with experience at Agoda and Fastwork; and Junior (CEO), specializing in Business Development, Brand & PR, and founder of Thailand's first Order Fulfillment Center.",
+      "financials_ask": "Orderkub projects a revenue jump from $1M in 2024 to $30M by 2028, a CAGR of 175.9%. They are seeking a Series A raise of $3M USD for 20% equity, valuing the company at $15M post-money. Funds will be allocated to product development (40%), technology stack (30%), sales & account management (10%), working capital (10%), and future growth initiatives (10%)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 14,
+      "photo_count": 18,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 4,
+      "infographic_count": 7,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 22,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product and UI screenshots demonstrating the Orderkub platform and its AI-powered features like SmartInsights and Budget Optimizer. Several diagrams and infographics effectively illustrate market size, pain points, and the solution's value proposition. Substantive photos include team members, customer personas, and branded merchandise, while specific shipping company logos highlight key partners. The growth trajectory is clearly presented with a bar chart and a pie chart details the use of funds.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Specific company logos (e.g., shipping partners) were counted as substantive photos as they represent key entities, not generic stock images. Affiliation logos and general icons were counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:17.542Z"
+}

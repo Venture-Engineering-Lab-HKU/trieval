@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14585,
+  "pair_key": "ab95306d800b3ace",
+  "analysis": {
+    "overall_change_summary": "The A8 deck, while two pages shorter (16 vs 18), significantly increased its word count (1400 vs 950), suggesting denser content. The core offering of a Retail Partnership Platform for data-driven marketing remained consistent. A major development in A8 is the explicit mention of having secured venture capital and now seeking Corporate Venture Capital (CVC) for market access, a new 'financials_ask' section. The 'traction' section shifted from presenting achieved metrics to outlining a go-to-market strategy, and the 'customer' and 'market' sections were refined.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement slightly expanded to include the challenge of enabling tenants to utilize data effectively, in addition to malls struggling with data collection.",
+      "solution": "The solution description remained largely consistent between A5 and A8, with only minor rephrasing.",
+      "customer": "A5 described the benefits to shopping malls, SMEs, and members. A8 shifted focus to defining shopping malls as beachhead customers and outlining screening criteria for them.",
+      "market": "A5 provided specific TAM/SOM figures and potential customer profiles. A8 removed these specific figures, instead focusing on the general retail industry's reliance on data and the market need for PRIMO's platform.",
+      "business_model": "The business model description remained consistent, detailing a one-time implementation fee and a recurring monthly SaaS license fee, with minor rephrasing.",
+      "traction": "This section underwent a major change. A5 presented concrete traction metrics (corporates, merchants, transactions, revenue). A8 completely replaced this with a description of the go-to-market strategy and lead generation channels.",
+      "competition": "A5 offered a self-positioning statement ('The 1 Biz Technology Partner'). A8 provided a more detailed competitive landscape, naming specific international and local tech companies and their offerings.",
+      "team": "The team composition and their areas of expertise remained virtually unchanged, with only minor rephrasing.",
+      "financials_ask": "This is a new section in A8, detailing that PRIMO has secured venture capital and is now seeking Corporate Venture Capital (CVC) for cash, goods, and services to increase market access."
+    },
+    "visual_change_summary": "A8 introduced 3 data tables, which were absent in A5. Concurrently, it significantly reduced the number of infographics from 4 to 0 and decreased charts/graphs from 2 to 1, and screenshots from 5 to 4. While photos increased slightly (4 to 5), decorative photos decreased (3 to 2). This shift indicates a move towards presenting information in structured tables and potentially more text, resulting in fewer visual-heavy pages (15 to 11) and more text-heavy pages (2 to 5).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section completely changed from metrics to strategy.",
+      "Market section removed specific TAM/SOM figures.",
+      "Customer section shifted from benefits to target customer profiling.",
+      "New 'financials_ask' section indicates a significant funding stage update.",
+      "Significant shift in visual composition with the introduction of data tables and removal of infographics."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:15.722Z"
+}

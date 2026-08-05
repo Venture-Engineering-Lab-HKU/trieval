@@ -1,0 +1,248 @@
+% Deliver Technology to logistics
+Fleet Management System
+Q
+
+Parcel
+Delivery
+(unit :  ten billon baht)
++38%
+10.6
+35
+2018 2019 2020 2021E 2022F
+Source : EIC Analysis from Department of Business Development (DBD)
+2020
+@«  WsguingusiM
+(<]
+a5
+dusms  un
+Eirressww :.v o
+St Sockng uimstuts
+oY
+-m--
+
+- Problem
+Cost in Adminstration & Management
+Cost
+of
+admin
+staff
+High
+cost
+of
+technology
+Cost
+of
+customize
+eg.
+invoice
+&
+paperwork
+Initial
+Investment
+5-10
+MB
+technology
+in
+the
+future
+e.g.
+Electric
+vehicles
+
+-
+Solution
+.
+Q Fleet Management System
+Deliver technology to logistics
+v
+Digital
+writing
+process
+(paperless)
+v
+Supporting
+technology
+in
+the
+future
+e-document/ e-signature/e-invoice e.g. Electric vehicles (Free Update)
+v Using RPA & Automation
+A e ts romispending Don’t need to pay initial cost ( 4-5 MB)
+too uch fimaGn TR ackage starting at 699 baht/month/vehicle
+
+O mans
+Market Size
+Total Roadway Logistics Market
+23,657 Companies ) )
+~10 Billon Baht Source :  Department of Business Development (DBD)
+Large & Medium size Roadway Logistic
+[T
+Source :  Department of Business Development (DBD) %@
+11,828 Companies
+~5 Billon Baht
+Targeted market share in 2025
+1' 000 Com pan ies Logistics company who want to replace petrol vehicle to EV
+Or using Our Partner (EV logistics provider)
+~80 Million Baht
+
+Product
+& App Store
+» Google Play
+
+1. Create Route & Trip
+Manage Route Add Stop
+Stop Code
+Stop Name.
+Latitude
+Longtitude
+Stop Type
+Central Bangna
+13.669633538594125
+100.63478771495974
+shly
+
+2. Monitoring
+Status Code Date Customer Driver Customer Origin Destiation Progress Start stop Manage
+‘Schedule ‘Trip-20222230022202 30/09/2022 14:22 Test wamim Bovie test-02 na stop new test stop 11 o2 - -
+Schedule Trip-20221930021936 30/09/2022 14:19 Tost wmm Bimi test-02 Stop new 2 Stop now 2
+Schedule Tip-20220330120335 30/09/2022 12:03 Tost s [ test-02 Stop new 2 Stop new 2 o2 - =
+)
+80088
+POD Campleted Tip-20220230120234 30/09/2022 12:02 Test wanmm B test-02 A Stop new 2 n 30/09/2022 12:02 30/09/2022 12:08
+
+3.Auto Generate Billing
+@ mans
+wnadu
+99 somelgms2s xastaes
+[ T M ———— seduane wvzozstaotsEn
+o i o022
+st adaress 1 1
+st adaress 21
+[T — -
+g
+Trip-20220714010731
+100
+b i 2 &  e 50 s
+TRPCODE
+wi o Aunorized by
+‘o (eysEoan )
+iy wiedie wpdnos s e
+5 niduny sondwoy  oedwny ey
+1410912022 1307 Post Offce 7  Post Office 7  1410912022 13:09  140972022 1342
+100
+200m
+200um
+10108 o i
+Tassamminny
+A Post Office 7 (cimaw - 14/09/2022 1310 |  aaanwnsrw  14/09/2022 1309)
+g oo
+=<
+[e—— Take Photo fo—
+£ 1410972022 1311 | owone ey : 110912022 13:11) i rmgnems 222 (il
+i
+s Post Offica 7  (cvinBasat 14091202 1312 | cwsaonwnserwil 1410972022 13:1)
+g oo
+i
+P——
+
+Business
+Model
+Fleet Management
+699 Baht/Vehicle
+Provide
+System/Device
+Paid Monthly
+Subscription Fee
+Logistic Business
+
+Competition
+LOWER
+FEATURE OF
+EV LOGISTIC
+~Fleet Management
+“/ZE}.
+S
+LOWER
+INITIAL COST
+@ mass
+~Fleet Management
+~Charging station
+~Charging Software Management
+~Electric Vehicle (Car/Bus/Truck)
+“Electric Motorcycle
+-EV Battery
+HIGHER
+~Fleet Management
+-Fleet Management
+-GPS Telematics
+-Mobile DVR
+HIGHER
+INTIAL COST
+FEATURE OF
+EV LOGISTIC
+~Charging station
+~Electric Vehicle (Car/Bus/Ferry)
+-EV Battery
+
+9
+Customers
+using our EVO fleet
+management Platform
+7
+EXPRESS
+~r ThaiBev
+SMARTPOST
+)  Indag
+Fed CTMS
+600+
+Vehicles
+Reside in EVO platform
+335K THB
+Per customer
+Approx. 9.5K USD/customer
+Average ticket size
+3M THB
+Approx. 86K USD
+Current revenue as of July 2022
+9M THB
+Approx. 257K USD
+Projected Year-end Revenue in 2022
+
+" Key
+Customers
+EXPRESS
+‘We provided Flect Management
+For express Logistis business.
+Since picka parcel from
+customer house until deliver a
+parcel to destination, cash on
+delivery (COD) , retum money to
+selleron our Single Platform with
+~r
+Wsuritellne
+SMARTPOST
+We provided Flect Management
+for express logistcs business
+On first mille  which  s  platfor
+=
+We provided smart GPS Telemetric
+
+;; SIKOR
+e Business
+be
+Battery Pack and BMS
+17z
+e Electric Motorcycle Manufacturings
+Logistics Services using EV Bike, Van and Truck
+1
+@ I\;VAAS
+EV Platform, Fleet Management and Charger Solution
+THAI=V
+Primary EV Import &
+Sales and Maintenance
+6/1/2021 R
+
+We are looking for business partners to expand our business.
+= s
+«  Logistic Business Providing Fleet Management system
++  Retail & Werehousr Business

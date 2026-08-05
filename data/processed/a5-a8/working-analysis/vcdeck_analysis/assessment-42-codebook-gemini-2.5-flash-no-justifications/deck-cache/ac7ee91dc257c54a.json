@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30694,
+  "deck": {
+    "key": "ac7ee91dc257c54a",
+    "cohort": "2",
+    "team_id": "49",
+    "team_name": "Last Words",
+    "version": "A8",
+    "file_title": "Team Last Words-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_last_words-cohort_2-_a8_1ymo8mmz4_qqaxpvjyu8usi-hhaodtfab.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "My Port",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1065,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "My Port is a portfolio and wealth tracker application aiming to solve problems of scattered, forgotten, and untracked assets. The solution offers a real-time dashboard to track wealth, eliminate spreadsheets, and help users achieve financial goals. The app provides an interface demo with consolidated portfolio views, transaction alerts, and goal tracking. Market validation shows significant downloads for similar apps, and the market size targets Gen Y mutual fund investors. The business model includes free and upgrade versions, with a clear revenue projection. The deck also details the competitive landscape, go-to-market strategy, and the founding team.",
+    "section_summaries": {
+      "problem": "The problems identified are scattered assets with no single tracking point, forgotten assets over time, and an unknown wealth status for individuals. Persona examples highlight the manual effort and time required to track assets.",
+      "solution": "My Port offers an application to track portfolio and wealth in real-time, providing a one-stop dashboard for up-to-date wealth status, eliminating the need for spreadsheets, and helping users remember their financial goals.",
+      "customer": "The target beachhead market is Gen Y mutual fund investors who are white-collar, familiar with financial investment, technology, and social media. The go-to-market strategy aims for an omni-channel approach through events, online platforms, and partnerships with financial institutions.",
+      "market": "The market size includes 1.5M+ accounts across various asset types. The Total Addressable Market (TAM) is estimated at 149MB (~5 MUSD), and the beachhead market for Gen Y mutual fund investors is 105MB (~3 MUSD).",
+      "business_model": "The business model offers two options: an advertisement-supported free version with limited asset tracking, and an upgrade version for 99 THB/Year (~3 USD). Revenue projections estimate 50MB (~1.5 MUSD) in 3 years, based on a conservative download assumption.",
+      "traction": "The deck includes an interface demo of the 'My Port' application, showcasing its dashboard, portfolio breakdown, transaction alerts, and goal tracking features. Market validation is provided by showing download numbers for competitor apps like Wallet Story (100,000+ downloads) and Wealth Majik (50,000+ downloads).",
+      "competition": "A 2x2 matrix compares competitors based on asset variety and tracking automation. My Port offers more variety and automatic tracking, competing with Wallet Story (manual), WealthMagik (automatic, less variety), and Delta (automatic, less variety). A second matrix details the revenue models of these competitors, highlighting My Port's competitive pricing.",
+      "team": "The team consists of Jirachote (Moo) as CEO, CTO, CFO Leader, with a background in financial/tech and data, and Nattapas (Boom) as COO, CMO Initiator, with experience in financial/insurance/property, sales skills, and execution."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 4,
+      "screenshot_count": 3,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 5,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. It features three app screenshots demonstrating the product's interface, including portfolio overviews and transaction tracking. There are four charts/graphs, comprising pie charts for asset breakdown and market segmentation, and line graphs for portfolio value and profit/loss trends. Two 2x2 comparison matrices clearly outline the competitive landscape and their respective revenue models. Infographics are used on five pages to present problems, solutions, market size, business model, and go-to-market strategy, enhancing readability and engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "App icons on page 6 are counted as photos. The title card on page 2 and download number cards on page 6 are counted as text box cards. The three distinct app screens on page 5 are counted as individual screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:28:54.823Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 47568,
+  "deck": {
+    "key": "34b50240f8e37fff",
+    "cohort": "4",
+    "team_id": "43",
+    "team_name": "Remotion",
+    "version": "A5",
+    "file_title": "A5_043_Remotion_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_043_remotion_100823_1eugc5u1iysoco7gl5-u4-mtlj2bykh4g.pdf",
+    "page_count": "41",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Remotion",
+    "version": "A5",
+    "page_count_observed": 41,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Remotion is a fortunetelling matching platform designed to connect business solution seekers with certified fortunetellers. It aims to solve the problem of businessmen struggling to find reliable, specialized advice and fortunetellers lacking marketing and remote consultation tools. The platform offers features like booking, historical records, and customer reviews. With a significant market in Thailand where horoscope belief is high, Remotion plans to expand across Asia, leveraging AI for translation. The business model involves a 5% commission from fortunetellers, and the team comprises a CEO, CTO, and CMO with relevant astrology and technical expertise.",
+    "section_summaries": {
+      "problem": "Fortunetellers often focus on general topics, leaving businessmen with specific needs unaddressed. Businessmen struggle to find trustworthy fortunetellers for business advice, connect remotely, or get recordings. Fortunetellers lack schedule management, marketing, and remote consultation capabilities.",
+      "solution": "Remotion is a fortunetelling matching platform connecting business solution seekers with fortune tellers (solution providers). It offers certified fortunetellers, query data, booking schedules, text & audio history records, and customer reviews.",
+      "customer": "The primary persona is Top Jirayu, a 35-year-old Thai businessman in Bangkok earning 50k-100k THB/month, seeking guidance for business and family planning. Customer interviews reveal interest in certified fortunetellers, historical records, and a one-stop service for 'Fetishism' (likely a mistranslation for a related spiritual practice or amulets).",
+      "market": "80% of Thai people believe in horoscopes, and 95% read horoscope content monthly. The Total Addressable Market (TAM) is 3 billion THB (10M customers * 300 baht), Serviceable Available Market (SAM) is 0.3 billion THB (10% of TAM), and Serviceable Obtainable Market (SOM) is 15 million THB (5% of SAM).",
+      "business_model": "The platform connects customers (solution seekers) with fortunetellers (solution providers). Customers present pain points, the platform matches solutions, and fortunetellers provide solutions. The platform earns a 5% commission from the fortuneteller's income.",
+      "traction": "Milestones include 3,000 successful matches in the 1st year (Thailand), 20,000 in the 2nd year (Thailand), and 80,000 in the 3rd year (Asia). Initial marketing involves social media and Facebook groups. A Facebook post showed 2 comments, 1 share, 1 private chat, and 4 likes.",
+      "competition": "The 'Unfair Advantage' section mentions fostering connections, employing AI (NLP, recommendation systems), notifications, and language translation for international solutions, implying these are competitive differentiators. Existing alternatives include Google Search, private connections, product matching platforms (Shopee, Lazada, Alibaba), and business matching platforms (Innocentive, BNI).",
+      "team": "The team consists of Jay (CEO), Big (CTO), and Bobby (CMO). Jay specializes in Thai, Uranian, FengShui, and 7 Numbers 9 Base astrology. Big specializes in Thai astrology and Tarot. Bobby focuses on marketing and partnerships. Detailed backgrounds for each member are provided.",
+      "financials_ask": "The revenue stream is a 5% commission charged to solution providers (fortunetellers) from their income. No specific ask amount is mentioned."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 18,
+      "photo_count": 11,
+      "decorative_photo_count": 18,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 32,
+      "visual_heavy_page_count": 32,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a market size donut chart, two business model flow diagrams, and an infographic detailing milestones. There are numerous product screenshots showcasing the platform's landing page, user registration, history records, fortuneteller query, booking, payment, and video call system. Team member headshots and persona cards with customer feedback are also prominent. Decorative images, including the company logo, icons, and a large horoscope wheel, are used throughout.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size calculations and customer feedback sections were counted as text box cards due to their distinct, bounded layouts. Pages with persona cards and their associated comments/suggestions were classified as visual-heavy due to the structured card layout and inclusion of photos, despite containing substantial text."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:34.955Z"
+}

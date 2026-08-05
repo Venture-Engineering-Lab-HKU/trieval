@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12872,
+  "pair_key": "55f0e72a644aed38",
+  "analysis": {
+    "overall_change_summary": "Bio ink Co.,Ltd.'s pitch deck expanded significantly from A5 to A8, with the page count increasing from 14 to 24 pages and the word count doubling from 1,300 to 2,600 words. The product name was refined from 'BIO-EXOSOME Series' to 'BIO EXOSOME Regen-cMSCs-exosome,' and diabetes was added to the targeted diseases. The target customer base was expanded to explicitly include pet owners alongside veterinarians and clinic owners. The market size estimation was updated dramatically, with the TAM increasing from 3.31 billion THB to 60 billion THB, and a SAM of 720 million THB was introduced. Additionally, the A8 deck added entirely new sections for traction, competition, and a financial ask of THB 32 million for studies leading to 2028 commercialization. Visually, the deck shifted from being highly visual in A5 to more text-heavy in A8.",
+    "sections_added": [
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added diabetes to the list of incurable systemic diseases (alongside kidney and liver diseases) and specified that current treatments are expensive, long-term supportive treatments.",
+      "solution": "Updated the product name to BIO EXOSOME Regen-cMSCs-exosome, described it as a cell-free therapy, and added that it is stable at 4 degrees Celsius.",
+      "customer": "Expanded the target customer base to explicitly include pet owners and clinicians, alongside licensed veterinarians and hospital/clinic owners.",
+      "market": "Updated the total pet count to 18.5 million in Thailand. Significantly increased the TAM for kidney disease treatment from THB 3.31 billion to THB 60 billion, and introduced a SAM of THB 720 million.",
+      "business_model": "Clarified that the B2C retail strategy targets clinicians and pet owners, while maintaining the same profit margins (50-70% for B2C, 30-50% for B2B).",
+      "traction": "Added traction details, including partnerships with CU Innovation Hub, CU Enterprise, and various animal hospitals, along with a roadmap through 2028.",
+      "competition": "Added competition details, positioning the product as a high-quality, low-cost, and safer alternative to stem cell-based products from Precision Vet Thailand.",
+      "team": "Expanded the team description to include financial officers alongside the existing leadership of CEO Asst. Prof. Dr. Chenphop Sawangmake, CMO Dr. Hiranradh, and CTO Dr. Watchareewan.",
+      "financials_ask": "Added a financial ask of THB 32 million allocated for pre-clinical and clinical studies from 2023 to 2028, with plans to fundraise through networks and pitching events."
+    },
+    "visual_change_summary": "The visual layout shifted dramatically, with visual-heavy pages dropping from 10 to 0, while text-heavy pages increased from 2 to 6. The A8 deck removed the 1 chart/graph, 1 infographic, and 6 text boxes/cards present in A5, but added 2 comparison matrices and 1 screenshot. The number of photos slightly increased from 10 to 11, while data tables (1), decorative photos (1), and diagram flows (2) remained constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant market size (TAM) increase from 3.31 billion THB to 60 billion THB.",
+      "Complete shift in visual style with visual-heavy pages dropping from 10 to 0 and text-heavy pages increasing from 2 to 6."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:15.753Z"
+}

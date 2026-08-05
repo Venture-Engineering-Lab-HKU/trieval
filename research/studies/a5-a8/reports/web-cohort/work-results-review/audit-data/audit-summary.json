@@ -1,0 +1,1527 @@
+{
+  "generated_at": "2026-07-26T09:53:57.075Z",
+  "source_directory": "reports/cohort-a5-a8/work-results-review/extracted/cohort-a5-a8-work/final",
+  "overall": {
+    "structural_error_count": 0,
+    "warning_count": 5,
+    "submitted_model_selection_status": "user_configured_unverified",
+    "submitted_completion_timestamp": "2026-07-26T09:34:36.212213+00:00",
+    "submitted_disagreement_flag_count": 0,
+    "recalculated_disagreement_flag_count": 0
+  },
+  "counts": {
+    "teams": 39,
+    "pdfs": 78,
+    "assignment_rows": 234,
+    "wide_rows": 234,
+    "rubric_cells": 1170,
+    "long_rows": 3042
+  },
+  "score_results": {
+    "a5_panel_scores": {
+      "count": 39,
+      "min": 29.6,
+      "p10": 43.858,
+      "p25": 53.33,
+      "median": 56.06,
+      "mean": 55.6041,
+      "p75": 59.86,
+      "p90": 64.602,
+      "max": 74.37,
+      "population_sd": 8.6585
+    },
+    "a8_panel_scores": {
+      "count": 39,
+      "min": 27.13,
+      "p10": 54.342,
+      "p25": 57.065,
+      "median": 61.69,
+      "mean": 60.5092,
+      "p75": 66.59,
+      "p90": 68.248,
+      "max": 75.02,
+      "population_sd": 9.3501
+    },
+    "a8_minus_a5_deltas": {
+      "count": 39,
+      "min": -13.34,
+      "p10": -1.402,
+      "p25": -0.015,
+      "median": 4.58,
+      "mean": 4.9051,
+      "p75": 7.7,
+      "p90": 14.306,
+      "max": 19.47,
+      "population_sd": 6.5431
+    },
+    "positive_delta_count": 29,
+    "zero_delta_count": 0,
+    "negative_delta_count": 10
+  },
+  "variance": {
+    "panel_judge_ranges": {
+      "count": 78,
+      "min": 0.2,
+      "p10": 0.4,
+      "p25": 0.6,
+      "median": 1.6,
+      "mean": 1.9538,
+      "p75": 3.4,
+      "p90": 3.8,
+      "max": 4.6,
+      "population_sd": 1.4095
+    },
+    "panel_judge_population_sds": {
+      "count": 78,
+      "min": 0.0943,
+      "p10": 0.1886,
+      "p25": 0.2494,
+      "median": 0.7171,
+      "mean": 0.8452,
+      "p75": 1.4697,
+      "p90": 1.6678,
+      "max": 2.0067,
+      "population_sd": 0.6035
+    },
+    "panel_max_rubric_ranges": {
+      "count": 78,
+      "min": 2,
+      "p10": 4,
+      "p25": 5,
+      "median": 5,
+      "mean": 5.6667,
+      "p75": 7,
+      "p90": 9,
+      "max": 9,
+      "population_sd": 1.8924
+    },
+    "disagreement_flag_count": 0,
+    "panels_below_one_point_range": 28,
+    "panels_below_two_point_range": 44,
+    "highest_variance_panels": [
+      {
+        "team_name": "Hangles",
+        "team_key": "hangles",
+        "version": "A5",
+        "panel_score": 55.16,
+        "judge_min": 52.36,
+        "judge_max": 56.96,
+        "judge_range": 4.6,
+        "judge_population_sd": 2.0067,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J109:56.16; J101:56.96; J102:52.36"
+      },
+      {
+        "team_name": "HIGHSKILL",
+        "team_key": "highskill",
+        "version": "A5",
+        "panel_score": 56.06,
+        "judge_min": 53.26,
+        "judge_max": 57.86,
+        "judge_range": 4.6,
+        "judge_population_sd": 2.0067,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J102:53.26; J101:57.86; J103:57.06"
+      },
+      {
+        "team_name": "Myclass.me",
+        "team_key": "myclassme",
+        "version": "A5",
+        "panel_score": 57.11,
+        "judge_min": 54.98,
+        "judge_max": 59.58,
+        "judge_range": 4.6,
+        "judge_population_sd": 1.8927,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J102:54.98; J101:59.58; J110:56.78"
+      },
+      {
+        "team_name": "Nabsolute",
+        "team_key": "nabsolute",
+        "version": "A5",
+        "panel_score": 57.35,
+        "judge_min": 54.62,
+        "judge_max": 59.22,
+        "judge_range": 4.6,
+        "judge_population_sd": 1.9754,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J105:58.22; J102:54.62; J101:59.22"
+      },
+      {
+        "team_name": "PUKA",
+        "team_key": "puka",
+        "version": "A8",
+        "panel_score": 58.51,
+        "judge_min": 55.98,
+        "judge_max": 60.58,
+        "judge_range": 4.6,
+        "judge_population_sd": 1.9067,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J102:55.98; J101:60.58; J108:58.98"
+      },
+      {
+        "team_name": "DC Globe",
+        "team_key": "dcglobe",
+        "version": "A8",
+        "panel_score": 63.77,
+        "judge_min": 61.9,
+        "judge_max": 65.7,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.5521,
+        "max_rubric_range": 8,
+        "disagreement_flag": false,
+        "judge_scores": "J109:65.7; J110:63.7; J102:61.9"
+      },
+      {
+        "team_name": "JaitaladCoLtd",
+        "team_key": "jaitaladcoltd",
+        "version": "A8",
+        "panel_score": 60.19,
+        "judge_min": 57.72,
+        "judge_max": 61.52,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.7461,
+        "max_rubric_range": 9,
+        "disagreement_flag": false,
+        "judge_scores": "J102:57.72; J109:61.52; J105:61.32"
+      },
+      {
+        "team_name": "Nith",
+        "team_key": "nith",
+        "version": "A8",
+        "panel_score": 56.91,
+        "judge_min": 55.04,
+        "judge_max": 58.84,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.5521,
+        "max_rubric_range": 7,
+        "disagreement_flag": false,
+        "judge_scores": "J110:56.84; J103:58.84; J102:55.04"
+      },
+      {
+        "team_name": "SnapPink",
+        "team_key": "snappink",
+        "version": "A5",
+        "panel_score": 55.86,
+        "judge_min": 53.46,
+        "judge_max": 57.26,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.7049,
+        "max_rubric_range": 7,
+        "disagreement_flag": false,
+        "judge_scores": "J102:53.46; J103:57.26; J104:56.86"
+      },
+      {
+        "team_name": "Thailand Freelance",
+        "team_key": "thailandfreelance",
+        "version": "A5",
+        "panel_score": 56.75,
+        "judge_min": 54.48,
+        "judge_max": 58.28,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.6357,
+        "max_rubric_range": 8,
+        "disagreement_flag": false,
+        "judge_scores": "J103:58.28; J102:54.48; J108:57.48"
+      },
+      {
+        "team_name": "Yhudee",
+        "team_key": "yhudee",
+        "version": "A5",
+        "panel_score": 55.04,
+        "judge_min": 52.64,
+        "judge_max": 56.44,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.7049,
+        "max_rubric_range": 7,
+        "disagreement_flag": false,
+        "judge_scores": "J103:56.44; J102:52.64; J104:56.04"
+      },
+      {
+        "team_name": "YooHoo",
+        "team_key": "yoohoo",
+        "version": "A8",
+        "panel_score": 60.39,
+        "judge_min": 58.12,
+        "judge_max": 61.92,
+        "judge_range": 3.8,
+        "judge_population_sd": 1.6357,
+        "max_rubric_range": 8,
+        "disagreement_flag": false,
+        "judge_scores": "J109:61.92; J108:61.12; J102:58.12"
+      }
+    ],
+    "lowest_variance_panels": [
+      {
+        "team_name": "Hangles",
+        "team_key": "hangles",
+        "version": "A8",
+        "panel_score": 59.81,
+        "judge_min": 59.74,
+        "judge_max": 59.94,
+        "judge_range": 0.2,
+        "judge_population_sd": 0.0943,
+        "max_rubric_range": 3,
+        "disagreement_flag": false,
+        "judge_scores": "J106:59.74; J105:59.94; J107:59.74"
+      },
+      {
+        "team_name": "Lukthamdai",
+        "team_key": "lukthamdai",
+        "version": "A8",
+        "panel_score": 66.43,
+        "judge_min": 66.36,
+        "judge_max": 66.56,
+        "judge_range": 0.2,
+        "judge_population_sd": 0.0943,
+        "max_rubric_range": 3,
+        "disagreement_flag": false,
+        "judge_scores": "J107:66.36; J105:66.56; J104:66.36"
+      },
+      {
+        "team_name": "STUDATA",
+        "team_key": "studata",
+        "version": "A8",
+        "panel_score": 54.41,
+        "judge_min": 54.28,
+        "judge_max": 54.48,
+        "judge_range": 0.2,
+        "judge_population_sd": 0.0943,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J105:54.28; J109:54.48; J103:54.48"
+      },
+      {
+        "team_name": "Design XP",
+        "team_key": "designxp",
+        "version": "A8",
+        "panel_score": 67.51,
+        "judge_min": 67.38,
+        "judge_max": 67.78,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 2,
+        "disagreement_flag": false,
+        "judge_scores": "J104:67.38; J106:67.38; J103:67.78"
+      },
+      {
+        "team_name": "Edsy",
+        "team_key": "edsy",
+        "version": "A5",
+        "panel_score": 68.17,
+        "judge_min": 68.04,
+        "judge_max": 68.44,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J107:68.04; J106:68.04; J109:68.44"
+      },
+      {
+        "team_name": "GSF Robotics & AI",
+        "team_key": "gsfroboticsai",
+        "version": "A8",
+        "panel_score": 54.07,
+        "judge_min": 53.94,
+        "judge_max": 54.34,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 2,
+        "disagreement_flag": false,
+        "judge_scores": "J104:53.94; J106:53.94; J103:54.34"
+      },
+      {
+        "team_name": "HIGHSKILL",
+        "team_key": "highskill",
+        "version": "A8",
+        "panel_score": 61.02,
+        "judge_min": 60.82,
+        "judge_max": 61.22,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1633,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J106:60.82; J109:61.22; J105:61.02"
+      },
+      {
+        "team_name": "JaitaladCoLtd",
+        "team_key": "jaitaladcoltd",
+        "version": "A5",
+        "panel_score": 55.79,
+        "judge_min": 55.66,
+        "judge_max": 56.06,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 2,
+        "disagreement_flag": false,
+        "judge_scores": "J103:56.06; J104:55.66; J106:55.66"
+      },
+      {
+        "team_name": "Lenkila",
+        "team_key": "lenkila",
+        "version": "A5",
+        "panel_score": 52.59,
+        "judge_min": 52.46,
+        "judge_max": 52.86,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J106:52.46; J109:52.86; J107:52.46"
+      },
+      {
+        "team_name": "Mammon",
+        "team_key": "mammon",
+        "version": "A5",
+        "panel_score": 50.37,
+        "judge_min": 50.1,
+        "judge_max": 50.5,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J107:50.1; J103:50.5; J109:50.5"
+      },
+      {
+        "team_name": "MarvelousStudio",
+        "team_key": "marvelousstudio",
+        "version": "A8",
+        "panel_score": 55.08,
+        "judge_min": 54.88,
+        "judge_max": 55.28,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1633,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J103:55.28; J106:54.88; J105:55.08"
+      },
+      {
+        "team_name": "Myclass.me",
+        "team_key": "myclassme",
+        "version": "A8",
+        "panel_score": 62.41,
+        "judge_min": 62.28,
+        "judge_max": 62.68,
+        "judge_range": 0.4,
+        "judge_population_sd": 0.1886,
+        "max_rubric_range": 5,
+        "disagreement_flag": false,
+        "judge_scores": "J109:62.68; J107:62.28; J106:62.28"
+      }
+    ],
+    "subcriterion_range_distribution": {
+      "count": 1014,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "median": 0.3,
+      "mean": 0.2834,
+      "p75": 0.5,
+      "p90": 0.5,
+      "max": 0.9,
+      "population_sd": 0.2432
+    },
+    "identical_three_judge_subcriteria": 315,
+    "at_most_half_point_spread_subcriteria": 921,
+    "identical_three_judge_reasons": 1014,
+    "identical_three_judge_slide_references": 1014
+  },
+  "judge_statistics": {
+    "workload_distribution": {
+      "count": 10,
+      "min": 21,
+      "p10": 21.9,
+      "p25": 22.25,
+      "median": 23.5,
+      "mean": 23.4,
+      "p75": 24,
+      "p90": 25.1,
+      "max": 26,
+      "population_sd": 1.4283
+    },
+    "judge_mean_score_distribution": {
+      "count": 10,
+      "min": 55.5,
+      "p10": 55.527,
+      "p25": 57.03,
+      "median": 58.355,
+      "mean": 58.075,
+      "p75": 59.33,
+      "p90": 59.997,
+      "max": 60.42,
+      "population_sd": 1.63
+    },
+    "judges": [
+      {
+        "judge_id": "J101",
+        "judge_name": "Maya",
+        "judge_role": "Early-Stage Vision Investor",
+        "assignments": 21,
+        "mean_score": 60.42,
+        "population_sd": 10.92,
+        "min_score": 28.8,
+        "max_score": 76.22
+      },
+      {
+        "judge_id": "J102",
+        "judge_name": "Daniel",
+        "judge_role": "Financial Risk Reviewer",
+        "assignments": 24,
+        "mean_score": 55.53,
+        "population_sd": 6.01,
+        "min_score": 39.58,
+        "max_score": 72.04
+      },
+      {
+        "judge_id": "J103",
+        "judge_name": "Priya",
+        "judge_role": "Technical Diligence Partner",
+        "assignments": 23,
+        "mean_score": 58.61,
+        "population_sd": 9.01,
+        "min_score": 27.4,
+        "max_score": 75.42
+      },
+      {
+        "judge_id": "J104",
+        "judge_name": "Elena",
+        "judge_role": "Design Story Operator",
+        "assignments": 22,
+        "mean_score": 55.5,
+        "population_sd": 10.51,
+        "min_score": 27.6,
+        "max_score": 70.22
+      },
+      {
+        "judge_id": "J105",
+        "judge_name": "Marcus",
+        "judge_role": "Market Adoption Reviewer",
+        "assignments": 26,
+        "mean_score": 59.57,
+        "population_sd": 10.01,
+        "min_score": 27.8,
+        "max_score": 75.64
+      },
+      {
+        "judge_id": "J106",
+        "judge_name": "Nora",
+        "judge_role": "Product-Led Growth Reviewer",
+        "assignments": 22,
+        "mean_score": 59.95,
+        "population_sd": 6.82,
+        "min_score": 41,
+        "max_score": 70.48
+      },
+      {
+        "judge_id": "J107",
+        "judge_name": "Isaac",
+        "judge_role": "Enterprise Sales Operator",
+        "assignments": 24,
+        "mean_score": 58.25,
+        "population_sd": 9.5,
+        "min_score": 29.6,
+        "max_score": 75.44
+      },
+      {
+        "judge_id": "J108",
+        "judge_name": "Sofia",
+        "judge_role": "Impact & Mission Reviewer",
+        "assignments": 25,
+        "mean_score": 57.63,
+        "population_sd": 10.7,
+        "min_score": 26.6,
+        "max_score": 69.82
+      },
+      {
+        "judge_id": "J109",
+        "judge_name": "Omar",
+        "judge_role": "Founder Resilience Reviewer",
+        "assignments": 24,
+        "mean_score": 56.83,
+        "population_sd": 10.25,
+        "min_score": 27.4,
+        "max_score": 70.88
+      },
+      {
+        "judge_id": "J110",
+        "judge_name": "Lina",
+        "judge_role": "Data & Metrics Reviewer",
+        "assignments": 23,
+        "mean_score": 58.46,
+        "population_sd": 7.27,
+        "min_score": 39.4,
+        "max_score": 73.42
+      }
+    ]
+  },
+  "evidence_quality": {
+    "reason_template_share": 0.8609,
+    "exact_unique_reason_share": 0.1719,
+    "exact_unique_visual_grounding_share": 0.0003,
+    "exact_unique_judge_take_share": 0.0033,
+    "duplicate_reason_row_share": 1,
+    "duplicate_visual_grounding_row_share": 1,
+    "duplicate_judge_take_row_share": 1,
+    "top_repeated_reasons": [
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for capital and resources, limiting confidence.",
+        "count": 87
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for team cohesion, limiting confidence.",
+        "count": 60
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for novelty and differentiation, limiting confidence.",
+        "count": 48
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for execution capability, limiting confidence.",
+        "count": 39
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for ip and defensibility, limiting confidence.",
+        "count": 27
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for knowledge and experience, limiting confidence.",
+        "count": 27
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for beachhead and early adopters, limiting confidence.",
+        "count": 24
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for market gap, limiting confidence.",
+        "count": 21
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for network and customer access, limiting confidence.",
+        "count": 21
+      },
+      {
+        "value": "The submitted deck does not visibly provide specific evidence for size, growth, competition, and barriers, limiting confidence.",
+        "count": 21
+      },
+      {
+        "value": "Visible deck evidence includes “1. Executive summary with a very clear description of your target customers, their pain points and the solution you provide. (page 1)”, supporting this criterion.",
+        "count": 21
+      },
+      {
+        "value": "Visible deck evidence includes “Business Model”, supporting this criterion.",
+        "count": 21
+      },
+      {
+        "value": "Visible deck evidence includes “Revenue & Personas”, supporting this criterion.",
+        "count": 21
+      },
+      {
+        "value": "Visible deck evidence includes “Target Customer”, supporting this criterion.",
+        "count": 21
+      },
+      {
+        "value": "Visible deck evidence includes “What is the biggest problem people don’t choose eco-friendly products in everyday lifestyle? We found that there is out of customer control variable to sel”, supporting this criterion.",
+        "count": 21
+      }
+    ],
+    "top_repeated_visual_groundings": [
+      {
+        "value": "The review considered the deck’s visible slide sequence and the placement of the cited text and supporting product, market, or team material.",
+        "count": 3042
+      }
+    ],
+    "top_repeated_judge_takes": [
+      {
+        "value": "As the Market Adoption Reviewer, this review emphasizes market-relevant visible evidence.",
+        "count": 338
+      },
+      {
+        "value": "As the Impact & Mission Reviewer, this review emphasizes impact-relevant visible evidence.",
+        "count": 325
+      },
+      {
+        "value": "As the Enterprise Sales Operator, this review emphasizes sales-relevant visible evidence.",
+        "count": 312
+      },
+      {
+        "value": "As the Financial Risk Reviewer, this review emphasizes finance-relevant visible evidence.",
+        "count": 312
+      },
+      {
+        "value": "As the Founder Resilience Reviewer, this review emphasizes team-relevant visible evidence.",
+        "count": 312
+      },
+      {
+        "value": "As the Data & Metrics Reviewer, this review emphasizes metrics-relevant visible evidence.",
+        "count": 299
+      },
+      {
+        "value": "As the Technical Diligence Partner, this review emphasizes technical-relevant visible evidence.",
+        "count": 299
+      },
+      {
+        "value": "As the Design Story Operator, this review emphasizes design-relevant visible evidence.",
+        "count": 286
+      },
+      {
+        "value": "As the Product-Led Growth Reviewer, this review emphasizes growth-relevant visible evidence.",
+        "count": 286
+      },
+      {
+        "value": "As the Early-Stage Vision Investor, this review emphasizes vision-relevant visible evidence.",
+        "count": 273
+      }
+    ],
+    "top_repeated_slide_references": [
+      {
+        "value": "",
+        "count": 219
+      },
+      {
+        "value": "15: Visible slide text: for broker customer; 1: Visible slide text: The Intelligent Investment Advisor",
+        "count": 30
+      },
+      {
+        "value": "24: Visible slide text: STRONG PARTNERSHIP DATA DIVERSITY; 9: Visible slide text: PointsPoints SLOW & LOW RESOURCE",
+        "count": 30
+      },
+      {
+        "value": "9: Visible slide text: Cumulative Revenue Projection",
+        "count": 27
+      },
+      {
+        "value": "1: Visible slide text: Community Marketplace",
+        "count": 21
+      },
+      {
+        "value": "1: Visible slide text: Professional Digital Marketing freelance platform in Thailand.; 1: Visible slide text: Professional Digital Marketing freelance platform in Thailand.",
+        "count": 18
+      },
+      {
+        "value": "14: Visible slide text: WANG IS A CENTRAL PLATFORM; 20: Visible slide text: BUSINESS MODELBUSINESS MODEL",
+        "count": 18
+      },
+      {
+        "value": "15: Visible slide text: for broker customer; 15: Visible slide text: for broker customer",
+        "count": 18
+      },
+      {
+        "value": "17: Visible slide text: Application Developer; 12: Visible slide text: Business Model",
+        "count": 18
+      },
+      {
+        "value": "2: Visible slide text: • Our technology platform can be easily operated at any touchpoint proven by our existing clients; 3: Visible slide text: LOSS OF SALES",
+        "count": 18
+      },
+      {
+        "value": "2: Visible slide text: • Q-Chang for Business addresses our business clients’ needs to engage and serve their​; 2: Visible slide text: customers with home & living service on top of their core business",
+        "count": 18
+      },
+      {
+        "value": "2: Visible slide text: CATE platform is a productization of Omelet’s core service to; 2: Visible slide text: Revenue & Personas",
+        "count": 18
+      },
+      {
+        "value": "7: Visible slide text: NEED NEED BILLION BILLION OFOF; 24: Visible slide text: Gather the data from the diverse user",
+        "count": 18
+      },
+      {
+        "value": "1: Visible slide text: 1. Executive summary with a very clear description of your target customers, their pain points and the solution you provide. (page 1); 8: Visible slide text: -Personal Loan 5,000-10,000 Baht ( for 100 customers) -EV Motorcycle 30,000-40,000 Baht ( for 20 customers)-Jaitaladloan budget is 3,000,000 Baht",
+        "count": 15
+      },
+      {
+        "value": "1: Visible slide text: 1. Executive summary with a very clear description of your target customers, their pain points and the; 2: Visible slide text: (activity,time,budget,date)",
+        "count": 15
+      }
+    ]
+  },
+  "score_granularity": {
+    "distinct_subcriterion_score_count": 59,
+    "subcriterion_score_distribution": [
+      {
+        "value": "5.1",
+        "count": 380
+      },
+      {
+        "value": "6.2",
+        "count": 360
+      },
+      {
+        "value": "5.7",
+        "count": 343
+      },
+      {
+        "value": "4.6",
+        "count": 329
+      },
+      {
+        "value": "6.8",
+        "count": 149
+      },
+      {
+        "value": "4.0",
+        "count": 146
+      },
+      {
+        "value": "7.3",
+        "count": 112
+      },
+      {
+        "value": "6.0",
+        "count": 90
+      },
+      {
+        "value": "5.6",
+        "count": 69
+      },
+      {
+        "value": "5.9",
+        "count": 62
+      },
+      {
+        "value": "6.7",
+        "count": 58
+      },
+      {
+        "value": "7.1",
+        "count": 58
+      },
+      {
+        "value": "5.3",
+        "count": 55
+      },
+      {
+        "value": "7.0",
+        "count": 54
+      },
+      {
+        "value": "6.4",
+        "count": 52
+      },
+      {
+        "value": "2.6",
+        "count": 48
+      },
+      {
+        "value": "5.4",
+        "count": 46
+      },
+      {
+        "value": "6.5",
+        "count": 43
+      },
+      {
+        "value": "3.3",
+        "count": 32
+      },
+      {
+        "value": "5.8",
+        "count": 31
+      },
+      {
+        "value": "6.9",
+        "count": 31
+      },
+      {
+        "value": "7.5",
+        "count": 29
+      },
+      {
+        "value": "4.9",
+        "count": 28
+      },
+      {
+        "value": "2.8",
+        "count": 27
+      },
+      {
+        "value": "7.8",
+        "count": 27
+      },
+      {
+        "value": "7.9",
+        "count": 25
+      },
+      {
+        "value": "7.6",
+        "count": 24
+      },
+      {
+        "value": "4.2",
+        "count": 21
+      },
+      {
+        "value": "4.5",
+        "count": 20
+      },
+      {
+        "value": "6.3",
+        "count": 19
+      },
+      {
+        "value": "3.9",
+        "count": 17
+      },
+      {
+        "value": "4.7",
+        "count": 17
+      },
+      {
+        "value": "5.5",
+        "count": 16
+      },
+      {
+        "value": "3.1",
+        "count": 15
+      },
+      {
+        "value": "4.3",
+        "count": 15
+      },
+      {
+        "value": "5.0",
+        "count": 15
+      },
+      {
+        "value": "8.2",
+        "count": 15
+      },
+      {
+        "value": "6.1",
+        "count": 14
+      },
+      {
+        "value": "6.6",
+        "count": 14
+      },
+      {
+        "value": "4.4",
+        "count": 13
+      },
+      {
+        "value": "3.6",
+        "count": 12
+      },
+      {
+        "value": "5.2",
+        "count": 12
+      },
+      {
+        "value": "4.8",
+        "count": 11
+      },
+      {
+        "value": "8.1",
+        "count": 10
+      },
+      {
+        "value": "8.4",
+        "count": 10
+      },
+      {
+        "value": "3.8",
+        "count": 9
+      },
+      {
+        "value": "7.4",
+        "count": 9
+      },
+      {
+        "value": "8.0",
+        "count": 9
+      },
+      {
+        "value": "2.9",
+        "count": 8
+      },
+      {
+        "value": "7.2",
+        "count": 8
+      },
+      {
+        "value": "3.5",
+        "count": 5
+      },
+      {
+        "value": "2.7",
+        "count": 4
+      },
+      {
+        "value": "3.0",
+        "count": 4
+      },
+      {
+        "value": "3.4",
+        "count": 4
+      },
+      {
+        "value": "7.7",
+        "count": 4
+      },
+      {
+        "value": "3.2",
+        "count": 1
+      },
+      {
+        "value": "4.1",
+        "count": 1
+      },
+      {
+        "value": "8.3",
+        "count": 1
+      },
+      {
+        "value": "8.6",
+        "count": 1
+      }
+    ]
+  },
+  "source_pdf_text_check": {
+    "pdfs_checked": 78,
+    "pdf_parse_errors": 0,
+    "local_hash_mismatches": 0,
+    "extraction_seconds_with_four_local_workers": 4.371,
+    "slide_claim_count": 5151,
+    "matched_slide_claim_count": 5151,
+    "slide_claim_full_deck_match_share": 1,
+    "reason_quote_count": 2619,
+    "matched_reason_quote_count": 2619,
+    "reason_quote_full_deck_match_share": 1,
+    "duplicate_page_reference_row_count": 714,
+    "unmatched_slide_claim_examples": [],
+    "unmatched_reason_quote_examples": [],
+    "limitation": "This verifies that cited snippets occur somewhere in the same PDF's extracted text. It does not verify the cited page number, visual interpretation, or sufficiency of the evidence."
+  },
+  "prior_pilot_comparison": {
+    "source_hashes_match": {
+      "a5": true,
+      "a8": true
+    },
+    "panel_scores": {
+      "pilot_a5": 47.7,
+      "work_a5": 60.71,
+      "difference_a5": 13.01,
+      "pilot_a8": 49.2,
+      "work_a8": 63.23,
+      "difference_a8": 14.03
+    },
+    "same_judge_same_pdf_a8": {
+      "judge_id": "J110",
+      "pilot_score": 47.54,
+      "work_score": 61.76,
+      "difference": 14.22
+    }
+  },
+  "timing_plausibility": {
+    "user_reported_elapsed_minutes": 6,
+    "pdfs": 78,
+    "judge_deck_evaluations": 234,
+    "rubric_cells": 1170,
+    "subcriterion_scores": 3042,
+    "seconds_per_pdf": 4.615,
+    "seconds_per_judge_deck": 1.538,
+    "seconds_per_rubric_cell": 0.308,
+    "seconds_per_subcriterion": 0.118
+  },
+  "findings": [
+    {
+      "id": "team_count",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "actual": 39,
+        "expected": 39
+      }
+    },
+    {
+      "id": "wide_row_count",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "rows": 234,
+        "unique_rows": 234,
+        "expected": 234
+      }
+    },
+    {
+      "id": "long_row_count",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "rows": 3042,
+        "unique_rows": 3042,
+        "expected": 3042
+      }
+    },
+    {
+      "id": "rubric_cell_count",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "actual": 1170,
+        "expected": 1170
+      }
+    },
+    {
+      "id": "assignment_count",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "rows": 234,
+        "unique_rows": 234,
+        "expected": 234
+      }
+    },
+    {
+      "id": "deterministic_assignments",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "mismatch_count": 0,
+        "examples": [],
+        "final_reproduced_workloads": {
+          "J101": 21,
+          "J102": 24,
+          "J103": 23,
+          "J104": 22,
+          "J105": 26,
+          "J106": 22,
+          "J107": 24,
+          "J108": 25,
+          "J109": 24,
+          "J110": 23
+        }
+      }
+    },
+    {
+      "id": "judge_panel_structure",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "invalid_team_count": 0
+      }
+    },
+    {
+      "id": "judge_overlap",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "overlap_violations": 0
+      }
+    },
+    {
+      "id": "rubric_formula_recalculation",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "mismatch_count": 54,
+        "interpretation": "All observed examples are 0.1-point half-tie differences consistent with half-even versus half-up rounding. This is a specification/implementation mismatch, not a material scoring error.",
+        "examples": [
+          {
+            "rubricKey": "Davoy Tech|A8|J110|team_potential",
+            "expected": 51.7,
+            "reportedValues": [
+              51.6
+            ]
+          },
+          {
+            "rubricKey": "Davoy Tech|A8|J104|team_potential",
+            "expected": 51.7,
+            "reportedValues": [
+              51.6
+            ]
+          },
+          {
+            "rubricKey": "Davoy Tech|A8|J101|team_potential",
+            "expected": 51.7,
+            "reportedValues": [
+              51.6
+            ]
+          },
+          {
+            "rubricKey": "Design XP|A5|J110|team_potential",
+            "expected": 51.5,
+            "reportedValues": [
+              51.4
+            ]
+          },
+          {
+            "rubricKey": "Design XP|A5|J105|team_potential",
+            "expected": 51.5,
+            "reportedValues": [
+              51.4
+            ]
+          },
+          {
+            "rubricKey": "Design XP|A5|J102|team_potential",
+            "expected": 51.5,
+            "reportedValues": [
+              51.4
+            ]
+          },
+          {
+            "rubricKey": "Hangles|A8|J106|team_potential",
+            "expected": 48.9,
+            "reportedValues": [
+              48.8
+            ]
+          },
+          {
+            "rubricKey": "Hangles|A8|J105|team_potential",
+            "expected": 48.9,
+            "reportedValues": [
+              48.8
+            ]
+          },
+          {
+            "rubricKey": "Hangles|A8|J107|team_potential",
+            "expected": 48.9,
+            "reportedValues": [
+              48.8
+            ]
+          },
+          {
+            "rubricKey": "HIGHSKILL|A5|J102|team_potential",
+            "expected": 51.5,
+            "reportedValues": [
+              51.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "score_and_weight_validity",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "out_of_range_scores": 0,
+        "invalid_weights": 0
+      }
+    },
+    {
+      "id": "wide_vs_long_rubrics",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "mismatch_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "judge_formula_recalculation",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "mismatch_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "vote_recalculation",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "mismatch_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "source_metadata_consistency",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "mismatch_count": 0
+      }
+    },
+    {
+      "id": "slide_reference_bounds",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "invalid_row_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "submitted_artifact_hashes",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "checks": [
+          {
+            "file": "cohort-a5-a8-scores.xlsx",
+            "expected_sha256": "4543c6da561815daaf5c9073b78d13a7b4d54ae42cbdaf604f77e65e6947b7a3",
+            "actual_sha256": "4543c6da561815daaf5c9073b78d13a7b4d54ae42cbdaf604f77e65e6947b7a3",
+            "expected_bytes": 480094,
+            "actual_bytes": 480094,
+            "passed": true
+          },
+          {
+            "file": "scores-wide.csv",
+            "expected_sha256": "ac6a3380164b9a7df90fbced9af5ccbc320c2e92cece14f3cab9f3482ed27245",
+            "actual_sha256": "ac6a3380164b9a7df90fbced9af5ccbc320c2e92cece14f3cab9f3482ed27245",
+            "expected_bytes": 61799,
+            "actual_bytes": 61799,
+            "passed": true
+          },
+          {
+            "file": "scores-long.csv",
+            "expected_sha256": "7b85ea3897166d7f0f9ac7aff40d2d1d8451ef0f13830043f2c88a0d4bdcfeb9",
+            "actual_sha256": "7b85ea3897166d7f0f9ac7aff40d2d1d8451ef0f13830043f2c88a0d4bdcfeb9",
+            "expected_bytes": 1901191,
+            "actual_bytes": 1901191,
+            "passed": true
+          },
+          {
+            "file": "judge-assignments.csv",
+            "expected_sha256": "26f8c2c9e2fe23ce6b4394c733c421cf5fefb051b6bd9d569f210760daa0cd12",
+            "actual_sha256": "26f8c2c9e2fe23ce6b4394c733c421cf5fefb051b6bd9d569f210760daa0cd12",
+            "expected_bytes": 29018,
+            "actual_bytes": 29018,
+            "passed": true
+          },
+          {
+            "file": "validation-results.csv",
+            "expected_sha256": "d5a0f6df2a234399cba6bc36aaa67d7941e7241cf64c64b9070b87eac81f15b2",
+            "actual_sha256": "d5a0f6df2a234399cba6bc36aaa67d7941e7241cf64c64b9070b87eac81f15b2",
+            "expected_bytes": 298,
+            "actual_bytes": 298,
+            "passed": true
+          },
+          {
+            "file": "executive-summary.md",
+            "expected_sha256": "02068e7e0e619ee2ca00bbecf336757d58bd3639386ab2ed78305b6ce613a1e1",
+            "actual_sha256": "02068e7e0e619ee2ca00bbecf336757d58bd3639386ab2ed78305b6ce613a1e1",
+            "expected_bytes": 1091,
+            "actual_bytes": 1091,
+            "passed": true
+          },
+          {
+            "file": "pairing-manifest.json",
+            "expected_sha256": "435f58dfcc09869b2ad192eb1a2d95e17ce78f9f4be3227021ab7fb0661363a5",
+            "actual_sha256": "435f58dfcc09869b2ad192eb1a2d95e17ce78f9f4be3227021ab7fb0661363a5",
+            "expected_bytes": 57557,
+            "actual_bytes": 57557,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "local_source_pdf_hashes",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "checked": 78,
+        "mismatch_count": 0,
+        "parse_error_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "text_evidence_quote_presence",
+      "passed": true,
+      "severity": "warning",
+      "detail": {
+        "pdfs_checked": 78,
+        "pdf_parse_errors": 0,
+        "local_hash_mismatches": 0,
+        "extraction_seconds_with_four_local_workers": 4.371,
+        "slide_claim_count": 5151,
+        "matched_slide_claim_count": 5151,
+        "slide_claim_full_deck_match_share": 1,
+        "reason_quote_count": 2619,
+        "matched_reason_quote_count": 2619,
+        "reason_quote_full_deck_match_share": 1,
+        "duplicate_page_reference_row_count": 714,
+        "unmatched_slide_claim_examples": [],
+        "unmatched_reason_quote_examples": [],
+        "limitation": "This verifies that cited snippets occur somewhere in the same PDF's extracted text. It does not verify the cited page number, visual interpretation, or sufficiency of the evidence."
+      }
+    },
+    {
+      "id": "prior_pilot_reproducibility",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "source_hashes_match": {
+          "a5": true,
+          "a8": true
+        },
+        "panel_scores": {
+          "pilot_a5": 47.7,
+          "work_a5": 60.71,
+          "difference_a5": 13.01,
+          "pilot_a8": 49.2,
+          "work_a8": 63.23,
+          "difference_a8": 14.03
+        },
+        "same_judge_same_pdf_a8": {
+          "judge_id": "J110",
+          "pilot_score": 47.54,
+          "work_score": 61.76,
+          "difference": 14.22
+        }
+      }
+    },
+    {
+      "id": "submitted_validation_scope",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "submitted_check_count": 7,
+        "missing_check_families": [
+          "deterministic assignment reproduction",
+          "duplicate keys",
+          "score formula recalculation",
+          "pass/vote/decision recalculation",
+          "slide-reference bounds",
+          "evidence specificity/duplication",
+          "inter-judge variance thresholds",
+          "workbook reopen/formula/style verification"
+        ]
+      }
+    },
+    {
+      "id": "evidence_specificity",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "rows": 3042,
+        "exact_unique_reasons": 523,
+        "duplicated_reason_rows": 3042,
+        "exact_unique_visual_groundings": 1,
+        "duplicated_visual_grounding_rows": 3042,
+        "exact_unique_judge_takes": 10,
+        "duplicated_judge_take_rows": 3042,
+        "canonical_reason_template_rows": 2619,
+        "canonical_reason_template_share": 0.8609,
+        "empty_reasons": 0,
+        "empty_visual_groundings": 0,
+        "empty_slide_references": 219,
+        "top_repeated_reasons": [
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for capital and resources, limiting confidence.",
+            "count": 87
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for team cohesion, limiting confidence.",
+            "count": 60
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for novelty and differentiation, limiting confidence.",
+            "count": 48
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for execution capability, limiting confidence.",
+            "count": 39
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for ip and defensibility, limiting confidence.",
+            "count": 27
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for knowledge and experience, limiting confidence.",
+            "count": 27
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for beachhead and early adopters, limiting confidence.",
+            "count": 24
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for market gap, limiting confidence.",
+            "count": 21
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for network and customer access, limiting confidence.",
+            "count": 21
+          },
+          {
+            "value": "The submitted deck does not visibly provide specific evidence for size, growth, competition, and barriers, limiting confidence.",
+            "count": 21
+          }
+        ],
+        "top_repeated_visual_groundings": [
+          {
+            "value": "The review considered the deck’s visible slide sequence and the placement of the cited text and supporting product, market, or team material.",
+            "count": 3042
+          }
+        ],
+        "top_repeated_judge_takes": [
+          {
+            "value": "As the Market Adoption Reviewer, this review emphasizes market-relevant visible evidence.",
+            "count": 338
+          },
+          {
+            "value": "As the Impact & Mission Reviewer, this review emphasizes impact-relevant visible evidence.",
+            "count": 325
+          },
+          {
+            "value": "As the Enterprise Sales Operator, this review emphasizes sales-relevant visible evidence.",
+            "count": 312
+          },
+          {
+            "value": "As the Financial Risk Reviewer, this review emphasizes finance-relevant visible evidence.",
+            "count": 312
+          },
+          {
+            "value": "As the Founder Resilience Reviewer, this review emphasizes team-relevant visible evidence.",
+            "count": 312
+          },
+          {
+            "value": "As the Data & Metrics Reviewer, this review emphasizes metrics-relevant visible evidence.",
+            "count": 299
+          },
+          {
+            "value": "As the Technical Diligence Partner, this review emphasizes technical-relevant visible evidence.",
+            "count": 299
+          },
+          {
+            "value": "As the Design Story Operator, this review emphasizes design-relevant visible evidence.",
+            "count": 286
+          },
+          {
+            "value": "As the Product-Led Growth Reviewer, this review emphasizes growth-relevant visible evidence.",
+            "count": 286
+          },
+          {
+            "value": "As the Early-Stage Vision Investor, this review emphasizes vision-relevant visible evidence.",
+            "count": 273
+          }
+        ]
+      }
+    },
+    {
+      "id": "interjudge_independence_signal",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "panel_subcriterion_groups": 1014,
+        "identical_three_judge_subcriteria": 315,
+        "identical_share": 0.3107,
+        "at_most_half_point_spread": 921,
+        "at_most_half_point_share": 0.9083,
+        "identical_three_judge_reason_share": 1,
+        "identical_three_judge_slide_reference_share": 1,
+        "subcriterion_range_distribution": {
+          "count": 1014,
+          "min": 0,
+          "p10": 0,
+          "p25": 0,
+          "median": 0.3,
+          "mean": 0.2834,
+          "p75": 0.5,
+          "p90": 0.5,
+          "max": 0.9,
+          "population_sd": 0.2432
+        }
+      }
+    }
+  ]
+}

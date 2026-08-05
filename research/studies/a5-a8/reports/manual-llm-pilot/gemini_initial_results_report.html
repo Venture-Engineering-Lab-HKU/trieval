@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Pitch-Deck Smoke Test Results</title>
+  <style>
+    :root { --ink:#0e0f0c; --muted:#58605a; --line:#dfe5d9; --paper:#fbfcf8; --lime:#9fe870; --soft:#e2f6d5; --blue:#eff6ff; --yellow:#fff7d6; --red:#fff0f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f5f7f2; color:var(--ink); }
+    main { max-width:1180px; margin:0 auto; padding:36px 24px 60px; }
+    .hero { background:#10120f; color:#fff; border-radius:28px; padding:34px; box-shadow:rgba(14,15,12,.12) 0 24px 60px; }
+    .hero h1 { margin:0; font-size:38px; line-height:1.05; letter-spacing:0; }
+    .hero p { margin:12px 0 0; max-width:760px; color:rgba(255,255,255,.72); font-weight:650; line-height:1.55; }
+    .metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:24px; }
+    .metric { background:var(--soft); color:#163300; border-radius:18px; padding:16px; min-height:92px; }
+    .metric span { display:block; font-size:11px; font-weight:900; text-transform:uppercase; color:#365314; }
+    .metric b { display:block; margin-top:8px; font-size:31px; line-height:1; }
+    .panel { margin-top:18px; background:white; border:1px solid var(--line); border-radius:24px; padding:22px; }
+    .panel h2 { margin:0 0 14px; font-size:22px; }
+    .note { background:var(--yellow); border:1px solid #f1dc8a; border-radius:18px; padding:15px 16px; font-weight:750; color:#5a4700; line-height:1.5; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .hist-row { display:grid; grid-template-columns:66px 1fr 30px; align-items:center; gap:10px; margin:12px 0; font-weight:800; }
+    .hist-row div, .bar { height:13px; background:#eef2e9; border-radius:999px; overflow:hidden; }
+    .hist-row i, .bar i { display:block; height:100%; background:#163300; border-radius:999px; }
+    .dim { margin:12px 0; }
+    .dim span { display:inline-block; min-width:210px; color:var(--muted); font-weight:850; }
+    .dim b { margin-left:8px; }
+    table { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line); border-radius:18px; font-size:14px; }
+    th { background:#10120f; color:white; padding:12px; text-align:left; font-size:12px; text-transform:uppercase; }
+    td { padding:12px; border-top:1px solid #edf0e8; vertical-align:top; font-weight:700; }
+    td span { display:block; margin-top:4px; color:var(--muted); font-size:12px; font-weight:750; }
+    .score-pill, .rec { display:inline-grid; place-items:center; min-width:48px; min-height:32px; border-radius:12px; padding:6px 10px; font-weight:950; }
+    .score-pill.excellent, .score-block.excellent { background:#d9f99d; color:#163300; }
+    .score-pill.strong, .score-block.strong { background:#dcfce7; color:#14532d; }
+    .score-pill.mixed, .score-block.mixed { background:#eff6ff; color:#1e3a8a; }
+    .score-pill.weak, .score-block.weak { background:#fff7d6; color:#5a4700; }
+    .score-pill.poor, .score-block.poor { background:#fff0f0; color:#7a1d1d; }
+    .rec.yes { background:#dcfce7; color:#14532d; } .rec.borderline { background:#fff7d6; color:#5a4700; } .rec.no { background:#fff0f0; color:#7a1d1d; }
+    .eval-card { margin-top:18px; background:white; border:1px solid var(--line); border-radius:24px; padding:22px; }
+    .eval-card header { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+    .eyebrow { margin:0 0 5px; color:var(--muted); font-size:12px; font-weight:950; text-transform:uppercase; }
+    h3 { margin:0; font-size:24px; }
+    .judge-line { margin:6px 0 0; color:var(--muted); font-weight:800; }
+    .judge-line span { margin-left:8px; color:#7a8077; }
+    .score-block { min-width:112px; border-radius:20px; padding:14px; text-align:center; }
+    .score-block small { display:block; font-size:11px; text-transform:uppercase; font-weight:950; }
+    .score-block strong { display:block; font-size:34px; line-height:1; }
+    .score-block em { display:block; margin-top:4px; font-style:normal; font-weight:950; text-transform:capitalize; }
+    .mini-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:18px 0; }
+    .mini-grid div { background:var(--paper); border-radius:16px; padding:12px; }
+    .mini-grid span { display:block; color:var(--muted); font-size:11px; font-weight:950; text-transform:uppercase; }
+    .mini-grid b { display:block; margin-top:5px; font-size:18px; }
+    section h4 { margin:18px 0 8px; font-size:14px; text-transform:uppercase; color:var(--muted); }
+    section p, li { line-height:1.55; font-weight:650; }
+    ul { margin:0; padding-left:20px; }
+    .muted { color:var(--muted); }
+    @media (max-width: 860px) { .metrics, .grid-2, .mini-grid { grid-template-columns:1fr; } .eval-card header { flex-direction:column; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>Gemini Pitch-Deck Smoke Test Results</h1>
+    <p>Initial manual Gemini run across 10 Cohort 3 A8 decks. This report confirms the PDFs are being read visually and summarizes the current one-pass results.</p>
+    <div class="metrics">
+      <div class="metric"><span>Records Parsed</span><b>10</b></div>
+      <div class="metric"><span>Average Score</span><b>64.4</b></div>
+      <div class="metric"><span>Median</span><b>63.5</b></div>
+      <div class="metric"><span>Range</span><b>45-82</b></div>
+      <div class="metric"><span>Yes / Border / No</span><b>2/5/3</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Status</h2>
+    <div class="note">This is a valid smoke test, not the full pilot. Current coverage is 10 evaluations: one judge per deck, repeat 1 only. Full one-LLM pilot coverage is 100 evaluations: 10 decks x 5 judges x 2 repeats.</div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h2>Score Distribution</h2><div class="hist-row"><span>40-49</span><div><i style="width:25.0%"></i></div><b>1</b></div><div class="hist-row"><span>50-59</span><div><i style="width:50.0%"></i></div><b>2</b></div><div class="hist-row"><span>60-69</span><div><i style="width:100.0%"></i></div><b>4</b></div><div class="hist-row"><span>70-79</span><div><i style="width:50.0%"></i></div><b>2</b></div><div class="hist-row"><span>80-89</span><div><i style="width:25.0%"></i></div><b>1</b></div></div>
+    <div class="panel"><h2>Average Dimension Scores</h2><div class="dim"><span>Investor Readiness</span><b>6.2/10</b><div class="bar"><i style="width:62.0%"></i></div></div><div class="dim"><span>Evidence Traction</span><b>5.9/10</b><div class="bar"><i style="width:59.0%"></i></div></div><div class="dim"><span>Narrative Emotion</span><b>6.8/10</b><div class="bar"><i style="width:68.0%"></i></div></div><div class="dim"><span>Risk Execution</span><b>5.3/10</b><div class="bar"><i style="width:53.0%"></i></div></div><div class="dim"><span>Visual Deck Quality</span><b>6.9/10</b><div class="bar"><i style="width:69.0%"></i></div></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Judge Summary</h2>
+    <table><thead><tr><th>Judge</th><th>Records</th><th>Avg</th><th>Range</th><th>Bar</th></tr></thead><tbody>
+      <tr>
+        <td><strong>Design Story Operator</strong><span>J04_DESIGN_STORY</span></td>
+        <td>2</td>
+        <td>66.5</td>
+        <td>55-78</td>
+        <td><div class="bar"><i style="width:66.5%;"></i></div></td>
+      </tr>
+      <tr>
+        <td><strong>Early-Stage Vision Investor</strong><span>J01_EARLY_STAGE_VISION</span></td>
+        <td>2</td>
+        <td>75.0</td>
+        <td>68-82</td>
+        <td><div class="bar"><i style="width:75.0%;"></i></div></td>
+      </tr>
+      <tr>
+        <td><strong>Financial Risk Reviewer</strong><span>J02_FINANCIAL_RISK</span></td>
+        <td>2</td>
+        <td>53.5</td>
+        <td>45-62</td>
+        <td><div class="bar"><i style="width:53.5%;"></i></div></td>
+      </tr>
+      <tr>
+        <td><strong>Market Adoption Reviewer</strong><span>J05_MARKET_ADOPTION</span></td>
+        <td>2</td>
+        <td>63.5</td>
+        <td>52-75</td>
+        <td><div class="bar"><i style="width:63.5%;"></i></div></td>
+      </tr>
+      <tr>
+        <td><strong>Technical Diligence Partner</strong><span>J03_TECHNICAL_DILIGENCE</span></td>
+        <td>2</td>
+        <td>63.5</td>
+        <td>62-65</td>
+        <td><div class="bar"><i style="width:63.5%;"></i></div></td>
+      </tr></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>Deck Results Table</h2>
+    <table>
+      <thead><tr><th>Deck</th><th>Judge</th><th>Score</th><th>Decision</th><th>Investor</th><th>Evidence</th><th>Narrative</th><th>Execution</th><th>Visual</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><strong>D01_baccom.pdf</strong><span>Baccom</span></td>
+        <td>Early-Stage Vision Investor<span>J01_EARLY_STAGE_VISION</span></td>
+        <td><span class="score-pill mixed">68</span></td>
+        <td><span class="rec borderline">borderline</span></td>
+        <td>7</td>
+        <td>6</td>
+        <td>8</td>
+        <td>6</td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <td><strong>D02_beautybestfriends.pdf</strong><span>Beautybestfriends</span></td>
+        <td>Design Story Operator<span>J04_DESIGN_STORY</span></td>
+        <td><span class="score-pill weak">55</span></td>
+        <td><span class="rec no">no</span></td>
+        <td>5</td>
+        <td>5</td>
+        <td>6</td>
+        <td>4</td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td><strong>D03_ecolotech.pdf</strong><span>Ecolotech</span></td>
+        <td>Financial Risk Reviewer<span>J02_FINANCIAL_RISK</span></td>
+        <td><span class="score-pill poor">45</span></td>
+        <td><span class="rec no">no</span></td>
+        <td>4</td>
+        <td>4</td>
+        <td>6</td>
+        <td>3</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><strong>D04_healthtag.pdf</strong><span>Healthtag</span></td>
+        <td>Market Adoption Reviewer<span>J05_MARKET_ADOPTION</span></td>
+        <td><span class="score-pill strong">75</span></td>
+        <td><span class="rec borderline">borderline</span></td>
+        <td>7</td>
+        <td>8</td>
+        <td>7</td>
+        <td>7</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><strong>D05_iflowtech.pdf</strong><span>Iflowtech</span></td>
+        <td>Technical Diligence Partner<span>J03_TECHNICAL_DILIGENCE</span></td>
+        <td><span class="score-pill mixed">62</span></td>
+        <td><span class="rec borderline">borderline</span></td>
+        <td>6</td>
+        <td>6</td>
+        <td>5</td>
+        <td>6</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><strong>D06_joy_ride_thailand.pdf</strong><span>Joy Ride Thailand</span></td>
+        <td>Early-Stage Vision Investor<span>J01_EARLY_STAGE_VISION</span></td>
+        <td><span class="score-pill excellent">82</span></td>
+        <td><span class="rec yes">yes</span></td>
+        <td>7</td>
+        <td>6</td>
+        <td>9</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><strong>D07_keramos_technology.pdf</strong><span>Keramos Technology</span></td>
+        <td>Technical Diligence Partner<span>J03_TECHNICAL_DILIGENCE</span></td>
+        <td><span class="score-pill mixed">65</span></td>
+        <td><span class="rec borderline">borderline</span></td>
+        <td>7</td>
+        <td>3</td>
+        <td>6</td>
+        <td>4</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><strong>D08_leet_carbon.pdf</strong><span>Leet Carbon</span></td>
+        <td>Design Story Operator<span>J04_DESIGN_STORY</span></td>
+        <td><span class="score-pill strong">78</span></td>
+        <td><span class="rec yes">yes</span></td>
+        <td>8</td>
+        <td>8</td>
+        <td>8</td>
+        <td>7</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><strong>D09_nextate_technology.pdf</strong><span>Nextate Technology</span></td>
+        <td>Market Adoption Reviewer<span>J05_MARKET_ADOPTION</span></td>
+        <td><span class="score-pill weak">52</span></td>
+        <td><span class="rec no">no</span></td>
+        <td>5</td>
+        <td>4</td>
+        <td>5</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><strong>D10_vulcan_coalition.pdf</strong><span>Vulcan Coalition</span></td>
+        <td>Financial Risk Reviewer<span>J02_FINANCIAL_RISK</span></td>
+        <td><span class="score-pill mixed">62</span></td>
+        <td><span class="rec borderline">borderline</span></td>
+        <td>6</td>
+        <td>9</td>
+        <td>8</td>
+        <td>6</td>
+        <td>8</td>
+      </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 style="margin:30px 0 0;">Full Evaluations</h2>
+    
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D01_baccom.pdf / Repeat 1</p>
+          <h3>Baccom</h3>
+          <p class="judge-line">Early-Stage Vision Investor <span>J01_EARLY_STAGE_VISION</span></p>
+        </div>
+        <div class="score-block mixed"><small>Score</small><strong>68</strong><em>borderline</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>7/10</b></div>
+        <div><span>Evidence</span><b>6/10</b></div>
+        <div><span>Narrative</span><b>8/10</b></div>
+        <div><span>Execution</span><b>6/10</b></div>
+        <div><span>Visuals</span><b>7/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Large Addressable Market: Targets a growing demographic of 605,130 international students studying in the UK.</li><li>Strong Founder-Market Fit: The team consists of five UK alumni who intimately understand the emotional and logistical pain points of finding foreign accommodation.</li><li>Initial Traction: Demonstrated early proof of concept with 324 tracked clients acquired primarily through word-of-mouth and social media channels.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Operational Scalability: The reliance on human &quot;spotters&quot; to manually call, view, and document properties presents a significant scaling bottleneck.</li><li>Low Defensibility: The core offering relies heavily on basic social media marketing and manual customer service, lacking a strong technological moat.</li><li>Narrow Initial Scope: While student housing is a strong wedge, transitioning to a fully automated marketplace for expats and travelers (Slide 22) may require completely different mechanics.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Automate Workflows: Introduce more proprietary tech to automate the matching between students and spotters to reduce the operational burden.</li><li>Clarify Unit Economics: Provide a detailed breakdown of customer acquisition costs (CAC) versus lifetime value (LTV) to prove the £150 fee is sustainable.</li><li>Highlight Defensibility: Emphasize exclusive partnerships with universities or agencies to build a moat against direct competitors.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>4, 16, 22, 23</p></section>
+      <section><h4>Persona Effect</h4><p>As an upside-tolerant seed investor, I was drawn to the authentic founder insight and the clear emotional pain point being solved. The score reflects a high narrative rating, but the lack of automation and scalability lowered the execution and readiness scores.</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D02_beautybestfriends.pdf / Repeat 1</p>
+          <h3>Beautybestfriends</h3>
+          <p class="judge-line">Design Story Operator <span>J04_DESIGN_STORY</span></p>
+        </div>
+        <div class="score-block weak"><small>Score</small><strong>55</strong><em>no</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>5/10</b></div>
+        <div><span>Evidence</span><b>5/10</b></div>
+        <div><span>Narrative</span><b>6/10</b></div>
+        <div><span>Execution</span><b>4/10</b></div>
+        <div><span>Visuals</span><b>4/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Leverages a highly visceral emotional pain point regarding fake promotional reviews and severe surgery complications.</li><li>Establishes a strong community beachhead by utilizing an existing 280,000-member private Facebook ecosystem built over 5 years.</li><li>Incorporates platform layout screenshots to visually convey the intended user interface and essay-style review mechanism.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Visual style is severely unpolished, featuring low-resolution images, overlapping graphical frames, and an inconsistent typographical layout.</li><li>The business model graphic is visually confusing, making it difficult to follow the transactional loop between users, advocators, and clinics.</li><li>The narrative flow lacks continuity, jumping haphazardly between market data, medical graphics, and strategy templates.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Overhaul slide design completely by implementing a clean grid layout, high-definition assets, and modern typography to reflect a premium beauty market.</li><li>Simplify and isolate the monetization flow chart to emphasize transaction fees, sponsorships, and booking commissions step-by-step.</li><li>Re-order content sequentially to establish empathy through the problem before pivoting into product architecture and corporate strategy.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>&quot;WHEN SURGERY GOES WRONG&quot;, &quot;SOLUTION&quot;, &quot;BUSINESS MODEL&quot;, &quot;WHY DO CUSTOMERS WANT TO BUY FROM US?&quot;.</p></section>
+      <section><h4>Persona Effect</h4><p>Evaluated through J04, design hierarchy and narrative logic were highly prioritized. The severe layout fragmentation and low production value overshadowed the underlying strength of their built-in 280k member Facebook audience.
+
+---
+
+### Deck Evaluation 3</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D03_ecolotech.pdf / Repeat 1</p>
+          <h3>Ecolotech</h3>
+          <p class="judge-line">Financial Risk Reviewer <span>J02_FINANCIAL_RISK</span></p>
+        </div>
+        <div class="score-block poor"><small>Score</small><strong>45</strong><em>no</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>4/10</b></div>
+        <div><span>Evidence</span><b>4/10</b></div>
+        <div><span>Narrative</span><b>6/10</b></div>
+        <div><span>Execution</span><b>3/10</b></div>
+        <div><span>Visuals</span><b>8/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Diversified Revenue Model: Incorporates a compelling mix of upfront device deposits ($300-$420) and recurring monthly subscriptions ($20-$40).</li><li>Massive Market Size: Addresses a highly lucrative $1.5B TAM in the refill bottle and green water technology sector.</li><li>Clear Customer Segmentation: Effectively categorizes the market into Family First, Health Geeks, and Green Consumers.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Unrealistic Valuation: The fundraising ask of $3M for only 5% equity implies a $60M post-money valuation, which is completely unjustified for a company seeking funds to &quot;Complete 10 new prototypes&quot;.</li><li>Crowded Competitive Landscape: The market map shows heavy competition from established, high-capital players like WaterGen and numerous low-cost alternatives from China.</li><li>Unclear Margins: Missing critical financial data regarding the manufacturing costs (COGS) of the Air-to-Water generators, making it impossible to evaluate gross margins.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Re-evaluate Fundraising Terms: Drastically adjust the valuation expectations to align with standard seed/Series A hardware multiples.</li><li>Detail Unit Economics: Provide a transparent breakdown of hardware manufacturing costs versus the payback period of the subscription model.</li><li>Prove Technological Moat: Highlight specific, patented IP that prevents cheaper competitors from reverse-engineering the AI and Air-to-Water hardware.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>9, 11, 14, 18</p></section>
+      <section><h4>Persona Effect</h4><p>As a commercially strict committee member, the astronomical valuation ask relative to the prototype stage immediately triggered a hard pass. While the visual quality is high, the financial logic and defensibility claims were entirely unsupported by hard data.</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D04_healthtag.pdf / Repeat 1</p>
+          <h3>Healthtag</h3>
+          <p class="judge-line">Market Adoption Reviewer <span>J05_MARKET_ADOPTION</span></p>
+        </div>
+        <div class="score-block strong"><small>Score</small><strong>75</strong><em>borderline</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>7/10</b></div>
+        <div><span>Evidence</span><b>8/10</b></div>
+        <div><span>Narrative</span><b>7/10</b></div>
+        <div><span>Execution</span><b>7/10</b></div>
+        <div><span>Visuals</span><b>8/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Validates technical and system feasibility through a completed pilot across the Siriraj Group hospital infrastructure.</li><li>Defines a clear, sequential target framework segmenting 707 potential general, regional, and private hospital networks in Thailand.</li><li>Lowers consumer interface adoption barriers by using zero-app contactless physical form factors (NFC wristbands, cards, badges).</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Lacks empirical clarity on institutional sales cycles and specific budgetary willingness to pay high setup or maintenance fees.</li><li>Minimizes the consumer onboarding friction associated with non-technical patient tracking of Web3 Decentralized Identifiers (DIDs).</li><li>Competitive competitive matrices present legacy networks as stationary targets without acknowledging their centralized data moats.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Publish quantitative data-retention and transaction frequencies generated during the Siriraj network operational trial.</li><li>Explicitly outline onboarding mechanics designed to transition non-technical patients smoothly into digital record access.</li><li>Model financial and timeline assumptions tracking the typical conversion pipeline for public enterprise hospital groups.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>&quot;Target Customers&quot;, &quot;Pilot at Siriraj Group Was Done&quot;, &quot;Business Model&quot;, &quot;HealthTAG ONE TAG, INFINITE POSSIBLE&quot;.</p></section>
+      <section><h4>Persona Effect</h4><p>J05 analysis centered directly on systematic go-to-market execution, channel integration, and scaling networks. The robust baseline medical school relationships scored high, balanced by typical healthcare procurement integration timeline risks.
+
+---
+
+### Deck Evaluation 4</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D05_iflowtech.pdf / Repeat 1</p>
+          <h3>Iflowtech</h3>
+          <p class="judge-line">Technical Diligence Partner <span>J03_TECHNICAL_DILIGENCE</span></p>
+        </div>
+        <div class="score-block mixed"><small>Score</small><strong>62</strong><em>borderline</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>6/10</b></div>
+        <div><span>Evidence</span><b>6/10</b></div>
+        <div><span>Narrative</span><b>5/10</b></div>
+        <div><span>Execution</span><b>6/10</b></div>
+        <div><span>Visuals</span><b>6/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>High-Level Technical Expertise: The team includes a Ph.D. founder recognized with a NASA Engineering Award, lending significant credibility.</li><li>Measurable ROI Claims: The product promises highly specific B2B outcomes, such as a 30% increase in crop speed and solving limestone blockage in pipes.</li><li>Eco-Friendly Implementation: The solution requires zero external energy, no chemicals, and offers a plug-to-pipe operational advantage.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Opaque Scientific Mechanics: The explanation of the &quot;Permanent Magnetic Field&quot; and &quot;Vortex Water&quot; is superficial; it lacks independent, peer-reviewed validation data within the deck.</li><li>High Cash Burn: The financial projections show a significant 83,000 USD/m gross burn rate relative to cash balance, indicating high financial risk before scaling.</li><li>Slow B2B Sales Cycles: Agricultural and industrial integrations usually require long pilot periods, which may strain their immediate revenue projections.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Include Scientific Case Studies: Add a slide summarizing a pilot study with hard data (e.g., control vs. test group crop yields).</li><li>Clarify Intellectual Property: Detail exactly what aspects of the magnetic vortex technology are patented and defensible.</li><li>Refine the Runway Plan: Adjust the cash flow burn rate projections to account for delayed enterprise sales cycles.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>3, 4, 7, 10</p></section>
+      <section><h4>Persona Effect</h4><p>Viewing this through a feasibility lens, the NASA credential was a strong hook, but the lack of raw, validated technical data on *how* the magnetic field reliably alters water hardness kept the score from being a &quot;Yes&quot;.</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D06_joy_ride_thailand.pdf / Repeat 1</p>
+          <h3>Joy Ride Thailand</h3>
+          <p class="judge-line">Early-Stage Vision Investor <span>J01_EARLY_STAGE_VISION</span></p>
+        </div>
+        <div class="score-block excellent"><small>Score</small><strong>82</strong><em>yes</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>7/10</b></div>
+        <div><span>Evidence</span><b>6/10</b></div>
+        <div><span>Narrative</span><b>9/10</b></div>
+        <div><span>Execution</span><b>5/10</b></div>
+        <div><span>Visuals</span><b>6/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Strong emotional founder narrative backed by profound user empathy and first-party customer interview insights.</li><li>Captures a massive, structurally sound macroeconomic headwind detailing Thailand’s imminent super-aged society transition.</li><li>Demonstrates real-world validation with an active 14-month history utilizing personal brand mechanics and true stories to gain trusted adoption.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Projecting scaling targets from 20 care team members to 2,000 drivers in 36 months poses substantial operational quality and safety risks.</li><li>Financial structure slides fail to unpack per-ride unit economics, driver churn, or lifetime customer acquisition parameters.</li><li>The operation heavily depends on localized personal branding mechanics, creating an institutional bottleneck during multi-province scaling.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Formalize corporate onboarding blueprints and standard operating procedures used inside the &quot;Joy Ride Academy&quot; to ensure brand uniformity.</li><li>Introduce clear matrix tables modeling target client lifetime value (LTV) against corporate digital advertising costs (CAC).</li><li>Highlight automated matching, dispatch optimization, and geofencing features to emphasize software scale capabilities.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>&quot;THAILAND WILL BECOME A FULLY AGED SOCIETY&quot;, &quot;The needs/pain points&quot;, &quot;Where are the beachhead market customers?&quot;, &quot;Business revenue model&quot;.</p></section>
+      <section><h4>Persona Effect</h4><p>Operating from a J01 profile, extreme prioritization was granted to the compelling emotional narrative hook and large addressable demographic shifts. Early missing operational scaling protections were viewed tolerantly due to the raw authenticity of early organic market proof.
+
+---
+
+### Deck Evaluation 5</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D07_keramos_technology.pdf / Repeat 1</p>
+          <h3>Keramos Technology</h3>
+          <p class="judge-line">Technical Diligence Partner <span>J03_TECHNICAL_DILIGENCE</span></p>
+        </div>
+        <div class="score-block mixed"><small>Score</small><strong>65</strong><em>borderline</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>7/10</b></div>
+        <div><span>Evidence</span><b>3/10</b></div>
+        <div><span>Narrative</span><b>6/10</b></div>
+        <div><span>Execution</span><b>4/10</b></div>
+        <div><span>Visuals</span><b>8/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Logically leverages the Solana network&#x27;s technical infrastructure (400 ms block time, 65,000 TPS) to directly solve high transaction fees and slippage.</li><li>Provides a clear technical differentiation matrix detailing a multi-strategy offering across derivatives, lending, multi-swaps, and arbitrage.</li><li>Structures a detailed 24-month roadmap targeted toward product development and securing the High-Frequency Trading (HFT) market.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Lacks concrete technical traction data, live prototypes, or testnet metrics, relying entirely on top-down macro crypto market statistics.</li><li>Missing architectural blueprints and algorithmic explanation regarding the integration of the &quot;artificial intelligence technology&quot; claimed in the summary.</li><li>Simultaneous development of derivatives, lending protocols, and an orderbook AMM introduces highly complex security and smart contract execution risks.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Provide backtested performance metrics or early devnet transaction logs to prove the efficiency of the proprietary trading algorithms.</li><li>Expand on network resilience and specific smart contract auditing steps beyond the general 6% use of funds allocation.</li><li>Milestone platform features sequentially rather than attempting to ship all decentralized finance (DeFi) primitives concurrently.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>&quot;Executive Summary&quot;, &quot;Our position&quot;, &quot;Market Estimation&quot;, &quot;Use of Fund&quot;, &quot;Seed Round to Pre-Series A Journey&quot;.</p></section>
+      <section><h4>Persona Effect</h4><p>The J03 lens focused exclusively on technical feasibility and scaling depth over general market hype. While the infrastructure choices are sound, the structural absence of algorithm proofs and architectural details depressed the final evaluation metrics.
+
+---
+
+### Deck Evaluation 2</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D08_leet_carbon.pdf / Repeat 1</p>
+          <h3>Leet Carbon</h3>
+          <p class="judge-line">Design Story Operator <span>J04_DESIGN_STORY</span></p>
+        </div>
+        <div class="score-block strong"><small>Score</small><strong>78</strong><em>yes</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>8/10</b></div>
+        <div><span>Evidence</span><b>8/10</b></div>
+        <div><span>Narrative</span><b>8/10</b></div>
+        <div><span>Execution</span><b>7/10</b></div>
+        <div><span>Visuals</span><b>8/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Excellent Problem/Solution Narrative: Clearly maps the global emission pain points directly to their four-pillar solution (DaaS, MaaS, CMP, NN).</li><li>Strong Visual Proof: The deck utilizes compelling UI mockups, satellite imagery, and clear user flows to make the software feel tangible and advanced.</li><li>Proven Market Demand: Demonstrated actual traction with $93,500 in 2022 revenue and a pipeline of 100+ pre-registered carbon developers.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Product Complexity: Presenting four distinct software verticals (Data, Monitoring, Marketplace, Networking) in one pitch risks confusing the core user journey.</li><li>Overly Broad Target Audience: Targeting everyone from policymakers and NGOs to tourists and residents makes the narrative feel slightly unfocused.</li><li>Budget Allocation: Only allocating 10% of the $2M ask to marketing and workshops seems insufficient given the heavy enterprise/government sales motion required.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Streamline the Core Story: Focus the pitch heavily on the Data and Monitoring (DaaS/MaaS) aspects first, treating the marketplace as a secondary phase.</li><li>Increase GTM Budget: Shift more of the $2M ask toward customer acquisition and sales, rather than pure product development.</li><li>Highlight Data Exclusivity: Explain why competitors cannot simply pull the same public satellite data (Landsat, Sentinel) to replicate the dashboard.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>4, 6, 12, 14</p></section>
+      <section><h4>Persona Effect</h4><p>The high visual communication and clear story flow made it very easy to believe in the problem and the solution. The demo screenshots and clear UI mockups secured high marks for narrative and design quality.</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D09_nextate_technology.pdf / Repeat 1</p>
+          <h3>Nextate Technology</h3>
+          <p class="judge-line">Market Adoption Reviewer <span>J05_MARKET_ADOPTION</span></p>
+        </div>
+        <div class="score-block weak"><small>Score</small><strong>52</strong><em>no</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>5/10</b></div>
+        <div><span>Evidence</span><b>4/10</b></div>
+        <div><span>Narrative</span><b>5/10</b></div>
+        <div><span>Execution</span><b>5/10</b></div>
+        <div><span>Visuals</span><b>6/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Hyper-Targeted Beachhead: Explicitly maps out a clear initial GTM strategy, focusing on property developers and security companies in Eastern and Central Thailand.</li><li>Defined Subscription Model: Offers a clear B2B SaaS revenue logic at a set subscription rate of 4,500 THB/project/month.</li><li>Comprehensive Competitive Matrix: Acknowledges heavy competition (MyMooban, Katsan) and attempts to position Savety as the more seamless, feature-rich alternative.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Highly Commoditized Market: The competitive landscape is extremely crowded with heavily entrenched players, and the differentiation (&quot;seamlessly integrated&quot;) is vague.</li><li>Lack of Concrete Traction: The deck shows detailed market size projections but lacks hard evidence of current paying customers or successful pilot metrics.</li><li>Aggressive Growth Assumptions: The financial projection of a 100% year-over-year growth rate is highly speculative without a proven, repeatable sales loop.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Focus on a Specific Niche: Rather than fighting massive incumbents in residential estates, pivot the story to dominate the &quot;Factory&quot; niche where there may be less software penetration.</li><li>Prove the Distribution Channel: Provide data on a successful pilot project showing the actual conversion rate of security guard companies.</li><li>Clarify Customer Acquisition Cost: Explain exactly how much it costs to acquire a new property management client versus the 4,500 THB monthly return.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>9, 10, 11, 13</p></section>
+      <section><h4>Persona Effect</h4><p>Looking specifically for repeatable growth loops and willingness to pay, the lack of current adoption metrics and the presence of heavily funded direct competitors caused the score to suffer. The Go-To-Market strategy felt generic (SEO, Social Media) rather than a strategic B2B sales motion.</p></section>
+    </article>
+    <article class="eval-card">
+      <header>
+        <div>
+          <p class="eyebrow">D10_vulcan_coalition.pdf / Repeat 1</p>
+          <h3>Vulcan Coalition</h3>
+          <p class="judge-line">Financial Risk Reviewer <span>J02_FINANCIAL_RISK</span></p>
+        </div>
+        <div class="score-block mixed"><small>Score</small><strong>62</strong><em>borderline</em></div>
+      </header>
+      <div class="mini-grid">
+        <div><span>Investor</span><b>6/10</b></div>
+        <div><span>Evidence</span><b>9/10</b></div>
+        <div><span>Narrative</span><b>8/10</b></div>
+        <div><span>Execution</span><b>6/10</b></div>
+        <div><span>Visuals</span><b>8/10</b></div>
+      </div>
+      <section><h4>Strengths</h4><ul><li>Exceptional enterprise commercial traction supported by a dense panel of corporate clients including Agoda, Denso, and PWC.</li><li>Highly innovative regulatory arbitrage strategy leveraging corporate legal disability hiring quotes as an automated B2B sales mechanism.</li><li>Compelling workforce moat optimizing unique sensory advantages across speech, text, and visual data labeling pipelines.</li></ul></section>
+      <section><h4>Concerns</h4><ul><li>Total structural omission of standard corporate financial data, historical run rates, margin sheets, or balance sheet metrics.</li><li>The deck entirely fails to state a clear fundraising round target amount, valuation terms, or distinct capital deployment allocations.</li><li>Financial models fail to clearly separate the revenue properties of the services data labeling platform from the downstream AI software licensing.</li></ul></section>
+      <section><h4>Recommendations</h4><ul><li>Embed explicit three-to-five year profit and loss projections along with gross margin calculations isolated by service division.</li><li>Introduce an unambiguous fundraising ask slide dictating requested capital, proposed equity dilution, and step-by-step hiring goals.</li><li>Formally model corporate cost-saving metrics to prove economic value separate from traditional corporate social responsibility (CSR) budgets.</li></ul></section>
+      <section><h4>Slide Evidence</h4><p>&quot;Problems we want to solve&quot;, &quot;VULCAN MODEL&quot;, &quot;OUR REVENUE MODEL&quot;, &quot;QUOTA PARTNERS in 2022&quot;.</p></section>
+      <section><h4>Persona Effect</h4><p>Strictly bounded by J02 commercial protocols, excellent customer traction metrics were severely weighed down by the total lack of transactional financials, valuations, or fund allocation models.</p></section>
+    </article>
+  </section>
+</main>
+</body>
+</html>

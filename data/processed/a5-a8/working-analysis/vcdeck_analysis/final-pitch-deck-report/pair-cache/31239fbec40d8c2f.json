@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11143,
+  "pair_key": "31239fbec40d8c2f",
+  "analysis": {
+    "overall_change_summary": "The pitch deck for WangDataMarket expanded significantly from A5 to A8, with the page count increasing from 35 to 42 pages and the word count nearly tripling from 1,200 to 3,200 words. While both decks maintain a high readability level, the A8 version introduces 14 text-heavy pages, whereas the A5 version had none. The core business model, market sizing ($14B TAM, $4B SAM, $0.95B SOM), and team composition remained identical across both versions. However, the A8 deck provides more detailed descriptions of the problem, solution, and target customer segments, specifically mentioning industries like telecom, banks, and airlines. Additionally, the competition section in A8 highlights new specific advantages such as worker verification via Thai ID card integration (DOPA API) and machine learning-based quality control.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 version expands on the problem by adding specific examples of massive data needs (e.g., billions of images for autonomous vehicles, thousands of hours for speech recognition) and notes that a lack of diversity hurts model accuracy.",
+      "solution": "The A8 version adds details about the benefits to requesters, noting they receive fast, scalable, and diverse data with controllable costs, and specifies audio transcription alongside image labeling.",
+      "customer": "The A8 version expands the target customer list to include banks, airlines, telecom companies, online travel agencies, IT/ML consultancies, and ML researchers, whereas A5 listed specific existing partners.",
+      "market": "No material changes; both decks list a TAM of $14 billion, SAM of $4 billion, and SOM of $0.95 billion in Thailand.",
+      "business_model": "The A8 version provides slightly more detailed descriptions of the three revenue streams, clarifying that transaction fees are on top of contributor rewards and the shared-dataset model splits costs among multiple requesters.",
+      "traction": "The A8 version adds that the platform launched in Q2 2019 and clarifies that the 300K Baht in confirmed revenue was generated in its first year.",
+      "competition": "The A8 version replaces Google Forms and Z.com with Appen and local alternatives, and adds specific competitive advantages like worker verification via Thai ID card integration (DOPA API) and machine learning-based quality control.",
+      "team": "No changes; the team members and their roles remain identical in both versions.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "Visually, the A8 deck increased comparison matrices from 1 to 4, screenshots from 4 to 7, and diagram flows from 5 to 7, while photos decreased from 24 to 21 and infographics dropped from 4 to 0. Text box cards also decreased significantly from 35 in A5 to 14 in A8. These changes shifted the deck's layout, introducing 14 text-heavy pages in A8 compared to 0 in A5, while slightly increasing visual-heavy pages from 26 to 28.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "significant_word_count_increase",
+      "shift_to_text_heavy_layout"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:50.459Z"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14151,
+  "pair_key": "fb272e7f70a6873b",
+  "analysis": {
+    "overall_change_summary": "The Avalon pitch deck underwent a major expansion and strategic pivot from A5 to A8, with the page count increasing from 13 to 22 pages and the word count nearly doubling from 850 to 1,650 words. The core focus shifted from transitioning users from Web 2.0 to Web 3.0 to building a customer ownership economy model in play-to-earn (P2E) gaming. The problem definition evolved from technical and operational issues like identity hacking and payment difficulties to macroeconomic issues of corporate concentration stifling entrepreneurship. Additionally, the business model diversified from a single transaction commission to multiple revenue streams, and the deck introduced entirely new sections for competition and financials.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from operational issues (identity hacking, lack of clear contracts, and payment difficulties with unstable cryptocurrencies) to macroeconomic issues (corporate concentration stifling entrepreneurship, backed by Brookings and IMF data on depressed business dynamism and high borrowing costs).",
+      "solution": "Evolved from a three-pillar operating system (Safe Identity, Build Trust, and Easy Payment) to a Metaverse Operating System featuring an automated 'Scholar Contract' service to automate hiring and asset renting in P2E games.",
+      "customer": "Changed from a detailed Decision Making Unit (DMU) matrix analyzing influence levels for GuildFi Company/Scholar Contract Service to a broader target audience of P2E game investors, players (scholars), and guilds.",
+      "market": "Shifted from estimating a $44B+ global Sale Operating System market and a $16B Metaverse Platform market (targeting a 15% share) to citing a $38.85 billion global metaverse market in 2021, highlighting consumer entertainment and blockchain gaming.",
+      "business_model": "Expanded from a simple 5% commission on transactions (projecting $7.1B in revenue by 2025) to a multi-faceted revenue model including sales of licenses, land, NFTs, token sales, subscriptions, transaction taxes, and network commissions.",
+      "traction": "Shifted from third-party market validation metrics (GuildFi and Yieldguild.io user counts) to an active go-to-market plan utilizing Discord, Facebook, and Twitter to launch and iterate on a Scholar Contract 1.0 MVP.",
+      "competition": "Added a new section listing major competitors including Meta, Tencent, ByteDance, NetEase, Nvidia, Epic Games, Roblox, Unity, The Sandbox, and Decentraland.",
+      "team": "The core team remained identical, consisting of Kampee Wongnikom (CEO), Chaiwat Nuntapanich (Software Developer), and Puttida Yuansuwan (Front-end Developer).",
+      "financials_ask": "Added a new financial section outlining a quarterly budget of 14.8 million Baht across production, marketing, and administrative costs, with a projected net profit of 185.2 million Baht by Quarter 4."
+    },
+    "visual_change_summary": "The deck became significantly more text-heavy, with text-heavy pages increasing from 4 to 17, while visual-heavy pages increased from 2 to 5. Visually, the team removed the comparison matrix, 2 screenshots, and 1 diagram flow from A5, while adding 1 data table and increasing the chart/graph count from 1 to 3. The number of photos (3) and text boxes/cards (3) remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant pivot in problem definition and business model strategy",
+      "Substantial increase in page count and text density"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:55.672Z"
+}

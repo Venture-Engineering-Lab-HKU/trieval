@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14647,
+  "pair_key": "614b959a951022cb",
+  "analysis": {
+    "overall_change_summary": "Talent Wizard underwent a major pivot between A5 and A8, shifting its core value proposition from an AI-powered PRD generator for Web3 product owners to an AI business consultant platform for SMEs in developing countries. The target market changed from a $4.3B global Web3 market to 184 million SMEs in India, Thailand, and Vietnam representing a $500M opportunity. The business model was restructured from a $20/month tier and API subscription to a three-tier model ranging from free to $299/month. Additionally, the A8 deck introduced previously missing sections for target customers, competition, and a $125,000 USD financial ask. Visually, the deck expanded from 13 to 14 pages, significantly increasing its word count and visual elements like charts, diagrams, and text boxes.",
+    "sections_added": [
+      "customer",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from Web3 product owners spending 10 days on PRDs due to poor technical communication to SMEs in developing countries struggling with high consulting costs ($500-$1000/hr) and limited availability.",
+      "solution": "Changed from an AI platform for Web3 requirement documents, task lists, and cost estimation to an AI business consultant providing affordable, fast, and accurate strategic and risk analysis.",
+      "customer": "Added in A8, defining the target customer as SME business owners aged 25-35 who have operated for over 5 years and possess digital records.",
+      "market": "Shifted from a $4.3B global Web3 market ($193M SEA) to a $500M market opportunity representing 184 million SMEs in India, Thailand, and Vietnam.",
+      "business_model": "Changed from API subscriptions and a $20/month Magic+ tier to a subscription model with Starter (Free), Magic ($79/month), and Wizard+ ($299/month) tiers.",
+      "traction": "Shifted from highlighting a pool of 350+ freelancers and freelance platform opportunities to reporting 10,000+ visitors, 300+ unique customers, 600 projects, and a target of 2,500 users by Dec 2023.",
+      "competition": "Added in A8, comparing Talent Wizard's speed and accuracy against traditional Big 3 consulting and generic Generative AI.",
+      "team": "The core team members remained the same, though Nanont N.'s role title shifted from Head of Engineering to Tech Dev.",
+      "financials_ask": "Added in A8, seeking $125,000 USD (4.5M Baht) allocated to technology development (50%), marketing (40%), and other expenses (10%)."
+    },
+    "visual_change_summary": "The A8 deck increased visual complexity, adding a comparison matrix, increasing charts from 1 to 4, screenshots from 3 to 5, photos from 4 to 8, and decorative photos from 0 to 6. Diagrams increased from 1 to 3, and text boxes/cards grew significantly from 5 to 29, while visual-heavy pages decreased from 3 to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "pivot_from_web3_prd_to_sme_consultant",
+      "added_financials_ask",
+      "added_customer_and_competition_sections"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:37:11.049Z"
+}

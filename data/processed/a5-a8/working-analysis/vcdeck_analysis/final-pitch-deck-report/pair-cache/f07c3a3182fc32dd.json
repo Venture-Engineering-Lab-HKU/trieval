@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13429,
+  "pair_key": "f07c3a3182fc32dd",
+  "analysis": {
+    "overall_change_summary": "The PAC MAN pitch deck expanded from 27 to 30 pages, accompanied by a substantial word count increase from 2,800 to 4,200 words. While the core offering of an IoT-based digital water-heating and energy management system for Thai hotels remains, the A8 deck introduces much more granular business details. Key updates include a refined market analysis that expands the total hotel market size and introduces a specific Serviceable Obtainable Market (SOM). The business model is also expanded from a basic subscription to four distinct subscription tiers, and the financial section shifts from specific NPV/IRR projections to a structured Seed and Series A fundraising strategy.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Updated to attribute hotel energy and safety issues specifically to outdated, unmonitored water-heating systems.",
+      "solution": "Refined to focus on real-time IoT monitoring and system optimization, omitting the specific mention of hybrid operation.",
+      "customer": "Refined the target audience to specifically highlight luxury and eco-conscious hotel owners, directors, and facility managers.",
+      "market": "Significantly updated market metrics, expanding the total hotel market from 12,000 to 32,564 hotels and introducing a serviceable obtainable market (SOM) of 5,000 hotels in the Southern and Bangkok regions.",
+      "business_model": "Expanded from basic direct sales and subscriptions to a diversified model featuring direct sales alongside four specific subscription tiers, including monitoring, consulting, shared cost savings, and hot-water selling.",
+      "traction": "Added strategic alliances and specified that customer endorsements are sourced from major hotel brands.",
+      "competition": "Refined differentiation points to focus on superior heating control, heating expertise, and energy-saving capabilities.",
+      "team": "Shifted from naming specific executives (Ms. Atchara and Mr. Apichat) to describing the broader expertise of co-founders and researchers in innovation management, energy technology, chemical engineering, and IoT sensors.",
+      "financials_ask": "Changed from presenting specific financial metrics (NPV of ~$10M, IRR of ~215%, and payback period) to outlining a 5-year growth projection and a fundraising strategy spanning Seed and Series A rounds for MVP development and expansion."
+    },
+    "visual_change_summary": "The deck became significantly more visual, with visual-heavy pages increasing from 18 to 27, while text-heavy pages decreased from 5 to 3. Key visual additions include 3 new charts/graphs, 2 additional data tables, 5 more screenshots, 5 more photos, and 2 more diagrams, while infographics and text boxes slightly decreased.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "financial_metrics_removed_from_summary"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:24.888Z"
+}

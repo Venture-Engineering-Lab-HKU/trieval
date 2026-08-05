@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35209,
+  "deck": {
+    "key": "840de04663d0214e",
+    "cohort": "1",
+    "team_id": "29",
+    "team_name": "Painted mind",
+    "version": "A5",
+    "file_title": "Painted_mind_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/painted_mind_2021katalyst-w5_1udemjwxis9nftvkayymtbbs0l_qvgjlw.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Painted mind",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Painted Mind proposes an online creative space for mental wellbeing, addressing the high prevalence of untreated mental illness in Thailand, exacerbated by work stress and COVID-19. Their solution offers both passive methods like mental evaluation and prevention, and active methods such as art therapy. The target market includes individuals interested in art for relaxation and mental health, with a beachhead of women aged 25-60 in large Thai cities, and future expansion to corporate and disease-associated persons. The business model includes freemium and subscription for passive services, and sales of craft sets for active therapy. The team has diverse backgrounds in medical research, art, finance, and marketing, and the roadmap includes mobile app development, workshops, and expanding user groups.",
+    "section_summaries": {
+      "problem": "Over 20% of the Thai population struggles with mental illness, with most cases going undetected and untreated. Stress from work is a major cause, and COVID-19 significantly impacted the mental health of children and young people.",
+      "solution": "Painted Mind offers a two-pronged solution: a passive method for mental examination and prevention (questionnaires, AI monitoring, virtual exhibitions) and an active method for mental therapy (online drawing gamification, craft kits, focused therapy, cheer-up content).",
+      "customer": "The target group includes individuals interested in art for mental wellbeing, with a beachhead market of women aged 25-60 in large Thai cities. Future segments include corporate clients for employee wellbeing and disease-associated persons seeking relief from symptoms.",
+      "market": "The mental health market in Thailand is valued at 3,191 million THB, and the art therapy market at 2,265 million THB annually. The target covers individuals with mental-related symptoms from mild to severe, as well as those seeking art for relaxation. Market growth for hospital budget allocation shows an upward trend.",
+      "business_model": "The business model includes key partners (psychologists, art therapists), activities (craft set design, software development), and a unique value proposition of online creative therapy with high engagement. Revenue streams are freemium/subscription for passive methods and sales of craft sets for active methods.",
+      "traction": "The journey includes beachhead identification, prototype testing via interviews, and social media campaign testing. Interview results indicate people with stress prefer passive methods, while those without prefer active art therapy. The MVP is a virtual art exhibition, and the future roadmap includes mobile app development, workshops, and expanding target users.",
+      "competition": "Competitors are analyzed across a 2x2 matrix based on 'Art focus' vs 'Health focus' and 'Not Platform (Offline)' vs 'Platform (Online)'. Painted Mind positions itself in the 'Platform' and 'Art focus' quadrant, differentiating through interactive services, community focus, and covering the whole emotional cycle.",
+      "team": "The team consists of Lapasrada P. (Product development, Medical research | Food | Craft), Nirada V. (Business development, Finance | Art | Innovation), and Boonchanit W. (Marketing development, Sustainable lifestyles | Marketing | Art & Design)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 6,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck features several app screenshots demonstrating the product prototype for mental examination, prevention, and therapy. A 2x2 matrix visually maps competitors, positioning Painted Mind within the 'Platform' and 'Art focus' quadrant. A line graph illustrates market growth in hospital budget allocation. The team section includes professional headshots of the three founders. The roadmap and journey sections utilize diagrams with illustrative icons to convey process and future plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes abstract shapes used as background elements. Photo count includes stock photos that illustrate a problem or persona. Diagram flow count includes the journey map and the future roadmap with illustrative icons."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:58:30.448Z"
+}

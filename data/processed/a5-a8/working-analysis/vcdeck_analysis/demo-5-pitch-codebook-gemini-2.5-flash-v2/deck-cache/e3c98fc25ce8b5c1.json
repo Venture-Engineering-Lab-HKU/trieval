@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27666,
+  "deck": {
+    "key": "e3c98fc25ce8b5c1",
+    "cohort": "1",
+    "team_id": "6",
+    "team_name": "Design XP",
+    "version": "A5",
+    "file_title": "Design-XP_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/design-xp_2021katalyst-w5_1i-bzrwcmuyvrg9u3ghs_i4ak147ymgfc.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DESIGN-XP",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DESIGN-XP is a styling marketplace platform in Asia providing Zara-style costumes with virtual styling services. The platform addresses the pain points of high return rates (43%) from online apparel shopping, customer dissatisfaction due to wrong size and style, and the resulting clothing waste. Their solution leverages AI and image processing for style and size suggestions, including a virtual fitting room, to increase satisfaction, save money, and reduce waste. The target market is urban ladies aged 32-48 in Thailand, with plans for regional expansion. The business model is based on a 25% commission, with an estimated revenue of THB 150M by 2024.",
+    "section_summaries": {
+      "problem": "The problem highlights a 43% return rate for apparel from online shopping, leading to customer dissatisfaction from wrong sizes and styles. This issue contributes to significant clothing waste, with 2.3 million tons generated annually in US landfills.",
+      "solution": "DESIGN-XP offers a styling marketplace platform that provides style and size suggestions using AI and image processing. Key features include mix & match suggestions and a virtual fitting room, aiming to increase customer satisfaction, save money and time on returns, and reduce waste.",
+      "customer": "The target customers are urban ladies aged 32-48 years who are frequent shoppers concerned with social, lifestyle, and image, and who have experienced issues with unmatched size and style from online buying.",
+      "market": "The total Thailand online fashion clothes market size is estimated at THB 60,000 million. DESIGN-XP estimates a target market spending on their site of THB 600 million annually, translating to 20,000 transactions per month with an average of THB 2,500 per transaction.",
+      "business_model": "The business model is based on a 25% commission on each transaction. The company projects an estimated revenue of THB 150 million by the end of 2024. Additional revenue streams include upsells from mix & match features and potential subscriptions for VVIP styling services.",
+      "traction": "A prototype platform is currently in progress, showcasing product listings and categories. The company also highlights reputable brand partners in their network, such as Label 31 and SAAMU, indicating early brand engagement.",
+      "competition": "A 2x2 matrix positions competitors based on 'Styling' vs 'No Styling' and 'Affordable Luxury' vs 'Cheap'. DESIGN-XP is positioned in the 'Affordable Luxury' and 'Styling' quadrant, alongside ZEEKIT and STITCH FIX, differentiating from platforms like Shopee, Lazada, Etsy, and Amazon.",
+      "team": "The team consists of four members: Niya Eerkusolkul (CEO & Designer), Nathaphol Chintana (CFO/CMO), Chavanath Chatchaiyan (CTO), and Kanyanit Apipatcharasin (Business Development). Their backgrounds cover fashion design, online platforms, garment business, finance, marketing, and IT development.",
+      "financials_ask": "The financial projections include an estimated revenue of THB 150 million and an estimated profit of THB 50 million by 2024. The strategy also outlines expansion plans to Singapore and Malaysia in year 3, and Taiwan, Japan, Korea, and China in year 5, with an IPO targeted for year 7. No explicit ask amount is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 6,
+      "photo_count": 15,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos illustrating the problem (frustrated customers, piles of clothes) and the solution (models, prototype screenshots). A 2x2 comparison matrix clearly positions DESIGN-XP against competitors. Screenshots of the prototype platform and partner brand Facebook pages provide tangible evidence of progress and partnerships. Team headshots are included, and several pages use text boxes to highlight key information.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The background graph on page 14 was not counted as a chart/graph as it does not present specific data. Photos illustrating the problem (e.g., clothes piles, frustrated people) were counted as substantive photos, not decorative, as they directly support the problem statement."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:32:00.801Z"
+}

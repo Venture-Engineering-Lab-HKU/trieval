@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14436,
+  "pair_key": "2e5e9131a8cccb9f",
+  "analysis": {
+    "overall_change_summary": "TheOmelet's pitch deck underwent a major consolidation from A5 to A8, halving its page count from 44 to 22 pages and reducing the word count from 6,200 to 2,800 words. While the core sections remained the same, the content was refined with more specific metrics, such as adding age ranges for customer personas, naming specific partners, and updating financial projections. Visually, the deck transitioned to a much cleaner layout, drastically reducing data tables, decorative photos, and text-heavy pages. The financials and ask section shifted from outlining a potential Kbank partnership to detailing a previous 3M THB funding round and slightly higher 2024F revenue projections.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus to emphasize labor-intensiveness, staff burnout, and lost sales as major operational bottlenecks, rather than just general social commerce growth and expensive hiring.",
+      "solution": "Explicitly added 'mobile-first' branding and expanded the solution capabilities to include handling bookings and collecting customer data.",
+      "customer": "Added specific age ranges for the target customer personas, including 20-30 years old for young entrepreneurs, 31-40 for second-generation owners, and 40-50 for traditional owners.",
+      "market": "Added Vietnam alongside Thailand as market leaders and specified a $607 million addressable market size for Thailand's beachhead segment.",
+      "business_model": "Identified specific partner endorsements (Microsoft, AIS, LINE) and explicitly mentioned service offerings for larger enterprises.",
+      "traction": "Updated corporate client count from 'over 40' to exactly '46' and added a 60.4% year-over-year growth rate for 1H2021 revenue.",
+      "competition": "Clarified competitive advantages, noting that international competitors lack LINE integration and local competitors focus only on specific use cases.",
+      "team": "Removed the specific names of advisors (Ted Poshakrishna Thirapatana and Amarit Charoenphan), referring to them generally as an elite advisory board of industry professionals and mentors.",
+      "financials_ask": "Updated 2024F revenue projection from 62M THB (33.3% CAGR) to 63.5M THB (34% CAGR), specified SaaS contribution at 43%, removed the Kbank partnership details, and added a previous 3M THB funding round from 2021."
+    },
+    "visual_change_summary": "The visual presentation was heavily streamlined, reducing data tables from 15 to 2, charts from 17 to 7, and decorative photos from 25 to just 2. Text-heavy pages dropped dramatically from 16 to 1, while diagram flows slightly increased from 2 to 4. Text boxes and cards were also cut by more than half, from 38 to 17.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:51.173Z"
+}

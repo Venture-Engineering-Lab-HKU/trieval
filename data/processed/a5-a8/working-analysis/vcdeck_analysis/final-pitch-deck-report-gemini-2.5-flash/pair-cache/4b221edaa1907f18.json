@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16054,
+  "pair_key": "4b221edaa1907f18",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 17 to 24 pages and 1500 to 2700 words. The core SAMA platform evolved to explicitly address environmental impact and introduced e-portfolio generation for university admissions. The business model shifted from B2B-only to a dual B2B/B2C approach, leading to a dramatic increase in the Total Addressable Market calculation. Crucially, A8 introduced a clear financial ask and developed comprehensive sections for competition and traction, which were previously absent or minimal.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded the problem statement to include the environmental impact of physical logbooks, quantifying carbon waste and the number of books, and added a statistic on students' inability to track activity history.",
+      "solution": "A8 refined the solution by emphasizing e-portfolio generation for university admissions and detailing specific features like customizable forms, record/approval workflows, and automatic grading/export.",
+      "customer": "A8 clarified the customer by explicitly identifying high school students as ideal users and detailing the decision units with specific roles, such as teachers as economic buyers and parents/student councils as champions.",
+      "market": "The Total Addressable Market (TAM) in A8 dramatically increased from 99M Baht to 7,406 M THB ($206.04M US) within 3 years, now segmented into B2C student portfolios and B2B installation/registration fees. The LMS market CAGR was updated with a specific region and timeframe.",
+      "business_model": "A8 introduced a dual B2B/B2C business model. The B2B pricing for high schools changed from a one-time per-user fee to an annual per-user fee (90 THB/user/year) with a 3-year contract, and a new B2C revenue stream of 50 THB/portfolio for e-portfolios was added.",
+      "traction": "A8 provided more concrete traction details, including over 5 years of team experience, specific implementation plans with early adopter schools (PCSHS) in Q2-Q4 2024, and mentioned actual validation evidence like interview links and VDO clips from multiple schools.",
+      "competition": "A8 developed a new section outlining specific competitors (NEXT SCHOOL, SCHOOL BRIGHT, POWER SCHOOL) and differentiated SAMA by highlighting its analytical, convenient, and customizable features with data-driven analytics.",
+      "team": "A8 enhanced the team section by adding two academic advisors, Asst. Prof. Piyawan Visessuvanapoom, Ph.D., and Assoc. Prof. Atiwong Suchato, Ph.D., strengthening the team's academic credibility.",
+      "financials_ask": "A8 introduced a new section detailing a specific financial ask of $42K in pre-seed funding from TED Fund for product development, along with plans for an additional $150K in seed funding in Q2 2025 from other government entities."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, notably adding a comparison matrix and more charts/graphs. Screenshots more than doubled (8 to 15), decorative photos quadrupled (6 to 26), diagrams/flows increased, and text box cards saw a substantial rise (6 to 31). While general photos and data tables decreased, the overall visual-heavy page count increased, and A8 introduced 8 text-heavy pages, which were absent in A5.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in TAM driven by new B2C model",
+      "Shift from one-time to annual B2B user fees",
+      "Introduction of specific funding ask and future funding plans",
+      "Introduction of text-heavy pages despite overall 'high' readability rating"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:24.862Z"
+}

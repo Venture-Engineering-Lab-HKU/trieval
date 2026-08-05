@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28230,
+  "deck": {
+    "key": "88b35c22a6445b25",
+    "cohort": "1",
+    "team_id": "41",
+    "team_name": "Studie",
+    "version": "A8",
+    "file_title": "[x] - tooonn - A8_041_Studie_090421.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_tooonn_-_a8_041_studie_090421_1pmv2pkexu-mkth_jnxgz-4glcxp1uqkr.pdf",
+    "page_count": "9",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Studie",
+    "version": "A8",
+    "page_count_observed": 9,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Studie is a school management platform designed to empower school businesses in Thailand. It addresses the problems of manual processes, lack of technology knowledge, and challenges in managing online and offline classrooms, which result in wasted time and inefficiency. Studie offers a comprehensive solution including online registration, teaching, and a school marketplace, positioning itself as a smart electronic advisor. The Thai market comprises over 49,000 schools with a growing demand for online tools, and Studie faces limited direct competition. The business model focuses on software subscriptions and revenue from marketplace activities, supported by a clear go-to-market and fundraising strategy. The team consists of a software architect and a product manager with relevant expertise.",
+    "section_summaries": {
+      "problem": "Schools face challenges with many manual processes, lack of technology knowledge, difficulty managing online and offline classrooms, and not knowing their own weaknesses and strengths. This leads to wasted time, lack of information, and only mitigation of issues rather than solving real pain points.",
+      "solution": "Studie provides a single platform for school management teams to act as a smart electronic advisor, automating processes. Key features include online registration with payment, online teaching, studying, and examination preparation, and an online & offline classroom management system with a school marketplace and delivery integration.",
+      "customer": "The target customer is school management, defined as those responsible for the school and all its activities.",
+      "market": "The market size in Thailand is 49,806 schools, including primary, secondary, bachelor, and tutoring institutes. Trends like COVID-19 and the 'new normal' indicate increased needs for online tools. No startup in Thailand has entered this specific market.",
+      "business_model": "The business revenue model includes hardware and software sales, software subscriptions/packages. Additional revenue is generated from activities on the school marketplace and content creators. The value proposition emphasizes saving effort, less time, better preparation, a good school image, technology support, and cost savings.",
+      "traction": "Market validation shows 80% of 100 schools are interested, and 60% want a free trial version, indicating a real pain point. The 'Reach' strategy includes Google Ads, Facebook Ads, Line official accounts, content creators, Thailand school seminars, direct emails, and direct calls.",
+      "competition": "Competitors include traditional/manual processes, conference tools, and document management (non-direct). Direct competition is primarily 'Learn Corporation' in Thailand, but they lack a school marketplace, content partnership, and non-internet/calling study features, which Studie offers.",
+      "team": "The team consists of Itsaret Boonsong (Joe), a Software Architect and CTO, and Panthip Pooput (Toon), a Product Manager, CEO, and CMO. Both have experience in product, marketing, fundraising, and technology, with Joe focusing on software architecture and Toon on product management and overall business strategy.",
+      "financials_ask": "The fundraising strategy involves sales/earned income from platform sales, monthly revenue from membership/alumni subscriptions, and creating school events. The goal is to talk to VCs after achieving 1 million revenue with proofing data, and also to engage private companies for student and school donations."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 2,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 6,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features a prominent comparison matrix on page 4, detailing Studie's advantages over manual processes. Several pages (2, 3, 5, 6, 7, 8) utilize flow diagrams and interconnected bubbles to illustrate problems, solutions, market strategies, and fundraising. Page 9 includes four substantive photos of the team members, two before and two after the Katalyst program, with small presentation screenshots in the background. A large decorative illustration of a school is present on the title page.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The school illustration on page 1 is counted as a decorative photo. The small presentation slides in the background of team photos on page 9 are counted as screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:24.547Z"
+}

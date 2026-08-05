@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 17014,
+  "pair_key": "82ce695a115bae23",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Botio rebranded its product to 'Rocket Voucher' and expanded its deck from 14 to 16 pages. The startup restructured its business model by lowering subscription prices, adding a mid-tier option, and introducing a free trial, while shifting its go-to-market strategy to direct outreach. Notably, the traction section detailing luxury hotel clients was completely removed, while new sections for competition and fundraising (financials/ask) were added. Additionally, specific customer brand names and detailed market sizing figures from A5 were replaced with broader industry descriptions in A8.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "The problem section removed the mention of fraud prevention, focusing instead on the difficulties of managing, scaling, and delivering vouchers in chat, and how it impacts branding and customer experience.",
+      "solution": "The solution was rebranded as 'Rocket Voucher' and simplified to focus on a voucher management system and dashboard report that enables direct sales, omitting the specific mentions of secure e-coupons and QR-code scanning from A5.",
+      "customer": "Specific customer brand names (such as LINE MAN, Garena, and HomePro) were removed and replaced with a general target of service businesses using LINE chat for customer service.",
+      "market": "Detailed market sizing figures ($4.2M to $30M across Thailand and other Asian countries) were removed and replaced with a general discussion of chat commerce as a mega-trend that reduces friction and drives revenue.",
+      "business_model": "Pricing was lowered (3 months from $110 to $99; 1 year from $329 to $289), a 6-month tier ($169) and a 1-month free trial were added, and the sales strategy shifted from LINE Shopping partnerships to direct outreach.",
+      "traction": "The traction section was completely removed; A5 had detailed onboarding 7 luxury hotels, concert events, restaurants, and a queue of 30 businesses, whereas A8 has no traction data.",
+      "competition": "This section was added in A8, identifying international hotel-focused e-commerce tools (lacking chat support) and local software houses (requiring high investment and long development times) as competitors.",
+      "team": "The team member descriptions were updated: the CEO's previous role changed from 'ex-CEO of hbot.io' to 'ex-CEO of chatbot DIY platform', and the COO's description changed from 'ex-cofounder of hbot.io' to '5 years of project management experience'.",
+      "financials_ask": "This section was added in A8, outlining a fundraising strategy targeting angel investors, venture capital, and Thai bank corporate venture capital."
+    },
+    "visual_change_summary": "The visual presentation shifted significantly, reducing text-heavy pages from 4 to 0 and visual-heavy pages from 10 to 5. A8 introduced 1 data table, 1 comparison matrix, and 2 infographics, which were absent in A5. Conversely, A8 reduced screenshots from 9 to 7, photos from 12 to 3, and text box cards from 21 to 12, while slightly increasing decorative photos from 1 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Rebranding of the core product to Rocket Voucher",
+      "Complete removal of the traction section and client list",
+      "Addition of competition and financials/ask sections",
+      "Restructuring and lowering of subscription pricing tiers"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:24.865Z"
+}

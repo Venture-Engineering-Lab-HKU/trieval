@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17433,
+  "pair_key": "31239fbec40d8c2f",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 35 to 42 pages and more than doubling in word count from 1300 to 3500. While maintaining a 'high' readability, A8 provides substantially more detail across all sections. Key updates include more specific problem definitions, clearer solution benefits, updated traction metrics with revenue figures, an expanded competitive landscape, and a detailed team roster. The overall presentation shifted towards more structured data and text-based visuals, moving away from decorative elements and infographics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 expands on the inefficiencies, explicitly adding 'costly and unscalable' and 'lack of data diversity' as core issues. It also details traditional methods and specific pain points like 'slow resource acquisition' and 'too much operation', providing a more comprehensive overview.",
+      "solution": "A8's solution section specifies examples of data requesters (Bank, Airline, Academic) and explicitly lists key benefits such as 'fast, scalable contributors, controllable costs, and high data diversity', which were implied but not as clearly articulated in A5.",
+      "customer": "The customer section in A8 adds 'King Chulalongkorn Memorial Hospital' to the list of notable customers and partners, and clarifies 'VISTEC-depa Thailand AI Research Institute', while maintaining the same project completion and in-progress counts.",
+      "market": "The market size figures (TAM, SAM, SOM) remain consistent between A5 and A8. However, A8 refines the target industries by adding 'online travel agencies' and 'ML research' to the existing list, indicating a slightly broader or more specific market focus.",
+      "business_model": "A8 provides more explicit and detailed definitions for each of the three business models (Transaction fee, Project-based, and Sharing), clarifying how each mechanism operates and benefits both requesters and contributors, compared to the more concise descriptions in A5.",
+      "traction": "The traction section in A8 significantly updates the user and submission numbers to '16K users and 800K submissions currently' (beyond Q1 2021). Crucially, it introduces a financial milestone of '300K baht in confirmed revenue within one year' and mentions securing 'partnerships with AI research institutions and a TED Fund Grant', adding substantial evidence of progress.",
+      "competition": "A8 significantly expands the list of competitors, adding 'Appen, Datax.io, and Supahands'. It also provides a more detailed breakdown of Wang's differentiation points, including 'competitive pricing, digital payments, self-service tools, and a wide range of question and answer types', and highlights 'first-mover expertise, ease of use, and data diversity' as key advantages.",
+      "team": "The team section in A8 transitions from a general description of expertise to providing specific names and detailed roles for each team member, making the team's composition and individual contributions much more concrete and transparent.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The A8 deck shows a notable shift in visual strategy, increasing data tables from 0 to 3 and comparison matrices from 1 to 3, indicating a move towards more structured data presentation. It dramatically increased text box cards from 3 to 30, suggesting a greater emphasis on textual information within visual elements. Conversely, A8 eliminated decorative photos (9 to 0) and infographics (11 to 0), and reduced charts/graphs (4 to 2) and diagrams/flows (5 to 2), streamlining the visual content to be more direct and less illustrative.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in word count and page count.",
+      "Addition of revenue figures in traction section.",
+      "Detailed team member names and roles provided.",
+      "Shift in visual strategy from infographics/decorative photos to data tables and text box cards."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:46.961Z"
+}

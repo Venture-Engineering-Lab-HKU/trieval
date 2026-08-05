@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18462,
+  "pair_key": "b48bb6ed474d11ce",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded from A5, increasing from 24 to 33 pages and nearly doubling in word count from 1505 to 2900. While both decks maintain a 'high' readability, A8 reframes the core offering as 'Thailand's first drone hauling application' compared to A5's 'agri-drone platform'. A8 also explicitly highlights a 'finished MVP' and a 'hybrid online/offline growth hacking strategy', providing more concrete operational details. The investment ask remains 55 Million Baht for 17% equity, but A8 omits the explicit call for partnerships present in A5.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 adds a specific projection of a '70% increase in agricultural consumption' and clarifies 'urbanization leading to labor shortages', while maintaining the core problem statement from A5.",
+      "solution": "A8 rebrands the solution as 'Thailand's first drone hauling application' and emphasizes 'easy access to new technology' and 'remote farming' for 'new generations of farmers'. It streamlines the future vision to a comprehensive farm management solution, omitting e-commerce and micro-financing from the immediate future plans mentioned in A5.",
+      "customer": "A8 provides more specific demographic details for customer personas, including age ranges, gender, and land ownership (e.g., '45-65 years old, male, owning 50-150 rais' for sugarcane farmers), making the descriptions more concrete than in A5.",
+      "market": "A8 significantly increases the estimated Total Addressable Market (TAM) for SEA from $10.5 Billion USD to $50 Billion USD, and for Thailand from $2 Billion USD to $8.5 Billion USD. It also introduces market segmentation by crop type and explicitly targets 'New Generations of Farmers, Young Smart Farmers, and Corporate Clients', which was not detailed in A5.",
+      "business_model": "A8 makes minor rephrasing, changing 'corporate farms' to 'corporates', but the fundamental business model of a matching platform with an owned drone fleet remains consistent with A5.",
+      "traction": "A8 provides concrete details about a 'finished MVP' for farmers and drone pilots, accessible via a web application requiring a Line account. It also introduces specific 'growth hacking findings', indicating a hybrid online/offline strategy works best and that TikTok outperforms Facebook for early adopters, which were new details not present in A5.",
+      "competition": "A8 refines Gaorai's competitive advantages, replacing 'utilizing the emerging drone market' with 'know-how in operating agriculture services' and adding 'strong partnerships with satellite intelligence providers', enhancing the description from A5.",
+      "team": "A8 provides specific names and full titles for the 9 key team members, such as Matas Danielevicius (CEO) and Sittinon Sukhaya (CTO, COO), offering a much more detailed and transparent team overview compared to the general roles listed in A5.",
+      "financials_ask": "A8 removes the explicit mention of seeking 'B2B partnerships with chemical, drone, and agriculture companies, and corporate clients for drone spraying and data services' from the financial ask, focusing solely on the 55 Million Baht for 17% equity investment."
+    },
+    "visual_change_summary": "A8 increased the number of data tables (1 to 2), screenshots (17 to 20), and significantly boosted infographics (3 to 10). Conversely, it reduced the number of general photos (26 to 14) and text box cards (19 to 11). The deck also saw an increase in both visual-heavy pages (15 to 17) and a notable rise in text-heavy pages (3 to 13), suggesting a more balanced but also more text-dense presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in TAM estimates without explicit justification in the summary.",
+      "Removal of explicit partnership seeking from the financial ask.",
+      "Detailed growth hacking findings and MVP status are positive updates."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:58.841Z"
+}

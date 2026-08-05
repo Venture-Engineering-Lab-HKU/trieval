@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 259750,
+  "deck": {
+    "key": "9298d91b7ce6ea67",
+    "cohort": "4",
+    "team_id": "18",
+    "team_name": "Global R&D",
+    "version": "A8",
+    "file_title": "A8_018_Global R&D_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_018_global_r_d_103123_1btgkur0nth81uffzosuczceimppsq-uz.pdf",
+    "page_count": "95",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Expected ',' or ']' after array element in JSON at position 168702 (line 2507 column 6)",
+  "analyzed_at": "2026-06-02T23:35:19.254Z"
+}

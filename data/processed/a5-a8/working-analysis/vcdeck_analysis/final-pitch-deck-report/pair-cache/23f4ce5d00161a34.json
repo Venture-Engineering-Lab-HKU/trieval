@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14152,
+  "pair_key": "23f4ce5d00161a34",
+  "analysis": {
+    "overall_change_summary": "The Wake Up Waste pitch deck maintained its 19-page length from A5 to A8, but increased its word count from 1,675 to 1,800 words. The core business model shifted from focusing on scaling partners and truck owners to detailing direct revenue streams from buying/selling waste and custom application development. Key metrics were updated, such as adding a 41% gross profit margin to traction and specifying 38,000 buildings in the Bangkok market. The customer profile was expanded to include department stores, while removing the specific 79% sales contribution from condos. Visually, the deck shifted from a purely visual-heavy layout to incorporating three text-heavy pages, significantly reducing photos while increasing screenshots, diagrams, and infographics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Slightly rephrased to focus broadly on stakeholder challenges, including high transport costs for low-value waste.",
+      "solution": "Refined to emphasize route optimization through compression and the addition of data transparency.",
+      "customer": "Added department stores to the non-condo list and removed the detail that condos represent 79% of sales.",
+      "market": "Added a specific building count of 38,000 buildings to the Bangkok addressable market description.",
+      "business_model": "Shifted focus from scaling partners and truck owners to direct revenue generation from buying/selling waste and custom application development.",
+      "traction": "Added a 41% gross profit margin metric alongside the existing sales, volume, and retention figures.",
+      "competition": "Expanded competitors to explicitly contrast with non-compressing digital platforms in addition to traditional waste traders.",
+      "team": "Slightly adjusted team titles, changing Pataraporn Vongpiyasatit to Design/UX and Bunwalee Jindajamroonkul to Business Planning.",
+      "financials_ask": "Removed the specific 18-month target of 1,360 buildings and the 2024 break-even projection from this section."
+    },
+    "visual_change_summary": "The visual composition changed significantly, with photos decreasing from 51 to 35, while screenshots increased to 12, diagrams to 4, and infographics to 3. Text-heavy pages increased from 0 to 3, and visual-heavy pages increased by one to 16. Charts and graphs decreased by one to 8, while text boxes/cards increased by one to 16.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:37:21.816Z"
+}

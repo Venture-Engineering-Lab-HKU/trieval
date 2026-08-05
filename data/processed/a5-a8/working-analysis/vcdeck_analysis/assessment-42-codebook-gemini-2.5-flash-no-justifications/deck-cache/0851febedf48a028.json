@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16953,
+  "deck": {
+    "key": "0851febedf48a028",
+    "cohort": "4",
+    "team_id": "132",
+    "team_name": "Jaifull by NEXEP Health Solutions",
+    "version": "A8",
+    "file_title": "Team Jaifull by NEXEP Health Solutions-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_jaifull_by_nexep_health_solutions-cohort_4-_a8_2_1nq2cxkrbkb0z8ms2dteoe3xaxbtwtak.pdf",
+    "page_count": "1",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Jaifull by NEXEP Health Solutions",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 99,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email from Yodspat Tohsanguanpun (Him) of NEXEP Health Solutions. It informs the recipient, K'Prong, about an attached file named \"A8_024_Jaifull by NEXEP Health Solutions\" and provides a Google Drive link for a 5-minute video pitch. The sender apologizes for the delay and inconvenience, citing internet connection problems.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The document is an email and contains no substantive visual evidence such as data tables, charts, screenshots, or photos. The only visual element is a small, non-substantive placeholder image in the sender's signature block.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "This document is an email, not a pitch deck. All visual and pitch section counts are zero as it does not contain typical pitch deck content."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:57:58.686Z"
+}

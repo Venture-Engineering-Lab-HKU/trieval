@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27253,
+  "deck": {
+    "key": "f24d5f9c9d0dc839",
+    "cohort": "2",
+    "team_id": "48",
+    "team_name": "InDistinct",
+    "version": "A5",
+    "file_title": "Team InDistinct-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_indistinct-cohort_2-_a5_1kews36h7eixtdhtk-l8d7zpj9ujk6e4u.pdf",
+    "page_count": "17",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "InDistinct",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "InDistinct offers an Automatic Customer Onboarding solution with AI subscription/as-a-service for Digital Transformation. The deck highlights problems faced by various sectors in identity assurance and manual processes. Their solution includes EKYC SDK, custom AI/OCR, and paperless digital ID services. They showcase trusted partners, customer logos, and awards as traction. The business model involves UX/UI design, integration, custom AI/OCR, SDK subscriptions, and digital ID services, emphasizing significant cost savings compared to traditional methods.",
+    "section_summaries": {
+      "problem": "The problem section highlights challenges in identity assurance across various sectors like government, finance, healthcare, and enterprise, detailing the complexity of Identity Assurance Levels (IAL) and the manual, multi-step process of identity verification involving capture, AI/OCR, liveness detection, and face verification.",
+      "solution": "InDistinct's solution is a Digital Transformation platform offering EKYC SDK for mobile & web, document quality capture, custom AI SDK, and custom OCR services. It provides a streamlined journey flow for ID card capture, OCR, passport/evidence processing, liveness detection, and face verification, demonstrated with sample application screenshots.",
+      "customer": "The target group for InDistinct's Digital ID EKYC solution includes regulated businesses (BOT, SEC, AMLO, OIC), enterprises and startups needing EKYC for operations (membership, crypto trading), and sectors requiring document management (recruitment, accounting, insurance claims).",
+      "market": "The market is broadly defined by the target groups, encompassing regulated industries, new digital businesses, and any sector with significant document management needs, indicating a wide applicability for digital identity and onboarding solutions.",
+      "business_model": "The business model includes UX/UI design & journey services, integration implementation, custom AI model development, OCR as a service, SDK yearly maintenance agreements, solution subscriptions, digital ID services, and digital transformation consulting.",
+      "traction": "Traction is demonstrated through a list of trusted partners and customers including MULA, Roche, DGA, FINNOMENA, and various hospitals. The company also highlights awards, such as being the 1st Winner of Huawei Cloud Thailand Contest 2020 with a Digital ID Solution, and participation in the MEID Hackathon.",
+      "competition": "",
+      "team": "The team consists of four members: Satheanpong Jeungudomporn (10 years experience in Innovation, Presale, UX/UI, AI, Mobile, Web, Financial, Digital ID, EKYC), Verachad Wongsawangtham (10 years experience FullStack Mobile from Agoda, Fastwork), Thanapon Noraset (PhD AI and Machine learning), and Thrid Muangplub (UX/UI Designer for Health, Agricultural, HRM, Loan application, eKYC).",
+      "financials_ask": "The deck presents a cost comparison showing significant savings with InDistinct's solution. Traditional Bank & NDID onboarding costs 250-500 THB per person with 1st investment of 5-20 million THB and 1-5 million THB maintenance. InDistinct's solution costs 5-50 THB per person, with 1st investment of 150k-2m THB and 100k THB+ maintenance, reducing onboarding time from 3-7 days to 5-15 minutes."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 17,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 2,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of partners, customers, team members, and awards. Key visuals include diagrams illustrating problem flows, solution components, and customer journeys. Several app UI screenshots demonstrate the product's functionality for ID capture, face verification, and digital signatures. Infographics are used to explain complex identity assurance levels and to compare onboarding costs.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 2's IAL diagram was counted as both a data table and an infographic due to its structured, detailed explanation. Page 13's concentric circles were counted as an infographic. Logos on page 5 were counted as photos of partners/customers."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:27:02.827Z"
+}

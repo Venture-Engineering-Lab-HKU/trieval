@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30116,
+  "deck": {
+    "key": "c06b2e65f88a3ea7",
+    "cohort": "4",
+    "team_id": "143",
+    "team_name": "Planet C",
+    "version": "A5",
+    "file_title": "Team Planet C-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_planet_c-cohort_4-_a5_1duhzeu0tcr0s6nefctofxohz-byslkzo.pdf",
+    "page_count": "17",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Carbon Garden",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Carbon Garden addresses the challenges small garden owners face in accessing the carbon credit market by offering an \"Airbnb of carbon credit market\" platform. It provides tools for measurement, certification, and a marketplace to connect garden owners with buyers, enabling them to earn extra income while promoting planet sustainability. The market for carbon credits is rapidly growing, and Carbon Garden's revenue model includes transaction fees, subscriptions, and profit-sharing. The team has a 3-year projection for market expansion and international scaling.",
+    "section_summaries": {
+      "problem": "Small garden owners struggle to access the carbon credit market due to difficulties with certification, lack of knowledge, and uncertainty about potential returns, preventing them from monetizing their land's carbon sequestration potential.",
+      "solution": "Carbon Garden provides an all-in-one platform acting as an \"Airbnb of the carbon credit market,\" offering secure future purchasing contracts, Lidar technology for data collection, streamlined certification, and profit-sharing agreements to enable garden owners to earn without upfront costs.",
+      "customer": "The target customers include Garden Owners (landowners/managers seeking income and sustainability), Project Developers (organizations needing streamlined certification support), and Carbon Credit Buyers (sustainability managers/executives seeking to offset emissions).",
+      "market": "The demand for carbon credits is skyrocketing globally, with prices increasing. Thailand's carbon credit price is projected to reach 120 USD/tCO2 by 2030. The market opportunity for fruit orchards in Thailand is significant, with a Total Addressable Market of 12 MTHB/year.",
+      "business_model": "Carbon Garden's revenue model includes transaction fees on carbon credit purchases, platform subscriptions for premium features, Lidar and drone measurement services, profit-sharing agreements with garden owners, and advertising/promotional opportunities.",
+      "traction": "A 3-year projection outlines establishing the platform and user base in Year 1, expanding into larger fruit farms, forestry companies, and solar PV installations in Year 2, and scaling internationally with diversified revenue streams in Year 3.",
+      "competition": "",
+      "team": "The team comprises Nathawwee (Founder & CEO), Nathapol (CTO), Kannika (Environmentalist), Yai (Project Management), Dr. Cheema (Environment Engineering), Anant (Technology & Strategy), and Dr. Weerakhan (ERP & Business), partnered with ICS for drone and Lidar technology.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 24,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck features a prominent carbon credit cycle diagram on page 5, illustrating the flow from industry to trees and back. Page 6 includes a bar chart showing historical carbon credit prices and a world map indicating regional prices. Page 10 uses two large circle charts to visualize market value projections. The team page (16) displays seven professional headshots. Several pages utilize infographics with illustrations and text to explain concepts like investment benefits, the problem, solution, and customer segments.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Character illustrations on pages 3, 4, 14, and the large illustration on page 17 were counted as part of infographics rather than decorative photos. Structured lists of facts were not counted as data tables."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:59:42.471Z"
+}

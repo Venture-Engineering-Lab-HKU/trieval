@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31513,
+  "deck": {
+    "key": "c87aa9f9682716b7",
+    "cohort": "4",
+    "team_id": "15",
+    "team_name": "Fuzik Connex",
+    "version": "A8",
+    "file_title": "A8_015_Fuzik Connex.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_015_fuzik_connex_1qk7ozbxnf1vyoykowymmnrd8p5adechq.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FUZİK",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 350,
+      "ocr_risk": "The OCR quality is high, with clear text and minimal noise, except for some irrelevant text on page 3."
+    },
+    "deck_text_summary": "Fuzik is a music collaboration platform addressing the problems of lack of connection and high costs for musicians. The platform allows users to collaborate with favorite artists, offering a convenient, accessible, and affordable solution. It operates on a freemium revenue model, where fans pay to collaborate with artists, with revenue split 50/50 between Fuzik and the artist. The market for in-app music purchases shows significant growth. Fuzik plans to reach customers through own media and artist channels, and is seeking 150K USD for marketing, team expansion, and product development. The core team consists of a CMO, CEO, and CTO with relevant experience.",
+    "section_summaries": {
+      "problem": "The main problems identified are the lack of connection among musicians and the high costs associated with music collaboration.",
+      "solution": "Fuzik provides a platform for music collaboration, allowing users to select and collaborate with their favorite artists through an intuitive app interface. The solution emphasizes convenience, accessibility, and affordability.",
+      "customer": "Interviewed users show a strong preference (71.2%) to collaborate with their favorite artists, with 25% open to general musicians and only 3.8% not wanting to collaborate.",
+      "market": "The in-app purchase (IAP) revenue in the music market is projected to grow at 9.5% per year, with total revenue expected to exceed 6 billion USD by 2027.",
+      "business_model": "Fuzik uses a freemium model. Users can collaborate with other users for free, but pay 10-50 USD to collaborate with an artist. Fuzik collects 50% of this payment, and the artist receives the other 50% revenue share.",
+      "traction": "",
+      "competition": "The deck implicitly positions Fuzik against existing live music collaboration platforms like Jamkazam and Jammr, highlighting Fuzik's focus on access to artists and convenience.",
+      "team": "The Fuzik core team includes Butsarakham Klowuthiwat (CMO, Keyboardist, Marketing expert), Pawin Nuntachantoon (CEO, Guitarist/Vocalist, MBA, Business management), and Thirachat Chayaporn (CTO, Bassist, 20+ years in ERP System Development).",
+      "financials_ask": "Fuzik is seeking 150K USD in funding, with 50% allocated to marketing campaigns, 30% to team expansion, and 20% to further product development."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 4,
+      "photo_count": 6,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple screenshots of the Fuzik app demonstrating its collaboration and editing features. There are several photos of artists and the core team members. Key data is presented through a pie chart on user preferences, a bar chart on market revenue, and a pie chart for funding allocation. Diagrams illustrate the go-to-market channels and the revenue model.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 5's layout with competitor logos was not counted as a comparison matrix as it lacks clear axes or a structured grid for comparison."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:41.365Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32365,
+  "deck": {
+    "key": "84d2f5655f3d9f03",
+    "cohort": "4",
+    "team_id": "12",
+    "team_name": "Favpo",
+    "version": "A5",
+    "file_title": "A5_012_Favpo_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_012_favpo_100823_1qaawbahry0lgngnebnqikoob-5vhizgv.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Favpo",
+    "version": "A5",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Favpo, an HR solution by ADDIE the Change Consulting Co.,Ltd., addresses the problem of inaccurate employee performance data and high costs of existing HR software, especially for SMEs. Their SaaS platform offers accurate, data-driven performance appraisals, KPI tracking, and competency development. Favpo targets S-Curve businesses in Thailand, projecting significant market share and revenue growth through a B2B SaaS model with multiple revenue streams. The team comprises experienced co-founders in HR, business analysis, and technology, supported by a strong network of corporate and marketing partners.",
+    "section_summaries": {
+      "problem": "The problem section highlights inaccurate and obscure employee performance data, leading to poor workforce planning and talent loss. SMEs lack quality performance data, and existing HRIS/ERP solutions are too costly. 95.7% of customers rely on inefficient Excel or paper-based systems, causing data duplication and inaccuracy.",
+      "solution": "Favpo offers a performance appraisal software that provides accurate, clear, and promptly available employee performance data, helping organizations save costs. The SaaS platform supports various evaluation forms (top-down, bottom-up, 360-degree), tracks KPI, Competency, Behavior, Motivation, Goal, and OKR, and generates diverse reports for individuals, departments, and the organization.",
+      "customer": "",
+      "market": "Favpo targets S-Curve businesses in Thailand, identifying a total addressable market (TAM) of THB 969 million, a serviceable available market (SAM) of THB 569 million, and a serviceable obtainable market (SOM) of THB 32 million, representing 5.63% of 3 S-Curve groups.",
+      "business_model": "Favpo operates on a B2B SaaS model with a minimum service fee per year. Revenue streams include SaaS subscriptions, on-demand/one-time sales, SaaS plus consulting, and recurring revenue. The forecast projects revenue growth from new and recurring customers, reaching THB 9.2 million by Y2026.",
+      "traction": "ADDIE the Change Consulting Co.,Ltd. started in 2012, received an innovation grant in 2018, and has managed over 200 development projects by 2023. The deck lists numerous client logos across various industries for evaluation, evaluation+solution, and measurement learning services.",
+      "competition": "",
+      "team": "The team consists of three co-founders: Miss Chaiyanut Anurat (CEO), an expert in business strategic consulting and talent management; Miss Pimpan Kantacom (COO), specializing in business analysis and project management; and Mr. Pornsak Tipyakard (CTO), with expertise in database design, application development, and programming.",
+      "financials_ask": "The financials section provides a 3-year forecast (2024-2026) for recurring, new, and total revenue, showing projected growth. It outlines the business model's revenue streams from new and recurring customers, but does not include an explicit funding ask."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 8,
+      "screenshot_count": 8,
+      "photo_count": 6,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 4,
+      "infographic_count": 9,
+      "text_box_card_count": 18,
+      "visual_heavy_page_count": 19,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the Favpo application UI, demonstrating its functionality and reporting capabilities. Several charts and graphs illustrate market size, financial forecasts, and performance metrics. Client logos and team photos provide strong social proof and a personal touch. Diagrams and infographics effectively explain the business model, marketing strategy, and customer journey.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'customer' section was omitted as there was no dedicated slide for customer personas or segments, only a photo collage labeled 'OUR PERSONA' on the market slide. The 9-box grid on P8 was counted as both a comparison matrix and a chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:59.848Z"
+}

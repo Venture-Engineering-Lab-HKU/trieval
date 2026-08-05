@@ -1,0 +1,1728 @@
+{
+  "generatedAt": "2026-08-02T21:27:26.288Z",
+  "sources": {
+    "aiJson": "/Users/harsimran/Documents/dev/HKU/vc-deck/trieval-desktop/full-results/full-162-pair-concurrency-20/ai-blind-162-pair-concurrency-20-run-results.json",
+    "humanCsv": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/sample_blind_review/blind-review-harsimran.csv",
+    "truthCsv": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/blind-review-official-v1/admin-pair-key.csv"
+  },
+  "population": {
+    "pairs": 162,
+    "decks": 324,
+    "tasks": 1458,
+    "rubricTasks": 1296,
+    "classificationTasks": 162
+  },
+  "execution": {
+    "wallTimeMs": 2271851,
+    "wallTimeMinutes": 37.86418333333334,
+    "tasksPerMinute": 38.506046391246606,
+    "providerDurationMs": 38181798,
+    "effectiveAverageConcurrency": 16.806471022967614,
+    "attempts": {
+      "maximum": 1,
+      "retriedTasks": 0,
+      "failedTasks": 0
+    },
+    "latencyMs": {
+      "all": {
+        "mean": 26187.79012345679,
+        "p50": 17301,
+        "p95": 98140,
+        "maximum": 272180
+      },
+      "rubric": {
+        "mean": 22263.246913580246,
+        "p50": 16756,
+        "p95": 52775,
+        "maximum": 186605
+      },
+      "classification": {
+        "mean": 57584.135802469136,
+        "p50": 24723,
+        "p95": 155690,
+        "maximum": 272180
+      }
+    },
+    "tokens": {
+      "input": 60070959,
+      "cachedInput": 19417088,
+      "output": 492807,
+      "total": 60563766,
+      "projectedFullRunInputAtSameMix": 60070959
+    }
+  },
+  "classification": {
+    "aiCorrect": 126,
+    "aiAccuracy": 0.7777777777777778,
+    "humanCorrect": 97,
+    "humanAccuracy": 0.5987654320987654,
+    "aiHumanAgreement": 0.6728395061728395,
+    "meanAiConfidence": 4.055555555555555,
+    "meanConfidenceWhenCorrect": 4.2063492063492065,
+    "meanConfidenceWhenIncorrect": 3.5277777777777777,
+    "pairs": [
+      {
+        "pairId": "P001",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P002",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P003",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P004",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P005",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P006",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P007",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P008",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P009",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P010",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P011",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P012",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P013",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P014",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P015",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P016",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P017",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P018",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P019",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P020",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P021",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P022",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P023",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P024",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P025",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P026",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P027",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P028",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P029",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P030",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P031",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P032",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P033",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P034",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P035",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P036",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P037",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P038",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P039",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P040",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P041",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P042",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P043",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P044",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P045",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P046",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P047",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P048",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P049",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P050",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P051",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P052",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P053",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P054",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P055",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P056",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P057",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P058",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P059",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P060",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P061",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 2,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P062",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P063",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P064",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P065",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P066",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P067",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P068",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P069",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P070",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P071",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P072",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P073",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P074",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P075",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P076",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P077",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P078",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P079",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P080",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P081",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P082",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P083",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P084",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P085",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P086",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P087",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P088",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P089",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P090",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P091",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P092",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P093",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P094",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P095",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P096",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P097",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P098",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P099",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P100",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P101",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P102",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P103",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P104",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P105",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P106",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P107",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P108",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P109",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P110",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P111",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P112",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P113",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P114",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P115",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P116",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P117",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P118",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P119",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P120",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P121",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P122",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P123",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P124",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P125",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P126",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P127",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P128",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P129",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P130",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P131",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P132",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P133",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P134",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P135",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P136",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P137",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P138",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P139",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P140",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P141",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P142",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P143",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P144",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P145",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P146",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P147",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P148",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P149",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P150",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P151",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P152",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P153",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P154",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P155",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P156",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P157",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P158",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P159",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P160",
+        "truth": "X",
+        "aiGuess": "Y",
+        "aiCorrect": false,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P161",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P162",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      }
+    ]
+  },
+  "scoreComparison": {
+    "informational": {
+      "deckComparisons": 324,
+      "aiMean": 4.256172839506172,
+      "humanMean": 4.929012345679013,
+      "meanAbsoluteDifference": 1.0679012345679013,
+      "exactAgreementRate": 0.25617283950617287,
+      "withinOneRate": 0.7222222222222222,
+      "pearsonCorrelation": 0.21803659100809497,
+      "meanActualA8MinusA5": 0.22839506172839505
+    },
+    "logical": {
+      "deckComparisons": 324,
+      "aiMean": 4.12037037037037,
+      "humanMean": 4.503086419753086,
+      "meanAbsoluteDifference": 0.9259259259259259,
+      "exactAgreementRate": 0.2777777777777778,
+      "withinOneRate": 0.8209876543209876,
+      "pearsonCorrelation": 0.20707786946698842,
+      "meanActualA8MinusA5": -0.006172839506172839
+    },
+    "presentational": {
+      "deckComparisons": 324,
+      "aiMean": 4.16358024691358,
+      "humanMean": 4.182098765432099,
+      "meanAbsoluteDifference": 1.1049382716049383,
+      "exactAgreementRate": 0.25925925925925924,
+      "withinOneRate": 0.7037037037037037,
+      "pearsonCorrelation": 0.37596811397466484,
+      "meanActualA8MinusA5": -0.018518518518518517
+    },
+    "overall": {
+      "deckComparisons": 324,
+      "aiMean": 3.712962962962963,
+      "humanMean": 4.416666666666667,
+      "meanAbsoluteDifference": 1.0740740740740742,
+      "exactAgreementRate": 0.28703703703703703,
+      "withinOneRate": 0.6975308641975309,
+      "pearsonCorrelation": 0.19811378761227008,
+      "meanActualA8MinusA5": -0.018518518518518517
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31223,
+  "deck": {
+    "key": "d40f54c3025cd2f8",
+    "cohort": "1",
+    "team_id": "13",
+    "team_name": "Hangles",
+    "version": "A8",
+    "file_title": "[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lkpenpitcha_-_assignment_8_013_hangles_09052021_1cpqpzjf4regdhcbgukklklto5ksvj3is.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Hangles",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "product"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1155,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Hangles is a resale fashion marketplace targeting Millennial and Gen Z women in Bangkok, aiming to create a circular and less wasteful fashion community. It addresses pain points for influencers (sellers) struggling with overflowing closets and inefficient social media selling, and for buyers facing online fraud and difficulty finding trusted secondhand items. Hangles offers a solution to make money from used fashion, promote sustainability, and simplify the buying/selling process with a full-service option. The business model includes a 5% service fee for self-managed sales and a 30% fee for an end-to-end service. The market is substantial, with secondhand fashion growing rapidly, and Hangles plans to capture a significant share through influencer marketing, partnerships, and events.",
+    "section_summaries": {
+      "problem": "Sellers (influencers) face bursting closets, lack time to sell, fear brand backlash, and find social media selling inefficient with low conversion. Buyers experience online fraud, difficulty finding specific items, and trust issues with secondhand clothes on social media.",
+      "solution": "Hangles is a resale fashion community that helps users make money from used fashion, promotes fashion circularity and sustainability, and makes it easy to discover affordable styles. It offers a full service including cleaning, photo-taking, and selling.",
+      "customer": "Targeted customers are Millennial and Gen Z women (18-27) in Bangkok. Sellers are influencers (10K+ followers, social media savvy, fashionable) with excess clothes from promotions. Buyers are middle-class girls who follow influencers, seek affordable fashion, and are social media savvy.",
+      "market": "The secondhand fashion market in Thailand is 5000 Million THB. Hangles aims to tap 0.2% in the 1st year (10 Million THB) and 8% within 3 years (400 Million THB). The secondhand market is growing 21 times faster than traditional retail and is projected to be 1.5 times the size of fast fashion by 2028.",
+      "business_model": "Hangles offers two models: a 5% service fee for 'Hangles Girls' who post and manage sales themselves, and a 30% fee for 'Busy Girls' who opt for an end-to-end service including cleaning, photo-taking, and selling.",
+      "traction": "Market adoption strategies include leveraging fashion influencers on TikTok and Twitter, forming partnerships with IG brands, Thai designers, mass brands (Zara, H&M), and sustainable brands, and organizing events like flea markets and sustainable events.",
+      "competition": "Competitors are categorized by commission (affordable vs. high) and product focus (general vs. targeted). General marketplaces include Lazada, Shopee, Instagram, Facebook, Amazon, eBay, Kaidee. Targeted luxury resale platforms include SAISOM, KATE, Poshmark, ThredUp, Reebonz, Refash. Hangles positions itself as secure and niche for mid-range fashion.",
+      "team": "The team consists of Looknum (CEO, entrepreneurship & business background), Noon (CMO, plenty of influencer connections), and Benz (CTO, various experience in tech and data science).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 12,
+      "photo_count": 12,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots (12) demonstrating both seller and buyer features, from product listing to checkout and sales management. It includes two comparison matrices to highlight competitive differentiation and market positioning, along with two charts illustrating market size and growth. Photos of team members, customer archetypes, and the service process (packing, sending, relaxing) effectively convey the product and business model.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Brand logos on page 4 are counted as one group under photo_count. Market size circles on page 10 are counted as one chart_graph_count. Customer journey diagrams are counted as diagram_flow_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:00.164Z"
+}

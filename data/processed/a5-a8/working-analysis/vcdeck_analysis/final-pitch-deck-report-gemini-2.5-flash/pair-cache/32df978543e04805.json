@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14395,
+  "pair_key": "32df978543e04805",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for Lenkila represents a substantial expansion and refinement compared to A5. The deck grew significantly from 13 to 22 pages and more than doubled in word count from 750 to 2200 words. A8 introduced explicit content for previously empty 'customer' and 'competition' sections, providing a more comprehensive view of the business. It also deepened the problem statement by including the impact of COVID-19 and detailed the solution as a marketplace with specific app functionalities. Furthermore, the 'financials_ask' section evolved to include a detailed fundraising strategy, moving beyond just financial projections.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 expanded to include \"poor asset utilization,\" \"inefficient 'pitch hire' management,\" and explicitly mentioned the exacerbating effect of \"COVID-19,\" providing a more current and detailed context.",
+      "solution": "A8 reframed the solution as a \"marketplace\" connecting stadiums and enthusiasts via \"mobile and web applications,\" detailing features like exclusive events and QR/card payments, and emphasizing support for academies and sports groups, making it more specific than A5's general offerings.",
+      "customer": "This section, which was empty in A5, was fully developed in A8 to clearly define the two-sided market: sports stadiums seeking revenue and sports players/managers desiring participants and event organization.",
+      "market": "A8 retained the core market size figures but added more granular detail by specifying market shares within \"Bangkok\" for both football and badminton.",
+      "business_model": "A8 clarified the revenue model by specifying the \"5% online transaction fee from stadiums\" and detailing that the \"25-30% commission fee\" comes from \"free/unwanted resources (off-peak bookings),\" providing more precision than A5.",
+      "traction": "A8 updated the number of new users from 250 to \"~400\" and added \"positive customer feedback,\" indicating slightly improved metrics and qualitative validation.",
+      "competition": "This section, empty in A5, was fully introduced in A8, listing specific competitors (Jongnow, Golfdigg, Matchday) and outlining Lenkila's differentiation through comprehensive features, community focus, and an automatic ERP.",
+      "team": "A8 added the founding year of J.L.E. Digital, Co. Ltd. (2018) and specified the team members' academic backgrounds (Computer Engineering and Economics), providing more foundational details than A5.",
+      "financials_ask": "A8 significantly expanded this section by detailing a comprehensive \"fundraising strategy\" that includes bootstrapping for pre-seed, seeking government funding (DEPA), and targeting angel VCs for the seed round, which was absent in A5's focus solely on financial projections."
+    },
+    "visual_change_summary": "The A8 deck saw a substantial increase in visual elements, growing from 13 to 22 pages. It introduced 2 comparison matrices and doubled the number of screenshots from 5 to 10. Diagram and flow counts increased from 2 to 5, and text box/card counts surged from 1 to 8, indicating a more structured and visually guided presentation of information. Conversely, the number of infographics decreased from 4 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:49.726Z"
+}

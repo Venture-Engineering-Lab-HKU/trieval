@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38468,
+  "deck": {
+    "key": "2fccb0481cbf48bb",
+    "cohort": "4",
+    "team_id": "37",
+    "team_name": "PairCare",
+    "version": "A8",
+    "file_title": "A8_037_PairCare_103123 (2).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_037_paircare_103123_2_1gsgiwwz0nhdfisliiqpr8csdd6m4-smg.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PairCare",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PairCare is a premium caregiving platform addressing the growing need for elderly care in Asia, particularly Thailand, where a significant percentage of the elderly require long-term care and have chronic conditions. The platform aims to solve pain points for both care seekers (difficulty finding trusted, qualified caregivers, high turnover) and caregivers (exhaustion, low compensation). PairCare offers a solution with high-quality, personalized care, comprehensive caregiver screening and training, fair compensation, and digital tools. It differentiates itself through medical school partnerships, robust patient records, and a focus on premium service, targeting high-income families. The business model includes matching fees for care seekers and platform fees for caregivers, with additional services available. Go-to-market strategies involve online platforms and offline connections for both segments, with fundraising through personal connections, competitions, and angel investors. The team comprises individuals with experience in healthcare, business, marketing, technology, and product design.",
+    "section_summaries": {
+      "problem": "The problem highlights the aging population in Asia, with a significant percentage of elderly requiring long-term care and having chronic medical conditions. Care seekers face challenges finding trusted, qualified caregivers and high turnover rates, while family members feel guilty. Caregivers experience exhaustion, low compensation, and seek better opportunities.",
+      "solution": "PairCare offers a premium caregiving platform providing high-quality, personalized care to high-income families in Thailand. It carefully screens and trains caregivers, offering fair compensation, better career opportunities, and digital tools to ease their tasks. Key features include a centralized data hub, patient record tracking, tailored care plans, flexible scheduling, and 24/7 customer support, demonstrated with a mobile app prototype.",
+      "customer": "The deck identifies two main customer segments: high-income families in Thailand (care seekers) with elderly or disabled members needing high-quality care, and experienced nurses, nurse aids, and caregivers seeking better working conditions and compensation.",
+      "market": "The market size for care seekers in Thailand is estimated at 360,000 people in 2022 (SOM), representing 10% of high-purchasing power seniors, with a potential value of 5.4 Billion Baht. For caregivers, the SOM is 90,000 people in 2020, generating 4.5 million baht per month in home service fees.",
+      "business_model": "PairCare operates with two business models: for care seekers, a 15,000 THB one-time matching fee and extra services like progression notes and online/onsite nurse consulting (500-1000 THB/month); for caregivers, a 500 THB/month platform fee.",
+      "traction": "The go-to-market strategy for care seekers involves utilizing Facebook and Google Search visibility, along with offline workshops, referral programs, customer review campaigns, social media ads, and medical influencers. For caregivers, it focuses on offline connections, cooperation with nurse aid schools, referral programs, and social media advertising.",
+      "competition": "Existing caregiving platforms in Thailand often lack a focus on premium care, rigorous screening, or specific services. PairCare differentiates itself through trust from medical school partners, robust patient records, client reviews, and consistent customer flow for caregivers. A competitive landscape analysis table and a 2x2 market positioning matrix show PairCare as a premium, high-accessibility option compared to competitors.",
+      "team": "The 'Paircare Hunting Team' consists of five members: Preeyaporn Rojpatanasathaporn (CEO, Physical Therapy, MBA), Si Thu Maung (COO, International Business, MBA), Thalerngsak Sangpech (CMO, Marketing, 8 years in digital marketing), Min Myat Swan (CTO, 3 years in digital technology), and Nannapass Phiboonwittayaruk (Product Design Director, Communication Design, MBA, 5+ years in Product Design).",
+      "financials_ask": "The fundraising strategy includes leveraging personal connections (friends, family, colleagues, professors, classmates, LinkedIn, AngelList), participating in startup competitions for cash prizes and exposure, and attracting angel investors who seek strong teams, significant market opportunities, and competitive advantages, which PairCare aims to align with."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 8,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 3,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck effectively uses a mix of visuals, including a line chart to illustrate market trends, diagrams for market sizing (TAM, SAM, SOM), and a competitive matrix for market positioning. Screenshots of existing platforms and a mobile app prototype provide concrete examples. Infographics are used to detail pain points and features, while team photos add a personal touch. The overall visual design is clean and professional, supporting the premium brand image.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Business model pricing structures on page 19 were counted as data tables due to their clear tabular presentation of services and prices. Feature lists with icons were counted as infographics or text box cards depending on their visual complexity and layout."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:21:13.243Z"
+}

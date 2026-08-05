@@ -1,0 +1,223 @@
+Whale-ness
+Application
+
+What is Whale-ness Application?
+Each year, there are around 41 Million People Die from Non-Communicable Diseases or NCDs
+globally.
+And the important way to control NCDs is to focus on reducing the risk factors associated with them
+for our people.
+We are Whale-ness Application, who intend to be the personal health advisor to give the proper
+health advices to our users based on their actual health status and possible risk of NCDs.
+
+Assignment 5
+Upload your assignment on EdX Platform on Sunday, before 11:59 p.m. Thai time. (Hard Deadline) Please name your file
+Assignment number_teamID_teamname_MMDDYY(eg.A5_001_ABCD_081521)
+The pitching video should be within 5 minutes (This is a very strict time limit. Any pitching videos longer than 5 minutes will
+not be reviewed! Please plan your deck and scripts properly)
+In your pitching deck, you should have:
+1. Please have an executive summary part explaining your business idea in a concise but appealing way.
+2. Describe the market needs in a very empathetic way and illustrates with example to show the needs are real and the pain
+is awful.
+3. Please describe your solutions and the unique value proposed to customers.
+3. Please calculate your total addressable market using bottom-up ways. Please add market trends to see if the market is
+promising. Add references if you use the secondary market data
+4. Please describe your beachhead market with customer personas to explain where you are going to land your business.
+5. Please explain your salesstrategy (revenue models, channels to customers) with a description of the decision unit analysis.
+6. Please project how your business will grow in the next 3 years.
+7. Please introduce your team to show your firm's growth potential.
+The pitching deckneeds to be written in English, as the reviewers are pure English speakers in the Stanford network. Pictures
+and Tables are favored but they need to have a purpose whythey are there. Decorative pictures or charts are not
+favored.Thepitch deckwill be submitted in the format of pdf, so please remove animations.
+3
+
+Assignment 5
+Executive summary
+One of the most important problems every countries would like to solve worldwide is the Noncommunicable Diseases, or so
+called the NCDs. They are the number one cause of death of human and kill 41 million people each year. This number is
+equivalent to 71% of all deaths globally. The main types of NCD are Heart Attack, Stroke, Cancers and Diabetes.
+W-H-O said that the important way to control NCDs is to focus on reducing the risk factors associated with them. High impact
+essential NCD interventions can be delivered through a primary health care approach to strengthen early detection and
+timely treatment.
+In fact, NCDs are the result of a combination of genetic, physiological, environmental and behavioral factors. That means, we
+can reduce the risk of these severe diseases by understanding our health status correctly and adjusting our behaviors
+properly.
+We are Whale-ness Application, who intend to be your personal health advisor. Our goal for this project is to create a Whale-
+ness Healthy Cycle for our people with 4 steps.
+Collect and Analyze health data. Predict the risk of diseases. Adjust behaviors with health advices. And continuous monitoring
+health status.
+Without a good health, we will not be able to have a happy life. We are confident that, our application can be a good part to
+help our people to have a happy and healthy life, which will give them many possibilities to do anything they wish in their
+lives.
+4
+
+Assignment 5
+VDO Link:
+https://1drv.ms/v/s!AoKdZWy5uXgztuQb2Y2KAszVER5Ccw?e=PUI1CB
+5
+
+Whale-ness
+YOUR HEALTH in YOUR HAND
+
+Data from World Health Organization; www.who.int
+41 Million peopledied
+each year from
+NCDs worldwide.
+And>40 people died
+each hour in Thailand.
+Cardiovascular diseases (17.9 million), cancers (9.3 million),
+respiratory diseases (4.1 million), and diabetes (1.5 million).
+
+Have you ever encountered these problems?
+Difficult to READ.
+and understand the result.
+Difficult to FIND.
+results from past years
+to compare .
+Difficult to LIVE.
+don’t know how to behave.
+Problem
+when you received your health checkup result.
+
+Application to interpret & collect all health data
+with OCR & AI Technology.
+Easy to READ.
+show result in graphical
+compareto older data and limit.
+Easy to USE.
+just take a photo of the result,
+all data will be collected.
+Easy to LIVE.
+with your personal
+AI health assistant.
+Solution
+OCR = Optical Character Recognition
+
+Application Dashboard
+Login
+Collect
+Health Behaviors
+Scan
+Health Result
+Get Data
+Health
+Dashboard
+
+Whale-ness Healthy Cycle
+Collect & Analyze
+Health Data
+Adjust
+Health Behavior
+Continuous
+Monitoring
+Predict the Risk
+of Diseases
+
+Business Model
+B2C: Free for use to create customer base.
+Free for useSell healthcare
+Packages
+(10-15%margin)
+Promote
+in hospitals
+
+Sell big lot
+healthcare packages
+(10-15% margin)
+Business Model
+B2B: Sell big lot healthcare packages to Corporates.
+Employees
+can use free
+Give health
+dashboard
+
+Market Size
+based on “Thailand’s mice industry report; Medical Hub".Thailand Convention & Exhibition Bureau, 2018
+THAILAND’s estimated total Healthcare market value;
+Data from the National Statistical Office Surveyed in year 2011
+360
+billion THB
+=
+Total
+Healthcare
+12.8
+billion THB
+=
+Companies
+with >100
+Employees
+130
+million THB
+=
+Early
+Adopters
+based on data in Office of Small and Medium Enterprises Promotion, 2019
+1300
+million THB
+=
+MEs in
+BKK + Surr.
+*within 5 years
+
+FinancialProjection
+0
+10,000
+20,000
+30,000
+40,000
+50,000
+60,000
+70,000
+1st Year2nd Year3rd Year4th Year5th Year
+Active Users
+Active Users
+0
+20,000
+40,000
+60,000
+80,000
+100,000
+120,000
+140,000
+1st Year2nd Year3rd Year4th Year5th Year
+Revenue x1,000 THB
+Revenue x1,000 THB
+From 650 Companies x 100 EmployeesRevenue = 2,000 THB x Employees
+Average package price = 2,000 THBWith Margin 10%-15%
+0.3%
+10%
+
+Competition in Thailand
+Universal Use
+with any Hospital
+With OCR + AI
+Direct for each Hospital
+Without OCR + AI
+With  AI
+
+Team
+Parntep Phiwdamnin
+CEO & Co-founder
+B.Eng. (Mechanical)
+Chokchai Pongadisak
+COO & Co-founder
+MBA.
+B.Eng. (Mechanical)
+SittichaiHurakit
+CTO
+MITT (Information Technology)
+B.B.A. (Management)
+WarunrattWutthikul
+Medical Advisor
+Bachelor of science
+in Medical technology
+Nongkhae
+Hospital
+Pabhavej
+Hospital
+
+...THANK YOU...
+Join us !!!
+www.whale-ness.com
+
+20
+THANK YOU

@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "run_id": "initial-smoke",
+  "generated_at": "2026-07-25T17:07:49.492Z",
+  "budget_usd_per_provider": 4,
+  "input_character_cap": 12000,
+  "selected_configs": [
+    {
+      "id": "gemini-3.5-flash",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "keyEnv": "GEMINI_API_KEY",
+      "inputUsdPerMillion": 1.5,
+      "outputUsdPerMillion": 9,
+      "maxOutputTokens": 900,
+      "credential_configured": true
+    },
+    {
+      "id": "gpt-5.6-terra-medium",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "reasoningEffort": "medium",
+      "keyEnv": "OPENAI_API_KEY",
+      "inputUsdPerMillion": 2.5,
+      "outputUsdPerMillion": 15,
+      "maxOutputTokens": 1200,
+      "credential_configured": true
+    },
+    {
+      "id": "claude-sonnet-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "inputUsdPerMillion": 2,
+      "outputUsdPerMillion": 10,
+      "maxOutputTokens": 900,
+      "credential_configured": false
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "inputUsdPerMillion": 0.435,
+      "outputUsdPerMillion": 0.87,
+      "maxOutputTokens": 900,
+      "credential_configured": true
+    },
+    {
+      "id": "inkling-64k-medium",
+      "provider": "tinker",
+      "model": "thinkingmachines/Inkling",
+      "reasoningEffort": "medium",
+      "keyEnv": "TINKER_API_KEY",
+      "inputUsdPerMillion": 1.87,
+      "outputUsdPerMillion": 4.68,
+      "maxOutputTokens": 900,
+      "credential_configured": false
+    }
+  ],
+  "judge_types": [
+    {
+      "id": "judge_expert",
+      "label": "Expert",
+      "profile": "A venture investment partner with 15 years of early-stage deal evaluation and domain diligence experience.",
+      "method": "Apply a demanding evidence standard, distinguish claims from proof, and account for execution and downside risk."
+    },
+    {
+      "id": "judge_peer",
+      "label": "Peer",
+      "profile": "An experienced startup founder and operator who has raised capital and reviewed peer pitch decks.",
+      "method": "Balance investor readiness with practical empathy for early-stage uncertainty and operating constraints."
+    },
+    {
+      "id": "judge_crowd",
+      "label": "Crowd",
+      "profile": "An educated general audience member without professional venture-capital or domain-specialist training.",
+      "method": "Prioritize understandable communication, credibility, relevance, and whether the evidence is convincing to a non-specialist."
+    }
+  ],
+  "deck_count": 1,
+  "condition_count": 15,
+  "conditions": [
+    {
+      "id": "gemini-3.5-flash__01-snappink__expert__repeat-1",
+      "config_id": "gemini-3.5-flash",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    },
+    {
+      "id": "gemini-3.5-flash__01-snappink__peer__repeat-1",
+      "config_id": "gemini-3.5-flash",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "peer",
+      "repeat": 1
+    },
+    {
+      "id": "gemini-3.5-flash__01-snappink__crowd__repeat-1",
+      "config_id": "gemini-3.5-flash",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "crowd",
+      "repeat": 1
+    },
+    {
+      "id": "gpt-5.6-terra-medium__01-snappink__expert__repeat-1",
+      "config_id": "gpt-5.6-terra-medium",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    },
+    {
+      "id": "gpt-5.6-terra-medium__01-snappink__peer__repeat-1",
+      "config_id": "gpt-5.6-terra-medium",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "peer",
+      "repeat": 1
+    },
+    {
+      "id": "gpt-5.6-terra-medium__01-snappink__crowd__repeat-1",
+      "config_id": "gpt-5.6-terra-medium",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "crowd",
+      "repeat": 1
+    },
+    {
+      "id": "claude-sonnet-5__01-snappink__expert__repeat-1",
+      "config_id": "claude-sonnet-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    },
+    {
+      "id": "claude-sonnet-5__01-snappink__peer__repeat-1",
+      "config_id": "claude-sonnet-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "peer",
+      "repeat": 1
+    },
+    {
+      "id": "claude-sonnet-5__01-snappink__crowd__repeat-1",
+      "config_id": "claude-sonnet-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "crowd",
+      "repeat": 1
+    },
+    {
+      "id": "deepseek-v4-pro__01-snappink__expert__repeat-1",
+      "config_id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    },
+    {
+      "id": "deepseek-v4-pro__01-snappink__peer__repeat-1",
+      "config_id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "peer",
+      "repeat": 1
+    },
+    {
+      "id": "deepseek-v4-pro__01-snappink__crowd__repeat-1",
+      "config_id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "crowd",
+      "repeat": 1
+    },
+    {
+      "id": "inkling-64k-medium__01-snappink__expert__repeat-1",
+      "config_id": "inkling-64k-medium",
+      "provider": "tinker",
+      "model": "thinkingmachines/Inkling",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    },
+    {
+      "id": "inkling-64k-medium__01-snappink__peer__repeat-1",
+      "config_id": "inkling-64k-medium",
+      "provider": "tinker",
+      "model": "thinkingmachines/Inkling",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "peer",
+      "repeat": 1
+    },
+    {
+      "id": "inkling-64k-medium__01-snappink__crowd__repeat-1",
+      "config_id": "inkling-64k-medium",
+      "provider": "tinker",
+      "model": "thinkingmachines/Inkling",
+      "reasoning_effort": "medium",
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "crowd",
+      "repeat": 1
+    }
+  ]
+}

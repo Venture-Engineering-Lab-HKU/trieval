@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 6878,
+  "pair_key": "5b29de0b800be42b",
+  "analysis": {
+    "overall_change_summary": "The provided dataset for Tambaan.co (Cohort 4, Team 55) contains empty section and total records for both the A5 and A8 pitch decks. The A5 deck is associated with the file \"A5_055_Tambaan.co_100823.pdf\" but contains no coded slide or section details. Similarly, the A8 deck, represented by the file \"A8_055_Tambaan.co_102923 - Pitch Desk.pdf\", also lacks any coded sections or totals. Because both datasets are entirely empty, a factual comparison of content, structure, or slide counts cannot be performed. Consequently, no additions, removals, or modifications can be identified between the two submission stages. The analysis is limited strictly to the metadata of the files, which shows a progression in dates from October 8, 2023, to October 29, 2023.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "No visual elements such as tables, charts, screenshots, photos, diagrams, infographics, or cards were documented in the provided input for either deck. As a result, a visual comparison between the A5 and A8 presentations is not possible. The lack of visual data prevents any assessment of design or layout modifications.",
+    "material_change_level": "none",
+    "manual_review_flags": [
+      "A5 dataset is empty",
+      "A8 dataset is empty"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:37:06.649Z"
+}

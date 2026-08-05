@@ -1,0 +1,202 @@
+{
+  "definitions": {
+    "central_score": "Median of the nine successful evaluations for a model/deck/rubric.",
+    "rubric_median_range": "Highest rubric median minus lowest rubric median for the same model and deck.",
+    "low_middle_high": "Count of the five rubric medians below 50, from 50 through 64, and 65 or above.",
+    "median_evaluation_range": "Median of the nine individual evaluation ranges; each range is that evaluation’s highest rubric score minus its lowest rubric score."
+  },
+  "model_summary": [
+    {
+      "model": "GPT Terra",
+      "successful_evaluations": 63,
+      "excluded_failed_attempts": 0,
+      "median_evaluation_range": 25,
+      "min_evaluation_range": 15,
+      "max_evaluation_range": 38,
+      "compressed_under_10": 0,
+      "moderate_10_to_19_9": 9,
+      "differentiated_20_plus": 54
+    },
+    {
+      "model": "Gemini",
+      "successful_evaluations": 63,
+      "excluded_failed_attempts": 3,
+      "median_evaluation_range": 25,
+      "min_evaluation_range": 8,
+      "max_evaluation_range": 45,
+      "compressed_under_10": 1,
+      "moderate_10_to_19_9": 10,
+      "differentiated_20_plus": 52
+    }
+  ],
+  "cross_model_summary": {
+    "deck_rubric_comparisons": 35,
+    "gemini_higher": 30,
+    "gpt_higher": 4,
+    "ties": 1,
+    "gap_under_5": 10,
+    "gap_5_to_9_9": 13,
+    "gap_10_plus": 12,
+    "median_absolute_gap": 8,
+    "maximum_absolute_gap": 31,
+    "rubric_band_disagreements": 23,
+    "paired_score_comparisons": 315,
+    "paired_gemini_higher": 258,
+    "paired_gpt_higher": 46,
+    "paired_ties": 11,
+    "paired_pass_fail_disagreements": 92,
+    "paired_median_absolute_gap": 7,
+    "deck_profile_spread": {
+      "GPT Terra": {
+        "median": 24,
+        "min": 19,
+        "max": 36,
+        "rubric_pairs_10_plus": 39,
+        "rubric_pairs_20_plus": 12
+      },
+      "Gemini": {
+        "median": 30,
+        "min": 13,
+        "max": 40,
+        "rubric_pairs_10_plus": 40,
+        "rubric_pairs_20_plus": 16
+      }
+    },
+    "median_band_mix": {
+      "GPT Terra": {
+        "low": 17,
+        "middle": 15,
+        "high": 3
+      },
+      "Gemini": {
+        "low": 5,
+        "middle": 16,
+        "high": 14
+      }
+    }
+  },
+  "deck_gap_summary": [
+    {
+      "deck_id": "01-snappink",
+      "deck": "SnapPink",
+      "median_absolute_model_gap": 10,
+      "largest_absolute_model_gap": 15,
+      "gemini_higher": 5,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 5
+    },
+    {
+      "deck_id": "02-beautybestfriends",
+      "deck": "BeautyBestFriends",
+      "median_absolute_model_gap": 8,
+      "largest_absolute_model_gap": 13,
+      "gemini_higher": 4,
+      "gpt_higher": 1,
+      "ties": 0,
+      "rubric_band_disagreements": 4
+    },
+    {
+      "deck_id": "03-bio-ink-co-ltd",
+      "deck": "Bio ink Co.,Ltd.",
+      "median_absolute_model_gap": 3,
+      "largest_absolute_model_gap": 9,
+      "gemini_higher": 3,
+      "gpt_higher": 2,
+      "ties": 0,
+      "rubric_band_disagreements": 2
+    },
+    {
+      "deck_id": "04-osseolabs",
+      "deck": "OsseoLabs",
+      "median_absolute_model_gap": 17,
+      "largest_absolute_model_gap": 31,
+      "gemini_higher": 5,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 4
+    },
+    {
+      "deck_id": "05-futurefund",
+      "deck": "FutureFund",
+      "median_absolute_model_gap": 10,
+      "largest_absolute_model_gap": 12,
+      "gemini_higher": 5,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 3
+    },
+    {
+      "deck_id": "06-swoop-buddy",
+      "deck": "Swoop Buddy",
+      "median_absolute_model_gap": 4,
+      "largest_absolute_model_gap": 7,
+      "gemini_higher": 4,
+      "gpt_higher": 0,
+      "ties": 1,
+      "rubric_band_disagreements": 3
+    },
+    {
+      "deck_id": "07-wake-up-waste",
+      "deck": "Wake Up Waste",
+      "median_absolute_model_gap": 6,
+      "largest_absolute_model_gap": 12,
+      "gemini_higher": 4,
+      "gpt_higher": 1,
+      "ties": 0,
+      "rubric_band_disagreements": 2
+    }
+  ],
+  "rubric_gap_summary": [
+    {
+      "rubric_id": "investor_readiness",
+      "rubric": "Investor readiness",
+      "median_absolute_model_gap": 9,
+      "largest_absolute_model_gap": 15,
+      "gemini_higher": 3,
+      "gpt_higher": 3,
+      "ties": 1,
+      "rubric_band_disagreements": 4
+    },
+    {
+      "rubric_id": "evidence_traction",
+      "rubric": "Evidence & traction",
+      "median_absolute_model_gap": 10,
+      "largest_absolute_model_gap": 31,
+      "gemini_higher": 7,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 3
+    },
+    {
+      "rubric_id": "narrative_emotion",
+      "rubric": "Narrative & emotion",
+      "median_absolute_model_gap": 7,
+      "largest_absolute_model_gap": 9,
+      "gemini_higher": 7,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 4
+    },
+    {
+      "rubric_id": "risk_execution",
+      "rubric": "Risk & execution",
+      "median_absolute_model_gap": 8,
+      "largest_absolute_model_gap": 18,
+      "gemini_higher": 7,
+      "gpt_higher": 0,
+      "ties": 0,
+      "rubric_band_disagreements": 6
+    },
+    {
+      "rubric_id": "visual_deck_quality",
+      "rubric": "Visual deck quality",
+      "median_absolute_model_gap": 8,
+      "largest_absolute_model_gap": 17,
+      "gemini_higher": 6,
+      "gpt_higher": 1,
+      "ties": 0,
+      "rubric_band_disagreements": 6
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40276,
+  "deck": {
+    "key": "c2d0170187f92350",
+    "cohort": "4",
+    "team_id": "8",
+    "team_name": "Blue Oak",
+    "version": "A8",
+    "file_title": "A8_008_Blue Oak_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_008_blue_oak_103123_1rshbuye-uvnlf5nnnu68cvaj2git9muf.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Blue Oak",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Blue Oak addresses the pain point of elderly falling at home without immediate help, and the lack of health tracking. Existing solutions like wearables and cameras are rejected due to privacy concerns or non-compliance. Blue Oak offers a floor vibration-sensing IoT device for fall detection, distress calls via floor taps, and health tracking through footstep analysis. Their core technology provides clean data for superior AI, creating a competitive moat. They target residential management firms, hospitals, nursing homes, and households, with business models including monthly subscriptions or device sales plus a monthly fee. The team has strong experience in analog circuit design, data analytics, and IoT business development, and is seeking a seed/pre-A round of $800K.",
+    "section_summaries": {
+      "problem": "Elderly falling at home without help causes pain and fear, and existing solutions (wearables, cameras) face rejection due to privacy concerns or non-compliance, leading to a market gap. Previous attempts to use floor vibration data failed due to hardware flaws and noisy data.",
+      "solution": "Blue Oak's innovative hardware design captures clean floor vibration data for high-performance AI fall detection. Their IoT device detects falls, interprets floor taps as distress calls, and tracks health status by analyzing footsteps to prescreen for mobility-related pathologies. This vibration-sensing technology offers advantages over wearables, cameras, and radar by being always in use, privacy-friendly, and free from signal interference.",
+      "customer": "Blue Oak is targeting Residential Management Firms, Hospitals & Nursing Homes, and direct Households. Personas include Household Buyers, Hospital Buyers, and Nursing Home Buyers, reflecting different market entry points.",
+      "market": "The falls problem is growing with an aging population, projected to reach 2.1 billion elderly by 2050. The fall prevention and detection market is experiencing 39.8% annual growth. Blue Oak identifies a large and growing global market for home health tech ($6.4 billion) with a fragmented industry.",
+      "business_model": "Blue Oak offers two recurring revenue models: a Monthly Subscription at USD 100/month, ideal for Nursing Homes and Long-Stay Wellness Centers; and a Device Sales + Monthly Fee model at USD 200 for device sales plus USD 12/month, suitable for Property Development Firms, Short-Stay Wellness Centers, and Households.",
+      "traction": "Blue Oak has tested 170+ electronic configurations, integrated with 10 security service firms, collected 1,000+ simulated fall event data, and tested 8 floor structure types. They have 50+ B2C waitlist sign-ups, 300+ B2B leads, 1 patent pending, and 11 pilot sites. They have partnerships with universities, medical institutions, medical solutions providers, and security/IoT firms, and have received multiple awards and grants.",
+      "competition": "Existing solutions like wearables, cameras, and radar have issues with compliance, privacy, or signal interference. Blue Oak's vibration tech overcomes these by being always in use, privacy-friendly, and free from regulation issues. Their core tech provides superior data capturing compared to existing vibration tech, leading to industry-leading AI.",
+      "team": "The founding team comprises Pat Lee (CEO, 10+ years in operations, ML, marketing), Kunanon Kittipute (CTO, D.Eng. in vibration systems, 20 years in analog circuit design), and Somboon Chiewcharnpipat (COO, MBA, 15+ years in data analysis & finance). Advisors include experts in manufacturing, product design, risk management, medicine, and IoT business development.",
+      "financials_ask": "Blue Oak is seeking a seed/pre-A round of $800K to perfect their technology and launch 500 products in Thailand. The investment will be used for IP filings, scaling operations and service maintenance, production, and sales & marketing. They plan to complete this round by Q1 2024 and raise a Series A by 2026."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 16,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 5,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos including customer scenarios, team headshots, and an award ceremony. Key visuals include a market growth bar chart, a comparison matrix highlighting the advantages of vibration tech, and several infographics detailing problem/solution, unfair advantages, and traction metrics. Diagrams illustrate the fall detection process and the data capturing system. The product is shown as a white IoT device in a home setting.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The comparison on P10 is counted as a comparison matrix. P6 is counted as a chart. P7, P14, P15, P17, P24 are counted as infographics due to their combined use of icons, text, and layout to explain concepts. P11 and P16 contain distinct text boxes, counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:32.144Z"
+}

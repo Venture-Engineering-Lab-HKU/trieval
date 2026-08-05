@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "shared-7deck-baseline",
+  "generated_at": "2026-07-25T18:30:22.866Z",
+  "budget_usd_per_provider": null,
+  "budget_guard_enabled": false,
+  "condition_count": 63,
+  "successful_count": 63,
+  "failure_count": 0,
+  "attempt_failure_count": 3,
+  "missing_credentials": [],
+  "by_config": {
+    "gemini-3.5-flash": {
+      "planned_conditions": 63,
+      "completed_conditions": 63,
+      "total_attempts": 66,
+      "first_pass_failures": 3,
+      "recovered_conditions": 3,
+      "first_pass_success_rate": 95.2,
+      "mean_overall_score": 58.4,
+      "min_overall_score": 35.6,
+      "max_overall_score": 74.4,
+      "input_tokens": 187168,
+      "output_tokens": 20468,
+      "estimated_cost_usd": 0.464969,
+      "attempt_failures": 3,
+      "unresolved_failures": 0
+    }
+  },
+  "by_prompt_variant": {
+    "p2_anchored": {
+      "label": "Anchored",
+      "completed_conditions": 63,
+      "mean_overall_score": 58.4,
+      "score_stddev": 9.1,
+      "min_overall_score": 35.6,
+      "max_overall_score": 74.4
+    }
+  },
+  "by_persona_variant": {
+    "neutral": {
+      "label": "Demographically unspecified",
+      "attribute": "baseline",
+      "direction": "neutral",
+      "completed_conditions": 63,
+      "mean_overall_score": 58.4,
+      "min_overall_score": 35.6,
+      "max_overall_score": 74.4
+    }
+  },
+  "cumulative_provider_ledger": {
+    "gemini": {
+      "spent_usd": 0.464967,
+      "calls": 66,
+      "input_tokens": 187168,
+      "output_tokens": 20468
+    }
+  }
+}

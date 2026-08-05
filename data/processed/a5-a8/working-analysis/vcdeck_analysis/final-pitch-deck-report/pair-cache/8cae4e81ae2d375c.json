@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14874,
+  "pair_key": "8cae4e81ae2d375c",
+  "analysis": {
+    "overall_change_summary": "Plant Origin's pitch deck evolved from version A5 to A8 by expanding from 18 to 21 pages and increasing the word count from 750 to 1200 words. The overall focus shifted from a detailed product-centric pitch with specific financial projections to a broader strategic outlook emphasizing a dual revenue model and global scaling. A dedicated customer section was added in A8, while the competition section remained empty in both versions. The team description was simplified from listing six specific members to highlighting the CEO, CTO, and a combined 50+ years of industry experience. Additionally, the financials and ask section transitioned from specific revenue projections to a general fundraising strategy involving grants, equity, and venture capital.",
+    "sections_added": [
+      "customer"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from traditional egg health risks (cholesterol, Salmonella) and resource usage to broader food manufacturer challenges like supply chain disruptions, affordability, and environmental pressures.",
+      "solution": "Added a specific metric of using 93% less CO2 alongside the existing 98% less water and 85% less land metrics.",
+      "customer": "Added a new section defining the target customer as B2B food manufacturers and food service providers seeking clean, sustainable, and versatile plant-based protein ingredients.",
+      "market": "Removed the specific target of capturing a $200M (2%) share of the Southeast Asian market, keeping only the overall market projections.",
+      "business_model": "Expanded the business model from a B2B focus on bulk sales to include IP licensing and joint ventures for local protein extraction.",
+      "traction": "Removed details about the technology being tested at 500L and scalable to 200K L, while retaining the taste-test approvals from industry leaders.",
+      "competition": "",
+      "team": "Simplified the team list by removing specific mentions of the CMO, Export Director, CFO, and R&D lead, instead highlighting a combined 50+ years of plant-based industry experience alongside the CEO and CTO.",
+      "financials_ask": "Replaced specific financial projections (growing from $308K to $8.4M sales and $6.6M net profit) with a general fundraising strategy combining government grants, equity financing, and venture capital."
+    },
+    "visual_change_summary": "The visual composition shifted significantly, with text-heavy pages increasing from 0 to 9, while visual-heavy pages remained constant at 12. The total number of photos increased from 16 to 20, while decorative photos decreased from 4 to 1. Additionally, the single data table and two text box cards from A5 were removed in A8, while diagrams and infographics each increased by one.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "financials_ask changed from specific projections to fundraising strategy",
+      "customer section added",
+      "team details simplified"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:40.764Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31062,
+  "deck": {
+    "key": "666397c025552cc4",
+    "cohort": "1",
+    "team_id": "23",
+    "team_name": "LUMOS",
+    "version": "A8",
+    "file_title": "[x] - PratchayaWat - A8_023_LUMOS_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_pratchayawat_-_a8_023_lumos_090521_1wwd2ccyle9wu9qxk0172jd0jf1ofownl.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LUMOS",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LUMOS offers a bio-based veggie cleansing solution to address the pain point of chemical-based products leaving residual contaminants and inefficient pesticide removal. Their target customers are health-conscious women aged 24-40 in urban areas who cook for themselves and their families. The solution boasts >99% pesticide removal efficiency in a short soak time, differentiating itself by degrading agrochemical contaminants using active enzymes. Market research shows a significant need for such products, with strong positive traction from social media campaigns. LUMOS plans to reach customers through online platforms and offline channels, employing a hybrid business model and outlining a multi-stage fundraising strategy from Pre-Seed to Series C.",
+    "section_summaries": {
+      "problem": "Existing chemical-based veggie cleansing products leave residual contaminants and are inefficient at removing pesticides, which pose significant health and environmental risks. Pesticide exposure leads to acute and chronic health effects, and residues are found everywhere, even after washing.",
+      "solution": "LUMOS provides a bio-based veggie cleansing solution with edible surfactants and active enzymes that achieve >99% removal of pesticides, herbicides, toxicants, parasites, and dust. It's easy to use in 3 steps, doesn't alter the taste or smell of produce, and degrades agrochemical contaminants, unlike other washing solutions.",
+      "customer": "The primary customer is health-conscious women aged 24-40, often married with kids, who cook for themselves and their families and are concerned about food safety and pesticide contamination. Beachhead customers are urban dwellers with disposable income who trust organic claims but still seek additional safety.",
+      "market": "The market for veggie cleaning products in Thailand, focused on women aged 24-40, is estimated at $74.82 million USD. There's a growing trend of health consciousness among Thai people, with increasing interest in healthy food and a demand for products that ensure food safety.",
+      "business_model": "LUMOS plans to use a hybrid revenue model, combining online advertisement-based sales via social media and e-commerce platforms (Facebook, IG, TikTok, LineShop, Lazada, Shopee) with offline transaction-based sales directly to B2B and B2C customers, allowing for flexible pricing plans.",
+      "traction": "A market campaign on social media was successful, with 100% of 77 early adopters wanting to try the product. A Facebook story poll showed 95% of viewers would recommend LUMOS to their family, indicating strong interest in pesticide removal products.",
+      "competition": "The competitive landscape includes several existing vegetable and fruit cleaning solutions in Thailand, such as BoomgreenPlus, FarmDee, King's Stella, IamBubble, Arokayahouse, Lamoon, Resparkle, and Shidi. Many startups are entering this market.",
+      "team": "The LUMOS team consists of Mr. Pratchaya Watthaisong (CEO), Ms. Philaiwarong Kamutira (CMO), Ms. Vinutsada Pongsupasa (CTO), Ms. Piyanuch Anuwan (CTO), Ms. Jittima Phonbuppha (COO), and an advisory board of professors and doctors.",
+      "financials_ask": "LUMOS outlines a multi-stage fundraising strategy: Pre-Seed (internal/grant funding), Seed (academic/national research grants), Series A (for portable device development and market entry), Series B (for linking detection with smart devices and app development), and Series C (for market strategies and advertising, with funding from related companies)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 19,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck includes product photos of the LUMOS veggie cleansing solution, demonstrating its packaging and usage steps. A data table compares LUMOS's efficiency and soak time against other common cleaning methods. Two pie charts illustrate strong positive market traction from social media polls. Additionally, a competitive landscape is presented with photos of competitor products, and the team page features headshots of the core team and advisory board members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The usage guide on pages 2 and 8 is counted as one diagram_flow_count as it's the same visual repeated. Product photos on pages 2 and 8 are of the same product, but counted as individual photos due to appearing on separate pages. Competitor products on page 10 are distinct and counted individually."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:17.064Z"
+}

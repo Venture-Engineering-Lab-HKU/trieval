@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 46127,
+  "deck": {
+    "key": "a12631b60fb5626a",
+    "cohort": "2",
+    "team_id": "44",
+    "team_name": "Digital4Peace",
+    "version": "A8",
+    "file_title": "Team Digital4Peace-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_digital4peace-cohort_2-_a8_19wljhslc0bwu95z5uxfn46poy2o48cka.pdf",
+    "page_count": "17",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Jariah",
+    "version": "A8",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Jariah is a Muslim-friendly crowdfunding and crowdsourcing platform aiming to create meaningful social impact by building trust and transparency in the social investment ecosystem. The platform addresses issues of trust, transparency, social impact, and Shariah compliance in traditional donation methods. It targets a significant Muslim donation market in Thailand, estimated at 3,780 million Baht annually. Jariah offers features like social receiver review, open data, transfer receipts, and Shariah advisory to ensure compliance and maximize impact. The business model includes a 7% commission on non-Zakat/Interest donations and a fixed annual fee for Zakat management, projecting 79 million Baht in revenue by 2025. The team comprises a CFO, CEO, and CMMO with relevant expertise, supported by incubators and partners.",
+    "section_summaries": {
+      "problem": "Traditional donation methods lack trust, transparency, and clear social impact measurement, especially concerning Shariah compliance for Muslim givers. There's a significant amount of money donated annually in Thailand (70,000M B total, 3,780M B from Muslims) that could be managed more effectively and impactfully. Current giving methods are fragmented and lack centralized oversight.",
+      "solution": "Jariah is a Muslim-friendly crowdfunding and crowdsourcing platform designed to build trust and transparency in the social investment ecosystem. It offers features like social receiver review, open data, transfer receipts, user reviews, and Shariah compliance through an advisory board and categorized funding conditions. The platform aims to maximize meaningful social impact by providing Social Impact Assessment (SIA/SROI).",
+      "customer": "The platform targets \"Social Givers\" and \"Social Investors,\" including Muslim businesspersons who have high purchasing power, regularly donate as required by Islam, and need tax reduction. \"Social Receivers\" include beneficiaries, vulnerable groups, orphans, the poor, debtors, social enterprises, and NGOs.",
+      "market": "The total available market for donations in Thailand is 70,000 million Baht annually, with Muslim Thais contributing 3,780 million Baht annually. Jariah aims to capture 10% of the addressable market, projecting 26 million Baht in crowdfunded capital within 3 years.",
+      "business_model": "Jariah operates on two revenue streams: a 7% commission on non-Zakat/Interest donation projects (capped at 15,000 THB per transaction) and a 360,000 ฿/Year fee for Zakat management, as allowed by Islam.",
+      "traction": "The sales strategy involves a combination of personal customer relationships and digital marketing, aiming to move from innovators and early adopters to early and late majority segments over three years. The beachhead market focuses on Muslim businesspersons, government officers, and well-known NGOs.",
+      "competition": "Jariah benchmarks against Facebook Fundraisers, GoFundMe, and Taejai.com. While competitors excel in user base or payment channels, Jariah differentiates itself by offering a unique combination of trust, transparency, various payment channels, and crucial Muslim-friendly and Shariah-compliant features, which other platforms lack.",
+      "team": "The team consists of Muttkin Kuteh (CFO), Maruf Chebueraheng (CEO), and Abdulrosa Yaring (CMO). Muttkin specializes in Islamic finance, Maruf is the founder of Digital4Peace Foundation with expertise in social innovation, and Abdulrosa oversees community and marketing for startups. The team is incubated by UPNZA, NIA, true INCUBE, UNDP, and partnered with several Islamic organizations.",
+      "financials_ask": "The platform projects 26 million Baht in crowdfunded capital (10% of available market) and an estimated revenue of 79 million Baht by 2025, based on an average fee of 15 THB per transaction."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 5,
+      "screenshot_count": 6,
+      "photo_count": 3,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 1,
+      "infographic_count": 6,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics and screenshots of the Jariah platform, both mobile and desktop, to illustrate its features and user experience. Key visuals include a detailed flow diagram of the social giving ecosystem, a competitive matrix highlighting Jariah's Shariah compliance advantage, and a diffusion of innovations curve for the sales strategy. The team slide includes professional headshots and logos of incubators and partners, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Money stacks on P5 are counted as part of chart/graph as they represent market size. Logos on P17 are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:23:29.355Z"
+}

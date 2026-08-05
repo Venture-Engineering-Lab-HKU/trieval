@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16196,
+  "pair_key": "82ce695a115bae23",
+  "analysis": {
+    "overall_change_summary": "The A8 deck, now featuring the product name \"Rocket Voucher,\" expanded to 16 pages and 1340 words, up from A5's 14 pages and 1200 words. While the core problem of managing chat-based voucher sales remained consistent, the solution was rebranded and refined with a focus on \"one-click integration\" and \"industry-specific features.\" The customer section shifted from listing current customers to defining a clear beachhead market, and the market section moved from specific geographies to the broader \"chat commerce\" trend. Notably, A8 introduced a competition analysis and a clear financial ask, while the detailed traction data present in A5 was removed. The business model was updated with revised pricing and the addition of a free trial.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement remained largely consistent, focusing on the difficulty of managing and scaling chat-based voucher sales and the lack of branding control.",
+      "solution": "The solution was rebranded as \"Rocket Voucher\" and emphasized \"one-click integration,\" a \"comprehensive dashboard,\" and \"industry-specific features,\" refining the previous description of LINE integration and QR-based e-coupons.",
+      "customer": "The customer focus shifted from listing diverse current customers to clearly defining a \"beachhead market\" of service businesses (hotels, spas, events, wellness, health) needing better voucher management tools within LINE chat.",
+      "market": "The market description evolved from specific geographic and industry estimates (Thailand, Korea, Japan, hotel, spa) to a broader narrative about the growing \"chat commerce\" trend and Rocket Voucher's role in driving re-engagement and revenue.",
+      "business_model": "The business model was updated with revised subscription pricing ($99 for 3-month, $169 for 6-month, $289 for 1-year) and the addition of a 1-month free trial, replacing the previous two-tier pricing ($110 for 3-month, $329 for 1-year).",
+      "traction": "The specific traction data, including onboarded luxurious hotels and businesses in the queue from A5, was entirely removed, leaving this section empty in A8.",
+      "competition": "A competition section was added in A8, outlining direct international competitors lacking chat commerce tools and local software houses offering custom but expensive solutions. This section was empty in A5.",
+      "team": "The team descriptions were slightly expanded in A8 to include more specific qualifications for the CTO (PhD in supercomputing) and COO (5 years project management experience).",
+      "financials_ask": "A financials_ask section was added in A8, detailing the fund-raising strategy targeting angel investors, VCs, and Thai bank CVCs. This section was empty in A5."
+    },
+    "visual_change_summary": "The A8 deck increased its use of data tables (from 1 to 2) and introduced a comparison matrix (from 0 to 1). Concurrently, there was a reduction in the number of screenshots (from 9 to 7), photos (from 11 to 5), and diagrams (from 2 to 1). The number of text-heavy pages significantly decreased from 3 to 1, suggesting a more visually balanced or concise presentation despite the overall increase in page count.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Product name changed from Botio.io to Rocket Voucher in the solution description.",
+      "Traction section was completely removed in A8.",
+      "Competition and Financials_ask sections were added/populated in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:20.542Z"
+}

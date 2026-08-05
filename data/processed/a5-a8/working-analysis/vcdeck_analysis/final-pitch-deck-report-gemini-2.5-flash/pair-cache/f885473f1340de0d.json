@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18067,
+  "pair_key": "f885473f1340de0d",
+  "analysis": {
+    "overall_change_summary": "The A8 deck increased in page count from 20 to 23, while the word count decreased from 1125 to 970, maintaining high readability. The A8 deck refined the problem statement with specific return statistics and introduced a modular solution concept. It shifted the focus of the business model from revenue streams to a detailed go-to-market strategy. Notably, the A8 deck removed all specific traction details and financial projections, replacing the latter with a generic fundraising process. The overall presentation became more visually heavy, with an increase in data tables, photos, diagrams, and text box cards.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 deck added specific statistics for online shopping return rates (19%) and financial losses ($165M in merchandise returns, $17.16M in fraud per $1B sales), making the problem statement more data-driven.",
+      "solution": "The A8 deck introduced the concept of breaking down traditional 'BIG ERP' into a modular 'ONE Retails Package' with MicroApps, Dashboard, and E-Commerce Website, emphasizing flexibility. It also refined some feature descriptions.",
+      "customer": "The A8 deck refined the beachhead market definition to 'Local Medium Online Retailer without old ERP system' and shifted the focus of customer pain points to operational efficiency, decision-making, dissatisfaction, and competition struggles. The specific number of firms was removed.",
+      "market": "The A8 deck significantly reduced the estimated Total Addressable Market (TAM) from ~1.6 Billion THB to 270 Million Baht and refined the target market to 'local medium online retailers without old ERP systems'.",
+      "business_model": "The A8 deck completely changed this section from describing the revenue model (monthly subscription, consultation) to detailing a 7-month go-to-market strategy focused on digital channels, specific targets (website traffic, clients, satisfaction), and market reach methods.",
+      "traction": "The A8 deck's traction section was completely emptied, removing all specific details about past achievements (soft launch, retailers, partners), pipeline, and future expansion milestones.",
+      "competition": "The A8 deck added 'strong customization and localization' as additional differentiators for BLUEHIVE ERP, while retaining the core feature-based comparison against competitors like ZORT and ZOHO.",
+      "team": "The A8 deck provided more specific details about the team's educational backgrounds (e.g., Mahidol, Carnegie Mellon), professional experience (e.g., Minor, Abbott, BCG, PwC), and added specific awards (Microsoft Power Up Hackathon, Huawei Spark Ignite).",
+      "financials_ask": "The A8 deck completely removed all specific financial projections and valuation figures. Instead, it described a generic fundraising strategy process without mentioning any specific ask amount or financial targets."
+    },
+    "visual_change_summary": "The A8 deck significantly increased the number of data tables (from 1 to 5), photos (from 7 to 11), diagrams (from 1 to 3), and text box cards (from 3 to 13). It decreased decorative photos (from 3 to 0) and infographics (from 7 to 5). The deck became more visually heavy, with all pages classified as visual-heavy and no text-heavy pages remaining.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section was completely emptied.",
+      "Financials_ask section removed all specific financial projections and ask amount, replacing it with a generic fundraising process.",
+      "Business_model content completely changed from revenue streams to go-to-market strategy.",
+      "Significant reduction in Total Addressable Market (TAM) estimate."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:34.689Z"
+}

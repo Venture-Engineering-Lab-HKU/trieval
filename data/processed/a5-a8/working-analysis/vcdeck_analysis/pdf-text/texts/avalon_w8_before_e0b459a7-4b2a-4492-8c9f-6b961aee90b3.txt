@@ -1,0 +1,197 @@
+Avalon Second Evaluation
+The Metaverse Operating System
+
+An executive summary with a very clear description of your
+target customers, their pain points, and the solution?
+Our goal is...
+•Build Economy System with create storage, giving space career
+channels, and creating services for consumers with a Customer
+Ownership Economy Model.
+The customer's pain points& solutions are...
+•Corporate concentration stifles entrepreneurship as dominant
+corporations make it harder for smaller or newer competitors to enter
+the marketplace. Oursolution is as follows...
+•Creating a Powerful New Operating System that is more stable and
+safer.
+
+Can you justify by providing your interview data or
+secondary data?
+Why do they get pain?
+•Depresses Business Dynamism
+-Existing corporations open fully40 percent ofnew businesses, while the number of
+“high growth” firms—young companies that play anespecially importantrole in
+employment, productivity, and wage growth—has (Brookings Institution, 2018;
+Brookings Institution 2014).
+-There is adeclineinfewerstartups in states where a smaller number of companies
+dominate (Brookings Institution, 2014).
+-It’stwice as expensivefor small or medium-sized businesses to borrow money than it
+is for large corporations. (IMF, 2020)
+https://www.economicliberties.us/problem/
+
+What are the current solutions? Are they effective?
+Nowadays solutions?
+•Today, Fight Corporate Monopolies (FCM), a nonprofit dedicated to promoting
+antitrust enforcement, announced a task force with an initial cohort of eight
+elected officials from four states: Delaware, Illinois, Pennsylvania, and New York.
+It aims to create a community of anti-monopoly policymakers, provide them with
+resources for research and messaging, connect them with adversely affected
+constituents and small-business owners, and even help draft legislation to restrain
+the power of large corporate actors.
+https://prospect.org/power/anti-monopoly-fight-will-be-in-the-states/
+
+What is your solution? How does your solution differentiate ?
+•Creating a Powerful New Operating System that is more stable and
+safer.
+How is it different?
+•We build the ecosystem concluded Scholar Contract service is a
+system that helps match employers and contractors. As well as
+helping to create a smart contract in Automation that will help the
+hiring process be automatically managed by the system. and eliminate
+the problem of non-working under the contract of each party
+Including presenting the history and information of the employer and
+the recipient. for making decisions for service users
+
+How is big the market is?
+•The global Metaverse market size was estimated at USD 38.85 billion in 2021 and is expected
+to reach USD 47.48 billion in 2022.
+https://www.grandviewresearch.com/industry-analysis/metaverse-market-report
+
+The trend?
+https://www.grandviewresearch.com/industry-analysis/metaverse-market-report
+
+Do many startups enter the market?
+https://pitchbook.com/news/articles/market-map-entertainment-metaverse
+
+Who are the major players? & The competitive landscape?
+Some of the prominent players operating in the global metaverse market are:
+•Meta Platforms, Inc.
+•Tencent Holdings Ltd.
+•ByteDanceLtd.
+•NetEase, Inc.
+•Nvidia Corporation
+•Epic Games, Inc.
+•Roblox Corporation
+•Unity Technologies, Inc.
+•Lilith Games
+•NextechAR Solutions Corp.
+•The Sandbox
+•Active Theory
+•Decentraland
+•Microsoft Corporation
+•AntierSolutions Pvt. Ltd.
+https://www.grandviewresearch.com/industry-analysis/metaverse-market-report
+
+Where are the beachhead market customers? How can you
+reach them?
+•Discord, Facebook, Twitter.
+•We create a website landing page and public it on social media
+-grouping people that click on links and exactly with our personas
+-we ask them about their pain points
+-test user experience with a slide deck and interactive design
+-collect their feedback & improve it
+-launch Scholar Contract 1.0 MVP platform
+-collect feedback
+-improve and iterate it.
+
+What is your business revenue model?
+
+Why do your customers want to buy from you?
+An operating system where users can use the business space to run businesses for
+customers to:
+SAFE
+IDENTITY
+before hiring
+BUILD
+TRUST
+with scholar contract
+EASY
+PAY M E N T
+shopping connection
+by digital coupon
+
+What is your go-to-market strategy?
+What product are you selling?
+The Scholar Contract is solving thetake rate between scholars is
+undisclosed and is likely to vary depending on the scholar to scholar.
+EnterAvalona new scholar contract investor and player for P2E
+games. It aims to automate most of the processes in asset renting in
+P2E games. Asset owners can connect their assets to Avalon’s self-
+managed virtual contract, set the daily rent amount, and start earning
+passive income. No need to manually recruit and manage scholars on
+their own.
+
+What is your go-to-market strategy?
+Whois your ideal customer?
+-For Investors, they can choose from thousands of NFT assets
+and start investing instantly, with rates as low as 15 SLP (Axie'sin-game
+currency) per day. What's more, investors can also change assets
+anytime. No commitment to a particular guild is necessary, as the
+Scholar Contract is only acting as an intermediary that streamlines the
+process.
+
+What is your go-to-market strategy?
+What pain points do they experience?
+Manually recruiting and managing scholars sometimes prove to
+be too much of a hassle, not to mention that the mechanism relies
+mainly on trust —trust that the scholar will not do anything that will
+lead to the assets being banned, while the asset owner agrees to pay
+the agreed percentage sharing from the earnings.
+
+Wherewill you sell your product?
+While thismaysoundlikeadisadvantageto P2E gameguilds,
+Avalonthinksthatitdoesn'tseem to bethe case. Guilds cannowfocus
+ontrainingandscalingtheir communitiesnolongerburdenedby the
+heftyfinancialcostof gaming assets. While NFT ownerscansimply
+earnfromtheir assetspassively. In practice, Avalonis actually looking
+to help guilds grow their community even more
+
+What markets do you want to pursue?
+The Metaverse Market NFT segment consists the blockchain
+gaming. Startups that employ NFT technology in video games,
+enabling new business models such as play-to-earn.
+
+What do the demand and competition look like in those
+markets?
+Consumer entertainment has emerged as one of the most well-
+funded categories in the emerging metaverse, with nearly 600
+companies raising a combined $15.6 billion. Much of that money has
+gone to game makers that are building immersive experiences or
+blockchain-based games with new kinds of incentives for players.
+
+What is your fundraising strategy?
+•Quarter 1-2
+Production costs
+-Infrastructure development ≈2,000,000 Baht
+-Developing the token system ≈200,000 Baht
+-Developing Web3.0 ≈400,000 Baht
+-Developing the main game Phase 1 (Summoners World)
+≈1,500,000 Baht
+Total 4,100,000 Baht
+
+What is your fundraising strategy?
+•Quarter 3
+Marketing and sales costs
+-Online Advertising Cost ≈2,000,000 Baht
+-Airdrop cost ≈500,000 Baht
+-Offline Advertising Costs ≈200,000 Baht
+-Publisher costs (no token-sharing model used) ≈0 Baht
+Total 2,700,000 baht
+
+What is your fundraising strategy?
+•Quarter 4
+Administrative costs and estimated profits
+-The cost of managing various departments per month is about 4,000,000
+Baht.
+-Location cost ≈1,000,000 Baht
+-Server cost ≈3,000,000 Baht
+Total 8,000,000 baht
+Net profit
+185.2 million baht, not including tax payment
+
+Te a m
+Name: Chaiwat Nuntapanich
+Position: Software Developer
+Name:KampeeWo n g n i ko m
+Position:CEO
+Name: Puttida Yuansuwan
+Position: Front-end developer

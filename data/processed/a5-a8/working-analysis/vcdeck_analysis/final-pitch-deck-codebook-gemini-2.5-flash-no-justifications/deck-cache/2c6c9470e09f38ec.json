@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28034,
+  "deck": {
+    "key": "2c6c9470e09f38ec",
+    "cohort": "4",
+    "team_id": "52",
+    "team_name": "SMART SENSE INDUSTRIAL DESIGN (SMARTSense)",
+    "version": "A8",
+    "file_title": "A8_052_SMARTSense_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_052_smartsense_103123_1bvejqc93h9lqeydb8o-ft4itok6nv0te.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SMART SENSE INDUSTRIAL DESIGN CO., LTD.",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SMART Sense Industrial Design offers a Modular Greenhouse gas as a Service (MGR-aaS) to help manufacturers reduce GHG emissions and manage production inefficiency through a scalable IoT system and Digital Lean Transformation Ecosystem. The solution provides real-time monitoring, data analytics, and carbon footprint reporting, integrating with existing MRP/ERP systems. The company targets industries like agro, industrial, and consumer goods, focusing on owners, executives, and plant managers. Their go-to-market strategy involves government events, expos, and direct contact, aiming for significant market growth and carbon emission reduction. The team comprises experienced professionals in AI, IoT, data engineering, and industrial design, seeking strategic partnerships and investors for funding and growth.",
+    "section_summaries": {
+      "problem": "Manufacturers face challenges in managing production inefficiency, energy consumption, and the need for GHG reporting due to new legislation, with 90% of issues related to energy and production, and 10% to GHG reporting.",
+      "solution": "SMART Sense provides MGR-aaS, a scalable and fast-deployable IoT system with a Digital Lean Transformation Ecosystem. It offers real-time production services, modular scheduling/planning, precise carbon footprint reporting, and customizable integration with existing MRP/ERP systems. The solution aims for 25-40% cost reduction, 24% energy reduction, and 97% carbon emissions reduction.",
+      "customer": "The beachhead customers are 'Owner', 'Executive', and 'Senior Plant Manager' in agro, industrial, or consumer industries. They seek to meet delivery deadlines, reduce costs, minimize errors, achieve productivity goals, and maximize operational efficiency. The company reaches them through government events (50%), expos (35%), and direct contact (15%), preferring a top-down DMU approach.",
+      "market": "The total addressable market is projected to grow from 15 companies (4.5M THB) in 2024 to 50 companies (15M THB) in 2026, driven by deployment and annual subscription fees. The beachhead market focuses on companies upgrading from Carbon Footprint labels to Carbon Reduction labels, with government enforcement of new GHG legislations starting in 2025. Few startups enter this market due to deep technical expertise requirements and barriers for foreign players.",
+      "business_model": "Revenue is generated from deployment fees (200,000 - 500,000 THB per company) and annual subscription fees (15% - 25% of deployment fee). The go-to-market strategy involves an 'Introduction' phase (Oct-Dec 2023), 'Beachhead Pitching' (Jan-Mar 2024), 'Launch Product' (Apr-June 2024), and 'Growth' (July 2024 onward), with increasing budgets at each stage.",
+      "traction": "The company projects growth from 15 MGR-aaS customers in 2024 to 50 companies in 2026, with revenue increasing from 4.5M THB to 15M THB. They have existing Level-1 customers adopting MGR-aaS and are pursuing new customers through their GTM strategy. The projections are based on a conservative bottom-up estimation.",
+      "competition": "A 2x2 matrix positions SMART Sense as a modular and low-cost solution in the local market, differentiating it from competitors who are either more specific or higher cost. The company highlights that few startups enter this market due to the need for deep technical expertise and understanding of Thai industrial investing culture.",
+      "team": "The management team includes Rattanapong (CEO), Christini (CDO), and Titchaya (CMO). The expert team consists of Apinun T., Ph.D (CTO & IoT System Expert) and Chawalit J., Ph.D (AI & Optimization Expert). The developer team includes Somwut (Data Engineer), Tanawat (AI/ML, Fullstack), Saran (Data/AI Analyst), Varut (IoT System Engineer), Padya (Hardware Engineer), and Nisit (AI Computer Vision).",
+      "financials_ask": "The fundraising strategy includes strategic partnerships (2016-Present) with CPL public company for funding, marketing, and distribution. They joined the Katalyst program for mentorship and network. From 2024 onwards, they seek strategic investors like K-Banks and Beacon Venture for funding, expertise, and resources."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 11,
+      "photo_count": 14,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 5,
+      "infographic_count": 2,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple dashboard screenshots showcasing the MGR-aaS platform's capabilities for executive insight, efficiency diagnosis, and operational data. Diagrams illustrate the solution's continuous improvement cycle, customer journey, and go-to-market strategy. A 2x2 matrix positions the company competitively, and a market growth chart visualizes financial projections. The team section includes headshots of all key members, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Dashboard elements within screenshots on page 7 were counted as part of the screenshots, not individual charts. Percentages on pages 4 and 8 were considered part of infographics or standalone numbers, not distinct charts/graphs. The market growth visualization on page 9 was counted as a chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:24:20.827Z"
+}

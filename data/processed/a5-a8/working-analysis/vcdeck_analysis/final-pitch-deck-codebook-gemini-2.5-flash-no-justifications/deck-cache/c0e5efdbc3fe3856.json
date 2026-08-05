@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30956,
+  "deck": {
+    "key": "c0e5efdbc3fe3856",
+    "cohort": "4",
+    "team_id": "44",
+    "team_name": "Roller Truck",
+    "version": "A5",
+    "file_title": "A5_044_RollerTruck_081023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_044_rollertruck_081023_1pfdzgkt86utd-7gshvdwmqwfok0elqid.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ROLLER",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Roller Truck presents a service marketplace and truck management solution for land transport entrepreneurs. The platform addresses problems like empty backhauls, lack of credit rating, and manual communication in the trucking industry. Roller aims to connect shippers and truck owners, increasing income and saving time through a sharing economy model. The market in Thailand includes 1.2 million trucks, with a significant portion for hire. The business model involves a monthly subscription fee, targeting 2,000 users for 20M THB revenue by 2023-2024. The team comprises experienced professionals in logistics, engineering, and marketing.",
+    "section_summaries": {
+      "problem": "The land transport industry faces challenges including empty backhauls for trucks between provinces, a lack of a centralized credit rating system for enterprises, and inefficient manual communication via phone calls for stakeholders, leading to real-time status update issues.",
+      "solution": "Roller provides a platform to connect shippers and truck owners, fostering a community for land transportation services. This solution aims to increase income for entrepreneurs and drivers through a sharing economy model, and save time by helping truck owners find demand and reduce fuel consumption for backhauls.",
+      "customer": "The platform serves users (offering convenience, access to services, and reliability), truck owners (providing channel expansion, increased income, and reduced costs), and truck drivers (enabling income generation, career building, and access to financial services).",
+      "market": "The total market in Thailand consists of approximately 1.2 million trucks. This is segmented into 800,000 private trucks (68.3%) and 400,000 trucks for hire (31.7%).",
+      "business_model": "The business model is based on a monthly subscription fee. The first step target is 2,000 users, with an average monthly fee of 789 THB, projected to generate 20 million THB in revenue for 2023-2024.",
+      "traction": "Market adoption strategies include participating in events (truck association, manufacturer, logistics, startup summits) and forming partnerships with truck association companies, logistic partners, and truck owners. Benefits offered to partners include a free 6-month subscription, easy access to services, and building trust.",
+      "competition": "The competitive landscape includes companies like WM, Cargolink, TRUCK, Deliveree, Giztix, and Movemax. Competitors are categorized by full truck load vs. parcels and commission vs. fix cost models. Roller's competitive advantages include being a marketplace, offering truck management, focusing on full truck load, having no commission, and connecting truck owners with their drivers.",
+      "team": "The team consists of Kullapraphat Buntitawat (CEO), Panuwat Ngansalung (COO), Watcharin Kanchanarittikrai (CTO), and Natcha Jaiwong (CMO). Their backgrounds include managing logistics, project engineering, project management, system analysis, strategy planning, and marketing communication.",
+      "financials_ask": "While no explicit ask is stated, the deck concludes with contact information including a website, phone number, Line ID, and email address for further engagement."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 7,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck features several product screenshots of the Roller app on mobile and web interfaces, illustrating the platform's user experience. A pie chart effectively visualizes the market size distribution of trucks in Thailand. The team section includes professional headshots of all four key members. A 2x2 matrix categorizes competitors based on service type and pricing model. The business model page uses a decorative photo of a truck to contextualize the financial projections.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The app store buttons on page 11 were not counted as screenshots, but the phone displaying the app on page 11 was. The truck images on pages 1 and 11 were counted as substantive photos due to their relevance to the business, while the truck on page 6 was considered decorative."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:30.552Z"
+}

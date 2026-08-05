@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31105,
+  "deck": {
+    "key": "8774f70a94e70d53",
+    "cohort": "3",
+    "team_id": "14",
+    "team_name": "Finddive",
+    "version": "A8",
+    "file_title": "A8_014_Finddive_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_014_finddive_231022_1xgspvcgw9tyznm8rkjmxznpmxouvoj6j.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Finddive",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Finddive is an online platform addressing the difficulty scuba diving tourists face in booking activities online and the lack of digitalization for diving businesses. It offers a comprehensive solution for B2C, B2B, B2B2C, and P2P interactions, providing tools for business management. The market in Thailand is over 24,000 million Baht, with Finddive aiming for 20% market share and 346 million Baht revenue by 2025. The platform differentiates itself by offering extensive information on dive professionals and a wide range of activities. Go-to-market plans target both merchants and users through various marketing channels. The team comprises experienced professionals in project management, PADI instruction, and tech.",
+    "section_summaries": {
+      "problem": "Scuba diving tourists lack an easy online booking method, and diving entrepreneurs/professionals (mostly small businesses or freelancers) lack funding and knowledge to digitalize and promote their services effectively.",
+      "solution": "Finddive is an online platform for all scuba diving activities, providing a single place for information, booking, and secure payment. It serves B2C, B2B, B2B2C, and P2P, offering tools for CRM, booking management, financial reporting, and data collection to improve business efficiency.",
+      "customer": "Customer feedback from social media and interviews reveals pain points for tourists (finding info, comparing, booking, trust) and sellers (promotion, resources, business tools, payment issues). Both groups expressed strong demand for a platform like Finddive.",
+      "market": "The scuba diving tourism market in Thailand is over 24,000 million Baht, with 1.7 million international tourists. The Total Addressable Market (TAM) for online booking is estimated at 3,188 million Baht, with an average growth rate of 5-6% annually. Finddive sees high opportunity to expand to Southeast Asia.",
+      "business_model": "Finddive operates on a 10% commission for B2C and P2P transactions. It forecasts 330,000 bookings and 346.5 million Baht in revenue by 2025, primarily from diving activities in the Thai market, with additional revenue expected from accommodation, transportation, insurance, and equipment.",
+      "traction": "The Go-To-Market plan includes merchant recruitment via cold calls, shop setup, and events, targeting 100 merchants. User acquisition focuses on SEM (9,600 potential customers), social media (15,200 engagements), and KOLs (80,000 reach, 180-200 paying customers), with detailed budgets and target results for each channel.",
+      "competition": "Competitors like Klook, Viator, and Getyourguide offer few diving activities and primarily serve B2C. Divebooker and Liveaboard.com focus more on diving but lack information on dive professionals or comprehensive booking options. Finddive aims to be the only platform for all scuba diving activities, including dive professionals' information.",
+      "team": "The Finddive team consists of Tinnawat (10+ years project management/entrepreneurship), Apinya (project management/entrepreneurship in media/digital agency), Sujin (PADI Open Water Instructor, 8 years in diving industry), and Weera (Programmer, 10 years in tech/online marketing).",
+      "financials_ask": "The deck projects 330,000 bookings and 346 million Baht in revenue by 2025, based on a 10% commission model. No explicit 'ask' for funding is stated, but financial projections are provided."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 15,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product UI screenshots (15 total) demonstrating both user and seller interfaces for booking and management. Social media chat screenshots (7 total) provide direct customer and seller feedback. A central diagram illustrates the platform's interconnected services. The business model is summarized with three prominent circular text boxes, and the team is introduced with four individual headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Explore FINDDIVE' icons on page 1 are not counted as a diagram/flow. Booking lists within UI screenshots on page 9 are not counted as separate data tables. The three large circles on page 12 are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:55.219Z"
+}

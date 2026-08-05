@@ -1,0 +1,874 @@
+Democratizing IP Protection for Hong Kong's
+Innovation Economy
+The University of Hong Kong  |  Techno-Entrepreneurship Core
+HKSTP Ideation ProgrammeApplication  |  March 2026
+
+Project Summary
+BrandVaultAI  ·  HKSTP Ideation ProgrammeApplication  ·  March 2026
+BrandVaultAI is Hong Kong's first AI-powered IP management platform —
+making trademark protection, valuation, and financing accessible to every SME.
+
+The Problem
+HK SMEs lose brand rights due to
+costly, complex trademark processes
+—legal fees of HK$50K+, 4–6+
+month timelines, and no accessible
+tools.
+
+Our Solution
+AI conflict search, HKAS 38 valuation
+docs, infringement monitoring, and
+lawyer referral —all in one platform
+from HK$500/month.
+
+Market Opportunity
+340,000+ HK SMEs, active
+trademarksdatabase, HK IP Financing
+Sandbox (Dec 2025) —government-
+validated demand for IP tech.
+
+Why Now
+CE Policy Address 2024 targets HK as
+Asia's IP trading hub. IP financing
+market growing US$8.5B →
+US$15.2B. First mover window is
+open.
+BrandVaultAI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation ProgrammeApplication · March 2026
+
+Who We're Building For
+Targeted User Personas & Pain Points
+
+
+"Startup Sarah"
+Tech Startup Founder  ·  Age 28  ·  Cyberport
+GOAL
+Launch a new brand in 3 months and ensure it's
+legally protected before going to market.
+PAIN POINTS
+✗Can't afford HK$15,000+ lawyer fees for trademark
+search
+✗Manual HKIPD search takes days with unclear
+results
+✗Doesn't know if her logo visually conflicts with
+existing marks
+✅HOW BRANDVAULT AI HELPS
+✔Instant AI trademark screening in seconds
+✔Visual logo conflict detection across pre-existing
+trademarks
+✔Plain-language risk score —no law degree needed
+"I know I need to protect my brand. I just can't
+afford to get it wrong before launch."
+
+
+"SME Michael"
+Operations Manager  ·  Age 45  ·  F&B SME, GBA
+Expansion
+GOAL
+Expand his family brand across the Greater Bay Area
+without risking trademark infringement.
+PAIN POINTS
+✗No idea if his logo visually conflicts with existing
+trademarks
+✗No affordable tool exists for visual conflict
+checking in HK
+✗Expanding to GBA means navigating two
+trademark systems
+✅HOW BRANDVAULT AI HELPS
+✔Computer vision logo scan across full HK registry
+✔Class-specific conflict reports for GBA expansion
+planning
+✔Affordable subscription —fraction of legal
+consultation cost
+"I've been using this logo for 10 years. I had no idea
+someone else had something similar registered."
+IP AS INTANGIBLE ASSET
+
+
+"Fundraising Felix"
+FinTech Co-founder  ·  Age 35  ·  Series A Fundraising
+GOAL
+Register and value his IP portfolio to unlock investor
+confidence and qualify for IP-backed bank financing.
+PAIN POINTS
+✗Investors ask "what are your intangible assets?" —
+no answer
+✗Missed HK$2M bank loan —IP portfolio was
+"unverifiable"
+✗Unregistered brand = unquantifiable  asset on
+balance sheet
+✅HOW BRANDVAULT AI HELPS
+✔IP portfolio  audit —registered trademarks as
+verified assets
+✔Legal analysis report suitable for investor due
+diligence
+✔Supports HK IP Pledge Programme—loans up to
+HK$6M
+HK IP Pledge Programme: SMEs can use
+registered IP as collateral for bank loans up to
+HK$6M
+BrandVaultAI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation ProgrammeApplication · March 2026
+
+Our Inspiration Comes From:
+Direct conversations with practitioners across law, finance, and business
+⚖️PractisingIP Lawyer
+““
+"Every trademark search is manual —wrong class, missed conflict, case delayed. A typical HK application takes 6–8 months even without
+opposition. There is no intelligent tool to assist practitioners."
+--PractisingIP Lawyer, Hong Kong
+PractisingCPA —IP Intangible Asset Valuation
+““
+"Under HKAS 38, IP must be tested for impairment against fair value —but there is no fast, standardized benchmark for trademark valuation in
+HK. Every engagement is a manual estimate."
+--PractisingCPA, IP Intangible Asset Valuation, Hong Kong
+Small Business Owner
+““
+“I know I should protect my brand. I just don’t know where to start –and I can’t afford to get it wrong.”
+--SME Owner, Hong Kong
+KEY INSIGHT
+Across law, finance, and business —the same friction point: trademark protection in HK is inaccessible, slow, and expensive forthose who need it most.
+IP financing market: US$8.5B (2024)  →  US$15.2B by 2033   (Source: Commerce & Economic Development Bureau, HK Government)
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+The ROOT CAUSE ANALYSIS
+Why does this
+keep happening?
+Despite 330,000+  SMEs in Hong Kong,
+IP protection remains out of reach for most.
+The system is built for corporations.
+BrandVaultAI is built for everyone else.
+01
+
+Information Asymmetry
+Trademark law requires specialist knowledge to navigate —correct WIPO class, conflict assessment,
+examination prediction. SMEs pay HK$5,000–15,000 just for a professional search, or skip it entirely and
+file blind.
+~only 30% of HK SMEs have registered trademarks
+02
+
+Prohibitive Cost Barrier
+Search: HK$5K–15K  ·  Filing: HK$8K–20K+  ·  Opposition: HK$30K–80K. Under HKAS 38, unregistered IP
+cannot be recognisedas an asset —locking SMEs out of IP-backed financing entirely.
+Total cost: HK$13,000–35,000+  for a simple filing
+03
+️
+No Accessible Tools
+The HKIPD portal requires users to know search syntax, class structure, and how to interpret results. No
+AI-powered conflict detection or HKAS 38-ready valuation documentation exists for the HK market.
+Zero AI-powered trademark tools built for HK SMEs
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+The Problem
+
+Our Insight
+How Might We...
+KEY INSIGHT
+SMEs don't lack the desire to protect their IP —they lack the tools to do it intelligently, affordably, and fast.
+01
+⚡Instant AI Screening
+How might we make trademark
+screening more effective?
+→  Our Answer
+AI-powered conflict search across
+existingHK trademark records in seconds,
+with plain-language  risk scoring —
+no legal background required.
+02
+Docs + Lawyer Handoff
+How might we give SMEs the same
+IP intelligence as Fortune 500 legal
+teams?
+→  Our Answer
+Conflict reports & infringement docs
+ready for filing or record keeping.
+Built-in lawyer referral —hand off a
+complete dossier for complex or high-risk cases.
+03
+IP Asset Documentation
+How might we help founders treat
+their brand as a bankable asset?
+→  Our Answer
+IP portfolio audit + HKAS 38-ready
+valuation documentation for investor
+due diligence, bank financing,  or
+IP Pledge Programmesubmissions.
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+烙AI Registration Assistant
+→ Guided workflows, conflict avoidance,
+maximized success rates
+Smart Monitoring System
+→ Real-time alerts for potential trademark
+infringement
+HKFRS-Compliant Valuation
+→ Automated reports for accounting standards
+烙 Trademark Renewal Management
+→ Automated deadline tracking, cost estimation
+End-to-End Dashboard
+→ Complete trademark lifecycle management
+AI-Powered End-to-End Trademark Management
+To democratize intellectual property protection for Hong Kong's innovation economy, making world-class IP
+management accessible to every business, regardless of size.
+Vision Statement
+The Solutions
+
+Solution Overview
+Our smart system employs web
+scraping and image recognition
+to detect trademark violations
+across social media and e-
+commerce platforms, offering
+real-time alerts for immediate
+action.
+Infringement Monitoring
+This platform utilizes
+comparable market data and AI
+algorithms to ensure
+compliance with HKFRS,
+producing audit-ready valuation
+reports that are essential for
+financial accountability.
+Automated Valuation
+Our assistant simplifies the
+trademarkregistration process
+through guided workflows,
+automatically generating
+necessary documents,
+providing cost estimates, and
+predicting timelines for
+applicants.
+烙AI-Powered Registration
+https://brandvault-ai-demo.fly.dev
+
+How BrandVaultAI Shortens the Path to Trademark Registration
+Compressing weeks of manual work into hours —without changing what the law requires
+Controllable steps:
+Weeks
+→
+Hours
+⏱  Before(4 -6+ months)WITH BrandVaultAI   (~3.5 months)
+3 –5 days
+Lawyer manually searches IPD database
+Checks WIPO classes, assesses conflicts
+1.  Trademark Concept & Clearance Search
+⚡BrandVaultAI
+→
+< 1 hour
+AI scans 100,000+ HK records instantly
+Plain-language risk score generated
+1 –2 days
+Manual classification by lawyer
+Case-by-case reasoning required
+2.  WIPO Class Determination
+⚡BrandVaultAI
+→
+Instant
+AI recommends correct Nice classes
+Based on goods/services description
+2 –3 days
+Manual document drafting
+Back-and-forth with client
+3.  Application Filing Preparation
+⚡BrandVaultAI
+→
+Same day
+Auto-generated filing-ready documents
+Exported directly from platform
+4 –6 weeks
+IPD reviews application
+4.  IPD Examination   Fixed by law
+=
+4 –6 weeks
+Cleaner applications = fewer objections
+3 months
+Mandatory —published in HK IP Journal
+5.  Public Opposition Period   Fixed by law
+=
+3 months
+Required by Trade Marks Ordinance (Cap. 559)
+2 –4 weeks
+Final processing by IPD
+6.  Registration & Certificate   Fixed by law
+=
+2 –4 weeks
+Fewer re-filings due to cleaner applications
+BrandVaultAI accelerates this stepFixed by law —cannot be shortened✅Saving: ~1–2 weeks on controllable steps + fewer re-filings
+BrandVaultAI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation ProgrammeApplication · March 2026
+
+User Journey Map
+How a Hong Kong SME founder discovers, adopts, and advocates for BrandVaultAI
+Primary Persona
+Startup Sarah, Cyberport Founder
+Stage
+Action
+Feeling
+Quote
+Touchpoint
+BrandVault
+Awareness
+→
+Hears about a competitor's brand
+clash on LinkedIn. Wonders if her
+own logo is safe.
+Anxious
+"Is my brand even protected?"
+Social media / Word of mouth
+Brand awareness via founder
+communities & Cyberport network
+⏱Consideration
+→
+Visits BrandVault AI website.
+Reads about AI conflict search.
+Watches demo video.
+⏱Curious
+"Can this really replace a lawyer
+search?"
+Website + LinkedIn ads
+Free trial CTA, demo video,
+testimonials from HK founders
+⚡First Use
+→
+Uploads her logo. Runs AI conflict
+search. Gets risk score and 3
+potential conflicts flagged.
+Surprised
+"This found 3 conflicts I had no
+idea about."
+Freemium trial
+Instant AI scan, plain-language
+report, lawyer referral prompt for
+high-risk cases
+Ongoing Use
+→
+Subscribes. Monitors her IP
+portfolio monthly. Uses doc
+export for investor deck.
+Confident
+"I check my IP status every month
+now."
+Subscription plan
+Portfolio dashboard, HKAS 38
+valuation docs, renewal alerts
+Advocacy
+Refers 2 co-founders in her
+accelerator cohort. Leaves review
+on Product Hunt.
+Delighted
+"I told every founder in my cohort
+about this."
+️Referral programme
+Referral rewards, community sharing,
+HKSTP / Cyberport partner network
+Emotion Curve:
+Anxiety (Awareness)  →  Curiosity (Consideration)  →  Surprise (First Use)  →  Confidence (Ongoing)  →  Delight (Advocacy)
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+Competitive Landscape
+Our platform is uniquely tailored for Hong
+Kong, ensuring HKFRS compliance,
+Cantonese language support, and
+integration with local legal frameworks,
+empowering SMEs to navigate IP
+challenges confidently.
+Hong Kong DNA
+Why BrandVaultAI Wins in Hong Kong
+Competitor TypeStrengthsFatal Weaknesses
+Global Tech Giants
+IBM, Microsoft, etc.
+• Advanced AI/ML
+• Scalable infrastructure
+• Enterprise features
+• No HKFRS compliance
+• English only
+• Enterprise pricing
+• Generic legal
+framework
+International IP Firms
+Clarivate, CPA Global
+• Global coverage
+• Established
+relationships
+• Industry expertise
+• No local customization
+• Complex interfaces
+• High cost structure
+• No SME focus
+Hong Kong Law Firms
+Local IP practices
+• Local expertise
+• Government
+relationships
+• Legal credibility
+• Manual processes
+• Limited scalability
+• HK$50,000+ costs
+• No technology platform
+Government Systems
+IP Department portal
+• Official source
+• Free basic services
+• Regulatory compliance
+• Registration only
+• No management
+features
+• Complex interface
+• No business integration
+The only platform built specifically for Hong Kong's IP ecosystem
+Competitive Landscape Analysis
+
+Innovation Impact & Competitive Advantage
+Why BrandVaultAI is uniquely positioned to lead HK's IP technology market
+80
+%
+Cost Reduction
+From HK$50,000 to HK$500/month
+Traditional trademark search & legal consultation
+vs. BrandVaultAI subscription
+Accessible to every HK SME —not just those with legal
+budgets
+HK$50K → HK$500/mth
+100×cost reduction
+90
+%
+Time Savings
+⚡Weeks to hours for trademark clearance
+Manual IPD search + lawyer review: 2–4 weeks
+BrandVaultAI conflict scan: under 60 seconds
+Lawyers can focus on complex cases, not routine searches
+2–4 weeks → <60 sec
+Instant AI analysis
+️
+First Mover Advantage
+Only comprehensive AI-powered IP platform built for HK SMEs
+
+Sole platform
+combining trademark search, conflict detection, HKAS 38 valuation docs
+& lawyer referral in one workflow
+️
+HKSTP ecosystem
+direct access to 1,000+ portfolio companies and Cyberport network
+from day one
+
+Regulatory alignment
+built around HK IP Financing Sandbox (Dec 2025) and CE Policy Address
+2024 mandates
+
+Scalable Architecture
+Platform designed for regional expansion from day one
+
+New IP types
+Expand into patents, industrial design, and copyright —same AI engine,
+new data sources
+
+Overseas markets
+Target jurisdictions with similar IP regimes: Singapore, UK, Australia,
+Canada —common law + IFRS-aligned
+
+Financial reporting
+HKAS 38 / IAS 38 documentation module replicable for any IFRS-adopting
+market
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+Market Opportunity & Target Customer
+TAM → SAM → SOM  ·  A structured view of the addressable market for BrandVault AI
+SOM
+HK$50M
+500 HK SME
+subscribers
+Year 2 target
+SAM
+HK$500M
+50,000 HK SMEs
+with active brands
+& IP needs
+TAM
+HK$3.4B
+340,000+ HK SMEs
++ overseasexpansion
++ multi-IP types
+
+Target Customer Segments
+
+Tech Startups
+Cyberport & HKSTP founders with new brands needing fast, affordable
+trademark clearance
+⚖
+️
+Law Firms & CPAs
+Professional multipliers —adopt BrandVaultAI for client IP work, drive firm-
+wide recurring revenue
+
+Manufacturing & Trading SMEs
+Traditional SMEs, including  sole proprietors,with multi-class brand portfolios
+—high volume, price-sensitive, underserved
+
+Financial Institutions
+Banks & lenders needing HKAS 38 IP valuations for HK IP Financing Sandbox
+
+Market Growth Drivers
+️
+CE Policy Address 2024
+HK positioned as Asia's IP trading hub —driving IP adoption
+
+IP Financing Sandbox
+Launched Dec 2025 —banks can now accept IP as collateral, creating demand
+for HKAS 38 valuations
+
+GBA Integration
+Cross-border IP protection demand growing as HK SMEs expand into Mainland
+China markets
+
+Global IP Market Growth
+IP financing market US$8.5B(2024)→ US$15.2B by 2023 —12% CAGR driven by
+digital economy & intangible assets(CEDB HK Gov)
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+Government Tailwind: Policy Driving Adoption
+Three concurrent HK Government initiatives create a direct mandate for BrandVaultAI
+️
+Chief Executive's Policy Address 2024
+HK as Asia's IP Trading Centre
+The CE's Policy Address sets a national-level
+mandate:
+Hong Kong will become Asia's premier intellectual
+property trading centre, supporting innovation and
+economic diversification across the GBA.
+BrandVaultAI is infrastructure for this vision —
+making IP accessible to every HK business.
+Source: CE Policy Address 2024
+
+IP Financing Sandbox · Dec 2025
+IP as Bankable Collateral
+Jointly launched by CEDB, IPD & HKMA, the sandbox
+enables patents, trademarks & copyrights to serve
+as collateral for bank financing.
+Explicitly targets SMEs 'rich in IP assets but
+lacking tangible collateral' —our core market.
+3 major banks already enrolled as participants.
+Source: news.gov.hk, 22 Dec 2025
+
+Budget 2025–26 · HK$52M Commitment
+IP Academy & Talent Pipeline
+HK$52M earmarked for a new Intellectual Property
+Academy to address the talent bottleneck in IP,
+patent analysis, and IP valuation.
+Additional HK$28M for patent valuation support.
+Tax deduction bill for IP capital expenditure
+in consultation —reducing cost of IP adoption.
+Source: RTHK / Financial Secretary, Feb 2026
+These three initiatives converge on one gap: accessible, AI-powered IP tools for HK's SMEs. That is BrandVault AI.
+BrandVaultAI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation ProgrammeApplication · March 2026
+
+Business Model
+Scalable SaaS platform with recurring revenue, transaction fees, and professional services
+☁️SaaS Platform
+Cloud-basedmodular pricing, self-service
+onboarding
+API-firstwhite-label partnerships for law
+firms & banks
+Freemium
+entry
+free search converts to paid
+subscriptions
+AI enginetrademark search, conflict
+detection, valuation docs
+Customer Acquisition
+Free Searchattract users with universal
+need —no signup friction
+Freemium →
+Paid
+in-app upgrade prompts at
+conflict detection step
+Partner
+Channel
+accounting & legal firms refer
+clients for revenue share
+Gov
+Programmes
+HKSTP / Cyberport accelerator
+integration
+
+Recurring Subscription
+Primary Revenue
+BasicHK$500/mo
+5 searches/mo, Infringement monitoring, conflict
+report, HKAS 38 summary
+PremiumHK$2,000/mo
+Unlimited searches, full docs, portfolio dashboard
+EnterpriseCustom
+API access, white-label, dedicated support
+
+One-Off Reports
+Transaction Revenue
+Conflict ReportHK$800
+Full conflict analysis ready for filing or litigation
+Valuation ReportHK$1,500
+HKAS 38-ready IP valuation for financing / audit
+Due Diligence PackHK$3,000
+Investor-grade IP portfolio summary
+⚖
+️
+Legal Referral Services
+Commission Revenue
+Lawyer Referral
+15–20% fee
+High-risk cases handed off to partner law firms
+Filing Assistance
+HK$1,200
+Guided filing with pre-filled IPD forms
+Dispute Support
+Rev-share
+Litigation evidence package + counsel matching
+
+Platform & API
+Expansion Revenue
+API Licensing
+Custom
+Banks & insurers embed IP risk scoring in workflows
+White-Label
+Custom
+Law firms & accounting firms brand the platform
+Data Insights
+Custom
+AnonymisedIP trend reports for financial sector
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+Go-to-Market Strategy
+24-month systematic market penetration —from tech founders to professional services to SME scale-up
+Phase 1
+Months 1–12
+▶
+Phase 2
+Months 13–18
+▶
+Phase 3
+Months 19–24
+
+Target
+Segment
+100 tech startups at Cyberport & HKSTP
+Science Park —early adopters with immediate
+IP needs
+Accounting & law firms serving HK SME
+clients —professional multipliers with
+existing trust
+Manufacturing & trading SMEs across Greater Bay Area
+—high-volume brand protection need
+
+Channels
+Direct sales · Founder networks · HKSTP
+Ideation cohort · Cyberport community events
+Legal firm referrals · HKICPA network ·
+Government programmes· Co-marketing
+deals
+Industry associations · Trade shows · GBA government
+programmes · SME support centres
+️
+Entry
+Hook
+Free trademark search —zero friction,  instant
+AI conflict result, no signup required
+HKFRS / HKAS 38 compliance docs —
+solves a real CPA pain point, drives firm-
+wide adoption
+Multi-class trademark portfolio dashboard —export
+brand management at a fraction of lawyer cost
+
+Phase
+KPI
+100 pilot users · First paid conversions · MVP
+validated
+10 firm partnerships · Recurring B2B
+revenue · Partner channel live
+500 subscribers · Product-market fit confirmed · Series A
+pipeline
+Core principle:
+Product-Led Growth —free search attracts users  · AI reports  convert them · professional  partnerships  scale revenue without a large sales team
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+2028  ·  Product Breadth2027  ·  Product-Market Fit
+5-Year Strategic Roadmap
+From IP utility tool → trading platform → regional FinTech —a compounding platform strategy
+Year 1
+⏱
+→
+2026  ·  HKSTP Ideation
+MVP & First Revenue
+NOW
+Core HK trademark conflict
+search
+AI risk scoring & plain-
+language reports
+Freemium launch —free
+search, paid reports
+Pilot with HKSTP /
+Cyberport founders
+Milestone
+MVP live · 100 pilot users ·
+First revenue
+
+→
+Year 2
+Grow HK Base
+NEXT
+Grow HK subscriber base
+Add HKAS 38 valuation
+documentation
+Lawyer referral & case
+handoff service
+Partner channel: law firms
+& accountants
+Milestone
+500 subscribers · Profitable
+unit economics
+
+→
+Year 3
+Full IP Suite
+SCALE
+Patents: prior art search &
+filing support
+Industrial design: visual
+similarity engine
+Copyright registration &
+monitoring
+Unified multi-IP portfolio
+dashboard
+Milestone
+2,000 users · Series A ready
+
+→
+Year 4
+2029  ·  Regional Rollout
+Overseas Expansion
+EXPAND
+Singapore, Australia, UK,
+Canada
+Common law + IFRS-aligned
+jurisdictions
+Localised IP databases per
+market
+White-label for regional law
+firms & banks
+Milestone
+4 markets live · 5,000 users
+
+Year 5
+2030  ·  Platform Vision
+IP Trading & FinTech
+VISION
+IP marketplace: buy, sell &
+license IP assets
+IP-secured loan facilitation
+with bank partners
+AI credit scoring from IP
+portfolio value
+Aligns with HK IP Financing
+Sandbox (2025)
+Milestone
+Bank partnerships · FinTech
+licence
+Strategic logic:
+Each year builds on the last —data from Y1 powers the Y2 marketplace; Y3 breadth grows TAM; Y4 geography replicates the model; Y5 FinTech
+layer unlocks the largest revenue opportunity.
+BrandVaultAI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation ProgrammeApplication · March 2026
+
+Financial Projections
+3-year revenue forecast with unit economics —recurring SaaS model with high LTV
+3-Year Revenue Forecast
+Year 1
+HK$2.4M
+6%
+Subscriptions
+HK$1.8M
+150
+customers
+Services
+HK$480K
+24 projects
+Transactions
+HK$120K
+Marketplace
+launch
+Year 2
+HK$12M
+34%
+Subscriptions
+HK$9.6M
+600
+customers
+Services
+HK$1.8M
+60 projects
+Transactions
+HK$600K
+IP trading
+growth
+Year 3
+HK$35M
+100%
+Subscriptions
+HK$28M
+1,400
+customers
+Services
+HK$5.25M
+150 projects
+Transactions
+HK$1.75M
+Mature
+marketplace
+⚡Key Unit Economics
+Customer Acquisition Cost (CAC)
+
+Organic / Freemium
+HK$2,000
+Content marketing,
+SEO
+️
+Partner Channel
+HK$5,000
+Referral fees, co-
+marketing
+
+Direct Sales
+HK$15,000
+Sales team, events
+Blended Average CAC:
+HK$8,000
+Customer Lifetime Value (LTV)
+
+Avg Revenue / User
+HK$18,000/yr
+
+Gross Margin
+85%  →  HK$15,300 annual
+profit
+
+Avg Customer Lifespan
+7.8 years
+LTV  =  HK$15,300 ×7.8  =
+HK$119K
+LTV : CAC Ratio  =
+14.9×
+✅Excellent
+BrandVault AI  |  Smarter IP for HK's Digital Economy  |  HKSTP Ideation Programme Application · March 2026
+
+The Team
+LEE KWAI FAN TRACY
+QualificationsCPA | CIA | CISA | MAcc| BBA |
+MSc (CS)
+ExperienceAccounting & Finance | Asset
+valuation | HKFRS compliance expert
+WU PAK YIU BYRON
+QualificationsSolicitor (HKSAR) | BA (1st Hon) |
+JD | PCLL | MSc (CS)
+ExperienceIP law specialist | IP applications &
+litigations | Company & commercial matters
+Join Us in Protecting Hong Kong's Innovation
+The Ask:
+•HK$100,000 seed funding
+•HKSTP incubation program
+•烙Mentorship and government connections
+Vision:"Shopify for IP Management" across Asia
+Let's make Hong Kong the safest place to innovate.
+⏱Partner, RUBY YEUNG & CO.
+Perfect Team: CPA + ⚖️IP Lawyer + Tech Expertise

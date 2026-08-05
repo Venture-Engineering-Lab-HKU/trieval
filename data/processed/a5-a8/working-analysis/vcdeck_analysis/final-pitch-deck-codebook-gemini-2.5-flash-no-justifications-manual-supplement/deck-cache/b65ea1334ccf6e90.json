@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 48739,
+  "deck": {
+    "key": "b65ea1334ccf6e90",
+    "cohort": "3",
+    "team_id": "28",
+    "team_name": "Joy Ride Thailand",
+    "version": "A5",
+    "file_title": "Joyride_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/joyride_2022katalyst-w5_1c3iigqxrk7b_r8nuiguhbqbbkmmsnyog.pdf",
+    "page_count": "18",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Joy Ride Thailand",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "medium",
+      "estimated_total_words": 470,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Joy Ride Thailand addresses the challenges faced by seniors and their families when needing hospital visits, highlighting issues like pain, time waste, and the burden on caregivers. Their solution is a \"Super Nanny for Adults\" service, providing trusted companionship, care, and logistical support for seniors. The target customers are adults with seniors who lack time (80%) and individual seniors needing companionship (20%). The market is substantial, with 13.5 million seniors in Thailand and 300,000 daily OPD patients. Joy Ride demonstrates strong traction with 80% retention, significant financial growth projections, and awards, while also outlining a multiverse strategy for future expansion.",
+    "section_summaries": {
+      "problem": "Going to the hospital is often associated with pain, insurance complexities, fatigue, time waste, boredom, and confusion for seniors. Thailand is experiencing an aging society, leading to increased challenges for families who frequently need to take time off work to accompany elderly relatives to medical appointments.",
+      "solution": "Joy Ride offers a 'Super Nanny for Adults' service, providing a trusted companion with convenience and care for seniors. The service includes preparation, status updates, reports, guidance, and managing/reminding appointments, aiming to alleviate the burden on families and enhance the hospital experience for seniors.",
+      "customer": "The primary customer segment consists of adults with seniors who require trusted companionship but lack the time to provide it themselves (80%). A secondary segment includes individual seniors who need companionship (20%).",
+      "market": "Thailand has a significant senior population of 13.5 million. The outpatient department (OPD) nationwide serves 300,000 patients per day, indicating a large and active market for services supporting seniors' medical needs.",
+      "business_model": "Joy Ride operates on a service fee model, with an average price of 1500-2500 THB and a 25% gross profit. The service flow involves customer registration, AI-powered record analysis, request matching with care teams, hospital visits, and post-visit advice. The 'Multiverse Strategy' outlines expansion into areas like shopping, travel companionship, mental health support, corporate employee benefits, long-stay retirement tourism, and palliative care, supported by a 'Joy Ride Academy'.",
+      "traction": "Joy Ride demonstrates strong customer retention at 80% with 500 bookings. Financial projections show substantial growth, with income increasing from 1.8M THB in the first 3 months to 1,188M THB by year 5. The company has also received external validation, winning 1st place at the WeRise Awards.",
+      "competition": "",
+      "team": "The team comprises Nattakan D (Director of Joy), Sasikarn (Communication), Nutchanart (Human Development), Yanin S (Service Innovation), Chanokporn (Customer Relations), and Sallaya Y (Sustainable Growth), showcasing diverse expertise across key business functions.",
+      "financials_ask": "Financial projections indicate significant income growth from 1.8M THB in months 1-3 to 1,188M THB by year 5, maintaining a 25% gross profit. No explicit funding ask is presented in the deck."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 18,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of hospital settings, seniors, and the team. Key visuals include a bar chart illustrating business growth and a pie chart showing customer retention. A detailed diagram outlines the service flow, from registration to post-visit advice. Several pages feature photos of the team members and awards received, reinforcing credibility and team strength. Decorative collages and illustrations are used to convey customer diversity and strategic approaches.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 1 logo is not counted as a photo. The photo on page 3 is a duplicate of page 2. The small photo on page 7 is a duplicate of page 6. The collages/illustrations on pages 8 and 14 are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:44:56.705Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 48367,
+  "deck": {
+    "key": "4a0697d2a15d3804",
+    "cohort": "4",
+    "team_id": "15",
+    "team_name": "Fuzik Connex",
+    "version": "A5",
+    "file_title": "A5_015_Fuzik Connex_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_015_fuzik_connex_100823_1c5a_29llo4mbuoibzwpfgihrwqokahae.pdf",
+    "page_count": "52",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Fuzik",
+    "version": "A5",
+    "page_count_observed": 52,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2900,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "Fuzik is a video collaboration platform for music enthusiasts to connect and create music with their favorite artists. It addresses the problem of high cost and limited access for fans to engage with artists. The platform offers a user-centric video editing feature, allowing users to collaborate and share their creations. Fuzik targets a large market, aiming for 100 million users in 3 years, and has a revenue model based on user demand and a 50% revenue share with artists/record companies. The team comprises experienced professionals in marketing, development, and business management, and the company has already achieved recognition in startup competitions.",
+    "section_summaries": {
+      "problem": "Fans desire a deeper connection with their favorite artists, but current options are often high-cost and offer limited access for meaningful collaboration. The persona 'Emma' illustrates a devoted fan who struggles to perform with her favorite artists without significant financial investment.",
+      "solution": "Fuzik provides a web platform with cutting-edge video editing features, enabling users to collaborate and engage with artists at a fair and affordable price. Musicians can create music videos with artists at a low cost, while artists can generate passive income by providing content for collaboration.",
+      "customer": "The target customer is a music enthusiast, like 'Emma,' who plays music at a beginner-to-intermediate level, is aged 15-30, and desires to engage and collaborate with their favorite artists. They are concerned, responsible, patient, independent, hard-working, and cheerful, but frustrated by poor communication, data crashes, slow download times, and harassment.",
+      "market": "Fuzik targets a large market, using TikTok user data as a proxy, with a Total Addressable Market (TAM) of 902 million and a Serviceable Available Market (SAM) of 467 million. They aim to capture 100 million users (Serviceable Obtainable Market, SOM) within three years. Market research indicates that 70.3% of their beachhead market wants to collaborate with artists, with 31.7% willing to pay 1-100 THB per collaboration.",
+      "business_model": "Fuzik operates on a Freemium SaaS model, aiming to convert 10% of free users to paid plans. It offers subscriptions for exclusive features and a 'Pay per use' model, taking a 30% commission from each collaboration transaction (after deducting artist/record label shares). An earlier model mentioned retaining 50% and distributing 50% to artists/record companies.",
+      "traction": "Fuzik has 400 beta users in less than a month and 3,000 people waiting for the prototype launch. Their goal is to reach 20,000 paid users in the first three years. The company has also achieved first place in the GSEA Thailand 2021-2022 competition and partnered with various music and education entities.",
+      "competition": "Fuzik identifies several online music collaboration platforms as competitors, including Jamulus, Jammr, Jamstudio, and Jamkazam. Fuzik positions itself as 'THE FIRST Online Music Collaboration Platform IN THAILAND'.",
+      "team": "The core team consists of Pawin Nuntachantoon (CEO), a guitarist/vocalist with an MBA and business management experience; Butsarakham Klowuthiwat (CMO), a keyboardist with 6+ years in marketing for startups; and Thirachat Chayaporn (CTO), a bassist with 20+ years in ERP system development and managing a development team at a large bank.",
+      "financials_ask": "Fuzik is seeking an investment of 5 million THB for 10% equity. The investment will be primarily allocated to market testing (53.3%) and prototype development (43.3%). The revenue forecast projects ฿5 Billion in estimated revenue within three years, based on 100 million Fuzik users from a 20% market share and an average fee of 100 THB per collaboration. Another forecast shows ฿360M projected revenue by 2025 from 1.2 million users (15% market share) with an average fee of 300 THB and a 40% commission."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 13,
+      "screenshot_count": 15,
+      "photo_count": 20,
+      "decorative_photo_count": 26,
+      "diagram_flow_count": 1,
+      "infographic_count": 3,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 50,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the Fuzik platform UI, demonstrating inventory, editing, and sharing functionalities. Multiple photos showcase team members, artists, and various video collaboration examples, emphasizing the product's core offering. Infographics effectively communicate market size, go-to-market channels, and Fuzik's services. Charts, including pie charts for market responses and a bar chart for revenue forecast, provide quantitative data, while structured tables detail business models, tiers, and future plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size circles and large numbers with contextual text were counted as charts. The competitor list with flags was counted as text box cards rather than a comparison matrix. The business model flow on page 9 was counted as a diagram."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:53.451Z"
+}

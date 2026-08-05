@@ -1,0 +1,116 @@
+1. Executive summary with a very clear description of your target customers, their pain points and the solution you
+provide. (page 1)
+Roller truck platform is designed to cater to the specific needs of logistics companies, trucking fleets, and
+independent truck drivers. These are businesses and individuals who rely on the trucking industry for the
+transportation of goods and commodities.
+Trucking operations face several critical pain points. Entrepreneur inefficient to find product owner to
+service a transportation leads to increased fuel costs and delivery delays. Maintenance and downtime issues
+disrupt operations and result in revenue loss. Managing drivers effectively is a challenge, affecting operational
+efficiency. Keeping up with ever-changing regulations and compliance requirements is complex and
+time-consuming. Additionally, the lack of real-time visibility into the location and status of trucks, trailers, and
+cargo can result in information gaps and security concerns.
+Our truck platform is a comprehensive, cloud-based solution that directly addresses these challenges. It
+offers marketplace for product owner and truck owner connect  to reduce fuel consumption and ensure timely
+deliveries. Maintenance tracking features help prevent breakdowns and minimize downtime. Driver
+management tools improve driver efficiency, and the platform integrates compliance features to simplify
+adherence to industry regulations. Real-time visibility is achieved through GPS tracking and sensor data,
+enhancing security and operational oversight. Ultimately, our platform empowers our customers to streamline
+operations, reduce costs, and improve safety and compliance, leading to increased profitability in the
+competitive trucking industry.
+
+2. The needs/pain points: why customers have that needs or pain? Can you justify by providing your interview data or secondary
+data? What are the current solutions? Are they effective?
+Trucking operations face several critical pain points. Entrepreneur inefficient to find product owner to
+service a transportation leads to increased fuel costs and delivery delays. Maintenance and downtime issues
+disrupt operations and result in revenue loss. Managing drivers effectively is a challenge, affecting operational
+efficiency. Keeping up with ever-changing regulations and compliance requirements is complex and
+time-consuming. Additionally, the lack of real-time visibility into the location and status of trucks, trailers, and
+cargo can result in information gaps and security concerns.
+
+3. Your solution: what is your solution? How does your solution differentiate or compete over existing solutions?
+Our truck platform is a comprehensive, cloud-based solution that directly addresses these challenges.
+It offers marketplace for product owner and truck owner connect  to reduce fuel consumption and ensure
+timely deliveries. Maintenance tracking features help prevent breakdowns and minimize downtime. Driver
+management tools improve driver efficiency, and the platform integrates compliance features to simplify
+adherence to industry regulations. Real-time visibility is achieved through GPS tracking and sensor data,
+enhancing security and operational oversight. Ultimately, our platform empowers our customers to
+streamline operations, reduce costs, and improve safety and compliance, leading to increased profitability
+in the competitive trucking industry.
+
+4. Market: how is big the market is? The trend? The competitive landscape? Who are the major players? Do many startups enter
+the market?
+
+Broker Truck
+Mr. ChaiwatShopronsahakul
+Male    |    50 Yo
+Owner Transportation (Truck)
+Thai
+500,000 baht/Month
+Need to find more trucks. The existing
+30 trucks are not enough because we
+just received work from a customer for
+150 transport rounds.
+Need more quantities for transportation rounds
+Although the Driver Truck group has a larger group But the
+group that has potential is the Owner Transportation group.
+Owner Transportation (Truck)
+This is because they are a middleman who distributes work
+to truck drivers and can receive work from the job owner at
+the same time.
+
+They are most likely to use it and are willing to pay for
+services that make it easier for them.
+POPULATION: 44% ( 535,480 )
+Source: กรมการขนสงทางบก
+5. Where are the beachhead market customers? How can you reach them?
+We aim to connect through truck commodities and associations
+
+6. What is your business revenue model?
+-Subscription model per month
+-Extra charge for holding deposit between Job owner and Truck owner
+
+7. Why do your customers want to buy from you?
+1.Pain point of land transportation cooperation is real pain for entrepreneur , we understand insight of
+entrepreneur.
+2.Freely connected
+3.Fix cost for subscription fee
+4.Requires truck service between truck owner and drive through application
+
+8. What is your go-to-market strategy?
+
+1.Know our Customers: We understand the different types of people or businesses who will use our platform.
+Tailor your approach to their specific needs and preferences. We give promotion code for truck alliances
+partner for 12 months free. We understand that the customers are new to this so we give them tine to
+adopting new technology and new functions.
+
+2.Get Users and Keep Them: Figure out how to attract both trucking companies and businesses that need
+shipping services. Once they're using your platform, make sure they have a great experience to keep them
+coming back.
+
+3.Use Data to Improve: Use data and user feedback to make smart decisions about how to grow and improve
+platform. Data can help you understand what's working and what needs to change.
+
+9. What is your fundraising strategy?
+
+1.Angel Investors and Venture Capital (VC) Funding
+Seek investment from angel investors and venture capital firms specializing in transportation and logistics. These
+investors often have the industry knowledge and capital to support platform's growth.
+
+2.Crowdfunding Campaign:
+Launch a crowdfunding campaign on platforms like Kickstarter or Indiegogo to raise initial capital and validate
+platform's concept.
+
+3.Strategic Partnerships:
+Identify potential partners within the trucking and logistics industry who might be interested in investing in our
+platform. Collaborative agreements or strategic investments from established players can provide both funding
+and industry expertise.
+
+4.Government Grants and Programs:
+Research government grants and programs that support startups in the transportation and logistics sector. Many
+governments offer grants for innovation, job creation, and sector-specific projects.
+
+ 5.Startup Accelerators and Incubators:
+Apply to startup accelerators or incubators with a focus on logistics and transportation. Which can connect
+mentorship and access to valuable networks and resources.
+
+10. Your team

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 17983,
+  "pair_key": "70cc9c48825711a7",
+  "analysis": {
+    "overall_change_summary": "PUKA's pitch deck expanded from 30 pages (1,200 words) in A5 to 35 pages (1,800 words) in A8, shifting from entirely visual-heavy pages to a mix of visual-heavy and text-heavy pages. The core value proposition evolved from an interactive e-book platform to an academic e-book marketplace, shifting focus from lecturer concerns to publisher concerns like declining sales and copyright infringement. The target customer base expanded to include Ramkhamhaeng University law students, and the market section added a target of capturing 33% of the domestic market. Traction details were updated with social media campaigns and free lecture sheet giveaways, and the team section was expanded to name specific design, development, and marketing members. Crucially, the previously empty financials/ask section was populated with a detailed fundraising strategy targeting VCs, CVCs, and government support, alongside a 3-year valuation goal of 2 billion Baht.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from lecturer concerns (obsolete publisher tech, unfair revenue sharing) to publisher concerns (declining sales and copyright infringement as the market digitalizes), while adding delayed shipments and restricted library access to student pain points.",
+      "solution": "Rebranded from an interactive e-book platform to an academic e-book marketplace, adding up-to-date tools for writers.",
+      "customer": "Expanded the beachhead market of law students to explicitly include Ramkhamhaeng University alongside Chulalongkorn and Thammasat.",
+      "market": "Added a specific target to capture 33% (2 billion THB) of the 6 billion THB domestic textbook market.",
+      "business_model": "Added future expansion plans to high school segments and partnerships with major book providers.",
+      "traction": "Added social media awareness campaigns (Facebook/IG) and free lecture sheet giveaway campaigns, while specifying that 255 out of 300 surveyed students were satisfied and willing to buy.",
+      "competition": "Refined the competitive landscape to mention Ookbee U specifically and focused on competitors' emphasis on entertainment/cartoons versus PUKA's strict specialization in academic reading tools.",
+      "team": "Expanded the team list to explicitly name Pornphom Lamkitja and Veerapol Vanamonthon (CDOs, Architecture), Panit Tungsuwan (developer), and Panathon Apithanawat (marketer).",
+      "financials_ask": "Populated this previously empty section with a detailed fundraising strategy targeting VCs (NVEST, SCG, 500 Tuk Tuk), CVCs (SCB 10X, Beacon, Invent), and general support (NIA, DEPA), aiming for a 2 billion Baht company value in 3 years."
+    },
+    "visual_change_summary": "The visual composition changed with screenshots increasing from 5 to 10, photos from 12 to 13, diagrams from 3 to 4, and text boxes/cards from 20 to 23. While visual-heavy pages decreased slightly from 28 to 25, text-heavy pages increased from 0 to 10, reflecting a more detailed and text-supported presentation.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:38.314Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34018,
+  "deck": {
+    "key": "ec8a3f109f320bc4",
+    "cohort": "1",
+    "team_id": "28",
+    "team_name": "Nabsolute",
+    "version": "A5",
+    "file_title": "Nabsolute_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/nabsolute_2021katalyst-w5_1toxykgrmmmgyfe_obiyy1slx0suts5l8.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Nabsolute",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Nabsolute presents a new drug/vaccine delivery platform to boost health by improving medicine efficacy and reducing loss and side effects. Their nano-modification of biopolymers creates a drug delivery system that protects active ingredients, improves cellular uptake, permeability, and stability. The company targets pharmaceutical, food & beverage, and beauty & skincare markets, with an initial focus on premium beauty & skincare in Thailand. They plan to use direct B2B sales and distributors. Milestones include product launches and revenue growth in skincare, with future plans for food & drink and medical applications. The team comprises experts in biomedical research, life science business, pharmacy, and corporate strategy.",
+    "section_summaries": {
+      "problem": "Medicines suffer from significant loss (10-50%) in the body, leading to $1.3Bn-$6.5Bn loss and side effects, preventing the \"sweet dream\" of medicine and sometimes leading to \"nightmare\" scenarios.",
+      "solution": "Nabsolute offers a platform for nano-modification of biopolymers, creating a drug delivery system that protects active ingredients, improves cellular uptake and permeability, and enhances stability for better storage. It's an easy integration method.",
+      "customer": "The platform targets users in Pharmaceutical & Medical Device, Food & Beverage, and Beauty & Skincare. The beachhead market is identified as premium beauty & skincare in Thailand, targeting research-based companies selling premium goods and seeking to innovate.",
+      "market": "The total addressable market for skincare ingredients in Thailand is estimated at $1.8M, based on a price of $600/kg, 10kg/customer/year, and 300 skincare manufacturers. Market segments face varying regulatory barriers.",
+      "business_model": "Nabsolute will use direct B2B sales (cold email/call) and distributors (BJC for Thai market, Iwase Cosfa for Thai & Japanese markets) who receive a 20% commission and have hundreds of clients.",
+      "traction": "Milestones include prototype development and patent filing in 2020-2021. Skincare product launch in 2022 with $48k revenue, growing to $0.3M (50 clients) in 2023, $0.6M (100 clients) in 2024, $0.9M (150 clients) in 2025, and expanding to Asia market with $4M revenue in 2026. Food & drink product launch and medicine animal testing are planned for 2023, with FDA approval and clinical trials for medicine in 2024, and medical product licensing in 2025.",
+      "competition": "",
+      "team": "The team includes Am Jittima (CMO, Ph.D, Asst. Prof., RPh, 10+yr Biomedical & Nanotechnology research), Porkaew Puttimon (CEO, MSc, RPh, 10+yr Life science business), Pin Nichaphat (COO, RPh, Pharmacy graduate, entrepreneur), and advisors Qian Wang (Prof., co-founder of IMCS & MicroSep) and Gana Naik (Corporate Strategy Expert in Pharma).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 33,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck uses a mix of photos, diagrams, and charts to illustrate its points. Key visuals include a team photo and lab/office photos, illustrative images for the problem statement (happy family, pills, sick child), and a diagram showing medicine loss in the body. The solution is explained with a drug encapsulation diagram. Market analysis is supported by a Venn diagram of user segments, a Chasm model graph, and a market size breakdown using circles. A detailed timeline outlines milestones and projected revenue growth. The team section features professional headshots with brief bios.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'text box/card count' includes distinct content blocks that are visually separated and contain specific information, even if not strictly 'cards' in a grid format. The four circles on page 8 are counted as one chart and four text boxes/cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:58:18.296Z"
+}

@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14780,
+  "pair_key": "389d710837112a5e",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 pitch decks, Eyequila maintained its core focus as an eye exercise and game application but refined several key details. The total page count decreased from 15 to 14, while the word count remained at 850. In the problem section, the specific statistic about Thais spending 11.5 hours per day on screens was removed. The solution description shifted to emphasize turning eye movements into a joystick, removing the mention of professional supervision. The target customer profile was updated to include lifelong learners, and the market sizing figures were completely revised with a lower TAM and the introduction of SAM. Additionally, the traction timeline was clarified from late 2023 to December 2023, and the business model specified hot pads as a physical product.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Removed the specific statistic about Thais spending 11.5 hours per day on screens, focusing instead on the global figure of 2.5 billion people suffering from visual impairment.",
+      "solution": "Changed the description to highlight turning eye movements into a joystick and removed the mention of exercises being supervised by professionals.",
+      "customer": "Updated target groups from 'innovation-driven organizations' and 'health-conscious office workers' to 'organizations' and 'office workers/lifelong learners'.",
+      "market": "Completely revised the market sizing: TAM decreased from 54,000M THB to 24,255M THB (health and wellness welfare), introduced a SAM of 7,284M THB, and adjusted the SOM from 81M THB to 73M THB (1% of SAM in 2028).",
+      "business_model": "Specified 'hot pads' as an example of physical product sales.",
+      "traction": "Clarified the soft launch timeline from 'late 2023' to 'December 2023'.",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual elements changed slightly, with screenshots decreasing from 6 to 5 and text box cards decreasing from 19 to 17. Conversely, the photo count increased from 15 to 18, while decorative photos dropped from 1 to 0. The number of visual-heavy pages also decreased from 6 to 5, while charts, diagrams, and comparison matrices remained constant.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "market_sizing_recalculated"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:30.441Z"
+}

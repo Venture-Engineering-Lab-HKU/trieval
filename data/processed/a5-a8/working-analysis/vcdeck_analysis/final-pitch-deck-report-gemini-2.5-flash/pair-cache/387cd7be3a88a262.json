@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15944,
+  "pair_key": "387cd7be3a88a262",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for UNWRAP presents a more refined and data-backed pitch compared to A5. While A5 focused on simplifying daily dressing, A8 deepens the problem statement to address women's lack of confidence and its broader negative impacts. A8 introduces \"compatibility scores\" in its solution and significantly strengthens the \"traction\" section by providing actual user and box delivery metrics, a major shift from A5's future-oriented sales strategies. Furthermore, A8 expands the target market, adds a detailed competition analysis, and outlines a comprehensive roadmap with fundraising strategies, areas that were largely absent or empty in A5. The deck also became more visual, increasing page count and incorporating more diverse visual elements.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focused on practical issues like difficulty finding clothes, time-consuming selection, and wasted purchases. A8 expanded the problem to include deeper psychological impacts such as lack of confidence, negative body image, impaired mental health, and professional challenges, alongside the environmental impact of wasteful clothing purchases.",
+      "solution": "A5 described a web platform for customized body analysis and style recommendations. A8 refined this by explicitly mentioning a personalized styling guide based on body, color, and style, and introduced \"item recommendations with compatibility scores,\" aiming to save time, headspace, and increase confidence while reducing waste.",
+      "customer": "A5 defined a beachhead market of work professionals with three specific personas. A8 shifted focus to a detailed \"customer strategy\" outlining phased marketing approaches, including pre-launch, launch/growth, and ongoing content creation and promotion.",
+      "market": "A5 identified a total addressable market of 4.8 billion THB targeting female corporate employees. A8 expanded this by adding new target segments: Female Plus Size Individuals (฿6.67 Billion) and Female Medical Staffs (฿31.5 Million), while retaining the core market trends.",
+      "business_model": "A5 outlined three revenue streams: subscription, affiliate commission, and product placement. A8 reiterated these same revenue streams but explicitly added the objective to \"help brands increase product visibility and sales.\"",
+      "traction": "A5 presented future sales strategies and milestones. A8 provided concrete past traction data, including 51,470 registered users, 4,484 boxes sent, and an improved retention rate of 42% keeping 5 pieces in 2023, marking a significant shift from plans to proven results.",
+      "competition": "This section was empty in A5. In A8, UNWRAP introduced a competitive landscape, positioning itself as an affordable recommendation service and listing various competitors including traditional clothing brands, e-commerce platforms, and image consultants like Stitch Fix.",
+      "team": "The team composition and expertise remained consistent between A5 and A8, with no notable changes in the description.",
+      "financials_ask": "This section was empty in A5. In A8, it was populated with a detailed roadmap for platform development, feature expansion, AI integration, and global reach, alongside specific fundraising strategies including bootstrapping, grants, strategic partnerships, and angel investors."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, growing from 15 to 21 pages while reducing overall word count. It introduced a comparison matrix, three charts/graphs, and two diagrams/flowcharts, which were absent in A5. The number of screenshots and decorative photos also increased, while the count of standard photos and text box cards decreased, indicating a shift towards a more visually rich and structured presentation. The visual-heavy page count surged from 7 to 19.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'competition' and 'financials_ask' sections were completely developed from empty states in A5 to detailed content in A8.",
+      "The 'traction' section transitioned from outlining future plans to presenting concrete, past performance metrics.",
+      "The 'customer' section shifted from defining personas to detailing a comprehensive marketing strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:38.515Z"
+}

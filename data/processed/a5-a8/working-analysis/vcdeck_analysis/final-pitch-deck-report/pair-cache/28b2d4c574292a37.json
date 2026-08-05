@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13470,
+  "pair_key": "28b2d4c574292a37",
+  "analysis": {
+    "overall_change_summary": "Favpo's pitch deck expanded from 20 pages (1,800 words) in A5 to 25 pages (3,200 words) in A8, maintaining high readability. The updated deck introduces ADDIE the Change Consulting Co., Ltd. as the developer and refines the product offering to include OKRs alongside KPIs and 360-degree feedback. The target customer is narrowed down to innovation companies with 50-200 employees in Thailand's S-Curve sectors. Traction metrics shifted from historical project counts to concrete Q3/23 figures, showing 75 companies, 8,179 employees, and 1.80M Baht in revenue. Crucially, A8 introduces a specific 3M THB fundraising ask with a detailed allocation breakdown, which was absent in A5.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from general HR duplication and high costs (95.7% stuck on Excel/paper) to a specific struggle with lack of standardization in traditional evaluation methods.",
+      "solution": "Refined to emphasize improving employee engagement and performance, adding OKRs to the existing 360-degree feedback and KPI tools.",
+      "customer": "Narrowed the target customer from general SMEs and corporates to a specific persona: innovation companies with 50-200 employees within Thailand's S-Curve business sectors.",
+      "market": "Maintained the TAM of 969M THB and SOM of 32M THB, but specified the TAM spans 10 S-Curve business groups and omitted the 569M THB SAM figure.",
+      "business_model": "Clarified the revenue streams to explicitly include recurring revenue and SaaS + consulting combinations.",
+      "traction": "Replaced the historical mention of 200 projects and a 2018 NIA grant with concrete Q3/23 metrics: 75 companies acquired, 8,179 employees, 1.80M Baht in revenue, and a 2x growth rate.",
+      "competition": "Refined positioning to highlight affordability, accessibility, and adaptability compared to expensive enterprise HCMs or manual consulting services.",
+      "team": "Mr. Pornsak Tipyakard's role updated from CTO to CEO & CTO.",
+      "financials_ask": "Introduced a concrete fundraising ask of 3M THB (2M from Angel Investors, 1M from Strategic Partnerships) with a detailed allocation breakdown, and added a Y2024 revenue projection of 2.25M THB alongside the Y2026 target of 9.2M THB."
+    },
+    "visual_change_summary": "The visual composition shifted significantly, with visual-heavy pages doubling from 9 to 18 and text-heavy pages increasing from 1 to 2. While data tables decreased from 4 to 2 and charts from 5 to 3, the deck added 2 comparison matrices and nearly doubled its photo count from 11 to 23. Text boxes/cards also increased from 19 to 28, while diagrams decreased from 5 to 3 and the single infographic was removed.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Pornsak Tipyakard listed as CEO & CTO in A8 while Chaiyanut Anurat is Co-Founder & CEO",
+      "Introduction of developer ADDIE the Change Consulting Co., Ltd. in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:30.226Z"
+}

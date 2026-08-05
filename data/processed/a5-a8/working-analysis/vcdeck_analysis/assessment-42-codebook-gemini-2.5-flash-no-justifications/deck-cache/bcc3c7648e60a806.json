@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41386,
+  "deck": {
+    "key": "bcc3c7648e60a806",
+    "cohort": "2",
+    "team_id": "60",
+    "team_name": "VRMed",
+    "version": "A5",
+    "file_title": "Team VRMed-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_vrmed-cohort_2-_a5_1jc4nmp9ppcnjupbdtqvymrdbvhmk7w-z.pdf",
+    "page_count": "26",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "VRMed",
+    "version": "A5",
+    "page_count_observed": 26,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "VRMed addresses the problem of medical students lacking practical experience, which can lead to risks. Their solution is a VR-based medical training platform offering repeatable simulations and theoretical instruction. The target customers are medical schools and nursing schools in Thailand, where they see a significant market opportunity with no direct competitors. The business model is subscription-based per procedure. VRMed has achieved early traction with over 1000 medical students and projects to break even within one year, aiming for substantial revenue growth.",
+    "section_summaries": {
+      "problem": "Medical students often lack practical experience, leading to potential risks for patients. Traditional training methods are costly, have limited patient cases, and suffer from a lack of medical lecturers and trainers.",
+      "solution": "VRMed provides virtual reality medical training, offering an 'operating room in your hand' with repeatable and available simulations. It ensures the right theory of procedure through medical training lectures, saving cost, time, and increasing accuracy.",
+      "customer": "The primary customers are medical schools and nursing schools in Thailand. The first phase targets 25 medical faculties with purchasing power.",
+      "market": "The total available market for Digital Healthcare is 4.87 Trillion Baht (worldwide). The serviceable available market for Global Virtual Reality in Healthcare is 26.6 Billion Baht, with the serviceable obtainable market in Thailand estimated at 26.6 Million Baht, showing significant growth opportunity.",
+      "business_model": "VRMed operates on a subscription model, charging 100,000 Baht per procedure for 30 lessons. This model targets medical schools and nursing schools in Thailand.",
+      "traction": "VRMed has been used by over 1000 medical students, leading to more confidence and accuracy. Key milestones include market validation, product development with universities, first customer acquisition, and team recruiting. They aim for a 1-year break-even.",
+      "competition": "The deck explicitly states, 'No competitor in Thailand' for Virtual Reality in Healthcare.",
+      "team": "The team consists of Ploi Lakanavisid (Medical Specialist and Lecturer), Natacha Punyathanasub (CEO, Business Analytic), Jakkapat Chongsuwat (CTO, VR/Unity Developer), and Tarin Phichartphat (CDO, Designer).",
+      "financials_ask": "VRMed is seeking funding. Financial projections show a 1-year break-even with 2,000,000 Baht/month revenue and a 3-year goal to reach 70 medical schools with 54M Baht/month. Maximum revenue in Thailand is projected at 333 Million Baht per year, growing to 745,000,000 Baht in 7 years."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 16,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 3,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 25,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous photos of individuals using VR headsets for medical training, medical scenes, and the team members. It includes two bar charts illustrating market growth and financial projections. Infographics are used to present pain points, solutions, value propositions, and market size. Diagrams depict the revenue model flow and project milestones, effectively conveying complex information through visual means.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Most pages are considered visual-heavy due to large images, minimal text, or infographic-style layouts. Photos include product-in-use, problem context, and team headshots. No true UI screenshots were identified, as VR views were illustrative."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:41:11.385Z"
+}

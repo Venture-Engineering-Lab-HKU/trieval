@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18604,
+  "pair_key": "23f4ce5d00161a34",
+  "analysis": {
+    "overall_change_summary": "The A8 deck maintains the same page count as A5 but increases its word count by 105 words, while readability remains high. The A8 summary is slightly more refined, explicitly highlighting the 'recycling journey' and detailing stakeholder pain points upfront. It also more clearly emphasizes profitability and a go-to-market strategy leveraging partnerships. Overall, the core problem and solution remain consistent, but the presentation and strategic emphasis have evolved.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem section explicitly names the three key stakeholders (waste sellers, transporters, processors) and details their specific pain points more clearly, including 'low income' and 'waste of time,' while removing the mention of 'other startups failed.'",
+      "solution": "The A8 solution adds the phrase 'streamlines the recycling journey' and explicitly incorporates 'upstream sorting to produce quality ('A' Grade) products and bypass middlemen,' which was previously detailed in the A5 business model.",
+      "customer": "The A8 customer summary slightly rephrases the description, removing the 'over 11 months' timeframe and specific non-condo examples, but adds a note about a 'positive trend in sales over time.' The core customer numbers remain unchanged.",
+      "market": "The A8 market summary clarifies that the TAM, SAM, and SOM figures are 'for recyclable waste business in urban buildings' and removes the specific building counts for TAM and SOM, making the summary slightly more generalized.",
+      "business_model": "This section saw a significant shift. A5 focused on mechanisms like upstream sorting, route optimization, and data transparency, and value creation. A8 re-focuses on income generation from buying/selling waste and application development, and details customer motivations for selling, with upstream sorting details moving to the solution section.",
+      "traction": "The A8 traction summary adds 'sales volume and weight over 13 months' as a demonstration of traction and mentions support from 'testimonials and waste grade distribution data,' while removing the specific customer growth numbers from Q1 to Q1 (Aug 2023).",
+      "competition": "The A8 competition summary simplifies the description of differentiation, removing specific features like 'training, carbon reporting, hubs, route optimization, and a web app' from the summary, and states the positioning is 'implicitly' done.",
+      "team": "The A8 team section updates Pataraporn's role to include 'UX,UI' and Bunwalee's role to include 'Optimizations/IE.' It also provides specific counts for the supporting staff, detailing '3 Digital Sales, 1 Admin, 2 Digital Sales, and 1 DEV.'",
+      "financials_ask": "The A8 financials_ask section significantly expands by detailing the 'fundraising strategy' (internal SCG presentations, networking, pitch activities) and provides more specific financial growth figures for sales and net profit by 2030, while the 18-month projections remain identical."
+    },
+    "visual_change_summary": "The A8 deck increased its visual content, adding one data table, four screenshots, and a significant eighteen photos, while also increasing decorative photos by two. Conversely, it reduced the number of diagrams/flows and infographics by three each. The deck is now explicitly categorized with 17 visual-heavy pages and 2 text-heavy pages, indicating a shift towards more photographic and screenshot-based visual communication.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant re-focus of the 'Business Model' section from mechanisms to income generation and customer motivation.",
+      "Addition of a detailed fundraising strategy in the 'Financials_Ask' section.",
+      "Specific staff counts in the 'Team' section include '2 Digital Sales' listed twice, which may warrant a review for accuracy.",
+      "Shift in visual emphasis from diagrams/infographics to photos/screenshots."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:41.649Z"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13001,
+  "pair_key": "0043ead7ef030dd7",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Mammon's pitch deck expanded from 20 to 21 pages, with the word count increasing from 450 to 750 words. The startup refined its positioning from a general mobile savings app to an e-wallet specifically targeting Thai lottery players, introducing a specific target persona named 'Mr. A' and a segment called 'Cheetahs'. The business model's lending interest rate shifted from 8% annually in A5 to 8% collected quarterly in A8. Additionally, the A8 deck added a competitor analysis quadrant comparing Mammon to traditional alternatives, while completely removing the 5-year financial projections present in A5. Finally, team roles were adjusted, with Fir's title changing from CFO to CTO, and Aoon's background expanding to include Muvmi.",
+    "sections_added": [
+      "customer",
+      "competition"
+    ],
+    "sections_removed": [
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "Refined to introduce a specific segment of 9 million Thais referred to as 'Cheetahs' who spend their income on lotteries for instant gratification.",
+      "solution": "Shifted description from a mobile application to an e-wallet application that makes saving fun.",
+      "customer": "Added a target customer persona, 'Mr. A', a 25-year-old office worker who spends all income on the lottery and has no savings.",
+      "market": "",
+      "business_model": "The interest rate for lending loans changed from 8% annually to an 8% interest rate collected quarterly.",
+      "traction": "",
+      "competition": "Added a competitor analysis quadrant mapping Mammon against traditional alternatives (GSB and BAAC) on ease of use and interest rate.",
+      "team": "Fir's role changed from CFO to CTO, and Aoon's background was updated to include Muvmi.",
+      "financials_ask": "The 5-year financial projection (2022-2026) showing net profit growing to over 150 million Baht was completely removed."
+    },
+    "visual_change_summary": "Visually, the A8 deck introduced one data table and one comparison matrix, which were entirely absent in A5, while removing the single chart/graph. The number of screenshots decreased from 20 to 15, and photos dropped from 6 to 4. Conversely, the count of text boxes/cards increased significantly from 8 to 13, while visual-heavy pages slightly decreased from 6 to 5.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "In A5, both Max and Fir were listed as CFO, which was corrected in A8 by changing Fir's role to CTO.",
+      "The business model interest rate changed from 8% annually in A5 to 8% quarterly in A8, representing a significant change in revenue assumptions."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:12.235Z"
+}

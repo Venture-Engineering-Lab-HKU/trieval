@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30492,
+  "deck": {
+    "key": "7117b209bcd9e213",
+    "cohort": "2",
+    "team_id": "64",
+    "team_name": "@WISE2",
+    "version": "A8",
+    "file_title": "Team @WISE-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_wise-cohort_2-_a8_1vucdghyx_q7bu5cumecgb7surejvzu_q.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder_manual_title_override",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "@WISE CONNEXT",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "@WISE CONNEXT is a data-driven advertising platform addressing the challenges business owners face with digital marketing, especially post-COVID-19. It offers a one-stop solution for acquiring, converting, and retaining customers, featuring 45 million potential customers and a success-based business model. The platform integrates various marketing capabilities, including ad management, a marketplace, CRM, CDP, and data insights. It targets a large addressable market across very large enterprises, large enterprises, and SMEs, with a specific focus on the FMCG brand market. The go-to-market strategy involves leveraging AIS's salesforce and database, with a 3-year revenue projection of 699 million baht. The team comprises experienced professionals in digital services, mobile marketing, data science, and product marketing.",
+    "section_summaries": {
+      "problem": "Business owners struggle with digital marketing due to lack of experience, IT support, digital presence, and limited budget, especially in the post-COVID-19 era.",
+      "solution": "@WISE CONNEXT is a one-stop data-driven advertising platform that helps businesses grow by providing integrated and exclusive capabilities for awareness, sales, and customer retention, with a worry-free, success-transaction-based business model. It includes @WISE Ad, @WISE Market, @WISE Insight, @WISE CRM, and @WISE CDP.",
+      "customer": "The primary customer persona is \"Mr. Ken,\" a hard-working business owner seeking opportunities to sell products, whose ultimate goal is family happiness but finds it hard in the current situation.",
+      "market": "The addressable market includes Very Large Enterprises (600 in AIS database), Large Enterprises (4,400), and SMEs (11,000), with an estimated total ad spending of 10,400,000 MB p.a. A beachhead market is identified in the FMCG brand sector, which accounts for over 41% of Thailand's advertising spend.",
+      "business_model": "@WISE CONNEXT offers a success-based payment model, including commission (3-10% for various product types), advertising models (CPM, CPC, CPL, CPA), and data insight models (Basic free, Advanced from 50,000 THB).",
+      "traction": "The go-to-market strategy involves 300 AIS salespersons targeting FMCG and other enterprises in the AIS database. It includes plans for strategic brand selection, early adopter benefits, and awareness campaigns for both sellers and buyers. A 3-year revenue projection aims for 699 million baht with 6,000+ brand onboarding.",
+      "competition": "@WISE CONNEXT differentiates itself from platforms like Facebook, Google Ads, Instagram, and Shopee/Lazada by offering comprehensive eCommerce support, CRM, CDP database, and data insight services, along with a unique business model that includes commission fees and professional services.",
+      "team": "The team includes Athaporn Kaewngam (CEO, 20 years in digital services/B2B mobile), Lalita Sirisomboon (CMO, strong in AIS value-added services/mobile marketing), Wuttipon Asawaniramon (CDO, multi-domain expert in telco/data science/finance), Nithi Thanom (CIO, innovative solution design), and Pengannapak Chamachote (CCO, product marketing/customer onboarding).",
+      "financials_ask": "The deck presents a \"3Y Revenue Projection\" aiming for 699 million baht with 6,000+ brand onboarding, broken down by enterprise size and year. No explicit \"ask\" is stated."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 6,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck uses a stylized handshake image on the title page to represent connection. A customer persona is illustrated with a family photo. The solution is visually explained through a digital marketing funnel diagram and a set of icons representing different platform modules. A large pie chart effectively visualizes the beachhead market in FMCG advertising spend. The team section features clear headshots for each member.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Key Uniqueness' table on page 6 is counted as both a data table and a comparison matrix. The three tables on page 8 are counted as individual data tables. Pages 7 and 11, while using text boxes, are considered text-heavy due to the substantial amount of text within those boxes."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:46:41.079Z"
+}

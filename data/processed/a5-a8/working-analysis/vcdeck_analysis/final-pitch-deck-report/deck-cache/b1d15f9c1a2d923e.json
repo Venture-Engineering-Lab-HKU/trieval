@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 6012,
+  "deck": {
+    "key": "b1d15f9c1a2d923e",
+    "cohort": "4",
+    "team_id": "55",
+    "team_name": "Tambaan.co",
+    "version": "A5",
+    "file_title": "A5_055_Tambaan.co_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_055_tambaan.co_100823_1edsuyzuhbr1qrogfiishscrezsvqlr3a.pdf",
+    "page_count": "51",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Gemini analysis failed: Request contains an invalid argument. \"\"",
+  "analyzed_at": "2026-05-25T14:29:53.582Z"
+}

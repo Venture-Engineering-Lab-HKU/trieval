@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26397,
+  "deck": {
+    "key": "aae7e9b191b8ab2c",
+    "cohort": "2",
+    "team_id": "55",
+    "team_name": "Rapiddle",
+    "version": "A5",
+    "file_title": "Team Rapiddle-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_rapiddle-cohort_2-_a5_1k3uszhbvmkzlupdm51vtwk9q6qkqaxli.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Catalyst NFT Marketplace",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Catalyst NFT Marketplace addresses the complexity of buying NFTs, which currently requires crypto wallets, cryptocurrency, and navigating multiple markets. Their solution simplifies this process with a \"Buy-with-Cash\" service, a server-side online crypto wallet, and a multi-chain market, aiming for an experience as easy as Amazon. The primary target audience is first-time NFT users motivated by profit potential, in-game items, or special benefits. Revenue will be generated through transaction fees and advertisement banners, with growth anticipated from increasing NFT acceptance, the Metaverse, and Web 3.0. The team comprises three junior university students passionate about NFT and Blockchain technology.",
+    "section_summaries": {
+      "problem": "Buying NFTs is complex, requiring users to have a crypto wallet, acquire cryptocurrency (often through complex or risky peer-to-peer exchanges), and navigate between numerous NFT markets.",
+      "solution": "Catalyst NFT Marketplace offers a \"Buy-with-Cash\" service, a ready-to-use server-side online crypto wallet (with private keys tied to user accounts for security), and a multi-chain market to simplify NFT purchases for consumers.",
+      "customer": "The primary target customers are first-time NFT users interested in profit potential, NFT game items, or special benefits like event participation.",
+      "market": "NFT adoption is significant in countries like the Philippines (32%), Thailand (26.6%), and Malaysia (23.9%). The business anticipates growth due to increasing NFT acceptance by large organizations, the rise of the Metaverse, and the transition to Web 3.0.",
+      "business_model": "Main revenue channels include transaction fees from NFT sales and advertisement banners displayed on the marketplace.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of Arpapat Thongpliw, Noppavat Yiangchaimongkol, and Apasnan Thongpliw, who are Juniors at Srinakarinwirot University and are passionate about NFT and Blockchain technology.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 3,
+      "photo_count": 3,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 2,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck includes three news article screenshots on page 2, validating the market interest in NFTs. Page 4 features a data table showing NFT adoption rates by country, highlighting market potential. Several pages utilize text box cards to present problems, solutions, and business model components. Decorative liquid shapes are present on every page, providing a consistent visual theme.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative liquid shapes are counted as decorative photos on each of the 12 pages. Numbered points on solution and business model pages are counted as text box cards due to their distinct, bounded presentation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:34:55.000Z"
+}

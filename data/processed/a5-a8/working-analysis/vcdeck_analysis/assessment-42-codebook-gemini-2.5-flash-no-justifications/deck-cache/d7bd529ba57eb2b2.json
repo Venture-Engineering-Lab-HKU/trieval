@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31484,
+  "deck": {
+    "key": "d7bd529ba57eb2b2",
+    "cohort": "1",
+    "team_id": "6",
+    "team_name": "Envichain",
+    "version": "A8",
+    "file_title": "Team Envichain-cohort 1- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a8/team_envichain-cohort_1-_a8_1xkwca5pzufbu9fuwh4c2qyxcmpqdrome.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Envichain",
+    "version": "A8",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Envichain is a website platform connecting eco-people to eco-products, aiming to solve the problem of limited access to eco-friendly options and low environmental awareness. The platform partners with online eco-stores and promotes awareness by detailing product chains. Their beachhead market consists of university students and first jobbers in Bangkok, aged 20-25, who are interested in nature-friendly products. The business model is commission-based, with a strategic plan outlining four phases from community building to website launch and revenue generation. The deck includes revenue projections and introduces a five-member co-founding team.",
+    "section_summaries": {
+      "problem": "The biggest problem is the lack of customer control in selecting eco-friendly products, often due to plastic packaging. Store retailers do not prioritize the environment, and current environmental awareness efforts do not sufficiently impact people emotionally.",
+      "solution": "Envichain offers an online platform that connects eco-people with trusted eco-products. It aims to solve the problem by partnering with online eco-stores, raising awareness about eco-products and materials (like plastic and glass), and detailing the 'chain' of products (procedure, using, disposal) on its platform. Local eco-stores will create impact stories and gain 'ECO-EXPERIENCES'.",
+      "customer": "The beachhead market is university students and first jobbers in Bangkok, aged 20-25, who are active on social media, interested in eco-friendly products, driven by a political mindset for environmental change, and eager to share eco-stories to raise social awareness.",
+      "market": "The total addressable market (TAM) for Envichain is estimated at 175,500 people (university students and first jobbers in Bangkok who are 'eco-people'). If these individuals spend at least 100 THB per month, the TAM is 17,550,000 THB/Month.",
+      "business_model": "Envichain operates on a commission-based revenue model, where eco-stores pay 5% to 30% commission per sold eco-product. Benefits for stores include prime homepage visibility, point redemption programs, and content/video creation support from Envichain, with the level of support increasing with higher commission rates.",
+      "traction": "The strategic planning is divided into four phases. Phase 1 (Breakeven: End Sep 2021, 500 members) focuses on creating an eco-people community on Facebook. Phase 2 (Breakeven: End Sep 2021, 20 transactions/store) involves offering eco-products from partner stores. Phase 3 (Breakeven: Oct 2021-2023, 20% store growth) launches the Envichain website, sells monthly subscriptions to eco-stores, and seeks investors. Phase 4 (Breakeven: Apr-Oct 2022) explores new revenue opportunities like eco-traveling and increasing subscription levels.",
+      "competition": "",
+      "team": "The team consists of five co-founders: Shalong Samretngan (Co-Founder & CEO, Product Development, System Engineer), Akaponruk Chearmook (Co-Founder & CCO, Customer Service, Chemical Engineering Student), Thikhamporn Daengbudda (Co-Founder & CMO, Marketing, Educator Officer), Wacharakorn Pangjunda (Co-Founder & Marketing Operation, Marketing, Policy and Plan Analyst), and Pattanai Jiworawiwat (Co-Founder & CPO, Product Development, Offshore Surveyor).",
+      "financials_ask": "The deck presents a projection of revenue per month over three years. Year 1 projects 102,000 THB/Month, Year 2 projects 908,000 THB/Month, and Year 3 projects 2.85 Million THB/Month, based on an average commission of 17.5% and monthly growth rates (25% in Year 1, 20% in Year 2, 10% in Year 3). No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 7,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck uses a clean, green-themed design. Key visuals include website prototype screenshots demonstrating the platform's interface and product listings. Diagrams illustrate the pain points, customer needs, and solution branches. The team section features individual headshots, and a revenue projection line graph visualizes financial growth. Decorative photos of nature and people using laptops/tablets enhance the eco-friendly theme.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes distinct content boxes like pain points, customer needs bubbles, action boxes, and phase/breakeven cards. Simple arrows indicating connections were not counted as diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:13:57.888Z"
+}

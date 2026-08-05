@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32467,
+  "deck": {
+    "key": "88b498cf38775b18",
+    "cohort": "2",
+    "team_id": "42",
+    "team_name": "BA BA BEARS",
+    "version": "A5",
+    "file_title": "Team BA BA BEARS-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_ba_ba_bears-cohort_2-_a5_1sctnbrnruwm_iuh55qfiqm3e6vabmxah.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Pettie",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 545,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Pettie is a platform for exotic pet enthusiasts, focusing on building a community and a marketplace. It addresses the pain points of unreliable information and the preference for in-store shopping by providing credible knowledge from experts and a marketplace with trusted stores. The target market is 19-25 year olds in Thailand, active in exotic pet groups, who spend over 5 hours on social media and are concerned about mistrustful sources. The business model includes commissions, advertisements, influencer marketing, and a marketplace. Pettie aims for 200,000 users and 200 partner stores in 3 years, expanding into exotic pet health care and other exotic pets.",
+    "section_summaries": {
+      "problem": "The main pain points identified are the unreliability of information about exotic pets and the customer preference for shopping for exotic pet products in physical stores.",
+      "solution": "Pettie offers a community for credible knowledge from experts and a marketplace featuring trusted stores, aiming to satisfy customers and provide reliable information.",
+      "customer": "The target persona is Pitchayamon Sawaittipapirom, a 20-year-old female student with a Netherland dwarf rabbit, seeking information on pet care. The beachhead market is 19-25 year olds in Thailand, active in exotic pet groups, spending over 5 hours on social media, and concerned about mistrustful sources.",
+      "market": "The exotic pet market shows significant growth (>120%) and is valued at 19 Billion. Rabbits are highlighted as the most popular exotic pet. The beachhead market represents 20% of this demographic in Thailand.",
+      "business_model": "The sales strategy includes product pricing, commissions, advertisements, influencer marketing, and a marketplace. Customer channels include social media, pet hospitals, pet exhibitions, and pet markets.",
+      "traction": "Future goals for the next 3 years include acquiring 200,000 users and partnering with 200 stores, with plans to expand into exotic pet health care and other exotic pets, and organize campaigns for user acquisition and retention.",
+      "competition": "A 2x2 matrix positions Pettie in the top-right quadrant, indicating high credible knowledge and strong community focus, differentiating it from competitors like PET 'N ME and Tailybuddy.",
+      "team": "The team consists of Ganniga Sukjairungwattana (CEO, Faculty of Public Health), Nichakarn Attawinit (COO, Faculty of Engineer), Visidsiri Ngamcharoensuksakul (Design, Faculty of Data Science), and Sopida Rakprathum (Design, High School).",
+      "financials_ask": "While no explicit financial ask is present, the deck outlines future targets for the next 3 years, including 200,000 users and 200 partner stores, which are key growth metrics."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 6,
+      "photo_count": 8,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck features several app UI screenshots showcasing the product prototype, including pet type selection, owner account creation, and a home feed. There are multiple photos of rabbits and team members, providing visual context for the product and the people behind it. A process flow diagram illustrates the platform's functionality, and a 2x2 matrix visually positions Pettie against competitors based on credible knowledge and community focus.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The rabbit photos on page 1 and 6 are counted as 'photo_count' as they are specific animals relevant to the product focus, not generic stock images. The background abstract shapes are not counted as 'decorative_photo_count'. The market diagram on page 7 is counted as a 'diagram_flow_count'."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:20:25.804Z"
+}

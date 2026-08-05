@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-08-02T20:18:36.925Z",
+  "sources": {
+    "aiJson": "/Users/harsimran/Documents/dev/HKU/vc-deck/trieval-desktop/pilot-results/ten-pair-concurrency-6/ai-blind-10-pair-concurrency-6-pilot-results.json",
+    "humanCsv": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/sample_blind_review/blind-review-harsimran.csv",
+    "truthCsv": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/blind-review-official-v1/admin-pair-key.csv"
+  },
+  "population": {
+    "pairs": 10,
+    "decks": 20,
+    "tasks": 90,
+    "rubricTasks": 80,
+    "classificationTasks": 10
+  },
+  "execution": {
+    "wallTimeMs": 498603,
+    "wallTimeMinutes": 8.31005,
+    "tasksPerMinute": 10.830259745729569,
+    "providerDurationMs": 2381378,
+    "effectiveAverageConcurrency": 4.776100424586294,
+    "attempts": {
+      "maximum": 1,
+      "retriedTasks": 0,
+      "failedTasks": 0
+    },
+    "latencyMs": {
+      "all": {
+        "mean": 26459.755555555555,
+        "p50": 15177,
+        "p95": 147671,
+        "maximum": 194025
+      },
+      "rubric": {
+        "mean": 24106.85,
+        "p50": 14892,
+        "p95": 33283,
+        "maximum": 194025
+      },
+      "classification": {
+        "mean": 45283,
+        "p50": 18266,
+        "p95": 147671,
+        "maximum": 147671
+      }
+    },
+    "tokens": {
+      "input": 3682202,
+      "cachedInput": 1109504,
+      "output": 30450,
+      "total": 3712652,
+      "projectedFullRunInputAtSameMix": 59651672.4
+    }
+  },
+  "classification": {
+    "aiCorrect": 7,
+    "aiAccuracy": 0.7,
+    "humanCorrect": 7,
+    "humanAccuracy": 0.7,
+    "aiHumanAgreement": 0.6,
+    "meanAiConfidence": 4,
+    "meanConfidenceWhenCorrect": 4.142857142857143,
+    "meanConfidenceWhenIncorrect": 3.6666666666666665,
+    "pairs": [
+      {
+        "pairId": "P029",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P036",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P055",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 3,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P059",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P082",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 3,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": false
+      },
+      {
+        "pairId": "P097",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P124",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P137",
+        "truth": "Y",
+        "aiGuess": "Y",
+        "aiCorrect": true,
+        "aiConfidence": 4,
+        "humanGuess": "Y",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P142",
+        "truth": "X",
+        "aiGuess": "X",
+        "aiCorrect": true,
+        "aiConfidence": 5,
+        "humanGuess": "X",
+        "humanCorrect": true,
+        "aiHumanAgree": true
+      },
+      {
+        "pairId": "P162",
+        "truth": "Y",
+        "aiGuess": "X",
+        "aiCorrect": false,
+        "aiConfidence": 4,
+        "humanGuess": "X",
+        "humanCorrect": false,
+        "aiHumanAgree": true
+      }
+    ]
+  },
+  "scoreComparison": {
+    "informational": {
+      "deckComparisons": 20,
+      "aiMean": 4.15,
+      "humanMean": 4.8,
+      "meanAbsoluteDifference": 1.35,
+      "exactAgreementRate": 0.3,
+      "withinOneRate": 0.55,
+      "pearsonCorrelation": 0.06871574293734305,
+      "meanActualA8MinusA5": 0.3
+    },
+    "logical": {
+      "deckComparisons": 20,
+      "aiMean": 4,
+      "humanMean": 4.4,
+      "meanAbsoluteDifference": 1,
+      "exactAgreementRate": 0.3,
+      "withinOneRate": 0.75,
+      "pearsonCorrelation": 0.18018749253911182,
+      "meanActualA8MinusA5": 0
+    },
+    "presentational": {
+      "deckComparisons": 20,
+      "aiMean": 3.8,
+      "humanMean": 4.05,
+      "meanAbsoluteDifference": 1.05,
+      "exactAgreementRate": 0.25,
+      "withinOneRate": 0.7,
+      "pearsonCorrelation": 0.597971209145483,
+      "meanActualA8MinusA5": 0
+    },
+    "overall": {
+      "deckComparisons": 20,
+      "aiMean": 3.7,
+      "humanMean": 4.05,
+      "meanAbsoluteDifference": 1.15,
+      "exactAgreementRate": 0.3,
+      "withinOneRate": 0.6,
+      "pearsonCorrelation": 0.18465168823728134,
+      "meanActualA8MinusA5": -0.2
+    }
+  }
+}

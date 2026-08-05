@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14399,
+  "pair_key": "a716ce574384803c",
+  "analysis": {
+    "overall_change_summary": "Edsy's pitch deck evolved from A5 to A8 by expanding its geographic scope from Thailand to Southeast Asia (including Indonesia and CLMV) and increasing its page count from 15 to 20 pages. The word count increased from 2,800 to 3,200 words, while maintaining high readability. The business model description shifted from a course-based LTV/CAC focus to detailing two complementary models (1-on-1 and group classes) with specific pricing and revenue shares. The market size estimation was updated from a Thailand-specific SOM/TAM to a broader regional TAM of $1.1 billion to $5.5 billion. Traction metrics were updated to include a 10% week-over-week sales growth and an 87% renewal rate, replacing the previous NPS score and school partner counts. Additionally, A8 introduces a clear seed round funding ask for product development, hiring, marketing, and regional expansion, which was entirely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from 7 million students in local Thai schools to millions of students in local Southeast Asian schools.",
+      "solution": "Refined to describe a virtual immersive learning experience rather than specifically mentioning Disney/Harry Potter topics and native speakers.",
+      "customer": "Shifted focus from parents seeking airtime and kids preferring game-based classes to parents seeking natural, engaging, and affordable English communication practice.",
+      "market": "Expanded from a Thailand-specific TAM ($2.6B) and SOM ($140M) to a broader Southeast Asian TAM (Thailand, Indonesia, CLMV) estimated between $1.1B and $5.5B.",
+      "business_model": "Changed from a course-based model highlighting LTV ($287) and CAC ($40-$60) to a dual-model structure detailing 1-on-1 classes ($120/10 lessons, 45:55 revenue share) and group classes ($8-9/lesson, 55:45 revenue share).",
+      "traction": "Added 10% week-over-week sales growth and an 87% renewal rate, while removing the NPS score (76.7) and school partner count (10+).",
+      "competition": "Shifted from listing general competitors (local schools, tuition centers) to positioning Edsy as a unique 'Immersive & Communicative' provider against specific apps (Duolingo, ELSA) and 1-on-1 platforms (VIPKid, Cambly).",
+      "team": "Added professional backgrounds for the co-founders (Central Group for CEO, Bain for CPO) and simplified the description of other team members to 'experts in AI, growth, and academic linguistics.'",
+      "financials_ask": "Added a seed round funding ask to fund product development, hiring, marketing, and regional expansion, which was completely blank in A5."
+    },
+    "visual_change_summary": "The deck's visual composition shifted significantly, with text-heavy pages increasing from 3 to 9, and visual-heavy pages increasing slightly from 10 to 11. While screenshots increased from 30 to 32, the number of charts and graphs decreased from 9 to 5, and data tables fell from 5 to 3. Conversely, comparison matrices increased from 1 to 3, and diagram flows grew from 1 to 4, indicating a shift toward structured frameworks and process flows.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:50.142Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30414,
+  "deck": {
+    "key": "f3637a8fcc27fe27",
+    "cohort": "3",
+    "team_id": "24",
+    "team_name": "iFaem",
+    "version": "A5",
+    "file_title": "iFaem_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/ifaem_2022katalyst-w5_1l8lmm6vqfft_t-4b8j5q918aqkoqct6p.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "iFaem",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "iFaem is a platform connecting users with financial institutions to simplify loan applications. It addresses the pain points of comparing loans, managing multiple debts, and the cumbersome document preparation process. The solution offers an end-to-end platform for finding, comparing, selecting, and submitting loan documents to multiple institutions with a single upload. The business model is based on a 1% commission from financial institutions for each approved loan. The target market is individuals seeking personal loans, with a detailed persona and market size calculation. The future plan includes product launch, marketing campaigns, and expansion into other loan markets and real estate.",
+    "section_summaries": {
+      "problem": "The problem highlights the hassle of comparing affordable loans from different institutions, managing multiple personal debts, and the repeated, unnecessary steps in document preparation for loan applications, leading to potential document loss and slow review processes.",
+      "solution": "iFaem offers an end-to-end platform that simplifies loan finding, comparing, selecting, and submitting required documents. Users can upload their personal documents once and apply to multiple financial institutions, making the process easier and faster.",
+      "customer": "The customer persona, Ohm, is a 24-year-old fresh graduate with credit card debts seeking a low-interest personal loan to increase liquidity and pay off debts. He desires a fast, easy application process but is frustrated by the variety of products and complicated application processes. Demographic charts show target age, income, and occupation.",
+      "market": "The market size is calculated as 2.8 million people x 25% penetration x (40,000 THB average loan x 1% commission fee), totaling 280 million Thai Baht (approximately 7.4 million USD), based on Bank of Thailand data from 2022.",
+      "business_model": "iFaem's business model is based on earning a 1% commission on each approved loan application from financial institutions.",
+      "traction": "The deck outlines a future plan starting with MVP creation and partner research in 2022, product launch and marketing campaigns in 2023, adding features and larger partnerships in 2024, and seeking VC funding and expanding into the real estate market for home loans by 2025. Marketing campaign examples for Facebook and TikTok are also shown.",
+      "competition": "",
+      "team": "The co-founder team consists of Teepakorn Wongwatanachai (CEO), Pongsak Kananurak (Head of Technology), Piyanon Rodsaen (Head of Design), Chatdanai Lertlakesameporn (Head of Finance), and Supparat Thangsitthiworarat (Head of Product, with diverse backgrounds in engineering, design, finance, and business.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 6,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 7,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck effectively uses app screenshots to demonstrate the solution's user interface for loan comparison and document upload. Infographics clearly illustrate the pain points, benefits for all stakeholders, and the business model. Customer persona details are presented in a structured card format, complemented by bar charts showing demographic insights. A timeline infographic outlines the future plan, and social media screenshots showcase marketing campaign examples.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The timeline on page 12 is counted as an infographic. The benefit sections on page 6 are counted as infographics (for the icon+text) and text box cards (for the overall bounded sections). The persona on page 9 is counted as one photo and one text box card."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:27.888Z"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14365,
+  "pair_key": "fce018808fe81b2d",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Aden transitioned its pitch deck from a general senior care solution to a specialized EHR platform focusing on nurse note-taking via Focus Charting. The problem slide was updated to highlight the shortage of medical professionals, specifically noting a 3.96% annual nurse resignation rate. The target customer shifted from a specific beachhead (ESE Wellness Center) to a broader demographic of medical professionals and wellness center owners aged 35-40. Additionally, the market section introduced a SAM of $502.15M USD, and a brand new fundraising strategy was added to the financials and ask section. Visually, the deck shifted heavily from photos and diagrams to product screenshots, indicating a more mature product-centric presentation.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from focusing on Thailand's ageing society to highlighting a shortage of medical professionals (nurses resigning at 3.96% annually) and high staff training/maintenance costs.",
+      "solution": "Shifted from a general cloud-based medical communication system reducing hours by 31% to introducing the ADEN platform's automated recording process (Assessment, Recording, Treatment, Re-assessment) and nurse note-taking using Focus Charting.",
+      "customer": "Changed from a specific beachhead customer (ESE Wellness Center) to a broader target demographic of medical professionals, heads of medical units, and wellness center owners aged 35-40.",
+      "market": "Added a Serviceable Addressable Market (SAM) of $502.15M USD for Thai private hospitals alongside the existing TAM and SOM.",
+      "business_model": "Changed the AI forecasting add-on to AI monitoring, and removed the mention of unlimited data storage.",
+      "traction": "Simplified the 3-year roadmap from specific phases and locations (Northern/Eastern Thailand, Nakhoratchasima) to a general GTM strategy (Year 1 clinical testing, Year 2 medical schools/regional hospitals, Year 3 larger hospitals).",
+      "competition": "Refined the competitive advantage, focusing on unique user-generated treatment templates and customization flexibility rather than real-time monitoring.",
+      "team": "Updated roles slightly: Thanawat shifted to marketing planning, Natthachida to data transformation, and Pakapon to financial planning.",
+      "financials_ask": "Added a step-by-step fundraising strategy covering documentation, network reach-out, negotiation, and investor relations (previously empty)."
+    },
+    "visual_change_summary": "The visual layout shifted dramatically, with screenshots increasing from 5 to 14, while photos decreased from 14 to 1 and infographics dropped from 3 to 0. Diagram flows were halved from 6 to 3, and visual-heavy pages decreased from 12 to 5. This indicates a transition from conceptual/decorative imagery to direct product-focused visuals.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift from specific beachhead customer to demographic targeting",
+      "Addition of fundraising strategy in financials_ask",
+      "Major visual shift from photos to product screenshots"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:03.101Z"
+}

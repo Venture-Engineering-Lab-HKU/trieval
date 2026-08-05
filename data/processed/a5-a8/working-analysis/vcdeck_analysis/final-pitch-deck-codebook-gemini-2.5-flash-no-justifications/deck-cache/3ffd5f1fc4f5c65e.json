@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29064,
+  "deck": {
+    "key": "3ffd5f1fc4f5c65e",
+    "cohort": "4",
+    "team_id": "1",
+    "team_name": "Aden",
+    "version": "A8",
+    "file_title": "A8_001_ADEN_291023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_001_aden_291023_1fbadtgrls6gfjutxj62uqiaheatuhfsp.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ADEN",
+    "version": "A8",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 870,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ADEN addresses the problem of inefficient patient data recording and a shortage of medical professionals with a platform that automates recording and care plan management. Their solution emphasizes Focus Charting for medical records, targeting medical professionals and wellness centers in Thailand. The business model is subscription-based, offering various packages and features like EMR and patient portals. ADEN outlines a multi-year go-to-market strategy and presents a team with expertise in engineering, project management, and data analytics.",
+    "section_summaries": {
+      "problem": "The problem statement highlights issues with patient data recording, leading to improper treatment. Key insights include difficulties with paper-based records, duplicate tasks, human errors, high maintenance costs for experienced staff, staff struggling with workload, and high training costs. Additionally, there's a growing concern about the lack of medical professionals, with nurses resigning at an average annual rate of 3.96%.",
+      "solution": "The ADEN platform offers a solution to automate the recording process with quality, emphasizing care plan management and in-patient medical records using 'Focus Charting'. It suggests assessments based on data and automates note-taking, following a cycle of Assessment, Recording, Treatment, and Re-assessment.",
+      "customer": "Target customers are medical professionals, heads of medical units, and wellness center owners, specifically within the age range of 35-40. A persona, Miss Pookie (head nurse), is presented to represent the target user.",
+      "market": "The market size is presented in tiers: Small to medium private care centers in Thailand (approx. 4-8 beds per center) are the initial focus. The SOM (Thai Private Wellness centers, Clinics) is valued at 7.34 Million USD, SAM (Thai Private hospital groups) at 502.15 Million USD, and TAM (SEA health service and wellness real estate group) at 71 Billion USD. The total addressable market value in Thailand is 502.15 Million USD, with 38,512 potential customer places.",
+      "business_model": "ADEN operates on a subscription bundle model for small to enterprise clients. Packages are offered for 1, 6, and 12 months, priced at 28,000 THB, 150,000 THB, and 285,000 THB respectively. Core features include care plan management, Electronic Medical Record (EMR), and a patient portal, with hardware and monitoring AI forecasting available as add-ons.",
+      "traction": "The go-to-market strategy is phased over three years: Year 1 involves testing the system with clinical business and medical professionals, aiming for IEC62304 certification. Year 2 expands to medical schools in eastern and northern Thailand. Year 3 targets other hospitals in Nakhoratchasima. A campaign example shows a poster and a Facebook page for ADEN EHR Solutions.",
+      "competition": "A comparison matrix evaluates ADEN against EHOSPITAL SYSTEM, JERA CLOUD, R9 REFERRAL, and ATIZ EMR across features like IPD, user-generated treatment templates, convenience, customization, auto-adaptation, and real-time access. ADEN ('MY STARTUP') checks all listed features, outperforming competitors.",
+      "team": "The team consists of three members: Thanawat, with a degree in Production Engineering and experience in health-tech startups, specializing in market analysis. Natthachida, a former co-founder with seven years of experience in technical project management and a passion for human-centric products. Pakapon, a full-stack developer with three years of experience in Data Analytics, focusing on user needs and financial planning.",
+      "financials_ask": "The fundraising strategy outlines a multi-stage approach: Fund documentation (pitch slide, MVP, credibility, team bio, registration), Personal Network Reach out, Wider Reach out (limited partners, insurance companies, VCs), Negotiation (fee, equity rights, taxes, performance/management fee, return rights), and Investor relations (board updates, funding calls). A specific ask amount is not provided."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes several UI screenshots demonstrating the ADEN platform's features, such as care plan management and record pages. A competitor matrix visually compares ADEN's features against rivals. Market sizing is illustrated with concentric circles and a pie chart showing customer segmentation. The go-to-market strategy and fundraising process are depicted using flow diagrams. A persona photo and company logos are also present.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Screenshot count refers to distinct product UI or external platform screenshots. Text box card count includes the 4 problem boxes on P3 and the 3 main + 5 sub-boxes on P11. Visual heavy pages are those dominated by images, charts, or diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:18.255Z"
+}

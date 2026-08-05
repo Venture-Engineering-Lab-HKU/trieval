@@ -1,0 +1,27 @@
+[package]
+name = "trieval-experiment-desktop"
+version = "0.1.0"
+description = "Local-first evaluation experiment workbench"
+authors = ["TriEval"]
+edition = "2021"
+
+[lib]
+name = "trieval_experiment_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+calamine = "0.36.1"
+chrono = { version = "0.4", features = ["serde"] }
+lopdf = "0.44"
+reqwest = { version = "0.13.4", default-features = false, features = ["blocking", "json", "rustls"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2.7.2"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }

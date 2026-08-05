@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "gemini": {
+      "spent_usd": 0.553345,
+      "calls": 68,
+      "input_tokens": 191971,
+      "output_tokens": 25042,
+      "untracked_attempt_reserve_usd": 0.04,
+      "untracked_calls": 3
+    },
+    "openai": {
+      "spent_usd": 0.553672,
+      "calls": 30,
+      "input_tokens": 90490,
+      "output_tokens": 20224
+    },
+    "deepseek": {
+      "spent_usd": 0.01896,
+      "calls": 10,
+      "input_tokens": 22420,
+      "output_tokens": 2537,
+      "untracked_attempt_reserve_usd": 0.007,
+      "untracked_calls": 3
+    },
+    "anthropic": {
+      "spent_usd": 0.121926,
+      "calls": 6,
+      "input_tokens": 30233,
+      "output_tokens": 6146
+    },
+    "tinker": {
+      "spent_usd": 0.122314,
+      "calls": 9,
+      "input_tokens": 32301,
+      "output_tokens": 13229
+    }
+  },
+  "updated_at": "2026-07-25T18:26:24.018Z"
+}

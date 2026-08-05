@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26026,
+  "deck": {
+    "key": "2a21dd0f827aeae3",
+    "cohort": "1",
+    "team_id": "51",
+    "team_name": "YooHoo",
+    "version": "A5",
+    "file_title": "YooHoo_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/yoohoo_2021katalyst-w5_1swg4fftik5hseydmkucbgzdg_gvh4euu.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "YooHoo",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "YooHoo is an innovative property matching app using swipe technology to connect buyers, agents, and sellers, aiming to professionalize the industry. It addresses problems of outdated information and the need for constant monitoring across platforms by offering precise, reliable data and an instinctive auto-matching system with real-time notifications. The beachhead market is property agent companies, who subscribe to listing packages, with additional revenue from advertising and assistant services. The market is projected to reach 220 million Thai Baht, with YooHoo aiming for 58% market share by year 3. The team comprises experienced professionals in property, education, and IT, leveraging an existing agent network for customer acquisition.",
+    "section_summaries": {
+      "problem": "Sellers and buyers face long matching times due to outdated/fake information and the need to self-monitor across many platforms, leading to missed opportunities and wasted time.",
+      "solution": "YooHoo provides precise and reliable information through a rating system to avoid junk listings and offers an instinctive auto-matching portal using machine learning for time-saving and real-time notifications.",
+      "customer": "The target customers include buyers, property owners/investors, property agents, and property developers. The beachhead market is property agent companies, who are motivated by FOMO and the need to reach business targets.",
+      "market": "The projected market is over 220,000,000 Thai Baht, with an observed market size of 221 MB. The market shows a promising trend with new players entering annually. YooHoo targets 2,000,000 monthly users and 4,000 economic buyers spending 4,490 THB/month.",
+      "business_model": "The main revenue stream is agent subscriptions for property listing packages. Additional revenues come from advertising campaigns for property developers and assistant services for property owners/investors.",
+      "traction": "Projections show 36 MB revenue and 16% market share in Year 1, growing to 128 MB revenue and 58% market share by Year 3, reaching a market benchmark of 2,000,000 end users and 20,000 economic buyers.",
+      "competition": "YooHoo identifies three other leading property platforms and operates within a broader ecosystem of real estate portals and services. Its leading edge is attributed to its platform, technology, and data provided.",
+      "team": "The team consists of CEO Ms. Pondphat Saimuey (Managing Partner, NPP Consultants Co., Ltd.), COO Ms. Natcha Boonkrong (CEO, NPP Consultants Co., Ltd.), and CTO Mr. Oliver Neve (CEO, Hua Hin Bright Child Co., Ltd.), bringing strong sales, marketing, IT, and property market experience.",
+      "financials_ask": "No explicit ask is stated, but financial projections are provided, showing revenue growth from 36 Million Baht in Year 1 to 128 Million Baht in Year 3."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 7,
+      "photo_count": 5,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck features multiple screenshots of the YooHoo mobile application, showcasing its interface for property listings and search. A prominent bar and line graph illustrates projected growth in economic buyers, end users, and revenues over three years. A detailed diagram maps the Thailand Real Estate Ecosystem, highlighting various brokers and listing services. Photos include hands interacting with the app, a man on the phone representing the problem, and the team members working together.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Thailand Real Estate - Ecosystem Map' was counted as a diagram due to its complex structure and multiple categories. The agent lists on page 7 were counted as a screenshot rather than a data table."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:18.537Z"
+}

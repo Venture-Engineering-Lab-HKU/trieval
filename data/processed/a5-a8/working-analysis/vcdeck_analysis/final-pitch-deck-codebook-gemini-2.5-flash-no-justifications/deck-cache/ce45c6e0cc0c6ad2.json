@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 19919,
+  "deck": {
+    "key": "ce45c6e0cc0c6ad2",
+    "cohort": "3",
+    "team_id": "47",
+    "team_name": "Songholder",
+    "version": "A8",
+    "file_title": "A8_047_Songholder_10232022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_047_songholder_10232022_1cgw9mjoym6f7d_y7z-8dckdjwnwowtcw.pdf",
+    "page_count": "3",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Songholder",
+    "version": "A8",
+    "page_count_observed": 3,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 530,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Songholder aims to address the pain points of independent artists who struggle with money, opportunity, and support from music labels. Their solution is a platform that fosters an artist community for collaboration, sharing, fundraising, and monetization, differentiating itself by focusing intensely on the artist community in Thailand. The market has a TAM of $25.48M USD/month, with competition from social media, streaming platforms, and music labels. Songholder's business model includes transaction fees, commissions, premium models, and advertising, with a go-to-market strategy leveraging micro-influencers on social media.",
+    "section_summaries": {
+      "problem": "Independent artists face significant challenges with money and opportunities, often being rejected by music labels. The current solution of sending demos to labels is ineffective, highlighting a need for artists to support each other.",
+      "solution": "Songholder offers a platform for professional and amateur artists to create portfolios, connect, share ideas, accept funds, sell merchandise, and get hired. It aims to build a community where artists can support each other, enabling them to stand without traditional labels, and is differentiated by its intense focus on the artist community in Thailand.",
+      "customer": "The target customers are independent artists/musicians aged 18-28. Their primary pain points are gaining audience reach, monetizing their music, and advancing their careers in the music industry. The platform is free to join, motivating artists to pursue their career paths.",
+      "market": "The total addressable market (TAM) is estimated at $25.48M USD per month. The trend indicates a growing desire for individuals to create their own music. The competitive landscape includes social media, music streaming platforms, and music labels.",
+      "business_model": "The revenue model includes a 5% transaction fee from fundraising, a 7-17% commission from hiring services, a premium model, and advertising.",
+      "traction": "The go-to-market strategy involves acquiring users by leveraging target-micro influencers, specifically independent artists, through social media platforms like Facebook, Instagram, Twitter, and TikTok as the main public relations channels.",
+      "competition": "Main competitors are music streaming platforms (e.g., YouTube, Fungjai) and music labels (e.g., G-MM Grammy, Warner Music). The platform positions itself as a community for all artists, aiming to help them monetize, differentiating from existing solutions by focusing on the artist community, especially in Thailand where such a platform is currently lacking.",
+      "team": "",
+      "financials_ask": "The fundraising strategy involves first gaining a user base on the platform, then using that data to forecast business trends and create a structured model to raise funds from investors and partners. Additionally, the firm will seek government funds and subsidies for the music industry."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 1,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "Page 2 features a 2x2 comparison matrix, categorizing competitors based on 'Non-monitization/Monitization' and 'Mass/Independent' axes. It includes logos for various music streaming platforms (Youtube, Fungjai) and numerous music labels (G-MM Grammy, Warner Music, JYP, etc.), along with 'SOUNDCHECK'.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 2x2 quadrant on page 2 is counted as a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:01.782Z"
+}

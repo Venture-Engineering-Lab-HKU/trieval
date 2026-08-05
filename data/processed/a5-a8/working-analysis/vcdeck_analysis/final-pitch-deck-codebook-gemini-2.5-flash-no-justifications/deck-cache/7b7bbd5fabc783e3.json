@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40358,
+  "deck": {
+    "key": "7b7bbd5fabc783e3",
+    "cohort": "1",
+    "team_id": "44",
+    "team_name": "Tistek",
+    "version": "A8",
+    "file_title": "[x] - Adividha - A8_044_TISTEK_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_adividha_-_a8_044_tistek_090521_16q_1pevjyfnaopvs1pkpxzoga1pzpnoq.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LYNX SOCIAL",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask",
+      "go_to_market"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Lynx Social is an AI-based influencer marketing platform and digital media agency targeting SMEs and micro-businesses. It addresses pain points like high costs, complexity, and lack of guaranteed results by offering social listening tools, sales projection, and sales guarantees. The business model includes a 15% commission for full service, customized packages, and influencer training courses, aiming for 18 million THB in the first year. Their go-to-market strategy is \"freemium\" with workshops and partnerships with government ministries. The team consists of experienced professionals in design, marketing, programming, and engineering.",
+    "section_summaries": {
+      "problem": "SMEs and micro-businesses struggle with digital marketing due to lack of literacy, time, resources, and clear goals. Existing online businesses face issues with ineffective ads, unclear influencer ROI, and lack of performance tracking or audience insights.",
+      "solution": "Lynx Social offers AI-based influencer marketing services, including content creation, campaign evaluation using social listening tools, sales projection, and a sales guarantee. They provide digital marketing management and consultation, focusing on making the process easy and cost-effective for customers.",
+      "customer": "The target market includes SMEs and micro-businesses, both those new to digital marketing (e.g., offline businesses affected by COVID-19) and those already online but seeking to increase sales or improve brand reputation. Persona examples highlight needs for efficient influencers, digital marketing advisors, and platforms with clear KPIs and data.",
+      "market": "The digital media spending in Thailand grew 8% to 20 billion THB in 2021, with influencer marketing spending at 1,800 million THB in 2020 and continuously growing. Lynx Social aims for 18 million THB in its first year, leveraging changing consumer behavior and the critical role of influencer networks.",
+      "business_model": "Revenue comes from a 15% commission on full-service influencer marketing campaigns, customized packages for specific features (e.g., bundle packages, influencer pool, campaign analysis), and influencer training courses. They plan to train at least 3,000 influencers in the first year.",
+      "traction": "The company aims to reach 18 million baht in the first year from influencer marketing services and projects 12.75 million THB/year from commissions and 16 million THB/year from training courses.",
+      "competition": "Main competitors include Revu, Tellscore, Anytag, and Pickle, who focus on influencer quantity and campaign management. Lynx Social differentiates itself with social listening tools, sales guarantee services, and a specific focus on SMEs and micro-businesses.",
+      "team": "The team comprises a CEO (Pae) with 10+ years in branding and 7 years in digital marketing, a CMO (Cartoon) with 10 years in marketing strategy, a CTO (Tam) with 10+ years in programming and sales, and several engineers/developers (Nine, Phu, Ball, Bell, Phak) with 3-4 years of experience.",
+      "financials_ask": "Lynx Social is in the seeding stage, funded by Tistek fund and company partners. They are seeking fundraising from angel investors, including CEOs of media agencies, a CEO of SAHA PATHANAPIBUL PLC., and an investor with experience in UK influencer marketing platforms."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 11,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 2,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck uses a competitive matrix to clearly show Lynx Social's differentiation against competitors. Market size is illustrated with a nested circle chart for TAM, SAM, and SOM. Revenue projections are presented in simple calculation blocks. Customer needs are highlighted through persona photos and quotes, and the team is introduced with individual headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include various blurred background images and stock photos used across multiple pages."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:03.590Z"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 6860,
+  "deck": {
+    "key": "f29eb437c2f48010",
+    "cohort": "4",
+    "team_id": "55",
+    "team_name": "Tambaan.co",
+    "version": "A8",
+    "file_title": "A8_055_Tambaan.co_102923 - Pitch Desk.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_055_tambaan.co_102923_-_pitch_desk_1pzfzhoj6k8392o1yr5_0dgm5icr_uvkv.pdf",
+    "page_count": "47",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Gemini analysis failed: Request contains an invalid argument. \"\"",
+  "analyzed_at": "2026-05-25T14:29:58.519Z"
+}

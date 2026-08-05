@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 65458,
+  "deck": {
+    "key": "82f5fe5ef0d5cde1",
+    "cohort": "3",
+    "team_id": "35",
+    "team_name": "Oho Chat",
+    "version": "A8",
+    "file_title": "A8_035_OhoChat_231065.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_035_ohochat_231065_1usbzes-d9i2-9cefusda48cwvfgxp9p.pdf",
+    "page_count": "62",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Oho Chat",
+    "version": "A8",
+    "page_count_observed": 62,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 5500,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Oho Chat is an omnichannel chat platform designed for SMEs to manage customer experience across multiple channels efficiently. The platform addresses pain points like poor admin performance, long customer waiting times, and difficulty tracking cases. Oho Chat offers features such as centralized chat management, customer data management, automation, dashboards for performance monitoring, and integrations with popular software. The target market includes 88K Thai SMEs, with a focus on Health & Wellness and Online Product Service businesses. The business operates on a SaaS subscription model, with a clear go-to-market strategy focusing on acquisition, activation, retention, revenue, and referrals, supported by a strong team.",
+    "section_summaries": {
+      "problem": "Online businesses struggle with managing numerous incoming messages from various platforms, leading to inefficient admin performance, long customer waiting times, and difficulty tracking customer cases and satisfaction. Existing solutions like Facebook and LINE provide limited information for customer experience teams.",
+      "solution": "Oho Chat provides an all-in-one omnichannel chat platform that centralizes messages from various channels. Key features include customer data management (tagging, categorizing, exporting), automation with chatbots and AI assistants, a dashboard for real-time activity monitoring, and integrations with popular software. A new KPI tool called 'CASE' tracks and follows customer cases in real-time, measuring admin performance automatically.",
+      "customer": "Oho Chat targets SMEs that manage multiple chat channels, have high customer lifetime value (CLV), need improved team collaboration, and are seeking or have implemented CRM. The top persona for initial go-to-market is beauty clinics, due to market size, digital reach, short sales cycles, and high CLV. The beachhead market is digital businesses using online channels for customer touchpoints, specifically Health & Wellness and Online Product Service businesses.",
+      "market": "The total addressable market (TAM) is approximately 3 million SMEs using LINE OA in Thailand. The service obtainable market (SOM) is estimated at 88,892 SMEs, focusing on online and service categories with S and M company sizes. Oho Chat identifies a 'blue ocean' landscape by focusing on customer experience rather than just e-commerce, with low competitiveness in Thailand.",
+      "business_model": "Oho Chat operates on a Software as a Service (SaaS) subscription model with Basic (499฿), Pro (899฿), Premium (1,499฿), and Enterprise (contact sales) tiers. Future revenue streams include chat history import, feature setup, extra training, AI plugins, CX data analytics, outsourced social media admin, and revenue sharing with partners.",
+      "traction": "Oho Chat launched a beta program in March 2021, offering free access during Covid-19, which resulted in 6,680 visitors and 211 business sign-ups (3.1%) in five months. The go-to-market strategy focuses on a product-led motion covering acquisition, activation, retention, revenue, and referral, with marketing activities including social media, content marketing, Google Ads, and cold calling. Marketing KPIs include a Google Ads CTR goal of over 4.5%, an LTV:CAC ratio of 3:1, a sign-up rate of 200/month, and a paid rate of 15/month.",
+      "competition": "Oho Chat positions itself as a chat management software focused on Support and Sales activities, differentiating from competitors who often focus on chatbot solutions or e-commerce. A competitive analysis matrix highlights Oho Chat's comprehensive features, including omnichannel chat, chatbot, customer data management, business intelligence dashboard, admin and case management systems, and a mobile application, showing a gap in the market for its specific focus.",
+      "team": "The core team consists of Rapee (CTO), Thiti (CEO), Yoonjo (COO), and Puripant (CDO), all with strong backgrounds in software engineering, human-centered design, product management, and data visualization from top universities. The broader team includes a Senior Software Engineer, Product Designer, Product Marketer, and Customer Success specialist, with roles and responsibilities clearly defined across business and product teams.",
+      "financials_ask": "Oho Chat's fundraising strategy involves bootstrapping during the idea stage, followed by a seed fund round in 2022 to accelerate growth and establish market leadership in Thailand by 2023. A Series A+ round is planned after achieving 3-10x valuation growth from the seed round, demonstrating confidence in the business model and solution."
+    },
+    "totals": {
+      "data_table_count": 9,
+      "comparison_matrix_count": 4,
+      "chart_graph_count": 9,
+      "screenshot_count": 40,
+      "photo_count": 33,
+      "decorative_photo_count": 37,
+      "diagram_flow_count": 9,
+      "infographic_count": 7,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 45,
+      "text_heavy_page_count": 17
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product UI screenshots demonstrating the platform's capabilities, including centralized chat, dashboards, automation, and customer data management. Several diagrams, such as market funnels, team role Venn diagrams, and marketing timelines, effectively illustrate strategies and structures. Competitor analysis is presented through 2x2 matrices and feature comparison tables. The use of decorative chat bubble characters throughout adds a consistent brand element.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Go-to-market' section implicitly contains 'Traction' elements, which have been summarized under the 'traction' section. Some photos are decorative but also contribute to illustrating customer examples or team presence."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:53.069Z"
+}

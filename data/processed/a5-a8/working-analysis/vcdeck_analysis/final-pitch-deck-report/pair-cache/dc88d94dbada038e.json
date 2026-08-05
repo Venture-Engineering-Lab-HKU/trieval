@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12183,
+  "pair_key": "dc88d94dbada038e",
+  "analysis": {
+    "overall_change_summary": "Nextate Technology's pitch deck expanded significantly from A5 to A8, with the page count increasing from 19 to 35 pages and the word count tripling from 1,200 to 4,200 words. The A8 deck introduces two entirely new sections: Competition and Financials/Ask, which were completely absent in A5. While the core problem, market sizing (TAM of 5.4 Billion THB), and subscription pricing (4,500 THB/month) remain consistent, the details within other sections were heavily revised. The traction section shifted from showcasing awards and LINE screenshots to reporting on 10 customer interviews and MVP technical metrics. Additionally, the team section was updated to name specific leadership roles, and the customer section refined its early adopter focus to Bangkok and surrounding provinces.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The core problem remains identical, focusing on thefts and accidents in communities due to human error, incomplete information, delayed acknowledgement, and difficulty measuring guard performance.",
+      "solution": "The solution description was updated to explicitly name the three core systems: Visitor Management System, Guard Control System, and Proactive Monitoring & Alert System.",
+      "customer": "The target segments were expanded to explicitly include factories, and the early adopters (beachhead market) were refined to target property developers and security guard companies specifically in Bangkok and surrounding provinces.",
+      "market": "The market sizing remains identical, with a TAM of 5.4 Billion THB, SAM of 1.1 Billion THB, and SOM of 110 Million THB based on approximately 100,000 projects in Thailand.",
+      "business_model": "The subscription price remains 4,500 THB per project per month, but the B2B channels were expanded to include demonstrations, events, and free trials alongside offline sales representatives.",
+      "traction": "Shifted from showcasing photos of guards, LINE screenshots, and a Chiangmai Startup Day 2022 award to reporting on 10 recent customer interviews, MVP picture recognition accuracy improvements (from 80% to 85% in week 3), and next steps for Smart Gate camera installations.",
+      "competition": "Added in A8. Identifies direct competitors (My Mooban, Sansiri, and Kadson) and outlines Savety's differentiation through comprehensive safety features, easy device maintenance, and a unified management system.",
+      "team": "Updated from a general functional structure to naming specific leaders (CEO Phavika Mongkolkittaveepol, AE Thanawat Mongkolkittaveepol, PM Siripong Wongpinjai, and BA Aleena Suwanno) supported by a technical development team.",
+      "financials_ask": "Added in A8. Seeks 10M-20M THB in Q2 2023 to expand the sales team and fund marketing efforts to scale up market share."
+    },
+    "visual_change_summary": "The visual composition shifted dramatically, completely removing all 13 screenshots from A5 while introducing 5 data tables, 2 comparison matrices, and 3 infographics in A8. The number of photos decreased from 21 to 12, while diagram flows increased from 2 to 6, and visual-heavy pages more than doubled from 7 to 16. Text-heavy pages also appeared for the first time in A8 with a count of 2, reflecting the overall increase in detailed content.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:21.980Z"
+}

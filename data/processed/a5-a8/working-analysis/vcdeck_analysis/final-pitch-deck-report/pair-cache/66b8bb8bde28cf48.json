@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13502,
+  "pair_key": "66b8bb8bde28cf48",
+  "analysis": {
+    "overall_change_summary": "The Kaona application team expanded their pitch deck from 14 pages in A5 to 20 pages in A8, nearly doubling the word count from 1,150 to 2,200 words. The core product, Whisper, shifted its positioning from a plug-in addressing choice overload to an AI-powered concierge designed to replace traditional search systems and capture the 70% of the population not buying online due to time constraints. The target market expanded from medium-sized Thai e-commerce companies to major platforms like Shopee and Lazada, hotel booking sites, and plane ticket providers. The business model was refined, shifting from a 1-10% sales profit commission and 10-20% margin to a structured 10-20% product commission, 10% sales commission, and a new 5% advertising fee. Additionally, the A8 deck introduced previously missing sections for competition and financials/ask, while updating traction to focus on participation in the KATALYST project. The team details were also simplified in A8, removing specific role descriptions like UX/UI expert, software engineer, and legal expert.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from consumers spending too much time researching online (decision fatigue) to e-commerce businesses losing revenue because traditional search fails the 70% of people who do not buy online due to lack of time.",
+      "solution": "Shifted from a plug-in with nine character personalities assisting with selection/booking/verification to an AI concierge using customer behavior and purchase history to create personalized recommendations.",
+      "customer": "Expanded from online shoppers and e-commerce platforms to include hotel booking websites, plane ticket providers, and companies with large product catalogs.",
+      "market": "Changed from beachhead markets (Kbank, True Digital Park, Konvy.com) to global e-commerce market valuation ($6.4 trillion USD) and Thai market size (2.5 trillion baht).",
+      "business_model": "Updated from 1-10% commission on sales profit and 10-20% profit margin to 10-20% product commissions, 10% sales commissions via plug-ins, and 5% advertising fees.",
+      "traction": "Shifted from a roadmap outlining expansion from Thailand (2024) to ASEAN (2025) and global (2026) to highlighting participation in the KATALYST project with KBank and True Startup.",
+      "competition": "Added competition section, noting competition with general AI chatbots and differentiating by teaching AI to learn individual user behavior.",
+      "team": "Simplified team member descriptions by removing specific expertise details (UX/UI expert, software engineer, legal expert) for the CEO, Programmer, and General Coordinator.",
+      "financials_ask": "Added financials/ask section presenting a fundraising strategy focused on building brand awareness and establishing partnerships with True and KBank."
+    },
+    "visual_change_summary": "The visual presentation in A8 became significantly more complex, introducing 2 data tables and 6 charts/graphs which were entirely absent in A5. Screenshots increased from 16 to 20, photos increased from 5 to 8, and diagrams grew from 4 to 6, while decorative photos and infographics were completely removed. This shift resulted in visual-heavy pages increasing from 4 to 12, and the introduction of 8 text-heavy pages where there were none in A5.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The traction section changed from a future roadmap to past/current participation in the KATALYST project.",
+      "The business model added a new revenue stream (advertising fees) and adjusted commission percentages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:00.460Z"
+}

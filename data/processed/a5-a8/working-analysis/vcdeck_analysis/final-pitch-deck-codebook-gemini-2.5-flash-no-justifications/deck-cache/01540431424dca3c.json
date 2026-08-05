@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27246,
+  "deck": {
+    "key": "01540431424dca3c",
+    "cohort": "4",
+    "team_id": "34",
+    "team_name": "Orderkub",
+    "version": "A5",
+    "file_title": "A5_034_ORDERKUB_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_034_orderkub_100823_1oiwcda5wp9efoprsfoo4h7jykp5ipczk.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Orderkub",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Orderkub OMS 2.0 is presented as an ultimate solution for social commerce, aiming to transform the industry by addressing high marketing costs, poor customer retention, and content burnout. The platform offers an AI-powered Order Management System with predictive analytics for marketing campaigns and tools for customer retention. Orderkub targets the Thai e-commerce market, specifically tech-savvy social commerce sellers like 'Social Marisa,' and projects significant growth by 2025. The revenue model focuses on B2B partnerships with shipping companies, utilizing marked-up fees, rebates, and white-label solutions. The team comprises individuals with expertise in industry, technology, and operations.",
+    "section_summaries": {
+      "problem": "Small retailers and established businesses face high marketing costs, poor customer retention, and content burnout, leading to financial and morale losses from failed ad campaigns.",
+      "solution": "OrderKub OMS 2.0 is an AI-powered Order Management System that provides predictive analytics for marketing campaigns and tools for customer retention, enhancing strategies, streamlining operations, and making marketing dollars count.",
+      "customer": "The beachhead market is 'Social Marisa,' a 33-year-old full-time social commerce seller in Bangkok, earning around 500,000 THB/month, who struggles with order management on Facebook Live, high advertising costs, and low customer retention.",
+      "market": "The total addressable market in Thailand is estimated at $800 million USD per year, based on 1 billion e-commerce parcels annually with an average shipping cost of $0.80 USD per parcel.",
+      "business_model": "OrderKub's revenue model is B2B, partnering with shipping companies through marked-up shipping fees, marked-up COD fees, rebates from shipping companies, and white-label solutions, earning payment per order.",
+      "traction": "Orderkub projects to target 15 million of Thailand's 90-million monthly parcels by 2025, aiming to disrupt existing OMS control and generate an annual revenue of 200 million baht.",
+      "competition": "",
+      "team": "The team consists of Junior (Industry Expertise), New (Technological Backbone), and Nat (Operational Excellence), with a history of collaboration and relevant experience in fulfillment, software development, and business operations.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 16,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple team photos, a customer persona photo, and illustrative images related to the problem and business model. Key data is presented through a UI screenshot of the OMS dashboard, a line graph showing ad performance, a pie chart illustrating market share, and a bar chart projecting business growth. An infographic visually explains the total addressable market calculation, and a diagram illustrates team relationships.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Pain points' and team expertise descriptions were counted as bulleted lists, not text boxes/cards. Page 5's market calculation was counted as an infographic due to its composed explanatory nature with text, numbers, and arrows."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:44.996Z"
+}

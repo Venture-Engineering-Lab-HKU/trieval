@@ -1,0 +1,6 @@
+model,mean_score,mean_ci95_lower,mean_ci95_upper,between_deck_sd,deck_mean_range,judge_mean_range,mean_repeat_sd,worst_repeat_range,unanimous_repeat_decision_rate_pct,mean_rubric_profile_sd,deck_rank_spearman_vs_consensus,first_pass_success_rate_pct,cost_usd
+Gemini 3.5 Flash,58.35,52.58,64.41,8.2,23.44,6.14,1.88,13,81,8.78,0.964,95.2,0.464969
+GPT-5.6 Terra medium,51.1,46.77,55.46,5.9,18.6,6.66,0.98,7.6,95.2,8.9,0.857,100,0.829635
+Claude Sonnet 5,43.91,39.25,48.67,6.55,19.76,4.53,1.56,6.4,85.7,10.97,0.964,100,1.089192
+DeepSeek V4 Pro,46.44,43.68,49.43,4.01,10.89,3.19,0.74,10,95.2,8.11,0.964,100,0.09241
+Inkling 64K medium,49.47,47.04,52.26,3.66,10.33,6.78,1.49,6.4,90.5,7.34,0.929,88.9,0.904472

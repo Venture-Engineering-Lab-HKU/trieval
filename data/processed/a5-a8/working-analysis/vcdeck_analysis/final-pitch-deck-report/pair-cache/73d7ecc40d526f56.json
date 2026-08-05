@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13050,
+  "pair_key": "73d7ecc40d526f56",
+  "analysis": {
+    "overall_change_summary": "HealthTAG's pitch deck expanded significantly from A5 to A8, with the page count more than doubling from 13 to 28 pages and the word count nearly quadrupling from 750 to 2,800 words. The core solution evolved to introduce a physical, contactless NFC-enabled HealthTAG device (available as a card, badge, keychain, wristband, or watch) alongside the dApp Health Wallet. The market sizing shifted from a TAM of 9.91 Billion Baht in A5 to an e-health business market size of $0.9B USD and a bottom-up beachhead of $256M USD in A8. Traction details transitioned from purely projected growth in A5 to concrete pilot results at Siriraj Group in A8, showing 50,000 transactions per month from 15,000 patients. Finally, the financials and ask section changed from having no explicit funding ask in A5 to seeking a $4M USD Pre-Seed round for 15% equity in A8.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded to detail specific impacts on patients (unaware of data, medication errors), providers (administrative workload, delayed treatment), and governments (increased IT and healthcare costs).",
+      "solution": "Introduced a contactless NFC-enabled HealthTAG device (available as a card, badge, keychain, wristband, or watch) in addition to the dApp Health Wallet.",
+      "customer": "Refined the target market of 707 hospitals in Thailand by categorizing them into University Hospitals (P1), Regional Hospitals (P2), and General/Private Hospitals (P3), covering 40 million patients.",
+      "market": "Shifted from a TAM of 9.91 Billion Baht and 48M patients in A5 to an e-health business market size of $0.9B USD, a projected $1.126B USD by 2027, and a bottom-up beachhead of $256M USD in A8.",
+      "business_model": "Remained largely consistent, detailing the B2G2C2B model with hospital installation/maintenance fees (500K-7M+ THB), patient premium subscriptions, and 3-25% transaction fees per API call.",
+      "traction": "Shifted from projected hospital and patient growth metrics in A5 to actual pilot results at Siriraj Group in A8, demonstrating 85% cheaper and 8x faster solutions, with 50,000 monthly transactions from 15,000 patients.",
+      "competition": "Added a competitive analysis positioning HealthTAG as the first blockchain-based PHR in Thailand, contrasting it with centralized or unconnected competitors like Health Link and Mor Prom.",
+      "team": "Added Dr. Suttisak Denduangchai as Tech Coordinator and adjusted roles slightly (e.g., Nattakorn listed as Health Informatician and Chanon Chatchaluay as Business Development).",
+      "financials_ask": "Changed from a 5-year financial projection with no explicit funding ask in A5 to a specific Pre-Seed ask of $4M USD for 15% equity in A8, with detailed fund allocation."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted significantly, with photos increasing from 7 to 18 and diagram flows increasing from 3 to 8. The deck also introduced 2 comparison matrices and increased chart/graph counts from 1 to 4, while text-heavy pages grew from 0 to 3. Decorative photos decreased from 4 to 2, and text box cards increased from 6 to 9, reflecting a more detailed and structured layout.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The market currency shifted from Baht to USD.",
+      "The traction section changed from future projections to historical pilot data.",
+      "The solution introduced a physical NFC hardware component not mentioned in A5."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:59.166Z"
+}

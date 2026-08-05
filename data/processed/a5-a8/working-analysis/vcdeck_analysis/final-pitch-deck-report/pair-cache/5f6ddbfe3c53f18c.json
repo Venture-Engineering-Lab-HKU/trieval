@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 18851,
+  "pair_key": "5f6ddbfe3c53f18c",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 pitch decks, OLDK significantly expanded its presentation, with the page count increasing from 16 to 25 pages and the word count more than doubling from 1,450 to 3,200 words. The core business model remains a 15% gross margin split (5% to OLDK, 10% to caregivers), but the A8 deck introduces a detailed multi-stage fundraising strategy that was completely absent in A5. The market focus shifted to specify a target of 460,000 home-bound and bed-bound seniors, aiming for a 20% market share ($120M GMV) by Year 3, compared to the 15% market share ($4.5M expected revenue) projected in A5. Additionally, the traction section evolved from high-level annual projections to a detailed 3-month go-to-market plan with specific web traffic, membership, and GMV targets. The team descriptions were also updated to highlight different professional backgrounds for the co-founders. Finally, the visual complexity of the deck increased dramatically, particularly with a massive rise in screenshots and text-heavy pages.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focuses on general lack of trust in e-commerce and lack of knowledge about elderly care products. A8 adds that customers face a lack of trusted reviews/information from real users and are forced to buy from inconvenient offline medical supply stores with limited choices.",
+      "solution": "In A5, caregivers are described as 'elderly caregiver experts', whereas A8 specifies 'licensed professional elderly caregivers' and purchasing from 'trusted, licensed brands'.",
+      "customer": "The target customer personas remain similar, but A8 omits specific details from A5 about the elderly looking to 'improve health' and adult children seeking 'care tips'.",
+      "market": "A5 estimates a $480M/year beachhead market in Thailand and projects a 7.8% CAGR to $699M by 2027 for home medical devices. A8 introduces a $23B total addressable market for elderly products/services in Thailand, specifies a beachhead of 460,000 seniors ($480M), and increases the Year 3 target to a 20% market share ($120M GMV) from A5's 15% market share ($4.5M expected revenue).",
+      "business_model": "The business model remains identical, operating on a 15% gross margin of GMV (5% to OLDK, 10% to the caregiver).",
+      "traction": "A5 outlines 3-year business projections (5% market share in Year 1, 15% in Year 3). A8 replaces this with a detailed 3-month go-to-market plan projecting 420,000 web visitors, 21,000 registered members, 15,750 expert conversations, 3,150 orders, and a GMV of THB 9,450,000.",
+      "competition": "Both list the same competitors (Fasicare, Allwell, Chivit-D, Rakmor, Fascino). A8 refines the differentiator to 'real-user expert caregivers' instead of just 'experts'.",
+      "team": "Co-founder backgrounds were updated: Chanon's background changed from 'former MD at B Square' to 'engineering and import business'; Kewarin's changed from 'former Marketing Executive' to 'architecture and digital marketing'; Monthira's changed from 'former consultant at a medical equipment distributor' to 'medical equipment distribution'.",
+      "financials_ask": "This section was empty in A5. A8 introduces a five-stage fundraising strategy detailing investments from Co-founders (THB 500k), incubators (THB 300k), TED Fund (THB 1M), brand partners (THB 1M for 5% share), and Angel Investors (THB 5M for 5% share)."
+    },
+    "visual_change_summary": "The visual presentation expanded significantly, with visual-heavy pages increasing from 6 to 15 and text-heavy pages rising from 1 to 10. The number of screenshots grew dramatically from 4 in A5 to 22 in A8, while data tables increased from 1 to 3 and diagram flows from 1 to 2. The counts for charts (3), photos (5), and comparison matrices (1) remained unchanged, while text boxes/cards increased from 11 to 15.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_metrics_completely_overhauled",
+      "team_background_descriptions_changed",
+      "financials_ask_added"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:28.953Z"
+}

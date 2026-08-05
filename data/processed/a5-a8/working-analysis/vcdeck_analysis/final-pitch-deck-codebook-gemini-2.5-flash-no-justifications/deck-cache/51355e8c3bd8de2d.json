@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30391,
+  "deck": {
+    "key": "51355e8c3bd8de2d",
+    "cohort": "3",
+    "team_id": "64",
+    "team_name": "Avalon",
+    "version": "A8",
+    "file_title": "A8_064_Avalon Team Assignment Final.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_064_avalon_team_assignment_final_1x0eb5cezbxjse80fnyyapdl5xhj_wj0e.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Avalon",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Avalon, The Metaverse Operating System, aims to build an economy system with customer ownership to counter corporate concentration that stifles entrepreneurship. Their solution is a stable and safer operating system featuring a Scholar Contract service for automated hiring and smart contracts in P2E games. The global Metaverse market is substantial and growing, with many startups and major players. Avalon's business model involves taxes and commissions from various services, targeting investors and scholars. The team consists of a CEO, Software Developer, and Front-end Developer, seeking funding for production, marketing, and administrative costs.",
+    "section_summaries": {
+      "problem": "Corporate concentration stifles entrepreneurship, making it hard for smaller competitors and leading to depressed business dynamism, higher borrowing costs for SMBs, and a decline in startups.",
+      "solution": "Avalon offers a powerful new operating system that is more stable and safer, featuring a Scholar Contract service to match employers and contractors, automate hiring with smart contracts, and provide user history for decision-making.",
+      "customer": "Target customers include consumers, smaller/newer competitors, investors in P2E games, GuildFi fans, and play-to-earn players. Beachhead customers are on Discord, Facebook, and Twitter, reached via landing pages and social media engagement.",
+      "market": "The global Metaverse market was USD 38.85 billion in 2021, projected to reach USD 47.48 billion in 2022. The potential market opportunity is significant, with consumer entertainment being a well-funded category in the metaverse, focusing on blockchain gaming and play-to-earn models.",
+      "business_model": "Avalon's revenue streams include taxes and commissions from users, sales of licenses, NFTs, Avalon Coin, business subscriptions, and commissions from network activities. The model involves key partners, activities, customer relationships, and channels for pre-sale and after-sales support.",
+      "traction": "",
+      "competition": "Current solutions include non-profits like Fight Corporate Monopolies (FCM) promoting antitrust enforcement. Major players in the global metaverse market include Meta Platforms, Tencent, ByteDance, NetEase, Nvidia, Epic Games, Roblox, Unity Technologies, and Microsoft.",
+      "team": "The team consists of Kampee Wongnikom (CEO), Chaiwat Nuntapanich (Software Developer), and Puttida Yuansuwan (Front-end developer).",
+      "financials_ask": "Fundraising strategy outlines production costs for Q1-2 totaling 4,100,000 Baht, marketing and sales costs for Q3 totaling 2,700,000 Baht, and administrative costs for Q4 totaling 8,000,000 Baht, with an estimated net profit of 185.2 million Baht."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 3,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 17
+    },
+    "visual_evidence_summary": "The deck includes several charts and graphs to illustrate market size and trends, such as a pie chart and bar chart for global metaverse market share, a bar chart for market opportunity, and a treemap showing VC ecosystem funding across metaverse segments. Three team photos are provided on the final page. Three distinct text box cards highlight customer benefits on a dedicated slide.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 11, the business model canvas, is counted as a data table due to its structured, multi-column, multi-row format with distinct headings. Page 1 is counted as text-heavy due to its minimal visual content."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:46:07.209Z"
+}

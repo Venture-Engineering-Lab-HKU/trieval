@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 9801,
+  "pair_key": "d5a9cdd5b5ba2a7d",
+  "analysis": {
+    "overall_change_summary": "The A5 deck, at 16 pages and 621 words, focused on a hyper-personalized learning solution for individual students and academic institutions. The A8 deck, while shorter at 10 pages, significantly increased its word count to 1100, maintaining high readability. The core offering pivoted dramatically to a Corporate Learning Management System (CLMS) driven by AI for employee talent development. A5 emphasized SAT score improvements and partnerships, whereas A8 detailed a multi-year go-to-market strategy for corporate expansion. This represents a substantial shift in the company's primary focus and target market.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 identified the problem as standardized learning paths being ineffective for diverse students. A8 reframed this to companies struggling with employee talent development due to skills obsolescence, high costs, lack of tracking, and employees' time constraints.",
+      "solution": "A5 proposed a \"Learning Optimizer\" algorithm for personalized student learning paths. A8 introduced a \"Corporate Learning Management System (CLMS)\" with AI-driven personalized learning, hybrid training, talent management, and skill monitoring for leaders and job placement.",
+      "customer": "A5 targeted academic institutions and corporate training, with students/employees as end-users. A8 prioritized corporates needing to build quality staff and train busy employees, with academic institutions as an initial phase.",
+      "market": "A5 provided global and Thai market sizing in USD for academic and corporate sectors. A8 presented international and Thai market sizing in THB for both sectors, adding an estimate for STUDATA's potential acquired market share in Thailand.",
+      "business_model": "Both decks outline a two-phase model starting with academic institutions then expanding to corporate training with similar fee structures. A8 explicitly mentions partners like Learn Corporation in the context of corporate expansion.",
+      "traction": "A5 highlighted superior SAT performance and partnerships with KNC and Learn Corporation. A8 replaced this with a detailed multi-year go-to-market strategy from 2021-2028, outlining user acquisition targets and product development phases (logic-based, full e-learning, corporate training).",
+      "competition": "",
+      "team": "The team composition and backgrounds remained consistent across both decks.",
+      "financials_ask": "A5 included projected revenue and profit figures from 2021 to 2028. A8 left this section empty."
+    },
+    "visual_change_summary": "A8 reduced the page count from 16 to 10 and visual-heavy pages from 11 to 7. It introduced 3 data tables and 1 infographic, which were absent in A5, and added 1 screenshot. Conversely, chart/graph count decreased from 5 to 2, photos from 10 to 8, decorative photos from 2 to 1, and diagrams/flows from 5 to 3. Text box/card count slightly increased from 12 to 14.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant pivot in target market and product offering",
+      "Financials_ask section is empty in A8, which was present in A5"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:27.525Z"
+}

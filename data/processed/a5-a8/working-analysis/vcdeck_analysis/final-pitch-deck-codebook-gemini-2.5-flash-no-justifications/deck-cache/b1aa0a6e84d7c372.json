@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27901,
+  "deck": {
+    "key": "b1aa0a6e84d7c372",
+    "cohort": "4",
+    "team_id": "30",
+    "team_name": "Modgut",
+    "version": "A5",
+    "file_title": "A5_030_modgut_071023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_030_modgut_071023_1ca-ztkdcllqj4kslecprwwmfxbkx5eke.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "modgut",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Modgut offers a gut microbiome test to enhance healthspan through personalized insights. The problem highlights chronic symptoms like tooth decay, bad breath, and abdomen pain, which can be linked to an unhealthy gut. Their solution involves next-generation sequencing and bioinformatics to provide customized diet, supplement, and treatment recommendations. Modgut targets 4 million urban, middle-class working adults in Thailand, with a beachhead market of US$ 800 million. They generate revenue through test kits, supplements, food, and data subscriptions, showing positive customer feedback and ongoing distribution expansion. The team comprises business development, microbiologist, medical, bioinformatician, and data engineer experts, with financial projections showing significant revenue growth by 2027.",
+    "section_summaries": {
+      "problem": "The problem section highlights life-affected chronic symptoms such as tooth decay, bad breath, abdomen pain, constipation, bloating, acid reflux, acne, allergy, skin allergy, insomnia, migraine, and fatigue, all linked to an unhealthy gut microbiome.",
+      "solution": "Modgut offers a Gut Microbiome Test involving sample collection (home/hospital), next-generation sequencing analysis, and a report with on-line access and doctor interaction. This leads to enhancing healthspan through customized diet, supplements, and treatment, leveraging 16S rRNA sequencing, proprietary algorithms, and an ASEAN gut microbiota database.",
+      "customer": "The customer is exemplified by 'Goya's story' experiencing tooth decay, bad breath, and abdomen pain. The target market includes urban, middle-class working adults in Thailand facing chronic symptoms like constipation, IBS, and sleeping difficulties, seeking to improve their health.",
+      "market": "Modgut identifies a beachhead market of US$ 800 million, targeting 4 million urban, middle-class working adults in Thailand who suffer from poor eating habits and lifestyles, leading to symptoms like constipation, IBS, and sleeping difficulties.",
+      "business_model": "The business model includes revenue streams from Test & Lab services (extraction, sequencing, early detection tests), Supplement & Food products (probiotics, OEM food, weight control, athletic performance programs), and Data Subscription for pharma, food/supplement, and gut microbiome bio-tech companies.",
+      "traction": "Traction is demonstrated through positive customer feedback, with testimonials highlighting solutions for long-term constipation, improved muscle building, cessation of cholesterol-lowering drugs, and resolution of tooth decay and bad breath. The company also shows ongoing distribution expansion through online channels, hospitals/clinics, pharmacies, and medical/health events.",
+      "competition": "",
+      "team": "The team consists of Ms. Nijaporn Chongudomliuk (CEO) and Ms. Titawadee Kiatnikorn (Managing Director) for Business Development. The Microbiologist team includes Assoc. Prof. Dr. Supapon Cheevadhanarak and Dr. Pinidphon P. The Medical team features Assoc. Prof. Dr. Thasinas D. and Dr. Nattaya C. The Bioinformatician is Assist. Prof. Dr. Sawannee S., and an Assoc. Prof. is listed for Data Engineer.",
+      "financials_ask": "Financial highlights show actual revenue of 54K US$ in 2022, expected 285K US$ in 2023, and a projection of 7.14 million US$ by 2027. Margins are projected to grow from 33% to 48%, with EBITDA moving from -400K US$ to 28% by 2027. The deck concludes with an 'Investment opportunity' call to action."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 3,
+      "photo_count": 45,
+      "decorative_photo_count": 15,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product photos of the Modgut test kit and probiotic supplements. Customer testimonials are presented with photos of the individuals, including a child whose story is central to the problem. Diagrams illustrate the gut microbiome's impact on health and the testing process. Financial data is presented in a clear table, and the team section includes headshots of all key members. Distribution channels are showcased with photos of clinics, pharmacies, and event booths.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Icons representing symptoms were counted as decorative photos as they do not provide specific product, team, customer, or market evidence. Presenter's image on each slide was counted as a photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:25.331Z"
+}

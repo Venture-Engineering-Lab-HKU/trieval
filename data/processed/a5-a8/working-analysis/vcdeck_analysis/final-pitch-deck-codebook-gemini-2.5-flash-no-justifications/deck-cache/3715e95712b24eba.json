@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26457,
+  "deck": {
+    "key": "3715e95712b24eba",
+    "cohort": "3",
+    "team_id": "50",
+    "team_name": "Swoop Buddy",
+    "version": "A5",
+    "file_title": "Swoop_Buddy_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/swoop_buddy_2022katalyst-w5_14mizltytpzc0euvfde6zqjnlzg1ktkta.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Swoop Buddy",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "The OCR quality is high, with clear text and minimal errors."
+    },
+    "deck_text_summary": "Swoop Buddy is a community clothes swap platform focused on sustainable fashion. It addresses the pain points of 'givers' who regret throwing away good clothes and 'swappers' who seek new styles without high costs or closet overload. The platform offers a transparent swap experience, maximizing the benefits of unworn clothes. Their business model includes swap transactions and selling secondhand items. The target market is office employees in Bangkok who love to shop, with significant growth opportunities in the secondhand market. The team comprises individuals with backgrounds in business management, data science, fashion management, and digital marketing.",
+    "section_summaries": {
+      "problem": "The problem section identifies common pain points for 'givers' (regret throwing away good clothes, doubt in traceability) and 'swappers' (closet overloaded with unworn clothes, cost of buying new styles).",
+      "solution": "Swoop Buddy offers a community clothes swap platform (www.swoopbuddy.com) to maximize the benefits of unworn clothes, enhance transparency and traceability in swapping, and provide a personalized experience to increase swap chances. Screenshots of the home page, display items, item details, and shopping cart are provided.",
+      "customer": "The target customer, 'Kaimook,' is an office employee aged 22-30, described as a shopaholic who frequently buys new and secondhand garments but struggles with an overloaded closet. Her goal is to have new styles without worrying about closet space. Her friends and family act as champions, influencing her decisions when looking for unique items at reasonable prices.",
+      "market": "The total addressable market for office employees in Bangkok who love to shop is estimated at 315 Million THB. The secondhand market is a global phenomenon, expected to grow 127% by 2026, with 62% of Gen Z and Millennials looking for secondhand items before new purchases.",
+      "business_model": "The business model involves two revenue streams: a 75 THB fee per swap transaction and selling secondhand items at an average of 300 THB per piece. Customers typically swap 3 pieces per transaction and return every 3 months, leading to an estimated 3x4x75 THB per customer per year.",
+      "traction": "Traction is projected through a 'Go To Market' strategy including offline clothes swap events around Thailand, sponsorships and partnerships (e.g., with Pomelo, Chula Zero Waste), and influencer marketing. Projected revenue from the online platform shows significant growth from 0.7M THB in 2023 to 76.4M THB in 2027, with a CAGR of +218%.",
+      "competition": "",
+      "team": "The team consists of Kanin Songartigamas (Boss - Business Management & Operation), Suwijak Nimnual (Guy - Data Science & Digital Technology), Tina Sutjiadi (Tina - Fashion Management & Business), and Thawanya Wilson (Pinky - Digital Marketing & Content Mgt.). Each member has relevant professional experience and educational backgrounds.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 5,
+      "photo_count": 13,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple photos of people engaging with clothes swaps and team members. There are four clear screenshots of the Swoop Buddy platform, demonstrating its user interface. A Venn diagram illustrates problem points, and a line/bar chart projects revenue growth. Several decorative illustrations and a background image enhance the aesthetic.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include stock illustrations and background images. The 'Total Users' section on page 10 is counted as a data table. The ad platform UI on page 14 is counted as a screenshot."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:37.133Z"
+}

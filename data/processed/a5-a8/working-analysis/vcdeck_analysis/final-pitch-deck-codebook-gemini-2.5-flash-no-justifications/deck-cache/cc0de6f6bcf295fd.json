@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22594,
+  "deck": {
+    "key": "cc0de6f6bcf295fd",
+    "cohort": "3",
+    "team_id": "8",
+    "team_name": "Digix",
+    "version": "A5",
+    "file_title": "Copy of A5_008_Digix_021022-withvideo.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_008_digix_021022-withvideo_1beau4mjzhjc55l6igetwmgq2ppr8lhuz.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Digix",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Digix presents GrowCart, a B2B e-commerce platform for FMCG, connecting traditional retailers with brands and wholesalers. The platform addresses problems like the lack of wholesale goods platforms in Thailand and the need for online sales channels and logistics management for wholesalers and retailers. GrowCart offers a cloud-based B2B commerce platform with integration, logistics management, and flexible payment options. The business model is based on commissions from order amounts, delivery services, and installment transactions. Digix targets 50,000+ independent retailers in Thailand, aiming for a THB 12 billion market.",
+    "section_summaries": {
+      "problem": "The pandemic accelerated digital transformation, but Thailand lacks platforms for finding wholesale goods. Wholesalers face shop closures and poor logistics, while retailers need online ordering, shipping, financing, and transparent promotions.",
+      "solution": "GrowCart provides a cloud-based B2B commerce platform that integrates with wholesale back-end systems, manages shippers and logistics, and offers flexible payment options with financial institutions.",
+      "customer": "The platform targets small and medium-sized retailers (grocery stores) and wholesale businesses, including local modern trade, who need to find and order goods efficiently.",
+      "market": "Digix targets Thailand's 50,000+ independently owned retailers, representing an immediately addressable market size of THB 12 billion. E-commerce growth in Thailand is moderating but still significant, with retail and wholesale being the largest e-commerce value by industry.",
+      "business_model": "GrowCart operates on a commission-based model, taking 3-8% commission on the total order amount, for delivery services, and for each installment transaction.",
+      "traction": "Milestones include product launch in Q4 2022, reaching 1,000 active retailers with a 3% take rate in 2023, and 8,000 retailers with a 6% take rate by 2024. By 2025, the goal is digitized financial data on 20,000 stores to provide financing.",
+      "competition": "",
+      "team": "The team comprises experts in Technology, Retail & Wholesale, Banking Service, Supply Chain & Logistic, and eCommerce, including Disakul Waidee (CEO), Narit Junyanitat (Supply Chain Mngr.), Phaksiri Weerawichianphas (CTO), Pawinee Wongchanma (Financial Services Mngr.), and Janjira Senajorhor (Partner & Business Development Mngr.).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 11,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck uses a variety of visuals including photos of wholesale and retail operations, team headshots, and product screenshots of the GrowCart mobile app and backend UI. Infographics explain the solution components, and diagrams illustrate the B2B platform flow and target market. Market data is presented through bar charts, and a timeline graph shows milestones.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The data table count includes a table embedded within a screenshot on page 10. Decorative photos include logos and a large background image that does not convey specific product or customer information."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:50.193Z"
+}

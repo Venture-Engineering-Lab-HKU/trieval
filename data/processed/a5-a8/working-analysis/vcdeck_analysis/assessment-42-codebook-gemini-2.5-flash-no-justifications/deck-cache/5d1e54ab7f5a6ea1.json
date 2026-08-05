@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24985,
+  "deck": {
+    "key": "5d1e54ab7f5a6ea1",
+    "cohort": "4",
+    "team_id": "130",
+    "team_name": "HEKA (ThaiFit)",
+    "version": "A8",
+    "file_title": "Team HEKA (ThaiFit)-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_heka_thaifit_-cohort_4-_a8_2_14sh9-h133tsnenkuvnh0pjhpcy-ehksi.pdf",
+    "page_count": "11",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Thai.Fit",
+    "version": "A8",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Thai.Fit is a B2B company offering a web platform for organizing virtual and on-site sport events, targeting public entities, sport clubs, and health-related companies in Thailand and neighboring countries. The company addresses the bottleneck of customized event services by developing an automated service option to scale operations. Thai.Fit is positioned as the leading platform in Thailand, with a strong customer base and 2 years of experience with 100 recurring clients. The revenue model includes event hosting, registration fees, design services, merchandise sales, and event management. The fundraising strategy aims for expansion into other Asian countries and seeks partnerships to become Asia's biggest event organizing service hub by 2024.",
+    "section_summaries": {
+      "problem": "The main pain point is the bottleneck of customized services for clients needing tailored event planning and design. There is high demand for virtual sport events but low capacity to provide customized services.",
+      "solution": "Thai.Fit plans to develop an automated service option allowing clients to select event packages and launch events without extensive tech support, enabling the company to scale services to more clients faster.",
+      "customer": "Target customers include public entities (hospitals, universities), sport clubs, gyms, sport and health-related product companies in Thailand, and local partners in neighboring countries. The beachhead market is public entities, particularly in smaller provinces and districts not yet reached.",
+      "market": "The market opportunity in Thailand's virtual running landscape includes 500 virtual running events/year, serving 100-50,000 runners per event, and 200 organizers needing registration and merchandise services. The estimated market size for 2022 is 10,000,000 THB, with Thai.Fit aiming to expand into neighboring Asian countries.",
+      "business_model": "The revenue model consists of event hosting service fees, registration/transaction fees, design and consultation fees, sales of merchandises tied to sport events/campaigns, and event and campaign management in collaboration with partners.",
+      "traction": "Thai.Fit has 2 years of experience with 100 recurring clients, indicating a proven track record in the market. The company identifies a potential for at least 200 clients per year in Thailand alone.",
+      "competition": "Thai.Fit is positioned as the '1st in Thailand' with a large and growing customer base, offering all-inclusive services including registration, result submission, and display systems. The company claims to be the biggest, most popular, and most profitable platform in Thailand, with almost no direct competition.",
+      "team": "The team includes a CTO/IT advisor, two experienced programmers, a Marketing Manager, and a CEO/Co-founder with international experience and a vision for market expansion. An organizational chart illustrates the team structure.",
+      "financials_ask": "The goal is to become Asia's biggest event organizing service hub by 2024. The approach involves seeking partners and capital to grow the team, products, market, and community, strengthen competitive advantage, and build a partner ecosystem. Financial and services support is needed for platform development in other Asian countries, brand awareness, marketing, customer acquisition, and partnerships. Up to 35% stock share is available."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck includes a comparison matrix for competition analysis, two flow diagrams (one for the solution process and one for the team's organizational structure), and two infographics. One infographic details market problems using connected text boxes, and another visually represents Thailand's virtual running landscape with overlaid categories on a map. Several pages feature distinct text boxes or cards to highlight key information such as revenue streams and fundraising strategies.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Market Problems' section on page 3 and the 'Thailand's Virtual Running Landscape' on page 5 are counted as infographics due to their integrated visual and textual explanation. The competition analysis on page 6 is counted as a comparison matrix. Individual bounded content areas like the 'We are NUMBER ONE' box, the revenue model list, and the fundraising strategy text boxes are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:57:01.905Z"
+}

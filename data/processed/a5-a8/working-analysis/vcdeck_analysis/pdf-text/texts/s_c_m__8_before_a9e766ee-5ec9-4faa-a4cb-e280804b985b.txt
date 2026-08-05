@@ -1,0 +1,631 @@
+Assignment 8
+Business Plan
+Team ID:45
+S C M Technologies Co., Ltd.
+
+Modular
+Business Platform
+Start your business
+in 4 clicks
+
+Executive Summary – Wiz Platform
+•Wiz Platform: A modular, scalable business
+software solution targeting any business
+•Ta rget   C usto m e rs :   O ur  pri m a r y   ta rget   custo m e rs
+are small to medium-sized businesses in Thailand,
+focusing initially on the e-commerce sector.
+These businesses range from apparel and office
+supplies to furniture and food production.
+•Pain Points:
+•Lack of Flexibility: Traditional software solutions are
+rigid and don't adapt well to evolving business needs.
+•Data Silos: Businesses struggle with inefficient data
+sharing across different applications, affecting decision-
+making.
+•High Costs for Customization: Custom solutions are
+expensive to build and maintain, making them
+inaccessible for smaller businesses.
+•Solution: Modular Business Application
+Platform that addresses these pain points
+by providing:
+•Adaptable Modules: Businesses can
+seamlessly add or remove features to fit their
+evolving needs.
+•Integrated Data Ecosystem: A unified platform
+that consolidates data across applications for
+holistic insights.
+•Cost-Effective Scalability: Our pay-as-you-
+grow model allows businesses to scale
+effortlessly without incurring high costs.
+•Revenue Models
+•Subscription: $4-$20/user/month
+•Transaction Fees: 1%
+•Add-Ons: From $10
+•3-Year Projections
+•Year1: $0.1M
+•Year2: $0.5M
+•Year3: $1M
+
+Why Customers Have These
+Needs/Pains
+Lack of Flexibility
+Small businesses need to adapt quickly to
+market changes, but traditional software is
+often rigid and not customizable.
+Data Silos
+Businesses are increasingly data-driven.
+Inefficient data sharing leads to poor decision-
+making.
+High Costs for Customization
+Small businesses often operate on tight
+budgets, making custom solutions
+unaffordable.
+
+Current Solutions
+•Off-the-Shelf Software: Limited customization
+options.
+•Custom-Built Solutions: Expensive and time-
+consuming.
+•SaaS Platforms: May lack industry-specific
+features.
+Effectiveness
+•Off-the-Shelf Software: Not very effective for
+unique business needs.
+•Custom-Built Solutions: Effective but costly.
+•SaaS Platforms: Effective to some extent but may
+lack localization and specific features.
+
+Solution
+Wiz Platform –Modular Business Platform
+Adaptable Modules
+Seamlessly add or remove
+features to fit your evolving
+business needs
+Integrated Data
+Ecosystem
+Unified platform consolidates
+data across application for
+holistic insights
+Cost-Effective
+Scalability
+Avoid expensive custom builds.
+Scale effortlessly with our pay-
+as-you-grow model
+
+Adaptable Modules
+Debt collection
+Case Management
+Sales pipeline
+Logistic Management
+คลังสินค้า
+Queue Management
+Purchasing
+Knowledge base
+AI Chatbot
+บริการเวรเปล
+ธุรกิจส่งแก๊ส
+Franchise
+Point of salesE-Learning
+Partner Management
+Collections
+Educational ServicePermit to work
+Tele Sales
+Customer relationship
+management
+
+Integrated Data Ecosystem
+
+Cost-Effective Scalability
+CHOOSE APPLICATION
+HIS
+Application
+Payroll
+Application
+Sales
+Management
+Hotel
+Management
+Customer Relationship
+Management
+Select only your required business modules
+
+How We
+Differentiate
+•Flexibility: Unlike off-the-shelf
+software, our platform is
+highly customizable
+•Data Integration: We
+eliminate data silos by
+offering an integrated data
+ecosystem
+•Affordability: Our pay-as-you-
+grow model makes us a cost-
+effective solution
+
+Competitive Edge
+Over Existing Solutions
+•Customization: We offer industry-
+specific modules, something that
+generic SaaS platforms often lack.
+•Localization: Our platform is
+tailored for the Thai market,
+including local language and
+payment options.
+•Scalability: Unlike expensive ERP
+solutions, our platform is affordable
+and scalable, ideal for small to
+medium-sized businesses.
+
+Market Size
+TAM (Total Addressable Market)
+The Platform as a Service market in Thailand is
+$418.0m in 2023
+SAM (Serviceable Available Market)
+The Software as a Service market in Thailand is
+US$344.8m in 2023
+SOM (Serviceable Obtainable Market)
+Wiz Platform market share will be US$3m in 2030
+Source: https://www.statista.com/outlook/tmo/public-cloud/platform-as-a-service/thailand
+https://www.statista.com/outlook/tmo/public-cloud/software-as-a-service/thailand
+$418.0m
+$344.8m
+$3m
+
+Affordable
+Expensive
+Total Business
+Application
+Specific Business
+Application
+Competition
+
+Beachhead Market
+•E-commerce market
+•Revenue in the eCommerce market is
+US$16.41bn in 2023
+•High projected growth rate (10.89%
+from 2023-2027)
+•Increasing consumer adoption of online
+shopping
+•Opportunity for modular solutions in
+inventory, payment, and customer
+relationship management
+Source: https://www.statista.com/outlook/dmo/ecommerce/thailand
+
+Customer Persona
+•Name: Sarah
+•Gender: Female
+•Age: 35
+•Race: Caucasian
+•Occupation: Aspiring Entrepreneur
+•Income: US$40,000 per year
+•Marital Status: Married with 2 children
+•Lifestyle: Newcomer to e-commerce, looking for a simple solution
+•Business Type: Planning to start an online fashion store
+•Challenges: Needs an easy-to-use platform to set up the store,
+manage inventory, and attract customers.
+•Goal: Sarah aims to launch her e-commerce business with minimal
+technical complexity and is seeking an all-in-one solution to get
+started
+
+Customer Locations –SME e-commerce
+Clothing Retailers: Facebook groups dedicated to apparel e-commerce, Google searches
+Office Accessories Sellers: Active on office supplies forums and Facebook groups
+Furniture Shops: Furniture e-commerce forums, Facebook groups
+Supplementary Companies: Health and wellness forums, Facebook groups, and Instagram
+Beauty Retailers: Beauty e-commerce forums, Facebook groups
+
+Go to Market Strategy
+Targeted
+Advertising:
+Utilize Facebook
+and Google ads
+to target specific
+groups and
+forums
+Content
+Marketing:
+Produce articles
+and posts that
+solve common
+e-commerce
+challenges, to
+be shared in
+relevant forums
+and groups
+Partnerships:
+Partner with
+leading e-
+commerce
+platforms and
+industry
+influencers, as
+well as
+companies
+specializing in
+HR, Logistics,
+and Hotel
+Management
+Direct Sales and
+Customer
+Support: Target
+enterprise-level
+e-commerce
+businesses,
+offering
+customized
+solutions by
+combining
+different
+modules.
+Free Trials: Offer
+a 30-day free
+trial and other
+incentives to
+attract and
+retain customers
+Referral
+Programs:
+Leverage
+satisfied
+customers for
+referrals,
+offering
+incentives for
+those that lead
+to the adoption
+of multiple
+modules
+
+Why Choose Us
+1. Adaptable Modules: Seamlessly add or remove
+features to fit evolving business needs
+2. Integrated Data Ecosystem: Unified platform
+consolidates data across applications for holistic
+insights
+3. Cost-Effective Scalability: Avoid expensive
+custom builds with our pay-as-you-grow model
+4. Local Focus: Tailored solutions for the Thai
+market, including language and payment options
+5. Industry-Specific Solutions: Modules tailored to
+specific industries like apparel, office supplies, and
+more
+6. Omni-Channel Capabilities: Features that help
+integrate different sales channels for businesses
+operating both online and offline
+
+Revenue model
+1. Subscription Model
+Basic Plan:
+•Price: $4/user/month
+•Features: Limited modules
+(e.g., CRM, HR)
+Standard Plan:
+•Price: $10/user/month
+•Features: More modules and
+customization
+Enterprise Plan:
+•Price: $20/user/month
+•Features: All modules, priority
+support
+2. Transaction Fees:
+•Price: 1% transaction fee
+3. Customization and Add-
+Ons:
+•Price: Starting from
+$10/module
+
+3 Years Plan
+Year 1: Establish a foothold -> $0.1 million
+•Acquire 2,083 users for the Basic Plan, 833
+users for the Standard Plan, or 417 users for
+the Enterprise Plan
+Year 2: Expand and optimize -> $0.5 million
+•Retain 70% of Year 1 customers and acquire
+new customers to meet the revenue target
+Year 3: Scale and diversify -> $1 million
+•Optimize the platform and explore adjacent
+other markets
+
+Strategic Plan
+Year 1: Establish a Foothold (Target Revenue: $0.1 million)
+End Users:
+Sales Strategy: Offer a 30-day free trial to showcase the platform's user-friendly interface
+and features
+Marketing Strategy: Utilize social media ads focusing on ease-of-use and productivity gains
+Economic Buyers:
+Sales Strategy: Provide ROI calculators and case studies to demonstrate cost-effectiveness
+Marketing Strategy: Webinars and whitepapers focusing on ROI and scalability
+Champions:
+Sales Strategy: Develop a referral program with incentives for champions to advocate for the
+platform
+Marketing Strategy: Influencer partnerships to showcase successful implementations
+
+Strategic Plan
+Year 2: Expand and Optimize (Target Revenue: $0.5 million)
+End Users:
+Sales Strategy: Introduce new features based on Year 1 feedback
+Marketing Strategy: Email campaigns highlighting new features and improvements
+Economic Buyers:
+Sales Strategy: Offer tiered pricing models to accommodate growing businesses
+Marketing Strategy: SEO-optimized content focusing on cost-saving and efficiency
+Champions:
+Sales Strategy: Implement a loyalty program to reward ongoing advocacy
+Marketing Strategy: Case studies and testimonials from satisfied champions
+
+Strategic Plan
+Year 3: Scale and Diversify (Target Revenue: $1 million)
+End Users:
+Sales Strategy: Roll out advanced customization options.
+Marketing Strategy: Targeted PPC ads focusing on advanced features.
+Economic Buyers:
+Sales Strategy: Introduce enterprise-level plans with premium support.
+Marketing Strategy: Industry reports and research papers on market trends and how the
+platform aligns.
+Champions:
+Sales Strategy: Develop an affiliate program with higher incentives.
+Marketing Strategy: Host industry events and webinars featuring key champions.
+
+Potential Growth
+$0.1M
+$1M
+$3M
+Wiz Platform
+Share of Market
+Revenue
+Revenue
+2030
+2027
+
+Fundraising
+Strategy
+Phase 1: Pre-Seed Funding
+Objective: Validate the business idea
+and build a minimum viable product
+(MVP).
+Amount Needed: $100,000
+Investors: Friends and family, angel
+investors.
+Use of Funds: Product development,
+initial market research, and legal
+expenses.
+Equity Offering: 5-10% with a simple
+agreement for future equity (SAFE) or
+convertible note.
+
+Fundraising
+Strategy
+Phase 2: Seed Funding
+Objective: Refine the MVP based on
+user feedback and prepare for market
+launch
+Amount Needed: $500,000
+Investors: Angel investors, early-stage
+venture capitalists
+Use of Funds: Further product
+development, hiring key team
+members, and initial marketing
+Equity Offering: 10-20% with
+preferred stock options
+
+Fundraising
+Strategy
+Phase 3: Series A
+Objective: Scale the business and
+expand customer base
+Amount Needed: $2-5 Million
+Investors: Venture capital firms,
+strategic corporate investors
+Use of Funds: Marketing and sales
+expansion, further product
+development, and scaling operations
+Equity Offering: 15-25% with board
+seats and voting rights
+
+Fundraising Strategy
+Phase 4: Series B and Beyond
+Objective: Achieve profitability and explore
+new markets
+Amount Needed: $10-20 Million
+Investors: Late-stage venture capitalists,
+private equity firms
+Use of Funds: International expansion,
+acquisitions, and scaling to meet demand
+Equity Offering: Negotiable, typically less
+than Series A due to higher valuation
+
+Fundraising
+Strategy
+Strategic Partnerships
+Objective: Leverage resources and
+customer bases of established
+companies
+Partners: Larger companies in
+related industries
+Terms: Revenue sharing, equity
+stake, or fixed-fee arrangements
+Exit Strategy
+IPO: Aim for an initial public offering
+within 5-7 years
+Acquisition: Alternatively, prepare
+for acquisition by a larger player in
+the industry
+
+Fundraising
+Strategy
+Investor Relations
+•Communication:
+•Quarterly Updates: Financial
+performance, milestones
+reached, and future plans
+•Annual Investor Meet: In-
+person or virtual meetings to
+discuss long-term strategy
+and performance
+•Transparency:
+•Open books policy for all
+investors
+•Regular audits to ensure
+financial integrity
+
+Fundraising Strategy
+Risk Mitigation for Investors
+•Equity Structure:
+•Offering preferred shares with
+voting rights to major investors
+•Milestones:
+•Funds will be released upon
+reaching specific, agreed-upon
+milestones
+•Exit Clause:
+•Providing a buy-back option or
+secondary sale option for investors
+
+Fundraising
+Strategy
+Key Takeaways for Potential Investors
+•ROI:
+•Aiming for a 3x-5x return on
+investment over a 5-7 year
+period
+•Strategic Alignment:
+•Looking for investors who align
+with our vision and can bring
+more than just capital to the
+table
+•Growth Potential:
+•With a strong product and a
+scalable model, the potential for
+growth and profitability is high
+
+Risk Analysis
+Market Risks:
+•Consumer Adoption: Slow uptake of the
+platform due to lack of awareness or
+perceived complexity
+•Mitigation: Aggressive marketing
+and user education, offering free
+trials to lower the entry barrier
+•Economic Downturn: Reduced spending
+on software solutions due to economic
+instability
+•Mitigation: Offering flexible pricing
+and payment plans to retain
+customers
+
+Risk Analysis
+Technology Risks:
+•Data Breach: Potential for unauthorized
+access to sensitive customer data
+•Mitigation: Robust security
+protocols, regular audits, and
+compliance with data protection
+regulations
+•System Downtime: Service interruptions
+affecting customer experience
+•Mitigation: Investing in reliable
+cloud infrastructure and having a
+disaster recovery plan
+
+Risk Analysis
+Competitive Risks:
+•New Entrants: Startups offering similar or
+better solutions
+•Mitigation: Continuous innovation and
+customer service excellence to build brand
+loyalty
+•Established Players: Larger companies entering
+the modular business application space
+•Mitigation: Focusing on niche markets and
+unique features that larger players are less
+likely to replicate quickly
+
+Risk Analysis
+Regulatory Risks:
+•Data Privacy Regulations: Changes in laws
+affecting how customer data is stored and
+used
+•Mitigation: Staying updated on
+regulations and being prepared to adapt
+the platform accordingly
+•Software Compliance: Ensuring that the
+software meets industry-specific regulations
+•Mitigation: Regular audits and updates to
+ensure compliance with evolving
+regulations
+
+Risk Analysis
+Financial Risks:
+•Cash Flow: Inability to maintain
+operational costs if revenue targets are
+not met
+•Mitigation: Conservative financial
+planning and securing additional lines
+of credit
+•Currency Fluctuation: For international
+operations, currency value changes can
+affect costs
+•Mitigation: Hedging foreign currency
+exposure
+
+Risk Analysis
+Operational Risks:
+•Supply Chain: Reliance on third-party services
+for certain functionalities
+•Mitigation: Diversifying suppliers and
+having backup options
+•Talent Retention: Loss of key team members
+can affect operations
+•Mitigation: Competitive compensation
+packages and a positive work environment
+
+Our team –Platform Leader
+BundithMunsub, Ph.D.
+Role: Founder & CEO
+Expertise: Sales and Business in the Digital
+Industry
+Contribution: Visionary leader, responsible
+for overall strategy and business
+development
+SorawitMongkhol
+Role: General Manager
+Expertise: Technology and Solution in the
+Digital Industry
+Contribution: Manages technology
+development, oversees product delivery
+
+Support team
+Expertise in the digital industry for more than 30 years
+from a large digital solution provider company supports
+this platform.
+•Chief Technology Officer
+•Lead the technological advancements of the
+platform
+•Chief Operation Officer
+•To   m a n a g e   d ay-to-day operations and supply
+chain
+•Chief Marketing Officer
+•Oversees the company's marketing strategy,
+brand management, and customer acquisition
+and retention efforts.
+•Chief Financial Officer
+•To oversee financial planning and potential IPO
+
+Support team
+•Engineering Team
+•Responsible for product development
+and maintenance.
+•Sales and Marketing Team
+•Focuses on customer acquisition and
+brand building.
+•Customer Support Team
+•Ensures customer satisfaction
+through timely assistance and
+support.
+
+More information
+Invest: Secure your stake in Wiz Platform's future
+Demo: Schedule a personalized walkthrough
+Learn More: Access exclusive investment briefs and ROI projections
+Contact: Exclusive investment opportunities await
+Scan for more details

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34442,
+  "deck": {
+    "key": "0ee9278b84aaaf62",
+    "cohort": "3",
+    "team_id": "55",
+    "team_name": "Unizorn",
+    "version": "A8",
+    "file_title": "A8_055_Unizorn_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_055_unizorn_102322_1gnkmzvcythyhcsdlngakleigstj9gutd.pdf",
+    "page_count": "26",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Unizorn",
+    "version": "A8",
+    "page_count_observed": 26,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Unizorn presents a Building Engineering Management Program aimed at addressing the challenges of managing high-value equipment in large-scale properties. The problem highlights the manual, inefficient, and costly nature of current maintenance practices, leading to damage and high repair expenses. Unizorn's solution is an app-based system for equipment registration, daily checklists, work orders, and real-time reporting to streamline maintenance. The company has achieved traction with 25 condominium sites and 3,000 units in Thailand. Their business model offers tiered pricing for different user and asset scales, targeting a significant market in Bangkok and seeking seed funding for marketing, technology, and team expansion.",
+    "section_summaries": {
+      "problem": "The problem section highlights the extensive number of sites (35,000) and units (1,000,000) in Thailand with high-value equipment (100 M฿) requiring proper and regular maintenance. Current practices involve manual document checking, making data analysis difficult and leading to wrong maintenance, damage, and high repair/replacement costs.",
+      "solution": "Unizorn offers a Building Engineering Management Program, presented through app screenshots, that provides features like equipment registration, check sheet masters, repair notifications, daily checklists, and work order management. It enables recording of electricity/water meters and approval for purchasing equipment/spare parts, aiming for real-time reporting and efficient maintenance.",
+      "customer": "Unizorn is looking for partners and clients in condominiums, office for rent properties, and housing estates, indicating a focus on various types of managed buildings.",
+      "market": "The total addressable market for CMMS Software is global, projected to grow from $913.58 million in 2020 to $1,721.02 million by 2028. Unizorn's specific target in Bangkok for 2022-2023 is 1,570 buildings, broken down into categories like Grade Local, Office, Hotel, Grade A, and Top Brand buildings.",
+      "business_model": "Unizorn's business model is subscription-based with three tiers (S, M, L) priced at 990 ฿/Mo, 1,190 ฿/Mo, and 1,390 ฿/Mo respectively. Each tier offers increasing user, asset, and unit capacities, along with a comprehensive set of features including master data management, work order functions, CM functions, meter/water recording, purchasing approvals, and reports.",
+      "traction": "As of April-September 2022, Unizorn has achieved traction in condominiums with 25 sites and 3,000 units. The slide also features logos of several property management and development companies as potential or existing clients/partners.",
+      "competition": "Competitors in Thailand are mapped on a Performance vs. Cost matrix. Unizorn positions itself in the high performance, low cost quadrant. Other competitors include IBM Maximo, Facilio, Odoo, Factorium, Cimco, and LimbleCMMS.",
+      "team": "The team consists of Salilpob Wongchurdkwan sasismit (CEO), Rojjanin Puvasuriyanitichod (CFO & Co-Founder), Thirapong Tanthasilp (CTO & Co-Founder), Rachaphol Sasismit (CMO), Piyawat Pattanapibool (Engineering), and Jarean Janto (PM). The competitive advantage highlights the team's over 25 years of experience in high-rise building and condominium management, maintenance engineering, and software development.",
+      "financials_ask": "Unizorn is seeking seed round funding of 5M THB for 10% equity. The funds will be allocated as 50% for marketing and customer acquisition, 40% for technology development, and 10% for team expansion. They are also looking for connections and networking opportunities."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 10,
+      "photo_count": 2,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck heavily utilizes app screenshots to demonstrate the product's functionality, showing various UI elements, dashboards, and forms. Several pages feature large background photos of cityscapes, equipment, and documents to set the context for the problem statement. Key data is presented through charts, including pie charts for work order status and market share, and a bar chart for market growth. A 2x2 matrix visually positions competitors, and client logos provide social proof for traction. The team section includes professional headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include background images that illustrate the problem or context but are not direct evidence of the product, team, or market. Photo count includes groups of logos and team headshots as single entries."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:15.225Z"
+}

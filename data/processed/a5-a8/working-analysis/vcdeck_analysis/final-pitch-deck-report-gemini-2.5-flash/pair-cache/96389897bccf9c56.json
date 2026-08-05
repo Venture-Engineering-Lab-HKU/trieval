@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13381,
+  "pair_key": "96389897bccf9c56",
+  "analysis": {
+    "overall_change_summary": "A8 refines the problem statement by explicitly focusing on fraud and damaged goods prevalent in social media plant sales, moving beyond general inaccuracies mentioned in A5. The solution evolved to include verified sellers and standard warranties, alongside the AI plant identification. Customer targeting became significantly more specific, narrowing to the Caladium community within Facebook groups. The business model expanded to include advertising fees in addition to transaction commissions. Crucially, A8 introduced a detailed team slide and a specific financial ask from an Angel Investor, which were absent in A5. The go-to-market strategy replaced the broader roadmap, and the competitive analysis became more structured.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 broadly mentioned inaccurate descriptions and difficult transactions; A8 specified fraud, scams, wrong descriptions, and damaged deliveries prevalent in social media plant sales.",
+      "solution": "A5 offered an app-based marketplace with AI ID; A8 refined this to a private social media connection marketplace with verified sellers, standard warranties, and an AI plant identification database to directly counter fraud and damages.",
+      "customer": "A5 targeted broad segments (Beginner, Collector, Farm Owner); A8 narrowed the focus significantly to plant lovers, specifically the caladium community within Facebook groups.",
+      "market": "The total and serviceable available market figures remained consistent, but A8 specified the currency as Baht (B) and clarified the target market share as 5% of plant exports.",
+      "business_model": "A5 outlined a 10% commission; A8 retained the 10% commission but added a significant revenue stream from advertising fees.",
+      "traction": "A5 presented a phased growth roadmap; A8 shifted to a detailed go-to-market strategy focusing on social media ads and content distribution.",
+      "competition": "A5 broadly differentiated against general marketplaces; A8 provided a structured comparison matrix against specific competitors across multiple features.",
+      "team": "A5 had an empty team section; A8 introduced a fully detailed team with names and roles for CEO, CTO, CMO, and an Advisor.",
+      "financials_ask": "A5 had an empty financials_ask section; A8 clearly stated a request for 5 million baht from an Angel Investor for 20% stock."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, shifting from 3 visual-heavy pages in A5 to 9, while text-heavy pages decreased from 6 to 3. It introduced a data table and an infographic, increased the number of photos and decorative photos, and added more text box cards. Conversely, A8 reduced the number of screenshots and removed the diagram flow present in A5, indicating a move towards more diverse and integrated visual elements.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Currency change from $ to B in market section.",
+      "Significant narrowing of customer focus from general plant lovers to specific Caladium community on Facebook.",
+      "Addition of advertising fees as a revenue stream.",
+      "Introduction of a specific financial ask and detailed team."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:02.344Z"
+}

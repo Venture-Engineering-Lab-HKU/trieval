@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41916,
+  "deck": {
+    "key": "bd46e733403de76d",
+    "cohort": "3",
+    "team_id": "104",
+    "team_name": "Volutist",
+    "version": "A8",
+    "file_title": "Team Volutist-cohort 3- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_3-_a8/team_volutist-cohort_3-_a8_1ttleimw1dkgwkekeapsz-xzb8azz-9ly.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Voluntist",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Voluntist proposes a social business to help Thai people improve their English skills, addressing the pain point that most existing applications are English-only and many Thais lack time for traditional classes. Their solution is an application designed by Thai people, based on Thai language structure, offering fun and easy lessons with Thai explanations. The target market is 20-40 year old women in Bangkok who want to improve English for career advancement, with a focus on TOEIC scores. The business model includes online classes at 2,400 THB/month, with profits used to help small schools. Marketing efforts include in-app ads, Facebook, TikTok/Reel ads, and brochures, leveraging Thai language and micro-influencers.",
+    "section_summaries": {
+      "problem": "Thai people need to improve English but lack time, and most learning applications are English-only. Many Thais with low TOEIC scores need a Thai-language tool for effective learning and explanation.",
+      "solution": "An application designed by Thai people, based on Thai language structure, offering TOEIC practice, vocab games, and Thai language explanations. It features European teachers and optional onsite meetings, a unique combination not offered by competitors. The app is free to download and bundles with a 'Voluntour' application.",
+      "customer": "The beachhead persona is a 20-40 year old woman in Bangkok, a social media/Netflix lover, who dreams of living abroad, works hard, has limited free time, and prefers fun, easy lessons to improve her English for better salary prospects.",
+      "market": "The total addressable market is 20 million people, with a target of 0.1% interest, equating to 20,000 app users. A small percentage (5%) are expected to convert to paid online classes, projecting 1.8 million THB in revenue per year for three years.",
+      "business_model": "The core service is an online class priced at 2,400 THB/month, with a 15% margin and 5% operation cost, resulting in a 10% bottom-line profit. A portion of the profit is dedicated to helping small schools. Customers typically buy 2.5 months of classes.",
+      "traction": "Traction strategies include in-app advertisements for their online classes, B2C Facebook ads using Thai language, TikTok/Reel ads with micro-influencers targeting busy professionals, and brochures distributed in metro stations and business centers.",
+      "competition": "Competitors like Duolingo and TOEIC Test Prep offer free downloads, but none use Thai language for hints or answer explanations. Voluntist differentiates by offering European teachers and onsite meetings, a combination no competitor provides.",
+      "team": "The team includes Winyoo (CEO, Business Dev), Pontiwa (Academic Consultant), Ponsawan (Co-Founder, Public Relations), Jitti (IT Manager, Dev/Server Expert), and Arthy (Project Manager, Trainer/Spokesman).",
+      "financials_ask": "The deck includes a TAM calculation projecting 1.8 million THB in annual revenue for 3 years from online class sales, based on a 0.1% app user conversion and 5% paid class conversion. No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 8,
+      "photo_count": 5,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses line-art drawings as decorative elements throughout. Key visuals include a 2x2 comparison matrix on page 5, a bar chart illustrating growth on page 4, and a detailed app flow diagram with multiple UI screenshots presented across pages 9 and 10. There are also photos of a classroom and people learning, used in service descriptions and ad creatives.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The app flow diagram is counted as 1 unique diagram, although it appears on two consecutive pages (9 and 10). Screenshots are counted strictly as app UI captures, excluding ad creatives or competitor logos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:50:43.332Z"
+}

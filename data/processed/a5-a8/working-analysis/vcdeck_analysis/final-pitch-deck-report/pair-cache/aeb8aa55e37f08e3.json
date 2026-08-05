@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12990,
+  "pair_key": "aeb8aa55e37f08e3",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Painted Mind underwent a significant pivot, reducing its deck from 18 to 13 pages and its word count from 1150 to 1015. The core business shifted from an art-based alternative therapy space offering physical craft kits to a mental health tracking and gamified community platform featuring a physical 'Smart Flower' device. The target customer demographic was adjusted from women aged 25-60 to a younger bracket of women aged 15-50, now represented by a specific user persona. Consequently, the market focus pivoted from art therapy to mobile gamification, which substantially increased their estimated total addressable market. Additionally, the traction section present in A5 was entirely removed in the A8 deck.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "The core problem of undetected mental health issues in Thailand remains the same, but the A8 version adds a specific focus on social isolation and social distancing during the COVID-19 pandemic.",
+      "solution": "The solution pivoted from online drawing gamification, stress content, and physical craft kits to an app featuring manual/automatic mental tracking, a gamified community garden, and a physical 'Smart Flower' that visualizes mental states.",
+      "customer": "The target demographic shifted from women aged 25-60 (plus corporate and disease-associated clients) to women aged 15-50 in large Thai cities, illustrated in A8 by a specific persona named Linda, a 27-year-old office worker.",
+      "market": "The market focus shifted from art therapy (2,265 million THB) to mobile gamification (17,044 million THB), raising the total addressed market size from a combined ~5,456 million THB to 20,000 million THB.",
+      "business_model": "The business model changed from a hybrid digital subscription and physical craft set sales model to a Business Model Canvas highlighting partnerships (psychologists, Fitbit), channels (online and offline IT/lifestyle stores), and revenue streams from smart flower sales and in-app purchases.",
+      "traction": "The traction section was completely removed in A8; it previously detailed idea testing with 20 interviewees, a social media campaign, and a virtual art exhibition MVP.",
+      "competition": "The competitor list was updated to include Daylio and Moodistory (replacing Procreate and offline workshops), with a new focus on differentiating through mental tracking combined with high game and community interaction.",
+      "team": "The team composition remains identical with the same three co-founders, though their background descriptions were slightly simplified.",
+      "financials_ask": "This section remained empty in both the A5 and A8 decks."
+    },
+    "visual_change_summary": "The deck became less visually dense, with visual-heavy pages decreasing from 6 to 2 and text boxes/cards dropping from 21 to 13. Screenshots decreased from 7 to 3, while diagram flows and decorative photos were completely removed (dropping from 2 to 0 each). Photos slightly increased from 5 to 6, while comparison matrices and charts remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_section_completely_removed",
+      "product_pivot_from_art_therapy_to_gamified_tracking_app",
+      "target_demographic_age_shift"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:21.157Z"
+}

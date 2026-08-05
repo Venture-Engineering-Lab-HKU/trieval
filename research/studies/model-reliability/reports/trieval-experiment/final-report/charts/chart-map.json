@@ -1,0 +1,100 @@
+[
+  {
+    "section": "How evaluation is generated",
+    "files": [
+      "interpretation-pipeline.svg"
+    ],
+    "questions": [
+      "How does a deck become a score?",
+      "Which parts of the process are observable?"
+    ]
+  },
+  {
+    "section": "Factor influence",
+    "files": [
+      "factor-rubric-heatmap.svg",
+      "sensitivity-ranking.svg"
+    ],
+    "questions": [
+      "Which parameter influences which criterion?",
+      "Which tested factors create the largest score movement?"
+    ]
+  },
+  {
+    "section": "Interpretation traces",
+    "files": [
+      "evidence-traces.svg"
+    ],
+    "questions": [
+      "What evidence did the models use?",
+      "Why did the corresponding scores move?"
+    ]
+  },
+  {
+    "section": "Model choice",
+    "files": [
+      "model-calibration.svg",
+      "model-quality-map.svg"
+    ],
+    "questions": [
+      "How much does model calibration move?",
+      "Which models balance discrimination and repeatability?"
+    ]
+  },
+  {
+    "section": "Judge type",
+    "files": [
+      "judge-calibration.svg"
+    ],
+    "questions": [
+      "How do expert, peer, and crowd personas change score level?"
+    ]
+  },
+  {
+    "section": "Prompt design",
+    "files": [
+      "prompt-stability.svg"
+    ],
+    "questions": [
+      "Does prompt complexity raise scores or improve repeatability?"
+    ]
+  },
+  {
+    "section": "Persona",
+    "files": [
+      "persona-effects.svg",
+      "risk-confirmation.svg"
+    ],
+    "questions": [
+      "Which persona attribute matters most?",
+      "Does risk direction persist across models?"
+    ]
+  },
+  {
+    "section": "Document representation",
+    "files": [
+      "pdf-representation.svg"
+    ],
+    "questions": [
+      "How much information is lost without readable text or layout?"
+    ]
+  },
+  {
+    "section": "Memory",
+    "files": [
+      "memory-effects.svg"
+    ],
+    "questions": [
+      "Is memory effect stable or deck-specific?"
+    ]
+  },
+  {
+    "section": "Why scores move",
+    "files": [
+      "counterfactual-effects.svg"
+    ],
+    "questions": [
+      "Does removing traction evidence move the intended rubric?"
+    ]
+  }
+]

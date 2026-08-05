@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15524,
+  "deck": {
+    "key": "92affe9af7d7b61f",
+    "cohort": "4",
+    "team_id": "17",
+    "team_name": "Geerang",
+    "version": "A8",
+    "file_title": "A8_017_Geerang.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_017_geerang_1sibdy9d5mkyzp63xbnczxpj0oqpec9-s.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 120,
+      "ocr_risk": "None, text is clean and fully readable."
+    },
+    "deck_text_summary": "This document is an email submission from Songklod V. at Geerang regarding an incomplete submission for Katalyst 2023. It contains links to a Canva pitch deck and mentions an attached PDF file and a screenshot. The sender notes that they attempted to upload via the system multiple times but encountered errors.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 0
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "unknown",
+        "primary_layout": "text_only",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 120,
+        "text_density": "low",
+        "visual_density": "none",
+        "confidence": "high",
+        "visible_text_excerpt": "From: songklod at geerang.com To: Warunya Mahaisawariya Subject: Re: [Katalyst 2023] Incomplete Submissions",
+        "page_text_summary": "Email submission containing links to a Canva pitch deck and explaining system upload errors.",
+        "key_claims": [
+          "Attempted to upload by system many times but it was error"
+        ],
+        "evidence": "No visual elements or data tables present on this email page.",
+        "ambiguity_note": "This is an email submission cover page, not the actual pitch deck slides."
+      }
+    ],
+    "confidence": "high",
+    "manual_review_flags": [
+      "not_a_pitch_deck"
+    ],
+    "counting_notes": "The document is an email transmission sheet rather than a slide deck."
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:10:02.022Z"
+}

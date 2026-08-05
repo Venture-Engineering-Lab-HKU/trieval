@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17230,
+  "pair_key": "c0b1c11820f431e1",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, growing from 8 to 15 pages and 1453 to 2200 words. A8 provides much greater specificity, particularly in defining the target market as 'B2B ordinary persons' and detailing the business model as a '10-15% commission fee'. Crucially, A8 introduces concrete traction data, a clear competitive differentiation, and a defined fundraising strategy, all of which were absent or empty in A5. The solution is also more precise, specifying a 100-piece MOQ and 5-day delivery.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 refines the target to 'B2B personal businesses' and explicitly highlights 'high minimum order quantities (MOQ)' and 'brand dilution' as key issues, while also specifying 'small/medium printers' needing orders and systems.",
+      "solution": "A8's solution specifies 'B2B customers' and a concrete '100 pieces' minimum order quantity, adding details about 'online design, price calculation, and order tracking' and a 5-day delivery, which were not present in A5.",
+      "customer": "A8 significantly narrows the beachhead market to 'B2B ordinary persons,' providing a specific percentage (73.63% of MSMEs) and focusing on their need for unique branding and affordable, small-batch customized packaging, a more focused approach than A5's broader 'large-medium enterprises, SMEs, and personal businesses'.",
+      "market": "The market section in A8 introduces specific financial figures for the total customized packaging market (37.2 billion THB) and the ordinary person segment (18.2 billion THB), along with a target share (5%, 912 MTHB), which were absent in A5.",
+      "business_model": "A8 clarifies the revenue model from a general 'margin-based' to a specific '10-15% commission fee' on packaging prices, removing the mention of a 21-day turnaround and future SaaS model for factories, focusing on the current platform model.",
+      "traction": "This section was empty in A5 but in A8 provides substantial data, including 2 years of operation, over 600 customers, a 30%+ repeat rate, and the effectiveness of financial promotions like 0% installment plans.",
+      "competition": "This section was empty in A5 but in A8 clearly articulates LocoPack's differentiation by offering affordable, customized packaging with short lead times for small orders, contrasting with competitors' standard sizes, longer lead times, or higher prices.",
+      "team": "A8 enhances the team descriptions by adding 'Co-Founder' titles and specific years of experience for each member (18, 17, and 15 years respectively), providing more concrete evidence of their expertise.",
+      "financials_ask": "This section was empty in A5 but in A8 outlines LocoPack's fundraising strategy, targeting financial institutions, large packaging factories, and packaging material/equipment producers, leveraging customer transaction data."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its use of structured data and process visuals, with data tables growing from 2 to 7, comparison matrices being introduced (0 to 2), and diagrams/flow charts increasing from 1 to 5. Screenshots more than doubled from 4 to 9, indicating a greater emphasis on product demonstration. Conversely, text box cards decreased sharply from 7 to 1, suggesting a shift towards more integrated and detailed visual explanations rather than simple text blocks. Visual heavy pages increased from 4 to 5, and text heavy pages increased from 1 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in deck length and word count.",
+      "Introduction of specific MOQs and delivery times in the solution.",
+      "Refinement of target market to 'B2B ordinary persons' with specific percentages.",
+      "Quantified market sizing and target share added.",
+      "Clarification of business model from 'margin-based' to '10-15% commission'.",
+      "Substantial content added to previously empty Traction, Competition, and Financials_Ask sections.",
+      "Major shift in visual elements, with more data tables, comparison matrices, and diagrams."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:19.605Z"
+}

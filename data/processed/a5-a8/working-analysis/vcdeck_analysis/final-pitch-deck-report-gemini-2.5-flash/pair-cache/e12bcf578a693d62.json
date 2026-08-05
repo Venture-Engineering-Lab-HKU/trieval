@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13152,
+  "pair_key": "e12bcf578a693d62",
+  "analysis": {
+    "overall_change_summary": "The transition from A5 to A8 represents a significant expansion and refinement of the pitch deck. The deck grew from 19 to 25 pages, with its word count increasing from 935 to 1500, while maintaining a 'high' readability. The core offering, GrowCart, remains a B2B e-commerce platform for FMCG in Thailand, but A8 introduces F&B ingredients and refines the target customer segments and market opportunity. Key additions include a detailed competition analysis and a clearer articulation of financial needs and future offerings, indicating a more mature and comprehensive presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 is largely consistent with A5, still highlighting the lack of wholesale platforms and pain points for wholesalers. A8 refines the retailer pain points by specifically mentioning 'HoReCa/grocery stores' and 'lengthy purchasing journeys' instead of just 'small and medium-sized retailers' struggling with online ordering.",
+      "solution": "The solution remains GrowCart, a cloud-based B2B commerce platform. A8's description is slightly more concise, emphasizing helping retailers find goods with better pricing and efficient logistics, and explicitly mentioning 'future customer financing' as part of financial tech.",
+      "customer": "A5 broadly targeted 'small independent retailers in the general trade sector.' A8 refines this to 'small and medium-sized independent retailers, restaurants, coffee shops, bakeries, and hotels,' and explicitly states a focus on 'FMCG and F&B ingredients' with a strategy to build relationships via a customer success team.",
+      "market": "A5 identified 50,000+ independent retailers as a THB 12 billion opportunity. A8 significantly refines the market, stating a 1.8 Trillion THB overall retail/wholesale e-commerce market, and then segmenting the target into 40,000+ grocery stores (THB 9.6 billion TAM) and 5,000+ coffee shops/bakeries (THB 1.8 billion TAM), indicating a more granular market analysis.",
+      "business_model": "The business model remains consistent, based on three revenue streams (commission on order, delivery, and installment transactions) with a 3-8% commission rate.",
+      "traction": "A8's traction section largely reiterates the milestones from A5 (product launch, 1,000 active retailers, 8,000 retailers by 2025, fundraising, digitizing financial data). A8 adds that the company is 'in the product development stage' and 'has deals with local wholesalers,' providing more current status updates.",
+      "competition": "This section was empty in A5. A8 introduces a detailed competitive analysis, including online channel benchmarking against major players like Makro, Big C, Lotus, and Tops, a quadrant map positioning GrowCart, and mentions of other B2B e-commerce startups (Freshket, Mungmee) with their funding details. This is a major addition.",
+      "team": "A8 provides slightly more detail on the team members, specifically adding years of experience for the CEO (20 years in IT) and Supply Chain Manager (30 years in wholesale), enhancing their credibility.",
+      "financials_ask": "This section was empty in A5. A8 explicitly mentions 'future fundraising round' and the goal to digitize financial data for financing, indicating future financial needs and offerings, even without a specific ask amount. This is a significant addition."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted notably from A5 to A8. A5 featured one data table, three charts/graphs, five screenshots, twelve photos, and nine diagrams/flows, with eighteen text box cards. A8 removed the data table but introduced two comparison matrices and significantly increased infographics from zero to seven. Photo count decreased from twelve to nine, and diagrams/flows reduced from nine to two. Text box cards also decreased from eighteen to five. Both decks remained visually heavy, but A8 increased text-heavy pages from 2 to 7, suggesting a more balanced approach with more detailed textual explanations alongside new visual formats like comparison matrices and infographics.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Refined market segmentation and TAM calculation in A8.",
+      "Comprehensive competitive analysis added in A8.",
+      "Explicit mention of F&B ingredients in A8, expanding the product scope.",
+      "Shift in visual strategy with the introduction of comparison matrices and infographics, and reduction in diagrams/photos."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:29.146Z"
+}

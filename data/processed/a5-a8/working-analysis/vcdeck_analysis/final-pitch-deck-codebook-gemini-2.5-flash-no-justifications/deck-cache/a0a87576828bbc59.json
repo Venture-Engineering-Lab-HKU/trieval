@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30557,
+  "deck": {
+    "key": "a0a87576828bbc59",
+    "cohort": "4",
+    "team_id": "19",
+    "team_name": "Greennex",
+    "version": "A8",
+    "file_title": "A8_019_Greennex_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_019_greennex_103123_1czciosldxeirpcweophexcim_jj2bfvi.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Greennex",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Greennex is an agri-waste online platform connecting biomass power plants with farmer middlemen to address issues like lack of marketplace, unstable waste quality, and poor CO2 emission data management. The platform offers features to connect, verify agri-waste quality, and manage logistics with CO2 emission tracking. It targets farmer middlemen and public biomass power plants in Thailand, aiming to convert agricultural burning waste into electricity. The business model includes a 35% transaction fee from farmers and an annual subscription fee from power plants. Greennex has initial traction with farmer middlemen and a biomass power plant, forecasting significant revenue and business value in three years. The company also highlights opportunities from EU carbon policy, the carbon credit market, and Thailand's national energy plan.",
+    "section_summaries": {
+      "problem": "The agri-waste market suffers from a lack of an effective marketplace, unstable quality and quantity of agri-waste, and insufficient data management for CO2 emission calculations. Agricultural burning contributes significantly to PM2.5 pollution, and factories struggle with the inconsistent quality of agri-waste compared to wood waste.",
+      "solution": "Greennex offers a biomass chain platform with three key features: Connect (linking farmers and power plants via a dashboard), Verify (ensuring agri-waste quality before delivery), and Deliver (managing logistics with traceability and a CO2 emission dashboard). This platform aims to facilitate continuous purchase of qualified agri-waste, help farmers dispose of waste, and manage data for CO2 emission calculation.",
+      "customer": "The beachhead market includes farmer middlemen (0.1% of total farmers, but with high agri-waste volume, including rice mills, sugar, cassava, and coconut factories) who struggle with waste disposal. It also targets biomass power plants (13% of total, specifically public companies) that need continuous, quality-assured agri-waste supply and must comply with CO2 emission regulations.",
+      "market": "The total agri-waste demand for all biomass plants in Thailand is 24.6 million tons, with 3.2 million tons for public biomass power companies. Greennex targets 10% of this available market, aiming for 0.3 million tons in agri-waste purchasing volume. Significant opportunities exist due to EU Carbon Policy, the growing carbon credit market, and Thailand's national energy plan to achieve zero-carbon emissions by 2050.",
+      "business_model": "Greennex generates revenue through a 35% transaction fee from farmer middlemen after selling agri-waste on the platform, projected to yield 112 million THB in 3 years from 0.3 million tons. Additionally, it charges a 360,000 THB annual subscription fee from each biomass power plant, targeting 30 plants for a total of 32 million THB in 3 years.",
+      "traction": "Greennex has established connections with 2 farmer middlemen in Samut Songkram, generating 720 tons of coconut waste per year, and 1 biomass power plant in Samut Sakorn via MOU. Forward traction is 360,000 THB from agri-waste selling, with a projected net profit of 10-15%. The forecast 3-year revenue is 144 million Baht, with a business value of 144 million Baht.",
+      "competition": "The agri-waste market is competitive, primarily on pricing. Greennex positions itself in the 'Systematic data' and 'Premium' quadrant. Competitors include 'Agri-waste by product market' players (Mitr Phol, KSL), 'Merchandising market' players (ACE, Clover), and 'Agri-waste pellet market' players (ABM, Clover), which often operate with fragmented data.",
+      "team": "The team consists of Pasit (CEO), an expert in agricultural problems; Kosin (CMO & CFO), experienced in business dealing and growth strategy; and Sutthipat (COO & CTO), a supply chain officer. Greennex also partners with the Center of Excellence in Biomass (COE) at Suranari Technology University as their CRO, providing biomass expertise.",
+      "financials_ask": "Greennex's fundraising strategy involves seeking government funds (1-2 million THB) for the initial seed stage to mitigate capital risk. For Series A & B, they plan to approach public companies investing in renewable energy, prioritizing partnerships for market penetration, with funding as a secondary target to address market risk."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 5,
+      "screenshot_count": 5,
+      "photo_count": 6,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 4,
+      "infographic_count": 1,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck uses a consistent green and white color scheme. Key visuals include a pie chart illustrating PM2.5 sources, multiple company logos for biomass power plants, and a photo of farmer middlemen. Product screenshots demonstrate the platform's UI for finding agri-waste, managing purchase orders, and tracking. Flow diagrams compare existing and proposed solutions, and revenue models are visually represented. Market size is shown with bubble charts, and competitive analysis uses a 2x2 matrix with competitor logos. The team section features professional headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Track it' screenshot on page 8 contains a table-like structure, but it is counted as part of the screenshot rather than a separate data table."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:17:34.010Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29364,
+  "deck": {
+    "key": "6c973b55c88d37b3",
+    "cohort": "1",
+    "team_id": "39",
+    "team_name": "SnapPink",
+    "version": "A5",
+    "file_title": "SnapPink_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/snappink_2021katalyst-w5_1wxglujdopt8bx4kxwmmixiom2bvkzqsg.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SNAPPINK",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1150,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Snappink is a beauty and wellness booking platform in Thailand, operating on a marketplace (commission) and SaaS (subscription) model. The platform addresses the problem of traditional booking methods, lack of real-time availability, and inefficient management tools for merchants, as well as fragmented searching for customers. Snappink aims to provide a one-stop solution for booking beauty and wellness services, focusing on real-time booking and an end-to-end integrated system. The business model includes commissions from consumers and subscription fees from merchants, with projections for significant revenue by 2022. The future vision involves leveraging big data and AI for scheduling and treatment recommendations. The team consists of a CEO, CTO, and CMO.",
+    "section_summaries": {
+      "problem": "The beauty business in 2021 suffers from traditional booking, lack of technology management, no marketing tools for existing customers, and new software not addressing core pain points. Customers face multiple searching issues and a lack of one-stop, stable booking systems.",
+      "solution": "Snappink offers a beauty & wellness booking platform with service provider matching, customization, business analytics, calendar sync, products & promotions, and chat messaging for customers. For merchants, it provides booking management, reminders, reviews, recurring booking, and easy changes/cancellations.",
+      "customer": "Two customer segments are identified: 'Pim,' an aesthetic owner (merchant), who seeks to boost revenue, save costs, and improve customer satisfaction; and 'Foam,' a business owner/influencer (end-user), who prefers easy booking and values service/communication.",
+      "market": "The addressable market in big cities like BKK, CM, and Phuket is valued at $1,129M for Spa & Wellness, $1,935M for Beauty Clinics, and $5,000M for Salons. Snappink's market opportunity is $10M, targeting 3,000 outlets (2.2% of reachable market). The market trend shows 14% growth, increased interest in wellness, technology use, and stricter booking during the pandemic.",
+      "business_model": "Snappink operates on a multi-side business model, taking a 35% commission for first-time customers and 7% for repeat customers. For merchants, it charges a $23 monthly SaaS subscription fee for its management system. Sales strategies involve influencers and social media for customers, and word-of-mouth and direct communication for merchants.",
+      "traction": "Snappink has operated for 1.5 years, achieving a revenue of 300,000 USD in the previous year.",
+      "competition": "There are 4 main competitors in the beauty and wellness services deal platform space, primarily using a price war strategy, which Snappink deems unsustainable.",
+      "team": "The team comprises Montida Techasukij (CEO), Annop Vorananphunkul (CTO), and Ploykhwan Bumrungpun (CMO), presented as a 'perfect mix of experience'.",
+      "financials_ask": "Projected 2022 consumer transactions are 350,000, with an average basket size of $30, leading to a $10 million sale volume and $1.4 million in commission. For merchants, 3,000 subscribers (2.2% of the available market) paying an average fee of $23 monthly are projected to generate $828,000 in revenue by 2022."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 6,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes an app screenshot on the title page, showcasing the product UI. Persona cards for both merchant and customer segments provide detailed profiles. Market opportunity is visualized through two infographics using concentric circles. Diagrams illustrate the solution flow, value proposition, sales strategy, and future vision involving SaaS, big data, and AI. Team headshots are provided on the final page.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 4's 'Market valued' and 'Outlet in the market' visuals are counted as infographics due to their composed nature with concentric circles and numbers, rather than traditional charts. The photo on page 3 is considered substantive as it depicts a beauty-related image (manicured hand) relevant to the industry. The AI hand on page 13 is part of a larger diagram illustrating the future vision, not a standalone decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:46.314Z"
+}

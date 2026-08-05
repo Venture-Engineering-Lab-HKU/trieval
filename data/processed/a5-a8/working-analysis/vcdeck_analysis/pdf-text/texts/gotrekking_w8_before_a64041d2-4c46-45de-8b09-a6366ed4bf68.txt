@@ -1,0 +1,638 @@
+Copyright © 2022 GoTrekking App | 2 Oct 2022
+Solutions
+1.Space for organizer to post their trip and joiner to look
+for a trip.
+2. Trip management center conducted by admin to help
+organizer find joiners.
+3. Identity Verification system for all organizers who
+want to set up trip and review system which joiner can
+see before deciding to join.
+Executive Summary
+GoTrekking
+For adventure travellers and travel organizers
+Who are dissatisfied with not being able to find a trip to join and wasting time to organize
+trips via facebook groups and line groups
+Our product offers a convenient trip matching in one place
+That provides convenient and reliable information to help joiners make decision to join
+the trip and handy organizing tools that help organizers run the business
+Unlike plenty’s Facebook groups and line group or traditional travel agent website.
+Organizer (Guides) challenges
+●4 out of 5 organizers cancel their trip around 15
+% each month.
+●Average 5 hrs. wait for group admin to allow their
+post in facebook group (Max 10 days).
+●3 out of 5 organizers feel joiners do not reach to
+their post due to lot of people post in the group
+(average  35  posts  a  day  from  member  in  the
+biggest group).
+Joiner (Consumers) challenges
+●1 out of 5 joiners can find a trip which match
+(date and place) to them in 15 minutes.
+●3 out of 5 joiners feel too much unrelated posts
+in the group and it waste their time to find a trip.
+●All  joiner  are  not  confident  to  join  trip  with
+unverified or unreliable organizers.
+●1 out of 5 joiners used to be canceled the trip.
+
+Customer's pain point
+Copyright © 2022 GoTrekking App | 16 Oct 2022
+OrĀanizer challenĀe
+●4 out oÿ 5 orĀanizers cancel their trip around 15 % each
+month.
+●AveraĀe 5 hrs. wait ÿor Āroup admin to allow their post in
+ÿacebook Āroup (Max 10 days).
+●3 out oÿ 5 orĀanizers ÿeel joiners do not reach to their post
+due to lot oÿ people post in the Āroup (averaĀe 35 posts a
+day ÿrom member in the biĀĀest Āroup).
+OrĀanizer insiĀht :
+1.Every adventure trip travels by van (Max. 9 people).
+2.They said that the break-even point oÿ each trip is at least
+7 joiners otherwise they will have to cancel the trip.
+3.All oÿ them use social media like Facebook paĀe,Facebook
+Āroup and Line application to post their trips.
+Joiner challenĀe
+●1 out oÿ 5 joiners can find a trip which match (date and
+place) to them in 15 minutes.
+●3 out oÿ 5 joiners ÿeel too much unrelated posts in the
+Āroup and it waste their time to find a trip.
+●All joiner are not confident to join trip with unverified or
+unreliable orĀanizers.
+●1 out oÿ 5 joiners used to be canceled the trip.
+Joiner insiĀht :
+
+1.Facebook Āroup is the most popular channel to find a trip.
+2.When joiners find a trip matched to them they have to ask ÿor
+more inÿormation ÿrom orĀanizers.
+3.Joiner will check credibility oÿ orĀanizer by look into their
+profile iÿ they have a paĀe or tour company.
+2
+Current solution
+1.Offer a discount to encouraĀe joiner to join their trip.
+2.Frequently post in Line Āroup.
+3.Ask joiners to pay extra to cover travel cost in case joiner still
+want to Āo.
+Current solution
+1.Beÿore joininĀ a trip, joiners have to careÿully check orĀanizer
+profile by lookinĀ into their past trip.
+2.In case orĀanizers ask to cancel the trip or pay extra cost,
+joiner have to choose to Āet a reimburse or pay extra.
+
+ImaĀine that both oÿ them are ĀoinĀ to
+Āo to the same place
+Customer Solution
+Space ÿor matchinĀ and findinĀ between trip
+orĀanizers and joiners. The app also help
+orĀanizer promotes available trip to joiners.
+Copyright © 2022 GoTrekking App | 2 Oct 2022
+Trip manaĀement
+center conducted by
+admin to help
+orĀanizer find joiners.
+Identity Verification
+system ÿor all orĀanizers
+who want to set up trip
+and review system which
+joiner can see beÿore
+decidinĀ to join.
+Payment and trip
+confirmation system ÿor
+joiners and orĀanizers.
+
+Solution differentiation over competitor
+Specified space ÿor
+searchinĀ a trip by selectinĀ
+date and place they want.
+Individual
+travel agent
+website
+Payment and
+confirmation
+OrĀanizer
+verification
+4
+SearchinĀ
+ÿor a trip
+PostinĀ and
+promotinĀ a trip
+Unlike
+Joiners have to search a
+trip by Āradually lookinĀ
+each post in the trekkinĀ
+Āroup.
+Joiners have to ask ÿor an
+upcominĀ trip and see iÿ it
+has a trip matched to
+them.
+Conveniently settinĀ up a
+trip and it will be
+cateĀorized by date,place
+and level to make it easy ÿor
+joiner to find a trip.
+Identity Verification system
+ÿor all orĀanizers who want
+to set up trip and review
+system which joiner can see
+beÿore decidinĀ to join.
+In app payment and trip
+confirmation system ÿor
+joiners and orĀanizers.
+There is no verification
+system and joiner need to
+select orĀanizer careÿully.
+Traditional payment and
+send a prooÿ oÿ payment.
+Traditional payment and
+send a prooÿ oÿ payment.
+Traditional payment and
+send a prooÿ oÿ payment.
+There is no verification
+system and joiner need to
+select orĀanizer careÿully.
+It is quite reliable but
+there is no review ÿorm
+past joiner.
+OrĀanizers have to
+ÿrequently post to reach to
+joiners.
+OrĀanizers have to
+announce in Line Āroup to
+reach to joiners.
+OrĀanizers can post and
+promote their trip but it is
+less interactive than
+application and lack a
+variety oÿ trips.
+Joiners can look ÿor a trip
+they want but it lacks
+interaction ÿorm orĀanizer
+and a variety oÿ trips.
+
+Trend oÿ people who are interestinĀ in trekkinĀ
+Copyright © 2022 GoTrekking App | 4 Sep 2022
+Set up since AuĀust 2020
+= 229,032/((365*2)+45)
+= est 295 people / day
+Now
+=2,055/7
+= 293 newcomers/day
+Group’s name is
+ “LookinĀ ÿor TrekkinĀ Trip”
+
+Market size(SAM) and Market trend
+Copyright © 2022 GoTrekking App | 4 Sep 2022
+ItemServiceable available market calculation
+2022
+1
+Number oÿ orĀanizers
+(Estimated by those who set up trip reĀularly)
+30
+2
+Some oÿ these orĀanizer set up 2-3 trips a week
+(Estimate 15%)
+15%
+3Trip activities per week (1x2)34.5
+4AveraĀe week oÿ activities per year50
+5Total trip per year (3x4)1,725
+6AveraĀe person.year per trip (Maximum 9)7
+7Total prospect customer (5x6)12,075
+8AveraĀe Trip prices (Baht)3,200
+9Total trip value(7x8)38,640,000
+10Business model - CommissioninĀ 5%5%
+11Serviceable Available Market1,932,000
+Market trend
+202220232024
+Member in the online communities230,000284,750339,500
+AveraĀe new members a day (AveraĀe 290
+new comers a day since the Āroup was
+established. However, we estimate
+conservatively with 150 newcomers a day in
+the next 3 months)
+150150150
+Estimated new member a year(150*365)54,75054,75054,750
+Member in the online communities
+( End oÿ the year)
+284,750339,500394,250
+Growth oÿ new member23.80%19.23%16.13%
+●70 % of users use Facebook(Page and Group) to post and search a
+trip as a first place.
+●20 % of user use Line Application (Line Group and Line open Chat) to
+post and search for a trip.
+●10 % use Web browser to start finding a trip.
+●There are some indirect competitors such as TakeMETour and Local
+alike which have similar function like ours but they focus on
+foreigner.
+●Another indirect competitor is MeetUp application which focuses on
+social gathering not adventure travel like us.
+
+Competitive landscape
+SearchinĀ,
+postinĀ, and
+bookinĀ an
+adventure trip.
+OutstandinĀ
+Function
+SearchinĀ ÿor
+ a trip
+Variety oÿ trip
+(Adventure travel)
+Payment and
+confirmation
+OrĀanizer
+verification
+PostinĀ and
+promotinĀ a trip
+TextinĀ,
+Voice and video
+callinĀ.
+OfferinĀ one day
+trip to ÿoreiĀner
+to learn Thai
+culture.
+Social ĀatherinĀ
+ÿor all
+community.
+Photo postinĀ,
+News ÿeed, like
+button and
+messaĀinĀ.
+PostinĀ their own
+trips.
+7
+Individual
+travel
+agent
+website
+
+PositioninĀ and competition
+Copyright © 2022 GoTrekking App | 16 Oct 2022
+Simplicity
+Complexity
+Specified/Unique
+Generic
+Individual
+Travel
+aĀent
+website
+8
+
+GoTrekkinĀ Competitive advantaĀe
+Specified/Unique
+●Unlike Instagram | we design user interface to browse trip easily.
+●Unlike Meetup | we focus only adventurous trip not other social gathering group.
+●Unlike Local alike and TakeMeTour | we focus on local traveler who are interesting in adventurous trips.
+Simplicity
+●Unlike Facebook group | we design user journey simplicity for the adventurer with a proposed easily find trips
+and organizer ease to setup the trip.
+●Unlike Line group | we provide one stop service to search, book and pay the trip conveniently.
+●Unlike Traditional travel agent website | we provide interactive finding and posting trip functions and also a
+variety of adventure trips from many organizers.
+Copyright © 2022 GoTrekking App | 16 Oct 2022
+9
+
+Presentation template by
+Market seĀmentation
+GoTrekkinĀ - Beachhead market in yellow
+Main activity
+AĀe
+Accommodation
+preÿerence
+Travel preÿerence
+Luxury
+Require Āroup
+Cost/ Duration
+Market size
+Beachhead market
+Copyright © 2022 GoTrekking App | 2 Oct 2022
+1. Segment nameBackpackerWealth SpenderNature loverCamperHopper
+2. Needs
+Emphasize on discovery and
+immerge the place and
+culture with limited budget.
+Seeking for memorable
+experiences and express
+their success.
+Seeking new experience, meet peoples.
+Take a break from jobs.
+Breath the forest air.
+Retreat the anxiety from the
+weekday.
+Relax and recall memories.
+3. Current solutionsSelf arrange
+Website/
+Self arrange/
+Travel agent
+Facebook page/
+Line group/
+Self arrange/
+Trip agent
+Facebook page/
+Line group/
+Self arrange/
+Trip agent
+Self arrange/ Trip agentSelf arrange
+4. CategoriesGap year/ Long term
+Corporate/
+Business/Personal Travel
+Personal/Weekend travelPersonal/Weekend travelPersonal/Weekend travelWeekend break
+5. DestinationForeign country
+Foreign country/ Inbound/
+Hotel/ Resort
+Inbound/ Foreign country/
+Difficult to reach the campsite
+Inbound/ Camping space
+with accessible by car
+Inbound/ Cafe/ Floating
+market
+6. Travel industryLong stay
+Incentive travel/ Health
+tourism
+Home/ Farm stay / Rural
+/Village tourism
+Sports tourism, Adventure
+travel
+CampingOne day trip
+7. Mindset
+"Backpacking isn’t a
+vacation. It’s an adventure."
+"Reward yourself with an
+awesome trip"
+"Natural is not a place, it is
+home"
+"Do not regard what you have
+done and failed but what you
+haven't"
+"Let's see where we wake up
+tomorrow"
+"Today is Saturday, Where
+are you going ? "
+8. Duration3-6 months2-7 days2-4 days2-3 days1-2 daysOne day trip
+9. Main ActivityLearn local cultureSeminar / RelaxLocal and unique activity
+Trekking and adventurous
+activities
+Cooking and Camping
+Meet friend ,drink coffee and
+make merit
+10. Age (yr)20-3535-6030-4520-4530-45All ages
+11. Require groupNoSometimesYesYesNoNo
+10
+
+Channel to tarĀet customer
+Reason
+Channel
+Importance
+All oÿ interviewees we conducted said Facebook is the first social
+platÿorm they look ÿor a trip. Also, there are many trekkinĀ Āroups that
+we can reach to lots oÿ potential users at once.
+Halÿ oÿ them use Line app to find a trip because it has Line Āroup and
+Line open chat ÿunction to announce and promote their trip on it.
+A small number mention about web browsers since it lack interaction
+between orĀanizers and joiners.
+A ÿew interviewees said that they use instaĀram to find a trip they
+miĀht use it only when they want to find a review picture and some
+short video.
+11
+HiĀh
+Medium
+Medium
+Low
+
+Channel to tarĀet customer
+How to testChallenĀeRisk
+1.Too many process ÿor
+reachinĀ to users and it
+makes users do not want to
+test it.
+Direct contact to potential users (mainly in Facebook
+trekkinĀ Āroup) and ask them to try our MVP and Āive
+ÿeedbacks.
+12
+●At the website: ĀotrekkinĀ.co, setup paĀe with
+content ÿor review MVP.
+●Provide field to drop email and contact.
+●Contact tarĀet customer, context brieÿ and make
+appointment ÿor testinĀ whether online call or
+offline.
+●UsinĀ 5-Act interview ÿor the MVP test.
+1.Hard to observe how user
+react to the MVP
+2.Some MVP tools cannot be
+used in every devices
+efficiently
+3.They miĀht not corporate.
+1.Misunderstand what tester
+want to convey.
+2.We may Āet useÿul
+ÿeedbacks but cannot
+apply to other customer.
+3.Some ÿeedback miĀht be
+Āood ÿor the app but it
+miĀht not add value to the
+app.
+Direct contact to potential users in Line Āroup or Line
+open chat and ask them to try our MVP and Āive
+ÿeedbacks.
+We decide not to test on the instaĀram because only
+ÿew users look ÿor a trip by usinĀ it.
+-
+-
+1.No one drop the contact
+inÿormation on the
+website.
+2.Help us see the problems
+on MVPs, but not the
+nature oÿ relevant
+customer needs.
+
+ImaĀine that both oÿ them are ĀoinĀ to
+Āo to the same place
+Business revenue model
+Copyright © 2022 GoTrekking App | 16 Oct 2022
+13
+160 THB
+AVERAGE FEE
+on beachhead market at average trip at
+3,200 THB/trip
+1 Million THB
+PROJECTED REVENUE
+ on first year
+12,075
+PROJECTED CUSTOMERS
+joining the 1,725 trips on FY2022 and
+expect to grow exponential for
+post-pandemic.
+We take a 5% commission on each transaction
+when joiner confirmed the trip.
+
+Why us?
+Copyright © 2022 GoTrekking App | 16 Oct 2022
+14
+Win-Win cooperation
+●Our function can help lot of organizers manage their trip
+efficiently by promoting available trip to joiner.
+●We can monitor joiner in every trips each week because
+we have trip management center so we can allocate
+joiners in case some trips cannot find enough joiner to
+go.
+●Instead of offering a discount to get additional joiner, just
+pay a little commission fee for setting up trip in
+GoTrekking and we will help them promote the trip.
+●Moreover, Organizer can transfer commission fee to
+customer who are willingness to pay for a trip.
+OrĀanizer’s Benefit
+Joiner’s Benefit
+Trust and User friendly
+●Reduce time consuming for finding a trip.
+●Joiners have us to guarantee that every organizers have
+been verified and we are also responsible for any
+unforeseen events.
+
+15
+Go-To-Market strateĀy
+Go-To-Market StrategyPhase 1Phase 2Phase 3
+Strategy “Hi there”
+Steal / Acquire organizers from the
+existing solution by offering better service
+at zero charge.
+“Welcome to adventure world”
+Inbound/Outbound content marketing
+strategy to introduce the much better way
+to finding trips.
+ “We are adventure traveler”
+Demand generation strategy by leverage
+top/famous organizers to promote our app
+plus digital marketing strategy.
+Main action1.Direct contact to organizers to acquire
+5 organizers to create trip and using
+GoTrekking with their customers.
+2.Build our website and Facebook page -
+PR and FAQ.
+1.Introduce the app functionalities on
+Trekking facebook group.
+2.Create content marketing on Facebook
+page and website.
+3.Create content marketing travel blog
+and use micro influencer to review the
+app.
+4.Acquire 20 more organizers.
+5.Create Line and Instagram account to
+leverage app awareness.
+1.Run ads campaign on facebook.
+2.Regularly create content marketing on
+Facebook page and website.
+3.Notify interesting trip or give a
+promotion to existing customer.
+4.Offer marketing campaign to increase
+new users.
+5.Find strategic partner in the value
+chain.
+6.Acquire 15 more organizers.
+7.Create social media campaign with
+famous organizers.
+PurposeBuild supply/monitor app usability from
+end user
+Build demand and supplyBuild strong trekking society
+Duration2 months 3 months 6 months
+Budget20,000 THB40,000 THB140,000 THB
+ExecutorCEO and CTOThird partyThird party
+
+16
+FundraisinĀ strateĀy
+Milestone - Year plan2023202420252026
+●Target marketNature lover (Adventure,
+trekking trip)
+Expand to: Scuba diving trip,
+SUP trip, Climbing and
+camping trip
+Expand to: +Outbound trekking
+trip, inbound group travelling
+Expand to: +Outbound group
+travelling
+●Number of Customer25,000
+(1,000,000/160)/0.25
+80,000
+(5,000,000/250)/0.25
+200,000
+(20,000,000/400)/0.25
+500,000
+(20,000,000/400)/0.25
+●Number of Organizer320
+(25,000/(6*26/2))
+1,250
+(80,000/(6*26/2))
+2565
+(200,000/(6*26/2))
+9,615
+(500,000/(6*26/3))
+●Target Revenue1,000,000 THB5,000,000 THB 20,000,000 THB50,000,000 THB
+Use of fund
+●Customer acquisition
+●Product development
+●Scale-up operation and
+improve services
+●Marketing (50%)
+●Software development
+(30%)
+●Set-up operation (20%)
+●Marketing (40%)
+●Software development
+(40%)
+●Enhance operation (20%)
+●Marketing (50%)
+●Software development
+(30%)
+●Enhance operation (20%)
+●Marketing (60%)
+●Software development
+(20%)
+●Enhance operation (20%)
+Fundraising needs●Series Angle
+500,000 THB
+●Series Seed
+3,000,000 THB
+●Series A
+6,000,000 THB
+●Series A-2
+12,000,000 THB
+●Fund typeConvertible noteConvertible note,
+Priced equity
+Priced equity,
+Debt financing
+Priced equity,
+Debt financing
+●Source of FundAccelerator, VC, Angel 4FVC, AngelVC, CVC, BankVC, Bank
+●Strategic intentionEnter to resources pool:
+technical and marketing
+expertise.
+Enter to nationwide market
+seamlessly.
+Increase market penetration
+and access in new market
+easily.
+Enter to South-East Asia
+market.
+
+ImaĀine that both oÿ them are ĀoinĀ to
+Āo to the same place
+Team member
+●Graduated MBA from Chulalongkorn University,
+Bangkok, Thailand.
+●Experience with global corporate enterprises,
+engineering companies, co-founders of SME, and
+early-stage incumbents.
+●Passionately trekking trips with colleagues and
+friends, one of them is Apichon Jaruksin, COO
+who was the organizer and he originated the idea
+of the “GoTrekking application”.
+●Graduated MBA from NIDA business school,
+Bangkok Thailand with PMI-ACP (PMI Agile
+Certified Practitioner) and SAS Certified
+Predictive Modeler.
+●An engineering background and working
+experience about 8 years in process engineering.
+●Passionately organizing trekking trips for
+colleagues and friends and traveling alone.
+Atiyut Singhakarn - CEOApichon Jaruksin - CTO
+Copyright © 2022 GoTrekking App | 23 Oct 2022
+Contact us.
+atiyut.sing@gmail.com
+apichonjaruksin@gmail.com

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 43808,
+  "deck": {
+    "key": "7cd583f75e944ad8",
+    "cohort": "4",
+    "team_id": "11",
+    "team_name": "Eyequila",
+    "version": "A8",
+    "file_title": "A8_011_Eyequila_102923.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_011_eyequila_102923_1du77muickwza3lkcqgl2tme1ssrrqi7d.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Eyequila",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1410,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Eyequila presents an innovative eye exercise and game application designed to combat digital eye strain, dry eyes, and blurred vision. The solution combines gamification with scientifically-backed eye exercises, utilizing eye detection to turn eyes into a joystick. Targeting office workers and lifelong learners, Eyequila aims to be a first-mover in interactive mobile eye care. The business model includes B2B partnerships with organizations and B2C in-app purchases, projecting an 82% CAGR from 2024-2028. The team has received multiple awards and is advised by ophthalmologists and platform development experts.",
+    "section_summaries": {
+      "problem": "2.5 billion people globally suffer from visual impairment, with common issues including eye strain, dry eyes, and blurred vision, exacerbated by increased screen time.",
+      "solution": "Eyequila is an all-in-one eye exercise and game application with eye detection, allowing users to control games with their eyes. It aims to make eye care engaging and effective, supervised by eye care professionals, with safe light and color.",
+      "customer": "The target groups are organizations seeking innovation, increased user productivity, and a good environment, as well as office workers and lifelong learners who have eye problems, poor routines, or are health-conscious.",
+      "market": "The total addressable market (TAM) for health and wellness welfare value in Thailand is 24,255M THB (2028). The serviceable available market (SAM) for organizations with computer use is 7,284M THB, with Eyequila's serviceable obtainable market (SOM) projected at 73M THB (1% of SAM) in 2028.",
+      "business_model": "The business model is primarily B2B (60%) through partnerships with organizations, eye care clinics, and app stores, starting at 20 THB/person. B2C (30%) involves in-app purchases (LTV 250 THB/user), and 10% from product selling (eye care products).",
+      "traction": "The execution plan includes prototype development (done), gamification enhancement & partnership (Sep-Oct 2023), user acquisition & testing (Sep-Nov 2023), and soft launch & feedback (Dec 2023). The team has received multiple awards from GPO, PMAT, NIA, Botnoi OpenAI Hackfest, and IOIC Chulalongkorn.",
+      "competition": "Eyequila positions itself as a first-mover with technology advantages and accessibility, offering prevention, healing, and sustainability. It differentiates from other applications, glasses, and blue light cut films by combining gamification with ophthalmologist-supervised natural therapy methods, supported by GPO and Durian Corp.",
+      "team": "The team consists of JINJUTHA SAEUNG (CEO), RATCHANON THANATSANG (CTO), NATCHANON ZHENG (CMO), NIVANA CHAIVORAPRUG (CFO), and KALYARAK KRITPIDHAYABURANA (Designer). They are advised by Natural Joy Vision Clinic (ophthalmologists) and Mr. Narongthat Thanyawet (Platform Development Manager of STelligence).",
+      "financials_ask": "Financial projections show a CAGR of 82% from 2024-2028, with an estimated 38% IRR and a payback period of 3 years and 9 months, aligning with company welfare trends focusing on employee health and wellness."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 8,
+      "photo_count": 25,
+      "decorative_photo_count": 13,
+      "diagram_flow_count": 1,
+      "infographic_count": 10,
+      "text_box_card_count": 42,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, utilizing an infographic style across most pages to present information clearly. Key visuals include multiple app screenshots demonstrating the game interface, photos illustrating eye problems, and team headshots. A comparison matrix highlights Eyequila's market positioning, while a pie chart and a line graph illustrate the business model and financial projections, respectively. The execution plan is presented as a flow diagram, and team awards are showcased with event photos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The small mascot icon present on most pages (top right and bottom left) is counted as a decorative photo. Pages with extensive use of icons, text boxes, and images to convey information are counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:55.081Z"
+}

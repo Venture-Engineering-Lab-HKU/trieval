@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "anthropic": {
+      "spent_usd": 0.253156,
+      "calls": 13,
+      "input_tokens": 53833,
+      "output_tokens": 14549
+    }
+  },
+  "updated_at": "2026-07-25T18:52:13.826Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28571,
+  "deck": {
+    "key": "9bc84bbe2f6f3f83",
+    "cohort": "2",
+    "team_id": "59",
+    "team_name": "Uprank",
+    "version": "A5",
+    "file_title": "Team Uprank-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_uprank-cohort_2-_a5_1vhuclqwra6at645ehzyw1fa45lh6pgod.pdf",
+    "page_count": "10",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Uprank",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Uprank is a platform designed to connect users with content matching their interests, free from ads, by joining communities called 'batches'. It addresses the pain point of modern social media being cluttered with irrelevant content and ads. The platform works by using a simple algorithm to tag user interests and connect them to relevant communities. Uprank offers a free 'classic' version with limitations and a 'Leap' paid subscription for $10/month to unlock unlimited features. The team consists of Phat (Founder/Developer), Taher (Co-Founder), and Film (Developer/UX UI designer). Growth is projected to start generating revenue from a paid version in 2024 after a free trial launch in mid-2023.",
+    "section_summaries": {
+      "problem": "Modern social media frustrates users with annoying ads and irrelevant content, making it difficult to find specific information or content they genuinely like. Users are constantly bombarded with advertisements or random personal updates, rather than content tailored to their interests.",
+      "solution": "Uprank is a platform that connects users to content matching their interests without ads. Users can join 'batches' (groups) based on their interests, and content creators can build their own communities. The system uses a simple algorithm to tag user interests and connect them to communities with similar tags, fostering a world of connected interests.",
+      "customer": "Three personas are identified: Rob, a hobby enthusiast dad looking for puns; Troy, a knowledge worker (web developer) who wants to avoid frustration at the computer; and MrBeast, a Youtuber/blogger/community owner seeking new content ideas from his audience.",
+      "market": "",
+      "business_model": "Uprank offers a free 'classic' trial version with limitations (e.g., join 100 communities, own communities with max 45 people). A paid 'Leap' version costs $10 per month, offering unlimited community joining, creation, and member limits, along with custom emojis and backgrounds.",
+      "traction": "The free trial launches mid-2023, with business growth staying at zero until 2024, aside from $300 from unofficial fundraising. The paid version is planned for release in 2024, generating monthly subscription revenue. The strategy involves influencing viral trends and attracting influencers to grow communities, with large communities eventually paying to unlock limits and add custom elements.",
+      "competition": "",
+      "team": "The team consists of Phat, a middle school student who is the Founder and Developer; Taher, the Co-Founder; and Film, a developer and UX UI designer.",
+      "financials_ask": "The deck projects growth and revenue generation from a paid subscription model starting in 2024, with a graph illustrating projected revenue from 2022 to 2025. There is no explicit ask for funding mentioned."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes a logo on the title page and a growth projection graph on page 9, illustrating estimated crowdfunding value over time. Page 7 features three persona cards, each with a photo, role, and goals. Page 10 presents the three team members with their headshots and roles in individual cards. A pricing card for the 'Leap' subscription is also present on page 6.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The rocket icon on page 6 was counted as decorative, not a photo. The growth projection graph on page 9 is a simple area chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:40:01.863Z"
+}

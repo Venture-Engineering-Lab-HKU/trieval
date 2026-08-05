@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38019,
+  "deck": {
+    "key": "2c42d7c2ca671755",
+    "cohort": "4",
+    "team_id": "136",
+    "team_name": "Meya",
+    "version": "A5",
+    "file_title": "meya 5",
+    "local_path": "downloads/vcdeck_downloads/pitch-decks-v2/meya_5_before_656b28fc-9c27-4353-ad38-067b040d4399.pdf",
+    "page_count": "12",
+    "match_confidence": "resolved_with_non_assignment_a5_replacement",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Meya",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 380,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Meya is a marketplace for Thailand's drugstores, addressing challenges in product sourcing and pricing for retail pharmacies. The platform enables users to find products, compare costs, and engage as both buyers and sellers. Market validation indicates 20,690 drug stores in Thailand, with a total medicine market size exceeding THB 233 Billion. Meya aims for a 2% market share, translating to THB 700 Million. The business model involves a 2% seller commission and a 9% buyer delivery top-up. Market adoption strategies include events, community engagement, and direct selling. Meya is seeking a 2 Mio THB Angel Round investment to achieve B14M revenue over 12 months.",
+    "section_summaries": {
+      "problem": "Retail drug stores face significant challenges in sourcing the right products at the right time and at competitive prices, which impacts their business operations and customer satisfaction.",
+      "solution": "Meya provides a web platform where users can easily find products for their stores, compare costs for informed decision-making, and participate as both buyers and sellers within a community.",
+      "customer": "",
+      "market": "Thailand's market includes 20,690 drug stores. The total medicine market size is over THB 233 Billion, with the drugstore segment valued at THB 35.7 Billion. Meya targets a 2% market share, estimated at THB 700 Million.",
+      "business_model": "Meya's revenue model includes a 2% commission on each transaction from sellers and an additional 9% top-up delivery fee from buyers.",
+      "traction": "Market adoption strategies include participating in target events like the Drugstore Expo (3K attendees), engaging with the 'pharmwork' community on Facebook (12,000 followers) and Line (8,600 members), and direct selling efforts.",
+      "competition": "",
+      "team": "",
+      "financials_ask": "Meya is seeking a 2 Mio THB Angel Round investment. This funding is projected to help achieve 8,000 transactions or 700 members, leading to B14M in revenue over 12 months. Equity distribution shows 60% for the Founder and CEO, 20% for the Angel Round investor, and 10% each for 1st and 2nd round scale-up."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 4,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck extensively uses product screenshots to illustrate the web platform's features, including login, search, price comparison, and order management. Market data is presented with a prominent numerical display and an infographic detailing market size and distribution channels. A pie chart visually represents the equity distribution for the financial ask. Photos are utilized to showcase market adoption strategies (events, community, and direct selling) and provide contextual imagery for the problem and solution statements.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The women on page 1 and blister packs on page 2 are counted as decorative photos. The handshake on page 3 and the laptop with stock chart on page 10 are also decorative. The three solution points on page 3, each with an icon and text, are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:58:37.708Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25002,
+  "deck": {
+    "key": "1060a096ac5692c9",
+    "cohort": "4",
+    "team_id": "9",
+    "team_name": "CERT+",
+    "version": "A8",
+    "file_title": "A8_009_CERT+_103023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_009_cert_103023_1ohnce8e2oiqkj8kfgb1uu939tejkz7jg.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "CERT+",
+    "version": "A8",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "CERT+ provides an online carbon credit verification and digitalization solution for the forest industry. It addresses the pain points of high cost, inaccuracy, and labor-intensive traditional carbon measurement through remote sensing and AI. The solution offers 100% area coverage, faster processing, and comprehensive visualization for forest growth and carbon stock. Targeting project owners, consultants, and landowners, CERT+ operates on a subscription model and has secured 100,000 rai in subscriptions. The company is seeking partners or investors within the carbon credit scheme.",
+    "section_summaries": {
+      "problem": "Traditional carbon measurement is high-cost, resource-intensive, inaccurate (1% coverage), and slow. Landowners lack data for productivity and risk management, especially for large areas.",
+      "solution": "CERT+ offers a remote sensing and AI-powered solution for online carbon credit verification and digitalization. It reduces costs by at least 50%, is 500 times faster, provides 100% area coverage, and visualizes tree growth with historical data and predictions.",
+      "customer": "Target customers include project owners, consultants, and verification bodies involved in forest carbon credit projects, as well as landowners growing trees for economic purposes.",
+      "market": "The Total Addressable Market (TAM) in Asia is 144,719,895 Rai, the Serviceable Available Market (SAM) in Thailand is 7,082,982 Rai, and the Serviceable Obtainable Market (SOM) is 2,503,379 Rai, focusing on economic forests like Eucalyptus, Rubber, and Teak.",
+      "business_model": "The business model is a subscription fee of 100 baht per rai per year.",
+      "traction": "CERT+ has achieved 100,000 rai subscribed in 2023-2024. The go-to-market strategy includes preproduction, product development, and sales & growth phases.",
+      "competition": "The competitive landscape includes major players in the US and EU, with 4-5 companies in Thailand. CERT+ emphasizes its scalable and trusted technology as a key competitive advantage, as detailed in a competitor analysis table.",
+      "team": "The team consists of Wipada Lertpukpon (CEO) with over 10 years in digital MRV, Pattawut Buncharoen (CTO) with 9+ years in data analytics and AI, and Siricharn Jirapongphan (CSO) with over 20 years in digital simulation technology.",
+      "financials_ask": "The company is targeting to raise funds from partners or investors who are involved in the carbon credit scheme."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 13,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck effectively uses product screenshots to showcase the dashboard's capabilities for monitoring and verification. Photos illustrate the contrast between manual, labor-intensive measurement and the satellite-based remote sensing solution. Market size is clearly presented with pie charts, and a detailed competitor analysis table provides competitive context. Customer testimonials with photos and a team photo enhance credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 1 and 10 background images counted as decorative photos. Page 3 satellite image counted as a photo, Page 4 satellite image counted as a photo. Page 8 screenshots include website snippets and dashboard views."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:21.904Z"
+}

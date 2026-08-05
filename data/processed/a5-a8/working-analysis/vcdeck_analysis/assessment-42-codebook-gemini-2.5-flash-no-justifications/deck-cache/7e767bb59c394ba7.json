@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29408,
+  "deck": {
+    "key": "7e767bb59c394ba7",
+    "cohort": "2",
+    "team_id": "50",
+    "team_name": "LUNAR",
+    "version": "A8",
+    "file_title": "Team LUNAR-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_lunar-cohort_2-_a8_1q4en0yplgj5r3rppgbhpayzvh0vbulub.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LUNAR",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LUNAR is a dating app designed to help users meet people from their favorite places, addressing common issues with existing apps like difficulty transitioning from online to offline, finding compatible matches, and encountering unwanted people. The solution involves pinning favorite locations and available times to find matches, aiming for faster, more comfortable real-life meetings. LUNAR plans to generate revenue through user subscriptions for premium features and advertising fees for businesses. The target market is dating app users in Bangkok aged 25-34, with a calculated total addressable market of $7.78M per year. The team consists of four co-founders with expertise in engineering, design, and finance.",
+    "section_summaries": {
+      "problem": "The problem section highlights three main issues with current dating apps: the difficulty of meeting in real life due to scheduling, distance, and safety concerns; the long time it takes to find compatible matches; and the awkwardness of GPS-based apps leading to encounters with neighbors or coworkers.",
+      "solution": "LUNAR's solution allows users to pin their favorite places and available times on a map to find matches, aiming to increase chances of meeting in real life, find the right person faster, and reduce unwanted encounters by focusing on shared locations and schedules.",
+      "customer": "Two customer personas are presented: Napat, a 28 y/o male manager seeking an easy way to meet single women with similar free time in his favorite places, and Pimprapa, a 25 y/o female pharmacist who is shy and seeks a safe, comfortable dating experience with someone who shares her tastes, avoiding random or unsafe encounters.",
+      "market": "The beachhead market is defined as dating app users in Bangkok aged 25-34, chosen for their purchasing power, willingness to pay, and accessibility. The total addressable market is calculated at $7.78M per year, based on 130K beachhead users paying $4.99 monthly. Market trends show high growth in paying customers despite moderate overall user growth, with opportunities arising from post-Covid-19 normalization and the bad reputation of mainstream dating apps.",
+      "business_model": "LUNAR's revenue model includes subscription fees for premium users, offering features like extra likes, profile pins, and boosting. Additionally, advertising fees will be charged to businesses for targeted advertising in specific locations, allowing them to accurately scope their customer base.",
+      "traction": "The milestone section outlines a timeline from 2022 to 2025, including hiring developers, developing iOS and Android applications, launching on App Store and Google Play, conducting marketing campaigns, focusing on the beachhead market, expanding in Thailand, and researching global market opportunities.",
+      "competition": "A competitive landscape matrix positions LUNAR in the 'Serious (Focus on quality)' and 'Low Price' quadrant, differentiating it from competitors like Tinder (Casual/Low Price), Omi (Casual/Low Price), Bumble (Serious/Expensive), CoffeeMeetsBagel (Serious/Expensive), and Ans (Serious/Low Price).",
+      "team": "The co-founder team consists of Teepakorn Wongwatanachai (CEO), Pongsak Kananurak (Head of Technology), Piyanon Rodsaen (Head of Design), and Chatdanai Lertlakesameporn (Head of Finance), bringing diverse expertise in engineering, design, and business management, with relevant experience in the dating application industry.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 8,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information, including five app screenshots on the solution page demonstrating the user interface. Two customer personas are supported by individual headshots, and the beachhead market is illustrated with these same photos. The total addressable market is clearly presented with a donut chart and an infographic-style calculation. The competitive landscape is shown via a 2x2 matrix, and the team page features four professional headshots of the co-founders.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three problem statements on page 2 were counted as text box cards due to their distinct icon-text structure. The persona pages were not counted as text box cards as they are structured text rather than visually distinct bounded cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:29:57.066Z"
+}

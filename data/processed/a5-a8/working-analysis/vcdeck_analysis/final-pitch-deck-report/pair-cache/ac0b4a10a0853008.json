@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12275,
+  "pair_key": "ac0b4a10a0853008",
+  "analysis": {
+    "overall_change_summary": "Global R&D significantly expanded their pitch deck from A5 to A8, with the page count increasing from 10 to 95 pages and the word count growing from 640 to 14,500 words. The product name was updated from 'DistAI' to 'DistilAI'. While the A5 deck only populated the problem, solution, and competition sections, the A8 deck added comprehensive details for customer, market, business model, traction, team, and financials/ask. The target market was narrowed down specifically to the biofuel, ethanol, and green chemical industries in Thailand. Additionally, the financial ask was formalized to 5.5 million THB over 3 years, and a concrete business model with a 1.5 million Baht software unit price was introduced.",
+    "sections_added": [
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from a general statement about distillation energy intensity and operator limitations to specify the biofuel and green chemical industries (particularly methanol recovery), manual adjustment inefficiencies, and the high cost of existing foreign solutions.",
+      "solution": "Updated the product name to DistilAI and added details about combining machine learning with chemical engineering domain knowledge, real-time monitoring, and remote control via mobile devices.",
+      "customer": "Added section: Targets biodiesel, ethanol, and green chemical industries in Thailand, specifically process engineers, operators, and plant managers.",
+      "market": "Added section: Details a high-value market in Thailand with 2,370 distillation towers, focusing on a beachhead market of 200 biofuel units valued at 300 million THB.",
+      "business_model": "Added section: Outlines a software unit price of 1.5 million Baht per set and a 10% annual maintenance fee, aiming for 874 million THB revenue over 10 years by winning 457 units.",
+      "traction": "Added section: Highlights customer discovery interviews with 10 industry professionals/consultants (e.g., Ubon Bio Ethanol, BBGI, Sapthip) and the development of an ethanol distillation demo.",
+      "competition": "Expanded to name specific competitors like Algorithmica (AI process data analytics) alongside Emerson and Yokogawa, emphasizing DistilAI's affordability and combination of ML with chemical engineering domain knowledge.",
+      "team": "Added section: Lists the leadership team including Ms. Piyarat Chuenprasaeng (GM/Acting CEO), Mr. Ittikon Sujiphinyo (BD), Mr. Pongsatorn Jantharak (Sales Engineer), Ms. Kanungnit Chawong (R&D), and Mr. Krittaprot Tangkittikun (Tech Developer).",
+      "financials_ask": "Added section: Requests an initial investment of 5.5 million THB over 3 years to fund product development, hiring, and marketing to complete the remaining 30% of development."
+    },
+    "visual_change_summary": "The visual elements increased dramatically, with data tables growing from 0 to 10, screenshots from 0 to 10, and photos from 0 to 15. The deck transitioned from being mostly visual-heavy (5 visual-heavy vs 1 text-heavy page in A5) to predominantly text-heavy (45 text-heavy vs 25 visual-heavy pages in A8). New visual aids were also introduced, including 1 chart/graph, 2 infographics, 8 text box cards, and additional comparison matrices and diagram flows.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Product name changed from DistAI to DistilAI",
+      "Significant page count increase from 10 to 95 pages",
+      "Significant word count increase from 640 to 14,500 words"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:43.503Z"
+}

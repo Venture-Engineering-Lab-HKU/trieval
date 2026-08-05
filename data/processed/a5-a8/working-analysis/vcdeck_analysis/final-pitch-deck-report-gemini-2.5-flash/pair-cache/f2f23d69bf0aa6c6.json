@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17267,
+  "pair_key": "f2f23d69bf0aa6c6",
+  "analysis": {
+    "overall_change_summary": "The A8 deck increased by one page and 300 words compared to A5, while maintaining a high readability score. The overall deck summary remained largely consistent, reiterating the platform's core purpose, problem addressed, solutions, business model, and team. No sections were added or removed, indicating a refinement of existing content rather than a structural overhaul. The core financial ask and team composition remained identical, suggesting stability in the fundamental proposal.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 rephrased the problem statement, removing explicit mentions of 'high interest rates' and 'non-compliant eligibility criteria' while adding a new point about 'Current solutions are ineffective due to investor misalignment and regulatory hurdles'.",
+      "solution": "A8 provided a more concise solution description, focusing on the platform's core function of connecting investors with SMEs, offering verified ratings, and supporting environmental initiatives, removing specific details about project visuals and ROI viewing.",
+      "customer": "A8 explicitly defined the 'beachhead market' (SMEs with specific revenue and employee counts) before introducing the Uncle Daeng persona, which was the sole focus of the A5 customer section. This provides a clearer market context.",
+      "market": "This section saw a significant shift; A5 defined the 'beachhead market' here, whereas A8 repurposed it to describe 'market needs' stemming from SME funding challenges, including high interest rates and ESG goals, which were partially covered in A5's problem section. The beachhead market definition moved to the 'customer' section in A8.",
+      "business_model": "A8 streamlined the business model description by removing the explicit mention of targeting 'End Users (SMEs), Champions (supporters), and Primary Economic Buyers (investors)', focusing directly on the pricing and transaction fee structure.",
+      "traction": "A8 made a very minor wording change, shifting from 'global expansion with investment banking services' to 'global expansion of financial services', maintaining the same strategic direction.",
+      "competition": "",
+      "team": "A8 presented team roles and affiliations in a more concise parenthetical format, removing descriptive phrases like 'responsible for' and 'from Ignite Innovation Lab, handling', but retaining the core information.",
+      "financials_ask": "A8 rephrased the initial investment statement and added '(at 30% discount rate)' for the NPV. It also generalized the details of user growth and cash flow projections to 'User and cash flow projections are also provided', while the key financial metrics (NPV, IRR, payback period) remained unchanged."
+    },
+    "visual_change_summary": "The visual elements underwent notable changes. A8 reduced the number of data tables, decorative photos, and diagrams, and completely removed infographics. Conversely, it significantly increased the count of screenshots (from 14 to 19) and text box cards (from 23 to 32). This led to a substantial increase in visual-heavy pages (from 10 to 17) and a decrease in text-heavy pages (from 2 to 1). A8 also introduced explicit mentions of 'many_logos' and 'medium' icon density.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Re-allocation of content between 'customer' and 'market' sections.",
+      "Significant shifts in visual element counts, particularly the removal of infographics and increase in screenshots/text boxes."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:54.045Z"
+}

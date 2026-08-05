@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17162,
+  "pair_key": "8ae468d15d17306c",
+  "analysis": {
+    "overall_change_summary": "The Ecolotech pitch deck underwent a major transformation from A5 to A8, significantly expanding in detail and scope. The page count increased from 18 to 22, and the word count quadrupled from 652 to 2800, indicating a much more comprehensive narrative. A8 refined the company's identity to a focused 'Greentech company' and introduced explicit customer segmentation with detailed personas. Crucially, A8 provided concrete market sizing (TAM, SAM, SOM), presented actual traction data from an MVP launch, and included a clear, multi-stage fundraising ask, all of which were absent or vague in A5. The solution also gained new differentiators like AI quality tracking and a take-back recycling model, alongside a detailed go-to-market strategy.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 added the statistic that only 10% of plastic bottles are recycled and explicitly linked the problem to poor tap water quality and health concerns, reinforcing the environmental harm.",
+      "solution": "A8 elaborated on water quality (chemical-free, remineralized) and introduced key differentiators: AI quality control and a take-back recycling program. It also explicitly mentioned the subscription model as part of the solution.",
+      "customer": "A8 significantly enhanced the customer definition by introducing three distinct segments ('Family First', 'Health Geeks', 'Green Consumers') with detailed personas, moving from implied general consumers to clearly defined target groups.",
+      "market": "A8 shifted from a general statement about the global AWG market and Southeast Asia to specific market sizing data for Thailand, including TAM, SAM, and SOM figures, providing a much more concrete and localized market analysis.",
+      "business_model": "A8 added details about a deposit for packages and, most notably, introduced a comprehensive go-to-market strategy outlining specific offline and online channels, which was absent in A5.",
+      "traction": "A8 introduced actual traction data based on positive customer feedback from an MVP launch, directly addressing previous concerns about size, price, and maintenance, a significant improvement over A5's lack of explicit traction.",
+      "competition": "A8 expanded the competitive analysis from a general 2x2 matrix to include a detailed comparison table with specific competitors and their attributes (pricing, location, focus, platform), offering a much deeper competitive insight.",
+      "team": "A8 provided specific names for the Founder and Co-Founders, adding a personal touch and clarity to the team composition.",
+      "financials_ask": "A8 introduced a comprehensive, multi-stage fundraising ask with specific amounts, timelines, use of funds, target investors, and equity exchanges, which was completely absent in A5."
+    },
+    "visual_change_summary": "The visual elements in A8 became more structured and data-rich. A8 significantly increased its data tables from 0 to 4 and comparison matrices from 1 to 3, indicating a greater emphasis on detailed data presentation. While the number of charts/graphs decreased slightly from 2 to 1, A8 maintained a similar number of diagrams/flows (2 to 3) and infographics (2 to 1). Notably, A8 removed all 8 decorative photos, focusing instead on 24 functional photos (up from 16), suggesting a shift towards more purposeful imagery. The deck also saw an increase in text box/card counts from 16 to 27, supporting the expanded content, and introduced 2 text-heavy pages, whereas A5 had none.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in detail and specificity across all sections",
+      "Introduction of concrete market sizing (TAM, SAM, SOM)",
+      "First appearance of actual traction data (MVP feedback)",
+      "First appearance of a detailed fundraising ask"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:38.377Z"
+}

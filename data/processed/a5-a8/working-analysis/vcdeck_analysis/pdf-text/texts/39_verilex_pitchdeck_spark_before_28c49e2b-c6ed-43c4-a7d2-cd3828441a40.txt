@@ -1,0 +1,546 @@
+2
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT SUMMARY
+LegiCheck is an AI-powered compliance infrastructure shielding Hong Kong’s 350,000+ SMEs from
+HK$91.9B  in  annual  dispute  risks.  We  replace  prohibitive  legal  fees  with  a  "Virtual  Legal  Officer"
+powered by Constrained  RAG  and  Reinforcement  Learning  (RL), delivering high-fidelity contract
+audits with near-zero hallucination.Beyond SaaS, we provide the digital infrastructure for legal logic,
+utilizing API integration to embed trustworthy, cross-border compliance directly into ERP, OA, and GBA-
+trade ecosystems.
+DATA SOURCE
+1.Hong Kong Trade and Industry Department (SUCCESS) - Hong Kong SME Statistics (2025),<https://www.success.tid.gov.hk/english/aboutus/what_are_sme.html>.
+2. Hong Kong International Arbitration Centre (HKIAC) Statistics (2024), <https://hkiac.org/about-us/statistics/>
+
+3
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT  FEATURES
+Detects  unfair  terms  (e.g,
+Employment    Ordinance
+violations)  via  Markdown.
+Users can review highlights
+and  replace  risky  clauses
+directly   (one-click   fix)
+within the document.
+2 Contract Audit
+&Risk Detection
+Ask  questions  like  “Is  this
+indemnity   enforceable?”
+and get answers cited with
+specific  HK  law  and  case
+precedents,  acting  as  an
+instant legal advisor.
+ 1 Interactive Legal
+Search Agent
+Scans documents for Personal
+Identifiable Information (PII)
+and benchmarks clauses
+against HK PDPO and PIPL
+standards to flag data-
+handling risks.
+4 Data Privacy & PDPO
+Compliance Scanner
+Bridging HK Common Law
+and Mainland Law. It
+identifies regulatory
+conflicts in cross-border
+contracts to ensure
+enforceability on both
+sides of the border.
+3 Cross-Border
+Dual-Law Engine
+
+4
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH  AND DEVELOPMENT CONTENT
+Achievements So far
+▶
+Alpha
+Platform
+Live with Qwen-max — real-
+time bilingual analysis.
+▶
+Chunk-based
+Agent
+Workflow preventing context
+loss in long docs.
+▶
+HK Statute
+Indexing
+Vectorized current HK
+legislation library.
+Done Research
+▶
+Precedential
+Logic
+Extracting Ratio Decidendi
+from case databases.
+▶
+Judicial
+Sentiment
+NLP models detecting judicial
+polarity.
+▶
+SME Pain
+Points
+Top legal traps for Hong
+Kong SMEs identified.
+Developed Technologies
+▶
+Proprietary Chunk-based
+Legal Agent
+Contextual Chunking Engine: Maintains global
+definition memory across 50+ page documents to
+ensure 100% logical consistency in long-form
+auditing.
+▶
+Constrained RAG & RL-enhanced
+Alignment
+RL-Optimized Precision: Combines constrained RAG
+with Reinforcement Learning (RL) to align the model
+with professional legal preferences and eliminate
+hallucinations.
+▶
+Judicial Sentiment & Compliance
+Prototypes
+Win-Rate Prediction: Parses historical judicial polarities
+from data.gov.hk to quantify the probability of success
+for specific contract clauses.
+▶
+High-Efficiency Unit
+Economics
+1,000x Cost Reduction: Optimizes Qwen-max
+reasoning paths to compress audit costs to <$2.0 HKD,
+breaking the price barrier of traditional legal counsel.
+
+5
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+R&D PLAN FOR 12 MONTHS
+PHASE 1 (M1-
+3)
+Agent Architecture &
+Tuning
+Chunk-based Agent
+Optimization
+Refine "Contextual Chunking" for global memory across 50+ page
+documents.
+Qwen-max Domain Fine-
+tuning
+Specialized legal alignment to increase sensitivity toward "Gray
+Area" clauses.
+Statute Library
+Automation
+Automated sync with HK e-Legislation for real-time RAG
+updates.
+PHASE 2 (M4-6)
+Sentiment & Case
+Law
+Judicial Sentiment
+Classifier
+Proprietary NLP model to parse historical judgments and extract Ratio
+Decidendi.
+Win-rate Prediction
+Algorithm
+Quantified "Judicial Favorability Probability" based on historical
+polarities.
+Bulk Auditing
+Engine
+Parallel processing for simultaneous risk scanning of multiple
+documents.
+PHASE 3 (M7-9)
+Cross-Border &
+API
+Cross-Jurisdictional
+Reasoning
+Dual-logic engine for HK Common Law vs. GBA Civil Law
+comparisons.
+Data Compliance
+Auditor
+Encoded rules for PDPO & PIPL cross-border data flow
+compliance.
+Standardized API
+Development
+RESTful API for seamless integration into corporate ERP/OA
+ecosystems.
+PHASE 4 (M10-
+12)
+RLHF & Cost
+Optimization
+Reinforcement Learning
+(RLHF)
+Preference optimization with legal practitioners to reduce
+hallucinations.
+Semantic Cache
+Implementation
+Reduce Qwen-max token consumption by ~40% and
+decrease latency.
+Security
+Hardening
+AES-256 end-to-end encryption and high-concurrency
+stress testing.
+
+6
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+The Trap: 91.9 Billion HKD in annual disputes.
+The Barrier: 79.3% of arbitration is in English; SMEs lack resources to uderstand risks.
+The Gap: Traditional Legal Cost ($43,300/m) vs. SME Budget ($0).
+The Consequence: 76.4% of SMEs have no legal defense, leading to catastrophic financial exposure.
+PRODUCT PAIN POINTS
+DATA SOURCE
+Hong Kong International Arbitration Centre (HKIAC) Statistics (2024), <https://hkiac.org/about-us/statistics/>
+4
+01 The Trap
+76.4% of SMEs have no legal defense, leading to catastrophic financial exposure.
+The "Prevention Gap": Why SMEs are Flying Blind
+02 The Barrier
+03 The Gap
+04 The Consequence
+91.9 Billion HKD in annual disputes.
+ 79.3% of arbitration is in English; SMEs lack resources to understand risks.
+Traditional Legal Cost ($43,300/m) vs. SME Budget ($0).
+
+7
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+COPMETITOR ANALYSIS
+FeaturesLegiCheck
+Competitors
+LegalSifterLuminanceContractPalAsk.LegalWiselaw
+a. Tailored for Hong
+Kong law
+     Yes     No     No      Partial     Yes     Yes
+b. Cites exact
+ordinance sections
+     Yes     Summary     PDF ref     No     Yes     Yes
+c. Bilingual (EN/ZH)
+support
+     Yes     EN only     EN only     Yes     Yes     Yes
+d. Affordable for
+SMEs
+     $148/m
+      $667-
+1250+/m
+     $2500/m     $170/m
+       $200-
+1000/m
+     $188/m
+e. Focus on SMEs
+and cross-border e-
+commerce
+     Yes       No     No     No     No     No
+
+8
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+Lower PriceHigher Price
+Lower Quality
+Higher Quality
+LegiCheck
+ContractPal
+LegalSifter
+Luminance
+
+Wiselaw
+Ask.Leagl
+PERCEPTUAL MAPPING
+
+9
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+SALES AND MARKETING PLAN
+DATA SOURCE
+Hong Kong Government Census and Statistics Department Annual Survey of Wages and Salaries<https://www.censtatd.gov.hk/sc/wbr.html?ecode=B10500142024AN24>
+The Economic Buyer SME Owners
+Pain: Cannot afford in-house counsel
+HK$43,300/month median salary.
+Gain: Legi Check offers 24/7 compliance
+at less than 5% of headcount cost.
+Action: Partner with Accounting Firms (CPA) and
+SME Law Firms.
+Logic: Leverage their existing trust to distribute
+LegiCheck as a value-added service. We solve
+their "capacity problem" with our tech.
+2. Product-Led Growth (PLG)
+Action: Freemium "Risk Diagnosis" to capture leads.
+Logic: Convert "Free Users" to "Paid Subscribers" by
+fixing red flags in one click.
+1.Channel Partnerships(The “Trust Proxy”)
+Target CustomersMarketing Channels
+
+10
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+Supervisor
+Kingsley Ong
+Professor & Legal Expert
+Professor Kingsley Ong is a
+distinguished professor at City
+University of Hong Kong, concurrently
+serving as a partner at CMS, an
+international notary public, and an
+arbitrator. He is Asia's sole expert
+recognised as a ‘Leading Lawyer’
+across multiple fields including banking
+and finance, structured finance, and
+more. Holding multi-jurisdictional
+practising qualifications in Hong Kong,
+England, and Singapore, he specialises
+in bilingual arbitration between Chinese
+and English. Consistently acclaimed by
+authoritative rankings such as
+Chambers and Legal 500 for several
+consecutive years, he stands as a
+premier scholar and practitioner in
+financial law and dispute resolution.
+OUR TEAM
+Our team brings together cross-disciplinary expertise in machine learning, full-stack engineering, legal compliance, and AI product design. With a balanced structure of in-
+house technical execution and top-tier legal guidance, we ensure both innovation and professional rigor. This collaborative setup enables us to build reliable, user-centric
+legal AI solutions from end to end. Together, we are committed to transforming complex legal challenges into trusted, scalable technology.
+He Qing
+Founder
+MSc Data Science, HKU | BSc Economic Statistics,
+JNU
+Specializes in ML/DL technologies, data-driven decision-making, and user
+insights. Comprehensive experience in transforming advanced algorithms
+into commercial AI products. Nationally awarded researcher with a proven
+track record in leading data-intensive projects.
+Pan Xingyue
+Teammate
+LLM IP & Tech Law, CITYU | LLB Law, SU
+Recipient of multiple scholarships. Interned at law firms and courts, gaining
+expertise in civil litigation and IP. Passed National Legal Professional
+Qualification. Excels in legal drafting, compliance advice, and contract
+reviews.
+Xiao Xiongwei
+Teammate
+MSc IT, PolyU | BSc Electronic Info Engineering, WUST
+5+ years in AI/ML (Huawei, SenseTime, Baidu, Tencent). Proficient in large
+model fine-tuning (SFT/GRPO), multi-modal RAG, and video coding.
+Published ICCV/PRCV papers and ranked top in international AI
+competitions.
+Ma Peiying
+Teammate
+MSc Arch Design, HKU | B.Env Design, JS
+UX designer specializing in AI products. End-to-end delivery from Figma
+designs to React front-end solutions. Core member of AI legal advisory
+product. Bridges design thinking with technical execution for intuitive
+experiences.
+Wang Jiaqi
+Teammate
+Master of Laws (LL.M.) in Corporate and Financial Law, CityU HK; Bachelor of Law, Zhengzhou University
+Jiaqi has extensive practical experience in legal affairs across state-owned
+enterprises, law firms, and people's courts. She specializes in contract
+review, legal risk assessment, and dispute resolution. Recognized for her
+academic and professional excellence, she has been a recipient of
+university scholarships and achieved rankings in moot court competitions.
+Currently, she is a member of LegiCheck, leading the establishment of the
+legal database and strategic business planning.
+Han Yijun
+Teammate
+MSc IT, POLYU | BEng Robotics, HWU | BEng CS, OUC
+Focuses on Multimodal AI, CV, NLP (RAG), and robotic systems. Hands-on
+fintech and risk-modeling experience. Builds end-to-end solutions from data
+and modeling to deployment. Enjoys turning innovative ideas into practical
+prototypes.
+
+11
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+MARKET SIZE COMPARISON
+MetricScale
+Total Addressable Market (TAM)~176.7 HK$ billion
+Serviceable Available Market (SAM)~23.6HK$billion
+Serviceable Obtainable Market (SOM)（2-3years）
+~1.18HK$million
+TAM：Formula for calculation：353,331(SMEs) × HK$50,000 (Traditional legal budget average).
+SAM: Formula for calculation：(353,331 × 66.7%) × HK$10,000 (Average transaction value)，66.7% is Digitalisation Intentions of Hong Kong Enterprises.
+SOM：Formula for calculation：(353,331 × 66.7%) × 5% ( Market penetration rate)× HK$10,000.
+Focus: While the TAM is $176B, our realistic SOM target is $1.18M in 2-3 years.
+Key Metric: We are targeting the 66.7% of Digital-Ready SMEs to ensure rapid adoption.
+DATA SOURCE
+1.Hong Kong Trade and Industry Department (SUCCESS) - Hong Kong SME Statistics (2025),<https://www.success.tid.gov.hk/english/aboutus/what_are_sme.html>.
+2.Hong Kong Monetary Authority (HKMA) - Hong Kong Enterprise Digital Adoption Assessment (2025),<https://www.hkma.gov.hk/media/eng/publication-and-research/research/research-memorandums/2025/RM14-2025.pdf>.
+3.Hong Kong Trade Development Council (HKTDC) - Overview of the Legal Services Sector,<https://research.hktdc.com/tc/article/MzEzODc5NTk5>.
+4.Hong Kong Companies Registry - Schedule of Fees,<https://www.cr.gov.hk/en/services/fees.htm>
+Legicheck
+
+12
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL-“Legal-as-Infrastracture”
+A scalable hybrid engine combining predictable SASS revenue with high-growth APl integration.
+4
+Focusing on High-Value, High-Growth Niche Markets
+Initially, we focus on 350,000
+export-oriented Hong Kong SMEs
+with a proven willingness to pay for
+digital compliance solutions. This
+segment is highly accessible
+through our channel partners.
+1
+Target Customers
+TAM: $23.6B (Total legal service
+market for HK SMEs). SAM: $2.36B
+(SMEs with digitalization intent).
+SOM (2-3 years): $1.18M
+(Conservative, verifiable market
+penetration).
+2
+Market Size
+Our services deliver clear value to
+business owners (economic buyers)
+through cost savings and risk
+reduction, and to administrative staff
+(end-users) through time efficiency
+and ease of use.
+3
+Customer Roles
+Customers & Market
+
+13
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL-“Legal-as-Infrastracture”
+A scalable hybrid engine combining predictable SASS revenue with high-growth APl integration.
+4
+Tiered Subscription with Token-based Flexibility
+Revenue Model & Pricing (SPARK Scalability)
+PlanMonthly PriceCore QuotaToken Credits
+Basic$199910,000
+Professional$999950,000
+Flagship$1895002,000,000
+
+14
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL-“Legal-as-Infrastracture”
+A scalable hybrid engine combining predictable SASS revenue with high-growth APl integration.
+4
+Platform Expansion & Value Extension
+API Service Revenue
+The cornerstone of our platform strategy, embedding our
+compliance capabilities into third-party systems (ERP, OA) to
+create a defensible ecosystem and recurring revenue streams.
+1
+High-Value Consulting
+A high-margin supplement to SaaS, providing 'AI + Expert' services
+for complex cases and ensuring customer success and retention.
+2
+Flexible Pricing Strategy
+Combines self-service SaaS for broad reach with enterprise-grade
+services for deep value capture, ensuring rapid market penetration
+and long-term profitability.
+3
+API Ecosystem & High-Value Services (SPARK Defensibility)
+
+15
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT SCHEDUAL
+CATEGORYQ1: CORE DEVQ2: INSIGHTSQ3: EXPANSIONQ4: SCALING
+Business
+Development
+Plan
+Pilot feedback; LinkedIn
+campaigns for HK SMEs.
+SME associations; Law
+firm partner network.
+GBA compliance
+bundles; Targeted ads.
+Token-based
+subscription;
+Optimize CAC.
+Technology
+Development
+PDPO audit features; Real-
+time statute sync.
+Win-Rate Predictor;
+Bulk contract
+scanning.
+GBA comparison logic;
+ERP/OA API.
+RLHF fine-tuning;
+Security hardening.
+Finance Planing
+and Others
+AWS HK nodes;
+HKSTP/Cyberport grants.
+Monitor token costs;
+GPU instance leasing.
+API subscription
+billing; Initial revenue.
+Annual review;
+Monetization
+optimization.
+
+16
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+We seek to join the HKSTP ecosystem to accelerate the industrialization of our RL-enhanced legal AI.
+Specifically, we look forward to:
+Strategic Mentorship & Regulatory Guidance: Gaining insights from HKSTP’s network of legal-tech experts to
+ensure our Judicial Sentiment models align with the highest professional standards in Hong Kong.
+Industry Matching & Pilot Opportunities: Connecting with HKSTP’s vast database of SMEs and corporate
+partners to conduct Beta testing and refine our cross-border compliance engine in real-world scenarios.
+Infrastructure & Scaling Support: Utilizing HKSTP’s advanced computing resources and STP Platform to optimize
+our Qwen-max inference efficiency and data security protocols.
+Funding & Branding: Leveraging HKSTP’s prestigious backing to enhance our credibility when approaching
+GBA-based enterprises and institutional investors."
+Why HKSTP?
+We seek to join the HKSTP ecosystem to accelerate the industrialization of our RL-
+enhanced legal AI. Specifically, we look forward to:
+
+Strategic Mentorship & Regulatory Guidance: Gaining insights from HKSTP’s network
+of legal-tech experts to ensure our Judicial Sentiment models align with the highest
+professional standards in Hong Kong.
+
+Industry Matching & Pilot Opportunities: Connecting with HKSTP’s vast database of
+SMEs and corporate partners to conduct Beta testing and refine our cross-border
+compliance engine in real-world scenarios.
+
+Infrastructure & Scaling Support: Utilizing HKSTP’s advanced computing resources and
+STP Platform to optimize our Qwen-max inference efficiency and data security protocols.
+
+Funding & Branding: Leveraging HKSTP’s prestigious backing to enhance our credibility
+when approaching GBA-based enterprises and institutional investors."
+
+17
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+THANKS!

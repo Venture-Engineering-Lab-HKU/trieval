@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 7669,
+  "pair_key": "627f52fc167177dc",
+  "analysis": {
+    "overall_change_summary": "A5 was a comprehensive 15-page pitch deck with 2750 words, detailing ArokaGO's problem, solution, market, business model, traction, and team. In stark contrast, A8 is a single-page document containing only 11 words, which constitute a Google Drive link. All substantive content, including the problem statement, solutions, customer details, market analysis, business model, traction, and team information, has been entirely removed, rendering A8 devoid of any pitch material. The readability remained high, but the content itself was completely replaced by a link.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "The detailed problem statement from A5, addressing patient challenges in medical tourism, is entirely absent in A8.",
+      "solution": "ArokaGO's solutions, including a search engine and chat features described in A5, are no longer present in A8.",
+      "customer": "The specific customer segments identified in A5 (Thai healthcare providers, international patients) are not mentioned in A8.",
+      "market": "The market analysis and growth figures for medical tourism in Thailand, detailed in A5, are completely removed from A8.",
+      "business_model": "The subscription fees and ad publication model outlined in A5 are absent in A8.",
+      "traction": "The roadmap and milestones for providers and users from A5 are no longer included in A8.",
+      "competition": "This section remained empty in both A5 and A8.",
+      "team": "The detailed description of ArokaGO's diverse team and core members from A5 is entirely missing in A8.",
+      "financials_ask": "This section remained empty in both A5 and A8."
+    },
+    "visual_change_summary": "A5 featured a rich array of visuals, including 7 screenshots, 25 photos, 1 diagram, 1 infographic, and 7 text box cards, with 12 pages classified as visually heavy. A8 contains no visual elements whatsoever, with all counts for data tables, comparison matrices, charts, graphs, screenshots, photos, decorative photos, diagrams, infographics, and text box cards being zero.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 contains only a link and no pitch content, making it an invalid pitch deck for analysis.",
+      "A8 is a placeholder or incomplete submission."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:14.620Z"
+}

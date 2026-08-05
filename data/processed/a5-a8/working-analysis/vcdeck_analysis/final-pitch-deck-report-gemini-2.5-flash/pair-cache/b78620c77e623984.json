@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18650,
+  "pair_key": "b78620c77e623984",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, growing from 19 to 63 pages and 2250 to 4000 words. While A5 outlined an AI-powered e-commerce platform with ambitious revenue and user growth targets, A8 details a more comprehensive solution including customized recipes, cooking instructions, and food delivery, enhanced by chatbots and image processing. A major strategic shift occurred in fundraising, moving from direct venture capital with projected incomes to a phased approach securing government grants before seeking VC. The A8 deck also provides more specific examples for customer segments and details concrete traction achievements, while presenting a dramatically different market valuation for Thailand.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 enhances the problem statement by adding real-world examples of severe food allergies and NCDs, emphasizing the critical need for personalized dietary management, which was not present in A5.",
+      "solution": "A8 expands the solution beyond personalized food recommendations to include dietary advice, customized recipes, cooking instructions, and food delivery, explicitly mentioning enhancements by chatbots and image processing. A5 focused more broadly on an AI-powered e-commerce platform connecting producers to consumers.",
+      "customer": "A8 provides more specific examples of NCDs patients (e.g., heart disease, diabetes, kidney disease) and dietary requirements (e.g., gluten-free, vegan, allergy-free), offering a more detailed customer profile than A5's general description.",
+      "market": "A5 valued the Thai personalized food market at 55,000 million Baht with a 14.2% CAGR and a TAM of 100,000 MB. A8 significantly revises the Thai market valuation down to 1,000 MB but adds a global health & wellness food market projection of $232.46 billion by 2030, indicating a shift in market perspective and a substantial change in local market figures.",
+      "business_model": "A5 listed various revenue streams including food products, advertising, SaaS, and consultant fees. A8 provides a percentage breakdown (60% food products, 25% subscriptions, 15% telemedicine) and introduces a long-term strategy involving government collaboration to influence national policy due to nutritionist scarcity.",
+      "traction": "A5 broadly mentioned 'Unfair Advantage & Market Adoption' through strategic partnerships. A8 details concrete progress, including the development of a demo app and web interface, validation of user satisfaction, a future development roadmap, and securing initial funding from NIA and NSTDA, indicating significant advancement in product development and early funding.",
+      "competition": "A5 positioned the company using a 2x2 matrix and named specific competitors. A8 describes the market as competitive and differentiates S2S Selected through a diverse range of services across the entire value chain, emphasizing direct traceability and strong partnerships with government, tech, and food industry players, without naming specific competitors.",
+      "team": "The team descriptions in both decks highlight diversity and key leadership roles. A8's description is slightly more concise but maintains the core expertise and background of the members, with minor rephrasing of some roles.",
+      "financials_ask": "This section shows a major strategic pivot. A5 outlined a three-phase implementation plan with ambitious projected incomes and user targets. A8 completely shifts the fundraising strategy to securing grants from government agencies (NIA, NSTDA, NHSO, NRCT, BAAC) in phases to build a robust organization before seeking venture capital."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content across almost all categories. Data tables doubled from 2 to 4, comparison matrices from 1 to 2, and a substantial 9 chart/graph elements were added where A5 had none. Screenshots more than doubled (14 to 31), and photos increased dramatically (12 to 40), with the addition of 1 decorative photo. Infographics also saw a substantial increase from 4 to 10, and text box cards from 13 to 17. Overall, visual-heavy pages more than doubled (17 to 38), and text-heavy pages increased from 2 to 10, reflecting a much more comprehensive and visually rich presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant change in fundraising strategy from direct VC ask with revenue targets to grant-based funding before VC.",
+      "Dramatic change in the stated Thai personalized food market valuation from 55,000 MB (A5) to 1,000 MB (A8).",
+      "Expansion of solution features to include more direct services like customized recipes and food delivery, and new tech like chatbots/image processing."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:08.741Z"
+}

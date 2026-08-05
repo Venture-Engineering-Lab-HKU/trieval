@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31038,
+  "deck": {
+    "key": "44bfa0326b722c33",
+    "cohort": "4",
+    "team_id": "5",
+    "team_name": "Berry",
+    "version": "A5",
+    "file_title": "A5_005_Berry_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_005_berry_100823_18ww7vzi0guv2gqbyos2gwnnczuw9l7gb.pdf",
+    "page_count": "26",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Berry",
+    "version": "A5",
+    "page_count_observed": 26,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "financials_ask",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3000,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Berry is a healthcare app designed to provide personalized health check recommendations and manage health records. It addresses the problem of unreliable online self-assessment and overwhelming traditional health check programs by offering pre-screening questions and health report scanning. The target market includes busy adults aged 30-49, and the app aims to offer convenience, affordability, and personalization. The business model relies on a 10% commission from health package purchases and advertising revenue from partnerships. The team consists of leads in business, product design, and tech, supported by medical and startup mentors.",
+    "section_summaries": {
+      "problem": "Users face challenges with unreliable online self-assessment for diseases and find extensive health check programs overwhelming and not tailored to individual needs. They desire initial awareness of their health and cost-effective, personalized health check packages.",
+      "solution": "Berry offers a healthcare app that provides pre-screening questions for symptom observation, personalized health check package recommendations, and a centralized platform for health records. Key features include observing symptoms, scanning health check-up reports, and a dashboard that consolidates health data, analyzes risks, and suggests personalized routines and packages.",
+      "customer": "The primary target market is people aged 30-49, especially those who are busy, have chronic health conditions, or are new to healthcare. Survey insights reveal that 35% don't fully understand health check-up results, 66% desire customized packages, and 83% value health tracking. A persona, Nat (35, Marketing Manager), highlights the need for easier symptom tracking to identify conditions like migraines.",
+      "market": "Berry's beachhead market consists of 'Tax-payer Adults and Financially Stable Middle-aged adults' (30-49 years old) in Bangkok or city centers, with incomes of USD 10K-30K, who regularly get health check-ups and seek tailored packages. The market opportunity is segmented into TAM (Asia: 224M USD/year), SAM (Thailand + Medical Tourism: 12M USD/year), and SOM (Thailand: 3.5M USD/year).",
+      "business_model": "The app is free to download and use. Revenue is generated through a 10% commission on health package purchases made via the platform and from advertising opportunities for healthcare partners. The model prioritizes personalization while integrating promotional content.",
+      "traction": "No explicit traction data is provided. However, a 3-year growth strategy projects user acquisition (58,000 users in 2024, 174,000 in 2026) and revenue growth (11M USD in 2024, 33M USD in 2026) through increased awareness and expanded partnerships.",
+      "competition": "",
+      "team": "The core team includes Pongpath Pongsupath (Benz) as Business & Marketing Lead, Chatsuree Siripolsomsuk (Pin) as Product Design Lead, and Chaiyapod Tuntimanigun (Din) as Tech Lead. Mentors are Dr. Kid Supachai Parchariyanon (CEO & Co-founder RISE) and Dr. Napaporn Sriden (Medical Scientist, National Institute of Health of Thailand).",
+      "financials_ask": "The deck presents a 3-year projection for user growth and revenue, aiming for 33M USD and 174,000 users by 2026. It also details the Total Addressable Market (TAM), Serviceable Addressable Market (SAM), and Serviceable Obtainable Market (SOM) for healthcare services, but does not specify a direct 'ask' for funding."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 12,
+      "photo_count": 11,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck heavily utilizes app screenshots to demonstrate the product's features, including symptom input, health report scanning, and the personalized dashboard. A line graph illustrates the 3-year growth strategy for users and revenue. Market size is visually represented by nested circles for TAM, SAM, and SOM. Team and mentor headshots are included, along with product photos for health packages.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 7's 'Insights from the Survey' was counted as text-heavy due to the significant explanatory text accompanying the large numbers. Persona cards and feedback cards were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:03.612Z"
+}

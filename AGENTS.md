@@ -1,82 +1,49 @@
-# Repository Rules For Agents
+# Trieval Repository Rules
 
-This file is mandatory context for future agent work in this repo. Keep the structure clean before adding features.
+These rules apply across the monorepo. A nested `AGENTS.md` may add stricter
+application-specific rules.
 
-## Root Directory
+## Ownership boundaries
 
-The repo root is only for project entrypoints and config:
+- Deployable products live in `apps/`.
+- Independently deployed backend utilities live in `services/`.
+- Cross-product, versioned contracts live in `packages/`.
+- Supabase schema and operator-run SQL live in `infra/supabase/`.
+- Study code and curated study artifacts live in `research/studies/`.
+- Raw and generated study data lives under the ignored lifecycle folders in
+  `data/`.
+- Repository-wide architecture and decisions live in `docs/`.
 
-- Allowed: `README.md`, `SETUP.md`, `AGENTS.md`, package/config files, lockfiles, framework config.
-- Do not add CSV, JSON reports, screenshots, throwaway markdown plans, SQL scratch files, or generated outputs to root.
-- Raw/import data belongs in `data/imports/<domain>/`.
-- Reports and experiment outputs belong in `reports/<topic>/`.
-- Product notes and plans belong in `docs/`, usually `docs/plans/` or `docs/archive/`.
-- Manual SQL belongs in `sql/manual/`; real schema changes belong in `supabase/migrations/`.
-- Images used only for documentation belong in `docs/assets/`.
+Applications may depend on packages. Packages must not depend on application
+code. Research code may consume published contracts but must not import private
+application internals.
 
-Never create files named like `route 2.ts`, `branches 2.ts`, `Untitled.png`, `final-final`, `copy`, or other backup variants. Resolve the ownership instead.
+## Data and credentials
 
-## App Routes
+- Never commit student submissions, private source documents, provider tokens,
+  OAuth material, shared application secrets, or production environment files.
+- Keep raw inputs immutable.
+- Record provenance and SHA-256 checksums before relocating research data.
+- Do not delete a possible duplicate until its hash and retained source of truth
+  have been verified.
 
-- Next.js app routes live under `src/app`.
-- User-facing routes belong under `src/app/user`.
-- Admin routes belong under `src/app/admin`.
-- API routes belong under `src/app/api`, grouped by audience and domain.
-- Dev-only APIs must stay under `src/app/api/dev` and must be disabled in production.
-- Do not add root-level test pages like `/ocr-test`, `/pdf-method-test`, or `/deck-analysis-test`.
+## Structural changes
 
-## Components
-
-Shared components are grouped by feature:
-
-- `src/components/layout`
-- `src/components/admin`
-- `src/components/analytics`
-- `src/components/assistant`
-- `src/components/evaluation`
-- `src/components/settings`
-- `src/components/submissions`
-- `src/components/teams`
-- `src/components/ui`
-
-Do not put new product components directly in `src/components`. Only feature folders and `ui` primitives belong there.
-
-## Library Code
-
-Domain code belongs in owned folders:
-
-- `src/lib/evaluation` for evaluation orchestration, scoring, prompts, judges.
-- `src/lib/evaluation-agent` for the production evaluation agent pipeline.
-- `src/lib/evaluation-profile-assistant` for the current profile assistant feature.
-- `src/lib/profiles` for profile and settings domain logic.
-- `src/lib/workspace` for cohorts, submissions, comparison groups, and branch domain logic.
-- `src/lib/llm` for provider wrappers and provider registry.
-- `src/lib/media` for PDF/video/audio/visual processing.
-- `src/lib/ocr` for OCR integration.
-- `src/lib/versions` for version formatting utilities.
-
-Do not add broad, generic files to `src/lib` unless they are true cross-cutting infrastructure.
-
-## Assistant Feature Rules
-
-- The current profile assistant code lives only in:
-  - `src/components/assistant`
-  - `src/lib/evaluation-profile-assistant`
-  - `src/app/api/user/evaluation-profile-assistant`
-- Do not recreate `product-assistant` as a parallel feature without an approved architecture.
-- Attachments must be message-scoped. Do not treat every later message as if it re-attached the same file.
-- The assistant must answer normal conversational/product questions before forcing profile creation.
-- Do not use brittle fixed-intent maps as the main architecture. If a broader assistant is approved, create a proper module under `src/lib/assistant` with explicit `state`, `context`, `llm`, `router`, `tasks`, `capabilities`, `graph`, and `evals` folders.
-- Human approval is required before saving generated profiles, rubrics, judge groups, or prompt changes.
+- Prefer `git mv` for tracked material so history remains reviewable.
+- Do not combine a large relocation with behavioral refactoring.
+- Update active documentation and validation commands whenever a path moves.
+- Keep generated outputs, dependency trees, caches, and virtual environments
+  out of Git.
 
 ## Validation
 
-Before handing off a structural change:
+Run the checks proportional to the changed area:
 
-- Run `pnpm exec tsc --noEmit`.
-- Run `git diff --check`.
-- Scan for numbered copy files: `rg --files | rg ' [0-9]+\\.(ts|tsx|js|jsx)$'`.
-- Scan for empty `src` folders: `find src -type d -empty`.
-- Do not run a dev server unless the user explicitly asks.
+- Root structure: `pnpm run validate:structure`
+- Web: `pnpm run check:web` and `pnpm run lint:web`
+- Desktop frontend: `pnpm run check:desktop`
+- Desktop native: `pnpm run test:desktop:rust`
+- OCR: use `uv` from `services/ocr`; do not install Python packages globally.
 
-If lint fails before checking code because the Next ESLint parser cannot resolve from pnpm, report that as tooling failure separately from code validation.
+Do not run provider-backed integration tests or a development server unless the
+user explicitly requests them.

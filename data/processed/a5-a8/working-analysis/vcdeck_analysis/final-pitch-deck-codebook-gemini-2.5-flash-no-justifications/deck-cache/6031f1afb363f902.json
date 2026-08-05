@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42205,
+  "deck": {
+    "key": "6031f1afb363f902",
+    "cohort": "1",
+    "team_id": "21",
+    "team_name": "Lenkila",
+    "version": "A8",
+    "file_title": "[x] - lenkila - 8_021_Katalyst_050921.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lenkila_-_8_021_katalyst_050921_1ny8ybn1cjdshcupsdfynwailfapp-nhy.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Lenkila",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Lenkila addresses the problem of inefficient sports stadium utilization and difficulty for enthusiasts to find games in Thailand. Their solution is a marketplace with a mobile app for players and a web app for stadiums, facilitating online reservations and event creation. They target both sports stadiums and enthusiasts, with a focus on football and badminton. The business model includes transaction fees and commissions from stadiums, with a clear go-to-market strategy. Early traction shows promising user acquisition and revenue, supported by positive customer feedback. The team has relevant experience, and financial projections indicate significant growth, with a fundraising strategy for pre-seed and seed stages.",
+    "section_summaries": {
+      "problem": "Sports stadiums in Thailand face poor asset utilization, inefficient 'pitch hire' management, and high cancellation rates (10% pre-COVID, 50% inefficient facility use). Sports enthusiasts struggle with outdated information, lack of participants, and finding places to play, exacerbated by COVID-19 leading to lost regular customers.",
+      "solution": "Lenkila is a marketplace connecting sports stadiums and enthusiasts through a mobile app for players and a web app for facilities, facilitating online reservations and event creation. It offers exclusive events, QR/card payments, and supports academies/sports groups, aiming to maximize stadium utilization and ensure players find groups.",
+      "customer": "The business targets sports stadiums and sports players, specifically casual-influencer football enthusiasts as a beachhead, leading to \"managers\" who are both facility providers and players. Personas include sports enthusiasts (wanting a place to play, great experience), sports managers (wanting participants, earning revenue), and stadiums (wanting reservations, revenue).",
+      "market": "The total available market in Thailand for sports facilities is 40,000M Baht. The target market for football is 13,000M Baht (1000 stadiums, 5M players, 1500 Baht/hr) and for badminton is 3,000M Baht (400 stadiums, 5.15M players, 150 Baht/hr). The market share in Bangkok is projected at 7,500M+ Baht for football and 1,200M Baht for badminton.",
+      "business_model": "Lenkila operates on a multi-sided platform with several revenue streams: a 5% online transaction fee from stadiums, a 25-30% commission fee from free/unwanted resources (off-peak bookings), bidding advertising, freemium models, and a 3-5% online transaction fee from sports academies/groups. Sports enthusiasts use the platform for free, with advertising as a potential revenue source.",
+      "traction": "In beta release, Lenkila secured 9,000 Baht/week and 100 active players/week through \"Buffet\" campaigns. For sport enthusiasts, they achieved ~100 transactions, ~400 new users, and 5% organic weekly growth. Feedback indicates the app is reliable, cheaper, and helps stadiums get players.",
+      "competition": "Competitors include Invit***, Joins*****, Jongnow, Golfdigg, and Matchday. Lenkila offers automated booking, multiple activity types, a sports community, cashless payment, tournament, academy, and SaaS features, positioning itself strongly in the competitive landscape, particularly in automatic ERP and various sports.",
+      "team": "J.L.E. Digital, Co. Ltd. was founded in 2018. The team consists of Jump (Business Development), Lew (Developer), Boom (Developer), and Top (Sales&Marketing), all with relevant engineering or economics backgrounds. They have a history of developing sports-related projects, winning a startup competition in London in 2020, and soft-opening to help stadiums during the COVID pandemic.",
+      "financials_ask": "Financial projections show growth from 300K/month in Sep 2021 to 90M/month in Aug 2023, with profits reaching 3M. Key milestones include increasing active users, buffet transactions, event/offer transactions, and stadium partners. The fundraising strategy outlines Pre-Seed (bootstrapping, prototype/MVPs) and Seed stages (government funding like DEPA, angel VCs for mentorship)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 11,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 19,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck effectively uses app screenshots to showcase the product's interface and functionality. Market data is presented with clear bubble charts and breakdowns. Competitive analysis includes a feature matrix and a quadrant map. Financial projections are visualized with a bar and line chart. The team section features headshots and an award photo, while go-to-market and revenue models are explained through flow diagrams.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size visualizations on pages 10 and 11 are counted as charts. Screenshots are counted as distinct instances, not pages containing them."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:58.429Z"
+}

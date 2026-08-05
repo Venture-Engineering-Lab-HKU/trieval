@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24280,
+  "deck": {
+    "key": "ee24c7453a0f0b62",
+    "cohort": "4",
+    "team_id": "18",
+    "team_name": "Global R&D",
+    "version": "A5",
+    "file_title": "A5_018_Global R&D_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_018_global_r_d_100823_1un7jinyp_ciap_d1wdeb_h42in37-qao.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Global R&D",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "business_model",
+      "competition"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 580,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The pitch deck for Global R&D's \"Smart Distillation Hybrid Optimizer\" (DistilAI) addresses the significant energy consumption and operational challenges in the chemical industry's distillation processes. Distillation accounts for half of the chemical industry's energy use, with hundreds of parameters requiring constant monitoring, which human operators cannot sustain 24/7. DistilAI offers an adaptive optimizer that integrates with existing systems to dynamically minimize heat input and output, aiming to save approximately 5%+ of total energy consumption without expensive capital investment. The solution provides a user-friendly interface for steady-state operation at high efficiency and low energy consumption. The deck also outlines key competitors in the market and compares DistilAI's advantages, such as moderate pricing and system-specific fine-tuning, against other solutions.",
+    "section_summaries": {
+      "problem": "Distillation processes are responsible for half of the chemical industry's energy consumption, amounting to hundreds of billions of dollars annually in the US. Hundreds of parameters need monitoring in distillation units, which human operators cannot manage 24/7, leading to higher energy bills due to maintaining high heat input/output for product purity.",
+      "solution": "DistilAI is an adaptive optimizer that dynamically takes in process system state and capacity to minimize required heat input and output. It integrates with existing DCS/PLC systems and provides a standalone, customizable, user-friendly interface for efficient and low-energy operation.",
+      "customer": "",
+      "market": "",
+      "business_model": "The core value proposition is saving approximately 5%+ of total energy consumption in distillation processes, reducing energy costs without expensive capital investment.",
+      "traction": "",
+      "competition": "Key players in the market include Emerson, Siemens, Schneider Electric, ABB, Honeywell, and GE. A comparison matrix evaluates DistilAI against APC (Emerson, Yokogawa), Regression Modelling (Consultants), and A.I. Process Data Analytics (Algorithmica) across aspects like efficiency, hardware, software, price, updates, and implementation challenges. DistilAI is positioned as having good efficiency and software, moderate price, and requiring system-specific fine-tuning.",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 2,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck includes several decorative photos of industrial refineries and abstract concepts like \"Knowledge Transfer\" and an \"Efficiency\" word cloud. Substantive visuals include a photo of a control room operator and field technicians, illustrating the human limitations in monitoring complex processes. A key diagram on page 6 explains the distillation column's heat input/output balance. A detailed comparison matrix on page 8 visually presents DistilAI's competitive positioning against other market players.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 5 contains multiple images; the control room and field operators are counted as substantive photos, while the background refinery image is decorative. Page 10 contains a businessman, a word cloud, and \"NET ZERO\" blocks; the word cloud is counted as an infographic, and the others as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:59.880Z"
+}

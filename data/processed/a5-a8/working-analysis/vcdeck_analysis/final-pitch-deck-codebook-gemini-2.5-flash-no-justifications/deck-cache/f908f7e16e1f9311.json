@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28912,
+  "deck": {
+    "key": "f908f7e16e1f9311",
+    "cohort": "1",
+    "team_id": "48",
+    "team_name": "Wellfine Tech",
+    "version": "A8",
+    "file_title": "[x] - A8_048_Wellfine Tech_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_a8_048_wellfine_tech_090521_1znpgz8ygb8zsuc-zk-wbdulqq9j9cawd.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wellfine Tech",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Wellfine Tech offers proactive monitoring tools for energy management, targeting B2B and B2G customers to address global warming and complex energy demands. Their cloud-based platform provides an affordable, easy-to-use solution with open protocol for device integration and customization without programming skills. The company has validated its market with 20 customers and 3 million devices in the PEA Smart Grid Project. Their business model is a monthly subscription, and they are seeking $200,000 for 18 months, offering 10% convertible preferred shares.",
+    "section_summaries": {
+      "problem": "Existing energy management platforms are expensive, lack data integrity, and offer no easy way to integrate with multiple brands, hindering effective energy management and carbon footprint reduction.",
+      "solution": "Wellfine Tech provides a cloud energy management platform that allows users to monitor and control devices from any brand, offering an all-in-one, easy-to-integrate, and cost-saving solution.",
+      "customer": "The target customers are B2B and B2G entities, including private and public sectors, driven by business requirements and the need to address global warming and complex energy demands.",
+      "market": "The total energy market is valued at $117+ Billion, with Asia's market at $29+ Billion and Thailand's energy market at $40+ Million, indicating a significant opportunity for energy management solutions.",
+      "business_model": "The business model is a monthly subscription, priced at $2 per user/device or $24 per company for 2 users and 10 devices, providing an affordable and scalable solution.",
+      "traction": "Wellfine Tech has achieved market validation with 200+ companies and 20 customers, including a PEA project involving 3,000,000 devices. They have established partnerships with network, utility, and hardware providers, and industrial estates, utilizing direct sales and digital marketing channels.",
+      "competition": "Competitors include Zhong Yi Smart, Acrel (affordable but difficult), IBM Maximo, Oracle, Landis+Gyr, ABB, and Schneider Electric (expensive but easy-to-use). Wellfine Tech positions itself as both affordable and easy-to-use, with competitive advantages in being first to market for Smart Grid projects, understanding local needs, ease of use, and flexible customizable functions.",
+      "team": "The team consists of CMO Jirawit Thanisuwipat (14 years in system integration), CEO Sudsiri Koonpanich (VP of Infrastructure and Service Provider company, MBA), and CTO Jittisak Kullapanich (Expert in network design, platform development, and metering solution).",
+      "financials_ask": "Wellfine Tech is seeking $200,000 for 18 months, with funds allocated to manpower (65%), marketing (10%), cash flow (10%), certificates (5%), and infrastructure development (10%). They offer a 10% convertible preferred share."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 10,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 19,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple product screenshots demonstrating monitoring, automation, and comparison functionalities. It includes a competitive matrix, a fundraising pie chart, and a roadmap timeline. Substantive photos illustrate the problem (old systems), market (wind/solar farms), and team, while decorative stock photos are used for section introductions and backgrounds.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The PEA logo on page 18 was not counted as a photo. Simple diagrams on pages 13 and 14 showing subscription flow were counted as diagram_flow_count. The roadmap on page 20 was also counted as a diagram_flow_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:42.508Z"
+}

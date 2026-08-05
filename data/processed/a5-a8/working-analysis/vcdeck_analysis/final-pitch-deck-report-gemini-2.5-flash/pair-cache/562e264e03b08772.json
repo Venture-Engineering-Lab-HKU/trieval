@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17864,
+  "pair_key": "562e264e03b08772",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement from A5, nearly doubling in page count (14 to 23) and word count (711 to 1505). While the core problem and solution for group travel planning remain consistent, A8 introduces user interview validation and a specific fundraising ask with allocation details. The target customer definition evolved from 'Thai employees aged 20-30' to 'Thai Gen Z/Y group travelers for multi-day trips to upcountry regions,' indicating a more focused market segment. Overall, A8 provides a much more detailed and data-backed presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 deepens the problem statement by adding 'gathering information' and explicitly identifying 'over-planning for unsatisfied situations' as the root cause, which was not present in A5.",
+      "solution": "A8 refines the solution by emphasizing gathering itineraries, matching user preferences, and allowing 'reservation of destinations,' while removing 'earn money by sharing' from the solution description itself.",
+      "customer": "A8 broadens the overall target to 'people around the world' but refines the beachhead market from 'Thai employees aged 20-30' to 'Thai Gen Z/Y individuals' with 'special needs,' traveling for 'more than one day' (vs. 'more than two days'), and specifically for 'upcountry regions.' The persona 'Ice' was removed.",
+      "market": "A8 significantly enhances the market section by providing extensive market sizing data for both the global travel technology market and the Thailand travel and tourism market, a major upgrade from A5's brief, customer-centric market definition.",
+      "business_model": "The core business model remains consistent, with minor rephrasing from 'transactions' to 'bookings' and 'revenue from advertising' to 'advertising for companies promoting their brands.' No substantive change in the model itself.",
+      "traction": "A8 introduces a specific traction strategy, 'Story Makes Money,' a content campaign encouraging social media reviews to earn money and help others plan, which was an empty section in A5.",
+      "competition": "A8 adds a detailed competitive analysis, listing specific players like Polarsteps, Wanderlog, and Klook, and positioning Mooz for 'less planning time and high user customization power,' a section that was empty in A5.",
+      "team": "The team members and their roles remain identical, with only minor capitalization differences and the addition of 'each bringing relevant experience' in A8.",
+      "financials_ask": "A8 adds a specific fundraising ask of 8,932,000 Baht for 2023 and details its allocation (85% hiring, 12% marketing, 3% server costs), which was not present in A5."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, adding a comparison matrix (1) and more charts/graphs (2 vs 1), and introducing diagrams/flows (3). While screenshots remained constant, photos decreased (6 vs 8), and decorative photos were removed. Infographics slightly decreased (2 vs 3). The deck became much more visually heavy (17 vs 8 pages) and also introduced text-heavy pages (6 vs 0), indicating a more balanced and detailed presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Refinement of target customer segment (Gen Z/Y, upcountry, 1 day vs 2 days)",
+      "Addition of specific fundraising ask and allocation details",
+      "Introduction of market sizing data and competitive analysis"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:23.417Z"
+}

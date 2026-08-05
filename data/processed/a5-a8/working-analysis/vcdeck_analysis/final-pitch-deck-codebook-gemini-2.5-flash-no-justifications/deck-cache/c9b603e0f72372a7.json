@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30510,
+  "deck": {
+    "key": "c9b603e0f72372a7",
+    "cohort": "4",
+    "team_id": "28",
+    "team_name": "Link Together",
+    "version": "A8",
+    "file_title": "A8_028_Link Together_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_028_link_together_103123_1d140ilbizzbhdjoxldezj30eqh6nazzc.pdf",
+    "page_count": "34",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Kru Buddy",
+    "version": "A8",
+    "page_count_observed": 34,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Kru Buddy is an AI-powered web application designed to help Thai educators manage their overwhelming workload by automating lesson planning and providing AI-powered teaching assistance. The solution offers customizable lesson plans, integrates with popular tools, and works offline. It targets primary school teachers in urban areas with a freemium model and school licensing. The team comprises a CEO, COO, and CTO with expertise in AI, UX/UI, design, and development, all having won hackfests. The roadmap includes market penetration, expansion into adjacent markets, and geographical scaling, supported by a community-based website and a fundraising strategy.",
+    "section_summaries": {
+      "problem": "Thai educators face an overwhelming workload, with 95% considering it a significant issue, leading to less time for teaching and student interaction. Many small schools also lack sufficient teachers for all classrooms.",
+      "solution": "Kru Buddy is an AI-powered web application that automates lesson preparation, suggests lesson plan ideas, and provides AI-powered teacher assistant support. It allows teachers to prepare lessons anytime, anywhere, even offline, reducing workload from hours to minutes and personalizing content for diverse student needs.",
+      "customer": "The primary target customers are primary school teachers in urban areas who want to enhance teaching efficacy and reduce workload. Personas include early career, experienced, and special education teachers, each with specific goals for simplifying planning, discovering resources, and creating inclusive environments.",
+      "market": "The beachhead market is primary school teachers in urban areas. The Total Addressable Market (TAM) for primary school teachers in urban areas is calculated at $10,891,700, based on 1/3 of 326,752 primary school teachers paying $100/year. A market segmentation matrix also explores secondary schools, higher education, private tutoring, online education platforms, and corporate training programs.",
+      "business_model": "Kru Buddy operates on a freemium model, offering a free basic version with limited tokens and a premium subscription at 99 baht/month or $100/year for more features and tokens. It also offers school licensing options. Channels to customers include online marketing, partnerships with educational institutions, referral programs, and direct sales.",
+      "traction": "The go-to-market strategy involves a community-based website where teachers can share resources, learn, and offer feedback. The roadmap outlines market penetration and product refinement in year one, expansion and diversification in year two, and scaling and consolidation in year three, including geographical expansion and strategic partnerships.",
+      "competition": "Competitors include Liveworksheets (manual/time demanding, online only) and Canva (automatic/fast results, online only). Kru Buddy differentiates itself by offering automatic/fast results and supporting both online and offline use.",
+      "team": "The team consists of Thirathat Thongkaew (CEO, Designer, Frontend), Rinrada Thepkaew (COO, UX/UI), and Kanawat Vilasri (CTO, AI, Data, Developer). All members have won the Botnoi Hackfest in Education and bring diverse expertise in product development, user acquisition, and customer retention.",
+      "financials_ask": "The fundraising strategy includes grant applications, crowdfunding campaigns, pitching to investors, and transparent reporting. The Total Addressable Market (TAM) is calculated at $10,891,700 for primary school teachers in urban areas. No specific ask amount is stated."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 0,
+      "screenshot_count": 10,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 22,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck heavily utilizes product screenshots to demonstrate the AI-powered lesson planning, idea cards, and assistant features. Several photos depict classrooms, teachers, and students, providing context for the problem and customer personas. Data tables and comparison matrices are used to present market segmentation and TAM calculations. Pricing and feature cards clearly outline the freemium business model.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The market segmentation matrix on page 20 and the primary/secondary school comparison on page 19 were counted as comparison matrices due to their structured comparison of segments across multiple criteria, in addition to being data tables. The social media post on page 3 was counted as a photo due to its primary visual content being a photograph."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:07.748Z"
+}

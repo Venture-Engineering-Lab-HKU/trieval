@@ -1,0 +1,450 @@
+Data Analytics report
+AI vs Human Pitch-Deck Evaluation
+Detailed manager-facing comparison of AI and human pitch-deck evaluation, including
+classification accuracy, score behavior, review pace, sequential-bias research, and
+operating recommendations.
+Aug 3, 2026, 4:52 PM
+UTC
+Executive Summary
+AI was substantially more accurate on the A5/A8 prediction task. It correctly identified the later deck on
+126/162 pairs ( 77.8% 59.9% 17.9%
+), versus 97/162 ( ) for the human review: a paired advantage of points
+and additional correct decisions (exact McNemar p < ).
+29 0.001
+Fast human review is a credible explanation for some missed evidence, but it is not proven as the
+cause. The median interval between consecutive human pair completions was 28 85.9%
+sec, and were
+completed within two minutes. These timestamps are a pace proxy, not direct reading-time telemetry.
+Prior-score influence is scientifically plausible, yet this dataset does not show greater human score
+clustering. Human scores for the first three traits stayed within one point on 60.5%
+of decks; independently
+generated AI scores did so on 95.1%
+. The human sequence therefore cannot be diagnosed as anchoring
+from score proximity alone.
+Use AI for chronology classification, not as an unquestioned replacement for human rubric scoring. AI
+rubric scores were heavily centered on 4
+and had weak deck-level agreement with the human scores, even
+though the isolated AI classifier was more accurate.
+Source: Detailed headline comparison
+Table: detailed_headline
+AI accuracy
+77.8%
+Correct identification of the true
+A8 deck across all 162 official
+pairs.
+vs human
++17.9%
+Source: Detailed headline
+comparison
+Table: detailed_headline
+Human accuracy
+59.9%
+Human classification accuracy on
+the same official pairs.
+Source: Detailed headline
+comparison
+Table: detailed_headline
+Median completion interval,
+sec
+28.3
+Median interval between
+consecutive human pair-
+completion timestamps within
+active sessions.
+Within 2 minutes
+85.9%
+Source: Detailed headline
+comparison
+Table: detailed_headline
+What was compared
+The study covered 162 blind pairs and 324 17decks. Both evaluators scored four – dimensions—informational,
+logical, presentational, and overall—and selected which deck was the later A8 submission. The AI used GPT-5.6
+
+--- PAGE BREAK ---
+
+Terra at medium reasoning. Each of its 1,296 162
+rubric tasks ran independently; the separate threads with no access to rubric scores or ground truth. All 6,680
+renderings, with extracted text when available.
+A5/A8 decisions ran in
+pages were supplied as ordered
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+AI produced 29 more correct A8 decisions
+AI accuracy was 77.8% 59.9%
+, compared with for the human reviewer. The paired advantage was statistically
+strong and was not created by comparing different decks: both evaluators judged the same 162
+pairs. The
+practical conclusion is narrower than “AI is better at evaluation”: it is better in this run at the binary chronology
+prediction.
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+A5/A8 classification accuracy
+Source: Classification accuracy comparison
+Table: accuracy
+AI — GPT-5.6 Terra
+77.8%
+Human reviewer
+59.9%
+0% 20% 40% 60% 80%
+Accuracy
+Most of the performance gap came from AI-only wins
+Both evaluators were correct on both missed 24 41 -12
+. This -to merely echoing it.
+85 41 12
+pairs. AI alone was correct on , while the human alone was correct on ;
+imbalance shows that AI added information beyond the human review rather than
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+
+--- PAGE BREAK ---
+
+Paired correctness outcomes
+Source: Paired correctness outcomes
+Table: paired_outcomes
+Both correct
+85
+AI correct; human incorrect
+41
+Human correct; AI incorrect
+12
+Both incorrect
+24
+0 25 50 75 100
+Pairs
+The human review showed a slot asymmetry
+When X was the true A8 deck, AI was correct on 69/85, or 81.2% 54.1%
+; the human was correct on 46/85, or .
+When Y was A8, the gap narrowed to 74.0% 66.2%
+versus . This suggests a possible comparison-order or slot-
+preference effect worth randomizing in the next study.
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+Accuracy by the true A8 deck slot
+Source: Accuracy by true A8 deck slot
+Table: slot_accuracy
+100%
+81.2%
+74%
+75%
+66.2%
+Accuracy
+54.1%
+50%
+25%
+0%
+A8 was deck X A8 was deck Y
+True A8 slot
+AI Human
+
+--- PAGE BREAK ---
+
+Why AI likely performed better
+Three mechanisms are supported by the workflow and observed data. First, the final AI prediction was isolated
+from all earlier rubric scores, so a 4 or 5 could not mechanically anchor the A5/A8 choice. Second, the AI received
+every page in presentation order and generated explicit evidence for both decks before choosing; this favors
+systematic retrieval when slides contain direct wave, cohort, milestone, traction, f
+unding, or timeline signals. Third,
+AI confidence was meaningf
+ully calibrated: confidence 5 was correct on 48/50 pairs (96.0%).
+A fourth mechanism—human speed—is plausible but observational. The reviewer reports that some decks
+were read very quickly and that explicit numbers could be missed. The completion timestamps support unusually
+rapid throughput, but this study did not record active reading time, page views, interruptions, or attention. The
+accuracy difference therefore establishes the outcome, not a single cause.
+Most human pair completions were very close together
+Among within-session intervals, the median time between pair completions was sec; were at
+156 28 85.9%
+most two minutes and 98.1% 60.4% 2 63.2%
+were at most five minutes. Accuracy was in the ≤-minute group and
+in the 25 19
+–-minute group, but the slower group contained only observations. The timestamps show pace, not
+causal speed effects.
+Source: Human and AI score-sequence diagnostics
+File: score-sequence-analysis.json
+Human pair completions by pace interval
+Source: Human pair-completion pace proxy
+Table: human_pace
+2 minutes or less
+134
+Over 2 to 5 minutes
+19
+Over 5 to 10 minutes
+0
+Over 10 to 30 minutes
+3
+0 40 80 120 160
+Pairs
+Research supports a speed–coverage trade-off in complex review
+A complex-choice experiment by Weenig and Maarleveld (2002) found that time constraints led people to screen
+on fewer attributes and retain fewer alternatives, with moderately important information especially likely to be
+
+--- PAGE BREAK ---
+
+dropped. Maule, Hockey, and Bdzola (2000) likewise showed that deadlines changed information-processing
+strategies, anxiety, and choices, while emphasizing that effects depend on task structure.
+Relevance here: rapid deck review can plausibly miss a small chronology marker or underweight one content
+dimension. Limit: these studies did not evaluate pitch decks, and the current review did not experimentally assign
+time pressure.
+AI confidence was more decision-usef
+ul
+AI accuracy increased from at confidence to at confidence and at confidence .
+56.4% 3 77.8% 4 96.0% 5
+Human accuracy was not monotonic across levels – and reached 14 80.0% 5
+at confidence . Confidence is still self-
+reported and must be calibrated on f
+uture samples, but AI confidence already provides a usef
+ul triage signal.
+Source: Human and AI score-sequence diagnostics
+File: score-sequence-analysis.json
+O
+bserved accuracy by confidence level
+Source: AI and human confidence calibration
+Table: confidence_both
+100%
+96%
+80%
+77.8%
+75%
+O
+bserved accuracy
+60%
+54.5%
+50%
+56.4%
+48.5% 46.9%
+25%
+0%
+0%
+1 2 3 4 5
+Confidence level
+Human AI
+Prior-score influence is real in research, but not inevitable
+Bellé, Cantarelli, and Belardinelli (2017) ran two field experiments with 600 public-sector managers and
+employees. High versus low anchors shifted ratings, and stronger performance on one dimension raised
+ratings on another—direct evidence of anchoring and halo in multi-dimensional appraisal.
+Pegors et al. (2015) separated the prior stimulus from the prior numeric response across three experiments.
+Current ratings assimilated slightly toward the previous response, even across different judgment types.
+Zhao et al. (2017) analyzed operational essay scoring by 88 raters and found assimilation toward recent
+scores; more experienced raters were less susceptible.
+The GMAC/ACT Analytic R
+ubric Study (2006) found no statistically significant difference between assigning
+four trained-rater domain scores after one reading and scoring each domain in separate readings on its 150-
+essay Stage 1 sample.
+
+--- PAGE BREAK ---
+
+Conclusion: showing or remembering a previous score can affect a later rating, but the size and even direction
+depend on task, training, and design. It should be treated as a testable risk—not assumed from neighboring scores
+alone.
+This run does not show extra human score clustering
+For the first three rubric dimensions, adjacent human scores matched exactly 27.6%
+of the time and were within
+one point 85.3% 61.4% 98.8%
+of the time. The corresponding AI rates were higher: exact and within one. Across
+whole decks, all three human trait scores were identical on 7.1% 36.1%
+of decks, versus for AI.
+Because every AI dimension was generated in an independent task, AI's stronger clustering cannot be caused by
+seeing its previous score. The observed similarity is therefore compatible with shared perceptions of overall deck
+quality, rubric overlap, or score-range restriction. Human adjacent-score correlation was higher ( 0.60 0.43
+versus ),
+but correlation alone cannot separate genuine cross-dimension quality from carryover.
+Source: Human and AI score-sequence diagnostics
+File: score-sequence-analysis.json
+Similarity among the first three rubric scores
+Source: Within-deck score-proximity diagnostics
+Table: score_proximity
+98.8%
+100%
+95.1%
+85.3%
+75%
+61.4%
+60.5%
+Share
+50%
+25%
+0%
+36.1%
+27.6%
+7.1%
+Adjacent scores equal Adjacent scores within 1 Three traits all equal Three traits within 1
+Proximity indicator
+Human AI
+AI scores were much more compressed around
+4
+AI assigned score 4 to 842/1296 rubric judgments ( 65.0% 26.7%
+), compared with 346/1296 ( ) for the human.
+AI used scores – and never assigned ; the human used the f
+16 7 17
+ull – range. The AI score standard deviation was
+0.65 1.26
+, roughly half the human value of .
+This is a central-tendency or range-restriction concern. Better A5/A8 classification does not mean the AI's
+absolute 17
+– rubric scores are more valid or more discriminating.
+Source: Human and AI score-sequence diagnostics
+
+--- PAGE BREAK ---
+
+File: score-sequence-analysis.json
+Distribution of all rubric scores
+Source: R
+ubric score distributions
+Table: score_distribution
+80%
+65%
+60%
+Share of scores
+40%
+35.4%
+26.7%
+19.9%
+18.1%
+20%
+13.2%
+9.6%
+3% 4.8%
+0.2% 0.8%
+2.5%
+0.9% 0%
+0%
+1 2 3 4 5 6 7
+R
+ubric score
+Human AI
+Human comparison choices tracked the human rubric scores more closely
+The human selected the deck with the higher mean rubric score on 72.2% 40.1%
+of pairs, versus for AI. For AI,
+this gap is expected because classification was deliberately isolated from rubric scores. For the human, the
+relationship could be valid holistic consistency or score anchoring; the current design cannot distinguish those
+explanations.
+Source: Human and AI score-sequence diagnostics
+File: score-sequence-analysis.json
+Relationship between classification and rubric scores
+Source: Relationship between scores and A8 selection
+Table: selection_link
+Evaluator Higher score Score tieLower score
+AI
+40.1% 31.5% 28.4%
+Human
+72.2% 16.7% 11.1%
+AI and human rubric scores are not interchangeable
+Across informational, logical, presentational, and overall dimensions, exact agreement was only 25.6% 28.7%
+– .
+Pearson correlations ranged from 0.20 to 0.38. Presentation means were nearly identical, but the AI averaged
+lower on informational, logical, and overall scores. Classification and rubric scoring should therefore be governed
+as separate outputs.
+
+--- PAGE BREAK ---
+
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+Mean rubric score by dimension and evaluator
+Source: Mean rubric scores
+Table: mean_scores
+6
+4.5
+4.93
+4.5
+4.26 4.12 4.16
+Mean score (1–7)
+4.18 4.42
+3.71
+3
+1.5
+0
+InformationalLogical Presentational Overall
+Dimension
+AI Human
+R
+ubric score alignment
+Source: R
+ubric score alignment
+Table: score_alignment
+Dimension AI mean Human meanMean absolute gap Exact agreement Pearson r
+Informational
+4.26 4.93 1.07 25.6% 0.22
+Logical
+4.12 4.5 0.93 27.8% 0.21
+Overall
+3.71 4.42 1.07 28.7% 0.2
+Presentational
+4.16 4.18 1.1 25.9% 0.38
+The AI workflow was operationally consistent
+All 1,458 tasks completed on the first attempt with zero failures in 37.9 minutes at concurrency 20
+. The classifier
+phase was slower than a rubric task because each classifier compared two complete decks, but parallel execution
+kept the f
+ull study under 40 minutes.
+Source: Validated f
+ull-study metrics
+File:
+validated-study-metrics.json
+
+--- PAGE BREAK ---
+
+Task latency by phase
+Source: Task latency summary
+Table: latency
+Task type TasksMean, secMedian, sec P95, secMaximum, sec
+A5/A8 classification
+162 57.58 24.72 155.69 272.18
+All tasks
+1,458 26.19 17.3 98.14 272.18
+R
+ubric review
+1,296 22.26 16.76 52.78 186.61
+Recommended next steps
+Keep the A5/A8 classifier isolated. Do not expose it to rubric scores, previous pair decisions, or ground
+truth. Preserve one independent thread per decision.
+Use confidence-based review. Accept or lightly review confidence-5 AI decisions; route confidence 1–3 to
+mandatory adjudication and evaluate the preferred threshold for confidence 4.
+Reduce human sequential influence by design. Hide earlier numeric scores while the next rubric is being
+judged, require page-level evidence before revealing the scale, randomize rubric order across reviewers, and
+include short breaks.
+Capture actual review
+behavior. Record rubric-level start/end times, pages opened, time per page, score
+edits, and order. Completion timestamps alone are insu
+fficient.
+Add a second human reviewer. This is necessary to estimate human inter-rater reliability and distinguish
+one reviewer's habits from systematic human behavior.
+Address AI score compression. Add rubric-specific anchor examples across the f
+ull 1–7 range, audit score
+distributions by dimension, and test whether independent model repetitions improve discrimination without
+reducing classification accuracy.
+R
+un a crossed variance study. Use at least two models, two prompt variants, the intended persona
+conditions, and 3–5 repetitions per cell so model, prompt, persona, stochastic, deck, and rater variance can
+be separated.
+Further questions
+Do pairs with explicit cohort, wave, date, or milestone labels account for most of the AI-only wins? Code
+these markers and compare accuracy by evidence type.
+Does hiding previous human scores reduce adjacent-score dependence without lowering legitimate cross-
+dimension consistency?
+Would a minimum evidence requirement improve human accuracy more than a minimum time requirement?
+
+--- PAGE BREAK ---
+
+Can AI score-range compression be corrected without making scores noisier or reducing the 77.8%
+classification result?
+How much of the remaining disagreement is true ambiguity rather than reviewer error?
+Caveats and assumptions
+The study compares one AI configuration with one human reviewer. It does not estimate population-wide “AI
+versus human” performance.
+Human completion intervals are a pace proxy, not active reading time; the first pair in each session and gaps
+over 30 minutes are excluded.
+Score proximity, correlation, and selection-score consistency are descriptive. They cannot identify
+anchoring, halo, fatigue, or causality without randomized exposure or repeated reviewers.
+The official A5/A8 key is objective for classification, but the four 1–7 rubric scores have no single objective
+ground truth. Agreement is not the same as accuracy.
+AI confidence is self-reported and calibrated on only 162 pairs.
+Eight decks lacked machine-readable text; all pages were still supplied as rendered images.

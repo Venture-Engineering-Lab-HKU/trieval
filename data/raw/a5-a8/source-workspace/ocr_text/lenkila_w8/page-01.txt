@@ -1,0 +1,58 @@
+Lenkila’s executive summary
+Problem statement
+
+Sport stadiums in Thailand always faced poor asset maximizing utilization and insurance of
+income for stadiums providers use, and sports enthusiasts desire instant booking using technology to
+maximize demand. Therefore, another purpose was to offer an opportunity to match the demand and
+sports facility by enthusiasts.
+
+Normally, stadiums used an inefficient ‘pitch hire’ timeslot management method, limiting their
+strategies to maximize their assets. They received reservations through phone calls and walk-in, with
+some stadiums implementing limited individual online systems to serve customers. Also, they did not
+require pre-booking payment due to their technology readiness, which put them at risk when
+customers did not show up. At the same time, sports enthusiasts did not have a central data pool to
+access and compare stadium conditions, qualities, and prices. Moreover, each type of sport had
+different backgrounds and requirements. Overall, there was a gap between the facilities and
+consumers.
+
+Sports stadiums are struggling with a lack of new customers and regular customers from
+COVID situation. The pandemic caused the problem to be more evident than before. For the stadium
+owner, it was reported that there was an issue regarding the efficiency of facility usage. Usually,
+stadiums open from 12.00 pm to 12.00 am, while the peak time was 6 hours from 18.00 pm to 12.00
+am. Thus, they still have to face a 10% rate of cancellation with no down payment with government
+lock-down policy they tend to suffer more.
+
+Sports enthusiasts, they have struggled with the methods of the reservation channel and the
+number of participants - How do they know the available time slot from stadiums? How are they sure
+that they have enough participants to join the sessions?
+
+Sport managers tend to find new stadiums near their place and at the cheapest cost as they
+will gain revenue from organizing events, which their challenge is to find players. Hence, we can bring
+both Sports enthusiasts and Sport managers together to solve this gap.
+
+Target customers
+
+The business had two sides of customers - sports stadiums and sports players. To be viable,
+the business must have both sides on board. The casual-influencer football enthusiasts are the target
+beachhead regarding the user side, leading to the “managers”, a customer role in the current stage.
+“Managers” are both facility providers and players on one side, which means the value propositions
+from both segments must be served for managers. As a provider, they require more revenue through
+the number of participants, while they would like to ensure experience from their activities as a
+customer.
+
+Lenkila’s Solution
+
+Lenkila is a marketplace for sports enthusiasts who are looking for an activity or a place to
+play sports. Our platform, as an agency model, not only guarantees that users will have a sports
+group to play with by clicking on our app, but also creates an opportunity to increase the revenue for
+sports facilities. As a multi-sided platform, the business has business customers and ordinary
+customers. Therefore, there are two sets of these separations; the stadiums and sports enthusiasts
+require two beachhead targets from each segment. As a result, the business came up with a platform
+that connects sports stadiums and sports enthusiasts. In addition, the business has developed a
+mobile application to guarantee the experience of playing sports for sports players and a web
+application for facilities to ensure more revenue. With the COVID situation, we have developed
+another web-based for managers by duplicating some stadium web-based features and linking to the
+mobile application. The main feature is the same as stadiums’. It allows managers to create an event
+and set the prices for each ticket such as solo price, duo price, and team price, which are different
+compared with stadiums’. Developing this feature aims to increase the number of events on the app
+from users and managers.

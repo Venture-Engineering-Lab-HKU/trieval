@@ -1,0 +1,543 @@
+2
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT SUMMARY
+Introduction of the product 
+Personal Deeptech Supervisor Beyond LLM (QSup) is an augmented intelligence+agentic AI
+platform that delivers scientifically reliable guidance and training in deeptech based abilities
+such as in the field of quantum technologies, machine learning, practical engineering and
+applied mathematics. It combines expert-designed content, quantum TCAD integration,
+cognitive pedagogy and hallucination-minimizing mechanisms to support students,
+educators, and professionals with accurate, personalized and efficient learning experience,
+and higher-order thinking and problem-solving skill.
+- What is the product?
+ANS: A deeptech AI “supervisor” that delivers low‑hallucination, scientifically rigorous guidance and advanced pedagogy training for quantum
+technologies, advanced physics, and, later, physics‑based engineering problems.
+- Who are the target customers?
+ANS: Universities and schools teaching physics/engineering, professional and vocational training providers, and deeptech companies that need
+scalable, high‑quality technical training.
+- What is the problem we are trying to solve?
+ANS: Generic LLMs are unreliable for serious technical learning, and expert human supervisors are scarce and expensive; learners need accurate,
+verifiable, personalized guidance in quantum and physics‑intensive domains; on the other hands lower cognitive skill such as remembering
+general knowledge is becoming less helpful for employment and workplace.
+
+3
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT BACKGROUND
+Higher order thinking, which is one of the focus of our company are crucial
+for everyone in the rise of genAI age in which the LLM capabilities is
+improving everydays. Layoff waves is hitting many industries, in particular
+for people with lower cognitive skills.
+In terms of STEAM education, precise scientific,
+logical  and physic based knowledge can easily
+accompany with hallucination.
+On the other hand, in particular,
+quantum technologies  which is the
+game changing and major
+breakthrough for this century is
+in fact, quantum talents is way less
+than what is needed by the market.
+
+4
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PERSONAL DEEPTECH SUPERVISOR BEYOND LLM
+(QSUP)
+Target secondary school, Universities, and private companies
+Teaching staff
+Human(Augme
+nted
+intelligence)/
+agentic AI
+(human-free)
+GenAI
+enhanced
+Teaching
+assistant +
+supporting
+platform and
+materials for
+L&T
+On-demand
+Real Deeptech
+Professional
+(Human Being)
+as consultant
+
+5
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES
+•
+How can the product solve market problem / fulfill market needs?
+It provides a reliable, low‑hallucination AI supervisor for quantum and physics‑intensive engineering domains, delivering personalized,
+pedagogy‑aware guidance and training where human experts are scarce. Institutions and companies can gain scalable, high‑quality training
+without sacrificing scientific rigor.
+•
+What are the technologies involved?
+•
+A hybrid architecture combining advanced generative AI models and prompt engineering, curated physics/engineering knowledge bases,
+retrieval‑augmented generation, numerical and symbolic solvers, and learning‑analytics components to adapt explanations and difficulty to
+each learner.
+•
+Neuroimaging technology for monitoring the brain of advanced users during learning for customizing the learning and teaching activities.
+•
+What is the Innovativeness?
+Unlike generic AI tutors, our system is domain‑specialized, verification‑driven, and cognitive pedagogy‑guided: it aims for near‑zero hallucination
+in scientific reasoning, integrates with professional quantum/engineering tools, and scales from quantum technologies to broader deeptech and
+lifelong education.
+
+6
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH AND DEVELOPMENT CONTENT
+•
+K.T. Cheung brings over a decade of research, development, and teaching experience
+across computational, experimental, and instrumentation aspects of quantum
+technologies. He has contributed to the design of quantum devices, advanced quantum
+control algorithms, and precision calibration methods for quantum computers. He has
+also obtained relevant certificate in the field of AI.
+•
+have led and engaged in the invention of bench-sized quantum entanglement generating
+device
+•
+Fast algorithm for study transient current in quantum devices
+•
+What is your R&D plan for the coming 12 months?
+•
+Initial trial on EEG over general learning activities
+•
+Develop Agentic-AI for teaching assistant
+•
+Testing and develop EEG device enhanced learning toolkit with the existing quantum
+QTCAD software
+
+7
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES
+Leading industry-adopted commercial quantum TCAD software
+for designing quantum computer chips, supported by our partner
+
+8
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+COMPETITOR ANALYSIS
+Feature / Problem SolvedQsup
+IBM Quantum Composer
+(Education Platform)
+SpinQ Gemini (Educational
+Quantum
+Hardware/Software)
+Qiskit Textbook (Open-
+Source Quantum Learning)
+Real-time brain-state
+adaptation
+(EEG/hyperscanning for
+cognitive load & "aha"
+moments)
+ (Proprietary AI)✓ (Static tutorials only)✗
+ (Basic simulations; no ✗
+neuro-feedback)
+ (Interactive but no real-✗
+time bio-adaptation)
+Integrates with any
+commercial quantum TCAD
+(e.g., Nextnano, Silvaco)
+ (Plug-and-play overlay)✓ (IBM hardware-specific)✗
+ (Proprietary Gemini ✗
+ecosystem)
+Partial (Open-source; limited
+TCAD ties)
+Personalized learning
+enhancement (adapts
+simulations/tutorials in
+real-time)
+ (Monitors conceptual ✓
+grasp)
+Partial (Guided circuits; no
+personalization)
+Partial (Hands-on demos;
+fixed difficulty)
+Partial (Self-paced modules;
+no adaptive AI)
+Supports high fidelity and
+fault-tolerant quantum
+design
+(Our collaborator ✓
+technologies has been
+adopted to one of the
+highest fidelity quantum
+computer)
+ (Circuit builder up to 100+ ✓
+qubits)
+Partial (3-qubit focus for
+education)
+ (Algorithm simulations)✓
+Validated outcomes (e.g.,
+skill acceleration metrics)
+ estimated 5 x acceleration ✓
+from previous experience
+Partial (User surveys; no
+quantified speed-up)
+Partial (Classroom pilots;
+anecdotal)
+Partial (Community
+benchmarks; no bio-data)
+Target: Education +
+Professional Design
+(quantum chips/devices)
+ (Dual-use: learners & ✓
+engineers)
+ (Primarily education)✓ (Education-heavy)✓ (Open education)✓
+Annual Pricing (per
+user/seat)
+TBC
+Free–HK$120,000 (Cloud
+access tiers)
+(Hardware bundled) Higher
+than Quantum
+NeuroDesigner
+Free (Open-source)
+
+9
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+)Competitor
+ ( Freeware)
+)Competitor
+ ( paidware)
+PERCEPTUAL MAPPING
+Lower PriceHigher Price
+Lower Quality
+Higher Quality
+QSup
+Assistant
+(Exampl
+e)
+QSup Edu
+QSup
+Enterprise
+
+10
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+SALES AND MARKETING PLAN
+Target customers and target end-users
+QSup AssistantQsup EduQsup EnterpriseQTCAD EduQTCAD
+What are
+ included
+Personal
+Learning
+assistant for
+effective
+learning over
+higher order
+skill in the upper
+Bloom's
+Taxonomy
+Personal
+Deeptech
+Supervisor for
+Teacher and
+Students
+Agentic AI with
+quantum-enhanced key
+encryption over private
+databased and Bundled
+with QTCAD
+Quantum
+solvers and
+multi-qubit
+sandbox
+with
+tutorials
+with
+limitation
+Full commercial license for single users or
+research groups/R&D teams
+No device design limitations
+Advanced technical support
+Target Customer
+Individual
+learners
+Secondary School,
+Universities
+Private Companies
+Secondary
+School,
+Universities
+Research group in Universities  and Private
+high-tech companies
+Target End-Users
+Individual
+learners
+Teacher &
+Student
+C-level Executives, 
+Employees in R&D
+department 
+Teacher &
+Student
+Deeptech Researchers
+
+11
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+SALES AND MARKETING PLAN
+•
+what is the potential market size?
+- it is possible expand overall sells for QSUP and QTCAD in Asian region with an estimated
+service obtainable market of 150~300 k USD for the 1
+st
+ year, multiplies by 4 times for the 2
+nd
+ –
+3
+rd
+ year as the QSUP and QTCAD become more mature,  with a potential 126.8 million USD
+total addressable market cover regions mainly from Mainland China, HKSAR and Taiwan.
+•
+What are the marketing channels?
+-
+Existing connections with local high schools and universities and United Nation associated
+organization around Asia
+-
+New marketing channels through invited speech at Universities or other events.
+-
+Collaborator of Nanoacademics
+-
+Connection with varies industries from past experience
+The sale and marketing expansion will be done continuously through specific attraction offers
+(e.g. Money-back scheme), downsell offers, upsell offers, and continuity offers.
+
+12
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL
+-Selling Online and Offline Quantum Courses
+--Reselling of Nanoacademic QTCAD software (Contract has been signed to authorized the
+selling in Mainland China, Taiwan and Hong Kong), a reasonable percentage will be the
+profit for Hbark Quantum Technologies. This include educational and commercial version.
+-Free one-month trial over Qsup  for any invited user, it can be bundle with
+Nanoacademic QTCAD.
+-
+Yearly licence with Personal Deeptech Supervisor will be charged annually. Yearly
+upgrade over software platform. The overall pricing will be lower than buying a
+quantum computer
+-
+3 type of license offer with 3 prices: Highschool license, universities license, and
+government and enterprise license for QTCAD
+-
+ User can choose to upgrade the license with additional features and support for
+upselling.
+.
+
+13
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT SCHEDULE
+Next 12 months plan on Business development, Finance & Technology Development
+Q1Q2Q3Q4
+Business Development
+Plan
+Invited quantum education
+and QTCAD Speech over
+EdUHK
+at 9
+th
+ Jan 2025
+Maket expansion for QTCAD
+Collaboration with HKAGE
+over quantum design
+course
+Maket expansion for QTCAD
+Additional quantum course
+over different universities
+for promotion
+Lauch small scale trial of
+Personal Deeptech
+Supervisor
+With selected users with
+free trial
+Product launched and
+marketing of the product
+promoting Personal
+Deeptech Supervisor to
+existing QTCAD user and
+new user
+Technology
+Development
+EEG configuration and testing
+Agentic-AI teaching assistant
+with QTCAD
+Product development of
+Personal Deeptech
+Supervisor
+With simple EEG
+EEG aided quantum education
+experiment with research from
+the university
+Quantum simulation of EEG
+signal and data collection
+Product development of
+Personal Deeptech
+Supervisor with and without
+quantum enhancement
+Optimizing Personal
+Deeptech Supervisor model
+based on user feedback
+through PDCA cycles
+Additional product
+development of Personal
+Deeptech Supervisor with
+quantum enhancement
+Enhance user experience and
+product stabilities through
+PDCA cycles
+Finance Planning
+&
+Others
+Bank account opening
+Invite partnership for
+quantum education
+Online payment gateway
+implemented
+IP and patent registration for
+Personal Deeptech
+Supervisor
+Invite partnership for
+quantum education
+Addition and patent
+registration for Personal
+Deeptech Supervisor
+Explore external additional
+funding for further company
+development
+Fund rising for further
+technical  development over
+more immersive and effective
+learning experience
+
+14
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+TEAM
+    Founder : Dr King Tai CHEUNG (Director and CEO of Hbark)
+Quantum Physicist, Educator, Engineer, Agentic AI
+Developer & Repeat Founder
+-UN SDGs Distinguished Sustainability Impact Lecturer for Quantum   ‑
+Computing and HKAGE course lecturer
+-Former Quantum Computing Specialist & Assistant CEO of SpinQ
+Technology,
+-Former Quantum Algorithm Library Engineer of Peng Cheng
+Laboratory
+- Experienced in maintained daily business operations, led
+international marketing expansion in mainland China, Taiwan,
+Japan and Philippines regions in private companies
+-over a decade of R&D and teaching experience across various
+aspects of quantum technologies, led over 30 quantum projects
+-has shared industry insights at international forums alongside leaders
+from IBM, IQM, Quantinuum, and Intel;
+-has been invited by the Hong Kong Education Bureau, HKPC and
+United Nations and some universities, among the earliest lecturers to
+deliver formal quantum computing training in HK
+-Specialization in AI topics such as agentic AI, RAG etc, from
+OxfordDuke University, Vanderbilt Univerisity etc through online
+courses.
+Management
+K.T. Cheung
+R&D Team
+Ricky Ng, K.T.
+Cheung
+Lecturer Team
+Ricky Ng, K.T.
+Cheung
+
+15
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+TEAM
+Team member : Prof. Wai Hin NG Ricky (Quantum
+mathematician and Lead Lecturer of Hbark)
+Quantum Mathematician, Educator, Researcher
+-
+Professor at Seneca Polytechnic
+-
+Mathematics Coordinator and Teacher at Meritus Academy
+-
+Google Data Analytics Professional
+-     Former Assistant Research Scientist in Peng Cheng Laboratory, in
+teams on quantum algorithm, quantum error correction, and secure
+quantum communication
+-Teach math courses for Bachelor programs and high-school students
+-Taught for several business diploma programs at School of Human
+ Resources and Global Business and School of Management and
+Entrepreneurship
+-Ph.D. in Mathematics
+Management
+K.T. Cheung
+R&D Team
+Ricky Ng, K.T.
+Cheung
+Lecturer Team
+Ricky Ng, K.T.
+Cheung
+
+16
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+TEAM
+•
+Any investors / partners involved in your project?
+ Leading industry-adopted commercial quantum TCAD software development company
+Nanoacademic Technologies Inc. is our strategic partner.
+Advisors
+Dr. Félix Beaudoin
+CEO of Nanoacademic &
+Major developer of QTCAD
+Expert in quantum
+technologies &
+ Quantum tcad software
+Advisors
+Prof. HU, Chen
+Assistant professor in CUHK
+Expert in Atomistic ab initio
+calculations &
+low-dimensional quantum materials
+and nanodevices
+Advisors
+Dr. Walter Li
+Physicist, Hospital Authority
+Medical Physicist

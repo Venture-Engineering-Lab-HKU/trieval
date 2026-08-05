@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15620,
+  "pair_key": "d5469e72b3dbfb30",
+  "analysis": {
+    "overall_change_summary": "Artmosphere's pitch deck expanded from 19 pages in A5 to 24 pages in A8, with the word count increasing from 1,100 to 1,800 words. The target market was redefined from a 188.4 million THB segment to a larger 453 million Baht target market. The business model diversified from simple subscriptions to include customized corporate pricing, law firm commissions, and API renting fees. The funding ask transitioned from a single 1.5 million THB investment to a two-stage request of 1.6 million THB for a seed round and 5 million THB for a Pre-Series A round, both targeted from government grants. Additionally, the team size was reduced by one member, and a previously empty competition section was populated with specific competitors.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from specific metrics (248 companies, 100k artists) to a broader focus on brand reputation damage and ineffective manual tracking.",
+      "solution": "Refined to emphasize guiding creators through legal action or negotiation and connecting them with legal experts or the Department of Intellectual Property (DIP).",
+      "customer": "Simplified from specific age and income demographics to a clear B2C (digital artists) and B2B (IP owner corporates) segmentation.",
+      "market": "Changed the total addressable market from 65,000 million THB to 650 million Baht, and increased the target market from 188.4 million THB to 453 million Baht.",
+      "business_model": "Lowered the starting subscription price for artists from 199-299 THB to 99-299 Baht, replaced the fixed IP Owner subscription with customized pricing, and added law firm commissions and DIP API renting fees.",
+      "traction": "Updated the survey size from 330 to over 400 individuals, and shifted focus from MVP onboarding (15 artists) to community partnerships and user testing.",
+      "competition": "Populated the previously empty section, identifying future competitors (Wisesight, Red Points, Pixsy) while noting a current blue ocean market in Thailand.",
+      "team": "Pun Panawat (CXO, UX/UI designer) was removed from the team list, leaving five members.",
+      "financials_ask": "Increased the ask from a single 1.5 million THB investment (seeking 26% ROI) to a 1.6 million THB seed round (B2C) and a 5 million THB Pre-Series A round (B2B), both targeted from government grants."
+    },
+    "visual_change_summary": "Visual assets increased across multiple categories, including data tables (from 1 to 4), screenshots (from 6 to 11), photos (from 6 to 11), and diagram flows (from 2 to 5). An infographic was introduced, while decorative photos were completely removed from the deck. The deck also added two text-heavy pages, aligning with the overall increase in word count.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant change in funding ask structure and amount",
+      "Team member removal (CXO)",
+      "Business model expansion to include API renting and law firm commissions"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:10.824Z"
+}

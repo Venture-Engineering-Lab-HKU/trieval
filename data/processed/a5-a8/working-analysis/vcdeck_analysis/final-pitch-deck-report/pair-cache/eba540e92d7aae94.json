@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12316,
+  "pair_key": "eba540e92d7aae94",
+  "analysis": {
+    "overall_change_summary": "Young In Heart Topia Social Business Company Limited expanded their pitch deck from 14 pages in A5 to 19 pages in A8, with the word count increasing from 1,100 to 1,800 words. The company shifted its positioning from a mental technology platform focused on health tech, fintech, and establishing a WeWake cryptocurrency in A5, to a social impact company offering an active learning meditation platform with pulse pattern processing AI in A8. In A8, the solution pivoted from rewarding users with digital tokens to gamifying meditation by allowing users to earn donations for environmental charities. The target market and business model were refined in A8 to include specific global market sizing and B2B human resources development plans and licensing. The team structure expanded significantly in A8, adding several new members and changing leadership roles. Finally, A8 introduced a detailed financials and fundraising ask section, seeking a $1,000,000 Series A funding by late 2023, which was completely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Changed from focusing on working professionals facing chronic stress and lacking discipline to a broader focus on meditation as a growing wellness trend where people give up due to a lack of concrete measurement tools.",
+      "solution": "Shifted from an IoT band and AI app that turns mental wellness into a digital token asset to an active learning meditation platform with pulse pattern processing AI that gamifies meditation by earning donations for environmental charities.",
+      "customer": "Refined from general wellness seekers, meditation practitioners, and working professionals (B2C) and corporate clients (B2B) to B2C meditators (general public and specific wellness personas) and B2B clients seeking human resources development plans.",
+      "market": "Shifted from a general projection of B2C and B2B growth over three years to specific global market sizing (300M people, $5.2B USD value), addressable market (198M users), and beachhead markets in Thailand, the UK, and the USA.",
+      "business_model": "Updated from a freemium model with premium subscriptions, challenges, and DeFi investment opportunities to a freemium model combining B2C sales of the WeWake Band and premium subscriptions with B2B sales of HR development plans and licensing.",
+      "traction": "Shifted from long-term milestones (brand credit in Year 1, digital token in Year 3, fintech integration in Year 5) to a concrete go-to-market strategy starting April 2023 with monthly user acquisition targets for B2C and B2B.",
+      "competition": "Expanded competitors from Muse and Headspace to include Calm and Mediotopia, while shifting differentiation from real-time subconscious awareness to pulse pattern tracking, Buddhist philosophy, and expert-led help desks.",
+      "team": "Expanded from three members (Sermsak Kongyoo, Monkarn Dhanajira, Tanakorn Singpolngam) to seven members, introducing Warutdhon Kongyoo as Team Leader, adding Slynrya Kongyoo, Panupong Thanarukwuttikorn, and Putti Sirisawat, and shifting roles.",
+      "financials_ask": "Added a complete fundraising timeline detailing progression from personal funding in 2019 to a planned Series A funding of $1,000,000 in late 2023, which was entirely missing in A5."
+    },
+    "visual_change_summary": "The visual presentation shifted dramatically, with text boxes/cards dropping from 29 in A5 to just 6 in A8, while visual-heavy pages increased from 0 to 10. A8 introduced 4 charts/graphs, 5 screenshots, and 1 infographic, none of which were present in A5. Additionally, photos increased from 4 to 8 and diagrams/flows increased from 4 to 5, while data tables decreased from 7 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Pivot from cryptocurrency/DeFi tokens to environmental charity donations",
+      "Significant team expansion and role changes",
+      "Complete visual redesign with introduction of visual-heavy pages, charts, and screenshots"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:50.606Z"
+}

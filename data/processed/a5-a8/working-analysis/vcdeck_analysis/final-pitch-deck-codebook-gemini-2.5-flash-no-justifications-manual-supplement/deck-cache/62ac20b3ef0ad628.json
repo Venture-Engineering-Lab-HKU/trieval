@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 73661,
+  "deck": {
+    "key": "62ac20b3ef0ad628",
+    "cohort": "3",
+    "team_id": "60",
+    "team_name": "Yakya™ (แยะหยะ) by Smart Environment",
+    "version": "A8",
+    "file_title": "A8_060_Yakya_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_060_yakya_102322_1r18tyadb2p3kftfppugqg714mgl1ssmw.pdf",
+    "page_count": "63",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Yakya",
+    "version": "A8",
+    "page_count_observed": 63,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 6000,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Yakya is an At-source Waste Management Decarbonization Platform aiming to enable individuals and communities to make an environmental impact by creating Carbon Credits. The platform targets educational institutes, particularly private schools, as supply-side customers, connecting them with recycling material manufacturers (demand-side) and corporates for Carbon Credit purchases. Yakya's solution involves a Process Improvement Framework, a Data Solution Platform (LINE Official Account, Partner Dashboard), and Operational Services. The business model includes per-student fees, waste sales margins, and a fee on Carbon Credit token exchange. The company has demonstrated initial traction with successful outbound approaches and outlines a 1-year implementation plan and 5-year milestones including funding rounds.",
+    "section_summaries": {
+      "problem": "Climate change and Greenhouse Gas (GHG) emissions are critical environmental pain points, with government policies often failing to reach the individual level. In Thailand, waste management is inefficient, with over 50% of recyclable waste ending up in landfills, costing Bangkok alone 2,000 million baht annually. People are aware but lack motivation and convenient solutions to change their behavior.",
+      "solution": "Yakya offers a 'Green Package' solution comprising a Process Improvement Framework (ISO-14064, GRI-306 compliance), a Data Solution Platform (LINE Official Account for users, Partner Dashboard for management), and Operational Services with logistics. This end-to-end system aims to generate higher cash from trash trading, carbon credit tokens, and ESG/emission reduction reports, leading to behavioral motivation, sustainability skill development, and quality waste segregation learning. The platform also outlines an 'Up-value Chain from Data' for Smart Cities and Commercial Banks, leveraging waste data for economic incentives and green financing.",
+      "customer": "Yakya operates in multi-sided markets, primarily targeting 'Schools' as the beachhead market due to high multiplier effect and student awareness. Supply-side customers include Private Schools (represented by Principal, Teacher, and Student personas) who need to achieve sustainability goals at low cost. Demand-side customers include Recycling Material Manufacturers (represented by a Tier-2 Recycler Owner persona) who seek managed, high-quality waste with reduced operational costs, and Corporates in TCNN who buy Carbon Credits for offsetting and CSR. The sales process for Tier 2 Recyclers is detailed, showing a lead time of ~2 weeks.",
+      "market": "The market segmentation identifies Schools, Hotels, Huge Fresh Markets, Condos, and Housing Estates, evaluating them by end-user, application, benefits, market size, impact, and accessibility. Schools are selected as the beachhead market due to high impact and accessibility. The total addressable market (TAM) across CLMVT (Cambodia, Laos, Myanmar, Vietnam, Thailand) is estimated at ฿116 Billion, with the serviceable available market (SAM) in Thailand at ฿1,498 Million, and the serviceable obtainable market (SOM) for private schools in Thailand at ฿468 Million.",
+      "business_model": "Yakya's revenue model consists of three main streams: a 10 THB per student per school charge, a 3 THB per KG sales margin for collected wastes, and a 10% fee on each Carbon Credit Token exchange. A revenue projection for 25% of the Serviceable Obtainable Market (SOM) is provided, detailing potential earnings from student fees, plastic bottle waste sales, and carbon credit generation.",
+      "traction": "The outbound approach has achieved 100% success, securing approximately 1,500 Kgs of qualified solid wastes per day. This translates to a potential carbon reduction of ~10,106.75 kgCO2eq per month and a potential revenue of 340,500 THB per month. Detailed calculations for waste types (Paper, Plastic, Aluminum) and their respective carbon reduction factors are provided.",
+      "competition": "The competitive landscape is mapped across 'Technology' and 'Waste Management Operations'. Yakya positions itself in the 'Higher Technology, Higher WM Operations' quadrant. Competitors include Flowcarbon, Spiro Carbon, NetZeroCarbon (high tech, low WM ops), various consultants (low tech, low WM ops), and Goo Greens, Trash Lucky, BMA (low tech, high WM ops). Yakya defines itself as a consultant, ISO-14064-2 implementor, zero waste moderator, sustainability trainer, carbon credit generator/exchange, and WM data infrastructure provider, explicitly stating what it is not (e.g., waste segregator, collector, broker).",
+      "team": "The team structure includes a Co-founder / Chief Everything Officer, with roles for a Co-founder CTO, CXO, and CDO currently seeking. The 'BEFORE' team members listed are Todd Thitiwat (Business Development, B2B Sales, Project Management, Business Analysis, Process Transformation), Kung Ittipasn (Design Thinking, User Research, User Journey, Information Architecture, UI Design, Prototype Testing - marked 'NOT AVAILABLE'), and Ben Sukrit (Financial Research, Blockchain Research, Software Development, System Architecture, Data Analytics - marked 'NOT AVAILABLE').",
+      "financials_ask": "The 1-year implementation plan outlines a need for ฿650,000 in starting working capital, allocated across Equipment & Material Supplies (100,000), Marketing & Collaterals (100,000), Technical MVP (50,000), Management (200,000), and Operations (200,000). The five-year outlook includes pre-seeding in 2022, Seed Funding in 2023, Series A Funding in 2024, and Series B Funding in 2026, alongside market adoption and growth stages."
+    },
+    "totals": {
+      "data_table_count": 7,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 5,
+      "photo_count": 22,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 12,
+      "infographic_count": 3,
+      "text_box_card_count": 15,
+      "visual_heavy_page_count": 38,
+      "text_heavy_page_count": 16
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of students and educational settings to illustrate the target market. Persona cards with headshots provide detailed customer insights. Key solution components are explained through diagrams and screenshots of the LINE app and partner dashboard. Market sizing is effectively communicated with nested circle charts and a geographical map. The competitive landscape is presented as a 2x2 matrix. Revenue model and value propositions are summarized using large numbers and icon-based infographics. Timelines and flow diagrams illustrate implementation plans, team structure, and operational processes, including waste-to-energy and data value chains.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page count observed refers to the total pages in the PDF. Content pages are 61, excluding the 'End of Pitch Deck' and 'Support Information' pages. Pages with tables are counted under `data_table_count` and excluded from `visual_heavy_page_count` and `text_heavy_page_count`."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:48.941Z"
+}

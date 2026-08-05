@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-06-09T19:22:35Z",
+  "final_rows": 159,
+  "source_counts": {
+    "reused_old_final_output": 117,
+    "new_or_rerun_42_output": 42
+  },
+  "blank_required_cells": 0,
+  "blank_change_summary_rows": [],
+  "duplicate_assignment_keys": 0,
+  "notes": "Merged 117 reusable old-output rows with 42 new/re-run rows. Row identity uses Assignment List cohort/team_id/team_name."
+}

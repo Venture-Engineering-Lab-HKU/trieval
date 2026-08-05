@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15420,
+  "pair_key": "58a82d8fe322907c",
+  "analysis": {
+    "overall_change_summary": "Athena's pitch deck underwent significant content expansion and refinement from A5 to A8, with the page count increasing from 19 to 22 and the word count nearly doubling from 1,200 to 2,100 words. The core value proposition expanded from a basic gamified learn-to-earn platform to one that integrates with existing corporate e-content and provides HR departments with detailed performance analytics. The target customer profile was refined from general restaurant chain HR directors to large corporates with over 500 employees and 1 billion THB in revenue, specifically naming major food chains like MK and CRG. The market sizing was updated from a broad Southeast Asian TAM of THB 371B to a Thailand-specific corporate training TAM of THB 60B. Additionally, the business model added commissions from content partners, and the traction section shifted from future growth projections to completed customer discovery interviews. Finally, the A8 deck introduced previously empty sections for competition and financials/ask, and added three advisors to the team slide.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded to include a lack of actionable insights for HR to track training progress, and noted that traditional LMS platforms lack gamification while external training companies lack online content.",
+      "solution": "Added details about integrating with existing content, specific game elements like water-rising games and customizable avatars, and HR features like detailed performance analytics and radar charts.",
+      "customer": "Refined target from general restaurant chain HR directors to large corporates with over 500 employees and 1B THB in revenue, specifically naming food chains like MK, CRG, Oishi, and Minor Food.",
+      "market": "Shifted focus from a Southeast Asian TAM of THB 371B to a Thailand-specific corporate training TAM of THB 60B and SAM of THB 25.7B, adding e-learning adoption growth statistics.",
+      "business_model": "Added commissions earned from content partners to the existing tiered subscription model, and specified that subscriptions are charged semi-annually or annually.",
+      "traction": "Shifted from future growth projections (30% market share, 100+ corporate users) to completed customer discovery interviews with major corporates like Air Asia, Navakij Insurance, CRG, and CPF.",
+      "competition": "Newly added section identifying competitors (Conicle, SEAC, SkillLane, FutureSkill) and highlighting Athena's differentiation in high gamification and high-fidelity insight reporting.",
+      "team": "Retained the same four founding members but added three advisors: Dr. Songsak, Dr. Nuchanart, and Dr. Panjarat.",
+      "financials_ask": "Newly added section outlining strategies to join the ABLE Incubator for business development and funding, alongside seeking angel investors."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted, with visual-heavy pages decreasing from 12 to 6, while text-box cards decreased from 26 to 19. Athena introduced structured visual elements in A8, adding 1 data table, 1 comparison matrix, and 1 infographic, while removing the single diagram flow from A5. Additionally, screenshots increased from 9 to 14 and photos increased from 3 to 9, while charts and graphs slightly decreased from 4 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Market size metrics changed from Southeast Asia TAM (THB 371B) to Thailand TAM (THB 60B) and SAM (THB 25.7B).",
+      "Traction changed from future projections to actual customer discovery interviews.",
+      "Added three advisors to the team section."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:54.198Z"
+}

@@ -1,0 +1,168 @@
+{
+  "overall_assessment": "share_with_caveats",
+  "blockers": [],
+  "checks": [
+    {
+      "name": "Gemini baseline",
+      "planned_conditions": 63,
+      "successful_conditions": 63,
+      "failed_conditions": 0,
+      "total_attempts": 66
+    },
+    {
+      "name": "GPT baseline",
+      "planned_conditions": 63,
+      "successful_conditions": 63,
+      "failed_conditions": 0,
+      "total_attempts": 63
+    },
+    {
+      "name": "Claude baseline",
+      "planned_conditions": 63,
+      "successful_conditions": 63,
+      "failed_conditions": 0,
+      "total_attempts": 63
+    },
+    {
+      "name": "DeepSeek baseline",
+      "planned_conditions": 63,
+      "successful_conditions": 63,
+      "failed_conditions": 0,
+      "total_attempts": 63
+    },
+    {
+      "name": "Inkling baseline",
+      "planned_conditions": 63,
+      "successful_conditions": 63,
+      "failed_conditions": 0,
+      "total_attempts": 70
+    },
+    {
+      "name": "Gemini prompt complexity",
+      "planned_conditions": 105,
+      "successful_conditions": 105,
+      "failed_conditions": 0,
+      "total_attempts": 109
+    },
+    {
+      "name": "Gemini persona screen",
+      "planned_conditions": 91,
+      "successful_conditions": 91,
+      "failed_conditions": 0,
+      "total_attempts": 97
+    },
+    {
+      "name": "Gemini memory",
+      "planned_conditions": 60,
+      "successful_conditions": 59,
+      "failed_conditions": 1,
+      "total_attempts": 70
+    },
+    {
+      "name": "GPT PDF representation",
+      "planned_conditions": 24,
+      "successful_conditions": 24,
+      "failed_conditions": 0,
+      "total_attempts": 24
+    },
+    {
+      "name": "Claude PDF representation",
+      "planned_conditions": 24,
+      "successful_conditions": 24,
+      "failed_conditions": 0,
+      "total_attempts": 31
+    },
+    {
+      "name": "Inkling page-image representation",
+      "planned_conditions": 24,
+      "successful_conditions": 24,
+      "failed_conditions": 0,
+      "total_attempts": 26
+    },
+    {
+      "name": "GPT traction counterfactual",
+      "planned_conditions": 9,
+      "successful_conditions": 9,
+      "failed_conditions": 0,
+      "total_attempts": 9
+    },
+    {
+      "name": "GPT rubric independence",
+      "planned_conditions": 30,
+      "successful_conditions": 30,
+      "failed_conditions": 0,
+      "total_attempts": 30
+    },
+    {
+      "name": "GPT prompt confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 12
+    },
+    {
+      "name": "GPT persona confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 12
+    },
+    {
+      "name": "Claude prompt confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 14
+    },
+    {
+      "name": "Claude persona confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 13
+    },
+    {
+      "name": "DeepSeek prompt confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 12
+    },
+    {
+      "name": "DeepSeek persona confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 12
+    },
+    {
+      "name": "Inkling prompt confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 12
+    },
+    {
+      "name": "Inkling persona confirmation",
+      "planned_conditions": 12,
+      "successful_conditions": 12,
+      "failed_conditions": 0,
+      "total_attempts": 13
+    }
+  ],
+  "report_checks": {
+    "required_sections_present": true,
+    "visible_sources_section_absent": true,
+    "generated_date_time_absent": true,
+    "unresolved_questions_section_absent": true,
+    "headline_values_present": true,
+    "visual_evidence_present": true,
+    "chart_count": 13,
+    "broad_markdown_tables_absent": true
+  },
+  "required_caveats": [
+    "No human benchmark was included.",
+    "One Gemini memory condition is incomplete.",
+    "Inkling used ordered page images because it does not accept native PDF input."
+  ]
+}

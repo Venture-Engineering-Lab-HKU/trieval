@@ -1,0 +1,258 @@
+Agentic Automation for Repetitive Work:
+Replaces manual workflows, e.g. customer service (5–7 min  <1 min
+On‑Prem / Private Cloud Deployment:
+Full data control addresses privacy barriers that block the adoption of generic AI.
+Scalable & Fast Deployment:
+using Multi-cloud Platforms such as GCP, AWS, Azure & Alibaba Cloud
+Zero‑Learning Interface:
+Delivers insights directly via email — no new dashboard to learn.
+Real‑Time Data Pipelines:
+Transform data to insights instantly.
+We combine AI expertise, software, and consulting experience into a business-ready solution.
+Our Innovations
+1
+2
+3
+4
+5
+
+Research Completed to Date
+Technologies developed so far
+(IP, methods, models, architecture, prototypes)
+Pilot Prototyping: Turned complex SME workflows into modular
+Agentic AI tasks (e.g., watch manufacturer ops).
+RAG Reliability: Tested RAG on proprietary datasets  high
+contextual accuracy with hallucination controls.
+Manufacturing Defects Detection: Using the YOLOv8 model to
+detect live manufacturing defects with edge computing.
+Agent Orchestration: Implemented MCP-based architecture for
+robust task routing across specialized agents.
+Technologies Developed So Far
+Doc Parsing IP: PDF/image  transaction tables for faster
+services processing.
+CARE (RAG IP): secure, context-specific answers grounded
+in private data.
+Manufacturing defects detection: YOLOv8 model for live
+manufacturing defect detection.
+Agent Template Library: repeatable industry workflows
+faster deployment (months  weeks).
+R&D plan for next 12 months:
+Build agent templates for additional use cases (inventory forecasting, supplier quality, HR screening).
+Launch Agent‑Builder MVP for self‑service customization.
+Expand template library to logistics, education, and professional services.
+Research & Development
+
+LOW
+Industry expert Innovation
+Founder expertise from HKU with a track record in
+production-grade Agentic AI.
+Proven SME Success
+Successful pilot validated our agentic orchestration and
+CARE RAG Engine.
+Targeted ROI
+Customized product based on your needs with lower
+investment cost.
+CUSTOMIZATION
+H
+I
+G
+H
+L
+O
+W
+HIGH
+I
+N
+V
+E
+S
+T
+M
+E
+N
+T
+
+C
+O
+S
+T
+Generic AI Platforms
+Large Consultancies
+AGA (us!)
+In-House
+Development
+Market Positioning Map
+*Relative positioning based on public rate cards & wage benchmarks. Exact cost varies by scope.
+Why Us (AGA)?
+AGA is the sweet spot: affordable (HKD 30k/year),
+fast deployment (weeks), cross‑industry templates,
+full data control.
+
+Beachhead Markets:
+Hong Kong SMEs (<100 employees) with high operational complexity and manual data workflows.
+Retail & E‑commerce: Leveraging Montrichard case study — customer service automation, order
+management.
+Professional Services: Knowledge assistants, document retrieval, workflow automation.
+Manufacturing & Logistics: Quality control, defect analysis, supply chain data automation.
+Expansion Segments: Education, Recruitment, Healthcare.
+Marketing & Sales Channels
+HKSTP Ecosystem
+Content Marketing
+Industry Associations
+Networking Events
+Targeted Outreach
+Value Selling
+Direct B2B intros & network
+endorsement.
+Thought leadership & ROI
+case studies.
+HK Manufacturers Association & other
+vertical associations partnerships.
+R&D collaboration & talent pipelining
+Value-based cold calls and
+email campaigns.
+1-week discovery phase to
+define ROI
+Sales & Marketing Strategy
+
+IndustryNumber of SMEs
+Manufacturing~7,174
+Retail~48,858
+Transportation/Storage/Logistics~8,494
+Professional & Business Services~60,656
+Total Accessible~125,182
+TAM
+ 125,000 x HKD 30,000 = HKD 3.75 Billion
+SAM
+67,830 x 30,000 = HKD 2.03 Billion
+SOM
+50 × 30,000 = HKD 1.5M annual revenue
+Potential Market Size
+Hong Kong has ~350,000+ SMEs total.
+Annual contract value = HKD 30,000 (flexible, refer to pricing strategy)
+Our Approach:
+Year 1: Target 10 customers across retail,
+professional services, and manufacturing
+HKD 300,000 ARR
+Year 3: Scale to 100 customers  HKD 3M
+ARR
+
+Key Activities:
+R&D and IP Development (Agent-Builder,
+CARE Engine)
+Client deployment and customization
+Talent acquisition and training
+Key Resources
+Founder’s expertise & experience
+Pilot program experiences
+Industry connections ready to be piloted
+Cost Drivers & Major Expenses
+Personnel costs (primary cost driver): Hiring of an AI engineer (Q2) and a business
+development manager (Q3).
+Cloud infrastructure: costs associated with hosting the CARE bag engine and deployed
+agents.
+LLM API usage: variable costs based on client usage (mitigated by hybrid LLM strategy).
+Business Plan & Operating Model
+
+A hybrid approach for stability and growth
+Project-based Implementation
+(One-Time)
+Recurring Maintenance & Subscription
+Fee (Monthly/Annual)
+A fixed fee for initial R&D, customization,
+and deployment.
+Pricing Strategy:
+Value-based
+Tied to the estimated first-year ROI
+(e.g., 30-50% of projected savings).
+A subscription fee for hosting, monitoring,
+and continuous fine-tuning of the deployed
+agents.
+Pricing Strategy:
+Tiered based on agent complexity
+Number of users
+Ensuring predictable MRR.
+Revenue Model & Pricing Strategy
+
+Q1Q2Q3Q4
+Business
+Development Plan
+Doing pilot programmes
+with clients and ideations.
+Onboard 5 more pilot
+programmes with different
+SMEs
+Set up social media & daily
+content uplaod to automate
+leads
+Begin mass deploying our
+solutions to the public with
+tier-pricing
+Technology
+Development
+Develop CARE platform
+Add new features specific to
+certain industries
+Agent Template Library to
+automate repeatable
+workflows.
+Launch complete & general
+version of the product
+Financial Planning
+& Others
+Apply for ideations eventsEstablish constant source of
+lead generations
+Establish constant revenue of
+HKD $50,000 to further re-
+invested to the business
+Look for next funding and
+mentorship to scale the
+business
+12 Months Milestones
+
+HKPC Digital Transformation reveals “Hong kong enterprise digitalisation index survey” results overall enterprise
+digitalisation index in Hong Kong stands at 35.9 indicating a “basic” level adoption of artificial intelligence tools in
+operations to be a surging trend | HKPC. HKPC. (2023, October 4). https://www.hkpc.org/en/about-us/media-
+centre/press-releases/2023/enterprise-digitalisation-index
+HKPC releases “Ai readiness in workplace survey 2025” AI adoption approaches 90%, talent shortage is the biggest
+challenge eight key recommendations to deeply integrate AI with industry digital transformation | HKPC. HKPC. (2025,
+October 23). https://www.hkpc.org/en/about-us/media-centre/press-releases/2025/ai-readiness-in-workplace-survey-
+2025
+Qbe Hong Kong SME survey results business outlook 2025 | QBE HK. QBE. (2025, February 17).
+https://www.qbe.com/hk/en/newsroom/press-releases/qbe-hong-kong-sme-survey-results-business-outlook-2025
+UOB. (2025, June 10). UOB Business Outlook Study 2025 (Hong Kong): Cost pressures and global shifts redefine
+priorities: UOB Asean insights. UOB Business Outlook Study 2025 (Hong Kong): Cost pressures and global shifts
+redefine priorities | UOB ASEAN Insights. https://www.uobgroup.com/asean-insights/articles/uob-business-outlook-
+study-2025-hong-kong.page
+References
+LinkedIn/CV:
+CEO:
+https://www.linkedin.com/in/jose
+-christian-abraham-80a83421a/
+CFO:
+https://www.linkedin.com/in/rion
+a-adela/
+Appendix
+
+Features/
+Problems to be solvedAGA
+Competitors
+YCP AIFano LabsAccenture
+Custom AI workflow design
+✖
+Agentic AI deployment
+✖✖
+Hands-on Implementation
+Limited/Case-
+dependent
+✖✖
+SME Accessibility
+✖✖✖
+Annual pricing
+HKD 30,000
+Project-based
+Enterprise-
+pricing
+Enterprise-
+contract
+Competitor Analysis

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21224,
+  "deck": {
+    "key": "0f085ef8d5ea89f0",
+    "cohort": "3",
+    "team_id": "59",
+    "team_name": "Work@",
+    "version": "A5",
+    "file_title": "Work@_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/work_2022katalyst-w5_1u28fzipekurlp0vbh1k2jtn6vi7had7i.pdf",
+    "page_count": "7",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Work@",
+    "version": "A5",
+    "page_count_observed": 7,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 530,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Work@ Maths Services aims to reduce math anxiety by addressing common student problems like exam preparation difficulties and lack of understanding. They target a wide range of students from grade 1 to university, as well as workers, focusing on various examinations and computational skills. The solution involves skill checking on a Metaverse dashboard, custom course creation, and a flexible course catalog. Their first milestone targets grade 7-9 students, particularly in Kanchanaburi for army cadet preparation. The business model combines free content with paid online courses and a Metaverse subscription, with clear revenue sharing. Financial projections show growth over three years, and the team comprises members with expertise in executive, marketing, operations, digital, risk, and finance roles.",
+    "section_summaries": {
+      "problem": "Students face challenges with mid/final examinations, finding class material difficult or not covered, leading to math anxiety.",
+      "solution": "Work@ offers three features: basic skill checking and improvement on a Metaverse dashboard, custom course creation based on user problems, and a flexible course catalog for self-paced learning.",
+      "customer": "Services are for students from grade 1 to university (undergrad) and workers, preparing for mid/final exams, qualifying exams (O-NET, PAT, PISA, TMO, IMO, CADET, GMAT, SAT), and developing competency in project, program, software, and computational science.",
+      "market": "The market includes students from various grade levels (1-12, undergrad) and professionals, with a specific focus on those preparing for competitive exams and seeking to reduce math anxiety.",
+      "business_model": "The model includes free VDO tips and tricks on social media, a B2C Metaverse subscription (100 THB/month), B2B dashboard access (free), and B2C2B online courses (600 THB/card for 4 times), with revenue split 400 THB for tutors and 200 THB for Work@.",
+      "traction": "The first milestone focuses on Grade 7-9 students (2.1 M), aiming to upskill younger grades and reskill others, with a specific focus on military families in Kanchanaburi for army cadet preparation.",
+      "competition": "",
+      "team": "The team consists of Weera Yukunthorn (Executive & Marketing), Athisak Phuthanaprayun (Procurement & Operating), Chaowanut Pinthong (Digital & Admin), Thirawat Samngamnu (Information & Risk), and Nattapong kurasee (Finance & Technology).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 2,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses a consistent math-themed logo on each page. Page 5 features a funnel diagram illustrating the free vs. fee business model and content distribution channels. Page 7 displays headshots of the five team members, clearly identifying their roles. Text boxes are used extensively to present problems, target groups, and features.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The math icon is considered a logo, not a decorative photo. The circles with 'M' values on page 6 are not counted as charts/graphs but as simple visual indicators of scale progression. The pricing breakdown on page 5 is considered part of the diagram/flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:46.454Z"
+}

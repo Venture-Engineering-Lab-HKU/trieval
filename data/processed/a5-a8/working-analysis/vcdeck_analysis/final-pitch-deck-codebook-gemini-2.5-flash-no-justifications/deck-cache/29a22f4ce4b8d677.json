@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38430,
+  "deck": {
+    "key": "29a22f4ce4b8d677",
+    "cohort": "4",
+    "team_id": "27",
+    "team_name": "Keen Profile",
+    "version": "A8",
+    "file_title": "A8_027_Keen Profile (Thailand) Co.,Ltd._291023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_027_keen_profile_thailand_co._ltd._291023_1fmxk8kn8blasmbmy0xqom-wcdiemch3q.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Keen Profile",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Keen Profile, Team ID#27, presents its HRD Tech-Consulting platform focusing on team building activities. The platform aims to connect corporate HR with key speakers and accommodations, addressing pain points for all parties. It offers a one-stop service for designing and implementing data-driven team building activities aligned with corporate strategies. The deck details MVP features for both customers and internal consultants, market segmentation in Thailand, customer personas, a business model canvas, and online marketing strategies. Financial projections show significant revenue growth, supported by a strong management team.",
+    "section_summaries": {
+      "problem": "Corporate HR struggles with managing and creating team building activities, finding accommodations, and connecting with skilled key speakers. Key speakers lack marketing budget and knowledge to craft activities aligned with corporate needs, while hotels find it difficult to attract large group bookings.",
+      "solution": "KEEN PROFILE offers a Team Building platform that acts as a connector between corporate HR, key speakers, and hotels. It provides a one-stop service for designing data-driven team building mechanics, acquiring corporate clients through marketing, and bringing accommodation demands to partnered hotels, making the process flexible and scalable.",
+      "customer": "The target customers are HR professionals in various roles (HR Assistant Director, HR Staff, HR Assistant Manager) who need engaging, mission-aligned, and cost-effective team building solutions. Personas highlight challenges like managing diverse teams, balancing hierarchical structures with agile collaboration, and demonstrating ROI.",
+      "market": "The market segmentation focuses on Thailand, identifying large-size corporates as the beachhead market due to their high budget and potential for high margins. The total addressable market (TAM) is estimated in billions of Baht, with a focus on providing one-stop services and quality facilitator teams.",
+      "business_model": "The business model canvas outlines key partners (speakers, hotels), activities (consulting, client acquisition), value proposition (aligned team building, quality speakers, HROD ecosystem), customer segments (corporate HR, speakers, hotels), channels (online marketing, connections), cost structure (people, marketing, partnership, accommodations), and revenue streams (service fees, accommodation incentives).",
+      "traction": "Marketing efforts include online channels like Facebook and a website. Campaigns involve paid advertisements targeting HR professionals, leading to lead form registrations and online meetings. A/B testing is used for SEM landing pages to optimize customer acquisition.",
+      "competition": "The market opportunity for HRD Tech-Consulting (team building) is positioned against HRM Tech and HROD Tech. KEEN PROFILE differentiates itself by integrating HR strategy and offering a one-stop service, contrasting with freelance speakers and small organizers who focus only on activities or entertainment.",
+      "team": "The management team consists of five members: Thanazit Kittisangsuwan (CEO), Peerapong Nimnon (CTO), Veratat Thamrongdullapark (CGO), Touch-Chakorn Kulchan (Subject Matter Expert), Baridchada Auegasemzin (Subject Matter Expert), and Patcharapol Chanurai (VP Strategic Business Development), bringing diverse expertise in HR, tech, business strategy, and marketing.",
+      "financials_ask": "The revenue projection shows significant growth from 5M THB in 2024 to 50M THB in 2026, indicating a strong financial outlook."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 6,
+      "photo_count": 18,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 6,
+      "infographic_count": 1,
+      "text_box_card_count": 64,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck heavily relies on diagrams to explain the platform's functionality and value flow, clearly illustrating the connections between stakeholders. Screenshots of the MVP (customer input form and internal consultant tools) provide concrete evidence of the product's design and features. Market positioning and opportunity are effectively communicated through 2x2 matrices and a bubble chart. The marketing campaign is visually supported by flow diagrams and a grid of Facebook ad creatives, demonstrating a clear go-to-market strategy.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three circles on page 3 are counted as one diagram flow and three text box cards. The Business Model Canvas on page 16 is counted as one infographic and ten text box cards. The market segmentation table on page 11 is counted as a data table, and due to its density, the page is also marked as text-heavy. The Facebook and WWW icons on page 17 are counted as photos as they represent specific channels. The ad creatives on page 19 are counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:04.425Z"
+}

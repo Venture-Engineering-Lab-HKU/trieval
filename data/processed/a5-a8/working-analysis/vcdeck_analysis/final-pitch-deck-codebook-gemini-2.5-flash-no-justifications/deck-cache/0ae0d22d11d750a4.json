@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30341,
+  "deck": {
+    "key": "0ae0d22d11d750a4",
+    "cohort": "3",
+    "team_id": "25",
+    "team_name": "Iflowtech",
+    "version": "A5",
+    "file_title": "0-iFlowtech Maxflow Assignment5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/0-iflowtech_maxflow_assignment5_1wx6u1dlox-8fxgznrcstvvse-_zad2_s.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Maxflow",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Maxflow presents a 'Plug to Pipe Green Water Booster' solution addressing agricultural and industrial water problems. The technology aims to reduce crop yields loss, lower food production costs, improve seed germination, and reduce water/CO2 footprint. It also tackles hard water issues like lime and magnesium buildup in pipes and factories. The company has secured clients like Charoen Pokphand Foods and Kubota, demonstrating significant gains in seed germination, plant height, and crop speed-up. Maxflow operates on a business model involving IoT service, carbon credits, online services, and agents, seeking $1.5M USD in seeding for R&D, marketing, and operations.",
+    "section_summaries": {
+      "problem": "The pitch identifies problems such as reduced crop yields due to climate change (+1.2c leading to 25% reduction), high cost and CO2 footprint in food production (+120%), poor seed germination, and issues with hard water causing clogs, lime, and magnesium buildup in pipes and factories.",
+      "solution": "Maxflow offers a 'Plug to Pipe Green Water Booster' that is CO2 neutral, patented, eco-friendly, and uses no additives. It aims to reduce water/CO2 footprint by 40%, speed up crops by 30%, secure 94% seed germination, solve magnesium issues by 80%, solve limestone problems, and soften hard water in factories and for residents.",
+      "customer": "Maxflow's clients include major agricultural and industrial players such as Charoen Pokphand Foods PCL., KUBOTA (Agri) Solutions, and NOBITTER CO., LTD. The product benefits hydroponic farms, organic/smart farms, aquaculture, industrial factories, and real estate residents.",
+      "market": "The total addressable market (TAM) is estimated at $18.6Bn by 2027-2030, with a serviceable available market (SAM) of $563M by 2025-2027, and a serviceable obtainable market (SOM) of $180M by 2022-2024, targeting farms and manufacturer estates across various regions.",
+      "business_model": "Maxflow's trading income is generated through an IoT Service Dataset (10%), Carbon Credit Model (20%), Online Service Model (10%), and an Agent Model (60%). The company emphasizes no energy or chemical requirements for its solution.",
+      "traction": "Maxflow demonstrates significant gains: 94% seed germination, 47% increased plant height, and 17% speed-up in crop growth. Lab testing shows a 47% increase in plant height and improvements in fresh weight, dry weight, water content, chlorophylls, and carotenoids. Milestones include achieving $5.5M in agriculture revenue by 2023 and projected $5M in IP sales by 2024-25.",
+      "competition": "The competitive landscape is presented as a 2x2 matrix, positioning Maxflow as a 'Green & Cleantech Smart Device' priced between $559-$1099. Competitors include chemical use solutions ($20K, +120% cost), drones ($20K), and other analogue devices (+$1599).",
+      "team": "The Iflowtech team includes Ph.D. Kongpop U-yen (Founder, NASA Engineering Award), Krit Sangvichien (Co-Founder/CEO, 18yrs Tech Entrepreneur), Miss Chanida P (VP, +30 yrs exp in Marketing), Mr. Jeff H (CPO, ex-Product Director 500 Fortune Company), Ph.D. Chuchai S (CTO, Chemical Eng./Environmental), and Pariwat S (Co-Founder/COO, Financial Science).",
+      "financials_ask": "Maxflow is seeking $1.5M USD in seeding. The funding allocation is 35% for R&D, 30% for Marketing, 25% for Operation, and 10% for Production. The company provides a burn rate analysis, with a fixed gross burn rate of $65,000 USD/month and a total gross burn rate of $83,000 USD/month, alongside projected revenue over 18 months."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 2,
+      "photo_count": 27,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 6,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos illustrating problems (cracked earth, clogged pipes) and solutions (healthy plants, product in use). Infographics with circles and icons effectively communicate key benefits and market segments. Data tables and charts provide quantitative proof of concept for plant growth and financial projections. A 2x2 comparison matrix clearly positions Maxflow against competitors, and team photos introduce the leadership.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size circles on page 11 are counted as charts. The cost breakdown on page 15 is counted as a data table. The pie chart on page 14 is also counted as a diagram/flow for allocation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:47.754Z"
+}

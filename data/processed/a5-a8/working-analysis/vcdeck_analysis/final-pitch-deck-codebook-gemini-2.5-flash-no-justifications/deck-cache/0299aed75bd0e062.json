@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33101,
+  "deck": {
+    "key": "0299aed75bd0e062",
+    "cohort": "1",
+    "team_id": "49",
+    "team_name": "Whaleness application",
+    "version": "A8",
+    "file_title": "[x] - Parntep_Whaleness - A8_049_Whaleness Application_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_parntep_whaleness_-_a8_049_whaleness_application_090521_1e3x1zkzzfap1nhu53lysgc1y2ecp9hvo.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Whale-ness Application",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Whale-ness Application aims to be a personal health advisor to combat Non-Communicable Diseases (NCDs), which cause 41 million deaths annually. The app addresses user difficulties in understanding health checkup results, finding past data, and knowing how to adjust their behavior for better health. It uses OCR and AI to collect and analyze health data, predict disease risk, and provide health advice. The business model includes B2C (free app, selling healthcare packages) and B2B (selling packages to corporates). They are seeking 3M THB in seed funding for 15% equity, with funds allocated to team expansion, technology development, and marketing.",
+    "section_summaries": {
+      "problem": "Non-Communicable Diseases (NCDs) are the leading cause of death globally, accounting for 41 million deaths annually. Users face problems understanding health checkup results, finding past data for comparison, and knowing how to adjust their behavior for better health.",
+      "solution": "Whale-ness Application interprets and collects all health data using OCR and AI technology. It makes health data easy to use by taking a photo, easy to read by showing graphical results and comparisons, and easy to live with a personal AI health assistant.",
+      "customer": "The application targets individuals who receive health checkup results but struggle to understand them or act on them. It aims to transform their health journey from confusion and inaction to understanding, happiness, and healthy living.",
+      "market": "Thailand's estimated total healthcare market value is 360 billion THB. The early adopter market is projected at 130 million THB within 5 years, focusing on medium enterprises in Bangkok and surrounding areas, and companies with over 100 employees.",
+      "business_model": "The B2C model is free for use to create a customer base, promoting the app in hospitals and selling healthcare packages (10-15% margin). The B2B model involves selling large healthcare packages to corporates (10-15% margin), providing a health dashboard, and allowing employees free use.",
+      "traction": "The go-to-market strategy for B2C customers involves social media and hospital promotion. For B2B customers, direct contact from a sales team is used. For hospitals, Whale-ness partners with them to sell their services through the application and sales team, without requiring patient data.",
+      "competition": "The competitive landscape in Thailand includes AGNOS, Dietz, MeDiSee, Health Smile, and Joey Doctor. Whale-ness differentiates itself by offering universal use with any hospital and incorporating both OCR and AI technology, positioning itself uniquely in the market.",
+      "team": "The team comprises Parntep Phiwdamnin (CEO & Co-founder, B.Eng. Mechanical), Chokchai Pongadisak (COO & Co-founder, MBA, B.Eng. Mechanical), Sittichai Hurakit (CTO, MITT, B.B.A. Management), and Warunratt Wutthikul (Medical Advisor, Bachelor of Science in Medical Technology).",
+      "financials_ask": "Whale-ness is seeking 3M THB in Seed Round Funding for 15% equity. The funds will be allocated as follows: 50% for team expansion, 30% for technology development, and 20% for marketing and customer acquisition. They also seek connections, network, and business advice from venture capitalists."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 5,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information, including a photo of a patient to emphasize the problem of NCDs and multiple app screenshots to showcase the product dashboard. Diagrams illustrate the customer journey and the 'Healthy Cycle.' Financial projections are presented with clear bar charts, and the competitive landscape is mapped on a 2x2 matrix. Team photos are included to introduce the founders and advisors.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 14 and 15 each contain a distinct set of icons and text explaining a business model, counted as separate infographics. Page 23's QR code and contact icons are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:56.309Z"
+}

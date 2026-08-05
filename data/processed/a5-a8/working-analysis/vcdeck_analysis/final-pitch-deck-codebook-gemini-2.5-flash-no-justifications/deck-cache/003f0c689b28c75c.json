@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36262,
+  "deck": {
+    "key": "003f0c689b28c75c",
+    "cohort": "1",
+    "team_id": "42",
+    "team_name": "TheOmelet",
+    "version": "A8",
+    "file_title": "[x] - kate_omelet - A8_042_TheOmelet_050921.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_kate_omelet_-_a8_042_theomelet_050921_1vealnkwocycriir_hniubbw40nvvzsev.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Omelet",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Omelet is an innovation service provider specializing in chat automation solutions, now productizing its core service into the CATE platform for a larger audience. The problem addresses the labor-intensive nature of social commerce, exacerbated by Covid-19's acceleration of digital disruption. CATE offers a mobile-first chat automation tool with pre-built templates, aiming to reduce chat volume by up to 80% and integrate with third-party platforms. The market for social commerce IT services in Southeast Asia is growing, and Omelet has a competitive edge as a LINE official developer partner with a proven track record. The business model includes competitive SaaS pricing and multiple sales channels, targeting various customer personas. Omelet projects significant growth in revenue and users, seeking partnerships with entities like Kbank.",
+    "section_summaries": {
+      "problem": "Covid-19 has accelerated digital disruption, leading to a surge in online customer interactions and social commerce. However, social commerce is traditionally labor-intensive, creating painful experiences for staff, business owners, and customers due to 24/7 demands, repetitive questions, and data collection challenges.",
+      "solution": "CATE platform is a chat automation tool designed to take the grunt work out of social commerce. It offers over 100 pre-built templates for quick chatbot creation, enabling 24/7 customer service, automation of functions like booking, and data collection. The platform is mobile-first, easy to build, and integrates with third-party platforms like LINE, Messenger, and payment gateways.",
+      "customer": "Omelet serves multiple customer personas through a combination of SaaS and service offerings. These include corporate companies seeking outsourced digital solutions, self-made entrepreneurs (20-30 years old) willing to explore SaaS, second-generation business owners (31-40 years old) needing guidance, and traditional businesses (40-50 years old) focused on LINE and cost reduction.",
+      "market": "The Southeast Asia social commerce market is valued at 48 USD billion, with Thailand and Vietnam leading. Thailand's social commerce is expected to grow to 60% of the e-commerce market by end of 2021. This growth drives demand for social commerce IT services, with a total addressable market value in Thailand estimated at 687 USD million for beachhead markets like nano & micro retailers and restaurants.",
+      "business_model": "CATE offers competitive pricing starting at 299 THB/month (10 USD), with pricing scaling based on the number of contacts. Sales channels include Omelet's existing service customers, endorsements from partners like Microsoft and LINE, and organic digital marketing to reach end-users and economic buyers. The model combines SaaS and service offerings to cater to diverse customer needs.",
+      "traction": "Omelet has a proven track record of 4 years in the chat automation market, serving over 40 international and SET100 companies. In 1H2021, revenue jumped by 60.4% year-over-year, with chat automation contributing 61.3%. The CATE platform is projected to be funded and used by 5 paying customers before public launch in 2021, with a detailed go-to-market action plan in place.",
+      "competition": "CATE differentiates itself with a unique market positioning as a 'Wordpress' for chat automation, offering templates and customization without limiting to a particular industry. Unlike international competitors (ManyChat, Landbot, MobileMonkey, Chatfuel) that lack LINE automation, CATE provides LINE integration, setting it apart from both local and international players.",
+      "team": "Omelet boasts a 20-person team of passionate professionals, with a management team having over 10 years of experience. The advisory board comprises well-renowned professionals in the Thai and international markets, providing strong mentorship and strategic guidance.",
+      "financials_ask": "Omelet projects significant growth, with revenue expected to reach 63.5 M THB (2 USD M) by 2024F, growing at a 34% CAGR, and SaaS contributing 43% of revenue. The number of customers is projected to grow at a 160.2% CAGR. Omelet is seeking a mutually beneficial partnership with Kbank and its partners, offering Kbank social commerce data for lending and upsell opportunities, while gaining access to KBANK's SME customer base and preferred payment options via LINE BK.",
+      "section_summaries_notes": "The 'Revenue & Personas' section on page 2 is split into 'Business Model' (Revenue & Personas) and 'Financials_Ask' (Financial Forecast) for the section summaries. 'Katalyst' is also included in 'Financials_Ask' as it relates to partnership and potential funding/growth."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 7,
+      "screenshot_count": 6,
+      "photo_count": 29,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 4,
+      "infographic_count": 4,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the CATE mobile application UI, demonstrating its ease of use and various functionalities. Infographics are effectively used to present market segmentation, social media usage statistics, and competitive advantages. The team and advisory board are showcased with professional headshots. Charts and graphs illustrate market growth, financial forecasts, and product traction. The overall design is clean, with a consistent color palette and clear visual hierarchy.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Survey of internet users in Thailand' on page 5 and 'Beachhead market' on page 12 were counted as infographics due to their composed nature with multiple elements beyond simple charts. The data dashboard on page 10 contains both a pie chart and a bar chart, counted as two charts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:52.418Z"
+}

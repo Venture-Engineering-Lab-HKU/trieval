@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25787,
+  "deck": {
+    "key": "600bb5d24d84dca5",
+    "cohort": "4",
+    "team_id": "2",
+    "team_name": "ArokaGO",
+    "version": "A5",
+    "file_title": "A5_002_ArokaGO_081023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_002_arokago_081023_1o2slzjoyelfrybrmkdatip9fkbta9uxb.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ArokaGO",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ArokaGO is a startup aiming to transform medical and wellness tourism in Thailand by connecting international patients and medical wellness tourists with world-class healthcare providers. The platform addresses issues like limited reliable information and language barriers. It offers a search engine for treatments, marketing management for providers, and accreditation services. The business model is subscription-based for providers, with a clear roadmap for user and provider acquisition. The team comprises medical, tech, business, and research experts.",
+    "section_summaries": {
+      "problem": "A growing number of patients and tourists seeking treatment abroad face challenges related to distance, cost, availability of services, limited access to reliable information, language barriers, and concerns about healthcare quality.",
+      "solution": "ArokaGO provides a search engine for medical treatments, marketing management features (auto-translated chat, appointment management, data analytics), and accreditation/standard services to improve provider performance and visibility.",
+      "customer": "ArokaGO serves Thai Healthcare Providers (hospitals, clinics, spas, wellness centers), International Patients and Tourists (medical/wellness tourists, expats), and other stakeholders like Associations, Accreditors, and Government Organizations.",
+      "market": "The global medical tourism market is projected to reach $200 billion by 2027, with Thailand's market forecasted to reach $24.4 billion by 2027, growing at 18.4%. The beachhead market targets high population density, digitally savvy tourists from Southeast Asia, China, and the Middle East, operating within compliant healthcare regulations.",
+      "business_model": "The revenue stream is primarily from subscription fees for healthcare providers and ad publication services. Customer channels include online presence, direct sales, a referral program, content marketing, and participation in trade shows. Key decision-makers include hospital CEOs, IT departments, medical professionals, and travel agencies/hotels.",
+      "traction": "The roadmap outlines provider and user acquisition targets: 4-5 providers by Q1/2023, 115 providers by Q3/2023, 450-500 providers and 5,000-6,000 users by Q1-Q4/2024, 700-800 providers and +30,000 users by Q1-Q3/2025, and over 1,000 providers and +100,000 users by 2026.",
+      "competition": "",
+      "team": "The team is diverse, comprising Medical Experts, Tech experts, Business visionaries, and Research Scholars. Core team members include Dr. Kulabutr Komenkul (CEO), Dr. Watthanasak Jeamwatthanachai (CTO), and Dr. Thiti Samuthrat (CPO), with additional honorary advisors and independent directors.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 24,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 33,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck includes three circular charts on page 3 illustrating market size and growth. A product screenshot of the ArokaGO platform is featured on page 6. The team section (pages 13-15) is visually rich with 12 individual headshots, 3 core team headshots, and a group photo. A timeline diagram on page 12 outlines the company's growth and scaling roadmap.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Revenue Stream', 'Customer Channels', and 'Decision Unit Analysis' on page 11 are counted as text box cards for their main sections, rather than a data table, due to their structured list format."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:22.571Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35360,
+  "deck": {
+    "key": "85e67a7b1e29abfa",
+    "cohort": "4",
+    "team_id": "1",
+    "team_name": "Aden",
+    "version": "A5",
+    "file_title": "A5_001_ADEN.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_001_aden_18pnuhip5gpj6mpxvm2rhsz07nzsmvbtl.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ADEN",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ADEN proposes a cloud-based integrated medical record software to improve communication and streamline care management for medical interdisciplinary teams, particularly in senior residential and rehabilitation centers. The deck highlights problems like poor communication, paper-based records, and quality assurance challenges in an aging society. Their solution offers centralized medical records, purpose-built communication channels, and a secure patient portal, aiming to reduce human errors and working time. The business model is subscription-based, targeting small to enterprise-sized centers, with initial traction from an elderly rehabilitation center. The team comprises individuals with experience in production engineering, project management, and full-stack development.",
+    "section_summaries": {
+      "problem": "Thailand is an aging society with a growing elderly population, leading to increased demand for senior residential and rehabilitation services. Current challenges include guaranteeing care quality, inefficient paper-based medical team workflows, general communication problems, and poor communication with patients' families, often exacerbated by using informal tools like LINE for sensitive information.",
+      "solution": "ADEN offers a cloud-based integrated medical record software that automates communication and streamlines care management. It provides real-time vital sign monitoring, a patient/relative portal, and a care plan workflow, aiming to reduce human errors, improve information access, cut working time by up to 31%, and enable paperless operations. The system supports standardized nursing language (Focus Charting) and centralized medical records.",
+      "customer": "The initial customer is ESE Wellness Center, an elderly rehabilitation center focused on premium service and leveraging digital technology to enhance quality. The solution is designed for medical interdisciplinary teams, business owners, and patients/families in rehabilitation and senior residential services.",
+      "market": "Thailand is experiencing an aging society, with 35% of its population projected to be 60+ by 2050. The potential market includes over 800 small rehabilitation centers, contributing to a 1 Billion THB senior care business. The Total Addressable Market (TAM) for SEA health service and wellness real estate group is 71 Billion USD, with Thai Private hospital groups (SAM) at 502.15 Million USD and Thai Private Wellness centers/Clinics (SOM) at 7.34 Million USD.",
+      "business_model": "ADEN operates on a subscription bundle model for small to enterprise-sized centers. Pricing includes 1-month (28,000 THB), 6-month (150,000 THB, 25,000/m), and 12-month (285,000 THB, 23,750/m) options, all with unlimited data storage. Features include care plan management, electronic medical records, a patient portal, and add-ons for hardware and AI forecasting.",
+      "traction": "ADEN is in Phase 1, testing its system with clinical business. Projections show expansion to medical schools in the eastern and northern regions of Thailand (Phase 2), then to other hospitals in Nakhon Ratchasima (Phase 3), and finally to major hospitals like Bangkok Hospital (Phase 4) over three years. ESE Wellness Center is identified as the first customer.",
+      "competition": "A comparison matrix evaluates ADEN against EHOSPITAL SYSTEM, JERA CLOUD, R9 REFERRAL, and ATIZ EMR. ADEN (My Startup) claims to offer all listed features: IPD, user-generated treatment templates, convenience in accessing information, customization and flexibility, auto-adaptation, and real-time monitoring, outperforming competitors in several aspects.",
+      "team": "The team consists of Thanawat (Production Engineering, health-tech startup experience, market analysis), Natthachida (co-founder, technical project management, data transformation, human-centric product development), and Pakapon (full-stack developer, data analytics, product design, financial planning).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 12,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 6,
+      "infographic_count": 4,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple product UI screenshots demonstrating the medical record system and communication portal. Diagrams illustrate the patient journey and solution workflow, while charts and infographics present market size data and problem statements. Photos include team members, nurses interacting with patients, and hospital room settings, providing context for the service.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on page 13 are counted as part of the diagram. The population pyramids on page 2 are counted as charts, not data tables, as the numbers are integrated into the visual representation. Bullet points on page 5 are not counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:17.387Z"
+}

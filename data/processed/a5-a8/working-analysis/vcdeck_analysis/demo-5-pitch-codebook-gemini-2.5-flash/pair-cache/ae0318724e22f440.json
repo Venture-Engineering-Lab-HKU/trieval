@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 257453,
+  "pair_key": "ae0318724e22f440",
+  "analysis": null,
+  "error": "Expected ',' or '}' after property value in JSON at position 9658 (line 122 column 6)",
+  "analyzed_at": "2026-06-03T07:20:24.494Z"
+}

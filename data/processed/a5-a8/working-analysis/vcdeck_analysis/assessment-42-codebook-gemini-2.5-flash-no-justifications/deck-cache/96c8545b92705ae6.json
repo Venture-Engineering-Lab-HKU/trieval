@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35469,
+  "deck": {
+    "key": "96c8545b92705ae6",
+    "cohort": "1",
+    "team_id": "29",
+    "team_name": "THE WISE EDUCATION",
+    "version": "A8",
+    "file_title": "Team THE WISE EDUCATION-cohort 1- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a8/team_the_wise_education-cohort_1-_a8_1ehfkdaluwm3zgr4xgkgkeeg522q7s2zs.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "WISE Space",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "WISE Space is an online learning platform for K-12 students, offering courses from various tutors and academic institutes with integrated learning tools. The platform aims to solve problems like limited course access for students, lack of channels for tutors, and complexity from multiple learning tools. Customer surveys validate these pain points for both parents and tutors. WISE Space plans to generate revenue through commission fees on transactions and advertisement fees for course promotion. The go-to-market strategy focuses on providing free tools and incentives for tutors and discounts for parents. The team consists of a COO & CMO, CEO & CTO, and a UX Strategist, seeking funding from venture capital, angel investors, and crowdfunding.",
+    "section_summaries": {
+      "problem": "The education system faces core problems: students lack access to a variety of courses, tutors lack channels to reach customers, and the usage of multiple tools raises complexity in online learning. Current solutions offer limited course choices and increase complexity with disparate tools.",
+      "solution": "WISE Space provides an online learning platform for K-12 students with access to courses from tutors and institutes. It integrates essential learning tools like online video, digital assignments, quizzes, live classes, self-test generation, and expert Q&A, along with international competition programs.",
+      "customer": "Customer surveys with 15 tutors and 35 parents highlight issues like lack of channels for tutors, difficulty with current teaching tools, lack of course variety for parents, and difficulty with multiple learning tools. Beachhead customers are parents (age 30-40) of 6th, 9th, and 12th graders who want children to enter top schools and need more courses. Tutors (age 20-35) teach these grades, are test prep tutors, and need better tools and ways to reach students.",
+      "market": "The total addressable market (TAM) is estimated at $1,800M, with a serviceable available market (SAM) of $919M, and a serviceable obtainable market (SOM) of $30M, based on student expenses and commission charges. The market trend shows significant growth in the Asia Pacific EdTech market (3.2X projection) and global EdTech venture capital funding, reaching $16.1B in 2020.",
+      "business_model": "The business model includes commission fees (10% for each transaction from courses sold, plus course promotion) and advertisement fees for promoting courses on the platform.",
+      "traction": "Customer surveys validate the problems for both tutors and parents. The go-to-market strategy involves using social media platforms (Facebook, Instagram, LINE) and the WISE Space website. Promotions for tutors include free teaching tools, waived commission fees, and rewards for answering questions. Parents are offered discounts for inviting others (50%) and for new course purchases (20%). Product features for tutors include setting course prices, free online teaching tools, customer growth, and reputation building through Q&A. For parents, features include course choice, learning at their own pace, anytime/anywhere access, an exam pool, and community Q&A.",
+      "competition": "Global players include Khan Academy, EVERFI, Typesy, Zuoyebang, BYJU'S, and TAL Research Institute. Local players mentioned are CHEMOU, OnDemand, and WE, along with others like O-PLUS, OPEN DURIAN, and Bright UP P'Jeng. The current solution landscape is fragmented with limited choices from local tutors/schools and increased complexity from using multiple tools.",
+      "team": "The team consists of Teerawut Ungmaneepresert (COO & CMO) with an M.Eng Honour and 18 years of academic lecturing experience, Theerapong Samreeloy (CEO & CTO) with B.Eng & B.Mng Honours and experience as a SIEMENS Software Engineer, and Autt Juntadatch (UX Strategist) with a B.Eng and experience as an RCL Mechanical Engineer.",
+      "financials_ask": "The fund-raising strategy involves pitching to Venture Capital, Angel Investors, and potentially exploring crowdfunding after market interviews."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 6,
+      "screenshot_count": 0,
+      "photo_count": 3,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 3,
+      "infographic_count": 8,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple charts and graphs to illustrate customer survey results, market size, and market trends. Several infographics explain the current problems, the WISE Space solution, business models, and go-to-market strategies. Customer personas are detailed using text box cards. The team page includes three professional headshots. Decorative photos are used throughout to enhance visual appeal.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The world map showing player locations was counted as a diagram_flow_count. The clusters of logos/app icons on page 4, and the icon-based explanations of business models and strategies on pages 11-13 were counted as infographics. The bubble-style text boxes on pages 9 and 10 were counted as text_box_card_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:16:26.838Z"
+}

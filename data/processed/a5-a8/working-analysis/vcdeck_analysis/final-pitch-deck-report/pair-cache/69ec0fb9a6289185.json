@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14514,
+  "pair_key": "69ec0fb9a6289185",
+  "analysis": {
+    "overall_change_summary": "Greennex expanded its pitch deck from 15 pages (850 words) in A5 to 22 pages (1500 words) in A8, maintaining high readability. The updated deck introduces previously missing sections for traction, competition, and financials/ask. The solution and business model were expanded to include CO2 emission tracking and a new subscription fee of 360,000 THB/year for power plants. The target addressable market significantly increased from 0.3M tons to 3.2M tons. Additionally, the team added the Center of Excellence in Biomass as a CRO partner. Visually, the deck shifted from using text box cards to incorporating comparison matrices and more diagram flows.",
+    "sections_added": [
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Refined to focus on biomass power plants struggling to find stable quality agri-waste and farmer middlemen lacking efficient disposal methods, rather than general high gathering costs.",
+      "solution": "Added CO2 emission tracking and logistics tracking to the platform's core features of connecting, verifying, and monitoring.",
+      "customer": "Specified types of farmer middlemen (rice mills, sugar, cassava, and coconut factories) instead of just a percentage (0.1%).",
+      "market": "The target addressable market increased from 0.3M tons to 3.2M tons for public companies.",
+      "business_model": "Added a subscription fee of 360,000 THB/year from power plants in addition to the 35% transaction fee from farmer middlemen, and removed the 3-year 112M THB revenue projection.",
+      "traction": "Added traction details: connected with 2 farmer middlemen (720 tons coconut waste/year) and 1 biomass power plant via MOU, generating 360,000 THB forward traction.",
+      "competition": "Added competition details: competes with direct agri-waste by-product, merchandising, and pellet markets, positioning itself as a premium, systematic data solution.",
+      "team": "Pasit's role changed from CEO & CRO to CEO (agricultural expert), and the Center of Excellence in Biomass was added as a CRO partner.",
+      "financials_ask": "Added fundraising strategy targeting 1-2 million THB from government funds (NIA, depa) for seed stage, followed by private funds for Series A & B."
+    },
+    "visual_change_summary": "The visual layout changed by completely removing all 6 text box cards and adding 2 comparison matrices. Diagram flows increased from 1 to 5, and photos increased from 4 to 6, while chart graphs decreased from 6 to 4. Visual-heavy pages increased from 3 to 5, while text-heavy pages remained at 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in target addressable market from 0.3M to 3.2M tons",
+      "Addition of subscription fee revenue stream to the business model",
+      "Addition of three previously missing sections: traction, competition, and financials_ask"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:45.957Z"
+}

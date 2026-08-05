@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 12692,
+  "pair_key": "c3952154f4b5ebf7",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement from A5. The page count increased dramatically from 2 to 36, and the word count more than tripled from 690 to 2200, while maintaining a high readability score. The A8 deck provides significantly more detail across all sections, particularly in the business model, traction, and team, and introduces a comprehensive competition analysis. The overall presentation shifted from a brief overview to a detailed, visually rich pitch.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 broadly stated delayed development and parental concern. A8 elaborated on new parents' specific worries, their reliance on social media, and the lack of clear guidance, adding more context to the problem.",
+      "solution": "A5 outlined a LINE OA service for tracking and fulfilling needs. A8 refined this to a monitoring service using standardized tools, providing alerts and customized play activities via various media, and emphasizing notifications.",
+      "customer": "A5 defined target customers as new parents. A8 narrowed the focus to 'new mother' and added the emotional driver of 'seeking confidence in her child's development'.",
+      "market": "A5 focused on the annual count of new parents. A8 shifted to the total number of children aged birth to 3 years, noted decreasing birth rates with increased spending per child, and generalized the beachhead market to online parenting group members.",
+      "business_model": "A5 proposed a B2C (free) and B2B (licensing) model. A8 introduced a detailed freemium model with subscription fees for activities, pay-per-usage for expert consultations, and additional income streams like sponsorships and data usage, marking a major pivot.",
+      "traction": "A5 briefly mentioned communication channels. A8 introduced the concept of an MVP (LINE-based tracker) with simplified registration and detailed go-to-market strategies including social media quizzes, landing pages, and micro-influencer campaigns.",
+      "competition": "This section was empty in A5. A8 introduced a comprehensive analysis, listing specific competitors like pediatricians and other parenting platforms, and clearly articulating Lukthamdai's differentiation.",
+      "team": "A5 highlighted one expert. A8 expanded to a full team with specific roles and extensive experience in special education, service business, Montessori, and clinical psychology.",
+      "financials_ask": "A5 stated a general aim for brand awareness and government grants. A8 provided a more specific fundraising strategy targeting particular government departments for grants and outlined an experimental marketing budget."
+    },
+    "visual_change_summary": "The A8 deck underwent a dramatic visual transformation. A5 contained no visual elements and was entirely text-heavy. In contrast, A8 incorporated a wealth of visuals, including 7 data tables, 1 comparison matrix, 1 chart/graph, 30 screenshots, 8 photos, 1 decorative photo, 2 diagrams/flows, 3 infographics, and 28 text box cards. This resulted in 31 visual-heavy pages compared to A5's 2 text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant pivot in business model from B2C/B2B to a detailed freemium/subscription model.",
+      "Massive increase in deck length and visual content, indicating a much more developed and detailed pitch.",
+      "Introduction of a comprehensive competition analysis."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:59.549Z"
+}

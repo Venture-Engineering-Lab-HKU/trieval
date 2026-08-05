@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13219,
+  "pair_key": "1ca2be4e8b999dc2",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant refinement and pivot from A5, reducing its length by nearly half (40 to 22 pages) and word count by more than half (2500 to 1073 words) while maintaining high readability. The core offering, ROBOPARK, shifted its primary business model from individual/parent subscriptions to school-based semester and summer programs. The problem statement became more focused on practical educational challenges, and the solution gained more specific technical details. Traction metrics also pivoted from individual subscribers and income to connected schools and monthly active users.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from broad societal concerns about robots replacing humans to more specific challenges in robotics education, such as lack of knowledge, expensive hardware, and limited access to technology.",
+      "solution": "The solution evolved to include more specific technical details like a step-by-step ROS developer path, visual programming, and tools for robot assembly and world creation, moving away from explicit individual/parent accounts.",
+      "customer": "The target customer narrowed from children and parents to 'students interested in robotics,' with the removal of explicit mention of parent account types.",
+      "market": "The stated education robots market size changed from $2.5 billion by 2026 to $1.3 billion with a 16.4% growth rate from 2019 to 2026, and the Total Addressable Market (TAM) details were removed.",
+      "business_model": "There was a complete pivot in the business model, moving from subscription-based individual and parent plans to offering semester and summer programs directly to schools.",
+      "traction": "Traction shifted from projections of monthly subscribers and income to 2021 milestones and projections for connecting with schools and achieving monthly active users (MAU).",
+      "competition": "The competitive analysis changed from a detailed feature comparison against specific competitors to a 2x2 strategic positioning matrix differentiating ROBOPARK as a social, simulation-based e-learning platform.",
+      "team": "The team description remained largely consistent, with the only change being the removal of the specific affiliation 'GENERATIONSNOWFLAKE ROBOTICS AND AI'.",
+      "financials_ask": "The explicit income projections and any mention of an 'ask' were removed from this section in A8, leaving it empty."
+    },
+    "visual_change_summary": "The A8 deck saw a reduction in visual elements like data tables (1 to 0), photos (27 to 14), decorative photos (5 to 0), diagrams/flows (8 to 3), and text box cards (4 to 2). Conversely, charts/graphs increased (2 to 3), and infographics were introduced (0 to 1). Screenshots slightly decreased (17 to 16). The deck became more visually heavy overall, with visual heavy pages increasing from 16 to 19, and text heavy pages being eliminated (2 to 0).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant reduction in deck length and word count.",
+      "Complete pivot in business model and target customer from individuals/parents to schools.",
+      "Market size figures changed between decks.",
+      "Removal of explicit financial ask and detailed income projections from the 'financials_ask' section."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:33.330Z"
+}

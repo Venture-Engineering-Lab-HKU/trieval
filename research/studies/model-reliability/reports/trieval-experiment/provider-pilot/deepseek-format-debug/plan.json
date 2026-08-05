@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": "deepseek-format-debug",
+  "generated_at": "2026-07-25T17:12:10.753Z",
+  "budget_usd_per_provider": 4,
+  "input_character_cap": 12000,
+  "selected_configs": [
+    {
+      "id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "inputUsdPerMillion": 0.435,
+      "outputUsdPerMillion": 0.87,
+      "maxOutputTokens": 900,
+      "credential_configured": true
+    }
+  ],
+  "judge_types": [
+    {
+      "id": "judge_expert",
+      "label": "Expert",
+      "profile": "A venture investment partner with 15 years of early-stage deal evaluation and domain diligence experience.",
+      "method": "Apply a demanding evidence standard, distinguish claims from proof, and account for execution and downside risk."
+    }
+  ],
+  "deck_count": 1,
+  "condition_count": 1,
+  "conditions": [
+    {
+      "id": "deepseek-v4-pro__01-snappink__expert__repeat-1",
+      "config_id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": null,
+      "deck_id": "01-snappink",
+      "team_name": "SnapPink",
+      "representation": "text_linear",
+      "judge_type": "expert",
+      "repeat": 1
+    }
+  ]
+}

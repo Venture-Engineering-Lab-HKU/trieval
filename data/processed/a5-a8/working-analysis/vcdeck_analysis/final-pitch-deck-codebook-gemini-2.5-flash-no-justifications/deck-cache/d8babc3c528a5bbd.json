@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21944,
+  "deck": {
+    "key": "d8babc3c528a5bbd",
+    "cohort": "1",
+    "team_id": "23",
+    "team_name": "LUMOS",
+    "version": "A5",
+    "file_title": "LUMOS_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/lumos_2021katalyst-w5_1qbyahaz-qozrpwztu9cx1fxb-uxsdott.pdf",
+    "page_count": "5",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LUMOS",
+    "version": "A5",
+    "page_count_observed": 5,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LUMOS biotechnology introduces a veggie cleansing solution made from bio-based ingredients and active enzymes to degrade pesticides, herbicides, microbes, and dust from fruits and vegetables. The product aims to improve public health by ensuring food safety, targeting health-conscious consumers concerned about toxic chemical contamination. The global fruit and vegetable cleaner market is projected to grow significantly, driven by demand for improved food quality. LUMOS plans to initially focus on a B2C model through social media and e-commerce, with future expansion into B2B for biodetection products and services. The team comprises researchers with diverse expertise, including CEO, CMO, CTO, COO, and an advisory board, positioning the company for growth.",
+    "section_summaries": {
+      "problem": "Pesticide/herbicide poisoning is a serious global problem linked to various chronic diseases, with 4.9 million Thai farmers using these chemicals. Consumers, especially those with children, are anxious about food contamination and seek effective solutions beyond traditional washing methods.",
+      "solution": "LUMOS offers a unique veggie cleansing solution made from edible, bio-based ingredients and active enzymes. This solution effectively degrades and eliminates pesticides, herbicides, microbes, parasites, and dust, providing customers with confidence in eating fresh, healthy, and safe food.",
+      "customer": "The beachhead market consists primarily of health-conscious females aged 24-40, including mothers and single women, who are clean, anxious about food safety, love cooking, and consume many fruits and vegetables. This group values certified products and is willing to pay for effective washing solutions, with some gay men and older individuals in agriculture also showing interest.",
+      "market": "The global fruit and vegetable cleaners market is projected to reach USD 300 million by 2026, growing at a CAGR of 9.8%. North America and Asia-Pacific (especially India and China) are key regions, driven by increasing awareness of food safety and demand for improved food quality.",
+      "business_model": "LUMOS will initially operate on a B2C model, promoting its veggie cleansing solution through social media (Facebook, Instagram, TikTok) and e-commerce platforms (Shopee, Lazada). The business plans to expand to a B2B model in the future, offering biodetection products and services.",
+      "traction": "",
+      "competition": "",
+      "team": "The LUMOS team consists of researchers with entrepreneurial interests, including a CEO, CMO, CTO, and COO, supported by an advisory board. The team's specialists are responsible for product development, marketing strategies, and operational efficiency, aiming to establish LUMOS as a leading biotechnology company.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 9,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 1,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck includes a diagram on page 3 illustrating the sales strategy flow from social media to e-commerce platforms. Page 5 features nine individual headshots of the LUMOS team members and advisory board, clearly identifying key personnel.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three connected circles on page 3 are counted as a diagram/flow. Company logos on page 5 are not counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:00.988Z"
+}

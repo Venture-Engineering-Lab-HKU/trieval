@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17666,
+  "pair_key": "389d710837112a5e",
+  "analysis": {
+    "overall_change_summary": "The Eyequila pitch deck saw a slight reduction in page count from 15 to 14, while its word count increased by 100 words, maintaining a 'high' readability. The A8 deck refined its problem statement by adding specific sources and broadened its market definition. The business model was detailed with revenue percentages and channels, and the team section became more personalized with full names. Visuals were enhanced with more diagrams and a significant increase in text box/card counts, suggesting a more structured and detailed presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from focusing on Thai screen time statistics to a broader global perspective on visual impairment, adding specific sources (Thaihealth.or.th, PubMed, EssilorUSA).",
+      "solution": "The solution description was refined to emphasize 'under the control of eye care professionals, ensuring safe light and color,' adding more detail to the professional guidance aspect.",
+      "customer": "",
+      "market": "The market definition underwent a significant revision, changing from TAM (54,000M THB), SAM (16,200M THB), and SOM (81M THB) to a 'health and wellness welfare value' with a new TAM (24,255M THB) and SOM (73M THB), and removed SAM. It also integrated the business model's revenue split into this section.",
+      "business_model": "The business model evolved from a general description to a detailed percentage breakdown of revenue streams (60% B2B, 30% B2C, 10% Product Selling) and explicitly listed distribution channels (App Store, Google Play, direct sales to organizations and eye care clinics), removing the specific 2024 revenue projection.",
+      "traction": "The traction section generalized the specific awards listed in A5 to 'multiple awards and recognitions, including being selected as a startup in HR tech and AI health tech sectors, and winning hackathons,' indicating broader recognition.",
+      "competition": "While retaining the core competitive advantages, A8 explicitly mentioned the inclusion of 'A market positioning matrix compares Eyequila against other applications, glasses, and blue light cut films across various criteria,' providing more detail on the competitive analysis.",
+      "team": "The team section was enhanced by adding the full names of the core team members and the STelligence advisor, making it more personalized and detailed.",
+      "financials_ask": "The financial projections (CAGR, IRR, payback period) remained consistent, but A8 added a specific driver for these figures: 'driven by trends in company welfare focusing on employee health and wellness.'"
+    },
+    "visual_change_summary": "The A8 deck introduced a data table and significantly increased the number of diagrams/flow counts from 1 to 3. Infographics decreased from 3 to 2. Most notably, the count of text box/card elements saw a substantial increase from 13 to 37, suggesting a more detailed and structured textual presentation. Visual heavy pages also increased from 11 to 13, while other visual counts remained stable.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant revision of market size figures and definition (TAM, SOM).",
+      "Detailed breakdown of business model revenue percentages and channels.",
+      "Substantial increase in text box/card count, indicating more structured content."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:45.912Z"
+}

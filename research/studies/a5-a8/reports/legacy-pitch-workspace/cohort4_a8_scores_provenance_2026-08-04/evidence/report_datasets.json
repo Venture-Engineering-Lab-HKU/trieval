@@ -1,0 +1,801 @@
+{
+  "score_distribution": [
+    {
+      "evaluator": "Fanny",
+      "rating": "1",
+      "score_count": 85,
+      "total_score_cells": 400,
+      "share": 0.2125
+    },
+    {
+      "evaluator": "Fanny",
+      "rating": "2",
+      "score_count": 67,
+      "total_score_cells": 400,
+      "share": 0.1675
+    },
+    {
+      "evaluator": "Fanny",
+      "rating": "3",
+      "score_count": 102,
+      "total_score_cells": 400,
+      "share": 0.255
+    },
+    {
+      "evaluator": "Fanny",
+      "rating": "4",
+      "score_count": 48,
+      "total_score_cells": 400,
+      "share": 0.12
+    },
+    {
+      "evaluator": "Fanny",
+      "rating": "5",
+      "score_count": 98,
+      "total_score_cells": 400,
+      "share": 0.245
+    },
+    {
+      "evaluator": "Scott",
+      "rating": "1",
+      "score_count": 0,
+      "total_score_cells": 450,
+      "share": 0.0
+    },
+    {
+      "evaluator": "Scott",
+      "rating": "2",
+      "score_count": 15,
+      "total_score_cells": 450,
+      "share": 0.03333333333333333
+    },
+    {
+      "evaluator": "Scott",
+      "rating": "3",
+      "score_count": 163,
+      "total_score_cells": 450,
+      "share": 0.3622222222222222
+    },
+    {
+      "evaluator": "Scott",
+      "rating": "4",
+      "score_count": 225,
+      "total_score_cells": 450,
+      "share": 0.5
+    },
+    {
+      "evaluator": "Scott",
+      "rating": "5",
+      "score_count": 47,
+      "total_score_cells": 450,
+      "share": 0.10444444444444445
+    },
+    {
+      "evaluator": "Hoss",
+      "rating": "1",
+      "score_count": 0,
+      "total_score_cells": 400,
+      "share": 0.0
+    },
+    {
+      "evaluator": "Hoss",
+      "rating": "2",
+      "score_count": 12,
+      "total_score_cells": 400,
+      "share": 0.03
+    },
+    {
+      "evaluator": "Hoss",
+      "rating": "3",
+      "score_count": 136,
+      "total_score_cells": 400,
+      "share": 0.34
+    },
+    {
+      "evaluator": "Hoss",
+      "rating": "4",
+      "score_count": 131,
+      "total_score_cells": 400,
+      "share": 0.3275
+    },
+    {
+      "evaluator": "Hoss",
+      "rating": "5",
+      "score_count": 121,
+      "total_score_cells": 400,
+      "share": 0.3025
+    }
+  ],
+  "evaluator_summary": [
+    {
+      "evaluator": "Fanny",
+      "teams": 50,
+      "criteria_per_team": 8,
+      "score_cells": 400,
+      "mean_score": 3.0175,
+      "median_score": 3,
+      "population_sd": 1.4551,
+      "minimum_score": 1,
+      "maximum_score": 5,
+      "average_feedback_words": 109.72
+    },
+    {
+      "evaluator": "Scott",
+      "teams": 50,
+      "criteria_per_team": 9,
+      "score_cells": 450,
+      "mean_score": 3.6756,
+      "median_score": 4,
+      "population_sd": 0.7034,
+      "minimum_score": 2,
+      "maximum_score": 5,
+      "average_feedback_words": 50.26
+    },
+    {
+      "evaluator": "Hoss",
+      "teams": 50,
+      "criteria_per_team": 8,
+      "score_cells": 400,
+      "mean_score": 3.9025,
+      "median_score": 4,
+      "population_sd": 0.8678,
+      "minimum_score": 2,
+      "maximum_score": 5,
+      "average_feedback_words": 63.14
+    }
+  ],
+  "pairwise_comparisons": [
+    {
+      "evaluator_pair": "Fanny–Scott",
+      "teams": 50,
+      "correlation_of_team_mean_scores": 0.2798,
+      "mean_absolute_difference": 1.05
+    },
+    {
+      "evaluator_pair": "Fanny–Hoss",
+      "teams": 50,
+      "correlation_of_team_mean_scores": 0.0781,
+      "mean_absolute_difference": 1.165
+    },
+    {
+      "evaluator_pair": "Scott–Hoss",
+      "teams": 50,
+      "correlation_of_team_mean_scores": 0.1932,
+      "mean_absolute_difference": 0.45
+    }
+  ],
+  "linguistic_signals": [
+    {
+      "evaluator": "Fanny",
+      "comments": 50,
+      "average_words": 109.72,
+      "generic_opening_count": 1,
+      "generic_opening_rate": 0.02,
+      "assignment_mention_count": 0,
+      "assignment_mention_rate": 0.0,
+      "overall_mention_count": 5,
+      "overall_mention_rate": 0.1
+    },
+    {
+      "evaluator": "Scott",
+      "comments": 50,
+      "average_words": 50.26,
+      "generic_opening_count": 7,
+      "generic_opening_rate": 0.14,
+      "assignment_mention_count": 1,
+      "assignment_mention_rate": 0.02,
+      "overall_mention_count": 0,
+      "overall_mention_rate": 0.0
+    },
+    {
+      "evaluator": "Hoss",
+      "comments": 50,
+      "average_words": 63.14,
+      "generic_opening_count": 31,
+      "generic_opening_rate": 0.62,
+      "assignment_mention_count": 29,
+      "assignment_mention_rate": 0.58,
+      "overall_mention_count": 34,
+      "overall_mention_rate": 0.68
+    }
+  ],
+  "scoring_schema": [
+    {
+      "criterion": "Novelty",
+      "canonical_key": "novelty",
+      "fanny_hoss_cell": "D2",
+      "fanny_hoss_wording": "Doe the business idea sound novel to you? Please consider the context is Thailand",
+      "scott_cell": "C1",
+      "scott_wording": "Doe the business idea sound novel to you? Please consider the context is Thailand",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Market-gap realism",
+      "canonical_key": "market_gap_realism",
+      "fanny_hoss_cell": "E2",
+      "fanny_hoss_wording": "Is the identified market gap realistic? Do you think the existing solution is not good enough",
+      "scott_cell": "D1",
+      "scott_wording": "Is the identified market gap realistic? Do you think the existing solution is not good enough",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Early-adopter clarity",
+      "canonical_key": "early_adopter_clarity",
+      "fanny_hoss_cell": "F2",
+      "fanny_hoss_wording": "Do you think the early-adopters or beachhead  customers are clearly explained? Do you agree that they are  idea  early adopters?",
+      "scott_cell": "E1",
+      "scott_wording": "Do you think the early-adopters or beachhead  customers are clearly explained? Do you agree that they are  idea  early adopters?",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Market attractiveness",
+      "canonical_key": "market_attractiveness",
+      "fanny_hoss_cell": "G2",
+      "fanny_hoss_wording": "Viewing on growth, competition, regulation, entry barriers",
+      "scott_cell": "F1",
+      "scott_wording": "Viewing on growth, competition, regulation, entry barriers",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Solution quality / product–market fit",
+      "canonical_key": "solution_quality_fit",
+      "fanny_hoss_cell": "H2",
+      "fanny_hoss_wording": "Please consider if the prototype demo and features are well communicated. If prototype is unique from existing solutions? If the product fits the market gap?",
+      "scott_cell": "G1",
+      "scott_wording": "Please consider if the prototype demo and features are well communicated. If prototype is unique from existing solutions? If the product fits the market gap?",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Launch readiness",
+      "canonical_key": "launch_readiness",
+      "fanny_hoss_cell": "I2",
+      "fanny_hoss_wording": "Launch readiness: Please consider if the sales strategy and go-to-market strategy  are clear and feasible. The roadmap and fundraising strategy is realistics. The projects are backed with data and evidence.",
+      "scott_cell": "H1",
+      "scott_wording": "Launch readiness: Please consider if the sales strategy and go-to-market strategy  are clear and feasible .  the roadmap and fundraising  strategy is realistics. The projects are backed with data and evidence",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Size / growth / competitiveness",
+      "canonical_key": "size_growth_competitiveness",
+      "fanny_hoss_cell": "—",
+      "fanny_hoss_wording": "Not a separate score field",
+      "scott_cell": "I1",
+      "scott_wording": "Size/Growth/Competitiveness",
+      "inclusion": "Scott only"
+    },
+    {
+      "criterion": "Team potential",
+      "canonical_key": "team_potential",
+      "fanny_hoss_cell": "J2",
+      "fanny_hoss_wording": "List out resources each team member has. A typical resource can be: Network: the team can reach beachhead market users easily; Capital: the team has money to recruit more capable employees; Execution capability: the team reacts very fast and executes all missions in high quality and a very disciplined manner; The team can resolve conflicts and disagreements in a very rational and professional way without \"hating\" each other; Knowledge and experiences: the team can use these resources to develop unique solutions",
+      "scott_cell": "J1",
+      "scott_wording": "Team Potential",
+      "inclusion": "All three"
+    },
+    {
+      "criterion": "Investment interest",
+      "canonical_key": "investment_interest",
+      "fanny_hoss_cell": "K2",
+      "fanny_hoss_wording": "As an investor, whether the grader wants to move you to the next phase of fundraising such as starting to do dual diligence, become angel investor or introduce other investors to the team",
+      "scott_cell": "K1",
+      "scott_wording": "Overall Investment Interest",
+      "inclusion": "All three"
+    }
+  ],
+  "rubric_lines": [
+    {
+      "order": 1,
+      "section": "1",
+      "source_cell": "B2",
+      "instruction": "The novelty of the idea:"
+    },
+    {
+      "order": 2,
+      "section": "1",
+      "source_cell": "B3",
+      "instruction": "The novelty of the idea can be evaluated by whether the graders know other startups pitched about similar needs."
+    },
+    {
+      "order": 3,
+      "section": "1",
+      "source_cell": "B4",
+      "instruction": "The novelty can come from a new social phenomenon, an emerging industry or some newly invented technologies."
+    },
+    {
+      "order": 4,
+      "section": "1",
+      "source_cell": "B5",
+      "instruction": "If the idea has already been addressed by existing businesses, what makes yours unique from existing ones?"
+    },
+    {
+      "order": 5,
+      "section": "2",
+      "source_cell": "B6",
+      "instruction": "The attractiveness of the market"
+    },
+    {
+      "order": 6,
+      "section": "2",
+      "source_cell": "B7",
+      "instruction": "The size of the market"
+    },
+    {
+      "order": 7,
+      "section": "2",
+      "source_cell": "B8",
+      "instruction": "The growth rate of the market"
+    },
+    {
+      "order": 8,
+      "section": "2",
+      "source_cell": "B9",
+      "instruction": "The competitiveness of the market"
+    },
+    {
+      "order": 9,
+      "section": "2",
+      "source_cell": "B10",
+      "instruction": "List out bigger firms (about 5+ years old) and small new entrant firms"
+    },
+    {
+      "order": 10,
+      "section": "2",
+      "source_cell": "B11",
+      "instruction": "The pain level of users' needs"
+    },
+    {
+      "order": 11,
+      "section": "2",
+      "source_cell": "B12",
+      "instruction": "Is it a need or is it a want?"
+    },
+    {
+      "order": 12,
+      "section": "2",
+      "source_cell": "B13",
+      "instruction": "If it is a need, are you sure that once you develop a solution, users will absolutely pay? If it is a want, do you think you are targeting a beachhead who has a high influence on the rest of the market, that once the beachhead users start to buy your product, others will follow? Examples of want-driven businesses, the fashion industry, TVs, etc."
+    },
+    {
+      "order": 13,
+      "section": "2",
+      "source_cell": "B14",
+      "instruction": "Entry barrier"
+    },
+    {
+      "order": 14,
+      "section": "2",
+      "source_cell": "B15",
+      "instruction": "Is the market competitive? How many dominating players are there?"
+    },
+    {
+      "order": 15,
+      "section": "2",
+      "source_cell": "B16",
+      "instruction": "Do you think dominating players are going to punish you once you enter?"
+    },
+    {
+      "order": 16,
+      "section": "2",
+      "source_cell": "B17",
+      "instruction": "Do you need to do a lot of marketing activities to compete with dominant players?"
+    },
+    {
+      "order": 17,
+      "section": "3",
+      "source_cell": "B18",
+      "instruction": "The potential  of the solution"
+    },
+    {
+      "order": 18,
+      "section": "3",
+      "source_cell": "B19",
+      "instruction": "The quality the solution: Please consider inventiveness, uniqueness and completion of the prototype."
+    },
+    {
+      "order": 19,
+      "section": "3",
+      "source_cell": "B20",
+      "instruction": "The readiness of launching: Please consider the sales strategy, go-to-market strategy and potential risk management "
+    },
+    {
+      "order": 20,
+      "section": "3",
+      "source_cell": "B21",
+      "instruction": "Whether owning patents"
+    },
+    {
+      "order": 21,
+      "section": "4",
+      "source_cell": "B22",
+      "instruction": "The potential of the team"
+    },
+    {
+      "order": 22,
+      "section": "4",
+      "source_cell": "B23",
+      "instruction": "List out resources each team member has. A typical resource can be"
+    },
+    {
+      "order": 23,
+      "section": "4",
+      "source_cell": "B24",
+      "instruction": "Network: the team can reach beachhead market users easily"
+    },
+    {
+      "order": 24,
+      "section": "4",
+      "source_cell": "B25",
+      "instruction": "Capital: the team has money to recruit more capable employees."
+    },
+    {
+      "order": 25,
+      "section": "4",
+      "source_cell": "B26",
+      "instruction": "Knowledge and experiences: the team can use these resources to develop unique solutions"
+    },
+    {
+      "order": 26,
+      "section": "4",
+      "source_cell": "B27",
+      "instruction": "Execution capability: the team reacts very fast and executes all missions in high quality and a very disciplined manner"
+    },
+    {
+      "order": 27,
+      "section": "4",
+      "source_cell": "B28",
+      "instruction": "The team can resolve conflicts and disagreements in a very rational and professional way without \"hating\" each other."
+    },
+    {
+      "order": 28,
+      "section": "5",
+      "source_cell": "B29",
+      "instruction": "Overall feeling"
+    },
+    {
+      "order": 29,
+      "section": "5",
+      "source_cell": "B30",
+      "instruction": "As an investor, whether the grader wants to move you to the next phase of fundraising"
+    }
+  ],
+  "provenance_parameters": [
+    {
+      "order": 1,
+      "parameter": "Artifact type",
+      "status": "Verified",
+      "recovered_value": "Static XLSX evaluator workbook; no aggregate report sheet",
+      "evidence": "Four visible sheets: three evaluator tabs and one rubric tab",
+      "confidence": "High"
+    },
+    {
+      "order": 2,
+      "parameter": "Source filename",
+      "status": "Verified",
+      "recovered_value": "Cohort 4 - A8 scores.xlsx",
+      "evidence": "Filesystem and package inspection",
+      "confidence": "High"
+    },
+    {
+      "order": 3,
+      "parameter": "SHA-256",
+      "status": "Verified",
+      "recovered_value": "a75b0fa36951dbda9ca53a9c371c7e2a8c6acb97ea2039d759379b6948eb4637",
+      "evidence": "Full-file cryptographic digest",
+      "confidence": "High"
+    },
+    {
+      "order": 4,
+      "parameter": "File size",
+      "status": "Verified",
+      "recovered_value": "45,231 bytes",
+      "evidence": "Filesystem stat",
+      "confidence": "High"
+    },
+    {
+      "order": 5,
+      "parameter": "Filesystem creation time",
+      "status": "Verified",
+      "recovered_value": "26 Jul 2026, 11:04:12 IST",
+      "evidence": "macOS birth time; this is not the original document-creation time",
+      "confidence": "High for local copy"
+    },
+    {
+      "order": 6,
+      "parameter": "Filesystem modification time",
+      "status": "Verified",
+      "recovered_value": "26 Jul 2026, 11:04:54 IST",
+      "evidence": "macOS modification time for this local copy",
+      "confidence": "High for local copy"
+    },
+    {
+      "order": 7,
+      "parameter": "Internal ZIP-part timestamp",
+      "status": "Verified",
+      "recovered_value": "2026-07-25T14:21:50 (timezone not stored)",
+      "evidence": "All 20 OOXML package parts carry the same ZIP timestamp",
+      "confidence": "High"
+    },
+    {
+      "order": 8,
+      "parameter": "Creator / last editor",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "docProps/core.xml is absent",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 9,
+      "parameter": "Exporting application",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "docProps/app.xml is absent",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 10,
+      "parameter": "Exporter fingerprint",
+      "status": "Inferred",
+      "recovered_value": "Consistent with an online-spreadsheet export, but the application cannot be named safely",
+      "evidence": "No document properties; Arial-heavy styles; empty drawing parts; web-style hyperlink formatting",
+      "confidence": "Low"
+    },
+    {
+      "order": 11,
+      "parameter": "Visible worksheets",
+      "status": "Verified",
+      "recovered_value": "Fanny; Scott; Hoss; Rubrics",
+      "evidence": "xl/workbook.xml",
+      "confidence": "High"
+    },
+    {
+      "order": 12,
+      "parameter": "Hidden worksheets",
+      "status": "Verified",
+      "recovered_value": "0",
+      "evidence": "Every sheet state is visible",
+      "confidence": "High"
+    },
+    {
+      "order": 13,
+      "parameter": "Team population",
+      "status": "Verified",
+      "recovered_value": "50 teams",
+      "evidence": "All three evaluator tabs contain the same 50 IDs and teams in the same order",
+      "confidence": "High"
+    },
+    {
+      "order": 14,
+      "parameter": "Evaluator records",
+      "status": "Verified",
+      "recovered_value": "150 team–evaluator records",
+      "evidence": "50 rows × 3 evaluator tabs",
+      "confidence": "High"
+    },
+    {
+      "order": 15,
+      "parameter": "Entered numeric scores",
+      "status": "Verified",
+      "recovered_value": "1,250",
+      "evidence": "Fanny 400; Scott 450; Hoss 400",
+      "confidence": "High"
+    },
+    {
+      "order": 16,
+      "parameter": "Feedback comments",
+      "status": "Verified",
+      "recovered_value": "150 nonblank comments",
+      "evidence": "One per evaluator record",
+      "confidence": "High"
+    },
+    {
+      "order": 17,
+      "parameter": "Observed score scale",
+      "status": "Verified",
+      "recovered_value": "Integers 1–5",
+      "evidence": "All 1,250 score cells are within 1–5",
+      "confidence": "High"
+    },
+    {
+      "order": 18,
+      "parameter": "Written score anchors",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "No definition of what 1, 2, 3, 4, or 5 means",
+      "confidence": "High that they are absent"
+    },
+    {
+      "order": 19,
+      "parameter": "Scoring schema",
+      "status": "Verified",
+      "recovered_value": "Fanny and Hoss: 8 fields; Scott: 9 fields",
+      "evidence": "Scott alone includes Size/Growth/Competitiveness as an extra numeric field",
+      "confidence": "High"
+    },
+    {
+      "order": 20,
+      "parameter": "Weighting",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "No formulas, weighting cells, or aggregation instructions",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 21,
+      "parameter": "Composite / total score",
+      "status": "Not implemented",
+      "recovered_value": "No workbook total or ranking",
+      "evidence": "0 formulas and no aggregate sheet",
+      "confidence": "High"
+    },
+    {
+      "order": 22,
+      "parameter": "Formulas",
+      "status": "Verified",
+      "recovered_value": "0",
+      "evidence": "All four worksheet XML parts inspected",
+      "confidence": "High"
+    },
+    {
+      "order": 23,
+      "parameter": "Defined names",
+      "status": "Verified",
+      "recovered_value": "0",
+      "evidence": "xl/workbook.xml",
+      "confidence": "High"
+    },
+    {
+      "order": 24,
+      "parameter": "Macros / VBA",
+      "status": "Verified absent",
+      "recovered_value": "None",
+      "evidence": "No vbaProject.bin",
+      "confidence": "High"
+    },
+    {
+      "order": 25,
+      "parameter": "External data connections",
+      "status": "Verified absent",
+      "recovered_value": "None",
+      "evidence": "No connections.xml or external-link parts",
+      "confidence": "High"
+    },
+    {
+      "order": 26,
+      "parameter": "Tables / pivots",
+      "status": "Verified absent",
+      "recovered_value": "None",
+      "evidence": "No table or pivot-table parts",
+      "confidence": "High"
+    },
+    {
+      "order": 27,
+      "parameter": "Hyperlinks",
+      "status": "Verified",
+      "recovered_value": "6 hyperlink relationships across evaluator tabs",
+      "evidence": "Four in Fanny, one in Scott, one in Hoss",
+      "confidence": "High"
+    },
+    {
+      "order": 28,
+      "parameter": "Exact LLM system prompt",
+      "status": "Unknown",
+      "recovered_value": "Not stored in the workbook or adjacent provenance files",
+      "evidence": "No prompt sheet, custom property, note, comment, or generation log",
+      "confidence": "High that this file does not contain it"
+    },
+    {
+      "order": 29,
+      "parameter": "Exact LLM user prompt",
+      "status": "Unknown",
+      "recovered_value": "Not stored; only rubric and column questions are recoverable",
+      "evidence": "Rubrics!A1:B30 plus evaluator headers",
+      "confidence": "High that this file does not contain it"
+    },
+    {
+      "order": 30,
+      "parameter": "Model provider / model / version",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "No model identifier anywhere in the OOXML package",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 31,
+      "parameter": "Temperature / top-p / token limit / seed",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "No request or generation metadata",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 32,
+      "parameter": "API endpoint / request ID / response ID",
+      "status": "Unknown",
+      "recovered_value": "Not recorded",
+      "evidence": "No API logs or embedded metadata",
+      "confidence": "High that it is absent"
+    },
+    {
+      "order": 33,
+      "parameter": "AI versus human authorship",
+      "status": "Unresolved",
+      "recovered_value": "The workbook names evaluator tabs but does not establish how each comment was authored",
+      "evidence": "Style cannot identify a model; no chat transcript or API log is present",
+      "confidence": "High that attribution is unresolved"
+    },
+    {
+      "order": 34,
+      "parameter": "Hoss feedback style",
+      "status": "Descriptive signal",
+      "recovered_value": "More formulaic than the other tabs; possible AI assistance remains an unverified hypothesis",
+      "evidence": "62% generic openings, 58% mention ‘assignment’, 68% mention ‘overall’",
+      "confidence": "Moderate for style; low for AI attribution"
+    },
+    {
+      "order": 35,
+      "parameter": "Rubric content",
+      "status": "Verified",
+      "recovered_value": "Five conceptual sections with 29 instruction lines",
+      "evidence": "Rubrics!A2:B30",
+      "confidence": "High"
+    },
+    {
+      "order": 36,
+      "parameter": "Workbook provenance completeness",
+      "status": "Verified assessment",
+      "recovered_value": "Insufficient for exact model-run reproduction",
+      "evidence": "Missing prompt, model, decoding settings, original author/export history, input hashes, and request logs",
+      "confidence": "High"
+    }
+  ],
+  "package_inventory": [
+    {
+      "sheet": "Fanny",
+      "state": "visible",
+      "observed_range": "A1:L52",
+      "physical_cells": 621,
+      "nonblank_cells": 616,
+      "formulas": 0,
+      "merged_ranges": "D1:F1, H1:I1",
+      "hyperlinks": 4,
+      "data_validations": 0,
+      "conditional_format_blocks": 0
+    },
+    {
+      "sheet": "Scott",
+      "state": "visible",
+      "observed_range": "A1:L51",
+      "physical_cells": 612,
+      "nonblank_cells": 612,
+      "formulas": 0,
+      "merged_ranges": "None",
+      "hyperlinks": 1,
+      "data_validations": 0,
+      "conditional_format_blocks": 0
+    },
+    {
+      "sheet": "Hoss",
+      "state": "visible",
+      "observed_range": "A1:L52",
+      "physical_cells": 621,
+      "nonblank_cells": 616,
+      "formulas": 0,
+      "merged_ranges": "D1:F1, H1:I1",
+      "hyperlinks": 1,
+      "data_validations": 0,
+      "conditional_format_blocks": 0
+    },
+    {
+      "sheet": "Rubrics",
+      "state": "visible",
+      "observed_range": "A1:B30",
+      "physical_cells": 60,
+      "nonblank_cells": 35,
+      "formulas": 0,
+      "merged_ranges": "None",
+      "hyperlinks": 0,
+      "data_validations": 0,
+      "conditional_format_blocks": 0
+    }
+  ]
+}

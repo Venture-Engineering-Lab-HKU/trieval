@@ -1,0 +1,168 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45977,
+  "pair_key": "42ba4f68dff09d15",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated problem section."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated solution section."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated customer section."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated market section."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated competition section."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated business model section."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 include a dedicated traction section."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 contain content related to financials and an ask, though A8 elaborates more on the ask."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 reframes the problem with a specific quantitative metric (22% time spent) and highlights the growth of data sources, making it more precise than A5's focus on report length and number of sources."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 expands the solution section from one page to three, adding a simplified user process flow and a detailed platform architecture diagram, which substantially clarifies and details the solution."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Both A5 and A8 identify the same target market segments and designate online marketing agencies as the beachhead market, with no material changes to the customer definition."
+      },
+      "market_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 substantially revises the market section by providing specific quantitative market size and growth projections for the Southeast Asia e-commerce and digital advertising markets, which were absent in A5."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's competitor analysis is more detailed, explicitly naming specific competitors (Supermetrics, PowerMyAnalytics, Adverity) in its comparison matrix, which were not explicitly stated in A5's summary."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The business model remains a SaaS monthly subscription with the same three tiers and add-on services, showing no substantial revision."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's traction section shifts focus from financial projections (which are moved to financials) to a detailed go-to-market strategy, including specific customer acquisition goals (10 customers within 2 months) and channels, representing a substantial revision."
+      },
+      "team_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The team descriptions for Lin and Zac remain consistent across both decks, indicating no substantial revision."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "No explicit mentions of customer interviews, surveys, pilots, quotes, testimonials, or usage proof were found in A8 that were not present in A5."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds new quantitative data points such as the 22% time marketers spend on routine tasks, 20% annual growth in data sources, specific market sizes and growth rates for Southeast Asia e-commerce and digital advertising, and detailed funding stage amounts."
+      },
+      "competitor_comparison_added": {
+        "answer": 1,
+        "justification": "A8's competitor analysis explicitly names specific competitors (Supermetrics, PowerMyAnalytics, Adverity) in its comparison matrix, which were not explicitly named in A5's summary."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition of automated report solutions for online marketing, integrating multiple data sources, and freeing up marketer time remains consistent across both decks."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 0,
+        "justification": "Both A5 and A8 identify the same three target segments and specify online marketing agencies as the beachhead market, indicating no narrowing or further specification."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8 significantly details the go-to-market strategy by specifying target channels (ex-colleagues, online platforms), customer acquisition tactics (free trials), and setting a concrete goal (10 customers within 2 months of launch), which was more general in A5."
+      },
+      "visual_design_overhauled": {
+        "answer": 1,
+        "justification": "A8 introduces several infographics (4 vs 0 in A5) and significantly increases the `visual_heavy_page_count` (14 vs 9), with pages like the problem and market sections adopting more visual layouts, indicating an overall visual redesign."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "The counts for decorative photos and photos of team members remain the same, and no new logos are mentioned in the summaries."
+      },
+      "slide_order_reorganized": {
+        "answer": 1,
+        "justification": "The slide sequence is reorganized, notably with the solution and competition sections expanded to multiple pages, the customer section moving later, and the financials/ask content being split and placed around the team section."
+      },
+      "cover_slide_redesigned": {
+        "answer": 1,
+        "justification": "The primary layout of the cover slide changed from 'cover' to 'mixed_visual' in A8, indicating a visual redesign of the cover."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The provided data does not contain enough detail to assess changes in bullet/paragraph formatting without substantive content changes."
+      },
+      "a5_slide_count": {
+        "answer": 12,
+        "justification": "A5 has 12 pages."
+      },
+      "a8_slide_count": {
+        "answer": 15,
+        "justification": "A8 has 15 pages."
+      },
+      "slides_added_net": {
+        "answer": 3,
+        "justification": "A8 has 15 slides, and A5 has 12 slides, resulting in a net addition of 3 slides."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 7,
+        "justification": "A8 adds new content on problem quantification (p2), solution process (p3) and architecture (p5), detailed market data (p6), named competitors (p8), a specific GTM strategy (p10), and funding stages (p14)."
+      },
+      "overall_change_magnitude": {
+        "answer": 4,
+        "justification": "There are substantial revisions to several key sections (problem, solution, market, competition, traction/GTM, financials), a clear visual redesign, and significant slide reorganization, indicating a large overall change."
+      },
+      "substantive_change_magnitude": {
+        "answer": 4,
+        "justification": "The deck features significant substantive changes including a reframed problem, expanded solution details, new quantitative market data, explicit naming of competitors, a more detailed go-to-market strategy, and a clear funding ask with stages."
+      },
+      "surface_change_magnitude": {
+        "answer": 4,
+        "justification": "The deck underwent a significant surface change, including a visual design overhaul with the introduction of infographics and more charts, a redesigned cover slide, and a noticeable reorganization of slide order."
+      },
+      "change_summary": {
+        "answer": "The A8 deck substantially revises the problem statement with quantitative data, expands the solution with architecture details, provides specific market size data for Southeast Asia, and explicitly names competitors. It also details the go-to-market strategy with specific customer acquisition goals and introduces a clear funding ask with stages. Visually, A8 incorporates more infographics and charts, leading to an overall design overhaul and slide reorganization.",
+        "justification": "Summary of key changes identified."
+      }
+    },
+    "overall_change_summary": "The A8 deck represents a significant evolution from A5, featuring a more data-driven and detailed narrative. The problem statement is quantified, the solution is elaborated with architectural diagrams, and the market opportunity is supported by specific Southeast Asia growth figures. The go-to-market strategy is much more concrete, and a clear funding ask with stages is introduced. These substantive content changes are accompanied by a noticeable visual redesign, including the integration of infographics and a reorganized slide flow.",
+    "section_change_summaries": {
+      "problem": "The problem section was substantially revised to include specific quantitative data, stating that marketers spend 22% of their time on routine tasks and that data sources are growing 20% annually, making the pain point more precise.",
+      "solution": "The solution section was substantially revised and expanded from one page to three, adding a simplified user process flow and a detailed platform architecture diagram to better illustrate DataMate's functionality.",
+      "customer": "No substantial changes; both decks identify the same target market segments and designate online marketing agencies as the beachhead.",
+      "market": "The market section was substantially revised to include specific quantitative market size and growth projections for the Southeast Asia e-commerce and digital advertising markets, which were absent in A5.",
+      "business_model": "No substantial changes; the business model remains a SaaS monthly subscription with the same three tiers and add-on services.",
+      "traction": "The traction section was substantially revised, shifting its focus from financial projections (which moved to financials) to a detailed go-to-market strategy, including specific customer acquisition goals and channels.",
+      "competition": "The competition section was substantially revised to explicitly name specific competitors like Supermetrics, PowerMyAnalytics, and Adverity in its comparison matrix, providing a more detailed competitive landscape.",
+      "team": "No substantial changes; the team descriptions for Lin and Zac remain consistent across both decks.",
+      "financials_ask": "The financials/ask content was expanded and clarified in A8, with a dedicated 'Funding Stages' page outlining specific investment amounts for product development and market expansion, which was not present in A5."
+    },
+    "visual_change_summary": "A8 features a significant visual redesign, notably by incorporating four infographics and more charts, particularly in the problem and market sections. The cover slide also underwent a visual redesign, and the overall increase in visual-heavy pages suggests a more dynamic and engaging presentation style compared to A5.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:07:17.429Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41507,
+  "deck": {
+    "key": "c08ca427f096012b",
+    "cohort": "4",
+    "team_id": "23",
+    "team_name": "Hospify",
+    "version": "A8",
+    "file_title": "A8_023_Hospify_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_023_hospify_103123_1jsqrgypi2cj86xwrndfj2dynmpwvl4tn.pdf",
+    "page_count": "29",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Hospify",
+    "version": "A8",
+    "page_count_observed": 29,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Hospify is a one-stop platform aiming to empower individuals in Thailand to manage their healthcare needs seamlessly, from urban to rural areas. The platform addresses problems like chronic stress, time scarcity, and complex healthcare systems faced by the \"Sandwich Generation.\" It offers a patient-centric app with AI diagnosis, personalized profiles, medication reminders, appointment notifications, and a clinic management app. Hospify operates on a recurring revenue model, taking a 5% transaction fee from clinics, and targets a significant market in Thailand. The team comprises a Founder & CEO, Co-Founder (MD), CTO & COO, Full Stack Dev, and CMO, with a clear go-to-market and funding strategy.",
+    "section_summaries": {
+      "problem": "Individuals, particularly the \"Sandwich Generation\" in Bangkok, Thailand, face chronic stress, time scarcity, a complex healthcare system, and burdensome responsibilities. User interviews revealed issues like long waits, forgotten appointments, difficulty finding specialists, and inconsistent clinic communication. The traditional healthcare journey is cumbersome, involving research, calls, and prolonged history-taking.",
+      "solution": "Hospify offers a patient-centric app and a clinic management app. The patient app includes an AI companion (\"Dr. Bunny\") for personalized recommendations, medication reminders, and appointment notifications. It also features a digital health card, quick care options for booking common medical services, and a personalization flow to select an AI companion. The clinic app provides tools for managing appointments, viewing user history, and verifying patient health cards.",
+      "customer": "The primary target customer is the \"Sandwich Generation\" in Bangkok, Thailand, who are formal workers. Personas include a \"Head of family\" (41, IT consultant, married), \"Working women & Housewife\" (35, Administrator, married), and \"Mother with her infant\" (35, CIT Manager, married). These customers seek dependable, smart, and efficient healthcare management for themselves and their families, valuing convenience, quality, and personalized experiences.",
+      "market": "The Total Addressable Market (TAM) for the Sandwich Generation in Thailand is 19.6 million people (฿588.7M). The Serviceable Available Market (SAM) in Bangkok is 1.66 million people (฿49.7M), and the Serviceable Obtainable Market (SOM) for formal workers in Bangkok is 364,813 people (฿10.9M). Digital health adoption in Thailand shows significant growth (11.4x increase from 2020 to 2022), indicating a ripe market.",
+      "business_model": "Hospify operates on a recurring revenue model, taking a 5% commission per transaction from clinics after the user receives the service. The sales strategy focuses on direct-to-consumer acquisition through social media and digital marketing. Financial projections show a break-even point in Year 2025, with net profit reaching ฿6.3M by Year 2027.",
+      "traction": "",
+      "competition": "The competitive landscape includes major players like Doctor Anywhere, MorDee, Health Powered by Ada, Agnos, Samitivej Virtual Hospital, and RAMA APP. Hospify differentiates itself by offering AI diagnosis, personalized and separate profiles, and localization, aiming to be more than just an appointment app by addressing daily health needs. The market has a \"room for opportunity\" due to a lack of clear leaders in AI screening and medical appointment applications, limited access, and unmet needs for specific customer groups.",
+      "team": "The team consists of Paramee .C (Founder & CEO), Jatenipat .K, MD (Co-Founder), Kriangkai R. (CTO & COO), Jiroge S. (Full Stack Dev), and Chindaporn T. (CMO). Their backgrounds include engineering, medicine, graphic design, software development, data analysis, and marketing, with relevant experience and awards.",
+      "financials_ask": "The deck includes financial highlights showing projected net profit and a break-even point in 2025. The funding strategy outlines stages: Pre-Seed (2024, Value 2.5M), Seed Stage (2025, Value 4.5M), Pre-Series A (2026, Value 6.3M), and Series A (>2027, Value >10M), detailing allocation percentages for development, operations, and marketing at each stage."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 6,
+      "screenshot_count": 18,
+      "photo_count": 11,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 5,
+      "infographic_count": 10,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 25,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the patient and clinic interfaces, including an AI companion chat, health card, and appointment management. Infographics are used effectively to explain problem points, value propositions, market size, and funding stages. Persona cards with photos provide detailed customer insights, and a competitive matrix visually positions Hospify against other players. The financial projections are clearly presented with line charts.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "For screenshots on page 19, 6 distinct blocks of app UI displays were counted, each representing a major competitor's app. Small, repeated decorative elements were grouped as one instance."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:16.396Z"
+}

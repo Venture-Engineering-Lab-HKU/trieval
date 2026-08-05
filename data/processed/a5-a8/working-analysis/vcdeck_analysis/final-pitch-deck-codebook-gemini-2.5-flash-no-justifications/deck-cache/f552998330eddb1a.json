@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24505,
+  "deck": {
+    "key": "f552998330eddb1a",
+    "cohort": "1",
+    "team_id": "48",
+    "team_name": "Wellfine Tech",
+    "version": "A5",
+    "file_title": "Wellfine_Tech_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/wellfine_tech_2021katalyst-w5_1l17hnjld35m4r-l68uz9ateozhtak1ad.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wellfine Tech",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Wellfine Tech presents a pitch deck for its proactive energy management tools. The company addresses the problems of expensive, obsolete, and non-integrable energy management platforms with a cloud-based solution that allows users to monitor and control devices from multiple brands, aiming to save money, integrate systems, and provide an all-in-one platform. The product features monitoring, automation, and comparison tools. Market validation includes pilot projects with PEA, targeting millions of devices. The business model is based on monthly subscriptions, and the team comprises experienced professionals in system integration, infrastructure, and network solutions.",
+    "section_summaries": {
+      "problem": "The current energy management platforms are expensive, utilize obsolete technology, and lack easy integration with multiple brands.",
+      "solution": "Wellfine Tech offers a cloud energy management platform for monitoring and controlling devices from any brand, aiming to save money, integrate systems, and provide an all-in-one solution. The product includes features for monitoring, automation, and comparison of energy data.",
+      "customer": "",
+      "market": "Market validation includes a research project for 1,000 devices and a pilot project for 3,000,000 devices (Smart Grid Phase 1) with PEA. The estimated market size ranges from $1+ Million (worst-case) to $40+ Million (best-case for total electric consumer market in Thailand).",
+      "business_model": "The business model is based on monthly subscriptions: $2 per user for individual users and $24 per company for 2 users and 10 devices.",
+      "traction": "Market validation includes a research project for 1,000 devices and a pilot project for 3,000,000 devices with PEA. Market adoption strategies include direct sales, Facebook/Google Ads, and partnerships with AIS (Network Provider), Gulf (Utility Provider), Forth (Hardware Provider), and Amata (Industrial Estate).",
+      "competition": "Wellfine Tech positions itself as affordable and easy-to-use, contrasting with competitors like IBM Maximo, Oracle, Landis+Gyr, ABB, and Schneider Electric (expensive/easy-to-use) and Zhong Yi Smart, Acrel (affordable/difficult). Competitive advantages include being first to market for the Smart Grid Project with PEA, understanding local needs, and offering ease of use and flexibility.",
+      "team": "The team consists of Jirawit Thanisuwipat (CMO) with 14 years in system integration, Sudsiri Koonpanich (CEO) with experience as VP of Infrastructure and Service Provider, and Jittisak Kullapanich (CTO) who is an expert in network design and metering solutions.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 5,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck heavily uses screenshots to demonstrate the product's monitoring, automation, and comparison features. A 2x2 comparison matrix visually positions Wellfine Tech against competitors. Business model diagrams illustrate subscription pricing. The team section includes professional headshots. Several decorative photos are used as background or thematic imagery throughout the deck.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The data panel on page 6 is considered part of the screenshot, not a standalone data table. The three circular elements on page 4 and the three cards on page 15 are counted as individual text box/card elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:26.928Z"
+}

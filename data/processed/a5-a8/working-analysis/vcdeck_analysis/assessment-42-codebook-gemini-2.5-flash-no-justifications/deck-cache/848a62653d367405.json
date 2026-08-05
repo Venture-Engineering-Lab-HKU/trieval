@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 54811,
+  "deck": {
+    "key": "848a62653d367405",
+    "cohort": "2",
+    "team_id": "61",
+    "team_name": "Wang",
+    "version": "A8",
+    "file_title": "Team Wang-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_wang-cohort_2-_a8_1cubb8b2mgocdm1u8ksattq9nsz8wmp9o.pdf",
+    "page_count": "29",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wang",
+    "version": "A8",
+    "page_count_observed": 29,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Wang is a central platform for data gathering, addressing the time-consuming and inefficient methods of data collection and labeling for AI/ML. The platform connects requesters (like banks and academics) with contributors, offering a solution to unemployment by allowing people to earn money by performing microtasks. Wang supports various data types including text, image, video, and audio, and employs a business model based on transaction fees, project-based work, and data sharing. The company demonstrates strong traction with growing user and data submission numbers, and highlights competitive advantages in quality control, user verification, and data diversity. They have a clear business plan for expansion and a strong team, partners, and achievements.",
+    "section_summaries": {
+      "problem": "The problem section highlights that Artificial Intelligence and Machine Learning are the future, but machine learning requires data. Data collecting and labeling are identified as the most time-consuming and inefficient aspects, with old-fashioned methods being slow, resource-intensive, and undiversified. Specific examples include needing billions of labeled images for autonomous vehicles and over 1000 hours of audio for speech recognition. The deck also links these pain points to broader societal issues like unemployment and wasted time in waiting.",
+      "solution": "Wang presents itself as a central platform for data gathering, connecting requesters (e.g., Bank, Airline, Academic) with contributors. The platform simplifies the process into 3-step operations for both requesters (build task, upload dataset, configure settings) and contributors (select task, perform task, earn reward). Wang supports various file types including text, image, video, and audio, and offers value through fast & scalable contributors, controllable costs, and high data diversity.",
+      "customer": "Wang showcases its customer base with logos of VISTEC-depa, WISESIGHT, Chulalongkorn University, and a medical institution. They report 8 successful projects, 2 projects in progress, and 'Many' upcoming projects, indicating active engagement with various clients.",
+      "market": "The market size is presented using TAM ($14 Billion), SAM ($4 Billion), and SOM ($0.95 Billion) figures. Target industries include Bank, Online Travel Agencies, Airline, IT & ML Consult, Telecom, and ML Research, indicating a broad applicability for their data gathering services.",
+      "business_model": "Wang's business model is based on three strategies to generate profit: 1. Transaction fee, where Wang charges a fee for data transactions between requesters and contributors. 2. Projected-based, implying custom projects. 3. Sharing, suggesting data can be shared or resold to multiple requesters, especially when there's demand for the same data.",
+      "traction": "Traction is demonstrated through a milestone timeline and a growth chart. Key milestones include reaching 312 users and 8.8K data submissions in Q2 2019, growing to 6.5K users and 442K data submissions by Q1 2020, and further to 9.7K users and 788K data submissions by Q1 2021. The growth chart visually confirms a steady increase in both users and data submissions, reaching 16K users and 800K data submissions 'NOW'.",
+      "competition": "Wang's competitive edge is presented through a comparison matrix against Old Methods, GForm, Mturk, and Z.com, highlighting its strengths in cheap cost, digital payment, cheat detection, worker & employer base, worker filtering, user verification, batch question support, and high question & answer types. Competitive advantages include quality check systems, ID card number verifying, being a 1st mover with accumulated data for AI-based QC models, strong partnerships, a task list center, contributor incentives, ease of use & brand, and data diversity.",
+      "team": "The team consists of Krit Gangwanpongpun (Full stack developer, ML Engineering, Master's Student), Krittin Dejhomchuen (Business Development, Sales, Data Analytics), Nattanich Lecksiwilai (Product Manager, Content creator, Graphic Design), Patcharapon Khakaew (Marketing, Project Manager), Patipol Chiammunchit (Full stack developer, Software Engineering), Khemachart Benjapattaranon (Business Strategies, Data Analytics, Marketing integration, Sales), and Chatchalerm Charoenvichenchai (developer, Software Engineering)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 23,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 6,
+      "infographic_count": 1,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 29,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, with almost every page featuring prominent graphics, icons, or images. Key visual evidence includes screenshots of the Wang mobile app and desktop UI, demonstrating the platform's functionality for both requesters and contributors. Diagrams illustrate the inefficient 'old-fashioned methods' and Wang's central platform flow, along with its three business models. Traction is clearly shown through line graphs for user growth and data submissions, and a timeline of milestones. The competitive advantage is presented as an infographic, and the team is introduced with professional headshots. Numerous photos of award ceremonies highlight achievements.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes pages with the recurring blue/white wave background. Diagram flow count includes the milestone timeline and the three small business model diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:42:57.767Z"
+}

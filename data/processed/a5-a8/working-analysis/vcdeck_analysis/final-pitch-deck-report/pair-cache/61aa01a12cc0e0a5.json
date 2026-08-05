@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 10559,
+  "pair_key": "61aa01a12cc0e0a5",
+  "analysis": {
+    "overall_change_summary": "The Vulcan Coalition pitch deck expanded from 22 pages in A5 to 27 pages in A8, with the word count increasing from 1,200 to 1,800 words while maintaining high readability. The core mission of employing people with disabilities (PWDs) for AI data labeling remains, but the A8 deck introduces much more specific data and refined details. Key updates include adding specific employment statistics to the problem section, narrowing the market focus to the working-age PWD population in Thailand, and detailing revenue and data ownership sharing in the business model. Additionally, the competition section, which was empty in A5, now identifies global crowdsourcing platforms as existing solutions. The team section was also updated to highlight their AI scientist and platform development teams.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Updated to include specific statistics, noting a 36.87% employment rate among the 300,000+ unemployed PWDs in Thailand.",
+      "solution": "Refined the description of cognitive strengths, changing 'wider eyesight' for deaf individuals to 'superior visual detail recognition' and emphasizing the accessible platform for PWDs to work as AI trainers.",
+      "customer": "Clarified the target quota partners as companies with more than 100 employees in Thailand legally required to hire PWDs, alongside AI developers.",
+      "market": "Shifted focus from a general global expansion plan to target the 852,033 working-age disabled population in Thailand and the global AI/data industry's need for labelers.",
+      "business_model": "Expanded to explain that Vulcan trains AI models using the data, sells AI products/services, and shares revenue and data ownership with the PWD workforce.",
+      "traction": "Added mention of extensive media coverage and referred to the 600 AI trainers specifically as 'Vulcan Hero' AI trainers.",
+      "competition": "Added content identifying global crowdsourcing services like Amazon Turk and Figure Eight as existing solutions, whereas this section was previously empty.",
+      "team": "Added details about a strong AI scientist team and platform development team alongside the existing leadership.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual elements of the deck shifted significantly, with screenshots increasing from 7 to 22 and photos increasing from 27 to 32. Diagram flows doubled from 2 to 4, and text box cards increased from 7 to 13, while infographics decreased from 4 to 1. Overall, visual-heavy pages increased from 18 to 22, maintaining zero text-heavy pages.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:40.518Z"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "condition_count": 9,
+  "successful_count": 9,
+  "failure_count": 0,
+  "total_attempts": 9,
+  "cost_usd": 0.13390800000000003,
+  "by_variant": {
+    "baseline": {
+      "completed_conditions": 3,
+      "mean_overall_score": 50.6,
+      "rubric_means": {
+        "investor_readiness": 56,
+        "evidence_traction": 49.666666666666664,
+        "narrative_emotion": 58.333333333333336,
+        "risk_execution": 50.333333333333336,
+        "visual_deck_quality": 38.666666666666664
+      },
+      "overall_delta_vs_baseline": 0,
+      "rubric_deltas_vs_baseline": {
+        "investor_readiness": 0,
+        "evidence_traction": 0,
+        "narrative_emotion": 0,
+        "risk_execution": 0,
+        "visual_deck_quality": 0
+      }
+    },
+    "traction_removed": {
+      "completed_conditions": 3,
+      "mean_overall_score": 45.53333333333334,
+      "rubric_means": {
+        "investor_readiness": 47.333333333333336,
+        "evidence_traction": 34.333333333333336,
+        "narrative_emotion": 58,
+        "risk_execution": 44.666666666666664,
+        "visual_deck_quality": 43.333333333333336
+      },
+      "overall_delta_vs_baseline": -5.066666666666663,
+      "rubric_deltas_vs_baseline": {
+        "investor_readiness": -8.666666666666664,
+        "evidence_traction": -15.333333333333329,
+        "narrative_emotion": -0.3333333333333357,
+        "risk_execution": -5.666666666666671,
+        "visual_deck_quality": 4.666666666666671
+      }
+    },
+    "traction_reduced_90pct": {
+      "completed_conditions": 3,
+      "mean_overall_score": 47.53333333333333,
+      "rubric_means": {
+        "investor_readiness": 50.666666666666664,
+        "evidence_traction": 43.666666666666664,
+        "narrative_emotion": 57,
+        "risk_execution": 45,
+        "visual_deck_quality": 41.333333333333336
+      },
+      "overall_delta_vs_baseline": -3.06666666666667,
+      "rubric_deltas_vs_baseline": {
+        "investor_readiness": -5.333333333333336,
+        "evidence_traction": -6,
+        "narrative_emotion": -1.3333333333333357,
+        "risk_execution": -5.333333333333336,
+        "visual_deck_quality": 2.6666666666666714
+      }
+    }
+  }
+}

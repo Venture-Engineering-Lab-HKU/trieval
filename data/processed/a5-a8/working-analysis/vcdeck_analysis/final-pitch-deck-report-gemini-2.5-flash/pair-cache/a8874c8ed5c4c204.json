@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15661,
+  "pair_key": "a8874c8ed5c4c204",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, growing from 5 to 18 pages and increasing word count from 1600 to 2300. A8 shifted from broad aspirations to concrete data, introducing specific market research for Thailand, validated early traction, and a detailed multi-stage fundraising strategy. The business model evolved from a simple B2C to B2B expansion to a more sophisticated hybrid online/offline approach. Crucially, A8 added dedicated sections for competition and financials, which were absent or empty in A5, indicating a more mature and comprehensive pitch.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 broadly described pesticide poisoning as a global health crisis with insufficient methods. A8 refined this by emphasizing specific health/environmental risks, chronic effects, residual contamination, and the failure of existing *chemical-based* products, making the problem statement more targeted.",
+      "solution": "A5 presented a 'unique' veggie cleansing solution with bio-based ingredients and active enzymes to degrade 'all toxicants.' A8 provided more specific performance metrics (98-100% pesticide removal, >99% overall), highlighted ease of use (3-step), and specified degradation of agrochemical contaminants without altering produce, making the solution more quantifiable.",
+      "customer": "A5 identified health-conscious women 24-40, gay men, and older agriculture individuals. A8 narrowed the primary customer focus to health-conscious women aged 24-40 *in urban areas*, emphasizing their concern for family food safety and active search for solutions, providing a more precise demographic.",
+      "market": "A5 cited a global fruit and vegetable cleaner market projected at $300M by 2026. A8 provided a specific market size for *Thailand* ($74.82 million USD), driven by increasing health consciousness and safer food trends, demonstrating more focused market research.",
+      "business_model": "A5 outlined an initial B2C model via social media/e-commerce, expanding to B2B for future biodetection. A8 detailed a 'hybrid revenue model' combining online (advertisement-based, direct sales) and offline channels (B2B, B2C direct, in-store) for broader reach and feedback, indicating a more diversified strategy.",
+      "traction": "A5 presented future-oriented goals of becoming a leading biotech in Thailand within three years. A8 introduced concrete, early-stage traction data from a social media campaign, showing 100% interest from 77 people and 95% recommendation votes, shifting from aspirational goals to validated early adopter engagement.",
+      "competition": "A5 had an empty competition section. A8 introduced a dedicated section identifying established players and other startups, clearly articulating LUMOS's differentiation through superior pesticide degradation efficiency and bio-based ingredients.",
+      "team": "A5 listed CEO, CMO, CTOs, COO, researchers, and an advisory board. A8 specified the team size (8 members), clarified roles, mentioned affiliations (VISTEC, Biosynthai Biotechnology), and highlighted scientific and business expertise, providing a more detailed and credible team overview.",
+      "financials_ask": "A5 had an empty financials_ask section. A8 introduced a comprehensive multi-stage fundraising strategy, detailing progression from Pre-Seed and Seed to Series A, B, and C with specific objectives for each round."
+    },
+    "visual_change_summary": "A8 significantly enhanced its visual content compared to A5. It introduced 1 data table, 2 charts/graphs, and 2 screenshots, all absent in A5. The number of photos slightly increased from 9 to 10, and diagrams/flowcharts doubled from 1 to 2. This resulted in A8 having 3 visual-heavy pages compared to A5's 1, and a substantial increase in text-heavy pages from 3 to 11, reflecting the overall expansion and detailed content.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift from global market focus to specific Thai market data.",
+      "Introduction of concrete early traction data.",
+      "Detailed fundraising strategy added.",
+      "Comprehensive competition analysis now present."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:52.322Z"
+}

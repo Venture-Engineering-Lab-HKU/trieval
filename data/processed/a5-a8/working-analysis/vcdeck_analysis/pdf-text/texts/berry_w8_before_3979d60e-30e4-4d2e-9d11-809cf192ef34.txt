@@ -1,0 +1,672 @@
+Your Well-being, Our Priority
+
+Assignment 8:
+SECOND EVALUATION
+Berry
+
+The pitching VIDEO:
+https://drive.google.com/file/d/1-mDHC_VT8mSwlSdL_zW7Z5Jro65OWqJ3/view?usp=sharing
+
+Berry
+
+Executive summary
+Business model:
+The app will be free to download and use. We will generate revenue from 10%
+commission on health package purchases and advertisement from partnership.
+Value proposition:
+Convenience and affordability: Users can complete
+pre-screening questions at their convenience and save time
+and money on healthcare.
+
+Early detection and prevention: The solution helps users
+detect health problems early and prevent chronic diseases,
+saving lives and money.
+
+Management of chronic health conditions: It helps people
+with chronic health conditions manage their condition and
+avoid complications through personalized recommendation.
+
+Educate people about Personalization and peace of mind:
+Personalized health check packages and early detection
+give users peace of mind.
+Problem
+Searching for information online to self-assess diseases
+based on initial symptoms often provides unreliable and
+inaccurate results, leading to potential misunderstandings or
+the neglect of crucial health checks.
+
+The health check program, with its extensive tests and broad
+coverage, overwhelms individuals making it less focused on
+individual needs.According to a survey by BERRY, users
+indicate that the lists within their health check programs are
+too much and too broad.
+Solution:
+Our healthcare app provides users
+with a set of pre-screening questions
+so they can observe their symptoms
+upfront and get personalized
+recommendations for a health check
+package. The app is convenient,
+affordable, and easy to use.
+The main features consist of observe
+symptoms, scan health book, and
+dashboard (health results).
+Target market:
+People between the age of 30 and 49, especially
+those who are yearly health-checkup package
+buyers(Symptom-Tracking Seeker & Health
+Enthusiast).
+Founders
+Pongpath Pongsupath (Benz)
+Business & Marketing Lead
+2021 - Present: Senior UX/UI designer at PALO IT Thailand
+2020 - 2021: Senior Product Designer at RentSpree
+2014 - 2015: Brand Executive - Food Indochina (MAGGI) at Nestlé Thailand
+2013 - 2014: Integrated Marketing Communication Executive at Nestlé Thailand
+Chatsuree Siripolsomsuk (Pin)
+Product Design Lead
+Chaiyapod Tuntimanigun (Din)
+Tech Lead
+2021 - Present: Product designer at RISE & Athena
+2019 - 2021: UI & Digital Designer at Digital Marketing Agency & Game Company at
+Syndacast
+2015 - 2019: Production Coordinator & Designer at Indonesia Headquarter and
+controlled 4 markets (Indonesia, Thailand, Myanmar, and Vietnam) at Oriflame
+2023 - Present: Software Engineer at H LAB, modern cloud-based healthcare platform
+2022: Full stack developer at RISE and Athena
+2021: Full Stack Developer at Codefin
+Also worked side projects for many years, such as Probiotic, Passbook, Thai
+Assessment Autistic, and Wegrow company
+3.5M
+USD/year
+12M USD/year
+224M USD/year
+TAM: ASIAN COUNTRIES
+SAM: THAILAND + MEDICAL TOURISM
+SOM: THAILAND
+
+Market needs
+
+Market needs
+Pain points
+
+1.Searching for information online to self-assess
+diseases based on initial symptoms often provides
+unreliable and inaccurate results, leading to
+potential misunderstandings or the neglect of
+crucial health checks.
+
+2.The health check program, with its extensive tests
+and broad coverage, overwhelms individuals
+making it less focused on individual
+needs.According to a survey by BERRY, users
+indicate that the lists within their health check
+programs are too much and too broad.
+
+Needs
+
+“I want to gain initial awareness about my health
+before purchasing or scheduling a proper health
+check-up, so I can find a cost-effective package
+that meets my specific needs and concerns.”
+Pre-
+screen
+ResultsFull-resultHealth
+checkup
+Health
+monitoring
+Problem Statement
+
+How might we provide accurate self-assessment
+information on diseases, enabling users to understand
+risks and make informed decisions to access
+personalized health packages that best suit their
+needs?
+
+DESIRE A CUSTOMIZED HEALTH
+CHECK-UP PACKAGE that
+caters to additional needs or
+can be tailored based on
+individual requirements.
+66%35%
+think that they DON'T FULLY
+UNDERSTAND THEIR HEALTH
+CHECK-UP RESULTS and want to
+understand what does it means
+on each data.
+83%
+said that HEALTH TRACKING
+helps them to focus on daily
+achievements meanwhile
+ENCOURAGE THEM TO LIVE THEIR
+HEALTHIER LIVES
+*Survey Results of 73 Participants Regarding Health Check-Up Behavior
+Insights from the Survey
+
+Our solution
+
+Our solution
+Our healthcare app provides a
+proactive approach to personal
+health management by allowing
+users to input symptoms or scan
+health check-up reports, thereby
+accessing a dashboard that
+consolidates all health data and
+analysis. It also offers personalized
+health packages and routines
+tailored to the user's specific needs
+and health profile.
+
+Main features
+Scan Health Book
+Users can use their phone cameras to
+scan their health check-up reports to
+record data and view analysis and
+suggestions from BERRY.
+Observe Symptoms
+Users can begin self-observation by
+inputting their symptoms into the
+platform to assess the risk of disease.
+Dashboard (Health Results)
+The platform collects all health data from
+self-observation and scanning health books in
+one place. It then presents a risks of critical
+diseases that the user should be aware of,
+along with a personalized healthy routine and
+health package suited to the user.
+
+User Journey
+BERRY's Health Improvement Loop
+Main Revenues:
+BERRY will receive a 10% commission on health package
+purchases and advertising revenue from partnerships.
+Start Journey
+Users have two options for
+inputting health data: they can
+either input their symptoms to
+start self-observation or scan
+their existing health data from
+health check-up reports.
+Scan Health Book
+Users can use their phone
+cameras to scan their health
+check-up reports, record data,
+and view analysis and suggestions
+provided by BERRY.
+Observe Symptoms
+Users start self-observation by
+inputting their symptoms into the
+platform to assess the risk of
+disease.
+
+Personalized Health
+Dashboard
+BERRY gathers all health data from
+both self-observation and scanned
+health books in one place. It then
+shows risks of serious diseases that
+users should know about, along with
+a personalized health routine and
+health package suited for each user.
+Health Check-up at
+Hospital
+Once a health package is purchased,
+users will visit a hospital or health
+center to undergo a health check-up.
+Purchase Health
+Package
+
+Users can access and purchase
+personalized health packages,
+recommended by BERRY, from
+BERRY's partners at a special price.
+Healthy Routine and
+Suggestion
+Berry recommends daily healthy
+routines, including meal and
+exercise plans, based on each user’s
+health profile.
+
+Enhance Personalization by
+Health Check-up Results
+The results from the health check-up will be
+automatically sent and updated to the user’s
+Health Dashboard.
+
+Enhance Personalization by
+Health Routine Progress
+Every progress update and suggestion related
+to the Health Routine will be recorded and
+updated on the user’s Health Dashboard.
+The data will be used to enhance
+personalization.
+User Journey
+
+Convenience and
+affordability
+Convenience: Users can
+complete the pre-screening
+questions at their own
+convenience, from anywhere
+with an internet connection.
+This saves them time and
+hassle of having to schedule
+and attend a doctor's
+appointment.
+
+Affordability: The app is often
+more affordable than
+traditional healthcare services.
+This is because it eliminates the
+need for a doctor's
+appointment and other
+associated costs.
+
+Educate people about
+Personalization and
+peace of mind
+Personalization: The app uses the
+user's responses to the
+pre-screening questions to
+recommend a personalized
+health check package. This
+ensures that the user gets the
+tests and screenings that are
+most relevant to their individual
+needs.
+
+Peace of mind: The app can help
+users to identify potential health
+problems early on, when they are
+most treatable. This can give
+users peace of mind and help
+them to avoid more serious
+health problems down the road.
+
+Early detection and
+prevention
+Early detection: The app can
+help users to detect potential
+health problems early on, when
+they are most treatable. This
+can lead to better health
+outcomes and save money in
+the long run.
+
+Prevention: The app can help
+users to identify and address
+risk factors for chronic
+diseases. This can help them to
+prevent these diseases from
+developing in the first place.
+
+Management of chronic
+health conditions
+Management of chronic
+health conditions: The app
+can help people with chronic
+health conditions to
+manage their condition by
+providing them with
+personalized
+recommendations for tests
+and screenings. This can
+help them to stay on top of
+their condition and avoid
+complications.
+Value proposition
+
+Market
+
+SOM: 3.5M USD/year
+Number of Thai individuals aged between 30-49 years = 9,350,000 people
+2% of Thai population undergo regular health check-ups each year = 187,000 people
+Health check-up program for individuals aged 30-49 years = 7,000 Baht
+10% commission from purchasing the health check-up program = 700 Baht/package
+SOM (Serviceable Obtainable Market) = 187,000x700 = 130,900,000/year*
+
+*Calculated as 23% of the value that Thai people pay for health screening (2,200 million Baht)
+SAM: 12M USD/year
+Number of medical tourism travelers (estimated 2566) = 22,000,000 people
+2% of the population undergo regular health check-ups each year = 440,000 people
+Health check-up program for individuals aged 30-49 years = 7,000 Baht
+10% commission from purchasing the health check-up program = 700 Baht/package
+Total value obtained from medical tourism travelers = 440,000x700 = 308,000,000 Baht
+SAM (Serviceable Addressable Market) = SOM+308,000,000 = 438,900,000/year
+TAM: 224M USD/year
+The population in the age range of 30-49 years in the continent of Asia= 557,000,000 people
+2% of the population who undergo regular health check-ups each year = 11,140,000 people
+A health check-up program for individuals aged 30-49 years = 7,000 Baht
+10% commission from purchasing the health check-up program = 700 Baht/package
+The total value obtained from the population in the continent of Asia = 11,140,000x700 = 7,798,000,000 Baht
+TAM (Total Addressable Market) = 8,236,900,000/year
+THAILAND
+(SOM)
+THAILAND +
+MEDICAL TOURISM
+(SAM)
+ASIAN COUNTRIES
+(TAM)
+The size of opportunities in the healthcare services market
+
+Market positioning
+Preventive Healthcare
+Curative Healthcare
+User/Patient-centric
+health management
+https://doctorathome.com/
+Berry
+Focused on prevent illness and promote well-being
+Focused on addressing and treating existing health issues
+and medical conditions
+Provider-centric
+health management
+
+Beachhead market & Personas
+ Person 1:
+Symptom-Tracking Seeker
+
+ "I want to accurately identify my headaches, so I can determine
+if they're migraines or caused by something else."
+
+Berry’s solution related to user’s needs:
+Observe Symptoms & Health Dashboard
+Users can start self-observation by inputting their symptoms into the
+platform, assessing their disease risk, and viewing the comprehensive
+results on the health dashboard.
+
+Person 2:
+Health Enthusiast
+
+"I want all my health info and related data in one place to see my
+positive progress in cholesterol and blood sugar levels each year."
+
+Berry’s solution related to user’s needs:
+Scan Health Book & Health Dashboard
+Users can utilize their phone cameras to capture their health check-up
+reports, enabling them to record data, view analyses, and receive
+suggestions from BERRY, all accessible through the health dashboard.
+
+Beachhead market:
+Yearly Health Check-Up Package Buyer
+
+●Typically purchase health check-ups independently at least once a year.
+●Belong to the working-age population (30-49 years old) and work in Bangkok or in city centers within the central provinces.
+●Have an annual income ranging between USD 10,000 and 30,000.
+Based on user research and MVP testing, the results have led us to identify two distinct personas within our selected
+beachhead market, each with unique needs and pain points in terms of health and wellbeing, as presented below:
+
+Business model
+
+Why customers
+should buy
+from us?
+Current ways of identifying
+health symptoms
+Self-assessment: People often try to self-diagnose their symptoms using online
+resources or by talking to friends and family. However, this can be unreliable and
+may lead to people delaying or ignoring serious health problems.
+
+Visiting a doctor: Seeing a doctor is the most reliable way to get a diagnosis, but it
+can be inconvenient and time-consuming. People may also have to wait a long
+time for an appointment or pay expensive medical bills.
+Pains from current ways of
+identifying health symptoms
+Inaccuracy: Self-diagnosis is often inaccurate, which can lead to people delaying or
+ignoring serious health problems, usually gets cancer.
+
+Inconvenience: Visiting a doctor can be inconvenient and time-consuming, especially for
+people with busy schedules.
+
+Cost: Medical bills can be expensive, especially in countries without universal healthcare.
+
+Accuracy: Berry can provide users with accurate information about their symptoms
+and recommend appropriate healthcare services based on their responses.
+
+Convenience: Berry is convenient and easy to use. Users can complete the
+pre-screening questions at any time and from anywhere with an internet
+connection.
+
+Affordability: Berry is often more affordable than traditional healthcare services.
+This is because it eliminates the need for a doctor's appointment and other
+associated costs.
+
+Improve early detection: By helping users to identify potential health problems
+early on, Berry can lead to better health outcomes and save money in the long run.
+
+Empower patients: Berry gives users more control over their own health. By
+providing them with information about their symptoms and recommendations for
+healthcare services, it helps them to make informed decisions about their health.
+
+Reduce healthcare costs: By helping to improve early detection and prevention, it
+can help to reduce overall healthcare costs.
+How Berry helps them
+get away from those
+pains?
+
+Revenue #1:
+10% Commission on Health Check-Up/Wellness
+Packages: 700 THB* (19 USD) per Purchase through
+BERRY platform
+*The average health packages is around  7,000 THB or 190 USD
+Revenue #2:
+Performance-Based Advertising Model for Partners:
+Charging Based on Clicks, Impressions, and
+Conversions Generated from Ads
+This structure creates a win-win situation and
+fosters a sustainable ecosystem, encouraging our
+partners to offer high-quality services at
+affordable prices. This ensures that users have
+access to customized and cost-effective health
+solutions, while BERRY thrives as a reliable,
+user-centric platform. Berry will receive a
+commission, automatically deducted from the
+listed price of the health package displayed in our
+application, which is expected to be the main
+source of income for our platform.
+The Performance-Based Advertising Model at
+BERRY offers an equitable approach, billing
+partners based on tangible results from their
+health package advertisements. As a go-to
+platform for health-conscious individuals, BERRY
+connects partners directly with a valuable
+demographic poised for conversion. This model
+guarantees transparency and promises a
+substantial return on investment, establishing
+BERRY as a trustworthy and effective space for
+promoting health and wellness packages.
+Revenue & Price Model
+80% REVENUE20% REVENUE
+
+Drive awareness by the use
+of social media for user
+acquisitions
+Building partnership
+●Social Board (Pantip)
+●Google Ads
+●Search engine optimization (SEO)
+●Email Marketing
+●Influencer & KOL on TikTok
+Go-to-marketing strategy
+How to:
+●Partners Identification: choose hospitals and health centers
+●Engagement & Pitch: engage potential partners with a tailored pitch
+highlighting mutual benefits
+●Pilot Integration: offer a limited-time integration of their product package
+●Finalize & Formalize: ensure mutual agreement on partnership terms,
+financials, and data sharing
+●Collaboration & Promotion: launch the integrated product package with
+a collaborative promotion campaign
+Users registration
+Reached
+10K users
+Platform integration Features to be launched is the
+pre-screening questions so
+users can observe their
+symptoms upfront
+Conversion period
+●Integrate with database that can suggest
+tailored health check program to end users
+●Run social media ads to drive number of
+users acquisition for new feature
+aggregation
+●Run in-platform banner/push
+notification/email marketing to announce
+the new service that can convert into sales
+●Provide customer supports/care for those
+who needs further helps
+Why those social strategies are selected?
+●Introduce the platform through cold call and cold email to our
+prospect partners
+●Run SEO and Expensive Keyword (SEM) with specific keyword search
+with website or a landing page with proven numbers of users so that
+they can contact through provided channels and be our partnership
+●Reach out through LinkedIn cold message to see if they may be
+interested in partnering
+About 30 percent of TikTok users reported
+seeing mental health and health and wellness
+related videos on their feeds frequently in 2022,
+according to The New Consumer's 2023
+"Consumer Trends"report.
+The National Health Security Office will use Pantip.com
+to share information about the National Health
+Insurance program. Pantip.com is a popular website
+with a lot of users, so it is a good place to reach
+people who may be interested in the program.
+砀砀
+It is proven by HubSpot, 82% of buyers say they
+are willing to accept meetings from new sales
+reps who reach out to them via cold email.
+Additionally, a study by SalesLoft found that
+cold calling is 23 times more effective than
+sending emails.
+砀砀 
+It is proven study by HubSpot, 72% of buyers
+say they are more likely to engage with a
+company if they have a well-designed
+website. Additionally, a study by SEMrush found
+that SEM can generate up to 20X more leads
+than traditional marketing methods
+
+According to a study by HubSpot, 78% of marketers say
+that social media marketing is an effective way to
+reach new customers. Additionally, a study by eMarketer
+found that in-app advertising is expected to generate
+over $100 billion in revenue in 2023
+How to:
+●Once the health check is made and done,
+BERRY will get 10% commission fee from the
+total price packages
+According to a study by Zendesk, 72% of customers say
+that they are more likely to do business with a company
+that offers excellent customer support. Additionally, a
+study by Gartner found that 89% of consumers say that
+they are more likely to repurchase from a company
+that resolves their customer support issues quickly and
+efficiently
+砀砀
+
+Our strategy
+Fundraising strategy
+BERRY needs to expand fundraising efforts to target venture capital firms in Southeast
+Asia (SEA) specializing in healthcare startups, with a particular focus on countries like
+Singapore and Philippines.
+Healthcare Expenditure in SEA is on the rise, growing even faster than GDP. At the current
+pace, it is expected that by 2025, total healthcare spending could accelerate up to ~USD
+740 bn from the current ~USD 425 bn.
+Support data for our strategy
+Source:
+https://www.insead.edu/sites/default/files/assets/dept/centres/gpei/docs/sea-vc-healthtech-landscape.pdf
+As is
+BERRY receives fund from domestic venture capitalists who interest in healthcare sector
+and interested in funding seed-stage healthcare startups such as:
+●500 TukTuks
+●True Digital Group
+●Kasikorn Business-Technology Group (KBTG)
+●SCB 10X
+●AIS The StartUp
+
+How we plan to burn?
+Product development will be the biggest expense, as we
+will need to invest in developing and testing our product.
+
+Marketing and sales will also be a major expense, we will
+need to create awareness of the product and generate
+demand.
+
+Infrastructure development includes costs such as IT
+equipment and staff salaries.
+
+General expenses include costs such as legal fees and
+accounting fees.
+
+Team & mentors
+
+Chatsuree Siripolsomsuk (Pin)
+Product Design Lead
+
+Work Experience
+●2021 - Present: Product designer at RISE &
+Athena
+●2019 - 2021: UI & Digital Designer at Digital
+Marketing Agency & Game Company at
+Syndacast
+●2015 - 2019: Production Coordinator &
+Designer at Indonesia Headquarter and
+controlled 4 markets (Indonesia, Thailand,
+Myanmar, and Vietnam) at Oriflame
+Education
+●2010 - 2013: BSc Multimedia, Faculty of Information and
+Communication Technology (ICT), Mahidol University
+(Second-Class Honors)
+●Internship at Microsoft as an Application Designer
+Pongpath Pongsupath (Benz)
+Business & Marketing Lead
+
+Work Experience
+●2021 - Present: Senior UX/UI designer at
+PALO IT Thailand
+●2020 - 2021: Senior Product Designer at
+RentSpree
+●2014 - 2015: Brand Executive - Food
+Indochina (MAGGI) at Nestlé Thailand
+●2013 - 2014: Integrated Marketing
+Communication Executive at Nestlé
+Thailand
+Education
+●2017 - 2019: Master of Science, Product Service System
+Design, Politecnico di Milano (Full Scholarship) (Italy)
+●2006 - 2011: B. Arch (Industrial Design), School of
+Architecture, Art, and Design, King Mongkut's Institute of
+Technology Ladkrabang
+Team & Founders
+Chaiyapod Tuntimanigun (Din)
+Tech Lead
+
+Work Experience
+●2023 - Present: Software Engineer at H LAB,
+modern cloud-based healthcare platform
+●2022: Full stack developer at RISE and Athena
+●2021: Full Stack Developer at Codefin
+●Also worked side projects for many years, such
+as Probiotic, Passbook, Thai Assessment
+Autistic, and Wegrow company
+Education
+●2010 - 2013: Bachelor in Media Technology, King
+mongkut's university of technology thonburi University
+(Second-Class Honors)
+●Internship at 7-Delivery as a Full Stack Developer
+
+Our mentors
+Dr. Kid Supachai Parchariyanon
+CEO and Co-founder RISE
+Dr. Napaporn Sriden
+Medical Scientist
+National Institute of Health of Thailand
+Punsiri Boonyakiat
+Senior Data Engineer
+CJ MORE
+Pariwat Tongnueasuk
+Technology and machine learning Developer
+SCGC - SCG Chemicals

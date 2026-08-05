@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26344,
+  "deck": {
+    "key": "a6de116ebb3e5ec4",
+    "cohort": "4",
+    "team_id": "40",
+    "team_name": "PolarBear100X",
+    "version": "A5",
+    "file_title": "A5_040_PolarBear100X_100823(1).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_040_polarbear100x_100823_1_1itl8u9jfjnder7otmfld_mshkhx1zxg6.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PolarBear100X",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PolarBear100X Robotics offers an AI-driven robot trading and investment platform, aiming to solve issues like retail investor losses and high costs for brokers. Their solution is a SaaS platform, ROBOlinked.Me, leveraging algorithmic and quantitative trading integrated with blockchain technology. The platform targets retail investors, brokers, and registered companies, operating in vast financial markets including FX, futures, and crypto. They utilize a utility token (PBX) for services and staking, with a clear roadmap towards IEO and IPO. The deck also highlights their competitive advantages, team, and financial projections.",
+    "section_summaries": {
+      "problem": "Retail investors lose money, while broker businesses and registered companies face decreased revenue and increased labor costs.",
+      "solution": "PolarBearX Robotics provides an all-in-one AI-driven robot trading and investment platform, ROBOlinked.Me, offered as Software as a Service (SaaS). It integrates blockchain-based CeDeFi for algorithmic and quantitative trading across various financial markets, aiming to generate profit, increase revenue, and decrease labor costs.",
+      "customer": "The target customers include retail investors (50%), broker businesses (10%), and registered companies (40%). The platform also supports global investors, financial firms, hedge funds, and licensed FX brokers.",
+      "market": "The market potential is global financial markets with trillion-dollar capitalization, including FX (5.6 Trillion$), COMEX/CME Futures (437 Billion$), USA Stocks & Global Mutual Funds (219 Billion$), and Crypto Market (5,190.62 Million$ by 2026).",
+      "business_model": "The business model revolves around a subscription model for copiers and a utility token (PBX) used as credit for copy trading services, DeFi products, staking, and future investment opportunities. The token aims to generate passive income through transaction fees and automated earning/profit sharing.",
+      "traction": "The platform demonstrates real-time performance with AI-ROBOTs showing positive monthly returns and win ratios. It has 355 members, 140 linked accounts, and 1 Million$ AUM. The roadmap outlines past achievements like $545.2K funded and future plans including IEO and IPO.",
+      "competition": "A competitive analysis matrix compares PolarBear100X against B-Cube.ai, Gunbot, 3Commas, Crypto hoper, and Napbot, highlighting PolarBear100X's comprehensive features across FX, CME, COMEX, USA Stocks, Global Mutual Funding, Crypto DEX/CEX Trading, ML & Quants, In-House Bots, Blockchain, Profit Sharing, Mobile App, Marketplace, and Staking.",
+      "team": "The team comprises a CEO (Kittinu M.), CMO (Dr. Maytinee T.), CTO (Phume Ng), COO (Dr. Ronnakorn V.), Advisor (Kiam A.), and CPO, with expertise spanning finance, engineering, AI, blockchain, and business.",
+      "financials_ask": "Financial forecasting shows projected revenue based on a subscription model for copiers. The roadmap indicates future funding rounds through Initial Exchange Offering (IEO) and an Initial Public Offering (IPO) in 2025, implying a future ask for capital."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 2,
+      "photo_count": 6,
+      "decorative_photo_count": 14,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck features multiple performance line graphs showcasing AI-ROBOT returns and win ratios, alongside a detailed table of members' trade copying activity. A key visual is the competitor analysis matrix, clearly outlining feature parity. Product screenshots of the ROBOlinked.Me web and mobile UI are included. The team page displays professional headshots of the core team and advisors. Financial projections are presented with a stacked bar chart and a detailed revenue forecast table.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes the network dot background present on most pages. The gold coin is considered a brand element/logo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:21:49.592Z"
+}

@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 10365,
+  "pair_key": "a716ce574384803c",
+  "analysis": {
+    "overall_change_summary": "The Edsy pitch deck evolved significantly from A5 to A8, increasing from 15 to 20 pages. While the word count remained identical at 3205, the content expanded to fill previously empty sections and broaden the market focus. The core pivot from a VIPKid-like to an Outschool-like model for English immersion remained central, but A8 provided much greater detail on the customer, business model, and financial ask. The geographic scope also expanded from Thailand to Southeast Asia.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 expanded its geographic focus from Thailand to Southeast Asia and incorporated key learnings about parents' desire for speaking practice and kids' preference for interactive, topic-based learning, which were not present in A5.",
+      "solution": "A8 refined the solution description, emphasizing the evolution to create a 'virtual immersive learning experience' with structured group classes and the aim to 'democratize native speakers' learning approach,' building upon A5's description of the pivot to an Outschool-like model.",
+      "customer": "This section was empty in A5. In A8, it was fully developed, detailing parents' preferences for airtime and interactive, game-based classes, and showcasing high satisfaction and engagement with Edsy's group classes.",
+      "market": "A8 broadened the market analysis from a Thailand-specific focus in A5 to a Southeast Asia-wide total addressable market (TAM) estimated between $1-5 billion, targeting G1-9 students from affluent and middle-class families.",
+      "business_model": "This section was empty in A5. A8 introduced a detailed business model, outlining two complementary models (1-on-1 and group classes), revenue sharing with tutors, and specific go-to-market channels like Facebook ads and referrals.",
+      "traction": "Both decks highlighted similar strong traction metrics (3,000+ classes, 75% MoM growth, 87% renewal, 5-20x LTV/CAC). A8 slightly rephrased the description but maintained the core achievements.",
+      "competition": "A5 implicitly addressed competition by positioning Edsy to open a new segment. A8 explicitly positioned Edsy as creating a 'new category of virtual immersive learning,' differentiating from traditional offline, online self-learning, and 1-on-1 platforms with dynamic group classes.",
+      "team": "Both decks presented a strong team and advisory board. A8 slightly refined the description of the core team's roles and educational backgrounds, maintaining the overall strength of the team section.",
+      "financials_ask": "This section was empty in A5. A8 provided a clear 'next steps' plan including launching group class booking, a full GTM push, content development, and AI model fine-tuning, explicitly stating the company is seeking seed round funding for product, personnel, marketing, and international expansion."
+    },
+    "visual_change_summary": "The visual composition shifted significantly from A5 to A8. A8 notably increased data tables (3 to 7) and charts/graphs (6 to 8), while introducing diagrams/flowcharts (0 to 4) and an infographic (0 to 1). Conversely, A8 reduced the number of screenshots (10 to 8) and drastically cut down on photos (29 to 10), leading to a decrease in visual-heavy pages (9 to 6) despite the overall page count increase.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Word count is identical (3205) for both A5 and A8, despite A8 having 5 more pages and significantly more detailed content in previously empty sections (customer, business model, financials_ask). This suggests a potential discrepancy in the word count calculation or reporting."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:18.107Z"
+}

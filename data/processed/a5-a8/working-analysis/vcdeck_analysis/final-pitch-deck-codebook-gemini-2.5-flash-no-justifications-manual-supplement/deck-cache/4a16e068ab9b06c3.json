@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29935,
+  "deck": {
+    "key": "4a16e068ab9b06c3",
+    "cohort": "3",
+    "team_id": "23",
+    "team_name": "Homie More",
+    "version": "A5",
+    "file_title": "Homie_service&job_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/homie_service_job_2022katalyst-w5_1n0gvubwuorbsdk2evddtzov5dt7kx6cx.pdf",
+    "page_count": "13",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Homie Service & Job",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Homie Service & Job addresses common home service problems like unreliability, unclear costs, and lack of warranty. Their solution provides transparent pricing, service person profiles, warranties, and on-time service through a mobile and web application. The business targets a beachhead market in Bangkok, focusing on seasonal repairs like air conditioning and roofing, with a plan for B2C and B2B models. Financial projections show significant growth from 2022 to 2025, aiming for 1 billion Baht in revenue. The team comprises founders with CEO, CTO, and CMO roles, supported by a development, marketing, and design team.",
+    "section_summaries": {
+      "problem": "Customers face issues with home services regarding punctuality, unknown costs, and lack of service warranties. Many service providers fail to meet schedules or provide transparent pricing and guarantees.",
+      "solution": "Homie Service & Job offers solutions by providing clear service costs and promotions, detailed service person profiles, warranties for all services, and ensuring on-time service delivery. This is facilitated through their mobile and web applications.",
+      "customer": "The target customers include individuals needing home services, particularly those active in social media groups discussing home problems. The service also targets approved service persons with licenses and no criminal records.",
+      "market": "The total addressable market (TAM) for home fixing is 12,000B per year, with a serviceable available market (SAM) of 8,000B in BKK and nearby provinces. The serviceable obtainable market (SOM) for the team's beachhead strategy in BKK is 100M.",
+      "business_model": "The business plan includes B2C and B2B models, with advertising as a revenue stream. Commission is earned from various services, with specific percentages and projected earnings for different service types.",
+      "traction": "The deck projects financial growth from a 2022 MVP launch to 1 billion Baht in revenue by 2025. Key metrics for 2023 include 100M revenue, 10% commission from services, 10M income, and 12,000 service times.",
+      "competition": "The competitive landscape includes HomeService, Fixer, Seekster, ServisHero, and Q-Chang. Homie Service positions itself as offering various services at a high price point compared to some competitors.",
+      "team": "The founding team consists of Natthawan Phongwittayapanu (CEO), Nonthawatt Phongwittayapanu (CTO), and Nontawat Boonba (CMO). The broader team includes UI/UX designers, developers, marketing/fundraiser, and a tester.",
+      "financials_ask": "The 2023 B2C commission target is 100,000 services, generating 12,750,000 Baht in commission. Detailed commission predictions are provided for various services, such as Air Condition (3,000,000), Roofing (2,000,000), and Interior (3,000,000)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 5,
+      "photo_count": 12,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 7,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually heavy, featuring multiple app and web application screenshots demonstrating the product's interface and functionality. It includes a 2x2 competitive landscape matrix and two charts illustrating market segmentation and financial projections. Several pages utilize infographic-style cards with icons to explain problems, solutions, and product values. The team section includes headshots of the founders and key team members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Infographic count includes pages with card-like layouts using icons and text for explanations. The data table count includes the detailed commission breakdown on page 9, which is structured with service types, percentages, and amounts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:44:17.905Z"
+}

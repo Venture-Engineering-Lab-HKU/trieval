@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23845,
+  "deck": {
+    "key": "02b1b0a49d65eba2",
+    "cohort": "1",
+    "team_id": "",
+    "team_name": "Nith",
+    "version": "A8",
+    "file_title": "[x] - NITH_A8_052_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_nith_a8_052_090521_163g_q9yuhwz3icoc0zn13tuer0f3blsp.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bonsi",
+    "version": "A8",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bonsi is a community marketplace for plant lovers, aiming to solve issues of fraud, damaged goods, and lack of knowledge prevalent in social media plant trading. The platform offers verified sellers, quality standards, and an AI plant identification feature. Bonsi targets the Caladium plant market, which has 6.4 million members on Facebook, and plans to generate revenue through a 10% commission on transactions and advertising fees. The go-to-market strategy focuses on social media ads and content, while the team comprises a CEO, CTO, CMO, and advisors. They are seeking 5M in funding from an Angel Investor for 20% stock.",
+    "section_summaries": {
+      "problem": "Users experience fraud, scams, wrong descriptions, damaged deliveries, and a lack of knowledge when buying and selling plants on social media platforms, with a notable case of 20 Million baht in scams.",
+      "solution": "Bonsi provides a private social media connection marketplace with verified sellers, standard and warranty features, and an AI plant identification/database function to minimize fraud, ensure quality, and provide plant care knowledge.",
+      "customer": "The target customers are plant lovers, specifically focusing on the Caladium plant community, which includes 6.4 million members across over 600 Facebook groups.",
+      "market": "The total available market for plant exports is estimated at B9.6 Billion, with a serviceable available market of B3.8 Billion (40% of plant exports). Bonsi aims for a market share of B168 Million (5% of plant exports), focusing on the Caladium plant niche.",
+      "business_model": "Bonsi operates on a commission-based model, taking 10% on every transaction, estimated to generate 54 million baht per year. Additional revenue comes from advertising fees, conservatively estimated at 21.6 million baht per year, totaling 75M/Yr.",
+      "traction": "The go-to-market strategy involves Facebook and Instagram ads, direct posting to Facebook groups, and providing valuable content across Facebook, Instagram, Twitter, Line OA, and their website.",
+      "competition": "Bonsi competes with platforms like Facebook, Google, Shopee, Lazada, and The Collector. Bonsi differentiates itself by offering strong community trust, social network features, a knowledge base, AI plant identification, and a focus on healthy delivery processes, areas where competitors often lack.",
+      "team": "The team consists of Poonwit Wongthai (Joey) as CEO, Pongsak Gransamran (Pong) as CTO, Pitchayal Phatcharasinolan (Fa) as CMO, and Gidsada Ungmaneeprasert (Golf) as an Advisor.",
+      "financials_ask": "Bonsi is seeking 5M in funding from an Angel Investor for 20% of stock during months 7-18 of operation."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 4,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features several app screenshots showcasing the marketplace, plant identification, and seller profiles. A competitive landscape matrix visually compares Bonsi's features against competitors. The team section includes headshots of the four core members. Decorative elements include social media icons, a lightbulb with money, and an illustration of people caring for the Earth, enhancing the visual appeal.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The screenshot count includes a generic phone UI screenshot on page 5, in addition to the three Bonsi app screenshots on page 4."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:58.839Z"
+}

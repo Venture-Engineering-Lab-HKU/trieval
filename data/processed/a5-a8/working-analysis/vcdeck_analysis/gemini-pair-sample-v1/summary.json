@@ -1,0 +1,7 @@
+{
+  "model": "gemini-3.5-flash",
+  "team_pair_count": 5,
+  "success_count": 5,
+  "failed_count": 0,
+  "output_dir": "analysis/gemini-pair-sample-v1"
+}

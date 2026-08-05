@@ -1,0 +1,5 @@
+study_id,rater_id,pair_id,deck_id,deck_slot,informational_1to7,logical_1to7,presentational_1to7,overall_1to7,note_optional,actual_wave,guessed_wave,actual_a8_deck_slot,guessed_a8_deck_slot,prediction_correct,guess_confidence_1to5,guess_confidence_label,pair_status,pair_updated_at,pair_completed_at,exported_at
+trieval-blind-official-162-v1,AI: Codex gpt-5.6-terra medium,P001,P001-X,X,5,4,5,4,,,A8,,X,,3,Moderate,complete,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.893500+00:00
+trieval-blind-official-162-v1,AI: Codex gpt-5.6-terra medium,P001,P001-Y,Y,4,5,5,4,,,A5,,X,,3,Moderate,complete,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.893500+00:00
+trieval-blind-official-162-v1,AI: Codex gpt-5.6-terra medium,P148,P148-X,X,4,3,4,4,,,A5,,Y,,4,Confident,complete,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.893500+00:00
+trieval-blind-official-162-v1,AI: Codex gpt-5.6-terra medium,P148,P148-Y,Y,5,3,4,3,,,A8,,Y,,4,Confident,complete,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.891157+00:00,2026-08-02T19:49:50.893500+00:00

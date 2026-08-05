@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "334a4b6a10383101",
+  "cohort": "4",
+  "team_id": "16",
+  "team_name": "GATI Team",
+  "a5_file_title": "A5_016_GATI Team_100823.pdf",
+  "a8_file_title": "A8_016_GAT Team_102523.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_016_gati_team_100823_1lzajcihph_qjrvr8uayxhhkjnyuhcn4o.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_016_gat_team_102523_18s3pfeidhjkoadmbghdpmm--u_trudkx.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "GATI / GREEN AGRO TECH INTERNATIONAL CO., LTD.",
+    "a8_observed_company": "GATI / GREEN AGRO TECH INTERNATIONAL CO., LTD.",
+    "filename_signal": "Both filenames contain 'GATI Team' or 'GAT Team' and the same team ID '016'.",
+    "preview_signal": "The content, logo, and company name ('GATI', 'GREEN AGRO TECH INTERNATIONAL CO., LTD.') are identical across the first three pages of both A5 and A8 previews.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:24:02.814Z"
+}

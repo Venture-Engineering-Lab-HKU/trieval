@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14989,
+  "pair_key": "4c803e7a90269d4e",
+  "analysis": {
+    "overall_change_summary": "Orderkub's pitch deck underwent a massive expansion from A5 to A8, with the page count increasing from 10 to 32 pages and the word count growing from 750 to 2,800 words. The core business model pivoted from a hybrid model relying on marked-up shipping/COD fees and rebates to a structured B2B white-label model targeting shipping companies as economic buyers. The solution expanded from a single AI tool to a suite of four specialized AI marketing tools. Traction shifted from purely forward-looking 2025 projections to concrete, realized metrics including secured white-label deals, active users, and transaction volume. Finally, A8 introduced a formal $3M Series A funding ask and detailed fund allocation, which was completely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 introduces a specific metric (CPA at 40% of basket value) and contrasts the problem against existing OMS solutions that focus only on basic order management and shipping price wars.",
+      "solution": "Expanded from offering foundational OMS with 'SmartInsights' AI to a broader suite of AI-powered marketing tools including SmartInsights, Budget Optimizer, Retain Mate, and Auto Campaign.",
+      "customer": "Shifted from focusing solely on the end-seller ('Social Marisa') to identifying shipping companies as the primary economic buyers who purchase the white-label OMS tools.",
+      "market": "Refined the market definition from a broad $800M TAM in Thailand to a specific $50M Thailand OMS market, narrowing the target to the $25M Social Commerce sector with a 36% market share goal ($9M USD) in three years.",
+      "business_model": "Pivoted from marked-up shipping/COD fees and rebates to a B2B white-label model charging shipping companies a $20,000 USD one-time fee, a $0.05 USD commission per order (with a 200k monthly minimum), and 5-year contracts.",
+      "traction": "Replaced future 2025 projections (15M orders/month) with actual achievements: 2 secured white-label deals, over 500,000 orders processed in 4 months, $4M+ USD in transaction value, and 50 daily active users.",
+      "competition": "Transitioned from a generic mention of existing OMS systems to naming specific competitors (Page365, GoSell, MyOrder, Rich App) and differentiating on sales-boosting features and white-label partnerships rather than cost reduction.",
+      "team": "Updated from general descriptions of expertise to specific professional roles and backgrounds, including Junior as CEO (founder of Shipyours), Nat as COO (MSc Data Science), and New as CTO (former Senior Software Engineer at Agoda).",
+      "financials_ask": "Introduced a new funding ask of $3M USD Series A for 20% equity ($15M post-money valuation) with a detailed allocation breakdown: Product Development (40%), Tech Stack (30%), Working Capital (10%), Sales (10%), and Growth Reserve (10%)."
+    },
+    "visual_change_summary": "The visual presentation became significantly more complex, with visual-heavy pages increasing from 3 to 15. Screenshots exploded from 1 to 15, text boxes/cards increased from 1 to 17, and diagram flows grew from 0 to 5. Additionally, charts doubled from 2 to 4, a comparison matrix was introduced, and photos increased from 9 to 14, while the single infographic from A5 was removed.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant business model pivot from direct seller markups to B2B white-label shipping partnerships.",
+      "Addition of a major $3M Series A funding ask that was completely missing in A5.",
+      "Complete restructuring of traction from future projections to actual operational metrics."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:16.452Z"
+}

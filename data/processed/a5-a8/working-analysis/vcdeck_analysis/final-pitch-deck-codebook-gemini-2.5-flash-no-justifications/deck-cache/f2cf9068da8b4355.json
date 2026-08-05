@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29940,
+  "deck": {
+    "key": "f2cf9068da8b4355",
+    "cohort": "1",
+    "team_id": "44",
+    "team_name": "Tistek",
+    "version": "A5",
+    "file_title": "1-A5_044_TISTEK_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/1-a5_044_tistek_081521_1x3rhmcitn0anyaadrpt3u8mmp_6cmn6y.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LYNX Social",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "LYNX Social is an influencer marketing platform offering a full-service solution with insight tools, data intelligence, and campaign analysis. The deck identifies problems such as SMEs' lack of digital literacy and ineffective online marketing. LYNX Social provides a one-stop digital marketing platform with qualified influencers and user-friendly tools. Their target customers are SMEs in offline markets or those struggling with online advertising. The platform highlights competitive advantages like a comprehensive service, controllable budgets, and trained influencers. The revenue model includes commissions, full-service packages, and influencer training courses, with a future roadmap targeting significant growth and expansion into Southeast Asia.",
+    "section_summaries": {
+      "problem": "SMEs face challenges including a lack of digital literacy, ineffective online marketing results, prolonged time to achieve online success, and difficulty creating attractive advertising content.",
+      "solution": "LYNX Social offers a one-stop digital marketing platform designed for fast and effective promotional campaigns, providing qualified influencers and an easy-to-use, easy-to-understand service.",
+      "customer": "Target customers are SMEs operating primarily in offline markets, those experiencing ineffective online advertising, and businesses needing to rapidly increase product awareness and recognition.",
+      "market": "The global influencer marketing market is projected to grow from $4.6 billion in 2018 to $13.8 billion in 2021. Instagram, Facebook, and YouTube are the preferred social media platforms, with over 50% of e-commerce brands regularly using influencer marketing.",
+      "business_model": "The revenue model consists of a 15% commission for full-service influencer marketing campaigns, a one-stop service package for insight, matching, and performance tracking, and influencer training courses to ensure content quality.",
+      "traction": "Go-to-market strategies include promoting insight tools via social media, offering a 14-day trial, and providing free workshops for customer education. The future roadmap aims for 1,000 SMEs and 50,000 influencers by the third year, with expansion into Indonesia and Malaysia, evolving into a 'Community and Marketplace'.",
+      "competition": "Competitive advantages include a one-stop digital platform with AI analysis and influencer matching technology, the ability to select suitable influencers within an allocated budget, and qualified influencers trained to create creative and effective content.",
+      "team": "The team includes Pae (CEO), Cartoon (CMO), Lek (COO), Tam (CTO), and five engineers: Nine (Front-end), Phu (System), Ball (Back-end, UX-UI), Bell (Application developer), and Phak (Back-end, Hardware).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 2,
+      "photo_count": 8,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck features three charts illustrating the influencer marketing market's growth, preferred platforms, and adoption rates. A prominent laptop screenshot showcasing the LYNX Social platform UI appears on two separate pages. The team page includes headshots for all eight team members, with two indicating YouTube subscriber counts. Competitive advantages and the revenue model are presented using distinct text boxes or cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The laptop screenshot is counted twice as it appears on two distinct pages. Page 2 is counted as an infographic due to its integrated presentation of multiple charts and icons."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:50.786Z"
+}

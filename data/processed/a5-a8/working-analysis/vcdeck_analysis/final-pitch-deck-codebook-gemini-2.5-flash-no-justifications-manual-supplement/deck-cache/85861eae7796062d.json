@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31484,
+  "deck": {
+    "key": "85861eae7796062d",
+    "cohort": "3",
+    "team_id": "1",
+    "team_name": "Advisable",
+    "version": "A5",
+    "file_title": "Advizable_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/advizable_2022katalyst-w5_1n5xykbpqj_ho2m3fhfvsovchlhyqimir.pdf",
+    "page_count": "16",
+    "match_confidence": "manual_corrected",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Advizable",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Advizable offers CRM software for private bankers and financial advisors, aiming to eliminate inefficient workflows and boost revenue. The company, a startup under MFEC PCL, targets medium to large financial institutions in Thailand. Their multi-function CRM SaaS includes digital onboarding, contact management, and reporting, with a focus on customization for Thai clients. The market for wealth management software is projected to grow significantly, and Advizable plans to capture a substantial share through subscription fees. They are seeking partnerships with Robo-advisor domain experts to enhance their offering and expand their market reach.",
+    "section_summaries": {
+      "problem": "Financial advisors and private bankers struggle with sales, high-touch customer service, lost high-value accounts, inaccurate data, and reporting tasks, leading to inefficient workflows and limited client capacity.",
+      "solution": "Advizable provides a multi-function CRM SaaS software with features like digital client onboarding, contact management, client dashboards, characteristic-based reporting, workflow management, and integration with core banking systems. The solution aims to eliminate repeatable tasks, improve efficiency, and is customized for the Thai context.",
+      "customer": "Advizable targets medium to large private banks, asset management companies, and large financial firms in Thailand with AUM over $10,000 million. Their early adopters are private banks, and they identify key decision-making units including economic buyers, champions, and end-users like relationship managers and financial advisors.",
+      "market": "The global wealth management software market is projected to grow from $4.27 billion to $12.07 billion by 2030. Advizable's total available market in Thailand includes 98 financial firms, with a serviceable market of large financial firms and an obtainable early adopter market.",
+      "business_model": "The revenue stream is based on subscription fees per user per month, billed annually. The initial price is 1500 THB/user/month for unlimited access. Advizable employs a B2B marketing campaign, targeting key decision-makers in financial firms with personalized offerings.",
+      "traction": "",
+      "competition": "Advizable differentiates itself by offering a localized CRM for the Thai context, integrating with local data sources and workflows, unlike foreign solutions. They compare their offering against large private banks, asset management companies, large financial advisor firms, and small financial brokerage companies, highlighting their unique value proposition.",
+      "team": "The team consists of K.Siwat Posai (CEO) with experience in startup and business development, K.Chotima Sitthichaiviset (CSO) with a background as a senior analyst and financial advisor, and K.Pongsathon Paolanwat (CTO) with extensive software development experience for large enterprises.",
+      "financials_ask": "Advizable projects first-year revenue of ฿25.28 million, growing to ฿126.42 million by the third year. They plan to acquire secondary target audiences in subsequent years. They are seeking partnerships with domain experts in the Robo-advisor area to combine CRM and Robo-advisor technology, strengthening their competitive advantages and attracting more financial advisors."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 1,
+      "photo_count": 3,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 3,
+      "infographic_count": 1,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck uses a mix of text and visuals. Key visuals include a CRM dashboard screenshot, a market size bubble chart, and a detailed customer persona comparison matrix. Diagrams illustrate the business model and decision-making unit. Team photos are provided with professional backgrounds. Several pages feature decorative background photos, enhancing the aesthetic without conveying specific product or market information.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The financial advisor icon on page 3 and the DMU pyramid on page 13 are counted as diagram/flow. The three value proposition cards on page 6 are counted as text box cards, and the overall layout as an infographic. The table on page 10 is a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:43:59.449Z"
+}

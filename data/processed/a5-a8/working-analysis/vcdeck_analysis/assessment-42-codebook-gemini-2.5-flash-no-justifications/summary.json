@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-06-09T19:22:35.411Z",
+  "model": "gemini-2.5-flash",
+  "pair_plan": "notes/assessment_42_pair_plan.csv",
+  "selected_high_confidence_pairs": 42,
+  "total_high_confidence_pairs_available": 42,
+  "manual_or_missing_pairs": 0,
+  "unique_decks_analyzed": 84,
+  "failed_deck_analyses": 2,
+  "failed_pair_comparisons": 2,
+  "include_justifications": false,
+  "output_files": [
+    "pitch_deck_35_variable_coding_dataset.csv"
+  ],
+  "post_run_repairs": {
+    "direct_pair_level_repairs": [
+      "@WISE2",
+      "ArokaGO"
+    ],
+    "arokago_a8_split_parts": "compressed-pdfs/arokago_a8_split_small/*.pdf",
+    "final_csv_rows": 42,
+    "final_failed_rows": 0,
+    "note": "Initial batch had failed deck caches for @WISE2 A5 and ArokaGO A8. Both pair rows were repaired via direct pair-level Gemini coding; ArokaGO A8 was split into smaller PDF parts due original 66 MB file being rejected by Gemini."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36994,
+  "deck": {
+    "key": "2149c9ccb39b3a98",
+    "cohort": "3",
+    "team_id": "33",
+    "team_name": "Mooz",
+    "version": "A5",
+    "file_title": "Mooz_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/mooz_2022katalyst-w5_1sury3fgx8acbgahgixcjscu8xqsjl2es.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Mooz",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Mooz is a travel platform aiming to solve the problem of trip cancellations due to time-consuming planning, lack of easy planning tools, and indecision on destinations. The solution is a platform where users can customize itineraries from shared trips, saving planning time and potentially earning money by sharing their own. The target customer is Thai employees aged 20-30 who travel in groups for more than two days. The business model relies on a 10% commission from hotel/transport bookings, advertising, and a 3% commission paid back to trip creators. The deck includes a 3-year revenue projection and introduces a four-person team with diverse backgrounds in business development, full-stack development, UX/UI design, and key account management.",
+    "section_summaries": {
+      "problem": "Trips are canceled due to time wasted on research, difficulty in planning quickly, and lack of ideas for destinations. A case study illustrates these issues with a group trip to Phuket that never happened due to lack of time for booking accommodation.",
+      "solution": "Mooz is a platform for users to customize itineraries and share trips. It aims to save planning time, make planning easier, and suggest trips matching travelers' styles, while also allowing users to make money by sharing their trips.",
+      "customer": "The beachhead market is Thai employees aged 20-30 who enjoy group travel for more than two days. A persona, Ice (23, full-time employee, 30K Baht/M income), highlights challenges in location selection due to differing preferences and the desire for a happy, stress-free life.",
+      "market": "The beachhead market is defined as Thai employees aged 20-30 who love to travel in groups and for more than two days.",
+      "business_model": "Mooz generates revenue through a 10% commission on hotel and transport transactions, advertising for companies to promote brands, and a 3% commission paid to creators who share trips on the platform.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of Anon Saelee (Business development, CFO at Wuconq), Sorawit Sakarin (Fullstack developer, Founder of GoDrive), Pumitin Pinthongpun (UX/UI Designer, Lotus's Management Trainee), and Dulpreedee Komolvanich (Key account manager, Co-founder of Zolution Agency).",
+      "financials_ask": "A 3-year revenue projection graph is presented, showing significant growth from 2023Q1 to 2025Q4, targeting Thai, Expat, and Foreigner customers. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 6,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features several decorative photos of groups traveling, setting an aspirational tone. Key product functionality is demonstrated through four mobile app screenshots, illustrating trip preview, customization, and booking processes. Customer and persona details are supported by a photo of a target customer and a persona photo. The team section includes four professional headshots. A line graph visualizes the 3-year revenue projection.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Icons illustrating problem, solution, beachhead, persona, and business model points were counted as text box cards due to their distinct bounded nature with associated text."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:08.957Z"
+}

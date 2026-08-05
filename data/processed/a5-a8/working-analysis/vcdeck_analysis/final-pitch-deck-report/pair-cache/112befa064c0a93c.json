@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14853,
+  "pair_key": "112befa064c0a93c",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 pitch decks, PolarBear100X underwent a major transformation, nearly tripling its word count from 1,200 to 3,200 words and expanding from 15 to 17 pages. The presentation style shifted dramatically from a completely visual-heavy layout (11 visual-heavy pages, 0 text-heavy) to a highly text-heavy format (4 visual-heavy, 13 text-heavy). Content-wise, the deck transitioned from a general CeDeFi robot trading platform concept to presenting specific MVP products: the Social ROBO Investing Network (robolinked.me) and BlockFundX. Additionally, the business model expanded into a B2C2B structure, the financial ask was formalized into a specific $3M Seed and $30M Series A request, and all previous traction data was removed.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from general retail investor losses and broker revenue declines to specific technical pain points including asset management complexity, lack of platform interoperability, limited access to professional strategies, inefficient execution, and security concerns.",
+      "solution": "Evolved from a general CeDeFi SaaS platform to highlighting two specific MVP products: the Social ROBO Investing Network (utilizing AutoCopyX across MT4/MT5 brokers) and BlockFundX (offering automated blockchain strategies with real-time BUSD rewards).",
+      "customer": "Refined the target audience from general retail investors and broker businesses to individual retail Forex traders, small to mid-sized hedge funds, and crypto enthusiasts.",
+      "market": "Expanded the market scope from general global financial markets (FX, CME, Crypto) to a combined addressable market exceeding $100 trillion, introducing a segmented TAM/SAM/SOM analysis with a target TAM of $2.55 billion.",
+      "business_model": "Transitioned from a subscription and utility token (PBX) transaction model to a B2C2B model featuring subscription fees, trading commissions, white-label licensing, API access, blockchain transaction fees, and affiliate partnerships.",
+      "traction": "The traction section, which previously reported 355 members, 140 linked accounts, and $1 Million in AUM in A5, was completely removed in A8.",
+      "competition": "Shifted from a direct feature comparison against five specific competitors to a broader differentiation strategy highlighting a broker-agnostic, unified platform with blockchain transparency and instant rewards.",
+      "team": "The core team members and roles remain identical, but the A8 deck adds specific academic and professional credentials (such as PhD Candidate, EMBA, PhD, and MBA) to their profiles.",
+      "financials_ask": "Changed from a general revenue forecast and open invitation for Series-A/strategic partners to a highly specific funding request of $3M USD in Seed Funding and $30M USD in Series A."
+    },
+    "visual_change_summary": "The visual design was heavily simplified, with visual-heavy pages dropping from 11 to 4, and text-heavy pages rising from 0 to 13. Screenshots decreased from 10 to 4, diagram flows fell from 5 to 1, and comparison matrices, charts/graphs, infographics, and text boxes/cards were entirely eliminated. The number of photos (5) and data tables (1) remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section was completely omitted in the A8 deck",
+      "Extreme shift from visual-heavy layout to text-heavy layout",
+      "Significant increase in word count (nearly tripled)"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:42.493Z"
+}

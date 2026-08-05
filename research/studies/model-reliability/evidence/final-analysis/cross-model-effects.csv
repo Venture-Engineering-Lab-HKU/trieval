@@ -1,0 +1,6 @@
+provider,prompt_mean_delta,prompt_mean_absolute_delta,prompt_paired_count,risk_persona_mean_delta,risk_persona_mean_absolute_delta,risk_persona_paired_count
+Gemini 3.5 Flash,-2,12,6,17,17,2
+GPT-5.6 Terra medium,-2.97,3.9,6,6.23,6.23,6
+Claude Sonnet 5,0.47,3.53,6,10.77,10.77,6
+DeepSeek V4 Pro,1.33,1.33,6,3.07,3.07,6
+Inkling 64K medium,-1.8,4.93,6,6.73,6.73,6

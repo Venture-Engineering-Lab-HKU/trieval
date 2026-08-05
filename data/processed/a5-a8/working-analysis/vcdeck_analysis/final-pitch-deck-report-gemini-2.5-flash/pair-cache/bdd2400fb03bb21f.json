@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 10634,
+  "pair_key": "bdd2400fb03bb21f",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly longer and more detailed than A5, increasing from 7 to 12 pages and 450 to 870 words. While A5 provided a general overview of math anxiety solutions, A8 refined the problem statement to include specific psychological pain points like fear of failure. The solution evolved to emphasize simulation-based learning and personalized support. A8 introduced specific market targets for the first year and shifted the business model and financial ask from revenue projections to a detailed cost structure and break-even analysis. The A8 deck also became much more visually rich and less text-heavy.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 expanded from general difficulty and anxiety to include specific pain points like lack of understanding, low confidence, and fear of failure.",
+      "solution": "The solution in A8 became more specific, emphasizing self-assessment in a Metaverse, personalized support, and a catalog of simulation-based courses, moving beyond just custom courses and flexible learning.",
+      "customer": "A8 refined the customer description from a broad range of learners to a focus on psychological needs, targeting 'laggers' to 'leaders' who need help with confidence, overcoming fear, or seeking advanced content.",
+      "market": "While the total market (2.1 million secondary students) remained similar, A8 introduced a serviceable market of 400k and a specific first-year target of 2,000 users, which was not present in A5.",
+      "business_model": "The business model underwent a significant change, shifting from a free-to-paid funnel with specific pricing (Metaverse subscription, course cards) in A5 to a detailed breakdown of fixed and variable costs and passive vs. active revenue streams in A8.",
+      "traction": "The traction section, which contained user growth projections in A5, was removed and left empty in A8.",
+      "competition": "The competition section, which was empty in A5, was added in A8 to evaluate competitors based on confidence building, anxiety reduction, and simulation-based learning, highlighting Work@'s unique approach.",
+      "team": "The team description in A8 shifted from listing specific names and detailed roles to highlighting diverse backgrounds (mechatronics, computer science, etc.) and general functional roles.",
+      "financials_ask": "The financial ask in A8 changed from revenue projections (120k to 400k THB) based on sales in A5 to a focus on cost structures, revenue streams, and a projected 10-month break-even point."
+    },
+    "visual_change_summary": "The A8 deck saw a substantial increase in visual elements, adding 3 data tables, 1 comparison matrix, 3 charts/graphs, and 3 screenshots, all absent in A5. The number of photos nearly tripled from 5 to 14, with an additional decorative photo. While diagrams remained consistent, infographics were removed. Overall, A8 significantly increased its visual heavy pages from 2 to 8, concurrently eliminating all text-heavy pages, indicating a major shift towards a more visually engaging presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section content removed in A8",
+      "Competition section content added in A8",
+      "Significant shift in Business Model and Financials Ask content"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:56.227Z"
+}

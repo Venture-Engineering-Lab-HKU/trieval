@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34115,
+  "deck": {
+    "key": "5d3f1b12bd5d2f3a",
+    "cohort": "1",
+    "team_id": "29",
+    "team_name": "THE WISE EDUCATION",
+    "version": "A5",
+    "file_title": "Team THE WISE EDUCATION-cohort 1- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a5/team_the_wise_education-cohort_1-_a5_1mzf3c0b5uwlaeim_ai3nw_b2nibmnoms.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "WISE Space",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 626,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "WISE Space is an online learning platform designed to address current education system problems by offering a comprehensive digital learning environment. It provides tools like online videos, live courses, digital assignments, self-test generation, and an online examination system, accessible anywhere with an internet connection. The platform targets students aged 16-18 in grades 9 and 12, particularly those seeking to enter top schools and familiar with online learning. WISE Space operates on a dual business model: software subscription for B2B and B2C, and a B2C marketplace for commissions and advertising. The company projects significant growth, aiming for country-wide expansion by 2025 and into Southeast Asia by 2026.",
+    "section_summaries": {
+      "problem": "The core problems identified are the limitation of existing tools and platforms, an inefficient environment for online learning, and a lack of adequate digital learning materials. The current situation requires users to juggle multiple applications for various learning tasks, highlighting the need for a consolidated solution.",
+      "solution": "WISE Space offers a single online learning platform that consolidates various learning tools and features. Its unique value proposition includes a simple UX/UI design, content management, timetable calendar, portfolio generation, live class streaming, question pool, community forum, and 24/7 customer support.",
+      "customer": "The beachhead customer for WISE Space is students aged 16-18 in grades 9 and 12, who love studying and are test prep students. They seek to enter top schools, are familiar with online learning, and need the best tools for it. The initial target market is 5 major provinces in Thailand.",
+      "market": "The Southeast Asia e-learning market is projected to grow significantly, with a 3.2 times increase between 2017 and 2027. WISE Space estimates its Total Addressable Market (TAM) at $2468.5M, Serviceable Available Market (SAM) at $245.3M, and Serviceable Obtainable Market (SOM) at $6.9M, based on a minimum price charge of $19.99 per year.",
+      "business_model": "WISE Space employs two business models: a software subscription model for both B2B (Bronze, Silver, Gold packages) and B2C (Freemium, Premium fees), and a B2C marketplace model. The marketplace generates revenue through commission fees from tutors for paid courses and advertising fees from third-party providers like bookstores, test providers, and laptop stores.",
+      "traction": "The company projects significant growth from 2022 to 2025, with target growth reaching over $250 million by 2025. The growth plan includes expanding to all grades in other provinces by 2024, country-wide by 2025, and into Southeast Asia by 2026. The roadmap shows a launch in November 2021, following prototype development and market testing.",
+      "competition": "",
+      "team": "The team consists of Teerawut Ungmaneepresert, Co-CEO & CMO, with an M.Eng Honour and 18 years as an academic lecturer and financial planner. Theerapong Samreeloy is Co-CEO & CTO, holding B.Eng & B.Mgt Honours and working as a SIEMENS Software Engineer.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 3,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. Page 3 presents core problems with illustrative photos and text cards. Page 4 features a diagram mapping various apps to tasks, highlighting the consolidation offered by WISE Space. The solution is shown via a product screenshot on page 5 and an infographic of features on page 6. Customer attributes are detailed using a photo and speech bubble cards on page 7. Market size and growth projections are clearly presented with nested circles and bar charts on pages 8 and 11. The team is introduced with professional headshots and bios on page 13, and a detailed B2B subscription package table is provided on page 14.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photos on page 3 are counted as decorative as they are generic illustrations of problems, not specific customer or product photos. The roadmap on page 12 is counted as a diagram/flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:15:50.365Z"
+}

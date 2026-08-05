@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14892,
+  "pair_key": "10ca20d4b82a5154",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded from A5, increasing from 12 to 15 pages and nearly doubling in word count from 1340 to 2800. The problem statement was refined, and the solution expanded to include B2B and B2B2C connections. Market projections grew from 17,998 million Baht to over 24,000 million Baht, with a new focus on the online booking market and Southeast Asia expansion. Revenue forecasts increased from 262 million Baht to 346.5 million Baht by 2025, driven by higher projected bookings. The competitive analysis shifted from internal advantages to direct comparisons with existing platforms, and traction strategies became more detailed with specific acquisition targets.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the problem statement, emphasizing the lack of an easy online booking method for tourists and the specific challenges (funding, knowledge, tools) for professionals to digitalize and promote services, moving beyond the general 'business growth' and 'difficulty finding information' in A5.",
+      "solution": "A8 expands the solution by introducing B2B and B2B2C connections in addition to B2C and P2P, and specifies tools for 'booking' and 'financial management' alongside CRM, whereas A5 mentioned 'potential for online learning'. A8 also emphasizes centralizing information for all scuba diving activities.",
+      "customer": "A8 slightly rephrases the customer feedback, focusing on simplifying finding/booking activities for customers and better promotion/business process tools for sellers, maintaining the core message of strong demand from both sides.",
+      "market": "A8 presents a larger Thai scuba diving market value (over 24,000 million Baht compared to 17,998 million Baht in A5) and introduces a specific 'total addressable online booking market' of 3,188 million Baht. It also highlights high expansion opportunity in Southeast Asia, which was not mentioned in A5.",
+      "business_model": "A8 increases the projected bookings from 250,000 to 330,000 and the forecasted revenue from 262 million Baht to 346.5 million Baht by 2025. It also explicitly states the 10% commission applies to B2C and P2P transactions.",
+      "traction": "A8 provides more detailed and quantified go-to-market strategies, separating merchant acquisition (cold calls, shop setup, recruitment events targeting 180-280 merchants) from user acquisition (SEM, social media, KOLs targeting thousands of paying customers). A5 had a more general approach including partnerships with external entities.",
+      "competition": "A8 completely shifts its competitive analysis from stating Finddive's internal advantages (first-mover, strong community, all-in-one) to directly naming and differentiating against existing platforms like Klook, Viator, and Divebooker, highlighting Finddive's comprehensive information on dive professionals.",
+      "team": "A8 provides a more concise, general summary of the team's background, stating they have strong backgrounds in project management, entrepreneurship, PADI instruction, dive shop management, and tech/online marketing, whereas A5 listed specific names and detailed experience for each member.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The A8 deck introduced structured data presentation with 3 data tables, 1 comparison matrix, and 1 diagram, none of which were present in A5. Screenshots increased slightly from 14 to 17. However, A8 reduced the number of photos (from 9 to 5) and completely removed decorative photos (3 to 0) and text box cards (14 to 0). Infographics also decreased from 3 to 2. This indicates a shift towards more analytical and less decorative visual content, with a decrease in visual-heavy pages (10 to 8) and the introduction of 3 text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'financials_ask' section remains empty in both decks.",
+      "The 'team' section summary in A8 is less detailed than A5, which is an unusual change for a later deck."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:40.717Z"
+}

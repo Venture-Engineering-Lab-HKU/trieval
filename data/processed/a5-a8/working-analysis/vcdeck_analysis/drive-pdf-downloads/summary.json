@@ -1,0 +1,12 @@
+{
+  "total": 314,
+  "valid_pdf_count": 314,
+  "download_status_counts": {
+    "cached": 314
+  },
+  "validation_status_counts": {
+    "valid_pdf": 314
+  },
+  "validation_reason_counts": {},
+  "invalid_or_missing_count": 0
+}

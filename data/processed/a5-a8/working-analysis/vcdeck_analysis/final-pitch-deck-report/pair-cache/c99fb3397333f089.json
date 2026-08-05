@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13365,
+  "pair_key": "c99fb3397333f089",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, the CERT+ pitch deck underwent a major expansion, doubling its word count from 550 to 1200 words while maintaining an 11-page length. The deck transitioned from a high-level conceptual pitch to a highly detailed business proposition, fully populating three previously empty sections: business model, competition, and financials/ask. The target customer profile shifted from general corporates to specific forest landowners and industry stakeholders. Additionally, the traction section evolved from future projections to concrete current achievements, including 100,000 rai subscribed and a corporate testimonial.",
+    "sections_added": [
+      "business_model",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from manual verification error rates (>20%) to traditional measurement covering only 1% of the area and landowners lacking data for visualization, analysis, and risk management.",
+      "solution": "Transitioned from highlighting 80% accuracy and 558x faster verification using 3D satellite data to emphasizing remote sensing analyzed by specific AI that reduces costs by at least 50%.",
+      "customer": "Refined the target audience from general corporates seeking reforestation for carbon offsetting to specific project owners, consultants, verification bodies, and economic forest landowners growing Eucalyptus, Rubber, and Teak.",
+      "market": "Added specific land area metrics (TAM of 144M Rai, SAM of 7M Rai, and SOM of 2.5M Rai) to the existing monetary market size estimates.",
+      "business_model": "Introduced a subscription fee model charging 100 baht per rai per year (this section was empty in A5).",
+      "traction": "Replaced projected service area growth (2023-2027) with concrete traction of 100,000 rai subscribed in 2023-2024 and a positive testimonial from SCGP (The Siam Forestry Co., Ltd.).",
+      "competition": "Added a competitor analysis database comparing CERT+ against 16 other players on features like carbon stock calculation, automation, and tree types (this section was empty in A5).",
+      "team": "Updated team profiles from informal first names (Eve, Guide, Sunny) to full names (Wipada Lertpukpon, Pattawut Buncharoen, Siricharn Jirapongphan) with detailed professional experience, such as 10+ and 20+ years in digital manufacturing/MRV and simulation.",
+      "financials_ask": "Added a specific ask seeking partners or investors in the carbon credit scheme to support scaling and expansion (this section was empty in A5)."
+    },
+    "visual_change_summary": "The visual layout shifted from being highly visual-heavy (decreasing from 7 to 3 visual-heavy pages) to a more structured, text-supported format. A8 introduced 1 comparison matrix, 1 infographic, and 5 text box cards, while increasing photos from 7 to 12 and screenshots from 3 to 4. Conversely, charts and graphs decreased from 4 to 3, and decorative photos decreased from 3 to 1.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The team member names changed completely from informal first names (Eve, Guide, Sunny) to formal full names (Wipada Lertpukpon, Pattawut Buncharoen, Siricharn Jirapongphan), which may represent a change in personnel or simply a shift to formal naming."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:25.189Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32306,
+  "deck": {
+    "key": "9a660f502b534dfd",
+    "cohort": "1",
+    "team_id": "15",
+    "team_name": "HIGHSKILL",
+    "version": "A8",
+    "file_title": "[x] - Choopinij - A8_015_HIGHSKILL_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_choopinij_-_a8_015_highskill_090521_1ca-igw5fmbgg6bkd4nogj6mv6jb1ticb.pdf",
+    "page_count": "27",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HIGHSKILL",
+    "version": "A8",
+    "page_count_observed": 27,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "HIGHSKILL addresses the pain points of parents seeking quality, flexible, and personalized tutoring and tutors struggling with student acquisition, support, and scheduling. The platform connects learners and tutors, allowing for flexible scheduling and fee setting, and provides academic materials. With a market validation of 415K students and 100K tutors in Thailand, HIGHSKILL aims for a 5% market share, generating revenue through a 15% commission. The company boasts over 3,500 existing students, 6,000 tutors, and a 40% retention rate, with plans for expansion and skill development.",
+    "section_summaries": {
+      "problem": "Parents face issues with traditional schools (quality, inflexibility, impersonality, high prices) and tutors struggle with finding students, lack of support, financial problems, and scheduling inflexibility.",
+      "solution": "HIGHSKILL offers a platform for parents to find personalized tutors, set fees/schedules, and access materials. Tutors can set their own fees/schedules, get teaching materials, and receive support, addressing connection and financial issues.",
+      "customer": "Parents (25-54, tech-savvy, prefer online, want personalized learning for kids) and Tutors (university students, teachers, fresh graduates, tech-savvy, want flexibility and support). Personas for Dusita (Parent) and Neranut (Tutor) are provided.",
+      "market": "The total market value for tutorial schools in Thailand is 1B. There are 415K students in tutorial schools and 100K tutors on Facebook. HIGHSKILL targets 2.95M classes/year (5% market share). Trends show increasing homeschool, private tutors, and additional skill learning.",
+      "business_model": "HIGHSKILL takes a 15% commission on each transaction, with an average fee of 75B per class. Projected revenue is 221M per year (2022-2024) from 2.95M classes per year. Go-to-market strategies for both parents and tutors are detailed, including product, promotion, marketing, and customer experience. Future projections include expansion, decentralization of education, and developing new skill paths.",
+      "traction": "HIGHSKILL has 3,600 customers who switched from cram schools, over 3,500 existing students with daily new enrollments, and over 6,000 registered tutors. The platform reports a 40% retention rate and 10% referral. Testimonials from three users are provided.",
+      "competition": "A 2x2 matrix categorizes competitors by personalization and flexibility. Direct competitors include Wall Street English, OnDemand, We by The Brain, O-PLUS, Pure Chem Center, Tutor Haus, Ruam Rotut, AT HOME, and Click For Clever. A detailed comparison matrix highlights HIGHSKILL's advantages in commitment, personalized lessons, flexible fees, no advance payment, live one-on-one, provided materials, schedule creation, and tutor selection.",
+      "team": "The team consists of Pisitpong Choopinij (CEO), Watcharin Unwet (COO), Arnon Puitrakul (CTO), Benyapa Kawngam (CMO), and Petcharat Boonjan (CFO), with diverse backgrounds in education, technology, and business.",
+      "financials_ask": "The business model outlines a 15% commission per transaction, with an average fee of 75B per class. Projected annual revenue is 221M from 2022-2024, based on a 5% market share of 2.95M classes per year. No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 10,
+      "decorative_photo_count": 11,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 65,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck includes four app screenshots showcasing the user interface for finding tutors and managing lessons. There are two persona cards with photos, three customer testimonial photos, and five team headshots. Market validation and size are presented with large numbers and supporting illustrations. The competition section features a 2x2 quadrant map and two comparison matrices with checkmarks to highlight HIGHSKILL's advantages.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box cards include all distinct bounded content blocks. Decorative photos include all illustrations of people or scenes that are not substantive team, customer, or product photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:03.372Z"
+}

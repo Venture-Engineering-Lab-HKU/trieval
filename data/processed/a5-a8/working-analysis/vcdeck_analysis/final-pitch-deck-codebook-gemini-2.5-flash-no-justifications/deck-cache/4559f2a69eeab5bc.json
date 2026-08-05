@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29302,
+  "deck": {
+    "key": "4559f2a69eeab5bc",
+    "cohort": "1",
+    "team_id": "24",
+    "team_name": "Mammon",
+    "version": "A8",
+    "file_title": "[x] - jajasaruta - Mammon Katalyst 2nd evaluation.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_jajasaruta_-_mammon_katalyst_2nd_evaluation_1c8tthelzoe7ttodyjzok_auks0w-ogb3.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Mammon",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 826,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "Mammon addresses the problem of low savings among Thais, many of whom are drawn to lotteries despite low odds. The startup targets individuals making poor financial decisions, like Mr. A, a 25-year-old who spends all his income on lotteries because saving is perceived as hard and boring. Mammon offers an e-wallet solution that makes saving fun by allowing users to deposit money, earn tickets, and get a chance to win a 20-million-baht prize without any risk to their principal. The business model includes revenue from lending loans and debit card service fees, with a go-to-market strategy focused on social media and customer relationship building. The team comprises Jaja (CEO), Aoon (COO), Max (CFO), and Fir (CTO).",
+    "section_summaries": {
+      "problem": "Many Thais struggle with low savings, with over 10 million having less than 500 Thai Baht. A significant portion (76%) finds saving hard and boring, leading them to spend on lotteries, despite the extremely low winning odds (0.028%), in hopes of instant gratification and life-changing rewards.",
+      "solution": "Mammon is an e-wallet application designed to make saving fun. Users deposit money and earn tickets for a chance to win a 20-million-baht prize, with no risk of losing their principal. The process involves 5 steps: saving to get tickets, picking or creating numbers, Sunday drawing, checking winnings, and continuing to save. The app features include balance tracking, ticket management, a jackpot display, referral bonuses, and pool play options.",
+      "customer": "The target customers are people making poor financial decisions, often considered 'lottery players,' who seek instant gratification and believe lotteries can change their lives. A persona, Mr. A, a 25-year-old office worker with no savings who spends all his income on lotteries, exemplifies this segment.",
+      "market": "The market includes over 10 million Thai people with low savings (less than 500 Thai Baht) and 9 million Thais who are drawn to lotteries, seeking high returns and excitement.",
+      "business_model": "Mammon generates revenue through two main streams: lending out loans at an 8% interest rate, collected quarterly, and a 4% service charge fee on debit card transactions.",
+      "traction": "The go-to-market strategy involves announcements via social media (Facebook), publishing online content to attract the target audience, and building customer relationships through privileges for long-term depositors and bonuses for reaching specific deposit amounts.",
+      "competition": "A competitor analysis matrix positions Mammon favorably against existing options (likely traditional banks or lottery systems) by offering both a higher 'interest rate' (implied by prize chances) and better 'ease of use' (implied by the app's features and no-risk saving).",
+      "team": "The team consists of Jaja (CEO) with experience in organization, strategies, and rebranding; Aoon (COO) with industrial background and business strategies; Max (CFO) specializing in statistical analysis, quantitative analysis, crypto currency, and blockchain; and Fir (CTO) a developer in circuit and build, hardware programming, integrated IoT, and electronic practice."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 15,
+      "photo_count": 4,
+      "decorative_photo_count": 11,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots (15 total) demonstrating the Mammon application's interface, features, and step-by-step saving process. Decorative images, such as a piggy bank, a cheetah, and various icons, are used to illustrate problem statements and concepts. A 2x2 comparison matrix highlights Mammon's competitive advantage, and a data table details the ticket earning mechanics. The team section includes professional headshots for all four members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 15's '5 steps' visual was counted as an infographic due to its structured, explanatory nature combining text and app screenshots to illustrate a process."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:37.736Z"
+}

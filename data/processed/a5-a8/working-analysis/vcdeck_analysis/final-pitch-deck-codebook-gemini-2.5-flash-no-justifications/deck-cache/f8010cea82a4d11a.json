@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14153,
+  "deck": {
+    "key": "f8010cea82a4d11a",
+    "cohort": "1",
+    "team_id": "41",
+    "team_name": "Studie",
+    "version": "A5",
+    "file_title": "Studie_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/studie_2021katalyst-w5_1q3jz60cxa3uzrl0tr5urciy1yr-6wqzs.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Studie",
+    "version": "A5",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 25,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This page serves as an assignment cover for a pitching deck from 'Studie,' an Intelligence Educational Management Platform. It indicates 'Assignment#5: Pitching Deck' and provides a Google Drive link to access the full deck.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The page includes a decorative illustration of a person holding a tablet, looking at a set of color swatches with one checked. This visual element does not convey specific product or market information.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:06.154Z"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15783,
+  "pair_key": "3051f97acac02fa4",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a major expansion and refinement from A5, growing from 20 pages and 1,635 words to 103 pages and 10,000 words. While A5 outlined an agricultural platform connecting farmers and consumers, A8 evolved into a comprehensive e-commerce business plan with more specific problem definitions, expanded solutions including subscription services and export assistance, and a detailed investment ask. The A8 version also introduced a thorough competition analysis and significantly more granular market and customer segmentation, indicating a more mature and detailed business strategy.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 became more specific and expanded, detailing issues like toxic food, shipping delays, and the role of middlemen, which were not explicitly mentioned in A5.",
+      "solution": "A8's solutions are more comprehensive, introducing a certification system, subscription and butler services, and future export assistance (Kaspy XL), alongside the existing offerings like Kaspy Now and seller dashboards.",
+      "customer": "The customer segmentation in A8 significantly broadened from a single persona (P' Nui) to include specific demographics (women aged 35+ with high income), psychographics (health-conscious, 'lazy generation'), B2B segments (restaurants/hotels), and diverse seller types (farmers, social enterprises, equipment sellers).",
+      "market": "A8 provided a more detailed market analysis, including specific projections for active users and sellers by 2026, and identified broader growth opportunities such as B2B, B2G expansion, data analytics, and international platform licensing, beyond the general online grocery market mentioned in A5.",
+      "business_model": "The business model in A8 was more clearly articulated with specific revenue streams for B2C (15% GP, 20% subscription) and B2B (12% wholesale), and outlined key activities, whereas A5 focused primarily on a 15% gross profit margin and multi-channel approach.",
+      "traction": "A8 presented more specific beta organic growth data with actual user and seller counts and total revenue, along with significantly more ambitious long-term projections for users, sellers, SKUs, and monthly revenue by 2026, compared to A5's more general growth projections.",
+      "competition": "A comprehensive competition section was added in A8, detailing both direct and indirect competitors and explicitly outlining Kaspy's differentiators, a section that was empty in A5.",
+      "team": "The team section in A8 was updated to include a Chief Information Officer (CIO) and specified that all founders have over 10 years of relevant experience, also adding consultants to the network of partners.",
+      "financials_ask": "A clear and detailed investment ask was introduced in A8, outlining the allocation of funds (tech, marketing, operations) and providing comprehensive financial projections, cash flow, and investor return scenarios, which was absent in A5."
+    },
+    "visual_change_summary": "A8 significantly increased the use of data-driven visuals, adding 10 data tables, 2 comparison matrices, and doubling the number of charts/graphs and infographics. While the count of screenshots and photos remained similar, decorative photos increased tenfold. The deck also became much more visually heavy (from 18 to 40 pages) and introduced 15 text-heavy pages, indicating a more balanced and comprehensive visual strategy.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion in page and word count",
+      "Introduction of detailed investment ask and fund allocation",
+      "Addition of comprehensive competition analysis",
+      "Refined and expanded customer and market segmentation"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:41.421Z"
+}

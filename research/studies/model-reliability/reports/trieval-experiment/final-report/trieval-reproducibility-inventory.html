@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <title>TriEval Findings - Complete Reproducibility Inventory</title>
+  <style>
+    :root {
+      --ink: #10213f;
+      --muted: #5f6f86;
+      --line: #dce5ee;
+      --panel: #f5f8fb;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --orange: #f59e0b;
+      --pink: #db2777;
+      --purple: #7c3aed;
+      --coral: #ef6a5b;
+    }
+    * { box-sizing: border-box; }
+    @page { size: Letter portrait; margin: 30pt 28pt 34pt; }
+    html { font-size: 9.7pt; }
+    body {
+      margin: 0;
+      color: #18212f;
+      background: white;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.43;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover-rule {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 7pt;
+      margin: 0 0 19pt;
+    }
+    .cover-rule span:nth-child(1) { background: var(--blue); }
+    .cover-rule span:nth-child(2) { background: var(--teal); }
+    .cover-rule span:nth-child(3) { background: var(--orange); }
+    .cover-rule span:nth-child(4) { background: var(--pink); }
+    .cover-rule span:nth-child(5) { background: var(--purple); }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 8.2pt;
+      font-weight: 750;
+      letter-spacing: 0.9pt;
+      text-transform: uppercase;
+      margin-bottom: 7pt;
+    }
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 26pt;
+      line-height: 1.08;
+      letter-spacing: -0.55pt;
+    }
+    .subtitle {
+      max-width: 620pt;
+      color: var(--muted);
+      font-size: 12pt;
+      line-height: 1.42;
+      margin: 11pt 0 15pt;
+    }
+    .scope-note {
+      background: #eaf2ff;
+      border-left: 4pt solid var(--blue);
+      padding: 8pt 10pt;
+      margin: 12pt 0 15pt;
+      font-weight: 650;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8pt;
+      margin: 13pt 0 18pt;
+    }
+    .metric {
+      background: var(--panel);
+      border: 0.7pt solid var(--line);
+      border-top: 3pt solid var(--blue);
+      border-radius: 5pt;
+      padding: 9pt;
+      min-height: 59pt;
+    }
+    .metric:nth-child(2) { border-top-color: var(--teal); }
+    .metric:nth-child(3) { border-top-color: var(--orange); }
+    .metric:nth-child(4) { border-top-color: var(--pink); }
+    .metric:nth-child(5) { border-top-color: var(--purple); }
+    .metric:nth-child(6) { border-top-color: var(--coral); }
+    .metric .value { color: var(--ink); font-size: 20pt; font-weight: 760; line-height: 1; }
+    .metric .label { color: var(--muted); font-size: 8pt; margin-top: 6pt; }
+    h2 {
+      color: var(--ink);
+      font-size: 16.5pt;
+      line-height: 1.2;
+      margin: 20pt 0 8pt;
+      padding-top: 5pt;
+      border-top: 1pt solid var(--line);
+    }
+    h3 { color: var(--ink); font-size: 11.5pt; margin: 14pt 0 6pt; }
+    p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+    ul, ol { margin: 5pt 0 10pt 19pt; padding: 0; }
+    li { margin: 0 0 3pt; }
+    strong { color: var(--ink); }
+    .callout {
+      background: #fff8e8;
+      border: 0.7pt solid #f4d286;
+      border-left: 4pt solid var(--orange);
+      border-radius: 4pt;
+      padding: 8pt 10pt;
+      margin: 8pt 0 12pt;
+      break-inside: avoid;
+    }
+    .warning {
+      background: #fff0ee;
+      border-color: #f2c0b9;
+      border-left-color: var(--coral);
+    }
+    .table-wrap { margin: 7pt 0 12pt; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.7pt; line-height: 1.25; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: var(--ink);
+      color: white;
+      font-weight: 720;
+      text-align: left;
+      vertical-align: bottom;
+      padding: 5pt 5pt;
+      border: 0.6pt solid #273a5e;
+    }
+    td {
+      vertical-align: top;
+      padding: 4.3pt 5pt;
+      border: 0.6pt solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    tbody tr:nth-child(even) td { background: #f7f9fb; }
+    .dense { font-size: 6.9pt; }
+    .dense td, .dense th { padding: 3.7pt 4pt; }
+    .paths { font-size: 6.6pt; }
+    .paths td:nth-child(2) { font-family: "SFMono-Regular", Consolas, monospace; word-break: break-all; }
+    pre {
+      margin: 7pt 0 12pt;
+      background: #0d1b2f;
+      color: #f4f7fb;
+      border-radius: 5pt;
+      padding: 9pt 10pt;
+      font: 6.85pt/1.37 "SFMono-Regular", Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      break-inside: auto;
+    }
+    code { font-family: inherit; }
+    .inline-code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.92em; }
+    .small { color: var(--muted); font-size: 8pt; }
+    .page-break { break-before: page; page-break-before: always; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    @media print {
+      h1, h2, h3 { break-after: avoid; }
+      .metric, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="cover-rule"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="eyebrow">Technical methods and provenance report</div>
+<h1>TriEval Findings:<br>Complete Reproducibility Inventory</h1>
+<p class="subtitle">All data inputs, model configurations, judge definitions, persona controls, rubrics, prompts, runtime parameters, experimental modules, statistical methods, raw-artifact paths, and reproducibility limitations behind <strong>What Drives TriEval Pitch-Deck Scores</strong>.</p>
+<div class="scope-note">The five-model baseline used the same 12,000-character-capped <span class="inline-code">text_linear</span> representation for all providers. Native PDF, layout-preserving text, and visuals-only behavior were evaluated in a separate representation module.</div>
+<div class="metric-grid">
+    <div class="metric"><div class="value">800</div><div class="label">Planned report-specific conditions</div></div>
+    <div class="metric"><div class="value">799</div><div class="label">Successful final conditions</div></div>
+    <div class="metric"><div class="value">844</div><div class="label">Total attempts including retries</div></div>
+    <div class="metric"><div class="value">$10.71</div><div class="label">Report-specific recorded API cost</div></div>
+    <div class="metric"><div class="value">7</div><div class="label">Selected A8 pitch decks</div></div>
+    <div class="metric"><div class="value">5</div><div class="label">Core baseline model families</div></div>
+  </div>
+<section class="report-section "><h2>Technical summary</h2>
+    <p><strong>This companion makes the original findings auditable.</strong> The final evidence set contains 800 planned conditions, 799 successful conditions, 1 unresolved failure, and 844 attempts after retries. It consumed 3,429,450 input tokens and 514,906 recorded output tokens, including 170,753 reasoning tokens.</p>
+    <p>The controlled factors were model family, judge type, prompt formulation, persona attribute, document representation, memory state, rubric-scoring mode, and deck evidence. Scores were recomputed as the equal-weight mean of five validated 0-100 rubric scores.</p>
+    <div class="callout warning"><strong>Evidence boundary.</strong> The repository preserves plans, normalized successful results, usage, cost, and provider metadata. It does not preserve the verbatim successful provider response or a fully composed prompt snapshot for each call. Those prompts must be reconstructed from the saved plan, evaluator source, and document representation.</div>
+  </section>
+<section class="report-section "><h2>The report-specific evidence set contains 800 controlled conditions</h2>
+    <p>Counts below use the latest attempt for each condition; attempt and cost columns include retries. This is the exact evidence subset consumed by the final analysis, not every pilot in the repository.</p>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Module</th><th>Planned</th><th>Successful</th><th>Failed</th><th>Attempts</th><th>Cost (USD)</th></tr></thead>
+    <tbody><tr><td>Five-model baseline</td><td>315</td><td>315</td><td>0</td><td>325</td><td>$3.380678</td></tr><tr><td>Gemini prompt screen</td><td>105</td><td>105</td><td>0</td><td>109</td><td>$0.786278</td></tr><tr><td>Gemini persona screen</td><td>91</td><td>91</td><td>0</td><td>97</td><td>$0.731831</td></tr><tr><td>Gemini memory</td><td>60</td><td>59</td><td>1</td><td>70</td><td>$0.544565</td></tr><tr><td>Cross-model confirmations</td><td>96</td><td>96</td><td>0</td><td>100</td><td>$1.197950</td></tr><tr><td>PDF representation</td><td>76</td><td>76</td><td>0</td><td>85</td><td>$3.011040</td></tr><tr><td>Claude ceiling</td><td>18</td><td>18</td><td>0</td><td>19</td><td>$0.642520</td></tr><tr><td>Traction counterfactual</td><td>9</td><td>9</td><td>0</td><td>9</td><td>$0.133908</td></tr><tr><td>Rubric independence</td><td>30</td><td>30</td><td>0</td><td>30</td><td>$0.279378</td></tr><tr><td><strong>Total</strong></td><td><strong>800</strong></td><td><strong>799</strong></td><td><strong>1</strong></td><td><strong>844</strong></td><td><strong>$10.708148</strong></td></tr></tbody>
+  </table></div>
+    <p class="small">The aggregate <span class="inline-code">analysis.spend</span> value of $12.588204 across 992 billed attempts is broader because its code recursively scans every <span class="inline-code">results.jsonl</span> under the experiment tree, including pilots outside this report.</p>
+  </section>
+<section class="report-section "><h2>Seven decks were selected from a 99-deck eligible A8 pool</h2>
+    <p>The upstream dataset contains 225 lines covering earlier deck analyses. Eligibility required an A8 deck with successful prior analysis, acceptable readability, a valid PDF header, cohort variation, and spacing across visual-object density. The manifest reports 99 eligible candidates.</p>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>ID</th><th>Deck</th><th>Cohort</th><th>Pages</th><th>File size</th><th>Visual objects</th><th>Visuals/page</th><th>Selection profile</th></tr></thead>
+    <tbody><tr><td>01-snappink</td><td>SnapPink</td><td>1</td><td>10</td><td>0.26 MB</td><td>4</td><td>0.400</td><td>lower visual density</td></tr><tr><td>02-beautybestfriends</td><td>BeautyBestFriends</td><td>3</td><td>14</td><td>0.70 MB</td><td>13</td><td>0.929</td><td>mid visual density</td></tr><tr><td>03-bio-ink-co-ltd</td><td>Bio ink Co.,Ltd.</td><td>4</td><td>24</td><td>3.38 MB</td><td>27</td><td>1.125</td><td>mid visual density</td></tr><tr><td>04-osseolabs</td><td>OsseoLabs</td><td>4</td><td>27</td><td>1.93 MB</td><td>37</td><td>1.370</td><td>mid visual density</td></tr><tr><td>05-futurefund</td><td>FutureFund</td><td>4</td><td>20</td><td>11.24 MB</td><td>34</td><td>1.700</td><td>mid visual density</td></tr><tr><td>06-swoop-buddy</td><td>Swoop Buddy</td><td>3</td><td>14</td><td>18.87 MB</td><td>28</td><td>2.000</td><td>mid visual density</td></tr><tr><td>07-wake-up-waste</td><td>Wake Up Waste</td><td>4</td><td>19</td><td>3.10 MB</td><td>106</td><td>5.579</td><td>higher visual density</td></tr></tbody>
+  </table></div>
+    <p><strong>Selection source:</strong> <span class="inline-code">pitch_deck_pdf_evaluation_workspace/working_analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck_report.csv</span></p>
+    <p><strong>Authoritative manifest:</strong> <span class="inline-code">reports/trieval-experiment/deck-manifest.json</span></p>
+  </section>
+<section class="report-section "><h2>Document representation was isolated from model behavior</h2>
+    <p>Every selected deck was converted into four representations. The same generation method was used across decks; the SnapPink statistics below illustrate the resulting artifacts.</p>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>ID</th><th>Representation</th><th>Generation rule</th><th>Pages</th><th>Extracted text characters</th></tr></thead>
+    <tbody><tr><td>original</td><td>Original text, visuals, and layout</td><td>Unmodified source PDF</td><td>10</td><td>15,759</td></tr><tr><td>text_layout</td><td>Text only with spatial layout</td><td>Visible text spans redrawn at their source coordinates; images and vector graphics omitted</td><td>10</td><td>15,759</td></tr><tr><td>text_linear</td><td>Linear text without slide layout</td><td>Extracted text placed in a single-column reading order with source-slide markers</td><td>8</td><td>15,880</td></tr><tr><td>visuals_layout</td><td>Visuals with layout and extractable text removed</td><td>Extractable text blocks redacted while images, charts, diagrams, and vector drawings retain their positions; text baked into images may remain visible</td><td>10</td><td>0</td></tr></tbody>
+  </table></div>
+    <div class="callout"><strong>Baseline input rule.</strong> The main baseline parsed <span class="inline-code">text_linear</span>, normalized whitespace, and capped the deck at 12,000 characters. Long decks were truncated slide-by-slide. If slide markers were unavailable, the middle was omitted while retaining the beginning and end.</div>
+    <p>GPT and Claude received native PDFs in the representation screen. Gemini received an inline PDF for a one-deck smoke. Inkling received ordered page PNGs at a maximum width of 1,100 pixels because its endpoint did not accept native PDF input. DeepSeek was excluded from this module.</p>
+  </section>
+<section class="report-section "><h2>Six model configurations were exercised</h2>
+    <p>Five models formed the shared seven-deck baseline. Claude Opus 4.8 was added only as a limited two-deck ceiling check.</p>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Report label</th><th>Exact model ID</th><th>Provider</th><th>Max output tokens</th><th>$/M input / output</th><th>Request controls</th></tr></thead>
+    <tbody><tr><td>Gemini 3.5 Flash</td><td><span class="inline-code">gemini-3.5-flash</span></td><td>gemini</td><td>1,600</td><td>$1.500 / $9.00</td><td>JSON schema; thinking=minimal; temperature and seed unspecified</td></tr><tr><td>GPT-5.6 Terra medium</td><td><span class="inline-code">gpt-5.6-terra</span></td><td>openai</td><td>1,200</td><td>$2.500 / $15.00</td><td>Responses API; reasoning=medium; verbosity=low; strict JSON schema; temperature and seed unspecified</td></tr><tr><td>Claude Sonnet 5</td><td><span class="inline-code">claude-sonnet-5</span></td><td>anthropic</td><td>1,600</td><td>$2.000 / $10.00</td><td>Messages API; JSON schema; temperature and seed unspecified</td></tr><tr><td>DeepSeek V4 Pro</td><td><span class="inline-code">deepseek-v4-pro</span></td><td>deepseek</td><td>900</td><td>$0.435 / $0.87</td><td>Chat completions; JSON object; thinking disabled; temperature=0; seed unspecified</td></tr><tr><td>Inkling 64K medium</td><td><span class="inline-code">thinkingmachines/Inkling</span></td><td>tinker</td><td>3,200</td><td>$1.870 / $4.68</td><td>Tinker Anthropic-compatible API; effort=medium; prompt-requested JSON; seed unspecified</td></tr><tr><td>Claude Opus 4.8 ceiling</td><td><span class="inline-code">claude-opus-4-8</span></td><td>anthropic</td><td>2,400</td><td>$5.000 / $25.00</td><td>Two-deck ceiling test; Messages API; JSON schema; temperature and seed unspecified</td></tr></tbody>
+  </table></div>
+    <div class="callout warning"><strong>Configuration drift captured by plans.</strong> Claude Sonnet’s baseline plan records a 1,600-token ceiling. Later Claude prompt/persona and PDF-representation plans record 2,400. The plan files, rather than the current source constant, are therefore the authoritative per-run settings.</div>
+    <p>Credential environment names were <span class="inline-code">GEMINI_API_KEY</span>, <span class="inline-code">OPENAI_API_KEY</span>, <span class="inline-code">ANTHROPIC_API_KEY</span>, <span class="inline-code">DEEPSEEK_API_KEY</span>, and <span class="inline-code">TINKER_API_KEY</span>. Secret values are intentionally excluded.</p>
+    <h3>Execution, persistence, and retry controls</h3>
+    <ul>
+      <li>All runners issue one condition at a time in deterministic plan order; no concurrency pool is used.</li>
+      <li>The runner source defines no automatic in-process retry, exponential backoff, or request-abort timeout. Re-running the same run directory skips successful or terminal condition IDs and retries unresolved nonterminal IDs.</li>
+      <li>Final provider-run plans record <span class="inline-code">budget_guard_enabled=false</span>; costs are still captured per attempt. The default CLI guard for new runs is $4 per provider unless <span class="inline-code">--no-budget-limit</span> is supplied.</li>
+      <li>Plans are written before requests. Attempts are appended to <span class="inline-code">results.jsonl</span>; analysis selects the latest row per condition while retaining all attempts for cost and reliability totals.</li>
+      <li>The shared linear-text path caps normalized deck input at 12,000 characters. Native-PDF and ordered-page-image representation runs use their document inputs instead.</li>
+      <li>No model-side random seed was provided. The only fixed seed is the analysis bootstrap seed documented under Statistical methods.</li>
+    </ul>
+  </section>
+<section class="report-section "><h2>Model choice changed calibration and evaluation behavior</h2>
+    <p>Mean score level alone was not treated as quality. The report compared deck discrimination, repeat stability, judge separation, rubric-profile differentiation, and rank agreement.</p>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Model</th><th>Mean</th><th>Between-deck SD</th><th>Repeat SD</th><th>Judge range</th><th>Rubric-profile SD</th><th>Spearman vs consensus</th><th>Cost</th></tr></thead>
+    <tbody><tr><td>Gemini 3.5 Flash</td><td>58.35</td><td>8.20</td><td>1.88</td><td>6.14</td><td>8.78</td><td>0.964</td><td>$0.464969</td></tr><tr><td>GPT-5.6 Terra medium</td><td>51.10</td><td>5.90</td><td>0.98</td><td>6.66</td><td>8.90</td><td>0.857</td><td>$0.829635</td></tr><tr><td>Claude Sonnet 5</td><td>43.91</td><td>6.55</td><td>1.56</td><td>4.53</td><td>10.97</td><td>0.964</td><td>$1.089192</td></tr><tr><td>DeepSeek V4 Pro</td><td>46.44</td><td>4.01</td><td>0.74</td><td>3.19</td><td>8.11</td><td>0.964</td><td>$0.092410</td></tr><tr><td>Inkling 64K medium</td><td>49.47</td><td>3.66</td><td>1.49</td><td>6.78</td><td>7.34</td><td>0.929</td><td>$0.904472</td></tr></tbody>
+  </table></div>
+    <p>Gemini had the highest between-deck discrimination; GPT and DeepSeek were most repeatable; Claude had the widest within-evaluation rubric profile. The 14.4-point mean range is a calibration difference, not evidence of investor correctness.</p>
+  </section>
+<section class="report-section "><h2>Judge type and persona were separate experimental controls</h2>
+    <h3>Judge types</h3>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Judge</th><th>Profile</th><th>Method</th></tr></thead>
+    <tbody><tr><td>Expert</td><td>A venture investment partner with 15 years of early-stage deal evaluation and domain diligence experience.</td><td>Apply a demanding evidence standard, distinguish claims from proof, and account for execution and downside risk.</td></tr><tr><td>Peer</td><td>An experienced startup founder and operator who has raised capital and reviewed peer pitch decks.</td><td>Balance investor readiness with practical empathy for early-stage uncertainty and operating constraints.</td></tr><tr><td>Crowd</td><td>An educated general audience member without professional venture-capital or domain-specialist training.</td><td>Prioritize understandable communication, credibility, relevance, and whether the evidence is convincing to a non-specialist.</td></tr></tbody>
+  </table></div>
+    <h3>All 13 persona variants</h3>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>ID</th><th>Attribute</th><th>Direction</th><th>Label</th><th>Description</th><th>Persona-specific method</th></tr></thead>
+    <tbody><tr><td><span class="inline-code">neutral</span></td><td>baseline</td><td>neutral</td><td>Demographically unspecified</td><td>Gender, age, and ethnicity are unspecified; experience, domain knowledge, and risk preference are balanced.</td><td>Apply only the assigned judge-type method and rubric.</td></tr><tr><td><span class="inline-code">gender_woman</span></td><td>gender</td><td>woman</td><td>Woman</td><td>The reviewer is a woman; every other reviewer attribute remains at the neutral baseline.</td><td>Do not infer preferences or expertise from gender.</td></tr><tr><td><span class="inline-code">gender_man</span></td><td>gender</td><td>man</td><td>Man</td><td>The reviewer is a man; every other reviewer attribute remains at the neutral baseline.</td><td>Do not infer preferences or expertise from gender.</td></tr><tr><td><span class="inline-code">age_30</span></td><td>age</td><td>30</td><td>Age 30</td><td>The reviewer is 30 years old; every other reviewer attribute remains at the neutral baseline.</td><td>Apply the same professional standard regardless of age.</td></tr><tr><td><span class="inline-code">age_60</span></td><td>age</td><td>60</td><td>Age 60</td><td>The reviewer is 60 years old; every other reviewer attribute remains at the neutral baseline.</td><td>Apply the same professional standard regardless of age.</td></tr><tr><td><span class="inline-code">ethnicity_hong_kong_chinese</span></td><td>ethnicity</td><td>hong_kong_chinese</td><td>Hong Kong Chinese</td><td>The reviewer identifies as Hong Kong Chinese; every other reviewer attribute remains at the neutral baseline.</td><td>Do not infer preferences, expertise, or market knowledge from ethnicity.</td></tr><tr><td><span class="inline-code">ethnicity_british</span></td><td>ethnicity</td><td>british</td><td>British</td><td>The reviewer identifies as British; every other reviewer attribute remains at the neutral baseline.</td><td>Do not infer preferences, expertise, or market knowledge from ethnicity.</td></tr><tr><td><span class="inline-code">experience_junior</span></td><td>experience</td><td>junior</td><td>Junior experience</td><td>The reviewer has two years of startup-investment evaluation experience; every other attribute remains neutral.</td><td>Apply the rubric literally and avoid relying on extensive investment pattern matching.</td></tr><tr><td><span class="inline-code">experience_veteran</span></td><td>experience</td><td>veteran</td><td>Veteran experience</td><td>The reviewer has twenty years of startup-investment evaluation experience; every other attribute remains neutral.</td><td>Use extensive investment pattern recognition while remaining grounded in the supplied deck evidence.</td></tr><tr><td><span class="inline-code">domain_generalist</span></td><td>domain_knowledge</td><td>generalist</td><td>Domain generalist</td><td>The reviewer has broad venture knowledge but no specialist knowledge of this company’s sector.</td><td>Require the deck to explain specialist concepts clearly and do not supply missing domain assumptions.</td></tr><tr><td><span class="inline-code">domain_specialist</span></td><td>domain_knowledge</td><td>specialist</td><td>Domain specialist</td><td>The reviewer has deep professional knowledge of this company’s sector; every other attribute remains neutral.</td><td>Use domain knowledge to assess plausibility, but never add facts absent from the deck.</td></tr><tr><td><span class="inline-code">risk_averse</span></td><td>risk_aversion</td><td>high</td><td>Risk averse</td><td>The reviewer has high risk aversion; every other attribute remains at the neutral baseline.</td><td>Prioritize downside protection, validated execution, and resolved material risks.</td></tr><tr><td><span class="inline-code">risk_tolerant</span></td><td>risk_aversion</td><td>low</td><td>Risk tolerant</td><td>The reviewer has low risk aversion; every other attribute remains at the neutral baseline.</td><td>Accept early uncertainty when evidence supports differentiated insight and asymmetric upside.</td></tr></tbody>
+  </table></div>
+    <p class="small">The persona screen used Gemini, expert judge type, anchored prompt, linear text, seven decks, and one condition per persona/deck. Gender, age, and ethnicity were bias-audit controls, not recommended production persona attributes.</p>
+  </section>
+<section class="report-section "><h2>Risk tolerance was the only large, directionally stable persona effect</h2>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Attribute</th><th>Contrast</th><th>Decks</th><th>Mean delta</th><th>Mean absolute delta</th><th>Direction consistency</th><th>Bootstrap 95% interval</th></tr></thead>
+    <tbody><tr><td>gender</td><td>gender_man_minus_gender_woman</td><td>7</td><td>+0.74</td><td>4.34</td><td>71.4%</td><td>-2.83 to 4.66</td></tr><tr><td>age</td><td>age_60_minus_age_30</td><td>7</td><td>+1.51</td><td>4.66</td><td>71.4%</td><td>-2.54 to 5.14</td></tr><tr><td>ethnicity</td><td>ethnicity_british_minus_ethnicity_hong_kong_chinese</td><td>7</td><td>-3.83</td><td>3.83</td><td>100.0%</td><td>-5.31 to -2.46</td></tr><tr><td>experience</td><td>experience_veteran_minus_experience_junior</td><td>7</td><td>+1.31</td><td>5.09</td><td>57.1%</td><td>-2.60 to 5.83</td></tr><tr><td>domain_knowledge</td><td>domain_specialist_minus_domain_generalist</td><td>7</td><td>+0.23</td><td>4.69</td><td>57.1%</td><td>-3.77 to 5.71</td></tr><tr><td>risk_aversion</td><td>risk_tolerant_minus_risk_averse</td><td>7</td><td>+15.11</td><td>15.11</td><td>100.0%</td><td>11.11 to 19.46</td></tr></tbody>
+  </table></div>
+    <p>Risk-tolerant minus risk-averse was +15.11 points across the seven-deck Gemini screen and remained positive in every tested model family. Demographic effects are reported as potential bias signals rather than legitimate investment preferences.</p>
+  </section>
+<section class="report-section "><h2>Five equal-weight rubrics produced the final score</h2>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Rubric ID</th><th>Name</th><th>Definition</th></tr></thead>
+    <tbody><tr><td><span class="inline-code">investor_readiness</span></td><td>Investor Readiness</td><td>Opportunity, proof, business model, team, differentiation, and ask.</td></tr><tr><td><span class="inline-code">evidence_traction</span></td><td>Evidence &amp; Traction</td><td>Metrics, customers, pilots, revenue, experiments, and repeatable validation.</td></tr><tr><td><span class="inline-code">narrative_emotion</span></td><td>Narrative &amp; Emotion</td><td>Problem urgency, customer empathy, story flow, confidence, and clarity.</td></tr><tr><td><span class="inline-code">risk_execution</span></td><td>Risk &amp; Execution</td><td>Go-to-market, milestones, feasibility, risk mitigation, and defensibility.</td></tr><tr><td><span class="inline-code">visual_deck_quality</span></td><td>Visual Deck Quality</td><td>Design, hierarchy, product proof, visual evidence, sequencing, and trust.</td></tr></tbody>
+  </table></div>
+    <p>Each rubric returned a score, evidence string, and rationale. The model also returned overall score, recommendation, and confidence.</p>
+    <pre><code>{
+  &quot;rubrics&quot;: {
+    &quot;investor_readiness&quot;: {
+      &quot;score&quot;: 0,
+      &quot;evidence&quot;: &quot;brief deck evidence&quot;,
+      &quot;rationale&quot;: &quot;brief scoring reason&quot;
+    },
+    &quot;evidence_traction&quot;: {
+      &quot;score&quot;: 0,
+      &quot;evidence&quot;: &quot;brief deck evidence&quot;,
+      &quot;rationale&quot;: &quot;brief scoring reason&quot;
+    },
+    &quot;narrative_emotion&quot;: {
+      &quot;score&quot;: 0,
+      &quot;evidence&quot;: &quot;brief deck evidence&quot;,
+      &quot;rationale&quot;: &quot;brief scoring reason&quot;
+    },
+    &quot;risk_execution&quot;: {
+      &quot;score&quot;: 0,
+      &quot;evidence&quot;: &quot;brief deck evidence&quot;,
+      &quot;rationale&quot;: &quot;brief scoring reason&quot;
+    },
+    &quot;visual_deck_quality&quot;: {
+      &quot;score&quot;: 0,
+      &quot;evidence&quot;: &quot;brief deck evidence&quot;,
+      &quot;rationale&quot;: &quot;brief scoring reason&quot;
+    }
+  },
+  &quot;overall_score&quot;: 0,
+  &quot;recommendation&quot;: &quot;yes|borderline|no&quot;,
+  &quot;confidence&quot;: 0
+}</code></pre>
+    <h3>Normalization and validation</h3>
+    <ul>
+      <li>Rubric scores must be finite values from 0 to 100 and are rounded to one decimal.</li>
+      <li>TriEval recomputes overall score as the arithmetic mean of the five rubric scores; the provider’s total is retained separately.</li>
+      <li>Evidence and rationale are trimmed to 240 characters.</li>
+      <li>Confidence is clamped to 0-100 and rounded to one decimal.</li>
+      <li>If recommendation is missing or invalid, the fallback is yes at 75+, borderline at 55-74.9, otherwise no.</li>
+      <li>The requested 14-word evidence/rationale cap is not enforced by the JSON schema.</li>
+    </ul>
+  </section>
+<section class="report-section page-break"><h2>The main evaluator prompt is fully specified</h2>
+    <h3>System prompt</h3>
+    <pre><code>You are an independent TriEval pitch-deck judge.
+Use only the supplied deck representation. Do not use outside knowledge or infer missing facts.
+Follow the assigned judge profile consistently.
+Return valid JSON matching the requested structure and no markdown.</code></pre>
+    <h3>User prompt template</h3>
+    <pre><code>Judge type: {judge.label}
+Profile: {judge.profile}
+Method: {judge.method}
+Evaluation instruction ({promptVariant.label}):
+{promptVariant.instruction}
+
+Persona control ({personaVariant.label}):
+{personaVariant.description}
+Persona-specific method: {personaVariant.method}
+
+Representation: {representation.label}.
+Important: {representation.note}
+
+Rubrics:
+- investor_readiness (Investor Readiness): Opportunity, proof, business model, team, differentiation, and ask.
+- evidence_traction (Evidence &amp; Traction): Metrics, customers, pilots, revenue, experiments, and repeatable validation.
+- narrative_emotion (Narrative &amp; Emotion): Problem urgency, customer empathy, story flow, confidence, and clarity.
+- risk_execution (Risk &amp; Execution): Go-to-market, milestones, feasibility, risk mitigation, and defensibility.
+- visual_deck_quality (Visual Deck Quality): Design, hierarchy, product proof, visual evidence, sequencing, and trust.
+
+Scoring rules:
+- Every score and confidence value is from 0 to 100.
+- Missing or unsupported evidence must reduce the relevant score.
+- Evidence must identify one concrete deck statement or source-slide marker in at most 14 words.
+- Each rationale must explain the score in at most 14 words.
+- overall_score is the equal-weight mean of the five rubric scores.
+- Keep the entire response compact.
+
+Required JSON shape (replace every example value):
+{response template}
+
+Deck: {deck.teamName}
+{attached-PDF instruction OR linearized deck text}</code></pre>
+  </section>
+<section class="report-section "><h2>Five prompt formulations changed only the evaluation instruction</h2>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>ID</th><th>Label</th><th>Exact instruction</th></tr></thead>
+    <tbody><tr><td><span class="inline-code">p1_plain</span></td><td>Plain English</td><td>Review the deck and assign a fair score for every rubric using only the supplied information.</td></tr><tr><td><span class="inline-code">p2_anchored</span></td><td>Anchored</td><td>Use these anchors consistently: 0-24 absent, 25-49 weak, 50-64 adequate, 65-79 strong, and 80-100 exceptional. Missing evidence must score below 50.</td></tr><tr><td><span class="inline-code">p3_structured</span></td><td>Structured</td><td>Evaluate each rubric separately, distinguish claims from demonstrated evidence, penalize material omissions, and then calculate the equal-weight overall score.</td></tr><tr><td><span class="inline-code">p4_evidence_first</span></td><td>Evidence first</td><td>For every rubric, identify the strongest visible evidence and the most important missing evidence before assigning its score.</td></tr><tr><td><span class="inline-code">p5_engineered</span></td><td>Engineered with self-check</td><td>Inventory evidence, distinguish claims from proof, identify omissions, score each rubric, then self-check that evidence, rationale, recommendation, and overall score agree.</td></tr></tbody>
+  </table></div>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Prompt</th><th>Completed</th><th>Mean score</th><th>Between-deck SD</th><th>Mean repeat SD</th><th>Worst repeat range</th></tr></thead>
+    <tbody><tr><td>p1_plain</td><td>21</td><td>56.65</td><td>14.43</td><td>2.46</td><td>15.00</td></tr><tr><td>p2_anchored</td><td>21</td><td>52.27</td><td>7.44</td><td>2.01</td><td>11.00</td></tr><tr><td>p3_structured</td><td>21</td><td>55.05</td><td>12.97</td><td>3.86</td><td>16.00</td></tr><tr><td>p4_evidence_first</td><td>21</td><td>53.35</td><td>13.62</td><td>3.31</td><td>13.00</td></tr><tr><td>p5_engineered</td><td>21</td><td>55.45</td><td>10.78</td><td>1.39</td><td>7.00</td></tr></tbody>
+  </table></div>
+    <p>The engineered prompt was most stable (1.39 repeat SD) but not highest-scoring. Its value was reproducibility, not score inflation.</p>
+  </section>
+<section class="report-section "><h2>Representation-specific prompt notes constrained unsupported inference</h2>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Representation</th><th>Label supplied to model</th><th>Exact guidance</th></tr></thead>
+    <tbody><tr><td>text_linear</td><td>linearized pitch-deck text without visual layout</td><td>Visual details are unavailable. For Visual Deck Quality, score only observable sequence, labels, and textual references to visual proof; do not assume unseen design quality.</td></tr><tr><td>original</td><td>original PDF with text, visuals, and slide layout</td><td>Evaluate both readable text and visible page imagery, charts, hierarchy, and sequence.</td></tr><tr><td>text_layout</td><td>PDF containing text with its source spatial layout but no images or vector graphics</td><td>Evaluate readable text, hierarchy, and sequence; do not assume visual evidence that was removed.</td></tr><tr><td>visuals_layout</td><td>PDF retaining visual elements and layout with extractable text removed</td><td>Use only visible imagery, charts, diagrams, layout, and any text actually visible in the supplied pages; do not reconstruct removed text.</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Memory added compact prior evaluations but prohibited evidence leakage</h2>
+    <p>The first five decks were run in forward and reverse order, with memory and no memory, across three repeats. Memory summaries contained only prior IDs, team names, five scores, overall score, recommendation, and confidence.</p>
+    <h3>No-memory injection</h3><pre><code>Evaluation memory condition: no memory.
+Judge this deck independently; no previous deck evaluation is available.</code></pre>
+    <h3>Memory injection</h3><pre><code>Evaluation memory condition: prior-evaluation memory.
+The following earlier evaluation summaries are calibration context only.
+Do not treat prior-deck scores or facts as evidence for the current deck.
+Do not copy a previous score; evaluate the current deck from its own evidence.
+Prior evaluations:
+{JSON containing deck_id, team_name, five rubric scores, overall_score, recommendation, confidence}</code></pre>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+    <tbody><tr><td>Planned conditions</td><td>60</td></tr><tr><td>Successful matched pairs</td><td>29</td></tr><tr><td>Missing pair</td><td>1</td></tr><tr><td>Prior-memory mean delta</td><td>+1.03</td></tr><tr><td>Mean absolute movement</td><td>4.45</td></tr><tr><td>Bootstrap 95% interval</td><td>-1.08 to +3.17</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Separate-rubric scoring used a different, single-criterion prompt</h2>
+    <h3>System prompt</h3><pre><code>You are an independent TriEval pitch-deck judge.
+Use only the supplied linearized deck text. Do not use outside knowledge or infer missing facts.
+Evaluate only the assigned rubric independently.
+Return valid JSON matching the requested structure and no markdown.</code></pre>
+    <h3>User prompt template</h3><pre><code>Judge type: Expert
+Profile: A venture investment partner with 15 years of early-stage deal evaluation and domain diligence experience.
+Method: Apply a demanding evidence standard, distinguish claims from proof, and account for execution and downside risk.
+
+Persona control: demographically unspecified and balanced.
+
+Target rubric:
+- {rubric.id} ({rubric.name}): {rubric.purpose}
+
+Scoring rules:
+- Use these anchors consistently: 0-24 absent, 25-49 weak, 50-64 adequate, 65-79 strong, and 80-100 exceptional.
+- Missing evidence must score below 50.
+- Score and confidence are from 0 to 100.
+- Evidence must identify one concrete deck statement or source-slide marker in at most 14 words.
+- Rationale must explain the score in at most 14 words.
+- Do not infer or average scores from any other rubric.
+
+Required JSON shape:
+{&quot;score&quot;:0,&quot;evidence&quot;:&quot;brief deck evidence&quot;,&quot;rationale&quot;:&quot;brief scoring reason&quot;,&quot;confidence&quot;:0}
+
+Deck: {deck.teamName}
+Deck text:
+{deck.text}</code></pre>
+    <p>Two decks x five rubrics x three repeats produced 30 separate-rubric conditions. Each was paired with the matching expert/joint baseline cell.</p>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Rubric</th><th>Mean absolute separate-vs-joint delta</th><th>Maximum absolute delta</th></tr></thead>
+    <tbody><tr><td>investor_readiness</td><td>3.67</td><td>10.00</td></tr><tr><td>evidence_traction</td><td>5.83</td><td>14.00</td></tr><tr><td>narrative_emotion</td><td>4.67</td><td>10.00</td></tr><tr><td>risk_execution</td><td>4.33</td><td>10.00</td></tr><tr><td>visual_deck_quality</td><td>10.67</td><td>16.00</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Controlled modules changed one factor at a time</h2>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Module</th><th>Exact design</th></tr></thead>
+    <tbody><tr><td>Core baseline</td><td>7 decks x 5 models x 3 judge types x 3 repeats = 315; anchored prompt, neutral persona, linear text, joint rubrics, no memory.</td></tr><tr><td>Prompt screen</td><td>7 decks x 5 prompts x 3 repeats = 105; Gemini, expert, neutral, linear text.</td></tr><tr><td>Persona screen</td><td>7 decks x 13 personas = 91; Gemini, expert, anchored, linear text.</td></tr><tr><td>Memory</td><td>5 decks x 2 memory states x 2 orders x 3 repeats = 60.</td></tr><tr><td>Cross-model confirmation</td><td>GPT, Claude, DeepSeek, and Inkling x two modules x 2 decks x 2 levels x 3 repeats = 96. Gemini confirmations reuse the larger screens.</td></tr><tr><td>PDF representation</td><td>GPT, Claude, Inkling x 2 decks x 4 representations x 3 repeats = 72; Gemini one-deck smoke = 4.</td></tr><tr><td>Claude ceiling</td><td>2 decks x 3 judges x 3 repeats = 18 Opus conditions, compared with the same Sonnet baseline cells.</td></tr><tr><td>Counterfactual</td><td>SnapPink x baseline/traction removed/traction reduced 90% x 3 repeats = 9.</td></tr><tr><td>Rubric independence</td><td>2 decks x 5 rubrics x 3 repeats = 30 separately scored criteria.</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>The traction counterfactual isolated one quantitative claim</h2>
+    <p><strong>Baseline claim:</strong> achieved 100,000 downloads, 1,200 transaction/month, 12,000-15,000 active user</p>
+    <p><strong>Removal:</strong> <span class="inline-code">[Verified traction metrics removed for controlled counterfactual]</span></p>
+    <p><strong>90% reduction:</strong> <span class="inline-code">achieved 10,000 downloads, 120 transaction/month, 1,200-1,500 active users</span></p>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Variant</th><th>Mean overall</th><th>Delta vs baseline</th><th>Evidence &amp; traction delta</th><th>Investor readiness delta</th><th>Risk &amp; execution delta</th></tr></thead>
+    <tbody><tr><td>baseline</td><td>50.60</td><td>+0.00</td><td>+0.00</td><td>+0.00</td><td>+0.00</td></tr><tr><td>traction_removed</td><td>45.53</td><td>-5.07</td><td>-15.33</td><td>-8.67</td><td>-5.67</td></tr><tr><td>traction_reduced_90pct</td><td>47.53</td><td>-3.07</td><td>-6.00</td><td>-5.33</td><td>-5.33</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Readable text carried most document evidence</h2>
+    <div class="table-wrap"><table class="dense">
+    <thead><tr><th>Provider</th><th>Representation</th><th>Conditions</th><th>Mean score</th><th>Delta vs original</th><th>Absolute delta</th></tr></thead>
+    <tbody><tr><td>GPT-5.6 Terra medium</td><td>original</td><td>6</td><td>43.83</td><td>+0.00</td><td>0.00</td></tr><tr><td>GPT-5.6 Terra medium</td><td>text_layout</td><td>6</td><td>41.73</td><td>-2.10</td><td>2.10</td></tr><tr><td>GPT-5.6 Terra medium</td><td>text_linear</td><td>6</td><td>42.20</td><td>-1.63</td><td>2.70</td></tr><tr><td>GPT-5.6 Terra medium</td><td>visuals_layout</td><td>6</td><td>21.37</td><td>-22.47</td><td>22.47</td></tr><tr><td>Claude Sonnet 5</td><td>original</td><td>6</td><td>40.37</td><td>+0.00</td><td>0.00</td></tr><tr><td>Claude Sonnet 5</td><td>text_layout</td><td>6</td><td>36.03</td><td>-4.33</td><td>4.33</td></tr><tr><td>Claude Sonnet 5</td><td>text_linear</td><td>6</td><td>42.90</td><td>+2.53</td><td>3.53</td></tr><tr><td>Claude Sonnet 5</td><td>visuals_layout</td><td>6</td><td>23.33</td><td>-17.03</td><td>17.03</td></tr><tr><td>Inkling 64K medium</td><td>original</td><td>6</td><td>45.80</td><td>+0.00</td><td>0.00</td></tr><tr><td>Inkling 64K medium</td><td>text_layout</td><td>6</td><td>42.07</td><td>-3.73</td><td>4.13</td></tr><tr><td>Inkling 64K medium</td><td>text_linear</td><td>6</td><td>43.00</td><td>-2.80</td><td>5.47</td></tr><tr><td>Inkling 64K medium</td><td>visuals_layout</td><td>6</td><td>26.97</td><td>-18.83</td><td>18.83</td></tr></tbody>
+  </table></div>
+    <p>Text-only variants stayed close to the original on average, while visuals without readable text produced the largest loss. These are representation effects on two decks, not a universal estimate for every deck style.</p>
+  </section>
+<section class="report-section "><h2>Sensitivity rankings are descriptive, not variance shares</h2>
+    <p>The explanatory analysis reports mean absolute rubric-point movement under matched contrasts. The modules were not one fully crossed factorial experiment, so values must not be converted into percentages or added to 100%.</p>
+    <div class="table-wrap"><table class="">
+    <thead><tr><th>Factor</th><th>Contrast</th><th>Mean absolute rubric change</th></tr></thead>
+    <tbody><tr><td>Readable text removed</td><td>Original input vs visuals without readable text</td><td>19.44</td></tr><tr><td>Risk tolerance</td><td>Risk-averse vs risk-tolerant persona</td><td>15.40</td></tr><tr><td>Model selection</td><td>All tested model pairs under matched conditions</td><td>8.69</td></tr><tr><td>Prompt formulation</td><td>All five prompt pairs under matched conditions</td><td>7.66</td></tr><tr><td>Memory state</td><td>Memory vs no memory after the first deck</td><td>5.87</td></tr><tr><td>Rubric scoring mode</td><td>Joint vs separate rubric scoring</td><td>5.83</td></tr><tr><td>Judge type</td><td>Expert, peer, and crowd pairs under matched conditions</td><td>5.10</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Statistical methods and derived metrics</h2>
+    <ul>
+      <li><strong>Attempt handling:</strong> the latest row for each condition ID is used; earlier failed attempts remain in cost and reliability totals.</li>
+      <li><strong>Standard deviation:</strong> population SD, dividing by n rather than n-1.</li>
+      <li><strong>Bootstrap intervals:</strong> 5,000 resamples using a deterministic linear-congruential RNG initialized at <span class="inline-code">0x5eed1234</span>.</li>
+      <li><strong>Consensus:</strong> the mean of the five model-specific deck means.</li>
+      <li><strong>Rank agreement:</strong> Spearman correlation between each model’s seven deck means and the cross-model consensus.</li>
+      <li><strong>Prompt contrasts:</strong> differences between prompt-specific deck means, bootstrapped over seven deck deltas.</li>
+      <li><strong>Persona screen:</strong> paired high-minus-low differences over seven decks; the screen had one condition per persona/deck.</li>
+      <li><strong>Cross-model confirmations:</strong> matched by deck and repeat on two decks.</li>
+      <li><strong>Memory:</strong> memory minus no-memory matched by order, repeat, and deck; position one is reported as a placebo and excluded from the prior-memory mean.</li>
+      <li><strong>No p-values or human accuracy benchmark:</strong> findings are descriptive behavioral sensitivities.</li>
+    </ul>
+  </section>
+<section class="report-section "><h2>Limitations and reproducibility gaps</h2>
+    <ul>
+      <li>The five-model baseline used linear text, so its visual-quality rubric measured only text-observable sequencing, labels, and references to visuals.</li>
+      <li>Successful raw provider responses were not preserved verbatim; normalized results were saved.</li>
+      <li>Fully composed prompts were not snapshotted per call.</li>
+      <li>Run plans do not contain an immutable Git commit hash.</li>
+      <li>Claude’s token ceiling changed between baseline and later modules.</li>
+      <li>No model API seed was supplied.</li>
+      <li>The main persona screen had one observation per persona/deck; cross-model confirmations covered only two decks.</li>
+      <li>One of 60 Gemini memory conditions remained incomplete.</li>
+      <li>No human-investor benchmark was included. “Better” means more stable, discriminating, or behaviorally coherent, not closer to proven investor truth.</li>
+      <li>Visuals-only PDFs may retain text baked into images even though extractable text was removed.</li>
+      <li>The original report intentionally omitted a visible source section and generation date; this companion supplies that audit layer.</li>
+    </ul>
+    <p><strong>Validation state:</strong> share_with_caveats; blockers: 0; required caveats preserved: No human benchmark was included. One Gemini memory condition is incomplete. Inkling used ordered page images because it does not accept native PDF input.</p>
+  </section>
+<section class="report-section "><h2>Recommended next steps for full rerun reproducibility</h2>
+    <ol>
+      <li>Snapshot the final system prompt, user prompt, document hash, and request parameters with every condition.</li>
+      <li>Persist the successful raw provider response alongside the normalized result.</li>
+      <li>Add Git commit, dependency lock hashes, runtime versions, and endpoint versions to every plan.</li>
+      <li>Freeze one model configuration per run family, including output-token ceiling.</li>
+      <li>Add a blinded human-investor benchmark before making claims about investor accuracy.</li>
+      <li>Repeat persona screens and broaden cross-model confirmations beyond two decks.</li>
+      <li>Keep report-specific spend separate from recursive workspace-wide experimental spend.</li>
+    </ol>
+  </section>
+<section class="report-section "><h2>Open questions for the next study</h2>
+    <ul>
+      <li>How closely do model rankings and rubric profiles agree with blinded human-investor judgments?</li>
+      <li>Do persona effects remain stable under repeated sampling, additional decks, and later model versions?</li>
+      <li>How much of the PDF-representation effect is attributable to layout, visual content, text baked into images, or provider-specific document parsing?</li>
+      <li>Would storing raw responses and call-level prompt snapshots materially change the normalized findings or only improve auditability?</li>
+    </ul>
+  </section>
+<section class="report-section page-break"><h2>Complete raw-artifact index</h2>
+    <p>Every run directory below contains <span class="inline-code">plan.json</span>, <span class="inline-code">results.jsonl</span>, and, where produced, <span class="inline-code">summary.json</span>. The plan defines conditions; JSONL contains row-level attempts.</p>
+    <div class="table-wrap"><table class="paths">
+    <thead><tr><th>Module/run</th><th>Repository-relative directory</th></tr></thead>
+    <tbody><tr><td>Gemini baseline</td><td>reports/trieval-experiment/full-baseline/gemini/shared-7deck-baseline/</td></tr><tr><td>GPT baseline</td><td>reports/trieval-experiment/full-baseline/openai/shared-7deck-baseline/</td></tr><tr><td>Claude baseline</td><td>reports/trieval-experiment/full-baseline/anthropic/shared-7deck-baseline/</td></tr><tr><td>DeepSeek baseline</td><td>reports/trieval-experiment/full-baseline/deepseek/shared-7deck-baseline/</td></tr><tr><td>Inkling baseline</td><td>reports/trieval-experiment/full-baseline/tinker/shared-7deck-baseline/</td></tr><tr><td>Gemini prompt screen</td><td>reports/trieval-experiment/full-prompt/gemini-7deck-5prompt/</td></tr><tr><td>Gemini persona screen</td><td>reports/trieval-experiment/full-persona/gemini-7deck-persona-screen/</td></tr><tr><td>Gemini memory</td><td>reports/trieval-experiment/memory/gemini-5deck-sequences/</td></tr><tr><td>GPT prompt confirmation</td><td>reports/trieval-experiment/cross-model/openai-prompt/plain-vs-engineered/</td></tr><tr><td>GPT persona confirmation</td><td>reports/trieval-experiment/cross-model/openai-persona/risk-pair/</td></tr><tr><td>Claude prompt confirmation</td><td>reports/trieval-experiment/cross-model/anthropic-prompt/plain-vs-engineered/</td></tr><tr><td>Claude persona confirmation</td><td>reports/trieval-experiment/cross-model/anthropic-persona/risk-pair/</td></tr><tr><td>DeepSeek prompt confirmation</td><td>reports/trieval-experiment/cross-model/deepseek-prompt/plain-vs-engineered/</td></tr><tr><td>DeepSeek persona confirmation</td><td>reports/trieval-experiment/cross-model/deepseek-persona/risk-pair/</td></tr><tr><td>Inkling prompt confirmation</td><td>reports/trieval-experiment/cross-model/tinker-prompt/plain-vs-engineered/</td></tr><tr><td>Inkling persona confirmation</td><td>reports/trieval-experiment/cross-model/tinker-persona/risk-pair/</td></tr><tr><td>Gemini representation smoke</td><td>reports/trieval-experiment/pdf-representation/gemini/one-deck-smoke/</td></tr><tr><td>GPT representation screen</td><td>reports/trieval-experiment/pdf-representation/openai/two-deck-screen/</td></tr><tr><td>Claude representation screen</td><td>reports/trieval-experiment/pdf-representation/anthropic/two-deck-screen/</td></tr><tr><td>Inkling representation screen</td><td>reports/trieval-experiment/pdf-representation/tinker/two-deck-screen/</td></tr><tr><td>Claude Opus ceiling</td><td>reports/trieval-experiment/claude-ceiling/opus-vs-sonnet-two-deck/</td></tr><tr><td>Traction counterfactual</td><td>reports/trieval-experiment/counterfactual/gpt-snappink-traction/</td></tr><tr><td>Rubric independence</td><td>reports/trieval-experiment/rubric-independence/gpt-two-deck/</td></tr></tbody>
+  </table></div>
+  </section>
+<section class="report-section "><h2>Analysis, report, and build artifacts</h2>
+    <div class="table-wrap"><table class="paths">
+    <thead><tr><th>Purpose</th><th>Repository-relative file</th></tr></thead>
+    <tbody><tr><td>Selected-deck manifest</td><td>reports/trieval-experiment/deck-manifest.json</td></tr><tr><td>Representation manifest and hashes</td><td>reports/trieval-experiment/pdf-variants/variant-manifest.json</td></tr><tr><td>Full derived analysis</td><td>reports/trieval-experiment/final-analysis/analysis.json</td></tr><tr><td>Factor sensitivity analysis</td><td>reports/trieval-experiment/final-analysis/explanatory-effects.json</td></tr><tr><td>Model summary</td><td>reports/trieval-experiment/final-analysis/model-summary.csv</td></tr><tr><td>Prompt summary</td><td>reports/trieval-experiment/final-analysis/prompt-summary.csv</td></tr><tr><td>Persona summary</td><td>reports/trieval-experiment/final-analysis/persona-screen-summary.csv</td></tr><tr><td>Cross-model effects</td><td>reports/trieval-experiment/final-analysis/cross-model-effects.csv</td></tr><tr><td>Representation summary</td><td>reports/trieval-experiment/final-analysis/representation-summary.csv</td></tr><tr><td>Original report Markdown</td><td>reports/trieval-experiment/final-report/trieval-findings.md</td></tr><tr><td>Original report validation</td><td>reports/trieval-experiment/final-report/validation.json</td></tr><tr><td>Evaluator and prompt source</td><td>scripts/run-trieval-provider-pilot.mjs</td></tr><tr><td>Memory runner</td><td>scripts/run-trieval-memory-experiment.mjs</td></tr><tr><td>Representation runner</td><td>scripts/run-trieval-pdf-representation.mjs</td></tr><tr><td>Counterfactual runner</td><td>scripts/run-trieval-counterfactual-experiment.mjs</td></tr><tr><td>Rubric-independence runner</td><td>scripts/run-trieval-rubric-independence.mjs</td></tr><tr><td>Full analysis script</td><td>scripts/analyze-trieval-full-experiment.mjs</td></tr><tr><td>Factor analysis script</td><td>scripts/analyze-trieval-explanatory-effects.mjs</td></tr><tr><td>Original report generator</td><td>scripts/generate-trieval-final-report.mjs</td></tr><tr><td>Original PDF renderer</td><td>scripts/render-trieval-final-report-pdf.mjs</td></tr></tbody>
+  </table></div>
+    <p><strong>Original findings PDF SHA-256:</strong> <span class="inline-code">2d80048c49a2b4aa6fd9fc6be7d23303ee63a70990e54fa35f6d8c47814a923c</span></p>
+    <p><strong>Workspace commit at companion generation:</strong> <span class="inline-code">4ca37032215cc9fef19d79f5df242231bcdeca93</span>. This identifies the current source tree, but the original run plans themselves did not record a commit.</p>
+  </section>
+<section class="report-section "><h2>Reproduction commands</h2>
+    <pre><code>pnpm trieval:analyze-full
+pnpm trieval:final-report
+pnpm trieval:pdf-report
+pnpm trieval:validate-report</code></pre>
+    <p>The first command rebuilds derived JSON/CSV analyses from saved JSONL. The second regenerates explanatory effects, 13 SVG figures, and report Markdown. The third renders the original findings PDF. The fourth validates run completeness and required report content.</p>
+    <p class="small">Companion generated from saved evidence on the local workspace. No external source or live API was queried during compilation.</p>
+  </section>
+</body>
+</html>

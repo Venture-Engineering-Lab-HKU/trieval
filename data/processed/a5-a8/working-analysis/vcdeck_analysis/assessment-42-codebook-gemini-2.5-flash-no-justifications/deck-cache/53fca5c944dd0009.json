@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27752,
+  "deck": {
+    "key": "53fca5c944dd0009",
+    "cohort": "2",
+    "team_id": "54",
+    "team_name": "PuifAI",
+    "version": "A8",
+    "file_title": "Team PuifAI-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_puifai-cohort_2-_a8_11sxxfesmxs9mtpzfhbdh503xbft1vq2i.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PuifAI",
+    "version": "A8",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This pitch deck introduces an Augmented Reality Inspection Model for Intelligent Manufacturing, aiming to simplify complicated machine inspections. It addresses the problem of diverse machines, extensive inspection information, multiple tools, and manual note-taking in factories. The solution involves an AR system using tablets, object detection, and a server for data analytics and image training. The market targets small and medium-sized factories in Thailand, with a business model based on software licenses and implementation charges. The deck also outlines marketing plans, competitive advantages, and introduces the core team.",
+    "section_summaries": {
+      "problem": "Factories face challenges with many machine types, requiring extensive information and separate tools for inspection, leading to manual note-taking and delayed analysis.",
+      "solution": "The Augmented Reality Inspection Model uses a tablet/mobile device with a camera and object detection to identify machines via markers/QR codes. It integrates with a server for data analytics, an AR engine, and Mask R-CNN for image training, providing image/drawing, work instructions, and inspection history.",
+      "customer": "The target customers are small and medium-sized factories, identified within the broader market of 70,534 factories in Thailand.",
+      "market": "The global market has 9.15 million factories, with 4.2 million in East Asia & Pacific, and 70,534 in Thailand. The startup targets small and medium-sized factories, aiming for a 5% share, which equates to 3,550 plants.",
+      "business_model": "The business model forecasts selling to 20% of the target (710 plants) by 2024, generating 70.29MB from license S/W, implementation charges, and online services. It focuses on small-medium factories and outlines marketing channels including internet media, press releases, exhibitions, and direct sales.",
+      "traction": "",
+      "competition": "Competitors include Limble cmms, PuifAI (the startup itself), Factorium (App), ODOO Maintenance S/W, Cimco cmms, and PM++ Technical-soft, positioned on a matrix from 'Not practical' to 'Seamless' and 'Narrowed application' to 'Highly extensible'. Key competitive advantages include being the first to lead AR in Thailand, ease of use, external connectivity, non-modification of the real world, standard marker exchange, comprehensive machine inspection coverage, and shareable/rights-settable features.",
+      "team": "The team consists of Tawatchai Perdpunya (CEO/CTO & Co-Founder), Anchalee Na Changmai (CFO/CMO & Co-Founder), Komgrich Punto (Assistant CMO), and Prattakorn Kruangam (Assistant CTO), with backgrounds in ERP, CRM, SCM, BI, Big Data, AI, and marketing.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 1,
+      "photo_count": 10,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses visuals to explain the problem, solution, and market. Key visuals include photos of factory environments and inspection tools to illustrate the problem, a detailed system architecture diagram and a tablet UI screenshot to demonstrate the AR inspection model, and circular charts to represent market size. A 2x2 comparison matrix positions the startup against competitors, and team headshots introduce the key personnel.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The three circles on page 4 representing plant numbers are counted as charts. The flow diagram on page 6 showing revenue streams is also counted as a chart. The competitive advantage cards on page 9 are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:34:27.593Z"
+}

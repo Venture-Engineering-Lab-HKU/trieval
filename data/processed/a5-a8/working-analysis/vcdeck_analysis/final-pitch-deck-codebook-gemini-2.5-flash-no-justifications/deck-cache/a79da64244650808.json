@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 64623,
+  "deck": {
+    "key": "a79da64244650808",
+    "cohort": "4",
+    "team_id": "38",
+    "team_name": "Planet C",
+    "version": "A8",
+    "file_title": "A8_038_PlanetC.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_038_planetc_10afhrppzdhb5j3boonorteybe9-hxlr.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Planet C",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 103,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This email from Nathawee Pong-ajarn of Planet C serves as a re-submission notice for assignment 8. The sender found an incorrect link in their PDF pitch deck and had forgotten to unhide some slides. A correct link for a video clip, 'C-foot pitch deck.mp4', is provided. The email includes the sender's name, title, company, address, and mobile number.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "No visual evidence is present in this email. The content is purely text-based, serving as a communication about a pitch deck submission.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "This is an email, not a pitch deck."
+    ],
+    "counting_notes": "Counts reflect the email content, not a pitch deck. The email refers to a pitch deck but does not contain its content."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:06.370Z"
+}

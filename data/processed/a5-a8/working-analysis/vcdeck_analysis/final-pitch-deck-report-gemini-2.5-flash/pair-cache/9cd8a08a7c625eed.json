@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 19827,
+  "pair_key": "9cd8a08a7c625eed",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant evolution from A5, marked by an increase in both page and word count. A major shift occurred in the market section, expanding the total addressable market from Thailand-specific building materials stores to a $5 billion Southeast Asian home product and appliance retail market. Correspondingly, A8 presented substantially more ambitious traction targets for orders and GMV by 2026. Crucially, A8 introduced dedicated sections for competition analysis and fundraising asks, which were entirely absent in A5, indicating a more mature and investor-ready pitch. The business model also refined its fee structure to a 10-20% range, while the customer section added specific early adopter clients.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement remained largely consistent, with A8 slightly rephrasing descriptions of sales loss and job tracking.",
+      "solution": "A8 condensed the solution description by removing specific feature examples for the business website, admin portal, and mobile app, while maintaining the core system components.",
+      "customer": "A8 explicitly identified 'home & living stores in Thailand' as target customers and added specific early adopter clients (SCG Home, Boonthavorn, Shopee's top AC sellers), which were not present in A5.",
+      "market": "A8 significantly expanded the market scope from 'building materials stores in Thailand' to 'home product and appliance retailers in Thailand, Indonesia, Vietnam, and the Philippines', increasing the total addressable market from $960 million USD to $5 billion USD and the growth rate from 5% to 7%.",
+      "business_model": "A8 refined the fee structure from a fixed 'approximately a 20% fee' to a '10-20% fee' range, while the core mechanism of consumer advising and commission remained.",
+      "traction": "A8 dramatically increased the 2026 traction targets for orders (from 98,480 to 621,450) and GMV (from $19.88 million USD to $79.15 million USD), while the partner store target remained constant.",
+      "competition": "A dedicated competition section was added in A8, identifying specific competitors and outlining Q-Chang's competitive strategy and market positioning, a section entirely absent in A5.",
+      "team": "A8 removed the specific names of the team members, focusing instead on their roles and areas of expertise, though the core team structure remained consistent.",
+      "financials_ask": "A dedicated financials_ask section was added in A8, outlining the fundraising timeline and target investors, a section entirely absent in A5."
+    },
+    "visual_change_summary": "The A8 deck enhanced its visual presentation, incorporating an additional 2 screenshots, 1 photo, and 1 diagram compared to A5. The number of text box cards also increased by three. These additions contributed to a notable rise in visual-heavy pages, from 4 in A5 to 9 in A8, making the later deck more graphically engaging.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in market size and traction targets.",
+      "Addition of competition and financials_ask sections."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:30.509Z"
+}

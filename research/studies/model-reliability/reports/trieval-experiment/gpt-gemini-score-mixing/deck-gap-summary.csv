@@ -1,0 +1,8 @@
+Deck ID,Deck,Median absolute model gap,Largest absolute model gap,Gemini higher rubrics,GPT higher rubrics,Tied rubrics,Rubric band disagreements
+01-snappink,SnapPink,10,15,5,0,0,5
+02-beautybestfriends,BeautyBestFriends,8,13,4,1,0,4
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",3,9,3,2,0,2
+04-osseolabs,OsseoLabs,17,31,5,0,0,4
+05-futurefund,FutureFund,10,12,5,0,0,3
+06-swoop-buddy,Swoop Buddy,4,7,4,0,1,3
+07-wake-up-waste,Wake Up Waste,6,12,4,1,0,2

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45184,
+  "deck": {
+    "key": "8c9434d0a5b6b6d1",
+    "cohort": "1",
+    "team_id": "11",
+    "team_name": "Goconnext",
+    "version": "A5",
+    "file_title": "0-A5_011_Goconnext_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_011_goconnext_081521_1g4qsmuc0p0at3xk8yoigxgexmmpo7tk8.pdf",
+    "page_count": "74",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ITHERO",
+    "version": "A5",
+    "page_count_observed": 74,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ITHERO presents an IT MA Outsourcing Service Application Platform designed to address common IT problems and the IT workforce shortage faced by SMEs. The platform offers both free remote support and case-by-case on-site services, as well as comprehensive contract support with advanced features. It targets small and medium enterprises, aiming to reduce IT costs and provide fast, reliable IT support. The business model includes various revenue streams, and the company projects significant revenue growth and customer acquisition within 10 years, with a 6-year payback period. The team has extensive experience in IT outsourcing and application development, with a clear roadmap for expansion into Southeast Asian countries.",
+    "section_summaries": {
+      "problem": "SMEs face numerous everyday IT problems like slow computers, data loss, and email issues, coupled with a shortage of IT workforce, high costs for IT staff, and limited internal IT knowledge. These challenges highlight a critical need for accessible and efficient IT support.",
+      "solution": "ITHERO offers an IT MA Outsourcing Service Application Platform providing management and troubleshooting for SMEs. It features free remote support, case-by-case on-site services, and comprehensive contract support with features like smart matching for IT personnel, tracking, data loss insurance, and IT asset control.",
+      "customer": "The primary customer personas are SME Owners and SME Employees. Owners are busy, have little IT knowledge, want to focus on core business, save IT costs, and need fast support. Employees rely on IT but lack knowledge, are timid about fixing problems, and prefer fast, reliable IT support.",
+      "market": "The potential market size for IT Hero is calculated using TAM, SAM, and SOM, targeting 10% of SMEs (304,267) with an estimated annual value of 54,768 million Baht. The target market aims to capture 10,000-20,000 companies, generating around 1 billion Baht income per year.",
+      "business_model": "ITHERO's revenue model is diversified, including 20% from case-by-case services, 25% from service contracts, 15% from subscription services, 15% from IT project solutions, 10% from creative development, 5% from gap profit on vendors, 5% from government subsidies, and 3% from donations. Pricing for services varies by problem level, fix time, and contract package.",
+      "traction": "ITHERO projects significant sales development, aiming for a revenue growth of 1,000 million Baht within 10 years and acquiring 10,000 contract customers in the same period. The financial forecast indicates a 6-year payback period, with accumulated profit reaching 326,882,125 Baht by year 10.",
+      "competition": "Direct competitors are identified as 'NO Platform' as Thailand currently lacks a similar integrated IT service platform. Indirect competitors include IT maintenance companies, IT service providers, system integrators, large computer equipment distributors, general computer repair shops, and freelancers.",
+      "team": "The team consists of key roles including CEO (PUI), CFO (TOEI), COO (GOLF), CTO (TOR), CMO (TOP), CPO (LIT), Head of Experience (BAY), and Head of Programming (TON). The company highlights over 10 years of experience in IT outsourcing and 5 years in application development.",
+      "financials_ask": "The financial projections show a 6-year payback period, with a P/L Accumulate of 326,882,125 Baht by year 10, indicating strong financial performance and potential for investors."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 5,
+      "screenshot_count": 28,
+      "photo_count": 10,
+      "decorative_photo_count": 16,
+      "diagram_flow_count": 5,
+      "infographic_count": 15,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 45,
+      "text_heavy_page_count": 29
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the platform's functionality for remote and on-site support, contract features, and user interfaces. Infographics are extensively used to explain problems, customer value propositions, market size, marketing strategies, and revenue streams. Key diagrams illustrate the service process, customer journey, and organizational structure, providing a clear visual narrative of the business model and operations.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count refers to pages with significant decorative elements, not individual images. Infographic count includes pages where text, icons, and layout combine to explain a concept."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:48:45.987Z"
+}

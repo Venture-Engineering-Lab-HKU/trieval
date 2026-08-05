@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36989,
+  "deck": {
+    "key": "302b894c39de9ea3",
+    "cohort": "4",
+    "team_id": "45",
+    "team_name": "S C M Technologies Co., Ltd.",
+    "version": "A5",
+    "file_title": "A5_045_SCMTechnologies_100523.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_045_scmtechnologies_100523_1xm1cg-zv5gcpv094vorkrudybqsiuty-.pdf",
+    "page_count": "21",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "S C M Technologies Co., Ltd.",
+    "version": "A5",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1150,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "S C M Technologies Co., Ltd. presents Wiz Platform, a modular business platform designed to address issues of inflexibility, data silos, and high customization costs in traditional software. The solution offers adaptable modules, an integrated data ecosystem, and cost-effective scalability, allowing businesses to start in 4 clicks. The platform targets the e-commerce market in Thailand, with a customer persona of an aspiring entrepreneur named Sarah. The revenue model includes subscriptions, transaction fees, and add-ons, with a 3-year plan projecting growth from $0.1M to $1M revenue. The team consists of Bundith Munsub, Ph.D., and Sorawit Mongkhol.",
+    "section_summaries": {
+      "problem": "Traditional software lacks flexibility, leading to data silos and high customization costs, hindering decision-making and adaptability for growing businesses.",
+      "solution": "Wiz Platform is a modular business platform offering adaptable modules, an integrated data ecosystem for holistic insights, and cost-effective scalability through a pay-as-you-grow model. It allows seamless addition/removal of features and consolidates data across applications.",
+      "customer": "The customer persona is Sarah, a 35-year-old aspiring entrepreneur planning to launch an online fashion store. She seeks an easy-to-use, all-in-one platform with minimal technical complexity to manage inventory and attract customers.",
+      "market": "The Total Addressable Market (TAM) for Platform as a Service in Thailand is $418.0M in 2023, with the Software as a Service (SAM) at $344.8M. Wiz Platform aims for a Serviceable Obtainable Market (SOM) of $3M by 2030, targeting the e-commerce market in Thailand with a high projected growth rate.",
+      "business_model": "The revenue model includes a subscription model (Basic: $4/user/month, Standard: $10/user/month, Enterprise: $20/user/month), a 1% transaction fee, and add-ons starting from $10/module. Channels to customer include online marketing, content marketing, partnerships, direct sales, and referral programs.",
+      "traction": "The 3-year plan targets $0.1M in Year 1, $0.5M in Year 2, and $1M in Year 3. Strategies involve free trials for end-users, ROI tools for economic buyers, and referral/loyalty programs for champions, with continuous feature introduction and market diversification.",
+      "competition": "Wiz Platform positions itself as an affordable and total business application solution, contrasting with Salesforce (affordable, specific), SAP/Oracle (expensive, specific), and Zoho (expensive, total).",
+      "team": "The team comprises Bundith Munsub, Ph.D., Founder of S C M Technologies and Sales/Business Expert, and Sorawit Mongkhol, General Manager and Technology/Solution Expert, both in the Digital industry.",
+      "financials_ask": "The platform projects significant growth, aiming for $0.1M in revenue in Year 1, $1M in revenue by 2027, and $3M in market share by 2030, indicating a clear growth trajectory for potential investors."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 3,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck features a modularity infographic on page 7 and a detailed data ecosystem diagram on page 6, illustrating the platform's architecture. Market size is shown with a nested circle chart on page 8, and competition is mapped on a 2x2 matrix on page 9. Team headshots are provided on page 18, and potential growth is visualized with a stair-step chart on page 19. Several pages use decorative stock photos as backgrounds.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 19 is counted as both a chart/graph and an infographic due to its visual representation of numerical growth. Page 7 is an infographic. Page 4's solution points and Page 5's modules are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:48:03.871Z"
+}

@@ -1,0 +1,189 @@
+VRMed — Full Text Extraction Version
+（共 26 页）
+
+PAGE 1 — Cover
+Virtual Reality for Medical Training
+VRMed
+（背景：医学生戴 VR 头显、手术室网格背景）
+
+PAGE 2 — 3 2 1
+（视觉倒计时页，无其他文本）
+
+PAGE 3 — “Once Practicing”
+页面只显示大型文字：
+“Once practicing”（80% 透明度水印）
+
+PAGE 4 — I'm a doctor
+大标题：
+I'm a doctor
+
+PAGE 5 — I'm a doctor, but no experience
+文字：
+I'm a doctor
+But
+NO EXPERIENCE
+（图片：年轻医生满头大汗）
+
+PAGE 6 — No experience → 1 life may be at risk
+左侧图：手术室
+• MAY COST 1 life
+中间：
+• I'm a doctor
+• But NO EXPERIENCE
+右侧图：注射场景
+• 1 Life MAY IN RISK
+
+PAGE 7 — Pain Points → Solutions
+Pain Points
+：
+
+1. COVID-19 pandemic
+2. Limited patient cases for practicing
+3. Lack of medical lecturers and trainers
+Solutions
+：
+
+1. Operating room in your hand
+2. All cases are repeatable and available simulation
+3. Right theory of procedure by medical training lecture
+（左痛点、右解决方案，以表格并列呈现）
+
+PAGE 8 — Value Proposition
+Value Proposition
+• Medical students can practice with procedure simulation anytime, anywhere.
+• Students can choose which procedure lessons they want to focus on.
+→ More Accurate
+
+• Medical schools can save cost to train medical students many times.
+• If there are errors, we can try again by just clicking.
+→ Save Cost
+• No need TA to control during procedure.
+• Just click lessons to practice.
+→ Save Time (No random cases anymore!)
+
+PAGE 9 — Revenue Model
+Subscription per procedure
+100,000 THB
+Must learn in medical course: 30 lessons
+100,000 × 30 THB
+Target Customers:
+25 medical schools
++
+86 nursing schools in Thailand
+Maximum Revenue in Thailand: 333 Million THB / year
+（呈箭头流程图）
+
+PAGE 10 — Cost Comparison
+Human Patient Simulator: 3,000,000 THB per simulation
+VR Human Patient Simulator: 100,000 THB per simulation
+SAVE 30×
+（左：全身假人模拟器；右：VR 模拟器）
+
+PAGE 11 — Can VR really be used? VR Medical Training
+• 1000+ medical students
+• More confidence
+• More accurate
+
+背景：学生使用 VR 设备练习
+
+PAGE 12 — How VR is Different
+大字：
+Interact — REAL Surrounding — Patient Customs
+（图片：戴 VR 头盔操作；真实手术场景）
+
+PAGE 13 — Market Size
+TAM
+（世界）
+
+Digital Healthcare Market
+= 4.87 Trillion THB
+SAM
+（全球
+ VR
+医疗）
+
+Global VR in Healthcare
+= 26.6 Billion THB
+SOM
+（泰国
+ VR
+医疗）
+
+= 26.6 Million THB
+来源：Allied Market Research / Fortune Business Insights
+
+PAGE 14 — SAM (VR Healthcare)
+VR in Healthcare = 26.6 Billion THB
+Serviceable Available Market
+Growth Opportunity
+Data from Polaris Market Research
+No competitor in Thailand
+
+PAGE 15 — Execution Step 1
+
+1. Team + Connection
+（左侧：Co-Founder 图标）
+
+PAGE 16 — Execution Step 2
+2. Minimum Viable Product
+（左侧：Launch 火箭图标）
+
+PAGE 17 — Execution Step 3
+3. Well-Known VR Education
+（左侧：Medical Council 图标）
+
+PAGE 18 — First Phase (Beachhead)
+图示：小岛 & 椰子树
+27 medical faculties in Thailand
+• Known
+• Have purchasing power
+
+PAGE 19 — Scale Up
+图示：
+中心人物 + 6 个图标（大学、医院、教育中心等）
+标题：SCALE UP
+
+PAGE 20 — Team
+（四位核心团队）
+Medical Specialist
+Ploi Lakanavisid — Medical Doctor & Lecturer
+
+CEO
+Natacha Punyathanasub — Business Analytic
+CTO
+Jakkapat Chongsuwat — VR/Unity Developer
+CDO
+Tarin Phichartphat — Designer
+
+PAGE 21 — Vision
+“We want to be a standard in Thailand medical training technology.”
+
+PAGE 22 — Milestones & Mission
+• Team Recruiting
+• Funding
+• Market Validation
+• Product Development
+• Launch with university
+• First Customer Acquisition
+• Raise more fund
+Goal:
+1 year break-even at 2,000,000 THB/month
+
+PAGE 23 — Financial Projection
+图表（2022–2028）
+1-year break-even: 2M THB revenue
+3 years: reach 70 medical schools → 54M THB/month
+7 years: 745,000,000 THB
+
+PAGE 24 — Slogan
+
+“More practice, More life saved”
+
+PAGE 25 — Demo Video
+QR code + link：
+https://youtu.be/CQ4Gn1xG-eE
+
+PAGE 26 — Prototype
+大图：VR 头戴式设备
+文字：
+PROTOTYPE PROTOTYPE PROTOTYPE

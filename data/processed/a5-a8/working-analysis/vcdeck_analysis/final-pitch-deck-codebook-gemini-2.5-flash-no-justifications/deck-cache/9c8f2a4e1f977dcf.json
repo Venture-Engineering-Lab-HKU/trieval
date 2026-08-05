@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36090,
+  "deck": {
+    "key": "9c8f2a4e1f977dcf",
+    "cohort": "1",
+    "team_id": "46",
+    "team_name": "WangDataMarket",
+    "version": "A5",
+    "file_title": "WangDataMarket_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/wangdatamarket_2021katalyst-w5_17h0jf7tnvg3txgxmmk1vblwugfpbz2qz.pdf",
+    "page_count": "35",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wang",
+    "version": "A5",
+    "page_count_observed": 35,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Wang is a data market platform addressing the inefficiencies of data collection and labeling for AI/ML. It connects data requesters (banks, airlines, academics) with contributors, offering a 3-step process for task creation, completion, and data download. The platform aims to solve pain points like slow processes, high operational overhead, and lack of data diversity by leveraging idle time and providing income opportunities. Wang supports various file types and has a clear business model based on transaction fees, project-based work, and data sharing. The company demonstrates significant traction with growing user numbers and data submissions, supported by strong partnerships and achievements.",
+    "section_summaries": {
+      "problem": "The problem highlights that Artificial Intelligence and Machine Learning are the future, but data collecting and labeling are the most time-consuming aspects. Old-fashioned methods are inefficient, leading to slow processes, low resources, too much operation, and undiversified data. Examples include the need for billions of labeled images for autonomous vehicles and over 1000 hours of audio for speech recognition. The deck also touches on societal problems like wasted waiting time and unemployment, which Wang aims to address by providing income opportunities.",
+      "solution": "Wang is presented as a central platform for data gathering, connecting requesters (Bank, Airline, Academic) with contributors. The solution involves a 3-step operation: requesters build tasks, contributors perform them, and requesters download the data. The platform supports various file types including text, image, video, and audio. Wang leverages 'free time' (the meaning of 'Wang' in Thai) to allow individuals to earn money by contributing to research and industry projects, in partnership with Chulalongkorn University.",
+      "customer": "Current customers include VISTEC-depa Thailand AI Research Institute, Wisesight, Chulalongkorn University, and the Faculty of Medicine, Chulalongkorn University / King Chulalongkorn Memorial Hospital. The deck lists 8 successful projects, 2 in progress, and 'Many' upcoming, indicating a growing customer base.",
+      "market": "The market size is presented with TAM at $14 Billion, SAM at $4 Billion, and SOM at $0.95 Billion. Target industries for Wang include Banking, Online Travel Agencies, Airlines, IT & ML Consultancies, and Telecom & ML Research, indicating a broad applicability for data gathering services.",
+      "business_model": "Wang's business model is based on three strategies: 1. Transaction fee, where Wang takes a fee from data transactions. 2. Project-based, where requesters pay for specific data gathering projects. 3. Sharing, where multiple data requesters can demand the same data, implying a potential for data reuse and licensing.",
+      "traction": "Wang shows significant growth and milestones from Q2 2019 to Q1 2021. Key metrics include user growth from 312 to 9.7K and data submissions from 8.8K to 788K. Confirmed revenue of 300K baht was achieved by Q1 2020. Partnerships with Noburo and AI Research, and a TED Fund Grant, further demonstrate traction. The latest growth figures indicate 16K users and 800K data submissions 'NOW'.",
+      "competition": "The competitive edge is analyzed against Old Methods, GForm, Mturk, and Z.com. Wang differentiates itself with features like cheat detection, worker filtering, user verification, and batch question support, which are often lacking in competitors. It offers high flexibility in question & answer types, similar to old methods but with digital advantages. Key competitive advantages include quality check systems, ID card number verifying, being a 1st mover with accumulated data, strong partnerships, contributor incentives, ease of use, and data diversity.",
+      "team": "The team consists of Krit Gangwanpongpun (Full stack developer, ML Engineering, Master's Student), Krittin Dejhomchuen (Business Development, Sales, Data Analytics), Nattanich Lecksiwilai (Product Manager, Content creator, Graphic Design), Patcharapon Khakaew (Marketing, Project Manager), Patipol Chiammunchit (Full stack developer, Software Engineering), and Khemachart Benjapattaranon (Business Strategies, Data Analytics, Marketing integration, Sales)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 10,
+      "photo_count": 41,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 5,
+      "infographic_count": 11,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 25,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the Wang platform UI demonstrating task creation, completion, and data download. Infographics are frequently used to explain concepts like pain points, operations, file support, business models, and competitive advantages. There are several photos illustrating the problem (e.g., crowded waiting room, stressed man) and the team, partners, and achievements (award ceremonies, logos). Charts and graphs effectively visualize market size, milestones, and user/data submission growth over time.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Small avatar icons were counted as photos. QR codes were counted as photos. Background wave patterns were counted as decorative photos. The competitive edge table was counted as both a data table and a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:10.644Z"
+}

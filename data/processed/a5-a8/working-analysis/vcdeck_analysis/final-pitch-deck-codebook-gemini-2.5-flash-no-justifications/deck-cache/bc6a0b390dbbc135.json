@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25223,
+  "deck": {
+    "key": "bc6a0b390dbbc135",
+    "cohort": "3",
+    "team_id": "32",
+    "team_name": "LocoPack",
+    "version": "A5",
+    "file_title": "Copy of A5_032_LocoPack_10022022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_032_locopack_10022022_1zmyvp9kstkeq4hrvkei11io0d4nzpiwh.pdf",
+    "page_count": "8",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LocoPack",
+    "version": "A5",
+    "page_count_observed": 8,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LocoPack is a platform providing customized packaging solutions for small to medium-sized businesses and individuals, starting from just 100 pieces. It addresses the pain points of customers needing unique packaging and printers struggling with fragmented orders by offering automated services, customized templates, and an order tracking system. The platform helps customers save packing time, enhance brand presentation, and increase sales, while enabling printers to fulfill vacant capacity and reduce sales efforts. LocoPack operates on a margin-based revenue model, acquiring customers through social media and influencers, with plans to expand its design platform and adopt a SaaS model for factories in Asia. The team comprises experienced professionals in packaging design, technology, and software engineering.",
+    "section_summaries": {
+      "problem": "Customers struggle to find customized packaging for small orders, leading to generic or time-consuming solutions. Printers face challenges with fragmented orders and underutilized capacity.",
+      "solution": "LocoPack offers a platform for customized packaging starting from 100 pieces, providing design, production, and tracking services. It connects customers with suitable producers and helps printers fill vacant capacity.",
+      "customer": "LocoPack serves large-medium enterprises, small enterprises (SMEs), and personal businesses needing customized packaging. Examples include a \"Grandmom broom\" business and \"Butter Fingers\" donuts.",
+      "market": "The market includes a large number of MSMEs and personal businesses in Thailand, with significant potential for customized packaging solutions. Data from MSME Thai Governance and Department of Business Development Ministry of Commerce is provided.",
+      "business_model": "LocoPack generates revenue through margins on packaging orders. It acquires customers via social media, Google search, and influencers. The platform aims to streamline the design-to-delivery process within 21 days.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of Nichaya Anantawong (Co-Founder & CEO, packaging design & technology expert), Krit Fungfu (Co-Founder & COO, packaging industry expert with design patents), and Bopit Towaranon (CTO, experienced software engineer).",
+      "financials_ask": "Revenue is based on a margin model. No specific ask is presented in the deck."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 33,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product photos showcasing customized packaging for various items like brooms and donuts, demonstrating the solution's impact. Screenshots of a mobile app/website UI and social media posts illustrate the platform and customer engagement. Two pie charts provide market data, while a flow diagram explains the supply network. Two data tables detail packaging options and market segmentation, and team headshots introduce the founders.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Product photos are counted generously due to their illustrative nature for packaging examples. Text box cards include distinct bounded content blocks."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:08:44.545Z"
+}

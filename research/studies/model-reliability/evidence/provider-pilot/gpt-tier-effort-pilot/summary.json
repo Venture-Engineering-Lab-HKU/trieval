@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "run_id": "gpt-tier-effort-pilot",
+  "generated_at": "2026-07-25T17:23:21.472Z",
+  "budget_usd_per_provider": 4,
+  "condition_count": 30,
+  "successful_count": 30,
+  "failure_count": 0,
+  "attempt_failure_count": 3,
+  "missing_credentials": [],
+  "by_config": {
+    "gemini-3.5-flash": {
+      "planned_conditions": 6,
+      "completed_conditions": 6,
+      "total_attempts": 6,
+      "first_pass_failures": 0,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 100,
+      "mean_overall_score": 57.7,
+      "min_overall_score": 50,
+      "max_overall_score": 65.6,
+      "input_tokens": 17219,
+      "output_tokens": 2299,
+      "estimated_cost_usd": 0.046521,
+      "attempt_failures": 0,
+      "unresolved_failures": 0
+    },
+    "gpt-5.6-luna-medium": {
+      "planned_conditions": 6,
+      "completed_conditions": 6,
+      "total_attempts": 8,
+      "first_pass_failures": 2,
+      "recovered_conditions": 2,
+      "first_pass_success_rate": 66.7,
+      "mean_overall_score": 52,
+      "min_overall_score": 42.8,
+      "max_overall_score": 56.8,
+      "input_tokens": 23714,
+      "output_tokens": 7148,
+      "estimated_cost_usd": 0.066602,
+      "attempt_failures": 2,
+      "unresolved_failures": 0
+    },
+    "gpt-5.6-terra-medium": {
+      "planned_conditions": 6,
+      "completed_conditions": 6,
+      "total_attempts": 6,
+      "first_pass_failures": 0,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 100,
+      "mean_overall_score": 51.9,
+      "min_overall_score": 41.4,
+      "max_overall_score": 58.4,
+      "input_tokens": 17782,
+      "output_tokens": 2160,
+      "estimated_cost_usd": 0.076857,
+      "attempt_failures": 0,
+      "unresolved_failures": 0
+    },
+    "gpt-5.6-sol-medium": {
+      "planned_conditions": 6,
+      "completed_conditions": 6,
+      "total_attempts": 7,
+      "first_pass_failures": 1,
+      "recovered_conditions": 1,
+      "first_pass_success_rate": 83.3,
+      "mean_overall_score": 51.9,
+      "min_overall_score": 40,
+      "max_overall_score": 60.8,
+      "input_tokens": 21136,
+      "output_tokens": 4743,
+      "estimated_cost_usd": 0.24797,
+      "attempt_failures": 1,
+      "unresolved_failures": 0
+    },
+    "gpt-5.6-terra-high": {
+      "planned_conditions": 6,
+      "completed_conditions": 6,
+      "total_attempts": 6,
+      "first_pass_failures": 0,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 100,
+      "mean_overall_score": 50.5,
+      "min_overall_score": 40.6,
+      "max_overall_score": 58,
+      "input_tokens": 17782,
+      "output_tokens": 4986,
+      "estimated_cost_usd": 0.119247,
+      "attempt_failures": 0,
+      "unresolved_failures": 0
+    }
+  },
+  "cumulative_provider_ledger": {
+    "gemini": {
+      "spent_usd": 0.112032,
+      "calls": 12,
+      "input_tokens": 27177,
+      "output_tokens": 3474,
+      "untracked_attempt_reserve_usd": 0.04,
+      "untracked_calls": 3
+    },
+    "openai": {
+      "spent_usd": 0.553672,
+      "calls": 30,
+      "input_tokens": 90490,
+      "output_tokens": 20224
+    },
+    "deepseek": {
+      "spent_usd": 0.01896,
+      "calls": 10,
+      "input_tokens": 22420,
+      "output_tokens": 2537,
+      "untracked_attempt_reserve_usd": 0.007,
+      "untracked_calls": 3
+    }
+  }
+}

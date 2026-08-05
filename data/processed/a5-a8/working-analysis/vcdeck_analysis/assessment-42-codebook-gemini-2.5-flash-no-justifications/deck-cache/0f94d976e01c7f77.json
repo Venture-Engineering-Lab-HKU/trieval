@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27972,
+  "deck": {
+    "key": "0f94d976e01c7f77",
+    "cohort": "2",
+    "team_id": "46",
+    "team_name": "Food Busters",
+    "version": "A5",
+    "file_title": "Team Food Busters-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_food_busters-cohort_2-_a5_17bnk2khqighuod7turfhdvzxx_hahjk4.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Food Busters",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Food Busters addresses the problem of inconvenient and costly healthy food delivery, coupled with a lack of clear results for diet efforts. Their solution involves a batch sales model for ready-to-eat clean food, delivered weekly, and an app for comprehensive food tracking. The target market is middle-aged individuals in Thailand seeking cleaner diets due to limited exercise. The business model outlines commission fees, delivery costs, and per-user profit, with a significant total addressable market. The team highlights their competitive advantages, including being first to market with batch sales, vendor incentives, and a trackable diet system, supported by a diverse team and existing partnerships.",
+    "section_summaries": {
+      "problem": "The problem highlights the inconvenience, high delivery time and cost, and lack of motivation due to unclear results when trying to maintain a healthy diet. A user persona with a knee problem, eating out, traveling, and teaching 6-8 hours is presented.",
+      "solution": "The solution involves a 'Batch Sales' model where customers order at the beginning of a month/week and receive 3-7 packages at once, saving up to 80% on delivery. An accompanying 'Food Tracking' app provides comprehensive and accurate nutritional records for meals, including suggestions for healthier eating.",
+      "customer": "The beachhead market consists of 'middle agers in Thailand' who 'can't do full exercise' and 'decide to take on CLEANER DIETS'.",
+      "market": "The Total Addressable Market (TAM) is calculated based on people aged 40-50 in Bangkok interested in healthy food, projecting 410,396 end users, leading to a TAM of 262.637 million THB or 7.66 million USD.",
+      "business_model": "The revenue model involves collecting a 100 THB commission fee per delivery round. With a cold chain truck and one workman costing 2,800 THB for 60 orders, the profit is 53.33 THB per user per month, totaling 639.96 THB per year per user. Customers save 66-85% on delivery costs.",
+      "traction": "Food Busters has formed partnerships with vendors like Pure Lite and Order clean food, having over 100 menus in stock. Their adoption strategy for Dec 2022 includes viral marketing, testing prototypes, offering discounts for reviews, and social media campaigns with influencers, SEO, and targeted ads. A timeline projects 60% vendor presence by Dec 2025 and 70% market share by June 2026.",
+      "competition": "A 2x2 matrix positions Food Busters as having a reliable platform, comprehensive UI/UX, low delivery price, and short delivery time. Competitors like Uber Eats and Grab focus on small orders with high prices, while Grain Thailand, Green Chef, and Hello Fresh have bad UX or deliver ingredients rather than ready-to-eat food.",
+      "team": "The team consists of W. Roongaraya (Team leader, initiator with restaurant contacts), P. Bulsuk (Designer of an award-winning app), T. Narupiti (Marketing, experienced crowdfunder), and N. Pongtanyavichai (Tech, experienced programmer with 30+ projects).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 9,
+      "photo_count": 6,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring app screenshots demonstrating the batch sales and food tracking functionalities. A 2x2 comparison matrix clearly outlines the competitive landscape. Photos of team members and a customer eating provide a personal touch. The timeline diagram effectively visualizes the company's strategic roadmap and traction milestones.",
+    "confidence": "high",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:24:51.208Z"
+}

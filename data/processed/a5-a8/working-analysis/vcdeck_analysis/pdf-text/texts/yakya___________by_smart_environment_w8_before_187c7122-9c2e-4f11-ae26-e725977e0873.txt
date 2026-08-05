@@ -1,0 +1,1234 @@
+Prepared by Thitiwat Tanitchodnuntasiri (Todd) For KATALYST STARTUP LAUNCHPAD 2022
+At-source Waste Management
+Decarbonization Platform
+By Smart Environment Project
+
+Assignment 8
+Second Evaluation & Elaborated Business Plan
+Second Evaluation
+Executive summary: with a very clear description of your target
+customers, their pain points and the solution you provide. (page 1)
+The needs/pain points: why customers have that needs or pain? Can
+you justify by providing your interview data or secondary data? What
+are the current solutions? Are they effective?
+Your solution: what is your solution? How does your solution
+differentiate or compete over existing solutions?
+Market: how is big the market is? The trend? The competitive
+landscape? Who are the major players? Do many startups enter the
+market?
+1.
+2.
+3.
+4.
+5.  Where are the beachhead market customers?
+     How can you reach them?
+6.  What is your business revenue model?
+7.  Why do your customers want to buy from you?
+8.  What is your go-to-market strategy?
+9.  What is your fundraising strategy?
+10. Your team
+
+EXECUTIVE SUMMARY
+Executive summary: with a very clear description of your target customers, their pain
+points (or needs) and the solution you provide. (page 1)
+1.
+
+Executive Summary
+At-source Waste Management Decarbonization Platform
+Yakya improves the waste management process for
+Carbon Credit creation from the business's
+community. We enhances people's engagement to
+help accelerates greater carbon reduction by
+enabling community in businesses to create their
+own Carbon Credit though the climate-friendly waste
+management practices.
+Yakya is a sales-led social enterprise with the
+growth as a Camel Startup style, helping to drive
+new GHG reduction at unprecedented scale. By
+utilizing the power of blockchain, we can create total
+transparency and traceability that enhance the
+audit accuracy, and further reducing the cost of
+Carbon Credit registration and sales.
+Process Improvement Framework
+Data Input Tools
+Operational Services with our Logistics systems
+Yakya is approaching "Educational Institutes" market segment, targeting at Private
+Schools, focusing on Secondary Education students. As we're a platform, our customers
+are in multi-sided markets. Private schools are our supply-side customers, they need to
+achieve their sustainability goals at the lowest cost and highest outcomes. Recycling
+material manufacturers are our demand-side customers, they simply need to buy
+managed & high quality wastes with less operational costs at their end. And corporates in
+TCNN will be our buyers for Carbon Credits, they simply need to buy Carbon Credit
+promoted in Thailand for their Carbon Offsetting & CSR.
+Yakya implements ISO-14064 and complies with GRI-306 to improve its waste
+management practices and promote the creation of carbon credits at an individual-level
+scale, which consists of 3 parts:
+Climate change is a critical environmental pain point. Governments promote environmental goals & policies to reduce Greenhouse Gases (GHGs) but
+never reach to the individual level, especially in South East Asia. Our goal is to gain access for individuals to help make an environmental impact in
+their daily lives. Yakya (Yæk-yā) will enable,  empower, and incentivize communities to make that engagement happen.
+
+BEACHHEAD CUSTOMERS
+5.  Where are the beachhead market customers?
+ How can you reach them?
+THE NEEDS / PAIN POINTS
+2. Why customers have that needs or pain? Can you justify by providing your interview
+data or secondary data? What are the current solutions? Are they effective?
+
+Our selected beachhead market is Schools because students are aware of the climate issues
+and would like to join in making things better. Most of our early adopters are in this market. The
+market aligns with our business purpose. The multiplier effect is high and can spread out to
+other environmental issues since the sustainability skills are grown in their mind and practices.
+As we're a platform, our customers are in multi-sided markets.
+Private schools are our supply-side customers.
+Recycling material manufacturers are our demand-side customers.
+And corporates in TCNN will be our buyers for Carbon Credits.
+Target Beachhead Market Summary
+Clients/Customers' Needs:Decision-Making Units:
+Schools need to achieve their
+sustainability goals at the lowest
+cost and highest outcomes.
+Recyclers simply need to buy
+managed & high quality wastes with
+less operational costs at their end.
+Corporates simply need to buy
+Carbon Credit promoted in Thailand
+for their Carbon offsetting & CSR.
+Top management
+Teachers
+Students
+Janitors
+End-users
+School principal
+Recyclers
+Economic Buyers
+Environmental officer
+Principal's friend
+Parent Association
+Recycling center owner
+Champions
+Parents
+Students
+Teachers
+Regulators
+Social trends
+Influencers
+Private Schools
+PHASE #1
+Universities
+PHASE #2
+International
+Schools
+PHASE #3
+Public Schools
+PHASE #4
+
+Management
+Teachers
+Students
+Janitors
+Management
+Employees
+Housekeepers
+Management
+Collectors
+Merchants
+Juristic person
+Tenants
+Employees
+Janitors / Housekeepers
+Education supporting
+Developing sustainability skills
+Motivate & sustain behaviors
+Carbon Credit offsetting
+Environmental standard reporting
+Performance record & tracking
+Knowledge-base & Manuals
+Generate their own Carbon Credit
+Environmental standard reporting
+Performance record & tracking
+Developing sustainability skills
+Generate their own Carbon Credit
+Environmental standard reporting
+Performance record & tracking
+Knowledge-base & Instructions
+Generate their own Carbon Credit
+Environmental standard reporting
+Performance record & tracking
+Knowledge-base & Instructions
+Generate their own Carbon Credit
+More money from cash & coin
+Achieve school's sustainability goals
+Gain the sustainability skills
+GRI 306 / ISO 14064 compliance
+Green school accreditation
+More money from cash & coin
+GRI 306 / ISO 14064 compliance
+Carbon Credit offsetting
+Green Hotel Accreditation
+More money from cash & coin
+GRI 306 / ISO 14064 compliance
+Managerial operation analytics
+More incentives
+More money from cash & coin
+GRI 306 / ISO 14064 compliance
+Managerial operation analytics
+Green residential campaigns/activities
+More money from cash & coin
+GRI 306 / ISO 14064 compliance
+Managerial operation analytics
+Green residential campaigns/activities
+SEGMENTSApplication (B)Benefits (C)End-user (A)
+Juristic person
+Employees
+Collectors
+Household representative
+5 Different Market Segmentation
+1
+SCHOOLS
+HOUSING
+ESTATES
+HOTELS
+CONDO
+HUGE
+FRESH
+MARKETS
+
+Est. Market Size = (Avg. class size x Total
+classroom) or Students x Potential wastes x Price
+~374,018,700 THB = 12,467,290 x 10 x 3
+Market in Thailand calculation
+Est. Market Size = (Avg. occupancy rate x Total
+room) or Tourists x Potential wastes x Price
+~239,496,000 THB = 39,916,000 (in 2019) x 2 x 3
+Market in Thailand calculation
+Est. Market Size = Total huge wholesaler fresh
+markets x Potential wastes x Price
+~161,398,620 THB = 365 x (12,283x12) x 3
+Market in Thailand calculation
+Est. Market Size = Total accumulated supply unit
+(13 years) x Potential wastes x Price
+~416,400,000 THB = 694,000 x 100 x 3
+Market in Thailand calculation
+Est. Market Size = Total accumulated supply unit
+(13 years) x Potential wastes x Price
+~933,523,800 THB = 1,555,873 x 200 x 3
+Market in Thailand calculation
+Quantity factors: HIGH
+Number of students in a school
+Number of total wastes produced
+in a school
+Quantity factors: LOW
+Number of employees in a hotel
+Number of total wastes produced
+in a hotel
+Quantity factors: LOW
+Number of merchants in a market
+Number of total wastes produced in
+a market
+Quantity factors: MEDIUM
+Number of tenants in a condominium
+Number of total wastes produced in a
+condominium
+Quantity factors: HIGH
+Number of households in an estate
+Number of total wastes produced in a
+housing estate from all developers
+Ease of access: MEDIUM
+Challenge: Sales cycle is unique
+Pros: Personal connection
+Cons: Too many papers & processes
+Ease of access: MEDIUM
+Challenge: 4-5 star hotels difficulties
+Pros: Own lead generation
+Cons: Direct contact relationship
+Ease of access: MEDIUM
+Challenge: FMCG Environment
+Pros: Easy to propose with numbers
+Cons: Already complied with legal rules
+Ease of access: MEDIUM
+Challenge: Juristic management is vary
+Pros: Personal strategic partnership
+Cons: Too many sub-segments
+Ease of access: HARD
+Challenge: Work with property developer
+Pros: Gain many properties at once
+Cons: Easy to have account conflict
+SEGMENTS
+5 Different Market Segmentation
+2
+SCHOOLS
+HOUSING
+ESTATES
+HOTELS
+CONDO
+HUGE
+FRESH
+MARKETS
+Impact (E)Accessibility (F)Market Size (D) - Min. Potential TAM
+
+SCHOOLS
+HOTELS
+HUGE
+FRESH
+MARKETS
+CONDO
+HOUSING
+ESTATES
+ACCESSIBILITY
+LOW
+L
+O
+W
+H
+I
+G
+H
+HIGH
+I
+M
+P
+A
+C
+T
+A + B + C has analyzed how
+it is useful for the target
+market.
+D + E + F has analyzed the
+potential of the impact size
+and our ability to access
+the target market.
+CLICK HERE TO SEE WHY!
+Selected Beachhead Market
+1.  End-user (A)
+4. Market Size (D)
+2. Application (B)
+5. Impact (E)
+3. Benefits (C)
+6. Accessibility (F)
+
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+Public SchoolsPrivate Schools
+Universities
+Targeted Business Communities
+B2B2C
+International
+Schools
+PHASE #1PHASE #2PHASE #3PHASE #4
+Target Market
+We consider our approaching target market phases by ease of access and impact quantity.
+
+Client / Customer Personas
+Multi-sided Markets
+Supply-side PersonasDemand-side Personas
+Business - B1
+Consumer - B2/C1
+Consumer - C1
+Consumer - C2
+1.
+2.
+3.
+4.
+Physical - D1
+Physical - D2
+Digital - D3
+Digital - D4
+1.
+2.
+3.
+4.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Persona #S1 - Supply-side (Business - B1)
+Private School Principal
+Assumption Thonburi College (ACT)
+Bro.Sakda Sakonthawat, Ph.D.
+Bro.Sakda Sakonthawat, Ph.D.
+He is a top management of a
+private school who is the CEO.
+He regulates and issues all the
+policies covering all dimension
+not only about education
+development but it aligns with
+Board of Directors and group
+managing committees. He
+focuses many things about
+environmental sustainability
+which can find it here.
+Need to achieve goals
+he issued the school
+policies at low costs.
+Encourage everyone in
+the school to develop
+enhancing projects
+which related to
+environmental
+sustainability.
+Principal
+Economic Buyer
+Champion
+Influencer
+End-user
+Decision-Maker
+
+Persona #S2 - Supply-side (Consumer - B2/C1)
+Teacher
+Champion
+Influencer
+End-user
+Environmental Work & Bldgs. Mgt.
+Assumption Thonburi College (ACT)
+Master. Khamphat Jadkon
+Master. Khamphat Jadkon
+He is a teacher, responsible for
+the building management
+work, environmental work,
+energy learning center work of
+the school
+He focuses on environmental
+sustainability to help the
+school principal to achieve his
+environmental policies.
+Need to advise to the
+management committees and
+develop an environmental
+impact project for his work
+performance & reputation.
+He can be our champion for
+influencing the decision-maker
+to buy-in the project and
+achieve win-win-win situation.
+
+Persona #S3 - Supply-side (Consumer - C1)
+Class-
+lead
+Student
+End-user
+Influencer
+Environmental Best Practice Winner
+Assumption Thonburi College (ACT)
+BEN
+BEN
+He is a secondary education
+student, 16 year-old student
+leader who is in the hall of fame
+for his school.
+He obtains environmental
+sustainability best practice
+award from Her Royal Highness
+Somsawali Krom Muen
+Sutthanareenat organized the
+award ceremony by The
+Metropolitan Electricity
+Authority (MEA)
+Need to solve the climate issue
+by developing an energy and
+environment innovation project
+in his school
+He is the best influencer to his
+school principal by proposing
+an innovative project to build
+his profile portfolio and also the
+school reputation.
+
+Persona #S4 - Supply-side (Consumer - C2)
+ Student
+End-user
+Influencer
+Environmental Innovation Winner
+Assumption Thonburi College (ACT)
+TEN
+TEN
+He is a secondary education
+student, 17 year-old who is the
+winner of an environmental
+innovation award. He is in the
+hall of fame for his school.
+He obtains environmental
+innovation winner award from
+Her Royal Highness Somsawali
+Krom Muen Sutthanareenat
+organized the award ceremony
+by The Metropolitan Electricity
+Authority (MEA)
+Need to solve the climate issue
+by developing an energy and
+environment innovation project
+in his school
+He is our early-adopter best
+match. He's interested in
+GreenTech. The school
+principal support his innovative
+project to build his profile
+portfolio and also the school
+reputation.
+
+Persona #D1 - Demand-side (Physical)
+Recycler Tier-2 Owner
+A Local Wongpanit Recycling Center
+K.Tae Puttinart Ribunjong
+K.Tae Puttinart Ribunjong
+He is a franchisee owner of
+Wongpanit Recycling Center
+(WPN) located in a local area.
+He always has his staffs taking
+a lot of time redo the sorting
+process from the solid wastes
+he bought from consumers.
+*He has a photo with me, you
+can check it here.
+Get rid of redo the
+unfinished or bad
+segregating/sorting
+process from his
+consumers who sell
+the solid wastes at
+his warehouse.
+Owner
+Economic Buyer
+Decision-Maker
+
+Persona #D2 - Demand-side (Physical)
+Recycler
+Tier-3
+C-Level
+Management
+Top
+Manage
+ment
+Economic Buyer
+Champion
+Decision-Maker
+
+Persona #D3 - Demand-side (Digital)
+C-Level
+Management
+(in TCNN
+Network)
+Top
+Manage
+ment
+Economic Buyer
+Champion
+Decision-Maker
+
+Persona #D4 - Demand-side (Digital)
+Government
+Agency
+Director
+Top
+Manage
+ment
+Economic Buyer
+Champion
+Decision-Maker
+
+SOLUTION
+3. What is your solution? How does your solution differentiate or compete over existing solutions?
+
+ Partner Dashboard
+FRAMEWORK  |  Process Improvement & Co-project Planning
+OPERATIONS  |  Operational & Logistic Services
+PLATFORM  |  Data Solution embedded MRV Services
+Solution
+A Green Package after the contract signed
+OUR END-TO-END SOLUTION CONSISTS OF 3 PARTS:
+Process Improvement Framework
+Data Solution Platform
+Operational Services with our Logistics systems
+OUTPUTs
+Higher cash from trash trading
+Carbon credit token
+ESG & Emission reduction activity reports
+OUTCOMEs
+Behavioral motivation
+Sustainability skill development
+Quality waste segregation learning
+Schools
+First 6-Month
+PHASE #1
+Prepared Documentation
+Agreement
+Papers
+School's
+Project Papers
+Operations
+Papers
+Vendors/Suppliers List
+Contacted our vendors/suppliers to ensure
+their capacity and available schedule
+
+MARKET
+4. How is big the market is? The trend? The competitive landscape?
+Who are the major players? Do many startups enter the market?
+
+MARKET SIZE
+Cambodia
+Laos
+Myanmar
+Vietnam
+Thailand
+Approaching Addressable Target Markets
+
+Total Schools (B)Total Students (C)
+Cambodia
+12,8893,248,479
+Laos
+10,5771,479,272
+Myanmar
+47,3659,257,970
+Vietnam
+26,34023,555,285
+Thailand
+38,62912,467,290
+Total
+Addressable
+Market
+Averaged class size = 500 students (50 students x 10 classrooms).
+12 classes = 6,000 students / school (primary 3,000 + secondary 3,000)
+Averaged targeted secondary education student = 3,000 students
+
+Number of total students in 4 phases of CLMVT
+No. of students x 10 THB + [Averaged margin of total waste trading]
+50,008,296 x 10 + [50,008,296 x 9.6 KG x 3 THB] = 1,940,321,884 THB
+TAM ฿116 Billion
+Number of total students in 4 phases of Thailand
+[No. of student] x 10 THB + [Averaged margin of total waste trading]
+[38,629 x 1000 x 10] + [38,629 x (28,800/3) KG x 3 THB] = 1,498,805,200 THB
+SAM ฿1,498 Million
+Number of total targeted students in Private School phase in Thailand
+[No. of students] x 10 THB + [Averaged margin of total waste trading]
+117,142,320 x 4 (from the next page)
+SOM ฿468 Million
+฿468 MM
+฿1,498 MM
+฿1,940 MM
+MARKET SIZE
+Bottom-Up Calculation in THB
+Calculated by Addressable & Accessible Targets
+
+HIGHER
+TECHNOLOGY
+HIGHER WM
+OPERATIONS
+LOWER
+TECHNOLOGY
+LOWER WM
+OPERATIONS
+CONSULTANTS
+Competitive
+Landscape
+Who We Are?
+Who We Are Not?
+Consultant
+ISO-14064-2 Implementor
+Zero Waste Moderator
+Sustainability Trainer
+Carbon Credit Generator
+Carbon Credit Exchange
+WM Data Infrastructure
+WM = Waste Management
+VVB = Validation & Verification Bodies
+Waste Segregator
+Waste Collector
+Waste Salesperson
+Carbon Credit Broker
+Carbon Credit VVB
+Carbon Credit Accreditor
+Fund Manager
+
+REVENUE MODEL
+6.  What is your business revenue model?
+
+1.  We charge 10 THB / Student per school.
+2. We earn 3 THB / KG sales margin for collected wastes.
+3. We take 10% fee on each Carbon Credit Token exchange.
+Million BahtsThousand BahtsMillion Bahts
+3074286.4
+REVENUE MODEL
+~3,000 Students per school
+1,000 Private Schools
+from 3,975 Private Schools in Total
+
+Averaged 50 students per classroom / 10 classrooms per class
+*Only secondary education class calculated
+~3,000 Plastic Bottle per school
+40 Grams a Plastic Bottle (PET)
+1 Bottle / Day / Student (20 Days)
+2,400 Kilograms / Month / School
+
+Total 28,800 Kgs / Year / School
+*Only 1 type of recycle waste calculated
+29,692.80 tCO2eq per year
+1 Kg. of PET = 1.031 kgCO2eq
+~250 THB / tCO2eq
+
+Total 28,800 Kgs / Year / School
+*Only 1 type of recycle waste calculated
+Revenue Projection
+below is calculated just
+25% of the Serviceable
+Obtainable Market (SOM).
+25%
+ 117,142,320 THB in Total / 1,000 Schools / Year
+
+VALUE PROPOSITION
+7.  Why do your customers want to buy from you?
+
+Value Proposition
+Multi-sided Markets
+Supply-side PersonasDemand-side Personas
+
+Business and end-users get benefits at least 3 ways from one-time sales
+Cash & CoinReputationLucky DrawRewards & BonusTGO CertificateFinancial Services
+Value Proposition - Supply-side
+Green School
+Reputation
+Government
+Accreditation
+Green Credit
+Scoring
+
+Recycling material manufacturers get benefits from cost reduction
+Reduce the
+Post-segregation
+Operation Costs
+> 50% estimated
+Reduce the
+Carbon Footprint
+Post-segregation
+Increase Carbon Footprint
+Value Proposition - Demand-side
+
+GO-TO-MARKET STRATEGY
+8. What is your go-to-market strategy?
+
+Launching Goal
+Reaching Challenges
+Target outcome from running the GTM campaign.
+There is more unpredictable factors for our
+Persona S1 and Persona S2 for online campaigns.
+Due to the following ambiguities:
+Social media post and ads
+LinkedIn Company & Showcase Pages
+Run Ads via LinkedIn Sponsored Updates
+Run Ads via Facebook
+Build awareness via Twitter, Facebook Page, and
+Thought Leadership Posts
+Website Landing Page
+Convert those traffics above to attempt generating
+lead on our landing page
+Marketing Collaterals
+Branding presence will support offline marketing
+communication with our strategic partners
+B2B Conference Events should be the right approach
+Press Release may be launch at our official opening
+Based on our TOFU (Top of the Funnel) approach:
+1.  Awareness
+2. Lead Generation
+GTM Plan Summary
+1.  Right Timing to launch may not be right
+3. Online Behavior researched may wrong
+2. Right Targeted Group may not be correct
+
+TOFU (Top of the Funnel)
+Channel activities that facilitate awareness & lead generation.
+Social media post and ads
+Website Landing Page
+Marketing Collaterals
+B2B Conference & Events
+Press Release
+MOFU (Middle of the Funnel)
+Activities that facilitate evaluation & interest.
+Direct In-Person Contact
+Follow-up Proposals
+Email marketing
+BOFU (Bottom of the Funnel)
+Activities that facilitate conversion.
+Meeting
+Presentation & Demo
+Feedback
+Co-project planning
+School's Project Documentation
+
+CAPITAL STRATEGY
+9.  What is your fundraising strategy?
+
+3 - 4
+Months
+6
+Months
+2+
+Months
+Live & LearnWalk the TalkRock & Roll
+฿ 650,000
+1-Year Implementation Plan
+ MVP Launch & Learn
+ Consumer UAT
+ Customer MOU
+ Data Management & Deployment
+ Supplier Business Matching
+1.
+2.
+3.
+4.
+5.
+ Product Launch & Learn
+ Pre-Evaluation (Business + Product + Market)
+ Product-Market Fit
+ Partnership Development
+ Marketing & Team Building
+1.
+2.
+3.
+4.
+5.
+ Deal with more schools
+ Automate the workflows
+ Business-Market Fit
+ Building the Runway
+ Post-Evaluation
+1.
+2.
+3.
+4.
+5.
+ValidationProductionMarket Adoption
+Starting Working Capital for Equipment & Material Supplies (On-site),
+Marketing & Collaterals, Technical MVP, Management, and Operations .
+Equipment & Material Supplies (On-site) = 100,000
+Marketing & Collaterals = 100,000
+Technical MVP = 50,000
+Management = 200,000
+Operations = 200,000
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+2022
+Pre-seeding
+2024
+Series A Funding
+2026
+Series B Funding
+Expected Milestones
+Five-Year Outlook on the High-level Management Concept
+618
+MonthsMonths
+Validation & ProductionMarket AdoptionMarket Expansion
+Grow the green markets
+Grow the networks
+Grow the partnership
+Grow the investment
+Grow the relevant parts
+Market AdoptionGrowth stage
+2023
+Seed Funding
+Grow the business revenue
+Grow the company culture
+Grow the product/services
+Grow the B2B & B2G users
+Grow the teams & works
+2025
+Hardward Integration
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+TEAM
+10. Your team
+
+Co-founder / Chief Everything Officer
+CDOCXO
+Seeking @ Techstars Startup Weekend Climate Smart Bangkok, 5 - 6 Nov 2022
+Co-founder CTO
+Team Structure
+
+Kung Ittipasn Ben Sukrit
+Todd Thitiwat
+Design Thinking
+User Research
+User Journey
+Information Architecture
+User Interface Design
+Prototype Testing
+Financial Research
+Blockchain Research
+Software Development
+System Architecture
+Data Analytics
+Business Development
+B2B Consultative Sales
+Project Management
+Business Analysis
+Process Transformation
+Team Member - BEFORE
+
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+For KATALYST STARTUP LAUNCHPAD 2022
+Thank you!
+Should you have any questions
+or concerns, please do not
+hesitate to contact us
+(+(66) 93-696-2287
+Todd@SmartEnvironment.co
+SmartEnvironment.co
+
+[ END OF PITCH DECK ]
+
+( SUPPORT  INFORMATION -->
+
+Statistical report on the
+number of students, students
+in the school system in
+Thailand. Classified by  the
+educational levels, Education
+types, and classes
+Data
+Sources
+Click on the logo to link with
+reference sources
+Vietnam's General
+Statistics Office
+
+Business Purpose
+The climate change is the major pain point. Government promotes
+environmental goals & policies to reduce Greenhouse Gases (GHGs) but
+never reach to the individual level. Our goal is to gain access for
+individuals to help making an environmental impact in their daily life.
+We select our beachhead market based on the multiplier effect of
+behavioral change impact on GHG reduction. We analyze 5 different
+markets with these 6 dimensions to ensure our selected beachhead
+market will be an efficient area to expand to other areas in the future.
+Most importantly, it must grow sustainability skills in communities
+even if they won't be in our ecosystem in the future.
+1.  Reduce GHG Emission
+2. Economic Incentive
+3. Behavioral Change
+Beachhead Market
+1.  End-user (A)
+4. Market Size (D)
+2. Application (B)
+5. Impact (E)
+3. Benefits (C)
+6. Accessible (F)
+
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+What's happening!
+Public
+Private
+People
+Promote environmental goals & policies to reduce
+Greenhouse Gases (GHGs), pushing various activities in
+the country but never reach to the individual level.
+Cooperate with the government but unable to implement
+changes to cause environmental friendly activities deeper
+into their consumers' & communities' daily life.
+Aware of the impact but lack motivation & convenience
+to change their behavior. And expect various forms of
+ease from the public and private sectors. Mostly refuses
+to cause a burden on themself.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Market Size in USD
+MARKET SIZE
+All Recyclable Trash
+Estimated Market Potential from All Wastes
+TAM ฿116 Billion
+Recyclable Plastics
+Estimated Market Potential from Abandoned Plastics in Landfills
+SAM ฿35 Billion
+Targeted Market Share
+Expected 1% Direct Market Potential
+SOM ฿350 Million
+$96.26 Bn
+Total Available
+Market (TAM)
+$15.2 Bn
+Serviceable Available
+Market (SAM)
+$14.05 Bn
+Serviceable
+Obtainable
+Market (SOM)
+PLASTICS ONLY
+Top-Down Calculation in THB
+Calculated by Addressable Market Value
+
+เฉพาะกรุงเทพฯ 12,214 ตัน ต่อวัน
+* ข้อมูลและภาพป พ.ศ.2563 จาก SPRiNG News Online
+* ข้อมูลเป ดของป พ.ศ.2564 จากกรมควบคุมมลพิษ
+
+How Sweden Sends Just 1%
+of Its Trash to Landfills?
+How Thailand Sends Over 50%
+of Its Recycle Trashes to Landfills?
+ Sweden Thailand
+
+Mobile App Partner Dashboard
+IMPROVEMENT
+FRAMEWORK  |  Process Improvement & Co-project Planning
+OPERATIONS  |  Operational & Logistic Services
+PLATFORM  |  Data Solution embedded MRV Services
+Solution
+A Green Package after the contract signed
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+Process Improvement Framework
+Data Solution Platform
+Operational Services with our Logistics
+systems
+Our end-to-end solution consists of 3 parts:
+1.
+2.
+3.
+Changed B2, C1, C2 Data Input
+Channel to LINE OA
+Prepared Documentation
+Vendors/Suppliers List
+Agreement
+Papers
+School's
+Project Papers
+Contacted our vendors/suppliers to ensure
+their capacity and available schedule
+Operations
+Papers
+
+Schools
+Work with VVBs to qualify and
+register the Carbon Credit.
+Segregated Wastes Trading
+Start Yakya™ & Grow Data Points
+Manage the operations & collect GHG
+reduction activities data for accreditation.
+Workshop + Acquisition + On-boarding
+Setup Environment (Physical + Digital + Communication)
+Develop print collaterals, materials, and equipment for
+on-ground work + Run the marketing & PR presence.
+Develop data storage systems according to international
+standards to be able to certify and claim Carbon Credits (CERs).
+Develop MVP for stakeholders at various points to test the system both the
+front-end & back-end. + Data Points collection from the specified data sets.
+Define frameworks, methods, and metrics + define data structures and storage.
++ Create action plans according to the project timeline + Create relevant worksheets.
+Solution Proposal & Partnership Agreement
+Project Co-planning & Contract
+EXECUTION PLANS & GOALS
+The short-term goal for Month 4 - 12
+Reduce
+Carbon
+Emissions
+More
+Quantity of
+Quality
+Wastes
+Increase
+Green
+Young
+Leaders
+B2B2C
+
+Economic
+Incentives
+Open Data
+Infrastructure
+Development Core
+Mechanisms for creating economic incentives should focus
+on promoting people's engagement. This will lead to the
+creation of high-value economic activities based on
+sustainable low-carbon innovation for the country's growth.
+International standard data infrastructure framework which
+is transparent, verifiable, and able to use the information for
+integration. This will enable all sectors to use the data sets
+together easily. This is an essential part to enhance the
+mechanisms' efficiency for economic incentives promotion.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Carbon Reduction
+Data Collection
+Carbon Reduction
+Data Processing
+Qualified Carbon
+Reduction Data
+Communities
+Businesses
+Emission Reduction Activity Data Overview
+Financial
+Sector
+TGO / VERRA
+Claim Carbon Credits
+Carbon Credit
+Per tCO2eq
+Carbon Credit
+Token
+Tokenized
+Carbon
+Sample Use Case
+Sample Registrar / VVBs
+Fractionated
+Carbon Credit
+Return Value
+Direct Environmental
+Impact Information
+Environmental Risk
+Information
+New Financial
+Costing Model
+Lower
+Financial
+Costs
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Online platforms: provide options and alternatives to the user
+Analytics: Accurate projections on total waste generated, waste type and identification of high waste generation areas enable effective
+planning and management
+Crowd-sourcing: Citizens can be encouraged to report (web/mobile/social channels) waste-related activities which need urgent attention
+from the authorities.
+Sensor-based waste collection: to customise the waste collection schedule accordingly and save costs
+Automated waste collection system: is a long-term solution and can take care the conventional methods like door-to-door, curb-side,
+block, community bins collections.
+GPS devices and sensors on waste truck: to route the waste collection trucks to optimise the collection efficiency and ensure contractors
+dump waste in designated places.
+Sensor-based sorting: Sorting waste material helps in smart sorting. Able to recognise materials based on their visible spectrum or colour
+with infrared/ultraviolet spectra.
+Pollution sensors: Leverage the pollution sensors to gauge pollution levels at landfills
+Energy simulation (waste to energy): Use of energy simulation software and analytics can provide accurate projections of waste
+generation and energy production from waste
+Analytics-based landfill management: Accurate waste generation and collection projections along-with break-up of type of waste can
+enable smart landfill management
+Integrated asset management solutions: Integrated all waste infrastructure assets of associated data, processes, information systems
+and governance for manageable operations.
+Business process automation: to have a fully integrated and policy-driven set of automated business processes that increase efficiency
+and reduces service delivery costs.
+Workforce and resource management: Optimise the workforce planning, forecasting and scheduling, shift management, mobile app to
+execute tasks and efficient performance
+City performance management: big data analytics to manage city governance, efficient performance and proactive crisis management
+Integrated command and operations centre: to monitor city services on real-time. Improve/synchronise maintenance activities to reduce
+downtime and improve maintenance effectiveness.
+Geospatial dashboard: Bin locations, landfill locations, waste management assets need to be mapped in geospatial system
+Technology can provide visibility on city sanitation & solid waste management, route planning for garbage collection, resource optimisation,
+efficient asset management, efficient maintenance, visibility of waste bins, air quality measurements etc.
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
+15.
+16.
+
+DECISION-MAKING
+DECISION-MAKING
+PROCESS
+PROCESS
+Focusing on offline operation
+Click on the image to
+see more information
+Thus, demand-side market who is
+Tier 2 Recycler is the best first
+customer persona to approach.
+
+Complete our
+Interest Form
+Cold call &
+Schedule a meeting
+Meet in-person &
+Value proposition
+Issue the
+Letter of Intent
+This makes us know
+the minimum requirement,
+maximum capacity, and the
+ revenue estimation as discussed
+KPI
+Collect and confirm
+the needed data in writing
+Interview to find out
+the regular operation journey
+what he/she likes and wishes. Then,
+Discuss the T&C and offer values
+Lead generation
+by geographical mapping
+then manage as Trello card
+SALES
+SALES
+PROCESS
+PROCESS
+Tier 2 Recycler @ Demand-side (physical assets)
+Direct contact
+Referral
+Connection
+Lead generation
+OUTBOUND CHANNELS
+
+INTEREST
+INTEREST
+
+FORM
+FORM
+https://bit.ly/Recyclers-Interest-Form
+Scan or click on the QR code below
+to visit our "Interest From to LOI"
+
+The outbound approach result is 100% successfully acquired.
+The maximum qualified solid wastes is ~1,500 Kgs per day.
+The potential Carbon Reduction is ~10,106.75 kgCO2eq per month.
+The potential revenue is 340,500 THB per month.
+CALCULATION:
++ Paper = 100 kgs x 1.5 THB = 150 THB
++ Plastic = 400 kgs x 3 THB = 1,200 THB
++ Aluminum = 1000 kgs x 10 THB = 10,000 THB
+= TOTAL 11,350 THB x 30 Days = 340,500 THB
+BACKLOG
+BACKLOG
+
+PERFORMANCE
+PERFORMANCE
+* Emission Factor (EF) for Aluminium = 9.127 kgCO2eq / kg
+
+Up-value Chain
+from Solid Waste
+Collect the quality
+wastes and deliver
+to power plants
+Transform the recycled
+waste into electricity
+Send it to the
+electricity suppliers
+Household can
+use electric from
+the waste energy
+Waste to
+Energy
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Up-value Chain
+from Data
+Issue the Green Pico Loan from continuous at-
+waste segregation behavior.
+Stimulate the economy and create incentives for
+using of recycled raw materials in the manufacturing
+sector from the increasing amount of recycled wastes.
+Better assess the environmental risks of the
+private sector, and be able to issue the right
+financial product such as Green Loans.
+Save the budget for waste disposal at the destination.
+Allocate budget to the community and promote
+incentives to at-source waste segregators.
+Able to use information from at-source waste
+segregation as a factor in assessing borrower's
+basic income (consumption) along with the use
+of Green Asset as collateral for loans.
+Better understand the composition of the municipal
+wastes and be able to design policies to properly
+supervise each area.
+Reduce fuel consumption by re-routing the
+logistic path straight to the right destination.
+Smart Cities
+ Governing & Enabling
+Commercial Banks
+Financing & Crediting
+All Rights Reserved, Yakya™ © SmartEnvironment.co

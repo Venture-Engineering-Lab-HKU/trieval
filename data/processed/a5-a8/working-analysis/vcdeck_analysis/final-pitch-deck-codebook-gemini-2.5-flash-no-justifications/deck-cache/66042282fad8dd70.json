@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15004,
+  "deck": {
+    "key": "66042282fad8dd70",
+    "cohort": "4",
+    "team_id": "21",
+    "team_name": "HEKA (ThaiFit)",
+    "version": "A8",
+    "file_title": "A8_021_HEKA.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_021_heka_1nvrpbcrp3dyt687zummrrb7xgzr51ima.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HEKA",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 98,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email from Sukthawee Suwannachairop of the HEKA moment team, forwarded by Warunya M to Nate Nutchanon. It provides a Vimeo link to the team's assignment 8 pitching video, along with the password \"toasia\". The email confirms the submission of the pitching video.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The document is a plain text email with no visual elements such as charts, graphs, photos, or diagrams. It contains only the email header information and the body text with the video link and password.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Not a pitch deck, but an email referring to one."
+    ],
+    "counting_notes": "Counts reflect the email document, not the referenced pitch video."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:17:24.886Z"
+}

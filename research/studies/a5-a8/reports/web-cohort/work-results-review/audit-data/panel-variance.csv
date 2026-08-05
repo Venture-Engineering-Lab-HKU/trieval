@@ -1,0 +1,79 @@
+team_name,team_key,version,panel_score,judge_min,judge_max,judge_range,judge_population_sd,max_rubric_range,disagreement_flag,judge_scores
+Davoy Tech,davoytech,A5,60.71,60.18,60.98,0.8,0.3771,5,false,J108:60.18; J103:60.98; J109:60.98
+Davoy Tech,davoytech,A8,63.23,61.76,64.56,2.8,1.147,5,false,J110:61.76; J104:63.36; J101:64.56
+DC Globe,dcglobe,A5,63.71,63.24,64.44,1.2,0.5249,5,false,J101:64.44; J106:63.24; J105:63.44
+DC Globe,dcglobe,A8,63.77,61.9,65.7,3.8,1.5521,8,false,J109:65.7; J110:63.7; J102:61.9
+DeepInvest,deepinvest,A5,56.64,56.24,57.44,1.2,0.5657,5,false,J101:57.44; J107:56.24; J104:56.24
+DeepInvest,deepinvest,A8,56.37,55.84,56.64,0.8,0.3771,5,false,J108:55.84; J109:56.64; J103:56.64
+Design XP,designxp,A5,49.88,48.08,51.68,3.6,1.4697,9,false,J110:49.88; J105:51.68; J102:48.08
+Design XP,designxp,A8,67.51,67.38,67.78,0.4,0.1886,2,false,J104:67.38; J106:67.38; J103:67.78
+Edsy,edsy,A5,68.17,68.04,68.44,0.4,0.1886,5,false,J107:68.04; J106:68.04; J109:68.44
+Edsy,edsy,A8,67.26,66.86,67.66,0.8,0.3266,5,false,J103:67.66; J104:67.26; J108:66.86
+Envichain,envichain,A5,41.85,39.58,42.98,3.4,1.6028,7,false,J104:42.98; J102:39.58; J107:42.98
+Envichain,envichain,A8,58.98,57.38,60.18,2.8,1.1776,5,false,J101:60.18; J109:59.38; J110:57.38
+Goconnext,goconnext,A5,69.09,68.76,69.36,0.6,0.2494,4,false,J106:69.16; J108:68.76; J105:69.36
+Goconnext,goconnext,A8,75.02,73.42,76.22,2.8,1.1776,5,false,J101:76.22; J103:75.42; J110:73.42
+GSF Robotics & AI,gsfroboticsai,A5,57.35,55.88,58.68,2.8,1.147,5,false,J101:58.68; J110:55.88; J107:57.48
+GSF Robotics & AI,gsfroboticsai,A8,54.07,53.94,54.34,0.4,0.1886,2,false,J104:53.94; J106:53.94; J103:54.34
+Hangles,hangles,A5,55.16,52.36,56.96,4.6,2.0067,9,false,J109:56.16; J101:56.96; J102:52.36
+Hangles,hangles,A8,59.81,59.74,59.94,0.2,0.0943,3,false,J106:59.74; J105:59.94; J107:59.74
+HIGHSKILL,highskill,A5,56.06,53.26,57.86,4.6,2.0067,9,false,J102:53.26; J101:57.86; J103:57.06
+HIGHSKILL,highskill,A8,61.02,60.82,61.22,0.4,0.1633,5,false,J106:60.82; J109:61.22; J105:61.02
+JaitaladCoLtd,jaitaladcoltd,A5,55.79,55.66,56.06,0.4,0.1886,2,false,J103:56.06; J104:55.66; J106:55.66
+JaitaladCoLtd,jaitaladcoltd,A8,60.19,57.72,61.52,3.8,1.7461,9,false,J102:57.72; J109:61.52; J105:61.32
+Kaspy,kaspy,A5,56.29,54.56,57.96,3.4,1.3888,7,false,J107:57.96; J102:54.56; J110:56.36
+Kaspy,kaspy,A8,70.49,69.82,71.42,1.6,0.6799,5,false,J104:70.22; J108:69.82; J101:71.42
+Keenary,keenary,A5,44.36,43.96,44.76,0.8,0.3266,5,false,J107:44.36; J109:44.76; J108:43.96
+Keenary,keenary,A8,54.57,53.44,55.24,1.8,0.8055,6,false,J110:53.44; J104:55.04; J105:55.24
+Lenkila,lenkila,A5,52.59,52.46,52.86,0.4,0.1886,5,false,J106:52.46; J109:52.86; J107:52.46
+Lenkila,lenkila,A8,67.24,65.44,69.04,3.6,1.4697,9,false,J110:67.24; J102:65.44; J105:69.04
+Lukthamdai,lukthamdai,A5,54.06,53.26,54.86,1.6,0.6532,5,false,J101:54.86; J108:53.26; J109:54.06
+Lukthamdai,lukthamdai,A8,66.43,66.36,66.56,0.2,0.0943,3,false,J107:66.36; J105:66.56; J104:66.36
+LUMOS,lumos,A5,63.41,63.08,63.68,0.6,0.2494,4,false,J105:63.68; J108:63.08; J107:63.48
+LUMOS,lumos,A8,60.26,59.06,61.06,2,0.8641,5,false,J103:61.06; J110:59.06; J104:60.66
+Mammon,mammon,A5,50.37,50.1,50.5,0.4,0.1886,5,false,J107:50.1; J103:50.5; J109:50.5
+Mammon,mammon,A8,57.22,55.42,59.02,3.6,1.4697,9,false,J105:59.02; J110:57.22; J102:55.42
+MarvelousStudio,marvelousstudio,A5,52.93,50.8,54.2,3.4,1.5173,8,false,J102:50.8; J108:53.8; J107:54.2
+MarvelousStudio,marvelousstudio,A8,55.08,54.88,55.28,0.4,0.1633,5,false,J103:55.28; J106:54.88; J105:55.08
+Myclass.me,myclassme,A5,57.11,54.98,59.58,4.6,1.8927,9,false,J102:54.98; J101:59.58; J110:56.78
+Myclass.me,myclassme,A8,62.41,62.28,62.68,0.4,0.1886,5,false,J109:62.68; J107:62.28; J106:62.28
+Nabsolute,nabsolute,A5,57.35,54.62,59.22,4.6,1.9754,9,false,J105:58.22; J102:54.62; J101:59.22
+Nabsolute,nabsolute,A8,64.09,63.82,64.22,0.4,0.1886,3,false,J107:64.22; J108:63.82; J104:64.22
+Nith,nith,A5,52.97,52.64,53.24,0.6,0.2494,4,false,J108:52.64; J104:53.04; J105:53.24
+Nith,nith,A8,56.91,55.04,58.84,3.8,1.5521,7,false,J110:56.84; J103:58.84; J102:55.04
+Painted mind,paintedmind,A5,68.95,68.42,69.62,1.2,0.4989,5,false,J106:68.42; J101:69.62; J109:68.82
+Painted mind,paintedmind,A8,67.79,67.46,68.06,0.6,0.2494,4,false,J107:67.86; J105:68.06; J108:67.46
+PlanIT,planit,A5,58.07,56.34,59.74,3.4,1.3888,6,false,J102:56.34; J110:58.14; J104:59.74
+PlanIT,planit,A8,63.09,62.62,63.82,1.2,0.5249,5,false,J105:62.82; J107:62.62; J101:63.82
+PRIMO,primo,A5,40.47,39.4,41,1.6,0.7542,3,false,J106:41.0; J110:39.4; J104:41.0
+PRIMO,primo,A8,27.13,26.6,27.4,0.8,0.3771,5,false,J108:26.6; J109:27.4; J103:27.4
+PUKA,puka,A5,53.83,52.76,54.36,1.6,0.7542,4,false,J107:54.36; J110:52.76; J104:54.36
+PUKA,puka,A8,58.51,55.98,60.58,4.6,1.9067,9,false,J102:55.98; J101:60.58; J108:58.98
+Q-Chang,qchang,A5,59.13,58.86,59.26,0.4,0.1886,5,false,J103:59.26; J109:59.26; J104:58.86
+Q-Chang,qchang,A8,61.69,60.62,62.22,1.6,0.7542,4,false,J107:62.22; J106:62.22; J110:60.62
+SnapPink,snappink,A5,55.86,53.46,57.26,3.8,1.7049,7,false,J102:53.46; J103:57.26; J104:56.86
+SnapPink,snappink,A8,70.08,68.88,70.88,2,0.8641,5,false,J109:70.88; J106:70.48; J110:68.88
+STUDATA,studata,A5,53.69,51.56,54.96,3.4,1.5173,8,false,J102:51.56; J106:54.96; J108:54.56
+STUDATA,studata,A8,54.41,54.28,54.48,0.2,0.0943,5,false,J105:54.28; J109:54.48; J103:54.48
+Studie,studie,A5,29.6,29.2,30,0.8,0.3266,5,false,J107:29.6; J109:30.0; J108:29.2
+Studie,studie,A8,28.07,27.6,28.8,1.2,0.5249,5,false,J104:27.6; J101:28.8; J105:27.8
+Thailand Freelance,thailandfreelance,A5,56.75,54.48,58.28,3.8,1.6357,8,false,J103:58.28; J102:54.48; J108:57.48
+Thailand Freelance,thailandfreelance,A8,60.1,58.9,60.9,2,0.8641,5,false,J107:60.5; J109:60.9; J110:58.9
+THE WISE EDUCATION,thewiseeducation,A5,54.89,52.76,56.16,3.4,1.5173,8,false,J108:55.76; J104:56.16; J102:52.76
+THE WISE EDUCATION,thewiseeducation,A8,54.69,53.62,55.22,1.6,0.7542,4,false,J107:55.22; J106:55.22; J110:53.62
+TheOmelet,theomelet,A5,74.37,72.04,75.64,3.6,1.6519,9,false,J105:75.64; J102:72.04; J107:75.44
+TheOmelet,theomelet,A8,74.28,72.68,75.48,2.8,1.1776,5,false,J101:75.48; J110:72.68; J103:74.68
+TidTor Platform,tidtorplatform,A5,55.49,54.22,56.22,2,0.8994,6,false,J109:56.22; J110:54.22; J105:56.02
+TidTor Platform,tidtorplatform,A8,63.77,61.64,65.04,3.4,1.5173,8,false,J102:61.64; J106:65.04; J108:64.64
+Tistek,tistek,A5,62.19,61.66,62.86,1.2,0.4989,5,false,J103:62.06; J101:62.86; J106:61.66
+Tistek,tistek,A8,66.75,66.42,67.02,0.6,0.2494,4,false,J105:67.02; J107:66.82; J108:66.42
+WangDataMarket,wangdatamarket,A5,60.59,60.32,60.72,0.4,0.1886,5,false,J106:60.32; J109:60.72; J103:60.72
+WangDataMarket,wangdatamarket,A8,67.71,66.98,68.58,1.6,0.66,5,false,J101:68.58; J105:67.58; J108:66.98
+Wellfine Tech,wellfinetech,A5,34.47,34,35.2,1.2,0.5249,5,false,J104:34.0; J105:34.2; J101:35.2
+Wellfine Tech,wellfinetech,A8,53.94,53.54,54.34,0.8,0.3266,5,false,J108:53.54; J103:54.34; J106:53.94
+Whaleness application,whalenessapplication,A5,57.56,56.36,58.36,2,0.8641,5,false,J109:58.36; J110:56.36; J106:57.96
+Whaleness application,whalenessapplication,A8,62.14,59.94,63.54,3.6,1.5748,9,false,J105:63.54; J108:62.94; J102:59.94
+Yhudee,yhudee,A5,55.04,52.64,56.44,3.8,1.7049,7,false,J103:56.44; J102:52.64; J104:56.04
+Yhudee,yhudee,A8,63.39,63.06,63.66,0.6,0.2494,4,false,J105:63.66; J107:63.46; J108:63.06
+YooHoo,yoohoo,A5,61.76,61.36,62.36,1,0.432,5,false,J105:61.36; J103:61.56; J101:62.36
+YooHoo,yoohoo,A8,60.39,58.12,61.92,3.8,1.6357,8,false,J109:61.92; J108:61.12; J102:58.12

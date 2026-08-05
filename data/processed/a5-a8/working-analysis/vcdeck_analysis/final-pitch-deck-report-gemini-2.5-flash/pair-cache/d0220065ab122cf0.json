@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 9525,
+  "pair_key": "d0220065ab122cf0",
+  "analysis": {
+    "overall_change_summary": "The A5 submission was a single-page assignment cover with 11 words, serving as a placeholder and linking to an external deck. The A8 submission evolved into a comprehensive 9-page pitch deck, containing 925 words, fully articulating the 'Studie' platform. This transition represents a complete development from a minimal cover page to a detailed business proposal, outlining the problem, solution, market, business model, and team with specific content.",
+    "sections_added": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 had no content for the problem section. A8 introduced the problem of school management facing manual processes, lack of technology, and difficulties in managing online and offline classrooms.",
+      "solution": "A5 had no content for the solution section. A8 presented Studie as a smart electronic advisor platform offering online registration, teaching, examination preparation, and a school marketplace to automate processes.",
+      "customer": "A5 had no content for the customer section. A8 defined the target customer as school management responsible for all school activities, struggling with manual processes and lack of technological support.",
+      "market": "A5 had no content for the market section. A8 detailed the market size in Thailand (49,806 schools), noting increased demand for online tools due to COVID-19 and limited direct startup competitors.",
+      "business_model": "A5 had no content for the business model section. A8 outlined a business model including hardware and software subscriptions, additional revenue from marketplace activities, and content creation, focusing on saving effort, time, and cost.",
+      "traction": "A5 had no content for the traction section. A8 identified beachhead markets (primary, secondary, bachelor, tutoring institutes) and a 'Reach' strategy involving digital ads, social media, direct outreach, and school seminars.",
+      "competition": "A5 had no content for the competition section. A8 described competition from traditional manual processes, conference tools, and document management systems, noting limited direct competitors with comprehensive features.",
+      "team": "A5 had no content for the team section. A8 introduced the team members, Itsaret Boonsong (Software Architect/CTO) and Panthip Pooput (Product Manager/CEO/CMO), highlighting their experience and skill enhancement through the Katalyst program.",
+      "financials_ask": "A5 had no content for the financials/ask section. A8 detailed a fundraising strategy involving sales from subscriptions, monthly membership revenue, school events, and plans to approach VCs after achieving 1 million revenue."
+    },
+    "visual_change_summary": "A5 contained only one decorative photo. A8 significantly expanded its visual content, incorporating one comparison matrix, five photos, five diagrams/flowcharts, and four text box cards. This shift indicates a move from a purely textual placeholder to a visually supported presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A5 was an assignment cover page, not a pitch deck itself."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:27.303Z"
+}

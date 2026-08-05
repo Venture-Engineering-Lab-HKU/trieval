@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40164,
+  "deck": {
+    "key": "9351f78730068df7",
+    "cohort": "4",
+    "team_id": "4",
+    "team_name": "ATELO",
+    "version": "A5",
+    "file_title": "A5_004_Atelo_10082023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_004_atelo_10082023_1rzkpgx8ptypfa6yjl6zutg8eiu0whgp7.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SAMA",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "ATELO Team presents SAMA, a Student Activity Mobile Application, designed as a one-stop digital platform for managing student development activities. The pitch identifies significant problems with traditional paper logbooks, including high costs for schools, excessive workload for teachers, and difficulties for students. SAMA offers a digital solution to streamline activity recording, checking, tracking, and exporting, aiming to reduce workload, save costs, and provide accessible data. The target market is high schools in Thailand, with a B2B business model based on installation and per-user fees. The deck outlines a 3-year roadmap for product development and market expansion, and introduces the diverse team members.",
+    "section_summaries": {
+      "problem": "Thai schools are mandated to organize student development activities, but the current paper-based system is inefficient. Schools spend 438M baht/year on logbooks, with 14.6M discarded annually. Teachers face a heavy workload managing these books, and 83.1% of students report difficulties and excessive workload with activity notebooks.",
+      "solution": "SAMA is a digital platform that transforms student activity management into a three-journey process: Record Activities, Checked, and Tracking & Export. It allows students to record, send, edit, or delete activities, and teachers to check status, approve/reject, and track historical progress. The application aims to simplify management, store data in the cloud, and enable easy summarization and exporting of records, replacing physical logbooks.",
+      "customer": "Thailand High Schools are identified as the beachhead market. Key personas include High School Students (seeking university acceptance but lazy to record), High School Teachers (lacking storage and tracking capabilities), and School Directors/Presidents (desiring school development and innovation adoption).",
+      "market": "The Total Addressable Market (TAM) in Thailand is estimated at 99M Baht, based on 1,552 high schools and 619,595 Grade 7 and 10 students annually. The pitch also references the broader Learning Management System (LMS) market, which was $38.7 BN in 2022 and is projected to reach $232.8 BN by 2032 with a >17% CAGR.",
+      "business_model": "SAMA employs a B2B model with a 40,000 THB first-time installation fee per school and a 60 THB per new user registration fee. The decision unit analysis identifies students/teachers as end-users, school management boards as economic buyers, and student councils/parents as champions. Customer channels include Facebook, LINE, Instagram, and email.",
+      "traction": "A 3-phase, 3-year roadmap is presented. Phase I focuses on validation and new features, including user insights, validation in 2 schools, and MVP testing. Phase II is Go-To-Market, involving education department features, partnerships with the Ministry of Education, and application in 60 schools. Phase III aims for impact on student portfolios, including social media marketing, non-purchase features, university e-portfolio approval, and application in 150 schools.",
+      "competition": "",
+      "team": "The ATELO Team comprises seven members: Chayangoorn Sonsena (CEO), Phittinon Kongsri (Developer), Sakkraphop Jetiyanon (CIO), Sukontee Pakahan (CMO), Phudis Tansakul (CTO), Naphat Satienkijwanich (COO), and Chutiwat Suksankaisorn (CDO). Each member's key achievements are listed.",
+      "financials_ask": "Financials are presented as part of the TAM calculation, projecting an estimated total revenue of 99M Baht from installation and new student registration fees. No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 8,
+      "photo_count": 16,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 3,
+      "infographic_count": 8,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the SAMA mobile application demonstrating its user interface for activity recording, status checking, and data management. Infographics effectively illustrate the problem (e.g., books to money conversion, teacher workload flow) and the solution's value proposition. Key data points are supported by bar charts showing student difficulties and market trends. The team page includes professional headshots of all seven members, and the business model is clearly presented with a data table and icons.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Illustrative icons and images that convey specific information are counted as part of infographics or diagrams, rather than purely decorative photos. Small illustrations within diagrams are not counted separately as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:07.559Z"
+}

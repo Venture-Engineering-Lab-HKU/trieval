@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 19505,
+  "pair_key": "b66d04864bff7d95",
+  "analysis": {
+    "overall_change_summary": "The A8 deck, two pages longer than A5, introduced 'swipe technology' and a goal to 'professionalize the property industry.' A significant strategic shift occurred in customer acquisition, moving from property agent companies as the beachhead market to acquiring sellers first, then buyers, utilizing a broader range of digital and offline channels. While the Year 3 revenue target remained consistent at 128 Million Bath, the Year 1 revenue projection drastically decreased from 64 Million to 3.5 Million Bath, with A8 introducing a break-even point in 1.5 years. The competitive advantage also evolved, emphasizing lower price points and wider product variety for individual owners/investors, rather than solely platform, technology, and data quality. Readability remained high across both versions.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem description remained largely consistent, focusing on outdated information, constant monitoring, and long matching times, with A8 slightly simplifying the language.",
+      "solution": "A8 enhanced the solution description by adding 'a rating system' and emphasizing the process as 'not-overwhelming,' while maintaining the core of precise, reliable, and instinctive matching via machine learning.",
+      "customer": "This section saw a major strategic change. A5 focused on property agent companies as the beachhead market with a persona. A8 shifted to a customer acquisition strategy prioritizing sellers/owners first, then buyers, outlining specific digital and offline channels.",
+      "market": "The market size and user statistics remained identical. A8 rephrased 'promising trend' to 'attractive' and 'promising market,' but the core market description is consistent.",
+      "business_model": "The core revenue streams (agent subscriptions, advertising, assistant services) remained the same. A5 explicitly mentioned targeting end users, economic buyers, and champions, which was not detailed in A8's summary.",
+      "traction": "This section underwent a significant change in financial projections. A5 projected 64 Million Bath revenue in Year 1, while A8 reduced it to 3.5 Million Bath, though both maintained 128 Million Bath for Year 3. A8 notably introduced a 'break-even point in 1.5 years' and reaching the market benchmark of end users in the 3rd year.",
+      "competition": "The competitive advantage shifted. A5 highlighted platform, technology, and data quality. A8 emphasized 'lower price point for packages and a wider product variety,' explicitly targeting individual owners/investors, and named specific competitors like LivingInsider and DotProperty.",
+      "team": "The core founding team members and their roles (CEO, COO, CTO) remained consistent, with A8 providing full names for each member.",
+      "financials_ask": "Both decks provided three-year financial projections. A8 added the key milestone of a 'break-even in 1.5 years' to the financial ask, alongside significant revenue growth."
+    },
+    "visual_change_summary": "The A8 deck increased its visual emphasis, moving from 6 to 10 visual-heavy pages and reducing text-heavy pages from 6 to 3. It introduced a comparison matrix and an infographic, which were absent in A5. While data tables and charts/graphs decreased, screenshots increased from 5 to 7, indicating a greater focus on product visuals. Photo counts slightly decreased, but the overall shift is towards more diverse and visually engaging content.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant change in Year 1 revenue projections (64M to 3.5M)",
+      "Shift in primary customer acquisition strategy (agents to sellers/owners first)",
+      "New competitive positioning (price/product variety vs. tech/data)",
+      "Introduction of break-even point in financial projections"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:04.979Z"
+}

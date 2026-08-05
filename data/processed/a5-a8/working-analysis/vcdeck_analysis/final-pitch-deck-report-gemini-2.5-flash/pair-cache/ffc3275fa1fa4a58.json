@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15200,
+  "pair_key": "ffc3275fa1fa4a58",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded from 23 to 34 pages while maintaining a similar word count, indicating a less dense presentation. A8 introduced AI assistant support and personalization features to the solution, and notably shifted the 'financials_ask' section from detailing the financial model to outlining a comprehensive fundraising strategy. The 'traction' section, which previously contained a three-year roadmap, was removed in A8. Minor refinements were also made to the problem statement, business model, and team description.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded the problem statement by adding that 'Many small schools also lack sufficient teachers, exacerbating the problem.'",
+      "solution": "A8 enhanced the solution description to include suggesting lesson plan ideas, providing AI assistant support, and personalizing content for students with special needs. It also explicitly mentioned integration with tools like Canva and Google Classroom.",
+      "customer": "",
+      "market": "",
+      "business_model": "A8 clarified the freemium model by detailing 'limited tokens' for the free tier versus 'more advanced AI features and resources' for the premium tier, and explicitly mentioned customer acquisition channels.",
+      "traction": "The detailed three-year roadmap and strategy outlined in A5's traction section were removed, leaving this section empty in A8.",
+      "competition": "A8 explicitly framed the differentiation using a '2x2 matrix' and more clearly articulated Kru Buddy's position as an 'automatic/fast and online/offline solution' compared to competitors.",
+      "team": "A8 added that the team members have 'experience in hackathons and relevant technical fields.'",
+      "financials_ask": "A8 shifted its focus from detailing the financial model and TAM to outlining a comprehensive fundraising strategy, including grant applications, crowdfunding campaigns, and investor pitching."
+    },
+    "visual_change_summary": "A8 increased the total page count by 11 pages. While the word count remained stable, the deck saw a significant reduction in structured data visuals, with data tables, comparison matrices, and charts/graphs each decreasing by one or more. Conversely, A8 substantially increased the number of screenshots (from 7 to 12), photos (from 6 to 9), and decorative photos (from 1 to 3), and added one more diagram. The number of text box cards decreased sharply from 17 to 5, and despite the increase in direct imagery, the count of visual-heavy pages decreased while text-heavy pages significantly increased, suggesting a less dense, more text-focused layout across more pages.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "The 'traction' section key exists in A8 but its content is empty, indicating a deliberate removal of the roadmap details.",
+      "The 'financials_ask' section underwent a significant thematic shift from financial model details to fundraising strategy.",
+      "The increase in page count and text-heavy pages, alongside a decrease in visual-heavy pages, despite an increase in screenshots and photos, suggests a change in content density and layout strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:26.914Z"
+}

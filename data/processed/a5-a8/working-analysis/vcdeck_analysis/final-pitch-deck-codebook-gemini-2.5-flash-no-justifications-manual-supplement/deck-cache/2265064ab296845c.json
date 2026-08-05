@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33454,
+  "deck": {
+    "key": "2265064ab296845c",
+    "cohort": "4",
+    "team_id": "16",
+    "team_name": "GATI Team",
+    "version": "A8",
+    "file_title": "A8_016_GAT Team_102523.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_016_gat_team_102523_18s3pfeidhjkoadmbghdpmm--u_trudkx.pdf",
+    "page_count": "18",
+    "match_confidence": "low",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GATI",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GATI presents a Smart Farming solution for shrimp farmers in Thailand, addressing high mortality rates, disease, and financial losses. Their integrated system uses AI, Big Data, IoT, Cloud, and Chatbot technologies to monitor shrimp health, optimize farming conditions, and reduce costs. The company targets 26,607 shrimp farmers in Thailand, representing a 2,234 MB market, and plans to expand to Southeast Asia. GATI offers an integrated solution for 84,000 Baht, with additional fees for aftersales services and upgraded modules. The team comprises 5 members with diverse expertise, supported by honorary mentors and advisors, and seeks 1M USD in pre-seed funding for 15% equity.",
+    "section_summaries": {
+      "problem": "Shrimp farming faces high mortality rates due to chronic diseases, leading to significant profit loss and debt for farmers. Key issues include sudden death from diseases (EMS, YHD, WSD, WFS), slow growth, rising electricity and labor costs, untimely surveillance, and lack of expert consultation. Thailand's shrimp industry has declined from the world's No.1 exporter to No.6, with production decreasing and reliance on imports.",
+      "solution": "GATI offers a Smart Farming system integrated with AI, Big Data, IoT, Cloud, and Chatbot technologies. This solution helps farmers manage shrimp quality of life, adapt to environmental changes, and save energy. Benefits include faster growth, reduced mortality, increased profit, lower emissions, improved environment, and energy savings.",
+      "customer": "The primary target customers are 26,607 shrimp farmers in Thailand, with a specific focus on White leg shrimp farmers in the middle and eastern regions (Samut Prakan, Samut Sakron, Chachoengsao) as the beachhead market. These farmers suffer from chronic shrimp diseases, water quality issues, and high electricity costs, seeking disease detection, notification technologies, and cost reduction solutions.",
+      "market": "The total addressable market in Thailand is 26,607 shrimp farmers, representing a market size of 2,234 MB. GATI plans to seize areas in the middle part of Thailand within the first 3 years and cover all by the next 5 years, with future exploration into the SEA market.",
+      "business_model": "GATI charges 84,000 Baht for its integrated solution, which includes hardware and consultancy. Additional fees apply for aftersales services like consultation and separately upgraded modules. The growth plan involves forming the business and confirming the solution in 2023, focusing on farmers in central Thailand and partnerships by 2025, and covering all Thai farmers and exploring SEA by 2027.",
+      "traction": "GATI has developed a water quality monitoring prototype (9 in 1 WQM) as its MVP, which allows farmers to detect abnormalities. Early adopter feedback indicates strong interest in the technology, its energy-saving potential, and willingness to purchase once commercialized. The go-to-market strategy includes networking with shrimp associations, partnerships with corporates for technology development, and digital marketing via social media and online seminars.",
+      "competition": "GATI identifies no direct competitors in Thailand for its comprehensive Smart Farming solution. A competitor analysis matrix highlights GATI's advantages, including Deep Learning for AI Technology (Shrimp Health and FCR Management), Full Sensors for IoT Technology (Water Quality Sensor with automatic controls), Control With Data Loss Prevention, Chatbot Consultant, LINE Notify, and Warranty, which are largely absent in current 'Machine Learning' and 'Partial Sensors' solutions.",
+      "team": "The GATI team consists of 5 members: Dr. Sutthathip K. (CEO, Experienced Farmer), Chanawut Sawasdee (CMO, Startup Ecosystem Player), Suwit Sornprab (CIO, IT Innovation Management), Traipoap Hunthong (CTO, AI Technology Developer), and Sumita Nobnom (CFO, Financial Expert). They are supported by 4 honorary mentors and advisors, including presidents of shrimp farmers clubs and experts from academia and government.",
+      "financials_ask": "GATI aims to achieve pre-seed funding of 1M USD in 2024 in exchange for 15% equity from angel investors or VCs passionate about AgriTech. The funds will be used to develop AI and IoT technology, recruit technology specialists, expand marketing campaigns, and explore opportunities in various types of farming. The team plans to approach investors through networking, events, cold calls, and email."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 2,
+      "photo_count": 29,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 1,
+      "infographic_count": 3,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of shrimp farms, shrimp, and farmers, providing strong contextual evidence. Key visuals include an infographic detailing the shrimp industry challenge, a system diagram illustrating the Smart Farming solution's features, and a prototype screenshot of the water quality monitor. The team and mentor pages prominently display headshots, reinforcing credibility. The growth plan and solution benefits are presented as clear infographics.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos were counted for background images that did not convey specific product, customer, or team information. The competitor analysis was counted as a data table due to its structured row/column format, not a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:22.007Z"
+}

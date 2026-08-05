@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42724,
+  "deck": {
+    "key": "ad83eb056e8c8e30",
+    "cohort": "3",
+    "team_id": "63",
+    "team_name": "Athena",
+    "version": "A8",
+    "file_title": "A8_063_Athena_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_063_athena_102322_1k4dpjeeemov1uh0rpdtvrhlostz5akjy.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ATHENA",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3300,
+      "ocr_risk": "The OCR quality is high, with clear and accurate text extraction across all pages."
+    },
+    "deck_text_summary": "Athena is a learn-to-earn platform aiming to gamify corporate employee training, addressing issues like low motivation and lack of engagement. The solution involves game-based quizzes, leaderboards, and utility tokens for rewards, while providing HR with detailed employee insights. Athena targets large corporates in Thailand, specifically focusing on the food restaurant chain sector as its beachhead market. The market analysis highlights a growing e-learning industry. Revenue streams include commissions from content partners and subscription fees. The deck also outlines fundraising strategies and introduces the core team and advisors.",
+    "section_summaries": {
+      "problem": "Corporate employees exhibit low motivation and engagement in traditional trainings, leading to ineffective learning. HR departments struggle to track employee progress, analyze skills, and provide meaningful feedback, while existing incentives are often unappealing. Current learning management systems and training companies are criticized for lacking gamification and modern online content.",
+      "solution": "Athena offers a gamified learn-to-earn platform that enhances employee training through game-based quizzes, leaderboards, and healthy competitions. Employees earn Athena Coins (utility tokens) for successful performance, which can be redeemed for various rewards. For HR, the platform provides in-depth insights into employee strengths, weaknesses, and progress, alongside templates for creating engaging and interactive quizzes.",
+      "customer": "Athena targets large corporate clients with over 500 employees and 1 billion Thai Baht in revenue, as these companies are more likely to possess existing e-content suitable for integration. The initial beachhead market is identified as food restaurant chains in Thailand, chosen due to their need for consistent quality, lower employee training drive compared to other sectors, and existing team connections.",
+      "market": "The total addressable market (TAM) for corporate training in Thailand is estimated at THB 60 billion, with the serviceable available market (SAM) for Thailand's e-learning training industry at THB 25.7 billion. The serviceable obtainable market (SOM) for restaurant chains in Thailand is THB 1.17 billion. E-learning adoption in corporate training in Thailand surged from 15% in 2019 to 82% in 2022, reflecting a significant market trend, and the global corporate training market is projected to reach $487.3 billion by 2031.",
+      "business_model": "Athena's revenue model is based on two primary streams: commissions earned from content partners whose learning materials are utilized on the Athena platform, and subscription fees charged to client companies. Subscriptions can be semi-annual or annual, with pricing tiers adjusted according to the client company's size and number of employees.",
+      "traction": "",
+      "competition": "Key competitors include Conicle, SEAC, SkillLane, and FutureSkill. A competitive matrix positions Athena, alongside Conicle, as strong in both gamification and insight reporting. SEAC is noted for high insights but low gamification, while SkillLane and FutureSkill are depicted as low in both aspects.",
+      "team": "The core team consists of Justin K. (CEO, with HR and gamification experience), Supharat T. (COO, experienced in data analytics and social media marketing), Thatthep C. (CTO, skilled in 3D design and coding), and Kanyavee K. (UI/UX expert). The team is supported by mentors and advisors: Dr. Songsak (CEO at Genxas), Dr. Nuchanart (CEO at ESTC training), and Dr. Panjarat (Dean of DDI).",
+      "financials_ask": "The deck outlines fundraising strategies, including joining the ABLE Incubator for business development and funding opportunities, and seeking investments from angel investors. However, specific financial projections or a detailed funding ask amount are not provided."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 11,
+      "photo_count": 15,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 54,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous 3D character illustrations and product UI screenshots that demonstrate the gamified learning experience, interactive quizzes, leaderboards, reward redemption, avatar customization, and HR dashboards. Key quantitative visuals include a bubble chart for market sizing and a bar/line graph illustrating market trends in corporate training. A competitor matrix visually positions Athena against rivals, and photos of the team and mentors provide a personal connection.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Icon-text blocks were classified as text box cards rather than infographics, as they primarily present text with a single accompanying icon, aligning more closely with the definition of a bounded content card."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:39.186Z"
+}

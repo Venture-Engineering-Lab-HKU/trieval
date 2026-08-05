@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32877,
+  "deck": {
+    "key": "8d1b7f15d0756dd7",
+    "cohort": "4",
+    "team_id": "39",
+    "team_name": "Plant Origin",
+    "version": "A5",
+    "file_title": "A5_039_PlantOrigin_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_039_plantorigin_100823_1d6zjfid1ljwjro68b60ia-hbstbnra7u.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Plant Origin",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Plant Origin presents EXX, an egg alternative made from rice bran protein. The deck highlights problems with traditional eggs like health risks, contamination, resource intensity, and supply chain disruptions. EXX offers a sustainable solution with less water, land, and CO2, providing 5g protein per serving, low cholesterol, and no major allergens. The core technology involves precise hydrolysis of rice bran protein. The company targets B2B food manufacturers and HoReCa, with a market share projection and a 1-year roadmap for production scaling. The team includes a CEO, CMO, CTO, Export Director, CFO, and R&D lead.",
+    "section_summaries": {
+      "problem": "Traditional eggs pose health risks (heart disease, salmonella, antibiotics), environmental burdens (high water, land, CO2 footprint), and supply chain vulnerabilities (avian flu, war, extreme weather).",
+      "solution": "EXX is a vegan egg alternative from rice bran protein, offering 5g protein/serving, low cholesterol/saturated fat, no bacterial contamination, and free from 14 major allergens. It significantly reduces water, land, and CO2 usage compared to traditional eggs. The core technology involves precise hydrolysis of rice bran protein to create peptides for faster absorption.",
+      "customer": "",
+      "market": "The global egg market is valued at $200Bn, with Southeast Asia at $10Bn. Plant Origin aims for a $200M share within this market.",
+      "business_model": "The go-to-market strategy is B2B, offering EXX in bulk to food manufacturers and HoReCa. They are collaborating with Ajinomoto and Thai Union for customization.",
+      "traction": "EXX has been taste-tested and approved by experts from companies like Thai Union, Nestle, Givaudan, and Buhler. A 1-year roadmap outlines production scaling from 300 kg/month to 3000 kg/month, focusing on full egg replacement, batter viscosity, structure retention, thickening, aeration, elasticity, and stability.",
+      "competition": "",
+      "team": "The team includes Pasakorn Niratbhand (CEO), Patarachet Soodsaguan (CMO), Akkasit Jongjareonrak (CTO), Panu Srisawasdi (Export Director), Sayan Wairangkoon (CFO), and Pawitra Inthanin (R&D). Their core technology is patented and developed by their CTO from CMU, tested at 500L and scalable up to 200K L.",
+      "financials_ask": "Financial projections show sales growing from US$308,960 in 2024 to US$8,428,856 in 2028, with net profit turning positive and growing from US$799,917 in 2025 to US$6,667,482 in 2028."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 5,
+      "screenshot_count": 0,
+      "photo_count": 26,
+      "decorative_photo_count": 17,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 18,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product photos of EXX omelettes and baking mixes, alongside images illustrating the problems with traditional eggs and the rice bran protein extraction process. Infographics with icons are used to highlight problems, solutions, and unique properties. The team section includes headshots and a photo of the team in a lab setting. Financials are presented with a bar chart and a data table.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The rice field background image was counted as a decorative photo on each page it appeared."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:21:37.382Z"
+}

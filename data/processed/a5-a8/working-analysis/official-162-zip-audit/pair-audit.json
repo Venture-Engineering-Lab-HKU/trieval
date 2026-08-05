@@ -1,0 +1,3113 @@
+{
+  "pairs": [
+    {
+      "rosterIndex": 1,
+      "cohort": 1,
+      "teamId": "3",
+      "teamName": "Davoy Tech",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_003_Davoy Tech_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_003_Davoy Tech_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 2,
+      "cohort": 1,
+      "teamId": "4",
+      "teamName": "DC Globe",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_004_DC Globe-FYNSPACE_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_004_DC Globe_A8.pdf"
+      ],
+      "a5PageCounts": [
+        29
+      ],
+      "a8PageCounts": [
+        33
+      ]
+    },
+    {
+      "rosterIndex": 3,
+      "cohort": 1,
+      "teamId": "5",
+      "teamName": "DeepInvest",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_005_DeepInvest_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_005_DeepInvest_A8.pdf"
+      ],
+      "a5PageCounts": [
+        21
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 4,
+      "cohort": 1,
+      "teamId": "6",
+      "teamName": "Design XP",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_006_Design XP_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_006_Design XP_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        23
+      ]
+    },
+    {
+      "rosterIndex": 5,
+      "cohort": 1,
+      "teamId": "8",
+      "teamName": "Edsy",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_008_EDSY_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_008_Edsy_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 6,
+      "cohort": 1,
+      "teamId": "9",
+      "teamName": "Envichain",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_009_Envichain_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_009_Envichain_A8.pdf"
+      ],
+      "a5PageCounts": [
+        11
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 7,
+      "cohort": 1,
+      "teamId": "11",
+      "teamName": "Goconnext",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_011_Goconnext_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_011_Goconnext_A8.pdf"
+      ],
+      "a5PageCounts": [
+        74
+      ],
+      "a8PageCounts": [
+        131
+      ]
+    },
+    {
+      "rosterIndex": 8,
+      "cohort": 1,
+      "teamId": "12",
+      "teamName": "GSF Robotics & AI",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_012_GSF Robotics & AI_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_012_GSF Robotics & AI_A8.pdf"
+      ],
+      "a5PageCounts": [
+        40
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 9,
+      "cohort": 1,
+      "teamId": "13",
+      "teamName": "Hangles",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_013_Hangles_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_013_Hangles_A8.pdf"
+      ],
+      "a5PageCounts": [
+        25
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 10,
+      "cohort": 1,
+      "teamId": "15",
+      "teamName": "HIGHSKILL",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_015_HIGHSKILL_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_015_HIGHSKILL_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        27
+      ]
+    },
+    {
+      "rosterIndex": 11,
+      "cohort": 1,
+      "teamId": "17",
+      "teamName": "JaitaladCoLtd",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_017_JaitaladCoLtd_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_017_JaitaladCoLtd_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        32
+      ]
+    },
+    {
+      "rosterIndex": 12,
+      "cohort": 1,
+      "teamId": "18",
+      "teamName": "Kaspy",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_018_Kaspy_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_018_Kaspy_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        103
+      ]
+    },
+    {
+      "rosterIndex": 13,
+      "cohort": 1,
+      "teamId": "19",
+      "teamName": "Keenary",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_019_Keenary_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_019_Keenary_A8.pdf"
+      ],
+      "a5PageCounts": [
+        7
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 14,
+      "cohort": 1,
+      "teamId": "21",
+      "teamName": "Lenkila",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_021_Lenkila_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_021_Lenkila_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 15,
+      "cohort": 1,
+      "teamId": "23",
+      "teamName": "LUMOS",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_023_LUMOS_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_023_LUMOS_A8.pdf"
+      ],
+      "a5PageCounts": [
+        5
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 16,
+      "cohort": 1,
+      "teamId": "24",
+      "teamName": "Mammon",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_024_Mammon_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_024_Mammon_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 17,
+      "cohort": 1,
+      "teamId": "25",
+      "teamName": "MarvelousStudio",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_025_MarvelousStudio_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_025_MarvelousStudio_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 18,
+      "cohort": 1,
+      "teamId": "27",
+      "teamName": "Myclass.me",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_027_Myclass.me_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_027_Myclass.me_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        5
+      ]
+    },
+    {
+      "rosterIndex": 19,
+      "cohort": 1,
+      "teamId": "28",
+      "teamName": "Nabsolute",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_028_Nabsolute_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_028_Nabsolute_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        29
+      ]
+    },
+    {
+      "rosterIndex": 20,
+      "cohort": 1,
+      "teamId": "29",
+      "teamName": "Painted mind",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_029_Painted mind_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_029_painted mind_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 21,
+      "cohort": 1,
+      "teamId": "33",
+      "teamName": "PlanIT",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_033_PlanIT_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_033_PlanIT_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 22,
+      "cohort": 1,
+      "teamId": "34",
+      "teamName": "PRIMO",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_034_PRIMO_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_034_PRIMO_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        16
+      ]
+    },
+    {
+      "rosterIndex": 23,
+      "cohort": 1,
+      "teamId": "35",
+      "teamName": "PUKA",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_035_Puka_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_035_Puka _A8.pdf"
+      ],
+      "a5PageCounts": [
+        30
+      ],
+      "a8PageCounts": [
+        35
+      ]
+    },
+    {
+      "rosterIndex": 24,
+      "cohort": 1,
+      "teamId": "36",
+      "teamName": "Q-Chang",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_036_Q-Chang_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_036_Q-Chang_A8.pdf"
+      ],
+      "a5PageCounts": [
+        11
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 25,
+      "cohort": 1,
+      "teamId": "39",
+      "teamName": "SnapPink",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_039_SnapPink_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_039_SnapPink_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        10
+      ]
+    },
+    {
+      "rosterIndex": 26,
+      "cohort": 1,
+      "teamId": "40",
+      "teamName": "STUDATA",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_040_STUDATA_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_040_STUDATA_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        10
+      ]
+    },
+    {
+      "rosterIndex": 27,
+      "cohort": 1,
+      "teamId": "41",
+      "teamName": "Studie",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_041_Studie_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_041_Studie_A8.pdf"
+      ],
+      "a5PageCounts": [
+        1
+      ],
+      "a8PageCounts": [
+        9
+      ]
+    },
+    {
+      "rosterIndex": 28,
+      "cohort": 1,
+      "teamId": "42",
+      "teamName": "TheOmelet",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_042_TheOmelet_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_042_TheOmelet_A8.pdf"
+      ],
+      "a5PageCounts": [
+        44
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 29,
+      "cohort": 1,
+      "teamId": "43",
+      "teamName": "THE WISE EDUCATION",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_043_THE WISE EDUCATION_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_043_The WISE Education_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 30,
+      "cohort": 1,
+      "teamId": "44",
+      "teamName": "Tistek",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_044_TISTEK_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_044_TISTEK_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 31,
+      "cohort": 1,
+      "teamId": "46",
+      "teamName": "WangDataMarket",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_046_WangDataMarket_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_046_WangDataMarket_A8.pdf"
+      ],
+      "a5PageCounts": [
+        35
+      ],
+      "a8PageCounts": [
+        42
+      ]
+    },
+    {
+      "rosterIndex": 32,
+      "cohort": 1,
+      "teamId": "48",
+      "teamName": "Wellfine Tech",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_048_Wellfine Tech_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_048_Wellfine Tech_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 33,
+      "cohort": 1,
+      "teamId": "49",
+      "teamName": "Whaleness application",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_049_Whaleness Application_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_049_Whaleness Application_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 34,
+      "cohort": 1,
+      "teamId": "50",
+      "teamName": "Yhudee",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_050_Yhudee_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_050_Yhudee_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        26
+      ]
+    },
+    {
+      "rosterIndex": 35,
+      "cohort": 1,
+      "teamId": "51",
+      "teamName": "YooHoo",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_051_YooHoo_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_051_YooHoo_A8.pptx.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 36,
+      "cohort": 1,
+      "teamId": "56",
+      "teamName": "Lukthamdai",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_056_Lukthamdai_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_056_LukThamDai_A8.pdf"
+      ],
+      "a5PageCounts": [
+        2
+      ],
+      "a8PageCounts": [
+        36
+      ]
+    },
+    {
+      "rosterIndex": 37,
+      "cohort": 1,
+      "teamId": "",
+      "teamName": "Nith",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_Nith_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_NITH_A8.pdf"
+      ],
+      "a5PageCounts": [
+        11
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 38,
+      "cohort": 1,
+      "teamId": "",
+      "teamName": "Thailand Freelance",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_THAILAND FREELANCE_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_Thailand freelance_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 39,
+      "cohort": 1,
+      "teamId": "",
+      "teamName": "TidTor Platform",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 1 - week 5/C1_TidTor Platform_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 1 - week 8/C1_TidTor Platform_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 40,
+      "cohort": 2,
+      "teamId": "1",
+      "teamName": "21Lab",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_001_21Lab_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_001_21Lab_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 41,
+      "cohort": 2,
+      "teamId": "2",
+      "teamName": "ABBY",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_002_ABBY_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_002_ABBY_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 42,
+      "cohort": 2,
+      "teamId": "6",
+      "teamName": "BA BA BEARS",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_006_Ba Ba Bears_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_006_Ba ba bears_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 43,
+      "cohort": 2,
+      "teamId": "9",
+      "teamName": "Bidable - AIS Product Team",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_009_Bidable_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_009_Bidable_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 44,
+      "cohort": 2,
+      "teamId": "16",
+      "teamName": "Digital4Peace",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_016_Digital4Peace_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_016_Digital4Peace_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        17
+      ]
+    },
+    {
+      "rosterIndex": 45,
+      "cohort": 2,
+      "teamId": "19",
+      "teamName": "Fika & Sustainabilitie",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_019_Fika & Sustainabilitie_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_019_Fika & Sustainabilitie_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 46,
+      "cohort": 2,
+      "teamId": "20",
+      "teamName": "Food Busters",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_020_Food Busters_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_020_Food Busters_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 47,
+      "cohort": 2,
+      "teamId": "21",
+      "teamName": "GIFTINY",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_021_GIFTINY_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_021_GIFTINY_A8.pdf"
+      ],
+      "a5PageCounts": [
+        3
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 48,
+      "cohort": 2,
+      "teamId": "25",
+      "teamName": "InDistinct",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_025_InDistinct_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_025_InDistinct_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        41
+      ]
+    },
+    {
+      "rosterIndex": 49,
+      "cohort": 2,
+      "teamId": "28",
+      "teamName": "Last Words",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_028_Last Words_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_028_Last Words_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 50,
+      "cohort": 2,
+      "teamId": "29",
+      "teamName": "LUNAR",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_029_LUNAR_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_029_LUNAR_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 51,
+      "cohort": 2,
+      "teamId": "30",
+      "teamName": "MERGE",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_030_MERGE_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_030_MERGE_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 52,
+      "cohort": 2,
+      "teamId": "33",
+      "teamName": "nicetynine",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_033_nicetynine_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_033_Nicetynine_A8.pdf"
+      ],
+      "a5PageCounts": [
+        35
+      ],
+      "a8PageCounts": [
+        42
+      ]
+    },
+    {
+      "rosterIndex": 53,
+      "cohort": 2,
+      "teamId": "38",
+      "teamName": "Pingkaii",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_038_Pingkaii_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_038_Pingkaii_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        17
+      ]
+    },
+    {
+      "rosterIndex": 54,
+      "cohort": 2,
+      "teamId": "39",
+      "teamName": "PuifAI",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_039_PuifAI_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_039_PuifAI_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 55,
+      "cohort": 2,
+      "teamId": "41",
+      "teamName": "Quadoptical",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_041_Quadoptical_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_041_Quadoptical_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        11
+      ]
+    },
+    {
+      "rosterIndex": 56,
+      "cohort": 2,
+      "teamId": "42",
+      "teamName": "Rapiddle",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_042_Rapiddle_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_042_Rapiddle_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 57,
+      "cohort": 2,
+      "teamId": "43",
+      "teamName": "Room 32",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_043_Room 32_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_043_Room 32_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 58,
+      "cohort": 2,
+      "teamId": "44",
+      "teamName": "SOPet",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_044_SOPet_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_044_SOPet_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        35
+      ]
+    },
+    {
+      "rosterIndex": 59,
+      "cohort": 2,
+      "teamId": "46",
+      "teamName": "Team Success",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_046_Team Success_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_046_Team Success_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 60,
+      "cohort": 2,
+      "teamId": "51",
+      "teamName": "Uprank",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_051_Uprank_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_051_Uprank_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 61,
+      "cohort": 2,
+      "teamId": "53",
+      "teamName": "VRMed",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_053_VRMed_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_053_VRMed_A8.pdf"
+      ],
+      "a5PageCounts": [
+        26
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 62,
+      "cohort": 2,
+      "teamId": "55",
+      "teamName": "Wang",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_055_Wang_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_055_Wang_A8.pdf"
+      ],
+      "a5PageCounts": [
+        4
+      ],
+      "a8PageCounts": [
+        29
+      ]
+    },
+    {
+      "rosterIndex": 63,
+      "cohort": 2,
+      "teamId": "58",
+      "teamName": "Monoceros",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_058_Monoceros_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_058_Monoceros_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        10
+      ]
+    },
+    {
+      "rosterIndex": 64,
+      "cohort": 2,
+      "teamId": "60",
+      "teamName": "Aunjai IoT (อุ่นใจ IoT)",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_060_Aunjai IoT_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_060_AunJai IoT_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 65,
+      "cohort": 2,
+      "teamId": "61",
+      "teamName": "@WISE",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 2 - week 5 /C2_061_@WISE_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 2 - week 8/C2_061_@WISE_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 66,
+      "cohort": 3,
+      "teamId": "1",
+      "teamName": "Advisable",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_001_Advisable_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_001_Advisable_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 67,
+      "cohort": 3,
+      "teamId": "2",
+      "teamName": "BACCOM",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_002_BACCOM_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_002_BACCOM_A8.pdf"
+      ],
+      "a5PageCounts": [
+        33
+      ],
+      "a8PageCounts": [
+        38
+      ]
+    },
+    {
+      "rosterIndex": 68,
+      "cohort": 3,
+      "teamId": "3",
+      "teamName": "BeautyBestFriends",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_003_BeautyBestFriends_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_003_BeautyBestFriends_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 69,
+      "cohort": 3,
+      "teamId": "4",
+      "teamName": "Botio.io",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_004_Botio.io_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_004_Botio.io_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        16
+      ]
+    },
+    {
+      "rosterIndex": 70,
+      "cohort": 3,
+      "teamId": "6",
+      "teamName": "Cleartoo",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_006_Cleartoo_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_006_Cleartoo_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 71,
+      "cohort": 3,
+      "teamId": "7",
+      "teamName": "Decarb",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_007_Decarb_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_007_Decarb_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        23
+      ]
+    },
+    {
+      "rosterIndex": 72,
+      "cohort": 3,
+      "teamId": "8",
+      "teamName": "Digix",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_008_Digix_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_008_Digix_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        25
+      ]
+    },
+    {
+      "rosterIndex": 73,
+      "cohort": 3,
+      "teamId": "10",
+      "teamName": "Ecolotech",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_010_Ecolotech_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_010_Ecolotech_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 74,
+      "cohort": 3,
+      "teamId": "11",
+      "teamName": "Energy of Thing",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_011_Energy Of Thing_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_011_Energy of Thing_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        9
+      ]
+    },
+    {
+      "rosterIndex": 75,
+      "cohort": 3,
+      "teamId": "13",
+      "teamName": "EVO (M.A.A.S TEC)",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_013_EVO (M.A.A.S TEC)_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_013_EVO (M.A.A.S TEC)_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 76,
+      "cohort": 3,
+      "teamId": "14",
+      "teamName": "Finddive",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_014_Finddive_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_014_Finddive_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 77,
+      "cohort": 3,
+      "teamId": "15",
+      "teamName": "FitSloth",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_015_FitSloth_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_015_FitSloth_A8.pdf"
+      ],
+      "a5PageCounts": [
+        26
+      ],
+      "a8PageCounts": [
+        28
+      ]
+    },
+    {
+      "rosterIndex": 78,
+      "cohort": 3,
+      "teamId": "16",
+      "teamName": "FlowAccount - Mobile POS",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_016_FlowAccount - Mobile POS_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_016_FlowAccount_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 79,
+      "cohort": 3,
+      "teamId": "17",
+      "teamName": "FoodDee Delivery and Booking",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_017_FoodDee Delivery and Booking_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_017_FoodDee Delivery and Booking_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 80,
+      "cohort": 3,
+      "teamId": "18",
+      "teamName": "Gaorai",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_018_Gaorai_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_018_Gaorai_A8.pdf"
+      ],
+      "a5PageCounts": [
+        24
+      ],
+      "a8PageCounts": [
+        33
+      ]
+    },
+    {
+      "rosterIndex": 81,
+      "cohort": 3,
+      "teamId": "20",
+      "teamName": "GoTrekking",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_020_GoTrekking_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_020_GoTrekking_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        17
+      ]
+    },
+    {
+      "rosterIndex": 82,
+      "cohort": 3,
+      "teamId": "22",
+      "teamName": "HealthTAG",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_022_HealthTAG_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_022_Healthtag_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        28
+      ]
+    },
+    {
+      "rosterIndex": 83,
+      "cohort": 3,
+      "teamId": "23",
+      "teamName": "Homie More",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_023_Homie More_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_023_Homie more_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 84,
+      "cohort": 3,
+      "teamId": "24",
+      "teamName": "iFaem",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_024_iFaem_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_024_iFaem_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 85,
+      "cohort": 3,
+      "teamId": "25",
+      "teamName": "Iflowtech",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_025_iFlowtech_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_025_iFlowtech_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 86,
+      "cohort": 3,
+      "teamId": "28",
+      "teamName": "Joy Ride Thailand",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_028_Joy Ride Thailand_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_028_Joy Ride Thailand_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        10
+      ]
+    },
+    {
+      "rosterIndex": 87,
+      "cohort": 3,
+      "teamId": "29",
+      "teamName": "Keramos Technology",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_029_Keramos Technology_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_029_Keramos Technology_A8.pdf"
+      ],
+      "a5PageCounts": [
+        25
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 88,
+      "cohort": 3,
+      "teamId": "30",
+      "teamName": "LEET CARBON",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_030_LEET CARBON_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_030_LEET CARBON_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 89,
+      "cohort": 3,
+      "teamId": "31",
+      "teamName": "LikeLaw",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_031_Likelaw_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_031_LikeLaw_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        11
+      ]
+    },
+    {
+      "rosterIndex": 90,
+      "cohort": 3,
+      "teamId": "32",
+      "teamName": "LocoPack",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_032_LocoPack_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_032_LocoPack_A8.pdf"
+      ],
+      "a5PageCounts": [
+        8
+      ],
+      "a8PageCounts": [
+        15
+      ]
+    },
+    {
+      "rosterIndex": 91,
+      "cohort": 3,
+      "teamId": "33",
+      "teamName": "Mooz",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_033_Mooz_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_033_Mooz_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        23
+      ]
+    },
+    {
+      "rosterIndex": 92,
+      "cohort": 3,
+      "teamId": "34",
+      "teamName": "Nextate Technology",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_034_Nextate Technology_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_034_Nextate Technology_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        35
+      ]
+    },
+    {
+      "rosterIndex": 93,
+      "cohort": 3,
+      "teamId": "35",
+      "teamName": "Oho Chat",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_035_Oho Chat_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_035_Oho Chat_A8.pdf"
+      ],
+      "a5PageCounts": [
+        23
+      ],
+      "a8PageCounts": [
+        62
+      ]
+    },
+    {
+      "rosterIndex": 94,
+      "cohort": 3,
+      "teamId": "36",
+      "teamName": "OLDK",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_036_OLDK_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_036_OLDK_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        25
+      ]
+    },
+    {
+      "rosterIndex": 95,
+      "cohort": 3,
+      "teamId": "39",
+      "teamName": "Pacific 5",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_039_Pacific 5_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_039_Pacific 5_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 96,
+      "cohort": 3,
+      "teamId": "40",
+      "teamName": "PetPaw",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_040_PetPaw_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_040_PetPaw_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        25
+      ]
+    },
+    {
+      "rosterIndex": 97,
+      "cohort": 3,
+      "teamId": "45",
+      "teamName": "ROLLBOX TEAM",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_045_ROLLBOX TEAM_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_045_ROLLBOX TEAM_A8.pdf"
+      ],
+      "a5PageCounts": [
+        6
+      ],
+      "a8PageCounts": [
+        75
+      ]
+    },
+    {
+      "rosterIndex": 98,
+      "cohort": 3,
+      "teamId": "47",
+      "teamName": "Songholder",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_047_songholder_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_047_Songholder_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        3
+      ]
+    },
+    {
+      "rosterIndex": 99,
+      "cohort": 3,
+      "teamId": "49",
+      "teamName": "SwagOn",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_049_SwagOn_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_049_SwagOn_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 100,
+      "cohort": 3,
+      "teamId": "50",
+      "teamName": "Swoop Buddy",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_050_Swoop Buddy_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_050_Swoop Buddy_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 101,
+      "cohort": 3,
+      "teamId": "51",
+      "teamName": "Talk to PEACH",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_051_Talk to PEACH_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_051_Talk to PEACH_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 102,
+      "cohort": 3,
+      "teamId": "52",
+      "teamName": "ThaiHand Massage",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_052_ThaiHand Massage_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_052_ThaiHand Massage_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 103,
+      "cohort": 3,
+      "teamId": "54",
+      "teamName": "The KPI Plus",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_054_The KPI Plus_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_054_The KPI Plus_A8.pdf"
+      ],
+      "a5PageCounts": [
+        9
+      ],
+      "a8PageCounts": [
+        10
+      ]
+    },
+    {
+      "rosterIndex": 104,
+      "cohort": 3,
+      "teamId": "55",
+      "teamName": "Unizorn",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_055_Unizorn_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_055_Unizorn_A8.pdf"
+      ],
+      "a5PageCounts": [
+        21
+      ],
+      "a8PageCounts": [
+        26
+      ]
+    },
+    {
+      "rosterIndex": 105,
+      "cohort": 3,
+      "teamId": "56",
+      "teamName": "Volutist",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_056_Volutist_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_056_Volutist_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 106,
+      "cohort": 3,
+      "teamId": "57",
+      "teamName": "Vulcan Coalition",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_057_Vulcan Coalition_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_057_Vulcan Coalition_A8.pdf"
+      ],
+      "a5PageCounts": [
+        22
+      ],
+      "a8PageCounts": [
+        27
+      ]
+    },
+    {
+      "rosterIndex": 107,
+      "cohort": 3,
+      "teamId": "58",
+      "teamName": "Wolf Spirit",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_058_Wolf Spirit_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_058_Wolf Spirit_A8.pdf"
+      ],
+      "a5PageCounts": [
+        25
+      ],
+      "a8PageCounts": [
+        37
+      ]
+    },
+    {
+      "rosterIndex": 108,
+      "cohort": 3,
+      "teamId": "59",
+      "teamName": "Work@",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_059_Work@_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_059_WORK@_A8.pdf"
+      ],
+      "a5PageCounts": [
+        7
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 109,
+      "cohort": 3,
+      "teamId": "60",
+      "teamName": "Yakya™ (แยะหยะ) by Smart Environment",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_060_Yakya_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_060_Yakya_A8.pdf"
+      ],
+      "a5PageCounts": [
+        22
+      ],
+      "a8PageCounts": [
+        63
+      ]
+    },
+    {
+      "rosterIndex": 110,
+      "cohort": 3,
+      "teamId": "61",
+      "teamName": "Young In Heart",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_061_Young In Heart_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_061_Young In Heart_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 111,
+      "cohort": 3,
+      "teamId": "63",
+      "teamName": "Athena",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_063_Athena_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_063_Athena_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 112,
+      "cohort": 3,
+      "teamId": "64",
+      "teamName": "Avalon",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_064_Avalon_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_064_Avalon_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 113,
+      "cohort": 3,
+      "teamId": "65",
+      "teamName": "EV",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 3 - week 5/C3_065_EV_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 3 - week 8/C3_065_EV_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        16
+      ]
+    },
+    {
+      "rosterIndex": 114,
+      "cohort": 4,
+      "teamId": "1",
+      "teamName": "Aden",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_001_Aden_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_001_ADEN_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        17
+      ]
+    },
+    {
+      "rosterIndex": 115,
+      "cohort": 4,
+      "teamId": "2",
+      "teamName": "ArokaGO",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_002_ArokaGO_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_002_5-min Pitching for ArokaGO Platform_A8.pdf",
+        "cohort 4 - week 8/C4_002_ArokaGO_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        1,
+        26
+      ]
+    },
+    {
+      "rosterIndex": 116,
+      "cohort": 4,
+      "teamId": "3",
+      "teamName": "Artmosphere",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_003_Artmosphere_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_003_Artmosphere_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 117,
+      "cohort": 4,
+      "teamId": "4",
+      "teamName": "ATELO",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_004_Atelo_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_004_Atelo_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 118,
+      "cohort": 4,
+      "teamId": "5",
+      "teamName": "Berry",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_005_Berry_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_005_Berry_A8.pdf"
+      ],
+      "a5PageCounts": [
+        26
+      ],
+      "a8PageCounts": [
+        23
+      ]
+    },
+    {
+      "rosterIndex": 119,
+      "cohort": 4,
+      "teamId": "6",
+      "teamName": "Bio ink Co.,Ltd.",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_006_Bio ink Co.,Ltd._A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_006_Bio ink Co., Ltd._A8.pdf",
+        "cohort 4 - week 8/C4_006_Bio ink Co.,Ltd._A8ppt.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        24,
+        18
+      ]
+    },
+    {
+      "rosterIndex": 120,
+      "cohort": 4,
+      "teamId": "7",
+      "teamName": "BKK Management Group",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_007_BKK Management Group_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_007_BKK Management Group_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        23
+      ]
+    },
+    {
+      "rosterIndex": 121,
+      "cohort": 4,
+      "teamId": "8",
+      "teamName": "Blue Oak",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_008_Blue Oak_A5 v2.0.pdf",
+        "cohort 4 - week 5/C4_008_Blue Oak_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_008_Blue Oak_A8.pdf"
+      ],
+      "a5PageCounts": [
+        22,
+        1
+      ],
+      "a8PageCounts": [
+        25
+      ]
+    },
+    {
+      "rosterIndex": 122,
+      "cohort": 4,
+      "teamId": "9",
+      "teamName": "CERT+",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_009_CERT+_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_009_CERT+_A8.pdf"
+      ],
+      "a5PageCounts": [
+        11
+      ],
+      "a8PageCounts": [
+        11
+      ]
+    },
+    {
+      "rosterIndex": 123,
+      "cohort": 4,
+      "teamId": "11",
+      "teamName": "Eyequila",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_011_Eyequila_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_011_Eyequila_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 124,
+      "cohort": 4,
+      "teamId": "12",
+      "teamName": "Favpo",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_012_Favpo_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_012_Favpo_A8.pdf"
+      ],
+      "a5PageCounts": [
+        20
+      ],
+      "a8PageCounts": [
+        25
+      ]
+    },
+    {
+      "rosterIndex": 125,
+      "cohort": 4,
+      "teamId": "14",
+      "teamName": "FutureFund",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_014_Futurefund_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_014_Futurefund_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 126,
+      "cohort": 4,
+      "teamId": "15",
+      "teamName": "Fuzik Connex",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_015_Fuzik Connex_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_015_Fuzik Connex_A8.pdf"
+      ],
+      "a5PageCounts": [
+        52
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 127,
+      "cohort": 4,
+      "teamId": "16",
+      "teamName": "GATI Team",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_016_GATI Team_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_016_GATI Team_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        18
+      ]
+    },
+    {
+      "rosterIndex": 128,
+      "cohort": 4,
+      "teamId": "17",
+      "teamName": "Geerang",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_017_Geerang_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_017_Geerang_A8.pdf",
+        "cohort 4 - week 8/C4_017_Geerang_A8(1).pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        1,
+        15
+      ]
+    },
+    {
+      "rosterIndex": 129,
+      "cohort": 4,
+      "teamId": "18",
+      "teamName": "Global R&D",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_018_Global R&D_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_018_Global R&D_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        95
+      ]
+    },
+    {
+      "rosterIndex": 130,
+      "cohort": 4,
+      "teamId": "19",
+      "teamName": "Greennex",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_019_Greennex_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_019_Greennex_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        22
+      ]
+    },
+    {
+      "rosterIndex": 131,
+      "cohort": 4,
+      "teamId": "21",
+      "teamName": "HEKA (ThaiFit)",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_021_HEKA (ThaiFit)_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_021_HEKA (ThaiFit)_A8.pdf",
+        "cohort 4 - week 8/C4_021_HEKA (ThaiFit)_A8(Pitching video).pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        11,
+        1
+      ]
+    },
+    {
+      "rosterIndex": 132,
+      "cohort": 4,
+      "teamId": "23",
+      "teamName": "Hospify",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_023_Hospify_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_023_Hospify_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        29
+      ]
+    },
+    {
+      "rosterIndex": 133,
+      "cohort": 4,
+      "teamId": "24",
+      "teamName": "Jaifull by NEXEP Health Solutions",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_024_Jaifull by NEXEP Health Solutions_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_024_Jaifull by NEXEP Health Solutions_A8.pdf",
+        "cohort 4 - week 8/C4_024_Jaifull_A8(Video).pdf"
+      ],
+      "a5PageCounts": [
+        33
+      ],
+      "a8PageCounts": [
+        41,
+        1
+      ]
+    },
+    {
+      "rosterIndex": 134,
+      "cohort": 4,
+      "teamId": "26",
+      "teamName": "Kaona application",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_026 _Kaona application_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_026_Kaona application_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        20
+      ]
+    },
+    {
+      "rosterIndex": 135,
+      "cohort": 4,
+      "teamId": "27",
+      "teamName": "Keen Profile",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_027_Keen Profile (Thailand) Co.,Ltd._A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_027_Keen Profile (Thailand) Co.,Ltd._A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        24
+      ]
+    },
+    {
+      "rosterIndex": 136,
+      "cohort": 4,
+      "teamId": "28",
+      "teamName": "Link Together",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_028_Link Together_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_028_Link Together_A8.pdf"
+      ],
+      "a5PageCounts": [
+        23
+      ],
+      "a8PageCounts": [
+        34
+      ]
+    },
+    {
+      "rosterIndex": 137,
+      "cohort": 4,
+      "teamId": "29",
+      "teamName": "Meya",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_029_Meya_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_029_Meya_A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 138,
+      "cohort": 4,
+      "teamId": "30",
+      "teamName": "Modgut",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_030_Modgut VDO_A5.pdf",
+        "cohort 4 - week 5/C4_030_modgut_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_030_Modgut_A8.pdf"
+      ],
+      "a5PageCounts": [
+        1,
+        13
+      ],
+      "a8PageCounts": [
+        16
+      ]
+    },
+    {
+      "rosterIndex": 139,
+      "cohort": 4,
+      "teamId": "31",
+      "teamName": "MorOnline",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_031_MorOnline_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_031_MorOnline_A8.pdf"
+      ],
+      "a5PageCounts": [
+        33
+      ],
+      "a8PageCounts": [
+        33
+      ]
+    },
+    {
+      "rosterIndex": 140,
+      "cohort": 4,
+      "teamId": "34",
+      "teamName": "Orderkub",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_034_ORDERKUB_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_034_ORDERKUB_A8.pdf"
+      ],
+      "a5PageCounts": [
+        10
+      ],
+      "a8PageCounts": [
+        32
+      ]
+    },
+    {
+      "rosterIndex": 141,
+      "cohort": 4,
+      "teamId": "35",
+      "teamName": "OsseoLabs",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_035_OsseoLabs_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_035_OsseoLabs_A8.pdf"
+      ],
+      "a5PageCounts": [
+        16
+      ],
+      "a8PageCounts": [
+        27
+      ]
+    },
+    {
+      "rosterIndex": 142,
+      "cohort": 4,
+      "teamId": "36",
+      "teamName": "PAC MAN",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_036_PAC MAN_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_036_PAC MAN_A8.pdf"
+      ],
+      "a5PageCounts": [
+        27
+      ],
+      "a8PageCounts": [
+        30
+      ]
+    },
+    {
+      "rosterIndex": 143,
+      "cohort": 4,
+      "teamId": "37",
+      "teamName": "PairCare",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_037_PairCare_A5 (Pitch deck).pdf",
+        "cohort 4 - week 5/C4_037_PairCare_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_037_PairCare_A8 (2).pdf",
+        "cohort 4 - week 8/C4_037_PairCare_A8.pdf"
+      ],
+      "a5PageCounts": [
+        25,
+        1
+      ],
+      "a8PageCounts": [
+        25,
+        26
+      ]
+    },
+    {
+      "rosterIndex": 144,
+      "cohort": 4,
+      "teamId": "38",
+      "teamName": "Planet C",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_038_Planet C_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_038_Planet C_A8 V2.pdf",
+        "cohort 4 - week 8/C4_038_Planet C_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        24,
+        1
+      ]
+    },
+    {
+      "rosterIndex": 145,
+      "cohort": 4,
+      "teamId": "39",
+      "teamName": "Plant Origin",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_039_Plant Origin_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_039_Plant Origin_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 146,
+      "cohort": 4,
+      "teamId": "40",
+      "teamName": "PolarBear100X",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_040_PolarBear100X_A5.pdf",
+        "cohort 4 - week 5/C4_040_PolarBear100X_A5(1).pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_040_PolarBear100X_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15,
+        15
+      ],
+      "a8PageCounts": [
+        17
+      ]
+    },
+    {
+      "rosterIndex": 147,
+      "cohort": 4,
+      "teamId": "41",
+      "teamName": "PreceptorAI",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_041_PreceptorAI_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_041_PreceptorAI_A8.pdf"
+      ],
+      "a5PageCounts": [
+        25
+      ],
+      "a8PageCounts": [
+        34
+      ]
+    },
+    {
+      "rosterIndex": 148,
+      "cohort": 4,
+      "teamId": "43",
+      "teamName": "Remotion",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_043_Remotion_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_043_Remotion_A8.pdf"
+      ],
+      "a5PageCounts": [
+        41
+      ],
+      "a8PageCounts": [
+        57
+      ]
+    },
+    {
+      "rosterIndex": 149,
+      "cohort": 4,
+      "teamId": "44",
+      "teamName": "Roller Truck",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_044_Roller Truck_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_044_Roller Truck_ A8.pdf"
+      ],
+      "a5PageCounts": [
+        12
+      ],
+      "a8PageCounts": [
+        11
+      ]
+    },
+    {
+      "rosterIndex": 150,
+      "cohort": 4,
+      "teamId": "45",
+      "teamName": "S C M Technologies",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_045_S C M Technologies_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_045_S C M Technologies_A8.pdf",
+        "cohort 4 - week 8/C4_045_S C M Technologies_A8(1).pdf"
+      ],
+      "a5PageCounts": [
+        21
+      ],
+      "a8PageCounts": [
+        1,
+        42
+      ]
+    },
+    {
+      "rosterIndex": 151,
+      "cohort": 4,
+      "teamId": "46",
+      "teamName": "S2S Selected",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_046_S2S Selected_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_046_S2S Selected_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        63
+      ]
+    },
+    {
+      "rosterIndex": 152,
+      "cohort": 4,
+      "teamId": "47",
+      "teamName": "SABLE",
+      "status": "duplicate_candidates",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_047_SABLE_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_047_SABLE_A8 (1).pdf",
+        "cohort 4 - week 8/C4_047_Sable_analytics_A98 (1).pdf"
+      ],
+      "a5PageCounts": [
+        25
+      ],
+      "a8PageCounts": [
+        25,
+        25
+      ]
+    },
+    {
+      "rosterIndex": 153,
+      "cohort": 4,
+      "teamId": "48",
+      "teamName": "SATI",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_048_SATI_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_048_SATI_A8.pdf"
+      ],
+      "a5PageCounts": [
+        17
+      ],
+      "a8PageCounts": [
+        13
+      ]
+    },
+    {
+      "rosterIndex": 154,
+      "cohort": 4,
+      "teamId": "49",
+      "teamName": "Sense Info Tech",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_049_Sense Info Tech_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_049_SENSE INFO TECH_A8.pdf"
+      ],
+      "a5PageCounts": [
+        14
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 155,
+      "cohort": 4,
+      "teamId": "50",
+      "teamName": "Simply Creation",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_050_Simply Creation_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_050_Simply Creation_A8.pdf"
+      ],
+      "a5PageCounts": [
+        29
+      ],
+      "a8PageCounts": [
+        33
+      ]
+    },
+    {
+      "rosterIndex": 156,
+      "cohort": 4,
+      "teamId": "52",
+      "teamName": "SMART SENSE",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_052_SMART Sense_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_052_SMART Sense_A8.pdf"
+      ],
+      "a5PageCounts": [
+        18
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 157,
+      "cohort": 4,
+      "teamId": "54",
+      "teamName": "Talent Wizard",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_054_Talent Wizard_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_054_Talent Wizard_A8.pdf"
+      ],
+      "a5PageCounts": [
+        13
+      ],
+      "a8PageCounts": [
+        14
+      ]
+    },
+    {
+      "rosterIndex": 158,
+      "cohort": 4,
+      "teamId": "55",
+      "teamName": "Tambaan.co",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_055_Tambaan.co_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_055_Tambaan.co_A8_Pitch Desk.pdf"
+      ],
+      "a5PageCounts": [
+        51
+      ],
+      "a8PageCounts": [
+        47
+      ]
+    },
+    {
+      "rosterIndex": 159,
+      "cohort": 4,
+      "teamId": "58",
+      "teamName": "UNWRAP",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_058_Unwrap_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_058_Unwrap_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        21
+      ]
+    },
+    {
+      "rosterIndex": 160,
+      "cohort": 4,
+      "teamId": "59",
+      "teamName": "View Passion",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_059_View Passion_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_059_view Passion_A8.pdf"
+      ],
+      "a5PageCounts": [
+        15
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    },
+    {
+      "rosterIndex": 161,
+      "cohort": 4,
+      "teamId": "61",
+      "teamName": "Wake Up Waste",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_061_Wake Up Waste_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_061_Wake Up Waste_A8.pdf"
+      ],
+      "a5PageCounts": [
+        19
+      ],
+      "a8PageCounts": [
+        19
+      ]
+    },
+    {
+      "rosterIndex": 162,
+      "cohort": 4,
+      "teamId": "62",
+      "teamName": "Wellios",
+      "status": "ready",
+      "a5Candidates": [
+        "cohort 4 - week 5/C4_062_Wellios_A5.pdf"
+      ],
+      "a8Candidates": [
+        "cohort 4 - week 8/C4_062_Wellios_A8.pdf"
+      ],
+      "a5PageCounts": [
+        22
+      ],
+      "a8PageCounts": [
+        12
+      ]
+    }
+  ],
+  "unmatchedFiles": [
+    "cohort 4 - week 5/C4_020_Happy Ground Co,.Ltd_A5.pdf",
+    "cohort 4 - week 5/C4_056_ToBeJourney_A5.pdf",
+    "cohort 4 - week 8/C4_042_ReadDee_A8.pdf"
+  ]
+}

@@ -1,0 +1,592 @@
+TRACK, IDENTIFIED, ALERT, FULFILL
+Help children reach their full potential!
+A parent assistant service that help
+monitoring children at their early-stage
+development on the ease-of-use
+platform on mobile.
+Luk-Tham-Dai  (You can do it)
+
+Business Philosophy
+“DO WELL”
+Make Money
+“DO GOOD”
+Solve social
+problem
+
+Business Idea
+“We help mom take care of her baby,
+giving her a real-time picture of her
+baby’s development
+And adapting to each family’s case,
+not just the standard”
+
+1. Executive summary with a very clear description of your target customers,
+their pain points and the solution you provide. (page 1)
+2. The needs/pain points: why customers have that needs or pain? Can you
+justify by providing your interview data or secondary data? What are the
+current solutions? Are they effective?
+3. Your solution: what is your solution? How does your solution differentiate
+or compete over existing solutions?
+4. Market: how is big the market is? The trend? The competitive landscape?
+Who are the major players? Do many startups enter the market?
+5. Where are the beachhead market customers? How can you reach
+them?
+6. What is your business revenue model?
+7. Why do your customers want to buy from you?
+8. What is your go-to-market strategy?
+9. What is your fundraising strategy?
+10. Your team
+WEEK 8 ASSIGNMENT
+
+Executive Summary
+Fornew parents with first child,
+Whoworry about their children’s development.  Below-Meet-Excel the developmental
+milestone.
+TheLukThamDai service Is a parents’ assistant service for monitoring purposes
+thathelps track children’s development with standardized developmental screening tools as
+recommended by the Ministry of Public Health in Thailand. Alert if there is a concern and fulfill
+with customized activity to promote children’s development through play activities for each
+child.
+Unlike other tools, LukThamDai has a notification feature to remind you when is the correct
+time to track children’s development
+So that parents will never miss the significant development milestone and gain confidence in
+knowing their children’s developmental stage.
+
+Marketing Analysis
+Market NeedThe competitive
+dynamics of the
+industry
+Size and growth potential of the
+market
+Unique Key Selling Point
+All parents want to see
+their children grow up
+well and healthy.
+Children developmental
+milestone  market is not
+yet promoted.
+There are lot of
+parenting product &
+services but not yet
+claimed as a children
+developmental expert
+yet.
+Birth rate is decreased 25% in 10
+years time, but parents spend
+more on each child.
+Current there is approximately 3
+M. children in aged birth to 3
+years old.
+Potential to grow to neighboring
+country who has similarly culture
+–LAOS, CAMBODIA, INDONESIA.
+With the busy lifestyle of
+parents, we offer the notification
+message and customized
+content to help monitoring,
+tracking, and promoted children
+development.
+
+The needs/pain points
+At 21 months old, my child Is
+not yet speaking in long
+words. How could I help
+My Child
+cannot color
+within provided
+space!! Is it
+normal for 2
+years old child?
+At 8 months old,
+my child still not
+talking!!
+What does it
+happen with my
+child? She acts
+differently.
+She is my first
+child. Please
+help.
+
+How should I promote my 18  months
+old son’s development thru play?
+My son 8 months old, still not crawling
+yet. What should I do?
+My neighbor always mentions that
+when will my son start to crawl, the
+other kids at same age all can crawl.
+Grandparent always let my child use
+cell phone until midnight, How could I
+talk with them?
+The needs/pain points
+
+Customer Persona
+Picture & NamesDetailsGoal
+Name: Ple
+Role: Customer
+Pleis a new mom, she lives with her
+husband, and her son in a single house
+in suburban Bangkok area.
+She is an office girl who must works
+from 9 –5 hrs.  During the day, her son,
+will be in a daycare. Her husband also
+working full time.
+She post, comment, share, and ask
+questions about her child regularly on
+parenting group. Other parents’
+answers clam her down when she has
+doubts  but she never trust 100%.
+“ I want to be
+confident that my
+child is meet or excel
+his developmental
+milestone at all ages’
+range.”
+
+Who?
+Mother, aged 25 –
+35 Years old. First
+child. Want to be a
+good mom who do
+best for her child.
+Her
+problem?
+•Questioning
+about her
+child’s
+development
+when seeing
+other kids.
+Comparison  -
+WHY Not?
+Helper to her addressed
+problem
+OUTPUT
+SUCCESS
+•No more doubt about her
+child’s development.
+•Feel better about herself.
+FAIL
+•Delayed development child.
+•Guilt feeling about herself.
+Solving Solution
+•Received information about children’s
+development milestone in text, image,
+and video clip.
+•Notification message to remind her
+about her child’s developmental
+milestone monitoring time.
+•Customized activities to her child’s age
+and need to help promote
+development.
+Believe?
+•Want to be a
+good mom.
+•Believe that
+she knows
+about child’s
+developmenta
+l milestone.
+Solutions
+
+MVP –Tracker process
+1.Change registration process.  From google form to be one on one messaging. No need to go to
+outer link: google form
+1.Type word “สมัคร” for begin the
+registration process.
+2.Type Name.
+3.Answer the relationship to child in
+no. format.
+4.Type address, only province
+required.
+5.Type address, only district required.
+6.Type childbirth date/ month/ year
+7.Reconfirm the information
+8.Done!
+
+2. Product description & statement
+1.Service statement: This is for monitoring purpose. The use of
+this app is not a substitute for the use of validated,
+standardized developmental screening tools as
+recommended by the Ministry of Public Health in Thailand.
+2.Service objective to track, alert, and fulfil for children
+developmentin aged 2, 4, 6, 9, 12, 18, 24 ,36 months
+3.Personalized service for development tracker based on
+child’s birthday.
+MVP –Tracker process
+
+3. Development tracker
+1.Developmental milestone in each subject one by one.
+Information will be in text and image format.
+2.Type 1 or 2 to identify the child’s development.
+MVP –Tracker process
+
+4. Children development report
+1.Children development report, summary in each
+subject.
+2.Red box indicated all delayed development.
+MVP –Tracker process
+
+5. The Next Step
+1.Information about the next development monitoring.
+MVP –Tracker process
+
+Market segmentation
+Parents 2,400 K (Number of registered population in 2020; www.nso.go.th)
+New parent (1,200K based on assumption of 2 kids in a family)
+18 -2425 -35
+Dual -income
+Urban, Suburban
+Be a member of
+parenting  online page/
+group
+HerKidเราพลคนเห่อลูก
+826K  Member
+Meet other parents at
+the kid recreation place.
+Hardly miss pediatrician
+appointment.
+Rural
+Single -income
+35 and older
+Experienced
+parent
+Beachhead
+Market:
+A new parent, married, both
+working,     aged 25 –35 Years
+old, lives in urban and
+suburban, and be a
+member of parenting online
+group with regularly post, comment, and
+share their thoughts and  concerned.
+
+Total Address Market
+There is 3 M. children aged
+birth –3 Yrs. In Thailand in
+Y2020
+Active parent in
+social media is
+10% -300K
+Target market
+for to go market
+strategy 2% -6K
+TAM
+SAM
+Targeted
+Market
+
+Market Environment
+Heath record book from public
+health service.
+Pediatrician.
+Reliability
+Personalization
+1.Pediatrician
+2.Record book from
+public health
+service.
+3.9Yang
+4.KhunLook
+5.Parenting on FB
+Page
+
+Communication Message
+Value PropositionCustomer ProfileDemand  experiments
+New parent assistant,
+Helping to track and monitor children’s
+developmental milestone.
+Alert If there is concerned.
+So that if there is concerned, you will
+know early.
+Learn the sign, Act early.
+Tech Savvy new parents with first
+child.
+Both working, live in big city, has
+busy lifestyle.
+Aged 25 –35 years old.
+Their children’s good future is
+one of important key success in
+their life.
+Quiz to check if you are known
+well about your child
+development.
+Do you know what is the right
+development for your child at 2
+months old?
+There are 4 areas of children
+development to monitor, Do you
+know them all?
+
+Acquisition message
+What’s new?
+•Add Logo on every pages to create brand
+awareness
+•Change key word from “ Application” to  “Your
+assistant”  to add more personal touch.
+•Add LINE@logoand color tone to clarify more
+about product platform.
+What’s new?
+•Key Message: picture of other mothers as a
+reference user . “I use this service to take care of
+my child”
+•Focus “ FREE Service”
+•Add registration step guideline on LINE@
+
+Communication Message
+Reach rate: 15K
+people
+2% of target
+market is success
+experiment.  =
+1,200  new LINE
+Account
+Channel:
+Own FB page, HerKidรวมพลคนเห่อ
+ลูกFB Page, นมแม่แฮปปี้
+LINE Timeline, LINE Ad
+Key Message:
+Quizz
+Call to Action: Add LINE@
+Successful
+measurement
+
+Communication Message
+Channel:
+Landing Page
+www.lukthamdai.com
+Key Message:
+Brand Value Proposition  message
+Call to Action: Add LINE@
+Successful
+measurement
+Click rate: 500 people
+2% of target market is
+success experiment.
+= 1,200  new LINE
+Account
+
+Marketing Strategy
+Channel: Tellscore
+Micro influencer
+Platform
+Key Message:
+Brand Value Proposition  message
+Call to Action: Add LINE@
+Successful measurement
+Sharing customer experience
+On influencer channel:
+Facebook, Youtube, IG, TikTok
+View 20,000
+2% of target
+market is success
+experiment.  =
+1,200  new LINE
+Account
+
+Business revenue model
+The developmental milestone tracker will be FREE service. The basic tracker service is free for all,
+while more sophisticated service levels as following required users to pay subscription fees or pay
+per usage.
+FreeSubscription feePay per usage
+Developmental milestone tracker
+from 0 –3 years old
+Customized play activities to
+promote children’s development
+based on their level of development.
+Online private talk with children
+developmental expert.
+80 –120 Bath per months,
+Quarterly payment.
+150 Bath per 15 minutes talk.
+Mainstream income
+
+Business revenue model
+Alternative income
+Mother and Baby’s productBenefit to partner’ s brand Benefit to lukThamDai
+Sponsorship in a sample productsDirect channel to promote their
+service on selective target users.
+Create engagement with existing
+users, encourage them to keep using
+service to gain points and redeem
+for their choices of sampling
+product.
+Data usageMaking survey or questionnaire on
+selective target users on LukThamDai
+platform.
+Alternative income.
+Tie-in product to the development
+topics
+Create product benefit to related to
+children’s development
+Alternative income
+
+Business revenue model
+Alternative income
+Mother and Baby’s productBenefit to partner’ s brand Benefit to lukThamDai
+Sponsorship in a sample productsDirect channel to promote their
+service on selective target users.
+Create engagement with existing
+users, encourage them to keep using
+service to gain points and redeem
+for their choices of sampling
+product.
+Data usageMaking survey or questionnaire on
+selective target users on LukThamDai
+platform.
+Alternative income.
+Tie-in product to the development
+topics
+Create product benefit to related to
+children’s development
+Alternative income
+
+Fundraising strategy
+ParameterMethodSolution
+Government department:
+•Thaihealthสสส.
+•Equitable Education Funds กสศ
+•National Innovation Agency-
+NIA
+•DEPA กระทรวงดิจิตอล
+Grantmaker with specific goal to achieve.
+•Reduce the number of delayed
+development children in Thailand.
+•Increase the opportunity for low –income
+family in rural area.
+Scale up the development
+monitoring tool.
+
+TEAM
+Kwan
+Hansongkitpong
+Ross, Psy.D., Ed.M
+Clinical Director,Clinical
+Psychologist
+Dr. Kwan is a Clinical Psychologist
+and an Early Childhood Educator
+withover 15 years of experience
+in the field. Her specializes in
+developmental assessment,
+psychoeducational assessment,
+autism spectrum disorder, and
+social and emotional
+development.
+KAY–Co founder
+YOONG–Co-founder
+PAM-Founder
+She graduated in
+Communication and
+has a special education
+degree for special
+needs children. She has
+13 years of experience
+caring for the delayed
+developmental child.
+Shehas over 20
+years of experience
+in running her own
+business in the
+service category.
+She has five years of
+experience as a
+Montessori Teacher and a
+mother of 3 years old
+daughter.
+With supported by
+
+Thank You
+
+For problem statement, suggest further exploration using 5-whys to identify root cause. For
+example, the problem could be there is not a clear way to track progress, or there is a lack
+of customized content, or they don't have time (both working parents), or that content is
+not trustworthy? -understanding the problem better could help crystalize value proposition
+for a particular group.
+Why do prospect do not response to the
+campaign?
+Content is unclear
+and too generic.
+Registration process is to
+complicated.
+Service description is
+unclear.
+Just add LINE@ to join the
+community.
+Focus in the
+developmental
+milestones area.
+Build customer relationship.
+Deliver brand value
+proposition;
+Learn the sign, Act Early
+
+Marketing
+Experimental budget
+Facebook / LineTHB
+Layout1,000
+Online QuizFree
+Advertising5,000
+Website: Landing PageTHB
+Landing Page & Quiz 15,000
+Tellscore: PlatformTHB
+Campaign15,000
+TOTAL BUDGET 36,000
+
+Are you diagnostic or therapeutic?
+Are there regulations around these?
+This is for monitoring purpose. The use of this app
+is not a substitute for the use of validated,
+standardized developmental screening tools as
+recommended by the Ministry of Public Health in
+Thailand.
+
+Also, need to understand better why people
+should pay for something like this when they can
+go to the family doctor (or other professionals) -
+again, is it convenience? reliability? functionality?
+or price?
+The developmental milestone tracker will be FREE service.
+The revenue will be derived from
+•Advertisement of mother and baby ‘s product.
+•User’s data as in subject A, Subject B,... for privacy
+protection.
+•Freemium for  extension service of customized
+activities for promoted children’s development.
+
+Is it convenience? reliability? functionality? or price?
+Also, how are you tracking the development (using standardized tests?)
+and can you measure the before & aftereffects of your solution?
+Is this designed to just to give a peace of mind or corrective exercises?
+The developmental milestone tracker will be FREE service.
+Milestone tracker app provides convenience to consumer, and key feature is to
+notify the parents when it is time to check for children’s developmental
+milestone.
+Content is original derived from Center for Disease Control and Prevention,
+translated and audited by the pediatrician in Thailand.
+Based on the main purposed of children developmental milestone’s
+monitoring, the tool is used as parent guideline of what to expect at each age.
+
+Also, on market size, you had mentioned that 1/5 has delayed conditions -is that a big
+enough market?
+and is the birth rate increasing or decreasing?
+On market size, as the main purpose of the service is children
+developmental milestone tracker so the market size will be the number of
+child from birth to 3 years old in Thailand, will be approximately 4M in Year
+2011. Birth rate decreased 25% to 3M in Year 2020.
+The trend is downward, but the parents are spending more on each child.
+(https://budgeting.thenest.com/much-money-parents-spend-yearly-kids-teens-26667.html)
+
+Brand Story
+Haveyoueverworriedifmychildismeetingtheirdevelopmentalmilestone,IfIdomybesttosupporttheirdevelopment,andwhenisthelast
+timeyoutrackyourchild’sdevelopmentinallareas?
+NowinThailand,thenumberofdelayeddevelopmentalchildrenis1outof5,anditIsontheuptrend.
+Yourchildisthemostprecious,soweareheretosupportyoufully,anewparenttogainconfidenceindealingwithyourchild’sdevelopmentat
+ease.
+WeareLUKTHAMDAI,agroupofmothersandaspecialistinearlychildhoodeducation,withovertenyearsofexperienceinthefield.All
+informationprovidedwillbeauditandapprovedbythepediatrician,andweareworkingwithThePublicHealthAgencyinThailand
+Onceyouregisterwithourservice,youwillNEVERmissthechildren’sdevelopment;thenotificationfeatureswillpushyouafriendlymessageto
+remindyouitistimefordevelopmenttracking.What,how,andwheretoseethatdevelopment?Allinformationcomeswithreferencephotos
+andvideos.Anydevelopmentalredflagisdetected?Andwhattodoifyouhaveconcerned.PLUScustomizedactivitiestoguideyoutohelp
+yourchildtoexcelintheirdevelopment.
+Aseverychildisunique,sowetreatthemasanindividualyouradult.
+Starttodayforthebrightfutureofyourchild.

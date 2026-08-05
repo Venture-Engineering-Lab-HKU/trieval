@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28614,
+  "deck": {
+    "key": "9d360ea29c848b8b",
+    "cohort": "3",
+    "team_id": "11",
+    "team_name": "Energy of Thing",
+    "version": "A5",
+    "file_title": "Energy Of Thing_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/energy_of_thing_2022katalyst-w5_1silce9ibmf0zituvoejf023zdeuox1hu.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Energy of Thing",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 620,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Energy of Thing addresses the energy price crisis and expensive electricity bills caused by reactive power (kVAR current). Their Smart Energy solution, based on advanced electrical theory and IoT, reduces kVAR current to 1% (PF=0.99), generating saving current and reducing bills. A reference case with ACK Hydro Farm shows significant savings after implementation. The business operates on an Energy Saving as a Service model with profit sharing. They target a TAM of ฿40 Bn and plan to grow revenue to ฿50 M in 3 years, expanding services and products. The team includes an Energy Consultant Expert and an IoT Product Specialist.",
+    "section_summaries": {
+      "problem": "Businesses and industries face a 5-30% expensive electricity bill due to kVAR current, leading to an annual overpayment of ฿10 Bn. The overall energy price crisis is causing electricity costs to increase by 30-40%.",
+      "solution": "The Smart Energy Platform uses advanced electrical theory and IoT to reduce kVAR current to 1% (PF=0.99). This system generates saving current, which reduces the total current drawn from the provider and consequently lowers the electricity bill without changing the total current to the system.",
+      "customer": "The target customer is businesses and industrial entities that pay significantly higher electricity bills due to kVAR current, specifically those that can save more than ฿1 M per year. The solution is offered as an Energy Saving as a Service.",
+      "market": "The total addressable market (TAM) is ฿40 Bn, with a serviceable available market (SAM) of ฿10 Bn and a serviceable obtainable market (SOM) of ฿1 Bn. The beachhead market for Energy Saving as a Service is projected to reach ฿100 M in 5 years.",
+      "business_model": "The business model is 'Energy Saving as a Service,' requiring zero upfront investment from the customer. Revenue is generated through profit sharing from the savings achieved. The service includes maintenance, with free extra maintenance for existing capacity. Channels to customers include energy consultants and LinkedIn Sale Navigator.",
+      "traction": "A reference case with ACK Hydro Farm, supported by NIA, demonstrated significant savings. After installing smart energy in September 2020, the farm saved over ฿100k in rainy/winter seasons and over ฿200k in summer, as evidenced by a power saving graph.",
+      "competition": "",
+      "team": "The team consists of Kittisak Junpech, an Energy Consultant Expert from Advance Energy Saving Co., Ltd., and Jirayutt Suputtipanich, an IoT Product Specialist from Energy of Thing Company Limited.",
+      "financials_ask": "The business aims to increase revenue to ฿50 M, expand the service team to 25 persons, launch new smart energy saving services for SMEs and franchises, and introduce a new Smart Solar product within the next 3 years."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 10,
+      "screenshot_count": 1,
+      "photo_count": 3,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 3,
+      "infographic_count": 1,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses a photo of an electricity meter and money to illustrate the problem. An infographic of a beer mug visually explains reactive and real power. Solution pages feature a dashboard screenshot of the Smart Energy Platform with multiple gauges and line graphs, alongside system diagrams. Traction is supported by a line graph showing power savings before and after implementation. The market size is depicted with a concentric circle diagram, and team members are shown with headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The Smart Energy Platform dashboard on page 4 was counted as one screenshot, but its internal gauges and line graphs were individually counted towards the chart_graph_count. The list of projects on page 5 and the bulleted lists in boxes on pages 6, 7, 8, and 9 were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:17.082Z"
+}

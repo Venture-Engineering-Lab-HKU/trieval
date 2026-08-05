@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14376,
+  "pair_key": "dad2b72f2dadd370",
+  "analysis": {
+    "overall_change_summary": "The Hospify pitch deck evolved significantly from A5 to A8, increasing in length from 19 to 29 pages and word count from 2000 to 3370. A8 reframed the problem statement to include chronic stress and complex healthcare systems, supported by user interviews, and expanded the solution to emphasize personalized recommendations. The 'traction' section was removed entirely in A8. Notably, the 'financials_ask' section transformed into a comprehensive funding strategy outlining stages from Pre-Seed to Series A, with valuations and investor breakdowns. The competitive analysis also became more structured, mapped across 'time-saving vs. personalization'.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from specific logistical issues like time limits and forgotten appointments to broader concerns like chronic stress, time scarcity, and complex healthcare systems, now supported by user interview findings.",
+      "solution": "The solution refined its feature set, adding 'personalized recommendations' and 'quick care' to the patient app, while maintaining the core patient and clinic management app structure.",
+      "customer": "The customer section became more specific, detailing personas for a 'head of family, working woman/housewife, and mother with infant' within the 'Sandwich Generation' target.",
+      "market": "The market analysis slightly adjusted its focus for TAM, SAM, and SOM from 'Thailand and Bangkok' to generally 'Thailand', while still highlighting digital health adoption growth.",
+      "business_model": "The business model expanded its direct-to-consumer acquisition strategy by explicitly including a 'detailed go-to-market strategy and marketing framework'.",
+      "traction": "The 'traction' section, which previously outlined digital health adoption trends and an implementation timeline, was removed in A8.",
+      "competition": "The competitive landscape evolved from a general overview of existing brands and Hospify's advantages to a structured mapping across 'time-saving vs. personalization', detailing major players and other startups.",
+      "team": "The team section became more specific by listing the full names of the five core members, rather than just their roles and general expertise.",
+      "financials_ask": "This section underwent a major transformation, expanding from a simple net profit and break-even chart to a detailed 'funding strategy' outlining stages from Pre-Seed to Series A, including increasing valuations and investor breakdowns, alongside the financial chart."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, introducing 4 data tables and 2 comparison matrices, which were absent in A5. Chart and graph counts doubled from 3 to 6, while screenshots more than doubled from 9 to 22, indicating a more detailed product showcase. Diagram and infographic counts also increased. Conversely, decorative photos were substantially reduced, suggesting a move towards more functional and informative visuals, despite an increase in text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Removal of 'traction' section",
+      "Significant expansion of 'financials_ask' into a detailed funding strategy",
+      "Shift in problem framing from logistical to systemic/emotional"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:10.423Z"
+}

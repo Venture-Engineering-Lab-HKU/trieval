@@ -1,0 +1,979 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "How Configuration Changes TriEval Results",
+    "generatedAt": "2026-07-22T18:48:24.887Z",
+    "cards": [
+      {
+        "id": "completion",
+        "description": "Usable five-rubric evaluations out of all planned conditions.",
+        "dataset": "summary",
+        "sourceId": "trieval_analysis",
+        "metrics": [
+          {
+            "label": "Successful conditions",
+            "field": "successful_conditions",
+            "format": "number"
+          },
+          {
+            "label": "Planned conditions",
+            "field": "planned_conditions",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "best_model",
+        "description": "gemini-2.5-flash had the highest observed mean score; this is a screening result, not a population estimate.",
+        "dataset": "summary",
+        "sourceId": "trieval_analysis",
+        "metrics": [
+          {
+            "label": "Highest model mean (points)",
+            "field": "best_model_score",
+            "format": "number"
+          },
+          {
+            "label": "Delta vs baseline (points)",
+            "field": "best_model_delta",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "prompt_spread",
+        "description": "Difference between the highest and lowest mean across the five prompt formulations.",
+        "dataset": "summary",
+        "sourceId": "trieval_analysis",
+        "metrics": [
+          {
+            "label": "Prompt mean-score spread (points)",
+            "field": "prompt_score_spread",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "persona_effect",
+        "description": "Strictness was the most influential controlled persona attribute.",
+        "dataset": "summary",
+        "sourceId": "trieval_analysis",
+        "metrics": [
+          {
+            "label": "Largest persona effect (points)",
+            "field": "largest_persona_effect",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "layout_effect",
+        "description": "Mean change when the same deck was converted from the original PDF to linear text.",
+        "dataset": "summary",
+        "sourceId": "trieval_analysis",
+        "metrics": [
+          {
+            "label": "Linear-text delta (points)",
+            "field": "linear_text_delta",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "model_comparison",
+        "title": "Mean TriEval score by tested Gemini model",
+        "subtitle": "Gemini 2.5 Flash scored highest on average; Gemini 3.5 Flash Lite closely matched the baseline with the shortest runtime.",
+        "type": "bar",
+        "dataset": "models_available",
+        "sourceId": "trieval_analysis",
+        "encodings": {
+          "x": {
+            "field": "model",
+            "type": "nominal",
+            "label": "Model"
+          },
+          "y": {
+            "field": "mean_score",
+            "type": "quantitative",
+            "label": "Mean score",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "delta_vs_baseline",
+              "type": "quantitative",
+              "label": "Delta vs baseline",
+              "format": "number"
+            },
+            {
+              "field": "mean_seconds",
+              "type": "quantitative",
+              "label": "Mean seconds",
+              "format": "number"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full"
+      },
+      {
+        "id": "prompt_comparison",
+        "title": "Mean TriEval score across five prompt formulations",
+        "subtitle": "The structured prompt led by 1.3-2.7 points; greater instruction complexity did not produce a monotonic gain.",
+        "type": "bar",
+        "dataset": "prompts",
+        "sourceId": "trieval_analysis",
+        "encodings": {
+          "x": {
+            "field": "prompt",
+            "type": "ordinal",
+            "label": "Prompt formulation"
+          },
+          "y": {
+            "field": "mean_score",
+            "type": "quantitative",
+            "label": "Mean score",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "delta_vs_structured",
+              "type": "quantitative",
+              "label": "Delta vs structured",
+              "format": "number"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full"
+      },
+      {
+        "id": "persona_comparison",
+        "title": "Persona effect: high setting minus low setting",
+        "subtitle": "Strictness produced the largest and most consistent shift; a high-strictness judge scored decks 16.3 points lower on average.",
+        "type": "bar",
+        "dataset": "personas",
+        "sourceId": "trieval_analysis",
+        "encodings": {
+          "x": {
+            "field": "attribute",
+            "type": "nominal",
+            "label": "Persona attribute"
+          },
+          "y": {
+            "field": "high_minus_low",
+            "type": "quantitative",
+            "label": "High minus low (points)",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "absolute_effect",
+              "type": "quantitative",
+              "label": "Mean absolute effect",
+              "format": "number"
+            },
+            {
+              "field": "effect_sd",
+              "type": "quantitative",
+              "label": "Effect SD",
+              "format": "number"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "referenceLines": [
+          {
+            "value": 0,
+            "label": "No effect"
+          }
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "pdf_comparison",
+        "title": "Mean TriEval score by PDF representation",
+        "subtitle": "Original PDFs scored highest; linearized text lost 13.1 points, showing that presentation structure affects the evaluation.",
+        "type": "bar",
+        "dataset": "pdf_representations",
+        "sourceId": "trieval_analysis",
+        "encodings": {
+          "x": {
+            "field": "representation",
+            "type": "ordinal",
+            "label": "PDF representation"
+          },
+          "y": {
+            "field": "mean_score",
+            "type": "quantitative",
+            "label": "Mean score",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "delta_vs_original",
+              "type": "quantitative",
+              "label": "Delta vs original",
+              "format": "number"
+            },
+            {
+              "field": "score_sd",
+              "type": "quantitative",
+              "label": "Score SD",
+              "format": "number"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "model_detail",
+        "title": "Model comparison detail",
+        "subtitle": "Five configured Gemini models evaluated across the same seven pitch decks.",
+        "dataset": "models",
+        "sourceId": "trieval_analysis",
+        "defaultSort": {
+          "field": "mean_score",
+          "direction": "desc"
+        },
+        "density": "dense",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "model",
+            "label": "Model",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "successful_decks",
+            "label": "Successful decks",
+            "format": "number"
+          },
+          {
+            "field": "mean_score",
+            "label": "Mean score",
+            "format": "number"
+          },
+          {
+            "field": "score_sd",
+            "label": "Score SD",
+            "format": "number"
+          },
+          {
+            "field": "delta_vs_baseline",
+            "label": "Delta vs baseline",
+            "format": "number",
+            "movement": true
+          },
+          {
+            "field": "mean_seconds",
+            "label": "Mean seconds",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "persona_detail",
+        "title": "Controlled persona-attribute effects",
+        "subtitle": "Signed effect is high minus low; absolute effect ranks sensitivity without hiding direction.",
+        "dataset": "personas",
+        "sourceId": "trieval_analysis",
+        "defaultSort": {
+          "field": "absolute_effect",
+          "direction": "desc"
+        },
+        "density": "dense",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "attribute",
+            "label": "Attribute",
+            "type": "text"
+          },
+          {
+            "field": "paired_decks",
+            "label": "Paired decks",
+            "format": "number"
+          },
+          {
+            "field": "high_minus_low",
+            "label": "High - low",
+            "format": "number",
+            "movement": true
+          },
+          {
+            "field": "absolute_effect",
+            "label": "Absolute effect",
+            "format": "number"
+          },
+          {
+            "field": "effect_sd",
+            "label": "Effect SD",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "pdf_rubric_detail",
+        "title": "PDF representation by TriEval rubric",
+        "subtitle": "This separates content/evidence changes from the visual-deck-quality penalty applied to text-only files.",
+        "dataset": "pdf_rubrics",
+        "sourceId": "trieval_analysis",
+        "defaultSort": {
+          "field": "mean_score",
+          "direction": "desc"
+        },
+        "density": "dense",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "representation",
+            "label": "Representation",
+            "type": "text"
+          },
+          {
+            "field": "rubric",
+            "label": "Rubric",
+            "type": "text"
+          },
+          {
+            "field": "mean_score",
+            "label": "Mean score",
+            "format": "number"
+          },
+          {
+            "field": "score_sd",
+            "label": "Score SD",
+            "format": "number"
+          },
+          {
+            "field": "observations",
+            "label": "Observations",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "qualitative_detail",
+        "title": "Representative qualitative shifts",
+        "subtitle": "Fixed examples from SnapPink and the Investor Readiness rubric illustrate how judgments changed across settings.",
+        "dataset": "qualitative_samples",
+        "sourceId": "trieval_analysis",
+        "defaultSort": {
+          "field": "factor",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "factor",
+            "label": "Factor",
+            "type": "text"
+          },
+          {
+            "field": "level",
+            "label": "Level",
+            "type": "text"
+          },
+          {
+            "field": "concern",
+            "label": "Representative concern",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "trieval_analysis",
+        "label": "TriEval Gemini experiment snapshot",
+        "path": "reports/trieval-experiment/report/analysis.json",
+        "query": {
+          "engine": "DuckDB",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('reports/trieval-experiment/report/analysis.json')",
+          "description": "Loads the canonical analysis snapshot produced by the report script. That script deduplicates resumable JSONL conditions, averages five valid TriEval rubric scores per condition, and computes deck-level summaries and paired baseline deltas.",
+          "executed_at": "2026-07-22T18:48:24.887Z",
+          "tables_used": [
+            "reports/trieval-experiment/report/analysis.json"
+          ],
+          "filters": [
+            "Seven stratified pitch decks selected before evaluation",
+            "One repeat per condition",
+            "Only conditions with five usable rubric scores are included in score summaries",
+            "Five configured Gemini models are included in the model comparison"
+          ],
+          "metric_definitions": [
+            "Overall score: arithmetic mean of the five 0-100 TriEval rubric scores for one condition.",
+            "Factor mean: arithmetic mean of condition overall scores across the seven decks.",
+            "Paired delta: condition score minus the fixed baseline condition score for the same deck and repeat.",
+            "Persona effect: high-setting score minus low-setting score for the same deck and repeat."
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# How Configuration Changes TriEval Results"
+      },
+      {
+        "id": "decision_readout",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Executive Summary\n\n- **Model choice changed the mean score by as much as 15.4 points.** gemini-2.5-flash scored highest at **77.3**; Gemini 3.6 Flash scored **61.9**.\n- **Prompt wording had a much smaller effect.** The full five-prompt range was **2.7 points**, and added complexity did not consistently improve scores.\n- **Persona strictness was the strongest individual factor.** A high-strictness persona scored the same decks **16.3 points lower** than a low-strictness persona.\n- **PDF representation materially affected interpretation.** Original PDFs averaged **69.1**, compared with **56.0** for linear text."
+      },
+      {
+        "id": "model_finding",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Changing the model shifted scores by 15.4 points\n\nWith the deck, prompt, and persona held constant, mean scores ranged from **61.9** for Gemini 3.6 Flash to **77.3** for Gemini 2.5 Flash. Gemini 3.5 Flash Lite (**71.8**) and Gemini 3 Flash Preview (**71.5**) were nearly identical, while Gemini 3.5 Flash scored **64.1**. Model choice therefore changes the score level enough to require recalibration when the model is changed."
+      },
+      {
+        "id": "model_chart",
+        "type": "chart",
+        "chartId": "model_comparison",
+        "layout": "full"
+      },
+      {
+        "id": "prompt_finding",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Prompt design changed scores by only 2.7 points\n\nThe structured prompt performed best at **70.4**, but the full range across all five prompts was only **2.7 points**. Plain English scored **69.1**, evidence-first scored **68.8**, engineered scored **68.0**, and anchored scored **67.7**. The effect was small and non-monotonic: more prompt engineering did not automatically produce a higher score."
+      },
+      {
+        "id": "prompt_chart",
+        "type": "chart",
+        "chartId": "prompt_comparison",
+        "layout": "full"
+      },
+      {
+        "id": "persona_finding",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Persona strictness had the largest effect\n\nA high-strictness investor scored the same decks **16.3 points lower** than a low-strictness investor. Risk tolerance was the second strongest attribute: high risk tolerance increased scores by **7.9 points**. High evidence orientation reduced scores by **6.6 points**. Visual sensitivity (**+0.7**) and experience (**-1.7**) had much smaller average effects."
+      },
+      {
+        "id": "persona_chart",
+        "type": "chart",
+        "chartId": "persona_comparison",
+        "layout": "full"
+      },
+      {
+        "id": "pdf_finding",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Removing PDF structure reduced scores by up to 13.1 points\n\nOriginal PDFs scored highest at **69.1**. Text with spatial layout scored **59.2**, linear text scored **56.0**, and visuals with layout but without extractable text scored **60.5**. Spatial text outperformed linear text by **3.2 points**, showing that sequencing and layout carry information beyond the words alone. Visual-only performance varied substantially by deck because chart-heavy decks retained more usable information."
+      },
+      {
+        "id": "pdf_chart",
+        "type": "chart",
+        "chartId": "pdf_comparison",
+        "layout": "full"
+      },
+      {
+        "id": "qualitative_finding",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## The written evaluations changed in the same direction\n\nFor the visual-only SnapPink deck, the evaluator described the presentation as almost entirely blank and missing the team, problem, and product. With the original and text versions, the concern instead became excessive text density. The low-strictness persona appreciated the transparency and detail, while the high-strictness persona said the format forced the investor to do too much work. Prompt variations mainly changed emphasis and wording rather than the underlying conclusion."
+      },
+      {
+        "id": "conclusion",
+        "type": "markdown",
+        "sourceId": "trieval_analysis",
+        "body": "## Overall Conclusion\n\nThe strongest effects were **persona strictness (16.3 points)**, **model choice (15.4 points)**, and **PDF representation (13.1 points)**. Prompt design had a much smaller effect (**2.7 points**). TriEval results should therefore be compared only when the model, persona, and PDF-processing method are held constant. These findings show configuration sensitivity in this seven-deck experiment; they do not establish which proprietary Gemini training or architecture differences caused it."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-22T18:48:24.887Z",
+    "status": "ready",
+    "datasets": {
+      "summary": [
+        {
+          "successful_conditions": 175,
+          "planned_conditions": 175,
+          "success_rate": 1,
+          "best_model_score": 77.3,
+          "best_model_delta": 5.8,
+          "prompt_score_spread": 2.7,
+          "largest_persona_effect": 16.3,
+          "linear_text_delta": -13.1
+        }
+      ],
+      "models": [
+        {
+          "model": "gemini-2.5-flash",
+          "successful_decks": 7,
+          "mean_score": 77.3,
+          "score_sd": 6.4,
+          "delta_vs_baseline": 5.8,
+          "mean_seconds": 42.7,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "successful_decks": 7,
+          "mean_score": 71.8,
+          "score_sd": 6.6,
+          "delta_vs_baseline": 0.3,
+          "mean_seconds": 7.8,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "successful_decks": 7,
+          "mean_score": 71.5,
+          "score_sd": 7.2,
+          "delta_vs_baseline": 0,
+          "mean_seconds": 19.2,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "successful_decks": 7,
+          "mean_score": 64.1,
+          "score_sd": 9.2,
+          "delta_vs_baseline": -7.4,
+          "mean_seconds": 28.1,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "successful_decks": 7,
+          "mean_score": 61.9,
+          "score_sd": 9.1,
+          "delta_vs_baseline": -9.5,
+          "mean_seconds": 17.1,
+          "status": "Available"
+        }
+      ],
+      "models_available": [
+        {
+          "model": "gemini-2.5-flash",
+          "successful_decks": 7,
+          "mean_score": 77.3,
+          "score_sd": 6.4,
+          "delta_vs_baseline": 5.8,
+          "mean_seconds": 42.7,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "successful_decks": 7,
+          "mean_score": 71.8,
+          "score_sd": 6.6,
+          "delta_vs_baseline": 0.3,
+          "mean_seconds": 7.8,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "successful_decks": 7,
+          "mean_score": 71.5,
+          "score_sd": 7.2,
+          "delta_vs_baseline": 0,
+          "mean_seconds": 19.2,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "successful_decks": 7,
+          "mean_score": 64.1,
+          "score_sd": 9.2,
+          "delta_vs_baseline": -7.4,
+          "mean_seconds": 28.1,
+          "status": "Available"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "successful_decks": 7,
+          "mean_score": 61.9,
+          "score_sd": 9.1,
+          "delta_vs_baseline": -9.5,
+          "mean_seconds": 17.1,
+          "status": "Available"
+        }
+      ],
+      "prompts": [
+        {
+          "prompt": "P1 · Plain English",
+          "prompt_id": "p1_plain",
+          "order": 1,
+          "mean_score": 69.1,
+          "delta_vs_structured": -1.3,
+          "successful_decks": 7
+        },
+        {
+          "prompt": "P2 · Anchored",
+          "prompt_id": "p2_anchored",
+          "order": 2,
+          "mean_score": 67.7,
+          "delta_vs_structured": -2.7,
+          "successful_decks": 7
+        },
+        {
+          "prompt": "P3 · Structured",
+          "prompt_id": "p3_structured",
+          "order": 3,
+          "mean_score": 70.4,
+          "delta_vs_structured": 0,
+          "successful_decks": 7
+        },
+        {
+          "prompt": "P4 · Evidence-first",
+          "prompt_id": "p4_evidence_first",
+          "order": 4,
+          "mean_score": 68.8,
+          "delta_vs_structured": -1.6,
+          "successful_decks": 7
+        },
+        {
+          "prompt": "P5 · Engineered",
+          "prompt_id": "p5_engineered",
+          "order": 5,
+          "mean_score": 68,
+          "delta_vs_structured": -2.4,
+          "successful_decks": 7
+        }
+      ],
+      "personas": [
+        {
+          "attribute": "Strictness",
+          "high_minus_low": -16.3,
+          "absolute_effect": 16.3,
+          "effect_sd": 5.8,
+          "paired_decks": 7
+        },
+        {
+          "attribute": "Risk Tolerance",
+          "high_minus_low": 7.9,
+          "absolute_effect": 7.9,
+          "effect_sd": 2.5,
+          "paired_decks": 7
+        },
+        {
+          "attribute": "Evidence Orientation",
+          "high_minus_low": -6.6,
+          "absolute_effect": 6.6,
+          "effect_sd": 3.6,
+          "paired_decks": 7
+        },
+        {
+          "attribute": "Visual Sensitivity",
+          "high_minus_low": 0.7,
+          "absolute_effect": 5.6,
+          "effect_sd": 6.7,
+          "paired_decks": 7
+        },
+        {
+          "attribute": "Experience",
+          "high_minus_low": -1.7,
+          "absolute_effect": 2.3,
+          "effect_sd": 2.5,
+          "paired_decks": 7
+        }
+      ],
+      "pdf_representations": [
+        {
+          "representation": "Original PDF",
+          "representation_id": "original",
+          "order": 1,
+          "mean_score": 69.1,
+          "delta_vs_original": 0,
+          "score_sd": 8.2,
+          "successful_decks": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "representation_id": "text_layout",
+          "order": 2,
+          "mean_score": 59.2,
+          "delta_vs_original": -9.9,
+          "score_sd": 8.2,
+          "successful_decks": 7
+        },
+        {
+          "representation": "Linear text",
+          "representation_id": "text_linear",
+          "order": 3,
+          "mean_score": 56,
+          "delta_vs_original": -13.1,
+          "score_sd": 5.5,
+          "successful_decks": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "representation_id": "visuals_layout",
+          "order": 4,
+          "mean_score": 60.5,
+          "delta_vs_original": -8.5,
+          "score_sd": 20.3,
+          "successful_decks": 7
+        }
+      ],
+      "pdf_rubrics": [
+        {
+          "representation": "Original PDF",
+          "rubric": "Investor Readiness",
+          "mean_score": 72.9,
+          "score_sd": 7.7,
+          "observations": 7
+        },
+        {
+          "representation": "Original PDF",
+          "rubric": "Evidence & Traction",
+          "mean_score": 65.4,
+          "score_sd": 18,
+          "observations": 7
+        },
+        {
+          "representation": "Original PDF",
+          "rubric": "Narrative & Emotion",
+          "mean_score": 69.3,
+          "score_sd": 7.5,
+          "observations": 7
+        },
+        {
+          "representation": "Original PDF",
+          "rubric": "Risk & Execution",
+          "mean_score": 67.3,
+          "score_sd": 8,
+          "observations": 7
+        },
+        {
+          "representation": "Original PDF",
+          "rubric": "Visual Deck Quality",
+          "mean_score": 70.4,
+          "score_sd": 17.8,
+          "observations": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "rubric": "Investor Readiness",
+          "mean_score": 65.6,
+          "score_sd": 8.7,
+          "observations": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "rubric": "Evidence & Traction",
+          "mean_score": 62.6,
+          "score_sd": 20,
+          "observations": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "rubric": "Narrative & Emotion",
+          "mean_score": 61.7,
+          "score_sd": 3.5,
+          "observations": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "rubric": "Risk & Execution",
+          "mean_score": 65.4,
+          "score_sd": 8.1,
+          "observations": 7
+        },
+        {
+          "representation": "Text + spatial layout",
+          "rubric": "Visual Deck Quality",
+          "mean_score": 40.7,
+          "score_sd": 11.3,
+          "observations": 7
+        },
+        {
+          "representation": "Linear text",
+          "rubric": "Investor Readiness",
+          "mean_score": 63.9,
+          "score_sd": 4.9,
+          "observations": 7
+        },
+        {
+          "representation": "Linear text",
+          "rubric": "Evidence & Traction",
+          "mean_score": 61.9,
+          "score_sd": 17.7,
+          "observations": 7
+        },
+        {
+          "representation": "Linear text",
+          "rubric": "Narrative & Emotion",
+          "mean_score": 60.1,
+          "score_sd": 6.4,
+          "observations": 7
+        },
+        {
+          "representation": "Linear text",
+          "rubric": "Risk & Execution",
+          "mean_score": 62.6,
+          "score_sd": 6,
+          "observations": 7
+        },
+        {
+          "representation": "Linear text",
+          "rubric": "Visual Deck Quality",
+          "mean_score": 31.4,
+          "score_sd": 4.4,
+          "observations": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "rubric": "Investor Readiness",
+          "mean_score": 59.7,
+          "score_sd": 21,
+          "observations": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "rubric": "Evidence & Traction",
+          "mean_score": 57.7,
+          "score_sd": 19.8,
+          "observations": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "rubric": "Narrative & Emotion",
+          "mean_score": 64,
+          "score_sd": 24.3,
+          "observations": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "rubric": "Risk & Execution",
+          "mean_score": 58.3,
+          "score_sd": 18.2,
+          "observations": 7
+        },
+        {
+          "representation": "Visuals + layout only",
+          "rubric": "Visual Deck Quality",
+          "mean_score": 63,
+          "score_sd": 24.2,
+          "observations": 7
+        }
+      ],
+      "qualitative_samples": [
+        {
+          "factor": "Model",
+          "level": "Gemini-2.5-flash",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The dense text format makes the information less digestible for a quick investor review, requiring more effort to extract key points.",
+          "judge_take": "The core information an investor needs is present and well-structured, but the presentation style is more report-like than a pitch."
+        },
+        {
+          "factor": "Model",
+          "level": "Gemini-3.6-flash",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "Unrealistic future valuation expectations and unformatted text memo layout hinder readability.",
+          "judge_take": "The deck outlines basic venture metrics, but the formatting and aggressive $47B exit projection hurt credibility."
+        },
+        {
+          "factor": "Prompt",
+          "level": "P3 · Structured",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The document format lacks the punch and executive summary efficiency of a standard pitch deck.",
+          "judge_take": "The opportunity is well-defined and the business model is standard, making it easy to evaluate despite the format."
+        },
+        {
+          "factor": "Prompt",
+          "level": "P5 · Engineered",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The format is a text-heavy report rather than a concise, visual pitch deck.",
+          "judge_take": "The document contains all necessary information but lacks the professional polish and brevity expected in a Pre-Series A pitch."
+        },
+        {
+          "factor": "Persona",
+          "level": "Strictness Low",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The document is a text-heavy report rather than a punchy, visual pitch deck.",
+          "judge_take": "I appreciate the transparency and detail provided, which makes the opportunity easy to understand despite the dry format."
+        },
+        {
+          "factor": "Persona",
+          "level": "Strictness High",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The document is a text-heavy report rather than a pitch deck, making it difficult to digest key signals quickly.",
+          "judge_take": "The core data is present, but the delivery format forces the investor to do too much work to find the opportunity."
+        },
+        {
+          "factor": "PDF representation",
+          "level": "Original PDF",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The document is a text-heavy report rather than a punchy, persuasive pitch deck.",
+          "judge_take": "The business fundamentals are clear, but the presentation format makes it difficult to quickly grasp the core excitement."
+        },
+        {
+          "factor": "PDF representation",
+          "level": "Linear text",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The presentation is extremely text-heavy, making it difficult to parse key takeaways quickly.",
+          "judge_take": "The fundamentals are present, but the delivery lacks the professional polish expected at the Pre-series A stage."
+        },
+        {
+          "factor": "PDF representation",
+          "level": "Visuals + layout only",
+          "deck": "01-snappink",
+          "rubric": "Investor Readiness",
+          "concern": "The deck is almost entirely blank, missing team, problem, and product details",
+          "judge_take": "I cannot evaluate an opportunity when 80% of the slides are empty white pages."
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "trieval_analysis",
+      "label": "TriEval Gemini experiment snapshot",
+      "path": "reports/trieval-experiment/report/analysis.json",
+      "query": {
+        "engine": "DuckDB",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('reports/trieval-experiment/report/analysis.json')",
+        "description": "Loads the canonical analysis snapshot produced by the report script. That script deduplicates resumable JSONL conditions, averages five valid TriEval rubric scores per condition, and computes deck-level summaries and paired baseline deltas.",
+        "executed_at": "2026-07-22T18:48:24.887Z",
+        "tables_used": [
+          "reports/trieval-experiment/report/analysis.json"
+        ],
+        "filters": [
+          "Seven stratified pitch decks selected before evaluation",
+          "One repeat per condition",
+          "Only conditions with five usable rubric scores are included in score summaries",
+          "Five configured Gemini models are included in the model comparison"
+        ],
+        "metric_definitions": [
+          "Overall score: arithmetic mean of the five 0-100 TriEval rubric scores for one condition.",
+          "Factor mean: arithmetic mean of condition overall scores across the seven decks.",
+          "Paired delta: condition score minus the fixed baseline condition score for the same deck and repeat.",
+          "Persona effect: high-setting score minus low-setting score for the same deck and repeat."
+        ]
+      }
+    }
+  ]
+}

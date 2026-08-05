@@ -1,0 +1,210 @@
+Cinematic AI: The Team
+Multidisciplinary research and practice
+20243present AI filmmaking and narrative workflow
+development
+20233present President, HKU Artificial Intelligence
+Association
+2024 Author,
+Artificial Intelligence in Art and Design: New
+Teaching Assistant, School of Computing and Data
+Science, HKU
+Teaching Assistant (Part-time), School of Future Media,
+Sam Zishun Zhuo, Co-founder
+HKU
+Work Experience 20233present Generative AI research
+and teaching in narrative media, computational design, and
+AI literacy
+201532023 Architectural and computational design
+integrating parametric modeling, generative AI, and
+visualization
+Logic
+Alex Leung, Co-founder
+Director of Research and Technology, A global AI venture
+capital firm Alpha Intelligence Capital
+Adjunct Assistant Professor, The University of Hong Kong,
+Hong Kong
+Work Experience: AI research for 20+ years both in
+industry and academia:
+faculty member for 10+ years
+deep-tech AI investment experience at a venture capital
+firm for 5+ years
+work experience at one US startup and one UK startup
+acquired separately by two US companies
+Education 199832011: Postdoc (reinforcement learning) at
+University of Leoben in Austria, PhD in AI (CS Dept. of
+Queen Mary) in London, Master of Philosophy in
+Astrophysics (Physics Dept. of HKU), BSc (EE Dept. of
+CityU HK)
+
+Key Issues with Current
+Models like Veo and Sora
+1. Lack of Temporal Consistency
+AI models struggle to maintain consistent characters, scenes, and
+styles across multiple shots. This makes long-form storytelling
+unreliable and difficult to produce at scale.
+2. Visual and Physical Instability
+Generated videos often contain artifacts, flickers, and unrealistic
+motion, breaking immersion 4 especially in complex scenes.
+3. Limited Creative Control and Workflow
+Filmmakers lack precise control over camera, lighting, and
+performance. Current workflows rely heavily on iterative prompting,
+which is time-consuming and inefficient.
+
+Cinematic AI
+The Problem
+Current AI video systems lack the structure and control
+required for independent creators to produce consistent
+narrative content at scale. Therefore, usually a sizable
+experienced team is needed to produce an AI video or
+movie.
+Who It's For
+Content creators, visual artists, and digital marketing teams
+Value Proposition
+End-to-end AI-native platform for narrative video
+production
+Integrates storytelling, scene generation, and video
+workflows into one system
+Ensures consistency and controllability across multi-
+scene narratives
+Significantly reduces manual work and prompt iteration
+Enables one-person cinematic production
+
+Our Experience in Film
+Making
+20
+Commercial
+Projects
+Completed AI
+narrative video
+projects
+300+
+Users
+Applied in real
+settings with validated
+production use
+100+
+AI Video Outputs
+Produced through
+teaching, workshops,
+and real production
+Delivered projects for HKU, M+ Museum / Art Tech Lab, and
+cultural institutions
+Achieved multi-shot character consistency and scene continuity
+Built a structured end-to-end workflow (idea ³ script ³
+generation ³ video)
+Developed early platform prototype with tested production logic
+
+Current Results
+Narrative Videos
+Results demonstrated through short narrative videos (not
+static images)
+Consistent Characters
+Enables consistent characters and scenes across
+multiple shots
+Camera Logic
+Supports camera logic and spatial coherence
+End-to-End Storytelling
+Delivers end-to-end storytelling (not isolated clips)
+Reduced Production Time
+Reduces trial-and-error and production time significantly
+vs prompt-based workflows
+Repeatable Workflow
+Demonstrates repeatable AI filmmaking workflow in
+practice
+
+Previous Publications of the Team on GenAI for
+Scientific Problems
+TitleJournal / ConferenceYear
+Measurements of Cosmic Proton Flux through Neutron Monitors
+Using Deep Networks and Imputation Techniques in the AMS-02
+Era 4 P Zhao, J Yan, AP Leung, J Feng
+The Astrophysical Journal
+Supplement Series 282 (1)
+2026
+Modeling the Time Evolution of Compact Binary Systems with
+Machine Learning 4 J Yan, J Luo, Y Zeng, AP Leung, J Feng, HH
+Zhang, W Lin
+The Astrophysical Journal 973
+(2), 163
+2024
+A Data-Driven approach for the fast prediction of
+macrosegregation 4 X Xu, N Ren, Z Lu, W Mirihanage, E Tsang,
+AP Leung, J Li, M Xia, H Dong, ...
+Metallurgical and Materials
+Transactions A 55 (6), 2083-
+2097
+2024
+Autoregressive search of gravitational waves: Denoising 4 S
+Kim, CY Hui, J Yan, AP Leung, K Oh, AKH Kong, LCC Lin, KL Li
+Physical Review D 109 (10),
+102003
+2024
+On improving the performance of glitch classification for
+gravitational wave detection by using Generative Adversarial
+Networks 4 J Yan, AP Leung, CY Hui
+Monthly Notices of the Royal
+Astronomical Society 515 (3),
+4606-4621
+2022
+Accelerated design for magnetocaloric performance in Mn-Fe-P-
+Si compounds using machine learning 4 D Tu, J Yan, Y Xie, J Li,
+S Feng, M Xia, J Li, AP Leung
+Journal of Materials Science &
+Technology 96, 241-247
+2022
+
+Defensibility and Differentiation
+Proprietary 3D Dataset
+Providing people/objects/scenes with 3D models (our
+proprietary dataset with copyrights) to guide models for
+consistent videos
+Cost-Effective Compute
+Our platform initially leveraging Freepik for cost-effective
+compute
+Optimized Model Architecture
+Open-source/proprietary models will be built with
+optimized computation as most users create videos by
+trial and error
+GPU Efficiency
+Our video generation expertise lets the platform create
+cost-effective cinematic videos without trial and error
+which saves a lot of expensive GPU computation
+
+Roadmap
+Beta Release
+100 users · pre-
+seed/seed · 6 months
+Public Launch
+USD50 × 20,000 users ·
+12318 months
+Series A Target
+USD50/mo · 2,000 paid
+= $1.2M ARR · $20M
+valuation
+Stage 1 4 6 Months
+Beta release with 100 initial users
+funded in the pre-seed/seed stage
+Stage 2 4 12318 Months
+Public release: USD50 x 20,000
+users
+Stage 3 4 Series A
+Target: 1.2 million USD ARR for
+Series A with a 20M USD valuation
+4 $50/month with 2,000 paid users
+meaning USD50 x 12 x 5,000 = 1.2M
+USD ARR
+
+Market Size
+The global AI video generator market is experiencing rapid, high-growth
+expansion, driven by the demand. Cost-effective content creation
+needed across social media, marketing, and corporate training.
+$500M+
+Market Size 202432025
+Based on reports from 202432026,
+the market size is expected to
+grow from roughly USD 5003800
+million in 202432025
+$3B+
+Projected by 2033
+Projected to be over USD 3 billion
+by 2033

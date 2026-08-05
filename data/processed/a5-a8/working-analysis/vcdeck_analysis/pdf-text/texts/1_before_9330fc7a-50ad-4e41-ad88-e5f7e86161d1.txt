@@ -1,0 +1,291 @@
+Competitive Landscape
+High Technology
+Low Technology
+Low Product VarietyHigh Product Variety
+PetPaw
+Traditional pet store are low technology
+mostly manage by 1st generation owner with
+experiance and expertise
+Professional Offline POS Technology
+with no focus on pet industry
+
+Vet Pet StorePet Shop Store
+Market Segmentation (Target Market)
+Existing Pet Store
+Small Pet Store
+Segment Need :
+- A single system that can manage any
+activity in Vet Hospital
+- Helps the owner operates the shop
+easier
+- Has more time to focus on the job at
+hand (treatment service)
+Segment Need :
+- Make stock management & dealing
+with supplier a lot easier
+- Make ordering variety of merchandise
+easier with same or even more margin
+- Able to see fast move and slow move
+items
+- Able to monitor sales profit & losses
+Segment Need : Pet Shop who would like to have a proper store
+management system.
+Beach Head Market
+PetPaw
+B2B Catalogue - POS
+With PetPaw B2B
+Catalogue and POS
+system, we make
+managing pet store and
+buy/sell transaction
+easier
+Prospect Pet Store Owner
+Segment Need : Would like to be pet shop owner with operation
+system to manage their store
+
+Total Addressable Market
+Vet Pet Store
+According to Data from Thailand department of livestock development. Thailand have
+1,767 Vet hospital and PetPaw focuses  on Vet Hospital Size S (88%) And Size M (10%)
+Total Customer x Price
+1,730 Vet Hospital (Size S&M) x 4,500 THB
+7,785,000 / month
+93,420,000 / Year
+According to Data from PetPaw Vet service Unit
+An Average GMV / branch / month = 150,000 THB
+PetPaw Service Charge 3% = 4,500 THB
+
+Revenue Model
+PetPaw Commerce
+Fulfillment Service
+PetPaw
+B2B Catalogue - POS
+Logistic Margin
+Service fee
+Subscription fee
+Product Sale Margin
+PetPaw
+Franchise Store
+Franchise fee
+Product Sale Margin
+
+Why PetPaw?
+We have PetPaw application
+which connects store owner
+to pet lovers
+With high quality fulfillment
+system, we enables complex
+product variety management
+with effectiveness.
+Easy to use POS system with
+features to manage stock &
+order merchandise easier
+Store owners get lower cost
+through economy of scale
+
+With sale transaction in pos
+system, store owner could
+get financial support. such as
+short term loan or credit
+terms.
+
+Go-to-Market strategy stage
+Phase I
+Vet Pet Store
+0-50
+50-200
+200-700
+=    Innovator
+=    Early Adopter
+=    Early Majority
+Phase II
+Existing Pet Store
+Phase III
+Prospect Pet Store Owner (Franchise)
+Q4/2022
+Q3/2023
+Q3/2023
+
+Innovator
+      We decided to approach an innovator stage customers by direct sale and visit
+there shop to demonstration the POS system.
+Goal / Measurement
+      We expect to see the innovator use our full feature product concurrently with
+there system and compare. After 3 month we would offer a promotion.
+      An innovator decided to change there system to PetPaw POS system over 70%
+Vet Pet Store
+Existing Pet Store
+
+Early Adopter
+      We decided to approach an Early Adopter stage customers by Join the Veterinary
+event to made a evelator pitching and keep in touch with decision maker (mostly
+around Bangkok)
+Goal / Measurement
+      We expect to see an Early Adopter use our full feature product concurrently
+with there system and compare. After 3 month we would offer a promotion.
+      An Early Adopter decided to change there system to PetPaw POS system over 70%
+Vet EventPet Event
+
+Early Majority
+      We decided to approach an Early Majority stage customers by Online Channel (FB /
+www.petpaw.com/retailer / Own SAAS vet service expand to countryside
+Goal / Measurement
+      We expect to see an Early majority use our full feature product concurrently
+with there system and compare. After 3 month we would offer a promotion.
+      An Early Majority decided to change there system to PetPaw POS system over 70%
+
+Vet Campaign Detail Message
+Online Advertising to acquire users
+For more information@PETPAW.COMMERCEWWW.PETPAW.COM/POS
+MAKE MANAGING PET SHOP
+AN EASY JOB
+USING
+PETPAW POS
+Specialized system for pet&vet product
+Free trial 3 month
+Free Shipping for 1st time order
+Free Shipping for all order of over
+5,000 THB per receipt
+Register now
+to get exclusive promotions
+limited Offer for the first twenty registration
+Seminar for vet pet store
+For more information@PETPAW.COMMERCEWWW.PETPAW.COM/POS
+Special seminar
+to help vet hospital owners
+manage their hospital with ease
+Free trial 3 month
+Free Shipping for 1st time order
+Free Shipping for all order of over
+5,000 THB per receipt
+Date : xx.xx.xxx
+Location : xxxxx
+Leave the hassle of managing
+the store to us,
+So you can focus on saving pet lives
+Limited seating of 20
+Reserve your seats now
+to get exclusive promotions
+
+Existing Pet Store Campaign Detail Message
+Online Advertising to acquire usersSeminar for Existing Pet Store
+For more information@PETPAW.COMMERCEWWW.PETPAW.COM/POS
+Manage your store from
+anywhere
+USING
+PETPAW POS
+Specialized system for pet product
+Free trial 3 month
+Free Shipping for 1st time order
+Free Shipping for all order of over
+5,000 THB per receipt
+Register now
+to get exclusive promotions
+limited Offer for the first twenty registration
+For more information@PETPAW.COMMERCEWWW.PETPAW.COM/POS
+Free trial 3 month
+Free Shipping for 1st time order
+Free Shipping for all order of over
+5,000 THB per receipt
+Date : xx.xx.xxx
+Location : xxxxx
+Limited seating of 20
+Reserve your seats now
+to get exclusive promotions
+One Stop Service
+Real-time monitoringDaily sale reportInstant order placement
+Turn unprofitable pet store
+upside-down
+with POS seminar!!!
+
+Special seminar to help you get
+acquainted with the system and learn
+why POS system is so important for
+business owners
+
+Prospect Pet Store Owner (Franchise)
+      We decided to launch 2-3 branch to testing a system  then join an Franchise
+Expo Event to sale
+      We expect to see a Pet Lover who wants to have his own business interesting
+ower shop and system.
+
+Idea
+(MVP)
+Seed
+(Commercial)
+SeriesA
+(Expansion)
+SeriesB
+(Profit&Growth)
+IPO
+(Ecosystem)
+Fundraise Plan
+Problem & Solution
+Product Design
+Business Model
+Market Testing
+Fulfillment Setup
+Approch Innovator
+Bangkok Central Area
+Scale up Fulfillment
+Offline Marketing
+Upcountry Area
+Online Marketing
+Franchise Model
+Flagship Store
+SEA Area (Joint Venture)
+Expansion Franchise
+Model
+Holding Company
+Merging & Acquisition
+PetPaw Technology
+PetPaw Commerce
+PetPaw Vet Service
+PetPaw Finance
+Fundraise
+500,000 THB
+Fundraise
+5-20M THB
+Fundraise
+30-50M THB
+Fundraise
+100-300M THB
+
+KEN ( CEO )
+15 years of Pet Business Experience
+Experience in Multinational
+Corporate
+Strong Network and Partnerships
+with pet leading company including
+Thonglor Vet Hospital / Mars Thailand /
+Royal Canin Thailand
+NAT
+Business/Marketing
+CHEER
+PRODUCT MANAGER / UI/UX
+KAO
+ TECHNICAL LEAD
+6 years Retail business Experience
+Negotiation skills in B2B & B2C
+Business
+6 years Full-stack Experience
+Experience in POS System Project
+Manager
+Owner POS System Software
+Experience in Lead developer Team
+Contact Pets related brands to introduce PetPaw Fulfillment service
+and make them become a partner of PetPaw ecosystem
+Acquire  potential existing pet store and transform  them to PetPaw
+experience store
+Advertise PetPaw franchising model to interested prospect
+Roles
+Identify a basic feature what is the system must have / nice to have
+Research for any Technology to support system
+Make a prototype
+Roles
+JEAN
+Business/Marketing
+4 years digital marketing Experience
+Community Management skill
+Specialise in e-commerce business
+PetPaw Team

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27586,
+  "deck": {
+    "key": "cd77349e63bc96af",
+    "cohort": "1",
+    "team_id": "34",
+    "team_name": "PRIMO",
+    "version": "A5",
+    "file_title": "PRIMO_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/primo_2021katalyst-w5_1kitzq0wamrxaivreykmfcknaxbci2mf5.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PRIMO",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PRIMO presents a Retail Partnership Platform designed to help shopping mall owners collect customer shopping data from partner stores. The platform aims to replace manual loyalty point redemption, connect malls, merchants, and members, and mitigate data acquisition losses. It offers merchant tools for data collection, a portal for shopping malls to centralize data, and an advertisement portal for targeted campaigns. The business model includes one-time implementation fees and monthly license fees, targeting a SOM of THB5B in the Partner & Merchant Platform market. PRIMO highlights its competitive advantage as 'The 1 Biz Technology Partner' and showcases traction with 2 corporates, 180,000+ merchants, 1M+ transactions, and THB 20M+ in revenue.",
+    "section_summaries": {
+      "problem": "Shopping mall owners face challenges in collecting customer shopping data from partner stores, leading to a lack of data-driven marketing efforts and tools for tenants to utilize customer data.",
+      "solution": "PRIMO's Retail Partnership Platform replaces manual loyalty point redemption, connecting shopping malls, merchants, and members. It provides merchant tools for data collection, a centralized portal for shopping malls, and an advertisement portal for targeted campaigns, aiming to monetize data.",
+      "customer": "The platform benefits shopping malls by monetizing member data, SMEs by saving investment in CRM solutions, and members by offering more rewards. Potential customers are shopping malls facing data collection challenges, needing to expand membership programs, and lacking internal tech support.",
+      "market": "The Total Addressable Market (TAM) for SEA Marketing Tech is THB450B, with a Serviceable Available Market (SAM) in Thailand of THB50B. PRIMO's Serviceable Obtainable Market (SOM) for Partner & Merchant Platform is THB5B. Expansion opportunities include district, regional, and same-segment merchants, and extending to industries like hypermarket, insurance, banking, telco, property management, consumer goods, credit card, and gas stations.",
+      "business_model": "The business model consists of a one-time implementation fee and a monthly license fee, operating as a Software-as-a-service (SaaS).",
+      "traction": "PRIMO has achieved significant traction with 2 corporates, over 180,000 merchants, more than 1 million transactions, and over THB 20 million in revenue.",
+      "competition": "PRIMO positions itself with a competitive advantage as 'The 1 Biz Technology Partner', implying a strong technological offering and partnership focus.",
+      "team": "The team comprises Vee Sirasoontorn (CEO) with banking and quantitative analysis experience, Art Chanakarn (CTO) as a full-stack developer, Yok Piyapun (CMO) with marketing technology implementation strategy expertise, and Praw Yingwan (CPO) with business tax consulting and product management passion.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 7,
+      "photo_count": 13,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple product screenshots of the mobile app and web dashboards, demonstrating the merchant tools, campaign manager, and advertisement portal. It includes a market size chart using concentric circles and several bar charts for traction and point accumulation. Team headshots and photos of events or partnerships are also present, alongside diagrams illustrating the platform's connectivity and industry expansion. Logos of potential customers are used to highlight market opportunities.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 4's visual was counted as one infographic due to its integrated nature of text, icons, and diagrams explaining the platform. Logos on page 13 were counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:01.013Z"
+}

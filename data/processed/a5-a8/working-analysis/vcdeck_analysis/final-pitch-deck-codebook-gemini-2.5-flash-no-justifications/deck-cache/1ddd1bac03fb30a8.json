@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21732,
+  "deck": {
+    "key": "1ddd1bac03fb30a8",
+    "cohort": "1",
+    "team_id": "40",
+    "team_name": "STUDATA",
+    "version": "A8",
+    "file_title": "STUDATA_Katalyst.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/studata_katalyst_1jnvbmdfelc7safpew9xt1qown40p9zkj.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "STUDATA",
+    "version": "A8",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "STUDATA presents a corporate learning management system (CLMS) driven by AI, aiming to be the new standard of education. It addresses the challenge of developing talent in a disruptive world where employees lack time for upskilling and companies struggle with talent management. The solution, called Learning Optimizer, offers personalized and hybrid learning, talent management, and skill monitoring. The business model outlines a two-phase approach, starting with academic institutions and expanding to corporate training. Market sizing is provided for both segments, and a multi-year go-to-market strategy details user acquisition and product development. The team comprises individuals with backgrounds in finance, tech consulting, and software development.",
+    "section_summaries": {
+      "problem": "Companies struggle to develop talent due to employees lacking time for upskilling, high costs of staff replacement, and inability to track staff capabilities, leading to ineffective training loops.",
+      "solution": "STUDATA offers an AI-driven Corporate Learning Management System (CLMS) called 'Learning Optimizer' that provides personalized and hybrid learning, talent management, and skill monitoring to accelerate learning and develop future leaders.",
+      "customer": "",
+      "market": "Market sizing is presented for both academic institutions (International: THB 114,886 BN, Thailand: THB 36 BN) and corporate training (International: THB 13,002 BN, Thailand: THB 117 BN), with STUDATA's potential acquired market value in Thailand estimated at THB 238 MN and THB 298 MN respectively.",
+      "business_model": "The business model has two phases: Phase 1 focuses on academic institutions with installation, maintenance, and subscription fees. Phase 2 expands to corporate customers, offering personalized training and human management with similar fee structures.",
+      "traction": "A go-to-market strategy outlines a multi-year plan from 2021 to 2028, detailing user acquisition targets (e.g., 2.4K annual users in 2022, 240K in 2028), product development phases, and key initiatives for academic and corporate expansion.",
+      "competition": "",
+      "team": "The team consists of Teeraphat (CEO), Kuntinun (CMO), Narawich (CFO), and Nankamolpon (CTO), with backgrounds from Citibank, Accenture, Third500, Goldman Sachs, and universities like NYU, St. Gallen, Baruch College, and Princeton.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 8,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck features a product UI screenshot on the solution page, two market sizing charts using concentric circles, and a business model diagram illustrating two phases of customer engagement. There are eight substantive photos, including group shots on the executive summary and product vision pages, individual photos on the pain points page, and four team member headshots. A large, detailed table outlines the go-to-market strategy across multiple years.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The business model diagram on page 5 was counted as a diagram_flow_count due to its clear process flow, rather than an infographic. The Go-to-market strategy on page 8 was counted as a data_table due to its structured, multi-column, multi-row layout."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:10.842Z"
+}

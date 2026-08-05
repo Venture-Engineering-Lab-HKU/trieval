@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13714,
+  "pair_key": "4ce12f4e913bf39e",
+  "analysis": {
+    "overall_change_summary": "Wellfine Tech's pitch deck evolved significantly from A5 to A8, increasing from 18 to 22 pages and 832 to 1407 words. The A8 deck broadened its problem scope to include global warming, explicitly defined B2B/B2G target customers, and introduced a detailed fundraising strategy. It also enhanced existing sections with more specific market data, concrete traction metrics, and named competitors, while maintaining its core solution and business model. The overall readability remained high.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded the problem statement to include global warming, data integrity issues, and complex energy demands, whereas A5 focused on cost, obsolescence, and integration difficulties.",
+      "solution": "A8 added automation and comparison features to the cloud platform, while A5 primarily highlighted monitoring, control, cost savings, and integration.",
+      "customer": "This section was empty in A5. In A8, it was developed to clearly define B2B and B2G target customers, including private and public sectors, driven by global warming and energy management needs.",
+      "market": "A8 broadened the market scope by including total energy market values for Asia and globally, in addition to the Thai market size mentioned in A5.",
+      "business_model": "The description of the monthly subscription model remained consistent between A5 and A8.",
+      "traction": "A8 provided more concrete validation by stating \"20 customers from 200+ companies\" and explicitly mentioning involvement in the PEA Smart Grid Phase 1 project covering 3,000,000 devices, which was less specific in A5.",
+      "competition": "A8 explicitly named competitors like IBM, Oracle, Landis+Gyr, ABB, and Schneider Electric, contrasting them as expensive or difficult to use, a detail not present in A5.",
+      "team": "A8 added specific experience durations for the CMO (14 years) and clarified the CEO's VP experience and CTO's expertise in platform development, providing more detail than A5.",
+      "financials_ask": "This section was empty in A5. A8 introduced a detailed fundraising strategy, requesting $200,000 for 18 months, outlining allocation across various categories, and presenting a future roadmap."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, adding 3 text box cards, 1 chart/graph, 5 photos, and 2 diagrams/flows, while removing 1 data table. This shift resulted in a substantial increase in visual-heavy pages (from 11 to 19) and a sharp decrease in text-heavy pages (from 6 to 1), indicating a move towards a more visually engaging presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant development of previously empty 'customer' and 'financials_ask' sections.",
+      "Substantial increase in visual elements and a clear shift from text-heavy to visual-heavy pages.",
+      "Detailed competitive analysis with named competitors added."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:44.855Z"
+}

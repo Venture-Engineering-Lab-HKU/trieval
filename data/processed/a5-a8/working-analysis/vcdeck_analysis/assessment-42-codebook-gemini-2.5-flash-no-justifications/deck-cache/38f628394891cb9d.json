@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26129,
+  "deck": {
+    "key": "38f628394891cb9d",
+    "cohort": "2",
+    "team_id": "59",
+    "team_name": "Uprank",
+    "version": "A8",
+    "file_title": "Team Uprank-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_uprank-cohort_2-_a8_18g_4svcqbw5mmz7y25lyti0obleshvzc.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Uprank",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1140,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Uprank is a decentralized social media platform designed to solve the problem of annoying ads and irrelevant content found on modern social media. It allows users to find content matching their interests and join or create communities called 'batches' without interference. The platform offers customizable feed algorithms and aims to foster a connected society. Uprank operates on a freemium model with a 'Leap' subscription for advanced features. The team has developed core pages, plans a free release in 2023, and a paid version in 2024, with growth projected through online influence and viral trends.",
+    "section_summaries": {
+      "problem": "Modern social media frustrates users with unwanted content, annoying ads, and difficulty finding specific interests, often showing irrelevant personal updates instead of desired information.",
+      "solution": "Uprank is a decentralized platform where users can find interest-matching content without ads, join or create communities ('batches'), and customize their feed algorithms. It aims to provide a space for people to build and connect communities, fostering a better society.",
+      "customer": "Customer personas include a web developer (Troy) seeking programming tips, a YouTuber fan (Sam) wanting to connect with other fans, an indie game developer (Pablo) looking for a community to share game updates, and a famous online influencer (Mr. Beast) seeking content ideas from his community.",
+      "market": "The marketing plan focuses on online influence through a Discord server, leveraging viral trends, and engaging influencers. Growth is projected to be zero until the paid version's release in 2024, after which revenue will come from monthly subscriptions, driven by community growth and users willing to pay for expanded limits and features.",
+      "business_model": "Uprank offers a free 'Uprank classic' version with limitations (100 communities joined, 45 members per owned community). A 'Leap' subscription costs $10 per month, providing unlimited community joining, unlimited members, custom emojis, and backgrounds.",
+      "traction": "Current progress includes developed welcome and login pages, with the host and website deployed at https://itsuprank.com. The team is working on main pages, planning a free release in 2023, and a paid version with full batch ownership and custom features in 2024.",
+      "competition": "",
+      "team": "",
+      "financials_ask": "The growth projection indicates zero business growth until 2024, when the paid version is released. Revenue will then be generated from monthly subscriptions ($10/month) as users pay to unlock limits and access premium features. An unofficial fundraising of $300 was earned in the current year."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck includes four substantive photos, each depicting a different user persona (Troy, Sam, Pablo, Mr. Beast) on pages 6-9. Page 10 features a decorative rocket image alongside the pricing plan. Page 13 presents a simple line graph illustrating the growth projection. The persona pages and the business plan page are structured with distinct text box cards for details and goals.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes 3 distinct boxes per persona page (Picture, Details, Goal) for 4 personas, plus one pricing card on the business plan page."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:40:28.996Z"
+}

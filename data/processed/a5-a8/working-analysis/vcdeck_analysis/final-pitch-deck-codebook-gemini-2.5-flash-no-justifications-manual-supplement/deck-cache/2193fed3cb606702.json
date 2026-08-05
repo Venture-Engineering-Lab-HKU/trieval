@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34114,
+  "deck": {
+    "key": "2193fed3cb606702",
+    "cohort": "4",
+    "team_id": "41",
+    "team_name": "PreceptorAI",
+    "version": "A5",
+    "file_title": "A5_041_PreceptorAI_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_041_preceptorai_100823_1hrz6edtgw8cx4kau_rc0lyfygu4tnuj-.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PreceptorAI",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PreceptorAI is an AI-driven consulting companion for medical professionals, accessible via LINE. It aims to solve problems like limited supervision, high patient volume, and rapidly changing guidelines, which lead to unsafe care, misdiagnosis, and burnout. The solution provides fast, 24/7 access to differential diagnoses, investigations, and clinical management based on recent Thai and international medical guidelines. Initially targeting medical students in Thailand with a freemium model, the company plans to expand to other healthcare professionals in Thailand and then to the ASEAN region. The team has diverse skills and shows strong user growth and traction through hackathon wins and press.",
+    "section_summaries": {
+      "problem": "More than 1 in 10 patients are harmed and 1 in 25 die from unsafe care, affecting 400K visits/year and costing 9.6 billion THB in Thailand. This is due to limited supervision for junior physicians, high patient volume, and rapidly changing medical guidelines, leading to misdiagnosis, medical error, and burnout, with over 100 doctors quitting medicine each year.",
+      "solution": "PreceptorAI is an AI-driven consulting companion for medical professionals, finely tuned to clinical guidelines and standard textbooks. It suggests differential diagnoses, recommends investigations and clinical management, and is accessible 24/7 via LINE OA. The technology is trained on recent Thai and international medical guidelines, offers region-specific consultation, and supports flexible free-text and exam question input formats.",
+      "customer": "The beachhead market is medical students (Joe, Jane, John) who need consultation, preparation resources for licensing exams, and concise clinical summaries due to uncertainty, lack of official resources, and difficulty keeping track of guidelines. The decision-making unit includes students, parents (economic buyers), upperclassman peers, and influencers.",
+      "market": "The initial beachhead market is medical students in Thailand, estimated at 26.1k, representing a TAM of 7.83M Baht/Month or 94M Baht/Year. The plan is to expand in the 2nd year to 29k nursing students, 28k pharmacy students, 38.8k GP doctors, and 184.8k nurses in Thailand (total 281k professionals), reaching a TAM of 84.3M Baht/Month or 1B Baht/Year. By the 3rd year, expansion to ASEAN targets 6M professionals, with a TAM of 1.8B Baht/Month or 21.6B Baht/Year.",
+      "business_model": "The business model is B2C with freemium pricing. A 300 THB/month subscription offers unlimited usage. Extra usages are given for feedbacks and reviews. Sales strategy includes campaigns during examination periods, organic word-of-mouth marketing, academic conferences, health-IT/Medical-AI events, and partnerships with medical institutions and tutoring schools.",
+      "traction": "PreceptorAI shows strong user growth, from 12 users in April to 5796 in September, achieving 22% market share among medical students. Other tractions include positive press coverage (over 180 shares) and multiple hackathon and competition wins.",
+      "competition": "",
+      "team": "The team consists of Piyalitt Ittichaiwong (MD, MSc in Medical AI, PhD candidate in Generative AI), Nattawach Sataudom (Entrepreneur in Residence, ML Engineer), Kanyakorn Veerakanjana (MD, PhD Candidate, Data Scientist), Krittamate Tiankanon (MEng in CS, NLP experience), and Pitchaya Chairuengjitjaras (MD, Research Assistant, Medical Translator). They come from top-tier institutions like King's College London, MIT, and Mahidol University, with diverse and complementary skills in AI, Medical, Data Analysis, Marketing, Public Speaking, FullStack Dev, and prior startup experience.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 25,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck effectively uses visual elements to convey information. Key visuals include bar charts illustrating user growth and market size projections, app screenshots demonstrating the product's interface and functionality (including input/output examples), and persona cards to define target customers. The team section features professional headshots and a skill matrix, while the traction section highlights press coverage and award photos. Diagrams are used to explain pain points and technology overview.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The team skills table is counted as a comparison matrix due to its nature as a feature matrix, rather than a general data table, to avoid double-counting and adhere to the more specific definition."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:27.433Z"
+}

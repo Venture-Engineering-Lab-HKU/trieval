@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 443,
+  "pair_key": "15ab9aaf495ef7d1",
+  "analysis": null,
+  "error": "Gemini analysis failed: Your project has exceeded its monthly spending cap. Please go to AI Studio at https://ai.studio/spend to manage your project spend cap. Learn more at https://ai.google.dev/gemini-api/docs/billing#project-spend-caps.  \"\"",
+  "analyzed_at": "2026-05-25T14:45:52.281Z"
+}

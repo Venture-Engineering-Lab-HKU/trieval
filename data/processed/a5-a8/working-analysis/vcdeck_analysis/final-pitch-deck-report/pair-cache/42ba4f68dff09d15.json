@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15349,
+  "pair_key": "42ba4f68dff09d15",
+  "analysis": {
+    "overall_change_summary": "Davoy Tech's pitch deck expanded from 12 pages in A5 to 15 pages in A8, with the word count nearly doubling from 655 to 1,150 words. The deck shifted its market focus from a Thailand-specific TAM to a broader Southeast Asian market projection. The problem section was updated from a specific example of bi-weekly 98-page PowerPoint reports to a broader statistic of marketers spending 22% of their time on routine tasks with growing data sources. The solution section was refined to specify integration into a unified Power BI dashboard. Crucially, the A8 deck added a detailed financials and ask section outlining funding stages, which was completely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Changed from a specific example of bi-weekly 98-page PowerPoint reports from 6 sources to a broader statistic of marketers spending 22% of their time on routine tasks with data sources growing from 15 in 2019 to 45 in 2025.",
+      "solution": "Refined to specify that the automated dashboard is built on Power BI.",
+      "customer": "Remained largely the same, targeting agencies as the beachhead, but removed the specific customer count metrics (>1,000 agencies, >5,000 companies, >10,000 sellers) present in A5.",
+      "market": "Shifted from a Thailand-specific market size (totaling 900M Baht/year across segments) to a broader Southeast Asia projection ($115B e-commerce by 2025 and $15B digital advertising by 2026).",
+      "business_model": "Remained identical, detailing the same three SaaS subscription tiers (Basic, Standard, Scale) and add-on services.",
+      "traction": "Kept the same revenue growth projection (7.5M to 58M Baht) but removed the specific mention of expansion into Singapore, Vietnam, and Indonesia.",
+      "competition": "Simplified the competitor list by removing PowerMyAnalytics and manual Excel pivots, focusing on Adverity and Supermetrics tailored to the Thailand landscape.",
+      "team": "Remained virtually identical, though Lin's experience at dtac was omitted in A8.",
+      "financials_ask": "Added a new section outlining funding stages: 500k THB self-funded, 10M THB for product development, and 50M THB for market expansion (previously empty in A5)."
+    },
+    "visual_change_summary": "The visual complexity of the deck increased significantly, with visual-heavy pages growing from 3 to 8, and the introduction of 1 text-heavy page. The number of charts and graphs grew from 1 to 5, screenshots increased from 1 to 2, and diagrams/flows expanded from 1 to 4. Additionally, an infographic was introduced in A8, while comparison matrices, photos, and text boxes remained constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The market section shifted from Thailand Baht to Southeast Asia USD.",
+      "The financials_ask section was newly introduced in A8.",
+      "The solution now specifically mentions Power BI."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T11:42:54.584Z"
+}

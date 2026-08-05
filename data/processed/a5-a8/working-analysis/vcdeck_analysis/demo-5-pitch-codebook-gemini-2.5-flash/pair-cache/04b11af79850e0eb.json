@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29726,
+  "pair_key": "04b11af79850e0eb",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'problem' section."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'solution' section."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "Neither A5 nor A8 decks explicitly list a 'customer' section in their section summaries."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'market' section."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'competition' section."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'business_model' section."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'traction' section."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks already contain a 'financials_ask' section."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The problem section content in A5 (pages 3,4,5) and A8 (pages 3,4,5) is nearly identical, focusing on high volatility, data overload, and 24-hour market. A8 page 4 shows 7 charts compared to A5's 8, which is a minor visual reduction, not a substantial content revision."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The solution section content in A5 (pages 6,7) and A8 (pages 6,7) is consistent, describing Deep Invest A.I. for analysis, price prediction, and time reduction. A8 page 6 has 1 infographic compared to A5's 3, which is a minor visual reduction, not a substantial content revision."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 0,
+        "justification": "Neither A5 nor A8 decks contain a dedicated customer section, so no revision occurred."
+      },
+      "market_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The market section content (page 11 in both) is identical, presenting the $2T crypto market cap, $25B fund market, and Deep Invest's $10M fund."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The competition section content (page 10 in both) is identical, positioning Deep Invest against Jitta, Deepscope, and FINNOMENA in AI Fund and Cryptocurrency sectors."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The business model content in A5 (pages 12,15,16) and A8 (pages 12,15,16) is consistent, detailing 1% management fee, 20% performance fee, subscriptions, and B2B for brokers. A8 page 15 has 1 infographic compared to A5's 3, which is a minor visual reduction, not a substantial content revision."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The traction content in A5 (pages 8,19) and A8 (pages 8,19) is consistent, highlighting the 2021 back-test with 35% profit difference and credentials/awards."
+      },
+      "team_section_substantially_revised": {
+        "answer": 1,
+        "justification": "The team section (page 17) was substantially revised as A5 lists six core team members, while A8 lists five core team members, indicating a change in team composition."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "Neither deck includes explicit customer evidence such as interviews, surveys, quotes, testimonials, or usage proof."
+      },
+      "quantitative_data_added": {
+        "answer": 0,
+        "justification": "A8 does not add new quantitative claims, metrics, market numbers, financial numbers, or traction numbers. The existing quantitative data is consistent between A5 and A8, with some visual counts (charts, infographics) decreasing in A8."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 already include a competition section with named competitors and a comparison matrix (page 10), so no new comparison was added in A8."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition on page 2 of both decks remains consistent: 'To be the global leader in AI investment' and 'Cryptocurrency fund managed by AI'."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 0,
+        "justification": "Neither deck narrows or specifies the target customer beyond general 'investors' and 'broker customers' (B2B), which are mentioned in both versions."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 0,
+        "justification": "Both A5 and A8 mention 'Subscription monthly and yearly' and 'B2B for broker customer' in their business plan sections (page 15). A8 does not add new details to the go-to-market strategy."
+      },
+      "visual_design_overhauled": {
+        "answer": 0,
+        "justification": "While the cover slide was redesigned, the overall visual design, layout system, and typography appear consistent across the rest of the deck based on page summaries and visual counts. It is not an overhaul."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "A5 has 2 decorative photos and 13 photos, while A8 has 2 decorative photos and 12 photos. The A8 cover summary mentions 'multiple logos' but A5 also had logos. There is no clear evidence of *additional* stock photos or logos being added in A8."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "The sequence of sections and pages is largely maintained between A5 and A8, with only the appendix slide being removed in A8. This is not a reorganization of the core slide order."
+      },
+      "cover_slide_redesigned": {
+        "answer": 1,
+        "justification": "A5's cover page features 'a person interacting with a digital financial dashboard', while A8's cover page features 'a background image of data analysis and multiple logos', indicating a visual redesign of the cover slide."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "Without access to the actual PDFs, it is impossible to confirm changes in bullet/paragraph formatting without substantive content changes. Conservatively coded as 0."
+      },
+      "a5_slide_count": {
+        "answer": 21,
+        "justification": "A5 deck has 21 pages/slides."
+      },
+      "a8_slide_count": {
+        "answer": 20,
+        "justification": "A8 deck has 20 pages/slides."
+      },
+      "slides_added_net": {
+        "answer": -1,
+        "justification": "A8 has 20 slides, and A5 has 21 slides, resulting in a net change of -1 slide (the appendix was removed)."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 1,
+        "justification": "Only the team slide (page 17) shows substantive content change, with A8 listing 5 core team members compared to A5's 6. Other changes are minor visual reductions or removal of a non-core slide (appendix)."
+      },
+      "overall_change_magnitude": {
+        "answer": 2,
+        "justification": "The overall changes are minor, primarily involving the removal of one team member, a cover slide redesign, and the removal of an appendix slide. The core content and narrative remain largely consistent."
+      },
+      "substantive_change_magnitude": {
+        "answer": 2,
+        "justification": "The most substantive change is the reduction of one core team member. All other core business content (problem, solution, market, business model, financials, traction) remains nearly identical."
+      },
+      "surface_change_magnitude": {
+        "answer": 2,
+        "justification": "The cover slide was redesigned, and there were minor reductions in the number of charts and infographics on some pages. However, the overall visual identity and layout system appear consistent, not a major overhaul."
+      },
+      "change_summary": {
+        "answer": "The A8 deck is largely similar to A5, with minor changes. The most notable substantive change is the reduction of one core team member. Visually, the cover slide was redesigned, and the appendix slide was removed. There were also minor reductions in the number of charts and infographics on some pages. The core narrative, problem, solution, market, business model, and financial projections remain consistent."
+      }
+    },
+    "overall_change_summary": "The A8 deck for DeepInvest shows minimal changes compared to A5. The most significant substantive change is the reduction of one core team member from six to five. Visually, the cover slide was redesigned, and the appendix slide was removed, resulting in a net decrease of one slide. The core business narrative, including problem, solution, market, business model, traction, and financial projections, remains largely consistent between the two versions.",
+    "section_change_summaries": {
+      "problem": "The problem section content is nearly identical, with a minor reduction of one chart on page 4 in A8.",
+      "solution": "The solution section content is consistent, with a minor reduction in the number of infographics on page 6 in A8.",
+      "customer": "",
+      "market": "The market section content is identical in both decks.",
+      "business_model": "The business model content is consistent, with a minor reduction in the number of infographics on page 15 in A8.",
+      "traction": "The traction section content is identical in both decks.",
+      "competition": "The competition section content is identical in both decks.",
+      "team": "The team section was substantially revised, with A8 listing five core team members compared to A5's six.",
+      "financials_ask": "The financials/ask content is identical in both decks."
+    },
+    "visual_change_summary": "The cover slide was visually redesigned in A8. There were minor reductions in the total number of charts/graphs and infographics, while screenshots increased slightly. The overall visual design and layout system remained consistent.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:07:03.183Z"
+}

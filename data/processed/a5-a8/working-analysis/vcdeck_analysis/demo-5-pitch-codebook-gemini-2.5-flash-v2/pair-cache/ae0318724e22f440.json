@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31166,
+  "pair_key": "ae0318724e22f440",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "A problem section was present in both A5 and A8 decks."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "A solution section was present in both A5 and A8 decks."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "A customer section was present in both A5 and A8 decks."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "A market section was present in both A5 and A8 decks."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "A competition section was present in both A5 and A8 decks."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "A business model section was present in both A5 and A8 decks."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "A traction section was present in both A5 and A8 decks."
+      },
+      "financials_section_added": {
+        "answer": 1,
+        "justification": "A8 adds an explicit financial ask with specific investment capital, valuation, and funding sources, which A5 lacked."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 clarifies the problem by adding that 'Existing solutions are often inadequate or too expensive'."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 details specific IT issues covered (hardware, software, network, security, data policy) not in A5."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 narrows the target customer with specific demographics (employees, revenue) and introduces personas."
+      },
+      "market_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds specific numbers for total SMEs in TAM and target SMEs, clarifying market size."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds a strategic plan to consider alliances with indirect competitors for expansion."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds details about the sales process, including digital and SME sales teams."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 introduces new key metrics like Customer Acquisition Cost (CAC) and Customer Lifetime Value (LTV)."
+      },
+      "team_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds specific names for team members and slightly more detail on their experience."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "A8 mentions personas but does not explicitly add interviews, surveys, or other direct customer evidence."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds specific target SME counts, CAC, LTV, and detailed investment ask figures."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "Neither A5 nor A8 summaries explicitly mention a competitor comparison table or matrix."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition of IT MA Outsourcing for SMEs remains consistent across both decks."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 specifies target customer demographics (employees, revenue) and introduces personas."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8 adds details about the sales process, including digital and SME sales teams for acquisition."
+      },
+      "visual_design_overhauled": {
+        "answer": 1,
+        "justification": "A8 shows a massive increase in page count, word count, and visual elements, indicating an overhaul."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 1,
+        "justification": "A8 has 131 decorative photos compared to A5's 14, a significant increase."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "The main section order (problem, solution, customer, etc.) appears consistent in both deck summaries."
+      },
+      "cover_slide_redesigned": {
+        "answer": 1,
+        "justification": "Given the overall visual overhaul and significant design changes, a cover redesign is highly probable."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The significant increase in word count and new content suggests changes beyond just formatting."
+      },
+      "a5_slide_count": {
+        "answer": 74,
+        "justification": "A5 deck has 74 pages."
+      },
+      "a8_slide_count": {
+        "answer": 131,
+        "justification": "A8 deck has 131 pages."
+      },
+      "slides_added_net": {
+        "answer": 57,
+        "justification": "A8 has 57 more slides than A5 (131 - 74 = 57)."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 50,
+        "justification": "Given the 57 net added slides and 19,000 word increase, most new slides contain substantive content."
+      },
+      "overall_change_magnitude": {
+        "answer": 5,
+        "justification": "The deck underwent very large changes in content, visuals, and overall size."
+      },
+      "substantive_change_magnitude": {
+        "answer": 5,
+        "justification": "Significant new quantitative data, a detailed ask, narrowed customer, and GTM strategy represent very large content changes."
+      },
+      "surface_change_magnitude": {
+        "answer": 5,
+        "justification": "A massive increase in visual elements, page count, and likely a new template indicates very large surface changes."
+      },
+      "change_summary": {
+        "answer": "A8 significantly expands the deck from 74 to 131 pages, adding substantial detail across all sections. Key additions include specific customer demographics and personas, detailed market numbers, CAC/LTV metrics, a defined sales process, and a comprehensive financial ask with valuation and funding sources. The deck also underwent a major visual overhaul, incorporating many more decorative photos and visual elements."
+      }
+    },
+    "overall_change_summary": "The A8 deck is a substantial expansion and refinement of the A5 version. It grew from 74 to 131 pages and its word count increased from 2,930 to 22,000, indicating a massive content addition. All core sections were substantially revised with more specific details, quantitative data, and strategic elements. The deck also underwent a significant visual overhaul, incorporating many more visual elements and decorative photos.",
+    "section_change_summaries": {
+      "problem": "A8 clarifies the problem by adding that existing solutions are often inadequate or too expensive.",
+      "solution": "A8 provides more specific details on the types of IT issues covered (hardware, software, network, security, data policy).",
+      "customer": "A8 significantly narrows the target customer with specific demographics (employees, revenue) and introduces customer personas.",
+      "market": "A8 adds specific numbers for the total number of SMEs in TAM and the target SMEs for the starter phase.",
+      "business_model": "A8 details the sales process, including the use of digital and SME sales teams for customer acquisition.",
+      "traction": "A8 introduces new key metrics such as Customer Acquisition Cost (CAC), Customer Lifetime Value (LTV), and LTV/CAC ratios.",
+      "competition": "A8 adds a strategic element by mentioning plans to consider alliances with indirect competitors for expansion.",
+      "team": "A8 provides specific names for the key team members and slightly more detail on their experience.",
+      "financials_ask": "A8 introduces a clear, explicit financial ask, detailing investment capital, funding sources, company valuation, and VC terms."
+    },
+    "visual_change_summary": "The A8 deck underwent a major visual overhaul, increasing from 74 to 131 pages and incorporating a massive increase in decorative photos (14 to 131), screenshots, diagrams, and infographics. This suggests a new template and layout system, moving from a high to medium readability, likely due to increased text density.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:33:40.615Z"
+}

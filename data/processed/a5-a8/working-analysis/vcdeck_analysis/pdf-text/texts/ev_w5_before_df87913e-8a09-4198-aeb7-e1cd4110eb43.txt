@@ -1,0 +1,195 @@
+PROJECT EV
+Convert the internal combustion engine (ICE) to be EV for corporate pickup fleet.
+The invesment in EV convesion for one vehicle has payback period 2.5 years.
+$20 billion unique market in Thailand.
+PitchingVideolink:
+https://drive.google.com/file/d/1bQYLuU_R7B1buYrNLZfbCkWXTjjidwG1/view?usp=sharing
+Welcome1
+
+Market needs
+Fuel price is an important concern for corporate fleet owners to operate their
+fleets. Early this year until today fuel price went up globally, so the operating
+cost for logistics increase significantly
+Carbon tax is added into global supply chain due to environmental concern,
+so the operating cost for internal combustion engine logistics increase as
+well.
+No easy way existto replace existing fleet with the new EVs, because EV car
+makers focus on passenger use.
+2
+
+Solution
+The EV Conversion Solution whichthe corporate fleet owners can convert
+their existing pickup fleet to be EV, together with charging station and fleet
+maintenance service to:
+SAVE
+FUEL COST
+when operating daily
+FREE
+CARBON TAX
+when operating globally
+PROLONG
+VEHICLE LIFE
+when operating with old
+vehicle
+2.5 YEARS
+PAYBACK
+when invest in a vehicle
+3
+
+Product
+Install EV Powertrain
+Toyota Hilux RevoSingle cab
+Isuzu D-Max Spark Single cab
+Models and Driving profile
+Daily Operation
+Driving profile
+-Hub and spoke distribution model
+-Load size up to 3,000 kg.
+-Nominal speed is 90 km/h
+-Max speed 120 km/h
+-Nominal operation range 200-250 km.
+-Max range 250 km.
+-Total monthly distance: 7,500 km.
+Charging
+station
+Maintenance
+service
+4
+
+Market Size
+1.3 million units
+20.8 billion USD
+0.24Million units
+3.84 billion USD
+0.1million units
+1.6 billion USD
+10,000 units
+160 million USD
+Total Addressable Market
+TAM
+Serviceable Available Market
+SAM
+Serviceable Obtainable Market
+SOM
+Earlyvangelists
+ICE Pickups for fleet operators,
+used more than 10 years in
+Thailand
+ICE Pickups for fleet operators,
+used more than 10 years in EEC
+ICE Pickups for fleet operators,
+used more than 10 years in EEC
+with government target
+Top 5 ICE Pickups for
+fleet operators, used
+more than 10 years in
+EEC with government
+target
+***  Source: Ministry of Transport
+*** ICE is Internal Combustion Engine
+*** Price to customer is 16,000 USD per unit
+*** 1 USD is 36.39 Thai Baht, September 11, 2022
+5
+
+Beachhead Market: corporates pickup fleet
+We selected “Corporate pickup fleet operators” as the Beachhead markets
+because;
+1.Well funded –They are ready to invest in EV conversion for their fleet.
+2.Ready access –We can connect directly to these corporate CEO.
+3.Compelling Value proposition–They need to reduce operating cost.
+4.Whole Product–We work together with the strategic partners to offers EV
+conversion services, charging and swapping stations, and maintenance
+services as the whole solution.
+5.Competition–There are 2 competitors that have ability to provide EV
+conversion service, but now, their technology cannot pass the regular test
+and get approved from Department of Land Transport.
+6.Leverage–we can extend to government and industrial & mining market.
+7.Personal Alignment –we want to develop new design EV pickup in the
+future, that will be new industry in Thailand after ICE car manufacturing.
+6
+
+Business Model
+5,000
+Units
+EV conversion for corporate fleet
+Share of Market
+50% of pickups for fleet operators,
+used more than 10 years in EEC
+with government target
+$16,000
+One-time EV conversion fee / vehicle
+$2,300
+Yearly power subscription fee / vehicle
+$110M
+REVENUE
+2023 -2025
+We charge one-time EV conversion fee and yearly power subscription fee.
+1
+2
+7
+
+Market Adoption
+According to our beachhead market and customer personas, we can identify “Decision Making Unit” as following;
+1.End user –the end user is the driver or messenger who concern about loading and unloading on schedule, on
+time, limited speed, no car accidents, overtime, and vehicle is in the perfect condition during on their duty. They do
+not concern about pickup models, fuel prices because the company will take care about these.
+2.Economic Buyer–the economic buyer is the CEO and Country manager. They interested in cost reduction and
+corporate brand for innovative green company. But they do not want the existing operation to be interrupted, so
+they concern 3 issues that are
+•Regardless the conversion price, they need payback period within 3 years.
+•Charging availability and stability.
+•Maintenance availability.
+3.Champion–there are 2 types of champion
+•Internal champions are Chief Operating Officer who concern about cost reduction and smooth operation, and
+Chief Innovation Officer who concern about corporate brand for innovative green company, and CEO who
+concern both issues.
+•External champion are government agencies who have the goal for Net-Zero Emissions pledges in 2030
+including Office of the National Economics and Social Development Council, Ministry of Energy, Ministry of
+Transportation,and Eastern Economic Corridor (EEC) Office of Thailand that need to encourage, support, and
+incentivize the economic buyer to make decision for EV conversion.
+8
+
+Market Adoption
+PARTNERSHIPS
+DIRECT APPROACH
+EVENTS
+(1)EV Conversion : Beyond BMA
+by Bangkok Metropolitan
+Administration.
+(2)Electric Vehicle Asia
+(3)Inclusive Growth Day by
+PTTOR
+(4)SETA2022
+(5)Motor Show
+9
+
+Team
+Pariwat Wongsamran
+CEO & CTO
+•He has engineering background in
+Electrical, Computer, Information &
+Communication Technology for
+Embedded Systems from THAIST Tokyo
+Tech. He has experience in co-R&D with
+national excellence centers and
+universities, together with government
+supports.
+Nattapan Thanomsat, D.Eng
+Technology Advisor
+•He is Head of Department Electrical
+Engineering, Burapha University, and
+Director of EV conversion Excellence
+Center in EEC. He is the expert in EV
+conversion technologies, thus will advise
+CTO in R&D and prototyping
+Pariphat Buranasin
+Policy Advisor
+•He is Advisor of Institute for Electric
+Vehicle Innovation and is a member of
+Eastern Economic Corridor Human
+Development Center in EV committee.
+He is the expert in developing new
+industrial policy and incentive for
+government, thus will advise CEO in
+regulations and government supports
+10

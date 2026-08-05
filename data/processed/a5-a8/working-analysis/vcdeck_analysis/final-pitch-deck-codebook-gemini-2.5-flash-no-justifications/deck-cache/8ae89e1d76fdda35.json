@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35210,
+  "deck": {
+    "key": "8ae89e1d76fdda35",
+    "cohort": "3",
+    "team_id": "16",
+    "team_name": "FlowAccount - Mobile POS",
+    "version": "A5",
+    "file_title": "Copy of A5_016_FlowAccount-Mobile POS_100322.pdf.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_016_flowaccount-mobile_pos_100322.pdf_1e8sjiawjjnncavexywuao7xctlzyf4jq.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FlowAccount - Mobile POS",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "FlowAccount presents a mobile POS solution aimed at small retailers to streamline operations. The product addresses challenges like manual accounting, inventory management, and high costs of traditional POS systems. It offers quick payment recording, inventory tracking, and profit forecasting, integrating with FlowAccount's existing accounting software. The business model is subscription-based, with \"Pro\" and \"Pro Business\" packages, the latter including e-commerce platform integration. The market is identified as Thai retail, with a focus on online and offline retailers, and the deck includes 3-year financial projections. The roadmap outlines vertical and horizontal expansion, and the team consists of experienced professionals in e-commerce, accounting, and product management.",
+    "section_summaries": {
+      "problem": "Small businesses face redundant manual work in sales, inventory, and accounting, leading to no time for innovation. They also encounter high cost barriers for desired tools, inventory shrinkage, cash theft, and uncertainty about cash flow.",
+      "solution": "A smartphone-based POS system that allows creating orders, collecting payments at the storefront, and automatically recording accounting entries. It offers quick sales, built-in payments, and accounting, eliminating the need for costly hardware and providing tools for inventory management and sales analytics.",
+      "customer": "Mrs. Phornpan, a 45-year-old small retail business owner in Chinatown, Bangkok, who struggles with syncing inventory, cash control, and understanding her business's financial health. The solution targets online and offline retailers, a top 5 segment with high revenue potential.",
+      "market": "The total Thai retail market is 4 billion Baht with a 6% CAGR. The serviceable available market (grocery stores) is 1.5 billion, with a serviceable obtainable market of 30 million. The online and offline retailers segment has a market size of 161,992 million THB.",
+      "business_model": "A subscription model with two tiers: \"Pro package\" (Mobile POS + FlowAccount + Inventory) for 2,990 THB/year, and \"Pro Business package\" (Mobile POS + FlowAccount + Inventory + e-commerce platforms integration) for 5,490 THB/year.",
+      "traction": "The sales strategy includes online marketing, content, self-serve purchase (subscription/freemium), and contact sales. The roadmap outlines MVP functions (Q3-Q4 2022), inventory management (Q2 2023), vertical expansion (Q3 2024) to support omni-channels and credit card payments, and horizontal expansion to other business types.",
+      "competition": "The deck positions FlowAccount's Mobile POS as an \"App-only Soft POS\" in the \"Next-gen POS\" category, distinct from traditional ePOS/ECR, PC-based systems, and proprietary hardware. A 2x2 matrix maps competitors like Square, K+, Lnw SHOP, page 365, W POS, FoodStory, Ocha, and STOREHUB, identifying an \"Untap Area\" for FlowAccount.",
+      "team": "The team consists of Dao (CEO & CTO, e-commerce engineering), Yim (CMO & CRO, successfully launched FlowAccount with 60,000+ users), Peach (CFO, accounting and auditing experience), and Pun (CPO, user research, product design, entrepreneurship).",
+      "financials_ask": "Three-year projections (2023F-2025F) are provided, showing growth in # of users, # paid users, revenue, and market share. Revenue is projected to grow from 299,000 THB in 2022 to 31,915,181 THB in 2025. The sales strategy includes PLG, Freemium, and assisted sales."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 1,
+      "screenshot_count": 11,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck uses a mix of product screenshots, customer photos, and team headshots to illustrate its points. Key visuals include multiple phone UI screenshots demonstrating the mobile POS functionality and payment processes. Market size is shown with a three-circle chart, and competitive positioning is illustrated with two comparison matrices. The sales strategy and product roadmap are presented as flow diagrams, providing a clear visual overview of the company's plans.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The market size circles on page 9 are counted as a chart/graph. The sales strategy funnel on page 12 and the roadmap on page 14 are counted as diagram/flow. The grid on page 7 and the 2x2 matrix on page 8 are counted as comparison matrices."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:07.914Z"
+}

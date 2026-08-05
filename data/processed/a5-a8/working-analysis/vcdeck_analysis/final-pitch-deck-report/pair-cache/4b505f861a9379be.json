@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 10978,
+  "pair_key": "4b505f861a9379be",
+  "analysis": {
+    "overall_change_summary": "The Hangles pitch deck changed significantly from A5 to A8, with the page count decreasing from 25 to 19 pages, while the word count increased from 750 to 1,100 words. In A8, the traction and financials_ask sections were completely removed, leaving them empty. The problem section in A8 shifted focus from global environmental statistics, such as water consumption and carbon emissions, to specific seller pain points like bursting closets and brand image concerns. The solution section in A8 added features like automated sales and easy shipping. Additionally, the target customer location was narrowed down specifically to Bangkok in A8.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "A5 focused on global environmental impacts of fast fashion (water consumption, carbon emissions) and cluttered wardrobes. A8 shifted focus to specific seller pain points like bursting closets, lack of time, and brand image concerns for gifted clothes, alongside buyer trust issues on social media.",
+      "solution": "A5 described a web platform with a full-service option. A8 added specific features like automated sales, easy shipping, and framed it as a secure, niche resale fashion community.",
+      "customer": "A5 targeted Millennial and Gen Z girls aged 18-27 who follow celebrities and enjoy cafe hopping. A8 specified the target location as Bangkok and focused on Millennial and Gen Z women who follow social media-savvy influencers.",
+      "market": "The market size and growth projections remained identical, though A8 expressed the market value as 5,000 million THB instead of 5 Billion THB.",
+      "business_model": "The business model remained identical, detailing the 5% self-posting fee for 'Hangles Girls' and the 30% end-to-end fee for 'Busy Girls'.",
+      "traction": "The traction section was completely removed in A8, whereas A5 detailed achieving over 25,000 users, 4,400 sellers, and 15,000 listings.",
+      "competition": "A8 added social media platforms (Instagram, Facebook) to the competitive landscape, which was not explicitly mentioned in A5.",
+      "team": "A5 listed the specific universities and companies of the team (CASS Business School, Thammasat, CP All, Netflix, Shippop). A8 generalized their backgrounds to entrepreneurship, business, influencer marketing, tech, and data science.",
+      "financials_ask": "The financials and next steps section was completely removed in A8, whereas A5 outlined plans to launch a mobile app and grow sales to 9 Million THB."
+    },
+    "visual_change_summary": "Visually, the deck transitioned from being entirely visual-heavy (23 pages in A5) to including 3 text-heavy pages in A8. The number of screenshots decreased from 16 to 12, and infographics dropped from 4 to 1, while photos increased from 8 to 10 and text boxes/cards doubled from 4 to 8. Additionally, A8 introduced 1 data table and 2 diagram flows, which were entirely absent in A5, while decorative photos were reduced to zero.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_section_removed",
+      "financials_ask_section_removed"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:43.722Z"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14609,
+  "pair_key": "8ae468d15d17306c",
+  "analysis": {
+    "overall_change_summary": "Ecolotech's pitch deck underwent a major expansion from A5 to A8, with the page count increasing from 18 to 22 and the word count growing from 650 to 3,500 words. The core solution evolved from a standard atmospheric water generator (AWG) to an AI-enabled AWG featuring real-time quality tracking. The target market shifted from a broad South East Asia subscriber target to a detailed Thailand-specific market sizing. Customer definition matured from general households and public spaces to three distinct personas: Family First, Health Geeks, and Green Consumers. Additionally, A8 introduces a comprehensive three-stage fundraising strategy starting with a $3M USD Stage 1 ask, which was entirely absent in A5.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from general plastic bottle pollution and water scarcity to emphasize that only 10% of plastic bottles are recycled and highlight consumer distrust in contaminated tap water.",
+      "solution": "Added AI real-time quality tracking, harvesting dew water from the sky, and a state-of-the-art design to the core AWG technology.",
+      "customer": "Shifted from targeting general households and public spaces to defining three specific customer personas: 'Family First', 'Health Geeks', and 'Green Consumers'.",
+      "market": "Changed focus from global water stress and a broad South East Asia target (760M population) to a specific Thailand market sizing with a TAM of $1.5B USD, SAM of $750M USD, and SOM of $600M USD.",
+      "business_model": "Maintained the three subscription tiers but specified a 5-year duration for Basic and Family packages, and added detailed online and offline marketing channels.",
+      "traction": "Shifted from a future subscriber scaling target (10k to 270k subscribers) to post-MVP launch feedback and customer validation regarding the 15-liter home unit.",
+      "competition": "Evolved from a general AWG market landscape matrix to a detailed comparison against tap filters, bottled water, and specific AWG competitors, highlighting a $0.02/liter cost, Swiss mineralization, and a circular recycling model.",
+      "team": "Maintained the core leadership team but shifted from listing specific product engineers from South Korea and France to referencing broader R&D and manufacturing partners in those countries.",
+      "financials_ask": "Introduced a new three-stage fundraising strategy, starting with a Stage 1 ask of $3M USD for 12 months in exchange for 5% equity, which was completely absent in A5."
+    },
+    "visual_change_summary": "The visual presentation shifted from entirely visual-heavy pages (14 visual-heavy, 0 text-heavy) in A5 to a mix of 13 visual-heavy and 8 text-heavy pages in A8. This transition is marked by a substantial increase in data tables (from 0 to 6) and text box cards (from 16 to 23), alongside an increase in total photos (from 18 to 25) and a reduction in decorative photos (from 8 to 1). Diagram flows increased from 2 to 3, while charts/graphs decreased from 2 to 1.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in target market geography from South East Asia to Thailand.",
+      "Addition of a major $3M USD fundraising ask.",
+      "Substantial increase in word count from 650 to 3,500 words."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:38.224Z"
+}

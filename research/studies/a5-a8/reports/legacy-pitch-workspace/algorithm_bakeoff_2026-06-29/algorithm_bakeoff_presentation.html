@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judge Algorithm Bakeoff</title>
+  <style>
+    :root { --bg:#f7f8fa; --panel:#fff; --line:#d9e2ec; --ink:#111827; --muted:#64748b; --green:#15803d; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#1f2933; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.5; }
+    main { max-width:1180px; margin:0 auto; padding:30px; }
+    header { padding:42px 0 26px; }
+    .eyebrow { margin:0 0 10px; color:#0f766e; font-size:13px; font-weight:800; text-transform:uppercase; }
+    h1 { margin:0; color:var(--ink); font-size:56px; line-height:1; }
+    h2 { margin:0 0 14px; color:var(--ink); font-size:28px; }
+    p { margin:0; color:var(--muted); }
+    .lead { max-width:850px; margin-top:18px; color:#334155; font-size:19px; }
+    section { padding:28px 0; }
+    .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+    .card,.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; box-shadow:0 10px 32px rgba(15,23,42,.05); }
+    .value { color:var(--green); font-size:32px; line-height:1; font-weight:850; }
+    .label { margin-top:8px; color:var(--muted); font-size:13px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; color:#475569; font-size:12px; text-transform:uppercase; padding:0 10px 10px; border-bottom:1px solid var(--line); }
+    td { padding:11px 10px; border-bottom:1px solid #eef2f6; vertical-align:top; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink); }
+    .wrap { overflow-x:auto; }
+    .note { background:#eef6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:8px; padding:16px; }
+    @media(max-width:900px) { main { padding:20px; } h1 { font-size:40px; } .cards { grid-template-columns:1fr 1fr; } table { min-width:900px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">VC Judge Reliability</p>
+      <h1>Algorithm Bakeoff</h1>
+      <p class="lead">Candidate scoring and version algorithms tested against pass-rate health, judge differentiation, version sensitivity, and JSON reliability.</p>
+    </header>
+    <section><div class="cards"><article class="card"><div class="value">9</div><div class="label">Algorithms</div></article>
+<article class="card"><div class="value">1</div><div class="label">Works</div></article>
+<article class="card"><div class="value">2</div><div class="label">Nearly Works</div></article>
+<article class="card"><div class="value">44.3%</div><div class="label">Best Pass Rate</div></article>
+<article class="card"><div class="value">82.9%</div><div class="label">Best Version Alignment</div></article></div></section>
+    <section>
+      <h2>Results</h2>
+      <div class="panel wrap">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Family</th><th>Pass Rate</th><th>Judge Diff</th><th>Version Alignment</th><th>Schema Errors</th><th>Verdict</th></tr></thead>
+          <tbody><tr><td>Raw Live LLM, Isolated</td><td>baseline</td><td class="num">5.1%</td><td class="num">90.0%</td><td class="num">42.9%</td><td class="num">1.25%</td><td>fails_calibration_and_version</td></tr>
+<tr><td>Lower Threshold Only</td><td>threshold</td><td class="num">20.3%</td><td class="num">90.0%</td><td class="num">42.9%</td><td class="num">1.25%</td><td>fails_version</td></tr>
+<tr><td>Global +20 Score Shift</td><td>score_calibration</td><td class="num">40.5%</td><td class="num">90.0%</td><td class="num">42.9%</td><td class="num">1.25%</td><td>fails_version</td></tr>
+<tr><td>Affine Cohort Calibration</td><td>score_calibration</td><td class="num">43.0%</td><td class="num">90.0%</td><td class="num">42.9%</td><td class="num">1.25%</td><td>fails_version</td></tr>
+<tr><td>Judge Role Leniency Calibration</td><td>judge_calibration</td><td class="num">44.3%</td><td class="num">100.0%</td><td class="num">42.9%</td><td class="num">1.25%</td><td>fails_version</td></tr>
+<tr><td>Version-Delta Only</td><td>version_sensitivity</td><td class="num">5.1%</td><td class="num">90.0%</td><td class="num">82.9%</td><td class="num">1.25%</td><td>fails_pass_calibration</td></tr>
+<tr><td>Affine Calibration + Version Delta</td><td>hybrid</td><td class="num">43.0%</td><td class="num">90.0%</td><td class="num">82.9%</td><td class="num">1.25%</td><td>nearly_works_needs_schema_repair</td></tr>
+<tr><td>Role Calibration + Version Delta</td><td>hybrid</td><td class="num">44.3%</td><td class="num">100.0%</td><td class="num">82.9%</td><td class="num">1.25%</td><td>nearly_works_needs_schema_repair</td></tr>
+<tr><td>Production Candidate</td><td>hybrid</td><td class="num">43.0%</td><td class="num">90.0%</td><td class="num">82.9%</td><td class="num">0.0%</td><td>works</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section><div class="note">A production candidate must pass all three product tests: healthy pass-rate, differentiated judges, and A5/A8 version sensitivity. JSON retry/repair is included because one live LLM call failed structured output.</div></section>
+  </main>
+</body>
+</html>

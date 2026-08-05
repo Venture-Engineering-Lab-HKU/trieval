@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13314,
+  "pair_key": "8367f3ca56d3cb67",
+  "analysis": {
+    "overall_change_summary": "Keenary expanded its pitch deck from 7 pages (550 words) in A5 to 12 pages (1,020 words) in A8. While the core service remains the 'Hire Me Platform' targeting Department of Lands transactions for a flat fee of 2,000 baht, the operational model shifted from connecting users with 'professionals' to matching them with 'unemployed individuals' to handle document management and queue waiting. The target customer profile also broadened from a specific persona (a 34-year-old corporate manager) to anyone contracting with the Department of Lands. Additionally, the A8 deck introduces a detailed market size estimation of 1.82 billion baht, outlines expected annual revenues and costs, and adds a fundraising strategy.",
+    "sections_added": [
+      "market",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem description shifted from general customer confusion, complex forms, and lack of payment channels to focusing specifically on long wait times and complicated document processes at the Department of Lands.",
+      "solution": "The solution changed from connecting users with 'professionals' to matching customers with 'unemployed individuals' to handle document management and queue waiting, while keeping the tracking system.",
+      "customer": "The target customer shifted from a specific persona (a 34-year-old high-level corporate manager who values time) to a broader target of anyone contracting with the Department of Lands, citing historical transaction volume from January 2016.",
+      "market": "This section was added in A8, estimating a Total Addressable Market of 1,824,707,840 baht based on a target of 912,353.92 customers at 2,000 baht each.",
+      "business_model": "While the 2,000 baht flat fee remains, A8 expands the business model to include expected annual revenue (1.82 billion baht) and expected costs (456 million baht, primarily for wages of 150 people and advertising).",
+      "traction": "The traction section remained identical, presenting a 3-year forecast of monthly customers growing from 76,029 in 2021 to 101,195 in 2024.",
+      "competition": "This section remained empty in both decks.",
+      "team": "The team section remained identical, listing the same four founding members and their respective roles.",
+      "financials_ask": "This section was added in A8, outlining a fundraising strategy focused on starting with free tools for validation and leveraging relationships with land property developers."
+    },
+    "visual_change_summary": "The visual elements remained mostly stable, with the data table count (1) and chart/graph count (1) staying the same, while the photo count decreased from 5 to 4. However, the page structure changed significantly, with A8 introducing 2 visual-heavy pages and 9 text-heavy pages, whereas A5 had 0 of both categorized.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "solution_labor_source_shift",
+      "customer_target_broadened",
+      "significant_page_and_word_count_increase"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:02.441Z"
+}

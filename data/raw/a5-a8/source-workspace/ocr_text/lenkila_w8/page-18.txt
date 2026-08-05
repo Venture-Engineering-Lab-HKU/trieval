@@ -1,0 +1,7 @@
+e 5% Online transaction fee
+A customer pays the fee using online payment method for 100 THB
+- We earn 5 THB from stadiums.
+e 25-30% commission fee from free/unwanted resources
+A customer makes a reservation during the off peak and pays the fee using
+online payment method for 1,000 THB
+- We earn at least 250 THB from stadiums as a commission.

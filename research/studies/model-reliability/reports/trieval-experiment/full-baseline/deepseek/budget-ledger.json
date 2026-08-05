@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "deepseek": {
+      "spent_usd": 0.09241,
+      "calls": 63,
+      "input_tokens": 170583,
+      "output_tokens": 20929
+    }
+  },
+  "updated_at": "2026-07-25T18:33:05.174Z"
+}

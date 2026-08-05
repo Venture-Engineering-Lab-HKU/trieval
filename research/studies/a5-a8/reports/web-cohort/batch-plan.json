@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-07-26T08:44:39.580Z",
+  "mode": "apply-and-evaluate",
+  "profile": {
+    "name": "Cohort 1 — A5/A8 Pitch Evaluation",
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "medium",
+    "evaluation_depth": "detailed",
+    "judge_selection": "random",
+    "judge_pool": [
+      "J101",
+      "J102",
+      "J103",
+      "J104",
+      "J105",
+      "J106",
+      "J107",
+      "J108",
+      "J109",
+      "J110"
+    ],
+    "judges_per_version": 3,
+    "avoid_previous_judges_for_a8": true,
+    "rubrics": [
+      {
+        "id": "idea_novelty",
+        "name": "Idea Novelty",
+        "weight": 20,
+        "subcriteria": [
+          {
+            "id": "novelty_differentiation",
+            "name": "Novelty and differentiation",
+            "weight": 100
+          }
+        ]
+      },
+      {
+        "id": "market_attractiveness",
+        "name": "Market Attractiveness",
+        "weight": 20,
+        "subcriteria": [
+          {
+            "id": "market_gap",
+            "name": "Market gap",
+            "weight": 30
+          },
+          {
+            "id": "beachhead_early_adopters",
+            "name": "Beachhead and early adopters",
+            "weight": 30
+          },
+          {
+            "id": "market_size_growth_competition",
+            "name": "Size, growth, competition, and barriers",
+            "weight": 40
+          }
+        ]
+      },
+      {
+        "id": "solution_potential",
+        "name": "Solution Potential",
+        "weight": 20,
+        "subcriteria": [
+          {
+            "id": "prototype_problem_solution_fit",
+            "name": "Prototype and problem-solution fit",
+            "weight": 50
+          },
+          {
+            "id": "launch_readiness",
+            "name": "Launch readiness",
+            "weight": 40
+          },
+          {
+            "id": "ip_defensibility",
+            "name": "IP and defensibility",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "team_potential",
+        "name": "Team Potential",
+        "weight": 20,
+        "subcriteria": [
+          {
+            "id": "network_customer_access",
+            "name": "Network and customer access",
+            "weight": 25
+          },
+          {
+            "id": "capital_resources",
+            "name": "Capital and resources",
+            "weight": 15
+          },
+          {
+            "id": "knowledge_experience",
+            "name": "Knowledge and experience",
+            "weight": 25
+          },
+          {
+            "id": "execution_capability",
+            "name": "Execution capability",
+            "weight": 25
+          },
+          {
+            "id": "team_cohesion",
+            "name": "Team cohesion",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "overall_investment_interest",
+        "name": "Overall Investment Interest",
+        "weight": 20,
+        "subcriteria": [
+          {
+            "id": "next_step_interest",
+            "name": "Next-step investment interest",
+            "weight": 100
+          }
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "teams": 39,
+    "pdfs": 78,
+    "reviewer_evaluations": 234,
+    "estimated_openai_api_calls": 1170,
+    "retry_calls_excluded": true
+  },
+  "checks": {
+    "a5_count": 39,
+    "a8_count": 39,
+    "one_to_one_pairs": 39,
+    "all_under_50_mb": true
+  },
+  "teams": [
+    {
+      "team_key": "davoytech",
+      "team_name": "Davoy Tech",
+      "a5": {
+        "file_name": "Team Davoy Tech-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Davoy Tech-cohort 1- A5.pdf",
+        "size_bytes": 531279
+      },
+      "a8": {
+        "file_name": "[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf",
+        "size_bytes": 832294
+      }
+    },
+    {
+      "team_key": "dcglobe",
+      "team_name": "DC Globe",
+      "a5": {
+        "file_name": "Team DC Globe-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team DC Globe-cohort 1- A5.pdf",
+        "size_bytes": 13780458
+      },
+      "a8": {
+        "file_name": "[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf",
+        "size_bytes": 4080877
+      }
+    },
+    {
+      "team_key": "deepinvest",
+      "team_name": "DeepInvest",
+      "a5": {
+        "file_name": "Team DeepInvest-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team DeepInvest-cohort 1- A5.pdf",
+        "size_bytes": 4903160
+      },
+      "a8": {
+        "file_name": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+        "size_bytes": 4902206
+      }
+    },
+    {
+      "team_key": "designxp",
+      "team_name": "Design XP",
+      "a5": {
+        "file_name": "Team Design XP-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Design XP-cohort 1- A5.pdf",
+        "size_bytes": 1539533
+      },
+      "a8": {
+        "file_name": "[x] - NiyaEerkusolkul - A8_006_Design XP_090521_pdf.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - NiyaEerkusolkul - A8_006_Design XP_090521_pdf.pdf",
+        "size_bytes": 1443443
+      }
+    },
+    {
+      "team_key": "edsy",
+      "team_name": "Edsy",
+      "a5": {
+        "file_name": "Team Edsy-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Edsy-cohort 1- A5.pdf",
+        "size_bytes": 2096605
+      },
+      "a8": {
+        "file_name": "Edsy Pitch Deck August 2021 vF.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/Edsy Pitch Deck August 2021 vF.pdf",
+        "size_bytes": 1913576
+      }
+    },
+    {
+      "team_key": "envichain",
+      "team_name": "Envichain",
+      "a5": {
+        "file_name": "Team Envichain-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Envichain-cohort 1- A5.pdf",
+        "size_bytes": 6836353
+      },
+      "a8": {
+        "file_name": "[x] - sshalong - A8_009_Envichain_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - sshalong - A8_009_Envichain_090521.pdf",
+        "size_bytes": 11217945
+      }
+    },
+    {
+      "team_key": "goconnext",
+      "team_name": "Goconnext",
+      "a5": {
+        "file_name": "Team Goconnext-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Goconnext-cohort 1- A5.pdf",
+        "size_bytes": 10594770
+      },
+      "a8": {
+        "file_name": "[x] - Sittha_Sriaroonnirun - A8_011_Goconnext_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Sittha_Sriaroonnirun - A8_011_Goconnext_090521.pdf",
+        "size_bytes": 15061475
+      }
+    },
+    {
+      "team_key": "gsfroboticsai",
+      "team_name": "GSF Robotics & AI",
+      "a5": {
+        "file_name": "Team GSF Robotics & AI-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team GSF Robotics & AI-cohort 1- A5.pdf",
+        "size_bytes": 3519153
+      },
+      "a8": {
+        "file_name": "[x] - EktanatPupat - A8_012_GSF Robotics & AI_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - EktanatPupat - A8_012_GSF Robotics & AI_090521.pdf",
+        "size_bytes": 2303954
+      }
+    },
+    {
+      "team_key": "hangles",
+      "team_name": "Hangles",
+      "a5": {
+        "file_name": "Team Hangles-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Hangles-cohort 1- A5.pdf",
+        "size_bytes": 17637535
+      },
+      "a8": {
+        "file_name": "[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf",
+        "size_bytes": 10155130
+      }
+    },
+    {
+      "team_key": "highskill",
+      "team_name": "HIGHSKILL",
+      "a5": {
+        "file_name": "Team HIGHSKILL-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team HIGHSKILL-cohort 1- A5.pdf",
+        "size_bytes": 967400
+      },
+      "a8": {
+        "file_name": "[x] - Choopinij - A8_015_HIGHSKILL_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Choopinij - A8_015_HIGHSKILL_090521.pdf",
+        "size_bytes": 1162803
+      }
+    },
+    {
+      "team_key": "jaitaladcoltd",
+      "team_name": "JaitaladCoLtd",
+      "a5": {
+        "file_name": "Team JaitaladCoLtd-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team JaitaladCoLtd-cohort 1- A5.pdf",
+        "size_bytes": 1686838
+      },
+      "a8": {
+        "file_name": "[x] - DrKitsada - A8_017_JaitaladCoLtd_3082021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - DrKitsada - A8_017_JaitaladCoLtd_3082021.pdf",
+        "size_bytes": 5689273
+      }
+    },
+    {
+      "team_key": "kaspy",
+      "team_name": "Kaspy",
+      "a5": {
+        "file_name": "Team Kaspy-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Kaspy-cohort 1- A5.pdf",
+        "size_bytes": 10087900
+      },
+      "a8": {
+        "file_name": "Kaspy Business Plan Full Pitchdeck (ENGLISH).pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/Kaspy Business Plan Full Pitchdeck (ENGLISH).pdf",
+        "size_bytes": 17064349
+      }
+    },
+    {
+      "team_key": "keenary",
+      "team_name": "Keenary",
+      "a5": {
+        "file_name": "Team Keenary-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Keenary-cohort 1- A5.pdf",
+        "size_bytes": 773006
+      },
+      "a8": {
+        "file_name": "[x] - keenary_A8_019_080521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - keenary_A8_019_080521.pdf",
+        "size_bytes": 839444
+      }
+    },
+    {
+      "team_key": "lenkila",
+      "team_name": "Lenkila",
+      "a5": {
+        "file_name": "Team Lenkila-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Lenkila-cohort 1- A5.pdf",
+        "size_bytes": 12057063
+      },
+      "a8": {
+        "file_name": "[x] - lenkila - 8_021_Katalyst_050921.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - lenkila - 8_021_Katalyst_050921.pdf",
+        "size_bytes": 16288979
+      }
+    },
+    {
+      "team_key": "lukthamdai",
+      "team_name": "Lukthamdai",
+      "a5": {
+        "file_name": "Team Lukthamdai-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Lukthamdai-cohort 1- A5.pdf",
+        "size_bytes": 113154
+      },
+      "a8": {
+        "file_name": "[x] -  W8_056_LukThamDai_0509.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] -  W8_056_LukThamDai_0509.pdf",
+        "size_bytes": 2091101
+      }
+    },
+    {
+      "team_key": "lumos",
+      "team_name": "LUMOS",
+      "a5": {
+        "file_name": "Team LUMOS-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team LUMOS-cohort 1- A5.pdf",
+        "size_bytes": 249567
+      },
+      "a8": {
+        "file_name": "[x] - PratchayaWat - A8_023_LUMOS_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - PratchayaWat - A8_023_LUMOS_090521.pdf",
+        "size_bytes": 448290
+      }
+    },
+    {
+      "team_key": "mammon",
+      "team_name": "Mammon",
+      "a5": {
+        "file_name": "Team Mammon-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Mammon-cohort 1- A5.pdf",
+        "size_bytes": 3518703
+      },
+      "a8": {
+        "file_name": "[x] - jajasaruta - Mammon Katalyst 2nd evaluation.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - jajasaruta - Mammon Katalyst 2nd evaluation.pdf",
+        "size_bytes": 1465938
+      }
+    },
+    {
+      "team_key": "marvelousstudio",
+      "team_name": "MarvelousStudio",
+      "a5": {
+        "file_name": "Team MarvelousStudio-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team MarvelousStudio-cohort 1- A5.pdf",
+        "size_bytes": 5967828
+      },
+      "a8": {
+        "file_name": "[x] - songklod_S - A8_025_MarvelousStudio_05092021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - songklod_S - A8_025_MarvelousStudio_05092021.pdf",
+        "size_bytes": 5179740
+      }
+    },
+    {
+      "team_key": "myclassme",
+      "team_name": "Myclass.me",
+      "a5": {
+        "file_name": "Team Myclass.me-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Myclass.me-cohort 1- A5.pdf",
+        "size_bytes": 1766168
+      },
+      "a8": {
+        "file_name": "[x] - Myclass.me - Homeweek8.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Myclass.me - Homeweek8.pdf",
+        "size_bytes": 225231
+      }
+    },
+    {
+      "team_key": "nabsolute",
+      "team_name": "Nabsolute",
+      "a5": {
+        "file_name": "Team Nabsolute-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Nabsolute-cohort 1- A5.pdf",
+        "size_bytes": 1184689
+      },
+      "a8": {
+        "file_name": "[x] - Puttimon - A8_028_Nabsolute_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Puttimon - A8_028_Nabsolute_090521.pdf",
+        "size_bytes": 1493777
+      }
+    },
+    {
+      "team_key": "nith",
+      "team_name": "Nith",
+      "a5": {
+        "file_name": "Team Nith-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Nith-cohort 1- A5.pdf",
+        "size_bytes": 8433831
+      },
+      "a8": {
+        "file_name": "[x] - NITH_A8_052_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - NITH_A8_052_090521.pdf",
+        "size_bytes": 1586444
+      }
+    },
+    {
+      "team_key": "paintedmind",
+      "team_name": "Painted mind",
+      "a5": {
+        "file_name": "Team Painted mind-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Painted mind-cohort 1- A5.pdf",
+        "size_bytes": 5349799
+      },
+      "a8": {
+        "file_name": "[x] - Niradavisa - A8_029_painted mind_05092021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Niradavisa - A8_029_painted mind_05092021.pdf",
+        "size_bytes": 6343357
+      }
+    },
+    {
+      "team_key": "planit",
+      "team_name": "PlanIT",
+      "a5": {
+        "file_name": "Team PlanIT-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team PlanIT-cohort 1- A5.pdf",
+        "size_bytes": 1593024
+      },
+      "a8": {
+        "file_name": "[x] - nitsawan - A8_033_PlanIT_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - nitsawan - A8_033_PlanIT_090521.pdf",
+        "size_bytes": 2282441
+      }
+    },
+    {
+      "team_key": "primo",
+      "team_name": "PRIMO",
+      "a5": {
+        "file_name": "Team PRIMO-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team PRIMO-cohort 1- A5.pdf",
+        "size_bytes": 1461701
+      },
+      "a8": {
+        "file_name": "[x] - veesira - A8_034_PRIMO_09052021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - veesira - A8_034_PRIMO_09052021.pdf",
+        "size_bytes": 1530460
+      }
+    },
+    {
+      "team_key": "puka",
+      "team_name": "PUKA",
+      "a5": {
+        "file_name": "Team PUKA-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team PUKA-cohort 1- A5.pdf",
+        "size_bytes": 17222719
+      },
+      "a8": {
+        "file_name": "[x] - Puka - A8_090564_35.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Puka - A8_090564_35.pdf",
+        "size_bytes": 13691017
+      }
+    },
+    {
+      "team_key": "qchang",
+      "team_name": "Q-Chang",
+      "a5": {
+        "file_name": "Team Q-Chang-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Q-Chang-cohort 1- A5.pdf",
+        "size_bytes": 740647
+      },
+      "a8": {
+        "file_name": "A08_036_Q-Chang_090621.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/A08_036_Q-Chang_090621.pdf",
+        "size_bytes": 1101914
+      }
+    },
+    {
+      "team_key": "snappink",
+      "team_name": "SnapPink",
+      "a5": {
+        "file_name": "Team SnapPink-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team SnapPink-cohort 1- A5.pdf",
+        "size_bytes": 1766705
+      },
+      "a8": {
+        "file_name": "[x] - WineSnapPink - A8_039_SnapPink_05092021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - WineSnapPink - A8_039_SnapPink_05092021.pdf",
+        "size_bytes": 263336
+      }
+    },
+    {
+      "team_key": "studata",
+      "team_name": "STUDATA",
+      "a5": {
+        "file_name": "Team STUDATA-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team STUDATA-cohort 1- A5.pdf",
+        "size_bytes": 1314782
+      },
+      "a8": {
+        "file_name": "STUDATA_Katalyst.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/STUDATA_Katalyst.pdf",
+        "size_bytes": 870933
+      }
+    },
+    {
+      "team_key": "studie",
+      "team_name": "Studie",
+      "a5": {
+        "file_name": "Team Studie-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Studie-cohort 1- A5.pdf",
+        "size_bytes": 216849
+      },
+      "a8": {
+        "file_name": "[x] - tooonn - A8_041_Studie_090421.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - tooonn - A8_041_Studie_090421.pdf",
+        "size_bytes": 31631900
+      }
+    },
+    {
+      "team_key": "thailandfreelance",
+      "team_name": "Thailand Freelance",
+      "a5": {
+        "file_name": "Team Thailand Freelance-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Thailand Freelance-cohort 1- A5.pdf",
+        "size_bytes": 818768
+      },
+      "a8": {
+        "file_name": "003_Thailand freelance_05092021.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/003_Thailand freelance_05092021.pdf",
+        "size_bytes": 1190040
+      }
+    },
+    {
+      "team_key": "thewiseeducation",
+      "team_name": "THE WISE EDUCATION",
+      "a5": {
+        "file_name": "Team THE WISE EDUCATION-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team THE WISE EDUCATION-cohort 1- A5.pdf",
+        "size_bytes": 15478020
+      },
+      "a8": {
+        "file_name": "[x] - Samreeloy - A8_043_The WISE Education_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Samreeloy - A8_043_The WISE Education_090521.pdf",
+        "size_bytes": 32941475
+      }
+    },
+    {
+      "team_key": "theomelet",
+      "team_name": "TheOmelet",
+      "a5": {
+        "file_name": "Team TheOmelet-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team TheOmelet-cohort 1- A5.pdf",
+        "size_bytes": 15028247
+      },
+      "a8": {
+        "file_name": "[x] - kate_omelet - A8_042_TheOmelet_050921.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - kate_omelet - A8_042_TheOmelet_050921.pdf",
+        "size_bytes": 13146470
+      }
+    },
+    {
+      "team_key": "tidtorplatform",
+      "team_name": "TidTor Platform",
+      "a5": {
+        "file_name": "Team TidTor Platform-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team TidTor Platform-cohort 1- A5.pdf",
+        "size_bytes": 484921
+      },
+      "a8": {
+        "file_name": "TidTor Platform_Katalyst rev2 (assignment8).pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/TidTor Platform_Katalyst rev2 (assignment8).pdf",
+        "size_bytes": 1210203
+      }
+    },
+    {
+      "team_key": "tistek",
+      "team_name": "Tistek",
+      "a5": {
+        "file_name": "Team Tistek-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Tistek-cohort 1- A5.pdf",
+        "size_bytes": 2231667
+      },
+      "a8": {
+        "file_name": "[x] - Adividha - A8_044_TISTEK_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Adividha - A8_044_TISTEK_090521.pdf",
+        "size_bytes": 11178487
+      }
+    },
+    {
+      "team_key": "wangdatamarket",
+      "team_name": "WangDataMarket",
+      "a5": {
+        "file_name": "Team WangDataMarket-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team WangDataMarket-cohort 1- A5.pdf",
+        "size_bytes": 18838568
+      },
+      "a8": {
+        "file_name": "[x] - KritG - A8_046_WangDataMarket_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - KritG - A8_046_WangDataMarket_090521.pdf",
+        "size_bytes": 18408310
+      }
+    },
+    {
+      "team_key": "wellfinetech",
+      "team_name": "Wellfine Tech",
+      "a5": {
+        "file_name": "Team Wellfine Tech-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Wellfine Tech-cohort 1- A5.pdf",
+        "size_bytes": 3178128
+      },
+      "a8": {
+        "file_name": "[x] - A8_048_Wellfine Tech_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - A8_048_Wellfine Tech_090521.pdf",
+        "size_bytes": 3733422
+      }
+    },
+    {
+      "team_key": "whalenessapplication",
+      "team_name": "Whaleness application",
+      "a5": {
+        "file_name": "Team Whaleness application-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Whaleness application-cohort 1- A5.pdf",
+        "size_bytes": 1533199
+      },
+      "a8": {
+        "file_name": "[x] - Parntep_Whaleness - A8_049_Whaleness Application_090521.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/[x] - Parntep_Whaleness - A8_049_Whaleness Application_090521.pdf",
+        "size_bytes": 1747810
+      }
+    },
+    {
+      "team_key": "yhudee",
+      "team_name": "Yhudee",
+      "a5": {
+        "file_name": "Team Yhudee-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team Yhudee-cohort 1- A5.pdf",
+        "size_bytes": 2698194
+      },
+      "a8": {
+        "file_name": "050_Yhudee .pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/050_Yhudee .pdf",
+        "size_bytes": 3267164
+      }
+    },
+    {
+      "team_key": "yoohoo",
+      "team_name": "YooHoo",
+      "a5": {
+        "file_name": "Team YooHoo-cohort 1- A5.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A5/Team YooHoo-cohort 1- A5.pdf",
+        "size_bytes": 20037504
+      },
+      "a8": {
+        "file_name": "YooHoo Pitch Deck 20210906.pptx.pdf",
+        "path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/A8/YooHoo Pitch Deck 20210906.pptx.pdf",
+        "size_bytes": 1367924
+      }
+    }
+  ]
+}

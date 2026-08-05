@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16946,
+  "pair_key": "4054e4f5107cdf17",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion from A5, nearly tripling in page count (12 to 29) and more than doubling in word count (850 to 1905), while maintaining high readability. The core solution, a nano-modification platform, was branded as 'Bio-Booster' and its application broadened from general drug/vaccine boosting to explicitly addressing chemotherapy challenges. A8 introduced specific preliminary results, a clear fundraising ask for chemotherapy R&D, and dramatically increased revenue forecasts, indicating a more mature and ambitious strategic direction.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 cited 10-50% medicine loss and $1.3Bn-$6.5Bn losses. A8 provided a more specific and higher figure of 72% drug loss leading to $92.16 Bn in unwanted effects, and explicitly introduced the problem of conventional chemotherapy's significant side effects and high costs impacting millions of patients.",
+      "solution": "A5 described nano-modification of biopolymers for drug delivery, improving uptake, permeability, stability, and reducing loss. A8 branded this as the 'Bio-Booster delivery platform' and further emphasized its ability to reduce active ingredient loss and offer easy integration, contrasting it with complex existing solutions.",
+      "customer": "A5 identified the beachhead as [TH] Premium Beauty & Skincare, targeting research-based companies. A8 expanded this by categorizing customers into 'early adopters' (beauty & skin care) and 'early majority' (chemotherapy), introducing specific personas like RA patients, indicating a broader and more segmented customer understanding.",
+      "market": "A5 listed broad market sizes and a TH skincare ingredients TAM of $1.8M. A8 maintained the broad market sizes but clarified the beachhead as Thai Premium Beauty & Skincare ($1.8M SOM) and introduced a 'mainstream focus' on Global Conventional Chemotherapy, highlighting its impact on millions of patients, signifying a strategic shift towards a larger, more impactful market.",
+      "business_model": "A5 outlined direct B2B sales and distributors with 20% commission. A8 retained these but added new revenue models including profit sharing, licensing, and raw material sales, and explicitly stated a strategy of partnering with drug companies to license technology for R&D and product improvement.",
+      "traction": "A5 mentioned prototype, patent, and product launches with skincare revenue projections. A8 provided concrete preliminary results, such as 2.7x efficacy in cancer treatment, 1.2x chemotherapy toxicity reduction, and enhanced absorption/solubility in food/cosmetics, alongside a development timeline for chemotherapy, demonstrating significant progress and validation.",
+      "competition": "A5 had an empty competition section. A8 introduced a detailed competition section, describing existing delivery platforms as complex, unstable, and requiring special tools, and positioning Nabsolute's solution as simple, stable, and a 1-component method, with a strategy to partner with major pharma companies.",
+      "team": "A5 listed CMO Am Jittima, CEO Porkaew Puttimon, COO Pin Nichaphat, and two advisors. A8 updated the COO to Karn Phountong and added a CFO, Map Tanach, and mentioned support from '10+ scientists,' indicating team growth and a more robust organizational structure.",
+      "financials_ask": "A5 had an empty financials_ask section. A8 clearly stated a fundraising goal of $500k for its Conventional Chemotherapy R&D Project and provided an ambitious revenue forecast projecting growth from $0.2M to $500M, including the A5 skincare revenue projection."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, with data tables growing from 0 to 2, charts/graphs from 2 to 7, diagrams/flows from 3 to 9, and infographics from 2 to 3. The number of photos also slightly increased from 11 to 14, and text box cards from 32 to 47. This expansion resulted in a substantial increase in visual-heavy pages (8 to 24) and a slight increase in text-heavy pages (2 to 3), indicating a much more visually rich and detailed presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of problem scope to include chemotherapy.",
+      "Introduction of specific preliminary results for various applications.",
+      "Addition of a detailed competition section.",
+      "Clear fundraising ask and ambitious revenue projections.",
+      "Team update with new COO and CFO, indicating organizational growth."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:08.675Z"
+}

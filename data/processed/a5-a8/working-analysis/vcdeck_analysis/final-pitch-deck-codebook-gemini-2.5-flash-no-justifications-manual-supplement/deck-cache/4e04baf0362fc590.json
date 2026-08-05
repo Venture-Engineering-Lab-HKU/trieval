@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 70249,
+  "deck": {
+    "key": "4e04baf0362fc590",
+    "cohort": "3",
+    "team_id": "45",
+    "team_name": "ROLLBOX TEAM",
+    "version": "A8",
+    "file_title": "0-A8_045_ROLLBOX_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/0-a8_045_rollbox_231022_1zcdfbgaiovxbzfcurjzoyi7jj24xfoom.pdf",
+    "page_count": "75",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Rollbox",
+    "version": "A8",
+    "page_count_observed": 75,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 6800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Rollbox presents a smart cabinet parcel delivery service, Rollbox Dexpress, operating 24/7 in Thailand. The deck highlights problems in the e-commerce and parcel delivery market, such as consumer dissatisfaction with current services, high cart abandonment rates due to extra costs and slow delivery, and the need for personalized, convenient, and secure options. Rollbox offers a solution through automated collection points, aiming to save time and money for both consumers and businesses. The business model includes various revenue streams from regular and member customers, with a focus on franchising and partnerships with e-commerce platforms and logistics companies. Financial projections detail expected income and a payback period for franchisees.",
+    "section_summaries": {
+      "problem": "The problem section details consumer dissatisfaction with existing freight and parcel services, citing issues like long waiting times, lack of personalization, and high cart abandonment rates in e-commerce due to extra costs and slow delivery. Research indicates over 80% of consumers are willing to pay more for better service, and nearly 70% of shopping carts are abandoned.",
+      "solution": "Rollbox offers a smart cabinet parcel delivery service, Rollbox Dexpress, providing 24/7 automated collection points. This solution aims to save time and money by increasing delivery efficiency, reducing the need for rescheduling, and offering a trustworthy and reliable service. It addresses the need for convenient, flexible, and secure parcel handling for both senders and receivers.",
+      "customer": "Target customers include online shopping consumers seeking better service, new and existing shippers, and small online sellers. The deck segments customers by their behavior (e.g., buying/selling consumer products, expecting specific service types) and highlights the need for personalized services, convenience, and data privacy. Decision-making units (DMU) are defined as franchisees, transport companies, delivery drivers, marketplaces, and end customers.",
+      "market": "The Thai e-commerce and parcel delivery market is experiencing high growth, with Thailand ranking #1 in weekly online purchases. The market is segmented into e-commerce platforms, marketplaces, and parcel delivery services. Market size for e-commerce is estimated at 4.5 hundred billion Baht, and parcel delivery at 10.6 billion Baht, with significant growth rates.",
+      "business_model": "The business model focuses on a franchise system, offering value-added services to e-commerce platforms and marketplace sellers. Strategies include affiliate marketing, co-promotions, and a recovery cart abandonment strategy. Revenue streams are generated from regular and member customers, with pricing based on locker size and usage time. Omni-channel and personal selling strategies are also outlined.",
+      "traction": "Traction is demonstrated through market growth statistics, consumer behavior trends, and the increasing demand for efficient parcel delivery. Data shows exponential growth in demand for freight and parcel services, with a significant portion of consumers prioritizing free delivery and discounts. The company aims to leverage these trends to expand its service points and partnerships.",
+      "competition": "The competitive market includes traditional delivery services (Flash, Kerry, DHL, J&T, FedEx, Grab, A&W, Shopee Express, SCG Express, Best Express) and e-commerce platforms. Rollbox emphasizes its competitive advantage through its patented smart locker technology and 24/7 automated service, aiming to differentiate itself from existing players.",
+      "team": "The company structure page identifies key personnel including Akkani T. (Founder & GM), Natpalit S. (Co-Founder & MD), Pornchalat N. (General Manager), Vivian Y. (General Manager), and Teerakool R. (Managing Director), along with associated companies like BAANPUANEXP, KSYS, INTERCLOUD, and LUOYANG BEIWEI.",
+      "financials_ask": "The financial section provides a pricing framework for regular and member packages, along with detailed calculations for expected income for franchisees over 1-6 months and 1-2 years. It projects a gross margin and estimates a payback period of 50 months for a franchisee. Revenue streams include loyalty fees and API cross-profit, with a total projected monthly revenue of 27,240,000 Baht."
+    },
+    "totals": {
+      "data_table_count": 17,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 17,
+      "screenshot_count": 19,
+      "photo_count": 12,
+      "decorative_photo_count": 50,
+      "diagram_flow_count": 10,
+      "infographic_count": 4,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 33,
+      "text_heavy_page_count": 42
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous charts and graphs illustrating market trends, consumer behavior, and financial projections. Key visuals include bar charts on delivery times, online purchase frequency, and cart abandonment reasons, alongside pie charts detailing e-commerce market share and revenue distribution. Diagrams depict market segmentation, competitive landscape, and the company's organizational structure. Product photos of the Rollbox smart lockers and app UI screenshots provide concrete evidence of the solution. Infographics are used to convey complex consumer insights effectively.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The recurring city skyline background is counted as a decorative photo on each page it appears. The profit/loss table on P23 is counted as a chart/graph due to its visual representation of financial performance. Venn diagrams on P21 and P22 are counted as both diagrams and charts/graphs as they present quantitative market size data."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:38.548Z"
+}

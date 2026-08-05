@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38783,
+  "deck": {
+    "key": "b6cb21408f776807",
+    "cohort": "1",
+    "team_id": "12",
+    "team_name": "GSF Robotics & AI",
+    "version": "A5",
+    "file_title": "0-Assignment_5_012_GSF_Robotics__AI_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-assignment_5_012_gsf_robotics_ai_081521_1cq9gw2irip2ej3vzummuttlspwv3ijvs.pdf",
+    "page_count": "40",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ROBOPARK",
+    "version": "A5",
+    "page_count_observed": 40,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3000,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "ROBOPARK addresses the challenges of future job displacement by robots, high prices for robotics education, and lack of opportunity, friends, and ease in learning. Their solution is an online robotics platform offering learning, dashboard, maker, competition, and social features for individuals and parents. The business model includes monthly subscriptions with trials and tiered access. The market size for education robots is substantial, and ROBOPARK aims for a significant share. The team, GSF Robotics & AI, consists of experienced robotics engineers with national and international competition awards. The deck includes a projection timeline for user growth and income, along with positive prototype testimonials.",
+    "section_summaries": {
+      "problem": "The problem section highlights concerns about robots replacing humans, leading to issues with future job prospects, high costs of education, and difficulties in finding opportunities, friends, and ease in learning robotics.",
+      "solution": "ROBOPARK is presented as a robotics platform designed to make learning fun for the future. It offers a comprehensive online environment with modules for learning, a personal dashboard, a maker space, competition features, and social interaction. The platform includes a step-by-step ROS developer path, various challenges, and a community blog.",
+      "customer": "The customer section showcases prototype testimonials from users who found the platform fun, engaging, and challenging, appreciating the simulation and variety of tasks. It also details individual and parent account features.",
+      "market": "The education robots market is projected to reach USD 2.5 Billion by 2026, growing at a CAGR of 16.4%. ROBOPARK identifies its Total Addressable Market (TAM) at $4.8 Million within this larger market, with a global robotics education focus.",
+      "business_model": "ROBOPARK offers two main subscription tiers: Individual at 299 BATH/month with a 7-day trial, and Parent at 499 BATH/month with a 14-day trial. Both include access to courses, competitions, and certification, with the Parent plan adding 3 child accounts, a personal advisor, and a parent dashboard. Competitor pricing is also shown.",
+      "traction": "The traction section outlines a projection timeline from 2021 to 2023, targeting 5,000 monthly subscription users and $75k/month income by 2022, and 25,000 users with $375k/month by 2023. It includes plans for online competitions, school partnerships, and a robotics creator feature. Data on parent and kids' age groups' reach and click-through rates are provided.",
+      "competition": "A competitive analysis matrix compares ROBOPARK against Virtual Robotics Toolkit, VEX CODE VR, and Ozobot across learning, simulation, competition, and collaboration features. ROBOPARK is shown to offer all four, while competitors have limitations in simulation, competition, or collaboration.",
+      "team": "The team, Generationsnowflake Robotics and AI, consists of three co-founders: Ektanat Pupat (Robotics Engineering), Tanawit Sinsukudomchai (Automation Engineering), and Teeratat Peromtukorm (Robotics Engineering). They are highlighted as having been awarded in both national and international robot competitions.",
+      "financials_ask": "The deck projects an income of $75k/month by 2022 with 5,000 monthly subscription users, escalating to $375k/month by 2023 with 25,000 monthly subscription users. This indicates a clear financial growth target rather than a specific funding ask."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 17,
+      "photo_count": 19,
+      "decorative_photo_count": 18,
+      "diagram_flow_count": 7,
+      "infographic_count": 1,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 32,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the ROBOPARK platform, showcasing its UI for learning, dashboards, challenges, and competitions. There are multiple photos of the team members and their achievements in robotics competitions. Customer testimonials are supported by photos of the users. Market size is illustrated with clear circular charts, and the business model is presented with distinct pricing cards. Timelines and projections are conveyed through diagrams and an infographic, providing a clear visual roadmap.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes background images and small, non-substantive images. Photo count includes team headshots, customer photos, and product photos. Screenshot count includes all UI captures of the product and competitor platforms. Text box card count includes problem statements, pricing cards, and quote boxes."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:55:18.936Z"
+}

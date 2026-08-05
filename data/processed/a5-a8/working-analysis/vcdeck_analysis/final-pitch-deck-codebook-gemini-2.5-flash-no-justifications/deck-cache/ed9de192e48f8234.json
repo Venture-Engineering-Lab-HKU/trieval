@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34474,
+  "deck": {
+    "key": "ed9de192e48f8234",
+    "cohort": "4",
+    "team_id": "46",
+    "team_name": "S2S Selected : Personalized Food",
+    "version": "A5",
+    "file_title": "A5_046_S2S Selected_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_046_s2s_selected_100823_1ypxjhvnkbydpzkw-kkovs-_3i91nsbgs.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "S2S Selected : Personalized Food Platform",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "S2S Selected offers a personalized food platform addressing the needs of NCDs patients and individuals with food allergies by providing tailored food recommendations and products. The platform connects upstream producers with downstream consumers, leveraging AI, medical professionals, and dietitians. The Thai personalized food market is substantial and growing, driven by health-conscious consumers. S2S aims to capture this market through a phased implementation plan with ambitious revenue and user growth targets, supported by a diverse team and a social enterprise model that provides an unfair advantage in sourcing and distribution.",
+    "section_summaries": {
+      "problem": "NCDs patients and people with food allergies face challenges in finding suitable food, needing personalized nutrition advice and options. Pain points include lack of knowledge, limited channels, and accuracy issues in technology.",
+      "solution": "S2S Selected offers a personalized food platform (Line and Web App) that connects upstream producers with downstream customers (healthy lifestyle persons, NCDs patients). It uses AI, doctors, and dietitians for learning, suggestion, training, and providing health information and product recommendations. The app allows users to input preferences, allergies, diseases, and lab results.",
+      "customer": "Target customers are older NCDs patients and early adopters, as well as individuals requiring dietary control due to limitations and special requirements (e.g., low sugar, low sodium, gluten-free, vegan, high fiber, high protein, no pesticides, no additives).",
+      "market": "The personalized food market in Thailand is valued at 55,000 million Baht, projected to grow at 14.2% annually by 2025. Key drivers are new-age consumers demanding more nutrition and increased interest in healthy food post-COVID-19. Market opportunities include weight management, NCDs, specialized health organizations, elderly, and athletes. The total available market is 100,000 MB, with a serviceable available market of 88,731 MB.",
+      "business_model": "Revenue comes from selling products (processed foods, ready-to-eat meals, beverages), advertising fees, SaaS system management fees, and nutritional consultant fees. The unfair advantage is access to a producer network as a social enterprise, collaborating in product development across regions, and access to patient groups, caregivers, and professional associations.",
+      "traction": "The implementation plan outlines three phases: Phase 1 (Year 1-2) targets 120M THB income and 10,000 active users; Phase 2 (Year 3-4) targets 1.2B THB income and 100,000 active users; Phase 3 (Year 5-6) targets 6B THB income and 500,000 active users.",
+      "competition": "Competitors include Vistakitchen (blood type cuisine), Modish (modified food), and Tonklar Facai (healthy vegan). S2S Selected positions itself with diversity in customer segments (NCDs, dietary restrictions, special treatment) and a variety of products and services.",
+      "team": "The team includes Dr. Nong (CEO), Amp (CMO), Buss (COO), Asst. Prof. Dr. Ton (CTO), Aey (CPO), and co-founders Dr. Mei and Dr. Puk. Advisors include a dietitian, accountant, DITP coach, organic farmer leader, and a community leader/patient.",
+      "financials_ask": "The deck presents income targets for three phases of implementation (120M THB, 1.2B THB, 6B THB) and associated budget allocations, but does not explicitly state a funding ask."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 18,
+      "photo_count": 39,
+      "decorative_photo_count": 16,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the personalized food platform's interface for inputting preferences, allergies, and medical conditions. Several chat screenshots highlight customer pain points related to dietary needs. Infographics and a market size chart illustrate market potential. The team section includes headshots for all key members and advisors. A detailed diagram shows the Upstream-Midstream-Downstream flow of the solution, and a competitive matrix positions the startup.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The SDG wheel on page 2 is counted as a decorative photo. The 'Upstream' photos on page 1 and page 18 are counted for each page as they are presented in different contexts (overview vs. detailed breakdown)."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:22:50.847Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 54356,
+  "deck": {
+    "key": "468143fd41030cdf",
+    "cohort": "1",
+    "team_id": "35",
+    "team_name": "PUKA",
+    "version": "A8",
+    "file_title": "[x] - Puka - A8_090564_35.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_puka_-_a8_090564_35_1rhmmncqftg9baasqh3wgeuu9phr95jga.pdf",
+    "page_count": "35",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PUKA",
+    "version": "A8",
+    "page_count_observed": 35,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PUKA presents an academic e-book marketplace addressing the pain points of college students and publishers in Thailand. Students struggle with heavy books, hard access, and ineffective learning, while publishers face decreased sales and copyright infringement due to digitalization. PUKA's solution converts textbooks to e-books, offers update tools, e-lecture, and audiobooks, specializing in academic reading with specific annotation functions. Market analysis shows increasing tablet usage and a significant market value in Thailand and ASEAN. PUKA has conducted experiments with 319 volunteers, showing high satisfaction and willingness to buy. Their go-to-market strategy involves social media campaigns and partnerships, aiming to be a top 3 academic textbook provider in Thailand with a 2 billion baht company value in 3 years, starting with law textbooks. The team comprises individuals from law, engineering, and architecture faculties.",
+    "section_summaries": {
+      "problem": "College students face inconvenience from heavy books, hard access, and ineffective learning, exacerbated by delayed shipments and library closures. Publishers experience decreased sales and copyright infringement due to the shift to digital and new technologies.",
+      "solution": "PUKA offers an academic e-book marketplace that converts textbooks to e-books, provides update tools for writers, e-lecture capabilities, and audiobooks. The platform is specifically designed for academic reading, offering advanced annotation and note-taking functions.",
+      "customer": "College students and lecturers in Thai universities who are dissatisfied with traditional academic reading methods. The platform aims to solve their pain points related to heavy books, accessibility, and ineffective learning.",
+      "market": "The domestic textbook market value is 6 billion THB annually, with a target of 33% market share (2 billion THB). The ASEAN market is 7 trillion THB annually, with a target of 20% market share in 2 years. Tablet usage among students is increasing, indicating a growing digital market.",
+      "business_model": "Revenue streams come from paying customers and writers' commissions (50/50 split). Future plans include expanding to high-school education and partnering with major book providers for software development and revenue sharing.",
+      "traction": "PUKA conducted experiments with 319 volunteers from various universities, finding that almost 70% use tablets for studying and 85% are satisfied with the e-book concept. They have raised awareness and interest through social media campaigns, free lecture sheets, and content marketing, reaching customers effectively. They are 90% finished with product development and have e-commerce permission.",
+      "competition": "Existing e-book platforms like Ookbee and Meb focus on general reading (cartoons, entertainment) and are not optimized for academic reading. PUKA differentiates by specializing in academic reading, understanding specific pain points, and having strong copyright agreements and relationships with writers.",
+      "team": "The core team includes a CEO (Pasin Chantachaiwat, Law), COO (Kritanon Uaypornrungrut, Law), CTO (Yodsawit Ngoenwiwatkul, Engineering), and two CDOs (Pornphom Lamkitja, Veerapol Vanamonthon, Architecture). The developer team includes a front-end developer (Yodsawit) and a senior back-end developer (Panit Tungsuwan), with a growth marketing specialist (Panathon Apithanawat).",
+      "financials_ask": "The long-term goal is to be a top 3 academic textbook provider in Thailand with a company value of 2 billion baht in 3 years. The short-term goal is to be the top law textbook e-books platform in Thailand within 1 year, with a company value of 25 million baht, targeting a 50% market share in law textbooks (30 million THB). They are seeking funding from venture capital, general support, corporate ventures, and sponsors."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 12,
+      "screenshot_count": 11,
+      "photo_count": 20,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 5,
+      "infographic_count": 3,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 31,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck effectively uses a mix of charts, screenshots, and diagrams to convey information. Problem pages feature illustrative icons and flow diagrams to explain student and publisher pain points. Market slides include bar, pie, and line charts from Statista and PwC to support market growth and size. The solution is showcased through detailed app UI screenshots demonstrating annotation features. Traction is supported by survey results presented in bar and pie charts, as well as screenshots of social media marketing campaigns.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Bar charts within screenshots (P27) are counted as chart_graph_count. The solution features on P6, 'TEXTBOOK FACTS' on P17, and 'THE DEATH OF PRINT IS REAL' on P18 are counted as infographic_count due to their composed explanatory nature. The calculation on P22 and the fundraising strategy on P32 are counted as diagram_flow_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:59:41.998Z"
+}

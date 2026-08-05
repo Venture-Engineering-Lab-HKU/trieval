@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29946,
+  "deck": {
+    "key": "fa95617595134370",
+    "cohort": "1",
+    "team_id": "8",
+    "team_name": "Edsy",
+    "version": "A5",
+    "file_title": "EDSY_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/edsy_2021katalyst-w5_1cho-g693z-uyixfumu6lne-8mupo3n55.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "EDSY",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "EDSY aims to democratize high-quality English language learning in Southeast Asia, addressing the problem of ineffective and unaffordable existing options. Their initial solution was a VIPKid-like platform using local Millennial tutors and AI-powered assessment. After initial traction, market insights led to a pivot towards an \"Outschool for English Immersion\" model, focusing on structured group classes on fun topics, taught by local or native speakers, with AI assessment. The new approach emphasizes group-based learning, quality matching, and a content ecosystem to create a strong network effect. The deck presents early traction data and introduces the team and advisors.",
+    "section_summaries": {
+      "problem": "The problem highlights that 7+ million students in Thailand have poor English due to traditional test-prep focused teaching and expensive/ineffective existing ESL tutoring. Edsy's mission is to democratize high-quality English learning.",
+      "solution": "Edsy's original solution was a VIPKid-like platform using fluent local Millennial tutors, offering one-on-one classes with ready-made materials and AI-powered assessment. The new solution pivots to an \"Outschool for English Immersion\" model, featuring structured group classes on fun topics, activities, and discussions, taught by local or native speakers, with AI-assessed proficiency-based grouping.",
+      "customer": "Customers are parents seeking English speaking airtime for their kids, preferring natural, interactive, and game-based classes over academic ones. Kids' enjoyment of topics like K-Pop or Harry Potter plays a big role in decision-making. The solution targets young learners (Pre-A1 to B1 proficiency levels).",
+      "market": "The market for English tutoring in Thailand is significant, with 11.04 million students and a TAM of $2.6 billion. Existing international and language schools are not affordable for the mass market, creating an opportunity for Edsy to offer 'affordable proficiency'.",
+      "business_model": "The business model is based on offering structured group classes on a booking/scheduling platform. Key features include AI-powered assessment, course design support, a content ecosystem, and social features. The 'Why?' section emphasizes better addressing parent needs, improved student/tutor experience, scalability, strong network effects, and sustainable moats through tech/AI and content leadership.",
+      "traction": "Edsy has conducted 3,000+ classes, developed 200+ content pieces, and has 100+ tutors. Early traction shows 75% MoM student growth, 37% conversion from trials, and an 87% renewal rate. Pilot results indicate high satisfaction, willingness to pay, and a Net Promoter Score (NPS) of 76.7.",
+      "competition": "Competition includes local Thai schools (test-prep focused), international/bilingual schools (expensive), tuition centers (test-prep), online content/VDOs (not effective), and language schools (expensive, one-on-one). Edsy aims to be 5-20x cheaper than existing options.",
+      "team": "The team includes Co-Founders Parith Thiengtham (CEO) and Natthida Tansirikongkol (CPO), along with Sirunya Buntornvorapun (Growth), Derek Hopper (Academic), Pinnaree Tea-makorn (AI Expert), and Natthawat Phongchit (Full-stack & AI). Advisors cover Strategy & Policy, Strategy & Growth, Deep Tech, and Academic & Teaching."
+    },
+    "totals": {
+      "data_table_count": 7,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 7,
+      "screenshot_count": 27,
+      "photo_count": 13,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck uses a variety of visual evidence, including data tables and charts to illustrate market sizing, traction, and GTM breakdown. Multiple UI screenshots showcase the platform's booking system, class materials, and AI assessment process. Class offering cards with illustrative images demonstrate the new solution's content. Team and advisor headshots provide a personal touch. Testimonial quote boxes are used to highlight positive feedback.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos of universities/schools on page 4 were not counted as photos. Small diagrams within text on page 9 were not counted as distinct diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:48:09.119Z"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14905,
+  "pair_key": "a77d0a5cac287806",
+  "analysis": {
+    "overall_change_summary": "The MorOnline pitch deck maintained its overall length of 33 pages and 3200 words from A5 to A8, but underwent several key content updates. The company introduced its parent brand, Virtualmed, in the A8 summary. The team section was updated to replace Dr. Surapong Ambhanwong with Dr. Chuchart Vinitwatanakhun as CMO. In the business model, B2B subscription fees were replaced with health station sales and leases. Most notably, the financials and ask section shifted from a 10-year profit and loss projection in A5 to a concrete USD 1 million funding ask for a 20% equity stake in A8, detailing specific fund allocations. Additionally, traction metrics were updated with precise figures and a specific timeframe.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus to Thailand's primary healthcare system, specifically highlighting high private hospital costs and long wait times at public facilities.",
+      "solution": "Slightly rephrased to highlight an integrated platform with AI health screening and medicine delivery instead of AI self-assessment and telepharmacy.",
+      "customer": "No material changes; both decks target B2C internet users, B2B2C health providers, and B2B/B2G health benefit payers.",
+      "market": "Explicitly integrated the 41 million potential telemedicine users figure into the market section.",
+      "business_model": "Replaced B2B subscription fees and annual memberships with annual subscriptions and health station sales/leases.",
+      "traction": "Refined download numbers from 'over 36,000' to '36,470' and specified the timeframe as Dec 2022 - May 2023.",
+      "competition": "Expanded the competitive comparison to include food and exercise apps.",
+      "team": "Replaced Dr. Surapong Ambhanwong with Dr. Chuchart Vinitwatanakhun (CMO) and added strong medical and tech advisors.",
+      "financials_ask": "Completely changed from a 10-year profit and loss projection up to 2032 to a USD 1 million funding ask for a 20% share, detailing fund allocation."
+    },
+    "visual_change_summary": "Visually, the deck shifted toward more photographic content, with photos increasing from 8 to 18, while data tables decreased from 4 to 1 and infographics dropped from 4 to 1. Charts and graphs increased from 12 to 15, but text-heavy pages doubled from 2 to 4 as visual-heavy pages decreased from 15 to 12. Screenshots, comparison matrices, and decorative photos remained unchanged.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:16.318Z"
+}

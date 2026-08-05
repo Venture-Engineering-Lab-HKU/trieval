@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41366,
+  "deck": {
+    "key": "575c630779e7c8f8",
+    "cohort": "4",
+    "team_id": "23",
+    "team_name": "Hospify",
+    "version": "A5",
+    "file_title": "A5_023_Hospify_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_023_hospify_100823_1blpmewvtnvov5j2uxlmj6q-brkqq0rsi.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Hospify",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Hospify is a one-stop platform aiming to empower individuals to control their well-being, particularly targeting the 'Sandwich Generation' in Bangkok, Thailand. The platform addresses common healthcare problems like time limits, forgotten appointments, managing medical records, and difficulty locating clinics through patient-centric and clinic management apps. Hospify offers AI diagnosis, personalized profiles, seamless booking, and appointment notifications, differentiating itself in a market lacking a clear leader in Medicaid applications. The business model is a recurring revenue model, taking 5% per transaction from clinics. The deck includes market sizing, digital health adoption trends, a detailed implementation timeline, and a strong team with diverse expertise.",
+    "section_summaries": {
+      "problem": "Patients face challenges such as time limits, forgetting appointments, difficulty managing medical records, and trouble locating clinics. The traditional process for seeking healthcare is prolonged and inefficient, involving research, calls, and extensive history-taking at the counter.",
+      "solution": "Hospify offers a Patient-Centric App and a Clinic Management App. The Patient's App features medication notifications, upcoming appointment details, a personalized AI companion for initial diagnosis and booking, a virtual health card, and a navigation bar. The Clinic's App includes a side panel for managing bookings, calendars, doctor information, user history, and clinic insights, along with a function to verify users via their virtual health card.",
+      "customer": "The primary target customer is the 'Sandwich Generation' formal worker in Bangkok, Thailand. Two detailed personas, Preeda Chernban (CIT Manager) and Kriengkrai Rtthaphrom (IT consultant), illustrate their goals, frustrations, lifestyles, journey behaviors, and buying criteria, highlighting their need for convenient and quality healthcare solutions for themselves and their families.",
+      "market": "The total addressable market (TAM) for the Sandwich Generation in Thailand is 19.6 million, with a serviceable available market (SAM) of 1.6 million in Bangkok, and a serviceable obtainable market (SOM) of 364,813 formal workers in Bangkok. Digital health adoption is growing significantly, with Thailand showing an 11.4x increase between 2020 and 2022, indicating a receptive market.",
+      "business_model": "Hospify operates on a recurring revenue model, taking 5% per transaction from clinics after the user receives the service. The sales strategy focuses on direct-to-consumer acquisition through social media and digital marketing.",
+      "traction": "The implementation timeline outlines a phased approach: Prepare (1-12 months for R&D, development, partnerships, advertising), Implement (Years 1-2 for user growth, platform refinement, expanded partnerships, investment exploration), Expansion (Year 3 for sub-city expansion, POS system development, hospital partnerships), and Future (medical tourism packages). Digital health adoption trends also indicate market readiness.",
+      "competition": "The competitive landscape includes existing platforms like AGNOS, Health Powered by Ada, Doctor Anywhere, MorDee, RAMA APP, and Samitivej Virtual Hospital. Hospify differentiates itself with AI diagnosis, personalized and separate profiles, accessibility, and a comprehensive approach that goes beyond just appointments, addressing daily health needs and localization, noting a lack of a clear leader in Medicaid applications.",
+      "team": "The team consists of five members: Paramee .C (Founder & CEO), Jatenipat .K, MD (Co-Founder), Kriangkai R. (CTO & COO), Jiroge S. (Full Stack Dev), and Chindaporn T. (CMO). The team brings diverse expertise in graphic design, video editing, UX/UI, general practice medicine, C# development, data analysis, and marketing.",
+      "financials_ask": "Financial highlights project net profit and a break-even point. The company anticipates a loss of 3,200,000 in Year 2024, reaching a break-even point, and projecting a net profit of 6,300,000 by Year 2027. An appendix link to a Google Sheet is provided for detailed financials."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 9,
+      "photo_count": 14,
+      "decorative_photo_count": 35,
+      "diagram_flow_count": 6,
+      "infographic_count": 0,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous 3D icons and mascots, particularly the pink rabbit, which serves as a recurring brand element and an AI companion. Key visuals include multiple app screenshots demonstrating both patient and clinic interfaces, annotated to highlight features. Flow diagrams illustrate the traditional healthcare process and Hospify's implementation timeline. Financial projections are presented via a line chart, and market sizing is shown with a Venn diagram. Detailed persona cards and team headshots provide a human element to the customer and team sections.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The financial chart is counted as an instance each time it appears. Persona cards and team member profiles are counted as text box cards. Decorative photos include all 3D icons and mascots used throughout the deck."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:11.624Z"
+}

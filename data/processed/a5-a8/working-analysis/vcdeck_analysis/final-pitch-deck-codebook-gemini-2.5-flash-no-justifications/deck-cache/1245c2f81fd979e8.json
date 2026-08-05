@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24882,
+  "deck": {
+    "key": "1245c2f81fd979e8",
+    "cohort": "3",
+    "team_id": "6",
+    "team_name": "Cleartoo",
+    "version": "A5",
+    "file_title": "Cleartoo_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/cleartoo_2022katalyst-w5_1q7pikyc-feefqzocndkk6vdil8qdjefg.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Cleartoo",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 680,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Cleartoo aims to be the largest second-hand clothes marketplace in APAC within 10 years, fostering an eco-friendly community. The problem addresses limited access to thrift shops, unworn clothes, and social media scam risks. Cleartoo's solution is a dedicated, safe, and accessible C2C e-marketplace for second-hand fashion, centralizing the market on a user-friendly app. Their business model includes a free seller marketplace and a consignment model with buyer insurance fees. The market is expanding, with Cleartoo targeting 30M users and $450M net sales by year 10. The team consists of Guillaume Barre (Founder) and Charles Sporrer (acting CTO).",
+    "section_summaries": {
+      "problem": "Thrift shops have limited stock and are difficult to access. 80% of closets remain unworn, and 7 in 10 people throw away clothes. Social media marketplaces are prone to scammers, and there's no easy, safe solution for thrifting.",
+      "solution": "Cleartoo offers a dedicated, 24/7 easy and safe marketplace for second-hand clothing, making all brands accessible and providing a sustainable fashion alternative. It centralizes the 2nd hand \"casual\" fashion market on a single, user-friendly app where users can be both sellers and buyers.",
+      "customer": "Targeted buyers are single women aged 18-25 in Bangkok, service workers, with a budget of $20/month. Targeted sellers are married women aged 25-35 in Bangkok, office workers, listing 6 items/month. Key features include chat, e-wallet, rating, forum, and a consignment service.",
+      "market": "The global second-hand fashion market is expected to double in the next 4 years. Cleartoo targets 30M users, $15 average spending per user, and a market value of $450M by 2032.",
+      "business_model": "Cleartoo uses a marketplace model with free seller fees and a consignment model. Buying fees are 7% + 5THB, marketed as buyer insurance. The consignment model charges sellers 50%-20% for taking charge of the selling process.",
+      "traction": "The company shows growth in \"Downloads and items\" and \"GMV (Actual)\" from Sept 2021 to Dec 2022. CAC/Download reality is significantly lower than forecast, indicating decreased marketing expenses and a focus on tech development.",
+      "competition": "The market landscape shows Cleartoo positioned high on both value proposition and scalability, operating in both consignment and marketplace models. Competitors include Vinted, Depop, ThredUp, Loopers, Swop Buddy, Hangles, Tokyo Joe (Thrift Shops), Shopee, and Facebook Marketplace.",
+      "team": "The team consists of Guillaume Barre (Founder) with 2+ years in corporate finance and 3+ years in online fashion, and Charles Sporrer (acting CTO) with 3+ years as CTO in web development and a specialty in machine learning/AI.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes a circular diagram illustrating the problem points and a 2x2 matrix mapping competitors based on value proposition and scalability. There are two bar charts showing market size growth and two charts detailing downloads/items and GMV traction. Photos include two persona examples and two team headshots. The business model and scaling strategy are presented using distinct text boxes/cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes solution points, key features, persona cards, business model fee breakdowns, market metrics, and scaling strategy boxes."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:17.593Z"
+}

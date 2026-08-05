@@ -1,0 +1,14 @@
+%% ─── 1. ROLE HIERARCHY ──────────────────────────────────────────
+flowchart TD
+    SA["🔑 Super Admin\n/admin"]
+    AD["📋 Program Lead (Admin)\n/team-admin"]
+    EV["👁️ Evaluator\n/evaluator"]
+    EN["🚀 Entrepreneur\n/entrepreneur"]
+
+    SA -->|"Creates cohort\nAssigns Program Lead"| AD
+    AD -->|"Manually adds members\n/api/cohorts/[id]/members"| EV
+    AD -->|"Manually adds members\n/api/cohorts/[id]/members"| EN
+    AD -->|"Assigns evaluators\nto decks"| EV
+
+    SA -. "Can see/manage\nall cohorts" .-> AD
+    SA -. "Can see all\nsubmissions" .-> EN

@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42886,
+  "deck": {
+    "key": "afcff52b578e4fde",
+    "cohort": "1",
+    "team_id": "56",
+    "team_name": "Lukthamdai",
+    "version": "A8",
+    "file_title": "[x] - W8_056_LukThamDai_0509.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_w8_056_lukthamdai_0509_19n5mgvtqduv7wxv5yhalce4wgajp7csv.pdf",
+    "page_count": "36",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Luk-Tham-Dai",
+    "version": "A8",
+    "page_count_observed": 36,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Luk-Tham-Dai is a parent assistant service designed to help new parents monitor their children's early-stage development. The service tracks developmental milestones using standardized tools, alerts parents to concerns, and provides customized activities to promote development. It operates on a freemium model, offering basic tracking for free and charging for customized play activities or expert consultations. The startup aims to address parental anxiety about child development and targets tech-savvy new parents aged 25-35 in urban/suburban areas. Marketing strategies include social media campaigns, landing pages, and micro-influencer collaborations, with a fundraising strategy focused on government grants.",
+    "section_summaries": {
+      "problem": "New parents, especially those with their first child, worry about their children's development and often compare them to others, leading to anxiety and uncertainty about developmental milestones. Social media posts highlight common concerns like delayed speech, crawling, or coloring skills, and issues like excessive screen time.",
+      "solution": "Luk-Tham-Dai provides a parent assistant service that tracks children's development using standardized screening tools recommended by the Ministry of Public Health in Thailand. It alerts parents to potential concerns and offers customized play activities to promote development. The MVP is a LINE-based tracker that guides parents through developmental milestones, allows them to record progress, and generates reports, with notifications for monitoring times.",
+      "customer": "The target customer is 'Ple,' a new mom aged 25-35, living in suburban Bangkok, working full-time, and relying on daycare. She actively seeks parenting advice online but lacks 100% trust in informal answers. Her goal is to be confident that her child meets or exceeds developmental milestones.",
+      "market": "The market need is for parents to see their children grow up well and healthy. The children's developmental milestone market is not yet fully promoted, despite many parenting products. The market size in Thailand is approximately 3 million children aged birth to 3 years, with potential for growth in neighboring countries. The beachhead market consists of new, working parents (25-35) in urban/suburban areas who are active in online parenting groups.",
+      "business_model": "The core developmental milestone tracker (0-3 years) is a FREE service. Mainstream income is generated through subscription fees (80-120 Bath/month) for customized play activities and pay-per-usage (150 Bath/15 min) for online talks with developmental experts. Alternative income streams include sponsorship for sample products, data usage for surveys, and tie-in products related to development topics.",
+      "traction": "The MVP is a LINE-based tracker that simplifies registration and provides personalized development monitoring. Communication strategies include quizzes on social media (FB, LINE) and landing pages to drive LINE account additions. Marketing experiments aim for a 2% conversion rate (1,200 new LINE accounts) from a reach of 15K-20K people, utilizing micro-influencers to share customer experiences.",
+      "competition": "The market environment includes pediatricians, public health record books, and online parenting resources like 9Yang, KhunLook, and various Facebook parenting pages. Luk-Tham-Dai differentiates itself with personalized, reliable content (audited by pediatricians) and a notification feature to remind parents about tracking developmental milestones.",
+      "team": "The team consists of Pam (Founder), with a special education degree and 13 years of experience caring for delayed developmental children; Kay (Co-founder), with over 20 years in service business; Yoong (Co-founder), a Montessori Teacher and mother; and Kwan Hansongkitpong Ross (Clinical Director), a Clinical Psychologist with over 15 years of experience in developmental assessment.",
+      "financials_ask": "The fundraising strategy targets government departments like Thaihealth, Equitable Education Funds, National Innovation Agency, and DEPA. The goal is to secure grants to scale up the development monitoring tool, reduce delayed development in children, and increase opportunities for low-income families in rural areas. An experimental marketing budget of 36,000 THB is outlined for Facebook/Line advertising, a landing page, and a Tellscore campaign."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 32,
+      "photo_count": 10,
+      "decorative_photo_count": 32,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 50,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 17
+    },
+    "visual_evidence_summary": "The deck heavily uses screenshots of social media posts to illustrate customer pain points and app interactions, particularly LINE chat. There are multiple photos of mothers and children, including team headshots. A market segmentation funnel and a Venn diagram clarify market strategy, while a bar chart shows demographic reach. The overall visual presentation is clean, with consistent branding and a clear layout for information.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Page 25 and 26 are identical in content"
+    ],
+    "counting_notes": "Data table count includes identical tables on separate pages. Decorative photo count includes repeated logo and common icons."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:56.036Z"
+}

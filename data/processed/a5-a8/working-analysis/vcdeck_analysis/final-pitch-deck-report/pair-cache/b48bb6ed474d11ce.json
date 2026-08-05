@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14398,
+  "pair_key": "b48bb6ed474d11ce",
+  "analysis": {
+    "overall_change_summary": "Gaorai's pitch deck expanded significantly from A5 to A8, with the page count increasing from 24 to 33 and the word count growing from 1800 to 2800. While the core business model and the financial ask of 55 Million Baht for 17% equity remained identical, the market sizing was heavily revised, with the Southeast Asia TAM increasing from $10.5 Billion to $50 Billion. The customer section expanded to include young smart farmers and corporate B2B clients. Traction details shifted from a simple timeline and media collage to highlighting a finished MVP, a growth hacking framework, and TikTok acquisition. The visual layout also shifted, moving from 8 visual-heavy pages to 3 text-heavy pages, reducing photos from 25 to 13, and introducing 5 infographics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added 'aging farmers' to the list of agricultural challenges in Thailand.",
+      "solution": "Refined the description to emphasize a 'drone hauling application' that provides precision spraying and data collection without heavy upfront hardware investments.",
+      "customer": "Expanded target customers to include young smart farmers, tech-savvy agricultural investors, and corporate B2B clients alongside the existing sugarcane and palm oil personas.",
+      "market": "Significantly revised market sizing: Southeast Asia TAM increased from $10.5B to $50B (introducing $30B SAM and $1.3B SOM), and Thailand TAM changed from $2B to $8.5B with specific crop breakdowns.",
+      "business_model": "Remained consistent, focusing on the matching platform, own fleet, spraying services, and data collection.",
+      "traction": "Shifted from a Q1 2022 - Q4 2024 timeline and media collage to highlighting a finished MVP web app integrated with Line, a growth hacking framework, TikTok customer acquisition, and a hybrid marketing strategy.",
+      "competition": "Shifted from a general ecosystem map to identifying competitors as drone hardware distributors and sky-data platforms, highlighting satellite intelligence partnerships.",
+      "team": "Remained identical, led by the same core executive team and supported by over 10 drone pilots.",
+      "financials_ask": "The financial ask of 55 Million Baht for 17% equity remained identical, but the specific mention of seeking B2B partnerships and corporate clients was removed from this section."
+    },
+    "visual_change_summary": "The visual composition changed significantly, with data tables increasing from 1 to 2, while the comparison matrix was removed. Photos decreased from 25 to 13, and diagram flows decreased from 3 to 2, but infographics increased from 0 to 5. Additionally, visual-heavy pages dropped from 8 to 0, while text-heavy pages rose from 0 to 3.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant market size revision (SEA TAM increased from $10.5B to $50B)",
+      "Traction slide completely restructured from timeline to growth hacking and MVP metrics"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:53.739Z"
+}

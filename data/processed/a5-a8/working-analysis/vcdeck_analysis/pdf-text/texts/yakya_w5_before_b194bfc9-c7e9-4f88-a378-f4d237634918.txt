@@ -1,0 +1,454 @@
+Prepared by Thitiwat Tanitchodnuntasiri (Todd) For KATALYST STARTUP LAUNCHPAD 2022
+At-source Waste Management
+Decarbonization Platform
+By Smart Environment Project
+
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+at a glance
+At-source Waste Management Decarbonization Platform
+This is helping to drive new GHG reduction at unprecedented scale. By utilizing the
+power of blockchain, we can create total transparency and traceability that enhance
+the audit accuracy, and further reducing the cost of Carbon Credit registration.
+Yakya™ is waste segregation end-to-end process that allows schools and their
+students to help drive greater carbon reduction. With this platform, anyone can fund
+the transition from conventional to climate-friendly waste management practices
+and promote the creation of carbon credits at individual-level scale. This will benefit
+the investor, the environment and the communities without having to wait around for
+governments to take action.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+Scan or click on the QR code to watch the 5-
+min VDO, or the link below.
+https://bit.ly/KATALYST_5-Min-VDO
+
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+What's happening!
+Public
+Private
+People
+Promote environmental goals & policies to reduce
+Greenhouse Gases (GHGs), pushing various activities in
+the country but never reach to the individual level.
+Cooperate with the government but unable to implement
+changes to cause environmental friendly activities deeper
+into their consumers' & communities' daily life.
+Aware of the impact but lack motivation & convenience
+to change their behavior. And expect various forms of
+ease from the public and private sectors. Mostly refuses
+to cause a burden on themself.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Mobile App Partner Dashboard
+FRAMEWORK  |  Process Improvement & Co-project Planning
+OPERATIONS  |  Operational & Logistic Services
+PLATFORM  |  Data Solution embedded MRV Services
+Solution
+A Green Package after the contract signed
+We will provide an end-to-end solution.
+The solution is combination of 3 parts:
+Process Improvement Framework
+Data Solution
+Operational Services with our Logistics systems
+OUTPUTs
+Higher cash from trash trading
+Carbon credit token
+ESG & Emission reduction activity reports
+OUTCOMEs
+Behavioral motivation
+Sustainability skill development
+Quality waste segregation learning
+Schools
+First 6-Month
+PHASE #1
+
+Value Proposition
+Multi-sided Markets
+Supply-side PersonasDemand-side Personas
+
+Business and end-users get benefits at least 3 ways from one-time sales
+Cash & CoinReputationLucky DrawRewards & BonusTGO CertificateFinancial Services
+Value Proposition - Supply-side
+Green School
+Reputation
+Government
+Accreditation
+Green Credit
+Scoring
+
+Recycling material manufacturers get benefits from cost reduction
+Reduce the
+Post-segregation
+Operation Costs
+> 50% estimated
+Reduce the
+Carbon Footprint
+Post-segregation
+Increase Carbon Footprint
+Value Proposition - Demand-side
+
+Market Size in USD
+Market Size
+All Recyclable Trash
+Estimated Market Potential from All Wastes
+TAM ฿116 Billion
+Recyclable Plastics
+Estimated Market Potential from Abandoned Plastics in Landfills
+SAM ฿35 Billion
+Targeted Market Share
+Expected 1% Direct Market Potential
+SOM ฿350 Million
+$96.26 Bn
+Total Available
+Market (TAM)
+$15.2 Bn
+Serviceable Available
+Market (SAM)
+$14.05 Bn
+Serviceable
+Obtainable
+Market (SOM)
+in THB
+https://data.worldbank.org/
+CHULAMOOC2645
+2642.1.CU
+2644.CU
+O
+N
+L
+Y
+P
+L
+A
+S
+T
+I
+C
+S
+
+To design the marketing campaign or sales experiment,
+We start from zooming out to review our beachhead
+market analysis again. Then work on sub-segmenting,
+go-to-market targeting, and self-positioning.
+Click on the image to see more information.
+MARKET
+MARKET
+ANALYSIS
+ANALYSIS
+
+Then we know what to focus on at this moment.
+In conclusion, our customers are in multi-sided markets.
+Private schools are our supply-side customers.
+Recycling material manufacturers are our demand-side customers.
+And corporates in TCNN will be our buyers for Carbon Credits.
+* TCNN = Thailand Carbon Neutral Network
+BUSINESS MODEL
+BUSINESS MODEL
+MAPPING
+MAPPING
+
+Our focusing Key Result (KR)
+for the current sprint is to
+acquire a willing-to-pay/
+paying customer.
+But we're still not sure which
+side of the market is the right
+timing and who is the best
+first customer persona to
+approach with the limited
+resources we have now.
+From our geographical mapping,
+we see where our physical prospects are
+located, both supply & demand sides
+And we select our childhood school to be
+our first POC reference site. Because we're
+able to access from our close connection.
+Then we identify our Decision-Making Units
+(DMU) from our school insight findings, and
+we list up people who we will approach.
+GO
+GO
+-
+-
+TO
+TO
+-
+-
+MARKET
+MARKET
+ANALYSIS
+ANALYSIS
+
+So, we create the DMU profiles, and align them with
+our customer personas and value proposition to figure out
+which side of the market is the right timing, and
+who is the best first customer persona to approach.
+ANALYZING
+ANALYZING
+TOOLS
+TOOLS
+
+DECISION-MAKING
+DECISION-MAKING
+UNITS
+UNITS
+Top management
+Teachers
+Janitor
+Students
+End-users
+School principal
+Recyclers
+Economic Buyers
+Environmental officer
+Principal's friend
+Parent Association
+Recycling center owner
+Champions
+Parents
+Students
+Teachers
+Regulators
+Social trends
+Influencers
+Focusing on offline operation
+https://docs.google.com/spreadsheets/d/1Ldahd4Lvr5JAioUP1UY-
+5ADkgDE30auRIVweVVMoHJQ/edit?usp=sharing
+
+Consumers
+Customer
+B2B2C
+Business Model
+Intangible
+TCNN
+TGO Listing
+Carbon Credit Marketplaces
+Financial Institutes
+Smart Cities
+Primary: CO2 Credit
+1.
+2.
+3.
+Secondary: Data Products
+1.
+2.
+Local Recyclers
+Cross-border Recyclers
+1.
+2.
+Tangible
+
+Outsource
+Management
+Tier 1 = Local Retailers
+Tier 2 = Wholesalers / Exporters
+Tier 3 = Manufacturers
+Recycling Center Tier:
+TCNN Members
+TGO Listing
+Carbon Credit Marketplaces
+Local Economic Buyers:
+1.
+2.
+3.
+Phase 1 = Private schools
+Phase 2 = Universities
+Phase 3 = International schools
+Phase 4 = Public schools
+Beachhead Market Targeting:
+MRV & Data
+Manipulation Systems
+Aggregator
+Model
+Business
+Consumers
+Carbon
+Credit
+Markets
+DCL2E
+Logistic
+Systems
+Logistic Partners
+Logistic Partners
+Tier 2 & 3
+Recyclers
+BUSINESS
+OPERATING
+MODEL
+
+~3,000 Students
+per school
+~28,800 Tons
+per year
+~29,692.80 tCO2eq
+per year
+PRIVATE
+SCHOOLS
+CARBON
+CREDIT
+TOKEN
+EXCHANGE
+RECYCLERS
+1.  We charge 10 THB / Student per school.
+2. We earn 3 THB / KG sales margin for collected wastes.
+3. We take 10% fee on each Carbon Credit Token exchange.
+REVENUE MODEL
+
+1.  We charge 10 THB / Student per school.
+2. We earn 3 THB / KG sales margin for collected wastes.
+3. We take 10% fee on each Carbon Credit Token exchange.
+Million Bahts
+30
+Million Bahts
+86.4
+Thousand Bahts
+742.3
+REVENUE MODEL
+~3,000 Students per school
+1,000 Private Schools
+from 3,975 Private Schools in Total
+~3,000 Plastic Bottle per school
+40 Grams a Plastic Bottle (PET)
+1 Bottle / Day / Student (20 Days)
+2,400 Kilograms / Month / School
+Total 28,800 Tons / Year
+*Only 1 type of recycle waste calculated
+29,692.80 tCO2eq per year
+1 Kg. of PET = 1.031 kgCO2eq
+~250 THB / tCO2eq
+Total 28,800 Tons / Year
+*Only 1 type of recycle waste calculated
+
+Schools
+Work with VVBs to qualify and
+register the Carbon Credit.
+Segregated Wastes Trading
+Start Yakya™ & Grow Data Points
+Manage the operations & collect GHG
+reduction activities data for accreditation.
+Workshop + Acquisition + On-boarding
+Setup Environment (Physical + Digital + Communication)
+Develop print collaterals, materials, and equipment for
+on-ground work + Run the marketing & PR presence.
+Develop data storage systems according to international
+standards to be able to certify and claim Carbon Credits (CERs).
+Develop MVP for stakeholders at various points to test the system both the
+front-end & back-end. + Data Points collection from the specified data sets.
+Define frameworks, methods, and metrics + define data structures and storage.
++ Create action plans according to the project timeline + Create relevant worksheets.
+Solution Proposal & Partnership Agreement
+Project Co-planning & Contract
+EXECUTION PLANS & GOALS
+The short-term goal for Month 4 - 12
+Reduce
+Carbon
+Emissions
+More
+Quantity of
+Quality
+Wastes
+Increase
+Green
+Young
+Leaders
+B2B2C
+
+Expected Short-term Impact
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+Impacted
+Study Classes
+12
+60
+Impacted
+Leaders
+6,000
+Impacted
+Students
+Trained CommunityCarbon ReductionBehavioral Change
+The estimated number of students
+who will learn practically in quality
+waste segregation.
+The number of students who will be
+developed leadership along with the
+waste segregation activity.
+Grade 1 - 12 students will experience GHG
+Reduction & creating Carbon Credit activities.
+Schools
+
+3 - 4
+Months
+6
+Months
+2+
+Months
+Live & LearnWalk the TalkRock & Roll
+100,000
+Expected Milestones
+1-Year Implementation & Execution Plan
+ MVP Launch & Learn
+ Consumer UAT
+ Customer MOU
+ Data Management & Deployment
+ Supplier Business Matching
+1.
+2.
+3.
+4.
+5.
+ Product Launch & Learn
+ Pre-Evaluation (Business + Product + Market)
+ Product-Market Fit
+ Partnership Development
+ Marketing & Team Building
+1.
+2.
+3.
+4.
+5.
+ Deal with more schools
+ Automate the workflows
+ Business-Market Fit
+ Building the Runway
+ Post-Evaluation
+1.
+2.
+3.
+4.
+5.
+ValidationProductionMarket Adoption
+Starting Working Capital for Business Setup Expenses, Technical
+MVP, Management, Operations and Equipment & Material Supplies.
+All Rights Reserved, Yakya™ © SmartEnvironment.co
+
+Ittipasn
+Rungseruttanachot
+Sukrit
+Boonyakrai
+Thitiwat
+Tanitchodnuntasiri
+Design Thinking
+User Research
+User Journey
+Information Architecture
+User Interface Design
+Prototype Testing
+Financial Research
+Blockchain Research
+Software Development
+System Architecture
+Data Analytics
+Business Development
+B2B Consultative Sales
+Partnership
+Project Management
+Business Analysis
+Process Transformation
+TEAM MEMBERS
+
+Prepared by Thitiwat Tanitchodnuntasiri (Todd)
+For KATALYST STARTUP LAUNCHPAD 2022
+Thank you!
+Should you have any questions
+or concerns, please do not
+hesitate to contact us
+(+(66) 93-696-2287
+Todd@SmartEnvironment.co
+SmartEnvironment.co

@@ -1,0 +1,8 @@
+check,expected,actual,status,severity,message
+team_count,39,39,pass,info,
+pdf_count,78,78,pass,info,
+pair_count,39,39,pass,info,
+assignment_count,234,234,pass,info,
+judge_rubric_cell_count,1170,1170,pass,info,
+subcriterion_score_count,3042,3042,pass,info,
+overlap_violations,0,0,pass,info,

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22355,
+  "deck": {
+    "key": "7d0645bc74fe9b4c",
+    "cohort": "1",
+    "team_id": "27",
+    "team_name": "Myclass.me",
+    "version": "A8",
+    "file_title": "[x] - Myclass.me - Homeweek8.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_myclass.me_-_homeweek8_1wsb-ab86eyvn6ysdmys6nlw6gzgamupb.pdf",
+    "page_count": "5",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Myclass.me",
+    "version": "A8",
+    "page_count_observed": 5,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1350,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The Myclass.me pitch deck introduces a platform addressing the problem of finding and booking outdoor and adventure activities, which customers find time-consuming and fragmented. The solution is a centralized platform with a suggestion filter and expert blog content to streamline activity discovery and booking. The target market is adventure tourism, expected to grow post-COVID-19, with revenue generated from commissions, Google ads, and sponsor advertising. The go-to-market strategy involves free trials, event marketing, influencer, niche, and referral marketing. The team, composed of new generation IT and marketing professionals, plans to seek VC funding for platform development and user awareness.",
+    "section_summaries": {
+      "problem": "Customers experience boredom and difficulty finding new outdoor and adventure activities, often spending too much time searching across multiple platforms for reviews, prices, and availability. Existing solutions are fragmented and not comprehensive enough to address individual limitations like time, place, and budget.",
+      "solution": "The platform provides a centralized system to collect and recommend interesting activities with a suggestion filter for nearby options, preferences, and prices. It also includes a \"My blog\" system with expert content to assist in decision-making. The solution streamlines the process from searching by specific conditions to choosing and booking activities, with the added benefit of pre-booking content.",
+      "customer": "The target customers are individuals who enjoy adventure activities, aligning with the post-COVID-19 trend in tourism. The beachhead market is adventure tourism enthusiasts, reachable through Facebook groups where they already exchange ideas and organize trips. The platform aims to provide unique cultural and local experiences at reasonable prices for all ages.",
+      "market": "The adventure tourism market is significant and growing, especially in Thailand after the COVID-19 pandemic, driven by a trend towards \"Slowlife tourism\" and independent travel. Major competitors include Klook, Airbnb, Eventpop, local alike, and TripAdvisor, most of which are foreign platforms.",
+      "business_model": "The platform generates revenue through three main channels: commissions from booking paid activities, income from Google Advertisements, and advertising costs from sponsors within the platform.",
+      "traction": "",
+      "competition": "Key competitors identified are Klook, Airbnb, Eventpop, local alike, and TripAdvisor. The pitch notes that most of these are foreign platforms, implying a gap for a more localized or specialized platform.",
+      "team": "The MCM team is composed of new generation members, divided into IT (Full-stack, iOS, Android, UX/UI, API testing, Product development) and Marketing (Marketing, Business development) departments. The team includes a Founder, Co-Founders, and various developers and specialists.",
+      "financials_ask": "The company plans to seek VC funding after the platform's release in the first half of the year. The focus is on VCs who can help the platform move forward, particularly in areas like advertising and public relations to boost user awareness in the early stages. No specific amount is mentioned."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 1,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 1,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck includes two simple flow diagrams illustrating the solution process, one for general activity search and another highlighting content reading before booking. The revenue model and go-to-market strategies are presented using distinct text boxes or cards. A significant visual element is the team photo on the final page, featuring eight team members with their names and roles.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'text box card count' includes the distinct, bounded boxes used for revenue model and go-to-market strategies, as they function as structured information cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:49.424Z"
+}

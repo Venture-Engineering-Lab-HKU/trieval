@@ -1,0 +1,11 @@
+{
+  "roster_rows": 159,
+  "deck_files": 744,
+  "rows_needing_manual_review": 124,
+  "high_confidence_a5": 123,
+  "high_confidence_a8": 144,
+  "visual_increase_rows": 84,
+  "visual_decrease_rows": 34,
+  "word_count_increase_rows": 44,
+  "word_count_decrease_rows": 34
+}

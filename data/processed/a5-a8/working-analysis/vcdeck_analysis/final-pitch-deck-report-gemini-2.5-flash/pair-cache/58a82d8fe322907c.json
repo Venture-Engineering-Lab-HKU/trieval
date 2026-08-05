@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14563,
+  "pair_key": "58a82d8fe322907c",
+  "analysis": {
+    "overall_change_summary": "The Athena pitch deck evolved significantly from A5 to A8, increasing in length from 19 to 22 pages and word count from 1625 to 2300. While the core concept of a gamified learn-to-earn platform for corporate training remained consistent, A8 introduced substantial new content. Notably, the 'Traction' and 'Competition' sections, which were empty in A5, were fully developed in A8. The 'Business Model' expanded to include commissions from content partners alongside the subscription service, and the 'Financials Ask' completely shifted from growth projections to a fundraising strategy targeting incubators and angel investors. The 'Team' section was enhanced with the addition of mentors, and the 'Customer' focus was refined to large corporates, specifically food restaurant chains, with clearer justifications.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement was refined in A8 to include 'lack of engagement' and 'insufficient insights' in addition to low motivation, leading to lower productivity and ineffective incentives.",
+      "solution": "The solution in A8 further emphasized differentiation through 'game-based concepts and in-depth analysis' compared to A5's description.",
+      "customer": "A5 focused on a persona (Mr. Somsak, HRD); A8 shifted to targeting 'large corporates,' specifically identifying the food restaurant chain industry in Thailand with explicit reasons like quality maintenance needs and existing connections.",
+      "market": "A8 provided more specific market data for Thailand, highlighting an 82% shift to e-learning in 2022 and projecting global growth to $487.3 billion by 2031, expanding on A5's broader Southeast Asia market size.",
+      "business_model": "A8 expanded the business model from a solely subscription-based model to include 'commissions from content partners' and detailed tiered subscription options charged semi-annually or annually based on company size and employee count.",
+      "traction": "This section was empty in A5 but fully populated in A8 with a go-to-market strategy including website launch/SEO, LinkedIn marketing, and direct outreach at HR tech events.",
+      "competition": "This section was empty in A5 but fully populated in A8, listing specific competitors (Conicle, SEAC, SkillLane, FutureSkill) and detailing Athena's differentiation through high gamification and strong insight reporting, including a quadrant analysis.",
+      "team": "A8 enhanced the team description by adding three mentors (Dr. Songsak, Dr. Nuchanart, and Dr. Panjarat), bringing diverse expertise, which was not mentioned in A5.",
+      "financials_ask": "The 'financials_ask' completely changed from A5's growth projections (market share, revenue, expansion) to A8's fundraising strategy, focusing on joining the ABLE Incubator and seeking investment from angel investors."
+    },
+    "visual_change_summary": "A8 significantly increased the number of data tables (from 2 to 4), comparison matrices (from 0 to 1), charts/graphs (from 4 to 6), screenshots (from 10 to 14), and photos (from 7 to 13), indicating a greater emphasis on data and visual evidence. Conversely, decorative photos decreased from 19 to 10, diagrams/flows from 1 to 0, and infographics from 8 to 2, suggesting a move away from purely decorative or complex visual elements. The deck also became more text-heavy (1 to 6 pages) and visually heavy (12 to 16 pages overall).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'Traction' and 'Competition' sections were unpopulated in A5 but contained substantial content in A8, representing a significant addition of information.",
+      "The 'Financials Ask' section underwent a complete pivot in its request, shifting from specific growth targets to a fundraising strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:06.806Z"
+}

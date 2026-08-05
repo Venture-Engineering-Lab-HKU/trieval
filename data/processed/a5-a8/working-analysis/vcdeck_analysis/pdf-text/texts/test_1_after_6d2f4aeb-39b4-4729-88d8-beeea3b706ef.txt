@@ -1,0 +1,589 @@
+© 2021 Educo Lab Co., Ltd  All Rights Reserved
+
+DONATION
+through
+AUCTION
+make every small action worth with
+no more doubt where your money goes
+
+5 September 2021
+
+96%
+or 65,000,000 Thais
+donate occasionally
+at least about once a month
+83%
+want to donate
+at least 3 unused items
+approximately
+2,400,000,000 USD in total
+kept for nothing at everyone’s houses
+Thai people highly value donation
+and believe it can help others promptly
+ Pain points:
+-Progression tracking
+-Transparency
+
+ Pain points:
+-Logistic
+-Unmet receiver’s need
+-Tax document
+
+ Pain points:
+-Quality of goods
+-30-50% profits goes to big
+malls GP rate
+-Tax document
+
+54%
+like to do group donation
+by raising money with friends,
+buying goods from big mall,
+delivering to receivers
+
+Pool
+the donating money
+from public by:
+1.Bank Transfers
+2.2nd-handed item
+marketplace
+Manage
+the money to buy the
+quality goods at fair
+cost from partnered
+manufacturers,
+TRANSPARENTLY
+
+Deliver
+to people in need
+on behalf of
+NPO/foundation
+Solution = Bidboon service
+Collabs, Pool, Manage, and Deliver
+
+Collabs
+with NPO or
+foundations to be a
+middleman raising
+money from public for
+specific campaign
+
+A lady wants to
+donate by selling
+a cell phone
+A man wants a cell phone
+and to be a part of
+donation
+Wins the bid and
+gets the cell
+phone
+Gets the tax
+document
+Choose a receiving
+foundation or project
+rely on SDGs
+Money gets
+in the pool
+Sample Scenario
+2nd-handed
+Item Auction
+
+x1,000
+
+All donator
+equitably get Tax
+document
+Foundation get the
+right fit of
+donating product
+Best deal from
+manufacturer for good
+quality product
+Sample Scenario
+Group
+Donation
+Get the need from
+NPO/Foundation
+donating money / Money from item auction
+
+Item Donation service
+
+Money Donation service
+
+First Product Entry Fee
+
+Gross Profit Rate (GP)
+
+% Donation Service Fee
+
+% Transaction Fee from
+successful sale/auction
+NO
+
+YES
+
+-
+
+-
+
+10%
+
+-
+
+YES
+
+YES
+
+NO
+
+5%
+
+8%
+
+10%
+
+NO
+
+YES
+
+-
+
+-
+
+5-8%
+
+-
+
+NO
+
+NO
+
+-
+
+-
+
+-
+
+NO*
+
+NO
+
+NO
+
+-
+
+-
+
+2-5%
+
+-
+
+NO
+
+NO
+
+YES
+
+30%+
+
+-
+
+-
+
+*but charge
+for Ads
+Boosting Fee
+YES
+
+NO
+
+YES
+
+30%+
+
+-
+
+-
+
+and Ads
+Boosting Fee
+Competitors Analysis & Positioning
+
+-Ages 18 - 50
+-Mid to High Class
+-Wants to get rid of items
+-Looking for donate money
+by selling goods
+
+-Ages 18 - 50
+-Mid to High Class
+-Looking for cheap goods
+-Looking for donate
+money by purchasing
+goods
+-Donation Campaign may
+encourage buyer to
+purchase goods for
+donation
+
+-create campaign for social
+call and action
+-raise money from time to time
+for the operation and
+campaign
+-passion driven for huge
+societal impacts
+-reach the KPI / OKR to
+succeed SDGs by goal and
+numbers
+-have enough resources for
+campaign's operation: cash /
+manpower
+-Exposure of PR for more
+awareness
+
+2nd-handed
+SELLERS who
+donate regularly
+2nd-handed
+BUYERS who
+donate regularly
+FOUNDATIONS
+running
+social project
+Beachhead Analysis
+
+Accessible to Internet
+61 Million people
+(92%)
+53%
+9.5 ล้านคน
+ต้องการซื้อของมือ 2
+ไม่ตํ˒ากว่า 5,000 ชิ้น/วัน
+Use smartphone
+36.6 Million
+people (60%)
+Occasionally donate
+35.1 Million people
+(96%)
+2nd-handed
+buyer
+19 M.
+(52%)
+Online
+Shopper
+17.5 M.
+(50%)
+Market Share
+17.5-19 M.
+(~18.25 M. people)
+*from ETDA, statista.com
+Market Size
+
+Every event in life can be
+a small action for BIG impact
+
+As we want to attract the user with urgency and butterfly
+effects, we use the yellow-orange tone with the butterflies for
+the main concept design.
+
+The top tier section is where the item with popular is displayed
+Then, the most popular categories are displayed with attractive
+information; range of the bidding prices and the amount of items.
+
+The progression bar will be shown right with the basic
+information of the campaign to attract people to take
+action
+the cost structure will be shown as what we will spend on of the
+total amount of money raised, including service fee, for
+transparency.
+
+NPO/Foundations
+Dashboard
+Enable easier action with tools:
+Campaign adding,
+Donation analytic,
+and Ads boosting
+
+Y1
+MVP Web-base
+Development
+
+Web-base
+Launching
+
+MVP App-base
+Development
+Y2
+Project-base
+Crowdfunding
+
+App
+Launching
+Y3
+“Lifelong Donation”
+Launching
+Short-term quality of life treatmentLong-term societal sustainability
+“Thais can access to an online
+transparent and effective
+donation platform to help and
+fulfill others needs periodically.”
+“Thais can
+individually
+support
+transparent
+and effective
+social projects
+and able to
+join in any
+process to
+help and
+elevate others’
+qualities of
+life.”
+“Thais can
+access to the
+most
+transparent
+and effective
+donation
+platform easier
+and faster to
+support urgent
+needs.”
+
+“Thais can
+access to an
+online platform
+to
+full-dimensional
+donate to
+support
+lifelong quality
+of life.”
+
+“The majority
+of Thais can
+be reached by
+the donation
+platform to
+individually
+and
+collectively
+give and take
+to have an
+equity of
+sustainable
+life.”
+
+Series A
+Fund Raising
+Roadmap for Thailand
+EPIC 1: Auction
+for Donation
+EPIC 2: Mass
+Donation for
+low-income
+population
+EPIC 4: In-House
+Legal Social
+Project-base
+Crowdfunding
+EPIC 5: Fingertips
+Donation
+EPIC 6: Lifelong
+Donation Feature
+EPIC 7: Scaling the
+market fit for
+Equity
+Opportunity by
+personalization of
+needs
+EPIC 3:
+Subscription
+system
+
+Go-to-Market Strategy
+ONLINE
+> Content Marketing
+-To target major channels including
+Facebook, Instagram, Twitter
+-To generate creative content across
+social media
+   Adverts
+-Measuring KPI via adverts campaign in
+webpage visits, actions, views,
+engagement etc.
+OFFLINE
+> Influencers
+-To gain micro influencers to generate
+exposure of the brand
+   CSR Campaign
+-To engage companies in need of CSR
+to join Bidboon and have Bidboon as
+an additional channel to promote their
+CSR campaign
+Bidboon’s holistic marketing approaches
+
+Go-to-Market Strategy
+Pre-Launch Phase (1
+month)
+Launch Phase
+(2 weeks)
+Phase 1
+(onwards)
+Total EST budget70,000THB150,000THB100,000THB/ month
+Deliverables
+-To generate curiosity by
+not telling people what
+Bid Boon is but using a
+message that create a
+perception of a new
+way to donate
+-Using content
+marketing as a strategy
+to deliver these
+messages
+-To produce a funny and
+engagement short
+movie of what Bidboon
+is, similar to this
+reference below
+-https://www.youtube.c
+om/watch?v=ZUG9qYT
+JMsI
+-To bombard audience
+with adverts (budgeting
+is on the next slide)
+-Ongoing adverts will
+continue as an “always
+on” campaign to keep
+the awareness of the
+brand running
+Budget & Deliverables
+*more detail of budget calculation in appendix 01  p.21
+
+Angel Round
+Early Stage: 15% equity
+for the first 3Qs operation
+7.5MTHB
+500K
+Product Development
+- Platform Operating
+- Platform Development Tools
+- Contextual inquiry
+- User interview
+3M
+MARKETING
+- Paid Ads
+- Earned Ads
+500K
+CAPEX
+- Office Rental
+- Loose Furniture
+- Computer, Network, Back-up System
+3M
+PEOPLE
+500K
+LOGISTIC
+Funds
+
+CEOCTO
+CMO
+Junior Marketer
+(advertisement)
+Quality Check
+Admins
+CRM Frontline
+Account Manager
+Corporate Partner
+Executives
+Organization
+Partner Executives
+Accountant
+Data Scientist
+Senior Programer
+Junior Programer
+UX Designer
+Graphic and
+Branding Designer
+Q2Q3Q1Q4
+Strategy and
+Business Developer
+Operation Manager
+Senior Marketer
+(campaign/creative)
+People
+
+Revenue Stream
+Every transaction in Bidboon a matter of giving
+Operative
+> 10% Fee from Successful bidding
+> 50% from Ads boosting of item in
+auction
+(another 50% will be donated to payer’s
+selected NPO)
+> 8% Fee from Bank Transfers
+Donation
+> 5% GP Products purchasing from
+Manufacturer
+(much lower than regular GP in big mall;
+25-50%)
+Non-Operative
+> 50% from PAGE VIEW
+Advertisement on Bidboon.co
+(another 50% will be donated to payer’s
+selected NPO)
+> 50% from PAY PER CLICK
+Advertisement on Bidboon.co
+(google display network)
+(another 50% will be donated to payer’s
+selected NPO)
+
+Web-base
+Launching
+
+Q2
+MVP App-base
+Development
+
+Q3
+Project-base
+Crowdfunding
+
+Q4
+App
+Launching
+
+Q5
+
+Q6
+“Lifelong D
+onation”
+Launching
+Q7
+ROI
+payback
+
+Circular economy is a key solution for Thais.
+Suwapas Sukontaborpitr
+Founder of BlendCulture Co., Ltd.
+Learning Strategist
+AFS Expert in Intercultural Skills
+Nutchapon Sukprasitpredee
+Co-Founder of Increstive Co., Ltd.
+Full-Scholarship Graduate,
+Computer Engineering, BU
+Suphasek Janjaratwattana
+Co-Founder of Increstive Co., Ltd.
+Graduate, Computer Engineering, BU
+Warute Udomrat
+Content Strategist, Punch Up
+Former TEDxThammasat 2018 core-team
+AFS and SIP Alumni
+Rapee Rojvirasingh
+Co-Founder of Mad Appe Co., Ltd.
+Master of Commerce, Macquarie U.
+
+Go-to-Market Strategy
+Appendix 01

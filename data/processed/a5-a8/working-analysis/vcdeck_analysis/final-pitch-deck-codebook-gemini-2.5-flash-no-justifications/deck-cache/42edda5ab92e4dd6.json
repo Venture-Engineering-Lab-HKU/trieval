@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27875,
+  "deck": {
+    "key": "42edda5ab92e4dd6",
+    "cohort": "4",
+    "team_id": "19",
+    "team_name": "Greennex",
+    "version": "A5",
+    "file_title": "A5_019_Greennex_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_019_greennex_100823_1fhhbktdhqqeinmrl_vlzbo4svkpvjgyk.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Greennex",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Greennex proposes a biomass chain platform to address PM2.5 pollution caused by agricultural burning. The platform connects farmers and biomass power plants, verifies agri-waste quality, and manages logistics. It targets farmer middlemen and public biomass power plants in Thailand, aiming to capture 10% of the available market. The revenue model is based on a 35% transaction fee from farmers, projecting 112 Million THB in 3 years. The company plans to leverage EU carbon policy, the carbon credit industry, and Thailand's national energy plan for growth.",
+    "section_summaries": {
+      "problem": "Agricultural burning contributes 25% of PM2.5 pollution. Farmers face high costs to sell agri-waste, factories are concerned about unstable quality, and there's no effective marketplace to connect them.",
+      "solution": "Greennex offers a biomass chain platform with three key features: connecting farmers and biomass power plants via a dashboard, verifying agri-waste quality before delivery, and managing logistics with a traceability system.",
+      "customer": "The beachhead market includes farmer middlemen (0.1% of total farmers but with much agri-waste) who want to manage waste better, and public biomass power plants (13% of total plants) that need secured, quality agri-waste supply.",
+      "market": "The total agri-waste demand for all biomass plants in Thailand is 24.6M tons. For public biomass power companies, it's 3.2M tons. Greennex aims for 0.3M tons, representing 10% of the available market.",
+      "business_model": "Greennex charges a 35% transaction fee from farmer middlemen after they sell agri-waste on the platform. Based on 0.3M tons and an average fee of 350 THB/ton, this projects 112 Million THB in total revenue over 3 years.",
+      "traction": "The adoption strategy includes a freemium trial for biomass power plants, sustainable events to partner with champions from power plants, and local meetings with government officers and farmer middlemen.",
+      "competition": "",
+      "team": "The team consists of Pasit (CEO & CRO) with expertise in agricultural problems, Kosin (CMO & CFO) experienced in business dealing and growth strategy, and Sutthipat (COO & CTO) with supply chain and logistics engineering background.",
+      "financials_ask": "The deck projects 112 Million THB in total revenue over 3 years based on the transaction fee model. It also highlights future opportunities related to EU Carbon Policy, the carbon credit industry, and Thailand's national energy plan."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 5,
+      "screenshot_count": 5,
+      "photo_count": 8,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals, including pie charts to illustrate PM2.5 sources and market segments, and bubble charts to show market size and revenue projections. Screenshots of the platform dashboard demonstrate the product's interface for finding, verifying, and delivering agri-waste. Team photos and a photo of a local meeting add a personal touch and show engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The market size visual on page 9 is counted as one chart despite having three distinct bubbles. The revenue model on page 10 is counted as an infographic due to its combined visual and numerical explanation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:17:20.254Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28234,
+  "deck": {
+    "key": "e881da0e34b48480",
+    "cohort": "2",
+    "team_id": "43",
+    "team_name": "Bidable - AIS Product Team",
+    "version": "A5",
+    "file_title": "Team Bidable - AIS Product Team-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_bidable_-_ais_product_team-cohort_2-_a5_1urqlsu0it3rajvf4nd-5is4uqiekqx4w.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bidable",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bidable is a table bidding application designed to help customers reserve tables at high-end restaurants and enable restaurants to maximize profits. The deck outlines customer and restaurant personas, identifying pain points such as difficulty getting tables and discoverability for restaurants. The solution involves a bidding system for reservations, aiming to provide convenience for customers and increased revenue for restaurants. The market value is estimated at 127M THB, with revenue projections showing 176M THB by Year 3. The deck also covers sales channels, partnerships, and a competitive analysis, concluding with an introduction to the Bidable team.",
+    "section_summaries": {
+      "problem": "Customers face issues with changing plans and inability to get tables in time, while restaurants struggle with discoverability and maximizing revenue despite limited seating.",
+      "solution": "Bidable offers a table bidding application allowing customers to discover and bid for tables, providing convenience. For restaurants, it helps differentiate, connect with the right customers, and maximize profits by serving the same number of tables.",
+      "customer": "Customer personas are described as always looking for new experiences, expressing themselves through shared experiences, and being convenience and privilege-oriented. Restaurant personas need to enhance reputation, focus on serving, and maximize revenue.",
+      "market": "The total market value is estimated at 127M THB, derived from a top-down analysis of 300K upper-income millennials (42% go to high-end restaurants) and a bottom-up analysis based on average spending and willingness to bid for tables.",
+      "business_model": "Sales are generated through in-app bids with an 80% Bidable to 20% restaurant split. Channels include own website content and physical ads, while partners include social media pages for restaurants and exclusive membership clubs for special deals. Revenue is projected to reach 176M THB by Year 3, assuming an initial 10% of the target market and an average ARPU of 1,000 THB/Bid.",
+      "traction": "",
+      "competition": "The deck states there are no direct competitors in the segment offering a table bidding service. Existing players like Hungry Hub, Grab Food, and Wongnai offer reserve services, food ordering, or food discovery but do not provide a bidding mechanism or guarantee more revenue.",
+      "team": "The Bidable team consists of Sanphot Thiewprasertkul (CEO & CTO), Nina Charusilawong (CFO), Thitipha Sasing (COO), Aphinya Chokwareephorn (CDO), and Nipattha Parnkhow (CMO), highlighting their extensive knowledge, access to AIS startup funding, and passion for the project.",
+      "financials_ask": "The deck presents revenue projections, estimating 176M THB by Year 3, but does not include an explicit financial ask for funding."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 12,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 31,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring 12 app screenshots that demonstrate the user interface and core functionality of the Bidable application, including browsing restaurants, bidding, and payment. There are 7 photos, including persona images and team headshots. Three charts illustrate market value breakdown and revenue projections. Numerous icon-driven text boxes (31 total) are used to clearly present customer/restaurant benefits, pain points, persona traits, solutions, channels, partners, and team strengths, making the content easily digestible.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Revenue projection on page 8 is a bar chart. Market value on page 6 includes a pie chart and a bar chart. No explicit funding ask was found."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:21:37.601Z"
+}

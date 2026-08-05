@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45153,
+  "deck": {
+    "key": "c150cd1a7b2eef5f",
+    "cohort": "2",
+    "team_id": "56",
+    "team_name": "Room 32",
+    "version": "A5",
+    "file_title": "Team Room 32-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_room_32-cohort_2-_a5_1hofdbyodanlbzzr_otk5xvbesztx0yd8.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HongHub",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "low factual note"
+    },
+    "deck_text_summary": "HongHub presents a pitch deck for a platform connecting lessors and lessees for condo rentals. The platform addresses pain points like high broker fees and difficulty finding suitable properties by offering verified tenants, online payments, smart contracts, and a wide selection of rooms. The solution involves a mobile app for searching, virtual tours, online payments, and add-on services with a coin system. Product demos illustrate both lessee and lessor journeys, from registration and property listing to rental agreements and service requests. The market targets 300,000 lessees and 304,000 lessors, with a revenue forecast showing growth over three years. The team highlights its strong network, experience, and execution capabilities, with a roadmap for expansion and feature integration.",
+    "section_summaries": {
+      "problem": "The problem section identifies a market gap for accommodation and facilities, highlighting lessor pain points like tenant verification and high broker fees, and lessee pain points such as difficulty finding suitable condominiums at reasonable prices for short or long terms.",
+      "solution": "The solution is a mobile application, HongHub, that streamlines the rental process. It allows users to download the app, select rooms, survey them via 360 VR demos, make appointments, and complete online payments with smart contracts. The platform also offers add-on services and a coin-based reward system.",
+      "customer": "Lessee targets include 300,000 subscribers, primarily first jobbers/workers (154,804), students/university (43,498), and elderly (71,170) in Bangkok and urban areas. Lessor targets include 304,000 subscribers, mainly own property owners (300,000) and property investors (3,000).",
+      "market": "The market size is estimated at 300,000 potential lessees and 304,000 potential lessors in Bangkok and urban areas, with a focus on first jobbers, students, and property owners.",
+      "business_model": "The business model is based on an average commission of 10,000 Baht per transaction. The revenue forecast projects growth from 72 MB in Year 1 to 153 MB in Year 3 under the best-case scenario.",
+      "traction": "The traction plan includes a first phase launch in Bangkok Prime Area, expansion to major upcountry cities, and a phased eKYC rollout (Thai Residential first, then NFC passport for foreigners). Future plans involve integrating a \"Coin\" and \"Point\" system with partners, IoT for security in 2023, and in-app gamification.",
+      "competition": "Competitors are categorized by affordability and channel (offline/online). Property owners using social media (Facebook, Twitter, TikTok) are affordable online options. Property agents are expensive offline options. Online competitors include DDproperty and Prakard.com, which are expensive. HongHub positions itself as an online solution.",
+      "team": "The team consists of Piyanan O. (Founder/CEO), Niyom S. (Founder/CTO), Thitinun T. (Founder/CMO), Pairut S. (Founder/CFO), and Naroumon T. (Founder/CIO). Their strengths include a strong network, relevant knowledge and experience, high execution capability, conflict resolution skills, and problem-solving abilities.",
+      "financials_ask": "While no explicit \"ask\" is stated, the deck includes a revenue forecast projecting 72 MB in Year 1, 122 MB in Year 2, and 153 MB in Year 3 (best case), based on an average commission of 10,000 Baht."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 35,
+      "photo_count": 12,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 6,
+      "infographic_count": 2,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous mobile app screenshots (35 total) demonstrating both lessee and lessor user journeys in detail. Key data is presented through two pie charts for market segmentation and a bar chart for revenue forecasts. A 2x2 comparison matrix effectively positions competitors, while infographics explain the solution steps and underlying technologies. Team headshots are prominently displayed, enhancing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The solution page (P3) and underlying magic page (P12) are counted as infographics. P3 is also counted as a diagram flow. The sequences of screenshots with arrows (P5-P8) are counted as diagram flows as they illustrate user journeys."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:36:10.095Z"
+}

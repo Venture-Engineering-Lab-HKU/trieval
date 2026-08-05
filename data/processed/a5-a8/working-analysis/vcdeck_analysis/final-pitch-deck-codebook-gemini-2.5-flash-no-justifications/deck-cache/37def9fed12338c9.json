@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31059,
+  "deck": {
+    "key": "37def9fed12338c9",
+    "cohort": "1",
+    "team_id": "49",
+    "team_name": "Whaleness application",
+    "version": "A5",
+    "file_title": "Whale-ness_ Application_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/whale-ness_application_2021katalyst-w5_1mu20svrbi3sgbuzb05dzwcumdfzn0rdt.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Whale-ness Application",
+    "version": "A5",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "The Whale-ness Application aims to be a personal health advisor to combat Non-Communicable Diseases (NCDs), which cause 41 million deaths annually. The app addresses problems like difficulty reading health checkup results, finding past data, and knowing how to adjust behavior. Its solution involves using OCR and AI to collect and interpret health data, predict disease risks, and provide personalized health advice through a \"Healthy Cycle.\" The business model includes B2C (free app, selling healthcare packages) and B2B (selling packages to corporates). The market size in Thailand is estimated at 360 billion THB, with financial projections showing significant user and revenue growth. The team consists of a CEO, COO, CTO, and Medical Advisor.",
+    "section_summaries": {
+      "problem": "Non-Communicable Diseases (NCDs) are the leading cause of death globally, killing 41 million people annually. The application highlights that people struggle to understand health checkup results, track past data, and know how to adjust their behavior to prevent NCDs.",
+      "solution": "Whale-ness Application uses OCR and AI to interpret and collect health data, making it easy to use, read (graphical results, comparison to past data), and live healthier with a personal AI health assistant. It creates a \"Healthy Cycle\" of collecting/analyzing data, predicting risks, adjusting behavior, and continuous monitoring.",
+      "customer": "The application targets individuals (B2C) who want to manage their health and prevent NCDs, and corporates (B2B) looking to provide healthcare packages to their employees.",
+      "market": "The total healthcare market in Thailand is estimated at 360 billion THB. The deck projects reaching 130 million THB from early adopters within 5 years, and targets companies with over 100 employees.",
+      "business_model": "The B2C model offers a free app to build a customer base, promoting it in hospitals and selling healthcare packages (10-15% margin). The B2B model sells large healthcare packages to corporates, providing a health dashboard, with employees using the app for free.",
+      "traction": "",
+      "competition": "A 2x2 matrix positions Whale-ness as \"Universal Use with any Hospital\" and \"With OCR + AI,\" differentiating it from competitors like AGNOS, Dietz, MeDiSee, Health Smile, and Joey Doctor.",
+      "team": "The team includes Parntep Phiwdamnin (CEO & Co-founder, B.Eng. Mechanical), Chokchai Pongadisak (COO & Co-founder, MBA, B.Eng. Mechanical), Sittichai Hurakit (CTO, MITT, B.B.A. Management), and Warunratt Wutthikul (Medical Advisor, Bachelor of Science in Medical Technology).",
+      "financials_ask": "Financial projections show active users growing from 0.3% to 10% over 5 years, leading to revenue growth from ~5,000 THB (x1,000) in year 1 to ~125,000 THB (x1,000) in year 5, based on selling packages to companies. The \"Join us !!!\" page implies an ask for engagement or investment."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 5,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals to convey information. It includes a photo of a patient to emphasize the problem, app screenshots to demonstrate the solution, and infographics to explain the problem, solution, and business model. Market size is shown with a concentric circle chart, and financial projections are presented with two bar charts. A 2x2 matrix clearly positions the company against competitors, and team photos introduce the key members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The concentric circle market size visual on page 15 is counted as a chart/graph. The problem/solution icons on pages 9 and 10, and business model icons on pages 13 and 14, are counted as infographics due to their combined explanatory nature with text. The QR code on page 19 is counted as a diagram/flow due to its functional nature. The WHO website content on page 8 is a screenshot. The doctor images on pages 1 and 6 are decorative. The small customer service icon on page 19 is counted as a photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:51.710Z"
+}

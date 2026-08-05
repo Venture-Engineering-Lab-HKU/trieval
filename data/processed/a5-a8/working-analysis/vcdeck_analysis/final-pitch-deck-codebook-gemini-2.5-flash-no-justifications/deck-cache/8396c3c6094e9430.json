@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 57884,
+  "deck": {
+    "key": "8396c3c6094e9430",
+    "cohort": "1",
+    "team_id": "42",
+    "team_name": "TheOmelet",
+    "version": "A5",
+    "file_title": "0-A5_042_TheOmelet_150821.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_042_theomelet_150821_1kl5aw0jjzifpf5o-b6sia7n1wpvcibqg.pdf",
+    "page_count": "44",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Omelet",
+    "version": "A5",
+    "page_count_observed": 44,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 5800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Omelet presents CATE, a chat automation tool designed to help businesses manage customer interactions more effectively, especially in the context of accelerated digital disruption and social commerce growth. The platform offers over 100 templates for quick chatbot creation, integrates with major social media and third-party platforms, and provides data dashboards for performance tracking. Omelet, an established innovation service provider, leverages its experience with large corporates to offer CATE at competitive pricing, targeting various customer personas through SaaS and service models. The company projects significant revenue growth, supported by a strong team and advisory board, and seeks a strategic partnership with Kbank.",
+    "section_summaries": {
+      "problem": "Covid-19 has accelerated digital disruption, leading to a surge in social commerce. Businesses struggle with the painful process of hiring and managing staff for 24/7 chat support, leading to high costs, human errors, and slow customer responses.",
+      "solution": "CATE is a mobile-first chat automation platform with over 100 pre-built templates, enabling quick chatbot creation. It automates repetitive questions, functions like booking/payments, and basic product info, reducing chat volume by up to 80% and improving customer experience.",
+      "customer": "CATE targets multiple personas, from self-made entrepreneurs (20-30 years old) seeking competitive pricing, to family business owners (31-40 years old) needing guidance, and traditional businesses (40-50 years old) focused on cost reduction and LINE integration.",
+      "market": "The Southeast Asia social commerce market is valued at 48 USD billion, with Thailand's social commerce expected to grow to 60% of the e-commerce market by end of 2021. A bottom-up analysis identifies 1.5M potential customers in Thailand and 29M in Southeast Asia.",
+      "business_model": "Omelet offers CATE with competitive pricing starting at 299 THB/month (10 USD), scaling with contacts. It uses a hybrid SaaS and service model, leveraging Omelet's existing client base, partner endorsements (Microsoft, LINE), and organic digital marketing to reach diverse economic buyers.",
+      "traction": "Omelet saw a 60.4% jump in revenue in 1H2021 from the previous year, with 61.3% of 1H2021 revenue from chat automation. The company has over 300 companies in its customer database and 46 clients to date.",
+      "competition": "CATE differentiates itself by offering a \"Wordpress\" experience for chat automation with a wide array of use-cases and LINE integration, unlike international players focused on specific use-cases or local players lacking broad functionality.",
+      "team": "Omelet has a 20-person team of passionate professionals, with management having over 10 years of experience. The team includes a Founder/CEO, Design Lead, Tech Lead, Marketing Lead, Business Analysis Lead, Project Owners, Developers, QA, UX/UI, Analysts, and support staff.",
+      "financials_ask": "Omelet projects a 33.3% CAGR in revenue to 62 THB M (2 USD M) by 2024F, with SaaS contributing 44% of revenue. The company is seeking a mutually beneficial partnership with Kbank and its partners through the Katalyst program."
+    },
+    "totals": {
+      "data_table_count": 16,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 21,
+      "screenshot_count": 10,
+      "photo_count": 205,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 5,
+      "infographic_count": 4,
+      "text_box_card_count": 46,
+      "visual_heavy_page_count": 30,
+      "text_heavy_page_count": 14
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous charts and graphs for market sizing, revenue projections, and customer survey results. Product screenshots demonstrate the CATE platform's mobile-first UI and integration capabilities. Extensive use of company, partner, and competitor logos provides strong visual evidence of market presence and competitive landscape. Customer and team photos personalize the pitch, while several diagrams illustrate lead generation, product integrations, and competitive positioning.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos of clients, partners, and competitors were counted as substantive photos as they provide direct evidence of relationships and market positioning."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:13.206Z"
+}

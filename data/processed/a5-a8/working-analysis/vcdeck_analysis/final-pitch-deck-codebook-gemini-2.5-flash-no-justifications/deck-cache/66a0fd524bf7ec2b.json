@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 20887,
+  "deck": {
+    "key": "66a0fd524bf7ec2b",
+    "cohort": "3",
+    "team_id": "36",
+    "team_name": "OLDK",
+    "version": "A5",
+    "file_title": "OLDK_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/oldk_2022katalyst-w5_1pxiocel81gnzz7j-64zzjboo0mryyhoa.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "OLDK",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "OLDK is an e-commerce platform focused on providing trusted products for the elderly, coupled with expert consultation services. The startup addresses the lack of trust in online elderly product purchases and the need for informed advice on product selection. They aim to capture a significant share of the growing Thai market for home medical and assistive living devices. The business model involves taking a 5% GMV commission, with projections for substantial revenue growth and market share capture in the coming years. The team comprises individuals with experience in business, marketing, and medical equipment distribution.",
+    "section_summaries": {
+      "problem": "The main problems identified are a lack of trust in e-commerce for elderly products and insufficient knowledge among buyers to select suitable products, leading them to prefer medical supply stores for quality assurance and advice.",
+      "solution": "OLDK offers a trusted e-commerce platform for elderly products, providing free consultation services from expert caregivers on product selection and elderly care. This ensures customers receive suitable products based on health conditions and preferences, with the option to purchase from trusted brands directly on the platform.",
+      "customer": "Customer personas include 'Elderly with Health Condition' (60+ years old, tech-savvy, concerned about health, seeking products to improve health) and 'Adult Child of Aging Parents' (30-50 years old, busy, provides financial support, seeks advice on care and product selection).",
+      "market": "The selected beachhead market focuses on elderly individuals needing daily activity assistance and diagnosed with health conditions. The total addressable market (TAM) is estimated at $480M/year, encompassing bed-bound and home-bound elderly. The market for home medical and assistive living devices in Thailand is projected to grow annually by 7.8% over the next five years.",
+      "business_model": "OLDK operates on a gross margin of 15% of GMV, with 5% allocated to OLDK's income and 10% to professional caregivers' income. Channels to customers include OLDK's platform, social media, expos, brand partners, hospitals, and professional elderly caregiver associations.",
+      "traction": "The business projects to take 5% of the beachhead market share in the first year, aiming for $1.2M in expected revenue. The plan is to double market share growth in the next year, expanding product categories and tapping into the services sector.",
+      "competition": "The competition matrix positions OLDK with an 'Unfair Advantage' of 200 expert caregiver members, offering product consulting with experts. Competitors like Fasicare, Allwell, Chivit-D, Rakmor, and Fascino are categorized by whether they offer products for the elderly or medical supplies/healthcare products, and if they provide consulting with sales representatives/admin or experts.",
+      "team": "The team consists of Chanon Amornchaisakda (Co-founder & CEO) with experience in import business and marketplace distribution; Kewarin Amornchaisakda (Co-founder & CMO) with marketing and content creation experience; and Monthira Damrongmanee (Brand KAM) who is a consultant and medical equipment distributor.",
+      "financials_ask": "The business projects an expected revenue of $1.2M in the first year, based on taking 5% of the beachhead market share ($480M). Future projections show revenue growing to $4.5M by 2025, with market share increasing to 15%."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 4,
+      "photo_count": 10,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features several mobile app screenshots demonstrating the product interface and chat consultation. Market size and trends are illustrated with a Venn diagram and a bar chart showing CAGR. A 2x2 matrix visually maps competitors. The team section includes professional headshots for each member. Business projections are presented using a stacked bar chart, showing market value, expected market share, and revenue over time.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The elderly couple on page 3 is part of an ad banner within a screenshot, not counted as a separate photo. The 6 executive summary points on page 4 are counted as text box cards. The 'Channels for Buying Senior Products' box on page 5 is counted as a text box card."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:31.860Z"
+}

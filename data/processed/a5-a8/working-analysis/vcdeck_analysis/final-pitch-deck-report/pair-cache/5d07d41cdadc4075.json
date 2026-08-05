@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11841,
+  "pair_key": "5d07d41cdadc4075",
+  "analysis": {
+    "overall_change_summary": "Keramos Technology's pitch deck evolved from A5 to A8 by refining its core messaging and removing the traction section entirely. The problem and solution sections shifted focus toward bear market pain points and user asset control, while updating transaction fee details. The customer section was updated to specify exact marketing and outreach channels for both B2C and B2B segments. The market section added 2022 historical data and derivatives volume, while the business model adjusted the B2C commission rate. Finally, the financials and ask section introduced a prior $5M Angel Round, a 24-month timeline, and added a business development allocation.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from general DeFi limitations (limited features, non-scalable tech, high fees, data inaccuracy, slippage, fraud, compromised security) to specific trader pain points in bear markets, including high withdrawal fees when switching platforms, centralized platforms taking control of assets, and slow transaction speeds causing large slippage.",
+      "solution": "Transitioned from a general all-in-one scalable platform with 0.00025% fees and quantum-resistant blockchain to a multi-strategy DEX on Solana combining arbitrage swap, derivatives trade, and borrowing/lending where users connect wallets directly to maintain control, with transaction fees updated to $0.0000025.",
+      "customer": "Updated from general B2C retail and B2B proprietary trading targets to specify exact acquisition channels: B2C via Discord, Twitter, Reddit, Medium, and YouTube influencers, and B2B (brokers) via LinkedIn and direct calls.",
+      "market": "Added historical context ($1.76T market cap in 2022) and introduced crypto derivatives volume of $3.12T (representing 69% of total crypto volume) alongside the existing projections.",
+      "business_model": "Adjusted the B2C commission rate from 0.00025% to 0.000025% collected on the platform, while keeping the B2B terms (2% management fee, 20% carry, $1M minimum ticket) the same.",
+      "traction": "The traction section, which highlighted the launch of V1 and V2 in 2022 and achieving $18M TVL, was completely removed in A8.",
+      "competition": "Refined positioning from a general comparison against Synthetix, dYdX, and Forward on fees and block times to positioning as the only platform offering derivative trading, lending/borrowing, on-chain orderbook AMM, and arbitrage all in one place on Solana.",
+      "team": "Expanded the team's professional backgrounds, adding 'VC' to Miranda Son's profile, 'Product Designer' to Serin C's profile, and 'Blockchain/Web3' to Parit Dadach's profile.",
+      "financials_ask": "Maintained the $6M seed round ask at a $50M valuation, but added that this follows a $5M Angel Round, specified a 24-month timeline, and adjusted the fund allocation to include 12% for business development."
+    },
+    "visual_change_summary": "The visual layout shifted toward more structured text, with text box cards increasing from 18 to 29, while visual-heavy pages dropped from 8 to 3. The deck removed its single infographic and one data table, but added an additional diagram flow. The number of charts, screenshots, photos, and comparison matrices remained unchanged.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "traction_section_removed",
+      "b2c_fee_discrepancy",
+      "prior_funding_round_added"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:07.199Z"
+}

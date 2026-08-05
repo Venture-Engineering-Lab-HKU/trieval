@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25101,
+  "deck": {
+    "key": "8e14b6edf6bf5258",
+    "cohort": "4",
+    "team_id": "47",
+    "team_name": "SABLE",
+    "version": "A5",
+    "file_title": "SABLE_2023katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/sable_2023katalyst-w5_1h4g1l3hfpltz3bl8ejbah6ytuoqfvxoo.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SABLE",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SABLE presents an AI Marketing and Sales Automation Platform designed to unify scattered customer data into a 360-degree profile. The platform offers solutions for data collection, AI-driven analysis, and automated marketing across various channels. It targets B2C businesses with high-involvement products, aiming to boost sales through better customer understanding. The market for Customer Data Platforms (CDP) shows significant growth potential, with SABLE positioning itself among Thai Martech providers. The business model includes platform customization and consulting services, with the team led by founder Issaret Prachitmutita. The company is seeking pre-seed investment.",
+    "section_summaries": {
+      "problem": "Customer data is scattered across various platforms and channels, making it difficult for businesses to identify a single customer and effectively manage first-party data.",
+      "solution": "SABLE provides a platform to collect and manage customer data from multiple online and offline sources, unifying it into a 360-degree customer profile. It leverages AI for analysis, including churn prediction, customer segmentation, and recommendations, and automates marketing campaigns across diverse channels.",
+      "customer": "SABLE targets B2C businesses with high-involvement products, both offline (e.g., house, car) and online (e.g., beauty products). The platform aims to help these customers gain a deeper understanding of their own customers to increase sales.",
+      "market": "The U.S. CDP market was valued at USD 1,663.5 million in 2020, with a projected growth to USD 5,661.6 million by 2025. The global CDP market is expected to grow fourfold. The deck also includes data on Thailand's media spending by industry, showing various trends.",
+      "business_model": "SABLE offers its platform with customization, alongside digital and marketing consulting services. Its product suite includes SABLE CDP, Automation, Loyalty, Analytics, with 'Sense and AI' and 'Search' features noted as coming soon. Revenue is generated from these customized product offerings.",
+      "traction": "The deck showcases screenshots of the SABLE platform dashboard, demonstrating analytics on customer profiles, engagement, conversions, and a customer 360-degree view. It also explicitly states that \"4 Businesses pay for our service today.\"",
+      "competition": "A dedicated slide lists \"Thai Martech Providers\" categorized by Advertising & Promotion, Social & Relationships, Commerce & Sales, and Data, illustrating the competitive landscape across various sub-segments.",
+      "team": "The team is led by Issaret Prachitmutita (Max) as CEO and Founder, who has experience as Vice President of the Thai Programmer Association and a former CTO. The organizational chart details a General Manager, HR, Business, Product, and Software teams, along with an Advisor.",
+      "financials_ask": "The deck mentions seeking \"Pre Seed investment for 150 million baht valuation\" on the 'Our Business' slide."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 8,
+      "screenshot_count": 8,
+      "photo_count": 30,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 5,
+      "infographic_count": 6,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 24,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the SABLE platform dashboard, demonstrating its analytics, customer 360-degree view, and journey automation capabilities. Infographics are used extensively to explain solutions and features, often incorporating icons and flow diagrams. Key visuals include a customer 360-degree wheel, data integration flows, and an organizational chart. The deck also includes several photos of the CEO and team members, as well as a competitive landscape matrix.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 16, 'Thai Martech Providers', is counted as a competition matrix due to its structured categorization of multiple providers."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:05.983Z"
+}

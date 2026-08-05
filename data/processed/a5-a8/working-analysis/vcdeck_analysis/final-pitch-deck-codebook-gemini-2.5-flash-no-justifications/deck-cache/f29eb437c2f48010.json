@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 65579,
+  "deck": {
+    "key": "f29eb437c2f48010",
+    "cohort": "4",
+    "team_id": "55",
+    "team_name": "Tambaan.co",
+    "version": "A8",
+    "file_title": "A8_055_Tambaan.co_102923 - Pitch Desk.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_055_tambaan.co_102923_-_pitch_desk_1pzfzhoj6k8392o1yr5_0dgm5icr_uvkv.pdf",
+    "page_count": "47",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Tambaan.co",
+    "version": "A8",
+    "page_count_observed": 47,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Tambaan.co is a contractor hiring system designed to solve construction fraud in Thailand, a problem valued at 100 billion baht annually. The platform targets homeowners lacking construction knowledge or time, offering end-to-end services including AI-powered design, verified contractor recommendations, and construction inspections at fair prices. Tambaan.co leverages a strong online community of over 500,000 followers and a 4 million member network for awareness and lead generation. The market validation shows a potential project value of 82 billion THB through Tambaan.co, with revenue streams from B2C design/inspection partners (40%) and B2B contractor platform fees (2.5%). The company has demonstrated traction with 1,232 users, 820 project registrations, and 95 ongoing projects, and plans to expand services across Thailand and into developing countries.",
+    "section_summaries": {
+      "problem": "Construction fraud is a significant issue in Thailand, costing 100 billion baht annually, primarily affecting homeowners due to lack of connections, time, and construction knowledge. Contractors often draft unfair contracts and provide poor quality work, leading to unfinished projects and financial losses.",
+      "solution": "Tambaan.co offers a comprehensive contractor hiring system to prevent fraud. This includes AI-powered and detailed design services, recommendations for verified contractors, and construction inspection services. The platform aims to provide end-to-end support for new house construction, renovation, and built-in projects.",
+      "customer": "Tambaan.co's beachhead customers are first-time homeowners, young professionals, families, retirees, and small business owners undertaking small to medium projects (under 5 MB) who lack construction knowledge, time to manage projects, or access to trustworthy contractors.",
+      "market": "The total addressable market (TAM) for new and renovation projects in Thailand is 570 billion THB. The serviceable available market (SAM) for online projects is 114 billion THB, with Tambaan.co's serviceable obtainable market (SOM) estimated at 82 billion THB, based on 72% customer willingness to pay. The market is growing, with new construction at 3% YoY and renovation booming due to work-from-home trends.",
+      "business_model": "Tambaan.co generates revenue through a B2C model, taking 40% from design and inspection partners, and a B2B model with a 2.5% platform fee from contractors. Services are priced from free (basic advice) to 3,000 THB (concept/inspection) and 9,000 THB (design).",
+      "traction": "Tambaan.co has built a strong community with over 500,000 followers/users and a KOL network of 4M+ members. The platform has 1,232 users, 240 contractors, 63 partners, 820 project registrations (1,118 MB construction value), and 95 ongoing projects (90 MB construction value).",
+      "competition": "Tambaan.co positions itself as an affordable, one-stop service provider, differentiating from competitors like BEELIEVE, houzzMate, GROW HOME, BEAVERMAN, and BAUEN by SCG. Its uniqueness lies in its strong online community, comprehensive hiring contract system, affordable pricing, review/rating system, payment system, and focus on solving construction fraud.",
+      "team": "The Tambaan.co team consists of Tom (CEO/Founder, 12+ years civil engineering experience), Mirko (CTO, German programmer, AI expert), Jay (Product owner, psychologist, digital product designer), Phanmile (Marketing, psychologist, content creator), and Yam (Architect/Operator, experienced architect).",
+      "financials_ask": "The revenue projection shows growth from 0.1M THB in 2021 to 32M THB (Tambaan.co) and 12M THB (Media) in 2026. The fundraising strategy involves seeking government grants (Open Innovation fund) and strategic investors (Real Estate, Tech) for platform development, business & marketing, and operations."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 5,
+      "screenshot_count": 59,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 6,
+      "infographic_count": 29,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 44,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually heavy, featuring numerous app screenshots (59 instances) demonstrating the user interface for contractor hiring, scheduling, and payment. Social media screenshots (collages and individual posts) are extensively used to illustrate the problem of construction fraud, the company's strong community engagement, and its go-to-market strategy. Key infographics include a TAM/SAM/SOM chart, a competitive matrix, and various service/pricing cards. Photos of the team and AI-powered design solutions provide concrete evidence of the product and team.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Collages of social media posts are counted as single screenshots. Nested market size charts are counted as individual chart instances each time they appear. Infographics and text box cards are counted distinctly based on their primary function."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:47:12.799Z"
+}

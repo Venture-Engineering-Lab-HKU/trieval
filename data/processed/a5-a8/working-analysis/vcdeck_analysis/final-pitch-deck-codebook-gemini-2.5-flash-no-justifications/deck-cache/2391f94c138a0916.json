@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25339,
+  "deck": {
+    "key": "2391f94c138a0916",
+    "cohort": "1",
+    "team_id": "",
+    "team_name": "Thailand Freelance",
+    "version": "A5",
+    "file_title": "0-AS-003-THAILAND FREELANCE_150821.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-as-003-thailand_freelance_150821_1l-kwumq5yjmfijyjcil237djpvcntjj1.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "THAILAND FREELANCE",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 685,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Thailand Freelance is a platform addressing the demand for professional online marketers in Thailand, aiming to solve issues like job abandonment, poor quality work, and communication problems in freelance employment. The solution involves identity verification, expert interviews, certificate requirements, and a coordination system to ensure quality work. The target market includes 2.2 million+ personal SMEs and 750,000+ corporate SMEs in Thailand, with plans for Southeast Asian expansion. The business model charges a 10-20% commission on transactions, with current traction including 18,650 freelance members and a 3-year plan to achieve 10 million baht monthly revenue. The team consists of a CEO/CMO with extensive digital marketing experience and a CTO/UI specialist.",
+    "section_summaries": {
+      "problem": "Freelance online marketing employment in Thailand suffers from job abandonment, lack of quality work, missed goals, and difficult communication. Clients are often cheated or receive inconsistent work, highlighting a need for professional, responsible online marketers.",
+      "solution": "Thailand Freelance provides a web platform for clients to hire professional digital marketing freelancers. The platform ensures quality through identity verification, interviews with marketing experts, requiring certifications (e.g., Facebook, Google), and a system for tracking work and coordination.",
+      "customer": "The primary customers are SMEs in Thailand, categorized into personal (2.2 million+) and corporate (750,000+). The platform caters to clients like clothing brand owners seeking professional digital marketing and professional digital marketers seeking new clients.",
+      "market": "The market consists of over 2.9 million SMEs in Thailand (2.2 million+ personal, 750,000+ corporate). The strategic plan includes expanding into the Southeast Asian market (Singapore, Indonesia, Malaysia) and attracting European clients interested in the SEA B2C & B2B markets.",
+      "business_model": "The revenue model is based on a 10-20% commission charged on each transaction or subscription payment made through the platform. Clients can choose from 1, 3, 6, or 12-month service packages after negotiating with freelancers.",
+      "traction": "Current traction includes 18,650 freelance members, 1,500 portfolios, 2057 owner posts, 2027 freelance posts, 500 timeline posts, 35 freelance categories, and 255 subcategories. The 3-year strategic plan targets 300,000 freelancer accounts, 3,000 daily active freelancers, and 10 million baht in monthly revenue.",
+      "competition": "Key competitors identified are fastwork.co, fiverr.com, and upwork.com.",
+      "team": "The team includes MAN as CEO & CMO, with over ten years of experience as a business owner, digital agency programmer (Sanook.com/Tarad.com), and Facebook/Google Certified expert. BANK serves as CTO & User Interface, a full-time MBA student and part-time entrepreneur with an electrical engineering background, interested in innovation and platform business.",
+      "financials_ask": "The revenue model is a 10-20% commission on each transaction. A graph projects transaction and revenue growth based on assumptions including 1% of freelancers getting hired, a 3,000 baht base subscription per client per month, freelancers having a minimum of 5 subscribers, and a 20% commission. The 3-year strategic plan aims to achieve 10 million baht revenue per month."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 2,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck includes two decorative logos, one on the title page and another on the customer interaction page. There are two substantive photos of team members/personas. A simple infographic illustrates market size with two circles. A line graph projects transaction and revenue growth. Two flow diagrams depict customer interaction and the business model process. Two text box cards highlight key information on the business model page.",
+    "confidence": "medium",
+    "manual_review_flags": [],
+    "counting_notes": "Page 11 was counted as text-heavy due to substantial text content alongside the chart. The logo on page 9 was counted as decorative as it's a brand element, not providing new product/team/customer evidence."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:03.655Z"
+}

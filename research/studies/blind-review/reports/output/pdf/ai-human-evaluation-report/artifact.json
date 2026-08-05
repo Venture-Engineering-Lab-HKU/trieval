@@ -1,0 +1,2133 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "AI vs Human Pitch-Deck Evaluation",
+    "description": "Detailed manager-facing comparison of AI and human pitch-deck evaluation, including classification accuracy, score behavior, review pace, sequential-bias research, and operating recommendations.",
+    "generatedAt": "2026-08-03T16:52:09.868Z",
+    "cards": [
+      {
+        "id": "ai_accuracy_detailed",
+        "description": "Correct identification of the true A8 deck across all 162 official pairs.",
+        "dataset": "detailed_headline",
+        "sourceId": "detailed_headline_sql",
+        "metrics": [
+          {
+            "label": "AI accuracy",
+            "field": "aiAccuracy",
+            "format": "percent"
+          },
+          {
+            "label": "vs human",
+            "field": "aiAdvantage",
+            "format": "percent",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "human_accuracy_detailed",
+        "description": "Human classification accuracy on the same official pairs.",
+        "dataset": "detailed_headline",
+        "sourceId": "detailed_headline_sql",
+        "metrics": [
+          {
+            "label": "Human accuracy",
+            "field": "humanAccuracy",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "human_pace_detailed",
+        "description": "Median interval between consecutive human pair-completion timestamps within active sessions.",
+        "dataset": "detailed_headline",
+        "sourceId": "detailed_headline_sql",
+        "metrics": [
+          {
+            "label": "Median completion interval, sec",
+            "field": "humanMedianCompletionSeconds",
+            "format": "number"
+          },
+          {
+            "label": "Within 2 minutes",
+            "field": "humanWithinTwoMinutesRate",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "confidence_five_detailed",
+        "description": "Observed accuracy among predictions assigned the maximum confidence level.",
+        "dataset": "detailed_headline",
+        "sourceId": "detailed_headline_sql",
+        "metrics": [
+          {
+            "label": "AI confidence-5 accuracy",
+            "field": "aiConfidenceFiveAccuracy",
+            "format": "percent"
+          },
+          {
+            "label": "Human confidence-5 accuracy",
+            "field": "humanConfidenceFiveAccuracy",
+            "format": "percent"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "accuracy_chart",
+        "title": "A5/A8 classification accuracy",
+        "subtitle": "Correct identification of the later A8 deck across all 162 official pairs.",
+        "type": "horizontalBar",
+        "dataset": "accuracy",
+        "sourceId": "accuracy_sql",
+        "intent": "comparison",
+        "question": "How accurately did AI and the human reviewer identify the later deck?",
+        "rationale": "Two horizontal bars provide the clearest zero-based comparison.",
+        "comparisonContext": {
+          "denominator": "162 official pairs",
+          "unit": "share correct"
+        },
+        "encodings": {
+          "x": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          "tooltip": [
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct pairs"
+            },
+            {
+              "field": "total",
+              "type": "quantitative",
+              "label": "Total pairs"
+            },
+            {
+              "field": "lower95",
+              "type": "quantitative",
+              "label": "95% lower",
+              "format": "percent"
+            },
+            {
+              "field": "upper95",
+              "type": "quantitative",
+              "label": "95% upper",
+              "format": "percent"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Accuracy",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "paired_outcomes_chart",
+        "title": "Paired correctness outcomes",
+        "subtitle": "Every pair is counted once; categories sum to 162 pairs.",
+        "type": "horizontalBar",
+        "dataset": "paired_outcomes",
+        "sourceId": "paired_outcomes_sql",
+        "intent": "comparison",
+        "question": "Where did AI and human decisions differ on the same pairs?",
+        "rationale": "A categorical bar chart preserves the four mutually exclusive paired outcomes.",
+        "comparisonContext": {
+          "denominator": "162 official pairs",
+          "unit": "pairs"
+        },
+        "encodings": {
+          "x": {
+            "field": "outcome",
+            "type": "nominal",
+            "label": "Outcome"
+          },
+          "y": {
+            "field": "pairs",
+            "type": "quantitative",
+            "label": "Pairs",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "share",
+              "type": "quantitative",
+              "label": "Share",
+              "format": "percent"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "yAxisTitle": "Pairs",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "slot_accuracy_chart",
+        "title": "Accuracy by the true A8 deck slot",
+        "subtitle": "85 pairs had A8 in slot X and 77 pairs had A8 in slot Y.",
+        "type": "bar",
+        "dataset": "slot_accuracy",
+        "sourceId": "slot_accuracy_sql",
+        "intent": "comparison",
+        "question": "Did performance change depending on whether X or Y was the true A8 deck?",
+        "rationale": "Grouped bars expose a possible slot asymmetry without averaging it away.",
+        "comparisonContext": {
+          "denominator": "pairs at each true A8 slot",
+          "unit": "share correct"
+        },
+        "encodings": {
+          "x": {
+            "field": "actualA8Slot",
+            "type": "nominal",
+            "label": "True A8 slot"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "pairs",
+              "type": "quantitative",
+              "label": "Pairs"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Accuracy",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "human_pace_chart",
+        "title": "Human pair completions by pace interval",
+        "subtitle": "156 within-session intervals; five session-break or duplicate intervals excluded.",
+        "type": "horizontalBar",
+        "dataset": "human_pace",
+        "sourceId": "human_pace_sql",
+        "intent": "distribution",
+        "question": "How quickly were consecutive human pair reviews completed?",
+        "rationale": "Horizontal bars keep the long pace-bucket labels readable and show the concentration directly.",
+        "comparisonContext": {
+          "denominator": "156 active within-session completion intervals",
+          "unit": "pairs"
+        },
+        "encodings": {
+          "x": {
+            "field": "paceBucket",
+            "type": "ordinal",
+            "label": "Interval since prior completion"
+          },
+          "y": {
+            "field": "pairs",
+            "type": "quantitative",
+            "label": "Pairs",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "accuracy",
+              "type": "quantitative",
+              "label": "Accuracy",
+              "format": "percent"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "yAxisTitle": "Pairs",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "confidence_both_chart",
+        "title": "Observed accuracy by confidence level",
+        "subtitle": "Pair counts vary by level; AI did not use confidence 1 and used confidence 2 once.",
+        "type": "bar",
+        "dataset": "confidence_both",
+        "sourceId": "confidence_both_sql",
+        "intent": "comparison",
+        "question": "How well did confidence distinguish correct and incorrect classifications?",
+        "rationale": "Grouped ordered bars compare calibration for both evaluators on the common 1–5 scale.",
+        "comparisonContext": {
+          "denominator": "pairs at each populated confidence level",
+          "unit": "share correct"
+        },
+        "encodings": {
+          "x": {
+            "field": "confidence",
+            "type": "ordinal",
+            "label": "Confidence level"
+          },
+          "y": {
+            "field": "observedAccuracy",
+            "type": "quantitative",
+            "label": "Observed accuracy",
+            "format": "percent"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "pairs",
+              "type": "quantitative",
+              "label": "Pairs"
+            },
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "incorrect",
+              "type": "quantitative",
+              "label": "Incorrect"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Observed accuracy",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "score_proximity_chart",
+        "title": "Similarity among the first three rubric scores",
+        "subtitle": "Informational, logical, and presentational scores across 324 decks per evaluator.",
+        "type": "bar",
+        "dataset": "score_proximity",
+        "sourceId": "score_proximity_sql",
+        "intent": "comparison",
+        "question": "Were the human review's neighboring rubric scores unusually close?",
+        "rationale": "Grouped percentage bars compare several complementary proximity indicators.",
+        "comparisonContext": {
+          "denominator": "324 decks or 648 adjacent transitions",
+          "unit": "share"
+        },
+        "encodings": {
+          "x": {
+            "field": "metric",
+            "type": "ordinal",
+            "label": "Proximity indicator"
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "label": "Share",
+            "format": "percent"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "observations",
+              "type": "quantitative",
+              "label": "Observations"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Share",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "score_distribution_chart",
+        "title": "Distribution of all rubric scores",
+        "subtitle": "1,296 scores per evaluator across four dimensions and 324 decks.",
+        "type": "bar",
+        "dataset": "score_distribution",
+        "sourceId": "score_distribution_sql",
+        "intent": "distribution",
+        "question": "How fully did each evaluator use the 1–7 score scale?",
+        "rationale": "Grouped bars reveal range restriction and central tendency on the common scale.",
+        "comparisonContext": {
+          "denominator": "1,296 scores per evaluator",
+          "unit": "share of scores"
+        },
+        "encodings": {
+          "x": {
+            "field": "score",
+            "type": "ordinal",
+            "label": "Rubric score"
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "label": "Share of scores",
+            "format": "percent"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "count",
+              "type": "quantitative",
+              "label": "Scores"
+            },
+            {
+              "field": "totalScores",
+              "type": "quantitative",
+              "label": "Total"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Share of scores",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "mean_scores_chart",
+        "title": "Mean rubric score by dimension and evaluator",
+        "subtitle": "Scores use the same 1–7 scale across all 324 decks.",
+        "type": "bar",
+        "dataset": "mean_scores",
+        "sourceId": "mean_scores_sql",
+        "intent": "comparison",
+        "question": "How did average AI and human scoring levels differ across dimensions?",
+        "rationale": "Grouped bars compare same-unit means within each of four dimensions.",
+        "comparisonContext": {
+          "denominator": "324 decks",
+          "unit": "mean score on 1–7 scale"
+        },
+        "encodings": {
+          "x": {
+            "field": "dimension",
+            "type": "nominal",
+            "label": "Dimension"
+          },
+          "y": {
+            "field": "meanScore",
+            "type": "quantitative",
+            "label": "Mean score",
+            "format": "number"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "decks",
+              "type": "quantitative",
+              "label": "Deck comparisons"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "yAxisTitle": "Mean score (1–7)",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "selection_link_table",
+        "title": "Relationship between classification and rubric scores",
+        "subtitle": "Descriptive alignment with each evaluator's own mean four-dimension deck scores.",
+        "dataset": "selection_link",
+        "sourceId": "selection_link_sql",
+        "defaultSort": {
+          "field": "evaluator",
+          "direction": "asc"
+        },
+        "density": "compact",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "evaluator",
+            "label": "Evaluator",
+            "type": "text"
+          },
+          {
+            "field": "choseHigherScoredDeck",
+            "label": "Higher score",
+            "type": "percent",
+            "format": "percent"
+          },
+          {
+            "field": "choseScoreTie",
+            "label": "Score tie",
+            "type": "percent",
+            "format": "percent"
+          },
+          {
+            "field": "choseLowerScoredDeck",
+            "label": "Lower score",
+            "type": "percent",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "score_alignment_table",
+        "title": "Rubric score alignment",
+        "subtitle": "AI versus human scores for 324 decks on the common 1–7 scale.",
+        "dataset": "score_alignment",
+        "sourceId": "score_alignment_sql",
+        "defaultSort": {
+          "field": "dimension",
+          "direction": "asc"
+        },
+        "density": "compact",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "dimension",
+            "label": "Dimension",
+            "type": "text"
+          },
+          {
+            "field": "aiMean",
+            "label": "AI mean",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "humanMean",
+            "label": "Human mean",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "meanAbsoluteDifference",
+            "label": "Mean absolute gap",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "exactAgreement",
+            "label": "Exact agreement",
+            "type": "percent",
+            "format": "percent"
+          },
+          {
+            "field": "pearsonCorrelation",
+            "label": "Pearson r",
+            "type": "number",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "latency_table",
+        "title": "Task latency by phase",
+        "subtitle": "Provider-reported task duration in seconds; wall time benefits from parallel execution.",
+        "dataset": "latency",
+        "sourceId": "latency_sql",
+        "defaultSort": {
+          "field": "taskType",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "taskType",
+            "label": "Task type",
+            "type": "text"
+          },
+          {
+            "field": "tasks",
+            "label": "Tasks",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "meanSeconds",
+            "label": "Mean, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "medianSeconds",
+            "label": "Median, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "p95Seconds",
+            "label": "P95, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "maximumSeconds",
+            "label": "Maximum, sec",
+            "type": "number",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "validated_metrics",
+        "label": "Validated full-study metrics",
+        "path": "validated-study-metrics.json"
+      },
+      {
+        "id": "ai_results",
+        "label": "Sealed AI blind-review results",
+        "path": "ai-blind-162-pair-concurrency-20-run-results.json"
+      },
+      {
+        "id": "human_review",
+        "label": "Human blind review — Harsimran Singh",
+        "path": "blind-review-harsimran.csv"
+      },
+      {
+        "id": "truth_key",
+        "label": "Official administrative A5/A8 pair key",
+        "path": "admin-pair-key.csv"
+      },
+      {
+        "id": "headline_sql",
+        "label": "Headline metric snapshot",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns the decision-level accuracy, execution, and completion metrics used in the KPI cards.",
+          "sql": "SELECT aiAccuracy, aiAdvantage, humanAccuracy, wallMinutes, tasksPerMinute, completionRate, failures FROM headline;",
+          "tables_used": [
+            "headline"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "AI accuracy = 126 correct classifications / 162 official pairs.",
+            "Human accuracy = 97 correct classifications / 162 official pairs.",
+            "AI advantage = AI accuracy minus human accuracy on the same pairs."
+          ]
+        }
+      },
+      {
+        "id": "accuracy_sql",
+        "label": "Classification accuracy comparison",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns evaluator accuracy and Wilson 95% interval bounds.",
+          "sql": "SELECT evaluator, accuracy, correct, total, lower95, upper95 FROM accuracy ORDER BY accuracy DESC;",
+          "tables_used": [
+            "accuracy"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Accuracy = correct A8 classifications / 162 official pairs."
+          ]
+        }
+      },
+      {
+        "id": "paired_outcomes_sql",
+        "label": "Paired correctness outcomes",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns four mutually exclusive AI/human correctness outcomes.",
+          "sql": "SELECT outcome, pairs, share FROM paired_outcomes ORDER BY CASE outcome WHEN 'Both correct' THEN 1 WHEN 'AI correct; human incorrect' THEN 2 WHEN 'Human correct; AI incorrect' THEN 3 ELSE 4 END;",
+          "tables_used": [
+            "paired_outcomes"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Share = pairs in outcome / 162 official pairs."
+          ]
+        }
+      },
+      {
+        "id": "confidence_sql",
+        "label": "AI confidence calibration",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns observed accuracy and pair counts for every populated AI confidence level.",
+          "sql": "SELECT confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence ORDER BY confidenceLevel;",
+          "tables_used": [
+            "confidence"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Observed accuracy = correct classifications / pairs at the stated confidence level."
+          ]
+        }
+      },
+      {
+        "id": "mean_scores_sql",
+        "label": "Mean rubric scores",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns mean 1–7 rubric score by dimension and evaluator.",
+          "sql": "SELECT dimension, evaluator, meanScore, decks FROM mean_scores ORDER BY dimension, evaluator;",
+          "tables_used": [
+            "mean_scores"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Mean score = unweighted mean across 324 deck-level scores for a dimension and evaluator."
+          ]
+        }
+      },
+      {
+        "id": "score_alignment_sql",
+        "label": "Rubric score alignment",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns deck-level score agreement and distance metrics by rubric dimension.",
+          "sql": "SELECT dimension, aiMean, humanMean, aiMinusHuman, meanAbsoluteDifference, exactAgreement, withinOne, pearsonCorrelation, spearmanCorrelation FROM score_alignment ORDER BY dimension;",
+          "tables_used": [
+            "score_alignment"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Within-one = share of 324 paired deck scores with absolute difference no greater than one.",
+            "Mean absolute difference = mean absolute AI–human score gap on the 1–7 scale."
+          ]
+        }
+      },
+      {
+        "id": "latency_sql",
+        "label": "Task latency summary",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns provider-reported latency summaries by task phase.",
+          "sql": "SELECT taskType, tasks, meanSeconds, medianSeconds, p95Seconds, maximumSeconds FROM latency ORDER BY taskType;",
+          "tables_used": [
+            "latency"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "P95 uses the nearest-rank 95th percentile of completed task durations."
+          ]
+        }
+      },
+      {
+        "id": "score_sequence_analysis",
+        "label": "Human and AI score-sequence diagnostics",
+        "path": "score-sequence-analysis.json"
+      },
+      {
+        "id": "detailed_headline_sql",
+        "label": "Detailed headline comparison",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns classification, pace, confidence, score-clustering, and execution headline metrics.",
+          "sql": "SELECT * FROM detailed_headline;",
+          "tables_used": [
+            "detailed_headline"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Accuracy = correct A8 classifications / 162 official pairs.",
+            "Completion pace is the interval between consecutive human pair-completion timestamps, excluding gaps over 30 minutes and duplicate timestamps.",
+            "Trait proximity uses informational, logical, and presentational scores; overall is excluded."
+          ]
+        }
+      },
+      {
+        "id": "confidence_both_sql",
+        "label": "AI and human confidence calibration",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns observed accuracy and sample size at each populated confidence level for both evaluators.",
+          "sql": "SELECT evaluator, confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence_both ORDER BY confidenceLevel, evaluator;",
+          "tables_used": [
+            "confidence_both"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Observed accuracy = correct classifications / pairs at the stated confidence level."
+          ]
+        }
+      },
+      {
+        "id": "score_proximity_sql",
+        "label": "Within-deck score-proximity diagnostics",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns descriptive indicators of similarity among the first three rubric scores.",
+          "sql": "SELECT evaluator, metric, metricOrder, rate, observations FROM score_proximity ORDER BY metricOrder, evaluator;",
+          "tables_used": [
+            "score_proximity"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Adjacent transitions are informational-to-logical and logical-to-presentational within a deck.",
+            "Score proximity is descriptive and cannot by itself identify anchoring or halo causally."
+          ]
+        }
+      },
+      {
+        "id": "score_distribution_sql",
+        "label": "Rubric score distributions",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns all 1,296 rubric scores per evaluator across four dimensions and 324 decks.",
+          "sql": "SELECT evaluator, score, scoreValue, count, share, totalScores FROM score_distribution ORDER BY scoreValue, evaluator;",
+          "tables_used": [
+            "score_distribution"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Share = count at a score point / 1,296 rubric scores for the evaluator."
+          ]
+        }
+      },
+      {
+        "id": "human_pace_sql",
+        "label": "Human pair-completion pace proxy",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns pair counts and accuracy by interval since the prior human pair completion.",
+          "sql": "SELECT paceBucket, paceOrder, pairs, correct, accuracy FROM human_pace ORDER BY paceOrder;",
+          "tables_used": [
+            "human_pace"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Intervals over 30 minutes and duplicate timestamps are excluded as session breaks or non-informative events.",
+            "Completion intervals are not direct measures of active reading time."
+          ]
+        }
+      },
+      {
+        "id": "slot_accuracy_sql",
+        "label": "Accuracy by true A8 deck slot",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns accuracy separately for pairs where deck X or deck Y was the true A8 deck.",
+          "sql": "SELECT actualA8Slot, evaluator, accuracy, correct, pairs FROM slot_accuracy ORDER BY actualA8Slot, evaluator;",
+          "tables_used": [
+            "slot_accuracy"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Accuracy = correct classifications / pairs at the stated true A8 slot."
+          ]
+        }
+      },
+      {
+        "id": "selection_link_sql",
+        "label": "Relationship between scores and A8 selection",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns descriptive alignment between each evaluator's classification and its own mean four-dimension deck scores.",
+          "sql": "SELECT evaluator, choseHigherScoredDeck, choseScoreTie, choseLowerScoredDeck, meanScoreGapCorrect, meanScoreGapIncorrect, errorsWithGapAtMostHalf FROM selection_link ORDER BY evaluator;",
+          "tables_used": [
+            "selection_link"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Chose higher-scored deck compares the selected A8 deck with the other deck's mean four-dimension score.",
+            "AI classification was isolated from AI rubric scores, so its selection-score relationship is not a decision input relationship."
+          ]
+        }
+      },
+      {
+        "id": "belle_2017",
+        "label": "Bellé, Cantarelli & Belardinelli (2017) — anchoring and halo in performance appraisal",
+        "href": "https://doi.org/10.1177/0734371X17704891"
+      },
+      {
+        "id": "pegors_2015",
+        "label": "Pegors et al. (2015) — sequential response and stimulus biases",
+        "href": "https://doi.org/10.1037/xge0000069"
+      },
+      {
+        "id": "zhao_2017",
+        "label": "Zhao et al. (2017) — sequential effects in essay ratings",
+        "href": "https://doi.org/10.3389/fpsyg.2017.00933"
+      },
+      {
+        "id": "gmac_2006",
+        "label": "GMAC/ACT (2006) — analytic rubric study",
+        "href": "https://www.gmac.com/market-intelligence-and-research/research-library/gmat-test-taker-data/research-reports-gmat-related/gmat-analytic-rubric-study-report"
+      },
+      {
+        "id": "weenig_2002",
+        "label": "Weenig & Maarleveld (2002) — time constraint and complex information search",
+        "href": "https://doi.org/10.1016/S0167-4870(02)00134-4"
+      },
+      {
+        "id": "maule_2000",
+        "label": "Maule, Hockey & Bdzola (2000) — time pressure and decision strategy",
+        "href": "https://doi.org/10.1016/S0001-6918(00)00033-0"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# AI vs Human Pitch-Deck Evaluation"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "sourceId": "detailed_headline_sql",
+        "body": "## Executive Summary\n\n- **AI was substantially more accurate on the A5/A8 prediction task.** It correctly identified the later deck on **126/162 pairs (77.8%)**, versus **97/162 (59.9%)** for the human review: a paired advantage of **17.9% points** and 29 additional correct decisions (exact McNemar p < 0.001).\n\n- **Fast human review is a credible explanation for some missed evidence, but it is not proven as the cause.** The median interval between consecutive human pair completions was **28 sec**, and **85.9%** were completed within two minutes. These timestamps are a pace proxy, not direct reading-time telemetry.\n\n- **Prior-score influence is scientifically plausible, yet this dataset does not show greater human score clustering.** Human scores for the first three traits stayed within one point on **60.5%** of decks; independently generated AI scores did so on **95.1%**. The human sequence therefore cannot be diagnosed as anchoring from score proximity alone.\n\n- **Use AI for chronology classification, not as an unquestioned replacement for human rubric scoring.** AI rubric scores were heavily centered on 4 and had weak deck-level agreement with the human scores, even though the isolated AI classifier was more accurate."
+      },
+      {
+        "id": "headline_metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "ai_accuracy_detailed",
+          "human_accuracy_detailed",
+          "human_pace_detailed"
+        ]
+      },
+      {
+        "id": "study_definition",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## What was compared\n\nThe study covered **162 blind pairs and 324 decks**. Both evaluators scored four 1–7 dimensions—**informational, logical, presentational, and overall**—and selected which deck was the later A8 submission. The AI used GPT-5.6 Terra at medium reasoning. Each of its 1,296 rubric tasks ran independently; the 162 A5/A8 decisions ran in separate threads with **no access to rubric scores or ground truth**. All 6,680 pages were supplied as ordered renderings, with extracted text when available."
+      },
+      {
+        "id": "accuracy_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## AI produced 29 more correct A8 decisions\n\nAI accuracy was **77.8%**, compared with **59.9%** for the human reviewer. The paired advantage was statistically strong and was not created by comparing different decks: both evaluators judged the same 162 pairs. The practical conclusion is narrower than “AI is better at evaluation”: it is better in this run at the **binary chronology prediction**."
+      },
+      {
+        "id": "accuracy_visual",
+        "type": "chart",
+        "chartId": "accuracy_chart",
+        "layout": "full"
+      },
+      {
+        "id": "paired_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Most of the performance gap came from AI-only wins\n\nBoth evaluators were correct on **85 pairs**. AI alone was correct on **41**, while the human alone was correct on **12**; both missed 24. This 41-to-12 imbalance shows that AI added information beyond the human review rather than merely echoing it."
+      },
+      {
+        "id": "paired_visual",
+        "type": "chart",
+        "chartId": "paired_outcomes_chart",
+        "layout": "full"
+      },
+      {
+        "id": "slot_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## The human review showed a slot asymmetry\n\nWhen **X was the true A8 deck**, AI was correct on **69/85, or 81.2%**; the human was correct on **46/85, or 54.1%**. When Y was A8, the gap narrowed to 74.0% versus 66.2%. This suggests a possible comparison-order or slot-preference effect worth randomizing in the next study."
+      },
+      {
+        "id": "slot_visual",
+        "type": "chart",
+        "chartId": "slot_accuracy_chart",
+        "layout": "full"
+      },
+      {
+        "id": "why_ai_won",
+        "type": "markdown",
+        "body": "## Why AI likely performed better\n\n**Three mechanisms are supported by the workflow and observed data.** First, the final AI prediction was isolated from all earlier rubric scores, so a 4 or 5 could not mechanically anchor the A5/A8 choice. Second, the AI received every page in presentation order and generated explicit evidence for both decks before choosing; this favors systematic retrieval when slides contain direct wave, cohort, milestone, traction, funding, or timeline signals. Third, AI confidence was meaningfully calibrated: confidence 5 was correct on **48/50 pairs (96.0%)**.\n\n**A fourth mechanism—human speed—is plausible but observational.** The reviewer reports that some decks were read very quickly and that explicit numbers could be missed. The completion timestamps support unusually rapid throughput, but this study did not record active reading time, page views, interruptions, or attention. The accuracy difference therefore establishes the outcome, not a single cause."
+      },
+      {
+        "id": "pace_finding",
+        "type": "markdown",
+        "sourceId": "score_sequence_analysis",
+        "body": "## Most human pair completions were very close together\n\nAmong **156 within-session intervals**, the median time between pair completions was **28 sec**; **85.9%** were at most two minutes and **98.1%** were at most five minutes. Accuracy was 60.4% in the ≤2-minute group and 63.2% in the 2–5-minute group, but the slower group contained only 19 observations. The timestamps show pace, not causal speed effects."
+      },
+      {
+        "id": "pace_visual",
+        "type": "chart",
+        "chartId": "human_pace_chart",
+        "layout": "full"
+      },
+      {
+        "id": "time_pressure_research",
+        "type": "markdown",
+        "body": "## Research supports a speed–coverage trade-off in complex review\n\nA complex-choice experiment by [Weenig and Maarleveld (2002)](https://doi.org/10.1016/S0167-4870%2802%2900134-4) found that time constraints led people to screen on fewer attributes and retain fewer alternatives, with moderately important information especially likely to be dropped. [Maule, Hockey, and Bdzola (2000)](https://doi.org/10.1016/S0001-6918%2800%2900033-0) likewise showed that deadlines changed information-processing strategies, anxiety, and choices, while emphasizing that effects depend on task structure.\n\n**Relevance here:** rapid deck review can plausibly miss a small chronology marker or underweight one content dimension. **Limit:** these studies did not evaluate pitch decks, and the current review did not experimentally assign time pressure."
+      },
+      {
+        "id": "confidence_finding",
+        "type": "markdown",
+        "sourceId": "score_sequence_analysis",
+        "body": "## AI confidence was more decision-useful\n\nAI accuracy increased from **56.4% at confidence 3** to **77.8% at confidence 4** and **96.0% at confidence 5**. Human accuracy was not monotonic across levels 1–4 and reached 80.0% at confidence 5. Confidence is still self-reported and must be calibrated on future samples, but AI confidence already provides a useful triage signal."
+      },
+      {
+        "id": "confidence_visual",
+        "type": "chart",
+        "chartId": "confidence_both_chart",
+        "layout": "full"
+      },
+      {
+        "id": "sequential_research",
+        "type": "markdown",
+        "body": "## Prior-score influence is real in research, but not inevitable\n\n- [Bellé, Cantarelli, and Belardinelli (2017)](https://doi.org/10.1177/0734371X17704891) ran two field experiments with 600 public-sector managers and employees. High versus low anchors shifted ratings, and stronger performance on one dimension raised ratings on another—direct evidence of anchoring and halo in multi-dimensional appraisal.\n- [Pegors et al. (2015)](https://doi.org/10.1037/xge0000069) separated the prior stimulus from the prior numeric response across three experiments. Current ratings assimilated slightly toward the previous response, even across different judgment types.\n- [Zhao et al. (2017)](https://doi.org/10.3389/fpsyg.2017.00933) analyzed operational essay scoring by 88 raters and found assimilation toward recent scores; more experienced raters were less susceptible.\n- The [GMAC/ACT Analytic Rubric Study (2006)](https://www.gmac.com/market-intelligence-and-research/research-library/gmat-test-taker-data/research-reports-gmat-related/gmat-analytic-rubric-study-report) found no statistically significant difference between assigning four trained-rater domain scores after one reading and scoring each domain in separate readings on its 150-essay Stage 1 sample.\n\n**Conclusion:** showing or remembering a previous score can affect a later rating, but the size and even direction depend on task, training, and design. It should be treated as a testable risk—not assumed from neighboring scores alone."
+      },
+      {
+        "id": "local_sequence_finding",
+        "type": "markdown",
+        "sourceId": "score_sequence_analysis",
+        "body": "## This run does not show extra human score clustering\n\nFor the first three rubric dimensions, adjacent human scores matched exactly **27.6%** of the time and were within one point **85.3%** of the time. The corresponding AI rates were higher: **61.4%** exact and **98.8%** within one. Across whole decks, all three human trait scores were identical on 7.1% of decks, versus 36.1% for AI.\n\nBecause every AI dimension was generated in an independent task, AI's stronger clustering cannot be caused by seeing its previous score. The observed similarity is therefore compatible with shared perceptions of overall deck quality, rubric overlap, or score-range restriction. Human adjacent-score correlation was higher (0.60 versus 0.43), but correlation alone cannot separate genuine cross-dimension quality from carryover."
+      },
+      {
+        "id": "score_proximity_visual",
+        "type": "chart",
+        "chartId": "score_proximity_chart",
+        "layout": "full"
+      },
+      {
+        "id": "range_finding",
+        "type": "markdown",
+        "sourceId": "score_sequence_analysis",
+        "body": "## AI scores were much more compressed around 4\n\nAI assigned score 4 to **842/1296 rubric judgments (65.0%)**, compared with **346/1296 (26.7%)** for the human. AI used scores 1–6 and never assigned 7; the human used the full 1–7 range. The AI score standard deviation was 0.65, roughly half the human value of 1.26.\n\nThis is a **central-tendency or range-restriction concern**. Better A5/A8 classification does not mean the AI's absolute 1–7 rubric scores are more valid or more discriminating."
+      },
+      {
+        "id": "score_distribution_visual",
+        "type": "chart",
+        "chartId": "score_distribution_chart",
+        "layout": "full"
+      },
+      {
+        "id": "score_selection_finding",
+        "type": "markdown",
+        "sourceId": "score_sequence_analysis",
+        "body": "## Human comparison choices tracked the human rubric scores more closely\n\nThe human selected the deck with the higher mean rubric score on **72.2%** of pairs, versus **40.1%** for AI. For AI, this gap is expected because classification was deliberately isolated from rubric scores. For the human, the relationship could be valid holistic consistency or score anchoring; the current design cannot distinguish those explanations."
+      },
+      {
+        "id": "selection_link_visual",
+        "type": "table",
+        "tableId": "selection_link_table",
+        "layout": "full"
+      },
+      {
+        "id": "rubric_alignment_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## AI and human rubric scores are not interchangeable\n\nAcross informational, logical, presentational, and overall dimensions, exact agreement was only **25.6%–28.7%**. Pearson correlations ranged from 0.20 to 0.38. Presentation means were nearly identical, but the AI averaged lower on informational, logical, and overall scores. Classification and rubric scoring should therefore be governed as separate outputs."
+      },
+      {
+        "id": "mean_scores_visual",
+        "type": "chart",
+        "chartId": "mean_scores_chart",
+        "layout": "full"
+      },
+      {
+        "id": "score_alignment_visual",
+        "type": "table",
+        "tableId": "score_alignment_table",
+        "layout": "full"
+      },
+      {
+        "id": "execution_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## The AI workflow was operationally consistent\n\nAll **1,458 tasks** completed on the first attempt with zero failures in **37.9 minutes** at concurrency 20. The classifier phase was slower than a rubric task because each classifier compared two complete decks, but parallel execution kept the full study under 40 minutes."
+      },
+      {
+        "id": "latency_visual",
+        "type": "table",
+        "tableId": "latency_table",
+        "layout": "full"
+      },
+      {
+        "id": "recommendations",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n- **Keep the A5/A8 classifier isolated.** Do not expose it to rubric scores, previous pair decisions, or ground truth. Preserve one independent thread per decision.\n\n- **Use confidence-based review.** Accept or lightly review confidence-5 AI decisions; route confidence 1–3 to mandatory adjudication and evaluate the preferred threshold for confidence 4.\n\n- **Reduce human sequential influence by design.** Hide earlier numeric scores while the next rubric is being judged, require page-level evidence before revealing the scale, randomize rubric order across reviewers, and include short breaks.\n\n- **Capture actual review behavior.** Record rubric-level start/end times, pages opened, time per page, score edits, and order. Completion timestamps alone are insufficient.\n\n- **Add a second human reviewer.** This is necessary to estimate human inter-rater reliability and distinguish one reviewer's habits from systematic human behavior.\n\n- **Address AI score compression.** Add rubric-specific anchor examples across the full 1–7 range, audit score distributions by dimension, and test whether independent model repetitions improve discrimination without reducing classification accuracy.\n\n- **Run a crossed variance study.** Use at least two models, two prompt variants, the intended persona conditions, and 3–5 repetitions per cell so model, prompt, persona, stochastic, deck, and rater variance can be separated."
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Do pairs with explicit cohort, wave, date, or milestone labels account for most of the AI-only wins? Code these markers and compare accuracy by evidence type.\n\n- Does hiding previous human scores reduce adjacent-score dependence without lowering legitimate cross-dimension consistency?\n\n- Would a minimum evidence requirement improve human accuracy more than a minimum time requirement?\n\n- Can AI score-range compression be corrected without making scores noisier or reducing the 77.8% classification result?\n\n- How much of the remaining disagreement is true ambiguity rather than reviewer error?"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "body": "## Caveats and assumptions\n\n- The study compares one AI configuration with one human reviewer. It does not estimate population-wide “AI versus human” performance.\n- Human completion intervals are a pace proxy, not active reading time; the first pair in each session and gaps over 30 minutes are excluded.\n- Score proximity, correlation, and selection-score consistency are descriptive. They cannot identify anchoring, halo, fatigue, or causality without randomized exposure or repeated reviewers.\n- The official A5/A8 key is objective for classification, but the four 1–7 rubric scores have no single objective ground truth. Agreement is not the same as accuracy.\n- AI confidence is self-reported and calibrated on only 162 pairs.\n- Eight decks lacked machine-readable text; all pages were still supplied as rendered images."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-03T16:52:09.868Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "aiAccuracy": 0.7777777777777778,
+          "aiAdvantage": 0.17901234567901236,
+          "humanAccuracy": 0.5987654320987654,
+          "wallMinutes": 37.86418333333334,
+          "tasksPerMinute": 38.506046391246606,
+          "completionRate": 1,
+          "failures": 0
+        }
+      ],
+      "accuracy": [
+        {
+          "evaluator": "AI — GPT-5.6 Terra",
+          "accuracy": 0.7777777777777778,
+          "correct": 126,
+          "total": 162,
+          "lower95": 0.7077435063192943,
+          "upper95": 0.8349434709902033
+        },
+        {
+          "evaluator": "Human reviewer",
+          "accuracy": 0.5987654320987654,
+          "correct": 97,
+          "total": 162,
+          "lower95": 0.5218442898289594,
+          "upper95": 0.6711110798810841
+        }
+      ],
+      "paired_outcomes": [
+        {
+          "outcome": "Both correct",
+          "pairs": 85,
+          "share": 0.5246913580246914
+        },
+        {
+          "outcome": "AI correct; human incorrect",
+          "pairs": 41,
+          "share": 0.25308641975308643
+        },
+        {
+          "outcome": "Human correct; AI incorrect",
+          "pairs": 12,
+          "share": 0.07407407407407407
+        },
+        {
+          "outcome": "Both incorrect",
+          "pairs": 24,
+          "share": 0.14814814814814814
+        }
+      ],
+      "confidence": [
+        {
+          "confidence": "2 — Somewhat uncertain",
+          "confidenceLevel": 2,
+          "observedAccuracy": 0,
+          "pairs": 1,
+          "correct": 0,
+          "incorrect": 1
+        },
+        {
+          "confidence": "3 — Moderate",
+          "confidenceLevel": 3,
+          "observedAccuracy": 0.5641025641025641,
+          "pairs": 39,
+          "correct": 22,
+          "incorrect": 17
+        },
+        {
+          "confidence": "4 — Confident",
+          "confidenceLevel": 4,
+          "observedAccuracy": 0.7777777777777778,
+          "pairs": 72,
+          "correct": 56,
+          "incorrect": 16
+        },
+        {
+          "confidence": "5 — Very confident",
+          "confidenceLevel": 5,
+          "observedAccuracy": 0.96,
+          "pairs": 50,
+          "correct": 48,
+          "incorrect": 2
+        }
+      ],
+      "mean_scores": [
+        {
+          "dimension": "Informational",
+          "evaluator": "AI",
+          "meanScore": 4.256172839506172,
+          "decks": 324
+        },
+        {
+          "dimension": "Informational",
+          "evaluator": "Human",
+          "meanScore": 4.929012345679013,
+          "decks": 324
+        },
+        {
+          "dimension": "Logical",
+          "evaluator": "AI",
+          "meanScore": 4.12037037037037,
+          "decks": 324
+        },
+        {
+          "dimension": "Logical",
+          "evaluator": "Human",
+          "meanScore": 4.503086419753086,
+          "decks": 324
+        },
+        {
+          "dimension": "Presentational",
+          "evaluator": "AI",
+          "meanScore": 4.16358024691358,
+          "decks": 324
+        },
+        {
+          "dimension": "Presentational",
+          "evaluator": "Human",
+          "meanScore": 4.182098765432099,
+          "decks": 324
+        },
+        {
+          "dimension": "Overall",
+          "evaluator": "AI",
+          "meanScore": 3.712962962962963,
+          "decks": 324
+        },
+        {
+          "dimension": "Overall",
+          "evaluator": "Human",
+          "meanScore": 4.416666666666667,
+          "decks": 324
+        }
+      ],
+      "score_alignment": [
+        {
+          "dimension": "Informational",
+          "aiMean": 4.256172839506172,
+          "humanMean": 4.929012345679013,
+          "aiMinusHuman": -0.6728395061728395,
+          "meanAbsoluteDifference": 1.0679012345679013,
+          "exactAgreement": 0.25617283950617287,
+          "withinOne": 0.7222222222222222,
+          "pearsonCorrelation": 0.21803659100809497,
+          "spearmanCorrelation": 0.1608767714765633
+        },
+        {
+          "dimension": "Logical",
+          "aiMean": 4.12037037037037,
+          "humanMean": 4.503086419753086,
+          "aiMinusHuman": -0.38271604938271603,
+          "meanAbsoluteDifference": 0.9259259259259259,
+          "exactAgreement": 0.2777777777777778,
+          "withinOne": 0.8209876543209876,
+          "pearsonCorrelation": 0.20707786946698842,
+          "spearmanCorrelation": 0.16134145372423775
+        },
+        {
+          "dimension": "Presentational",
+          "aiMean": 4.16358024691358,
+          "humanMean": 4.182098765432099,
+          "aiMinusHuman": -0.018518518518518517,
+          "meanAbsoluteDifference": 1.1049382716049383,
+          "exactAgreement": 0.25925925925925924,
+          "withinOne": 0.7037037037037037,
+          "pearsonCorrelation": 0.37596811397466484,
+          "spearmanCorrelation": 0.342072384450192
+        },
+        {
+          "dimension": "Overall",
+          "aiMean": 3.712962962962963,
+          "humanMean": 4.416666666666667,
+          "aiMinusHuman": -0.7037037037037037,
+          "meanAbsoluteDifference": 1.0740740740740742,
+          "exactAgreement": 0.28703703703703703,
+          "withinOne": 0.6975308641975309,
+          "pearsonCorrelation": 0.19811378761227008,
+          "spearmanCorrelation": 0.12391071081699057
+        }
+      ],
+      "latency": [
+        {
+          "taskType": "All tasks",
+          "tasks": 1458,
+          "meanSeconds": 26.18779012345679,
+          "medianSeconds": 17.301,
+          "p95Seconds": 98.14,
+          "maximumSeconds": 272.18
+        },
+        {
+          "taskType": "Rubric review",
+          "tasks": 1296,
+          "meanSeconds": 22.263246913580247,
+          "medianSeconds": 16.756,
+          "p95Seconds": 52.775,
+          "maximumSeconds": 186.605
+        },
+        {
+          "taskType": "A5/A8 classification",
+          "tasks": 162,
+          "meanSeconds": 57.584135802469135,
+          "medianSeconds": 24.723,
+          "p95Seconds": 155.69,
+          "maximumSeconds": 272.18
+        }
+      ],
+      "detailed_headline": [
+        {
+          "aiAccuracy": 0.7777777777777778,
+          "humanAccuracy": 0.5987654320987654,
+          "aiAdvantage": 0.17901234567901236,
+          "mcnemarP": 0.00008171334999262925,
+          "humanMedianCompletionSeconds": 28.296,
+          "humanWithinTwoMinutesRate": 0.858974,
+          "humanWithinFiveMinutesRate": 0.980769,
+          "aiConfidenceFiveAccuracy": 0.96,
+          "humanConfidenceFiveAccuracy": 0.8,
+          "humanTraitsWithinOneRate": 0.604938,
+          "aiTraitsWithinOneRate": 0.950617,
+          "humanAllEqualRate": 0.070988,
+          "aiAllEqualRate": 0.361111,
+          "humanScore4Share": 0.26697530864197533,
+          "aiScore4Share": 0.6496913580246914,
+          "tasks": 1458,
+          "failures": 0
+        }
+      ],
+      "confidence_both": [
+        {
+          "evaluator": "Human",
+          "confidence": "1",
+          "confidenceLevel": 1,
+          "observedAccuracy": 0.545455,
+          "pairs": 22,
+          "correct": 12,
+          "incorrect": 10
+        },
+        {
+          "evaluator": "Human",
+          "confidence": "2",
+          "confidenceLevel": 2,
+          "observedAccuracy": 0.6,
+          "pairs": 30,
+          "correct": 18,
+          "incorrect": 12
+        },
+        {
+          "evaluator": "Human",
+          "confidence": "3",
+          "confidenceLevel": 3,
+          "observedAccuracy": 0.484848,
+          "pairs": 33,
+          "correct": 16,
+          "incorrect": 17
+        },
+        {
+          "evaluator": "Human",
+          "confidence": "4",
+          "confidenceLevel": 4,
+          "observedAccuracy": 0.46875,
+          "pairs": 32,
+          "correct": 15,
+          "incorrect": 17
+        },
+        {
+          "evaluator": "Human",
+          "confidence": "5",
+          "confidenceLevel": 5,
+          "observedAccuracy": 0.8,
+          "pairs": 45,
+          "correct": 36,
+          "incorrect": 9
+        },
+        {
+          "evaluator": "AI",
+          "confidence": "2",
+          "confidenceLevel": 2,
+          "observedAccuracy": 0,
+          "pairs": 1,
+          "correct": 0,
+          "incorrect": 1
+        },
+        {
+          "evaluator": "AI",
+          "confidence": "3",
+          "confidenceLevel": 3,
+          "observedAccuracy": 0.564103,
+          "pairs": 39,
+          "correct": 22,
+          "incorrect": 17
+        },
+        {
+          "evaluator": "AI",
+          "confidence": "4",
+          "confidenceLevel": 4,
+          "observedAccuracy": 0.777778,
+          "pairs": 72,
+          "correct": 56,
+          "incorrect": 16
+        },
+        {
+          "evaluator": "AI",
+          "confidence": "5",
+          "confidenceLevel": 5,
+          "observedAccuracy": 0.96,
+          "pairs": 50,
+          "correct": 48,
+          "incorrect": 2
+        }
+      ],
+      "score_proximity": [
+        {
+          "evaluator": "Human",
+          "metric": "Adjacent scores equal",
+          "metricOrder": 1,
+          "rate": 0.276235,
+          "observations": 648
+        },
+        {
+          "evaluator": "Human",
+          "metric": "Adjacent scores within 1",
+          "metricOrder": 2,
+          "rate": 0.853395,
+          "observations": 648
+        },
+        {
+          "evaluator": "Human",
+          "metric": "Three traits all equal",
+          "metricOrder": 3,
+          "rate": 0.070988,
+          "observations": 324
+        },
+        {
+          "evaluator": "Human",
+          "metric": "Three traits within 1",
+          "metricOrder": 4,
+          "rate": 0.604938,
+          "observations": 324
+        },
+        {
+          "evaluator": "AI",
+          "metric": "Adjacent scores equal",
+          "metricOrder": 1,
+          "rate": 0.614198,
+          "observations": 648
+        },
+        {
+          "evaluator": "AI",
+          "metric": "Adjacent scores within 1",
+          "metricOrder": 2,
+          "rate": 0.987654,
+          "observations": 648
+        },
+        {
+          "evaluator": "AI",
+          "metric": "Three traits all equal",
+          "metricOrder": 3,
+          "rate": 0.361111,
+          "observations": 324
+        },
+        {
+          "evaluator": "AI",
+          "metric": "Three traits within 1",
+          "metricOrder": 4,
+          "rate": 0.950617,
+          "observations": 324
+        }
+      ],
+      "score_distribution": [
+        {
+          "evaluator": "Human",
+          "score": "1",
+          "scoreValue": 1,
+          "count": 39,
+          "share": 0.03009259259259259,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "2",
+          "scoreValue": 2,
+          "count": 62,
+          "share": 0.047839506172839504,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "3",
+          "scoreValue": 3,
+          "count": 124,
+          "share": 0.09567901234567901,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "4",
+          "scoreValue": 4,
+          "count": 346,
+          "share": 0.26697530864197533,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "5",
+          "scoreValue": 5,
+          "count": 459,
+          "share": 0.3541666666666667,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "6",
+          "scoreValue": 6,
+          "count": 234,
+          "share": 0.18055555555555555,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "Human",
+          "score": "7",
+          "scoreValue": 7,
+          "count": 32,
+          "share": 0.024691358024691357,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "1",
+          "scoreValue": 1,
+          "count": 3,
+          "share": 0.0023148148148148147,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "2",
+          "scoreValue": 2,
+          "count": 10,
+          "share": 0.007716049382716049,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "3",
+          "scoreValue": 3,
+          "count": 171,
+          "share": 0.13194444444444445,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "4",
+          "scoreValue": 4,
+          "count": 842,
+          "share": 0.6496913580246914,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "5",
+          "scoreValue": 5,
+          "count": 258,
+          "share": 0.19907407407407407,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "6",
+          "scoreValue": 6,
+          "count": 12,
+          "share": 0.009259259259259259,
+          "totalScores": 1296
+        },
+        {
+          "evaluator": "AI",
+          "score": "7",
+          "scoreValue": 7,
+          "count": 0,
+          "share": 0,
+          "totalScores": 1296
+        }
+      ],
+      "human_pace": [
+        {
+          "paceBucket": "2 minutes or less",
+          "paceOrder": 1,
+          "pairs": 134,
+          "correct": 81,
+          "accuracy": 0.604478
+        },
+        {
+          "paceBucket": "Over 2 to 5 minutes",
+          "paceOrder": 2,
+          "pairs": 19,
+          "correct": 12,
+          "accuracy": 0.631579
+        },
+        {
+          "paceBucket": "Over 5 to 10 minutes",
+          "paceOrder": 3,
+          "pairs": 0,
+          "correct": 0,
+          "accuracy": null
+        },
+        {
+          "paceBucket": "Over 10 to 30 minutes",
+          "paceOrder": 4,
+          "pairs": 3,
+          "correct": 1,
+          "accuracy": 0.333333
+        }
+      ],
+      "slot_accuracy": [
+        {
+          "actualA8Slot": "A8 was deck X",
+          "evaluator": "AI",
+          "accuracy": 0.8117647058823529,
+          "correct": 69,
+          "pairs": 85
+        },
+        {
+          "actualA8Slot": "A8 was deck X",
+          "evaluator": "Human",
+          "accuracy": 0.5411764705882353,
+          "correct": 46,
+          "pairs": 85
+        },
+        {
+          "actualA8Slot": "A8 was deck Y",
+          "evaluator": "AI",
+          "accuracy": 0.7402597402597403,
+          "correct": 57,
+          "pairs": 77
+        },
+        {
+          "actualA8Slot": "A8 was deck Y",
+          "evaluator": "Human",
+          "accuracy": 0.6623376623376623,
+          "correct": 51,
+          "pairs": 77
+        }
+      ],
+      "selection_link": [
+        {
+          "evaluator": "Human",
+          "choseHigherScoredDeck": 0.722222,
+          "choseScoreTie": 0.166667,
+          "choseLowerScoredDeck": 0.111111,
+          "meanScoreGapCorrect": 0.654639,
+          "meanScoreGapIncorrect": 0.669231,
+          "errorsWithGapAtMostHalf": 0.615385
+        },
+        {
+          "evaluator": "AI",
+          "choseHigherScoredDeck": 0.401235,
+          "choseScoreTie": 0.314815,
+          "choseLowerScoredDeck": 0.283951,
+          "meanScoreGapCorrect": 0.279762,
+          "meanScoreGapIncorrect": 0.298611,
+          "errorsWithGapAtMostHalf": 0.916667
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "validated_metrics",
+      "label": "Validated full-study metrics",
+      "path": "validated-study-metrics.json"
+    },
+    {
+      "id": "ai_results",
+      "label": "Sealed AI blind-review results",
+      "path": "ai-blind-162-pair-concurrency-20-run-results.json"
+    },
+    {
+      "id": "human_review",
+      "label": "Human blind review — Harsimran Singh",
+      "path": "blind-review-harsimran.csv"
+    },
+    {
+      "id": "truth_key",
+      "label": "Official administrative A5/A8 pair key",
+      "path": "admin-pair-key.csv"
+    },
+    {
+      "id": "headline_sql",
+      "label": "Headline metric snapshot",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns the decision-level accuracy, execution, and completion metrics used in the KPI cards.",
+        "sql": "SELECT aiAccuracy, aiAdvantage, humanAccuracy, wallMinutes, tasksPerMinute, completionRate, failures FROM headline;",
+        "tables_used": [
+          "headline"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "AI accuracy = 126 correct classifications / 162 official pairs.",
+          "Human accuracy = 97 correct classifications / 162 official pairs.",
+          "AI advantage = AI accuracy minus human accuracy on the same pairs."
+        ]
+      }
+    },
+    {
+      "id": "accuracy_sql",
+      "label": "Classification accuracy comparison",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns evaluator accuracy and Wilson 95% interval bounds.",
+        "sql": "SELECT evaluator, accuracy, correct, total, lower95, upper95 FROM accuracy ORDER BY accuracy DESC;",
+        "tables_used": [
+          "accuracy"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Accuracy = correct A8 classifications / 162 official pairs."
+        ]
+      }
+    },
+    {
+      "id": "paired_outcomes_sql",
+      "label": "Paired correctness outcomes",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns four mutually exclusive AI/human correctness outcomes.",
+        "sql": "SELECT outcome, pairs, share FROM paired_outcomes ORDER BY CASE outcome WHEN 'Both correct' THEN 1 WHEN 'AI correct; human incorrect' THEN 2 WHEN 'Human correct; AI incorrect' THEN 3 ELSE 4 END;",
+        "tables_used": [
+          "paired_outcomes"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Share = pairs in outcome / 162 official pairs."
+        ]
+      }
+    },
+    {
+      "id": "confidence_sql",
+      "label": "AI confidence calibration",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns observed accuracy and pair counts for every populated AI confidence level.",
+        "sql": "SELECT confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence ORDER BY confidenceLevel;",
+        "tables_used": [
+          "confidence"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Observed accuracy = correct classifications / pairs at the stated confidence level."
+        ]
+      }
+    },
+    {
+      "id": "mean_scores_sql",
+      "label": "Mean rubric scores",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns mean 1–7 rubric score by dimension and evaluator.",
+        "sql": "SELECT dimension, evaluator, meanScore, decks FROM mean_scores ORDER BY dimension, evaluator;",
+        "tables_used": [
+          "mean_scores"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Mean score = unweighted mean across 324 deck-level scores for a dimension and evaluator."
+        ]
+      }
+    },
+    {
+      "id": "score_alignment_sql",
+      "label": "Rubric score alignment",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns deck-level score agreement and distance metrics by rubric dimension.",
+        "sql": "SELECT dimension, aiMean, humanMean, aiMinusHuman, meanAbsoluteDifference, exactAgreement, withinOne, pearsonCorrelation, spearmanCorrelation FROM score_alignment ORDER BY dimension;",
+        "tables_used": [
+          "score_alignment"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Within-one = share of 324 paired deck scores with absolute difference no greater than one.",
+          "Mean absolute difference = mean absolute AI–human score gap on the 1–7 scale."
+        ]
+      }
+    },
+    {
+      "id": "latency_sql",
+      "label": "Task latency summary",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns provider-reported latency summaries by task phase.",
+        "sql": "SELECT taskType, tasks, meanSeconds, medianSeconds, p95Seconds, maximumSeconds FROM latency ORDER BY taskType;",
+        "tables_used": [
+          "latency"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "P95 uses the nearest-rank 95th percentile of completed task durations."
+        ]
+      }
+    },
+    {
+      "id": "score_sequence_analysis",
+      "label": "Human and AI score-sequence diagnostics",
+      "path": "score-sequence-analysis.json"
+    },
+    {
+      "id": "detailed_headline_sql",
+      "label": "Detailed headline comparison",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns classification, pace, confidence, score-clustering, and execution headline metrics.",
+        "sql": "SELECT * FROM detailed_headline;",
+        "tables_used": [
+          "detailed_headline"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Accuracy = correct A8 classifications / 162 official pairs.",
+          "Completion pace is the interval between consecutive human pair-completion timestamps, excluding gaps over 30 minutes and duplicate timestamps.",
+          "Trait proximity uses informational, logical, and presentational scores; overall is excluded."
+        ]
+      }
+    },
+    {
+      "id": "confidence_both_sql",
+      "label": "AI and human confidence calibration",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns observed accuracy and sample size at each populated confidence level for both evaluators.",
+        "sql": "SELECT evaluator, confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence_both ORDER BY confidenceLevel, evaluator;",
+        "tables_used": [
+          "confidence_both"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Observed accuracy = correct classifications / pairs at the stated confidence level."
+        ]
+      }
+    },
+    {
+      "id": "score_proximity_sql",
+      "label": "Within-deck score-proximity diagnostics",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns descriptive indicators of similarity among the first three rubric scores.",
+        "sql": "SELECT evaluator, metric, metricOrder, rate, observations FROM score_proximity ORDER BY metricOrder, evaluator;",
+        "tables_used": [
+          "score_proximity"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Adjacent transitions are informational-to-logical and logical-to-presentational within a deck.",
+          "Score proximity is descriptive and cannot by itself identify anchoring or halo causally."
+        ]
+      }
+    },
+    {
+      "id": "score_distribution_sql",
+      "label": "Rubric score distributions",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns all 1,296 rubric scores per evaluator across four dimensions and 324 decks.",
+        "sql": "SELECT evaluator, score, scoreValue, count, share, totalScores FROM score_distribution ORDER BY scoreValue, evaluator;",
+        "tables_used": [
+          "score_distribution"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Share = count at a score point / 1,296 rubric scores for the evaluator."
+        ]
+      }
+    },
+    {
+      "id": "human_pace_sql",
+      "label": "Human pair-completion pace proxy",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns pair counts and accuracy by interval since the prior human pair completion.",
+        "sql": "SELECT paceBucket, paceOrder, pairs, correct, accuracy FROM human_pace ORDER BY paceOrder;",
+        "tables_used": [
+          "human_pace"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Intervals over 30 minutes and duplicate timestamps are excluded as session breaks or non-informative events.",
+          "Completion intervals are not direct measures of active reading time."
+        ]
+      }
+    },
+    {
+      "id": "slot_accuracy_sql",
+      "label": "Accuracy by true A8 deck slot",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns accuracy separately for pairs where deck X or deck Y was the true A8 deck.",
+        "sql": "SELECT actualA8Slot, evaluator, accuracy, correct, pairs FROM slot_accuracy ORDER BY actualA8Slot, evaluator;",
+        "tables_used": [
+          "slot_accuracy"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Accuracy = correct classifications / pairs at the stated true A8 slot."
+        ]
+      }
+    },
+    {
+      "id": "selection_link_sql",
+      "label": "Relationship between scores and A8 selection",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns descriptive alignment between each evaluator's classification and its own mean four-dimension deck scores.",
+        "sql": "SELECT evaluator, choseHigherScoredDeck, choseScoreTie, choseLowerScoredDeck, meanScoreGapCorrect, meanScoreGapIncorrect, errorsWithGapAtMostHalf FROM selection_link ORDER BY evaluator;",
+        "tables_used": [
+          "selection_link"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Chose higher-scored deck compares the selected A8 deck with the other deck's mean four-dimension score.",
+          "AI classification was isolated from AI rubric scores, so its selection-score relationship is not a decision input relationship."
+        ]
+      }
+    },
+    {
+      "id": "belle_2017",
+      "label": "Bellé, Cantarelli & Belardinelli (2017) — anchoring and halo in performance appraisal",
+      "href": "https://doi.org/10.1177/0734371X17704891"
+    },
+    {
+      "id": "pegors_2015",
+      "label": "Pegors et al. (2015) — sequential response and stimulus biases",
+      "href": "https://doi.org/10.1037/xge0000069"
+    },
+    {
+      "id": "zhao_2017",
+      "label": "Zhao et al. (2017) — sequential effects in essay ratings",
+      "href": "https://doi.org/10.3389/fpsyg.2017.00933"
+    },
+    {
+      "id": "gmac_2006",
+      "label": "GMAC/ACT (2006) — analytic rubric study",
+      "href": "https://www.gmac.com/market-intelligence-and-research/research-library/gmat-test-taker-data/research-reports-gmat-related/gmat-analytic-rubric-study-report"
+    },
+    {
+      "id": "weenig_2002",
+      "label": "Weenig & Maarleveld (2002) — time constraint and complex information search",
+      "href": "https://doi.org/10.1016/S0167-4870(02)00134-4"
+    },
+    {
+      "id": "maule_2000",
+      "label": "Maule, Hockey & Bdzola (2000) — time pressure and decision strategy",
+      "href": "https://doi.org/10.1016/S0001-6918(00)00033-0"
+    }
+  ],
+  "package_info": null
+}

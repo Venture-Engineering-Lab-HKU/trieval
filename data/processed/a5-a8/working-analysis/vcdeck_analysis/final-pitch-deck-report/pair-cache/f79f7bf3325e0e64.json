@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12471,
+  "pair_key": "f79f7bf3325e0e64",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Energy of Thing updated its pitch deck by decreasing the page count from 10 to 9 while increasing the word count from 650 to 780. The problem definition was revised to state that businesses lose over 10% of electricity costing over ฿40 Bn annually, up from the ฿10 Bn wasted electricity figure in A5. The target customer profile shifted from clients saving over ฿1 M per year to those paying electricity bills of more than ฿1 M per month. Additionally, the business model section was expanded to include a Go-to-Market strategy, and a new competition section was added comparing their solution to traditional capacitor banks. Conversely, the traction section detailing the ACK Hydro Farm reference case was removed, and the financials/ask section shifted from 3-year growth plans to a specific fundraising trigger of reaching ฿100 M beachhead or ฿50 M in annual revenue.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "The annual wasted electricity cost was updated from ฿10 Bn to over ฿40 Bn, and it was specified that businesses lose over 10% of electricity annually.",
+      "solution": "No material changes; both decks describe a smart energy platform combining advanced electrical theory and IoT to reduce kVAR current to 1% and achieve a Power Factor of 0.99.",
+      "customer": "The target customer shifted from businesses that can save more than ฿1 M per year to industrial and business clients that pay electricity bills of more than ฿1 M per month.",
+      "market": "The beachhead market details (aiming for ฿100 M in 5 years) were removed from this section, though the TAM (฿40 Bn), SAM (฿10 Bn), and SOM (฿1 Bn) remained identical.",
+      "business_model": "Added a Go-to-Market strategy utilizing LinkedIn Sales Navigator, energy consultants, and Facebook advertising.",
+      "traction": "The traction section was completely removed in A8, omitting the 2020 NIA support and ACK Hydro Farm savings reference case.",
+      "competition": "Added a new section comparing Smart Energy to traditional capacitor banks, highlighting that traditional banks are limited to 5-15% power loss reduction (PF < 0.90) compared to Smart Energy's PF of 0.99 and 5-30% savings.",
+      "team": "No changes; the team remains led by Kittisak Junpech and Jirayutt Suputtipanich.",
+      "financials_ask": "Shifted from a 3-year growth plan (expanding service team to 25, launching SME services, and launching Smart Solar) to a future fundraising plan from partners, VCs, or NIA once they reach a ฿100 M beachhead or ฿50 M in annual revenue to build a factory and service team."
+    },
+    "visual_change_summary": "The visual composition shifted significantly, with visual-heavy pages dropping from 7 to 0, and text-heavy pages increasing from 0 to 1. The deck added 1 data table and 2 photos (increasing from 2 to 4), while decreasing screenshots from 2 to 1 and text box cards from 5 to 4. Diagram flows increased from 3 to 4, while chart graphs (2) and infographics (1) remained constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_removed",
+      "competition_added",
+      "target_customer_metric_shift",
+      "financials_ask_pivot"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:38.338Z"
+}

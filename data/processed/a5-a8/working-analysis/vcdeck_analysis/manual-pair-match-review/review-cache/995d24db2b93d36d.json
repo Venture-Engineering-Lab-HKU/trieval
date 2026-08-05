@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "995d24db2b93d36d",
+  "cohort": "3",
+  "team_id": "45",
+  "team_name": "ROLLBOX TEAM",
+  "a5_file_title": "rollbox_2022katalyst-w5.pdf",
+  "a8_file_title": "0-A8_045_ROLLBOX_231022.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/rollbox_2022katalyst-w5_1a1nllcnga9a5gvzwik0kzu9btog7crpe.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/0-a8_045_rollbox_231022_1zcdfbgaiovxbzfcurjzoyi7jj24xfoom.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "COMPANY K (implied by context, but not explicitly named as Rollbox on these pages)",
+    "a8_observed_company": "Rollbox",
+    "filename_signal": "Both filenames contain 'ROLLBOX'.",
+    "preview_signal": "A8 page 3 contains an identical image and text block from A5 page 1, discussing consumer trends and dissatisfaction with delivery services. The overall problem statement and market analysis align perfectly with Rollbox's solution.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:22:17.220Z"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17119,
+  "deck": {
+    "key": "c13bf96bfe955614",
+    "cohort": "4",
+    "team_id": "114",
+    "team_name": "ArokaGO",
+    "version": "A8",
+    "file_title": "Team ArokaGO -cohort 4- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_arokago_-cohort_4-_a8_1j6deo9_yspkcrkpnmq-rprsj-ukrc8ln.pdf",
+    "page_count": "26",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Gemini analysis failed: Request contains an invalid argument. \"\"",
+  "analyzed_at": "2026-06-09T18:52:01.409Z"
+}

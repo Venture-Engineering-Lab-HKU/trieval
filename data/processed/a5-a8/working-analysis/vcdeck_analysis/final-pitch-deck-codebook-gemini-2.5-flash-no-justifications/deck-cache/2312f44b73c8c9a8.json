@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23620,
+  "deck": {
+    "key": "2312f44b73c8c9a8",
+    "cohort": "1",
+    "team_id": "19",
+    "team_name": "Keenary",
+    "version": "A8",
+    "file_title": "[x] - keenary_A8_019_080521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_keenary_a8_019_080521_1ngwbbwsrzm6m1zsktjjrhpjfiswh2usw.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Hire Me Platform",
+    "version": "A8",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The \"Hire Me Platform\" addresses the problem of slow and complex government processes, particularly at the Department of Lands in Thailand, which causes customers to waste significant time. Their solution matches unemployed individuals with customers to manage document processes, providing convenience for customers and income for the unemployed. The market analysis indicates a large addressable market, with a focus on the Department of Lands. The business model charges a fixed fee per case, with financial forecasts showing substantial revenue potential. The go-to-market strategy involves online advertising, SEO, and leveraging professional relationships. The team comprises a CEO, CFO, CMO, and CTO.",
+    "section_summaries": {
+      "problem": "Customers face long queues and complicated processes at government departments, like the Landing Department, often spending a full day for cheap services. This wastes valuable time that could be used more productively.",
+      "solution": "The platform matches unemployed individuals with customers to handle document processes at government departments. This allows customers to save time and provides part-time employment and wages for the unemployed. Solutions include a tracking system and avoiding long queues.",
+      "customer": "The target customers are individuals and business owners who lack time to deal with government processes and need professional assistance. They want to avoid wasting time in queues, don't know how to fill forms, and need help with processes that are only open during office hours and are complicated to finish within one day.",
+      "market": "The total available market is 10,300,000 transactions per year, with a served available market of 4,000,000. The target market is 912,353.92 transactions per year, leading to a total addressable market of 1,824,707,840 baht based on a 2,000 baht price per customer.",
+      "business_model": "The business operates on a one-stop service model for dealing with the Department of Land, charging a fixed service fee of 2,000 baht per case. Expected annual revenue is 1,824,707,840 baht. Expected costs include wages for 150 people (25% of revenue) and 60,000 baht for advertising, totaling 456,236,960 baht per year.",
+      "traction": "Forecasts for the next three years show a steady increase in estimated customers per month, from 76,029.49 in 2021 to 101,195.26 in 2024. Annual transactions are projected to grow at a 10% rate, with estimated users per year increasing from 912,353.92 in 2021 to 1,214,343.06 in 2024.",
+      "competition": "",
+      "team": "The Keenary team consists of Patcharaporn Plathong (CEO), Haathaiphan Khantayaporn (CFO), Onprissaa Phuangto (CMO), and Thanaporn Thanavanichkul (CTO).",
+      "financials_ask": "The fundraising strategy involves starting with free apps/tools for idea validation. The strength lies in strong relationships with Department of Land officers and professional document handling. The project will be initiated with a strong relationship partner who owns land property, housing estates, and apartment developments, aiming to facilitate their customers and expand to other developments."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 2,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck includes a line graph forecasting customer growth over three years and a detailed data table showing historical and projected transactions and users. The team page features four professional headshots of the key team members. The company logo, a small blue bird, appears on eight pages, serving as a decorative element.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The company logo was counted as a decorative photo each time it appeared. The title page was counted as text-heavy due to minimal content beyond the title and logo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:35.999Z"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18475,
+  "pair_key": "28b2d4c574292a37",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 20 to 25 pages and more than doubling its word count from 1220 to 2800. A major development was the introduction of explicit 'Customer' and 'Competition' sections, which were previously empty or absent in A5. Crucially, A8 added a clear financial ask of 3M THB, a key element missing in the earlier version. While the core problem and solution remained consistent, A8 refined their descriptions and provided more specific target customer details. The visual presentation also evolved, with a notable increase in infographics, charts, and comparison matrices, suggesting a more detailed and visually engaging narrative.",
+    "sections_added": [
+      "customer",
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 detailed the problem with inaccurate data, high costs for SMEs, and reliance on Excel/paper. A8 condensed this to focus on ineffective, time-consuming, inaccurate, and non-standardized evaluations, still mentioning Excel.",
+      "solution": "A5 provided a detailed list of features like 360 evaluations, KPI, Competency, and various reports. A8 offered a more concise summary, emphasizing accuracy, consistency, scalability, and cost/time reduction.",
+      "customer": "This section was empty in A5. In A8, it was explicitly defined, targeting \"innovation companies with 50-200 employees in specific S-curve industries\" and addressing their pain points with flexible and affordable solutions.",
+      "market": "Both decks presented the same TAM, SAM, and SOM figures for S-Curve businesses in Thailand. A8's description was slightly more concise but consistent with A5.",
+      "business_model": "Both outlined a B2B SaaS model with multiple revenue streams and similar revenue projections for Y2026. A8's description was slightly more concise.",
+      "traction": "A5 detailed the company's history, innovation grant, and numerous projects and references. A8 shifted focus to a broad customer base, online/offline marketing channels, and strategic partnerships, providing a more current view of market engagement.",
+      "competition": "This section was empty in A5. A8 introduced a clear competitive positioning, differentiating Favpo as an affordable, accessible, and adaptable online solution against manual/offline and expensive competitors.",
+      "team": "Both decks listed the same three co-founders with their respective roles and expertise. A8's description was slightly more concise.",
+      "financials_ask": "A5 explicitly stated \"No explicit ask is stated\" despite including a financial forecast. A8 clearly articulated a funding request of \"2M THB from Angel Investors and 1M THB from Strategic Partnerships,\" along with an investment plan."
+    },
+    "visual_change_summary": "The A8 deck saw a significant increase in visual elements, with chart/graph counts rising from 4 to 7, comparison matrices from 1 to 3, and infographics from 3 to 8. Photo counts also increased from 16 to 23, and decorative photos from 1 to 2. Conversely, data tables decreased from 8 to 5, and text box cards saw a substantial reduction from 32 to 6, indicating a shift towards more integrated and visually rich information presentation. The number of visual-heavy pages increased from 18 to 23, while text-heavy pages remained constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Introduction of explicit 'Customer' and 'Competition' sections from previously empty states.",
+      "Addition of a clear and specific financial ask.",
+      "Significant shift in visual presentation, particularly the increase in infographics and decrease in text box cards."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:55.166Z"
+}

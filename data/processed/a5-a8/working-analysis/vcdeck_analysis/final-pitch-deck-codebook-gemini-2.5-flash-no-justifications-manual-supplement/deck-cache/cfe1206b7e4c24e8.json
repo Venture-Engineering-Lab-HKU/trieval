@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40009,
+  "deck": {
+    "key": "cfe1206b7e4c24e8",
+    "cohort": "3",
+    "team_id": "30",
+    "team_name": "LEET CARBON",
+    "version": "A5",
+    "file_title": "LEET_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/leet_2022katalyst-w5_1cxe9plp9hhfuwi7ptc0gskvwggswfdvo.pdf",
+    "page_count": "16",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LEET CARBON",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1435,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LEET CARBON addresses the problem of tropical forest loss and the need for transparent carbon offset solutions. Their platform offers Data as a Service (DaaS), Monitoring as a Service (MaaS), a Carbon Marketplace (CMP), and Nature Networking (NaN) to facilitate nature-based emission reductions. The market for carbon offsets is growing, with a significant opportunity in Southeast Asia. The business model outlines revenue streams from these services, projecting substantial growth and emission reduction targets. The deck also details their competitive advantages, go-to-market strategy, and a strong team with relevant expertise.",
+    "section_summaries": {
+      "problem": "Tropical forests in Southeast Asia face significant loss, contributing to global greenhouse gas emissions. Companies need carbon offset credits to meet emission goals, but current systems lack transparency and monitoring.",
+      "solution": "LEET CARBON offers a data-driven platform with four core services: Data as a Service (DaaS) for effective nature-based solution planning, Monitoring as a Service (MaaS) for achieving commitment, Carbon Marketplace (CMP) for earning income from carbon credits, and Nature Networking (NaN) for mitigating climate change through tree planting and protection.",
+      "customer": "The platform targets a wide range of end-users including governments, carbon emitters, researchers, conservationists, private sectors, forestry cooperatives, manufacturing, transport, energy industries, farmers, forest owners, residents, tree lovers, and tourists.",
+      "market": "The overall carbon offset market was $84 billion in 2021 and is growing, with increasing demand for nature-enabled net-zero solutions. The Southeast Asia market opportunity is estimated at ~$10 billion by 2030, with LEET CARBON targeting 2% of revenues.",
+      "business_model": "LEET CARBON generates revenue through DaaS ($3 USD/100 ha/Year), MaaS ($10,000 USD/Project/Year), Carbon Credits (20%/Project), and NaN B2B Marketplace fee (5%), projecting $170 million by 2027.",
+      "traction": "The deck presents current DaaS users and MaaS/CMP projects in Japan, Africa, and Mekong regions, indicating existing engagement. Financial targets project significant revenue and net profit growth over five years, alongside emission reduction targets across these regions.",
+      "competition": "The competitive landscape is mapped across \"Affordable\" vs. \"Hard to Use\" and \"Manual/Time\" vs. \"Automatic/Customized Individual Solutions.\" LEET is positioned as affordable and automatic/customized, differentiating from competitors like UN FAO, Global ForestWatch, GLS, KMS, South Pole, ClimateImpactX, and Esri Land Cover.",
+      "team": "The team consists of Dr. Manjunatha Venkatappa (CEO), Thananyarat Thongkhao (CMO), and Surya Rao Karri (CTO), supported by advisors in Nature-Based Solutions, Carbon Market, Natural Resources Economics, and Business Development.",
+      "financials_ask": "The financial target projects $170 million in revenue by 2027 and $41 million in net profit over five years. The emission reduction target is 32 MtCO2e in 5 years, with specific breakdowns for Mekong, Japan, and Africa."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 6,
+      "screenshot_count": 4,
+      "photo_count": 7,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 5,
+      "infographic_count": 1,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a consistent decorative background illustration of people and nature on early pages. It includes a detailed pie chart on global greenhouse gas emissions and a line graph illustrating increasing demand in the carbon market. Product screenshots showcase the DaaS, MaaS, CMP, and NaN platforms, providing concrete evidence of the solution. The deck also uses multiple photos of carbon offset projects and team headshots, along with various diagrams and timelines to explain the business model, project lifecycle, and go-to-market strategy.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The recurring background illustration on pages 1, 2, 4, and 5 is counted as a decorative photo for each instance."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:04.492Z"
+}

@@ -1,0 +1,259 @@
+PetPaw Pitch Deck – Full Text Extraction Version
+
+Page 1 — Cover
+PetPaw
+“Seamless Solution for Pet Business”
+
+Page 2 — About PetPaw Commerce
+PetPaw Commerce is one of PetPaw Company Business Unit.
+We provide Digital Infrastructure
+to Reduce cost and Increase efficiency for pet businesses.
+
+Page 3 — Customer Persona I: Small Pet Shop Owner
+Name: Ae
+Age: 35 years old
+Pet Store Owner
+• Doesn’t have a proper store management system
+• Another busy day spent contacting supplier to order and checking stocks
+• Doesn’t have a clue of how much is made or spent operating businesses
+Role: Serviceperson
+Goal:
+• Make stock management & dealing with suppliers easier
+• Make ordering variety of merchandise easier with same or more margin
+• Able to see fast-moving and slow-moving items
+• Able to monitor sales profit & losses
+
+Page 4 — Customer Persona II: Prospect Pet Shop Owner
+
+Name: Toy
+Age: 31 years old
+Office worker who wants to be business owner
+Pet Lover
+• Doesn’t know how to start a business and finds it difficult to start from scratch
+Role: Serviceperson
+Goal:
+• Boost start business
+• Doesn’t require a lot of starting capital
+• Comes with complete operation/management system
+• Doesn’t require owner to be at the store all the time
+
+Page 5 — Customer Persona III: Vet Pet Store
+Name: Nui
+Age: 34 years old
+Vet Pet Store Owner
+• Good at saving pet lives, not so much operating a business
+Role: Serviceperson
+Goal:
+• Helps the owner operate the shop easier
+• Has more time to focus on the job at hand
+
+Page 6 — Interview Insights
+“เพื$อนรัก Pet Shop”
+Pain points:
+• Increasing competitiveness with shelf variety has tradeoffs like more time spent
+contacting suppliers
+• Buying different products reduces order size and negotiation power with supplier
+• Inventory risks of having many SKUs
+
+o Out of Stock
+o Dead Stock
+After onsite survey and interview, the common pain points are categorized below.
+Locations mentioned:
+• KANCHANA – WESTGATE ANIMAL HOSPITAL
+• Thonglor Pet Hospital
+
+Page 7 — Our Service Solution
+PetPaw Commerce Fulfillment Service
+• Storage
+• Supply Chain Management Software
+• Pick & Pack
+• Shipping
+PetPaw B2B Catalogue – POS
+• Makes managing pet store & buy/sell transactions easier
+PetPaw Franchise Store
+• Turns traditional pet shops into smart pet stores under franchise model
+PetPaw Online Marketplace Service
+• Helps brands distribute products to online marketplaces and supports online marketing
+
+Page 8 — PetPaw B2B Catalogue & POS
+• Manage stock
+• Receive payments and keep track of sales
+• Provide optimized order analysis
+• Order products to the shop
+
+Page 9 — Industry Growth
+
+Pet is one of fastest growing industry
+with 18–20% YOY
+Segments shown:
+Urban Living / LGBT / Single / Small Family / Aging Society / Digital Economy
+
+Page 10 — Thailand Market
+Thailand no.7 of the world 50,000M THB
+Segment By Pet:
+• 33% Dog
+• 23% Cat
+• 12% Fish
+• 8% Bird
+• etc.
+Expected dog/cat equal within 2024
+Segment By Spending:
+• Pet food 41%
+• Pet hospital 29%
+• Pet accessories 19%
+• Pet services 11%
+Data: Pet Industry Statistics 2020/2021
+
+Page 11 — Competitive Landscape
+High Technology vs Low Technology
+Low Product Variety vs High Product Variety
+Competitors:
+• SeniorSoft (Professional Offline POS, no pet focus)
+• Traditional pet stores (low technology, 1st gen owners)
+• PetPaw positioned high-tech, high-variety
+
+Page 12 — Market Segmentation
+Existing Pet Store
+Segment Need: proper store management system
+Small Pet Store
+Segment Need:
+• Easier stock management & supplier communication
+• Easier ordering of merchandise
+• Track fast/slow-moving items
+• Monitor profit & losses
+Vet Pet Store
+Segment Need:
+• Manage hospital activities
+• Free owner's time for treatments
+Prospect Pet Store Owner
+Segment Need:
+• Wants store + operation system
+Beach Head Market: Vet Pet Store
+
+Page 13 — Total Addressable Market (Vet Pet Store)
+According to Thailand Department of Livestock Development:
+1,767 Vet hospitals
+PetPaw focuses on:
+• Size S (88%)
+• Size M (10%)
+TAM Calculation:
+1,730 vet hospitals × 4,500 THB =
+7,785,000 THB / month
+= 93,420,000 THB / year
+Average GMV / branch / month = 150,000 THB
+PetPaw service charge = 3% = 4,500 THB
+
+Page 14 — Revenue Model
+PetPaw Commerce Fulfillment Service
+• Logistic Margin
+• Service Fee
+PetPaw B2B Catalogue – POS
+• Subscription fee
+• Product sale margin
+PetPaw Franchise Store
+• Franchise fee
+• Product sale margin
+
+Page 15 — Why PetPaw?
+• PetPaw application connects store owners to pet lovers
+• High-quality fulfillment system enables complex product variety management
+• Easy-to-use POS system
+• Lower cost through economy of scale
+• Sales transaction data enables financial support (short-term loans, credit terms)
+
+Page 16 — Go-to-Market Strategy Stage
+Phase I (Q4/2022): Vet Pet Store
+• 0–50 Innovator
+• 50–200 Early Adopter
+• 200–700 Early Majority
+Phase II (Q3/2023): Existing Pet Store
+Phase III (Q3/2023): Prospect Pet Store Owner (Franchise)
+
+Page 17 — Innovator
+Approach:
+• Direct sales, onsite demo
+Goal:
+• Innovators use full-feature product concurrently with current system
+• After 3 months, offer promotion
+• Target: 70% conversion to PetPaw POS
+
+Page 18 — Early Adopter
+Approach:
+• Join veterinary events
+• Elevator pitching
+• Maintain contact with decision-makers (Bangkok)
+Goal:
+• Concurrent use for 3 months then promotion
+• Target 70% conversion
+
+Page 19 — Early Majority
+Approach:
+• Online channels (FB, website)
+• SAAS vet service expansion to countryside
+Goal:
+• Same 70% conversion after promotion
+
+Page 20 — Vet Campaign Detail Message
+
+Online advertising to acquire users
+Benefits: free trial 3 months, free shipping first order, etc.
+Seminar for vet pet store
+• Helping hospital owners manage easier
+• Limited 20 seats
+• Free trial & shipping promotions
+
+Page 21 — Existing Pet Store Campaign
+Similar structure:
+• Online ads
+• Seminar
+• One-stop service
+• Daily sale report
+• Instant order placement
+
+Page 22 — Prospect Pet Store Owner (Franchise)
+• Launch 2–3 branches for testing
+• Join franchise expo
+• Target: pet lovers wanting own business
+
+Page 23 — Fundraise Plan
+Startup stages:
+Idea → Seed → Series A → Series B → IPO
+Activities across stages:
+Problem & solution / product design / market testing / fulfillment setup / franchise expansion /
+SEA JV / M&A
+Funding milestones:
+• 500,000 THB
+• 5–20M THB
+• 30–50M THB
+
+• 100–300M THB
+Business units:
+PetPaw Technology / Commerce / Vet Service / Finance
+
+Page 24 — Social Impact Startup
+3% of profit returned to society via “PetPaw Foundation”
+Programs:
+• Medical Support
+• Blood Donation
+• Pet Wheelchair
+• Support Shelter
+
+Page 25 — PetPaw Team
+KEN (CEO)
+• 15 years pet business experience
+• Multinational corporate experience
+• Strong partnerships (Thonglor Vet, Mars Thailand, Royal Canin Thailand)
+NAT — Business/Marketing
+• 6 years retail experience
+• Negotiation B2B & B2C
+CHEER — Product Manager / UI/UX
+• POS system project manager
+• Lead developer experience
+KAO — Technical Lead
+• Full-stack 6 years
+• POS expertise
+JEAN — Business/Marketing
+• 4 years digital marketing
+
+• Community management
+• E-commerce specialization

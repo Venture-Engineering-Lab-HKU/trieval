@@ -1,0 +1,652 @@
+SAMA
+Student Activities Management Application
+ATELO Team
+
+We believe that all student should be able to discover their
+true selves through activities.
+Problem
+Solution
+Value proposition
+Business model &
+Revenue steam
+Team & Advisor
+Market size
+EXECUTIVE SUMMARY
+Fundraising
+Strategy
+Go-to-market
+Strategy
+Activity notebooks cause an effect on student workload. Teachers cannot track student activities.
+In addition, it also generate more than 2700 tons of carbon per year.
+SAMA is a digital platform that replaces physical logbooks, allowing teachers to easily management and tracking
+student activity progress and analyze student interests. In the next few year will be Thailand student E-portfolio.
+SAMA Digital Platform is a subscription-based service that costs schools 40,000 THB to install and 90 THB
+per student per year. Also, require paying from student who want to generate portfolio 50 THB/Port.
+SAMA aims to simplify activity recording by making it possible tracking, saving cost, enabling analysis of each student's
+characteristics, be one-stop service solution for activity and give the flexibility to customize for activity organization.
+In the first phase, we will target B2B customers (school). We will direct sales and school affiliate marketing to reach out
+school. For B2C customers, we will focus on marketing to students who are preparing portfolio in university admission.
+$206M is the total value of SAMA's currently features, which can be sold to schools in ASEAN with 500 or more
+students within 3 years.
+Over 5 years experience of CEO and CTO with 7-member team comprises individuals with direct
+experience in SAMA's pain points-supported by 2 specialists in LMS and Thailand Education systems.
+Target market
+SAMA targets on high schools because their users have the potential to maximize the
+platform's benefits and they have a higher purchasing power than others.
+Now, we are going to pitch in TED Fund raise $42K for complete product development. In 2025, we will raise more $150K
+for scalable in portfolio perspective (B2C) from Ministry of Education Thailand and Depa Thailand.
+
+In terms of the cost of
+the budget
+438M2,709
+Weight of carbon
+generated
+14.6M
+book/year
+Number of waste
+activity logbook
+https://www.sahachaioffice.com/product/80-1/
+Activity log book make this happen...
+According to the 2008 Basic Core Curriculum from the Ministry of Education of Thailand It has
+been determined that every school will organize student development activities. Therefore,
+the most popular function for recording activities is “activity logbook”
+Guidelines for organizing student development activities according to the Basic Education Core Curriculum, B.E. 2008
+ton/yearbaht/year
+
+75
+50
+25
+0
+Source : When will the problem of Thai teachers be solved?
+A bar chart shows the difficulty scores of
+doing activities logbooks. (1=least, 5=most)
+12345
+83.1 %
+has been used “Activities logbook”
+but they have faced difficulties and excessive workload.
+of students
+35.5%
+Can’t track the
+history of activities
+Teachers Check
+the activities
+Evaluate
+Give it back
+Teacher recieve
+activity logbook
+Keep it
+5 / 10
+6 / 10
+9 / 10
+More activity plan
+from teachers
+doing activity
+then record it
+The journey of current activities is complicated and chaotic.
+Most importantly, it is impossible to track the activities.
+
+candidateGetting offer
+20192020202120222023
+200,000
+150,000
+100,000
+50,000
+0
+TCAS round 1 trend 2019 - 2023
+We see opportunities from activity log, not just school activities,
+but also extracurricular activities.
+From the graph, the application
+rate for round 1 has increased by
+source: statistic of TCAS in thailand
+ 24.98%
+and has a trend of increasing every year.
+in the past 5 years
+TCAS: Thai University Central Admission System (round 1 is only
+portfolio admission)
+
+SAMA
+CHECKED
+KEEP
+Digital platform to manage all student development activities
+documentation and data, solving both students and teacher pain
+point about activity management.
+THE ECOSYSTEM TO TRANSFORM THAILAND
+TO STUDENT ACTIVITIES DIGITALIZATION
+WITH 4 JOURNEY
+Record cirriculum activities
+Find Extra activities
+Checked/Reject activity
+Status of activity
+Search historical activity
+Customize activity form
+FIND
+SEND
+University submission
+Export activities statistic
+Generated portfolio
+
+“SAMA” the activities management assistant for school
+Record & Approve
+after activities done record it
+through the app then send to
+teacher to get approved.
+Grading/Export file
+Automatic grading at the end
+of year/semester and can
+export statistic files.
+Tracking
+student and teacher can
+track their activities history
+data also status after sent.
+Pending
+for check
+RecordedRejectedGraded
+Customize Form
+Teacher design their activity
+form and criteria follow to
+curriculum. Also, create
+register/evaluation form.
+
+SAMA
+Extracurriculum activities are waiting for us!
+Provinding the extra activities from
+our partner. student can register or
+evaluate by easily.
+“Activities calendar” will not forget
+both in-school and interesting extra
+activities.
+Student/Teacher also can publish
+their activities in app and manage
+activities by themselve
+Future Development
+Seeking yourself more by doing activities
+
+SAMA
+E-portfolio the new way of
+university admission!
+Transform the activities previously organized
+or recorded into a portfolio of achievements
+and submit it to the university in a
+standardized and credible format.
+Future Development
+
+Decision Unit
+Thailand High School is the best choice for
+BEACHEAD MARKET
+High schools are the ideal users of this product as their
+students gain the most from it, end-user have ability to
+use and the school has enough budgets to implement it.
+We can reach them from direct sales strategy also sales
+in same affiliate.
+High School Student
+Want to do activities to get accept into university, yet too lazy to
+record and send it for verification
+High School Teacher
+Tracking activities data is impossible. And it is
+difficult to see the overview of student activities.
+School Director/President
+Want to develop the school to receive praise.
+and want to make everyone accept imported
+innovations along with maintaining school
+development standards
+End-user
+Economic Buyer
+Parents
+Follow your child's activities and want the
+child to be comfortable.
+Champion
+Student Council
+Want to modernize the school and
+campaign for elections.
+Schools located in the capital cities of Thailand's
+provinces with more than 200 students is early majority
+Schools of science and their affiliates is early adopters
+
+Our business model served between high school and student
+Installation fee
+50
+90 Baht/user/year
+Generated portfolio
+Minimum admission requirements
+Probability of admission in the portfolio round
+List of all programs that will be accepted if the
+portfolio is submitted
+List of faculties and programs recommended
+Registration Fee (Contract 3 years)
+B2B
+*Future Development*
+service after salemaintenanceApplication
+40,000 Baht
+High SchoolHigh School Student
+B2C
+Cover Benefits
+Baht/portfolio
+Cover Benefits
+
+20202021202220232024202520262027202820292030
+25
+20
+15
+10
+5
+0
+23.4%
+136 M THB
+(3.79M $US)
+B2C
+The total value of student's
+portfolio that SAMA can access
+in ASAEN within 3 years.
+The total value of Installation
+fee and Registration fee of
+SAMA within 3 years.
+B2B
+7,270 M THB
+(202.24M $US)
+TAM
+The total value of SAMA's
+currently features, which can be
+sold to schools in ASAEN with 500
+or more students within 3 years.
+7,406 M THB
+(206.04M $US)
+Market Size
+Asia Pacific Learning Management System (LMS) Market size
+by Enterprise Size, 2020-2030 (USD Billion)
+4.125B
+3.8B
+2.7B
+4.925B
+6.225B
+7.55B
+9.3B
+11.5B
+14.2B
+17.5B
+21.75B
+Asia Pacific
+Market CAGR,
+2023-2030
+ Source: GVR Report coverLearning Management System Market Size, Share & Trends Report Learning Management System Market
+
+POWER SCHOOL
+SCHOOL BRIGHT
+Competitive Landscape
+SAMA
+NEXT SCHOOL
+Data-driven analytics
+Customize
+SAMA will make the activity
+recording system analytical,
+convenient, and compatible with
+the school’s activity needs.
+The core of our axis in the graph is customization and data analytics because
+these are the two main that every school and student has considered.
+Additionally, the LMS market trend is expected to grow every year.
+Data monitoring,
+no analytics
+Fixed
+
+Value Proposition
+Annual cost savings for
+activity logs compared
+to the book format
+The system allows schools to
+customize the activity format
+and activity form to meet
+their specific criteria.
+The system helps teachers can
+track their student activity data,
+which can be used to support
+student’s university applications.
+CUSTOMIZE
+TRACKING
+REDUCING COST
+Centralize school activities
+to help manage activities
+ONE-STOP-SERVICE
+
+Awareness
+Consideration
+Purchase
+Repurchase
+CRM
+6 month
+6 month -
+2 year
+Go-to-market Strategy (Phase 1 : 2024)
+3 month
+3 month
+Line OA - Broadcast Strategy
+Offline Direct Sale
+      (part of social media marketing strategy)
+Contract Renewal Strategy
+SAMA Website and SEO Strategy
+through Media Partner
+TikTok - Short Video Content and Affiliate Marketing
+Instagram - Reels video and Infographic
+Facebook - Video from TikTok and Infographic
+Obj : Create awareness among users for
+credibility and generate referrals to the
+payment board for purchasing SAMA
+Obj : People interested in solving school activity issues
+will find us first when they search, to establish trust,
+especially with the payment board to buy SAMA.
+Obj : The results from the two aforementioned funnels
+and the sales achievements within Chulabhorn
+School's network will establish sufficient credibility for
+presentation to the targeted school group.
+Obj : Maintain standards and create a positive
+impression for the school in order to continue the
+contract with SAMA.
+Obj : Manage CRM through Line OA Official by
+forwarding promotions and useful educational
+information to the user group.
+Note :  We do not utilize LinkedIn as it is not widely used by Thai teachers and high school students.
+Additionally, school administrators with the authority to approve decisions also do not use LinkedIn.
+Marketing Funnel
+
+Team
+24K
+Marketing
+7.7K
+Operation Cost
+4.9K
+Tech Product
+4.1K
+UX/UI Design
+1.3K
+Fundraising Strategy: Pre-Seed Stage
+$42K
+From TED Fund Thailand
+Now, We are going to pitch to Ministry of
+Higher Education, Science, Research and
+Innovation in the TED Fund Youth Program
+(Proof of Concept) for $42K.
+Q1 2024 Pre-Seed Stage $42K
+Raise Fund from TED Fund to
+develop completely prototype
+Q2-Q4 2024
+Implemented in early adopters school
+(PCSHS) also develop E-portfolio
+Q1 2025
+Go-to-market in early majority and pitch
+to Ministry of Education for trial in TCAS*
+Q2 2025 Seed Stage $150K
+E-portfolio Marketing with general
+students & raise fund from depa TH
+/Ministry of Education for scalable
+Q3-Q4 2025
+Be partner with education department
+/corporation for complete the cycle of
+E-portfolio (gain more approver)
+*TCAS: Thai University Central Admission System
+
+Business Unit
+C
+Chayangoorn Sonsena (Paetong)
+Chief Executive Officer (CEO)
+Phittinon Kongsri (Hack)
+Developer
+Phudis Tansakul (Ohm)
+Chief Technology Officer (CTO)
+Sakkraphop Jetiyanon (Sep)
+Chief Information Officer (CIO)
+Business UnitMarketing Unit
+C
+D
+O
+O
+C
+T
+O
+C
+I
+O
+D
+E
+V
+Naphat Satienkijwanich (Frost)
+Chief Operation Officer (COO)
+Sukontee Pakahan (Gun)
+Chief Maketing Officer (CMO)
+Chutiwat Suksankaisorn (Tee)
+Chief Design Officer (CDO)
+Tech Unit
+Tech UnitDesign Unit
+O
+C
+M
+O
+C
+E
+O
+ATELO Team
+Front-end
+developer
+Front-end
+developer
+Full-stack
+developer
+Winner of Intania Case Competition 2023
+Second Running up of Echonet-Lite Hackathon 2023
+Second Running up of Chula Smart Campus Future
+Energy IoT APP Contest 2023
+Finalist Young Startup Entrepreneur Program 2022
+Project Manager, Nitad18th
+Winner of Intania Case Competition 2023
+J-MAT marketing trainee 2023
+CEO of Chula Business Enterprise 2023
+Second Running up of Chula Smart Campus
+Future Energy IoT APP Contest 2023
+Sliver medal, TOI 2021
+Outstanding project, ETCI 2022
+Gold medal, ISSI 2021
+Positional in Core Team at Google Developer Student Club | CU
+1st-runner up and Gold medal , Sillapa 70, Web Programming
+Gold medel Award,Thailand New Gen Inventors Award 2023
+Honorable Mention, Moral Hackathon 2023
+
+A
+s
+s
+t
+.
+
+P
+r
+o
+f
+.
+
+P
+i
+y
+a
+w
+a
+n
+
+V
+i
+s
+e
+s
+s
+u
+v
+a
+n
+a
+p
+o
+o
+m
+,
+
+P
+h
+.
+D
+.
+Ph.D. (Educational Psychology) U. of Sydney. 2009
+piyawan.p@chula.ac.th
+atiwong.s@chula.ac.th
+Ph.D. Electrical Engineering and Computer Science,
+Massachusetts Institute of Technology
+A
+s
+s
+o
+c
+.
+
+P
+r
+o
+f
+.
+
+A
+t
+i
+w
+o
+n
+g
+
+S
+u
+c
+h
+a
+t
+o
+,
+
+P
+h
+.
+D
+.
+Our Academic Advisor
+
+https://youtu.be/NsTBEpuVNbk
+Video link:
+Click
+Click
+Click
+
+Back up slide
+
+Total Addressable Market - TAM
+Total = 0.255
+The number of students by comparing with the ratio of Thailand
+Ratio of grade 7
+= number of grade 7 students / total number of secondary students
+= 369,880 / 2,739,319 = 0.135
+Ratio of grade 10
+= number of grade 10 students / total number of secondary students
+= 328,975 / 2,739,319
+= 0.12
+= 0.1423
+The ratio of the population of Asia
+to ASEAN
+=640,492,584 / 4,500 * 10^6
+B2C Portfolio
+= number of students in ASEAN  * ratio of grade 6 students * number of schools with
+more than 500 students * ratio of students entering TCAS round 1 * price
+=(560 * 10^6 * 0.1423) * 0.12 * 1876 / 2504 * 0.38 * 50 = 136,121,361 THB
+Revenue 136M THB
+TAM
+=B2B+B2C
+=(6,173+1097)+136 M Baht
+Total rev enue 7,406 M THB
+                           206.04 $US
+Reve nue  6,173 M THB
+Installation cost
+= 40,000 * number of schools with 500 or more students
+= 40,000 * (ratio of schools with more than 500 students to the total number of
+schools in ASEAN)
+= 40,000  206,000*1876 / 2504 = 6,173,418,530THB
+new student registration fee
+= number of grade 4 and 6 students in ASEAN *ratio
+of grade 7 combine with grade 10 * new student
+registration fee
+= 336 * 10^6 * 0.1423 * 0.255 * 90
+ = 1,097,303,760 THB
+Reve nue  1,097 M THB
+
+Phase I : Validation
+New Features
+1st year2nd year
+3rd year
+Survey & Interview more to
+get insight of users
+Validate new version in 2 schools
+(PCSHS-PT & LOEI)
+Develop record activity features can
+custom for general school
+& apply in 18 PCSHS and
+1 another school
+Phase II : Go-To-Market
+in Schools and Education Department
+Apply in 60 schools
+Department/corporation join in app for FREE
+Develop features for
+non-purchase SAMA students
+Develop features for
+education department /corporation
+Phase III : Impact to
+student portfolio
+Social Media Content &
+Marketing about portfolio for awareness
+Apply in 150 schools
+Luanch non-purchase SAMA student features
+Approve from Council of University
+Presidents of Thailand for be an E-portfolio
+3 phases with 3 years for transform Thailand high school to Activity digitalization.
+*PCSHS = Princess Chulabhorn Science High School
+Be partner with education department
+such as Ministry of education Thailand
+Testing new feature MVP (PR activity,
+portfolio) with users
+Drive in student council in each school
+marketing to get support from students
+
+Summary interview links
+Princess Chulabhorn Science High School Pathum Thani
+(ONSITE)
+VDO clip
+https://www.youtube.com/playlist?
+list=PLW2wZ3utYkICPIfMBEN8_aRDIRqFL4H1S
+Summary link
+https://docs.google.com/document/d/1ZiiRFy11ItynUPnatkq5AIy
+0MQXMby5n4JfudSMQs6U/edit#heading=h.o6u846ljp9jj
+link: MVP#1
+VDO clip
+https://www.youtube.com/playlist?list=PLW2wZ3utYkIA34qFRtMPvRXqe2rIhaKf-
+Summary link
+https://docs.google.com/document/d/1zoCr3Bbd9_qTE5uAOLCY06kH7Snl6tFQe
+pxbZRxe8JI/edit#heading=h.nmsubwxbl1v6
+link: MVP#2
+VDO clip
+https://www.youtube.com/playlist?list=PLW2wZ3utYkIBfkpG59kbknDctaYVHrTA_
+Summary link
+https://docs.google.com/document/d/1MizHmLhj801JZe9uGN9TA7_A89QrREf0P
+UYZh6LaUJU/edit?usp=sharing
+link: MVP#3
+VDO clip
+https://www.youtube.com/playlist?list=PLW2wZ3utYkICjtz4ERzBNhOzb3UblzvX-
+Summary link
+https://docs.google.com/document/d/1e9NxJ_hAXuBouv8hvz3irqT61nrCFMMLuS
+9q4wYztJo/edit#heading=h.943prlfpobax
+
+Summary interview links
+10 interviews finding pain point
+https://drive.google.com/file/d/1ebCIDuKzN3xZKBXINDfFsnUO8E3TvqZ_/view
+Horwang interview (Onsite)
+https://drive.google.com/file/d/17LGM-G8qJxBE56Auk646VmyUULvlZYuI/view
+Mater dei interview (Onsite)
+https://docs.google.com/document/d/1I2L821pOYBoO7e6DCxV-
+dO1658IaDoUewrnDJb0aX1g/edit

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 46322,
+  "deck": {
+    "key": "4961a4284178b61c",
+    "cohort": "4",
+    "team_id": "118",
+    "team_name": "Bio ink Co.,Ltd.",
+    "version": "A8",
+    "file_title": "Team Bio ink Co.,Ltd.-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_bio_ink_co._ltd.-cohort_4-_a8_2_1myzpctfc9pwdoevqirqluomf1pcjxwpl.pdf",
+    "page_count": "18",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bio ink Co.,Ltd.",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bio ink Co.,Ltd. presents the BIO-EXOSOME SERIES, an innovative pet health care solution for systemic diseases in animals, which are prevalent and worsen with age. Thailand has a significant pet population and ownership, indicating a large market for pet care. Current treatments are conservative, costly, long-term, and not curative. Bio ink's solution is a cell-free therapy using stem cell-derived exosomes, offering minimal immune response risk and stability. Their product, \"Regen-cMSCs-exosome,\" is positioned as a high-quality, low-cost, and safe alternative. The company outlines a roadmap for product development, clinical studies, and commercialization by 2026, targeting veterinarians and animal hospitals through B2C and B2B strategies. They are seeking 32 million THB for their roadmap and highlight their team and partnerships.",
+    "section_summaries": {
+      "problem": "Systemic diseases in animals, such as kidney and liver disease, are common and increase with age. Existing treatments are conservative, supportive, not curative, high-cost, long-term, and can pose significant risks to the animal's life, leading to a high demand for better solutions.",
+      "solution": "Bio ink offers an innovative \"CELL-FREE THERAPY\" utilizing \"STEM CELL-DERIVED EXOSOMES\" (BIO EXOSOME Regen-cMSCs-exosome). This treatment minimizes immune response and tumor formation risk, is stable for storage and transport, avoids ethical issues, and allows for multiple delivery routes.",
+      "customer": "The target market includes licensed veterinarians (B2C retail strategy) and owners of animal hospitals and clinics (B2B wholesale strategy). The company aims to reach these segments through direct sales and partnerships.",
+      "market": "Thailand represents a large pet market with 73% pet ownership and 18.5 million pets in 2021. The total available market (TAM) for BIO EXOSOME for kidney disease is estimated at 60 Billion THB, with a service available market (SAM) of 720 Million THB at 5,000 Baht/unit.",
+      "business_model": "The go-to-market strategy involves promoting the product through websites, direct sales by product representatives to veterinarians, and participation in exhibitions. The business model includes a roadmap for pre-clinical and clinical studies, leading to IP registration and commercialization by 2026.",
+      "traction": "Bio ink has established partnerships with key academic and research institutions like Chulalongkorn University's Veterinary Stem Cell & Bioengineering Innovation Center, CU INNOVATION HUB, and CUVET. They also partner with private and teaching animal hospitals, animal clinics, and FDA consultants.",
+      "competition": "Bio ink's exosome-based regenerative therapy offers a competitive advantage through its high quality, affordability, and superior safety compared to existing stem cell-based alternatives, as illustrated in a competitive positioning matrix.",
+      "team": "The team comprises Asst. Prof. Dr. Chenphop Sawangmake (CEO), Hiranradh Chaowapatanachoke (CMO), Dr. Watchareewan Rodprasert (CTO), Steven Dwi Purbantoro (Senior Researcher), Anatcha thongsit (Researcher), and Kamonchanok khampa (Finance Officer).",
+      "financials_ask": "The total budget required for the outlined roadmap is 32 MILLION THB. The company plans for Round-1 fundraising from VCs, shareholders, and co-founders, leveraging their networks and participating in internal and external pitching events."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 17,
+      "decorative_photo_count": 24,
+      "diagram_flow_count": 3,
+      "infographic_count": 4,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually engaging, utilizing numerous illustrative graphics and icons to convey information effectively. Key visuals include a detailed diagram explaining stem cell-derived exosomes, a competitive matrix positioning Bio ink against competitors, and a clear roadmap outlining product development and commercialization milestones. The team is presented with professional headshots, and partnerships are highlighted through logos. The overall visual presentation is clean, consistent, and supports the narrative well.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The exosome diagram on page 7 is counted as both a diagram_flow and an infographic due to its detailed explanatory nature. The problem summary on page 5 and competitive advantage on page 9 are counted as infographics due to their integrated use of icons and text for explanation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:53:27.261Z"
+}

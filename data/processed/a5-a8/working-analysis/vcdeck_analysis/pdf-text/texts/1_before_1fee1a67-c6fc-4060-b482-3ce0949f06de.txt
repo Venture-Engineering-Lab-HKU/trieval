@@ -1,0 +1,751 @@
+ASSIGNMENT 8
+ SECOND EVALUATION
+Security Management Solutions
+
+Excutive Summary
+Major pain and solution of each Target Customer
+1.Property developer company
+Pain - The data is quite large and not online cause the data transmission and verification is both slow.
+Solution - All information can be checked instantly in one system.
+2.Security Guard company
+Pain - The management team is unable to track security guards' daily work, and job routine information has been written by security
+guards.
+Solution - Improve the guard control system so that it is more systematic and accurate, that the management team can check
+information from anywhere, and allow them to can check information from their smartphone.
+3.Factory
+Pain - The majority of the works rely on humans, which can take a long time typing information. The factory focuses on high security
+and therefore collects a lot of contact information but the visitor's data is not stored in a systematic way, making it impossible to find
+the original information.
+Solution - Reduce visitor recording time while recording in details.
+4.Property management
+Pain - The property management team cannot verify and check visitors when have emergency circumstance with residents
+Solution - All visitors are verified before entering the residential area and when situation occur, can check visitor's information in
+system immediately.
+5.Residents
+Pain - Getting help from security guards suddenly when have an emergency
+Solution  - Residents can send an emergency message to security guard to let them know what is happening in their home.
+
+Customer
+Segmentation
+Property developer
+company
+Security Guard
+company
+
+Factory
+Property
+management
+
+Residents
+End user
+(Primary user)
+Property developer
+project manager
+Sales team leaderFactory manager
+Juristic person
+manager
+Villagers
+Company Size
+Large and medium
+companies
+Large and medium
+companies
+Large companies
+Large and medium
+companies
+N/A
+Neighbourhood
+Main cities and suburb
+ex. BKK, CNX,
+Nakhonratchasima
+Main cities and
+suburb ex. BKK, CNX
+Main cities and
+suburb ex. BKK,
+Samutpakarn
+Main cities and
+suburb ex. BKK, CNX
+N/A
+Location
+Bangkok and
+surrounding provinces,
+central region,
+northeast  region, east
+region
+Bangkok and
+surrounding
+provinces, central
+region
+Bangkok and
+surrounding
+provinces, central
+region, northeast
+ region, east region
+Bangkok and
+surrounding
+provinces, central
+ region
+N/A
+Target Customer
+
+Customer
+Segmentation
+Property developer
+company
+Security Guard
+company
+
+Factory
+Property
+management
+
+Residents
+Application
+Monitoring staffs
+performance in the
+house project and
+ensuring the safety
+of residents
+Increasing the work
+performance of the
+security guards and
+monitor the work of
+the staffs who take
+care of the project
+Monitoring staffs
+performance in the
+factory and
+ensuring the
+safety of
+employees in the
+factory
+Ensuring all visitors
+are verified before
+entering the
+residential area and
+supporting job related
+to residential juristic
+person
+Ensuring all visitors
+are verified before
+entering to
+residential area and
+easily requesting
+assistance when
+critical event occurs
+Benefit
+They can build
+a strong brand
+reputation and trust
+by improving the
+quality of life and
+safety to the
+residents and staff
+productivity
+They can expand their
+businesses and
+enhance the abilities of
+professional security
+guards to be more
+punctual, precise,
+trustworthy and  to
+protect residents
+They can increase
+the satisfaction of
+the employees by
+creating a safer
+workplace
+environment in the
+factory
+They can increase the
+satisfaction of the
+residents by
+increasing the
+standard of security
+management in the
+community
+They can gain the
+streamlined and
+experience of
+convenience,
+confidence, security
+and safety in their
+daily lives.
+Medium
+To build awareness of Savety brand, we create facebook advertising and google display. We also have blogs and content
+marketing to educate our system, benefit, value proposition to their business and attract the customer from the search
+(SEO and SEM) to visitor our website to find more information and contact us. Direct person is the other way for contact
+with security companies and property developer to build strong relationship.
+
+Section 2
+The needs/pain points: why customers have that
+needs or pain? Can you justify by providing your
+interview data or secondary data? What are the
+current solutions? Are they effective?
+
+Problems
+Incompleted information
+Management team cannot respond
+and solve the problem on time
+Delayed Acknowledgement
+Delay in forwarding information and
+lack of interconnectivity
+Solutions
+Human Error
+The majority of the works rely on human
+could take of lot of time and easy to mistake
+Thefts and accidents in community
+Thefts and accidents in community
+
+Although, the residential areas assign security guards to protect the neighbourhood.
+There are still have dangers to your property and life cause the low reliability of security guards.
+Management and supervisor cannot
+review and evaluate the results
+Difficult to measure the performance
+We interviewed the residents and track the
+mentions from the social media to find the
+insight of customers. Customers have pain
+because ....
+
+Pains and Solutions
+Target
+
+Founder/CEO of security guard
+company, Bangkok, age 30-60
+Sales Manager, property
+development
+Bangkok, age 28-55
+Resident committee, living in
+modern house project, Bangkok,
+Men age 35-60, Married with kid
+Need and
+Want
+(Pains)
+This system increase the effectiveness of
+security protection,  trustworthiness of
+security for residents, and monitoring
+employee performance in real-time
+simple and easy to use.
+The system raises the community's
+security management standards,
+which increases resident satisfaction.
+The system that improves their
+daily lives' convenience,
+confidence, security, and safety.
+Shared Value
+(Value
+Proposition)
+We provide the system that enhance the
+abilities of professional security guards
+to be more professional to protect
+residents and give free trial
+We provide the system that verified
+visitors before they enter residential
+areas and supporting job relating to
+residential juristic person
+We offer a system that allows
+people to easily ask for help when
+a serious situation arises and for
+visitors to be confirmed before
+entering residential areas.
+Product and
+Service
+Visitor Management System and Guard
+Control System
+Visitor Management System and
+Guard Control System
+Visitor Management System and
+Proactive monitoring and Alert
+The current situation, we have adjusted the visitor management system to be more systematic, accurate, allow the staff monitoring
+information easily wherever they are with their smartphone. Importantly, we solve problems that affect directly residents first.
+
+The result of interview and MVP03
+The result of 10 lastst interviews with target market companies such as Head of security guard, Purchaser
+and Executive director, of whom 5 were beachhead. They provided the insight to next MVP as following
+The major problem of unable tracking and monitoring
+the security guard in real time is the severe problem
+that both security guard companies and real estate
+development is facing nowadays.
+They want the security guard tracking system of
+Savety that will allow them to monitor the security
+guard closely and track their performance real -time
+from any location at online, improving the security
+guard performance efficiency.
+They want the security guard tracking system that
+notified security guard job such as the guard patrol
+automatically
+We learned from MVP week 3, which improved the
+picture recognition process to raise accuracy from
+80% to 85%. However, the network system
+occasionally remains inactive and does not respond
+quickly, limiting use of the Smart Gate to open the
+entrance and requiring manual opening instead.
+install the back camera for capturing the
+motorcycle license plates.
+Looking for alternative solutions to ensure the
+stability of the network
+Our next MVP steps of Smart Gate :
+1.
+2.
+
+Section 3
+Your solution: what is your solution? How does your
+solution differentiate or compete over existing
+solutions?
+
+F
+The device is
+easy to
+maintain
+Comprehensive
+features for
+safety
+Management
+and monitoring
+system
+Features for
+emergency
+assistance
+Easy connect
+with residents
+My Mooban
+
+Sansiri
+Kadson
+Savety
+ Existing Solution
+before launching our product to the market, we compared the services of the direct competitors and the type of features
+that customers want  in order to ensure and enhance our business strategy and gain a market competitive advantage. We
+compared our products with 3 competitors which are MyMooban, Sansiri and Kadson in the table below
+competitors
+
+Focus on particular feature
+The competitive landscape
+The demand for safety management system market is projected to grow due to the rising need to track visitor
+actions in various estate development and organisations. We have developed our uniques of visitor management
+solutions to more effective and seamless which include improved accuracy and consistency, the replacement of
+paper documents with tools / techniques, and the simplicity of visitor registrations, reporting, and monitoring.
+There are quite a lot of competitors in this market.
+As existing competitors are rapidly expanding their
+reach into various business models, such as
+factories, companies, as well as real estate
+developers, are also developing their own security
+applications.
+Although our company have a relatively lower size
+with a less market share. We are strategising to
+attract new customer markets. We customised the
+features base on the requirements to attract the
+different kind of business and hire more sale teams
+in upcountries. It can help us to penetrate our
+marketshare gradually. Moreover, we are going to
+expand the system to the security guard
+companies in upcountries which provide them the
+special privilege.
+Enhance  seamless security
+Mooban is major players
+
+Section 4
+Market: how is big the market is? The trend? The
+competitive landscape? Who are the major players?
+Do many startups enter the market?
+
+Y 2022Y 2023Y 2024Y 2025Y 2026
+125,000,000
+100,000,000
+75,000,000
+50,000,000
+25,000,000
+0
+Factories and warehouses
+โรงงานอุตสาหกรรม และคลังสินค้า
+โครงการท
+ี 
+อยู่อาศัย
+Properties
+Avg. Costs
+
+Profit
+
+Market Opportunity
+Market Opportunity
+Scale up
+to international
+Avg. Growth
+
+100% per Year
+75M-150M
+6,000,000
+
+Real Estate: Land development permit issuance
+Residence that has been issued a land development permit under the Land allocation, counting only projects that have
+issued a license to allocate "Whole project" only. The growth rate of house project is around 10% per year.
+Province20032004200520062007
+Bangkok and surrounding areas311330322226291
+North region1725283340
+Central region36192532
+East region377085108129
+Northeast region1025382730
+West region7613918
+South region1828564041
+Total403490561468581
+
+Register real estate business establishments
+Business registration data in November 2015 found that the business with the highest registered capital value is
+real estate business with a registered capital of 3,338 million baht. Most of them are registered in Bangkok and
+surrounding areas.
+The real estate business has 50,468 businesses
+operating across the country, divided into
+46,707 limited companies, 3,663 limited
+partnerships/juristic partnerships, and 98 public
+companies
+Considering the total number of property
+management in the real estate business of 50,468, it
+was found that most of them were located in the
+area, Bangkok at 40%, followed by the eastern region
+at 21% and the southern region at 16%, respectively.
+Our Savety Management solution will focus on
+ expand our business according to the expansion of
+real estate and we see the potential expansion  in
+the upcountry
+https://www.dbd.go.th/download/document_file/Statisic/2558/T26_201511.pdf
+North 2,622 (5%)
+Central 5,130 (11%)
+1,706 (3%)
+10,474 (21%)
+South 8,232 (16%)
+BKK 20,137 (40%)
+West 2,167 (4%)
+
+Real Estate construction in upcountry
+Generally, real estate is divided into three main categories: residential, commercial, and industry. Real estate
+accounts for approximately two-thirds of the real estate market in Thailand (Source: World Bank).
+Residents in provincial areas accounted for an average of 60% of all residential construction permits (Figure 1). Most of the
+project developments were low-rise housing[2] rather than high-rise (Figure 2). In addition, the land price is not very high. The
+average price per area of   low-rise houses is more cost-effective than condominiums, which have higher construction costs
+per square meter. The regional market therefore responds to low-rise houses more than condominiums.
+www.krungsri.com
+
+Residential business in the region grew and concentrated in six major
+provinces, namely Chiang Mai, Chonburi, Rayong, Nakhon Ratchasima,
+Khon Kaen and Phuket, as reflected in the 2019 construction permit
+application, which accounted for 23% of the total area of   application permits
+across the country. (24% of horizontal and 13% of horizontal and high-rise
+applications, respectively) and 39% of all provincial areas. (37% horizontal
+and 73% high-rise of both horizontal and high-rise application areas in the
+provinces, respectively) (Figure 4 and 5)
+Real Estate construction in
+upcountry
+
+Factory market size total 72,504 in 2021
+Samut Prakan
+Samut Sakhon
+Bangkok
+Chon Buri
+Pathum Thani
+Nakhon Pathom
+Rayong
+Phra Nakhon Si Ayutthaya
+Chachoengsao
+Nakhon Ratchasima
+Other
+40,000
+30,000
+20,000
+10,000
+0
+Accumulated statistics of the number of factories that are allowed to operate in accordance with the Factory Act B.E. 2535 and the Factory Act (No. 2) B.E. 2562
+6,8766,3096,200
+5,181
+3,3363,3353,001
+2,1312,0001,888
+32,247
+
+The total addressable market
+Both social and economic, such as the population, the relocation of population, Covid, infrastructure
+development plans and public transport routes will be a factor affecting the purchasing decision of the people in
+country to rise from the past 2-3 years ago, it will help open up the area of   the real estate market, especially in
+Bangkok including tourism provinces to grow even more. We have projected to grow more 2% for factories and
+3% for real estate development. Savety will focus on the middle and high-end housing projects first because
+there is the most demand in the low-rise housing group which has the purchasing power.
+
+Market Size
+TAMSAMSOM
+5.4 Billion
+1.1 Billion
+110 M
+*Reference from the total number of registered factories and properties (department of industrial work, 2021)
+~100,000 real estate and factory projects x THB 4,500 x12 months
+The total accumulated house projects in
+Thailand are estimated to be around
+50,000-70,000 projects  from 1982 - 2022
+
+Section 5
+Where are the beachhead market customers?
+How can you reach them?
+
+Property development company
+Beachhead
+Market
+When first starting a business, We chose the property development
+companies as early adopters because our management and team
+are in the real estate industry. This group also is aware of the
+security management system and familiar with this technology
+because they've used it with other brands before. Importantly, they
+has a budget for purchasing this system. However, we discovered
+that security companies are the purchasers and actual users of the
+product in real estate projects.
+Currently, we choose this group because the security guard
+companies are a group of real users. They require the technology to
+improve the performance of security guards in order to create an
+opportunity to get hired in real estate projects. This group has an
+open mind to try new technology that is relevant with our business
+purpose. We allow our customers to try the service first. Moreover,
+this group also has a network of working in many real estate
+projects, helping our business to expand easily.
+Security Guard company
+
+Bottom up beachhead market
+Security Guard
+Company
+Bangkok and surrounding
+province
+Factory
+Bangkok and surrounding
+province
+Security Guard
+Company
+Central Thailand
+Security Guard
+Company
+Eastern Thailand
+Property Development
+Company
+Bangkok and surrounding
+province
+Property Development
+Company
+Central Thailand
+Marketing penetration
+Marketing expansion
+ targeting the same kind of
+customer, but in different regions
+ adding the critical features that will
+pull the trigger to the different
+businesses
+
+Beachhead Market
+Property Developer
+company
+Resident
+committee
+Property management
+company
+Security Guard
+Company
+End user + Economic buyer
+Champion
+Founder/CEO of security guard
+Sale manager, property
+management
+Resident committee
+
+Section 6
+What is your business revenue model?
+
+Sale channel
+Revenue model: Subscription based: 4,500 THB/project/month
+Offline
+Sale representatives
+Demonstration
+Event
+Free trial
+100% Conversion rate
+Website lead
+SEO, SEM
+Social network
+*Offline channels is preferable as our business is B2B business
+Online
+
+Section 7
+Why do your customers want to buy from you?
+
+Savety product and service analysis : SWOT
+We introduce the features and device system into the current markets, requiring a ’s comprehensive of factors including
+market forces, consumer behaviour, purchasing power, and purchasing habits. Now we would like to introduce new
+service to customer which is Smart Gate that enhance the seamlessly visitor management feature to our brand Savety
+Strengths
+Weakness
+Seamlessly integrated all required features into one platform
+Residents don't need to download any additional applications
+to communicate with security guards
+Using a real-time dashboard and report to track the
+circumstance to decrease human error
+Intensive user research to make it efficient for every
+stakeholders
+Enhance the efficiency for staffs, security guards,
+Low cost production facilities
+Opportunities
+Threats
+The current market leader is rapidly expanding its customer
+base. and expanding business in the group of real estate
+projects, security companies, factories and other organizations
+Economic downturn
+Government policies that drive smart city development that
+includes the story of Smarting Living
+Residents are more interested in innovation for housing for
+convenience and safety
+More theft problems in Thailand
+The quality of devices
+A limited product range
+Device cannot be carried around
+
+We provide seamlessly integrated all required features
+into one platform including Visitor management, Guard
+control system and Proactive monitoring & alert system
+We Increase safety standards in the property area
+Our system can traceable and reduce human error
+Our equipment is simple, ipad which provide low cost
+maintenance
+We enhance the efficiency for staffs, security guards to be
+more professional
+We provide the brand assets such as brand standard,
+tool and manual to partner
+We provide free training support, equipment installation
+service and equipment rental
+We offer free trials running up to a month
+Savety: security management solutions
+We recognise the significance of raising the standard for management, safety, and security in response to the
+new way of life to build sustainable, healthy communities that thrive peacefully with a safe environment. Our
+business develop the products and services from the customer insight. We can gain trust and credibility from
+experienced team and awards from various organisations
+
+Section 8
+What is your go-to-market strategy?
+
+Market Analysis
+1
+Savety product & service analysis
+2
+Marketing plan
+4
+ Go to market plan
+3
+5
+Go to market strategy
+We develop a tactical framework that explains each step necessary to succeed in a current market or audience
+group. Our company wants to increase sales of products and services in the growth market. The risks are minimal
+because we are familiar enough with the consumer base and market. To reach more marketshare with the existing
+product using a market penetration strategy, we create a marketing strategy and marketing plan in 6 steps as
+following
+Execution plan
+Step
+Step
+Step
+Step
+Step
+Goal of each step
+To ensure that we could gain
+competitiveness in the market
+To analyse the strength and
+weakness of our products
+To plan how we launch our (new)
+features of product to the market
+To create awareness and engagement
+with our potential customers
+To collect customer feedback and
+adjust features if needed
+
+Section 9
+What is your fundraising strategy?
+
+ Fundraising strategy in 2023
+We are planing the strategy for next year that we look for expanding
+our market share
+Q1Q2Q3Q4
+Preparing for the
+pitch to an
+investors
+
+Fundraising for
+expanding team
+as we require more
+people in sale team
+for scaling up our
+market
+
+We also require
+budget for
+marketing as well
+so estimate
+amount is around
+10M-20M THB
+due diligence
+due diligence
+We have met some angle investor
+network that they would like to invest in
+our business and we plan to schedule
+and pitch our business model. However,
+we also look for more investors who.
+could match with our current business
+stage.
+
+Section 10
+Your team
+
+Account Executive
+Thanawat Mongkolkittaveepol
+Business Analyst
+Aleena Suwanno
+Product Manager
+Siripong Wongpinjai
+Business development and
+management team
+This team is the first contact dealing with customers including
+engaging customers, analysing customer and market, providing
+customer support and after sale services. This team is responsible
+for gaining new customers to generate new leads every month, and
+maintaining customer relationships to retain customers.
+Works
+Sale and marketing
+CEO/ Business  development
+Phavika Mongkolkittaveepol
+Product development
+Marketing Sale
+Management
+Sale
+CTO
+Full-Stack
+Web Engineer
+Full-Stack
+Web Engineer
+Mobile
+developer
+Quality
+assurance
+Full-Stack
+Web Engineer
+UX designer
+This team is responsible for raising brand recognition,
+obtaining new business opportunities and financial
+growth. This team collaborates with company
+executives and sales and marketing professionals to
+examine market trends and propose new business
+ideas that can increase revenue margins.
+Works
+This team is responsible for developing products and working with
+the marketing team to ensure that products reflect consumer needs
+and expectations. They also have to conduct user research to assess
+usability and make changes accordingly to ensure the success of
+products.
+Works
+Key deliverable regarding the course:
+Contribute information and knowledge regarding customers/market
+need, getting more requirement and validating with customers. Mainly
+customer contact.
+Key deliverable regarding the course:
+Contribute knowledge regarding the technology and product
+developement as well as the feasibility of the idea, project time plan
+Key deliverable regarding the course:
+Contribute in market analysis, obtaining business
+opportunities as well the business model Development
+including financial structure

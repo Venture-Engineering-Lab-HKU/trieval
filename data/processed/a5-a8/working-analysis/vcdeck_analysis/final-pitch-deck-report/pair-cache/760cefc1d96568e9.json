@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12012,
+  "pair_key": "760cefc1d96568e9",
+  "analysis": {
+    "overall_change_summary": "PetPaw's pitch deck underwent a major expansion from A5 to A8, with the page count increasing from 15 to 25 and the word count rising from 1,200 to 2,200. The updated deck introduces two entirely new sections: competition and financials/ask. Existing sections were refined with more specific details, such as adding ages and motivations to customer personas, estimating a TAM of 93.4M THB for vet pet stores, and detailing team members' years of experience. The traction section shifted focus from a projection chart to a go-to-market timeline with marketing campaigns.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Reframed the core issue around the high tradeoffs of increasing shelf variety, while maintaining the original pain points of supplier contact time, low negotiation power, and inventory risks.",
+      "solution": "Rephrased to describe the offering as a comprehensive suite of services, clarifying that the B2B Catalogue & POS system is used for stock management and transactions.",
+      "customer": "Added specific ages for the personas (Ae: 35, Toy: 31, Nui: 34) and detailed their specific motivations, such as starting with low capital or focusing on saving pet lives.",
+      "market": "Added a specific Total Addressable Market (TAM) estimate of 93.4M THB per year for vet pet stores.",
+      "business_model": "Rephrased the revenue streams and removed the mention of the 3-month free trial and free shipping promotions.",
+      "traction": "Transitioned from a business projection chart (Q4-22 to Q3-26) to a go-to-market timeline (Q4/2022 to Q3/2025) and added details on marketing campaigns like online advertising and specialized seminars.",
+      "competition": "Added this section to position PetPaw as a high-technology, high-product-variety solution compared to traditional low-tech stores and offline POS systems like SeniorSoft.",
+      "team": "Added specific professional experience durations for Cheer (6 years full-stack), Nat (6 years retail), and Jean (4 years digital marketing).",
+      "financials_ask": "Added this section to outline a five-stage fundraising plan ranging from Idea/MVP (500,000 THB) to IPO."
+    },
+    "visual_change_summary": "The visual layout evolved with the addition of 1 comparison matrix, 9 more photos (increasing from 16 to 25), and 1 additional diagram flow (increasing from 2 to 3). Conversely, the single infographic from A5 was removed, and text box cards decreased slightly from 33 to 32. The deck also introduced 1 text-heavy page while increasing visual-heavy pages from 11 to 12.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:25.233Z"
+}

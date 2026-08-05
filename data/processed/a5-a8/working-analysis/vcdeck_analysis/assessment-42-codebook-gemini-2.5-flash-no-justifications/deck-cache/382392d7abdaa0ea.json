@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26647,
+  "deck": {
+    "key": "382392d7abdaa0ea",
+    "cohort": "2",
+    "team_id": "63",
+    "team_name": "Aunjai IoT (อุ่นใจ IoT)",
+    "version": "A8",
+    "file_title": "Team Aunjai IoT (อุ่นใจ IoT)-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_aunjai_iot_iot_-cohort_2-_a8_1sbjxq6c2qls0fhyjdi0xo8vlibl2ceeh.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Aunjai IoT",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1050,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The AIS Smart Meter pitch deck by Aunjai IoT presents an end-to-end smart metering service. It addresses landlord facility managers' challenges like time-consuming admin, lack of real-time data, and high upfront investment. The solution emphasizes ease of management, efficiency, and digital transformation with minimal capital. Market validation highlights opportunities in existing office buildings and dormitories in Thailand. The deck outlines a competitive landscape, market size, and a subscription-based business model with revenue projections. It also details a direct marketing strategy targeting key personas and emphasizes competitive advantages, concluding with team introductions.",
+    "section_summaries": {
+      "problem": "Landlord facility managers face challenges including time-consuming admin tasks, lack of real-time data for urgent analysis, difficulty for end-users to access billing data, uncertainty in starting sustainability projects, heavy upfront investment, and long ROI periods (over 36 months).",
+      "solution": "The solution is an END-TO-END smart metering service that accelerates digital transformation with minimal upfront capital and instant platform access. It offers EASY management via a single platform and an automatic system from meter to revenue collection, saving time and reducing human error. EFFICIENCY is achieved through visibility, transparency, improved collection rates, and energy efficiency for sustainability.",
+      "customer": "The target customers are single-owner buildings for rental with power resell businesses, including existing office buildings in Bangkok and dormitories in Thailand. The marketing strategy identifies key personas: Building Utility/Facility Manager (Mr. Billy), General Manager-Property/Landlord (Mr. Yol), and Head of IT (Mr. Mark), each with specific needs and goals.",
+      "market": "The total available market for smart meters is over 6 billion. The serviceable available market for single-own buildings for rent is 1.14 billion. AIS Smart Meter aims for a 30% share of this available market, equating to 342 million.",
+      "business_model": "The business model projects revenue based on a 342M market share for AIS Smart Meter for Buildings. With an average price of 350 THB/Meter, the revenue is projected at 32.8 MTHB. The pricing model is subscription-based (monthly or yearly) for a minimum 3-year contract, with market share growth projected at 3%, 7%, and 15% over three years.",
+      "traction": "",
+      "competition": "The competitive landscape is mapped by 'Affordable Price' vs 'Total Service', positioning AIS Smart Meter favorably. Competitors include Socomec, Landis+Gyr, Schneider Electric, Siemens, and Wellfine Tech. A detailed comparison matrix shows AIS Smart Meter offering all key features (Power Meter, Metering Platform, Billing Platform, Payment Platform, Maintenance Service, Network & Connectivity, Subscription Model for total system) where competitors often lack some. Competitive advantages include being 1st to Market, No. 1 Telecom Network, Trusted Brand, Strong Cash Flow, Alliance Partner Network, and Customer Relationship.",
+      "team": "The team consists of Pra-onrat Keeratiphajon (IoT Smart Solution Development & Business Development, Product Manager), Dujrudee Triyawatt (IoT Smart Solution Development & Business Development, Lead E2E IoT products), Kampanat Mongkholrangsalid (Design system architecture, Solution and Product support), and Sinpatchanida Klanghla (Partner Center and Product Marketing Department, Deliver product and service).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 8,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck includes a decorative character on the title page. Market validation is supported by a map of Thailand with location markers and large numerical figures. A competitive landscape matrix and a detailed feature comparison table are present. Market size is illustrated with a bubble chart. The business model is shown as a flow diagram with financial figures. The marketing strategy page features three persona headshots and a strategic flow diagram. Team members are introduced with individual headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The map on page 7 is counted as a photo. The market size circles on page 9 are counted as a chart. The product breakdown on page 6 and business model flow on page 10 are counted as diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:44:51.175Z"
+}

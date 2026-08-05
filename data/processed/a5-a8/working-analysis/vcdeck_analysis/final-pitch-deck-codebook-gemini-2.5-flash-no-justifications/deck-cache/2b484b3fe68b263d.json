@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28569,
+  "deck": {
+    "key": "2b484b3fe68b263d",
+    "cohort": "3",
+    "team_id": "49",
+    "team_name": "SwagOn",
+    "version": "A5",
+    "file_title": "SwagOn_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/swagon_2022katalyst-w5_1aonp18wzra_x_ublbhycbjuvb-3pqxqd.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SwagOn",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "SwagOn offers a one-stop solution for branded products for businesses, addressing common problems faced by HR managers and project managers in sourcing and managing corporate gifts. The platform provides instant product ideas, design services, and order management with flexible delivery options. SwagOn targets tech business professionals, including HR managers, business partnership managers, and event planners. The business model is based on a markup model, with traction shown through onboarded local and global brands and projected revenue growth. The team consists of experienced entrepreneurs, designers, marketers, and technologists.",
+    "section_summaries": {
+      "problem": "HR managers need gifts for staff but face challenges like lack of sourcing experience, excessive time spent managing projects, dealing with multiple suppliers, high agency costs, and unconsultative vendors.",
+      "solution": "SwagOn provides a one-stop solution for branded products, offering instant product ideas, budget-matching, quick design services, order visibility, instant quotations, and flexible payment and delivery options.",
+      "customer": "The target market is Tech Business Professionals, specifically HR Managers needing onboarding packages, Business Partnership managers needing gifts for partners, and Event Planners needing souvenirs for attendees.",
+      "market": "The Total Available Market (TAM) is estimated at $35 billion, with a Serviceable Obtainable Market (SOM) of $565 million, focusing on tech companies in SEA and medium-sized companies in Thailand.",
+      "business_model": "SwagOn's revenue model is a simple markup model. Sales strategy includes search engine marketing, social media (Facebook, Pinterest), and leveraging current business partners and customers for referrals.",
+      "traction": "SwagOn has onboarded local and global brands like GQ, Tinder, Amazon, and SCB TechX. They have established partnerships with direct channels to large corporates and reported 22 projects in Q3 2022, with projected revenue growth from 2021 to 2024.",
+      "competition": "SwagOn differentiates itself from Creative Agencies and Other Vendors by offering in-house design, a wide product range, production management, personalized packing, global delivery, and an e-commerce platform, which competitors often lack.",
+      "team": "The team comprises four co-founders: Tanawat 'Per' (Founder and CEO), Pongsan 'Arm' (CTO), Napak 'Putt' (CDO, CMO), and Chanigarn 'Amm' (COO), bringing expertise in entrepreneurship, brand design, marketing, and technology.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 14,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, starting with a collage of product photos on the title page. Customer personas are introduced with photos and problem statements are presented with icons. The solution is demonstrated through multiple website screenshots showcasing the product design generator, project management, and order tracking interfaces. Market size and traction are supported by a market sizing visual and a projected revenue line graph. The team page features professional headshots of the four co-founders.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 6 is counted as a comparison matrix. Page 3's problem cards with icons are counted as an infographic. Page 9's market size numbers with arrows are counted as a chart/graph due to their quantitative representation of market sizing."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:30.778Z"
+}

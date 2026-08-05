@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29050,
+  "deck": {
+    "key": "70ace03b096af942",
+    "cohort": "3",
+    "team_id": "4",
+    "team_name": "Botio.io",
+    "version": "A5",
+    "file_title": "botio_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/botio_2022katalyst-w5_1ulb4fc4kwaamucmwaxdkqidml_wbdlrl.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Botio.io",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 715,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Botio.io addresses the challenge of selling vouchers through chat, which is easy but difficult to manage and scale, especially for service businesses on platforms like LINE SHOPPING. Their solution offers an easy, one-click integration with LINE for e-voucher sales, featuring QR code-based fraud protection and management, with designs tailored for the service industry. The platform aims to unlock social commerce potential for hotels, beauty, spa, events, and concerts. Botio.io operates on a subscription model and has demonstrated early traction with luxurious hotels, concert events, restaurants, and recreation businesses. The team comprises experienced professionals in chatbot platforms and supercomputing.",
+    "section_summaries": {
+      "problem": "Selling vouchers through chat is easy but difficult to manage and scale, particularly for service delivery. LINE SHOPPING, despite accounting for 20% of total GMV, lacks functions for service businesses. Branding and customer experience are also critical challenges.",
+      "solution": "Botio.io provides an easy, one-click integration with LINE for e-voucher sales in chat. It uses QR codes for fraud protection and management, with designs tailored for the service industry. The 'Rocket Voucher' unlocks social commerce potential for service sectors like hotels, beauty, spa, events, and concerts.",
+      "customer": "Current customers include major brands like LINEMAN, HomePro, Garena, Billabong, Meiji, and various restaurants and resorts. The solution targets service businesses, especially those with high GMV on LINE SHOPPING.",
+      "market": "The market size is estimated at $4.29M USD/year for the Hotel Industry in Thailand (LINE Official Account), $10M USD/year for the Spa & Beauty Industry in Thailand (LINE Official Account & Facebook & TikTok), and $30M USD/year for Concert & Event Base in Korea/Taiwan/Japan (LINE Official Account & Facebook & TikTok).",
+      "business_model": "Botio.io offers a subscription service model: 3 months for $110 USD for Campaign/Event focus, and 1 year for $329 USD for Regular Service Business focus. The selling strategy involves offering the platform to businesses with high GMV on LINE SHOPPING and promoting at traveling sales events.",
+      "traction": "In one month, Botio.io has onboarded luxurious hotels (e.g., Siam Kempinski, Millennium Hilton), concert events (Zentrad Galaxy), restaurants (Dak Galbi), and recreation businesses (Vana Nava Water Jungle). There are 30 businesses currently in the queue for onboarding.",
+      "competition": "",
+      "team": "The team consists of Songphon Buasathit (CEO, ex-CEO of hbot.io), Dr. Putt Sakdhnagool (CTO, PHD in supercomputing from Purdue), and Sirin Promsoot (COO, ex-cofounder of hbot.io).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 8,
+      "photo_count": 10,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck prominently features product screenshots demonstrating the Botio.io e-voucher system's integration with LINE, showing the user flow from receiving a voucher to QR code redemption. It includes numerous logos of current customers and illustrative photos of service types (hotels, spa, concerts) for market sizing. The team is introduced with individual headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Customer logos on pages 1 and 13 were not counted as photos. Small illustrative photos on page 10 were counted as photos, not decorative. Numbered problem/solution statements and market size/pricing blocks were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:42.708Z"
+}

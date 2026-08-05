@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22503,
+  "deck": {
+    "key": "3b12ba4465a19722",
+    "cohort": "3",
+    "team_id": "11",
+    "team_name": "Energy of Thing",
+    "version": "A8",
+    "file_title": "A8_011_EnergyofThing_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_011_energyofthing_102322_1vz7c1u6qz_n9vlhbwkllavgcdccea4o6.pdf",
+    "page_count": "9",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Energy of Thing",
+    "version": "A8",
+    "page_count_observed": 9,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Energy of Thing addresses the problem of significant electricity energy loss (over 10%) in electric systems, causing businesses to pay 5-30% more due to KVAR current. Their smart energy solution, leveraging IoT and advanced electrical theory, aims to reduce this loss to 1% (PF=0.99), generating savings for customers. The business operates on an Energy Saving as a Service model with zero upfront investment and profit-sharing. They target industrial/business customers with high electricity bills and plan to fund future growth through partners, VCs, and NIA projects once beachhead goals are met. The team consists of an Energy Consultant Expert and an IoT Product Specialist.",
+    "section_summaries": {
+      "problem": "Normally, electricity energy loss in electric systems exceeds 10%, leading businesses and industries to pay over $40 Bn more annually than real usage. This is primarily due to KVAR current, which can inflate bills by 5-30%.",
+      "solution": "The smart energy solution reduces electricity energy loss in the electric system to 1% (Power Factor 0.99) by generating a 'saving current'. This approach, based on advanced electrical theory and IoT, reduces the total current from the provider and consequently lowers bill charges without changing the total current to the system.",
+      "customer": "The beachhead market consists of industrial and business customers who pay electricity bills exceeding ฿1 Million per month. The company reaches these customers through LinkedIn decision-maker searches and energy consultant connections.",
+      "market": "The Total Addressable Market (TAM) is estimated at ฿40 Bn, with a Serviceable Available Market (SAM) of ฿10 Bn, and a Serviceable Obtainable Market (SOM) of ฿1 Bn.",
+      "business_model": "The business operates on an 'Energy Saving as a Service' model. It requires zero cost investment from the customer, with revenue generated through profit-sharing of the savings. The service includes maintenance and free extra maintenance for existing capacitor banks.",
+      "traction": "The go-to-market strategy involves connecting with energy consultants, using LinkedIn Sales Navigator for decision-maker searches, and Facebook customer list advertising. The process includes sending Inmail messages, providing energy saving estimation reports, and ultimately leading to decision-maker connections for an 'Energy saving as a service' campaign.",
+      "competition": "Existing solutions, such as capacitor banks, have limitations including 5-15% power loss and an average power factor below 0.90. Energy of Thing's smart energy solution can co-work with cap banks or operate standalone, increasing PF to 0.99 and achieving 5-30% savings. They claim to be the only service in the market that can work with cap banks and standalone, positioning themselves as the 'Smart cap' brand.",
+      "team": "The team comprises Kittisak Junpech, an Energy Consultant Expert from Advance Energy Saving Co., Ltd., and Jirayutt Suputtipanich, an IoT Product Specialist from Energy of Thing Company Limited.",
+      "financials_ask": "Fundraising is planned when the beachhead reaches ฿100 Million or annual revenue exceeds ฿50 Million. The funds will be used for a new factory (to reduce costs) and a new service team. Potential funding sources include partners, VCs, and the NIA project."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 7,
+      "screenshot_count": 1,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 3,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features several illustrative visuals, including two circular photos of a city skyline and modern buildings on the problem slide, and a beer mug diagram used twice to explain power factor and energy waste. A dashboard screenshot showcases the Smart Energy Platform's UI with multiple gauges and line graphs. Diagrams illustrate the electrical theory and the smart energy system integration. The market size is presented with concentric circles, and the team slide includes headshots of the two key members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The Smart Energy Platform dashboard on page 3 was counted as one screenshot and its embedded gauges/line graphs were counted as 6 charts. The beer mug diagrams on pages 2 and 7 were counted as infographics due to their combined image and explanatory text."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:22.700Z"
+}

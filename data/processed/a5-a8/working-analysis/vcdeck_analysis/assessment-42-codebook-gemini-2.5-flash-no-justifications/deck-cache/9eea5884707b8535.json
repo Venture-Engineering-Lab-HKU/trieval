@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30824,
+  "deck": {
+    "key": "9eea5884707b8535",
+    "cohort": "2",
+    "team_id": "50",
+    "team_name": "LUNAR",
+    "version": "A5",
+    "file_title": "Team LUNAR-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_lunar-cohort_2-_a5_10kmjbi-3bsfhhxermul23a1l67m1pvc6.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LUNAR",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "LUNAR is a dating app designed to solve common dating app problems like difficulty finding conversation starters, insufficient user information, and low rates of real-life meetings. Its solution allows users to pin favorite places to find matches based on shared tastes and lifestyles, aiming to improve conversation, personality judgment, and meeting chances. The business model relies on subscription fees for premium users and advertising fees for businesses. LUNAR targets dating app users in Thailand, aged 25-34, using iOS devices as its beachhead market, with plans for global expansion and an IPO by 2025. The co-founder team comprises a CEO, Head of Technology, Head of Design, and Head of Finance.",
+    "section_summaries": {
+      "problem": "Dating apps suffer from a lack of conversation starters, insufficient user information to judge character, and rare real-life meetings after matching.",
+      "solution": "LUNAR allows users to pin favorite places to find matches based on shared tastes and lifestyles, aiming to provide conversation starters, insights into user personality, and a higher chance to meet in real life.",
+      "customer": "The beachhead market is dating app users in Thailand, aged 25-34, who use iOS devices, chosen for their purchasing power, willingness to pay, and accessibility.",
+      "market": "The total addressable market in Thailand is 3.5 million dating app users, with a beachhead market of 480k iOS users, projecting $209.6M and $28.7M per year respectively. Market trends show high growth in paying customers.",
+      "business_model": "Revenue is generated through subscription fees ($4.99/month) for premium users and advertising fees for businesses.",
+      "traction": "The product demo showcases app features like filtering by place categories, viewing places on a map, and browsing user profiles. Milestones include iOS launch in 2022, Android launch and market expansion in Thailand by 2023, global market research in 2024, and aiming for 15% market share in America/Europe and an IPO by 2025.",
+      "competition": "LUNAR positions itself as a unique mainstream dating app, distinct from other mainstream apps like Tinder, Bumble, Badoo, Omi, Laft, and niche apps like CoffeeMeetsBagel and Ans.",
+      "team": "The co-founder team includes Teepakorn Wongwatanachai (CEO), Pongsak Kananurak (Head of Technology), Piyanon Rodsaen (Head of Design), and Chatdanai Lertlakesameporn (Head of Finance, with diverse engineering, design, and finance backgrounds.",
+      "financials_ask": "The deck presents market size calculations and a revenue model based on subscriptions and advertising, but does not include an explicit 'ask' for funding."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 9,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals, including five app screenshots to demonstrate the product's functionality, a map with pinned locations to illustrate the core solution, and a 2x2 matrix for competitive positioning. Charts and a data table are used to present market size and trends, while a timeline diagram outlines future milestones. Team headshots provide a personal touch.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The problem and revenue model sections use icons with text, categorized as infographics. The solution benefits are counted as text box cards due to their distinct bordered appearance."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:29:26.653Z"
+}

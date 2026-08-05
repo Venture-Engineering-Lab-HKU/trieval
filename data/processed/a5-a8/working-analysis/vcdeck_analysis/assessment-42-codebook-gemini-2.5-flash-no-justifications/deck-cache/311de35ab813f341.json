@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45976,
+  "deck": {
+    "key": "311de35ab813f341",
+    "cohort": "2",
+    "team_id": "56",
+    "team_name": "Room 32",
+    "version": "A8",
+    "file_title": "Team Room 32-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_room_32-cohort_2-_a8_1omwua42r8kzycqb5tenjhryxxgippdsl.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HongHub",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "HongHub addresses the pain points of landlords facing tenant verification and high broker fees, and tenants struggling to find suitable, affordable condos. The solution is an app offering verified tenant identity, online payments, smart contracts, 360 VR tours, and add-on services. The market targets 300,000 lessees (primarily first jobbers/workers) and 304,000 lessors (owner properties). The business model projects revenue up to 153 MB by Year 3, supported by a go-to-market strategy including partnerships and awareness campaigns. The team comprises five co-founders with strong execution and problem-solving skills, and traction plans include eKYC, IoT integration, and gamification.",
+    "section_summaries": {
+      "problem": "Landlords face issues with tenant verification and high broker fees, while tenants struggle to find proper, reasonably priced condominiums for both short and long-term rentals.",
+      "solution": "HongHub provides an application for fast condo rentals, featuring verified tenant identity, online payments, smart contracts, 360 VR room demos, appointment scheduling, and add-on services purchasable with coins.",
+      "customer": "Lessee targets include First Jobber/Worker (154,804), Student & University (43,498), Family Sub-urban (29,871), Elderly (71,170), and Expat (657). Lessor targets are Owner Property (300,000), Property Investor (3,000), and Property Agent (1,000).",
+      "market": "The total addressable market for lessees is 300,000 subscribers, with First Jobber/Worker as the beachhead. For lessors, the total market is 304,000 subscribers, with Owner Property as the beachhead, focusing on the Bangkok area.",
+      "business_model": "The revenue forecast, based on an average commission of 10,000 Baht, projects up to 153 MB by Year 3. The go-to-market plan includes incentives for new users, rental agreement offerings, seasonal campaigns, and strategic partnerships with AIS for marketing and privileges.",
+      "traction": "Milestones include a first phase launch in Bangkok Prime Area, expansion to major upcountry cities, eKYC for Thai residents and later for foreigners (NFC passport), integration of a 'Coin' and 'Point' system with partners, IoT integration in 2023, and in-app gamification.",
+      "competition": "Competitors include property owners' direct pages (Facebook, Twitter, TikTok), online channels like DDproperty and Prakard.com, and traditional offline property agents. HongHub positions itself as an online channel.",
+      "team": "The team consists of five co-founders: Piyanan O. (CEO), Niyom S. (CTO), Thitinun T. (CMO), Pairut S. (CFO), and Naroumon T. (CIO). Their strengths include a strong network, extensive knowledge, high execution capability, conflict resolution, and problem-solving skills.",
+      "financials_ask": "A revenue forecast is presented, projecting up to 153 MB by Year 3 under a best-case scenario, based on an average commission of 10,000 Baht. No explicit funding ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 32,
+      "photo_count": 11,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots (32) demonstrating both lessee and lessor journeys, including KYC, room selection, payment, and service requests. Key data is presented through two market size pie charts and a revenue forecast bar chart. Substantive photos (11) include customer scenarios and team headshots. A process flow diagram illustrates the solution steps, and an infographic highlights 'Underlying Magic' features.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Screenshot count includes each distinct image of an app screen shown. Photo count includes unique substantive photos, excluding repeated team headshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:36:57.077Z"
+}

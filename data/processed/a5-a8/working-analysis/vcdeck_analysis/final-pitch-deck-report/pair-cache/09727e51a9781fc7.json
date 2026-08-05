@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12809,
+  "pair_key": "09727e51a9781fc7",
+  "analysis": {
+    "overall_change_summary": "Keen Profile's pitch deck expanded from 18 pages and 1,800 words in A5 to 24 pages and 2,200 words in A8. The updated deck introduces MVP features, a platform ecosystem, and specific named customer personas (K.Vichai, K.View, K.Petch) instead of general HR roles. The problem section was broadened to include pain points for speakers and hotels, while the traction section detailing Facebook ad strategies was removed. Competition positioning was refined to emphasize an HR Strategy-integrated, one-stop service. Visually, the deck shifted toward structured data, adding more tables, charts, infographics, and a comparison matrix, while drastically reducing text boxes.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Expanded to include the pain points of speakers and hotels struggling to find corporate clients, alongside corporate HR's lack of time and connections.",
+      "solution": "Shifted focus to a digital platform that designs tailored team-building mechanics, matches corporate clients with speakers, and books partner hotels.",
+      "customer": "Updated from general HR roles (Assistant Directors, Staff, Assistant Managers) to detailed named personas (K.Vichai, K.View, K.Petch) highlighting specific challenges, values, and goals.",
+      "market": "Remained the same, focusing on large-size corporates in Thailand with registered capital >100M Baht and a bottom-up TAM of 2.04B Baht.",
+      "business_model": "Remained identical, focusing on team-building service fees from corporates and accommodation incentives from partner hotels.",
+      "traction": "The traction section, which previously detailed a Facebook marketing strategy for lead generation, was removed in A8.",
+      "competition": "Refined positioning to emphasize an HR Strategy-integrated, one-stop team-building service, contrasting with freelance speakers and standard organizers.",
+      "team": "Minor title change for Veratat Thamrongdullapark from Growth Chief to Growth Officer.",
+      "financials_ask": "Remained identical, projecting revenue growth from 5M THB in 2024 to 15M THB in 2025, and 50M THB by 2026."
+    },
+    "visual_change_summary": "The deck increased its structured visual elements, adding three data tables, one comparison matrix, one chart, two screenshots, and two infographics. Meanwhile, the number of text boxes or cards dropped sharply from 17 to 3. Visual-heavy pages decreased slightly from 13 to 12, while photos and diagrams remained constant.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "traction_section_removed_or_emptied",
+      "customer_personas_added"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:00.411Z"
+}

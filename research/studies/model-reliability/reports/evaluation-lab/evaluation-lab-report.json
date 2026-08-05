@@ -1,0 +1,1397 @@
+{
+  "provider": "deepseek",
+  "judge_count": 3,
+  "runs_per_file": 2,
+  "files": [
+    {
+      "path": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/Lenkila_2021katalyst-w5.pdf",
+      "name": "Lenkila_2021katalyst-w5.pdf",
+      "text_chars": 3087,
+      "runs": [
+        {
+          "run_index": 0,
+          "judges": [
+            "LAB_STRICT_GROWTH",
+            "LAB_EARLY_VISION",
+            "LAB_TECHNICAL_DILIGENCE"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_STRICT_GROWTH",
+              "judge_name": "Strict Growth Partner",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founders have strong technical and business backgrounds from top Thai universities and UK master's, but lack direct startup or sports industry experience.",
+                "business_development_potential": "Early traction with 100 weekly active users and 9K baht/week is promising but very small; market size is large but expansion strategy is vague.",
+                "innovativeness": "Sports pitch booking marketplace is not novel; differentiation via buffet campaigns and QR payments is incremental.",
+                "research_and_development": "No evidence of technical depth, product roadmap, or R&D investment; the platform appears to be a standard booking system."
+              },
+              "comments": "Early-stage sports booking platform with decent team credentials and some traction, but lacks differentiation, clear GTM strategy, and technical depth. Not ready for Series A.",
+              "pros": [
+                "Founders have relevant engineering and business education from reputable institutions",
+                "Early organic growth of 5% weekly shows some product-market fit signal",
+                "Targeting a large TAM in Thailand's sports facility market"
+              ],
+              "cons": [
+                "Low innovativeness: similar to many existing booking platforms",
+                "R&D maturity is weak with no technical differentiation or roadmap",
+                "Business development potential limited by unclear partnership strategy and small current scale"
+              ],
+              "recommendations": [
+                "Develop a clear technical moat or unique feature that differentiates from competitors",
+                "Provide detailed unit economics and customer acquisition cost data",
+                "Build a more concrete go-to-market plan with specific stadium partnership targets and milestones"
+              ]
+            },
+            {
+              "judge_id": "LAB_EARLY_VISION",
+              "judge_name": "Early-Stage Vision Investor",
+              "overall_score": 5.75,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 6,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong engineering and business backgrounds (CU, WMG) but lacks domain expertise in sports or marketplace operations.",
+                "business_development_potential": "Clear go-to-market approach with stadium partnerships and buffet campaigns, but market size estimates are rough and early traction is modest.",
+                "innovativeness": "The platform combines booking, payments, and events for sports facilities, which is somewhat novel in Thailand but not globally differentiated.",
+                "research_and_development": "No technical depth or R&D details shown; the solution appears to be a standard marketplace app with no defensible technology."
+              },
+              "comments": "Promising team and clear problem, but the solution lacks technical defensibility and the business model faces typical marketplace chicken-and-egg challenges. Early traction is encouraging but not yet compelling for a seed investment.",
+              "pros": [
+                "Strong founding team with relevant degrees and complementary skills",
+                "Clear understanding of the problem from both stadium and player perspectives",
+                "Early traction with organic growth and paying customers"
+              ],
+              "cons": [
+                "No technical differentiation or IP; easy to replicate",
+                "Market size estimates are top-down and not validated",
+                "Revenue model relies heavily on commissions from low-margin transactions"
+              ],
+              "recommendations": [
+                "Develop a defensible technology angle (e.g., dynamic pricing, AI scheduling)",
+                "Provide more granular bottom-up market validation",
+                "Demonstrate a path to network effects beyond simple booking"
+              ]
+            },
+            {
+              "judge_id": "LAB_TECHNICAL_DILIGENCE",
+              "judge_name": "Technical Diligence Partner",
+              "overall_score": 5.25,
+              "score_range": 6,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 5,
+                "innovativeness": 3,
+                "research_and_development": 2
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong engineering backgrounds from top Thai university and UK, but lacks domain expertise in sports or marketplace operations.",
+                "business_development_potential": "Early traction with 100 active users/week and 5% organic growth is promising, but market size assumptions and revenue model lack validation.",
+                "innovativeness": "The concept is a standard two-sided marketplace with no technical differentiation or defensible moat.",
+                "research_and_development": "No evidence of technical depth, R&D process, or plans for product improvement beyond basic booking features."
+              },
+              "comments": "Decent founding team with technical chops but the product is a commodity marketplace with low defensibility. Early traction is modest and market sizing appears inflated. R&D is absent from the deck.",
+              "pros": [
+                "Strong founding team with relevant technical education",
+                "Early traction with paying users and organic growth",
+                "Clear two-sided value proposition"
+              ],
+              "cons": [
+                "No technical differentiation or IP",
+                "Market sizing methodology unclear and likely overestimated",
+                "No R&D plan or technical depth beyond basic app"
+              ],
+              "recommendations": [
+                "Demonstrate technical defensibility, e.g., proprietary matching algorithm or data network effects",
+                "Provide more granular and realistic market sizing with bottom-up validation",
+                "Outline a clear R&D roadmap for product iterations and scalability"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.42,
+            "min": 5.25,
+            "max": 5.75,
+            "range": 0.5,
+            "stdDev": 0.24,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.33,
+              "min": 7,
+              "max": 8,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 4.33,
+              "min": 3,
+              "max": 6,
+              "range": 3,
+              "stdDev": 1.25,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "research_and_development": {
+              "mean": 2.67,
+              "min": 2,
+              "max": 3,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_same_rounded_score:business_development_potential",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        },
+        {
+          "run_index": 1,
+          "judges": [
+            "LAB_DESIGN_STORY",
+            "LAB_FINANCIAL_RISK",
+            "LAB_FOUNDER_OPERATOR"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_DESIGN_STORY",
+              "judge_name": "Design Story Operator",
+              "overall_score": 5.7,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 6,
+                "innovativeness": 5,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has solid engineering backgrounds from top Thai university and UK master's, but lacks domain experience in sports or marketplace operations.",
+                "business_development_potential": "Early traction with 100 weekly users and 9K baht revenue shows initial GTM viability, but market size and partnership strategy are vague.",
+                "innovativeness": "The platform is a standard two-sided marketplace with no clear differentiation from existing booking apps or unique features.",
+                "research_and_development": "No technical depth or R&D evidence; the product appears to be a simple CRUD app with no defensible technology."
+              },
+              "comments": "Lenkila pitches a straightforward sports pitch-hire marketplace. The team is competent but lacks sports domain expertise. Early traction is promising but small. The main weakness is lack of innovation and technical depth. Needs sharper differentiation and clearer path to scale.",
+              "pros": [
+                "Team has strong engineering credentials from Chulalongkorn and Warwick.",
+                "Early organic growth and user engagement metrics are positive.",
+                "Clear revenue model with multiple streams from stadiums and advertisers."
+              ],
+              "cons": [
+                "No technical moat or IP; easily replicable by incumbents.",
+                "Market size estimates are top-down and lack bottom-up validation.",
+                "No evidence of stadium partnerships or supply-side commitment beyond beta."
+              ],
+              "recommendations": [
+                "Develop a unique feature (e.g., AI-based team matching or dynamic pricing) to differentiate.",
+                "Secure pilot partnerships with at least 10 stadiums to prove supply-side traction.",
+                "Add a technical advisor with sports marketplace experience to the team."
+              ]
+            },
+            {
+              "judge_id": "LAB_FINANCIAL_RISK",
+              "judge_name": "Financial Risk Reviewer",
+              "overall_score": 5.3,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 4,
+                "innovativeness": 5,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong technical backgrounds from top universities but lacks domain expertise in sports or marketplace operations.",
+                "business_development_potential": "Early traction in Bangkok is promising but market size estimates are unsupported and GTM strategy relies heavily on personal connections.",
+                "innovativeness": "The platform is a standard two-sided marketplace with no clear differentiation or defensible technology.",
+                "research_and_development": "No technical depth or R&D process described; the solution is a simple booking app with no proprietary innovation."
+              },
+              "comments": "Lenkila presents a basic sports booking marketplace with some early traction, but the business model is unproven, market claims are inflated, and the team lacks relevant industry experience. The financial projections are aggressive without clear justification.",
+              "pros": [
+                "Strong founding team with engineering degrees from prestigious universities",
+                "Early user growth and transaction volume demonstrate product-market fit in a niche",
+                "Clear value proposition for both stadiums and sports enthusiasts"
+              ],
+              "cons": [
+                "Market size estimates are not credible (40,000M Baht TAM without rigorous sourcing)",
+                "Revenue model depends on low-margin transaction fees with no path to profitability",
+                "No competitive moat; easily replicable by existing players or new entrants"
+              ],
+              "recommendations": [
+                "Validate market size with primary research and realistic bottom-up assumptions",
+                "Develop a defensible technology or data advantage to differentiate from competitors",
+                "Build a more scalable GTM strategy beyond personal connections and buffet campaigns"
+              ]
+            },
+            {
+              "judge_id": "LAB_FOUNDER_OPERATOR",
+              "judge_name": "Founder Operator Judge",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founders have strong academic backgrounds from top Thai universities and some international exposure, but lack direct sports industry or marketplace experience.",
+                "business_development_potential": "Beta traction with 100 active users/week and 5% organic growth is promising but very early; market size is large but competition is unaddressed.",
+                "innovativeness": "The concept is a standard two-sided marketplace for sports pitch booking with no clear differentiation from existing platforms.",
+                "research_and_development": "No technical depth or R&D roadmap presented; the team consists of developers but no evidence of proprietary technology or ongoing product improvement."
+              },
+              "comments": "A solid early-stage team with some traction, but the business model and innovation are not differentiated. The execution plan is vague, and the financial projections lack realism. More work needed on GTM strategy and competitive positioning.",
+              "pros": [
+                "Founders have strong engineering and business backgrounds from reputable universities.",
+                "Early beta traction with 100 active users and 5% weekly organic growth is a positive signal.",
+                "Clear understanding of the pain points for both sports enthusiasts and stadiums."
+              ],
+              "cons": [
+                "Business model is a standard marketplace with low defensibility and no clear differentiation.",
+                "Financial projections are overly optimistic with no basis for hockey-stick growth assumptions.",
+                "No mention of competitive landscape or how they will win against existing players."
+              ],
+              "recommendations": [
+                "Conduct a thorough competitive analysis and articulate a clear differentiation strategy.",
+                "Develop a more realistic financial model with conservative assumptions and clear milestones.",
+                "Strengthen the team by adding domain expertise in sports facility management or marketplace operations."
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.42,
+            "min": 5.25,
+            "max": 5.7,
+            "range": 0.45,
+            "stdDev": 0.2,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7,
+              "min": 7,
+              "max": 7,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "range": 2,
+              "stdDev": 0.82,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "innovativeness": {
+              "mean": 4.67,
+              "min": 4,
+              "max": 5,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "research_and_development": {
+              "mean": 3,
+              "min": 3,
+              "max": 3,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_same_rounded_score:team_competency",
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:innovativeness",
+            "metric_same_rounded_score:research_and_development",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/Lenkila_2021katalyst-w8.pdf.pdf",
+      "name": "Lenkila_2021katalyst-w8.pdf.pdf",
+      "text_chars": 8741,
+      "runs": [
+        {
+          "run_index": 0,
+          "judges": [
+            "LAB_STRICT_GROWTH",
+            "LAB_EARLY_VISION",
+            "LAB_TECHNICAL_DILIGENCE"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_STRICT_GROWTH",
+              "judge_name": "Strict Growth Partner",
+              "overall_score": 5.75,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 6,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founders have relevant engineering and business backgrounds from top Thai universities and WMG, but limited operational experience in sports or marketplace scaling.",
+                "business_development_potential": "Go-to-market shows early traction with 100 weekly active players and 5% organic growth, but revenue model is thin (5% transaction fee) and B2B stadium acquisition is still manual.",
+                "innovativeness": "The marketplace model for sports pitch-hire is not new, but the 'buffet' campaign and manager feature add some differentiation in the Thai context.",
+                "research_and_development": "Technical depth is low: a mobile app and web app are built, but no evidence of proprietary technology, data moat, or sustained R&D capability beyond basic feature development."
+              },
+              "comments": "Promising early traction with a clear problem-solution fit, but the business model lacks defensibility and the team's domain experience is thin for a Series A. Revenue projections are optimistic without clear unit economics.",
+              "pros": [
+                "Clear problem statement and validated user pain points through Kano questionnaire.",
+                "Early traction with 100 weekly active users and 5% organic growth from bootstrapped operations.",
+                "Dual-sided marketplace with differentiated 'buffet' campaign driving initial supply and demand."
+              ],
+              "cons": [
+                "Team lacks deep domain expertise in sports facility management or marketplace scaling.",
+                "Revenue model is thin (5% transaction fee) with no evidence of path to higher-margin services.",
+                "No proprietary technology or data advantage; competitors like Matchday and Jongnow offer similar features."
+              ],
+              "recommendations": [
+                "Focus on building a repeatable B2B sales process for stadium onboarding and measure cost per acquisition.",
+                "Develop a data-driven pricing model (e.g., dynamic pricing) to increase take rate and stadium value proposition.",
+                "Strengthen the team with a seasoned VP of Growth or Head of Partnerships to execute on market expansion."
+              ]
+            },
+            {
+              "judge_id": "LAB_EARLY_VISION",
+              "judge_name": "Early-Stage Vision Investor",
+              "overall_score": 6.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 6,
+                "innovativeness": 5,
+                "research_and_development": 4
+              },
+              "criterion_reasoning": {
+                "team_competency": "Strong mix of technical and business backgrounds from top Thai universities, with coding and sales roles, but no prior startup or sports industry experience.",
+                "business_development_potential": "Early traction with 100 active players and 9K baht/week is promising for pre-seed, but B2B stadium onboarding and expansion beyond Bangkok remain unproven.",
+                "innovativeness": "A marketplace for sports pitch-hire is not novel; similar platforms exist globally, and the differentiation through 'Buffet' events is incremental.",
+                "research_and_development": "App built by the team, but technical depth is unclear; no details on platform architecture, scalability, or data-driven features; R&D maturity is low."
+              },
+              "comments": "Lenkila shows early traction and a capable team but operates in a competitive space with limited differentiation and technical depth. The marketplace model is viable but needs stronger defensibility.",
+              "pros": [
+                "Early user traction with 100 weekly active players and 5% organic growth",
+                "Team has complementary skills in engineering, business, and sales",
+                "Clear understanding of the two-sided market pain points"
+              ],
+              "cons": [
+                "Low technical differentiation; platform is a standard marketplace",
+                "Small market validation in Bangkok only, with limited stadium partners",
+                "R&D depth is unclear; no mention of proprietary technology or data moat"
+              ],
+              "recommendations": [
+                "Build a stronger technical moat, e.g., AI-driven demand prediction or dynamic pricing",
+                "Expand stadium partnerships systematically and validate unit economics",
+                "Develop a clear data strategy to leverage user and booking data for defensibility"
+              ]
+            },
+            {
+              "judge_id": "LAB_TECHNICAL_DILIGENCE",
+              "judge_name": "Technical Diligence Partner",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong engineering backgrounds from top Thai university and UK master's, but lacks domain expertise in sports or marketplace platforms.",
+                "business_development_potential": "Early traction with 100 weekly players and 9K baht revenue is promising but very small, and go-to-market strategy is vague with no clear partnerships.",
+                "innovativeness": "Solution is a standard two-sided marketplace with no technical differentiation or defensible IP; competitors like Matchday already offer similar features.",
+                "research_and_development": "No evidence of proprietary technology, algorithms, or sustained R&D; product appears to be a simple booking app with no technical depth."
+              },
+              "comments": "Lenkila has a competent founding team with solid technical backgrounds, but the product is a basic marketplace with no technical defensibility or innovation. Traction is minimal and the market is crowded. The lack of R&D depth and unclear go-to-market strategy are major concerns.",
+              "pros": [
+                "Founding team has strong technical education from Chulalongkorn University and UK",
+                "Early traction with 100 active players per week and some revenue",
+                "Clear problem identification in Thai sports facility underutilization"
+              ],
+              "cons": [
+                "No technical differentiation or defensible IP; solution is a simple booking platform",
+                "Market is crowded with established competitors like Matchday and Jongnow",
+                "Go-to-market strategy is vague and lacks concrete partnership or growth plans"
+              ],
+              "recommendations": [
+                "Develop a unique technical feature or data-driven capability to differentiate from competitors",
+                "Secure partnerships with major stadium chains or sports leagues to accelerate adoption",
+                "Provide a clearer path to network effects and unit economics in the financial projections"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.75,
+            "min": 5.25,
+            "max": 6.25,
+            "range": 1,
+            "stdDev": 0.41,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.33,
+              "min": 7,
+              "max": 8,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5.33,
+              "min": 5,
+              "max": 6,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "range": 2,
+              "stdDev": 0.82,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "research_and_development": {
+              "mean": 3.33,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        },
+        {
+          "run_index": 1,
+          "judges": [
+            "LAB_DESIGN_STORY",
+            "LAB_FINANCIAL_RISK",
+            "LAB_FOUNDER_OPERATOR"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_DESIGN_STORY",
+              "judge_name": "Design Story Operator",
+              "overall_score": 6.15,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 5,
+                "innovativeness": 6,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong technical backgrounds from top Thai university and relevant experience, but lacks domain expertise in sports or marketplace operations.",
+                "business_development_potential": "Go-to-market strategy is vague with limited evidence of stadium acquisition or scalable partnerships; revenue model has multiple streams but early traction is modest.",
+                "innovativeness": "Solves a real pain point but the marketplace model for sports pitch booking is not novel; differentiation through 'buffet' events and manager features is incremental.",
+                "research_and_development": "Technical depth is thin; no details on platform architecture, data pool, or how they will sustain product improvement beyond basic MVP."
+              },
+              "comments": "Lenkila addresses a genuine pain point for stadiums and sports players in Thailand with a two-sided marketplace, but the execution narrative is weak on R&D depth and business development clarity. The team has solid engineering skills but lacks marketplace or sports industry experience. Traction is minimal and financial projections appear optimistic without clear customer acquisition strategy.",
+              "pros": [
+                "Clear problem identification with specific pain points (10% cancellation, 50% underutilization)",
+                "Team has strong technical credentials from Chulalongkorn University and UK master's",
+                "Multiple revenue streams including commission, advertising, and freemium model"
+              ],
+              "cons": [
+                "Very early stage with only 100 weekly active users and minimal revenue",
+                "No evidence of stadium partnerships or scalable customer acquisition",
+                "Technical depth and R&D plan are absent; no defensible technology"
+              ],
+              "recommendations": [
+                "Strengthen team with advisor or hire who has marketplace or sports industry experience",
+                "Develop a clear go-to-market plan with specific stadium acquisition targets and milestones",
+                "Provide technical architecture details and a roadmap for product improvements"
+              ]
+            },
+            {
+              "judge_id": "LAB_FINANCIAL_RISK",
+              "judge_name": "Financial Risk Reviewer",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong technical backgrounds from top Thai universities and relevant domain experience, but lacks demonstrated startup or scaling track record.",
+                "business_development_potential": "Early traction with 100 active players and 5% weekly organic growth is promising, but revenue model relies heavily on low-margin transaction fees and uncertain advertising income.",
+                "innovativeness": "The marketplace concept is not novel; competitors like Golfdigg and Jongnow already operate in similar space, and the platform's features are standard.",
+                "research_and_development": "No technical depth or R&D maturity evidence; the app is basic and the team has no clear plan for sustained product improvement or defensibility."
+              },
+              "comments": "Lenkila addresses a real pain point for sports facility utilization in Thailand, but the business model is unproven, the market is competitive, and the team lacks the execution experience to convince a risk-averse investor.",
+              "pros": [
+                "Clear problem identification and understanding of both sides of the marketplace.",
+                "Early traction with 100 active users and organic growth.",
+                "Team has relevant educational background and some industry connections."
+              ],
+              "cons": [
+                "Revenue model is thin and not validated; 5% fee on low-priced bookings is insufficient.",
+                "Market size calculation appears inflated; lacks credible bottom-up analysis.",
+                "No technical differentiation or R&D plan; platform can be easily copied."
+              ],
+              "recommendations": [
+                "Develop a more robust revenue model, such as SaaS for stadiums or higher-margin services.",
+                "Show deeper unit economics, including customer acquisition cost and lifetime value.",
+                "Build a defensible technology moat, such as AI-driven dynamic pricing or advanced booking analytics."
+              ]
+            },
+            {
+              "judge_id": "LAB_FOUNDER_OPERATOR",
+              "judge_name": "Founder Operator Judge",
+              "overall_score": 5.85,
+              "score_range": 3,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 6,
+                "innovativeness": 5,
+                "research_and_development": 4
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founders have strong educational backgrounds in engineering and business from top Thai universities, plus some operational experience, but limited domain expertise in sports tech.",
+                "business_development_potential": "Early traction with 100 active users/week and 9,000 THB revenue shows some GTM progress, but market size estimates are rough and partnership depth unclear.",
+                "innovativeness": "The platform is a standard two-sided marketplace for sports facility booking with no clear differentiation beyond basic features common to competitors.",
+                "research_and_development": "Technical development appears basic with a mobile app and web platform, but no evidence of proprietary technology, data moat, or sustained R&D investment."
+              },
+              "comments": "Lenkila has a solid founding team with relevant technical skills and early traction in a niche market, but the solution lacks innovation and the business model faces intense competition. The execution is practical but the defensibility is low.",
+              "pros": [
+                "Founder team has strong engineering and business backgrounds from top universities",
+                "Early traction with 100 active users/week and 9,000 THB revenue demonstrates initial product-market fit",
+                "Clear understanding of the two-sided marketplace dynamics and customer personas"
+              ],
+              "cons": [
+                "Low innovation; the platform is a basic booking marketplace with no unique technology or defensible moat",
+                "Market size estimates are rough and the competitive landscape is crowded with similar players",
+                "R&D depth is weak; no evidence of ongoing technical development or proprietary features"
+              ],
+              "recommendations": [
+                "Develop a unique value proposition or data-driven feature to differentiate from competitors like Matchday",
+                "Strengthen partnerships with stadiums and sports brands to build a network effect",
+                "Invest in product development to create a more seamless user experience and add features like AI-based team matching"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.75,
+            "min": 5.25,
+            "max": 6.15,
+            "range": 0.9,
+            "stdDev": 0.37,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.33,
+              "min": 7,
+              "max": 8,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5.33,
+              "min": 5,
+              "max": 6,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "range": 2,
+              "stdDev": 0.82,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "research_and_development": {
+              "mean": 3.33,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/TidtTor_2021katalyst-w5.pdf",
+      "name": "TidtTor_2021katalyst-w5.pdf",
+      "text_chars": 3299,
+      "runs": [
+        {
+          "run_index": 0,
+          "judges": [
+            "LAB_STRICT_GROWTH",
+            "LAB_EARLY_VISION",
+            "LAB_TECHNICAL_DILIGENCE"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_STRICT_GROWTH",
+              "judge_name": "Strict Growth Partner",
+              "overall_score": 5.2,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 4,
+                "innovativeness": 3,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "CEO has 18 years B2B sales management at top firms, but no technical co-founder or product lead is mentioned.",
+                "business_development_potential": "Market size and trends are cited but no evidence of partnerships, pilot customers, or validated GTM execution.",
+                "innovativeness": "The solution is a standard B2B lead database with no clear differentiation from established competitors.",
+                "research_and_development": "No technical depth, product roadmap, or R&D process described; the platform appears to be a simple database."
+              },
+              "comments": "The founder has strong sales credentials but the deck lacks evidence of product development, technical team, customer traction, or defensible innovation. The business model is generic and the market is crowded.",
+              "pros": [
+                "Founder has relevant B2B sales experience at reputable companies",
+                "Large addressable market with high growth rate",
+                "Clear revenue model with subscription and pay-per-use"
+              ],
+              "cons": [
+                "No technical co-founder or product development details",
+                "No proof of customer adoption or revenue",
+                "No competitive differentiation or defensible moat"
+              ],
+              "recommendations": [
+                "Add a technical co-founder or CTO to the team",
+                "Provide evidence of early customer traction or pilot results",
+                "Articulate a clear differentiation from existing lead databases"
+              ]
+            },
+            {
+              "judge_id": "LAB_EARLY_VISION",
+              "judge_name": "Early-Stage Vision Investor",
+              "overall_score": 5.85,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 6,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years of B2B sales experience at major tech firms, showing strong domain expertise, but deck lacks details on technical co-founders or complementary team roles.",
+                "business_development_potential": "Clear beachhead market focus and revenue model with pay-per-use/subscription, but growth projections lack justification and competitive differentiation is unclear.",
+                "innovativeness": "The solution is a standard B2B lead generation platform with no novel technology or unique data source, and trends mentioned are generic.",
+                "research_and_development": "No evidence of technical depth, R&D process, or product roadmap; the platform appears to be a simple web application with no defensible IP."
+              },
+              "comments": "The founder's sales experience is strong, but the product lacks differentiation and technical depth. The market is large but crowded. I need more evidence of unique data or AI-driven insights to invest.",
+              "pros": [
+                "Founder has 18 years of relevant B2B sales experience at top companies",
+                "Clear revenue model with pay-per-use and subscription",
+                "Targeted beachhead market with defined personas"
+              ],
+              "cons": [
+                "No technical team or R&D depth shown",
+                "Product is undifferentiated in a competitive market",
+                "Growth projections are unsupported and overly optimistic"
+              ],
+              "recommendations": [
+                "Add technical co-founder or CTO with relevant background",
+                "Demonstrate unique data or AI-driven lead scoring to differentiate",
+                "Provide proof of early traction or pilot customers"
+              ]
+            },
+            {
+              "judge_id": "LAB_TECHNICAL_DILIGENCE",
+              "judge_name": "Technical Diligence Partner",
+              "overall_score": 5.85,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 6,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years of B2B sales experience at reputable firms, but no technical co-founder or technical team mentioned, limiting execution credibility.",
+                "business_development_potential": "Clear beachhead market and revenue model with moderate growth projections, but GTM strategy relies heavily on high-touch sales and social media, lacking scalability evidence.",
+                "innovativeness": "Solution is a standard B2B lead generation platform with no novel technology or differentiated approach; competitors like ZoomInfo already dominate.",
+                "research_and_development": "No technical details, R&D process, or product development roadmap; the platform appears to be a simple database with no AI or advanced features."
+              },
+              "comments": "A competent sales-focused founder but the product lacks technical defensibility and innovation; R&D is virtually absent, making it hard to compete in a crowded market.",
+              "pros": [
+                "Founder has strong B2B sales experience and network",
+                "Clear beachhead market and revenue model",
+                "Large addressable market with growth trends"
+              ],
+              "cons": [
+                "No technical team or R&D process visible",
+                "Product is undifferentiated from existing solutions",
+                "GTM strategy lacks digital scalability and defensibility"
+              ],
+              "recommendations": [
+                "Add a technical co-founder with data/AI expertise",
+                "Develop a proprietary data enrichment or AI lead scoring feature",
+                "Provide product demo or technical architecture in the deck"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.63,
+            "min": 5.2,
+            "max": 5.85,
+            "range": 0.65,
+            "stdDev": 0.31,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 8,
+              "min": 8,
+              "max": 8,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5.33,
+              "min": 4,
+              "max": 6,
+              "range": 2,
+              "stdDev": 0.94,
+              "uniqueRounded": 2,
+              "compressed": false
+            },
+            "innovativeness": {
+              "mean": 3.67,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "research_and_development": {
+              "mean": 3,
+              "min": 3,
+              "max": 3,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_same_rounded_score:team_competency",
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:innovativeness",
+            "metric_same_rounded_score:research_and_development",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        },
+        {
+          "run_index": 1,
+          "judges": [
+            "LAB_DESIGN_STORY",
+            "LAB_FINANCIAL_RISK",
+            "LAB_FOUNDER_OPERATOR"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_DESIGN_STORY",
+              "judge_name": "Design Story Operator",
+              "overall_score": 5.65,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years of B2B sales experience at major firms, but lacks technical co-founder or product/engineering depth.",
+                "business_development_potential": "Clear beachhead and revenue model, but growth projections are modest and expansion plan is vague.",
+                "innovativeness": "B2B lead generation is a crowded space; no clear differentiation beyond a claimed 90% accuracy.",
+                "research_and_development": "No technical details, product architecture, or R&D roadmap; very early stage with no evidence of product maturity."
+              },
+              "comments": "The founder has strong sales credentials, but the product is undifferentiated and lacks technical depth. The deck fails to demonstrate a defensible innovation or credible R&D plan.",
+              "pros": [
+                "Experienced founder with relevant domain expertise",
+                "Clear understanding of customer pain points",
+                "Reasonable revenue model with subscription and pay-per-use"
+              ],
+              "cons": [
+                "No technical co-founder or engineering team shown",
+                "Product appears to be a standard B2B database with no unique IP",
+                "R&D plan is nonexistent; no technical milestones or architecture"
+              ],
+              "recommendations": [
+                "Add a technical co-founder or CTO to the team",
+                "Demonstrate product differentiation through proprietary data or AI/ML features",
+                "Provide a clear R&D roadmap with milestones and technical validation"
+              ]
+            },
+            {
+              "judge_id": "LAB_FINANCIAL_RISK",
+              "judge_name": "Financial Risk Reviewer",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has strong B2B sales experience at reputable firms, but team composition beyond CEO is unclear and lacks technical co-founder.",
+                "business_development_potential": "Beachhead market and expansion plan are defined but rely on unsupported growth assumptions and average bill per user.",
+                "innovativeness": "The solution is a standard B2B lead generation platform with no clear differentiation or defensible technology.",
+                "research_and_development": "No evidence of technical depth, product development stage, or R&D capabilities; platform maturity is unproven."
+              },
+              "comments": "The deck shows a seasoned sales founder but lacks technical co-founder, clear product differentiation, and credible financial projections. The revenue model and growth assumptions are not validated, and the platform's accuracy guarantee is unsupported. Overall, the risk is high given the competitive market and weak execution evidence.",
+              "pros": [
+                "Founder has 18 years of B2B sales experience at top tech companies",
+                "Targeting a large and growing lead generation market",
+                "Clear beachhead market and customer persona definition"
+              ],
+              "cons": [
+                "No technical co-founder or team to build the platform",
+                "Revenue projections lack justification and validation",
+                "No evidence of product development, traction, or customer feedback"
+              ],
+              "recommendations": [
+                "Add a technical co-founder or CTO with relevant experience",
+                "Provide proof of concept, pilot customers, or early revenue data",
+                "Develop a more detailed and realistic financial model with unit economics"
+              ]
+            },
+            {
+              "judge_id": "LAB_FOUNDER_OPERATOR",
+              "judge_name": "Founder Operator Judge",
+              "overall_score": 5.75,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 6,
+                "innovativeness": 3,
+                "research_and_development": 4
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales management experience at top companies, showing strong founder-market fit.",
+                "business_development_potential": "Clear beachhead and expansion plan but revenue model and go-to-market lack detail to be highly convincing.",
+                "innovativeness": "B2B lead generation platform is a crowded space with limited differentiation beyond data accuracy claims.",
+                "research_and_development": "No evidence of technical depth, product roadmap, or R&D process; the solution appears to be a standard web application."
+              },
+              "comments": "Experienced founder with solid domain expertise, but the product lacks differentiation and technical depth. The market opportunity is real, but execution risks remain high without clearer go-to-market strategy.",
+              "pros": [
+                "Strong founder with 18 years of relevant B2B sales experience at reputable companies",
+                "Clear beachhead market focus and expansion plan into Singapore",
+                "Addresses a genuine pain point in lead generation with accuracy guarantee"
+              ],
+              "cons": [
+                "Product is not innovative; similar solutions already exist in a crowded market",
+                "No technical team or R&D details provided, raising questions about execution capability",
+                "Revenue model and go-to-market strategy are vague, lacking specific tactics and validation"
+              ],
+              "recommendations": [
+                "Provide more detail on the technology stack, data sources, and how accuracy is maintained",
+                "Include evidence of traction, such as pilot customers or early revenue",
+                "Articulate a clearer competitive advantage and defensibility against incumbents"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.55,
+            "min": 5.25,
+            "max": 5.75,
+            "range": 0.5,
+            "stdDev": 0.22,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.67,
+              "min": 7,
+              "max": 8,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5.33,
+              "min": 5,
+              "max": 6,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 3.67,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "research_and_development": {
+              "mean": 3.33,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:innovativeness",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/TidtTor_2021katalyst-w8.pdf",
+      "name": "TidtTor_2021katalyst-w8.pdf",
+      "text_chars": 8481,
+      "runs": [
+        {
+          "run_index": 0,
+          "judges": [
+            "LAB_STRICT_GROWTH",
+            "LAB_EARLY_VISION",
+            "LAB_TECHNICAL_DILIGENCE"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_STRICT_GROWTH",
+              "judge_name": "Strict Growth Partner",
+              "overall_score": 4.65,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 4,
+                "innovativeness": 3,
+                "research_and_development": 2
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales experience at reputable firms, but no mention of technical co-founder or team depth beyond part-time hires.",
+                "business_development_potential": "Beachhead market is narrow (Thailand, 50-500 employees), revenue model is unproven with low pricing, and expansion plan is vague.",
+                "innovativeness": "TidTor is a basic sales intelligence tool similar to ZoomInfo/Lusha, with no clear differentiation beyond local data and PDPA compliance.",
+                "research_and_development": "No technical depth shown; platform relies on manual data collection, no mobile app, and part-time developers suggest low R&D maturity."
+              },
+              "comments": "Early-stage B2B lead gen tool with experienced founder but unproven traction, thin team, and weak differentiation. Not ready for Series A.",
+              "pros": [
+                "Founder has strong B2B sales background at top firms",
+                "Clear focus on local Thai market with PDPA compliance",
+                "Simple subscription pricing model"
+              ],
+              "cons": [
+                "No technical co-founder or product development depth",
+                "No paying customers or revenue data",
+                "Weak differentiation from established competitors",
+                "Overly conservative growth plan with part-time hires"
+              ],
+              "recommendations": [
+                "Hire a technical co-founder or CTO to build product",
+                "Validate with at least 10 paying customers before seeking Series A",
+                "Develop a clearer competitive moat beyond local data",
+                "Create a realistic go-to-market plan with full-time sales team"
+              ]
+            },
+            {
+              "judge_id": "LAB_EARLY_VISION",
+              "judge_name": "Early-Stage Vision Investor",
+              "overall_score": 5.95,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 4,
+                "innovativeness": 6,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales experience at top firms and deep domain expertise, but no technical co-founder is mentioned.",
+                "business_development_potential": "Market is small (456M THB), GTM relies on part-time commission-only sales and founder doing marketing, limiting scalability.",
+                "innovativeness": "Differentiated from LinkedIn by providing direct dials/emails with consent, but the core concept of sales intelligence is not novel globally.",
+                "research_and_development": "No technical team details, no mobile app, uses third-party data aggregation with unclear technical defensibility."
+              },
+              "comments": "Promising founder with strong sales background, but the business model and technical execution are too thin for a seed investment at this stage.",
+              "pros": [
+                "Founder has exceptional B2B sales experience and domain credibility",
+                "Clear pain point and validated customer feedback from interviews",
+                "Competitive pricing vs LinkedIn Sales Navigator"
+              ],
+              "cons": [
+                "No technical team or R&D depth; platform appears low-tech",
+                "GTM relies on founder doing marketing and part-time commission sales",
+                "Market size is small and growth projections are modest"
+              ],
+              "recommendations": [
+                "Bring on a technical co-founder to build a defensible product",
+                "Develop a more scalable customer acquisition strategy beyond founder-led sales",
+                "Expand target market beyond Thailand to increase TAM"
+              ]
+            },
+            {
+              "judge_id": "LAB_TECHNICAL_DILIGENCE",
+              "judge_name": "Technical Diligence Partner",
+              "overall_score": 4.85,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 3,
+                "research_and_development": 2
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales experience at major tech firms, but deck lacks details on technical co-founder or engineering team depth.",
+                "business_development_potential": "Clear beachhead market and GTM plan with direct sales and social ads, but revenue targets are ambitious with minimal traction evidence.",
+                "innovativeness": "Product is a standard B2B contact database with no technical differentiation beyond basic web scraping and consent collection.",
+                "research_and_development": "No technical depth shown; platform is a simple contact database with no AI, machine learning, or proprietary data science, and R&D plan is vague."
+              },
+              "comments": "The team has strong sales domain expertise but lacks technical leadership and defensibility. The product is a commodity lead generation tool with no innovation. R&D is virtually absent. The market is real but competitive, and the plan is too reliant on founder's own funds and part-time hires.",
+              "pros": [
+                "Founder has relevant B2B sales experience at top companies",
+                "Clear understanding of target customer pain points",
+                "Compliance with Thailand PDPA law is a plus"
+              ],
+              "cons": [
+                "Product is a basic contact database with no technical differentiation",
+                "No traction, revenue, or user growth data to validate demand",
+                "R&D plan is vague and relies on part-time developers"
+              ],
+              "recommendations": [
+                "Hire a technical co-founder or CTO with data engineering or AI background",
+                "Develop a proprietary data enrichment or predictive lead scoring capability",
+                "Run a small pilot with 10-20 paying customers to validate product-market fit before seeking external funding"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.15,
+            "min": 4.65,
+            "max": 5.95,
+            "range": 1.3,
+            "stdDev": 0.57,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.33,
+              "min": 7,
+              "max": 8,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 4.33,
+              "min": 4,
+              "max": 5,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 4,
+              "min": 3,
+              "max": 6,
+              "range": 3,
+              "stdDev": 1.41,
+              "uniqueRounded": 2,
+              "compressed": false
+            },
+            "research_and_development": {
+              "mean": 2.33,
+              "min": 2,
+              "max": 3,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        },
+        {
+          "run_index": 1,
+          "judges": [
+            "LAB_DESIGN_STORY",
+            "LAB_FINANCIAL_RISK",
+            "LAB_FOUNDER_OPERATOR"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_DESIGN_STORY",
+              "judge_name": "Design Story Operator",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years of B2B sales management at top firms and sales training experience, but lacks technical co-founder and team depth.",
+                "business_development_potential": "Clear beachhead market and revenue model, but GTM relies on part-time sales and founder for marketing, limiting scalability.",
+                "innovativeness": "Solution is a standard sales intelligence tool with no unique data source, AI, or defensible differentiation beyond local compliance.",
+                "research_and_development": "No technical depth shown; part-time developers, no product roadmap, mobile app missing, and data accuracy claims unsubstantiated."
+              },
+              "comments": "Decent founder experience but thin on team, tech, and differentiation. Needs stronger execution plan and technical co-founder.",
+              "pros": [
+                "Founder has strong B2B sales domain expertise and network.",
+                "Clear pain point and target market with realistic pricing.",
+                "PDPA compliance provides local regulatory advantage."
+              ],
+              "cons": [
+                "No technical co-founder or engineering team depth.",
+                "Low innovation; similar to many existing sales intelligence tools.",
+                "GTM strategy relies on part-time sales and founder for marketing, risky."
+              ],
+              "recommendations": [
+                "Add a technical co-founder or CTO with data engineering experience.",
+                "Develop proprietary data sources or AI features for differentiation.",
+                "Create a detailed product roadmap and mobile app plan."
+              ]
+            },
+            {
+              "judge_id": "LAB_FINANCIAL_RISK",
+              "judge_name": "Financial Risk Reviewer",
+              "overall_score": 4.9,
+              "score_range": 3,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 6,
+                "business_development_potential": 4,
+                "innovativeness": 5,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales experience at reputable firms, but the deck lacks evidence of technical co-founder or complementary team skills.",
+                "business_development_potential": "Beachhead market is narrow (Thailand, 50-500 employee firms) and GTM relies on commission-only sales and founder-led marketing without clear scalability.",
+                "innovativeness": "The solution is a standard sales intelligence tool with no unique technology or data source; differentiation from LinkedIn is incremental and not defensible.",
+                "research_and_development": "No technical depth is shown; platform development outsourced to part-time programmers and no roadmap for product improvement or mobile app."
+              },
+              "comments": "The deck shows a founder with strong sales experience but the business model is unvalidated, the market is small, and the technology is undifferentiated. Unit economics are unclear and the fundraising targets are unsupported by realistic traction.",
+              "pros": [
+                "Founder has relevant 18-year B2B sales experience at top firms",
+                "Clear identification of customer pain points in lead generation",
+                "Subscription pricing model with credits is straightforward"
+              ],
+              "cons": [
+                "No evidence of product-market fit or paying customers",
+                "Revenue projections lack basis (100 users in year 1 with no sales team)",
+                "No technical co-founder or engineering team to build and maintain platform"
+              ],
+              "recommendations": [
+                "Validate demand with a pilot or early adopter program before seeking external funding",
+                "Hire or partner with a technical co-founder to build credibility and product roadmap",
+                "Develop a clear go-to-market plan with measurable milestones and realistic unit economics"
+              ]
+            },
+            {
+              "judge_id": "LAB_FOUNDER_OPERATOR",
+              "judge_name": "Founder Operator Judge",
+              "overall_score": 5.85,
+              "score_range": 3,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 6,
+                "innovativeness": 5,
+                "research_and_development": 4
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founder has 18 years B2B sales experience at top firms and strong domain fit, but the team is lean with no co-founders or key hires yet.",
+                "business_development_potential": "Clear beachhead market and GTM plan with direct sales and social ads, but revenue model relies on low-priced subscriptions and early traction is unproven.",
+                "innovativeness": "Sales intelligence tool is a known concept with incremental local adaptation, not a novel solution; differentiation from LinkedIn is modest.",
+                "research_and_development": "Platform development is outsourced to part-time programmers, no technical depth or IP shown, and mobile app is missing."
+              },
+              "comments": "Founder has strong sales experience and a practical plan for the Thai market, but the venture is early-stage with a lean team, low differentiation, and heavy reliance on founder funding. Worth a follow-up conversation but needs more evidence of traction and technical capability.",
+              "pros": [
+                "Founder has deep B2B sales experience and domain expertise.",
+                "Clear understanding of local market pain points and customer segments.",
+                "Practical, phased go-to-market strategy with low initial cost."
+              ],
+              "cons": [
+                "Team is single-founder with no full-time hires or technical co-founder.",
+                "Product is not differentiated from existing sales intelligence tools.",
+                "R&D is outsourced with no technical depth or roadmap."
+              ],
+              "recommendations": [
+                "Strengthen the team by adding a technical co-founder or key hires.",
+                "Provide evidence of early traction (e.g., pilot customers, revenue).",
+                "Develop a clearer differentiation strategy beyond local focus."
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.33,
+            "min": 4.9,
+            "max": 5.85,
+            "range": 0.95,
+            "stdDev": 0.39,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 6.67,
+              "min": 6,
+              "max": 7,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "business_development_potential": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "range": 2,
+              "stdDev": 0.82,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "innovativeness": {
+              "mean": 4.67,
+              "min": 4,
+              "max": 5,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "research_and_development": {
+              "mean": 3.33,
+              "min": 3,
+              "max": 4,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:team_competency",
+            "metric_low_panel_spread:innovativeness",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        }
+      ]
+    }
+  ],
+  "cross_file_flags": [
+    "Lenkila_2021katalyst-w5.pdf: 5 compression/variance flags in run 0",
+    "Lenkila_2021katalyst-w5.pdf: 6 compression/variance flags in run 1",
+    "Lenkila_2021katalyst-w8.pdf.pdf: 4 compression/variance flags in run 0",
+    "Lenkila_2021katalyst-w8.pdf.pdf: 4 compression/variance flags in run 1",
+    "TidtTor_2021katalyst-w5.pdf: 6 compression/variance flags in run 0",
+    "TidtTor_2021katalyst-w5.pdf: 5 compression/variance flags in run 1",
+    "TidtTor_2021katalyst-w8.pdf: 4 compression/variance flags in run 0",
+    "TidtTor_2021katalyst-w8.pdf: 4 compression/variance flags in run 1"
+  ]
+}

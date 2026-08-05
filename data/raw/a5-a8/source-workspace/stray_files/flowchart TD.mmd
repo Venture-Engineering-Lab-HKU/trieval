@@ -1,0 +1,12 @@
+flowchart TD
+    A[User opens submissions] --> B{Role}
+
+    B -->|Entrepreneur| C[Own submissions only\nAcross all teams they are in\nOptional filter by team]
+    B -->|Evaluator| D[Submissions assigned to them\nAcross all their teams\nCan see co-evaluators' reviews after submitting own]
+    B -->|Team Admin| E[All submissions in their teams\nAll entrepreneurs' work\nFilter by team / status / entrepreneur]
+    B -->|Super Admin| F[Everything\nAll teams, all submissions, all evaluations]
+
+    C --> G[Can view own report only]
+    D --> H[Can view assigned submissions\nCan see all reviews on same deck]
+    E --> I[Can view any report\nCan assign evaluators\nCan trigger evaluations\nCan shortlist]
+    F --> J[Full access]

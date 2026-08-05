@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41396,
+  "deck": {
+    "key": "a5cf99d55af3ae39",
+    "cohort": "1",
+    "team_id": "11",
+    "team_name": "JaitaladCoLtd",
+    "version": "A8",
+    "file_title": "Team JaitaladCoLtd-cohort 1- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a8/team_jaitaladcoltd-cohort_1-_a8_1xt0qq2sykpui52jcgopqfva-fudeiccw.pdf",
+    "page_count": "32",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "JAITALAD",
+    "version": "A8",
+    "page_count_observed": 32,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Jaitalad is a fresh food delivery service that also provides micro-credit solutions. The platform addresses pain points for buyers (restaurants), sellers (market vendors), and riders (delivery personnel) by offering an online platform and financial services. Their market includes personal loans and EV motorcycle loans, with a total revenue projection of 661,950,000 Baht in three years. They differentiate through a no-collateral innovation loan and a comprehensive ecosystem. Go-to-market involves offline market visits and online social media advertising. The fundraising strategy includes partnerships with Blockfint, Star 8 (EV motorcycles), and Siamrajathanee Plc. The team consists of a CEO, CFO, and COO with diverse backgrounds.",
+    "section_summaries": {
+      "problem": "Buyers (restaurants) face issues with time, fraud, and expense. Sellers rarely get new customers, experience late deliveries, and lack online platforms. Riders are limited to private transport with no online platform. Additionally, traditional loans are difficult to access, have high interest rates, require assets, and are inflexible.",
+      "solution": "Jaitalad provides a fresh food delivery service platform for buyers, sellers, and riders. They also offer \"Jaitalad Credit\" which includes personal loans (5,000-10,000 Baht) and EV motorcycle loans (30,000-40,000 Baht) with a total budget of 3,000,000 Baht. The loans are innovative, requiring no collateral.",
+      "customer": "Target customers include shop owners in fresh food markets, small to medium restaurants, households, and owners of motorcycles, sidecars, tuk-tuks, or trucks. These customers use the Jaitalad applications for fresh food delivery and micro-credit services.",
+      "market": "The personal loan market in Thailand (Bank + NonBank) is 2,397,012 accounts, with 85% from banks and 15% from non-banks. The total personal loan market under BOT (Fico Nano) is 379,356 Million Baht.",
+      "business_model": "The business model leverages information from three apps (Buyer, Seller, Rider) to create new business assets. It aims for more transactions and debt paid off, with less transactions and longer repayment times for loans, and interest rates under law. Revenue comes from app fees, franchise fees, partner revenue, and FinTech services (micro-credit).",
+      "traction": "Jaitalad employs a beachhead strategy focusing on local fresh markets with offline marketing (aprongs, masks, stickers, direct engagement) and online marketing (Facebook ads, social media). They offer 300 Baht credit to new riders upon approval. They also use local motor tricycle advertisements. Campaigns include EV motorcycle loans with no documents required, minimum income of 2,000 Baht, and a maximum credit limit of 50,000 Baht at 2.75% interest per month.",
+      "competition": "In local food delivery, competitors include Grab, Panda, Lineman, Robinhood, Makro Click, and CP Fresh Mart Online. In personal loans, competitors include MaeManee (SCB), Robinhood (SCB), Grab Finance (BAY), Commercial Banks, Nano Fico Finance, NonBank (Tidlor, Srisawat Turbo). Jaitalad positions itself in fresh food delivery without GP and as an online, non-asset-based, AI/ML-driven personal loan provider.",
+      "team": "The team comprises Dr. Kitsada Pattanaponpaibul (CEO and Cofounder, Business Consultant, Credit/Debt Analyst), Mr. Chatichai Inthachai (CFO and Cofounder, Business & Legal Consultant, Project Manager), and Rutthakit Surateerasate (COO and Cofounder, Chief Information Officer, Country Manager, Head of Business Intelligence).",
+      "financials_ask": "The revenue model includes app fees (30 Baht/transaction), franchise fees (2,500,000 Baht/province), and FinTech micro-credit. Projected total revenue in 3 years is 661,950,000 Baht. Fundraising strategy involves partnerships with Blockfint (P2P lending platform, asset management solution), Star 8 (EV motorcycle support, insurance), and Siamrajathanee Plc. (Venture Capital, loan source, investor for 2 years). Funds will be allocated 40% to development/back-end, 30% to product development/marketing, 20% to system operation, and 10% to management."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 1,
+      "screenshot_count": 5,
+      "photo_count": 15,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 21,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck heavily uses app screenshots to showcase the platform and its features, particularly for fresh food delivery and rider services. There are multiple photos of marketing activities, including staff engaging with market vendors and branded tuk-tuks. Competitive advantages are clearly illustrated using 2x2 matrices, and market size is shown with a pie chart. Product photos of EV motorcycles and tuk-tuks highlight a key loan offering.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos of partners (Star 8, Siamrajathanee Plc.) were not counted as 'photos' as they are primarily brand identifiers rather than substantive visual evidence of product, team, customer, or location."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:15:15.247Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32571,
+  "deck": {
+    "key": "b844db13f1752efc",
+    "cohort": "3",
+    "team_id": "15",
+    "team_name": "FitSloth",
+    "version": "A5",
+    "file_title": "FitSloth_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/fitsloth_2022katalyst-w5_1thcjimafzyqd8dqpnlkzrtt_tsx9b6ci.pdf",
+    "page_count": "26",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FitSloth",
+    "version": "A5",
+    "page_count_observed": 26,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1400,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "FitSloth addresses the problem of non-communicable diseases (NCDs) and obesity, noting that 80% of treatment relies on nutrition behavior, which is often unachievable for patients. Their solution is an app that helps users balance meals, track calories, and suggests healthy options from a real food database. The business model is B2B2C, partnering with health apps and eventually hospitals, with a beachhead market TAM of $960,000 USD and a hospital TAM of $136,000,000 USD. The team consists of medical doctors and experts in nutrition, data science, and communication, supported by official partners like the Diabetes Association of Thailand.",
+    "section_summaries": {
+      "problem": "The world is full of NCDs patients, with 17 million Diabetes & Hypertension patients in Thailand costing $5 billion annually. 80% of treatment relies on nutrition behavior, which is unachievable for most patients due to non-practical advice from doctors and limited knowledge/time for patients.",
+      "solution": "FitSloth provides a tool to make meals easier, happier, and healthier. The app allows users to set weight goals, select menus/restaurants, record and calculate calories/nutrition, and receive suggested menus for the next meal. It integrates with food delivery and mart partners, using a real food database and AI recommendations.",
+      "customer": "The end-user persona for the beachhead market is aged 30-50 years, concerned about health/overweight/at risk of NCDs, digitally literate, seeking convenient health solutions, frequent food delivery users, foodies, middle to high income, and living in urban areas.",
+      "market": "The 1st phase beachhead market is Health App companies (10 companies), with a TAM of $960,000 USD. The 2nd phase targets Hospitals by 2024, aiming to be a convenient and effective nutrition tool for doctors and patients, with a TAM of $136,000,000 USD.",
+      "business_model": "The strategy is B2B2C, partnering with corporate entities. For insurance companies, FitSloth provides nutrition solutions to improve customer health and promotes digitalization. For Health Tech startups, it offers nutrition features, promotes user health, and provides extensive nutrition data via API.",
+      "traction": "FitSloth is partnering with over 300 restaurants. Sales strategy includes integration into health applications (100K+ users), social media campaigns (1M+ followers), offline events (30K+ new users), and influencers/KOLs. Official partners include the Diabetes Association of Thailand and NSTDA incubator.",
+      "competition": "",
+      "team": "The core team includes Nattadhanai Rajatanavin (MD, MPH Health Management) and Titiporn Tuangratananon (MD, MSc Nutrition). Health advisors include Prof. Emeritus Thep Himathongkam, Prof. Emeritus Rajata Rajatanavin, and Assoc. Prof. Phet Rotaree. The broader team includes Naveen Pitipornvivat (Data Scientist), Patipan Prasertsom (Computer Engineer), Ruj Chulajata (Communication Arts), and Suteekan Supamit (Filmmaking & Directing).",
+      "financials_ask": "The beachhead market TAM is $960,000 USD (10 companies x $8k monthly payment). Hospital TAM is projected at $136,000,000 USD (13.6M patients x $10 yearly subscription). Revenue projections show growth from $0 in 2023 to $2 million in 2024 (200,000 users) and $5 million in 2025 (500,000 users)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 13,
+      "photo_count": 59,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 2,
+      "infographic_count": 6,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the product's functionality and user interface. There are many photos of team members, advisors, and partner logos, providing strong social proof and credibility. Infographics are used effectively to explain complex concepts like data flow, user progression, and market projections, making the information digestible. A key chart illustrates hospital revenue projections, combining bar and line graphs for clarity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Restaurant logos on page 13 were counted as individual photos. The app usage steps on page 7 were counted as 5 screenshots and contributed to one diagram flow. The TAM calculations on pages 14 and 16, combined with icons and illustrations, were counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:59.657Z"
+}

@@ -1,0 +1,6 @@
+judge_id,judge_name,record_count,mean_score,median_score,min_score,max_score,stddev_score,yes_count,borderline_count,no_count
+J01_EARLY_STAGE_VISION,Early-Stage Vision Investor,100,74.91,75.0,55.0,92.0,7.82,45,55,0
+J02_FINANCIAL_RISK,Financial Risk Reviewer,100,60.24,60.0,40.0,84.0,11.31,11,50,39
+J03_TECHNICAL_DILIGENCE,Technical Diligence Partner,100,66.05,65.0,38.0,92.0,12.58,26,54,20
+J04_DESIGN_STORY,Design Story Operator,100,73.97,74.0,38.0,95.0,9.43,41,57,2
+J05_MARKET_ADOPTION,Market Adoption Reviewer,100,69.44,70.0,48.0,94.0,10.1,32,62,6

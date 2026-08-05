@@ -1,0 +1,472 @@
+Market Positioning
+Advisable CRMForeign CRMDevelop by themselves
+(Outsource/In-house)
+Price
+Cheaper than Foreign CRM and In-
+house development
+Expensive for Thai market and
+always have customizaton cost
+Expensive and always have addition
+cost during the development phase
+Ready to use
+(Time to market for the target market)
+Ready to use
+(Can accelerate time to market)
+Ready to use
+(Can accelerate time to market)
+Need time to develop
+(1-4 years depend on complexity of
+requirement)
+360 features
+(The CRM solution can support full of user
+workflow)
+We offer the 360 feautres
+(Our service cover from Client KYC,
+Portfolio creation to Portfolio
+optimization)
+Need to pay more for unlock the
+addition features
+Can design the feature that they
+want but it will affect development
+time if its high customization
+Customizable
+Can customization
+(We offer customization service if
+they need or do it by themselve)
+Can customization
+(Most of them need to customize
+for localization)
+Can customization
+(They can customize for only them)
+Localization
+We offer the localization integration
+andworkflow optimization
+(They don’t have to pay more for
+customizing it)
+Most of them not fit for Thai contextThey can localize their solution. But
+they will custom the solution by
+only their aspect. But Advisable can
+leverage more aspects from
+different clients to support them.
+
+IndustryPrivate BankAsset management
+company(Medium to
+Large)
+Large Financial advisor firmLarge insurance
+company
+Financial brokerage firm
+Market persona
+(We target Medium to Large
+companies due to a large AUM
+and many clients that they have
+to manage. So, our financial
+CRM will be the assistant for
+their officer to deliver a better
+experience to their clients
+Moreover, medium to large
+company they have a higher
+willingness to pay for the new
+services)
+Target
+: Public company or have AUM/AUA
+more than 10k million THB
+Number of private bank = “12
+private banks”
+•Kbank(AUM 800kmillionTHB)
+https://www.kasikornbank.com/th/n
+ews/pages/qrnews-kbank-private-
+banking.aspx
+•SCB(AUM 850k million THB)
+https://positioningmag.com/1321958
+•BBL
+•Krungsri(AUM 700kmillionTHB)
+https://mgronline.com/stockmarket/
+detail/9650000013686
+•Krungthai
+•TMB
+•UOB
+•TISCO
+•ONE AM (AUM 100k million THB)
+https://brandinside.asia/one-am-
+pine-wealth-management/
+•KKT (AUM 600k million THB)
+•ASIAPLUS (AUM 50k million THB)
+•CITI
+Target :
+Public company or have
+AUM/AUA more than 10k
+THB
+Number of AMC that more
+than has 10k million THB =
+18 AMCs
+Ref :
+https://app.powerbi.com/v
+iew?r=eyJrIjoiZTI3YWE5O
+WUtZTQ2My00ZTFiLWIwZ
+WUtMmU4OWM1ZDFhZjg
+wIiwidCI6IjBhZDUyOThlLTI
+5NmQtNDVhYi1hNDQ2LW
+MwZDM2NGM1YjE4YiIsIm
+MiOjEwfQ%3D%3D
+Target :
+Public company or have AUM/AUA more
+than 10k THB
+Numerof Large financial advisor firm that
+has more that 10k million THB = 2 firms
+(Finnomena, Rebowealth)
+Ref :
+-Finnomena(AUM 36k million THB)
+https://www.bangkokpost.com/thailand/p
+r/2156759/finnomena-hits-30-billion-
+baht-in-asset-under-advisement-aua-)
+-Robowealth()
+https://hubbis.com/article/robo-advisor-
+robowealth-sending-waves-of-disruption-
+through-thailand-s-growing-wealth-
+market)
+Target :
+Public insurance
+company
+Number of public
+insorancecompany =
+22 companies
+Ref :
+https://www.oic.or.th
+/th/consumer/reveal_
+life
+Number of financial brokerage
+=44 firms
+Ref :
+https://market.sec.or.th/public/
+orap/COMPANYPROFILE03.aspx
+?lang=th&licno=1&grptype=lcst
+ype=
+Price(Willingness to pay)
+(We validate the willingness to
+pay with our target customer ,
+they willing to pay around 1-5%
+of their revenue for CRM)
+•2.5 million THB yearly per bank
+(subscription model)
+Example : Asiaplusrevenue =
+management fee ~ 0.5-1% of AUM
+àRevenue = 250 million THb/year
+•2.5 million THB yearly
+per AMCs (subscription
+model)
+2.5 million THB yearly per FA firms
+(subscription model)
+Example : Robowealthrevenue =
+management fee ~ 0.5-1% of AUM
+àRevenue = 50 million THb/year
+2.5 million THB yearly
+per Insurance
+company
+(subscription model)
+•2.5 million THB yearly per
+brokerages(subscription
+model)
+Market size(revenue in 1 year)•30 million THB/year•45 million THB/year•5 million THB/year•55million THB/year•110 million THB/year
+
+Beachhead Customer Personas
+Potential Customer
+Personas
+Top 10 Largest Private Bank in
+Thailand, (AUM ฿760K M)
+Large Size Asset Management
+Company
+Large Financial Advisor FirmSmall Financial Brokerage
+Company
+Personalized Business
+Model
+Subscription Plan Annually by
+Providing Software as a Service
+to all member offirms with
+unlimited usages.
+Exclusive Owner License
+Software that can only be used
+in the TISCO Group
+White Label License Software
+with Customized API and UI for
+their Financial Advisors
+Subscription Plan Monthly,
+Pricing per head of
+Individual Financial Advisors
+who under the firm
+Core Value Features
+Localized to the Thai ContextSeamless connection in TISCO
+Group betweenproduct and
+core banking
+Combined their Robo Advisor
+software to our CRM
+Normal Feature
+Interesting in our Product?
+Attracted Users?
+Reason
+•The existing foreign solution
+can't be used properly for the
+Thai Context and Integration
+and the data source is also
+different.
+•Software Development
+resource shortage.
+•Convenience their
+Relationship manager to deal
+with the workflow more
+efficiently.
+•The CRM was in TISCO
+pipeline but not for financial
+advisors and private bankers
+yet.
+•Reducing the cost of
+software development from
+the scratch.
+•Convenience their financial-
+facing roles to work more
+seamlessly
+•Planned to launch a new
+product that combines Robo-
+advisor Software and CRM to
+be the secretary software for
+Financial Advisor
+•Differentiated themselves
+from the market to be an
+automated platform to attract
+a new-comer IFA
+•Reducing cost of developing a
+CRM, and Software
+development resource
+Shortage.
+•Over requirement for
+small financial
+brokerage
+•Only Facilitate 1 Asset at
+a time no need for multi-
+asset management
+•Already have in-house
+generic CRM for a
+mutual fund.
+Identified Beachheadas Medium to Large Size Private
+Banking, Asset Management Companies, Financial Advisor
+Firms, or Whoever has to facilitate the Asset that value
+more than ฿10,000 M
+Early
+adopter
+Not our
+early
+adopter
+
+Go-to-market strategy
+We focuson Financial Advisor, Relationship Manager orPrivate Banker Firms that
+services High Networth Clients. We are considering our sales or marketing
+campaign to be the B2B Approach.
+B2B Marketing Campaign
+Financial Advisor, Relationship Manager, Private Banker Firms
+We chose the Personalized Outbound Marketing Campaign to approach 3
+different sizes of Asset Under Management Private banking Firms/Companies.
+TheKey-contact Personwe approachedis the Initiator or the Product Champion
+of those companies which are usually in charge as Head of Business Strategy.
+ByCold emailing, Cold LinkedInmessage Channels.
+•The reason is we want to address an Issue to the particular person that aligns
+the vision with our product and also has the power to raise the Pain directly
+to economic buyer or decision maker. If we choose to go Online advertising.
+itwould be wasted in the ads cost on number of FA who don’t have Buying
+Decision power.
+We handcrafted CRM features(Added/Cut) depending on which companies we
+were approaching, According to their vision or business development plans.
+Not only features but also Business models, We offered them a SaaS/On-prem
+Subscription Plan, White Label Software, and Exclusive Software based on their
+number of end-user and the sizing of their company.
+Analyse
+Determine and Campaign Setup
+Optimize
+
+DMU of Financial Advisor CRM software
+End User:-the person who is in charge of a financial facing role contact directly
+to Clients. And facing the pain or struggles in managing the clients.
+•Relationship Manager
+•Financial Advisor
+•Insurance Sales Agent
+•Real-estateAgent
+•Fund Sale Agent
+Champions:-the person who wants to increase the efficiency of RM/FA work and
+eliminate repeatable workflows that cause the RM/FA to waste their precious
+time instead of generating a profit.
+•Business Development Department.
+•Business Strategy Department
+Economic Buyer and Decision Maker:-the person who decides whether this
+CRM solution is going to be made. And permit to buy the CRM product.
+•CEO
+•CFO
+•Indirect Economic Buyer: High net-worth Clients
+Gatekeeper:-Lead technology person of those financial companies who
+thinksthey can develop CRM by themselves. Possibly keep our product away
+from decision making unit.
+
+Determine Marketing
+Channel
+Online-Market Strategy
+Since we are CRM tool for Financial Advisor
+(Considered ourselves as B2B Model)
+Our early adopters : Private Banking and Asset
+Management Company
+•Consider decision making unit of our early adopters
+•Decision Maker and Economic Buyers: CEO/CFO of the
+companies
+•Initiator and Influencer:Business
+DevelopmentDepartment, Business
+StrategyDepartment
+We choosing professional social network platforms as
+ourprimary marketing channel
+Since our decision maker and initiatorare only few
+peoplefrom these companies (estimated <5
+peoples/companies)
+We would introduce our product via LinkedIn
+Why we choose LinkedIn as our first go-to-market channel?
+•Connect to specificjob position in Private Bank such as
+CFO/CEO or Head of business Strategy
+•Easily, connect to Decision Maker
+•Since our marketing audience was only few people in
+industry.We can cold reach to those people contact
+information they are putting on LinkedIn (email/ messages)
+How we got recognition via Online Platform?
+•We send pitching slide attach with Pitching
+Videos.
+•If they are interested in our product. we would
+appointa meeting and see of how our product
+and their vision align together.
+Marketing cost would be only a few manhour/weeks and done by
+ourinternal team since our team has a recognition and creditable
+profile.
+
+Campaign Setup andImplementation
+We would consider exhibit our product showcase booth at offline event.
+•Exhibition booth and event is other channels for selling products or services more
+attractive. Because it's can make a recognition to Financial Related roles in the event
+more noticeable.
+•Our target event that we would consider join:
+•Money Expo
+•Te c h s a u c e
+Launch our landing web page
+•Showcase the function and features that we offer.
+•Pricingexplain
+•Subscription forIndependent Financial Advisor
+•White Label for big firms or large private bank (Monthly/Annually)
+•Product Demo
+•Offers the30-days Free Trial
+
+Landing Page Campaign Content
+Web base CRM for Financial
+Advisors
+Advizableis CRM software. Better your
+life and workflows. Easy to use.Try it
+today!
+Attractive Slogan and related features
+•Stay organized and keep your practice
+in order.
+•Easily manage client relationships
+•Be productive with your team
+Our branding image on Landing page website
+•Aiming to show how well organize identity of
+our software
+•Easy and attractive UI
+•Well-organize application for graph reading
+and highly statistic dashboard
+
+Business model
+Financial brokerage/
+Asset management company
+Financial Advisor/
+Relationship manager
+Financial CRM software
+Subscription
+Fees
+Annually bill
+Financial CRM software
+Create more AUA/AUM
+to Financial firm
+Revenue stream
+We charge firms with CRM software subscription fees per user per month
+The initial price would be 1500 THB / user/ month with unlimited access
+or client data or pipeline
+
+3 yearsprojection
+Revenue Projection first year
+The first year's revenue should be ฿25.28 million. For the second year and further we plan to
+acquire our secondary target audience (Small firms, and independent financial advisors) to
+acquire more users. We project an acquired market at 10% / 30% / 50% of the total market.
+Year1.002.003.004.005.00
+Acquired market10%30%50%50%50%
+No. of end user1,404.674,214.007,023.337,023.337,023.33
+Revenue projection(Subscription)25,284,000.0075,852,000.00126,420,000.00126,420,000.00126,420,000.00
+Accrued revenue25,284,000.00101,136,000.00227,556,000.00353,976,000.00480,396,000.00
+For the second year, we are going to seeka partnership that is a domain expert in wealth
+industry. Especially, in the Robo-advisor area. We expected that they can do marketing and
+attract more Financial facing roles by combining Financial CRM software together with Robo-
+advisor technology to overcome every struggles FAs would have faced.
+Partnership
+
+Fundraising Strategy
+60%20%
+10%
+10%
+Usage of Fund
+Product developmentMarketingOperationEtc.
+Our expected funding is $600,000 (Seed round)
+Usage of Fund :
+•Productdevelopment (60%)
+•Marketing (20%)
+•Operation (10%)
+•Other (10%)
+Our expected fund will be used for 15 Months
+Our target investor :
+•Corporateaccelerator program
+•Angel investor with financial background
+•Corporateventurecapital in Software, Banking,
+and Wealth industry
+The way that we will reach out to them :
+•Accelerator program
+•VC networking event
+•Managementconnection
+•Coldemail & Linkedin
+Derived from our cost oo product development,
+marketing, operation and other (including reserve
+add on20% of our cost)
+In this stage, we prioritize the usage of the fund to
+build the product first for selling the product to serve
+the market pain points that are very critical and
+generating the brand positioning in the Thai Market as
+The first Thai financial CRM
+We aim to raise funds from the strategic
+investor who will help us grow in the future
+so, we mainly focus to reach out to the
+investor in the area related to us such as
+Software, Finance, and Wealth areas
+We will connect to them via their accelerator
+program or their events such as networking events
+or showcase events.
+Moreover, we will leverage our management
+connection to connect the decision-maker in
+person. Lastly, we will cold email & Linkedinto the
+target investor as well
+
+CTO
+K.PongsathonPaolanwat
+19+ years of successful experience
+working in software development
+for large enterprises.
+Team
+CEO
+K.SiwatPosai
+Experienced in Startup & Business
+development
+Product Owner at MFEC
+B.EngChulalongkorn university
+CSO
+K.ChotimaSitthichaiviset
+Head of Venture Builder of MFEC
+Ex-Senior Analyst, Bank of Thailand
+Part-time Financial Advisor
+Master of Finance ,University of Cambridge
+
+Thank you!

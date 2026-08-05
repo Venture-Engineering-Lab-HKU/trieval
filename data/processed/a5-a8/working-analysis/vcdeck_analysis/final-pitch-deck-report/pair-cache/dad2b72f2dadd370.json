@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15282,
+  "pair_key": "dad2b72f2dadd370",
+  "analysis": {
+    "overall_change_summary": "Hospify's pitch deck expanded significantly from A5 to A8, with the page count increasing from 19 to 29 pages and the word count growing from 1,800 to 2,800 words. While the core value proposition of a dual-app healthcare platform for the 'Sandwich Generation' in Bangkok remains, the A8 deck introduces specific details such as the AI companion's name, 'Dr. Bunny'. The target audience definition shifted to focus on emotional and systemic challenges like chronic stress and family care responsibilities, specifically highlighting mothers and heads of families. The traction section transitioned from general digital health adoption statistics in Thailand to a concrete 2024 go-to-market timeline. Finally, the financials and ask section evolved from general net profit projections to a detailed, phased funding strategy spanning Pre-Seed to Series A.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from general patient issues (time limits, locating clinics, record management) to emotional and systemic challenges (chronic stress, time scarcity, complex healthcare systems, and burdensome family care).",
+      "solution": "Refined the dual-app description to specify features like the AI companion (Dr. Bunny), health card, quick care booking, and side panel management for the Clinic App.",
+      "customer": "Expanded the target definition from formal workers in Bangkok to specifically include heads of families and mothers caring for multiple generations.",
+      "market": "Added monetary values to the market sizes, specifying TAM as 588M Baht and SOM as 10.9M Baht.",
+      "business_model": "Maintained the 5% transaction fee model but removed the specific 'approx. 15 baht' estimation mentioned in A5.",
+      "traction": "Completely shifted focus from general digital health adoption growth in Thailand and medical tourism to a specific 2024 go-to-market timeline focusing on research, MVP improvement, and campaigns.",
+      "competition": "Expanded the competitor list to include RAMA App and Ada alongside the existing competitors.",
+      "team": "Minor title adjustments, such as Jatenipat .K's title changing to Co-Founder (MD) and Kriengkrai R.'s title changing to CTO/COO.",
+      "financials_ask": "Replaced the 2025 break-even and 2027 net profit projections with a detailed phased funding strategy from Pre-Seed (2.5M Baht) to Series A (>10M Baht)."
+    },
+    "visual_change_summary": "The visual presentation became much more robust, with visual-heavy pages increasing from 9 to 28. Key visual elements increased across almost all categories, including charts (from 3 to 6), screenshots (from 8 to 11), photos (from 7 to 11), and diagram flows (from 3 to 7). The deck also added a second comparison matrix and a decorative photo, while the single infographic from A5 was removed.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_shift_from_market_stats_to_gtm_timeline",
+      "financials_shift_from_projections_to_phased_funding"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:54.370Z"
+}

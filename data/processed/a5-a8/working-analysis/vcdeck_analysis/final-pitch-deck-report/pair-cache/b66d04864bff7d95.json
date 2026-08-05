@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12768,
+  "pair_key": "b66d04864bff7d95",
+  "analysis": {
+    "overall_change_summary": "YooHoo's pitch deck expanded from 12 pages in A5 to 14 pages in A8, with a slight word count increase from 1200 to 1250 words. The core problem and solution definitions remained consistent, but the target customer definition was expanded to include buyers, owners, agents, and developers. The traction projections were heavily revised, significantly lowering Year 1 and Year 3 end-user expectations and Year 1 revenue projections, while introducing a 1.5-year break-even target. Additionally, the competition section was updated to explicitly name three major competitors and detail specific pricing and variety advantages. Visually, the deck added a comparison matrix and an infographic while reducing photos and flow diagrams.",
+    "sections_added": [],
+    "sections_removed": [
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "The problem description remained virtually identical, focusing on the long time required to match properties due to outdated/fake listings and the need to self-monitor multiple platforms.",
+      "solution": "The solution remained the same, emphasizing precise information, a rating system to prevent scams, and machine learning for auto-matching.",
+      "customer": "While A5 focused strictly on property agent companies as the beachhead, A8 expanded the target customer description to include property buyers, owners/investors, agents, and developers, while keeping agents as the initial beachhead.",
+      "market": "The total addressable market remained 221 million Baht, but A8 clarified the metrics to include 2,000,000 monthly users and specified 4,000 economic buyers (agents) rather than just describing the platform pricing context.",
+      "business_model": "The core revenue streams (subscriptions, advertising, assistant services) remained identical, but A8 removed the explicit mention of marketing channels (digital, content, offline networks).",
+      "traction": "Projections were heavily revised downward: Year 1 end users decreased from 400k to 50k, Year 1 economic buyers decreased from 10k to 9k, and Year 1 revenue dropped from 36M Baht to 3.5M Baht. Year 3 end users decreased from 2M to 200k, though Year 3 economic buyers increased from 20k to 50k, and Year 3 revenue remained at 128M Baht. A8 also added a 1.5-year break-even projection.",
+      "competition": "A5 claimed a general technological edge over three unnamed platforms, whereas A8 explicitly named competitors (LivingInsider.com, dotproperty, DDproperty) and defined its competitive edge through lower prices and higher product variety.",
+      "team": "The core team members and their roles remained identical, but A8 slightly condensed the description of their backgrounds."
+    },
+    "visual_change_summary": "The A8 deck introduced 1 comparison matrix and 1 infographic, which were absent in A5, while increasing text boxes/cards from 10 to 13. Conversely, the number of photos decreased from 5 to 3, and diagram flows decreased from 2 to 1. Both visual-heavy pages (from 4 to 5) and text-heavy pages (from 1 to 3) increased, reflecting the overall page count expansion.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction projections for Year 1 and Year 3 were significantly altered, with Year 1 revenue dropping by over 90% and Year 1 end users dropping from 400k to 50k.",
+      "Competitors were explicitly named in A8 (LivingInsider.com, dotproperty, DDproperty) whereas they were unnamed in A5."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:04.943Z"
+}

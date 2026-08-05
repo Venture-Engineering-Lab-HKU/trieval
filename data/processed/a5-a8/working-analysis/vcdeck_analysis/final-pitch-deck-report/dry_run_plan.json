@@ -1,0 +1,97 @@
+{
+  "selected_pairs": 2,
+  "unique_decks": 4,
+  "manual_rows": 47,
+  "selectedPairs": [
+    {
+      "cohort": "1",
+      "team_id": "3",
+      "team_name": "Davoy Tech",
+      "pair_status": "ready_high_confidence",
+      "run_final_analysis": "1",
+      "a5_file_title": "0-A5_003_Davoytech_081521.pdf",
+      "a8_file_title": "[x] - lin_davoy - A8_003_DavoyTech_090521.pdf",
+      "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_003_davoytech_081521_1cfzq0uzhqqc8eo9oxe-urer1uosb2gho.pdf",
+      "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lin_davoy_-_a8_003_davoytech_090521_1uxnxanbrugvbr_6uw16czsmffwstlugo.pdf",
+      "a5_page_count": "12",
+      "a8_page_count": "15",
+      "a5_match_confidence": "high",
+      "a8_match_confidence": "high",
+      "a5_validation_status": "valid_pdf",
+      "a8_validation_status": "valid_pdf",
+      "pair_note": "Ready for final Gemini A5-vs-A8 comparison.",
+      "a5_candidates": "234:valid_pdf:0-A5_003_Davoytech_081521.pdf | 69:valid_pdf:Wellfine_Tech_2021katalyst-w5.pdf | 20:valid_pdf:0-A5_011_Goconnext_081521.pdf | 20:valid_pdf:0-A5_042_TheOmelet_150821.pdf | 20:valid_pdf:0-Assignment_5_012_GSF_Robotics__AI_081521.pdf",
+      "a8_candidates": "234:valid_pdf:[x] - lin_davoy - A8_003_DavoyTech_090521.pdf | 69:valid_pdf:[x] - A8_048_Wellfine Tech_090521.pdf | 20:valid_pdf:[x] - W8_056_LukThamDai_0509.pdf | 20:valid_pdf:[x] - Adividha - A8_044_TISTEK_090521.pdf | 20:valid_pdf:[x] - Choopinij - A8_015_HIGHSKILL_090521.pdf"
+    },
+    {
+      "cohort": "1",
+      "team_id": "5",
+      "team_name": "DeepInvest",
+      "pair_status": "ready_high_confidence",
+      "run_final_analysis": "1",
+      "a5_file_title": "DeepInvest_2021katalyst-w5.pdf",
+      "a8_file_title": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+      "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/deepinvest_2021katalyst-w5_15xy_4ylzlxw-ni0lsblydh5acswgju_x.pdf",
+      "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_peth532545_-_a8_005_deepinvest_09052021_10odtzzelpefn9qjc5genzcohoyyak1iw.pdf",
+      "a5_page_count": "21",
+      "a8_page_count": "20",
+      "a5_match_confidence": "high",
+      "a8_match_confidence": "high",
+      "a5_validation_status": "valid_pdf",
+      "a8_validation_status": "valid_pdf",
+      "pair_note": "Ready for final Gemini A5-vs-A8 comparison.",
+      "a5_candidates": "200:valid_pdf:DeepInvest_2021katalyst-w5.pdf | 50:valid_pdf:0-Assignment_5_012_GSF_Robotics__AI_081521.pdf | 20:valid_pdf:0-A5_003_Davoytech_081521.pdf | 20:valid_pdf:0-A5_011_Goconnext_081521.pdf | 20:valid_pdf:0-A5_042_TheOmelet_150821.pdf",
+      "a8_candidates": "230:valid_pdf:[x] - peth532545 - A8_005_DeepInvest_09052021.pdf | 50:valid_pdf:[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf | 20:valid_pdf:[x] - W8_056_LukThamDai_0509.pdf | 20:valid_pdf:[x] - A8_048_Wellfine Tech_090521.pdf | 20:valid_pdf:[x] - Adividha - A8_044_TISTEK_090521.pdf"
+    }
+  ],
+  "decks": [
+    {
+      "key": "5a50b9f56a71b870",
+      "cohort": "1",
+      "team_id": "3",
+      "team_name": "Davoy Tech",
+      "version": "A5",
+      "file_title": "0-A5_003_Davoytech_081521.pdf",
+      "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_003_davoytech_081521_1cfzq0uzhqqc8eo9oxe-urer1uosb2gho.pdf",
+      "page_count": "12",
+      "match_confidence": "high",
+      "validation_status": "valid_pdf"
+    },
+    {
+      "key": "24f19f802034ce96",
+      "cohort": "1",
+      "team_id": "3",
+      "team_name": "Davoy Tech",
+      "version": "A8",
+      "file_title": "[x] - lin_davoy - A8_003_DavoyTech_090521.pdf",
+      "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lin_davoy_-_a8_003_davoytech_090521_1uxnxanbrugvbr_6uw16czsmffwstlugo.pdf",
+      "page_count": "15",
+      "match_confidence": "high",
+      "validation_status": "valid_pdf"
+    },
+    {
+      "key": "ff408401a04e37f9",
+      "cohort": "1",
+      "team_id": "5",
+      "team_name": "DeepInvest",
+      "version": "A5",
+      "file_title": "DeepInvest_2021katalyst-w5.pdf",
+      "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/deepinvest_2021katalyst-w5_15xy_4ylzlxw-ni0lsblydh5acswgju_x.pdf",
+      "page_count": "21",
+      "match_confidence": "high",
+      "validation_status": "valid_pdf"
+    },
+    {
+      "key": "4774e99e540a2be3",
+      "cohort": "1",
+      "team_id": "5",
+      "team_name": "DeepInvest",
+      "version": "A8",
+      "file_title": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+      "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_peth532545_-_a8_005_deepinvest_09052021_10odtzzelpefn9qjc5genzcohoyyak1iw.pdf",
+      "page_count": "20",
+      "match_confidence": "high",
+      "validation_status": "valid_pdf"
+    }
+  ]
+}

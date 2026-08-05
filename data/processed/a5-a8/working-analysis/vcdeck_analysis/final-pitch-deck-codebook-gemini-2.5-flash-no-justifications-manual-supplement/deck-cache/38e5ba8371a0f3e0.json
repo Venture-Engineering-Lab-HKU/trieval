@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21382,
+  "deck": {
+    "key": "38e5ba8371a0f3e0",
+    "cohort": "3",
+    "team_id": "54",
+    "team_name": "The KPI Plus",
+    "version": "A5",
+    "file_title": "The KPI Plu_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/the_kpi_plu_2022katalyst-w5_1gbsjnymtabz6a1lmng8wzu-iyzuehob6.pdf",
+    "page_count": "9",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "The KPI Plus",
+    "version": "A5",
+    "page_count_observed": 9,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The KPI Plus offers digital marketing and revenue solutions to help small and mid-size hotels in Thailand compete with larger brands and OTAs. They provide content marketing, advertising, and revenue management technology to drive direct bookings and increase hotel awareness. The service targets independent hotels in tourist-focused provinces, aiming to secure 5 new accounts monthly at $400 each. The company seeks $30,000 for expansion within Thailand and nearby Southeast Asian countries, focusing on building a core team to achieve break-even within six months.",
+    "section_summaries": {
+      "problem": "Thailand's economy is in decline due to Covid19, causing hotels to struggle. Direct marketing is challenging, and aggregators (OTAs) dominate, putting small and mid-size hotels at a financial disadvantage.",
+      "solution": "The KPI Plus provides digital marketing and revenue solutions, including content marketing, advertising, and hotel technology (Channel Manager, RMS). They aim to drive direct bookings via social media, reduce OTA reliance, and help SMEs compete with larger hotels for a low monthly cost.",
+      "customer": "Three customer personas are presented: Mr. Boon, a young hotel manager needing marketing results on a low budget; Mr. Bob, a retired hotel owner needing digital marketing to fill his B&B; and Ms. Bee, a busy business owner with a hotel who needs more time for family.",
+      "market": "The service is addressable to all of Thailand, with current focus on the south, and potential in other Southeast Asian countries. The Total Addressable Market (TAM) is estimated at $5,260,800 per year, targeting 1096 2-3 star independent hotels in key tourist provinces.",
+      "business_model": "The KPI Plus charges an average of $400 per month per hotel. They project acquiring 5 new accounts monthly, leading to an estimated annual revenue of $156,000 before a 5% churn rate, resulting in $148,200 net earnings per annum.",
+      "traction": "Launched in August 2021, The KPI Plus has expanded beyond Thailand's southern five provinces. They have achieved organic growth through social media, client referrals, outbound leads, and direct consumer contact, maintaining churn rates under 5%.",
+      "competition": "The KPI Plus faces direct competitors like OYO Rooms and Zuzu Hospitality, and indirect rivals such as Web Connect and Siteminder. The company differentiates itself by focusing on demand generation and yield maximization, attracting clients from rivals due to its performance-based approach and low churn.",
+      "team": "The team includes Natenapit (CEO), Isara (CMO), Pornticha (COO), Nonthicha (CRO), and Peemmarr (CTO). They utilize various technologies including Hubspot CRM, Office 365, LinkedIn Sales Navigator, and a suite of marketing and hotel management tools.",
+      "financials_ask": "The company requires approximately $30,000 to expand within Thailand and nearby countries. These funds will support a six-month development strategy, covering a team comprising a Chief Revenue Officer, Growth Head, Media Buyer Specialist, and 3-5 Business Development Managers until the team reaches break-even."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes a financial projection table detailing monthly and accumulated revenue for five hotels over a year. There is a team photo on page 9 showcasing the five core members with their titles. Pages 6 and 7 feature three customer persona cards, each with a photo, role, details, and goals for the persona.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Persona cards were counted as text_box_card_count. Pages with persona cards and the team photo were counted as visual_heavy_page_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:24.454Z"
+}

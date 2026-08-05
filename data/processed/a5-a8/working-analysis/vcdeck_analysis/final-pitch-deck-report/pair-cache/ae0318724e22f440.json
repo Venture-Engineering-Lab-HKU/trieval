@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15519,
+  "pair_key": "ae0318724e22f440",
+  "analysis": {
+    "overall_change_summary": "The Goconnext pitch deck underwent a massive expansion from A5 to A8, with the page count nearly doubling from 74 to 131 pages and the word count more than tripling from 6,200 to 22,000 words. While both decks present the 'IT HERO' platform for SME IT outsourcing in Thailand, the A8 deck shifts from a general prototype description to a highly detailed operational, geographic, and financial plan. The market focus narrowed from a broad 30% of SAM in A5 to a specific starter phase targeting 23,445 companies across 12 key provinces in A8. The traction section transitioned from describing a prototype stage to presenting concrete 10-year financial forecasts, including Year 1 and Year 5 revenue targets. Finally, the financial ask evolved from a general request for investor fundraising in A5 to a specific ask of 58 million Baht in investment capital for a 200 million Baht valuation in A8.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem description remains similar, but A8 places a stronger emphasis on operational downtime resulting from daily computer, network, and software issues that business owners lack the technical knowledge to resolve.",
+      "solution": "In A5, the solution highlights free remote support (donation-based), case-by-case on-site support, and contract packages with advanced features like IT asset control and LMS training. In A8, the solution is framed as reducing IT staff costs for SMEs by up to 75% through a network of screened and trained IT professionals.",
+      "customer": "While both decks feature the same customer personas (Peter and Susan), A8 adds specific geographic and scale parameters, targeting small and medium-sized businesses in capital and industrial areas with 10 to 300 computers.",
+      "market": "A5 estimates TAM at 3,042,670 SMEs (54.7 billion Baht/year) and SOM at 30% of SAM (27,393 SMEs). A8 refines the TAM to over 54 billion Baht/year based on 304,267 SMEs using IT, and introduces a starter phase targeting 23,445 companies in 12 key provinces representing a 1 billion Baht market opportunity.",
+      "business_model": "The core revenue streams remain largely identical, though A8 focuses on the primary streams (service contracts, case-by-case fees, subscription services, IT project solutions, and creative development) and groups minor streams like partner commissions and donations together, omitting the specific minor percentages detailed in A5.",
+      "traction": "A5 describes the project as being in the prototype stage with existing capacity serving 40 companies. A8 shifts entirely to a detailed financial forecast, projecting revenue growth from 33.6 million Baht in Year 1 to 254.4 million Baht in Year 5, aiming for 1 billion Baht in Year 10.",
+      "competition": "Both decks note there are no direct platform competitors in Thailand and list similar indirect competitors. However, A8 adds a specific strategic plan to form alliances with these indirect players.",
+      "team": "The core leadership team remains the same across both decks, but A8 explicitly highlights that the parent company Goconnext has over 10 years of experience in IT outsourcing.",
+      "financials_ask": "A5 mentions a projected 6-year payback period and a general request for investor fundraising. A8 specifies a concrete ask of 58 million Baht in investment capital (CAPEX) for platform development (23%), marketing/sales (21%), and operations over 2 years, setting the company valuation at 200 million Baht and offering up to 30% equity."
+    },
+    "visual_change_summary": "The visual presentation in A8 saw a massive increase in text box cards (from 35 to 83) and diagram flows (from 11 to 27), alongside a doubling of photos (from 10 to 20). Conversely, the number of infographics dropped significantly from 8 in A5 to 2 in A8, and data tables decreased slightly from 15 to 12. The deck also introduced 2 comparison matrices in A8 where there were none in A5, while maintaining a high volume of screenshots (95 in A8 vs 98 in A5).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of page count and word count",
+      "Transition from general fundraising request to specific equity and valuation terms",
+      "Shift from prototype traction to detailed financial forecasting"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:52.264Z"
+}

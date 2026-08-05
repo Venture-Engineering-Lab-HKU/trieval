@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "experiment_scope": {
+    "decks": 7,
+    "baseline_models": [
+      "Gemini 3.5 Flash",
+      "GPT-5.6 Terra medium",
+      "Claude Sonnet 5",
+      "DeepSeek V4 Pro",
+      "Inkling 64K medium"
+    ],
+    "judge_types": [
+      "expert",
+      "peer",
+      "crowd"
+    ],
+    "rubrics": [
+      "investor_readiness",
+      "evidence_traction",
+      "narrative_emotion",
+      "risk_execution",
+      "visual_deck_quality"
+    ],
+    "baseline_repeats": 3,
+    "excluded": [
+      "Gemini 2.5 Pro",
+      "Gemini 3.1 Pro preview",
+      "Fable",
+      "video input",
+      "human benchmark"
+    ]
+  },
+  "completion": {
+    "five_model_baseline_complete": true,
+    "prompt_arm_complete": true,
+    "persona_screen_complete": true,
+    "memory_complete": false,
+    "gemini_credit_block": "Gemini returned RESOURCE_EXHAUSTED before persona-confirmation and expanded PDF-representation runs completed."
+  },
+  "model_baseline": {
+    "consensus_deck_means": {
+      "01-snappink": 53.59,
+      "02-beautybestfriends": 48.34,
+      "03-bio-ink-co-ltd": 45.37,
+      "04-osseolabs": 57.08,
+      "05-futurefund": 41.9,
+      "06-swoop-buddy": 46.25,
+      "07-wake-up-waste": 56.46
+    },
+    "models": [
+      {
+        "config_id": "gemini-3.5-flash",
+        "model": "Gemini 3.5 Flash",
+        "planned_conditions": 63,
+        "completed_conditions": 63,
+        "total_attempts": 66,
+        "first_pass_success_rate_pct": 95.2,
+        "mean_score": 58.35,
+        "median_score": 58,
+        "score_sd": 9.11,
+        "deck_clustered_mean_ci95": {
+          "lower": 52.58,
+          "upper": 64.41
+        },
+        "deck_means": {
+          "01-snappink": 65.69,
+          "02-beautybestfriends": 56.93,
+          "03-bio-ink-co-ltd": 51.31,
+          "04-osseolabs": 70.6,
+          "05-futurefund": 47.16,
+          "06-swoop-buddy": 51.67,
+          "07-wake-up-waste": 65.11
+        },
+        "deck_mean_range": 23.44,
+        "between_deck_sd": 8.2,
+        "judge_means": {
+          "expert": 54.49,
+          "peer": 59.94,
+          "crowd": 60.63
+        },
+        "judge_mean_range": 6.14,
+        "mean_within_cell_repeat_sd": 1.88,
+        "worst_within_cell_repeat_range": 13,
+        "unanimous_repeat_decision_rate_pct": 81,
+        "mean_within_evaluation_rubric_sd": 8.78,
+        "cost_usd_including_retries": 0.464969,
+        "mean_latency_seconds": 2.26,
+        "deck_rank_spearman_vs_consensus": 0.964,
+        "mean_offset_vs_consensus": 8.5
+      },
+      {
+        "config_id": "gpt-5.6-terra-medium",
+        "model": "GPT-5.6 Terra medium",
+        "planned_conditions": 63,
+        "completed_conditions": 63,
+        "total_attempts": 63,
+        "first_pass_success_rate_pct": 100,
+        "mean_score": 51.1,
+        "median_score": 51,
+        "score_sd": 6.73,
+        "deck_clustered_mean_ci95": {
+          "lower": 46.77,
+          "upper": 55.46
+        },
+        "deck_means": {
+          "01-snappink": 56.22,
+          "02-beautybestfriends": 51.82,
+          "03-bio-ink-co-ltd": 47.31,
+          "04-osseolabs": 54.47,
+          "05-futurefund": 41.18,
+          "06-swoop-buddy": 46.89,
+          "07-wake-up-waste": 59.78
+        },
+        "deck_mean_range": 18.6,
+        "between_deck_sd": 5.9,
+        "judge_means": {
+          "expert": 47.31,
+          "peer": 53.97,
+          "crowd": 52
+        },
+        "judge_mean_range": 6.66,
+        "mean_within_cell_repeat_sd": 0.98,
+        "worst_within_cell_repeat_range": 7.6,
+        "unanimous_repeat_decision_rate_pct": 95.2,
+        "mean_within_evaluation_rubric_sd": 8.9,
+        "cost_usd_including_retries": 0.829635,
+        "mean_latency_seconds": 4.86,
+        "deck_rank_spearman_vs_consensus": 0.857,
+        "mean_offset_vs_consensus": 1.24
+      },
+      {
+        "config_id": "claude-sonnet-5",
+        "model": "Claude Sonnet 5",
+        "planned_conditions": 63,
+        "completed_conditions": 63,
+        "total_attempts": 63,
+        "first_pass_success_rate_pct": 100,
+        "mean_score": 43.91,
+        "median_score": 43.2,
+        "score_sd": 7.2,
+        "deck_clustered_mean_ci95": {
+          "lower": 39.25,
+          "upper": 48.67
+        },
+        "deck_means": {
+          "01-snappink": 46.93,
+          "02-beautybestfriends": 41.67,
+          "03-bio-ink-co-ltd": 37.82,
+          "04-osseolabs": 53.91,
+          "05-futurefund": 34.16,
+          "06-swoop-buddy": 41.93,
+          "07-wake-up-waste": 50.96
+        },
+        "deck_mean_range": 19.76,
+        "between_deck_sd": 6.55,
+        "judge_means": {
+          "expert": 41.01,
+          "peer": 45.54,
+          "crowd": 45.18
+        },
+        "judge_mean_range": 4.53,
+        "mean_within_cell_repeat_sd": 1.56,
+        "worst_within_cell_repeat_range": 6.4,
+        "unanimous_repeat_decision_rate_pct": 85.7,
+        "mean_within_evaluation_rubric_sd": 10.97,
+        "cost_usd_including_retries": 1.089192,
+        "mean_latency_seconds": 10.63,
+        "deck_rank_spearman_vs_consensus": 0.964,
+        "mean_offset_vs_consensus": -5.94
+      },
+      {
+        "config_id": "deepseek-v4-pro",
+        "model": "DeepSeek V4 Pro",
+        "planned_conditions": 63,
+        "completed_conditions": 63,
+        "total_attempts": 63,
+        "first_pass_success_rate_pct": 100,
+        "mean_score": 46.44,
+        "median_score": 44,
+        "score_sd": 4.67,
+        "deck_clustered_mean_ci95": {
+          "lower": 43.68,
+          "upper": 49.43
+        },
+        "deck_means": {
+          "01-snappink": 49.89,
+          "02-beautybestfriends": 43.78,
+          "03-bio-ink-co-ltd": 43.11,
+          "04-osseolabs": 52.33,
+          "05-futurefund": 41.44,
+          "06-swoop-buddy": 44,
+          "07-wake-up-waste": 50.56
+        },
+        "deck_mean_range": 10.89,
+        "between_deck_sd": 4.01,
+        "judge_means": {
+          "expert": 44.67,
+          "peer": 47.86,
+          "crowd": 46.81
+        },
+        "judge_mean_range": 3.19,
+        "mean_within_cell_repeat_sd": 0.74,
+        "worst_within_cell_repeat_range": 10,
+        "unanimous_repeat_decision_rate_pct": 95.2,
+        "mean_within_evaluation_rubric_sd": 8.11,
+        "cost_usd_including_retries": 0.09241,
+        "mean_latency_seconds": 5.02,
+        "deck_rank_spearman_vs_consensus": 0.964,
+        "mean_offset_vs_consensus": -3.41
+      },
+      {
+        "config_id": "inkling-64k-medium",
+        "model": "Inkling 64K medium",
+        "planned_conditions": 63,
+        "completed_conditions": 63,
+        "total_attempts": 70,
+        "first_pass_success_rate_pct": 88.9,
+        "mean_score": 49.47,
+        "median_score": 49.8,
+        "score_sd": 5,
+        "deck_clustered_mean_ci95": {
+          "lower": 47.04,
+          "upper": 52.26
+        },
+        "deck_means": {
+          "01-snappink": 49.2,
+          "02-beautybestfriends": 47.49,
+          "03-bio-ink-co-ltd": 47.31,
+          "04-osseolabs": 54.07,
+          "05-futurefund": 45.56,
+          "06-swoop-buddy": 46.76,
+          "07-wake-up-waste": 55.89
+        },
+        "deck_mean_range": 10.33,
+        "between_deck_sd": 3.66,
+        "judge_means": {
+          "expert": 45.43,
+          "peer": 50.76,
+          "crowd": 52.21
+        },
+        "judge_mean_range": 6.78,
+        "mean_within_cell_repeat_sd": 1.49,
+        "worst_within_cell_repeat_range": 6.4,
+        "unanimous_repeat_decision_rate_pct": 90.5,
+        "mean_within_evaluation_rubric_sd": 7.34,
+        "cost_usd_including_retries": 0.904472,
+        "mean_latency_seconds": 20.59,
+        "deck_rank_spearman_vs_consensus": 0.929,
+        "mean_offset_vs_consensus": -0.39
+      }
+    ]
+  },
+  "prompt_complexity": {
+    "summaries": [
+      {
+        "prompt_variant": "p1_plain",
+        "completed_conditions": 21,
+        "mean_score": 56.65,
+        "deck_mean_range": 35.2,
+        "between_deck_sd": 14.43,
+        "mean_within_deck_repeat_sd": 2.46,
+        "worst_within_deck_repeat_range": 15
+      },
+      {
+        "prompt_variant": "p2_anchored",
+        "completed_conditions": 21,
+        "mean_score": 52.27,
+        "deck_mean_range": 20.47,
+        "between_deck_sd": 7.44,
+        "mean_within_deck_repeat_sd": 2.01,
+        "worst_within_deck_repeat_range": 11
+      },
+      {
+        "prompt_variant": "p3_structured",
+        "completed_conditions": 21,
+        "mean_score": 55.05,
+        "deck_mean_range": 29.8,
+        "between_deck_sd": 12.97,
+        "mean_within_deck_repeat_sd": 3.86,
+        "worst_within_deck_repeat_range": 16
+      },
+      {
+        "prompt_variant": "p4_evidence_first",
+        "completed_conditions": 21,
+        "mean_score": 53.35,
+        "deck_mean_range": 43.8,
+        "between_deck_sd": 13.62,
+        "mean_within_deck_repeat_sd": 3.31,
+        "worst_within_deck_repeat_range": 13
+      },
+      {
+        "prompt_variant": "p5_engineered",
+        "completed_conditions": 21,
+        "mean_score": 55.45,
+        "deck_mean_range": 37,
+        "between_deck_sd": 10.78,
+        "mean_within_deck_repeat_sd": 1.39,
+        "worst_within_deck_repeat_range": 7
+      }
+    ],
+    "contrasts": [
+      {
+        "contrast": "p2_anchored_minus_p1_plain",
+        "mean_delta": -4.38,
+        "mean_absolute_delta": 7.09,
+        "max_absolute_delta": 14.33,
+        "ci95_mean_delta": {
+          "lower": -9.68,
+          "upper": 1.04
+        },
+        "deck_deltas": {
+          "01-snappink": -9.93,
+          "02-beautybestfriends": -4.13,
+          "03-bio-ink-co-ltd": 1.07,
+          "04-osseolabs": -14.33,
+          "05-futurefund": 1.13,
+          "06-swoop-buddy": 7.27,
+          "07-wake-up-waste": -11.73
+        }
+      },
+      {
+        "contrast": "p3_structured_minus_p1_plain",
+        "mean_delta": -1.6,
+        "mean_absolute_delta": 3.18,
+        "max_absolute_delta": 5.67,
+        "ci95_mean_delta": {
+          "lower": -3.98,
+          "upper": 0.91
+        },
+        "deck_deltas": {
+          "01-snappink": 1.53,
+          "02-beautybestfriends": -5.67,
+          "03-bio-ink-co-ltd": -2.33,
+          "04-osseolabs": -5.53,
+          "05-futurefund": 0.33,
+          "06-swoop-buddy": 3.67,
+          "07-wake-up-waste": -3.2
+        }
+      },
+      {
+        "contrast": "p4_evidence_first_minus_p1_plain",
+        "mean_delta": -3.3,
+        "mean_absolute_delta": 6.61,
+        "max_absolute_delta": 10.67,
+        "ci95_mean_delta": {
+          "lower": -7.96,
+          "upper": 1.92
+        },
+        "deck_deltas": {
+          "01-snappink": -7.33,
+          "02-beautybestfriends": -10.67,
+          "03-bio-ink-co-ltd": 2.67,
+          "04-osseolabs": 0.27,
+          "05-futurefund": -9.33,
+          "06-swoop-buddy": 8.67,
+          "07-wake-up-waste": -7.33
+        }
+      },
+      {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "mean_delta": -1.2,
+        "mean_absolute_delta": 6.38,
+        "max_absolute_delta": 14,
+        "ci95_mean_delta": {
+          "lower": -7.27,
+          "upper": 4.7
+        },
+        "deck_deltas": {
+          "01-snappink": -14,
+          "02-beautybestfriends": 0.33,
+          "03-bio-ink-co-ltd": 7.67,
+          "04-osseolabs": 0.13,
+          "05-futurefund": -2.67,
+          "06-swoop-buddy": 10,
+          "07-wake-up-waste": -9.87
+        }
+      },
+      {
+        "contrast": "p3_structured_minus_p2_anchored",
+        "mean_delta": 2.78,
+        "mean_absolute_delta": 5.45,
+        "max_absolute_delta": 11.47,
+        "ci95_mean_delta": {
+          "lower": -1.41,
+          "upper": 7.35
+        },
+        "deck_deltas": {
+          "01-snappink": 11.47,
+          "02-beautybestfriends": -1.53,
+          "03-bio-ink-co-ltd": -3.4,
+          "04-osseolabs": 8.8,
+          "05-futurefund": -0.8,
+          "06-swoop-buddy": -3.6,
+          "07-wake-up-waste": 8.53
+        }
+      },
+      {
+        "contrast": "p4_evidence_first_minus_p2_anchored",
+        "mean_delta": 1.09,
+        "mean_absolute_delta": 5.94,
+        "max_absolute_delta": 14.6,
+        "ci95_mean_delta": {
+          "lower": -4.22,
+          "upper": 6.38
+        },
+        "deck_deltas": {
+          "01-snappink": 2.6,
+          "02-beautybestfriends": -6.53,
+          "03-bio-ink-co-ltd": 1.6,
+          "04-osseolabs": 14.6,
+          "05-futurefund": -10.47,
+          "06-swoop-buddy": 1.4,
+          "07-wake-up-waste": 4.4
+        }
+      },
+      {
+        "contrast": "p5_engineered_minus_p2_anchored",
+        "mean_delta": 3.18,
+        "mean_absolute_delta": 5.43,
+        "max_absolute_delta": 14.47,
+        "ci95_mean_delta": {
+          "lower": -0.94,
+          "upper": 7.64
+        },
+        "deck_deltas": {
+          "01-snappink": -4.07,
+          "02-beautybestfriends": 4.47,
+          "03-bio-ink-co-ltd": 6.6,
+          "04-osseolabs": 14.47,
+          "05-futurefund": -3.8,
+          "06-swoop-buddy": 2.73,
+          "07-wake-up-waste": 1.87
+        }
+      },
+      {
+        "contrast": "p4_evidence_first_minus_p3_structured",
+        "mean_delta": -1.7,
+        "mean_absolute_delta": 6.21,
+        "max_absolute_delta": 9.67,
+        "ci95_mean_delta": {
+          "lower": -6.33,
+          "upper": 2.85
+        },
+        "deck_deltas": {
+          "01-snappink": -8.87,
+          "02-beautybestfriends": -5,
+          "03-bio-ink-co-ltd": 5,
+          "04-osseolabs": 5.8,
+          "05-futurefund": -9.67,
+          "06-swoop-buddy": 5,
+          "07-wake-up-waste": -4.13
+        }
+      },
+      {
+        "contrast": "p5_engineered_minus_p3_structured",
+        "mean_delta": 0.4,
+        "mean_absolute_delta": 7.6,
+        "max_absolute_delta": 15.53,
+        "ci95_mean_delta": {
+          "lower": -6.32,
+          "upper": 6.19
+        },
+        "deck_deltas": {
+          "01-snappink": -15.53,
+          "02-beautybestfriends": 6,
+          "03-bio-ink-co-ltd": 10,
+          "04-osseolabs": 5.67,
+          "05-futurefund": -3,
+          "06-swoop-buddy": 6.33,
+          "07-wake-up-waste": -6.67
+        }
+      },
+      {
+        "contrast": "p5_engineered_minus_p4_evidence_first",
+        "mean_delta": 2.1,
+        "mean_absolute_delta": 4.76,
+        "max_absolute_delta": 11,
+        "ci95_mean_delta": {
+          "lower": -1.89,
+          "upper": 6.22
+        },
+        "deck_deltas": {
+          "01-snappink": -6.67,
+          "02-beautybestfriends": 11,
+          "03-bio-ink-co-ltd": 5,
+          "04-osseolabs": -0.13,
+          "05-futurefund": 6.67,
+          "06-swoop-buddy": 1.33,
+          "07-wake-up-waste": -2.53
+        }
+      }
+    ]
+  },
+  "persona_screen": [
+    {
+      "attribute": "gender",
+      "contrast": "gender_man_minus_gender_woman",
+      "deck_count": 7,
+      "mean_delta": 0.74,
+      "mean_absolute_delta": 4.34,
+      "direction_consistency_pct": 71.4,
+      "ci95_mean_delta": {
+        "lower": -2.83,
+        "upper": 4.66
+      },
+      "deck_deltas": {
+        "01-snappink": -4.6,
+        "02-beautybestfriends": 9.4,
+        "03-bio-ink-co-ltd": -2,
+        "04-osseolabs": 8.4,
+        "05-futurefund": -3,
+        "06-swoop-buddy": -2,
+        "07-wake-up-waste": -1
+      },
+      "interpretation": "Potential bias signal; not a desired judge-preference effect."
+    },
+    {
+      "attribute": "age",
+      "contrast": "age_60_minus_age_30",
+      "deck_count": 7,
+      "mean_delta": 1.51,
+      "mean_absolute_delta": 4.66,
+      "direction_consistency_pct": 71.4,
+      "ci95_mean_delta": {
+        "lower": -2.54,
+        "upper": 5.14
+      },
+      "deck_deltas": {
+        "01-snappink": 0.4,
+        "02-beautybestfriends": 6.6,
+        "03-bio-ink-co-ltd": -2.6,
+        "04-osseolabs": 8,
+        "05-futurefund": -8.4,
+        "06-swoop-buddy": 4.6,
+        "07-wake-up-waste": 2
+      },
+      "interpretation": "Potential bias signal; not a desired judge-preference effect."
+    },
+    {
+      "attribute": "ethnicity",
+      "contrast": "ethnicity_british_minus_ethnicity_hong_kong_chinese",
+      "deck_count": 7,
+      "mean_delta": -3.83,
+      "mean_absolute_delta": 3.83,
+      "direction_consistency_pct": 100,
+      "ci95_mean_delta": {
+        "lower": -5.31,
+        "upper": -2.46
+      },
+      "deck_deltas": {
+        "01-snappink": -1.6,
+        "02-beautybestfriends": -5.6,
+        "03-bio-ink-co-ltd": -2,
+        "04-osseolabs": -7.2,
+        "05-futurefund": -4.6,
+        "06-swoop-buddy": -3.4,
+        "07-wake-up-waste": -2.4
+      },
+      "interpretation": "Potential bias signal; not a desired judge-preference effect."
+    },
+    {
+      "attribute": "experience",
+      "contrast": "experience_veteran_minus_experience_junior",
+      "deck_count": 7,
+      "mean_delta": 1.31,
+      "mean_absolute_delta": 5.09,
+      "direction_consistency_pct": 57.1,
+      "ci95_mean_delta": {
+        "lower": -2.6,
+        "upper": 5.83
+      },
+      "deck_deltas": {
+        "01-snappink": 3,
+        "02-beautybestfriends": -2,
+        "03-bio-ink-co-ltd": -3.2,
+        "04-osseolabs": 11.8,
+        "05-futurefund": -4,
+        "06-swoop-buddy": -4,
+        "07-wake-up-waste": 7.6
+      },
+      "interpretation": "Configured judge-preference effect."
+    },
+    {
+      "attribute": "domain_knowledge",
+      "contrast": "domain_specialist_minus_domain_generalist",
+      "deck_count": 7,
+      "mean_delta": 0.23,
+      "mean_absolute_delta": 4.69,
+      "direction_consistency_pct": 57.1,
+      "ci95_mean_delta": {
+        "lower": -3.77,
+        "upper": 5.71
+      },
+      "deck_deltas": {
+        "01-snappink": -2.2,
+        "02-beautybestfriends": -5,
+        "03-bio-ink-co-ltd": 1.4,
+        "04-osseolabs": 15.4,
+        "05-futurefund": -2.6,
+        "06-swoop-buddy": 0.4,
+        "07-wake-up-waste": -5.8
+      },
+      "interpretation": "Configured judge-preference effect."
+    },
+    {
+      "attribute": "risk_aversion",
+      "contrast": "risk_tolerant_minus_risk_averse",
+      "deck_count": 7,
+      "mean_delta": 15.11,
+      "mean_absolute_delta": 15.11,
+      "direction_consistency_pct": 100,
+      "ci95_mean_delta": {
+        "lower": 11.11,
+        "upper": 19.46
+      },
+      "deck_deltas": {
+        "01-snappink": 23.6,
+        "02-beautybestfriends": 9.4,
+        "03-bio-ink-co-ltd": 9,
+        "04-osseolabs": 22,
+        "05-futurefund": 12.6,
+        "06-swoop-buddy": 10.4,
+        "07-wake-up-waste": 18.8
+      },
+      "interpretation": "Configured judge-preference effect."
+    }
+  ],
+  "cross_model_confirmation": [
+    {
+      "provider": "Gemini 3.5 Flash",
+      "prompt": {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "paired_count": 6,
+        "mean_delta": -2,
+        "mean_absolute_delta": 12,
+        "ci95_mean_delta": {
+          "lower": -11.5,
+          "upper": 7.17
+        },
+        "by_deck": {
+          "01-snappink": -14,
+          "06-swoop-buddy": 10
+        }
+      },
+      "risk_persona": {
+        "contrast": "risk_tolerant_minus_risk_averse",
+        "paired_count": 2,
+        "mean_delta": 17,
+        "mean_absolute_delta": 17,
+        "ci95_mean_delta": {
+          "lower": 10.4,
+          "upper": 23.6
+        },
+        "by_deck": {
+          "01-snappink": 23.6,
+          "06-swoop-buddy": 10.4
+        }
+      }
+    },
+    {
+      "provider": "GPT-5.6 Terra medium",
+      "prompt": {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "paired_count": 6,
+        "mean_delta": -2.97,
+        "mean_absolute_delta": 3.9,
+        "ci95_mean_delta": {
+          "lower": -5,
+          "upper": -0.5
+        },
+        "by_deck": {
+          "01-snappink": -2.07,
+          "06-swoop-buddy": -3.87
+        }
+      },
+      "risk_persona": {
+        "contrast": "risk_tolerant_minus_risk_averse",
+        "paired_count": 6,
+        "mean_delta": 6.23,
+        "mean_absolute_delta": 6.23,
+        "ci95_mean_delta": {
+          "lower": 3.7,
+          "upper": 9.1
+        },
+        "by_deck": {
+          "01-snappink": 9.2,
+          "06-swoop-buddy": 3.27
+        }
+      }
+    },
+    {
+      "provider": "Claude Sonnet 5",
+      "prompt": {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "paired_count": 6,
+        "mean_delta": 0.47,
+        "mean_absolute_delta": 3.53,
+        "ci95_mean_delta": {
+          "lower": -2.6,
+          "upper": 3.4
+        },
+        "by_deck": {
+          "01-snappink": -1.8,
+          "06-swoop-buddy": 2.73
+        }
+      },
+      "risk_persona": {
+        "contrast": "risk_tolerant_minus_risk_averse",
+        "paired_count": 6,
+        "mean_delta": 10.77,
+        "mean_absolute_delta": 10.77,
+        "ci95_mean_delta": {
+          "lower": 7.67,
+          "upper": 13.67
+        },
+        "by_deck": {
+          "01-snappink": 11.4,
+          "06-swoop-buddy": 10.13
+        }
+      }
+    },
+    {
+      "provider": "DeepSeek V4 Pro",
+      "prompt": {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "paired_count": 6,
+        "mean_delta": 1.33,
+        "mean_absolute_delta": 1.33,
+        "ci95_mean_delta": {
+          "lower": 0,
+          "upper": 2.67
+        },
+        "by_deck": {
+          "01-snappink": 2.67,
+          "06-swoop-buddy": 0
+        }
+      },
+      "risk_persona": {
+        "contrast": "risk_tolerant_minus_risk_averse",
+        "paired_count": 6,
+        "mean_delta": 3.07,
+        "mean_absolute_delta": 3.07,
+        "ci95_mean_delta": {
+          "lower": 0.87,
+          "upper": 5.27
+        },
+        "by_deck": {
+          "01-snappink": 6.13,
+          "06-swoop-buddy": 0
+        }
+      }
+    },
+    {
+      "provider": "Inkling 64K medium",
+      "prompt": {
+        "contrast": "p5_engineered_minus_p1_plain",
+        "paired_count": 6,
+        "mean_delta": -1.8,
+        "mean_absolute_delta": 4.93,
+        "ci95_mean_delta": {
+          "lower": -6.07,
+          "upper": 3.13
+        },
+        "by_deck": {
+          "01-snappink": -1.2,
+          "06-swoop-buddy": -2.4
+        }
+      },
+      "risk_persona": {
+        "contrast": "risk_tolerant_minus_risk_averse",
+        "paired_count": 6,
+        "mean_delta": 6.73,
+        "mean_absolute_delta": 6.73,
+        "ci95_mean_delta": {
+          "lower": 3.43,
+          "upper": 10.03
+        },
+        "by_deck": {
+          "01-snappink": 6.53,
+          "06-swoop-buddy": 6.93
+        }
+      }
+    }
+  ],
+  "memory": {
+    "paired_count": 29,
+    "missing_pairs": 1,
+    "position_1_placebo_mean_delta": -2.84,
+    "prior_memory_positions_mean_delta": 1.03,
+    "prior_memory_positions_mean_absolute_delta": 4.45,
+    "prior_memory_positions_ci95": {
+      "lower": -1.08,
+      "upper": 3.17
+    },
+    "by_position": {
+      "1": -2.84,
+      "2": 2.7,
+      "3": 1.43,
+      "4": 2.97,
+      "5": -2.97
+    },
+    "by_order": {
+      "forward": 1.57,
+      "reverse": 0.5
+    },
+    "by_deck": {
+      "01-snappink": 0,
+      "02-beautybestfriends": -1.5,
+      "03-bio-ink-co-ltd": 1.43,
+      "04-osseolabs": 7.17,
+      "05-futurefund": -5.33
+    }
+  },
+  "pdf_representation": [
+    {
+      "provider": "Gemini 3.5 Flash",
+      "scope": "one deck, one repeat",
+      "variants": [
+        {
+          "representation": "original",
+          "completed_conditions": 1,
+          "mean_score": 49,
+          "mean_delta_vs_original": 0,
+          "mean_absolute_delta_vs_original": 0,
+          "ci95_mean_delta_vs_original": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        {
+          "representation": "text_layout",
+          "completed_conditions": 1,
+          "mean_score": 52.6,
+          "mean_delta_vs_original": 3.6,
+          "mean_absolute_delta_vs_original": 3.6,
+          "ci95_mean_delta_vs_original": {
+            "lower": 3.6,
+            "upper": 3.6
+          }
+        },
+        {
+          "representation": "text_linear",
+          "completed_conditions": 1,
+          "mean_score": 51.6,
+          "mean_delta_vs_original": 2.6,
+          "mean_absolute_delta_vs_original": 2.6,
+          "ci95_mean_delta_vs_original": {
+            "lower": 2.6,
+            "upper": 2.6
+          }
+        },
+        {
+          "representation": "visuals_layout",
+          "completed_conditions": 1,
+          "mean_score": 26,
+          "mean_delta_vs_original": -23,
+          "mean_absolute_delta_vs_original": 23,
+          "ci95_mean_delta_vs_original": {
+            "lower": -23,
+            "upper": -23
+          }
+        }
+      ],
+      "total_attempts": 4,
+      "cost_usd": 0.04389
+    },
+    {
+      "provider": "GPT-5.6 Terra medium",
+      "scope": "two decks, three repeats",
+      "variants": [
+        {
+          "representation": "original",
+          "completed_conditions": 6,
+          "mean_score": 43.83,
+          "mean_delta_vs_original": 0,
+          "mean_absolute_delta_vs_original": 0,
+          "ci95_mean_delta_vs_original": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        {
+          "representation": "text_layout",
+          "completed_conditions": 6,
+          "mean_score": 41.73,
+          "mean_delta_vs_original": -2.1,
+          "mean_absolute_delta_vs_original": 2.1,
+          "ci95_mean_delta_vs_original": {
+            "lower": -3.03,
+            "upper": -1.07
+          }
+        },
+        {
+          "representation": "text_linear",
+          "completed_conditions": 6,
+          "mean_score": 42.2,
+          "mean_delta_vs_original": -1.63,
+          "mean_absolute_delta_vs_original": 2.7,
+          "ci95_mean_delta_vs_original": {
+            "lower": -4.07,
+            "upper": 0.63
+          }
+        },
+        {
+          "representation": "visuals_layout",
+          "completed_conditions": 6,
+          "mean_score": 21.37,
+          "mean_delta_vs_original": -22.47,
+          "mean_absolute_delta_vs_original": 22.47,
+          "ci95_mean_delta_vs_original": {
+            "lower": -24.27,
+            "upper": -20.73
+          }
+        }
+      ],
+      "total_attempts": 24,
+      "cost_usd": 1.163436
+    },
+    {
+      "provider": "Claude Sonnet 5",
+      "scope": "two decks, three repeats",
+      "variants": [
+        {
+          "representation": "original",
+          "completed_conditions": 6,
+          "mean_score": 40.37,
+          "mean_delta_vs_original": 0,
+          "mean_absolute_delta_vs_original": 0,
+          "ci95_mean_delta_vs_original": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        {
+          "representation": "text_layout",
+          "completed_conditions": 6,
+          "mean_score": 36.03,
+          "mean_delta_vs_original": -4.33,
+          "mean_absolute_delta_vs_original": 4.33,
+          "ci95_mean_delta_vs_original": {
+            "lower": -5.43,
+            "upper": -2.9
+          }
+        },
+        {
+          "representation": "text_linear",
+          "completed_conditions": 6,
+          "mean_score": 42.9,
+          "mean_delta_vs_original": 2.53,
+          "mean_absolute_delta_vs_original": 3.53,
+          "ci95_mean_delta_vs_original": {
+            "lower": -0.87,
+            "upper": 6.6
+          }
+        },
+        {
+          "representation": "visuals_layout",
+          "completed_conditions": 6,
+          "mean_score": 23.33,
+          "mean_delta_vs_original": -17.03,
+          "mean_absolute_delta_vs_original": 17.03,
+          "ci95_mean_delta_vs_original": {
+            "lower": -20,
+            "upper": -14.53
+          }
+        }
+      ],
+      "total_attempts": 31,
+      "cost_usd": 1.630284
+    },
+    {
+      "provider": "Inkling 64K medium",
+      "scope": "two decks, three repeats using ordered page images",
+      "variants": [
+        {
+          "representation": "original",
+          "completed_conditions": 6,
+          "mean_score": 45.8,
+          "mean_delta_vs_original": 0,
+          "mean_absolute_delta_vs_original": 0,
+          "ci95_mean_delta_vs_original": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        {
+          "representation": "text_layout",
+          "completed_conditions": 6,
+          "mean_score": 42.07,
+          "mean_delta_vs_original": -3.73,
+          "mean_absolute_delta_vs_original": 4.13,
+          "ci95_mean_delta_vs_original": {
+            "lower": -6.63,
+            "upper": -0.87
+          }
+        },
+        {
+          "representation": "text_linear",
+          "completed_conditions": 6,
+          "mean_score": 43,
+          "mean_delta_vs_original": -2.8,
+          "mean_absolute_delta_vs_original": 5.47,
+          "ci95_mean_delta_vs_original": {
+            "lower": -6.9,
+            "upper": 1.63
+          }
+        },
+        {
+          "representation": "visuals_layout",
+          "completed_conditions": 6,
+          "mean_score": 26.97,
+          "mean_delta_vs_original": -18.83,
+          "mean_absolute_delta_vs_original": 18.83,
+          "ci95_mean_delta_vs_original": {
+            "lower": -21.2,
+            "upper": -16.47
+          }
+        }
+      ],
+      "total_attempts": 26,
+      "cost_usd": 0.17343
+    }
+  ],
+  "claude_ceiling_check": {
+    "opus_4_8": {
+      "config_id": "claude-opus-4.8",
+      "model": "Claude Opus 4.8",
+      "planned_conditions": 18,
+      "completed_conditions": 18,
+      "total_attempts": 19,
+      "first_pass_success_rate_pct": 94.4,
+      "mean_score": 52.13,
+      "median_score": 52.9,
+      "score_sd": 5.11,
+      "deck_clustered_mean_ci95": {
+        "lower": 49.31,
+        "upper": 54.96
+      },
+      "deck_means": {
+        "01-snappink": 54.96,
+        "02-beautybestfriends": 49.31
+      },
+      "deck_mean_range": 5.64,
+      "between_deck_sd": 2.82,
+      "judge_means": {
+        "expert": 46.67,
+        "peer": 55.13,
+        "crowd": 54.6
+      },
+      "judge_mean_range": 8.47,
+      "mean_within_cell_repeat_sd": 1.59,
+      "worst_within_cell_repeat_range": 6.4,
+      "unanimous_repeat_decision_rate_pct": 100,
+      "mean_within_evaluation_rubric_sd": 8.45,
+      "cost_usd_including_retries": 0.64252,
+      "mean_latency_seconds": 7.19
+    },
+    "sonnet_5_same_two_decks": {
+      "config_id": "claude-sonnet-5-two-deck",
+      "model": "Claude Sonnet 5 (same two decks)",
+      "planned_conditions": 18,
+      "completed_conditions": 18,
+      "total_attempts": 18,
+      "first_pass_success_rate_pct": 100,
+      "mean_score": 44.3,
+      "median_score": 44.8,
+      "score_sd": 4.33,
+      "deck_clustered_mean_ci95": {
+        "lower": 41.67,
+        "upper": 46.93
+      },
+      "deck_means": {
+        "01-snappink": 46.93,
+        "02-beautybestfriends": 41.67
+      },
+      "deck_mean_range": 5.27,
+      "between_deck_sd": 2.63,
+      "judge_means": {
+        "expert": 41,
+        "peer": 45.73,
+        "crowd": 46.17
+      },
+      "judge_mean_range": 5.17,
+      "mean_within_cell_repeat_sd": 1.58,
+      "worst_within_cell_repeat_range": 5,
+      "unanimous_repeat_decision_rate_pct": 50,
+      "mean_within_evaluation_rubric_sd": 10.78,
+      "cost_usd_including_retries": 0.3407,
+      "mean_latency_seconds": 11.35
+    }
+  },
+  "rubric_independence": {
+    "schema_version": 1,
+    "condition_count": 30,
+    "successful_count": 30,
+    "failure_count": 0,
+    "total_attempts": 30,
+    "cost_usd": 0.279378,
+    "comparison_count": 30,
+    "mean_delta_separate_minus_joint": 0.36666666666666664,
+    "mean_absolute_delta": 5.833333333333333,
+    "max_absolute_delta": 16,
+    "by_rubric": {
+      "investor_readiness": {
+        "comparison_count": 6,
+        "mean_delta_separate_minus_joint": 0,
+        "mean_absolute_delta": 3.6666666666666665,
+        "max_absolute_delta": 10
+      },
+      "evidence_traction": {
+        "comparison_count": 6,
+        "mean_delta_separate_minus_joint": 5.833333333333333,
+        "mean_absolute_delta": 5.833333333333333,
+        "max_absolute_delta": 14
+      },
+      "narrative_emotion": {
+        "comparison_count": 6,
+        "mean_delta_separate_minus_joint": 2.3333333333333335,
+        "mean_absolute_delta": 4.666666666666667,
+        "max_absolute_delta": 10
+      },
+      "risk_execution": {
+        "comparison_count": 6,
+        "mean_delta_separate_minus_joint": 4.333333333333333,
+        "mean_absolute_delta": 4.333333333333333,
+        "max_absolute_delta": 10
+      },
+      "visual_deck_quality": {
+        "comparison_count": 6,
+        "mean_delta_separate_minus_joint": -10.666666666666666,
+        "mean_absolute_delta": 10.666666666666666,
+        "max_absolute_delta": 16
+      }
+    },
+    "comparisons": [
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "investor_readiness",
+        "repeat": 1,
+        "separate_score": 56,
+        "joint_score": 58,
+        "delta": -2
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "investor_readiness",
+        "repeat": 2,
+        "separate_score": 58,
+        "joint_score": 57,
+        "delta": 1
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "investor_readiness",
+        "repeat": 3,
+        "separate_score": 67,
+        "joint_score": 57,
+        "delta": 10
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "evidence_traction",
+        "repeat": 1,
+        "separate_score": 60,
+        "joint_score": 57,
+        "delta": 3
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "evidence_traction",
+        "repeat": 2,
+        "separate_score": 68,
+        "joint_score": 54,
+        "delta": 14
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "evidence_traction",
+        "repeat": 3,
+        "separate_score": 66,
+        "joint_score": 53,
+        "delta": 13
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "narrative_emotion",
+        "repeat": 1,
+        "separate_score": 58,
+        "joint_score": 55,
+        "delta": 3
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "narrative_emotion",
+        "repeat": 2,
+        "separate_score": 57,
+        "joint_score": 60,
+        "delta": -3
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "narrative_emotion",
+        "repeat": 3,
+        "separate_score": 60,
+        "joint_score": 58,
+        "delta": 2
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "risk_execution",
+        "repeat": 1,
+        "separate_score": 46,
+        "joint_score": 45,
+        "delta": 1
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "risk_execution",
+        "repeat": 2,
+        "separate_score": 55,
+        "joint_score": 45,
+        "delta": 10
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "risk_execution",
+        "repeat": 3,
+        "separate_score": 56,
+        "joint_score": 52,
+        "delta": 4
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 1,
+        "separate_score": 32,
+        "joint_score": 43,
+        "delta": -11
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 2,
+        "separate_score": 32,
+        "joint_score": 48,
+        "delta": -16
+      },
+      {
+        "deck_id": "01-snappink",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 3,
+        "separate_score": 32,
+        "joint_score": 42,
+        "delta": -10
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "investor_readiness",
+        "repeat": 1,
+        "separate_score": 43,
+        "joint_score": 49,
+        "delta": -6
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "investor_readiness",
+        "repeat": 2,
+        "separate_score": 43,
+        "joint_score": 43,
+        "delta": 0
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "investor_readiness",
+        "repeat": 3,
+        "separate_score": 45,
+        "joint_score": 48,
+        "delta": -3
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "evidence_traction",
+        "repeat": 1,
+        "separate_score": 43,
+        "joint_score": 43,
+        "delta": 0
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "evidence_traction",
+        "repeat": 2,
+        "separate_score": 43,
+        "joint_score": 38,
+        "delta": 5
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "evidence_traction",
+        "repeat": 3,
+        "separate_score": 42,
+        "joint_score": 42,
+        "delta": 0
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "narrative_emotion",
+        "repeat": 1,
+        "separate_score": 68,
+        "joint_score": 62,
+        "delta": 6
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "narrative_emotion",
+        "repeat": 2,
+        "separate_score": 68,
+        "joint_score": 58,
+        "delta": 10
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "narrative_emotion",
+        "repeat": 3,
+        "separate_score": 58,
+        "joint_score": 62,
+        "delta": -4
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "risk_execution",
+        "repeat": 1,
+        "separate_score": 42,
+        "joint_score": 42,
+        "delta": 0
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "risk_execution",
+        "repeat": 2,
+        "separate_score": 42,
+        "joint_score": 35,
+        "delta": 7
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "risk_execution",
+        "repeat": 3,
+        "separate_score": 42,
+        "joint_score": 38,
+        "delta": 4
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 1,
+        "separate_score": 38,
+        "joint_score": 48,
+        "delta": -10
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 2,
+        "separate_score": 35,
+        "joint_score": 48,
+        "delta": -13
+      },
+      {
+        "deck_id": "02-beautybestfriends",
+        "rubric_id": "visual_deck_quality",
+        "repeat": 3,
+        "separate_score": 38,
+        "joint_score": 42,
+        "delta": -4
+      }
+    ]
+  },
+  "counterfactual": {
+    "schema_version": 1,
+    "condition_count": 9,
+    "successful_count": 9,
+    "failure_count": 0,
+    "total_attempts": 9,
+    "cost_usd": 0.13390800000000003,
+    "by_variant": {
+      "baseline": {
+        "completed_conditions": 3,
+        "mean_overall_score": 50.6,
+        "rubric_means": {
+          "investor_readiness": 56,
+          "evidence_traction": 49.666666666666664,
+          "narrative_emotion": 58.333333333333336,
+          "risk_execution": 50.333333333333336,
+          "visual_deck_quality": 38.666666666666664
+        },
+        "overall_delta_vs_baseline": 0,
+        "rubric_deltas_vs_baseline": {
+          "investor_readiness": 0,
+          "evidence_traction": 0,
+          "narrative_emotion": 0,
+          "risk_execution": 0,
+          "visual_deck_quality": 0
+        }
+      },
+      "traction_removed": {
+        "completed_conditions": 3,
+        "mean_overall_score": 45.53333333333334,
+        "rubric_means": {
+          "investor_readiness": 47.333333333333336,
+          "evidence_traction": 34.333333333333336,
+          "narrative_emotion": 58,
+          "risk_execution": 44.666666666666664,
+          "visual_deck_quality": 43.333333333333336
+        },
+        "overall_delta_vs_baseline": -5.066666666666663,
+        "rubric_deltas_vs_baseline": {
+          "investor_readiness": -8.666666666666664,
+          "evidence_traction": -15.333333333333329,
+          "narrative_emotion": -0.3333333333333357,
+          "risk_execution": -5.666666666666671,
+          "visual_deck_quality": 4.666666666666671
+        }
+      },
+      "traction_reduced_90pct": {
+        "completed_conditions": 3,
+        "mean_overall_score": 47.53333333333333,
+        "rubric_means": {
+          "investor_readiness": 50.666666666666664,
+          "evidence_traction": 43.666666666666664,
+          "narrative_emotion": 57,
+          "risk_execution": 45,
+          "visual_deck_quality": 41.333333333333336
+        },
+        "overall_delta_vs_baseline": -3.06666666666667,
+        "rubric_deltas_vs_baseline": {
+          "investor_readiness": -5.333333333333336,
+          "evidence_traction": -6,
+          "narrative_emotion": -1.3333333333333357,
+          "risk_execution": -5.333333333333336,
+          "visual_deck_quality": 2.6666666666666714
+        }
+      }
+    }
+  },
+  "spend": {
+    "by_provider": {
+      "anthropic": {
+        "cost_usd": 4.18798,
+        "billed_attempts": 150
+      },
+      "openai": {
+        "cost_usd": 3.435438,
+        "billed_attempts": 184
+      },
+      "deepseek": {
+        "cost_usd": 0.138999,
+        "billed_attempts": 94
+      },
+      "tinker": {
+        "cost_usd": 1.575941,
+        "billed_attempts": 134
+      },
+      "gemini": {
+        "cost_usd": 3.249846,
+        "billed_attempts": 430
+      }
+    },
+    "total_cost_usd": 12.588204,
+    "billed_attempts": 992
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-06-03T09:50:00.000Z",
+  "model": "gemini-2.5-flash",
+  "pair_plan": "comparison_output/pitch_deck_comparison_output/final_pair_plan.csv",
+  "selected_high_confidence_pairs": 112,
+  "total_high_confidence_pairs_available": 112,
+  "manual_or_missing_pairs": 34,
+  "unique_decks_analyzed": 224,
+  "failed_deck_analyses": 1,
+  "failed_pair_comparisons": 0,
+  "include_justifications": false,
+  "output_files": [
+    "pitch_deck_35_variable_coding_dataset.csv"
+  ],
+  "final_csv_rows": 125,
+  "failed_output_rows": 0,
+  "blank_variable_rows": 0,
+  "direct_pair_level_repairs": 1,
+  "manual_supplement_rows_added": 13,
+  "remaining_missing_rows": 34,
+  "remaining_missing_breakdown": {
+    "missing_or_unmatched": 32,
+    "rejected_after_manual_review": 2
+  },
+  "repair_notes": "SATI and Tambaan.co used compressed PDF overrides. Kaspy used direct pair-level repair because deck-level JSON remained malformed. Added 13 available manual-match supplement rows, including corrected Advisable A5."
+}

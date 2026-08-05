@@ -1,0 +1,356 @@
+GREENNEX
+WASTE   TO   WEALTH
+BIOMASS CHAIN PLATFORM
+Deliver agri-waste instead of burning
+
+Executive summary
+Greennex is the agri-waste online platform to connect the biomass power plant who would
+like to find the agri-waste material and the farmer middlemen who have the agri-waste.
+No effective agri-waste marketplace to connect continuously each other.
+Unstable quality and quantity of agri-waste depend on seasonal period.
+Lack of agri-waste purchasing data management for CO2 emission calculation.
+The problem is:
+Purchase qualified agri-waste continuously for
+biomass power plant company.
+Get rid of agri-waste for farmer middlemen..
+Manage agri-waste purchasing data for CO2
+emission calculation.
+So our solution can:
+
+How many days
+can you see the
+clear sky
+without PM2.5?
+GREENNEX
+WASTE   TO   WEALTH
+
+other
+75%
+25%
+Around 1 out of 4
+PM2.5 sources
+is originated from
+“Agricultural burning”
+instead of burning,
+they can be changed to
+bunch of electricity.
+
+Biomass power plant
+company in Thailand
+Farmer middlemen
+in Thailand
+So we find the root problem from Biomass power plant who
+would like to use agri-waste and farmer middlemen who have
+the agri-waste as the following:
+
+Problem
+Factory concern the quality of agri-waste for using
+because they are unstable quality to produce energy
+compared with the wood waste.
+No effective agri-waste marketplace to connect
+continuously with farmers and biomass power plants.
+Lack of agri-waste purchasing data management to
+collect and calculate as indirect CO2 emission or scope3.
+
+Solution
+Biomass  chain platform with 3 key features:
+Connect
+between the farmer
+and biomass power
+plants by dashboard
+platform.
+Verify
+the quality of agri-
+waste before delivering
+it to biomass power
+plants.
+Deliver
+agri-waste logistics
+with traceability
+monitor system as
+well as CO2 emission
+dashboard.
+
+Product
+Find agri-waste
+Purchase order
+Track it
+
+Comparative Advantage
+Existed solutionOur solution
+Find agri-waste
+Find agri-waste
+Online adsOffline channelOnline ads
+Purchase order
+Purchase order
+Track it
+Deliver it
+Agri-waste
+purchasing
+volume
+CO2 emission
+from agri-waste
+purchasing and logistics
+Check and
+accept order
+
+Beachhead market and Persona
+Farmer middlemen
+Pain - They get rid of the daily agri-
+waste by renting the throwing land
+far away from their small factory.
+Job to be done - They would like to
+find the agri-waste purchasing or
+better management instead of
+throwing it.
+0.1%
+Farmer middlemen in Thailand are 0.1%
+of total farmers but they have much
+agri-waste so that’s why we choose
+them for the beachhead market.
+Farmer
+middlemen
+included
+- Rice Mil
+- Sugar factory
+- Cassava factory
+- Coconut factory
+
+Beachhead market and Persona
+Biomass power plants
+public company limited
+Pain - They must find agri-waste by
+offline and online purchasing
+announcement for continuously
+electricity production.Also they
+must collect CO2 emission from
+agri-waste purchasing.
+Job to be done - They would like to
+make sure that their supply is
+secured with quality and quantity.
+Also they must abide by the CO2
+emission regulation.
+13%
+Biomass power plants owned by public
+company in Thailand are 13% of total biomass
+power plants. We focus on this because here’s
+the large market size who use agri-waste.
+Total number
+of biomass
+power plants
+in Thailand
+are 225 plants
+
+24.6 M
+Market size
+3.2 M
+0.3 M
+Agri-waste demand
+for every biomass plants in
+Thailand
+Agri-waste demand
+for public biomass power
+company
+Agri-waste purchasing
+volume with Greennex
+Source: bottom up calculation from 225 plants in
+Thailand (300 tons per day)
+Source: bottom up calculation from 30 plants in
+Thailand (300 tons per day)
+Source: 10% of available market
+tons
+tons
+tons
+
+Competitive analysis
+Pricing Premium
+Systematic data
+Fragmented data
+Merchan
+dising
+market
+Our
+business
+Agri-waste
+pallet
+market
+Agri-waste
+by product
+market
+Agri-waste by product market - Some
+biomass power plant use agri-waste from
+their production so they can collect CO2 agri-
+waste emission data. They purchase other
+agri-waste by determining price as well.
+Merchandising market - Mostly biomass
+power plants negotiate agri-waste pricing
+from farmer middlemen that take only
+margin from merchandising.
+Agri-waste pellet market - Some biomas
+power plant buy agri-waste and tranform
+them to energy pellet that can sell high price.
+Now agri-waste market is competing by pricing
+for purchasing negotiation between agri-waste
+seller and biomass power plant. However, there
+are several agri-waste market:
+
+Merchan
+dising
+market
+Our
+business
+Agri-waste
+pallet
+market
+Agri-waste
+by product
+market
+Competitive analysis
+Systematic data
+Fragmented data
+Pricing Premium
+
+Revenue Model
+We take each 35% transaction fee from farmer middlemen
+after selling agri-waste on platform.
+0.3 M
+Agri-waste
+purchasing volume
+with Greennex
+Source: 10% of available market
+350 THB/tons
+tons
+calculated from 1,000 THB per
+ton (willing to pay agri-waste
+for biomass plant) and
+deducted with 35% fee to us
+112 Million THB
+Project in 3 Years
+Total revenueAverage fee
+
+Revenue Model
+Also, we get subscription fee from each biomass power plant
+360,000 THB per year. (maximized willing-to-pay)
+30
+Biomass power plant
+public company
+limited target
+Source: 13% of biomass power plant
+company that ‘s target persona
+360,000 THB
+biomass power
+plants
+32 Million THB
+Project in 3 Years
+Total revenueSubscription fee
+from each biomass
+power plants
+
+Adoption strategy
+Sustainable events Local meeting
+We focus on champion from
+biomass power plants such as
+CSO by talking the possible
+mutual partnership to support
+their zero-carbon emission goal.
+Champion as local government
+officer  will be the bridge
+between us and farmers
+connection.
+Freemium trial
+We focus on economic buyer &
+end user from biomass power
+plants such as purchasing office
+by allowing them to use our free
+platform
+to find the agri-waste.
+Economic buyer “farmer
+middlemen” by connecting
+them with local friends
+
+Fundraising strategy
+Private fundGovernment fund
+For initial seed funding stage,
+We will offer our business idea to
+Thailand’s government startup
+fund  because they are willing to
+support initial startup. We
+forecast that we can raise fund
+around 1-2 million THB for this
+round.
+For Series A & B funding stage,
+We will offer our business idea to
+public company who would like
+to invest in renewable energy.
+This round we would like to find
+the partnership for extending the
+market penetration and the
+funding is the secondary target.
+Target: decrease the negative cash
+flow cycle (capital risk)
+Target: expand the market
+penetration (market risk)
+
+Forward traction
+We had 2 farmer middlemen connection at Samut Songkram, one of
+the province in the central of Thailand. They generate coconut waste
+30 ton per 15 days. So now coconut waste per year is 720 ton. Also, we
+had 1 biomass power plant company at Samut Sakorn, one of the
+province in the central of Thailand. Now they’ve already connected
+with us by MOU.
+To conclude, our forward traction is 360,000 THB from agri-waste
+selling. And if we deduct cost of good sold and SG&A, we will get net
+profit around 10-15% from revenue (3,600 THB).
+However,  we forecast 3-year revenue is 144 million Baht and the PE
+ratio for agri-waste business is around 10-15 (source:SET). So our
+business value in 3-year is around 144 million Baht.
+
+Opportunity
+EU Carbon Policy
+or CBAM
+Carbon credit
+or green loan industry
+National
+energy plan
+We have the massive opportunity to boost our business with 3 external factors.
+By 2026, EU will regulate that
+all of import good must be
+proved for carbon emission. So
+our platform can be one of
+crucial datasource gold for
+other related factory because
+we collect agri-waste data.
+Next 10 years, global carbon
+credit market will be grown at
+250,000 Million USD. So our
+platform can extend the
+carbon data service to
+support the carbon credit
+transaction.
+By 2050, Thailand will be the
+land of zero-carbon
+emission. Also the goal for
+sustainable energy included
+biomass is 50% of total
+energy. But today there is a
+gap for 32% to complete that
+target.
+
+Team
+Kosin, CMO & CFO
+Pasit, CEO
+Sutthipat, COO & CTO
+expertise in agricultural problem issue. Know lot of farmers several parts of
+Thailand. A graduate of Thammasat University, has both political sciences and
+developmental economics.
+has been experienced many years with business dealing and negotiation. A
+founder of many firms is the advantage to know how to implement, go-to-market
+plan and lean growth strategy.
+has ever worked as supply chain officer in many several public company. Also he
+graduated logistics and management engineering from Silpakorn University.
+Center of Excellence in Biomass (COE), CRO
+is one of authority in Suranari technology University in Thailand that’s our partnership.
+They’re the consultant for many biomass power plants in Thailand as biomass expertise.
+
+5-minutes pitching video
+You can access via this link.

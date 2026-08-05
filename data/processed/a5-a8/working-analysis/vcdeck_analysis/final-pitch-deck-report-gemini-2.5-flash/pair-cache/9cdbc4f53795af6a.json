@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14009,
+  "pair_key": "9cdbc4f53795af6a",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded, growing from 13 pages and 1200 words in A5 to 22 pages and 2600 words, indicating a substantial increase in detail and content. Both decks maintain a 'high' readability. The A8 deck summary provides more specific target customer demographics and elaborates on the go-to-market strategy, suggesting a more refined and comprehensive pitch. The overall presentation has evolved to include more specific strategic elements and a clearer financial ask.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the target customer demographics to 22-30 year olds earning 15k+ THB in Bangkok, explicitly stating their need for urgent money and highlighting the complex, repetitive, and time-consuming nature of current loan processes, which was less specific in A5.",
+      "solution": "A8 expands on the solution by adding specific key features such as loan filtering, document update notifications, and debt status management, which were not detailed in A5. It also clarifies the benefits of reducing document loss and speeding up operations for both users and institutions.",
+      "customer": "A8 provides a more validated customer persona, explicitly stating that primary research confirmed the profile of a young professional (e.g., Ohm, 24, 20k THB salary) in Bangkok with existing debts, seeking low-interest personal loans. A5's persona was similar but lacked the mention of primary research validation.",
+      "market": "The market size estimation (TAM of 280 million baths or 7.4 million USD) and its calculation methodology (2.8 million people, 25% penetration, 1% commission on 40,000 THB average loan) remain consistent between A5 and A8.",
+      "business_model": "The business model, based on a 1% commission fee from financial institutions for each approved loan application, remains unchanged from A5 to A8.",
+      "traction": "This section underwent a major transformation. A5 presented examples of marketing campaigns and a future plan with milestones. A8 replaced this with a detailed go-to-market strategy, including a marketing funnel (Awareness, Interest, Decision, Action), specific KPIs, an allocated outsource budget of 200k THB for online ads and influencers, and an internal action plan for website and app development.",
+      "competition": "A5 had an empty 'competition' section. A8 introduces a detailed competitive analysis, listing specific competitors like Rabbit Care, 1213.or.th, Money Guru, and Priceza Money, and outlining their strengths (UI/UX, information) and weaknesses (lack of digital loan variety, comprehensive comparison features). This is a significant addition of content.",
+      "team": "The co-founder team members, their roles, and their diverse backgrounds in engineering, design, finance, and product management remain identical between A5 and A8.",
+      "financials_ask": "A5 implied a future fundraising need ('Find more funds from VC' in 2025). A8 makes a more explicit and immediate ask, stating they are 'seeking funds from VCs and business angels' to further develop the platform, gain insights, and promote brand awareness through startup events and competitions."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, adding 3 data tables, 2 infographics, and 13 screenshots, while also increasing the total number of photos by 2 and text box cards by 1. Conversely, the number of diagram/flow visuals decreased by 2. This shift resulted in a substantial increase in visual-heavy pages (from 9 to 17) and the introduction of 5 text-heavy pages, which were absent in A5.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of deck content and length",
+      "Introduction of a detailed competitive analysis",
+      "Shift from marketing examples to a structured go-to-market strategy with KPIs and budget",
+      "More explicit and immediate fundraising ask",
+      "Substantial increase in visual elements, particularly screenshots and data tables"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:03.553Z"
+}

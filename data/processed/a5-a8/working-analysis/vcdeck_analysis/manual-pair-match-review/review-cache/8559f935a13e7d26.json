@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "8559f935a13e7d26",
+  "cohort": "1",
+  "team_id": "4",
+  "team_name": "DC Globe",
+  "a5_file_title": "Q-Chang_2021katalyst-w5.pdf",
+  "a8_file_title": "[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/q-chang_2021katalyst-w5_1orb6ka8pgdcenoyjiwwst4j_0wczu93z.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_kbutphrom_-_a8_-_004_-_dc_globe_-_05.09.21_1jwdsojsyizc-xozym2nypbljonefcup.pdf",
+  "analysis": null,
+  "error": "Gemini returned non-JSON content",
+  "reviewed_at": "2026-06-03T09:18:52.235Z"
+}

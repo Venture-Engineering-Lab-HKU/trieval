@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13456,
+  "pair_key": "c99fb3397333f089",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded upon the A5 version, nearly doubling its word count from 508 to 1080 while maintaining the same page count. The focus shifted from a general market opportunity to a more refined pitch addressing specific customer pains, detailing the technology (remote sensing), and clearly articulating the business model and financial ask. A8 introduced concrete traction data, replacing earlier projections, and provided a clearer definition of the target customer and competitive differentiation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 described the problem as manual, costly, inefficient, and error-prone verification. A8 refined this to highlight high-cost, resource-intensive, inaccurate (1% coverage), slow, and a lack of data for risk management, specifically for large land areas.",
+      "solution": "A5 mentioned 3D satellite technology and AI for 100% coverage, 80% accuracy, and 558x faster. A8 updated this to remote sensing and AI, maintaining 100% coverage, adding a 50% cost reduction, and specifying 500x faster, accurate measurement of tree growth and carbon stock, removing the 80% accuracy claim.",
+      "customer": "A5 broadly identified 145 companies, 80% seeking reforestation. A8 expanded the target customer definition to include project owners, consultants, verification bodies, and landowners growing trees for economic purposes.",
+      "market": "Both decks presented similar TAM/SAM figures. A8 further specified the focus on economic forests like Eucalyptus, Rubber, and Teak, whereas A5 only mentioned Eucalyptus as dominant.",
+      "business_model": "A5 had an empty business model section. A8 explicitly defined the business model as a \"subscription fee of 100 baht per rai per year.\"",
+      "traction": "A5 presented projected growth in service area and revenue. A8 replaced this with concrete traction, stating \"100,000 rai subscribed in 2023-2024\" and mentioning positive customer testimonials.",
+      "competition": "A5 listed specific Thai verifiers and their limitations. A8 broadened the competitive landscape to include players in the US, EU, and Thailand, and focused on CERT+'s differentiation through scalable and trusted technology for carbon stock calculation, monitoring, and automation.",
+      "team": "A5 listed first names and roles with years of experience. A8 provided full names, roles, and more specific expertise (e.g., digital MRV, data analytics and AI, digital simulation and R&D), with slightly different names for the CEO, CTO, and CSO.",
+      "financials_ask": "A5 described financial projections. A8 clearly articulated a specific ask: \"seeking to raise funds from partners or investors involved in the carbon credit scheme\" to support product development, sales, and scaling."
+    },
+    "visual_change_summary": "The A8 deck introduced more structured data visuals, adding 2 data tables and 1 comparison matrix, which were absent in A5. It also increased the number of screenshots from 4 to 5 and diagrams/flow charts from 1 to 3, alongside an increase in text box cards from 4 to 7. Conversely, the number of charts/graphs decreased from 4 to 3, and decorative photos reduced from 3 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Team member names changed/clarified",
+      "Business model explicitly defined in A8",
+      "Traction shifted from projections to actuals"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:40.321Z"
+}

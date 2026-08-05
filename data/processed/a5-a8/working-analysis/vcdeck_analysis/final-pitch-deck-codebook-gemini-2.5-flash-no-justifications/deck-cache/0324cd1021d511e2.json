@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29051,
+  "deck": {
+    "key": "0324cd1021d511e2",
+    "cohort": "3",
+    "team_id": "31",
+    "team_name": "LikeLaw",
+    "version": "A5",
+    "file_title": "Likelaw_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/likelaw_2022katalyst-w5_1kj0b8f14oskpyf3fuh2wpfabfsnwoart.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LIKELAW",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 660,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LikeLaw is an online lawyer marketplace platform addressing the problem of unaffordable legal fees for SMEs and startups, and the difficulty for businesses to identify legal issues or for independent lawyers to acquire clients. The platform offers affordable legal services, allows lawyers to bid on cases, provides easy-to-understand legal materials, and helps clients identify issues. LikeLaw's business model includes a 10% consulting fee, additional fees for on-demand services, and revenue from legal materials and advertisements. The company projects 8 million THB in revenue by 2025 and plans to expand to ASEAN.",
+    "section_summaries": {
+      "problem": "Legal fees are unaffordable for SMEs and startups, businesses lack knowledge to identify legal issues or appropriate lawyers, and independent lawyers struggle to acquire clients. A data table illustrates high legal expenses.",
+      "solution": "LikeLaw is an online lawyer marketplace where clients find affordable lawyers, lawyers find cases, users access easy-to-understand legal materials, and clients get help identifying issues and appropriate lawyers. The solution is demonstrated with multiple app screenshots.",
+      "customer": "Customer testimonials from a businessman and a mother highlight the need for affordable, easy-to-access legal help and the difficulty in understanding legal information or finding suitable lawyers.",
+      "market": "The total legal services market in Thailand is 30,000 million THB, with a beachhead market of 1,500 million THB focusing on early-stage SMEs. The company plans to expand to ASEAN. A table details fee rates and weights for different service amounts.",
+      "business_model": "LikeLaw generates revenue by taking 10% of consulting fees, additional fees for 'on-demand' tailor-made legal services, 5% from legal materials sold in law libraries, fees for pre-screening services, and advertisement fees.",
+      "traction": "",
+      "competition": "",
+      "team": "The team consists of CEO Nithiroj Bunditkamolporn (Project management & Business Analyst), COO Kamolnich Swasdiphanich (Legal Specialist & Business Development), and CTO Koravit Moonmuang (System Engineer & IT Solution).",
+      "financials_ask": "The deck forecasts user growth (3X, 4.5X, 3X) and revenue growth (2.5X - 3X), projecting 8 million THB in total cash inflow by 2025. A weighted average fee of 492.50 THB is calculated based on client willingness to pay."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 9,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 2,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck includes a large data table on page 2 detailing legal expenses, which visually supports the problem statement. Page 4 is visually heavy with eight app screenshots demonstrating the platform's user interface and features. Page 5 features a market segmentation diagram and a map of ASEAN, illustrating market scope and expansion plans. Customer and team photos are used to personalize the pitch.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Customer photos on page 7 are repeats of those on page 3 and are counted only once as unique substantive photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:08:23.185Z"
+}

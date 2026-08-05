@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 48992,
+  "deck": {
+    "key": "bfe819d3753390ea",
+    "cohort": "3",
+    "team_id": "39",
+    "team_name": "Pacific 5",
+    "version": "A8",
+    "file_title": "A8_039_Pacific 5_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_039_pacific_5_231022_1_02xms2ezkwsl5dgp4mwtdnxifrvl8a8.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Tripedia",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Tripedia is a trip planning ecosystem aiming to simplify travel planning for Thai and foreign tourists, particularly employees in Bangkok aged 22-35 who plan trips themselves. It addresses major pain points like scattered data, unreliable reviews, and time-consuming planning by integrating all tools into one app. The solution offers smart planning, visualization, expert reviews, and collaboration features. Tripedia operates on a freemium model with a subscription for premium features, targeting a significant market share in Thailand. The team comprises a mix of business, marketing, and technical experts, including co-founders with relevant industry experience.",
+    "section_summaries": {
+      "problem": "Travelers face inconvenience and time-consumption due to scattered data across multiple applications and websites (65%), disappointment from unreliable and overstated reviews (65%), and difficulty/time-consumption in initiating a travel plan (48%). Other pains include difficulty traveling (35%) and planning with friends (17%).",
+      "solution": "Tripedia integrates scattered tools and apps into one platform, offering features like easy information transfer, various visualization tools (maps, timeline), chatting for team planning, and expert-provided, up-to-date reviews. It also includes a Smart Plan feature to calculate attraction proximity and suggest travel routes, aiming to minimize manual optimization and ensure expectations are met.",
+      "customer": "The beachhead market consists of employees in Bangkok aged 22-35, group travelers, who plan trips themselves, with planning times ranging from 1 day to 1 month. Primary research indicates these customers frequently use social media channels like Instagram, Facebook, and TikTok.",
+      "market": "The total addressable market (TAM) is 4.96M Thai and foreign tourists in Thailand (2,972 MB). The serviceable available market (SAM) is 0.46M tourists in Bangkok (277 MB), and the serviceable obtainable market (SOM) is 0.16M salary employees in Bangkok (97 MB). The market share is projected at 30%, equating to 890,000,000 Baht annually, with an ROI of 232% and a payback period of 4.8 months.",
+      "business_model": "Tripedia operates on a Freemium model. The Lite version is free with basic features like Smart Plan and local location. The Pro version costs 599฿/year (or 50฿/month) and includes advanced features like homescreen widgets, flight/hotel deals, exclusive locations, infinity template planner, collaboration edit, distance/time optimization, and export options. Revenue is generated through subscription fees.",
+      "traction": "The market trend shows a significant increase in Thai tourists (178% from 2021 to 2022) and foreign tourists (800% from 2021 to 2022), indicating a resurgence in Thailand's tourism. The marketing funnel projects 200k strangers, converting to 95k customers and 36k promoters, with conversion rates of 59% (Awareness to Consideration), 47% (Consideration to Conversion), and 18% (Conversion to Advocacy).",
+      "competition": "Direct competitors include Tripadvisor, Triplt, and Tripdy, while indirect competitors are Airbnb, Trip.com, and Skyscanner. Tripedia differentiates itself with trustworthy/realistic reviews, easy-to-use planning, smart plan tools, and trip collaboration, offering a competitive price of 599฿/year compared to Tripadvisor's commission, Wanderlog's 1,850฿/year, and Triplt's 1,720฿/year.",
+      "team": "The team consists of a Business Team (PEA - CEO, EAI - CMO, KLAO - CFO, FERN - Digital Marketer) and a Production Team (MINAA - COO, PAN - CTO, MING - CDO, PAE - CIO). Members have experience in business administration, digital marketing, hotel & tourism management, full stack development, UX/UI design, and data science.",
+      "financials_ask": "The fundraising strategy involves participating in startups, funding through websites (e.g., Clickstarter, Ted fund), and attending hackathon competitions. They are seeking a Venture Capital Firm investment, offering 15% of the company for 135 M baht, projecting an ROI of 232% and a payback period of 4.8 months."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 6,
+      "screenshot_count": 3,
+      "photo_count": 9,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 4,
+      "infographic_count": 4,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 17,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a prominent cover image of a traditional city street. Key visuals include a market size chart with concentric circles, line graphs showing tourist trends, and a detailed competitor comparison matrix. The solution and problem sections are effectively communicated through infographics combining icons, text, and percentages. The team section includes clear headshots for all eight members. Marketing and implementation plans are presented using funnel charts, bar graphs, and data tables with social media icons, along with app UI screenshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Infographic count includes sections that combine multiple visual elements (icons, text, numbers, layout) to explain a concept. Text box card count includes distinct bounded text elements, even if part of a larger infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:01.636Z"
+}

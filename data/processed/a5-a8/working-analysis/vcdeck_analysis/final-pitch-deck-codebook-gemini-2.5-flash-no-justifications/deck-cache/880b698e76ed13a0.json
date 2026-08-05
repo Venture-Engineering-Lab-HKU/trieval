@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26993,
+  "deck": {
+    "key": "880b698e76ed13a0",
+    "cohort": "3",
+    "team_id": "7",
+    "team_name": "Decarb",
+    "version": "A5",
+    "file_title": "Decarb_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/decarb_2022katalyst-w5_1dkt1vq6did75weaktxlysqscbqq32huh.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DeCarb",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DeCarb is a carbon footprint management platform aiming to help businesses decarbonize. The problem is that greenhouse gas is the majority cause of climate change, necessitating a reduction from 59 to 10 gigaton CO2e by 2050. DeCarb offers data collection, visualization, roadmap creation, and report validation. The market includes over 1,000 global companies working with SBTI, nearly 1,000 Thai companies mandated to report, and EU exporters affected by CBAM, with a total addressable market in Thailand of USD 82.32 million. The business model includes subscriptions, consultation, audits, and training. A future plan outlines expansion from 30 corporate customers in Q2 2023 to over 3,000 by 2025, and the team comprises business, software, design, and sustainability expertise.",
+    "section_summaries": {
+      "problem": "Greenhouse gas is identified as the majority cause of climate change, highlighting the urgent need for decarbonization.",
+      "solution": "DeCarb is a carbon footprint management platform that helps companies reduce greenhouse gas emissions and achieve net zero targets. Its solutions include data collection (Scope 1, 2, and 3), visualization, decarbonization roadmap creation, and validation of carbon footprint reports following GRI, SBTI, and TCFD standards.",
+      "customer": "A persona for Danai Nontamrong, a 35-year-old male CSR staff member at a cement company with 5500 employees and 1.7 billion USD revenue, is presented. His goal is to finish work faster and more productively.",
+      "market": "Global carbon emissions need to decrease from 59 gigaton CO2e in 2021 to 10 gigaton CO2e in 2050 to limit global warming. Over 1,000 companies globally (20% of market capitalization) are working with SBTI. In Thailand, almost 1,000 companies are mandated to make sustainability reports, and EU's CBAM will affect exporters. The total addressable market in Thailand is estimated at USD 82.32 million, with a global market trend projected at USD 100-200 billion by 2030. The financial segment is chosen as the beachhead market due to profitability, access via the Katalyst program, compelling value proposition, leverage, and personal alignment.",
+      "business_model": "The revenue model consists of monthly subscriptions, decarbonization consultation services, carbon footprint audits, and sustainability training programs. Channels to customers include phone calls, emails, and meetings, targeting departments like Sustainability, CSR, Marketing, Procurement, Production, Engineer, and Finance.",
+      "traction": "The future plan outlines a timeline starting with a BETA launch in Q2 2023 (30 corporate customers), a full version launch in Q4 2023 (200 customers), expansion in Thailand by Q2 2024 (500 customers) and Q4 2024 (1,000 customers), and international expansion to Vietnam, Malaysia, and Indonesia by 2025 (3,000+ customers).",
+      "competition": "",
+      "team": "The team consists of Nut (Business, 8 years experience in global oil & gas), Benz (Software Developer, 4 years experience in software), Ling (Designer, graduated from design school), and Bom (Sustainability senior consultant/mentor, 9 years experience in top global consulting firm).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 5,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck features several decorative background photos of natural landscapes on introductory and market-related pages. A simplified chart on page 4 illustrates global carbon emission reduction targets. There are five substantive photos, including a customer persona headshot and four team member headshots. Two data tables present market size and customer channels. Nine text box cards highlight value propositions and revenue model components.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The visual on page 4, showing two circles with numbers and an arrow, is counted as a chart/graph due to its quantitative representation. The timeline on page 17 is primarily text-based and is counted as a text-heavy page."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:26.670Z"
+}

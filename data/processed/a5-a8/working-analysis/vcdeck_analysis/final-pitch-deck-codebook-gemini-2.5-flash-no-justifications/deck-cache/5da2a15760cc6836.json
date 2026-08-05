@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26587,
+  "deck": {
+    "key": "5da2a15760cc6836",
+    "cohort": "3",
+    "team_id": "47",
+    "team_name": "Songholder",
+    "version": "A5",
+    "file_title": "Copy of A5_047_songholder_10012022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_047_songholder_10012022_1mpi6cpdsaefh-khissrhs4biub6a9jfg.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SOUNDCHECK",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SOUNDCHECK is a creative network for the music industry, aiming to address the pain points of independent artists. Artists struggle to share demos, get noticed by music labels, and often need other jobs to fund their music. The proposed solution is a platform where artists can create music portfolios, gain discoverability, and showcase their creativity. The platform will offer a community for sharing ideas and knowledge, starting as a free service. Potential customers include indie artists, songwriters, producers, and other music industry professionals. The roadmap includes gaining users, adding tip and hire features, and expanding regionally, with revenue generated from transaction and commission fees, as well as sponsor ads.",
+    "section_summaries": {
+      "problem": "Artists lack a dedicated space to share demos and showcase talent to music labels, who require portfolios (vision, musicianship, talent, project, etc.). The current method of direct submission to labels often yields no results. Many artists, despite having fans, are financially struggling and need to work other jobs to produce music.",
+      "solution": "SOUNDCHECK provides a platform for artists to create a comprehensive music portfolio that can be shared across social media. This platform aims to increase discoverability for artists and their projects, allowing them to effectively showcase their creativity to a wider audience and industry professionals.",
+      "customer": "The primary potential customers are individuals working in the music industry, including indie artists, songwriters, promoters, producers, MV production teams, and merchandise designers.",
+      "market": "The market opportunity includes indie artists, all careers supporting the music industry (songwriting, producing), art related to music, music teachers, and live musicians. The beachhead market is indie artists, who are highly motivated, easy to reach, and need a space to show their talent.",
+      "business_model": "The business model involves a roadmap starting with a user acquisition phase with no revenue. Subsequent phases will introduce a 'tip' feature with a 5% transaction fee and a 'hire' feature with 7%-17% commission fees. Alternative revenue streams include sponsor ads for DAWs, studios, DAW plugins, and soundcards, and facilitating contracts between indie artists/influencers and clients.",
+      "traction": "In 2017, there were 69,290 music artists with an average earning of 12,873 BAHT (367.8 USD) per month. The total addressable market (TAM) for all artists was 25.48M USD. For the beachhead (indie artists), the TAM is estimated at 3.67 Million USD, with over 10,000 independent artists in music streaming.",
+      "competition": "",
+      "team": "The team consists of Patch (CEO), Jong (CMO), Non (Developer), and P'Frank (Mentor), who is the founder of Lensod.com, an online platform for hiring musicians.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 0,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck features a product screenshot of a website UI displaying an artist's profile, showcasing the core solution. Market data is presented through two bar charts illustrating labor distribution and average income in creative industries, along with a circular diagram for TAM. Decorative cartoon illustrations of musicians are used throughout the deck to represent artists and industry professionals, enhancing visual appeal without providing direct product or team evidence. The title page includes a decorative photo of a record player.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos include all cartoon illustrations and the record player image. Text box card count refers to distinct content cards, not visually separated bullet points or chart elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:07.223Z"
+}

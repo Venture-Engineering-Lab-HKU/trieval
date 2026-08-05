@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15818,
+  "pair_key": "614b959a951022cb",
+  "analysis": {
+    "overall_change_summary": "The Talent Wizard pitch deck underwent a major pivot from A5 to A8. Initially, A5 focused on an AI-powered solution for web3 product owners to create product requirement documents, targeting the SEA market with API and \"Magic+\" subscriptions. By A8, the focus shifted entirely to an AI business consultant platform for SMEs in developing countries (Thailand, Vietnam, and India), addressing their scaling challenges with a tiered subscription model. The problem, solution, target market, business model, and competitive landscape were completely redefined, moving from a niche web3 tool to a broader SME consulting service. A specific funding ask was also introduced in A8.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem definition shifted from addressing web3 product owners' difficulties in creating product requirement documents to solving scaling challenges for SME business owners in developing countries due to expensive traditional consulting.",
+      "solution": "The solution evolved from an AI tool for sprint planning and PRD creation to a comprehensive AI business consultant platform offering strategic planning, risk analysis, and general business advice at startup prices.",
+      "customer": "A detailed beachhead market profile for SME business owners was introduced in A8, whereas this section was empty in A5.",
+      "market": "The target market changed from global/SEA web3 opportunities to 184 million SMEs in specific Asian developing countries (Thailand, Vietnam, India), with updated market value and growth statistics.",
+      "business_model": "The business model transitioned from an API subscription for freelance platforms and a single \"Magic+\" tier to a more structured three-tiered subscription model (Free Starter, Magic, Wizard+ Premium) with varying features and pricing.",
+      "traction": "Traction metrics shifted from internal assets like a freelancer pool and competition awards to user engagement data, including visitors, projects created, feedback ratings, and future user targets.",
+      "competition": "The competitive landscape was entirely redefined, moving from freelance platforms (Fastwork, Upwork) to a matrix comparing Talent Wizard against 'Big 3' traditional consultants and general generative AI tools (Google Bard, ChatGPT).",
+      "team": "While core team members remained consistent, A8 provided full names and mentioned backing by various partners and organizations, adding more detail to the team's support structure.",
+      "financials_ask": "A detailed funding ask of $125,000 was introduced in A8, specifying allocation for technology development and marketing, along with a revenue goal, which was absent in A5."
+    },
+    "visual_change_summary": "A8 significantly increased its visual complexity and data presentation, introducing a comparison matrix, two charts/graphs, and doubling the number of diagrams/flowcharts and infographics compared to A5. While screenshots decreased from four to one, the number of general photos more than tripled, and text box cards saw a substantial increase from 9 to 26. Decorative photos were entirely removed, indicating a shift towards more functional and informative visuals, making the deck entirely visual-heavy.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Complete pivot in target audience, problem, solution, and business model.",
+      "Significant increase in word count and page count.",
+      "Enhanced visual data presentation."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:25.487Z"
+}

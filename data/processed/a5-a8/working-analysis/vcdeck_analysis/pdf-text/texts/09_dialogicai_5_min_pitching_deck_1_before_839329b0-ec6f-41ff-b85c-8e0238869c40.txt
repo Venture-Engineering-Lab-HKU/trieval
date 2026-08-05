@@ -1,0 +1,270 @@
+DIALOGICAI
+The Flight Simulator for Teachers
+AI Classroom Simulator
+Jiajun (Fisher) Wu
+Founder & CEO  ·  HKU PhD AI in Education  ·  March 2026
+
+Only 1
+Lesson practice
+Durning my entire semester teaching residency.
+Because parents didn't trust us with their children.
+D I A L O G I C A I
+
+The Deep End. Day One.
+New teacher. Zero experience.
+The best classes went to senior teachers.
+The hardest students came to me.
+Police graduate → homicide unit?
+Medical graduate → hardest surgery?
+Why only teachers?
+Every profession protects beginners.
+Except teaching.
+Novice teachers —
+No gradual progression of difficulty
+No step-by-step guided practice
+Directly plunged into overwhelming environments
+Taking on the most complex missions
+D I A L O G I C A I
+
+I finished the entire lesson in 20 min.
+I wasn't teaching —I was surviving.
+No one should practise teaching on real children.
+
+The Hiring Problem.
+800
+candidates
+80
+interviews
+0
+real students
+Every candidate acted in the mock teaching andanswered their own questions perfectly.
+A bad teacher costs children three years.
+In Chinese Mainland —they stay until retirement.
+You made that decision in a fifteen-minute interview.
+D I A L O G I C A I
+
+Your lesson was excellent.
+But my students didn't understand it.
+After you left, we will teach it again.
+—A local teacher of an under-resourced school, after my demonstration class
+Great teaching is not easy to transfer.
+Teachers need to practice adapting to different types of students.
+
+Our Solution.
+D I A L O G I C A I
+
+The Cognitive Insight.
+Traditional interviews ask:
+“How doyou teach?”
+Self-performed. No real students.
+Tests performance, not cognition.
+The 0.5-second decision is invisible.
+DialogicAI asks:
+“I saw the student gave a wrong
+answer. You didn’t correct it
+immediately. You opened it to the class.
+What was your reasoning?”
+That question changes everything.
+D I A L O G I C A I
+
+How It Works.
+LAUNCH
+Select subject,
+difficulty &
+student profile
+INTERACT
+AI students make errors,
+resist, give suspicious
+correct answers
+RECALL
+Record your reasoning
+after key
+decision moments
+REPORT
+5-dimension competency
+score with targeted
+feedback
+20-minute simulation  ·  Instant feedback  ·  Targeted practice  ·  Measurable improvement
+D I A L O G I C A I
+
+The Science.
+Built on the latest cognitive framework
+from an HKU PhD thesis.
+Peer-reviewed  ·  42 real teachers  ·  3 years empirical research
+D I A L O G I C A I
+
+The Competition.
+Without AI
+e.g. Mursion
+Requires specialist human operators
+Expensive per session
+Cannot scale
+Not available 24/7
+With AI —but shallow
+e.g. simSchool, TeachFX
+Simulates classroom behaviour only
+Students eating, talking, off-task
+No subject matter understanding
+No model of student thinking
+D I A L O G I C A I
+
+Why Nobody Can Copy This.
+01
+The Cognitive Model
+I-I-D framework (Identify · Interpret · Decide) —the only
+scientifically validated model of in-the-moment teaching
+cognition. Built in a PhD thesis. Not a prompt.
+02
+The Training Data
+42 validated teachers (Mr. Wu). Thousands of real classroom
+videos (Prof. Chen). Coded by human experts. Machine-
+readable rubrics trained on actual dialogic teaching behaviour.
+03
+The Specificity
+Scenario configuration down to individual student
+personalities, misconception patterns, and chapter-level
+curriculum details. Not a generic chatbot.
+D I A L O G I C A I
+
+Market Opportunity.
+TAM
+Global AI in Education
+USD 32.27B
+by 2030  ·  31.2% CAGR
+SAM
+China Teacher Training
+¥12.9B
+18.92M teachers  ·  5-year recertification cycle
+12.6M+ candidates · Annual certification exam
+SOM
+Greater Bay Area Launch
+300,000
+teachers  ·  1,000 B2C + 10 B2B in 18
+months
+D I A L O G I C A I
+Source: Grand View Research 2023, Ministry of Education of the PRC
+
+Counter-Cyclical.
+Economy slows
+More candidates pursue
+stable public-sector teaching
+B2C demand ↑
+Schools tighten budgets
+Cannot afford
+a bad hire
+B2B demand ↑
+We grow when times are good. We grow when times are hard.
+
+Business Model.
+B2B SaaS
+Schools & Education Groups
+HKD 5,000 / school / month
+Recruitment screening
+Staff development
+Replace human assessors
+B2C Freemium
+Teacher Candidates
+Free + Pro HKD 100–200 / mo
+18.92M recurring market
+CAC < HKD 200
+LTV > HKD 1,800
+B2B is not a cold start.
+BNU Alumni Board + HKU Faculty of Education = direct access to 100+ school principals across the GBA.
+D I A L O G I C A I
+
+Go-to-Market.
+01
+PHASE
+School Network
+HKU / HKSTP / BNU
+3–5 signed pilot
+agreements by Month 6
+02
+PHASE
+Digital Community
+WeChat & Xiaohongshu
+5000 free users
+10% Pro conversion
+03
+PHASE
+Academic Brand
+HKU co-marketing
+Conference presence
+builds B2B credibility
+D I A L O G I C A I
+
+Milestones.
+Now
+Register company
+& finalize architecture
+Month 3
+Ship MVP
+science module
+Month 6
+3–5 pilot school
+agreements signed
+Year 1
+Mobile app
+on WeChat
+D I A L O G I C A I
+
+The Team.
+Jiajun Wu
+Founder & CEO
+HKU PhD AI in Ed
+UIUC MCS GPA 4.0
+900K-user platform CTO
+Ex-Wells Fargo ML Team
+Prof. Liru Hu
+Co-Founder
+Asst Prof, UTexas, EP, USA
+HKU PhD (2023)
+IID/ODS Framework
+co-developer
+Prof. Gaowei Chen
+Scientific Advisor
+Head of Academic Unit
+Faculty of Education, HKU
+Executive Editor,
+Teaching & Teacher Edu
+D I A L O G I C A I
+
+Why This Founder.
+Educator
+BNU BSc & MEd  ·  Alumni Board Member
+First prize, Shenzhen Teacher Skill Competition  ·  Direct
+network: 100+ GBA school principals
+Researcher
+HKU PhD AI in Education (2018–2026)
+Inventor of I-I-D model & ODS framework  ·  42 teachers  ·  3
+years empirical research
+Engineer
+UIUC M. Computer Science  GPA 4.0/4.0
+Tau Beta Pi (top 1/8 US engineers)  ·  ML platform, Wells
+Fargo  ·  Full-stack: Python / React / FastAPI
+Entrepreneur
+CTO from 2013
+Shenzhen Academic Technology  ·  900K-user platform  ·
+100+ Chinese national academic societies
+Most EdTech founders can do one of these.  DialogicAI has all four.
+
+The Ask.
+01
+FUNDING
+HKD 100,000
+MVP science module
+IP filing & legal setup
+First 3 pilot partnerships
+02
+NETWORK
+GBA Schools + Investors
+School decision-makers
+HKSTP community
+Cross-border channels
+03
+MENTORSHIP
+GTM & B2B Strategy
+EdTech commercialisation
+B2B sales guidance
+Series A preparation
+The research is done.  The market is ready.  The team is the right team.

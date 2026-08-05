@@ -1,0 +1,36 @@
+Deck ID,Deck,Rubric ID,Rubric,GPT Terra median,Gemini median,Gemini minus GPT,Absolute gap,Higher model,GPT band,Gemini band,Band disagreement
+01-snappink,SnapPink,investor_readiness,Investor readiness,62,72,10,10,Gemini,middle,high,Yes
+01-snappink,SnapPink,evidence_traction,Evidence & traction,60,75,15,15,Gemini,middle,high,Yes
+01-snappink,SnapPink,narrative_emotion,Narrative & emotion,61,68,7,7,Gemini,middle,high,Yes
+01-snappink,SnapPink,risk_execution,Risk & execution,57,65,8,8,Gemini,middle,high,Yes
+01-snappink,SnapPink,visual_deck_quality,Visual deck quality,43,55,12,12,Gemini,low,middle,Yes
+02-beautybestfriends,BeautyBestFriends,investor_readiness,Investor readiness,54,45,-9,9,GPT Terra,middle,low,Yes
+02-beautybestfriends,BeautyBestFriends,evidence_traction,Evidence & traction,47,60,13,13,Gemini,low,middle,Yes
+02-beautybestfriends,BeautyBestFriends,narrative_emotion,Narrative & emotion,67,75,8,8,Gemini,high,high,No
+02-beautybestfriends,BeautyBestFriends,risk_execution,Risk & execution,48,55,7,7,Gemini,low,middle,Yes
+02-beautybestfriends,BeautyBestFriends,visual_deck_quality,Visual deck quality,46,50,4,4,Gemini,low,middle,Yes
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",investor_readiness,Investor readiness,48,45,-3,3,GPT Terra,low,low,No
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",evidence_traction,Evidence & traction,28,30,2,2,Gemini,low,low,No
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",narrative_emotion,Narrative & emotion,61,70,9,9,Gemini,middle,high,Yes
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",risk_execution,Risk & execution,46,55,9,9,Gemini,low,middle,Yes
+03-bio-ink-co-ltd,"Bio ink Co.,Ltd.",visual_deck_quality,Visual deck quality,53,50,-3,3,GPT Terra,middle,middle,No
+04-osseolabs,OsseoLabs,investor_readiness,Investor readiness,60,75,15,15,Gemini,middle,high,Yes
+04-osseolabs,OsseoLabs,evidence_traction,Evidence & traction,47,78,31,31,Gemini,low,high,Yes
+04-osseolabs,OsseoLabs,narrative_emotion,Narrative & emotion,67,72,5,5,Gemini,high,high,No
+04-osseolabs,OsseoLabs,risk_execution,Risk & execution,50,68,18,18,Gemini,middle,high,Yes
+04-osseolabs,OsseoLabs,visual_deck_quality,Visual deck quality,48,65,17,17,Gemini,low,high,Yes
+05-futurefund,FutureFund,investor_readiness,Investor readiness,43,55,12,12,Gemini,low,middle,Yes
+05-futurefund,FutureFund,evidence_traction,Evidence & traction,20,30,10,10,Gemini,low,low,No
+05-futurefund,FutureFund,narrative_emotion,Narrative & emotion,56,60,4,4,Gemini,middle,middle,No
+05-futurefund,FutureFund,risk_execution,Risk & execution,39,50,11,11,Gemini,low,middle,Yes
+05-futurefund,FutureFund,visual_deck_quality,Visual deck quality,42,50,8,8,Gemini,low,middle,Yes
+06-swoop-buddy,Swoop Buddy,investor_readiness,Investor readiness,55,55,0,0,Tie,middle,middle,No
+06-swoop-buddy,Swoop Buddy,evidence_traction,Evidence & traction,34,35,1,1,Gemini,low,low,No
+06-swoop-buddy,Swoop Buddy,narrative_emotion,Narrative & emotion,58,65,7,7,Gemini,middle,high,Yes
+06-swoop-buddy,Swoop Buddy,risk_execution,Risk & execution,46,50,4,4,Gemini,low,middle,Yes
+06-swoop-buddy,Swoop Buddy,visual_deck_quality,Visual deck quality,46,50,4,4,Gemini,low,middle,Yes
+07-wake-up-waste,Wake Up Waste,investor_readiness,Investor readiness,61,55,-6,6,GPT Terra,middle,middle,No
+07-wake-up-waste,Wake Up Waste,evidence_traction,Evidence & traction,73,75,2,2,Gemini,high,high,No
+07-wake-up-waste,Wake Up Waste,narrative_emotion,Narrative & emotion,60,68,8,8,Gemini,middle,high,Yes
+07-wake-up-waste,Wake Up Waste,risk_execution,Risk & execution,57,62,5,5,Gemini,middle,middle,No
+07-wake-up-waste,Wake Up Waste,visual_deck_quality,Visual deck quality,48,60,12,12,Gemini,low,middle,Yes

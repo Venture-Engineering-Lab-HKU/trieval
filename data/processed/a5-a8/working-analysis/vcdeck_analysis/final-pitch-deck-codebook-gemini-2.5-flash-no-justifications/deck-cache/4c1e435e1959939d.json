@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37614,
+  "deck": {
+    "key": "4c1e435e1959939d",
+    "cohort": "4",
+    "team_id": "11",
+    "team_name": "Eyequila",
+    "version": "A5",
+    "file_title": "A5_011_Eyequila_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_011_eyequila_100823_1uoh39hropfkxvrhsef9hanbxxlztoijw.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Eyequila",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1050,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Eyequila is an innovative eye exercise and game application designed to combat digital eye strain, a growing problem with Thais spending 11.5 hours daily on screens. The solution combines gamification with scientifically-backed eye exercises, utilizing eye detection to turn eyes into a joystick. Targeting office workers and lifelong learners, Eyequila aims to be a first-mover in interactive mobile eye care, supported by partnerships with Natural Joy Vision, GPO, and Durian Corp. The business model includes B2B partnerships, B2C in-app purchases, and product selling, projecting an 82% CAGR from 2024-2028 with a 3-year 9-month payback period. The team comprises a CEO, CTO, CMO, CFO, and Designer, supported by medical and platform development advisors.",
+    "section_summaries": {
+      "problem": "Digital eye strain is a significant issue, with Thais spending 11.5 hours daily on screens, leading to eye strain, dry eyes, and blurred vision, affecting 2.5 billion people globally.",
+      "solution": "Eyequila is an all-in-one eye exercise and game application featuring eye detection technology, allowing users to control games with their eyes. It aims to make eye care engaging and effective, developed under the guidance of eye care professionals.",
+      "customer": "The target audience includes organizations seeking to improve employee wellness and productivity, as well as office workers and lifelong learners who experience eye problems, have poor routines, or are health-conscious.",
+      "market": "The total addressable market (TAM) in Thailand for organizations is 54,000M THB, with a serviceable available market (SAM) of 16,200M THB for organizations with computer use. Eyequila's serviceable obtainable market (SOM) is projected at 81M THB from 675 organizations over five years.",
+      "business_model": "Eyequila's business model is primarily B2B through partnerships with organizations (60%), B2C via in-app purchases (30%), and product selling of eye care products (10%). It projects 750,000 THB in revenue from 6 annual contracts in 2024.",
+      "traction": "Eyequila has completed prototype development and is planning gamification enhancement, user acquisition, and a soft launch by December 2023. The team has also received several awards, including 1st place at Botnoi OpenAI Hackfest and IOIC Chulalongkorn, and was selected as a startup by PMAT and NIA.",
+      "competition": "Eyequila positions itself as a first-mover with technology advantages and accessibility, offering prevention, healing, and sustainability. It differentiates from other applications, glasses, and blue light cut films by combining these benefits at a competitive price.",
+      "team": "The core team includes Jinjutha Saeung (CEO), Ratchanon Thanatsang (CTO), Natchanon Zheng (CMO), Nivana Chaivoraprug (CFO), and Kalyarak Kritpidhayaburana (Designer). They are advised by Natural Joy Vision Clinic (ophthalmologists) and Mr. Narongthat Thanyawet (STelligence).",
+      "financials_ask": "Financial projections show an 82% CAGR from 2024-2028, with an internal rate of return (IRR) of 38% and a payback period of 3 years and 9 months, aligning with company welfare trends focusing on employee health. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 8,
+      "photo_count": 15,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a 3D character mascot prominently on several pages, including the title and solution. App screenshots illustrate the gamified eye exercise interface, showing mining stages and levels. A comparison matrix highlights Eyequila's market positioning against competitors, while a pie chart and a line graph effectively convey the business model breakdown and financial projections, respectively. Team photos and award ceremony pictures provide strong social proof and validate the team's expertise and recognition.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The TAM, SAM, SOM on page 9 are presented in a structured way that resembles a table, counted as a data table. The 3D character is counted as a photo when it's a main element, and decorative when it's a small, repeated element."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:36.239Z"
+}

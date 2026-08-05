@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28149,
+  "deck": {
+    "key": "b3e659df7dda3668",
+    "cohort": "3",
+    "team_id": "24",
+    "team_name": "iFaem",
+    "version": "A8",
+    "file_title": "A8_024_iFaem_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_024_ifaem_102322_1msacz1gxiu755ukc2-z1yi5omgqtnfdx.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "iFaem",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "iFaem is an end-to-end platform designed to help young adults in Bangkok find, compare, and apply for personal loans from various financial institutions. The platform addresses pain points like the hassle of finding urgent money, complicated application processes, and debt management by allowing users to upload documents once and apply to multiple institutions. iFaem operates on a commission-based revenue model, earning 1% on each approved loan. The team comprises five co-founders with diverse expertise in engineering, design, finance, and product management, and they are seeking funds to further develop the platform and expand partnerships.",
+    "section_summaries": {
+      "problem": "The target customers, aged 22-30 in Bangkok with salaries over 15,000 THB, need emergency money but struggle to find suitable loans. Key pain points include the hassle of finding urgent money, complicated research and comparison processes, repeated document submissions, and difficulty managing debts after securing loans.",
+      "solution": "iFaem provides an end-to-end platform for loan finding, comparing, selecting, and submitting required documents to all financial institutions. Users upload personal documents once, eliminating the need for re-uploading. The solution aims to reduce document loss, enhance workflow, and offers features like loan filtering, document update notifications, and debt status management.",
+      "customer": "The primary target customers are individuals aged 22-30 years old, earning 15,000 THB or more per month, residing in Bangkok, Thailand, who are in need of emergency funds. A customer persona, 'Ohm,' illustrates a fresh graduate with credit card debt seeking a low-interest personal loan due to lack of knowledge and experience.",
+      "market": "The Total Addressable Market (TAM) is estimated at 280 million THB (approximately 7.4 million USD), calculated from 2.8 million people x 25% penetration x (40,000 THB average loan x 1% commission fee). The beachhead market focuses on individuals aged 22-30, with a salary of 15k+ THB, located in Bangkok, Thailand.",
+      "business_model": "iFaem's business model is based on earning a 1% commission fee on each approved loan application facilitated through its platform from partner financial institutions.",
+      "traction": "The go-to-market strategy involves online ads, articles, and financial influencers for awareness, a landing page and customer reviews for interest, account registration for decision, and form responses for action. Marketing campaigns are showcased via Facebook and TikTok. Future plans include creating an MVP, launching the product, securing financial institution partnerships, and adding more features based on user feedback.",
+      "competition": "Competitors include Rabbit Care, ศศง (1213.or.th), Money Guru, and Priceza Money. Strengths among competitors include good user interfaces, clear guidelines, comprehensive information, and trustworthy brand images. Weaknesses identified are a lack of variety in loan products (especially digital loans), limited features, and insufficient information on online loan options.",
+      "team": "The co-founder team consists of Teepakorn Wongwatanachai (CEO), Pongsak Kananurak (Head of Technology), Piyanon Rodsaen (Head of Design), Chatdanai Lertlakesameporn (Head of Finance), and Supparat Thangsitthiworarat (Head of Product).",
+      "financials_ask": "iFaem is seeking funds from VCs and business angels to develop its platform further and gain insights from experienced individuals. The budget for outsource marketing campaigns is 200,000 THB, with internal development budgets of 20,000 THB for the website and 50,000 THB for the app."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 15,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck heavily uses app screenshots to demonstrate the product's functionality, including loan comparison, document upload, and debt management features. Bar charts illustrate customer demographics (age, salary, occupation). There are also photos of the customer persona, beachhead customer, and the five co-founders. A timeline diagram outlines the future plan, and social media campaign examples are provided.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The persona card on page 3 was counted as one text box card, despite containing multiple sub-sections. The competitor analysis table and budget tables were counted as data tables."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:44.130Z"
+}

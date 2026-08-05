@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Official 162-pair blinded pitch-deck scoring workspace for paired A5/A8 research reviews."
+    />
+    <title>Blind Pitch Deck Review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #14251f;
+        --muted: #65736d;
+        --line: #d9e1dd;
+        --line-strong: #b8c6bf;
+        --surface: #ffffff;
+        --surface-soft: #f5f7f6;
+        --canvas: #eef2f0;
+        --accent: #106b50;
+        --accent-dark: #0b4d3a;
+        --accent-soft: #dff2e9;
+        --amber: #9a5c08;
+        --amber-soft: #fff3d8;
+        --danger: #9e3b32;
+        --shadow: 0 14px 40px rgba(20, 37, 31, 0.08);
+        --radius: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      select,
+      input[type="radio"],
+      input[type="checkbox"] {
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid rgba(16, 107, 80, 0.3);
+        outline-offset: 2px;
+      }
+
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 72px;
+        padding: 12px 22px;
+        border-bottom: 1px solid rgba(184, 198, 191, 0.8);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        min-width: 240px;
+      }
+
+      .brand-copy strong,
+      .brand-copy span {
+        display: block;
+      }
+
+      .brand-copy strong {
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-copy span {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .header-progress {
+        flex: 1;
+        max-width: 520px;
+      }
+
+      .progress-copy {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .progress-track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e7ece9;
+      }
+
+      .progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        transition: width 180ms ease;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rater-field {
+        display: grid;
+        gap: 4px;
+      }
+
+      .rater-field label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .rater-field input {
+        width: 148px;
+        padding: 9px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        background: white;
+        color: var(--ink);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: white;
+        color: var(--ink);
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          border-color 140ms ease,
+          background 140ms ease,
+          color 140ms ease,
+          transform 140ms ease;
+      }
+
+      .button:hover {
+        border-color: var(--accent);
+        color: var(--accent-dark);
+      }
+
+      .button:active {
+        transform: translateY(1px);
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+
+      .button.primary:hover {
+        border-color: var(--accent-dark);
+        background: var(--accent-dark);
+        color: white;
+      }
+
+      .button.danger {
+        border-color: #d8b4af;
+        color: var(--danger);
+      }
+
+      .button.danger:hover {
+        border-color: var(--danger);
+        background: #fff5f3;
+        color: var(--danger);
+      }
+
+      .button.compact {
+        min-height: 34px;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 272px minmax(0, 1fr);
+        min-height: calc(100vh - 72px);
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 72px;
+        height: calc(100vh - 72px);
+        overflow: hidden;
+        border-right: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .sidebar-controls {
+        display: grid;
+        gap: 10px;
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 10px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--surface-soft);
+        color: var(--ink);
+      }
+
+      .filter-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+      }
+
+      .filter-button {
+        padding: 7px 5px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .filter-button.active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+      }
+
+      .pair-list {
+        height: calc(100% - 116px);
+        overflow-y: auto;
+        padding: 8px;
+      }
+
+      .pair-list-empty {
+        padding: 32px 16px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .pair-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        width: 100%;
+        margin-bottom: 4px;
+        padding: 10px 11px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+      }
+
+      .pair-item:hover {
+        background: var(--surface-soft);
+      }
+
+      .pair-item.active {
+        border-color: #abd3c3;
+        background: var(--accent-soft);
+      }
+
+      .pair-item strong {
+        font-size: 13px;
+      }
+
+      .pair-item small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        margin-top: 3px;
+        border: 2px solid var(--line-strong);
+        border-radius: 999px;
+        background: white;
+      }
+
+      .pair-item[data-status="in-progress"] .status-dot {
+        border-color: #c98018;
+        background: #ffd78e;
+      }
+
+      .pair-item[data-status="complete"] .status-dot {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+
+      .workspace {
+        min-width: 0;
+        padding: 18px;
+      }
+
+      .prototype-warning {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border: 1px solid #e8c47e;
+        border-radius: 12px;
+        background: var(--amber-soft);
+        color: #69410b;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .prototype-warning strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .workspace-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 14px;
+        padding: 4px 2px;
+      }
+
+      .pair-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .pair-heading h1 {
+        margin: 0;
+        font-size: clamp(20px, 2vw, 28px);
+        letter-spacing: -0.035em;
+      }
+
+      .pair-heading span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .navigation-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .deck-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+      }
+
+      .deck-card,
+      .pair-decision-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .deck-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .deck-identity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .deck-label {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--ink);
+        color: white;
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .deck-title strong,
+      .deck-title span {
+        display: block;
+      }
+
+      .deck-title strong {
+        font-size: 14px;
+      }
+
+      .deck-title span {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .pdf-frame {
+        display: block;
+        width: 100%;
+        height: min(62vh, 720px);
+        min-height: 440px;
+        border: 0;
+        background: #303735;
+      }
+
+      .rubric {
+        display: grid;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .score-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .score-copy strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .score-copy span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .score-scale {
+        display: grid;
+        grid-template-columns: repeat(7, 34px);
+        gap: 4px;
+      }
+
+      .score-button {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .score-button:hover {
+        border-color: var(--accent);
+      }
+
+      .score-button.selected {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+
+      .score-legend {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.25;
+      }
+
+      .note-field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .note-field label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .note-field textarea {
+        width: 100%;
+        min-height: 74px;
+        resize: vertical;
+        padding: 10px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--surface-soft);
+        color: var(--ink);
+        line-height: 1.4;
+      }
+
+      .pair-decision-card {
+        margin-top: 14px;
+        padding: 18px;
+      }
+
+      .decision-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+
+      .decision-copy h2 {
+        margin: 0 0 6px;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+
+      .decision-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .rubric-help {
+        margin-top: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+      }
+
+      .rubric-help summary {
+        cursor: pointer;
+        color: var(--accent-dark);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .anchor-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .anchor {
+        padding: 9px;
+        border-radius: 9px;
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .anchor strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--ink);
+      }
+
+      .decision-form {
+        display: grid;
+        gap: 13px;
+      }
+
+      .choice-group {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .choice {
+        position: relative;
+      }
+
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .choice span {
+        display: flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: white;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .choice input:checked + span {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+      }
+
+      .confidence-field {
+        display: grid;
+        grid-template-columns: 1fr 180px;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .confidence-field label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .confidence-field select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        background: white;
+        color: var(--ink);
+      }
+
+      .decision-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 2px;
+      }
+
+      .save-state {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .save-state.error {
+        color: var(--danger);
+        font-weight: 700;
+      }
+
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 40;
+        max-width: min(420px, calc(100vw - 44px));
+        padding: 12px 14px;
+        border-radius: 11px;
+        background: var(--ink);
+        color: white;
+        box-shadow: var(--shadow);
+        font-size: 13px;
+        line-height: 1.4;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition:
+          opacity 160ms ease,
+          transform 160ms ease;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .noscript {
+        margin: 30px;
+        padding: 18px;
+        border: 1px solid #e8c47e;
+        border-radius: 12px;
+        background: var(--amber-soft);
+      }
+
+      @media (max-width: 1180px) {
+        .app-header {
+          flex-wrap: wrap;
+        }
+
+        .header-progress {
+          order: 3;
+          width: 100%;
+          max-width: none;
+        }
+
+        .app-shell {
+          grid-template-columns: 220px minmax(0, 1fr);
+        }
+
+        .score-row {
+          grid-template-columns: 1fr;
+        }
+
+        .score-scale {
+          grid-template-columns: repeat(7, minmax(30px, 1fr));
+        }
+
+        .score-button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .app-header {
+          position: static;
+        }
+
+        .header-actions {
+          width: 100%;
+          flex-wrap: wrap;
+        }
+
+        .rater-field {
+          flex: 1;
+        }
+
+        .rater-field input {
+          width: 100%;
+        }
+
+        .app-shell {
+          display: block;
+        }
+
+        .sidebar {
+          position: static;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .pair-list {
+          display: flex;
+          height: auto;
+          gap: 5px;
+          overflow-x: auto;
+        }
+
+        .pair-item {
+          min-width: 112px;
+          margin: 0;
+        }
+
+        .deck-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .decision-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .pdf-frame {
+          min-height: 520px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .app-header,
+        .workspace {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+
+        .brand {
+          min-width: 0;
+        }
+
+        .brand-copy span {
+          display: none;
+        }
+
+        .header-actions .button {
+          flex: 1;
+        }
+
+        .prototype-warning,
+        .workspace-toolbar,
+        .decision-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .navigation-actions {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .confidence-field {
+          grid-template-columns: 1fr;
+        }
+
+        .anchor-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .pdf-frame {
+          min-height: 430px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">
+        This reviewer needs JavaScript to display the pair list, save scores, and
+        export CSV files.
+      </div>
+    </noscript>
+
+    <div id="app" hidden>
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-copy">
+            <strong>Blind Pitch Deck Review</strong>
+            <span>Paired human-evaluation workspace</span>
+          </div>
+        </div>
+
+        <div class="header-progress" aria-label="Review progress">
+          <div class="progress-copy">
+            <span id="progressText">0 of 0 pairs complete</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="rater-field">
+            <label for="raterId">Rater ID</label>
+            <input
+              id="raterId"
+              type="text"
+              value="Reviewer-01"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button id="exportButton" class="button primary" type="button">
+            Save scores to CSV
+          </button>
+          <button id="resetButton" class="button danger" type="button">
+            Reset scores
+          </button>
+        </div>
+      </header>
+
+      <main class="app-shell">
+        <aside class="sidebar" aria-label="Pitch deck pairs">
+          <div class="sidebar-controls">
+            <input
+              id="pairSearch"
+              class="search-input"
+              type="search"
+              placeholder="Find pair ID…"
+              aria-label="Find pair ID"
+            />
+            <div class="filter-row" aria-label="Filter pair status">
+              <button
+                class="filter-button active"
+                type="button"
+                data-filter="all"
+              >
+                All
+              </button>
+              <button
+                class="filter-button"
+                type="button"
+                data-filter="in-progress"
+              >
+                Active
+              </button>
+              <button
+                class="filter-button"
+                type="button"
+                data-filter="complete"
+              >
+                Complete
+              </button>
+            </div>
+          </div>
+          <div id="pairList" class="pair-list"></div>
+        </aside>
+
+        <section class="workspace">
+          <div class="prototype-warning">
+            <div>
+              <strong>Official 162-pair dataset — filename blinding only</strong>
+              These PDFs come from the official cohort ZIPs and use neutral X/Y
+              filenames. Visible slide content and PDF metadata still require
+              the formal information-hiding review before research use.
+            </div>
+            <span id="datasetSize"></span>
+          </div>
+
+          <div class="workspace-toolbar">
+            <div class="pair-heading">
+              <h1 id="pairTitle">Pair P001</h1>
+              <span id="pairPosition">1 of 162</span>
+            </div>
+            <div class="navigation-actions">
+              <button id="previousButton" class="button compact" type="button">
+                Previous
+              </button>
+              <button
+                id="nextIncompleteButton"
+                class="button compact"
+                type="button"
+              >
+                Next incomplete
+              </button>
+            </div>
+          </div>
+
+          <div class="deck-grid">
+            <article class="deck-card" data-deck-slot="X">
+              <header class="deck-card-header">
+                <div class="deck-identity">
+                  <div class="deck-label">X</div>
+                  <div class="deck-title">
+                    <strong id="deckXId">P001-X</strong>
+                    <span id="deckXPages">— pages</span>
+                  </div>
+                </div>
+                <a
+                  id="deckXOpen"
+                  class="button compact"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open PDF
+                </a>
+              </header>
+              <iframe
+                id="deckXFrame"
+                class="pdf-frame"
+                title="Deck X PDF"
+              ></iframe>
+              <div id="deckXRubric" class="rubric"></div>
+            </article>
+
+            <article class="deck-card" data-deck-slot="Y">
+              <header class="deck-card-header">
+                <div class="deck-identity">
+                  <div class="deck-label">Y</div>
+                  <div class="deck-title">
+                    <strong id="deckYId">P001-Y</strong>
+                    <span id="deckYPages">— pages</span>
+                  </div>
+                </div>
+                <a
+                  id="deckYOpen"
+                  class="button compact"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open PDF
+                </a>
+              </header>
+              <iframe
+                id="deckYFrame"
+                class="pdf-frame"
+                title="Deck Y PDF"
+              ></iframe>
+              <div id="deckYRubric" class="rubric"></div>
+            </article>
+          </div>
+
+          <section class="pair-decision-card">
+            <div class="decision-layout">
+              <div class="decision-copy">
+                <h2>Pair decision</h2>
+                <p>
+                  Complete all eight deck scores first. Then make a forced
+                  choice about which document is the later A8 submission. The
+                  true answer stays hidden in the reviewer and is included only
+                  in the exported CSV report.
+                </p>
+                <details class="rubric-help">
+                  <summary>Quick rubric anchors</summary>
+                  <div class="anchor-grid">
+                    <div class="anchor">
+                      <strong>1 — Very weak</strong>
+                      Little usable information, incoherent logic, obstructive
+                      presentation, or no persuasive case.
+                    </div>
+                    <div class="anchor">
+                      <strong>4 — Adequate</strong>
+                      Followable and functional, but important gaps, uneven
+                      reasoning, or rough communication remain.
+                    </div>
+                    <div class="anchor">
+                      <strong>7 — Excellent</strong>
+                      Comprehensive evidence, tight reasoning, polished
+                      communication, or a highly compelling investment case.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="decision-form">
+                <div>
+                  <div class="choice-group" role="radiogroup" aria-label="A8 guess">
+                    <label class="choice">
+                      <input type="radio" name="a8Guess" value="X" />
+                      <span>Deck X is A8</span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="a8Guess" value="Y" />
+                      <span>Deck Y is A8</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="confidence-field">
+                  <label for="guessConfidence">Confidence in this guess</label>
+                  <select id="guessConfidence">
+                    <option value="">Select confidence…</option>
+                    <option value="1">1 — Very uncertain</option>
+                    <option value="2">2 — Somewhat uncertain</option>
+                    <option value="3">3 — Moderate</option>
+                    <option value="4">4 — Confident</option>
+                    <option value="5">5 — Very confident</option>
+                  </select>
+                </div>
+
+                <div class="decision-actions">
+                  <span id="saveState" class="save-state"
+                    >Changes save automatically on this device.</span
+                  >
+                  <button id="saveNextButton" class="button primary" type="button">
+                    Save pair &amp; continue
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="review-data.js?v=official-162-v1"></script>
+    <script>
+      (() => {
+        "use strict";
+
+        const appData = window.REVIEW_APP_DATA;
+        if (!appData || !Array.isArray(appData.pairs)) {
+          document.body.innerHTML =
+            '<div class="noscript">Review data is missing. Run the sample data builder before opening this page.</div>';
+          return;
+        }
+
+        const rubricDimensions = [
+          {
+            key: "informational",
+            label: "Informational",
+            help: "Completeness, specificity, evidence, market, traction, model, team, and financial information.",
+          },
+          {
+            key: "logical",
+            label: "Logical",
+            help: "Coherent sequence, connected claims, internal consistency, narrative arc, and conclusion.",
+          },
+          {
+            key: "presentational",
+            label: "Presentational",
+            help: "Readability, visual hierarchy, consistency, concision, and professional communication.",
+          },
+          {
+            key: "overall",
+            label: "Overall",
+            help: "Independent holistic persuasiveness as an investment case—not an arithmetic average.",
+          },
+        ];
+
+        const elements = {
+          app: document.getElementById("app"),
+          datasetSize: document.getElementById("datasetSize"),
+          deckXFrame: document.getElementById("deckXFrame"),
+          deckXId: document.getElementById("deckXId"),
+          deckXOpen: document.getElementById("deckXOpen"),
+          deckXPages: document.getElementById("deckXPages"),
+          deckXRubric: document.getElementById("deckXRubric"),
+          deckYFrame: document.getElementById("deckYFrame"),
+          deckYId: document.getElementById("deckYId"),
+          deckYOpen: document.getElementById("deckYOpen"),
+          deckYPages: document.getElementById("deckYPages"),
+          deckYRubric: document.getElementById("deckYRubric"),
+          exportButton: document.getElementById("exportButton"),
+          filterButtons: Array.from(
+            document.querySelectorAll(".filter-button"),
+          ),
+          guessConfidence: document.getElementById("guessConfidence"),
+          guessInputs: Array.from(
+            document.querySelectorAll('input[name="a8Guess"]'),
+          ),
+          nextIncompleteButton: document.getElementById(
+            "nextIncompleteButton",
+          ),
+          pairList: document.getElementById("pairList"),
+          pairPosition: document.getElementById("pairPosition"),
+          pairSearch: document.getElementById("pairSearch"),
+          pairTitle: document.getElementById("pairTitle"),
+          previousButton: document.getElementById("previousButton"),
+          progressFill: document.getElementById("progressFill"),
+          progressPercent: document.getElementById("progressPercent"),
+          progressText: document.getElementById("progressText"),
+          raterId: document.getElementById("raterId"),
+          resetButton: document.getElementById("resetButton"),
+          saveNextButton: document.getElementById("saveNextButton"),
+          saveState: document.getElementById("saveState"),
+          toast: document.getElementById("toast"),
+        };
+
+        let activePairIndex = 0;
+        let activeFilter = "all";
+        let saveTimer = null;
+        let toastTimer = null;
+        let session = createEmptySession();
+
+        function normalizeRaterId(value) {
+          return value.trim() || "Reviewer-01";
+        }
+
+        function storageKey() {
+          return `${appData.studyId}:active-session`;
+        }
+
+        function legacyStorageKey(raterId) {
+          return `${appData.studyId}:${normalizeRaterId(raterId)}`;
+        }
+
+        function createEmptyDeckReview() {
+          return {
+            informational: null,
+            logical: null,
+            presentational: null,
+            overall: null,
+            note: "",
+          };
+        }
+
+        function createEmptyPairReview() {
+          return {
+            decks: {
+              X: createEmptyDeckReview(),
+              Y: createEmptyDeckReview(),
+            },
+            a8Guess: "",
+            guessConfidence: "",
+            updatedAt: "",
+            completedAt: "",
+          };
+        }
+
+        function createEmptySession() {
+          return {
+            schemaVersion: 1,
+            studyId: appData.studyId,
+            raterId: "Reviewer-01",
+            pairs: {},
+            updatedAt: "",
+          };
+        }
+
+        function getPairReview(pairId) {
+          if (!session.pairs[pairId]) {
+            session.pairs[pairId] = createEmptyPairReview();
+          }
+          return session.pairs[pairId];
+        }
+
+        function isDeckScored(deckReview) {
+          return rubricDimensions.every((dimension) =>
+            Number.isInteger(deckReview[dimension.key]),
+          );
+        }
+
+        function isPairComplete(pairReview) {
+          return (
+            isDeckScored(pairReview.decks.X) &&
+            isDeckScored(pairReview.decks.Y) &&
+            ["X", "Y"].includes(pairReview.a8Guess) &&
+            ["1", "2", "3", "4", "5"].includes(
+              String(pairReview.guessConfidence),
+            )
+          );
+        }
+
+        function pairStatus(pairReview) {
+          if (isPairComplete(pairReview)) {
+            return "complete";
+          }
+
+          const hasAnyValue =
+            pairReview.a8Guess ||
+            pairReview.guessConfidence ||
+            pairReview.decks.X.note ||
+            pairReview.decks.Y.note ||
+            ["X", "Y"].some((slot) =>
+              rubricDimensions.some((dimension) =>
+                Number.isInteger(
+                  pairReview.decks[slot][dimension.key],
+                ),
+              ),
+            );
+
+          return hasAnyValue ? "in-progress" : "not-started";
+        }
+
+        function loadSession(raterId) {
+          const normalizedId = normalizeRaterId(raterId);
+          let loaded = null;
+
+          try {
+            const storedSession =
+              localStorage.getItem(storageKey()) ||
+              localStorage.getItem(legacyStorageKey(normalizedId));
+            loaded = JSON.parse(storedSession);
+          } catch {
+            loaded = null;
+          }
+
+          session =
+            loaded &&
+            loaded.studyId === appData.studyId &&
+            loaded.schemaVersion === 1
+              ? loaded
+              : createEmptySession();
+          session.raterId = normalizeRaterId(
+            session.raterId || normalizedId,
+          );
+          elements.raterId.value = session.raterId;
+          activePairIndex = 0;
+          renderAll();
+        }
+
+        function saveSession({ immediate = false } = {}) {
+          const save = () => {
+            const now = new Date().toISOString();
+            session.updatedAt = now;
+            session.raterId = normalizeRaterId(elements.raterId.value);
+            localStorage.setItem(
+              storageKey(),
+              JSON.stringify(session),
+            );
+            elements.saveState.textContent = `Autosaved ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+            elements.saveState.classList.remove("error");
+          };
+
+          clearTimeout(saveTimer);
+          if (immediate) {
+            save();
+          } else {
+            saveTimer = setTimeout(save, 180);
+          }
+        }
+
+        function showToast(message) {
+          clearTimeout(toastTimer);
+          elements.toast.textContent = message;
+          elements.toast.classList.add("visible");
+          toastTimer = setTimeout(() => {
+            elements.toast.classList.remove("visible");
+          }, 3200);
+        }
+
+        function renderRubric(container, slot, deckReview) {
+          container.replaceChildren();
+
+          for (const dimension of rubricDimensions) {
+            const row = document.createElement("div");
+            row.className = "score-row";
+
+            const copy = document.createElement("div");
+            copy.className = "score-copy";
+            const label = document.createElement("strong");
+            label.textContent = dimension.label;
+            const help = document.createElement("span");
+            help.textContent = dimension.help;
+            copy.append(label, help);
+
+            const scaleWrap = document.createElement("div");
+            const scale = document.createElement("div");
+            scale.className = "score-scale";
+            scale.setAttribute(
+              "aria-label",
+              `${dimension.label} score for Deck ${slot}`,
+            );
+
+            for (let score = 1; score <= 7; score += 1) {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "score-button";
+              button.textContent = String(score);
+              button.setAttribute(
+                "aria-label",
+                `Score ${dimension.label} ${score} for Deck ${slot}`,
+              );
+              button.setAttribute(
+                "aria-pressed",
+                String(deckReview[dimension.key] === score),
+              );
+
+              if (deckReview[dimension.key] === score) {
+                button.classList.add("selected");
+              }
+
+              button.addEventListener("click", () => {
+                const pair = appData.pairs[activePairIndex];
+                const pairReview = getPairReview(pair.pairId);
+                pairReview.decks[slot][dimension.key] = score;
+                updatePairTimestamps(pairReview);
+                saveSession();
+                renderRubric(
+                  slot === "X"
+                    ? elements.deckXRubric
+                    : elements.deckYRubric,
+                  slot,
+                  pairReview.decks[slot],
+                );
+                renderSaveState(pairReview);
+                renderPairList();
+                renderProgress();
+              });
+              scale.append(button);
+            }
+
+            const legend = document.createElement("div");
+            legend.className = "score-legend";
+            legend.innerHTML =
+              "<span>1 · Very weak</span><span>4 · Adequate</span><span>7 · Excellent</span>";
+            scaleWrap.append(scale, legend);
+            row.append(copy, scaleWrap);
+            container.append(row);
+          }
+
+          const noteField = document.createElement("div");
+          noteField.className = "note-field";
+          const noteLabel = document.createElement("label");
+          const noteId = `note-${slot}`;
+          noteLabel.htmlFor = noteId;
+          noteLabel.textContent = "Optional one-line note";
+          const note = document.createElement("textarea");
+          note.id = noteId;
+          note.maxLength = 280;
+          note.placeholder = "What stood out in this deck?";
+          note.value = deckReview.note || "";
+          note.addEventListener("input", (event) => {
+            const pair = appData.pairs[activePairIndex];
+            const pairReview = getPairReview(pair.pairId);
+            pairReview.decks[slot].note = event.target.value;
+            updatePairTimestamps(pairReview);
+            saveSession();
+            renderPairList();
+          });
+          noteField.append(noteLabel, note);
+          container.append(noteField);
+        }
+
+        function updatePairTimestamps(pairReview) {
+          const now = new Date().toISOString();
+          pairReview.updatedAt = now;
+          pairReview.completedAt = isPairComplete(pairReview)
+            ? pairReview.completedAt || now
+            : "";
+        }
+
+        function renderSaveState(pairReview) {
+          elements.saveState.textContent = isPairComplete(pairReview)
+            ? "Pair complete · changes save automatically."
+            : "Changes save automatically on this device.";
+          elements.saveState.classList.remove("error");
+        }
+
+        function renderCurrentPair() {
+          const pair = appData.pairs[activePairIndex];
+          const pairReview = getPairReview(pair.pairId);
+          const deckX = pair.decks.find((deck) => deck.slot === "X");
+          const deckY = pair.decks.find((deck) => deck.slot === "Y");
+
+          elements.pairTitle.textContent = `Pair ${pair.pairId}`;
+          elements.pairPosition.textContent = `${activePairIndex + 1} of ${appData.pairCount}`;
+
+          elements.deckXId.textContent = deckX.deckId;
+          elements.deckXPages.textContent = `${deckX.pageCount} page${deckX.pageCount === 1 ? "" : "s"}`;
+          elements.deckXFrame.src = `${deckX.file}#view=FitH&toolbar=1`;
+          elements.deckXOpen.href = deckX.file;
+
+          elements.deckYId.textContent = deckY.deckId;
+          elements.deckYPages.textContent = `${deckY.pageCount} page${deckY.pageCount === 1 ? "" : "s"}`;
+          elements.deckYFrame.src = `${deckY.file}#view=FitH&toolbar=1`;
+          elements.deckYOpen.href = deckY.file;
+
+          renderRubric(elements.deckXRubric, "X", pairReview.decks.X);
+          renderRubric(elements.deckYRubric, "Y", pairReview.decks.Y);
+
+          for (const input of elements.guessInputs) {
+            input.checked = input.value === pairReview.a8Guess;
+          }
+          elements.guessConfidence.value = String(
+            pairReview.guessConfidence || "",
+          );
+
+          elements.previousButton.disabled = activePairIndex === 0;
+          renderSaveState(pairReview);
+        }
+
+        function filteredPairs() {
+          const searchTerm = elements.pairSearch.value
+            .trim()
+            .toLowerCase();
+
+          return appData.pairs
+            .map((pair, index) => ({
+              pair,
+              index,
+              status: pairStatus(getPairReview(pair.pairId)),
+            }))
+            .filter(({ pair, status }) => {
+              const matchesSearch =
+                !searchTerm ||
+                pair.pairId.toLowerCase().includes(searchTerm);
+              const matchesFilter =
+                activeFilter === "all" || status === activeFilter;
+              return matchesSearch && matchesFilter;
+            });
+        }
+
+        function renderPairList() {
+          const visiblePairs = filteredPairs();
+          elements.pairList.replaceChildren();
+
+          if (visiblePairs.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "pair-list-empty";
+            empty.textContent = "No pairs match this search and status filter.";
+            elements.pairList.append(empty);
+            return;
+          }
+
+          for (const { pair, index, status } of visiblePairs) {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "pair-item";
+            item.dataset.status = status;
+            if (index === activePairIndex) {
+              item.classList.add("active");
+            }
+
+            const copy = document.createElement("span");
+            const title = document.createElement("strong");
+            title.textContent = pair.pairId;
+            const meta = document.createElement("small");
+            meta.textContent =
+              status === "complete"
+                ? "Complete"
+                : status === "in-progress"
+                  ? "In progress"
+                  : "Not started";
+            copy.append(title, meta);
+
+            const dot = document.createElement("span");
+            dot.className = "status-dot";
+            dot.setAttribute("aria-hidden", "true");
+
+            item.append(copy, dot);
+            item.addEventListener("click", () => {
+              activePairIndex = index;
+              renderCurrentPair();
+              renderPairList();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            elements.pairList.append(item);
+          }
+        }
+
+        function renderProgress() {
+          const completed = appData.pairs.filter((pair) =>
+            isPairComplete(getPairReview(pair.pairId)),
+          ).length;
+          const percentage =
+            appData.pairCount === 0
+              ? 0
+              : Math.round((completed / appData.pairCount) * 100);
+          elements.progressText.textContent = `${completed} of ${appData.pairCount} pairs complete`;
+          elements.progressPercent.textContent = `${percentage}%`;
+          elements.progressFill.style.width = `${percentage}%`;
+        }
+
+        function renderAll() {
+          renderCurrentPair();
+          renderPairList();
+          renderProgress();
+        }
+
+        function goToNextIncomplete() {
+          const firstPass = appData.pairs
+            .map((pair, index) => ({ pair, index }))
+            .slice(activePairIndex + 1);
+          const wrappedPass = appData.pairs
+            .map((pair, index) => ({ pair, index }))
+            .slice(0, activePairIndex + 1);
+          const next = [...firstPass, ...wrappedPass].find(
+            ({ pair }) => !isPairComplete(getPairReview(pair.pairId)),
+          );
+
+          if (!next) {
+            showToast("All pairs are complete. You can export the CSV.");
+            return;
+          }
+
+          activePairIndex = next.index;
+          renderCurrentPair();
+          renderPairList();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function validateCurrentPair() {
+          const pair = appData.pairs[activePairIndex];
+          const pairReview = getPairReview(pair.pairId);
+
+          if (!isDeckScored(pairReview.decks.X)) {
+            return "Complete all four scores for Deck X.";
+          }
+          if (!isDeckScored(pairReview.decks.Y)) {
+            return "Complete all four scores for Deck Y.";
+          }
+          if (!pairReview.a8Guess) {
+            return "Choose which deck you believe is A8.";
+          }
+          if (!pairReview.guessConfidence) {
+            return "Select your confidence in the A8 guess.";
+          }
+          return "";
+        }
+
+        function encodeCsvValue(value) {
+          const stringValue = value == null ? "" : String(value);
+          return /[",\r\n]/.test(stringValue)
+            ? `"${stringValue.replaceAll('"', '""')}"`
+            : stringValue;
+        }
+
+        function validateTruthForExport() {
+          const invalidPairs = [];
+
+          for (const pair of appData.pairs) {
+            const actualWaves = pair.decks
+              .map((deck) => deck.actualWave || "")
+              .filter(Boolean);
+
+            // A public blind bundle legitimately contains no truth values.
+            if (actualWaves.length === 0) continue;
+
+            const uniqueWaves = new Set(actualWaves);
+            if (
+              pair.decks.length !== 2 ||
+              actualWaves.length !== 2 ||
+              uniqueWaves.size !== 2 ||
+              !uniqueWaves.has("A5") ||
+              !uniqueWaves.has("A8")
+            ) {
+              invalidPairs.push(pair.pairId);
+            }
+          }
+
+          if (invalidPairs.length > 0) {
+            throw new Error(
+              `Export blocked: actual_wave must contain one A5 and one A8 within every keyed pair. Invalid: ${invalidPairs
+                .slice(0, 5)
+                .join(", ")}${invalidPairs.length > 5 ? "…" : ""}`,
+            );
+          }
+        }
+
+        function buildCsv() {
+          validateTruthForExport();
+          const confidenceLabels = {
+            1: "Very uncertain",
+            2: "Somewhat uncertain",
+            3: "Moderate",
+            4: "Confident",
+            5: "Very confident",
+          };
+          const headers = [
+            "study_id",
+            "rater_id",
+            "pair_id",
+            "deck_id",
+            "deck_slot",
+            "informational_1to7",
+            "logical_1to7",
+            "presentational_1to7",
+            "overall_1to7",
+            "note_optional",
+            "actual_wave",
+            "guessed_wave",
+            "actual_a8_deck_slot",
+            "guessed_a8_deck_slot",
+            "prediction_correct",
+            "guess_confidence_1to5",
+            "guess_confidence_label",
+            "pair_status",
+            "pair_updated_at",
+            "pair_completed_at",
+            "exported_at",
+          ];
+          const exportedAt = new Date().toISOString();
+          const rows = [];
+
+          for (const pair of appData.pairs) {
+            const pairReview = getPairReview(pair.pairId);
+            const status = pairStatus(pairReview);
+            const actualA8Deck = pair.decks.find(
+              (candidate) => candidate.actualWave === "A8",
+            );
+            const actualA8DeckSlot = actualA8Deck?.slot || "";
+            const predictionCorrect =
+              pairReview.a8Guess && actualA8DeckSlot
+                ? pairReview.a8Guess === actualA8DeckSlot
+                  ? "TRUE"
+                  : "FALSE"
+                : "";
+
+            for (const slot of ["X", "Y"]) {
+              const deck = pair.decks.find(
+                (candidate) => candidate.slot === slot,
+              );
+              const deckReview = pairReview.decks[slot];
+              const guessedWave = pairReview.a8Guess
+                ? pairReview.a8Guess === slot
+                  ? "A8"
+                  : "A5"
+                : "";
+              rows.push({
+                study_id: appData.studyId,
+                rater_id: normalizeRaterId(elements.raterId.value),
+                pair_id: pair.pairId,
+                deck_id: deck.deckId,
+                deck_slot: slot,
+                informational_1to7: deckReview.informational ?? "",
+                logical_1to7: deckReview.logical ?? "",
+                presentational_1to7: deckReview.presentational ?? "",
+                overall_1to7: deckReview.overall ?? "",
+                note_optional: deckReview.note ?? "",
+                actual_wave: deck.actualWave || "",
+                guessed_wave: guessedWave,
+                actual_a8_deck_slot: actualA8DeckSlot,
+                guessed_a8_deck_slot: pairReview.a8Guess || "",
+                prediction_correct: predictionCorrect,
+                guess_confidence_1to5:
+                  pairReview.guessConfidence || "",
+                guess_confidence_label:
+                  confidenceLabels[pairReview.guessConfidence] || "",
+                pair_status: status,
+                pair_updated_at: pairReview.updatedAt || "",
+                pair_completed_at: pairReview.completedAt || "",
+                exported_at: exportedAt,
+              });
+            }
+          }
+
+          return [
+            headers.map(encodeCsvValue).join(","),
+            ...rows.map((row) =>
+              headers
+                .map((header) => encodeCsvValue(row[header]))
+                .join(","),
+            ),
+          ].join("\r\n");
+        }
+
+        function safeFilenamePart(value) {
+          return value
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 48);
+        }
+
+        async function exportCsv() {
+          saveSession({ immediate: true });
+          let csvText;
+          try {
+            csvText = buildCsv();
+          } catch (error) {
+            console.error(error);
+            showToast(error.message || "Export validation failed.");
+            return;
+          }
+          const raterPart =
+            safeFilenamePart(normalizeRaterId(elements.raterId.value)) ||
+            "reviewer";
+          const datePart = new Date().toISOString().slice(0, 10);
+          const suggestedName = `blind-pitch-deck-scores-${raterPart}-${datePart}.csv`;
+
+          if ("showSaveFilePicker" in window && window.isSecureContext) {
+            try {
+              const fileHandle = await window.showSaveFilePicker({
+                suggestedName,
+                types: [
+                  {
+                    description: "CSV file",
+                    accept: { "text/csv": [".csv"] },
+                  },
+                ],
+              });
+              const writable = await fileHandle.createWritable();
+              await writable.write(csvText);
+              await writable.close();
+              showToast(`Saved ${suggestedName}`);
+              return;
+            } catch (error) {
+              if (error.name === "AbortError") {
+                showToast("Save cancelled. Your scores are still saved.");
+                return;
+              }
+            }
+          }
+
+          const blob = new Blob([csvText], {
+            type: "text/csv;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = suggestedName;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Downloaded ${suggestedName}`);
+        }
+
+        elements.datasetSize.textContent = `${appData.pairCount} pairs · ${appData.deckCount} PDFs · Official ZIP v1`;
+
+        elements.raterId.addEventListener("change", () => {
+          const nextRater = normalizeRaterId(elements.raterId.value);
+          elements.raterId.value = nextRater;
+          if (session.raterId !== nextRater) {
+            session.raterId = nextRater;
+            saveSession({ immediate: true });
+            showToast(`Rater ID updated to ${nextRater}`);
+          }
+        });
+
+        elements.pairSearch.addEventListener("input", renderPairList);
+
+        for (const button of elements.filterButtons) {
+          button.addEventListener("click", () => {
+            activeFilter = button.dataset.filter;
+            for (const candidate of elements.filterButtons) {
+              candidate.classList.toggle(
+                "active",
+                candidate === button,
+              );
+            }
+            renderPairList();
+          });
+        }
+
+        for (const input of elements.guessInputs) {
+          input.addEventListener("change", () => {
+            const pair = appData.pairs[activePairIndex];
+            const pairReview = getPairReview(pair.pairId);
+            pairReview.a8Guess = input.value;
+            updatePairTimestamps(pairReview);
+            saveSession();
+            renderSaveState(pairReview);
+            renderPairList();
+            renderProgress();
+          });
+        }
+
+        elements.guessConfidence.addEventListener("change", () => {
+          const pair = appData.pairs[activePairIndex];
+          const pairReview = getPairReview(pair.pairId);
+          pairReview.guessConfidence = elements.guessConfidence.value;
+          updatePairTimestamps(pairReview);
+          saveSession();
+          renderSaveState(pairReview);
+          renderPairList();
+          renderProgress();
+        });
+
+        elements.previousButton.addEventListener("click", () => {
+          if (activePairIndex > 0) {
+            activePairIndex -= 1;
+            renderCurrentPair();
+            renderPairList();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+
+        elements.nextIncompleteButton.addEventListener(
+          "click",
+          goToNextIncomplete,
+        );
+
+        elements.saveNextButton.addEventListener("click", () => {
+          const validationMessage = validateCurrentPair();
+          if (validationMessage) {
+            elements.saveState.textContent = validationMessage;
+            elements.saveState.classList.add("error");
+            showToast(validationMessage);
+            return;
+          }
+          saveSession({ immediate: true });
+          goToNextIncomplete();
+        });
+
+        elements.exportButton.addEventListener("click", exportCsv);
+
+        elements.resetButton.addEventListener("click", () => {
+          const confirmed = window.confirm(
+            "Reset every score, note, guess, and confidence value for this reviewer? This cannot be undone.",
+          );
+          if (!confirmed) {
+            showToast("Reset cancelled. Your scores are unchanged.");
+            return;
+          }
+
+          const raterId = normalizeRaterId(elements.raterId.value);
+          localStorage.removeItem(storageKey());
+          session = createEmptySession();
+          session.raterId = raterId;
+          elements.raterId.value = raterId;
+          activePairIndex = 0;
+          saveSession({ immediate: true });
+          renderAll();
+          showToast("All scores have been reset.");
+        });
+
+        window.addEventListener("beforeunload", () => {
+          saveSession({ immediate: true });
+        });
+
+        elements.app.hidden = false;
+        loadSession(elements.raterId.value);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40134,
+  "deck": {
+    "key": "9b949aabe990d470",
+    "cohort": "4",
+    "team_id": "48",
+    "team_name": "SATI",
+    "version": "A8",
+    "file_title": "A8_048_SATI_10292023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_048_sati_10292023_16l7as79jw5v2wdrnyr438wpuckh_ccwi.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SATI",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SATI is a health tech startup developing AI-driven software solutions to enhance medical services, stemming from Thai Sati Partnership Limited. Their primary objective is to address operational inefficiencies, overburdened staff, and standardization challenges in hospitals, which lead to significant financial losses and errors. The solution, \"Chart Sum,\" offers three AI-powered tools: IMPRESS for ICD-10 coding, ReMed for medicine-diagnosis matching, and Bill-in for billing accuracy. These tools aim to reduce workload, increase reimbursement income by 85%, and provide data insights. SATI targets small-sized public hospitals in Thailand, operating in a global healthcare market of 320 trillion baht, with a potential Thai market of 530 billion baht, positioning themselves as pioneers in AI-powered medical coding. Their revenue model includes one-time implementation and subscription or API-based fees. They are seeking $5 million in angel funding for team scaling, proof of concept, and R&D, and are led by a team of medical doctors and specialists.",
+    "section_summaries": {
+      "problem": "Hospitals face operational inefficiencies leading to 10MB in financial losses from inaccurate coding and billing, overburdened staff due to high patient influx causing burnout and errors, and standardization challenges in record-keeping resulting in misdiagnoses and claim issues.",
+      "solution": "SATI's \"Chart Sum\" offers three AI-powered tools: IMPRESS for real-time ICD-10 diagnostic suggestions, ReMed to match prescribed medicines with diagnoses, and Bill-in to verify alignment between diagnoses, procedures, and billing. These solutions streamline processes, enhance accuracy, and optimize healthcare delivery.",
+      "customer": "The beachhead market consists of small-sized public hospitals in Thailand operating under Universal Coverage (UC) and Social Security Fund (SSO), with a direct sales approach to hospital directors via health professionals.",
+      "market": "The global healthcare market size is 320 trillion baht, with a potential market size in Thailand of 530 billion baht. SATI identifies itself as a pioneer in AI-powered automatic coding in medical records, with no direct competitors focusing on this niche in Thailand.",
+      "business_model": "The revenue model includes a one-time integration and implementation cost, followed by either a subscription-based model (yearly/bed base) or an API model (per visit). Implementation can be On Cloud or On-Premise.",
+      "traction": "The solution aims to increase reimbursement income by 85% by reducing refunds, decrease workload from 5 to 3 minutes per case, and provide insight data for policy strategy. Customer testimonials highlight intuitive design and search functions, with suggestions for further integration.",
+      "competition": "SATI states there is \"no company that focus on AI-powered automatic coding In the medical record,\" positioning themselves as \"the pioneer in this field\" in Thailand.",
+      "team": "The founding team includes Rapeepat Srichan (CEO, MD, AI in healthcare specialist), Tanapat Kahabodeekanokkul (CTO, MD, Medical informatics, SNOMED-CT, ICD-10 specialist), Praelada Wongsirimeteekul (COO, MD, Oculoplastic and Reconstructive Surgery), and Nachon Paenkhumyat (CMO, MMedSc, Business Creation, Customer Program Manager).",
+      "financials_ask": "SATI is at the \"product-market fit\" stage with over 6 months of runway, seeking $5 million in angel funding for less than 10% equity. Funds will be allocated to team scaling (sales and tech support), proof of concept/cash credit for initial deals, and R&D for new product segments."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 2,
+      "photo_count": 19,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 29,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple photos of medical professionals and hospital settings, including stressed staff to illustrate problems and smiling doctors to represent benefits. Process flow diagrams clearly explain the three AI solutions (IMPRESS, ReMed, Bill-in). Infographics highlight key metrics like 85% reimbursement income increase and market sizes, alongside a visual representation of funding usage. Customer testimonials are presented in text boxes with photos of the individuals.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The building photo is counted as a substantive photo as it represents the target customer environment (hospitals). The doctors in the 'Hospital Benefit' page are counted as photos as they are central to the infographic's message."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:46:16.993Z"
+}

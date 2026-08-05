@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 8404,
+  "deck": {
+    "key": "9b949aabe990d470",
+    "cohort": "4",
+    "team_id": "48",
+    "team_name": "SATI",
+    "version": "A8",
+    "file_title": "A8_048_SATI_10292023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_048_sati_10292023_16l7as79jw5v2wdrnyr438wpuckh_ccwi.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Gemini analysis failed: Request contains an invalid argument. \"\"",
+  "analyzed_at": "2026-06-02T23:38:52.138Z"
+}

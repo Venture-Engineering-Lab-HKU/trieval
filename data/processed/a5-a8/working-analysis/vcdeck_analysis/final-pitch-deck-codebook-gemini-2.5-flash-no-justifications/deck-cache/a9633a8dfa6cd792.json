@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31809,
+  "deck": {
+    "key": "a9633a8dfa6cd792",
+    "cohort": "3",
+    "team_id": "18",
+    "team_name": "Gaorai",
+    "version": "A5",
+    "file_title": "gaorai_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/gaorai_2022katalyst-w5_1hnlqpguacfdu2xdunhaj64cbsgsm_z3m.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Gaorai",
+    "version": "A5",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Gaorai presents an agri-drone platform empowering precision farming in Southeast Asia, addressing global food supply chain disruptions, climate change, and labor shortages. The solution involves a matching platform connecting farmers to freelance drone pilots for crop spraying services, complemented by Gaorai's own drone fleet and data solutions. The platform offers features like booking, profile creation, job acceptance, and data collection for farmers. Gaorai targets sugarcane and palm oil markets in Thailand, with plans for e-commerce, micro-financing, and farm management software. The team comprises experienced professionals, and the company seeks 55 Million Baht for 17% equity, along with B2B and corporate partnerships.",
+    "section_summaries": {
+      "problem": "The deck highlights global challenges like increasing world population, rising agricultural consumption, climate change, insufficient funds for farmers, urbanization leading to labor shortages, chemical abuse, and massive disruptions in the global food supply chain. Specifically for Thailand, it notes low efficiency, low technology adoption by farmers, and untouched cultivable land.",
+      "solution": "Gaorai offers an agri-drone platform connecting farmers to freelance drone pilots for crop spraying and provides its own drone fleet for large-scale demands and data solutions. The platform facilitates booking, crop and chemical selection, location and date selection, profile creation, credit purchases, job acceptance, and data upload. Future plans include satellite intelligence integration, lot monitoring, proactive data-driven chemical application, e-commerce, micro-financing, and farm management software.",
+      "customer": "Customer personas are detailed for Sugarcane and Palm Oil farmers. Sugarcane farmers (45-65, male, 50-150 rais) are experienced, hold local positions, and seek cost management and labor solutions. Palm Oil farmers (35-55, male, 100-500 rais) run multiple businesses, view plantations as investments, and are tech-savvy, seeking efficiency and data for R&D.",
+      "market": "Gaorai identifies a Total Addressable Market (TAM) of $10.5 Billion USD in SEA and $2 Billion USD in Thailand. Beachhead markets are Sugarcane ($97.5M TAM) and Palm Oil ($172M TAM) in Thailand, chosen due to existing partnerships, labor issues, high demand, high LTV, frequent spraying needs, and high crop value.",
+      "business_model": "Gaorai operates a matching platform connecting farmers and corporates/farms to drone pilots (both freelance and Gaorai's own fleet). The platform facilitates data collection and service delivery.",
+      "traction": "Traction is demonstrated through participation in events like Pitch@Palace and AgTech Connext, media coverage (Thailand Today.co), and various photos showing team activities, drone operations, and event presence. The farmer's profile and data collection page also implicitly shows usage and data being gathered.",
+      "competition": "The Thailand Agtech Ecosystem is presented as an early-stage market. Majority competitors are drone hardware distributors, and most platforms use sky data. Gaorai's competitive advantage lies in utilizing the emerging drone market and gathering on-ground data.",
+      "team": "The team consists of Matas Danielevicius (CEO), Dr. Korsak Towantakawanich (BDO), Sittinon Sukhaya (CTO, COO), Kastytis Kemezys (CFO), Kanpraechat Chuayjuljit (Business Development Manager), Thitipong Siriwat (Operations Manager), Phurichya Jirayutat (Junior Entrepreneur in Residence), Pitchakorn Chaisirithanya (Marketing Content Creator), Ann Punyajaray (Graphic Designer), and 10+ Drone Pilots and Co-Pilots.",
+      "financials_ask": "Gaorai is seeking a new round of investment for 55 Million Baht for 17% Equity, with current investors co-investing. They are also looking for B2B partnerships with chemical, drone, and agriculture companies, and corporate clients interested in drone spraying and data services."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 13,
+      "photo_count": 19,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 5,
+      "infographic_count": 1,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots illustrating the user flow for both farmers and pilots. There are multiple photos of the team, drones in operation, and participation in industry events, providing strong evidence of traction and team presence. An infographic maps the Agtech Ecosystem, and several diagrams explain the business model and service process. Problem and solution points are often presented in distinct text box cards with relevant icons or background imagery.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 1 is a link page and not counted as text or visual heavy. The Agtech Ecosystem map on page 20 is counted as an infographic due to its complex composition of logos, categories, and connections."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:41.469Z"
+}

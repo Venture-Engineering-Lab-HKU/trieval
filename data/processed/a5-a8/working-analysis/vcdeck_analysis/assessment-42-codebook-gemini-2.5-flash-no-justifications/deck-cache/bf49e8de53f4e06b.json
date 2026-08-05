@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33830,
+  "deck": {
+    "key": "bf49e8de53f4e06b",
+    "cohort": "3",
+    "team_id": "74",
+    "team_name": "EVO (M.A.A.S TEC)",
+    "version": "A5",
+    "file_title": "Team EVO (M.A.A.S TEC)-cohort 3- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_3-_a5/team_evo_m.a.a.s_tec_-cohort_3-_a5_1eigqsgm7rekzumxcxvyoicvypx1fwwzp.pdf",
+    "page_count": "16",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MAAS",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MAAS presents a Fleet Management System to address high administration and technology costs in logistics. Their solution offers paperless processes, automation, and support for electric vehicles through a subscription model. The market for roadway logistics is substantial, with MAAS targeting a significant share by 2025. They have demonstrated traction with 9 customers and 600+ vehicles, generating 3M THB in current revenue. The company seeks business partners for expansion, offering a 10% profit-sharing model.",
+    "section_summaries": {
+      "problem": "The problem highlights high costs in administration and management, including admin staff, initial technology investment (5-10 MB), and future customization for electric vehicle technology.",
+      "solution": "The solution is a Fleet Management System that delivers technology to logistics, featuring a digital writing process (paperless e-documents/e-signatures), RPA & automation to reduce repetitive tasks, support for future technology like electric vehicles (with free updates), and no initial cost, with packages starting at 699 baht/month/vehicle.",
+      "customer": "Key customers include SCG Express, Thailand Post (Smartpost), ITL, ThaiBev, FedEx, Haco, and CTMS. MAAS provides tailored fleet management, drop-off kiosks, EV charger management, and smart GPS telemetric services to these clients.",
+      "market": "The total roadway logistics market is estimated at ~10 Billion Baht, with large & medium-sized companies accounting for ~5 Billion Baht. MAAS targets 1,000 companies, representing ~80 Million Baht, by 2025, focusing on those transitioning to EV or using their EV logistics partners. Parcel delivery market growth is also shown.",
+      "business_model": "The business model is a subscription-based service where MAAS provides its Fleet Management System/Device to logistic businesses for a monthly subscription fee of 699 Baht/Vehicle.",
+      "traction": "MAAS has 9 customers using their EVO fleet management platform, with over 600 vehicles residing on the platform. The average ticket size per customer is 335K THB. Current revenue as of July 2022 is 3M THB (~86K USD), with a projected year-end revenue of 9M THB (~257K USD) for 2022.",
+      "competition": "A 2x2 matrix positions MAAS (EVO) as having lower initial cost and higher features for EV logistics compared to competitors like Logisboy, Car track, DTC, and E@. MAAS offers fleet management, charging station, charging software management, and support for various electric vehicles and batteries.",
+      "team": "",
+      "financials_ask": "MAAS is looking for business partners to expand their business, specifically in Logistic Business and Retail & Warehouse Business, offering a 10% model profit sharing."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 7,
+      "photo_count": 16,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 15,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features a bar chart illustrating parcel delivery growth and multiple data tables comparing logistics prices and rates. Product screenshots showcase the route creation, monitoring, and auto-billing functionalities of the fleet management system. A 2x2 matrix visually compares MAAS against competitors. The deck also includes an ecosystem diagram detailing MAAS's partners and their roles in the EV logistics value chain.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photo count includes substantive images of people, products (trucks, EV components), and product usage. Decorative photos are distinct background or ambient images. Visual/text heavy page counts are based on dominant content type."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:47:15.912Z"
+}

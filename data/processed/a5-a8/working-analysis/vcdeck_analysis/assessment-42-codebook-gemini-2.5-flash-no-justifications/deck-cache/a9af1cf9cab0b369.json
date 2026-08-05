@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 44015,
+  "deck": {
+    "key": "a9af1cf9cab0b369",
+    "cohort": "2",
+    "team_id": "52",
+    "team_name": "nicetynine",
+    "version": "A8",
+    "file_title": "Team nicetynine-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_nicetynine-cohort_2-_a8_1htembadokix4xe_mnf2rtan2fiqtvpfy.pdf",
+    "page_count": "42",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MindDays",
+    "version": "A8",
+    "page_count_observed": 42,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MindDays proposes a digital mental coaching solution for Thai Gen Y & Z individuals struggling with mental health but hesitant to seek professional help. The application uses voice acoustics and images to pre-analyze mental states, then designs and proposes cognitive activation programs. The deck highlights the low reliability of existing self-assessment tools and the high dropout rate from traditional treatments. MindDays aims to provide an accessible, less stigmatizing, and effective alternative, validated by research on depression detection and user feedback. The business model includes B2C subscriptions, a DevKit for developers, and an HR Trainer service for businesses, targeting a significant market opportunity in Thailand.",
+    "section_summaries": {
+      "problem": "More than 0.8% of the Thai population struggles with mental health, but only 0.15% seek medical help. Existing online self-mental health check-ups have low reliability (less than 30% accuracy), and 78.5% of patients drop out of clinical treatment due to perceived high cost, time commitment, and social stigma.",
+      "solution": "MindDays is an application that uses voice acoustics as a biomarker to pre-analyze mental disorders, providing a more reliable diagnosis. It then offers personalized cognitive activation programs and suggests TeleMed sessions with therapists, along with routine mental state evaluation and activity tracking.",
+      "customer": "The target users are Thai people in Gen Y & Z (20-45 years old) who feel sad, depressed, or struggle in life, are unhappy with traditional solutions, lack time for self-care, and are willing to try alternative or supplementary solutions via smartphone. Personas include individuals like Suchada (PTSD/depression) and Wisuda (bipolar).",
+      "market": "The potential market includes 21.316 million Thai Gen Y + Z mobile addicts with mental issues. The Total Addressable Market (TAM) is estimated at $2,557.92 million USD, with a Serviceable Available Market (SAM) of $25.5792 million USD, and a Serviceable Obtainable Market (SOM) of $255,792 USD. Early adopters include Manarom Hospital patients.",
+      "business_model": "MindDays offers three pricing models: Personal Mind Coaching (B2C) with program package subscriptions ($10-$1,000/enrollment), DevKit (SaaS) with quota subscriptions ($10K/100K access) for developers, and HR Trainer (B2B) with service subscriptions ($1,000/month) for screening and monitoring employee mental health.",
+      "traction": "MindDays' DVAD model for depression detection shows 73.36% accuracy. Testing with 115 users over 7 weeks showed 54% got better, 14% stable, 13% got worse, and 19% dropped off. Feedback from psychiatrists highlighted patient difficulties in self-activation and giving up, while testers requested more exercises, contact points for technical issues, and progress tracking. The company expects to achieve 15 million users within 5 years.",
+      "competition": "Competitors include CogniFit (CBT-based activity in game format), a CBT-based chatbot, Cerebral (self-improvement activity with mental assessment questionnaire and telemedicine), and Kintsugi (internalizing disorder analysis with 92.3% F1-Score for English voice). MindDays' competitive advantages include robust internalizing disorder detection for Thai linguistic diversity, over 20 built-in cognitive activation activities, Thai language/culture support, and no external device requirement.",
+      "team": "The team includes Sukit Suparatpinyo (Team Leader/CEO/Founder, Data Scientist), Kamol Phloyphisut (Project Manager/CFO/Senior Developer), Sittichok Hongthong (Project Manager/CTO/Senior Software Engineer), Thawatchai Noisakun (Flutter Developer), Sirima Lowanithiatikul (Business Analyst), and Omtawan Mangkang (Senior UI/UX Designer). Domain experts include Prof. Dr. Suwanna Arunpongpaisal (Psychiatrist), Dr. Thoranin Kongsuk (Co-Advisor/Psychiatrist), and Assoc. Prof. Dr. Nuanwan Soonthornphisaj (Machine Learning Supervisor). Mentors include Charle Charoenphan (Business Advisor) and Fasai Pongpitaksopon (Marketing Advisor).",
+      "financials_ask": "The cost structure allocates 30% to Research & Development & Service Maintenance Fee, 28% to Online Marketing & Content Production, 23% to Management & Operation, and 19% to Open Opportunities & Training. No explicit ask for funding is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 14,
+      "screenshot_count": 16,
+      "photo_count": 28,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 5,
+      "infographic_count": 1,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 39,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the user journey from diagnosis to program enrollment and tracking. Several charts and graphs illustrate market opportunities, performance validation of their AI model, user segments, and cost structure. Persona cards with photos provide concrete examples of target customers, and team photos introduce key members and advisors. Infographics effectively summarize market potential and business direction.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The marketing strategy timeline on page 41 and business direction timeline on page 29 were counted as diagram/flow charts. The market size breakdown on page 28 was counted as two bar charts within an infographic style layout. Referral channels on page 32 was counted as a text box card and a pie chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:32:32.432Z"
+}

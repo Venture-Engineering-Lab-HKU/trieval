@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 9522,
+  "pair_key": "29c82c120f29c3a3",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, the submission underwent a major structural shift from a full pitch deck to a brief email resubmission. The A5 document was a 17-page pitch deck detailing Carbon Garden's platform, target market of Thai fruit orchards, business model, and team. In contrast, the A8 document is a single-page email from the Founder & CEO explaining that the previous PDF had an incorrect link and hidden slides. The A8 email provides a corrected Google Drive link for a pitch deck video clip instead of containing the deck content directly. As a result, all structured pitch deck sections and visual elements present in A5 are entirely absent in the A8 text.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "Removed. The detailed problem regarding high barriers for small garden owners entering the carbon credit market is not present in the A8 email.",
+      "solution": "Removed. The solution detailing Carbon Garden's all-in-one marketplace and Lidar technology is not present in the A8 email.",
+      "customer": "Removed. The target customer segments (garden owners, project developers, and carbon credit buyers) are not mentioned in the A8 email.",
+      "market": "Removed. The market focus on Thailand's fruit orchards and durian plantations is not mentioned in the A8 email.",
+      "business_model": "Removed. The revenue streams (transaction fees, subscriptions, Lidar services, certification, profit sharing) are not mentioned in the A8 email.",
+      "traction": "Removed. The 3-year roadmap is not present in the A8 email.",
+      "competition": "",
+      "team": "Removed. The details about the founders (Nathawee, Nathapol, Kannika) and the direction team are not present in the A8 email, though Nathawee Pong-ajarn is mentioned as the sender.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "A5 contained 3 charts, 7 photos, 2 diagrams, 1 infographic, and 3 text boxes across 5 visual-heavy pages. In A8, all of these visual elements were completely removed, leaving zero visual assets. The layout shifted entirely to a single text-heavy page containing the email text.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The A8 document is an email resubmission containing a video link rather than a standard pitch deck document.",
+      "All pitch deck content sections were removed in the A8 PDF text."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:26.979Z"
+}

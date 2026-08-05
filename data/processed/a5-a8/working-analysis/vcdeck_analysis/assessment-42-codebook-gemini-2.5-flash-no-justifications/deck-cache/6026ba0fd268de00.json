@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35943,
+  "deck": {
+    "key": "6026ba0fd268de00",
+    "cohort": "2",
+    "team_id": "58",
+    "team_name": "Team Success",
+    "version": "A8",
+    "file_title": "Team Team Success-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_team_success-cohort_2-_a8_1y0m_obhico2xfyy8_ot056xchjazvfnw.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "TidTor",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "TidTor is a B2B lead generation platform aiming to increase sales pipelines. The deck highlights common problems in B2B sales and marketing, such as difficulty reaching decision-makers and generating qualified leads. TidTor's solution is a cloud-based platform offering over 100,000 B2B contacts in Thailand with direct contact details, compliant with PDPA Thai law. The business model is subscription-based with monthly/yearly options, targeting medium-sized B2B companies in specific industries. The team consists of experienced professionals in sales management and marketing, and the company has demonstrated traction with several notable clients. TidTor is seeking 2M THB for a 10% share, projecting a company value of 60M THB within 5 years.",
+    "section_summaries": {
+      "problem": "B2B businesses face challenges including sales spending time on wrong contacts, inability to reach decision-makers, high email bounce rates, and low ROI on marketing campaigns, leading to difficulties in closing deals and generating qualified leads.",
+      "solution": "TidTor offers a B2B lead generation platform with powerful contact search functionality, allowing users to save and export contacts. It provides office phone, direct-dial, and business email details for over 100,000 B2B contacts in Thailand, ensuring compliance with PDPA Thai law.",
+      "customer": "The beachhead market targets medium-sized B2B companies (50-500 employees) in industries such as Computer Software, IT Services, Marketing & Advertising, Manufacturing, Computer Hardware & Internet, Reseller & System Integrator, and General Business Services.",
+      "market": "The Lead Generation Solution Market Size in Thailand was estimated at 456M THB annually in 2020, with a growth rate of 10-15% year-on-year. By 2027, the total market size is projected to be 750M THB, with TidTor aiming for an 8% market share, translating to 60M THB annual revenue.",
+      "business_model": "TidTor operates on a subscription-based revenue model with monthly and yearly options. Pricing tiers include Free Trial, Basic (฿3,900/month for 100 credits), Professional (฿9,900/month for 300 credits), and Elite (฿15,900/month for 500 credits), all offering unlimited search and contact export.",
+      "traction": "TidTor has secured several clients, including Zilingo, Ninjavan, Wisible, Primo, Auk.Industries, Buzzebees, PeopleStrong, Triforce, Acktec, Pendulum, GoDigit, and Oneweb, demonstrating significant customer adoption over 12 months.",
+      "competition": "A competitor analysis matrix positions TidTor favorably against Zoominfo (high cost, no Thai support), LinkedIn (low response rate, inactive accounts), and Yellow Pages (only company contact, no internal contacts). TidTor aims to be ready and customizable while being affordable.",
+      "team": "The team comprises Suppakorn Bunchua (Tony), Co-founder & CEO, with 18 years in B2B Sales Management and 2 years as an Entrepreneur, and Papin (Kaewpin), COO & Co-founder, with 14 years in Financial Service Industry (Manager Sales & Marketing) and 2 years as an Entrepreneur.",
+      "financials_ask": "TidTor is asking for 2M THB in funding for a 10% equity share, valuing the company at 60M THB within 5 years. The fund plan includes staff headcount, marketing budget, software development & maintenance, and other operational costs for the next 12 months. The revenue plan projects 60M THB by the 5th year, with a 10% share of company's value (6.0M THB) and 35% YoY growth."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 1,
+      "photo_count": 5,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes a screenshot of the TidTor platform UI, demonstrating the product's interface for lead generation. A pie chart illustrates the market share distribution for lead generation in Thailand. A 2x2 comparison matrix visually positions TidTor against its competitors based on readiness, affordability, and customization. Multiple photos of the team, including headshots and collaborative working scenes, are present, along with a page showcasing client logos as traction evidence.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Two individual headshots on page 3 are counted as two distinct photos. The problem list on page 4 is structured as a two-column table. Pricing tiers on page 6 and funding ask on page 12 are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:39:32.289Z"
+}

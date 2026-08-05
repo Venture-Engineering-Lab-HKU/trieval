@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31979,
+  "deck": {
+    "key": "d79cdf19c36bc325",
+    "cohort": "4",
+    "team_id": "24",
+    "team_name": "Jaifull by NEXEP Health Solutions",
+    "version": "A8",
+    "file_title": "A8_024_Jaifull by NEXEP Health Solutions_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_024_jaifull_by_nexep_health_solutions_103123_1zol3yzrw3kpjndydlm16jnrgiilb1e_5.pdf",
+    "page_count": "41",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Jaifull",
+    "version": "A8",
+    "page_count_observed": 41,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Jaifull offers mental health and wellness services for B2B clients in Thailand, targeting tech, consulting, social enterprise, and FMCG companies. The deck highlights the problem of mental illness impacting corporate productivity and happiness, proposing solutions like mental health assessments, listening services, consultations, and therapeutic coaching. Jaifull showcases early adopters, a detailed go-to-market strategy, and a competitive analysis. The business model includes tiered pricing for various services and a roadmap for B2B, B2B2C, and B2G expansion, seeking $100K in seed/pre-Series A funding.",
+    "section_summaries": {
+      "problem": "Mental illness significantly affects Thai corporate employee productivity and happiness, leading to burnout, reduced productivity, and workplace absence. This results in substantial financial losses for companies, including millions in lost productivity, high annual costs per employee for mental illness, and significant compensation costs for suicide. Untreated mental illness can cause emotional disorders, drops in company performance, lack of trust, high turnover, stress, and poor health issues.",
+      "solution": "Jaifull provides comprehensive mental health solutions including in-depth mental health assessments, reliable and measurable information, an easy-to-access system, and a dedicated team. Services include 3D mental health assessments, online listening services, online mental health consultations with psychologists, and therapeutic coaching using NLP techniques. The solutions are data-driven, customized to client needs, and community-driven, developed from client feedback.",
+      "customer": "Jaifull targets B2B segments including tech & digital marketing startups, SME consulting firms, social enterprises, and FMCG companies. The deck presents detailed pain points and proposed solutions for nine interviewed B2B customers, such as KTC, Genpact, Jenosize, Thai Optical, MSyne, Electrolux, Raks Thai Foundation, Boonmee Lab, and Fuji Digital Solutions, demonstrating a clear understanding of diverse client needs.",
+      "market": "The mental health market in Thailand is projected to reach $227.9 million in 2023, with a steady annual growth rate. Jaifull estimates its addressable market at 1% of the total, equivalent to $2.27 million or THB 60-90 million. The number of mental health patients in Thailand, particularly for anxiety, related sleep disorders, and depressive disorders, shows a consistent increase, indicating a growing demand for mental health services.",
+      "business_model": "Jaifull's business model prioritizes B2B private companies (2023/2024) with an average of $3,000 per month, expanding to B2B (private companies/NGO/Government) at $3,000-5,000 per month (2024/2025), and B2B2C & B2G projects at $9,000 per project (2024/2025). Pricing for services ranges from $20-35 per person for assessments, $1,000-1,350 per session for talks, $1,500-1,600 per session for workshops, and $30-660 per month for listening and consultation services.",
+      "traction": "Jaifull has secured several B2B early adopters within 7 months, including Symphony, Jenosize, TOG, Vertiv, Sithiporn Associates, Taiki-Sha, Thai Tohken Thermo, All Now Logistics, CrCF, MSyne, and KTC, based on credentials, relationships, reliability, and solution fit. The company has a clear business roadmap for the next 3 years, focusing on B2B growth, expanding to B2B2C, and securing government projects. Marketing campaign data shows increasing organic leads and website traffic.",
+      "competition": "The competitive landscape includes government mental health services, iSTRONG, Ooca, RelationFlip, Peace Please, and Me Hug. Jaifull differentiates itself by combining NLP and counseling psychology services, a unique approach in the Thai market. While competitors offer various services like assessment, talks, and consultation, Jaifull stands out by also offering mental health listening experts and neuro-linguistic programming, which many competitors lack.",
+      "team": "The Jaifull team consists of four co-founders: Yodspat Tohsanguanpun (CEO/Co-founder) focusing on commercial, marketing, and finance; Chalakorn Korprapakit (Head of Finance/Co-founder) handling finance, funding, and legal; Chanchai Apiwatsakulchai (Head of IT/Co-founder) overseeing IT infrastructure and financial projection; and Apinya Amnualskul (Head of Marketing/Co-founder) focusing on marketing and product development.",
+      "financials_ask": "Jaifull is seeking $100K for a Seed/Pre-Series A round, aiming for 24 months of financing. This investment is intended to help the company reach its 2026 target of $25K per quarter for B2B and $25K per quarter for B2B2C, translating to an annual revenue of $200-250K. The funds will also support recruiting new talent for expansion and go-to-market execution."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 5,
+      "screenshot_count": 15,
+      "photo_count": 19,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 17
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the Jaifull app and website, demonstrating product functionality and user interface. Multiple photos of mental health talk and workshop activities provide evidence of service delivery and engagement. Competitive landscape matrices and market trend charts offer data-driven insights, while team headshots and persona cards introduce key individuals and target customers.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size icons on P19 were counted as charts due to their data representation. Analytics highlights on P37 were counted as one chart/graph due to their collective data presentation. Photos on P1 and P41 were counted as decorative."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:15.993Z"
+}

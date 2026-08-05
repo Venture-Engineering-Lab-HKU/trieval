@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16682,
+  "pair_key": "58816c170f090b61",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 pitch decks, SMARTSense expanded its presentation from 18 to 19 pages and increased its word count from 1450 to 1800 words. The core solution shifted focus to emphasize Modular Greenhouse gas as a Service (MGR-aaS) integrated with a Digital Lean Transformation Ecosystem. Notably, the business model pricing was revised upward, with deployment fees increasing from 100K-300K THB to 200K-500K THB. Traction details evolved from Q1 2024 MVP readiness to highlighting 15 existing Level-1 customers targeted for conversion. Finally, a previously empty financials and ask section was added to target strategic investors like K-Banks and Beacon Venture.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from focusing on production planning delays, breakdowns, and lack of monitoring to general inefficiencies in energy, production monitoring, and upcoming strict GHG reporting.",
+      "solution": "Refined from a visualization dashboard system and MGR-aaS to MGR-aaS providing real-time cloud monitoring, fast-deploying modular modules, and precise carbon footprint reporting.",
+      "customer": "Shifted from detailed named personas (Somsak, Somchai, Somsuay) and DMU mapping to targeting owners, executives, and senior plant managers in agro, industrial, and consumer goods industries.",
+      "market": "Maintained the focus on Thai companies upgrading to carbon reduction labels with a target of 50 companies by 2026, but removed the specific 2024 milestone (10 companies, 3M THB) and 2026 revenue projection (15M THB) details from the summary.",
+      "business_model": "Increased deployment fees from 100K-300K THB to 200K-500K THB, and adjusted recurring fees from ~25% to 15-25% of the deployment fee.",
+      "traction": "Changed from MVP readiness in Q1 2024 with a demo video to having 15 existing Level-1 customers planned for conversion to MGR-aaS.",
+      "competition": "Shifted positioning from a high-scalability, fast-deployment 'Niche Player' versus slow/large system integrators to a low-cost, modular solution versus high-cost specific competitors in the local Thai market.",
+      "team": "No changes; the core leadership (CEO Rattanapong, CDO Christini, CMO Titchaya), two PhD experts, and six developers remained the same.",
+      "financials_ask": "Added a new section seeking strategic investors, specifically K-Banks and Beacon Venture, for funding and expertise (previously empty)."
+    },
+    "visual_change_summary": "The visual layout of the deck became more structured, adding 1 data table, 4 diagram flows, and 3 infographics, while reducing text boxes and cards from 17 to 10. Screenshots increased slightly to 11, while photos decreased to 14. These adjustments led to an increase in both visual-heavy pages (from 7 to 10) and text-heavy pages (from 1 to 4).",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant pricing model increase",
+      "Traction updated from MVP to 15 existing customers",
+      "Addition of specific investment ask targeting K-Banks and Beacon Venture"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:37:11.037Z"
+}

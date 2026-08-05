@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-22T17:40:56.930Z",
+  "workspace_root": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace",
+  "source_dataset": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/vcdeck_analysis/final-pitch-deck-report-gemini-2.5-flash/deck_report.csv",
+  "selection_method": "A8 decks with successful prior analysis, acceptable readability, valid PDF headers, different cohorts, and evenly spaced visual-object density.",
+  "candidate_count": 99,
+  "decks": [
+    {
+      "id": "01-snappink",
+      "selection_profile": "lower visual density",
+      "team_name": "SnapPink",
+      "cohort": "1",
+      "version": "A8",
+      "file_title": "[x] - WineSnapPink - A8_039_SnapPink_05092021.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_winesnappink_-_a8_039_snappink_05092021_1po61bfjv3v3fr88r8iezifnqff-ml6nb.pdf",
+      "profile": {
+        "page_count": 10,
+        "file_size_bytes": 263336,
+        "visual_objects": 4,
+        "visual_objects_per_page": 0.4,
+        "visual_heavy_page_share": 0,
+        "text_heavy_page_share": 0.6,
+        "chart_count": 0,
+        "screenshot_count": 0,
+        "table_count": 3
+      }
+    },
+    {
+      "id": "02-beautybestfriends",
+      "selection_profile": "mid visual density",
+      "team_name": "BeautyBestFriends",
+      "cohort": "3",
+      "version": "A8",
+      "file_title": "A8_003_BeautyBestFriends_102822.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_003_beautybestfriends_102822_15mzk_b-1qcex-9l1bje8apic-x28v64v.pdf",
+      "profile": {
+        "page_count": 14,
+        "file_size_bytes": 697325,
+        "visual_objects": 13,
+        "visual_objects_per_page": 0.929,
+        "visual_heavy_page_share": 0.5,
+        "text_heavy_page_share": 0.286,
+        "chart_count": 0,
+        "screenshot_count": 1,
+        "table_count": 2
+      }
+    },
+    {
+      "id": "03-bio-ink-co-ltd",
+      "selection_profile": "mid visual density",
+      "team_name": "Bio ink Co.,Ltd.",
+      "cohort": "4",
+      "version": "A8",
+      "file_title": "A8_006_Bio ink Co., Ltd._103123.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_006_bio_ink_co._ltd._103123_1lapeh5qqjg2zrjzmejjz95grke_sehuo.pdf",
+      "profile": {
+        "page_count": 24,
+        "file_size_bytes": 3377804,
+        "visual_objects": 27,
+        "visual_objects_per_page": 1.125,
+        "visual_heavy_page_share": 0.833,
+        "text_heavy_page_share": 0.083,
+        "chart_count": 0,
+        "screenshot_count": 2,
+        "table_count": 1
+      }
+    },
+    {
+      "id": "04-osseolabs",
+      "selection_profile": "mid visual density",
+      "team_name": "OsseoLabs",
+      "cohort": "4",
+      "version": "A8",
+      "file_title": "A8_035_OsseoLabs_103123.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_035_osseolabs_103123_1ftwy4wdbzo8evm8cwm3uthcuvzdhqxfx.pdf",
+      "profile": {
+        "page_count": 27,
+        "file_size_bytes": 1934263,
+        "visual_objects": 37,
+        "visual_objects_per_page": 1.37,
+        "visual_heavy_page_share": 0.593,
+        "text_heavy_page_share": 0.296,
+        "chart_count": 2,
+        "screenshot_count": 0,
+        "table_count": 5
+      }
+    },
+    {
+      "id": "05-futurefund",
+      "selection_profile": "mid visual density",
+      "team_name": "FutureFund",
+      "cohort": "4",
+      "version": "A8",
+      "file_title": "A8_014_Futurefund_102923.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_014_futurefund_102923_1meihi09c23ncno18zsqcf2fmcofgsqxf.pdf",
+      "profile": {
+        "page_count": 20,
+        "file_size_bytes": 11241840,
+        "visual_objects": 34,
+        "visual_objects_per_page": 1.7,
+        "visual_heavy_page_share": 0.85,
+        "text_heavy_page_share": 0.05,
+        "chart_count": 0,
+        "screenshot_count": 19,
+        "table_count": 6
+      }
+    },
+    {
+      "id": "06-swoop-buddy",
+      "selection_profile": "mid visual density",
+      "team_name": "Swoop Buddy",
+      "cohort": "3",
+      "version": "A8",
+      "file_title": "A8_050_Swoop Buddy_102222.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_050_swoop_buddy_102222_1fetccabnwqfcdhsjqz2gh93m62e-zf8p.pdf",
+      "profile": {
+        "page_count": 14,
+        "file_size_bytes": 18871614,
+        "visual_objects": 28,
+        "visual_objects_per_page": 2,
+        "visual_heavy_page_share": 0.857,
+        "text_heavy_page_share": 0,
+        "chart_count": 2,
+        "screenshot_count": 6,
+        "table_count": 0
+      }
+    },
+    {
+      "id": "07-wake-up-waste",
+      "selection_profile": "higher visual density",
+      "team_name": "Wake Up Waste",
+      "cohort": "4",
+      "version": "A8",
+      "file_title": "A8_061_WakeUpWaste_102923.pdf",
+      "source_path": "downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_061_wakeupwaste_102923_1hzahnzo7swninaoescdq6zmucvdl25o8.pdf",
+      "profile": {
+        "page_count": 19,
+        "file_size_bytes": 3102916,
+        "visual_objects": 106,
+        "visual_objects_per_page": 5.579,
+        "visual_heavy_page_share": 0.895,
+        "text_heavy_page_share": 0.105,
+        "chart_count": 9,
+        "screenshot_count": 16,
+        "table_count": 4
+      }
+    }
+  ]
+}

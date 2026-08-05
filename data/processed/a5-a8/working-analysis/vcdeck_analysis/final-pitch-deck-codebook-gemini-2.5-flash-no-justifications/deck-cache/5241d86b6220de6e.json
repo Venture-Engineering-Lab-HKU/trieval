@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37312,
+  "deck": {
+    "key": "5241d86b6220de6e",
+    "cohort": "4",
+    "team_id": "12",
+    "team_name": "Favpo",
+    "version": "A8",
+    "file_title": "A8_012_Favpo_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_012_favpo_103123_1ugmdxomb9oe_ubv4pzjhzkalgu-prvtd.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Favpo",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2300,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Favpo offers a performance appraisal software to help organizations manage employee evaluations more effectively. The solution aims to be accurate, consistent, reduce time/costs, and be scalable, addressing issues with traditional, inefficient methods like Excel. Favpo targets innovation companies with 50-200 employees within the S-Curve business in Thailand, projecting significant growth. Their business model is SaaS on a B2B model, with multiple revenue streams including subscriptions, on-demand services, and consulting. The team has experience in HR consulting, and they are seeking 2M from Angel Investors and 1M from Strategic Partnerships for marketing, sales, development, and working capital.",
+    "section_summaries": {
+      "problem": "Many businesses struggle with ineffective, time-consuming, and inaccurate employee evaluations using traditional methods like paper forms and Excel, leading to a lack of standardization. 95.7% of customers previously used Excel, resulting in data duplication and errors.",
+      "solution": "Favpo provides an online performance appraisal SaaS that is accurate, consistent, reduces time and costs, and offers a scalable solution. It supports top-down, bottom-up, and 360-degree evaluations, tracking KPIs, competencies, behaviors, motivations, goals, and OKRs, with various report forms.",
+      "customer": "Favpo's persona is an innovation company with 50-200 employees. Customers buy Favpo for its flexible, quick service with full support, timely results, expert consultants, and affordable pricing. Interviewed customers expressed pain points around inefficient employees, lack of measurement tools, and the burden of frequent assessments.",
+      "market": "Favpo targets the S-Curve Business in Thailand, specifically 3 groups out of 10. The Total Addressable Market (TAM) is 969M THB, Serviceable Available Market (SAM) is 569M THB, and Serviceable Obtainable Market (SOM) is 32M THB, representing 5.63% from 3 groups. Projections show 2.25M THB in Y2024 and 9.2M THB in Y2026.",
+      "business_model": "Favpo operates on a SaaS B2B model with four revenue streams: SaaS Subscription/year, SaaS On-demand/by project, SaaS + Consulting, and Recurring Revenue. The minimum service fee is 20,000 THB/company/year for new customers and 50,000 THB/company/year for recurring revenue.",
+      "traction": "Favpo was acquired in Q3/23, with 75 companies and 8179 employees, showing X2 growth and 1.80 Million Baht in revenue. The parent company, ADDIE the Change Consulting Co.,Ltd., started in 2012, received an innovation grant in 2018, and has managed over 200 development projects by 2023. They have numerous site references and partners in sales, marketing, and executive roles.",
+      "competition": "Favpo positions itself as an affordable, accessible, and adaptable online solution in a competitive landscape that includes manual/offline methods (Excel), serviced consultants, and other online HR/HCM software providers (Empeo, HumanSoft, Prosoft HCM, Business Plus, SEEKKPI).",
+      "team": "The team consists of Miss Chaiyanut Anurat (Co-Founder, CEO, expertise in business strategic consult, talent management, HRBP), Miss Pimpan Kantacom (Co-Founder, COO, expertise in business analysis, PMO, team driving), and Mr. Pornsak Tipyakard (CTO, expertise in database design, programming, application development).",
+      "financials_ask": "Favpo is seeking 2M from Angel Investors and 1M from Strategic Partnerships. The investment plan allocates 1.2M for Marketing & Sale Strategy, 0.8M for Team Sale & Developer, and 1.0M for increasing working capital. Returns for strategic partnerships include an annual return of 5% in years 1-2, 10% in year 3, and fund return in two installments (40% end of year 2, 60% end of year 3) or 10% of shares at the end of year 3."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 5,
+      "screenshot_count": 15,
+      "photo_count": 29,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 36,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the Favpo app and web interface, demonstrating its functionality for performance appraisal and reporting. There are multiple photos of the team, both individual headshots and group shots at events and booths, enhancing credibility. Market analysis is supported by clear TAM/SAM/SOM charts, and competitive positioning is shown with a 2x2 matrix. The deck also includes several diagrams illustrating marketing channels and revenue streams, along with extensive use of partner and customer logos as social proof.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Grouped multiple small Excel sheet images on page 4 as 4 screenshots. Grouped multiple event/booth photos on page 21 as 6 photos. Counted structured logo displays on pages 10 and 22 as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:09.220Z"
+}

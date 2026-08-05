@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16313,
+  "pair_key": "f2f23d69bf0aa6c6",
+  "analysis": {
+    "overall_change_summary": "FutureFund's pitch deck evolved from version A5 to A8 with an increase in page count from 19 to 20 and a significant word count expansion from 1,200 to 1,800 words. The most notable content change is the complete removal of the traction section, which previously detailed 5-year user growth projections. Additionally, the problem section shifted focus from ESG/Net Zero pressures to lack of funding information and non-compliant eligibility criteria. The customer persona was updated from a generic restaurant owner to 'Uncle Daeng'. Visually, the deck eliminated all 8 visual-heavy pages, while increasing text box cards from 22 to 28 and adding one decorative photo.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted focus from pressure to meet ESG/Net Zero goals and lack of funding access to lack of funding information and non-compliant eligibility criteria.",
+      "solution": "Slightly adjusted the description of the globally verified ratings from streamlining investment decisions to evaluating business capabilities.",
+      "customer": "Updated the customer persona from a generic restaurant owner to a specific persona named 'Uncle Daeng'.",
+      "market": "Changed the target description from 'Formal SMEs' to 'SMEs' lacking access to funding sources.",
+      "business_model": "Simplified the transaction fee description by removing the specific 'reward-based' and 'equity-based' labels, keeping only the '1% to 1.5%' range.",
+      "traction": "The traction section, which previously projected 5-year growth for SMEs and investors, was completely removed.",
+      "competition": "",
+      "team": "No changes were made to the team section.",
+      "financials_ask": "The financial projections and ask remained identical, seeking 4,456,000 Baht for Year 0 with a 32.61% IRR and 371,497.36 Baht NPV."
+    },
+    "visual_change_summary": "The deck's visual-heavy pages decreased from 8 to 0, while text box cards increased from 22 to 28. One decorative photo was added, but the counts for data tables (4), screenshots (14), photos (5), and diagram flows (1) remained identical.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Traction section content was completely removed in A8.",
+      "Visual-heavy page count dropped from 8 to 0 despite an increase in text box cards."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:33.791Z"
+}

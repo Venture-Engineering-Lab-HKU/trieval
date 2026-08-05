@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13880,
+  "pair_key": "1ec2f47c5ee7f747",
+  "analysis": {
+    "overall_change_summary": "Remotion's pitch deck expanded significantly from A5 to A8, with the page count increasing from 41 to 57 pages and the word count growing from 2,800 to 4,500 words. The core business model remains a 5% commission fee on matching business solution seekers with certified fortunetellers. However, the target market details shifted from general Thai horoscope beliefs to a specific 2022 market valuation of 4.2 billion THB and an increased SOM of 20 million THB. The customer persona evolved from a specific individual (Top Jirayu, 35) to a broader demographic of business people, salespersons, and managers aged 30-45 in Thailand. Additionally, the traction section transitioned from a 3-stage plan with Facebook validation to a detailed 5-stage rollout plan. Finally, a new financials and ask section was introduced in A8, projecting breakeven in Stage 3 with 70,000 THB revenue.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "In A5, the focus was on businessmen struggling to find reliable business-focused fortunetellers and lacking session recordings/remote consultation. In A8, the problem incorporates the statistic that 80% of Thai people believe in horoscopes and highlights the struggle to find trustworthy, business-focused fortunetellers, manage schedules, or keep records.",
+      "solution": "The solution remains highly similar, focusing on matching business solution seekers with certified fortunetellers on a secure platform with text/audio history, booking, and video calls.",
+      "customer": "Shifted from a specific target persona (Top Jirayu, a 35-year-old Thai businessman) with feedback from specific interviewees (Bodin, View, Ying) in A5 to a broader target of business people, salespersons, and managers in Thailand aged 30-45 seeking investment opportunities in A8.",
+      "market": "In A5, the market was described as 80% of Thai people believing in horoscopes with a TAM of 3 Billion THB and SOM of 15 Million THB. In A8, the market is updated with a 2022 market value of 4.2 billion THB (9.14% Y-Y growth) and an increased SOM of 20 million THB.",
+      "business_model": "The business model remained identical, charging a 5% commission fee on service fees paid by customers to fortunetellers.",
+      "traction": "A5 outlined a 3-stage plan (3k matches in Y1, 20k in Y2, 80k in Y3) and initial Facebook validation. A8 details a 5-stage rollout plan from Innovator to Laggards, aiming for 3,000 successful matchings in Asia by the 3rd year.",
+      "competition": "A5 listed alternatives via a Lean Canvas (Google Search, private connections, Shopee, Lazada, Alibaba, Innocentive, BNI). A8 positions Remotion as a high-income, business-focused platform with certified fortunetellers, contrasting it with free automated programs and life-focused platforms.",
+      "team": "A5 detailed specific astrological specialties for Jay and Big, and marketing/partnerships for Bobby. A8 categorizes them by startup roles (Jay as Hustler/Hacker, Big as Hustler/Hacker, Bobby as Hipster/Hustler) with backgrounds in economics, development, and creative direction.",
+      "financials_ask": "This section was added in A8, projecting breakeven in Stage 3 (Early Majority) with 70,000 THB revenue against 40,000 THB cost."
+    },
+    "visual_change_summary": "The visual composition of the deck changed dramatically, with data tables increasing from 0 to 13 and comparison matrices from 0 to 1. While screenshots decreased from 18 to 9, photos increased from 10 to 16, and text-heavy pages rose significantly from 3 to 13. Infographics were completely removed (dropping from 2 to 0), while diagram flows slightly increased from 3 to 4.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction target for Year 3 decreased significantly from 80,000 matches across Asia in A5 to 3,000 matches in Asia in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:41.863Z"
+}

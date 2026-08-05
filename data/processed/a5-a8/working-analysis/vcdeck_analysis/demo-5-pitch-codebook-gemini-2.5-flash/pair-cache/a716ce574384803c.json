@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 59794,
+  "pair_key": "a716ce574384803c",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "A problem section was present in A5."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "A solution section was present in A5."
+      },
+      "customer_section_added": {
+        "answer": 1,
+        "justification": "A8 explicitly adds a dedicated customer section with detailed insights, whereas A5's `customer` section was empty."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "A market section was present in A5."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "A competition section was present in A5."
+      },
+      "business_model_section_added": {
+        "answer": 1,
+        "justification": "A8 explicitly adds a dedicated business model section with details on pricing and revenue share, whereas A5's `business_model` section was empty."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "A traction section was present in A5."
+      },
+      "financials_section_added": {
+        "answer": 1,
+        "justification": "A8 explicitly adds a dedicated financials/ask section detailing next steps and fundraising goals, whereas A5's `financials_ask` section was empty."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8's problem section is substantially revised to incorporate 'Key learnings' from market insights (A5 p6) which reframes the problem to include parents' desire for 'airtime' and kids' preference for 'interactive, topic-based learning,' and the lower perceived value of AI assessment, moving beyond the initial broad problem statement."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "While the core pivot to an Outschool-like model is present in A5, A8 substantially revises the solution by explicitly detailing the requirements for the new model (high-caliber tutors, quality content, effective grouping) and outlining a content-led strategy with 200+ content pieces to be made, providing more depth on the implementation of the new solution."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 0,
+        "justification": "A5 did not have a dedicated customer section, so it cannot be substantially revised. A new customer section was added in A8."
+      },
+      "market_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 substantially revises the market section by expanding the Total Addressable Market (TAM) from a specific figure for Thailand to a much larger range ($1-5 billion) across Southeast Asia, and moves this detailed analysis to an appendix."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 substantially revises the competition section by explicitly naming competitors (Duolingo, ELSA, VIPKid, Cambly) and positioning Edsy as creating a new category of virtual immersive learning, which is further detailed in a comparison matrix in the appendix (p20), moving beyond the implicit comparison in A5."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "A5 did not have a dedicated business model section, so it cannot be substantially revised. A new business model section was added in A8."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The core traction metrics and claims (3,000+ classes, 75% MoM growth, 87% renewal rate, LTV/CAC 5-20x) remain consistent between A5 and A8, indicating no substantial revision to the existing traction content."
+      },
+      "team_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The core team members and their backgrounds remain consistent between A5 and A8. While there might be a minor change in the number of advisors presented, this does not constitute a substantial revision of the overall team content."
+      },
+      "customer_evidence_added": {
+        "answer": 1,
+        "justification": "A8 adds a dedicated 'customer' section (p10, p12) that explicitly presents and details customer evidence, including feedback from '100+ surveyed, 50+ classes in August,' which is a more structured and prominent presentation of customer validation compared to A5."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds new quantitative data, including a significantly expanded Total Addressable Market (TAM) estimate of $1-5 billion, specific revenue share percentages for its business models (45:55 and 55:45), and pilot pricing ($9 charged) and usage frequency (2/3 users plan weekly classes)."
+      },
+      "competitor_comparison_added": {
+        "answer": 1,
+        "justification": "A8 explicitly adds named competitors (Duolingo, ELSA, Cambly) to its competition analysis, which were not explicitly named in A5's competition summary, and includes a detailed comparison matrix in the appendix (p20)."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition of transitioning to an Outschool-like model for English immersion, focusing on fun, group-based, and affordable learning, is consistently articulated in both A5 and A8. While A8 refines the understanding of customer needs, it does not substantially revise the fundamental value proposition."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 narrows and specifies the target customer by identifying them as 'G1-9 students from affluent and established middle-class families' and detailing their specific preferences for 'airtime' and 'interactive, game-based classes on engaging topics,' which is more precise than A5's general mention of '7+ million Thai students' and 'mass market.'"
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 0,
+        "justification": "A5 already provided a detailed GTM breakdown with specific percentages for various channels (FB Ads, Influencers, Referrals, etc.). A8 reiterates some of these channels and mentions a 'Full GTM push' but does not add new or more granular details to the GTM strategy beyond what was already present."
+      },
+      "visual_design_overhauled": {
+        "answer": 1,
+        "justification": "A8 introduces new visual elements such as diagrams (4) and infographics (1) that were absent in A5, and significantly changes the count of other visuals (e.g., photos from 29 to 10, data tables from 3 to 7), indicating a substantial shift in the overall visual design and presentation."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "A8's total photo count decreased from 29 to 10, and the decorative photo count remained the same (2), indicating that stock photos or logos were not added."
+      },
+      "slide_order_reorganized": {
+        "answer": 1,
+        "justification": "A8 reorganizes the slide sequence by adding new dedicated sections for customer, business model, and financials/ask, and by moving detailed market, problem, and competition content into an appendix section at the end of the deck."
+      },
+      "cover_slide_redesigned": {
+        "answer": 0,
+        "justification": "The cover slide text, primary layout, and decorative photo count are nearly identical between A5 and A8, with only the removal of 'Strictly Private & Confidential,' which does not constitute a visual redesign."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The provided text summaries and metadata do not offer sufficient detail to determine if bullet formatting changed without any substantive content alteration."
+      },
+      "a5_slide_count": {
+        "answer": 15,
+        "justification": "The A5 input JSON indicates `page_count: 15`."
+      },
+      "a8_slide_count": {
+        "answer": 20,
+        "justification": "The A8 input JSON indicates `page_count: 20`."
+      },
+      "slides_added_net": {
+        "answer": 5,
+        "justification": "A8 has 20 pages, and A5 has 15 pages, resulting in a net addition of 5 slides."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 6,
+        "justification": "A8 introduces substantive new content on 6 slides, including dedicated sections for customer insights (p10, p12), business model (p13), financials/ask (p14), a revised market analysis with new TAM figures (p18), and a detailed competition comparison with named competitors (p20)."
+      },
+      "overall_change_magnitude": {
+        "answer": 5,
+        "justification": "The deck underwent very large changes, including the addition of 5 slides, 3 new dedicated sections, substantial revisions to 4 existing sections, new quantitative data, explicit competitor comparisons, a reorganized slide order, and a visual design overhaul."
+      },
+      "substantive_change_magnitude": {
+        "answer": 5,
+        "justification": "The substantive changes are very large, encompassing the addition of three new core sections (customer, business model, financials/ask), significant revisions to the problem, solution, market, and competition narratives, and the introduction of new quantitative data and competitor details."
+      },
+      "surface_change_magnitude": {
+        "answer": 4,
+        "justification": "The surface changes are large, primarily driven by a visual design overhaul that introduced new types of visuals (diagrams, infographics) and a significant reorganization of the slide order, although the cover slide itself was not redesigned."
+      },
+      "change_summary": {
+        "answer": "A8 adds 5 slides and introduces dedicated sections for customer, business model, and financials/ask. It substantially revises the problem, solution, market, and competition sections, incorporating new market insights, a detailed content strategy, and named competitors. The deck also undergoes a visual overhaul with new diagram types and a reorganized slide order, including an appendix."
+      }
+    },
+    "overall_change_summary": "A8 is a significantly expanded and refined version of A5, increasing from 15 to 20 pages. It introduces three entirely new dedicated sections for Customer, Business Model, and Financials/Ask, which were absent in A5. The deck also substantially revises existing sections like Problem, Solution, Market, and Competition, incorporating new market insights, a detailed content strategy, and explicit competitor comparisons. Furthermore, A8 features a visual design overhaul with new diagram types and a reorganized slide order, including the addition of an appendix.",
+    "section_change_summaries": {
+      "problem": "The problem section was substantially revised to incorporate 'Key learnings' from market insights, reframing the problem to include parents' desire for 'airtime' and kids' preference for 'interactive, topic-based learning,' and the lower perceived value of AI assessment.",
+      "solution": "The solution section was substantially revised to detail the requirements for the new Outschool-like model, explicitly outlining a content-led strategy with 200+ content pieces to be made, providing more depth on the implementation of the new solution.",
+      "customer": "A dedicated customer section was added in A8, detailing parent feedback, engagement, and specific customer preferences for 'airtime' and 'interactive, game-based classes.'",
+      "market": "The market section was substantially revised, expanding the Total Addressable Market (TAM) from a specific figure for Thailand to a much larger range ($1-5 billion) across Southeast Asia, and was moved to an appendix.",
+      "business_model": "A dedicated business model section was added in A8, detailing the two complementary models (1-on-1 and group classes) and their respective revenue share percentages.",
+      "traction": "No substantial changes were made to the core traction metrics and claims, which remained consistent between A5 and A8.",
+      "competition": "The competition section was substantially revised by explicitly naming competitors (Duolingo, ELSA, Cambly) and positioning Edsy as creating a new category, further detailed in a comparison matrix in the appendix.",
+      "team": "No substantial changes were made to the core team or advisor content, though there might be a minor update in the number of advisors presented.",
+      "financials_ask": "A dedicated financials/ask section was added in A8, outlining next steps, product development goals, and the company's seed round fundraising objectives."
+    },
+    "visual_change_summary": "A8 features a significant visual overhaul, introducing new visual elements such as diagrams and infographics that were absent in A5. There was also a notable shift in the distribution of other visuals, with a decrease in total photos and an increase in data tables and charts, contributing to a reorganized visual presentation.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:07:37.251Z"
+}

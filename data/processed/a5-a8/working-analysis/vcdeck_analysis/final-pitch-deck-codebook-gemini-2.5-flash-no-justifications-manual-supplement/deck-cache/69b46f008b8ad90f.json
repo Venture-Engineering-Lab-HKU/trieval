@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34734,
+  "deck": {
+    "key": "69b46f008b8ad90f",
+    "cohort": "3",
+    "team_id": "30",
+    "team_name": "LEET CARBON",
+    "version": "A8",
+    "file_title": "A8_030_LEETCARBON_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_030_leetcarbon_231022_1egs-bmcr5ti2e3fygdfh2saw2gwdzikg.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LEET CARBON",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LEET CARBON offers data-driven solutions and nature-networking for a low-carbon society, addressing the need for transparent carbon reduction and monitoring. Their platform provides Data as a Service (DaaS), Monitoring as a Service (MaaS), a Carbon Marketplace (CMP), and Nature Networking (NN) to help governments and carbon emitters meet their targets. The company targets a significant market in Southeast Asia and Japan, showing traction with early revenue and ambitious emission reduction goals. They seek $2M to scale operations, expand the team, and further develop their technology and market presence.",
+    "section_summaries": {
+      "problem": "The problem highlights the urgent need for deep emission cuts and zero deforestation by 2030 to meet the Paris Target, with carbon emitters facing increasing regulatory pressure and a lack of transparent monitoring for nature-based solutions. Key challenges include significant tropical forest loss in Southeast Asia and the need for net-zero emissions by 2050.",
+      "solution": "LEET CARBON provides a single platform with four core services: DaaS for effective nature-based solutions planning, MaaS for detecting and monitoring natural capital changes, CMP for purchasing emission reductions and earning carbon credits, and NN for mitigating climate change through tree planting and protection. The solutions leverage machine learning, deep learning, and satellite imagery for automation and validation.",
+      "customer": "Target customers for DaaS include researchers, conservationists, and NGOs; for MaaS, government, private sectors, and forestry cooperatives; for CMP, manufacturing, transport, and energy industries; and for NN, residents, tree lovers, and tourists. The company aims to make products accessible to a broad audience, including local people, green banking, and B2B agri products.",
+      "market": "The total addressable market (TAM) for carbon offsets is estimated at $84B globally, with a serviceable available market (SAM) of $26B in Asia and a serviceable obtainable market (SOM) of $800M in SEA and Japan. The market shows increasing demand with a CAGR of 31.2% (2022-2028) for carbon offsets, driven by net-zero goals.",
+      "business_model": "The business model is based on subscription and commission fees: DaaS at $1 USD/100 ha/Year, MaaS at $10,000/Project/Year, CMP at 20%/Project, and NN at 5%/Product. Each service targets specific end-users, offering benefits like high-resolution data, natural capital monitoring, emission reduction, additional income, and tree ownership, aligning with UN Sustainable Development Goals.",
+      "traction": "LEET CARBON has achieved $93,500 in DaaS and MaaS revenue by 2022. They target 32 MtCO2e in emission reductions and aim to impact 40,000+ households and forest owners within 5 years. Key metrics include 100+ preregistered carbon developers, 15K ha of carbon project area, and 3 MtCO2e potential. The company also highlights numerous awards, partnerships, and publications.",
+      "competition": "LEET CARBON positions itself with 92% accuracy and automatic/customized individual solutions, offering quick data access. Competitors like UN FAO (70% accuracy), GLS (77% accuracy), GFW, Esri Land Cover (85% accuracy), ClimateImpactX, and South Pole are placed on a matrix based on data access speed and solution customization/automation.",
+      "team": "The core team includes Dr. Manjunatha Venkatappa (CEO) with 15+ years in remote sensing and carbon monitoring, Thananyarat Thongkhao (CMO) with 10+ years in GIS and business development, and Surya Rao Karri (CTO) with 5+ years in web applications and DL/ML. A diverse group of advisors supports the team in nature-based solutions, carbon markets, natural resources economics, business development, and sustainability.",
+      "financials_ask": "LEET CARBON is seeking $2M over 24 months. The funds will be allocated as follows: 35% for implementation, validation, verification, and carbon issuance; 30% for staff hiring, salaries, cloud storage, and equipment; 15% for research and development (R&D); 10% for marketing and workshops; and 10% for registering carbon developers, emitters, and MaaS development for them."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 8,
+      "screenshot_count": 12,
+      "photo_count": 16,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots demonstrating DaaS and MaaS interfaces, user flows, and monitoring capabilities. Key visuals include a 2x2 competitive matrix, a market size graph, and a financial ask pie chart. The product overview and technology sections utilize diagrams to explain the platform's components and data sources. Team photos and event pictures add credibility and a human element.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The business model on page 12 was counted as a data table due to its structured, multi-column layout presenting distinct product details. Decorative photos on pages 1 and 21 were counted separately from substantive photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:02.641Z"
+}

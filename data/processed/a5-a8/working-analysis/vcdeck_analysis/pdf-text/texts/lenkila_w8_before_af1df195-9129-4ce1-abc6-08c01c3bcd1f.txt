@@ -1,0 +1,349 @@
+Lenkila’s executive summary
+Problem statement
+SportstadiumsinThailandalwaysfacedpoorassetmaximizingutilizationandinsuranceof
+incomeforstadiumsprovidersuse,andsportsenthusiastsdesireinstantbookingusingtechnologyto
+maximizedemand.Therefore,anotherpurposewastoofferanopportunitytomatchthedemandand
+sports facility by enthusiasts.
+Normally,stadiumsusedaninefficient‘pitchhire’timeslotmanagementmethod,limitingtheir
+strategiestomaximizetheirassets.Theyreceivedreservationsthroughphonecallsandwalk-in,with
+somestadiumsimplementinglimitedindividualonlinesystemstoservecustomers.Also,theydidnot
+requirepre-bookingpaymentduetotheirtechnologyreadiness,whichputthematriskwhen
+customersdidnotshowup.Atthesametime,sportsenthusiastsdidnothaveacentraldatapoolto
+accessandcomparestadiumconditions,qualities,andprices.Moreover,eachtypeofsporthad
+differentbackgroundsandrequirements.Overall,therewasagapbetweenthefacilitiesand
+consumers.
+Sportsstadiumsarestrugglingwithalackofnewcustomersandregularcustomersfrom
+COVIDsituation.Thepandemiccausedtheproblemtobemoreevidentthanbefore.Forthestadium
+owner,itwasreportedthattherewasanissueregardingtheefficiencyoffacilityusage.Usually,
+stadiumsopenfrom12.00pmto12.00am,whilethepeaktimewas6hoursfrom18.00pmto12.00
+am.Thus,theystillhavetofacea10%rateofcancellationwithnodownpaymentwithgovernment
+lock-down policy they tend to suffer more.
+Sportsenthusiasts,theyhavestruggledwiththemethodsofthereservationchannelandthe
+numberofparticipants-Howdotheyknowtheavailabletimeslotfromstadiums?Howaretheysure
+that they have enough participants to join the sessions?
+Sportmanagerstendtofindnewstadiumsneartheirplaceandatthecheapestcostasthey
+willgainrevenuefromorganizingevents,whichtheirchallengeistofindplayers.Hence,wecanbring
+bothSports enthusiastsandSport managerstogetherto solve this gap.
+Target customers
+Thebusinesshadtwosidesofcustomers-sportsstadiumsandsportsplayers.Tobeviable,
+thebusinessmusthavebothsidesonboard.Thecasual-influencerfootballenthusiastsarethetarget
+beachheadregardingtheuserside,leadingtothe“managers”,acustomerroleinthecurrentstage.
+“Managers”arebothfacilityprovidersandplayersononeside,whichmeansthevaluepropositions
+frombothsegmentsmustbeservedformanagers.Asaprovider,theyrequiremorerevenuethrough
+thenumberofparticipants,whiletheywouldliketoensureexperiencefromtheiractivitiesasa
+customer.
+Lenkila’s Solution
+Lenkilaisamarketplaceforsportsenthusiastswhoarelookingforanactivityoraplaceto
+playsports.Ourplatform,asanagencymodel,notonlyguaranteesthatuserswillhaveasports
+grouptoplaywithbyclickingonourapp,butalsocreatesanopportunitytoincreasetherevenuefor
+sportsfacilities.Asamulti-sidedplatform,thebusinesshasbusinesscustomersandordinary
+customers.Therefore,therearetwosetsoftheseseparations;thestadiumsandsportsenthusiasts
+requiretwobeachheadtargetsfromeachsegment.Asaresult,thebusinesscameupwithaplatform
+thatconnectssportsstadiumsandsportsenthusiasts.Inaddition,thebusinesshasdevelopeda
+mobileapplicationtoguaranteetheexperienceofplayingsportsforsportsplayersandaweb
+applicationforfacilitiestoensuremorerevenue.WiththeCOVIDsituation,wehavedeveloped
+anotherweb-basedformanagersbyduplicatingsomestadiumweb-basedfeaturesandlinkingtothe
+mobileapplication.Themainfeatureisthesameasstadiums’.Itallowsmanagerstocreateanevent
+andsetthepricesforeachticketsuchassoloprice,duoprice,andteamprice,whicharedifferent
+comparedwithstadiums’.Developingthisfeatureaimstoincreasethenumberofeventsontheapp
+from users and managers.
+
+Sports Pitch-hire Booking Platform
+by J.L.E. Digital, Co. Ltd.
+Lenkila
+(เล่นกีฬา)
+
+Sports pitch-hire
+pain points
+StadiumsSports enthusiasts
+“10% CANCELLATION”
+“50% INEFFICIENT FACILITY USES”
+“OUTDATED INFORMATION”
+“LACKING OF PARTICIPANTS”
+Pre-CovidPre-Covid
+Post-CovidPost-Covid
+“LOST ALL REGULAR CUSTOMERS”DON’T KNOW WHERE TO PLAY
+
+Alternative Existing
+Buffet Events
+
+Market Data
+Sports enthusiasts
+“Ensuring to play sports with
+the best experience”
+Online booking
+with discounts
+Accept online
+payment methods
+Data pool for
+comparing facilities
+Stadiums
+“More revenue/customers
+through unbooked pitches”
+Reservation
+replacement
+Promote available
+timeslots
+Customer data
+“The industry was in the maturity stage”
+(IBISWorld, 2019)
+Roth, R., 2019. Ibisworld Industry Report OD4647 Indoor Sports Facilities Management In The US. IBISWorld
+146 sports enthusiasts and 5 sports stadiums did the Kano questionnaire in 2020
+
+LENKILA
+•
+Online reservation marketplace
+•
+Exclusive events/offers
+•
+QR/cards payment compatible
+•
+Support Academies and Sports groups
+
+Competitors
+GolfdiggJoins*****
+Jongnow
+Invit***
+Matchday
+Automated Booking
+Multiple activity types
+Sports Community
+Cashless payment
+Tournament
+Academy
+Saas
+
+Competitive Landscape
+Golfdigg
+Jongnow
+Matchday
+Automatic ERPManual ERP
+Specific sports
+Various sports
+
+40,000M
+Baht
+Cint. (2018). Thailand: What sports do you regularly participate in?. Statista. Statista Inc..
+PPTV(2017).บอลไทยยไูนเตด็ ธุรกจิสนามฟุตบอลใหเ้ช่าอยรู่อดไดด้ว้ยคุณภาพ.
+Total Available Market
+(in Thailand)
+Market size
+No. of stadiumsDays/yearsHours play/dayAvg. fields/stadiumAvg. price/hour
+
+Football
+1000 stadiums
+5M players
+1500 Baht/hr
+Badminton
+400 stadiums
+5.15 M players
+150 Baht/hr
+40,000M
+Baht
+13,000M
+Baht
+3,000M
+Baht
+Cint. (2018). Thailand: What sports do you regularly participate in?. Statista. Statista Inc..
+PPTV(2017).บอลไทยยไูนเตด็ ธุรกจิสนามฟุตบอลใหเ้ช่าอยรู่อดไดด้ว้ยคุณภาพ.
+Total Available Market
+(in Thailand)
+Target Market
+7,500M+
+Baht
+Market Share in
+Bangkok
+1,200M
+Baht
+Market size
+
+Go-to market
+Product
+(B2B)
+B2C
+B2B
+B2C/B2B
+Muzellec et al.’s framework (2015)
+Muzellec, L., Ronteau, S. and Lambkin, M., 2015. Two-sided Internet platforms: A business model lifecycle perspective.
+Buffet
+Group/
+Academy
+Discounted offers or
+Review & Rewards
+Reservation
+Current stage
+
+Go-to market
+Connecting sports enthusiasts and stadiums
+Sports enthusiasts
+Stadiums
+Sports managers
+Encourage to
+download the app
+Create an awareness and
+make a new source of revenue
+Networking and personal connection
+Sports managers
+Want: Having more participants
+Goal: Having enough players to play sports
+/Earn revenue
+
+Customer Persona
+Sports enthusiastsStadiumsSports managers
+Want: Having more participants
+Goal: Having enough players to
+play sports/Earning more revenue
+Want: Having more reservations
+Goal: Receiving more revenue
+Want: Securing a place/slot to
+play football
+Goal: Having a great experience
+in playing football
+Concern:
+Location
+Price
+No. of participants
+Concern:
+Government issue
+Concern:
+Stadium price
+No. of participants
+
+Beta Release
+and more...
+... we have secured
+9,000 Baht
+/week
+100 active players
+/week
+through our “Buffet”
+campaigns.
+~100 transactions
+~400 new users
+5% Organic weekly growth
+Stadium PartnersSport Enthusiasts
+
+Feedback
+Is this app reliable?
+Yes. And it is cheaper.
+Yes. I work for a stadium from the app and
+they always send us many players
+visiting our stadium.
+Want to download the app.
+What is the app name?
+Yes, it is cheaper than the actual. I have been using
+their service since they release it
+
+Revenue Model
+Stadiums
+Sports brands/
+Beverage
+Sports enthusiasts
+Free
+Advertising
+5% Online transaction fee
+25-30% commission fee
+from free/unwanted resources
+Bidding advertising
+Sports academies/
+groups
+3-5% Online transaction fee
+Freemium
+
+Revenue Model
+•
+5% Online transaction fee
+
+A customer pays the fee using online payment method for 100 THB
+
+- We earn 5 THB from stadiums.
+•
+25-30% commission fee from free/unwanted resources
+
+A customer makes a reservation during the off peak and pays the fee using
+online payment method for 1,000 THB
+
+- We earn at least 250 THB from stadiums as a commission.
+
+Financial Projection
+•
+30,000 monthly
+active users
+•
+~100,000 transaction
+fee/month
+•
+200+ stadiums
+•
+10,000 monthly
+active users
+•
+30,000 buffet
+transactions
+•
+200 event/offer
+transactions
+•
+2,000 monthly
+active users
+•
+600 buffet
+transactions
+Sep
+2021
+Feb
+2022
+Sep
+2022
+Aug
+2023
+Muzellec, L., Ronteau, S. and Lambkin, M., 2015.
+Two-sided Internet platforms: A business model lifecycle perspective.
+300K
+/month
+2.5M
+/month
+•
+200,000 monthly
+active users
+•
+2,500 sales/months
+•
+*50 stadiums merge
+with Saas
+12M
+/month
+90M
+/month
+Profits
+6K
+85K400K
+3M
+
+J.L.E. Digital, Co. Ltd.
+Jump
+(Business Development)
+Lew
+(Developer)
+Boom
+(Developer)
+Top
+(Sales&Marketing)
+Computer Engineering, CU
+IAE, WMG (UK)
+Computer Engineering, CU Computer Engineering, CU Economics, TU
+IAE, WMG (UK)
+
+Fundraising Strategy
+Pre-Seed
+Seed
+Bootstrapping
+as the initial
+Creating a prototype
+and MVPs
+Funding from Gov.
+such as DEPA
+Angle VC’s
+for mentorship
+
+Thank you

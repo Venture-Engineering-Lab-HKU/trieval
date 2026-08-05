@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22001,
+  "deck": {
+    "key": "352e2a9a7a3f703d",
+    "cohort": "1",
+    "team_id": "56",
+    "team_name": "Lukthamdai",
+    "version": "A5",
+    "file_title": "Lukthamdai_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/lukthamdai_2021katalyst-w5_19scy-im_hiur7hyjyeyfb76epsqanswb.pdf",
+    "page_count": "2",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Lukthamdai",
+    "version": "A5",
+    "page_count_observed": 2,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 868,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Lukthamdai offers a service to track, identify, alert, and fulfill early childhood development needs, addressing the issue of delayed development in children. The service operates on the LINE OA platform, providing customized content and milestone checks for parents. Their target market includes 1.2 million new parents in Thailand, particularly those active in online parenting groups. Lukthamdai employs a B2C free model for end-users and a B2B licensing model for government health offices. The team includes Dr. Khwan Ross, an experienced early childhood development expert, ensuring content accuracy. The company aims for 100% brand awareness and increased government grants.",
+    "section_summaries": {
+      "problem": "One in five children experiences delayed development, causing concern for new parents who seek to do their best for their child's milestones.",
+      "solution": "Lukthamdai provides a LINE OA-based service to track, identify, alert, and support early childhood development. It offers customized content, developmental milestone checks, and red flag notifications without requiring app downloads.",
+      "customer": "The target customers are new parents in Thailand, aged 25-35, working full-time in urban/suburban areas, and actively engaged in online parenting groups.",
+      "market": "The market includes 1.2 million new parents in Thailand annually, with a beachhead market of 825,000 followers on a single parenting Facebook page.",
+      "business_model": "Lukthamdai operates with a B2C model, offering free services to end-users, and a B2B model, licensing its services to government public health offices.",
+      "traction": "The service communicates via its Facebook page with roughly 1,500 followers, LINE Timeline, and a website, aiming to build brand awareness and gather prospects.",
+      "competition": "",
+      "team": "The team includes Dr. Khwan Ross, a clinical psychologist and early childhood education expert with over 15 years of experience, who audits all content for accuracy.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The pitch deck is entirely text-based, with no visual evidence such as charts, graphs, screenshots, or photos. All information is conveyed through written paragraphs and bullet points.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:28.314Z"
+}

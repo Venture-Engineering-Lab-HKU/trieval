@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15256,
+  "pair_key": "eee1f336b9d68031",
+  "analysis": {
+    "overall_change_summary": "The LikeLaw pitch deck evolved from A5 to A8, becoming more concise with a reduction from 1050 to 700 words, despite a slight increase in page count from 10 to 11. While readability remained high, A8 introduced a specific funding ask of THB 600k for commercial launch, a significant shift from A5's focus on 8 million THB revenue projections by 2025. A dedicated competition section was added in A8, detailing differentiators, which was absent in A5. The market section became more focused on the beachhead, and the solution description was refined for broader appeal.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement remained largely consistent, with a minor rephrasing from 'businesses lack legal knowledge' to 'businesses lack knowledge to identify legal issues'.",
+      "solution": "The solution description shifted from 'connecting clients with lawyers, providing legal materials, and helping identify legal issues' to 'affordable legal solutions, easy-to-understand legal materials, and services tailored for everyone', indicating a broader and more generalized offering.",
+      "customer": "A8 provided more specific customer pain points, highlighting 'frustration with Google's legal information and the high cost of lawyers', and framed the solution as an 'accessible and affordable legal app', compared to A5's general 'need for accessible, affordable, and easy-to-understand legal solutions'.",
+      "market": "A8 removed the total market size (30,000 million THB) and the mention of future ASEAN expansion, focusing solely on the 1,500 million THB beachhead market and adding a specific target of 'at least 3.2 million SMEs, based on interviews and problem value assumptions'.",
+      "business_model": "The core revenue streams (10% consulting, 5% materials, advertisements) remained, but A8 rephrased 'additional fees for on-demand requests' and 'pre-screening services' from explicit revenue streams to services offered that generate revenue.",
+      "traction": "A8 generalized partnerships from specific organizations (SME Development Bank, Thai Startup Trade Association) to 'government and financial institutions' and simplified marketing campaigns, removing 'influencers' and 'cashback tokens' while adding 'personal branding'.",
+      "competition": "This section was empty in A5. A8 introduced a detailed competition analysis, naming specific competitors (LawRai, Thaiger, Umpire Legal, Tilleke & Gibbins, Baker McKenzie) and outlining LikeLaw's differentiators (affordable, user-friendly, 100% job delivery guarantee).",
+      "team": "The team's expertise was expanded in A8 to include 'business development' alongside project management, legal, and IT solutions.",
+      "financials_ask": "This section underwent a major change. A5 focused on forecasted user growth and projecting 8 million THB in revenue by 2025. A8 shifted to a specific fundraising goal of 'THB 600k for commercial launch' and listed potential funding sources (academic/government grants, crowdfunding, angel investors/VCs)."
+    },
+    "visual_change_summary": "A8 eliminated all 4 data tables present in A5 but introduced 1 comparison matrix. There was a significant increase in diagram/flow counts, from 1 to 5, and text box cards, from 4 to 23, suggesting a more structured and visually guided presentation. Screenshot count slightly decreased from 9 to 8, while photo counts remained consistent. Overall, A8 became slightly more visual-heavy and text-heavy in terms of page distribution.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in financials_ask from revenue projection to specific funding request.",
+      "Addition of a detailed competition section where none existed before.",
+      "Overall reduction in word count indicating increased conciseness and focus."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:16.917Z"
+}

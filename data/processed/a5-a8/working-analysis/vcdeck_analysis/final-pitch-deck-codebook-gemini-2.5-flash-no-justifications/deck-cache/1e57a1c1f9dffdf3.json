@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 28707,
+  "deck": {
+    "key": "1e57a1c1f9dffdf3",
+    "cohort": "4",
+    "team_id": "27",
+    "team_name": "Keen Profile",
+    "version": "A5",
+    "file_title": "A5_027_Keen Profile (Thailand) Co.,Ltd._100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_027_keen_profile_thailand_co._ltd._100823_12kffnslwnorzuofte6neynftzfhxvj1j.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Keen Profile",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Keen Profile presents a team building platform designed to address the pain points of corporate HR, key speakers, and hotels in organizing team building activities. The platform acts as a connector, designing activities aligned with corporate strategies and facilitating accommodations. The MVP includes customer input forms and internal consultant tools for activity and resource selection. The market segmentation focuses on large-size corporates in Thailand, with a clear business model involving service fees and accommodation incentives. Marketing efforts are detailed through social media campaigns and ad creatives, supported by revenue projections and a strong management team.",
+    "section_summaries": {
+      "problem": "Corporate HR struggles with time, expertise, and connections to organize team building. Key speakers lack marketing budget and knowledge to craft activities. Hotels find it difficult to attract large group bookings.",
+      "solution": "Keen Profile offers an end-to-end team building platform that connects corporates, key speakers, and hotels. It designs data-driven, psychology-driven activities aligned with corporate goals and provides a one-stop service for planning, accommodations, and skilled facilitators.",
+      "customer": "The target customers are HR professionals, including HR assistant directors (47, male), HR staff (28, female), and HR assistant managers (30, male), who seek effective, data-driven, and engaging team-building solutions.",
+      "market": "The market segmentation focuses on large-size corporates in Thailand, identified as the beachhead market due to high budgets and potential for trustable profile creation for future expansion. The total addressable market (TAM) is estimated at 33.8 billion THB/year.",
+      "business_model": "Keen Profile generates revenue through a 'Team Building Service Fee' from corporate HR clients and 'Accommodation Incentives' from partnered hotels, acting as a central connector and service provider.",
+      "traction": "The marketing strategy involves paid advertisements on social platforms (Facebook) targeting HR professionals in Thailand. The campaign directs potential customers to a lead form, followed by online meetings with Keen Profile consultants. Ad artworks emphasize one-stop service and customized activities.",
+      "competition": "Competitors include freelance key speakers and small team building companies. Keen Profile differentiates itself with the highest quantity and most updated activities, a quality feedback system for speakers, and a wide network of partners.",
+      "team": "The management team consists of Thanazit Kittisangsuwan (CEO), Peerapong Nimnon (CTO), Veratat Thamrongdullapark (CGO), Touch-Chakorn Kulchan (Subject Matter Expert), Baridchada Auegasemzin (Subject Matter Expert), and Patcharapol Chanurai (VP Strategic Business Development), bringing diverse expertise in HR, tech, marketing, and business strategy.",
+      "financials_ask": "Revenue projections show significant growth, with 5M THB in 2024, 15M THB in 2025, and 50M THB in 2026."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 10,
+      "photo_count": 9,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck extensively uses diagrams to illustrate the problem, solution, and business model, showing the platform's role in connecting stakeholders. UI screenshots of the MVP for both customers and internal consultants demonstrate functionality. Detailed persona cards provide customer insights, and multiple marketing campaign artworks showcase their promotional approach. A clear bar chart projects revenue growth over three years.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes background patterns on title pages. Text box card count includes Needs/Pain Points boxes and step descriptions."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:54.591Z"
+}

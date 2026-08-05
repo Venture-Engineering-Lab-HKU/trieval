@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 11343,
+  "pair_key": "2b361d0e189547c8",
+  "analysis": {
+    "overall_change_summary": "The PairCare pitch deck evolved significantly from A5 to A8, increasing in word count from 1303 to 2000 while maintaining the same page count. The focus shifted from a general platform connecting caregivers to a premium caregiving platform specifically for high-income Thai families, addressing the broader challenge of an aging population in Asia. The solution details moved from a LINE Chatbot to a centralized data hub and personalized care plans, emphasizing fair compensation and career growth for caregivers. The 'financials_ask' section was completely reframed from financial projections to a fundraising strategy. The business model saw a substantial increase in the care seeker matching fee, and the customer section became less persona-specific.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement expanded from specific issues of finding trustworthy caregivers and jobs to a broader context of Asia's aging population, high-income families' struggles, caregiver exhaustion, and the lack of premium existing solutions in Thailand.",
+      "solution": "The solution evolved from introducing a LINE Chatbot and general value propositions to detailing a premium platform with a centralized data hub, patient record tracking, tailored care plans, and a strong emphasis on fair compensation and career growth for caregivers. Mentions of patents were removed, and the LINE Chatbot was no longer highlighted.",
+      "customer": "The customer section moved from a specific persona (Miss Paweena) with detailed pain points and needs to a more generalized description of 'High-income families in Thailand' and 'Caregivers...seeking better working conditions and compensation.'",
+      "market": "The market section in A8 added the Total Addressable Market (TAM) for care seekers and a monetary value (5.4 Billion Baht) for the Serviceable Obtainable Market (SOM), along with a monthly revenue figure for caregivers, providing a more comprehensive market overview.",
+      "business_model": "The business model saw a significant change in the care seeker matching fee, increasing from 4,000 THB in A5 to 15,000 THB in A8. The optional extra services were retained, with A8 specifying price ranges for nurse consultations.",
+      "traction": "The 'traction' section was reframed as a 'go-to-market strategy' in A8, detailing specific online platforms (Facebook, Google Search) and offline campaigns, and partnerships. The A5 mention of customer interview screenshots was removed, and the focus shifted to strategic outreach methods.",
+      "competition": "While both decks included a comparison, A8's competition section provided a more descriptive differentiation of PairCare, highlighting medical school partnerships, robust patient records, and consistent customer flow, rather than just a matrix evaluation against competitors on specific features.",
+      "team": "The team section in A8 provided more detailed professional backgrounds for each member, including their degrees, years of experience, and specific fields, offering a more robust presentation of their qualifications compared to the A5's general mention of diverse backgrounds.",
+      "financials_ask": "This section underwent a complete transformation. In A5, it presented financial projections and a break-even point. In A8, it became a 'fundraising strategy,' outlining approaches to secure funding through personal connections, startup competitions, and attracting angel investors, without mentioning specific financial figures or projections."
+    },
+    "visual_change_summary": "Visually, the deck maintained the same number of data tables, comparison matrices, charts/graphs, and total photos. However, there was a notable decrease in screenshots (from 3 to 1) and decorative photos (from 7 to 3). Conversely, the number of diagrams/flows increased from 1 to 3, and infographics decreased from 4 to 3. Most significantly, the count of text box cards surged dramatically from 2 to 37, indicating a shift towards more structured text presentation, despite the overall visual/text heavy page counts remaining constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'financials_ask' section was completely re-purposed from financial projections to a fundraising strategy.",
+      "The significant increase in 'text_box_card_count' (from 2 to 37) alongside unchanged 'visual_heavy_page_count' and 'text_heavy_page_count' might warrant a review to understand how these elements are categorized or if the definition of 'text_box_card' changed."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:42.273Z"
+}

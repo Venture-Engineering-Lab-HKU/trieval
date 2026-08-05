@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15234,
+  "pair_key": "32df978543e04805",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 decks, Lenkila significantly expanded its pitch, nearly doubling the page count from 13 to 22 and increasing the word count from 650 to 1,500. The updated deck introduces a previously missing competition section and refines existing content, such as expanding customer targets to include sports managers and detailing a multi-phase fundraising strategy. Traction metrics were updated to show an increase in new users from 250 to 400. Visually, the deck transitioned from having no designated visual-heavy or text-heavy pages to featuring 15 visual-heavy and 2 text-heavy pages. This structural shift is supported by an increase in screenshots, diagrams, and the addition of comparison matrices.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Slightly rephrased to specify sports stadiums in Thailand and added that players struggle to compare facilities.",
+      "solution": "Shifted focus to explicitly include mobile/web applications and automated booking alongside cashless payment options.",
+      "customer": "Expanded from targeting just sports enthusiasts and stadiums to defining three distinct personas, adding sports managers.",
+      "market": "Maintained the overall TAM and target market figures for football and badminton, but removed the specific Bangkok market share estimates.",
+      "business_model": "Refined the fee structure, specifying a 5% transaction fee for stadiums and a 3-5% fee for sports academies/groups, and changed 'free' resources to 'off-peak' resources.",
+      "traction": "Updated the number of new users from approximately 250 in A5 to approximately 400 in A8, while keeping other beta metrics identical.",
+      "competition": "Added a complete competitive analysis comparing Lenkila to Joins, Jongnow, Golfdigg, and Matchday, highlighting its comprehensive feature set.",
+      "team": "Specified academic backgrounds in Computer Engineering and Economics from CU and TU, while omitting the SACC 2020 competition win mentioned in A5.",
+      "financials_ask": "Added a detailed fundraising strategy outlining Pre-Seed (bootstrapping/MVPs) and Seed phases (DEPA, angel VCs), while omitting the 3M Baht projected profit figure."
+    },
+    "visual_change_summary": "The visual layout shifted dramatically, introducing 15 visual-heavy pages and 2 text-heavy pages where none were previously classified. Key visual elements increased, including screenshots rising from 6 to 11, diagrams from 3 to 5, and the addition of 2 comparison matrices. Conversely, text boxes or cards decreased from 7 to 3, and infographics decreased from 3 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:06.380Z"
+}

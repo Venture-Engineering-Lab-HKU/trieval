@@ -1,0 +1,752 @@
+{
+  "scope": {
+    "evaluators": [
+      "Fanny",
+      "Scott",
+      "Hoss"
+    ],
+    "common_score_criteria": [
+      "novelty",
+      "market_gap_realism",
+      "early_adopter_clarity",
+      "market_attractiveness",
+      "solution_quality_fit",
+      "launch_readiness",
+      "team_potential",
+      "investment_interest"
+    ],
+    "note": "Scott has one additional numeric field, size_growth_competitiveness."
+  },
+  "evaluators": {
+    "Fanny": {
+      "team_row_count": 50,
+      "unique_team_count": 50,
+      "unique_id_count": 50,
+      "duplicate_teams": [],
+      "duplicate_ids": [],
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        58,
+        59,
+        61,
+        62
+      ],
+      "criteria": [
+        "early_adopter_clarity",
+        "investment_interest",
+        "launch_readiness",
+        "market_attractiveness",
+        "market_gap_realism",
+        "novelty",
+        "solution_quality_fit",
+        "team_potential"
+      ],
+      "criterion_count": 8,
+      "score_cell_count": 400,
+      "blank_score_cell_count": 0,
+      "out_of_range_score_count": 0,
+      "score_summary": {
+        "count": 400,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.0175,
+        "median": 3.0,
+        "population_sd": 1.4551,
+        "distribution": {
+          "1.0": 85,
+          "2.0": 67,
+          "3.0": 102,
+          "4.0": 48,
+          "5.0": 98
+        }
+      },
+      "criterion_summaries": {
+        "early_adopter_clarity": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.94,
+          "median": 3.0,
+          "population_sd": 1.5285,
+          "distribution": {
+            "1.0": 13,
+            "2.0": 8,
+            "3.0": 11,
+            "4.0": 5,
+            "5.0": 13
+          }
+        },
+        "investment_interest": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.84,
+          "median": 3.0,
+          "population_sd": 1.7477,
+          "distribution": {
+            "1.0": 21,
+            "2.0": 3,
+            "3.0": 4,
+            "4.0": 7,
+            "5.0": 15
+          }
+        },
+        "launch_readiness": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.48,
+          "median": 2.0,
+          "population_sd": 1.3452,
+          "distribution": {
+            "1.0": 14,
+            "2.0": 16,
+            "3.0": 9,
+            "4.0": 4,
+            "5.0": 7
+          }
+        },
+        "market_attractiveness": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.98,
+          "median": 3.0,
+          "population_sd": 1.2408,
+          "distribution": {
+            "1.0": 8,
+            "2.0": 8,
+            "3.0": 18,
+            "4.0": 9,
+            "5.0": 7
+          }
+        },
+        "market_gap_realism": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 3.36,
+          "median": 3.0,
+          "population_sd": 1.4664,
+          "distribution": {
+            "1.0": 8,
+            "2.0": 6,
+            "3.0": 14,
+            "4.0": 4,
+            "5.0": 18
+          }
+        },
+        "novelty": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.98,
+          "median": 3.0,
+          "population_sd": 1.2883,
+          "distribution": {
+            "1.0": 7,
+            "2.0": 11,
+            "3.0": 18,
+            "4.0": 4,
+            "5.0": 10
+          }
+        },
+        "solution_quality_fit": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.88,
+          "median": 3.0,
+          "population_sd": 1.3948,
+          "distribution": {
+            "1.0": 11,
+            "2.0": 9,
+            "3.0": 15,
+            "4.0": 5,
+            "5.0": 10
+          }
+        },
+        "team_potential": {
+          "count": 50,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 3.68,
+          "median": 4.0,
+          "population_sd": 1.24,
+          "distribution": {
+            "1.0": 3,
+            "2.0": 6,
+            "3.0": 13,
+            "4.0": 10,
+            "5.0": 18
+          }
+        }
+      },
+      "username_nonblank_count": 49,
+      "comment_signals": {
+        "comment_count": 50,
+        "blank_comment_count": 0,
+        "exact_duplicate_count": 0,
+        "average_words": 109.72,
+        "median_words": 79.0,
+        "min_words": 17,
+        "max_words": 398,
+        "generic_opening_count": 1,
+        "generic_opening_rate": 0.02,
+        "mentions_assignment_count": 0,
+        "mentions_assignment_rate": 0.0,
+        "mentions_overall_count": 5,
+        "mentions_overall_rate": 0.1
+      }
+    },
+    "Scott": {
+      "team_row_count": 50,
+      "unique_team_count": 50,
+      "unique_id_count": 50,
+      "duplicate_teams": [],
+      "duplicate_ids": [],
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        58,
+        59,
+        61,
+        62
+      ],
+      "criteria": [
+        "early_adopter_clarity",
+        "investment_interest",
+        "launch_readiness",
+        "market_attractiveness",
+        "market_gap_realism",
+        "novelty",
+        "size_growth_competitiveness",
+        "solution_quality_fit",
+        "team_potential"
+      ],
+      "criterion_count": 9,
+      "score_cell_count": 450,
+      "blank_score_cell_count": 0,
+      "out_of_range_score_count": 0,
+      "score_summary": {
+        "count": 450,
+        "min": 2.0,
+        "max": 5.0,
+        "mean": 3.6756,
+        "median": 4.0,
+        "population_sd": 0.7034,
+        "distribution": {
+          "2.0": 15,
+          "3.0": 163,
+          "4.0": 225,
+          "5.0": 47
+        }
+      },
+      "criterion_summaries": {
+        "early_adopter_clarity": {
+          "count": 50,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 3.98,
+          "median": 4.0,
+          "population_sd": 0.5095,
+          "distribution": {
+            "3.0": 7,
+            "4.0": 37,
+            "5.0": 6
+          }
+        },
+        "investment_interest": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.54,
+          "median": 3.0,
+          "population_sd": 0.6989,
+          "distribution": {
+            "2.0": 1,
+            "3.0": 26,
+            "4.0": 18,
+            "5.0": 5
+          }
+        },
+        "launch_readiness": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.4,
+          "median": 3.0,
+          "population_sd": 0.6325,
+          "distribution": {
+            "2.0": 3,
+            "3.0": 25,
+            "4.0": 21,
+            "5.0": 1
+          }
+        },
+        "market_attractiveness": {
+          "count": 50,
+          "min": 2.0,
+          "max": 4.0,
+          "mean": 3.34,
+          "median": 3.0,
+          "population_sd": 0.5142,
+          "distribution": {
+            "2.0": 1,
+            "3.0": 31,
+            "4.0": 18
+          }
+        },
+        "market_gap_realism": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.86,
+          "median": 4.0,
+          "population_sd": 0.6931,
+          "distribution": {
+            "2.0": 1,
+            "3.0": 13,
+            "4.0": 28,
+            "5.0": 8
+          }
+        },
+        "novelty": {
+          "count": 50,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 4.02,
+          "median": 4.0,
+          "population_sd": 0.7346,
+          "distribution": {
+            "3.0": 13,
+            "4.0": 23,
+            "5.0": 14
+          }
+        },
+        "size_growth_competitiveness": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.66,
+          "median": 4.0,
+          "population_sd": 0.7378,
+          "distribution": {
+            "2.0": 3,
+            "3.0": 16,
+            "4.0": 26,
+            "5.0": 5
+          }
+        },
+        "solution_quality_fit": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.64,
+          "median": 4.0,
+          "population_sd": 0.7684,
+          "distribution": {
+            "2.0": 4,
+            "3.0": 15,
+            "4.0": 26,
+            "5.0": 5
+          }
+        },
+        "team_potential": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.64,
+          "median": 4.0,
+          "population_sd": 0.656,
+          "distribution": {
+            "2.0": 2,
+            "3.0": 17,
+            "4.0": 28,
+            "5.0": 3
+          }
+        }
+      },
+      "username_nonblank_count": 0,
+      "comment_signals": {
+        "comment_count": 50,
+        "blank_comment_count": 0,
+        "exact_duplicate_count": 0,
+        "average_words": 50.26,
+        "median_words": 47.5,
+        "min_words": 15,
+        "max_words": 87,
+        "generic_opening_count": 7,
+        "generic_opening_rate": 0.14,
+        "mentions_assignment_count": 1,
+        "mentions_assignment_rate": 0.02,
+        "mentions_overall_count": 0,
+        "mentions_overall_rate": 0.0
+      }
+    },
+    "Hoss": {
+      "team_row_count": 50,
+      "unique_team_count": 50,
+      "unique_id_count": 50,
+      "duplicate_teams": [],
+      "duplicate_ids": [],
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        58,
+        59,
+        61,
+        62
+      ],
+      "criteria": [
+        "early_adopter_clarity",
+        "investment_interest",
+        "launch_readiness",
+        "market_attractiveness",
+        "market_gap_realism",
+        "novelty",
+        "solution_quality_fit",
+        "team_potential"
+      ],
+      "criterion_count": 8,
+      "score_cell_count": 400,
+      "blank_score_cell_count": 0,
+      "out_of_range_score_count": 0,
+      "score_summary": {
+        "count": 400,
+        "min": 2.0,
+        "max": 5.0,
+        "mean": 3.9025,
+        "median": 4.0,
+        "population_sd": 0.8678,
+        "distribution": {
+          "2.0": 12,
+          "3.0": 136,
+          "4.0": 131,
+          "5.0": 121
+        }
+      },
+      "criterion_summaries": {
+        "early_adopter_clarity": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.78,
+          "median": 4.0,
+          "population_sd": 0.9009,
+          "distribution": {
+            "2.0": 3,
+            "3.0": 18,
+            "4.0": 16,
+            "5.0": 13
+          }
+        },
+        "investment_interest": {
+          "count": 50,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 4.1,
+          "median": 4.0,
+          "population_sd": 0.781,
+          "distribution": {
+            "3.0": 13,
+            "4.0": 19,
+            "5.0": 18
+          }
+        },
+        "launch_readiness": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.82,
+          "median": 4.0,
+          "population_sd": 0.9527,
+          "distribution": {
+            "2.0": 4,
+            "3.0": 16,
+            "4.0": 15,
+            "5.0": 15
+          }
+        },
+        "market_attractiveness": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.92,
+          "median": 4.0,
+          "population_sd": 0.8447,
+          "distribution": {
+            "2.0": 1,
+            "3.0": 17,
+            "4.0": 17,
+            "5.0": 15
+          }
+        },
+        "market_gap_realism": {
+          "count": 50,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 4.0,
+          "median": 4.0,
+          "population_sd": 0.8246,
+          "distribution": {
+            "3.0": 17,
+            "4.0": 16,
+            "5.0": 17
+          }
+        },
+        "novelty": {
+          "count": 50,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 3.9,
+          "median": 4.0,
+          "population_sd": 0.8307,
+          "distribution": {
+            "3.0": 20,
+            "4.0": 15,
+            "5.0": 15
+          }
+        },
+        "solution_quality_fit": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.86,
+          "median": 4.0,
+          "population_sd": 0.872,
+          "distribution": {
+            "2.0": 2,
+            "3.0": 17,
+            "4.0": 17,
+            "5.0": 14
+          }
+        },
+        "team_potential": {
+          "count": 50,
+          "min": 2.0,
+          "max": 5.0,
+          "mean": 3.84,
+          "median": 4.0,
+          "population_sd": 0.88,
+          "distribution": {
+            "2.0": 2,
+            "3.0": 18,
+            "4.0": 16,
+            "5.0": 14
+          }
+        }
+      },
+      "username_nonblank_count": 49,
+      "comment_signals": {
+        "comment_count": 50,
+        "blank_comment_count": 0,
+        "exact_duplicate_count": 0,
+        "average_words": 63.14,
+        "median_words": 59.0,
+        "min_words": 26,
+        "max_words": 112,
+        "generic_opening_count": 31,
+        "generic_opening_rate": 0.62,
+        "mentions_assignment_count": 29,
+        "mentions_assignment_rate": 0.58,
+        "mentions_overall_count": 34,
+        "mentions_overall_rate": 0.68
+      }
+    }
+  },
+  "cross_evaluator_team_checks": [
+    {
+      "left": "Fanny",
+      "right": "Scott",
+      "same_id_set": true,
+      "same_team_set": true,
+      "same_id_order": true,
+      "same_team_order": true,
+      "only_in_left": [],
+      "only_in_right": []
+    },
+    {
+      "left": "Fanny",
+      "right": "Hoss",
+      "same_id_set": true,
+      "same_team_set": true,
+      "same_id_order": true,
+      "same_team_order": true,
+      "only_in_left": [],
+      "only_in_right": []
+    },
+    {
+      "left": "Scott",
+      "right": "Hoss",
+      "same_id_set": true,
+      "same_team_set": true,
+      "same_id_order": true,
+      "same_team_order": true,
+      "only_in_left": [],
+      "only_in_right": []
+    }
+  ],
+  "cross_evaluator_common_score_comparisons": [
+    {
+      "left": "Fanny",
+      "right": "Scott",
+      "team_count": 50,
+      "pearson_team_mean_scores": 0.2798,
+      "mean_absolute_difference_team_mean_scores": 1.05
+    },
+    {
+      "left": "Fanny",
+      "right": "Hoss",
+      "team_count": 50,
+      "pearson_team_mean_scores": 0.0781,
+      "mean_absolute_difference_team_mean_scores": 1.165
+    },
+    {
+      "left": "Scott",
+      "right": "Hoss",
+      "team_count": 50,
+      "pearson_team_mean_scores": 0.1932,
+      "mean_absolute_difference_team_mean_scores": 0.45
+    }
+  ],
+  "totals": {
+    "evaluator_team_records": 150,
+    "unique_teams": 50,
+    "score_cells": 1250,
+    "comments": 150
+  }
+}

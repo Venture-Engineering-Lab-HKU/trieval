@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39245,
+  "deck": {
+    "key": "2f2f009b7d9505df",
+    "cohort": "4",
+    "team_id": "54",
+    "team_name": "Talent Wizard",
+    "version": "A8",
+    "file_title": "A8_054_Talent Wizard_261023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_054_talent_wizard_261023_1mhsyea_r8qcf5qsyx7-i-mfuqelzyamr.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Talent Wizard",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1790,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Talent Wizard is an AI business consultant platform targeting SMEs in developing countries like Thailand, Vietnam, and India. It addresses the problem of businesses struggling to scale due to high consulting costs and limited access to expertise. The platform offers affordable, AI-powered consulting services for business analysis, strategic planning, and risk analysis, aiming to provide \"BIG 3 Consulting Quality Standard\" at startup prices. Talent Wizard differentiates itself by being fast and accurate, unlike traditional consultants (slow) or generative AI (inaccurate). The business model includes free, monthly, and premium subscription plans, with a target of 100 subscribers generating $360,000 annually. The team comprises experienced individuals in technology and business development, and the company is seeking $125,000 for technology development and marketing.",
+    "section_summaries": {
+      "problem": "Many SMEs in developing countries, specifically Thailand, Vietnam, and India, struggle to scale their businesses after a decade, with 183.9 million companies unable to grow. While consultants can increase revenue by 30%, traditional high-quality consulting is prohibitively expensive, costing $500-$1000 per hour, totaling $480,000 for a typical 1-2 month engagement. Additionally, the limited pool of 8,200 consultants is already fully scheduled, making access difficult for these businesses.",
+      "solution": "Talent Wizard offers an AI business consultant platform designed to help SMEs in developing countries overcome scaling challenges by providing affordable and accessible AI-powered consulting services. It aims to deliver \"BIG 3 Consulting Quality Standard\" at startup prices, assisting with business analysis, company analysis, strategic planning, and risk analysis. The platform leverages AI to provide top-quality consulting, making it a viable alternative to expensive traditional consultants.",
+      "customer": "The beachhead market consists of SME business owners aged 25-35 who are passionate about growing their family businesses. These owners typically operate businesses for 5+ years, have digital data records for sales, accounting, inventory, and people for at least 6 months, and are willing to learn best practices from domain experts. Talent Wizard plans to connect with these customers via social media, LinkedIn/Email, and online/offline conferences, followed by physical 1-1 meetings to discuss scaling strategies.",
+      "market": "The market opportunity in Asia is significant, with 184 million SMEs in target nations like Thailand, Vietnam, and India. These countries have seen a 7% GDP growth in the past two years, indicating a dynamic business environment. The market value of SMEs in these regions is estimated at $500 million, with 50% of these businesses already utilizing digital tools, suggesting a readiness for AI-powered solutions.",
+      "business_model": "Talent Wizard operates on a subscription-based business model with three tiers: Starter (Free), Magic ($79/Month with a 7-day free trial), and Wizard+ (Premium Package at $299/Month). The Starter plan offers basic business recommendations and analysis, while Magic adds competitor analysis, domain statistics, and product/talent recommendations. The premium Wizard+ package includes personalized recommendations and advanced company structure analysis.",
+      "traction": "Talent Wizard is experiencing rapid growth, aiming for 2,500 users by December 2023. As of October 2023, the platform has garnered over 10,000 visitors and 300+ unique customers, primarily from India and Thailand. Users have created 600 projects, and the platform boasts a strong feedback rating of 96% with 3 stars or higher from 108 users, demonstrating positive user engagement and satisfaction.",
+      "competition": "Talent Wizard positions itself as a superior alternative by being \"Fast and Accurate,\" addressing the shortcomings of existing options. Traditional \"Big 3\" consultants (Bain, BCG, McKinsey) are \"Accurate but Slow,\" making them inaccessible for many SMEs. Generative AI tools (Google Bard, ChatGPT, Claude) are \"Fast but Inaccurate,\" failing to provide reliable business insights. Talent Wizard's key features include 90% accuracy, 1-minute analysis, an affordable $0.2/hr cost, and ease of use.",
+      "team": "The team, referred to as \"Our Wizards,\" includes Kunanon Jarat as the Founder, an ex-Bitkub professional with expertise in smart contracts and WEB3 projects. Nanont N. leads Technology Development, bringing experience from GBDI in blockchain solutions and machine learning for semantic search. Phatsara T. handles Business Development, having transformed traditional businesses digitally and won a Huawei business technology Hackathon. The team is backed by several organizations including Katalyst, TEC, AWS, and TED FUND.",
+      "financials_ask": "Talent Wizard is seeking $125,000 USD, equivalent to 4,500,000 Baht, as part of its fundraising strategy. The funds will be allocated primarily to technology development (50%) and marketing (40%), with the remaining 10% for other expenses. The fundraising supports a roadmap from Q2 2023 (inception) through Q4 2025, with key milestones including launching the MVP, developing big data infrastructure, acquiring 100,000 free business analysis users, and securing 1,000 paid members. The goal is to achieve $360,000 in annual revenue from 100 Wizard+ subscribers by the end of 2024."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 6,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 23,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a mix of substantive and decorative photos, charts, and diagrams. Key visuals include a detailed growth strategy diagram on page 2, a bar chart illustrating revenue growth with consultants on page 4, and an infographic comparing Talent Wizard to competitors on page 6. A map on page 7 highlights target markets, and a timeline chart on page 13 outlines the fundraising strategy and milestones. The final page includes a mobile app UI screenshot and a QR code for engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photos were carefully distinguished between substantive (team, customer, business context) and decorative (stock, background, ambience)."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:24:48.080Z"
+}

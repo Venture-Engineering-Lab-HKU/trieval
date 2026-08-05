@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 9317,
+  "pair_key": "2b361d0e189547c8",
+  "analysis": {
+    "overall_change_summary": "PairCare shifted its positioning from a general elderly care platform utilizing a Line Chatbot to a premium caregiving platform targeting high-income families in Thailand. The business model underwent a major adjustment, raising the care seeker matching fee from 4,000 THB to 15,000 THB and introducing optional monthly subscription services. The market focus transitioned from broad TAM metrics to specific SOM metrics. Additionally, the traction section was completely removed, and the financials section shifted from detailed EBITDA projections to a fundraising strategy. Visually, the deck became more text-heavy, with an increase in text boxes and text-heavy pages, alongside a decrease in photos.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from a general struggle of finding trustworthy caregivers and matching jobs to a more detailed focus on high turnover, guilt for care seekers, and exhaustion/low compensation for caregivers.",
+      "solution": "Shifted from a Line Chatbot-focused platform to a premium platform offering screened/trained caregivers, patient tracking, tailored care plans, and 24/7 support.",
+      "customer": "Changed from a specific target persona (Miss Paweena, a 35-year-old marketing manager) to high-income families in Thailand needing personalized care and experienced nurses/caregivers.",
+      "market": "Shifted from TAM metrics (65M people, 210,226 professionals) to SOM metrics (360,000 people/5.4B Baht, 90,000 caregivers) and highlighted the rising aging population in Asia.",
+      "business_model": "The care seeker matching fee increased from 4,000 THB to 15,000 THB, and optional extra services changed to optional monthly subscription services (500-1000 THB). Caregiver platform fee remained 500 THB/month.",
+      "traction": "This section was completely removed in A8; it previously detailed problem validation via interviews with 50 care seekers and 30 caregivers.",
+      "competition": "Shifted from comparing four competitors on specific metrics to naming specific competitors (Baan Saranjai, Harmoney, Health at Home, Hey Helper) and positioning PairCare as a premium, highly accessible solution.",
+      "team": "No changes; the leadership team remains identical in both versions.",
+      "financials_ask": "Shifted from EBITDA projections and a 27-month break-even forecast to a fundraising strategy focusing on personal connections, startup competitions, and angel investors."
+    },
+    "visual_change_summary": "While the page count (25) and word count (1200) remained identical, the visual layout shifted. Text-heavy pages increased from 1 to 7, and visual-heavy pages decreased from 15 to 10. The number of photos decreased from 13 to 7, while text boxes/cards increased from 8 to 13, and screenshots increased from 3 to 4.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction_section_removed"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:26.637Z"
+}

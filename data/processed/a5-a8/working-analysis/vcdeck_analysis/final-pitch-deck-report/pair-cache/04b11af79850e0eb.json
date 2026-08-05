@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14814,
+  "pair_key": "04b11af79850e0eb",
+  "analysis": {
+    "overall_change_summary": "The DeepInvest pitch deck underwent minor structural and content refinements between A5 and A8. The total page count decreased from 21 to 20, while the word count slightly increased from 615 to 650 words. The core business model, market size, and problem/solution definitions remained largely consistent, with minor phrasing updates. In the traction section, the focus shifted to highlight 2021 backtesting performance alongside the 5-year growth projection. The team section was streamlined by removing the specific names of the supporting team members and reducing the advisor count from four to three by omitting Southern Group, while adding the CEO's specific academic background. Visually, the deck increased its use of infographics and text box cards.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Slightly rephrased to state that the market makes it difficult for human investors to 'keep up' rather than 'manage' and removing the word 'stressful'.",
+      "solution": "Slightly rephrased to remove the introductory phrase describing Deep Invest A.I. as acting as an 'intelligent investment advisor'.",
+      "customer": "",
+      "market": "Minor phrasing adjustment, changing 'initial crypto fund' to 'initial crypto fund size'.",
+      "business_model": "Slightly rephrased for conciseness, changing 'Deep Invest operates a crypto fund...' to 'A crypto fund managed by AI...'.",
+      "traction": "Shifted focus to explicitly mention 2021 backtesting showing a 35% performance improvement, and simplified the 5-year growth projection by removing the first-year $600k starting figure and the $21.6M performance fee projection.",
+      "competition": "Slightly rephrased, changing 'AI Fund space specifically for Cryptocurrency' to 'AI-driven cryptocurrency fund' and 'traditional fund platforms' to 'traditional mutual fund platforms'.",
+      "team": "Streamlined by removing the specific names of the AI Scientist, UX/UI Designer, Application Developer, and Business Development lead, while adding the CEO's specific major (Computer Engineering at Chulalongkorn University). The number of advisors was reduced from four to three by removing Southern Group.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual layout of the deck remained highly visual with 18 visual-heavy pages and 0 text-heavy pages in both versions. The counts for charts, screenshots, photos, decorative photos, and diagrams remained identical. However, the number of infographics increased from 2 to 3, and the number of text box cards significantly increased from 2 to 8.",
+    "material_change_level": "minor",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T11:43:12.401Z"
+}

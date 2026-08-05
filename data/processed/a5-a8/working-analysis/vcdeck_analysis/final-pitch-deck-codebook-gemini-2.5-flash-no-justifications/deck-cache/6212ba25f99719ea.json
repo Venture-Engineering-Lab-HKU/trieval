@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35669,
+  "deck": {
+    "key": "6212ba25f99719ea",
+    "cohort": "4",
+    "team_id": "3",
+    "team_name": "Artmosphere",
+    "version": "A8",
+    "file_title": "A8_003_Artmosphere_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_003_artmosphere_103123_1n5hr7ztq6qdnopakj0lrkhip8owmb-sd.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Artmosphere",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Artmosphere is an AI-powered tool designed to track and combat copyright infringement for digital artists and IP owners. It addresses the pain point of creators constantly facing theft of their work online and the lack of effective tools to manage it. The solution involves AI-driven reverse image searches, evidence compilation, and guidance through legal processes, partnering with law firms and the Department of Intellectual Property (DIP). The business model includes subscription packages for B2C digital artists and B2B IP owner corporates, with additional revenue from commissions on legal cases and API renting to DIP. The company aims to be the first mover in Thailand's copyright tracking market, with a long-term strategy to expand from B2C to B2B.",
+    "section_summaries": {
+      "problem": "Digital artists and IP holders face constant copyright infringement online, with existing methods being ineffective, time-consuming, and leading to brand damage. Creators are often confused about next steps after detection.",
+      "solution": "Artmosphere uses AI for reverse image searches to detect infringements, compiles evidence, and provides consultation for next steps, including connecting users with legal experts or services. The platform offers an artwork tracker and a user-friendly interface.",
+      "customer": "The primary customers are Digital Artists (B2C) aged 23-42, who want to protect their creations, and IP Owner Corporates (B2B) aged 28-50, who need efficient tools to protect their brand reputation.",
+      "market": "Artmosphere targets the Thai market, valued at 650 million Baht (TAM) with a target market of 453 million Baht (70% market share), positioning itself as the first mover in AI-optimized copyright tracking.",
+      "business_model": "Revenue is generated through subscription packages for B2C artists (e.g., 99-299 Baht/month for 20-100 artworks) and B2B IP owners (0.3-0.5% per IP/product value). Additional revenue comes from commissions on legal cases facilitated through partner law firms and API renting to the Department of Intellectual Property (DIP).",
+      "traction": "The go-to-market plan focuses on B2C digital artists first, using \"No More Copy Cat\" and \"Word of Mouth\" campaigns to raise awareness and encourage product trials. The company has conducted extensive user testing and built a community with artists and partners like Feeltrip and WAMP.",
+      "competition": "Artmosphere identifies itself as a \"Blue Ocean\" market with no direct competitors currently, but acknowledges potential future competitors like Wisesight, Red Points, and Pixsy.",
+      "team": "The team consists of Boss Chirapat (CEO, Startup Founder with Silicon Valley Experience), Ploy Inthira (CLO, Legal Expert), Aim Anna (Lead Designer, Self-Taught Artist with Accounting Skills), Ait Puchit (CTO, Top Thai University Computer Engineering Scholarship Recipient), and Tonlhiw Chonticha (CMO, Experienced Marketer).",
+      "financials_ask": "The company seeks 1.6M THB in a Seed round to approach the B2C segment and 5M THB in a Pre-Series A round to expand to the B2B segment, with both rounds funded by government grants. Detailed 5-year financial projections show costs, revenue, net profit, and an ROI of 52.42% over 3 years."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 8,
+      "photo_count": 20,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 6,
+      "infographic_count": 3,
+      "text_box_card_count": 30,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring product screenshots of the Artmosphere website and artwork tracker, demonstrating the user interface and functionality. Several diagrams illustrate the problem flow, stakeholder relationships, partnership models, and the complex revenue stream. Persona cards with photos detail target customers, and a financial table provides detailed projections. The team page includes professional headshots, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "P11 'Visuals' column contains 6 distinct small images (artwork, character, logos) which are substantive examples, counted as photos. P12 contains 4 partner logos, counted as photos. P20 contains 2 photos of people and 3 logos, counted as photos. P18 contains two distinct sets of icons and text, each explaining a campaign, counted as 2 infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:54.249Z"
+}

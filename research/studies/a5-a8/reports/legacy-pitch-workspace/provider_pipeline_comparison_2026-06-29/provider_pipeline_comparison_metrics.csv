@@ -1,0 +1,5 @@
+provider,model,pipeline,valid_count,error_count,mean,median,max,pct_ge_70,pct_ge_80,pct_ge_90,mean_panel_range,differentiated_panel_pct
+OpenAI,gpt-4o-mini,current,80,0,67.1,69,86.1,45,13.8,0,16.1,75
+OpenAI,gpt-4o-mini,calibrated,80,0,36,33,60,0,0,0,7.1,50
+DeepSeek,deepseek-chat,current,80,0,41,41.9,77.3,5,0,0,9.8,85
+DeepSeek,deepseek-chat,calibrated,70,10,22.1,17,50.5,0,0,0,4.5,30

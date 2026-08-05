@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25925,
+  "deck": {
+    "key": "fa95617595134370",
+    "cohort": "1",
+    "team_id": "8",
+    "team_name": "Edsy",
+    "version": "A5",
+    "file_title": "EDSY_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/edsy_2021katalyst-w5_1cho-g693z-uyixfumu6lne-8mupo3n55.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "EDSY",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2350,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "EDSY aims to democratize high-quality English language learning in Southeast Asia, addressing the problem of ineffective and unaffordable existing options. Their initial solution was a VIPKid-like platform connecting local millennial tutors with students, leveraging AI for assessment. After initial traction, market insights led to a pivot towards an \"Outschool for English Immersion\" model, focusing on group classes with fun topics and native speakers. The new solution emphasizes scalability, network effects, and sustainable moats. The deck presents strong traction metrics and a capable team with academic and industry expertise.",
+    "section_summaries": {
+      "problem": "The problem is that 7+ million students in Thailand have poor English due to traditional test-prep focused teaching and existing ESL options being ineffective or unaffordable. The mission is to democratize high-quality English learning.",
+      "solution": "The original solution was a VIPKid-like platform using fluent local millennial tutors, providing booking, materials, and AI-powered assessment. The new solution pivots to an \"Outschool for English Immersion\" model with structured group classes on fun topics, activities, and discussion, taught by local millennials or native speakers, grouped by proficiency.",
+      "customer": "The target customers are parents of students in Southeast Asia, particularly those seeking English speaking airtime and a more natural, interactive learning experience for their children, moving away from traditional academic ESL.",
+      "market": "The market for English tutoring in Thailand is significant, with 11.04 million students and a TAM of $2.6 billion. Existing international and language schools are unaffordable, creating a demand for an 'affordable proficiency' segment. Market insights suggest parents prioritize speaking airtime and interactive classes over full proficiency.",
+      "business_model": "The business model involves structured group classes on popular topics, facilitated by tutors, supported by an AI-powered assessment, content ecosystem, and social features. The 'Why?' section highlights better addressing parent needs, improved student/tutor experience, scalability, strong network effects (same-side and cross-side), and sustainable moats through tech/AI, data, and content leadership.",
+      "traction": "Initial traction includes 3,000+ classes conducted, 200+ content developed, and 100+ tutors. Key metrics show 75% MoM student growth, 37% conversion from trials, 87% renewal rate, and an LTV/CAC of 5-20x. Pilot results show high satisfaction and willingness to pay, especially for young kids.",
+      "competition": "Competition includes local Thai schools (test-prep), international/bilingual schools (expensive), tuition centers (test-prep), online content/VDOs (passive), and offline/online language schools (expensive/ineffective). Edsy aims to be 20x cheaper than language schools and 5-10x cheaper than online options.",
+      "team": "The team consists of Parith Thiengtham (Co-Founder & CEO, Yale), Natthida Tansirikongkol (Co-Founder & CPO, Wharton), Sirunya Buntornvorapun (Growth, Kellogg), Derek Hopper (Academic, Oxford), Pinnaree Tea-makorn (AI Expert, Stanford), and Natthawat Phongchit (Full-stack & AI, Université de Montréal).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 7,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 7,
+      "screenshot_count": 9,
+      "photo_count": 30,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck effectively uses a mix of visuals. Traction is clearly demonstrated with line charts showing growth and data tables detailing acquisition and retention metrics. The solution is illustrated through product UI screenshots and video highlights of classes. The team and advisors are presented with professional headshots, and the market context includes a proficiency ranking line chart and a comparison matrix of existing tutoring options.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "University/school logos were not counted as photos. Garfield comic strips were considered illustrations, not photos. Child illustrations on the title page were counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:31:59.897Z"
+}

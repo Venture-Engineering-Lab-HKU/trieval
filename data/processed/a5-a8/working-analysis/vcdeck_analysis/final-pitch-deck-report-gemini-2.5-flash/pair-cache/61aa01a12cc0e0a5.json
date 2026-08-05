@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15816,
+  "pair_key": "61aa01a12cc0e0a5",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is longer, increasing from 22 to 27 pages and from 1340 to 1600 words, while maintaining a high readability. The core mission of leveraging people with disabilities (PWDs) for AI data labeling and job creation remains consistent. A8 refines the problem statement to explicitly mention the global lack of data labelers and elaborates on the solution's implementation. While the overall narrative is similar, A8 presents a more detailed business model and shifts the focus of traction from specific product deployments to media coverage.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement explicitly highlights the 'global lack of sufficient, high-quality data labelers' in addition to PWD unemployment, and notes the inclusion of PWD unemployment statistics.",
+      "solution": "The A8 solution section adds details about 'AI assist tools and accessible design' and mentions showcasing 'various data labeling tasks and specific AI products developed,' indicating a more granular explanation of the solution's components.",
+      "customer": "The explicit content for the customer section was removed in A8, leaving it empty.",
+      "market": "The explicit content for the market section was removed in A8, leaving it empty.",
+      "business_model": "A8 provides a more detailed explanation of the 'Vulcan Model,' outlining the process involving quota partners, PWD data labelers, raw data collection, AI model training, and sales to clients, emphasizing income and CSR value.",
+      "traction": "A8 shifts the focus of traction by removing specific examples of deployed AI technologies (home automation, audio books, AI screens for depression) and instead highlights 'extensive media coverage from various brands and media partners.'",
+      "competition": "",
+      "team": "A8 emphasizes the company's 'social enterprise model' and highlights the 'strong AI Scientist and Platform Development teams, specializing in user experience design for people with disabilities,' while retaining the focus on PWD team composition.",
+      "financials_ask": "The financials and ask remain largely consistent between A5 and A8, with only minor rephrasing of goals for PWD career positions and AI technology development."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, with screenshots tripling from 10 to 30, and photos slightly increasing from 27 to 30. Notably, all 7 decorative photos were removed in A8. Infographics decreased from 4 to 2, and text box cards saw a substantial reduction from 28 to 9. The deck became more visually heavy overall, with an increase in visual-heavy pages, and introduced one text-heavy page where A5 had none.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Removal of explicit customer and market section content.",
+      "Significant rebalancing of visual elements, particularly the increase in screenshots and decrease in decorative photos and text box cards."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:55.060Z"
+}

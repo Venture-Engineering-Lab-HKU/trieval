@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16294,
+  "pair_key": "04c9b60b88e57741",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Cleartoo's pitch deck expanded from 13 to 14 pages, and the word count nearly doubled from 850 to 1,500 words. The business model shifted from a hybrid marketplace and consignment model to a pure marketplace model that is free for sellers and charges buyers a 7% + 5 THB fee. The target market definition was simplified from specific buyer/seller personas to urban Thai women aged 20-35. Traction metrics transitioned from general growth trends and CAC figures to concrete milestones, including 220,000 downloads and 25,000 items sold. Finally, the financial ask evolved from a $200k scaling budget to raising $200k via a SAFE Note with an 18-month runway to reach 2M downloads.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted focus from general closet underutilization and thrift shop access to high import taxes on fashion brands, lack of secure integrated payments, and social media scams.",
+      "solution": "Remained highly similar, focusing on centralizing the second-hand casual fashion market on a single user-friendly app, but added secure payments, buyer insurance, and a rating system to the overall solution description.",
+      "customer": "Simplified from two distinct buyer/seller personas (18-25 and 25-35 age brackets with specific budgets/listings) to a broader target of urban Thai women aged 20-35, including students, service workers, and office workers.",
+      "market": "Changed from a 2032 target of a $450M market value with 30M users to a near-term projection of the Thai second-hand fashion market reaching $100M by 2025 with 43.5M expected online shoppers.",
+      "business_model": "Removed the consignment model ('Cleartoo 4 you' charging 20-50%) to focus solely on a free marketplace model for sellers, charging buyers a 7% + 5 THB 'Buyer Insurance' fee.",
+      "traction": "Replaced general late 2021 to late 2022 growth trends, GMV ranges ($15k-$25k), and low CAC ($0.04-$0.05) with specific cumulative metrics: 220,000 downloads, 200,000 items listed, 25,000 items sold, and an average item price of 145 THB.",
+      "competition": "Shifted from positioning against specific consignment players (Hangles, Loopers) to highlighting superior platform features like detailed search, chat/bargain, buyer insurance, and integrated payments over social media and consignment models.",
+      "team": "No material changes; both decks list Founder Guillaume Barre and acting CTO Charles Sporrer with the same backgrounds.",
+      "financials_ask": "Evolved from a $200k scaling budget allocation ($80k marketing, $90k IT, $30k UX) to a formal ask of raising USD 200k via a SAFE Note with an 18-month runway, detailing $350k for operational costs and $150k for IT to reach 2M downloads by January 2024."
+    },
+    "visual_change_summary": "The visual layout changed significantly, with visual-heavy pages increasing from 0 to 11 and text-heavy pages from 0 to 3. While photos (4) and infographics (1) remained constant, comparison matrices increased from 1 to 2, text boxes/cards increased from 8 to 11, charts/graphs decreased from 3 to 1, and diagram flows decreased from 2 to 1.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Financials ask in A8 mentions raising USD 200k but lists fund allocations totaling USD 500k ($350k operational + $150k IT)."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:29.255Z"
+}

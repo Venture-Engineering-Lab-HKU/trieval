@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judge Differentiation Proof</title>
+  <style>
+    :root { --bg:#f7f8fa; --panel:#fff; --text:#1f2933; --muted:#64748b; --line:#d9e2ec; --ink:#111827; --green:#15803d; --blue:#2563eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+    main { max-width:1180px; margin:0 auto; padding:30px; }
+    header { padding:44px 0 28px; }
+    .eyebrow { margin:0 0 10px; color:#0f766e; font-size:13px; font-weight:800; text-transform:uppercase; }
+    h1 { margin:0; color:var(--ink); font-size:58px; line-height:1; }
+    h2 { margin:0 0 14px; color:var(--ink); font-size:28px; }
+    p { margin:0; color:var(--muted); }
+    .lead { max-width:850px; margin-top:18px; color:#334155; font-size:19px; }
+    section { padding:28px 0; }
+    .cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+    .card, .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; box-shadow:0 10px 32px rgba(15,23,42,.05); }
+    .value { color:var(--green); font-size:32px; line-height:1; font-weight:850; }
+    .label { margin-top:8px; color:var(--muted); font-size:13px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; color:#475569; font-size:12px; text-transform:uppercase; padding:0 10px 10px; border-bottom:1px solid var(--line); }
+    td { padding:11px 10px; border-bottom:1px solid #eef2f6; vertical-align:top; }
+    tr:last-child td { border-bottom:0; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink); }
+    .note { background:#eef6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:8px; padding:16px; }
+    .wrap { overflow-x:auto; }
+    @media (max-width:900px) { main { padding:20px; } h1 { font-size:40px; } .cards { grid-template-columns:1fr 1fr; } table { min-width:820px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Judge Behavior Proof</p>
+      <h1>Judges Act Differently</h1>
+      <p class="lead">Same A8 pitch, same rubric, six judge profiles. A panel is counted as differentiated when score range is at least 5 points and at least 3 rounded scores appear.</p>
+    </header>
+    <section><div class="cards"><article class="card"><div class="value">7</div><div class="label">Pitches</div></article>
+<article class="card"><div class="value">4</div><div class="label">Rubrics</div></article>
+<article class="card"><div class="value">6</div><div class="label">Judges</div></article>
+<article class="card"><div class="value">100.0%</div><div class="label">Differentiated Panels</div></article>
+<article class="card"><div class="value">12.8</div><div class="label">Mean Panel Range</div></article>
+<article class="card"><div class="value">4.6</div><div class="label">Mean Std Dev</div></article></div></section>
+    <section>
+      <h2>Rubric-Level Judge Spread</h2>
+      <div class="panel wrap"><table><thead><tr><th>Rubric</th><th>Mean range</th><th>Mean std dev</th><th>Mean unique rounded</th><th>Differentiated panels</th></tr></thead><tbody><tr><td>Investor Readiness</td><td class="num">11.9</td><td class="num">4.3</td><td class="num">5.0</td><td class="num">7 / 7</td></tr>
+<tr><td>Evidence &amp; Traction</td><td class="num">13.8</td><td class="num">5.0</td><td class="num">5.6</td><td class="num">7 / 7</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td class="num">12.4</td><td class="num">4.4</td><td class="num">5.6</td><td class="num">7 / 7</td></tr>
+<tr><td>Risk &amp; Execution</td><td class="num">13.0</td><td class="num">4.7</td><td class="num">5.3</td><td class="num">7 / 7</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <h2>Largest Same-Pitch/Same-Rubric Judge Differences</h2>
+      <div class="panel wrap"><table><thead><tr><th>Pair</th><th>Team</th><th>Rubric</th><th>Range</th><th>Std dev</th><th>Lowest judge</th><th>Highest judge</th></tr></thead><tbody><tr><td>C4_013</td><td>Fuzik Connex</td><td>Evidence &amp; Traction</td><td class="num">17.6</td><td class="num">6.3</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C2-07</td><td>Digital4Peace</td><td>Evidence &amp; Traction</td><td class="num">17.1</td><td class="num">6.2</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>Cohort_1_12</td><td>Kaspy</td><td>Narrative &amp; Emotion</td><td class="num">15.9</td><td class="num">5.7</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C4_040</td><td>SATI</td><td>Risk &amp; Execution</td><td class="num">15.7</td><td class="num">5.6</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C4_034</td><td>PreceptorAI</td><td>Risk &amp; Execution</td><td class="num">14.9</td><td class="num">5.4</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C3-035</td><td>Ecolotech</td><td>Narrative &amp; Emotion</td><td class="num">14.6</td><td class="num">5.1</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C4_040</td><td>SATI</td><td>Evidence &amp; Traction</td><td class="num">14.6</td><td class="num">5.3</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C4_040</td><td>SATI</td><td>Narrative &amp; Emotion</td><td class="num">14.4</td><td class="num">5.0</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C2-07</td><td>Digital4Peace</td><td>Investor Readiness</td><td class="num">14.2</td><td class="num">5.2</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C4_013</td><td>Fuzik Connex</td><td>Investor Readiness</td><td class="num">14.1</td><td class="num">5.1</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>Cohort_1_12</td><td>Kaspy</td><td>Risk &amp; Execution</td><td class="num">14.0</td><td class="num">5.2</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr>
+<tr><td>C3-035</td><td>Ecolotech</td><td>Investor Readiness</td><td class="num">13.7</td><td class="num">4.8</td><td>Financial Risk Reviewer</td><td>Early-Stage Vision Investor</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <h2>Judge Signature</h2>
+      <div class="panel wrap"><table><thead><tr><th>Judge</th><th>Mean score</th><th>Yes rate</th><th>Borderline rate</th><th>No rate</th></tr></thead><tbody><tr><td>Early-Stage Vision Investor</td><td class="num">48.6</td><td class="num">11%</td><td class="num">28%</td><td class="num">61%</td></tr>
+<tr><td>Design Story Operator</td><td class="num">44.7</td><td class="num">7%</td><td class="num">28%</td><td class="num">64%</td></tr>
+<tr><td>Founder Operator Judge</td><td class="num">44.7</td><td class="num">7%</td><td class="num">28%</td><td class="num">64%</td></tr>
+<tr><td>Technical Diligence Partner</td><td class="num">40.2</td><td class="num">0%</td><td class="num">21%</td><td class="num">79%</td></tr>
+<tr><td>Strict Growth Partner</td><td class="num">37.2</td><td class="num">0%</td><td class="num">7%</td><td class="num">93%</td></tr>
+<tr><td>Financial Risk Reviewer</td><td class="num">35.9</td><td class="num">0%</td><td class="num">7%</td><td class="num">93%</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <h2>Detailed Example: C4_034 PreceptorAI</h2>
+      <div class="panel wrap"><table><thead><tr><th>Rubric</th><th>Judge</th><th>Score</th><th>Recommendation</th><th>Strongest criterion</th><th>Weakest criterion</th></tr></thead><tbody><tr><td>Investor Readiness</td><td>Strict Growth Partner</td><td class="num">57.1</td><td>no</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Investor Readiness</td><td>Early-Stage Vision Investor</td><td class="num">66.6</td><td>borderline</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Investor Readiness</td><td>Technical Diligence Partner</td><td class="num">58.4</td><td>borderline</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Investor Readiness</td><td>Design Story Operator</td><td class="num">63.6</td><td>borderline</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Investor Readiness</td><td>Financial Risk Reviewer</td><td class="num">56.5</td><td>no</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Investor Readiness</td><td>Founder Operator Judge</td><td class="num">63.5</td><td>borderline</td><td>Market scale</td><td>Moat / competition</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Strict Growth Partner</td><td class="num">37.6</td><td>no</td><td>Commercial proof</td><td>Repeatability</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Early-Stage Vision Investor</td><td class="num">50.0</td><td>no</td><td>Commercial proof</td><td>Experiment proof</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Technical Diligence Partner</td><td class="num">40.6</td><td>no</td><td>Quantified metrics</td><td>Experiment proof</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Design Story Operator</td><td class="num">45.9</td><td>no</td><td>Commercial proof</td><td>Experiment proof</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Financial Risk Reviewer</td><td class="num">38.2</td><td>no</td><td>Commercial proof</td><td>Experiment proof</td></tr>
+<tr><td>Evidence &amp; Traction</td><td>Founder Operator Judge</td><td class="num">44.8</td><td>no</td><td>Commercial proof</td><td>Experiment proof</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Strict Growth Partner</td><td class="num">34.0</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Early-Stage Vision Investor</td><td class="num">44.4</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Technical Diligence Partner</td><td class="num">38.3</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Design Story Operator</td><td class="num">39.0</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Financial Risk Reviewer</td><td class="num">32.9</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Narrative &amp; Emotion</td><td>Founder Operator Judge</td><td class="num">41.3</td><td>no</td><td>Clarity</td><td>Pain and urgency</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Strict Growth Partner</td><td class="num">36.4</td><td>no</td><td>Go-to-market</td><td>Risk mitigation</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Early-Stage Vision Investor</td><td class="num">48.8</td><td>no</td><td>Go-to-market</td><td>Risk mitigation</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Technical Diligence Partner</td><td class="num">37.4</td><td>no</td><td>Go-to-market</td><td>Risk mitigation</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Design Story Operator</td><td class="num">44.4</td><td>no</td><td>Go-to-market</td><td>Milestones</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Financial Risk Reviewer</td><td class="num">33.9</td><td>no</td><td>Go-to-market</td><td>Risk mitigation</td></tr>
+<tr><td>Risk &amp; Execution</td><td>Founder Operator Judge</td><td class="num">45.3</td><td>no</td><td>Go-to-market</td><td>Milestones</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <div class="note">This is an offline deterministic probe using the app's judge profile logic and pitch evidence. It proves the architecture can generate differentiated judge behavior. Live LLM proof should be run through <code>pnpm evaluation:lab</code> once the dev server and model credentials are available.</div>
+    </section>
+  </main>
+</body>
+</html>

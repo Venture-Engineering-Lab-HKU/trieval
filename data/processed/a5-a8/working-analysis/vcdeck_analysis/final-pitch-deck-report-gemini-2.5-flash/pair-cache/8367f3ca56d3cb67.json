@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15633,
+  "pair_key": "8367f3ca56d3cb67",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 7 to 12 pages and more than doubling in word count from 510 to 1135. While the core problem of government process inefficiencies and the 'Hire Me Platform' solution remain, A8 introduces a new social impact dimension by matching unemployed individuals with customers. The A8 deck provides a detailed market analysis, which was absent in A5, and shifts the 'financials_ask' from detailed projections to a strategic fundraising approach focused on validation and partnerships. The customer definition also evolved from a specific persona to a beachhead market.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 became more specific, focusing on 'slow and time-consuming government processes in Thailand, particularly at the Department of Lands,' emphasizing the wasted time and frustration, whereas A5 was more general about difficulties with forms, documents, and timeframes.",
+      "solution": "A8 significantly expanded the solution by introducing the 'Hire Me Platform' as a means to match unemployed individuals with customers to manage document processes, thereby not only reducing customer waiting time but also providing part-time work. A5 focused solely on an intermediary service and tracking system to save customer time.",
+      "customer": "The customer definition shifted from a specific persona (a 34-year-old high-level corporate manager) in A5 to a beachhead market in A8, specifically 'customers dealing with the Department of Lands' who seek to avoid long queues, complex documents, and limited operating hours.",
+      "market": "This section was empty in A5. In A8, it was substantially developed to include a detailed market analysis, projecting a Total Available Market of 10.3 million, a Target Market of 912,353.92, and a Total Addressable Market of 1.8 billion baht based on the service charge.",
+      "business_model": "While both decks maintain a fixed charge of 2,000 baht per case for a one-stop service, A8 added financial projections for annual revenue (1.8 billion baht) against estimated costs (456 million baht), which was not present in A5's business model description.",
+      "traction": "A8 maintained similar customer growth forecasts but added a specific go-to-market strategy targeting 100,000 transactions in 3 months using digital advertising, along with leveraging relationships with government officers and land property partners. A5 focused solely on customer growth and average transaction value forecasts.",
+      "competition": "This section remained empty in both A5 and A8.",
+      "team": "The team members and their roles remained identical in both A5 and A8.",
+      "financials_ask": "This section underwent a complete change. A5 detailed financial projections including growth rates and transaction forecasts over three years. A8, however, shifted to a fundraising strategy, focusing on initial validation using free tools and leveraging strong relationships with Department of Lands officers and land property partners for scaling."
+    },
+    "visual_change_summary": "The A8 deck became significantly more text-heavy, with the number of text-heavy pages increasing from 3 to 8, while visual-heavy pages decreased from 3 to 1. The total number of photos decreased by one, from 5 in A5 to 4 in A8. The counts for data tables and charts remained consistent at one each, with no comparison matrices, screenshots, decorative photos, diagrams, infographics, or text box cards present in either version.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in 'financials_ask' content from projections to fundraising strategy.",
+      "Introduction of social impact component in 'solution'.",
+      "Detailed 'market' section added from previously empty.",
+      "Shift in 'customer' definition from persona to beachhead market."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:48.997Z"
+}

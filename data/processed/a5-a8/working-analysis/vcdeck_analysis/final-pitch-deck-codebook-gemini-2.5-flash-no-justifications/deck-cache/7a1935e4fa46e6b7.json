@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29634,
+  "deck": {
+    "key": "7a1935e4fa46e6b7",
+    "cohort": "3",
+    "team_id": "16",
+    "team_name": "FlowAccount - Mobile POS",
+    "version": "A8",
+    "file_title": "A8_016_FlowAccount-Mobile POS_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_016_flowaccount-mobile_pos_102322_1s3zueex7smo_bhwcnj1mnw4ckyyra6vp.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FlowAccount - Mobile POS",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 720,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This pitch deck introduces FlowAccount's Mobile POS solution for micro-small-medium-sized retailers. It addresses pain points like redundant manual work, high costs, and lack of time for innovation, exemplified by a persona, Mrs. Phornpan. The solution offers a smartphone-based POS for order creation, payment collection, and automatic accounting, aiming to simplify sales and inventory management. The market is identified as Thai retail, with a focus on online and offline retailers. The business model is subscription-based, offering \"Pro\" and \"Pro Business\" packages. The deck also outlines a competitive landscape, a go-to-market plan, and introduces the four-person leadership team.",
+    "section_summaries": {
+      "problem": "Retailers face redundant manual work for sales, inventory, and accounting, leading to high costs and no time for business innovation. This creates a need for a streamlined, affordable tool.",
+      "solution": "FlowAccount offers a mobile POS on smartphones for micro-small-medium-sized retailers to create orders, collect payments, and automatically record accounting transactions. It includes built-in payments, online receipts, tax invoices, and inventory management, aiming to simplify selling and accounting.",
+      "customer": "The target customer is Mrs. Phornpan, a 45-year-old small retail shop owner in Chinatown, Bangkok. Her goals include quick payment recording, knowing daily sales, inventory levels, and forecasting profit/loss. Her frustrations are time-consuming inventory syncing, inventory shrink, and uncertain cash flow. She currently uses manual methods like notebooks.",
+      "market": "The total Thai retail market size is 4 Billion Baht with a 6% CAGR. The serviceable available market (grocery stores) is 1.5 Billion, and the serviceable obtainable market is 30 Million. The beachhead market is online and offline retailers, a top 5 segment with 161,992 million THB market size, showing high potential for omni-channel expansion.",
+      "business_model": "The revenue model is subscription-based, offering two packages: 'Pro package' at 2,990 THB/year (Mobile POS + FlowAccount + Inventory) and 'Pro Business package' at 5,490 THB/year (includes e-commerce platforms integration).",
+      "traction": "The GTM plan outlines five stages: Ideation, Build, Soft Launch, GTM Launch, and GTM Continue. It details product focus (alpha/beta testing, product-led growth), pre-launch marketing (collateral, demos, internal/partner comms), and GTM marketing (seminars, online marketing, product launch events, industry events, offline/affiliate marketing).",
+      "competition": "The competitive landscape is mapped on a 2x2 matrix with 'Payment DNA' and 'Software DNA' axes, and 'Online Focus'. Competitors include Square, K+, Lnw SHOP, page365, W POS by FoodStory, FoodStory, Ocha, and STOREHUB. FlowAccount positions itself in an 'Untap Area' with a balance of payment and software DNA.",
+      "team": "The team consists of four members: Dao (CEO & CTO) with computer engineering and e-commerce product management experience; Yim (CMO & CRO) who successfully launched FlowAccount to over 60,000 users; Peach (CFO) with accounting, auditing, cash reserve, and cash flow experience; and Pun (CPO) with user research, product design, and entrepreneurship background."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 10,
+      "photo_count": 10,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots demonstrating the mobile POS functionality, including order creation, payment processing, and accounting summaries. There are photos of a POS machine, a printer, and a customer persona, along with two decorative stock photos illustrating problem points. Key diagrams include a POS evolution matrix and a GTM plan flow. Market size is presented with a three-circle chart, and the competitive landscape is shown in a 2x2 matrix with company logos. The team section includes professional headshots for all four members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos were counted for stock images illustrating pain points. The POS evolution diagram on page 6 was counted as both a diagram and a comparison matrix due to its structured layout and comparative nature. Text box card counts include distinct bulleted lists and framed content blocks."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:12.123Z"
+}

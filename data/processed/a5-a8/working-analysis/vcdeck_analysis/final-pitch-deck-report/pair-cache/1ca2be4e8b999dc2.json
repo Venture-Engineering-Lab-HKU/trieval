@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13260,
+  "pair_key": "1ca2be4e8b999dc2",
+  "analysis": {
+    "overall_change_summary": "The GSF Robotics & AI pitch deck underwent a major strategic pivot from A5 to A8, transitioning from a B2C model to a B2B model. In A5, the team targeted parents and kids with individual and parent subscription plans, whereas in A8, they shifted to targeting schools with semester and summer packages. This pivot is reflected in the traction roadmap, which changed from focusing on individual monthly subscribers to securing partner schools. Additionally, the deck was significantly streamlined, reducing the page count from 40 to 22 and the word count from 1,200 to 750. The market analysis was also restructured, redefining the global educational robotics market of $1.3 billion as the TAM and introducing new SAM and target market figures.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from focusing on high prices, lack of opportunities, learning difficulty, and limited social connection to a more concise focus on lack of robotics knowledge, expensive hardware, and hard-to-access technology.",
+      "solution": "Refined the description of RoboPark to emphasize block programming, dashboard tracking, custom robot assembly, real-time competitions, and a social community alongside simulation.",
+      "customer": "Shifted target audience from parents (aged 35-55) and kids (aged 13-18) with social media testing metrics to students and schools looking for accessible, simulation-based robotics education.",
+      "market": "Updated market metrics: A5 estimated a global market of $1.3B and a TAM of $4.8M, while A8 defined the TAM as $1.3B, SAM as $897M, and target market as $2.3M.",
+      "business_model": "Pivoted from a B2C subscription model (Individual plan at 299 Baht/month and Parent plan at 499 Baht/month) to a B2B school subscription model (50,000 Baht/semester or 30,000 Baht/summer for 20 students).",
+      "traction": "Changed from a projection timeline targeting 25,000 monthly subscribers and $375k/month income by 2023 to a school-focused roadmap targeting 10 partner schools (7,000 MAU) in 2022 and 25 partner schools (25,000 MAU) in 2023.",
+      "competition": "Expanded the competitor list from Virtual Robotics Toolkit, VEXCODE VR, and Ozobot to include CoderZ, Scratch, Skooldio, Udemy, and Coursera, positioning RoboPark as highly social and simulation-based.",
+      "team": "Maintained the same co-founders (Ektanat Pupat, Tanawit Sinsukudomchai, Teeratat Peromtukorm) and their robotics engineering backgrounds and competition awards, but formatted their specific engineering disciplines and awards (RoboCup, WRO, WRG) more clearly.",
+      "financials_ask": "This section was added in A8 but remains empty."
+    },
+    "visual_change_summary": "The visual elements decreased overall, with screenshots dropping from 17 to 13, photos from 23 to 20, and text boxes/cards from 6 to 5. Most notably, decorative photos dropped from 13 to 0, and diagram flows dropped from 8 to 0. Visual-heavy pages were reduced from 32 to 15, while text-heavy pages went from 1 to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "financials_ask section is present but empty in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:47.006Z"
+}

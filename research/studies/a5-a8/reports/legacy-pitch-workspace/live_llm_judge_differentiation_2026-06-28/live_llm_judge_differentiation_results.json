@@ -1,0 +1,3289 @@
+{
+  "generated_at": "2026-06-28T17:59:21.237Z",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "source_input": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/reports/live_llm_judge_differentiation_2026-06-28/live_llm_pitch_sample.json",
+  "pitch_count": 5,
+  "rubric_count": 4,
+  "judge_count": 4,
+  "call_count": 80,
+  "error_count": 1,
+  "differentiated_panel_count": 18,
+  "panel_count": 20,
+  "differentiated_panel_pct": 90,
+  "mean_panel_range": 10.7,
+  "mean_panel_stddev": 4.3,
+  "rubrics": [
+    {
+      "id": "investor_readiness",
+      "name": "Investor Readiness",
+      "purpose": "Would an investor understand the opportunity, proof, business model, team, and ask?",
+      "criteria": [
+        {
+          "id": "market_scale",
+          "name": "Market scale",
+          "weight": 18,
+          "description": "Market size, segment clarity, beachhead, why this can be venture-scale."
+        },
+        {
+          "id": "traction_validation",
+          "name": "Traction / validation",
+          "weight": 24,
+          "description": "Revenue, pilots, customers, LOIs, growth, retention, or demand proof."
+        },
+        {
+          "id": "business_model",
+          "name": "Business model",
+          "weight": 18,
+          "description": "Pricing, monetization, margins, sales model, and commercial logic."
+        },
+        {
+          "id": "team_execution",
+          "name": "Team execution",
+          "weight": 16,
+          "description": "Founder-market fit, team capability, relevant experience, execution credibility."
+        },
+        {
+          "id": "fundraising_ask",
+          "name": "Fundraising ask",
+          "weight": 14,
+          "description": "Round, use of funds, milestones, and financing logic."
+        },
+        {
+          "id": "moat_competition",
+          "name": "Moat / competition",
+          "weight": 10,
+          "description": "Competitive differentiation, defensibility, IP, data advantage, switching costs."
+        }
+      ]
+    },
+    {
+      "id": "evidence_traction",
+      "name": "Evidence & Traction",
+      "purpose": "Does the deck prove demand with metrics, customers, pilots, revenue, or repeatable validation?",
+      "criteria": [
+        {
+          "id": "quant_metrics",
+          "name": "Quantified metrics",
+          "weight": 22,
+          "description": "Specific numbers, financial metrics, usage, conversion, growth, TAM/SAM/SOM."
+        },
+        {
+          "id": "customer_validation",
+          "name": "Customer validation",
+          "weight": 24,
+          "description": "Named or specific customer, user, pilot, LOI, waitlist, feedback, or case-study evidence."
+        },
+        {
+          "id": "commercial_proof",
+          "name": "Commercial proof",
+          "weight": 20,
+          "description": "Revenue, paid contracts, pricing, margin, sales pipeline, or unit economics."
+        },
+        {
+          "id": "experiment_proof",
+          "name": "Experiment proof",
+          "weight": 18,
+          "description": "MVP, prototype, trials, tests, retention, conversion, or validated learning."
+        },
+        {
+          "id": "repeatability",
+          "name": "Repeatability",
+          "weight": 16,
+          "description": "Repeatable GTM, channels, partnerships, distribution, and scalable customer acquisition."
+        }
+      ]
+    },
+    {
+      "id": "narrative_emotion",
+      "name": "Narrative & Emotion",
+      "purpose": "Does the deck make the problem emotionally legible while still sounding confident and clear?",
+      "criteria": [
+        {
+          "id": "pain_urgency",
+          "name": "Pain and urgency",
+          "weight": 22,
+          "description": "Clear problem, pain, urgency, stakes, or cost of inaction."
+        },
+        {
+          "id": "customer_empathy",
+          "name": "Customer empathy",
+          "weight": 18,
+          "description": "Specific user/customer understanding and lived problem clarity."
+        },
+        {
+          "id": "story_flow",
+          "name": "Story flow",
+          "weight": 20,
+          "description": "Coherent arc from problem to solution, market, proof, team, and ask."
+        },
+        {
+          "id": "confidence",
+          "name": "Investor confidence",
+          "weight": 20,
+          "description": "Credible tone, proof-backed confidence, traction narrative, and readiness."
+        },
+        {
+          "id": "clarity",
+          "name": "Clarity",
+          "weight": 20,
+          "description": "Plain explanation of what the product is, who it is for, and why it matters."
+        }
+      ]
+    },
+    {
+      "id": "risk_execution",
+      "name": "Risk & Execution",
+      "purpose": "Does the team show how it will execute, reduce risk, and defend the business?",
+      "criteria": [
+        {
+          "id": "gtm",
+          "name": "Go-to-market",
+          "weight": 24,
+          "description": "Sales channels, acquisition, launch motion, partnerships, and GTM sequence."
+        },
+        {
+          "id": "milestones",
+          "name": "Milestones",
+          "weight": 18,
+          "description": "Roadmap, timeline, use of funds, next milestones, and sequencing."
+        },
+        {
+          "id": "feasibility",
+          "name": "Operational feasibility",
+          "weight": 18,
+          "description": "Technical, product, regulatory, supply, or delivery feasibility."
+        },
+        {
+          "id": "risk_mitigation",
+          "name": "Risk mitigation",
+          "weight": 22,
+          "description": "Named risks, mitigation plan, compliance, privacy, IP, regulatory or clinical risk."
+        },
+        {
+          "id": "defensibility",
+          "name": "Defensibility",
+          "weight": 18,
+          "description": "Moat, proprietary tech/data, differentiation, advantage, and durability."
+        }
+      ]
+    }
+  ],
+  "judges": [
+    {
+      "id": "LIVE_EARLY_VISION",
+      "name": "Early-Stage Vision Investor",
+      "title": "Seed Investor",
+      "expertise": "AI, consumer, early-stage products, founder insight",
+      "personality": "Visionary, creative, aggressive, willing to accept early incompleteness when upside is credible",
+      "strategy": "Pre-seed and seed bets where differentiated insight and founder-market fit can outweigh incomplete traction."
+    },
+    {
+      "id": "LIVE_FINANCIAL_RISK",
+      "name": "Financial Risk Reviewer",
+      "title": "Investment Committee Member",
+      "expertise": "Financial model quality, business model, pricing, unit economics",
+      "personality": "Risk-averse, methodical, conservative, skeptical of unsupported market and monetization claims",
+      "strategy": "Rejects unclear monetization, weak financial logic, unsupported market sizing, and missing traction evidence."
+    },
+    {
+      "id": "LIVE_TECHNICAL_DILIGENCE",
+      "name": "Technical Diligence Partner",
+      "title": "Technical Partner",
+      "expertise": "AI, infrastructure, R&D, technical defensibility, product feasibility",
+      "personality": "Technical, scientific, precise, methodical",
+      "strategy": "Invests when product claims are technically plausible, defensible, and executable by the team."
+    },
+    {
+      "id": "LIVE_DESIGN_STORY",
+      "name": "Design Story Operator",
+      "title": "Operating Partner",
+      "expertise": "Pitch clarity, customer storytelling, design quality, user experience",
+      "personality": "Creative, operator-minded, direct, customer-empathetic",
+      "strategy": "Looks for clear customer pain, sharp narrative, usable product explanation, and credible execution sequence."
+    }
+  ],
+  "panel_stats": [
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "mean": 35.1,
+      "min": 25.6,
+      "max": 43.8,
+      "range": 18.2,
+      "stddev": 6.6,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Design Story Operator",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "mean": 23.9,
+      "min": 19.7,
+      "max": 30.5,
+      "range": 10.8,
+      "stddev": 4.6,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Early-Stage Vision Investor",
+      "highest_judge": "Design Story Operator",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "mean": 56.7,
+      "min": 48.3,
+      "max": 67.2,
+      "range": 18.9,
+      "stddev": 6.9,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Early-Stage Vision Investor",
+      "highest_judge": "Technical Diligence Partner",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "mean": 32.8,
+      "min": 31.4,
+      "max": 35.6,
+      "range": 4.2,
+      "stddev": 1.7,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Technical Diligence Partner",
+      "differentiated": false
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "mean": 29,
+      "min": 23,
+      "max": 32.3,
+      "range": 9.3,
+      "stddev": 3.6,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Technical Diligence Partner",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "mean": 19.3,
+      "min": 15.3,
+      "max": 23.1,
+      "range": 7.8,
+      "stddev": 3,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "mean": 42.8,
+      "min": 39.1,
+      "max": 47.9,
+      "range": 8.8,
+      "stddev": 3.8,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Early-Stage Vision Investor",
+      "highest_judge": "Design Story Operator",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "mean": 30,
+      "min": 24,
+      "max": 36.3,
+      "range": 12.3,
+      "stddev": 4.4,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "mean": 28.1,
+      "min": 24.3,
+      "max": 31.7,
+      "range": 7.4,
+      "stddev": 2.7,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Design Story Operator",
+      "highest_judge": "Technical Diligence Partner",
+      "differentiated": true
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "mean": 15.7,
+      "min": 13.8,
+      "max": 19,
+      "range": 5.2,
+      "stddev": 2,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Technical Diligence Partner",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "mean": 56.2,
+      "min": 50.2,
+      "max": 62.1,
+      "range": 11.9,
+      "stddev": 4.7,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Early-Stage Vision Investor",
+      "highest_judge": "Design Story Operator",
+      "differentiated": true
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "mean": 32.5,
+      "min": 29.9,
+      "max": 35.2,
+      "range": 5.3,
+      "stddev": 1.9,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Design Story Operator",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "mean": 41.9,
+      "min": 31.5,
+      "max": 48.3,
+      "range": 16.8,
+      "stddev": 6.5,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "mean": 28.7,
+      "min": 22.8,
+      "max": 34.7,
+      "range": 11.9,
+      "stddev": 5.7,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "mean": 52.1,
+      "min": 50.4,
+      "max": 53.4,
+      "range": 3,
+      "stddev": 1.3,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Design Story Operator",
+      "differentiated": false
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "mean": 40.6,
+      "min": 31.4,
+      "max": 44.7,
+      "range": 13.3,
+      "stddev": 5.4,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "mean": 31,
+      "min": 20.4,
+      "max": 36.9,
+      "range": 16.5,
+      "stddev": 7.5,
+      "unique_rounded_scores": 3,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Technical Diligence Partner",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "mean": 21,
+      "min": 16,
+      "max": 24.7,
+      "range": 8.7,
+      "stddev": 3.4,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Technical Diligence Partner",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "mean": 33.4,
+      "min": 27.9,
+      "max": 38.8,
+      "range": 10.9,
+      "stddev": 4.9,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Design Story Operator",
+      "highest_judge": "Early-Stage Vision Investor",
+      "differentiated": true
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "mean": 29.3,
+      "min": 21.8,
+      "max": 35.5,
+      "range": 13.7,
+      "stddev": 5.4,
+      "unique_rounded_scores": 4,
+      "lowest_judge": "Financial Risk Reviewer",
+      "highest_judge": "Design Story Operator",
+      "differentiated": true
+    }
+  ],
+  "judge_summary": [
+    {
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "mean_score": 35.4,
+      "yes_count": 0,
+      "borderline_count": 9,
+      "no_count": 0
+    },
+    {
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "mean_score": 29.8,
+      "yes_count": 0,
+      "borderline_count": 0,
+      "no_count": 17
+    },
+    {
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "mean_score": 35.7,
+      "yes_count": 0,
+      "borderline_count": 9,
+      "no_count": 7
+    },
+    {
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "mean_score": 35.4,
+      "yes_count": 0,
+      "borderline_count": 10,
+      "no_count": 2
+    }
+  ],
+  "rows": [
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 37.6,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 6.5,
+        "traction_validation": 2,
+        "business_model": 5,
+        "team_execution": 3,
+        "fundraising_ask": 2,
+        "moat_competition": 4.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 25.6,
+      "recommendation": null,
+      "strongest_criterion": "moat_competition",
+      "weakest_criterion": "fundraising_ask",
+      "judge_specific_take": "I focus on clear monetization and unit economics; the subscription model is described without cost structure, margin assumptions, or pricing justification, which is a red flag.",
+      "overall_reasoning": "From a risk‑averse perspective the pitch offers an interesting technology but provides no credible market sizing, traction, financial unit economics, team credentials, or fundraising details, making the investment risk too high.",
+      "scores": {
+        "market_scale": 3.5,
+        "traction_validation": 2,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 1.5,
+        "moat_competition": 3
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 33.3,
+      "recommendation": "borderline",
+      "strongest_criterion": "business_model",
+      "weakest_criterion": "traction_validation",
+      "judge_specific_take": "I focus on whether the core technology—air‑to‑water generation and real‑time AI quality monitoring—is demonstrably viable, scalable, and defensible; the pitch fails to provide any engineering data, validation results, or IP strategy to satisfy that technical bar.",
+      "overall_reasoning": "The pitch outlines an interesting air‑to‑water concept with AI‑driven quality control, but provides almost no hard data on market size, customer traction, or the team’s technical capability. From a technical diligence perspective the feasibility claims are unsubstantiated, and the commercial plan lacks depth. Without evidence of a working prototype, energy consumption metrics, or IP protection, the investment case remains speculative.",
+      "scores": {
+        "market_scale": 3.5,
+        "traction_validation": 2,
+        "business_model": 5.5,
+        "team_execution": 3,
+        "fundraising_ask": 2.5,
+        "moat_competition": 4
+      },
+      "pros": [
+        "Clear subscription‑based revenue model with tiered packages",
+        "Innovative use of atmospheric water generation combined with AI monitoring"
+      ],
+      "cons": [
+        "No evidence of product performance, pilot deployments, or customer traction",
+        "Missing detailed team credentials, IP strategy, and fundraising specifics"
+      ],
+      "next_steps": [
+        "Request prototype performance data, energy consumption and cost per liter metrics",
+        "Obtain pilot or LOI evidence, detailed team bios, and a concrete fundraising plan"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 43.8,
+      "recommendation": "borderline",
+      "strongest_criterion": "business_model",
+      "weakest_criterion": "traction_validation",
+      "judge_specific_take": "From a design‑centric viewpoint, I look for vivid customer journeys and tangible UX prototypes; the current deck outlines personas but provides no visual or functional proof of how the product feels in daily life.",
+      "overall_reasoning": "The pitch tells a compelling story about water scarcity and environmental impact, but it leans heavily on generic statements and lacks concrete evidence of demand or execution. Design and user experience ideas are hinted at with AI‑driven quality control, yet the narrative stops short of showing how customers will actually interact with the product.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 2,
+        "business_model": 7.5,
+        "team_execution": 4,
+        "fundraising_ask": 3,
+        "moat_competition": 5
+      },
+      "pros": [
+        "Clear, tiered subscription pricing with deposit and service components",
+        "Well‑defined customer personas and pain‑point articulation"
+      ],
+      "cons": [
+        "No disclosed pilots, revenue, or LOIs to validate market demand",
+        "Team background and fundraising specifics are missing"
+      ],
+      "next_steps": [
+        "Share pilot results, early customer testimonials, or LOIs to demonstrate traction",
+        "Provide detailed bios of founders and key hires, plus a concrete fundraising ask and use‑of‑funds plan"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 19.7,
+      "recommendation": "borderline",
+      "strongest_criterion": "repeatability",
+      "weakest_criterion": "experiment_proof",
+      "judge_specific_take": "I’m focused on the AI‑driven real‑time quality control and the potential to create a new, sustainable water‑as‑a‑service category; I need to see that the technology works in the field and that early adopters are willing to pay.",
+      "overall_reasoning": "The deck paints a compelling vision against plastic waste and outlines a subscription model, but it provides almost no hard data or customer traction. As a visionary seed investor I’m intrigued by the AI‑enabled water quality angle, yet the lack of pilots or revenue makes the upside speculative.",
+      "scores": {
+        "quant_metrics": 2.5,
+        "customer_validation": 1.5,
+        "commercial_proof": 2,
+        "experiment_proof": 1,
+        "repeatability": 3
+      },
+      "pros": [
+        "Clear articulation of a large environmental problem",
+        "Innovative air‑to‑water hardware coupled with AI quality monitoring",
+        "Defined subscription‑based revenue model"
+      ],
+      "cons": [
+        "No pilots, LOIs, or named customers to validate demand",
+        "Zero reported revenue or unit‑economic data",
+        "No experimental results or retention metrics",
+        "Unclear path to scale beyond concept"
+      ],
+      "next_steps": [
+        "Run a limited pilot with target families/health‑geeks and capture usage, quality, and willingness‑to‑pay data",
+        "Secure at least one LOI or letter of intent from a retailer or community partner to prove commercial interest"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 19.7,
+      "recommendation": "no",
+      "strongest_criterion": "repeatability",
+      "weakest_criterion": "experiment_proof",
+      "judge_specific_take": "I focus on concrete financial logic and proven market validation; the absence of any pilot results, LOIs, or unit‑economics is a red flag that outweighs the modest channel ideas presented.",
+      "overall_reasoning": "From a risk‑averse perspective the deck is heavy on narrative but light on hard evidence – there are no real customers, no revenue, and no unit‑economic validation, making the investment case very weak.",
+      "scores": {
+        "quant_metrics": 2.5,
+        "customer_validation": 1.5,
+        "commercial_proof": 2,
+        "experiment_proof": 1,
+        "repeatability": 3
+      },
+      "pros": [
+        "Clear, itemized subscription pricing tiers",
+        "Defined target personas and channel concepts"
+      ],
+      "cons": [
+        "No actual customers, pilots, or LOIs to substantiate demand",
+        "No financial projections, unit‑economics, or revenue traction"
+      ],
+      "next_steps": [
+        "Provide pilot or beta test results with real users and measurable usage metrics",
+        "Submit a detailed financial model showing unit economics, CAC, LTV, and break‑even analysis"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 25.9,
+      "recommendation": null,
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "customer_validation",
+      "judge_specific_take": "I focus on concrete technical evidence—prototype performance, field trials, and reproducible AI quality metrics—none of which are presented, making the defensibility claim weak.",
+      "overall_reasoning": "The deck outlines a technically plausible air‑to‑water concept with AI‑driven quality control, but provides virtually no real‑world validation, revenue, or pilot data. From a technical diligence view, the idea is interesting yet unproven at scale.",
+      "scores": {
+        "quant_metrics": 3.5,
+        "customer_validation": 2,
+        "commercial_proof": 2.5,
+        "experiment_proof": 2,
+        "repeatability": 3
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 30.5,
+      "recommendation": "borderline",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "customer_validation",
+      "judge_specific_take": "I need to see real users or LOIs that confirm the market will pay for an Air‑to‑Water system; without that, the execution risk is too high despite the nice storytelling.",
+      "overall_reasoning": "The deck tells a compelling story about water scarcity and a tech solution, but it falls short on hard evidence of demand. Numbers are limited to pricing and a global bottling stat, with no real customers, revenue, or pilot data to back the narrative.",
+      "scores": {
+        "quant_metrics": 4.5,
+        "customer_validation": 2,
+        "commercial_proof": 2,
+        "experiment_proof": 3,
+        "repeatability": 4
+      },
+      "pros": [
+        "Clear articulation of the environmental and health pain points",
+        "Well‑defined subscription pricing and product specs"
+      ],
+      "cons": [
+        "No named customers, pilots, or letters of intent",
+        "Absence of actual revenue, signed contracts, or unit‑economic data"
+      ],
+      "next_steps": [
+        "Run a pilot with a named household or community and capture usage/revenue metrics",
+        "Secure at least one LOI or paid contract to demonstrate commercial traction"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 48.3,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "As a vision‑focused early‑stage investor, I’m looking for a differentiated deep‑tech insight that can create a new water source. The concept is promising, but without a working prototype, pilot results, or clear path to scale, the upside remains speculative.",
+      "overall_reasoning": "The deck identifies a real, high‑stakes problem—plastic waste and unsafe drinking water—but the narrative is fragmented and the evidence of traction is missing. While the tech concept (air‑to‑water + AI quality control) is intriguing, the story fails to convincingly connect the problem, solution, and market execution.",
+      "scores": {
+        "pain_urgency": 6.5,
+        "customer_empathy": 5,
+        "story_flow": 4.5,
+        "confidence": 4,
+        "clarity": 4
+      },
+      "pros": [
+        "Compelling macro problem: plastic pollution and health risks from bottled water.",
+        "Innovative core technology (air‑to‑water generation combined with AI‑driven quality monitoring)."
+      ],
+      "cons": [
+        "Very weak evidence of traction, no prototype or pilot data.",
+        "Pitch is cluttered, with poor grammar and unclear articulation of product and go‑to‑market."
+      ],
+      "next_steps": [
+        "Develop and demonstrate a functional prototype with measurable water quality metrics.",
+        "Create a concise, visually clean pitch deck that clearly outlines the value proposition, unit economics, and early customer validation."
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 54.1,
+      "recommendation": "no",
+      "strongest_criterion": "story_flow",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "From a financial‑risk perspective the subscription pricing is described without unit‑economics, CAC/LTV, or margin analysis, making the monetization claim unsupported.",
+      "overall_reasoning": "The deck tells a coherent story about water waste and a novel air‑to‑water solution, but it provides no credible financials, market sizing, or traction, leaving the investment risk high.",
+      "scores": {
+        "pain_urgency": 5.5,
+        "customer_empathy": 5,
+        "story_flow": 6,
+        "confidence": 4,
+        "clarity": 6.5
+      },
+      "pros": [
+        "Clear articulation of the environmental pain point (plastic bottle waste).",
+        "Innovative technology concept (air‑to‑water with AI quality control)."
+      ],
+      "cons": [
+        "No quantitative market size or growth data to justify the opportunity.",
+        "Revenue model lacks cost structure, unit economics, and evidence of customer adoption."
+      ],
+      "next_steps": [
+        "Provide a detailed financial model including CAC, LTV, gross margin, and break‑even analysis.",
+        "Supply validated market sizing with sources and any pilot or early‑customer traction metrics."
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 67.2,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "pain_urgency": 8.5,
+        "customer_empathy": 7.5,
+        "story_flow": 6.5,
+        "confidence": 5,
+        "clarity": 6
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 57.1,
+      "recommendation": null,
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "I care deeply about how the technology translates into a seamless user experience and elegant design; the deck gives almost no insight into interaction design, ergonomics, or after‑sales service flow, which are critical for adoption.",
+      "overall_reasoning": "The pitch highlights a compelling environmental and health problem and proposes an atmospheric‑water solution, but the narrative is fragmented and missing concrete proof points. Personas are outlined, yet the story flow, confidence and product clarity suffer from vague design and execution details.",
+      "scores": {
+        "pain_urgency": 7,
+        "customer_empathy": 6.5,
+        "story_flow": 5.5,
+        "confidence": 4.5,
+        "clarity": 5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.7,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "I care deeply about founder insight and the AI component; I need to see a working prototype and data showing the AI can reliably guarantee water quality before committing.",
+      "overall_reasoning": "The vision of turning atmospheric moisture into premium drinking water with AI quality control is compelling, but the pitch provides scant concrete execution detail. As a visionary seed investor I see upside, yet the lack of a clear go‑to‑market plan, milestones, and risk safeguards makes the investment risky at this stage.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4.2,
+        "risk_mitigation": 2,
+        "defensibility": 3.8
+      },
+      "pros": [
+        "Innovative air‑to‑water technology with low energy and carbon footprint",
+        "AI‑driven real‑time water quality monitoring and subscription revenue model"
+      ],
+      "cons": [
+        "Vague GTM strategy; only generic channels mentioned",
+        "No concrete milestones, timelines, or use‑of‑funds breakdown"
+      ],
+      "next_steps": [
+        "Request a functional prototype demo and pilot performance data",
+        "Ask for a detailed GTM roadmap with acquisition cost assumptions and partnership plans"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.4,
+      "recommendation": "no",
+      "strongest_criterion": "defensibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I focus on whether the pricing and subscription model can generate sustainable margins; the lack of CAC, LTV, gross‑margin assumptions and any sensitivity analysis is a red flag.",
+      "overall_reasoning": "The pitch outlines an interesting air‑to‑water concept but provides almost no concrete go‑to‑market plan, financial unit‑economics, or risk mitigation. Monetization relies on deposits and monthly fees without any CAC/LTV analysis, making the business model too speculative for a risk‑averse investor.",
+      "scores": {
+        "gtm": 3,
+        "milestones": 2.5,
+        "feasibility": 4.5,
+        "risk_mitigation": 2,
+        "defensibility": 4
+      },
+      "pros": [
+        "Innovative atmospheric water generation technology with potential environmental upside",
+        "Recurring‑revenue subscription model that could create steady cash flow if unit economics are sound"
+      ],
+      "cons": [
+        "Go‑to‑market strategy is vague; no channel partners, acquisition cost, or sales funnel described",
+        "Financial model missing key metrics (CAC, LTV, unit economics) and no evidence of traction or runway"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model including unit economics, CAC, LTV, gross margin and break‑even analysis",
+        "Present a concrete GTM roadmap with milestones, fund allocation, partnership agreements, and risk‑mitigation plan (regulatory, IP, supply chain)"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 35.6,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I focus on whether the AWG hardware can be produced at scale with acceptable energy use and water quality, and whether the AI monitoring is technically defensible.",
+      "overall_reasoning": "The pitch showcases an ambitious air‑to‑water system with AI‑driven quality monitoring, but provides little hard data, no clear rollout timeline, and scant risk or IP protection details.",
+      "scores": {
+        "gtm": 4,
+        "milestones": 3,
+        "feasibility": 5,
+        "risk_mitigation": 2,
+        "defensibility": 4
+      },
+      "pros": [
+        "Innovative use of atmospheric water generation",
+        "Integration of AI for real‑time water quality monitoring"
+      ],
+      "cons": [
+        "No quantitative performance or energy‑consumption data for the AWG unit",
+        "Absence of a detailed go‑to‑market plan, milestones, and risk mitigation strategy"
+      ],
+      "next_steps": [
+        "Obtain and share technical validation results (output rate, energy per liter, water quality certifications)",
+        "Present a detailed product roadmap with milestones, IP filing strategy, and regulatory/compliance plan"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-035",
+      "team_name": "Ecolotech",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 32.6,
+      "recommendation": "borderline",
+      "strongest_criterion": "defensibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "As a design‑focused operator, I care most about how the product will be experienced – the pitch lacks any prototype, UI/UX flow, or service design details that would prove the promised user experience.",
+      "overall_reasoning": "The narrative paints a vivid picture of the water‑pain problem and defines personas well, but the execution side is thin – the GTM, roadmap and risk plans are barely sketched. The design concept is interesting yet unproven, leaving investors uneasy about delivery.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 2,
+        "defensibility": 4.5
+      },
+      "pros": [
+        "Compelling customer storytelling with clear personas",
+        "Innovative air‑to‑water technology combined with AI quality monitoring"
+      ],
+      "cons": [
+        "Vague GTM strategy and no concrete acquisition plan",
+        "No defined milestones, fund allocation, or risk mitigation roadmap"
+      ],
+      "next_steps": [
+        "Develop a detailed GTM plan with channel partners, CAC assumptions and launch sequencing",
+        "Create a milestone roadmap that ties funding to prototype, pilot, regulatory clearance and scaling steps"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.5,
+      "recommendation": "borderline",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "fundraising_ask",
+      "judge_specific_take": "I care most about whether the founders have a differentiated AI or data insight that can turn consumer dissatisfaction into a defensible, personalized logistics platform; the current deck does not demonstrate that insight or execution capability yet.",
+      "overall_reasoning": "The pitch paints a clear pain point in Thailand’s parcel market and shows strong consumer willingness to pay for a personalized, data‑driven service, which aligns with my vision‑focused lens. However, it provides virtually no traction, team background, business model detail, or fundraising specifics, making the investment risk high at this stage.",
+      "scores": {
+        "market_scale": 6.5,
+        "traction_validation": 2,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 1.5,
+        "moat_competition": 3.5
+      },
+      "pros": [
+        "Clear market pain and high willingness to pay for better service",
+        "Consumer‑centric data insights hinted at, matching my AI/consumer focus"
+      ],
+      "cons": [
+        "No disclosed traction, pilots, or revenue",
+        "Team background and execution credibility are missing",
+        "Business model and unit economics are undefined",
+        "No fundraising amount or use‑of‑funds outlined"
+      ],
+      "next_steps": [
+        "Request a concise deck that outlines the founding team’s relevant experience and AI/data advantage",
+        "Ask for concrete traction metrics (pilot results, LOIs) and a clear business model with pricing and unit economics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 23,
+      "recommendation": "no",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "business_model",
+      "judge_specific_take": "I am focused on verifiable financial logic; the absence of pricing, margins, and a defensible revenue model makes the opportunity too speculative to fund.",
+      "overall_reasoning": "The pitch offers a vague market narrative and consumer sentiment data but provides no concrete monetization, financials, or traction. From a risk‑averse standpoint the lack of unit economics and clear revenue logic is a deal‑breaker.",
+      "scores": {
+        "market_scale": 4.5,
+        "traction_validation": 2,
+        "business_model": 1.5,
+        "team_execution": 2.5,
+        "fundraising_ask": 1,
+        "moat_competition": 2
+      },
+      "pros": [
+        "Identifies clear consumer dissatisfaction in existing parcel services",
+        "Cites willingness to pay a premium for better, personalized delivery"
+      ],
+      "cons": [
+        "No disclosed pricing, unit economics, or revenue projections",
+        "Zero evidence of actual customers, pilots, or revenue traction"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with pricing, cost structure, and unit economics",
+        "Show concrete traction: signed LOIs, pilot results, revenue or user metrics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 32.3,
+      "recommendation": "no",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "team_execution",
+      "judge_specific_take": "As a technical diligence partner I need concrete evidence of AI/automation capability, infrastructure roadmap, and R&D milestones, which are missing.",
+      "overall_reasoning": "The pitch outlines a sizable e‑commerce logistics market and consumer dissatisfaction, but provides almost no technical or execution detail to assess feasibility.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 3,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 2,
+        "moat_competition": 3
+      },
+      "pros": [
+        "Clear identification of a pain point in parcel delivery",
+        "Quantitative consumer willingness‑to‑pay signals"
+      ],
+      "cons": [
+        "No description of the technology stack or AI component",
+        "Absence of traction, team credentials, and financial ask"
+      ],
+      "next_steps": [
+        "Request a detailed technical architecture and prototype demo",
+        "Obtain team bios, R&D roadmap, and a clear fundraising plan"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29.2,
+      "recommendation": "no",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "traction_validation",
+      "judge_specific_take": "I look for a vivid customer pain narrative tied to a tangible product experience; this deck offers statistics but no compelling user journey or design rationale.",
+      "overall_reasoning": "The pitch is heavy on market anecdotes but fails to translate them into a clear, customer‑centric story or concrete design vision. It lacks concrete proof points, a coherent business model, and any details on the team or financing. From a design‑story perspective the narrative feels scattered and unconvincing.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 2,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 1.5,
+        "moat_competition": 3
+      },
+      "pros": [
+        "Identifies a sizable, growing e‑commerce logistics market",
+        "Highlights consumer willingness to pay for better, personalized service"
+      ],
+      "cons": [
+        "No concrete traction or revenue evidence",
+        "Missing clear business model, team background, and fundraising details"
+      ],
+      "next_steps": [
+        "Provide concrete pilot results, LOIs, or revenue metrics",
+        "Articulate a clear product design story that maps user pain to the Rollbox solution"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 23.1,
+      "recommendation": "borderline",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I care most about founder‑market insight and any AI‑driven personalization edge; the pitch mentions personalization and data but provides no technical or AI proof points, making the upside speculative.",
+      "overall_reasoning": "The deck is heavy on market research and consumer willingness numbers but offers virtually no concrete traction such as pilots, revenue, or named customers. As a visionary early‑stage investor I see a compelling problem and a differentiated insight, yet the evidence falls short of proving execution.",
+      "scores": {
+        "quant_metrics": 3.5,
+        "customer_validation": 2,
+        "commercial_proof": 1,
+        "experiment_proof": 3,
+        "repeatability": 2
+      },
+      "pros": [
+        "Clear articulation of a large, dissatisfied e‑commerce parcel market",
+        "Strong consumer willingness‑to‑pay signals (80%+ willing to pay more, 25%+ premium for personalization)"
+      ],
+      "cons": [
+        "No actual customers, pilots, LOIs, or revenue disclosed",
+        "Lack of concrete product demo, AI differentiation, or repeatable go‑to‑market plan"
+      ],
+      "next_steps": [
+        "Secure pilot agreements or LOIs with at least 2 named e‑commerce partners",
+        "Build and test an MVP (e.g., smart cabinet prototype) and capture usage/retention metrics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 15.3,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I am looking for a clear monetisation path, pricing structure and unit‑economic proof; the absence of any paid contracts, margins or cost assumptions is a fatal gap.",
+      "overall_reasoning": "The deck is heavy on consumer survey anecdotes and vague market growth claims but offers no concrete revenue, customers, or validated unit economics, which a risk‑averse reviewer finds unacceptable.",
+      "scores": {
+        "quant_metrics": 2.3,
+        "customer_validation": 1.5,
+        "commercial_proof": 1,
+        "experiment_proof": 1,
+        "repeatability": 1.8
+      },
+      "pros": [
+        "Highlights a measurable consumer dissatisfaction gap",
+        "Provides some percentage‑based willingness‑to‑pay data"
+      ],
+      "cons": [
+        "No named customers, pilots, or LOIs",
+        "Zero financial or pricing evidence, no unit‑economic validation"
+      ],
+      "next_steps": [
+        "Develop and share a detailed pricing model with unit‑economic calculations",
+        "Secure pilot customers or signed letters of intent that generate measurable revenue"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 17.7,
+      "recommendation": "no",
+      "strongest_criterion": "experiment_proof",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I focus on whether the team can technically deliver a defensible solution; without a working MVP, performance data, or engineering validation, the technical risk remains unmitigated.",
+      "overall_reasoning": "The deck is heavy on market surveys and consumer sentiment but provides virtually no concrete evidence of product usage, revenue, or signed customers. From a technical diligence perspective, the lack of prototypes, pilots, or engineering milestones makes the claim of execution highly speculative.",
+      "scores": {
+        "quant_metrics": 2,
+        "customer_validation": 1.5,
+        "commercial_proof": 1,
+        "experiment_proof": 2.5,
+        "repeatability": 2
+      },
+      "pros": [
+        "Comprehensive market and consumer willingness‑to‑pay analysis",
+        "Clear articulation of a pain point (service dissatisfaction and desire for personalization)"
+      ],
+      "cons": [
+        "No disclosed customers, pilots, LOIs, or revenue streams",
+        "Absence of any prototype, technical validation, or engineering roadmap"
+      ],
+      "next_steps": [
+        "Request a functional prototype or demo showing core technology capabilities",
+        "Obtain signed letters of intent or pilot agreements with named logistics partners"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 20.9,
+      "recommendation": "borderline",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I look for a vivid customer story that shows pain, how the design solves it, and early usage signals—none of which appear beyond generic survey percentages.",
+      "overall_reasoning": "The deck is data‑heavy on market trends and consumer willingness to pay, but it provides virtually no concrete proof of customers, revenue, or product trials, making the narrative feel abstract rather than grounded in real usage.",
+      "scores": {
+        "quant_metrics": 3.5,
+        "customer_validation": 1.5,
+        "commercial_proof": 1,
+        "experiment_proof": 2,
+        "repeatability": 2.5
+      },
+      "pros": [
+        "Clear articulation of market size and consumer willingness to pay more",
+        "Identifies specific pain points like delivery time and data‑privacy concerns"
+      ],
+      "cons": [
+        "No named customers, pilots, or LOIs",
+        "Zero revenue or pricing evidence",
+        "No MVP/retention data to prove the product works"
+      ],
+      "next_steps": [
+        "Secure a pilot with at least one named e‑commerce partner and capture usage/retention metrics",
+        "Develop a simple MVP and publish concrete unit‑economics (pricing, margin, revenue) to demonstrate commercial viability"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 39.1,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "pain_urgency": 5.5,
+        "customer_empathy": 5,
+        "story_flow": 3.5,
+        "confidence": 3,
+        "clarity": 2.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 39.2,
+      "recommendation": "no",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "I focus on hard financial validation; without a credible revenue model, cost structure, or proven demand, the emotional story cannot compensate for the investment risk.",
+      "overall_reasoning": "The deck hints at a sizable pain—high consumer dissatisfaction and willingness to pay more—but the evidence is vague and unsubstantiated, making the narrative feel speculative rather than solid. From a financial‑risk standpoint the lack of clear unit economics, monetisation path, and traction is a red flag.",
+      "scores": {
+        "pain_urgency": 5.5,
+        "customer_empathy": 4.5,
+        "story_flow": 3.5,
+        "confidence": 3,
+        "clarity": 3
+      },
+      "pros": [
+        "Identifies a clear pain point of consumer dissatisfaction in parcel delivery",
+        "Cites high willingness‑to‑pay percentages that suggest a premium opportunity"
+      ],
+      "cons": [
+        "No concrete financial model, pricing strategy, or unit‑economics data",
+        "Market size and growth claims are unsupported and lack sources",
+        "Narrative is fragmented, making the value proposition unclear",
+        "No evidence of traction, pilots, or committed customers"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with revenue streams, cost assumptions, and unit economics",
+        "Supply validated market research with sources and demonstrate early customer traction or pilot results"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 45.1,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "clarity",
+      "judge_specific_take": "As a technical diligence partner, I need to see how the team plans to engineer a differentiated, scalable service; the current narrative offers no insight into architecture, data handling, or operational feasibility.",
+      "overall_reasoning": "The deck presents a market with clear pain points—high consumer dissatisfaction and willingness to pay for better service—but fails to translate that into a concrete, technically plausible solution. The narrative is fragmented, making it hard to gauge execution risk or defensibility.",
+      "scores": {
+        "pain_urgency": 5.5,
+        "customer_empathy": 5,
+        "story_flow": 4,
+        "confidence": 4.5,
+        "clarity": 3.5
+      },
+      "pros": [
+        "Strong market data showing consumer dissatisfaction and willingness to pay more",
+        "Clear identification of time‑sensitivity as a core pain point"
+      ],
+      "cons": [
+        "Product description is vague and lacks technical detail",
+        "Story flow is disjointed, making the execution path unclear"
+      ],
+      "next_steps": [
+        "Ask the team for a concise technical overview: architecture, AI/automation components, and data‑privacy safeguards",
+        "Request concrete traction metrics (pilot results, unit economics) and team bios highlighting relevant technical expertise"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 47.9,
+      "recommendation": "borderline",
+      "strongest_criterion": "customer_empathy",
+      "weakest_criterion": "story_flow",
+      "judge_specific_take": "As a design‑story operator, I look for a vivid, customer‑centric narrative that translates pain into a concrete product vision and a credible rollout plan; this deck stops short of that, offering data without a compelling story arc.",
+      "overall_reasoning": "The deck surfaces real consumer frustration and willingness to pay more, but it fails to weave those insights into a tight, emotionally resonant narrative. The product description is hazy and the execution story is barely hinted at, leaving investors unsure of the path forward.",
+      "scores": {
+        "pain_urgency": 5.5,
+        "customer_empathy": 6,
+        "story_flow": 4.5,
+        "confidence": 4,
+        "clarity": 4
+      },
+      "pros": [
+        "Solid survey data showing high dissatisfaction and willingness to pay more",
+        "Clear identification of time‑sensitivity and personalization as key consumer demands"
+      ],
+      "cons": [
+        "Chaotic story structure; jumps between stats, problem, and vague solution",
+        "Product definition and go‑to‑market execution are unclear, undermining confidence"
+      ],
+      "next_steps": [
+        "Create a concise narrative slide that maps the problem → solution → market → traction in a linear flow",
+        "Articulate the specific user experience of the Rollbox smart cabinet and outline concrete milestones for product rollout"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 36.3,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3,
+        "feasibility": 4,
+        "risk_mitigation": 3,
+        "defensibility": 3.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 24,
+      "recommendation": "no",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "I am especially concerned about the absence of unit‑economic assumptions and a clear monetisation path; without that the financial risk cannot be quantified.",
+      "overall_reasoning": "The pitch offers vague market anecdotes and consumer willingness to pay more, but provides no concrete go‑to‑market plan, timeline, or operational details. From a risk‑averse perspective the lack of financial modeling and clear risk controls makes the proposition highly speculative.",
+      "scores": {
+        "gtm": 2.3,
+        "milestones": 2,
+        "feasibility": 3.1,
+        "risk_mitigation": 2.2,
+        "defensibility": 2.5
+      },
+      "pros": [
+        "Identifies a perceived gap in e‑commerce delivery satisfaction",
+        "Cites consumer willingness to pay a premium for personalized service"
+      ],
+      "cons": [
+        "No detailed GTM strategy, channel mix, or acquisition cost assumptions",
+        "Missing explicit milestones, use‑of‑funds breakdown, and timeline",
+        "Operational feasibility (technology, regulatory, supply) is not addressed",
+        "Risk mitigation plan and IP/competitive moat are absent"
+      ],
+      "next_steps": [
+        "Develop a concrete GTM plan with sales channels, partnership targets, and CAC/LTV calculations",
+        "Create a milestone roadmap with clear fund allocation and measurable KPIs"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29.6,
+      "recommendation": "no",
+      "strongest_criterion": "gtm",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I focus on whether the underlying technology can be built, scaled, and protected; the pitch lacks any description of AI models, infrastructure, or IP that would make the solution technically plausible.",
+      "overall_reasoning": "The team presents a thorough market analysis and clear consumer demand for personalized delivery, but provides virtually no technical detail, roadmap, or risk controls. From a technical diligence standpoint the claim of a differentiated, defensible product is unsubstantiated.",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3,
+        "feasibility": 2.5,
+        "risk_mitigation": 2,
+        "defensibility": 2.5
+      },
+      "pros": [
+        "Strong market and consumer willingness-to-pay data",
+        "Clear articulation of a pain point in current parcel services"
+      ],
+      "cons": [
+        "No technical architecture or feasibility evidence",
+        "Absence of concrete milestones, risk mitigation plans, or defensibility strategy"
+      ],
+      "next_steps": [
+        "Request detailed technical design, including AI/automation components and infrastructure plan",
+        "Ask for a product roadmap with defined milestones, IP strategy, and risk mitigation measures"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C3-027",
+      "team_name": "ROLLBOX TEAM",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29.9,
+      "recommendation": null,
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I look for a vivid, user‑centric story that ties design decisions to the pain points; this deck offers data but no clear design or experience roadmap to convince me it will delight customers.",
+      "overall_reasoning": "The pitch paints a broad picture of market dissatisfaction and willingness to pay for personalized delivery, but the execution narrative is fragmented and lacks concrete plans. From a design‑story perspective the customer pain is hinted at, yet the story stops short of showing how the product will be built, launched, and defended.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 2,
+        "defensibility": 3
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29,
+      "recommendation": "borderline",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "fundraising_ask",
+      "judge_specific_take": "I care most about founder insight and the ability to navigate a fragmented ag‑food ecosystem; without clear founder‑market fit or evidence of early adoption, the vision remains ungrounded.",
+      "overall_reasoning": "The pitch paints a vivid picture of buyer and seller pain in Thai agricultural retail and proposes an integrated platform, but it provides almost no quantitative market sizing, traction data, team bios, or financing details. As a visionary seed investor I see a potentially large consumer‑focused opportunity, yet the evidence is too thin to move beyond a borderline interest.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 2,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 1,
+        "moat_competition": 3.5
+      },
+      "pros": [
+        "Compelling articulation of both buyer and seller pains",
+        "Broad solution suite (certification, logistics, subscription, Butler service)"
+      ],
+      "cons": [
+        "No traction metrics, pilots, or LOIs presented",
+        "Missing team background, founder‑market fit, and fundraising specifics"
+      ],
+      "next_steps": [
+        "Provide a detailed TAM/SAM analysis with credible sources",
+        "Share early pilot results, revenue numbers, or LOIs to validate demand"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 27.4,
+      "recommendation": "no",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "fundraising_ask",
+      "judge_specific_take": "From a risk‑averse standpoint, the absence of any unit‑economic data or pricing model is a fatal flaw; without clear monetization logic the venture cannot be evaluated for financial viability.",
+      "overall_reasoning": "The pitch outlines many plausible pain points and a multi‑pronged solution, but it provides virtually no quantitative market sizing, traction, financials, or team credentials, making the investment case highly speculative.",
+      "scores": {
+        "market_scale": 4.5,
+        "traction_validation": 2,
+        "business_model": 3,
+        "team_execution": 2.5,
+        "fundraising_ask": 1.5,
+        "moat_competition": 3
+      },
+      "pros": [
+        "Well‑articulated buyer and seller pain points in the Thai agricultural retail space",
+        "Broad suite of proposed services (subscription, logistics, certification) showing holistic thinking"
+      ],
+      "cons": [
+        "No concrete market size, TAM/SAM/SOM figures or credible source citations",
+        "Zero evidence of revenue, pilots, LOIs, or any traction metrics"
+      ],
+      "next_steps": [
+        "Provide a detailed market analysis with validated TAM/SAM/SOM numbers and growth drivers",
+        "Share pilot results, revenue figures, or signed letters of intent to prove demand"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.7,
+      "recommendation": "borderline",
+      "strongest_criterion": "market_scale",
+      "weakest_criterion": "traction_validation",
+      "judge_specific_take": "I focus on whether the product can be built and defended technically; the deck lacks any description of data pipelines, AI models, system architecture, or R&D milestones, making the technical feasibility uncertain.",
+      "overall_reasoning": "The pitch articulates a broad solution to agricultural retail pain points but provides little technical detail or evidence of execution. From a technical diligence view, the concept is plausible yet under‑specified, especially regarding AI, infrastructure, and scalability.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 2,
+        "business_model": 4,
+        "team_execution": 2.5,
+        "fundraising_ask": 2,
+        "moat_competition": 3
+      },
+      "pros": [
+        "Well‑defined buyer and seller pain points with quantitative references",
+        "Comprehensive service suite (certification, logistics, subscription, app) that could create network effects"
+      ],
+      "cons": [
+        "No disclosed technical architecture, AI strategy, or scalability plan",
+        "Absence of traction metrics, pilot results, or team bios to validate execution capability"
+      ],
+      "next_steps": [
+        "Request a detailed technical roadmap covering data collection, AI/ML components, infrastructure scaling, and security",
+        "Obtain concrete traction evidence (revenue, pilots, LOIs) and team biographies highlighting relevant technical experience"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 24.3,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 3,
+        "traction_validation": 2,
+        "business_model": 3.5,
+        "team_execution": 2,
+        "fundraising_ask": 1.5,
+        "moat_competition": 2.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 19,
+      "recommendation": null,
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "As a visionary seed investor I value founder insight and market pain depth; the narrative shows strong founder‑market fit, but without early validation the upside remains speculative.",
+      "overall_reasoning": "The deck paints a vivid picture of buyer and seller pains and proposes a multi‑pronged solution, but it provides virtually no concrete traction—no users, pilots, contracts, or revenue. Market growth numbers are cited, yet they are external and not tied to Kaspy's performance.",
+      "scores": {
+        "quant_metrics": 3,
+        "customer_validation": 1.5,
+        "commercial_proof": 1,
+        "experiment_proof": 2,
+        "repeatability": 2
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 14.9,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I am especially concerned about the absence of any paid contracts, pricing data, or unit‑economic calculations; without these the financial model is unsubstantiated and the investment risk is unacceptable.",
+      "overall_reasoning": "The deck spends most of its space describing pains and proposed features but provides virtually no concrete evidence of demand, revenue, or validated pilots. From a risk‑averse standpoint the lack of monetization and traction makes the opportunity highly speculative.",
+      "scores": {
+        "quant_metrics": 2.5,
+        "customer_validation": 1,
+        "commercial_proof": 1,
+        "experiment_proof": 1,
+        "repeatability": 2
+      },
+      "pros": [
+        "Clear articulation of multiple buyer and seller pain points",
+        "Broad vision of an integrated platform with several service layers"
+      ],
+      "cons": [
+        "No named customers, pilots, LOIs, or any form of customer validation",
+        "Zero evidence of revenue, pricing, margins, or unit economics"
+      ],
+      "next_steps": [
+        "Provide concrete traction: pilot results, signed letters of intent, or early paying customers",
+        "Present a detailed financial model with pricing, cost structure, and unit‑economic assumptions"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 13.8,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "As a Technical Diligence Partner, I am concerned that the team has not demonstrated any technical defensibility—no AI, infrastructure, or R&D roadmap is detailed, and there is no evidence the solution can be built at scale.",
+      "overall_reasoning": "The deck outlines a plausible market problem and a multi‑faceted solution, but provides virtually no concrete traction or technical detail to assess feasibility. From a technical diligence perspective, the lack of prototype, architecture, or performance data makes the claim unsubstantiated.",
+      "scores": {
+        "quant_metrics": 2,
+        "customer_validation": 1,
+        "commercial_proof": 1,
+        "experiment_proof": 1,
+        "repeatability": 2
+      },
+      "pros": [
+        "Clear articulation of buyer and seller pain points in the agricultural retail space",
+        "Broad, integrated solution concept covering certification, logistics, subscription, and digital channels"
+      ],
+      "cons": [
+        "No demonstrated product prototype, technical architecture, or performance metrics",
+        "Absence of any customer pilots, LOIs, revenue, or repeatable go‑to‑market evidence"
+      ],
+      "next_steps": [
+        "Request a working MVP or technical demo showing core platform components and any AI/analytics features",
+        "Obtain concrete traction data: pilot results, signed LOIs, early revenue, or user adoption metrics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 14.9,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I value a compelling customer narrative and polished UX, but without real user feedback, usage data, or revenue signals the story remains untested.",
+      "overall_reasoning": "The deck tells a vivid story of buyer and seller pains and outlines a multi‑faceted solution, but it provides virtually no concrete evidence of demand, pilots, or revenue. From a design‑story perspective the narrative is clear, yet the execution proof is missing.",
+      "scores": {
+        "quant_metrics": 2.5,
+        "customer_validation": 1,
+        "commercial_proof": 1,
+        "experiment_proof": 1,
+        "repeatability": 2
+      },
+      "pros": [
+        "Well‑structured articulation of both buyer and seller pain points",
+        "Comprehensive suite of product features (subscription, logistics, certification, app)"
+      ],
+      "cons": [
+        "No disclosed pilots, user metrics, or revenue figures",
+        "Absence of named customers, LOIs, or repeatable go‑to‑market evidence"
+      ],
+      "next_steps": [
+        "Run a pilot with a small group of farmers and consumers to capture usage and retention metrics",
+        "Secure at least one paid contract or LOI and publish the financial/unit‑economics data"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 50.2,
+      "recommendation": null,
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "As a visionary seed investor I look for differentiated insight and founder‑market fit; the market insight is present, but the lack of a clear founder narrative and early metrics makes the upside speculative at this stage.",
+      "overall_reasoning": "The deck surfaces genuine agricultural‑retail pains and a broad solution suite, but the narrative is fragmented and the team provides no traction or founder‑market story to back confidence. The urgency is the most convincing part, while the overall confidence suffers from missing proof points.",
+      "scores": {
+        "pain_urgency": 6.5,
+        "customer_empathy": 5.5,
+        "story_flow": 4.5,
+        "confidence": 4,
+        "clarity": 4.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 53.2,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "pain_urgency": 6.5,
+        "customer_empathy": 5.5,
+        "story_flow": 5,
+        "confidence": 3.5,
+        "clarity": 6
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 59.3,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "I focus on whether the platform’s logistics, certification verification, and big‑data analytics are technically feasible and defensible; the current material provides no insight into data pipelines, integration with farms, or scalability of the delivery network.",
+      "overall_reasoning": "The deck convincingly quantifies buyer and seller pains, but the narrative is fragmented and offers little technical proof or traction. Confidence suffers from missing architecture and team details, while the core problem is well‑stated.",
+      "scores": {
+        "pain_urgency": 8,
+        "customer_empathy": 6.5,
+        "story_flow": 5,
+        "confidence": 4,
+        "clarity": 6
+      },
+      "pros": [
+        "Strong data‑backed articulation of market pains",
+        "Clear multi‑pronged solution concept (certification, logistics, subscription)"
+      ],
+      "cons": [
+        "No technical architecture or validation of the platform’s core systems",
+        "Absence of traction metrics, team credentials, and execution roadmap"
+      ],
+      "next_steps": [
+        "Request a detailed technical architecture diagram covering the certification system, logistics orchestration, and data analytics pipeline",
+        "Ask for MVP or pilot results, including performance metrics and user adoption numbers"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 62.1,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "As a Design Story Operator I look for a tight, user‑centric narrative that translates pain into a clean, intuitive product experience; the current material lists pains but fails to weave them into a persuasive, design‑driven story.",
+      "overall_reasoning": "The deck surfaces real, high‑stakes problems for both buyers and sellers and backs them with striking Thai‑specific data, but the storytelling feels fragmented and the execution proof is thin. The narrative jumps between bullet points, making it hard to follow a compelling arc, which drags down confidence and clarity.",
+      "scores": {
+        "pain_urgency": 7.5,
+        "customer_empathy": 7,
+        "story_flow": 6,
+        "confidence": 5,
+        "clarity": 5.5
+      },
+      "pros": [
+        "Identifies concrete buyer and seller pains with specific Thai statistics",
+        "Offers a multi‑pronged solution suite (certification, logistics, subscription, platform)"
+      ],
+      "cons": [
+        "Narrative is disjointed and hard to follow",
+        "No traction, team, or financial evidence to inspire investor confidence"
+      ],
+      "next_steps": [
+        "Craft a concise, story‑driven deck that flows from problem → empathy → solution → market & traction",
+        "Add early metrics (users, orders, revenue) and highlight the founding team’s relevant experience"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 35.2,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3,
+        "feasibility": 4,
+        "risk_mitigation": 2.5,
+        "defensibility": 3.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.7,
+      "recommendation": "no",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I focus on whether the unit economics and monetization are credible; the deck never shows pricing, CAC, LTV, or how the subscription model will generate sustainable cash flow.",
+      "overall_reasoning": "The pitch outlines many buyer and seller pains and proposes a suite of services, but it provides almost no concrete execution roadmap, financial logic, or risk controls. From a risk‑averse perspective the lack of measurable GTM tactics, milestones, and mitigation plans makes the opportunity highly uncertain.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 2,
+        "defensibility": 4
+      },
+      "pros": [
+        "Clear articulation of market pains for both buyers and sellers",
+        "Broad set of product features addressing identified pains"
+      ],
+      "cons": [
+        "No detailed go‑to‑market strategy or acquisition cost assumptions",
+        "Absence of financial projections, pricing model, and risk mitigation plan"
+      ],
+      "next_steps": [
+        "Develop a detailed GTM plan with channel mix, CAC estimates, and sales funnel metrics",
+        "Create a financial model showing pricing, unit economics, cash‑flow forecasts, and fund allocation"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 33.2,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I focus on whether the team can actually engineer the logistics, certification, and data‑driven components at scale and protect them; the evidence falls short on architecture, supply‑chain ops, and IP safeguards.",
+      "overall_reasoning": "The team outlines clear market pains and a multi‑faceted platform, but provides almost no concrete execution plan, timeline, or technical detail to prove the solution can be built and defended. From a technical diligence view the concept is plausible yet under‑specified.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 3,
+        "feasibility": 4.2,
+        "risk_mitigation": 2.5,
+        "defensibility": 3.5
+      },
+      "pros": [
+        "Well‑defined buyer and seller pain points",
+        "Broad omni‑channel approach (app, web, social, LINE)"
+      ],
+      "cons": [
+        "No detailed go‑to‑market acquisition or partnership roadmap",
+        "Missing explicit risk registers, compliance or IP protection plans"
+      ],
+      "next_steps": [
+        "Ask for a granular product and logistics roadmap with quarterly milestones",
+        "Request a risk‑mitigation matrix covering supply‑chain, regulatory, data privacy, and IP strategy"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "Cohort_1_12",
+      "team_name": "Kaspy",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29.9,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 2,
+        "defensibility": 3
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 48.3,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 4,
+        "business_model": 5,
+        "team_execution": 6,
+        "fundraising_ask": 3,
+        "moat_competition": 6
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.5,
+      "recommendation": "no",
+      "strongest_criterion": "team_execution",
+      "weakest_criterion": "business_model",
+      "judge_specific_take": "I am especially skeptical of the undefined pricing and subscription model; without clear margins or a validated revenue pipeline the financial risk is too high.",
+      "overall_reasoning": "From a risk‑averse perspective the deck offers lofty claims but provides almost no hard data on market size, revenue forecasts, or unit economics, and traction is limited to vague partnership mentions.",
+      "scores": {
+        "market_scale": 3,
+        "traction_validation": 3.5,
+        "business_model": 2.5,
+        "team_execution": 4,
+        "fundraising_ask": 2,
+        "moat_competition": 4
+      },
+      "pros": [
+        "Regulatory alignment – mentions Thai FDA approval path and support from Thai AI association",
+        "Strategic partnership with BDMS, the largest hospital chain in ASEAN"
+      ],
+      "cons": [
+        "Monetization strategy is vague; no pricing, cost structure, or unit‑economic analysis",
+        "Market sizing and TAM are unsupported; no quantitative data"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with pricing, CAC, LTV, and margin assumptions",
+        "Show concrete traction: pilots, LOIs, revenue figures, or user growth metrics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 46.5,
+      "recommendation": "borderline",
+      "strongest_criterion": "moat_competition",
+      "weakest_criterion": "fundraising_ask",
+      "judge_specific_take": "From a technical diligence perspective, the key question is whether the LLM can reliably encode Thai guidelines and meet regulatory standards; the claim of FDA approval in process and university backing offers some defensibility, but the absence of detailed model evaluation and infrastructure details is a red flag.",
+      "overall_reasoning": "The AI core is technically plausible and leverages localized clinical guidelines, but the deck provides scant concrete evidence of product performance, revenue, or rigorous validation. Partnerships hint at potential, yet the lack of quantifiable traction and a clear financing plan limits confidence.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 4,
+        "business_model": 4.5,
+        "team_execution": 5,
+        "fundraising_ask": 3.5,
+        "moat_competition": 6
+      },
+      "pros": [
+        "Localized LLM tuned to Thai clinical guidelines, addressing a clear regulatory niche",
+        "Early partnerships with major hospital chain (BDMS) and top universities provide credibility"
+      ],
+      "cons": [
+        "No concrete traction metrics (revenue, pilots, LOIs) to validate market demand",
+        "Funding ask and use‑of‑proceeds are vague; valuation appears speculative"
+      ],
+      "next_steps": [
+        "Provide detailed technical validation results (e.g., clinical accuracy studies, benchmark comparisons)",
+        "Share a clear fundraising plan with amount sought, runway, and milestone‑driven use of funds"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 41.4,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 4.5,
+        "traction_validation": 3.5,
+        "business_model": 4,
+        "team_execution": 5,
+        "fundraising_ask": 3,
+        "moat_competition": 5.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 34.7,
+      "recommendation": null,
+      "strongest_criterion": "customer_validation",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I care most about the founder's insight into the Thai clinical‑guideline niche and the nascent FDA approval path; those could become a defensible moat if early pilots prove adoption.",
+      "overall_reasoning": "The deck is vision‑heavy, highlighting a unique Thai‑focused medical LLM and regulatory runway, but it provides almost no hard numbers on users, revenue, or pilot outcomes. As a seed‑stage visionary investor I see a plausible upside if the FDA approval and hospital partnership materialize, yet the current evidence is too thin to fund now.",
+      "scores": {
+        "quant_metrics": 2.5,
+        "customer_validation": 4.5,
+        "commercial_proof": 2,
+        "experiment_proof": 4,
+        "repeatability": 4.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 22.8,
+      "recommendation": "no",
+      "strongest_criterion": "repeatability",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "As a risk‑averse financial reviewer, I am unconvinced by the unsupported 300% CAGR claim and the absence of any real revenue, paid contracts, or unit‑economic detail.",
+      "overall_reasoning": "The deck is heavy on narrative and aspirational numbers but provides virtually no concrete financial or traction data. Claims of partnerships and market size lack verifiable evidence, making the investment risk high.",
+      "scores": {
+        "quant_metrics": 3,
+        "customer_validation": 2,
+        "commercial_proof": 1.5,
+        "experiment_proof": 2,
+        "repeatability": 3
+      },
+      "pros": [
+        "Clear articulation of a painful problem in Thai healthcare",
+        "Identified beachhead market (medical students) and a plausible B2C/B2B2C model"
+      ],
+      "cons": [
+        "No disclosed revenue, pricing, or unit‑economics data",
+        "Unsubstantiated market size and growth assumptions"
+      ],
+      "next_steps": [
+        "Require detailed financial model with cost structure, pricing tiers, and projected cash flows",
+        "Obtain signed LOIs or pilot results from at least one hospital or medical school"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 34.1,
+      "recommendation": "borderline",
+      "strongest_criterion": "customer_validation",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "From a technical diligence standpoint, the claim of a Thai‑specific medical LLM is interesting, yet the pitch lacks rigorous benchmark results, safety certifications, and reproducible validation that would prove technical defensibility.",
+      "overall_reasoning": "The deck offers a compelling technical vision and notable partnerships, but provides scant hard data on usage, revenue, or validated performance. Evidence is mostly narrative with a few high‑level numbers that lack context.",
+      "scores": {
+        "quant_metrics": 3.5,
+        "customer_validation": 4,
+        "commercial_proof": 2.5,
+        "experiment_proof": 3,
+        "repeatability": 4
+      },
+      "pros": [
+        "Partnerships with BDMS, Siriraj Hospital and top Thai universities lend credibility",
+        "Clear focus on Thai clinical guidelines and a detailed multi‑stack technical architecture"
+      ],
+      "cons": [
+        "No disclosed revenue, paid contracts, or unit‑economic data",
+        "Absence of concrete model performance metrics, pilot outcomes, or retention figures"
+      ],
+      "next_steps": [
+        "Obtain detailed technical validation results (benchmarks, safety certifications, accuracy vs. Thai guidelines)",
+        "Request pilot or LOI data showing user adoption, usage frequency, and any revenue or cost‑savings realized"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 23.2,
+      "recommendation": "borderline",
+      "strongest_criterion": "customer_validation",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I look for a crystal‑clear story of a painful customer problem backed by real users or contracts; here the narrative is strong but the execution evidence is thin, making the investment case speculative.",
+      "overall_reasoning": "The deck paints a vivid problem and a technically impressive solution, but it provides almost no hard evidence of market traction or revenue. The few named partners hint at interest, yet there are no concrete usage, LOI, or financial numbers to back a repeatable go‑to‑market story.",
+      "scores": {
+        "quant_metrics": 2,
+        "customer_validation": 3.5,
+        "commercial_proof": 1,
+        "experiment_proof": 2,
+        "repeatability": 3
+      },
+      "pros": [
+        "Compelling articulation of overworked doctors and unsafe care in Thailand",
+        "Regulatory traction signals (Thai FDA approval process, AI association support)"
+      ],
+      "cons": [
+        "No disclosed revenue, paid contracts, or unit‑economics",
+        "Absence of concrete user metrics, retention or pilot results"
+      ],
+      "next_steps": [
+        "Provide pilot or beta‑test data: number of active users, frequency, retention, and qualitative feedback",
+        "Share signed LOIs or revenue contracts with BDMS, Cariva, Siriraj or other partners"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 53.4,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "story_flow",
+      "judge_specific_take": "I value the unique, locally‑tuned medical LLM and the pending FDA pathway more than polished storytelling; early incompleteness is acceptable if the AI moat and market fit are convincing.",
+      "overall_reasoning": "The deck nails a high‑stakes, under‑served problem and offers a differentiated Thai‑specific medical LLM, but the presentation is chaotic and the traction story is thin. As a visionary AI seed investor I’m intrigued by the regulatory angle, yet I need clearer evidence before committing.",
+      "scores": {
+        "pain_urgency": 7.5,
+        "customer_empathy": 5.5,
+        "story_flow": 4,
+        "confidence": 5,
+        "clarity": 4.5
+      },
+      "pros": [
+        "Compelling, high‑cost problem with clear urgency",
+        "First‑to‑market Thai‑specific medical LLM with FDA‑type regulatory traction"
+      ],
+      "cons": [
+        "Deck is disorganized and hard to follow",
+        "Traction metrics and product demo are vague"
+      ],
+      "next_steps": [
+        "Ask founders for a clean, concise pitch deck and a live demo of the AI’s clinical reasoning",
+        "Schedule a deep‑dive call to validate regulatory timeline, partnership agreements, and early user feedback"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 50.4,
+      "recommendation": "no",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "I am focused on concrete unit economics and realistic growth assumptions; the pitch offers no credible revenue model, TAM sizing, or traction to justify the 300% CAGR claim.",
+      "overall_reasoning": "The deck convincingly outlines a painful, urgent problem in Thai healthcare, but the narrative is muddled and the financial story is unsupported, making the investment risk high.",
+      "scores": {
+        "pain_urgency": 7.5,
+        "customer_empathy": 5.5,
+        "story_flow": 4.5,
+        "confidence": 3.5,
+        "clarity": 4
+      },
+      "pros": [
+        "Clear articulation of overwork and medical error costs in Thailand",
+        "Mention of FDA‑type regulatory approval pathway and partnerships with major hospitals"
+      ],
+      "cons": [
+        "Unsubstantiated financial projections and unrealistic growth assumptions",
+        "Chaotic, typo‑filled narrative that obscures product definition and go‑to‑market plan"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with unit economics, pricing assumptions, and break‑even analysis",
+        "Show validated traction metrics (users, revenue, pilot results) and a realistic market sizing backed by data"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 51.3,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "pain_urgency": 6.5,
+        "customer_empathy": 5,
+        "story_flow": 4,
+        "confidence": 5.5,
+        "clarity": 4.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 53.4,
+      "recommendation": "borderline",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "story_flow",
+      "judge_specific_take": "As a Design Story Operator I look for a tight emotional arc that puts the customer at the center; here the empathy and flow are weak, making it difficult to feel the doctor's day‑to‑day pain and see how the AI truly eases it.",
+      "overall_reasoning": "The pitch conveys a real problem—overworked clinicians and unsafe care—in Thailand with compelling statistics, but the narrative is fragmented and the product description is hard to follow. Credibility signals exist (FDA, hospital partners) yet lack concrete proof points, and the user story feels generic.",
+      "scores": {
+        "pain_urgency": 7.5,
+        "customer_empathy": 5.5,
+        "story_flow": 4,
+        "confidence": 5,
+        "clarity": 4.5
+      },
+      "pros": [
+        "Clear articulation of a high‑stakes problem with data on medical errors and burnout",
+        "Strong market positioning signals (FDA pathway, partnerships with top hospitals and universities)"
+      ],
+      "cons": [
+        "Chaotic slide order and repetitive text hinder a coherent story",
+        "Product explanation is vague; users cannot easily grasp how the AI integrates into their workflow"
+      ],
+      "next_steps": [
+        "Rewrite the deck with a linear narrative: problem → user persona → day‑in‑the‑life story → solution demo → traction",
+        "Add concrete user testing results or case studies that show doctors’ improved decision‑making with PreceptorAI"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 44.7,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I’m attracted by the founder’s deep ties to Thai hospitals and universities, which could unlock rapid adoption despite the current lack of detailed GTM execution.",
+      "overall_reasoning": "The team shows a compelling vision and strong technical foundations, but the go‑to‑market plan and concrete milestones are vague, and risk mitigation is barely addressed.",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3.2,
+        "feasibility": 6.8,
+        "risk_mitigation": 2.4,
+        "defensibility": 5.9
+      },
+      "pros": [
+        "First medical LLM tuned to Thai guidelines with FDA approval in progress",
+        "Strategic partnerships with BDMS, Siriraj Hospital and top universities"
+      ],
+      "cons": [
+        "No clear GTM sequence or acquisition channel beyond a generic Line OA approach",
+        "Absence of a structured risk mitigation framework and detailed milestone timeline"
+      ],
+      "next_steps": [
+        "Require a 12‑month GTM roadmap with channel partners, pricing, and user acquisition targets",
+        "Ask for a risk register outlining regulatory, data privacy, and clinical liability mitigations"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 31.4,
+      "recommendation": "no",
+      "strongest_criterion": "defensibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "I am especially skeptical of the undefined monetization path and the absence of a clear risk mitigation plan, which are critical for a conservative investor.",
+      "overall_reasoning": "The evidence is heavy on aspirational claims but lacks concrete execution details, making the investment too risky from a financial standpoint.",
+      "scores": {
+        "gtm": 3,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 2,
+        "defensibility": 4.5
+      },
+      "pros": [
+        "Strategic partnership with BDMS hospital chain",
+        "First Thai‑focused medical LLM with potential regulatory approval"
+      ],
+      "cons": [
+        "Unclear go‑to‑market and acquisition strategy",
+        "No detailed milestones or fund‑use roadmap",
+        "Missing explicit risk mitigation and compliance plan"
+      ],
+      "next_steps": [
+        "Provide a granular GTM plan with channel costs and launch timeline",
+        "Outline concrete milestones, fund allocation, and a regulatory approval schedule"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 42.6,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "From a technical diligence lens I need concrete validation data, a clear FDA/Regulatory roadmap, and evidence of secure data handling before the product can be deemed executable.",
+      "overall_reasoning": "The team presents a technically plausible medical LLM tuned to Thai guidelines, but the execution plan, timelines, and risk controls are under‑specified. While the stack and hospital partnership are encouraging, regulatory and data‑privacy pathways remain vague.",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3.5,
+        "feasibility": 5.5,
+        "risk_mitigation": 3,
+        "defensibility": 5
+      },
+      "pros": [
+        "Clear technical stack description (LLM, quantization, Rust GGML, SafetyNet)",
+        "Strategic partnership with BDMS, Thailand's largest hospital chain"
+      ],
+      "cons": [
+        "GTM strategy lacks detail on acquisition channels, pricing, and scaling",
+        "Milestones and fund deployment timeline are not articulated"
+      ],
+      "next_steps": [
+        "Provide a detailed technical validation plan (benchmarks, clinical study design, performance metrics)",
+        "Submit a concrete regulatory roadmap (FDA approval timeline, compliance certifications, data privacy safeguards)"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C4_034",
+      "team_name": "PreceptorAI",
+      "a8_narrative": "investment-readiness",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 43.9,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "gtm": 4.5,
+        "milestones": 3,
+        "feasibility": 5.5,
+        "risk_mitigation": 4,
+        "defensibility": 5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 35.6,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 6.5,
+        "traction_validation": 2,
+        "business_model": 5,
+        "team_execution": 2.5,
+        "fundraising_ask": 1.5,
+        "moat_competition": 4
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 20.4,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "market_scale": 2.5,
+        "traction_validation": 1.5,
+        "business_model": 2,
+        "team_execution": 3,
+        "fundraising_ask": 1,
+        "moat_competition": 2.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 36.9,
+      "recommendation": "no",
+      "strongest_criterion": "business_model",
+      "weakest_criterion": "team_execution",
+      "judge_specific_take": "I focus on whether the platform can be built securely, scale to millions of transactions, and deliver verifiable impact data; the evidence lacks any architecture, security, AI‑driven impact analytics, or R&D roadmap to support those requirements.",
+      "overall_reasoning": "The pitch outlines a niche Muslim‑friendly crowdfunding platform but provides almost no technical detail, team background, or validated traction, making the claim of a scalable, defensible product tenuous from a technical diligence standpoint.",
+      "scores": {
+        "market_scale": 5.5,
+        "traction_validation": 3,
+        "business_model": 5,
+        "team_execution": 2.5,
+        "fundraising_ask": 2,
+        "moat_competition": 4
+      },
+      "pros": [
+        "Clear fee‑based revenue concept (7% platform fee)",
+        "Identifies a specific underserved market (Muslim donors in Thailand)"
+      ],
+      "cons": [
+        "No disclosed team credentials or technical expertise",
+        "Absence of any product prototype, pilot results, or security/infrastructure plan",
+        "Missing fundraising amount, use‑of‑funds, and milestones",
+        "Moat relies on generic trust claims without IP or data advantage"
+      ],
+      "next_steps": [
+        "Request detailed technical architecture, security compliance, and scalability plan (e.g., cloud stack, API design)",
+        "Obtain team bios highlighting relevant product, fintech, and compliance experience, plus any existing pilot or user metrics"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "rubric_id": "investor_readiness",
+      "rubric_name": "Investor Readiness",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "error": "400 {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}"
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 24.7,
+      "recommendation": null,
+      "strongest_criterion": null,
+      "weakest_criterion": null,
+      "judge_specific_take": "",
+      "overall_reasoning": "",
+      "scores": {
+        "quant_metrics": 3,
+        "customer_validation": 2,
+        "commercial_proof": 2,
+        "experiment_proof": 2.5,
+        "repeatability": 3
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 20,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "customer_validation",
+      "judge_specific_take": "I am focused on clear, defensible monetization and unit‑economics; the pitch provides no pricing model, margin assumptions, or paid contracts, making the investment risk unacceptably high.",
+      "overall_reasoning": "The deck offers a handful of high‑level numbers but lacks concrete financial logic, real customer references, or proven revenue streams. From a risk‑averse perspective the monetization and unit‑economics are speculative and unsupported.",
+      "scores": {
+        "quant_metrics": 3.2,
+        "customer_validation": 1,
+        "commercial_proof": 1.5,
+        "experiment_proof": 2,
+        "repeatability": 2.5
+      },
+      "pros": [
+        "Identifies a specific niche (Muslim‑friendly crowdfunding) and attempts market sizing",
+        "Highlights trust, transparency, and Shariah compliance as differentiators"
+      ],
+      "cons": [
+        "No verifiable customers, pilots, LOIs, or case studies",
+        "Financial projections and market size lack source attribution and methodological detail"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with unit economics, pricing, and margin assumptions",
+        "Show concrete traction: signed pilots, LOIs, or early revenue from NGOs or individual donors"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 16,
+      "recommendation": "no",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "customer_validation",
+      "judge_specific_take": "I focus on whether the team can demonstrably build a technically defensible, sharia‑compliant platform and prove that users actually adopt it; the evidence here falls far short of that bar.",
+      "overall_reasoning": "The deck is heavy on narrative and high‑level market sizing but provides virtually no concrete data on actual usage, customers, or revenue. From a technical diligence standpoint the claims are unsubstantiated and the product’s feasibility cannot be assessed.",
+      "scores": {
+        "quant_metrics": 3,
+        "customer_validation": 1,
+        "commercial_proof": 1,
+        "experiment_proof": 1,
+        "repeatability": 2
+      },
+      "pros": [
+        "Clear focus on a niche Muslim‑friendly crowdfunding market",
+        "Emphasis on trust, transparency, and sharia compliance as differentiators"
+      ],
+      "cons": [
+        "No verifiable user or customer numbers, no pilots or LOIs",
+        "Absence of any revenue, paid contracts, or unit‑economics data",
+        "No MVP, prototype, or retention/conversion metrics",
+        "Repeatable go‑to‑market strategy is described only qualitatively"
+      ],
+      "next_steps": [
+        "Provide detailed traction metrics: active users, donation volume, repeat donation rate",
+        "Share pilot results or signed letters of intent from NGOs/CSOs",
+        "Demonstrate a working MVP or prototype with technical architecture and security/compliance details",
+        "Outline a clear, data‑backed customer acquisition funnel and unit‑economics model"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "evidence_traction",
+      "rubric_name": "Evidence & Traction",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 23.4,
+      "recommendation": "borderline",
+      "strongest_criterion": "quant_metrics",
+      "weakest_criterion": "commercial_proof",
+      "judge_specific_take": "I look for a vivid, empathetic story of real users and a clear, testable product experience; this pitch is heavy on abstract goals and light on lived‑user evidence.",
+      "overall_reasoning": "The deck paints a broad, mission‑driven narrative and cites market size, but it provides almost no concrete proof of demand or execution. From a design‑storytelling lens the customer pain is implied rather than demonstrated, and the product’s usability remains unvalidated.",
+      "scores": {
+        "quant_metrics": 3.2,
+        "customer_validation": 2,
+        "commercial_proof": 1.5,
+        "experiment_proof": 2.1,
+        "repeatability": 3
+      },
+      "pros": [
+        "Clear articulation of a Muslim‑friendly crowdfunding niche",
+        "Emphasis on trust, transparency, and Shariah compliance as design differentiators"
+      ],
+      "cons": [
+        "No named customers, pilots, LOIs, or user testimonials",
+        "Absence of revenue, paid contracts, or unit‑economic data"
+      ],
+      "next_steps": [
+        "Run a pilot with a specific NGO or community group and capture usage & satisfaction metrics",
+        "Secure at least one paid contract or LOI and disclose early revenue or fee data"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 38.8,
+      "recommendation": null,
+      "strongest_criterion": "confidence",
+      "weakest_criterion": "story_flow",
+      "judge_specific_take": "I look for founder‑level insight into the Muslim donor ecosystem and a vision for network effects; the current material shows only surface‑level understanding and needs a clearer articulation of that insight.",
+      "overall_reasoning": "The deck identifies a niche Muslim‑friendly crowdfunding need in Thailand but fails to convey a compelling, urgent problem or deep user insight, and the narrative is fragmented. Some credibility is gained from cited research and market numbers, yet the overall story is hard to follow.",
+      "scores": {
+        "pain_urgency": 4,
+        "customer_empathy": 4.2,
+        "story_flow": 3.2,
+        "confidence": 4.5,
+        "clarity": 3.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 37.7,
+      "recommendation": "no",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "confidence",
+      "judge_specific_take": "I am most concerned with the unsupported market sizing, the vague 7% fee revenue claim, and the complete absence of unit‑economics or proven transaction volume.",
+      "overall_reasoning": "The deck signals a socially‑focused niche but provides almost no concrete financial logic or traction, making the investment risk high from a financial‑model standpoint.",
+      "scores": {
+        "pain_urgency": 4.5,
+        "customer_empathy": 3.8,
+        "story_flow": 4,
+        "confidence": 3,
+        "clarity": 3.5
+      },
+      "pros": [
+        "Identifies a clear Muslim‑friendly market niche",
+        "Mentions a simple fee‑based revenue model (7% of donations)"
+      ],
+      "cons": [
+        "Market size estimates are not substantiated",
+        "No evidence of existing users, donation volume, or traction",
+        "Financial projections are vague and lack unit‑economics"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model showing unit economics, break‑even analysis, and cash‑flow forecasts",
+        "Show verifiable traction metrics such as number of donors, total donations processed, and growth trends"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 29.1,
+      "recommendation": "no",
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "clarity",
+      "judge_specific_take": "As a technical diligence partner I look for concrete architecture, security, and sharia‑compliance mechanisms; the evidence provides none, raising doubts about execution risk.",
+      "overall_reasoning": "The deck hints at a real need for a Muslim‑friendly crowdfunding platform but fails to articulate the problem, user pain, or technical solution with any rigor. Narrative is fragmented, making it hard to gauge feasibility or team capability.",
+      "scores": {
+        "pain_urgency": 3.5,
+        "customer_empathy": 3,
+        "story_flow": 2.5,
+        "confidence": 3,
+        "clarity": 2.5
+      },
+      "pros": [
+        "Identifies a niche market (Muslim donors in Thailand) with estimated sizable donation volume.",
+        "Emphasizes trust, transparency, and sharia compliance as differentiators."
+      ],
+      "cons": [
+        "Narrative is incoherent; key problem statement and user journey are missing.",
+        "No technical details, roadmap, or evidence of the platform’s ability to deliver the claimed trust and open‑data features."
+      ],
+      "next_steps": [
+        "Request a detailed technical architecture diagram, including security, data handling, and sharia‑compliance verification processes.",
+        "Ask for a prototype or MVP demo and metrics on early user adoption or pilot results."
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "narrative_emotion",
+      "rubric_name": "Narrative & Emotion",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 27.9,
+      "recommendation": null,
+      "strongest_criterion": "pain_urgency",
+      "weakest_criterion": "story_flow",
+      "judge_specific_take": "As a design‑focused operator I look for a vivid user story and a clean, intuitive product narrative; this pitch provides none, making it hard to assess usability or experience.",
+      "overall_reasoning": "The deck hints at a socially‑impactful niche but reads like a disorganized list of buzzwords, offering little emotional pull or clear problem definition. It fails to show deep understanding of the Muslim donor’s journey or how the platform will deliver trust in practice.",
+      "scores": {
+        "pain_urgency": 3.2,
+        "customer_empathy": 2.8,
+        "story_flow": 2.4,
+        "confidence": 3,
+        "clarity": 2.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_EARLY_VISION",
+      "judge_name": "Early-Stage Vision Investor",
+      "judge_title": "Seed Investor",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 26.8,
+      "recommendation": "borderline",
+      "strongest_criterion": "defensibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "As a visionary early‑stage investor I’m willing to bet on differentiated insight, but I need to see founder‑market fit translated into a concrete launch plan before committing.",
+      "overall_reasoning": "The pitch paints a compelling niche vision but provides almost no concrete execution detail, making the risk profile high. While the sharia‑compliant angle offers a modest moat, the team has not demonstrated a clear go‑to‑market or milestone roadmap.",
+      "scores": {
+        "gtm": 2.5,
+        "milestones": 2,
+        "feasibility": 3,
+        "risk_mitigation": 2.5,
+        "defensibility": 3.5
+      },
+      "pros": [
+        "Clear niche focus on Muslim‑friendly crowdfunding in Thailand",
+        "Emphasis on trust, transparency, and sharia compliance as differentiators"
+      ],
+      "cons": [
+        "Vague GTM strategy and acquisition channels",
+        "No defined milestones or fund‑use roadmap",
+        "Limited evidence of technical or regulatory feasibility"
+      ],
+      "next_steps": [
+        "Ask the founders for a detailed GTM plan with channel partners and acquisition cost assumptions",
+        "Request a milestone timeline showing product MVP, pilot launches, and fund allocation"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_FINANCIAL_RISK",
+      "judge_name": "Financial Risk Reviewer",
+      "judge_title": "Investment Committee Member",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 21.8,
+      "recommendation": "no",
+      "strongest_criterion": "defensibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "As a risk‑averse reviewer, I focus on clear, data‑backed monetization and defensible unit economics; this pitch fails to provide any of that.",
+      "overall_reasoning": "The evidence is a collection of buzzwords with no concrete execution plan, financial logic, or traction. Monetization and unit economics are undefined, and market sizing lacks credible sources.",
+      "scores": {
+        "gtm": 2,
+        "milestones": 1.5,
+        "feasibility": 2.5,
+        "risk_mitigation": 2,
+        "defensibility": 3
+      },
+      "pros": [
+        "Unique Muslim‑friendly positioning in a niche crowdfunding market",
+        "Emphasis on trust, transparency, and Sharia compliance as potential differentiators"
+      ],
+      "cons": [
+        "No clear go‑to‑market strategy or acquisition channels",
+        "Absence of a detailed financial model, pricing, or unit economics"
+      ],
+      "next_steps": [
+        "Provide a detailed financial model with revenue streams, fee structure, and unit economics",
+        "Submit a concrete GTM roadmap with milestones, timelines, and risk mitigation plans"
+      ],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_TECHNICAL_DILIGENCE",
+      "judge_name": "Technical Diligence Partner",
+      "judge_title": "Technical Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 33,
+      "recommendation": null,
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "milestones",
+      "judge_specific_take": "I focus on whether the platform’s architecture, data handling, scalability, and compliance can be built and defended; the pitch lacks any such technical blueprint or R&D roadmap.",
+      "overall_reasoning": "The team identifies a clear social niche but provides almost no technical or execution detail, making the plan high‑risk from a technical standpoint.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 2.5,
+        "feasibility": 4,
+        "risk_mitigation": 3,
+        "defensibility": 3.5
+      },
+      "pros": [],
+      "cons": [],
+      "next_steps": [],
+      "error": null
+    },
+    {
+      "pair_id": "C2-07",
+      "team_name": "Digital4Peace",
+      "a8_narrative": "evidence-led",
+      "rubric_id": "risk_execution",
+      "rubric_name": "Risk & Execution",
+      "judge_id": "LIVE_DESIGN_STORY",
+      "judge_name": "Design Story Operator",
+      "judge_title": "Operating Partner",
+      "model": "openai/gpt-oss-120b",
+      "overall_score": 35.5,
+      "recommendation": "borderline",
+      "strongest_criterion": "feasibility",
+      "weakest_criterion": "risk_mitigation",
+      "judge_specific_take": "As a Design Story Operator I value clear user‑centric narratives; the current narrative is cluttered and the user experience flow is undefined, which hurts confidence in execution.",
+      "overall_reasoning": "The pitch tells a compelling social story but provides scant concrete detail on how the platform will be built, launched, and scaled. Execution plans feel vague, making it hard to gauge risk or defensibility.",
+      "scores": {
+        "gtm": 3.5,
+        "milestones": 4,
+        "feasibility": 5,
+        "risk_mitigation": 2.5,
+        "defensibility": 3
+      },
+      "pros": [
+        "Strong social mission targeting an underserved Muslim donor segment",
+        "Emphasis on trust, transparency, and Shariah compliance resonates with the target audience"
+      ],
+      "cons": [
+        "No concrete go‑to‑market strategy or acquisition channels outlined",
+        "Risk mitigation is absent; regulatory and compliance challenges are not addressed"
+      ],
+      "next_steps": [
+        "Create a detailed GTM plan with channel partners, acquisition funnels, and launch timeline",
+        "Map out key milestones, funding allocation, and a risk register with mitigation actions"
+      ],
+      "error": null
+    }
+  ]
+}

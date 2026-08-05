@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15726,
+  "pair_key": "f79f7bf3325e0e64",
+  "analysis": {
+    "overall_change_summary": "From A5 to A8, the deck became more detailed and strategically focused, increasing in word count from 595 to 850 words while reducing page count from 10 to 9. The problem framing shifted from an 'energy price crisis' costing ฿10 Bn to 'over 10% electricity energy loss' costing $40 Bn annually. Key additions include dedicated sections for Customer and Competition, which were previously empty. The Traction section was completely revised, moving from a specific case study to a go-to-market strategy. The Financials/Ask section evolved from a revenue and expansion plan to a detailed fundraising strategy with specific milestones and funding sources.",
+    "sections_added": [
+      "customer",
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from focusing on an 'energy price crisis' and ฿10 Bn annual cost to 'over 10% electricity energy loss' costing businesses more than $40 Bn annually, while retaining the core issue of kVAR current.",
+      "solution": "The solution description remained largely consistent, with a minor addition of 'generating saving current' in A8, maintaining the core message of a Smart Energy Platform reducing KVAR current to 1%.",
+      "customer": "This section was empty in A5 and was significantly developed in A8 to specifically define target customers as industrial/business entities paying over ฿1M per month in electricity bills and experiencing 5-30% higher bills due to KVAR current.",
+      "market": "The market size figures (TAM ฿40 Bn, SAM ฿10 Bn, SOM ฿1 Bn) remained unchanged. However, the target customer description was refined from 'customers who can save more than ฿1 M per year' to 'industrial and business sectors with high electricity consumption'.",
+      "business_model": "The core 'Energy Saving as a Service' model, zero-cost investment, profit sharing, and maintenance services remained. A8 removed the specific mention of sales channels (energy consultants, LinkedIn Sales Navigator) that were present in A5.",
+      "traction": "This section underwent a major change. A5 presented a specific reference case with ACK Hydro Farm and its savings. A8 completely replaced this with an outline of the go-to-market strategy, detailing awareness, consideration, and conversion channels.",
+      "competition": "This section was empty in A5 and was fully developed in A8 to address existing solutions like Cap banks, highlighting their limitations and positioning the smart energy service as unique with no direct competitive players.",
+      "team": "A minor change occurred in the team section, with Kittisak Junpech's affiliation updated from 'Energy of Thing Company Limited' to 'Advance Energy Saving Co., Ltd.' in A8.",
+      "financials_ask": "The financial ask shifted from a revenue and expansion plan (฿50 M revenue, 25-person team, new services) in A5 to a specific fundraising strategy in A8, targeting milestones ($100M beachhead or $50M revenue), outlining use of funds (new factory, service team), and identifying potential funding sources (partners, VCs, NIA projects)."
+    },
+    "visual_change_summary": "A8 introduced a data table and an infographic, both absent in A5. It also increased the number of photos from 4 to 6 and decorative photos from 1 to 2, along with an increase in text box cards from 2 to 4. Conversely, the number of charts/graphs decreased significantly from 3 in A5 to 1 in A8. The count of screenshots and diagram flows remained consistent, while visual-heavy pages stayed at 7 and text-heavy pages decreased from 2 to 1.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in problem framing and associated financial figures (฿10 Bn vs $40 Bn).",
+      "Complete change in the 'Traction' section from a case study to a go-to-market strategy.",
+      "Strategic shift in 'Financials/Ask' from revenue goals to a detailed fundraising strategy.",
+      "Change in team member's company affiliation."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:38.270Z"
+}

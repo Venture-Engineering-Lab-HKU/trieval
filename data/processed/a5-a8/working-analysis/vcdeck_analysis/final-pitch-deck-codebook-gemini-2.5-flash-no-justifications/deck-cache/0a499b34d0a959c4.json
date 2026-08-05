@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25797,
+  "deck": {
+    "key": "0a499b34d0a959c4",
+    "cohort": "4",
+    "team_id": "26",
+    "team_name": "Kaona application",
+    "version": "A8",
+    "file_title": "A8_026_application kaona team_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_026_application_kaona_team_103123_1fm7ahwqnyudzwibtyaihbgnuujkkjvzm.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "KAONA CHAROENRUNGRUANG LIMITED PARTNERSHIP",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Kaona Application Team presents Whisper, an AI-powered search platform designed to replace current search systems. It addresses the problem of e-commerce businesses losing revenue due to traditional search limitations by offering personalized product and service recommendations based on user behavior. The platform targets both consumers and businesses across various sectors like e-commerce, travel, and events. The business model focuses on commissions and aims for rapid market penetration and global expansion, supported by strong AI performance metrics and a clear fundraising strategy.",
+    "section_summaries": {
+      "problem": "Traditional search technologies cause e-commerce businesses to lose revenue and customers, as they fail to analyze user behavior and meet diverse needs. A Statista survey indicates 70% of the world's population does not buy online, leading to significant missed revenue opportunities for companies like Amazon.",
+      "solution": "Whisper is an AI-powered search platform that provides accurate, fast, and personalized product and service recommendations based on individual behavior and purchase history. It offers features like product selection, ticket booking, hotel booking, and product purchase, with a character-based recommendation system for ease of use.",
+      "customer": "The platform targets consumers seeking quick and easy product/service discovery and businesses (e-commerce, hotel booking, airlines, event tickets, large product companies). Key business customers include major e-commerce platforms like Shopee and Lazada in Thailand.",
+      "market": "The AI-powered search application market is projected to reach $1.5 trillion by 2028. The global e-commerce market is $6.4 trillion USD, with Thailand's market at $2.5 trillion baht. The company aims to penetrate beachhead markets through partnerships with KBank, True Digital Park, Konvy.com, and TARAD.com.",
+      "business_model": "The business model involves a plug-in system connecting to various e-commerce platforms. The roadmap includes building brand awareness, testing platforms, partnering with e-commerce brands in Thailand and ASEAN, and expanding globally by 2026.",
+      "traction": "AI evaluation shows Whisper significantly outperforms general AI chatbots in search performance (80% vs 50%), recommendation ability (90% vs 40%), search speed (80% vs 60%), and engagement (90% vs 70%). The team has participated in the KATALYST project with KBank and True Startup.",
+      "competition": "While many AI companies exist, Whisper differentiates itself by being the first to use AI for product recommendations based on behavior, unlike other chatbots that primarily focus on conversation. Traditional search platforms are unable to meet current user needs.",
+      "team": "The team consists of Danai Kayai (Programmer), Sadayut Maikami (CEO), and Patthanan Sukman (General Coordinator), bringing expertise in software engineering, system design, UX/UI, web app development, and legal documentation.",
+      "financials_ask": "The income model includes product commission (10-20% of profits), commission for selling products (10%), and commission for ads (5%). The fundraising strategy involves presenting the business plan, building brand awareness, establishing partnerships with leading brands like True and KBank, and offering free trials to accelerate growth, with a goal of 100 million income in 2024."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 18,
+      "photo_count": 7,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck features numerous app UI screenshots demonstrating the Whisper platform's functionality, including product browsing, character selection, and chat interactions. Several flow diagrams illustrate the platform's integration with various e-commerce partners and its business model. Charts include pie charts for market share and AI evaluation, and a bar chart for market size. Team headshots are provided, and one decorative photo of hands holding a heart is used.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Screenshots include multiple phone UI images across several pages. Photos include substantive product interaction shots and team headshots, with one decorative image. Text box cards are counted for distinct, bounded content blocks."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:47.427Z"
+}

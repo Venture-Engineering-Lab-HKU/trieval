@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 246741,
+  "deck": {
+    "key": "66042282fad8dd70",
+    "cohort": "4",
+    "team_id": "21",
+    "team_name": "HEKA (ThaiFit)",
+    "version": "A8",
+    "file_title": "A8_021_HEKA.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_021_heka_1nvrpbcrp3dyt687zummrrb7xgzr51ima.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HEKA",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 108,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email forwarding a link to a team's pitching video for assignment 8. The email is from Sukthawee Suwannachairop of Thai.fit and is addressed to Warunya M. It includes a Vimeo link and a password for accessing the video. No actual pitch deck content is present in this document.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "unknown",
+        "primary_layout": "text_only",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 108,
+        "text_density": "medium",
+        "visual_density": "low",
+        "confidence": "high",
+        "visible_text_excerpt": "From: Warunya M - warunya2206 at gmail.com To: Nate Nutchanon Subject: Fwd: assignment 8 pitching video from HEKA moment team Date: Tuesday, 31 October, 2023 18:06:14 Forwarded message From: Sukthawee Suwannachairop <sukthawee@thai.fit> Date: Fri, Oct 27, 2023 at 2:50 PM Subject: assignment 8 pitching video from HEKA moment team To: <warunya2206@gmail.com> Dear Prong, Please find below a link to our team's pitching video as part of the assignment 8 submission. https://vimeo.com/878323453?share=copy password: toasia Best regards Sukthawee",
+        "page_text_summary": "This page is an email forwarding a Vimeo link and password for a team's assignment 8 pitching video.",
+        "key_claims": [],
+        "evidence": "Email content with link and password.",
+        "ambiguity_note": ""
+      }
+    ],
+    "confidence": "low",
+    "manual_review_flags": [
+      "Document is an email, not a pitch deck."
+    ],
+    "counting_notes": "Counts reflect email content, not pitch deck content."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:26:26.710Z"
+}

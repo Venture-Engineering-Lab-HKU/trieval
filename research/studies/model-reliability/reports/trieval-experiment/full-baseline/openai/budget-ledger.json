@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "openai": {
+      "spent_usd": 0.829633,
+      "calls": 63,
+      "input_tokens": 180744,
+      "output_tokens": 25184
+    }
+  },
+  "updated_at": "2026-07-25T18:32:28.716Z"
+}

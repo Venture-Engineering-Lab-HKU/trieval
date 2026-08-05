@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "edce9d90eceea446",
+  "cohort": "3",
+  "team_id": "30",
+  "team_name": "LEET CARBON",
+  "a5_file_title": "LEET_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_030_LEETCARBON_231022.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/leet_2022katalyst-w5_1cxe9plp9hhfuwi7ptc0gskvwggswfdvo.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_030_leetcarbon_231022_1egs-bmcr5ti2e3fygdfh2saw2gwdzikg.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "LEET CARBON",
+    "a8_observed_company": "LEET CARBON",
+    "filename_signal": "Both filenames contain 'LEET' or 'LEETCARBON', and A8 filename matches the team_id.",
+    "preview_signal": "Both previews display 'LEET' logo, 'LEET CARBON' as the company name, identical contact information (website and email), and an identical 'Problem/Challenges' slide.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:20:55.242Z"
+}

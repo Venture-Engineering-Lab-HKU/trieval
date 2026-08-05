@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18378,
+  "pair_key": "70c7ba7c2364b410",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for Jaifull by NEXEP Health Solutions is an expanded and more detailed version of A5, increasing from 33 to 41 pages and 4500 to 4800 words, while maintaining high readability. A8 introduces a clear funding ask of $100K for seed funding and specific revenue targets of $200-250K by 2026, which were absent in A5. It also refines the company's differentiation by highlighting data-driven insights, community engagement, and a combined proactive and primary mental care approach. The core offering of mental health solutions for organizations, leveraging NLP and LineOA, remains consistent.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement provides more specific impacts of mental illness on corporate employees, detailing burnout, lost workdays, high turnover, and emotional disorders, whereas A5 focused more broadly on productivity, happiness, and costs.",
+      "solution": "A8 expands the solution offering to include 'mental health talks and workshops' and emphasizes 'in-depth assessments' and support from a 'dedicated team,' building upon A5's core services of assessments, online listening, consultations, and NLP coaching.",
+      "customer": "A8 refines the customer description by specifying target B2B segments like tech startups, consulting firms, social enterprises, and FMCG companies, and explicitly links HR decision-makers to employee well-being and talent retention, compared to A5's broader 'HR and C-level decision makers within organizations.'",
+      "market": "A8 adds specific market capture goals, aiming for '2 B2B customers per month at THB 50,000 per deal,' and removes the detailed list of 'beachhead market' industries present in A5, while retaining the overall market size projection.",
+      "business_model": "A8 provides more granular pricing details for individual services, such as '$20/person for assessments' and '$1,000-1,600 per session for talks/workshops,' along with 'monthly access fees,' moving beyond A5's general monthly/project rates for B2B, B2B2C, and B2G. It also removes the specific go-to-market strategies listed in A5.",
+      "traction": "A8 lists a different, shorter set of B2B early adopters (KTC, Jenosize, Thai Optical) and explicitly connects their acquisition to addressing specific pain points like employee stress and high turnover, whereas A5 presented a longer list of early adopters and mentioned LinkedIn poll data.",
+      "competition": "This section was added in A8, outlining the low-medium barrier to entry in the market, the presence of various competitors, and Jaifull's differentiation through a unique combination of proactive and primary mental care, including NLP and counseling psychology services.",
+      "team": "The team section in A8 shows slight adjustments in co-founder titles, such as 'Deputy CEO' to 'CEO' and 'Product & marketing Team Lead' to 'Head of Marketing.' Notably, Chanchai Apinwatsakulchai's role evolved from 'Advisor & Technology Team Lead' in A5 to 'Head of IT/Co-founder' in A8, indicating a more central operational role.",
+      "financials_ask": "This section was added in A8, detailing a request for '$100K for a Seed/Pre-Series A round' to finance 24 months of operations, with specific quarterly targets and an annual revenue projection of '$200-250K by 2026.'"
+    },
+    "visual_change_summary": "The A8 deck features a substantial increase in visual content compared to A5. Data tables increased from 0 to 5, comparison matrices from 0 to 1, screenshots from 10 to 14, photos from 12 to 20, infographics from 2 to 30, and text box cards from 3 to 58. While chart/graph count slightly decreased, the overall visual density led to a significant rise in visual-heavy pages (10 to 24) and text-heavy pages (5 to 17), indicating a much more visually rich and structured presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Addition of dedicated 'competition' section",
+      "Addition of 'financials_ask' section with specific funding request and financial projections",
+      "Significant increase in visual elements, particularly infographics and text box cards",
+      "Refinement of traction partners and their associated pain points"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:15.546Z"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "16c8b4a319930dd9",
+  "cohort": "3",
+  "team_id": "35",
+  "team_name": "Oho Chat",
+  "a5_file_title": "Oho_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_035_OhoChat_231065.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/oho_2022katalyst-w5_1neqtwui8xmqcaboaqjrw2o1ncsexa_kd.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_035_ohochat_231065_1usbzes-d9i2-9cefusda48cwvfgxp9p.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "Oho Chat",
+    "a8_observed_company": "Oho Chat",
+    "filename_signal": "Both filenames contain 'Oho' or 'OhoChat'.",
+    "preview_signal": "The logo 'Oho .chat' is present on multiple pages in both previews. The product description 'Omnichannel chat platform for all-in-one Customer Experience' and slogan 'We make customer experience easy' are identical. A5 page 2 and A8 page 1 are identical.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:21:20.404Z"
+}

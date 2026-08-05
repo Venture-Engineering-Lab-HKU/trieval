@@ -1,0 +1,3213 @@
+{
+  "experimentId": "5751530b-fd84-4229-9d03-472a26fc8b29",
+  "experimentName": "AI blind 5-pair concurrency-20 run",
+  "status": "completed",
+  "profileName": "Blind A5/A8 Pitch Deck Review",
+  "profileVersion": 1,
+  "engine": "Codex",
+  "model": "gpt-5.6-terra",
+  "evaluationMode": "detailed",
+  "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+  "protocolKind": "blind-a5-a8",
+  "selectedDimensions": [
+    {
+      "dimensionId": "informational",
+      "name": "Informational",
+      "weight": 1.0,
+      "subcriteria": []
+    },
+    {
+      "dimensionId": "logical",
+      "name": "Logical",
+      "weight": 1.0,
+      "subcriteria": []
+    },
+    {
+      "dimensionId": "presentational",
+      "name": "Presentational",
+      "weight": 1.0,
+      "subcriteria": []
+    },
+    {
+      "dimensionId": "overall",
+      "name": "Overall",
+      "weight": 1.0,
+      "subcriteria": []
+    }
+  ],
+  "selectedJudges": [
+    "Neutral Blind Reviewer — Independent pitch deck evaluator"
+  ],
+  "repetitions": 1,
+  "requestedOutputFields": [
+    "score",
+    "evidence",
+    "reasoning"
+  ],
+  "completedTasks": 45,
+  "failedTasks": 0,
+  "createdAt": "2026-08-02T20:28:53.436044+00:00",
+  "completedAt": "2026-08-02T20:34:06.624197+00:00",
+  "tasks": [
+    {
+      "taskId": "0abff645-a53f-47d0-99f2-d54ce90970f2",
+      "documentId": "2e660842-a954-4ad0-9f61-506e64ce612b",
+      "documentName": "P029-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a clear ordered arc: executive summary, three core problems and supporting survey, current alternatives, WISE Space solution, market size and trends, competitors, parent and tutor beachheads, monetization, go-to-market, fundraising approach, and team. The market-sizing figures are internally coherent with a 10% commission assumption: 9,000,000 students at $2,000 yields $1.8B, with the narrower segments yielding $919M and $30M.",
+            "reasoning": "The narrative is broadly followable and links the stated student/tutor pain points to an integrated marketplace and then to target users, revenue, and acquisition tactics. However, several links remain underdeveloped: the solution does not explicitly address every tutor-reach problem in the solution diagram, competitive positioning is mostly a logo list, and the fundraising slide supplies channels rather than a concrete raise, use of funds, or concluding investment ask. These gaps keep the reasoning from being tight end-to-end.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "2e660842-a954-4ad0-9f61-506e64ce612b",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16172,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-582f-7893-a337-28c24331a063",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33138,
+            "outputTokens": 445,
+            "reasoningOutputTokens": 167,
+            "totalTokens": 33583
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33138,
+            "outputTokens": 445,
+            "reasoningOutputTokens": 167,
+            "totalTokens": 33583
+          }
+        },
+        "turnId": "019fc42a-5a5e-73b3-bb9e-edbee6bba990"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "5cc0bd8c-e3db-400b-a6c8-c05ed21408df",
+      "documentId": "2e660842-a954-4ad0-9f61-506e64ce612b",
+      "documentName": "P029-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "The deck specifies the K–12 platform and feature set (slides 1 and 5), presents interview/survey results from 15 tutors and 35 parents (slide 3), gives a sourced TAM/SAM/SOM calculation of $1,800M/$919M/$30M (slide 6), identifies competitors and market-trend sources (slides 7–8), defines parent and tutor beachheads (slides 9–10), states a 10% transaction commission plus advertising fees (slide 11), outlines acquisition tactics and product benefits (slides 12–13), and lists three team members with relevant backgrounds (slide 15).",
+            "reasoning": "Information coverage is functional across problem, solution, market, customer, model, go-to-market, fundraising routes, and team. However, support and specificity are uneven: the survey methodology and implications are limited, competitive positioning is mostly a logo map, the business model lacks unit economics or operating assumptions, and there is no traction, product status, financial forecast, funding amount/use of funds, milestones, or implementation evidence. This fits adequate rather than comprehensive, well-supported information.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "2e660842-a954-4ad0-9f61-506e64ce612b",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16162,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-575d-7d13-899b-0b89a1d82cc2",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33137,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 50,
+            "totalTokens": 33496
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33137,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 50,
+            "totalTokens": 33496
+          }
+        },
+        "turnId": "019fc42a-59b6-7e40-bc01-d19e128ea70e"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "b8a88aaf-00ac-49b5-8039-470bbd7cacd6",
+      "documentId": "2e660842-a954-4ad0-9f61-506e64ce612b",
+      "documentName": "P029-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The 15 slides use a broadly consistent large black-title treatment, light workspace-photo headers, and generally readable layouts. Several visual slides communicate clearly, including the core-problems comparison, market-size circles, and product/GTM icon grids. However, polish is uneven: the executive summary is text-dense; some charts and labels are small; the player/map slide is visually crowded; repeated speech-bubble persona slides are busy; and there are visible wording/typographic issues such as “WISE Space□s Solution,” “Fund Raising Stratigy,” and inconsistent capitalization/phrasing.",
+            "reasoning": "The deck is functional and mostly readable at slide level, with recognizable hierarchy and a coherent use of icons, photos, and color. It does not reach a polished professional standard because of pervasive language errors, inconsistent visual refinement, crowded information on several slides, and a few conspicuous formatting defects. This supports an adequate rather than strong presentational score.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "2e660842-a954-4ad0-9f61-506e64ce612b",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13793,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5760-7721-ad24-cf3cc94d2883",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33146,
+            "outputTokens": 326,
+            "reasoningOutputTokens": 58,
+            "totalTokens": 33472
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33146,
+            "outputTokens": 326,
+            "reasoningOutputTokens": 58,
+            "totalTokens": 33472
+          }
+        },
+        "turnId": "019fc42a-59fb-7c11-8c00-6f9dadfd01c9"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "df844c15-94ec-46e6-bb1d-72ffce37d584",
+      "documentId": "2e660842-a954-4ad0-9f61-506e64ce612b",
+      "documentName": "P029-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a coherent K–12 learning marketplace concept, identifies student/tutor pain points, includes a 50-person survey, TAM/SAM/SOM estimates, target personas, a 10% commission plus advertising model, acquisition tactics, and a team slide. However, it provides no product demonstration, traction or pilot results, operating metrics, financial projections, funding amount/use of proceeds, or defensible differentiation versus the named local and global players.",
+            "reasoning": "The investment case is understandable and visually sequenced from problem through solution, market, model, go-to-market, and team. It remains only partially persuasive: the two-sided marketplace faces clear execution and competition risks that are not resolved with evidence, and several central claims rely on small or weakly contextualized data. The absence of validation, economics, and a concrete fundraising ask leaves important investor questions unanswered.",
+            "score": 3,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "2e660842-a954-4ad0-9f61-506e64ce612b",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 3,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 12899,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-577e-7861-97f3-2d035a64984d",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33138,
+            "outputTokens": 296,
+            "reasoningOutputTokens": 44,
+            "totalTokens": 33434
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33138,
+            "outputTokens": 296,
+            "reasoningOutputTokens": 44,
+            "totalTokens": 33434
+          }
+        },
+        "turnId": "019fc42a-59fe-70f2-a843-e21e61e7e086"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "f082d4d0-59e5-4c81-9cc0-57fab491efc6",
+      "documentId": "2e660842-a954-4ad0-9f61-506e64ce612b",
+      "documentName": "P029-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "confidence_1to5": 3,
+        "confidence_label": "Moderate",
+        "evidence_x": "Deck X shows a more market-validated marketplace focus: it adds 15 tutor and 35 parent interviews, separates parent and tutor beachheads, grounds TAM/SAM/SOM in local student/course assumptions, maps competitors, and gives two-sided acquisition incentives.",
+        "evidence_y": "Deck Y presents an earlier, broader platform concept with a prototype preview, B2B/B2C subscription and marketplace models, growth projection, roadmap, and package table, but its target and market sizing are less locally specific and it lacks the later-looking customer-research evidence.",
+        "guessed_a5_deck_slot": "Y",
+        "guessed_a8_deck_slot": "X",
+        "pair_id": "P029",
+        "rationale": "X appears to refine Y's broad all-in-one learning-platform concept into a more specific tutor-parent marketplace, supported by direct customer research and clearer localized go-to-market logic. Y retains more speculative planning artifacts, including prototype/roadmap material and multiple monetization paths."
+      },
+      "engineMetadata": {
+        "blindSlot": null,
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 18999,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "none",
+        "secondaryRenderedPageCount": 14,
+        "secondaryTextTruncated": false,
+        "taskKind": "classification",
+        "textTruncated": false,
+        "threadId": "019fc42d-0657-7ac1-8c96-8c1ac98be7a6",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 47493,
+            "outputTokens": 377,
+            "reasoningOutputTokens": 153,
+            "totalTokens": 47870
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 47493,
+            "outputTokens": 377,
+            "reasoningOutputTokens": 153,
+            "totalTokens": 47870
+          }
+        },
+        "turnId": "019fc42d-0719-7c62-8c55-b6305b1d0957"
+      },
+      "taskKind": "classification",
+      "phase": 2,
+      "pairId": "P029",
+      "blindSlot": null
+    },
+    {
+      "taskId": "2b20b6a8-96dd-456e-8599-4b6a45f80dcb",
+      "documentId": "431f3f28-a609-407c-aea1-d82dc6dde580",
+      "documentName": "P029-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slides 2–6 describe the education problem, platform scope, prototype status, and specific product features. Slides 7–8 identify a Grade 9/12 Thai student beachhead and present TAM/SAM/SOM figures ($2,468.5M/$245.3M/$6.9M) with a cited market-growth source. Slides 9–10 outline B2B/B2C marketing and subscription/marketplace revenue models; slide 14 specifies B2B package feature tiers. Slides 11–12 provide growth targets, geographic expansion milestones, and a dated roadmap. Slide 13 identifies two founders with relevant qualifications.",
+            "reasoning": "The deck covers most core informational categories—problem, solution, target customer, market, go-to-market, revenue model, projections, roadmap, and team—with several concrete figures and product/package details. However, the support remains limited: there is no demonstrated customer traction, pilot results, usage or revenue evidence; pricing beyond a minimum annual charge is not fully specified; market sizing methodology is unclear; and the financial projection lacks assumptions, costs, unit economics, or funding requirements. This is functional and reasonably complete but has important diligence-level gaps.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "431f3f28-a609-407c-aea1-d82dc6dde580",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 15805,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 14,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5d0f-70d0-937e-e060e663f298",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30359,
+            "outputTokens": 316,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 30675
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30359,
+            "outputTokens": 316,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 30675
+          }
+        },
+        "turnId": "019fc42a-5f09-7080-9fde-9608af01d2da"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "4760160c-d4ba-4250-967c-24b3480fa07d",
+      "documentId": "431f3f28-a609-407c-aea1-d82dc6dde580",
+      "documentName": "P029-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a recognizable arc from executive summary and education problems (pages 2–4), to solution and product benefits (pages 5–6), target customer and market (pages 7–8), go-to-market and business models (pages 9–10), then growth plan and roadmap (pages 11–12). The subscription-package detail on page 14 supports the B2B model introduced on page 10.",
+            "reasoning": "The narrative is followable and the main claims are generally connected: fragmented learning tools lead to a consolidated platform, aimed initially at Grade 9 and 12 students, with B2B/B2C monetization and geographic expansion. However, the reasoning remains uneven: the problem statements are broad and are not explicitly tied feature-by-feature to the solution; the market-size figures are not clearly reconciled to the beachhead or revenue projection; and the final ordering weakens closure, with the team slide followed by an unintegrated pricing/package table rather than a conclusion or ask. The dated 2021 roadmap also sits awkwardly alongside 2022–2026 projections without explaining current status.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "431f3f28-a609-407c-aea1-d82dc6dde580",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 19089,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 14,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5d28-7003-b113-bbdc1b2fd20b",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30350,
+            "outputTokens": 399,
+            "reasoningOutputTokens": 94,
+            "totalTokens": 30749
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30350,
+            "outputTokens": 399,
+            "reasoningOutputTokens": 94,
+            "totalTokens": 30749
+          }
+        },
+        "turnId": "019fc42a-5fc2-7610-94a2-81190071365f"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "744fb861-182d-49f7-a572-bad40f525fe6",
+      "documentId": "431f3f28-a609-407c-aea1-d82dc6dde580",
+      "documentName": "P029-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck uses a consistent title treatment, large bold typography, light education-themed header imagery, and generally clean white space. Several slides communicate clearly through simple layouts, including the feature grid (page 6), marketing funnel (page 9), roadmap (page 12), and subscription comparison table (page 14). However, presentation quality is uneven: page 4 is visually busy with many intersecting connector lines, page 8 combines mismatched chart styles and small source text, page 13 is crowded and has uneven text alignment, and page 12 clips the rightmost launch box at the page edge. Some pages are text-heavy or use awkward phrasing, particularly the executive summary.",
+            "reasoning": "Readable and functional overall, with coherent sequencing and mostly legible layouts, but not consistently polished. Visual hierarchy and slide construction vary substantially, with clutter, alignment/cropping issues, and inconsistent visual refinement preventing a higher score.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "431f3f28-a609-407c-aea1-d82dc6dde580",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 19859,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 14,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5d0c-7090-bc42-47960902e23f",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30352,
+            "outputTokens": 262,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 30614
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30352,
+            "outputTokens": 262,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 30614
+          }
+        },
+        "turnId": "019fc42a-5fa9-7f70-8ac2-7136e39ea342"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "7584789d-761e-4017-9ed0-08a12880e49b",
+      "documentId": "431f3f28-a609-407c-aea1-d82dc6dde580",
+      "documentName": "P029-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a coherent education-platform concept, target student segment in five Thai provinces, feature set, market-size framing, subscription/marketplace models, go-to-market outline, roadmap, and two founders. Visual sequencing is generally clear, although several slides rely on generic claims and simple diagrams.",
+            "reasoning": "The investment case is understandable but only modestly persuasive. It lacks evidence of customer validation, product performance or accessible prototype detail, competitive differentiation, pricing beyond a minimum annual charge, unit economics, financial assumptions, traction, and a funding ask. Market and growth projections are presented without sufficient supporting logic, leaving important commercial risks unresolved.",
+            "score": 3,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "431f3f28-a609-407c-aea1-d82dc6dde580",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 3,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16674,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 14,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5d29-7061-a57d-e61570e61e17",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30352,
+            "outputTokens": 250,
+            "reasoningOutputTokens": 47,
+            "totalTokens": 30602
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 30352,
+            "outputTokens": 250,
+            "reasoningOutputTokens": 47,
+            "totalTokens": 30602
+          }
+        },
+        "turnId": "019fc42a-5f86-7b62-bf67-4d9bbda0279d"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P029",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "247ce29b-2cf3-4d3d-a614-6b515a37a42b",
+      "documentId": "4a30defd-d907-4667-b29d-da20a2f74df7",
+      "documentName": "P059-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "The deck specifies the product and database scale (slide 5: 100K+ B2B contacts, 8K+ decision-makers, 2,000+ Thai companies), tiered pricing and credits (slide 6), a defined 50–500 employee beachhead and target industries (slide 7), customer-logo traction (slide 8), market estimate and cited source (slide 10), competitor positioning (slide 11), a THB 2M-for-10% funding ask and intended uses (slide 12), a five-year revenue/installed-base plan (slide 13), and two founders’ relevant experience (slide 3).",
+            "reasoning": "Information coverage is functional across core pitch areas: problem, solution, pricing, market, competition, team, ask, and forecasts. However, several important claims are high-level or lightly supported: traction is presented as logos without customer counts, revenue, retention, or usage metrics; the market sizing and projected share lack methodology; the competitor comparison lacks feature-by-feature evidence; and the financial plan omits expense, cash-flow, unit-economics, and detailed use-of-funds assumptions. This meets the adequate anchor, with material evidentiary gaps remaining.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "4a30defd-d907-4667-b29d-da20a2f74df7",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16166,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-540a-75a1-95a3-0d6288459f47",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33172,
+            "outputTokens": 410,
+            "reasoningOutputTokens": 82,
+            "totalTokens": 33582
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33172,
+            "outputTokens": 410,
+            "reasoningOutputTokens": 82,
+            "totalTokens": 33582
+          }
+        },
+        "turnId": "019fc42a-5765-70c0-a4d9-a4f0118bf33f"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "2e97c413-bdf0-45a1-8a15-e81f282ddbbe",
+      "documentId": "4a30defd-d907-4667-b29d-da20a2f74df7",
+      "documentName": "P059-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "confidence_1to5": 4,
+        "confidence_label": "Confident",
+        "evidence_x": "X presents a cleaner, more polished 15-page narrative without the recording-overlay artifacts visible in Y. Its revised financial plan raises annual revenue and ARPU assumptions (3M to 60M THB; 30,000 THB ARR), adds a discrete funding ask, and refines expansion from enterprise entry to Asia.",
+        "evidence_y": "Y contains additional but less polished exploratory material (interview feedback, funnel, and detailed GTM slides), persistent “Pause (k)” artifacts, and earlier-looking projections (2.5M to 50M THB; 25,000 THB ARR) with a 10% share target and country-by-country expansion list.",
+        "guessed_a5_deck_slot": "Y",
+        "guessed_a8_deck_slot": "X",
+        "pair_id": "P059",
+        "rationale": "X appears to be the later condensed and polished iteration, with updated economics, fundraising framing, and a streamlined investor narrative; Y looks like the earlier, more expansive working presentation."
+      },
+      "engineMetadata": {
+        "blindSlot": null,
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 23970,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "none",
+        "secondaryRenderedPageCount": 16,
+        "secondaryTextTruncated": false,
+        "taskKind": "classification",
+        "textTruncated": false,
+        "threadId": "019fc42d-060e-76d2-8085-58702bd15cca",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 50917,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 127,
+            "totalTokens": 51276
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 50917,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 127,
+            "totalTokens": 51276
+          }
+        },
+        "turnId": "019fc42d-0699-7333-9777-38b2a9049f3b"
+      },
+      "taskKind": "classification",
+      "phase": 2,
+      "pairId": "P059",
+      "blindSlot": null
+    },
+    {
+      "taskId": "7217b712-f193-4568-a570-b72b2c1fa566",
+      "documentId": "4a30defd-d907-4667-b29d-da20a2f74df7",
+      "documentName": "P059-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck establishes a coherent Thailand-focused B2B lead-data product, shows a functioning platform screenshot, pricing tiers, a defined medium-sized-business beachhead, and named customer logos as 12-month traction. It specifies a THB 2M raise for 10% and presents a five-year revenue and installed-base plan. However, the traction slide supplies logos without customer counts, revenue, retention, or usage proof; market-share and revenue targets are asserted with limited supporting logic; and the competitive positioning and fund-use detail remain high level.",
+            "reasoning": "This is a functional and reasonably complete early-stage investment narrative: problem, solution, pricing, target market, traction, competition, team, ask, and plans are all present in a clear sequence. The founder's relevant sales experience and concrete product/database claims add credibility. Persuasiveness is materially constrained by weak substantiation of core claims, limited evidence for differentiation and defensibility, no demonstrated unit economics or financial performance, and a lightly supported path to the projected 8% market share and THB 60M revenue. Visual consistency is acceptable, though several slides are text-heavy or sparse and the pitch-video-link slide adds little standalone value.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "4a30defd-d907-4667-b29d-da20a2f74df7",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13997,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-540a-7043-98b0-6d21cf355efa",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33163,
+            "outputTokens": 316,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 33479
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33163,
+            "outputTokens": 316,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 33479
+          }
+        },
+        "turnId": "019fc42a-5790-7381-89b3-5ba6f9761eb7"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "a64bafc9-1182-49ee-b0b5-790f2e94edc3",
+      "documentId": "4a30defd-d907-4667-b29d-da20a2f74df7",
+      "documentName": "P059-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck uses a consistent red, white, and light-gray palette, repeated title styling, and clear slide numbering across the 15 pages. Several pages communicate cleanly through product imagery, customer logos, pricing cards, the competitor quadrant, and the funding boxes. However, page 2 is almost empty aside from a long raw link; pages 4, 7, 9, and 13 are text-dense; and some elements are small or visually rough, including the revenue-model screenshot and chart legend on page 10. Typography, spacing, capitalization, and language usage are inconsistent across slides.",
+            "reasoning": "Readable and functional overall, with a coherent visual theme and generally understandable sequencing. It falls short of a polished, highly concise presentation because density and hierarchy vary materially, some visual assets appear pasted rather than integrated, and copy/editing issues reduce professionalism.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "4a30defd-d907-4667-b29d-da20a2f74df7",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13135,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-540a-7200-9dba-8747fa255fab",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 33179,
+            "outputTokens": 279,
+            "reasoningOutputTokens": 26,
+            "totalTokens": 33458
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 33179,
+            "outputTokens": 279,
+            "reasoningOutputTokens": 26,
+            "totalTokens": 33458
+          }
+        },
+        "turnId": "019fc42a-5775-7ab1-9daf-8c76819d0980"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "df814725-8680-4aff-9cbc-94f09422614b",
+      "documentId": "4a30defd-d907-4667-b29d-da20a2f74df7",
+      "documentName": "P059-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a recognizable investment narrative: B2B sales/marketing problems (p.4), product and pricing (pp.5–6), target segment (p.7), traction (p.8), customer value (p.9), market and competitors (pp.10–11), then funding request and revenue plan (pp.12–13), ending with vision/mission (pp.14–15). The revenue plan is internally arithmetically aligned with the stated 30,000 THB annual revenue per user and installed-base targets. However, the team slide and a standalone pitching-video link precede the problem framing, and several core claims are asserted without a clear causal bridge—particularly from the market estimate and competitor positioning to the projected 8% share and 60M THB revenue. The final plan also labels the fifth-year outcome as 35% YoY growth despite earlier annual revenue steps being much larger.",
+            "reasoning": "Adequate: the sequence is followable and the central problem-to-solution-to-fundraising arc is present, but the rationale supporting market-share, growth, and investment-return conclusions is uneven and leaves material narrative gaps.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "4a30defd-d907-4667-b29d-da20a2f74df7",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16754,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 15,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5418-7852-bd5e-bb0661d6160e",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33163,
+            "outputTokens": 479,
+            "reasoningOutputTokens": 162,
+            "totalTokens": 33642
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 33163,
+            "outputTokens": 479,
+            "reasoningOutputTokens": 162,
+            "totalTokens": 33642
+          }
+        },
+        "turnId": "019fc42a-5784-7112-8a5a-389b7b5addd4"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "895ffa08-5f8a-4c63-956b-b0bff9cea738",
+      "documentId": "c650820a-06f7-431e-a7fd-3338c3918946",
+      "documentName": "P059-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a coherent Thailand-focused B2B contact-data platform: defined sales/marketing pains, a product interface, stated database scale (100K+ contacts, 8K+ decision-makers, 2,000+ companies), pricing tiers, target segments, go-to-market channels, a two-person team, and customer logos presented as 12-month traction. It also provides market and five-year revenue projections.",
+            "reasoning": "This is a functional investment case with a clear product, commercial model, target customer, and some traction signals. However, the case is not fully persuasive because customer-logo traction is not quantified, the market and data-quality/compliance claims are lightly substantiated, competitive differentiation is asserted rather than demonstrated, and the financial projections lack operating assumptions or historical performance. Most materially, there is no clear funding ask, use of funds, or investment terms beyond an unusual projected investor-contribution table.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c650820a-06f7-431e-a7fd-3338c3918946",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20000,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 16,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5dac-75a2-8874-bb1bbb7423be",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33750,
+            "outputTokens": 321,
+            "reasoningOutputTokens": 60,
+            "totalTokens": 34071
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33750,
+            "outputTokens": 321,
+            "reasoningOutputTokens": 60,
+            "totalTokens": 34071
+          }
+        },
+        "turnId": "019fc42a-60ae-7aa2-aa36-0459561e2bde"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "cb5db445-3952-44f7-968a-53d7eb11fc6b",
+      "documentId": "c650820a-06f7-431e-a7fd-3338c3918946",
+      "documentName": "P059-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slides 2, 4–7 define the B2B lead-generation problem, customer interview feedback, sales-funnel role, product interface, and stated database scale (100K+ contacts, 8K+ decision-makers, 2,000+ Thai companies). Slides 8–11 provide a Thailand market estimate, competitor positioning, target segments/channels, and concrete pricing tiers. Slides 12–15 show customer logos described as 12-month traction, product benefits, go-to-market channels, and a five-year revenue/installed-base plan. Slide 3 provides two-founder experience profiles.",
+            "reasoning": "The deck covers most core informational areas with meaningful specificity: problem, solution, market, competition, target customer, monetization, traction, team, go-to-market, and multi-year projections. However, support is uneven: interview methodology/sample size, traction metrics and customer relationship details, data-source/quality validation, unit economics and operating assumptions, funding requirement/use of funds, and detailed financial statements are absent. Market and competitor assertions are only lightly substantiated. This is stronger than merely functional but not comprehensive or well-supported enough for the top anchor.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c650820a-06f7-431e-a7fd-3338c3918946",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13701,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 16,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5da8-7a11-aa97-cd09605e6d6d",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33751,
+            "outputTokens": 310,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 34061
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33751,
+            "outputTokens": 310,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 34061
+          }
+        },
+        "turnId": "019fc42a-60e4-7882-be98-10e80ebadacc"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "db1841a0-0d7b-47c5-940a-fdddd3c7955d",
+      "documentId": "c650820a-06f7-431e-a7fd-3338c3918946",
+      "documentName": "P059-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck establishes a recognizable arc from the B2B lead-generation proposition and team, through sales/marketing pain points and interview feedback, to the sales funnel, product demonstration, market, competition, target segment, pricing, traction, go-to-market plan, projections, and mission. The 100/300/600/1,200/2,000 installed-base plan aligns arithmetically with the stated 25,000 THB average annual recurring revenue per user and the corresponding 2.5M–50M THB revenue plan.",
+            "reasoning": "The central claim—that a Thai B2B contact platform helps customers reach decision-makers and improve their pipeline—is carried consistently through the problem, solution, product, positioning, and commercial slides. However, the ordering is somewhat uneven: the team appears before the problem, traction appears after pricing rather than helping validate the earlier market and revenue claims, and several transitions are asserted rather than explicitly linked. The market-share target, competitive positioning, and projection therefore remain followable but not fully substantiated as one tight chain of reasoning.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c650820a-06f7-431e-a7fd-3338c3918946",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 22533,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 16,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5de2-77c0-9b7c-6d3c4607a83e",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 35783,
+            "outputTokens": 407,
+            "reasoningOutputTokens": 112,
+            "totalTokens": 36190
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 15104,
+            "inputTokens": 35783,
+            "outputTokens": 407,
+            "reasoningOutputTokens": 112,
+            "totalTokens": 36190
+          }
+        },
+        "turnId": "019fc42a-62fb-7872-bd06-8ea7e2e4256c"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "fadb2920-7c3e-488d-9689-5fe974eec570",
+      "documentId": "c650820a-06f7-431e-a7fd-3338c3918946",
+      "documentName": "P059-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The 16 pages use a generally consistent white, black, and red visual system, recurring title treatment, and legible large headings. Several pages communicate clearly through simple layouts or visuals, including the cover, solution screenshot, customer-logo page, and mission close. However, many pages are text-heavy tables or bullet lists (pages 4, 5, 10, 11, 13–15); the product screenshot is visually cluttered; and repeated visible “Pause (k)” controls and occasional layout artifacts reduce polish. The market pie chart and competitor matrix are readable but visually basic and unevenly annotated.",
+            "reasoning": "The deck is functional and mostly readable, with a coherent overall color palette and logical slide sequence. It falls short of a polished presentation because density is frequently high, visual hierarchy is inconsistent across data-heavy slides, grammar and phrasing errors are common, and visible playback/UI artifacts make the deck feel insufficiently finished. This supports an adequate rather than excellent presentational assessment.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c650820a-06f7-431e-a7fd-3338c3918946",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 18664,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 16,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-5db3-7841-9ef0-afb775e82f9a",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33754,
+            "outputTokens": 344,
+            "reasoningOutputTokens": 65,
+            "totalTokens": 34098
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 33754,
+            "outputTokens": 344,
+            "reasoningOutputTokens": 65,
+            "totalTokens": 34098
+          }
+        },
+        "turnId": "019fc42a-6040-7333-bb9f-da5b066d3e60"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P059",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "4a04d5d3-4044-4e43-94ee-80edf1575725",
+      "documentId": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+      "documentName": "P097-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a broad market-to-solution sequence: market context and e-commerce problems (pp. 2–23), locker solution/value proposition and stakeholder benefits (pp. 24–32), segmentation/product/marketing strategy (pp. 33–54), then pricing and revenue projections (pp. 55–67), prospecting, company structure, and risks (pp. 68–75). However, several sections are weakly connected: general e-commerce cart-abandonment evidence is used without a clear causal link to parcel lockers, and generic segmentation/channel material interrupts the product-specific narrative. Financial assumptions also shift: pp. 56–61 use 20-baht usage and detailed membership assumptions, whereas p. 67 models only 1 baht per use and arrives at a different revenue/payback framing.",
+            "reasoning": "The overall story is followable and contains the expected components, but it is highly extended, repetitive, and unevenly sequenced. Claims about the problem, solution, target users, go-to-market approach, and economics are present, yet their connections are often asserted rather than demonstrated. Internal consistency is limited by unclear market definitions, broad stakeholder targeting, and financial presentations that do not reconcile into one coherent model. The closing risk list does not synthesize the preceding argument or provide a decisive conclusion.",
+            "score": 3,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 3,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 151669,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 75,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-92f3-74d2-a835-887380d65e99",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114803,
+            "outputTokens": 347,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 115150
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114803,
+            "outputTokens": 347,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 115150
+          }
+        },
+        "turnId": "019fc42a-93c4-7862-a402-4dc4f32c3cf7"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "894a4ebd-a831-4889-981e-87fe81542f14",
+      "documentId": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+      "documentName": "P097-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "confidence_1to5": 5,
+        "confidence_label": "Very confident",
+        "evidence_x": "Deck X is a 75-page, substantially developed submission: it adds market sizing, segmentation, product specifications, channel and franchise strategies, detailed pricing, multiyear revenue/payback calculations, company structure, supplier material, and a risk list.",
+        "evidence_y": "Deck Y is a six-page early concept summary. Its problem framing, stakeholder map, solution visual, and parcel-return statistic are all narrower fragments that reappear in far more developed form in Deck X.",
+        "guessed_a5_deck_slot": "Y",
+        "guessed_a8_deck_slot": "X",
+        "pair_id": "P097",
+        "rationale": "X appears to be the later iteration because it retains the core concept visible in Y while expanding it into a complete, more specific business case with operating, go-to-market, and financial detail."
+      },
+      "engineMetadata": {
+        "blindSlot": null,
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 128394,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 75,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "none",
+        "secondaryRenderedPageCount": 6,
+        "secondaryTextTruncated": false,
+        "taskKind": "classification",
+        "textTruncated": false,
+        "threadId": "019fc42d-19bc-76f3-847e-79ae98279bc2",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 121688,
+            "outputTokens": 310,
+            "reasoningOutputTokens": 118,
+            "totalTokens": 121998
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 121688,
+            "outputTokens": 310,
+            "reasoningOutputTokens": 118,
+            "totalTokens": 121998
+          }
+        },
+        "turnId": "019fc42d-1a16-7181-89e3-034c65396912"
+      },
+      "taskKind": "classification",
+      "phase": 2,
+      "pairId": "P097",
+      "blindSlot": null
+    },
+    {
+      "taskId": "918a53ed-5450-4a5d-873a-8703027f3764",
+      "documentId": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+      "documentName": "P097-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a recognizable 24/7 smart parcel-locker concept, Thai e-commerce and parcel-market context, product visuals/specifications, pricing tiers, partner/franchise channels, and projected revenue/payback calculations. However, it contains 75 highly repetitive, text-dense slides; several market slides are weakly connected to the proposed solution; financial assumptions and calculations are internally unclear or inconsistent; and there is no demonstrated traction, validated deployment plan, capital request, or clear investor return case.",
+            "reasoning": "The concept addresses a plausible convenience and last-mile delivery need and has some operational detail. But the narrative is unfocused, the evidence does not substantiate key claims such as adoption, delivery-failure reduction, or scale to 400,000 users/500 branches, and the presentation design and sequencing make the investment thesis difficult to assess. This is below adequate as a persuasive investment case, though materially stronger than having no case at all.",
+            "score": 3,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 3,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 157659,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 75,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-92f6-7b83-95f2-b0291ba286c3",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114801,
+            "outputTokens": 370,
+            "reasoningOutputTokens": 99,
+            "totalTokens": 115171
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114801,
+            "outputTokens": 370,
+            "reasoningOutputTokens": 99,
+            "totalTokens": 115171
+          }
+        },
+        "turnId": "019fc42a-93e8-7230-8de2-85f3028a18bb"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "9e333692-4688-4d7f-866d-37987f0e9cfa",
+      "documentId": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+      "documentName": "P097-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck maintains a recurring dark cityscape background, white type, and Rollbox/locker motif, with some clear visual slides such as the cover, market-size visuals, product specification, pricing tables, and organization diagram. However, much of the 75-page sequence consists of dense, lengthy text blocks (for example pages 2–5, 26, 31–39, 48–54), several cramped or low-legibility charts/screenshots (pages 19, 36, 59–60, 65, 69–72), and inconsistent use of imagery, typography, emphasis, and layout.",
+            "reasoning": "Communication is materially weakened by excessive text, weak concision, frequent grammatical errors, oversized underlined/all-caps text, and slides that read like pasted research rather than synthesized presentation content. Hierarchy is sometimes clear through page titles and boxed sections, but it is not sustained; several slides are visually crowded, difficult to scan, or contain small source material. The shared background and recurring branding provide partial consistency, but the overall deck is rough and only intermittently readable as a professional pitch presentation.",
+            "score": 2,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 2,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 158244,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 75,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-92fc-7d70-899d-cb9554e2fc9a",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114811,
+            "outputTokens": 385,
+            "reasoningOutputTokens": 76,
+            "totalTokens": 115196
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114811,
+            "outputTokens": 385,
+            "reasoningOutputTokens": 76,
+            "totalTokens": 115196
+          }
+        },
+        "turnId": "019fc42a-93ed-7960-9e53-96f3ad2f91c5"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "da4805e0-d52f-42a4-bd4f-03a533774a89",
+      "documentId": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+      "documentName": "P097-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "The deck provides substantial market and product detail: target market estimates of ฿450 billion e-commerce and ฿10.6 billion parcel delivery (slides 21–22), product/locker and app specifications (slide 42), pricing tiers and membership packages (slides 55–58), revenue and payback calculations (slides 59–67), a company/partner structure (slides 73–74), and a list of risks (slide 75). It also cites some external market materials and includes competitive context (slides 6–7, 18, 36, 40–41).",
+            "reasoning": "Information coverage is broad and includes market, segmentation, solution, commercial model, pricing, projected revenue, partnerships/team structure, and risks. However, important investor-relevant evidence remains incomplete or weakly supported: there is no clear operating traction, customer validation results, deployment status, unit economics with a complete cost base, funding requirement/use of funds, or coherent forward financial statements. Several market and financial claims are presented as assumptions or unattributed screenshots, and some calculations and labels are internally unclear. This is functional but leaves material information gaps.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "31aa2a8c-c213-4c5d-aac7-68d17d302eb1",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 156855,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 75,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-92f3-7c53-9e9d-822774fd1097",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114802,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 44,
+            "totalTokens": 115161
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 114802,
+            "outputTokens": 359,
+            "reasoningOutputTokens": 44,
+            "totalTokens": 115161
+          }
+        },
+        "turnId": "019fc42a-93f6-7ff0-8eb8-760c138a4a37"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "42365b48-358a-42b6-aa3a-71cd47a62467",
+      "documentId": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+      "documentName": "P097-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slide 1 cites a 2022 Qualtrics consumer-trends finding and states that over 80% would pay more for better service; slide 4 identifies stakeholder roles and maps delivery competitors; slide 5 depicts a 24-hour automated parcel locker concept; slide 6 provides parcel-volume and return-rate figures (2.7 million parcels/day, 1.2% return rate, and 810,000 monthly returns for Kerry Express).",
+            "reasoning": "The deck offers some concrete problem, competitive-context, solution, and operational-demand information. However, it does not provide a defined business model, pricing or unit economics, market sizing, customer validation or traction, team information, operating plan, financial projections, funding request, or source detail sufficient to substantiate the key claims. The information is therefore usable but substantially incomplete for an investment assessment.",
+            "score": 2,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 2,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 14166,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 6,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-919f-7142-a3f4-9c497ae0228e",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22896,
+            "outputTokens": 321,
+            "reasoningOutputTokens": 68,
+            "totalTokens": 23217
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22896,
+            "outputTokens": 321,
+            "reasoningOutputTokens": 68,
+            "totalTokens": 23217
+          }
+        },
+        "turnId": "019fc42a-925f-7373-87c1-21d5fce20571"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "435c7a4f-4a68-4a95-bb92-61f17c2be585",
+      "documentId": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+      "documentName": "P097-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "Across the six rendered pages, the deck uses a recurring pale cityscape background and some consistent delivery-themed imagery. However, pages are visually crowded: page 1 combines a long paragraph, screenshots, photos, and a large all-caps statement; pages 3–5 use many overlapping decorative objects, labels, icons, and inconsistent visual styles. Several text elements are very small or low-contrast, particularly chart labels on page 4 and the embedded report on page 6. Page 2 relies on multiple meme images, and page 6 mixes oversized bullet text with a dense, unreadable inset.",
+            "reasoning": "The presentation has a recognizable visual theme and occasional hierarchy, but readability and professional communication are materially weakened by clutter, overlapping elements, inconsistent typography and imagery, weak contrast, and numerous grammar/wording issues. It is functional in places but below adequate overall polish.",
+            "score": 3,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 3,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 11311,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 6,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-9191-7793-8959-b4d36f5ba79a",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22911,
+            "outputTokens": 280,
+            "reasoningOutputTokens": 22,
+            "totalTokens": 23191
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22911,
+            "outputTokens": 280,
+            "reasoningOutputTokens": 22,
+            "totalTokens": 23191
+          }
+        },
+        "turnId": "019fc42a-9257-7022-ad9c-1ae0ef5a56df"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "910f6035-864d-4e16-bf96-636371450a76",
+      "documentId": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+      "documentName": "P097-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The six-slide deck identifies parcel-delivery dissatisfaction and return volumes, proposes a 24-hour automated parcel locker service with QR/app-based access, and maps delivery competitors/stakeholders. It cites 2.7 million parcels per day, a 1.2% return rate, and an estimated 810,000 Kerry Express returns per month. However, the materials do not state pricing, business model, unit economics, market sizing, traction, team, implementation plan, funding request, or financial projections.",
+            "reasoning": "There is a recognizable problem and a tangible solution concept, supported by some market-context data. But the visual narrative is difficult to follow, contains substantial clutter and inconsistent language, and does not convert the concept into an investable case. Key commercial and execution evidence is absent, leaving major unresolved weaknesses beyond an adequate threshold.",
+            "score": 2,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 2,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 11549,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 6,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-91c2-75e0-a382-9eb2cd609e2e",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22895,
+            "outputTokens": 299,
+            "reasoningOutputTokens": 51,
+            "totalTokens": 23194
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22895,
+            "outputTokens": 299,
+            "reasoningOutputTokens": 51,
+            "totalTokens": 23194
+          }
+        },
+        "turnId": "019fc42a-92c7-7502-b43a-04a4a20a3720"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "977e1ce0-a7c7-4f0a-9dd8-23ca81e822ef",
+      "documentId": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+      "documentName": "P097-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck moves from a cited dissatisfaction/service problem (page 1) to customer-frustration imagery (page 2), a delivery-use scenario (page 3), stakeholder/competitor positioning (page 4), and an automated parcel-locker concept (page 5). Page 6 adds parcel-return statistics.",
+            "reasoning": "The broad problem-to-solution intent is discernible, but key transitions and causal links are not explained. The scenario does not clearly establish how the locker solves the stated issues, the positioning chart lacks an explicit conclusion, and the final return-rate data arrives after the solution without being connected to it. The sequence is therefore partially followable but materially fragmented and incomplete.",
+            "score": 2,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "439386fe-9d98-43ef-9e99-93c1f1aee571",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 2,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 10595,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 6,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-9376-7591-a50b-cc7d628787c6",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22905,
+            "outputTokens": 249,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 23154
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 22905,
+            "outputTokens": 249,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 23154
+          }
+        },
+        "turnId": "019fc42a-944c-7c63-8d59-2a5740294ce3"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P097",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "31bb78c9-e24c-4a2e-85c8-eb56076f39d3",
+      "documentId": "089215cd-180d-4079-ad84-9718149ef16a",
+      "documentName": "P124-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "confidence_1to5": 5,
+        "confidence_label": "Very confident",
+        "evidence_x": "Deck X presents the core product, market sizing, business model, forecast, channels, partners, and customer journey, but its narrative is comparatively less developed and lacks explicit customer-validation, competitive-positioning, fundraising-return, and channel-proof sections.",
+        "evidence_y": "Deck Y retains the core deck content while adding a consolidated executive summary with acquisition figures, an interviewed-customer analysis, competitive landscape and positioning, concrete online/offline channel examples, clearer persona targeting, customer purchase rationale, and a detailed fundraising return structure.",
+        "guessed_a5_deck_slot": "X",
+        "guessed_a8_deck_slot": "Y",
+        "pair_id": "P124",
+        "rationale": "Y appears to be the later iteration because it expands the same underlying story with more specific validation, competitive reasoning, evidence of go-to-market activity, and investor-facing detail; the additions go beyond visual rearrangement."
+      },
+      "engineMetadata": {
+        "blindSlot": null,
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20809,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 20,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "none",
+        "secondaryRenderedPageCount": 25,
+        "secondaryTextTruncated": false,
+        "taskKind": "classification",
+        "textTruncated": false,
+        "threadId": "019fc42d-03cd-7e92-a8a9-9c270bff9539",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 0,
+            "inputTokens": 65128,
+            "outputTokens": 256,
+            "reasoningOutputTokens": 51,
+            "totalTokens": 65384
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 0,
+            "inputTokens": 65128,
+            "outputTokens": 256,
+            "reasoningOutputTokens": 51,
+            "totalTokens": 65384
+          }
+        },
+        "turnId": "019fc42d-04b8-7a80-99d5-d8b8f8bb52de"
+      },
+      "taskKind": "classification",
+      "phase": 2,
+      "pairId": "P124",
+      "blindSlot": null
+    },
+    {
+      "taskId": "40c940fd-7f67-41a2-a19e-e4a4fd6b4e11",
+      "documentId": "089215cd-180d-4079-ad84-9718149ef16a",
+      "documentName": "P124-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "The deck defines the HR-performance-data problem and quantifies that 95.7% of its customers use Excel or paper (slides 2–3); shows product interfaces, supported evaluation types, and example individual/organization reports (slides 4–8); identifies named customer references and a three-person team with roles and expertise (slides 9–10); provides TAM/SAM/SOM calculations, pricing assumptions, customer-volume assumptions, and a 2024–2026 revenue forecast (slides 11–14); and outlines channels, partners, customer journey, and four revenue streams (slides 15–19).",
+            "reasoning": "Information coverage is broad and includes concrete market, pricing, and forecast figures. However, important decision-making evidence is still absent or thin: no competitor comparison, source/methodology for market and problem figures, actual customer/revenue/retention metrics, unit economics or operating-cost forecast, and no funding requirement or use of funds. Customer and partner logos support commercial presence but do not establish the scale or terms of traction. Overall, the information is stronger than merely sparse but remains materially incomplete and only partly supported.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "089215cd-180d-4079-ad84-9718149ef16a",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 15700,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 20,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-98aa-70a2-b416-f435525f039e",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36477,
+            "outputTokens": 458,
+            "reasoningOutputTokens": 151,
+            "totalTokens": 36935
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36477,
+            "outputTokens": 458,
+            "reasoningOutputTokens": 151,
+            "totalTokens": 36935
+          }
+        },
+        "turnId": "019fc42a-992b-70a0-bf6c-b74b48dfba12"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "87a7ad47-142f-48aa-9ef3-f597397ca666",
+      "documentId": "089215cd-180d-4079-ad84-9718149ef16a",
+      "documentName": "P124-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a recognizable sequence: company summary; HR-performance problem and Excel/paper pain; Favpo solution, product views, and example reports; customer references and team; beachhead market/TAM-SAM-SOM; B2B pricing and three-year forecast; marketing channels, partners, customer journey, and revenue streams; then a closing product slide. The market figures progress from THB 969M to THB 569M to THB 32M, and the forecast is broadly tied to the stated new-customer and recurring-revenue assumptions.",
+            "reasoning": "The narrative is followable and its major claims are generally connected from problem through solution, market, monetization, and go-to-market. However, several transitions are more illustrative than explanatory: customer references and team interrupt the product-to-market arc, the revenue-stream slide arrives after the forecast, and the relationship among four revenue streams, stated pricing, and forecast totals is not fully reconciled. This leaves a coherent but uneven investment narrative.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "089215cd-180d-4079-ad84-9718149ef16a",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 14654,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 20,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-98af-70f3-b4ea-16307997f3b3",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36468,
+            "outputTokens": 409,
+            "reasoningOutputTokens": 131,
+            "totalTokens": 36877
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36468,
+            "outputTokens": 409,
+            "reasoningOutputTokens": 131,
+            "totalTokens": 36877
+          }
+        },
+        "turnId": "019fc42a-9937-7000-8290-0fef7c3b02a4"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "aea1de07-ee7b-4b3c-a61c-40941adc5729",
+      "documentId": "089215cd-180d-4079-ad84-9718149ef16a",
+      "documentName": "P124-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The 20 pages use a broadly consistent blue/white/teal palette and recurring section-title treatment, with several clear visuals such as the TAM–SAM–SOM circles (p.12), marketing cards (p.15), channel funnel (p.16), and customer journey (p.18). However, readability varies materially: detailed screenshots and tables are very small (pp.3, 7–9, 14), some slides are crowded (p.9), and typography, image treatment, and layouts are inconsistent (notably pp.1 and 10).",
+            "reasoning": "Adequate: the deck is generally functional and its sequence is understandable, with many slides conveying a single topic through recognizable visual hierarchy. It falls short of a polished presentation because dense or illegible embedded material, uneven spacing and alignment, inconsistent visual styles, and frequent English grammar/wording issues reduce concision and professional clarity.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "089215cd-180d-4079-ad84-9718149ef16a",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 12568,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 20,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-99da-7e50-b669-36f1f1798c1d",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36476,
+            "outputTokens": 286,
+            "reasoningOutputTokens": 22,
+            "totalTokens": 36762
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36476,
+            "outputTokens": 286,
+            "reasoningOutputTokens": 22,
+            "totalTokens": 36762
+          }
+        },
+        "turnId": "019fc42a-9a72-7eb0-94d1-9166d96a17b5"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "c17600bf-a1d1-4148-8e07-5ef1ce10e8fa",
+      "documentId": "089215cd-180d-4079-ad84-9718149ef16a",
+      "documentName": "P124-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a clear SME HR-performance-management problem, a demonstrable SaaS product with individual and organization-level reporting, named customer references, an experienced founding/technical team, a defined Thai S-curve beachhead market, B2B pricing, channels/partners, and a three-year customer and revenue forecast.",
+            "reasoning": "This is a functional and reasonably coherent investment case: the product, target market, commercial model, and go-to-market narrative are visible, and the customer-reference slide provides some credibility. However, the case remains materially unresolved because it does not substantiate current revenue, customer counts, retention, sales efficiency, or product differentiation versus alternatives; the forecasts rely on aggressive customer-growth assumptions and are not fully reconciled with the stated 2026 revenue figure. It also lacks funding ask, use of funds, competitive analysis, and supporting evidence for core market and traction claims. The visual sequencing is generally clear but presentation quality and language inconsistencies reduce confidence.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "089215cd-180d-4079-ad84-9718149ef16a",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 14167,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 20,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-9a11-7d23-bbf6-a132c1edbac7",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36474,
+            "outputTokens": 374,
+            "reasoningOutputTokens": 104,
+            "totalTokens": 36848
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 36474,
+            "outputTokens": 374,
+            "reasoningOutputTokens": 104,
+            "totalTokens": 36848
+          }
+        },
+        "turnId": "019fc42a-9aa5-7e42-bae9-eff5ba1ef936"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "43b3ba04-427c-45da-807d-a7e55a66c1c4",
+      "documentId": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+      "documentName": "P124-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a broadly recognizable pitch sequence: company experience, problem and Excel-based pain evidence, solution and product demonstrations, customer references/team, market sizing and customer interviews, competitive position, business model, go-to-market, partners, customer value proposition, fundraising, and closing contact slide. The 2.25M THB revenue figure is stated on the business-model slide, but the displayed calculation (40×20,000 plus 30×50,000) totals 2.30M THB; the fundraising return language also combines annual returns with repayment/equity alternatives without clarifying their relationship.",
+            "reasoning": "The central narrative is followable and most sections connect logically from customer problem through solution, commercialization, and funding request. However, the opening executive-summary collage pre-empts and duplicates later detail, the transition from team to market is abrupt, and some financial logic/terms are insufficiently reconciled. These gaps prevent a tight, fully internally consistent narrative.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 18492,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 25,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-9c95-7100-9a62-ffb254a8cdf4",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42625,
+            "outputTokens": 459,
+            "reasoningOutputTokens": 184,
+            "totalTokens": 43084
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42625,
+            "outputTokens": 459,
+            "reasoningOutputTokens": 184,
+            "totalTokens": 43084
+          }
+        },
+        "turnId": "019fc42a-9cfd-7b03-980c-e5c4171ffadc"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "4dfc7621-9035-40eb-a6b9-184dfd3e4e91",
+      "documentId": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+      "documentName": "P124-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck has a clear blue/teal brand palette, consistent section-title treatment, and several clean, readable slides (pp. 3, 5, 13, 18, 19, 24, 25). It also includes legible product screenshots, photos, and charts. However, the executive-summary page is overcrowded (p. 1); dense or small content reduces readability on the customer-reference and interview-table slides (pp. 10, 14); and typography, alignment, image treatment, and English copy quality vary noticeably across slides (e.g., pp. 7, 11, 17, 22–24).",
+            "reasoning": "Functional and generally readable, with a coherent visual identity and an understandable section sequence. It falls short of polished professional communication because several slides are text- or asset-dense, visual styles are inconsistent, and frequent wording/grammar issues detract from concision and finish.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13979,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 25,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-9dc6-7e72-97cf-d96a250d6e95",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42631,
+            "outputTokens": 301,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 42932
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42631,
+            "outputTokens": 301,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 42932
+          }
+        },
+        "turnId": "019fc42a-9e2d-7c33-b7ac-a6bd36b8efeb"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "ae97b280-11a1-441a-a654-14c7f34171f5",
+      "documentId": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+      "documentName": "P124-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck demonstrates a functioning product through interface and report examples, cites 75 acquired companies and 8,179 employees, presents a defined Thai innovation-company target, named customer references, a team with HR consulting and technical experience, partner examples, pricing, and a THB 3M fundraising use of funds. It also sets out a market framing (TAM THB 969M, SAM THB 569M, SOM THB 32M) and revenue projections of THB 2.25M in 2024 and THB 9.2M in 2026.",
+            "reasoning": "The investment case is coherent: a recognizable Excel-based appraisal pain point is linked to a visible SaaS solution, a plausible initial customer profile, and go-to-market channels. Existing customer and product evidence strengthen credibility. However, persuasiveness is limited by unsupported or lightly explained market and forecast assumptions, no clear historical revenue, retention, unit economics, competitive proof, or financial model, and an investment-return proposal that is ambiguous. The deck is also repetitive and several slides are dense or inconsistently polished, which weakens clarity. Overall it is a functional case with important unresolved investment questions.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 13958,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 25,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-a222-7622-9856-87ba86126b64",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42621,
+            "outputTokens": 318,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 42939
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42621,
+            "outputTokens": 318,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 42939
+          }
+        },
+        "turnId": "019fc42a-a2e4-7fa2-8843-3284e86bd4f0"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "d0b6c014-8c8c-4cb8-895e-9781650cb25a",
+      "documentId": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+      "documentName": "P124-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slides 2–11 provide company history, product screenshots and capabilities, example reports, customer/site references, and a three-person team. Slides 12–16 quantify TAM/SAM/SOM (THB 969M/569M/32M), identify a 50–200 employee innovation-company persona, summarize ten customer interviews, position competitors, and state minimum pricing and revenue assumptions. Slides 17–24 cover four revenue streams, marketing channels/partners, a THB 3M fundraising ask and allocation, and headline projections of THB 2.25M in 2024 and THB 9.2M in 2026. Slide 1 also states Q3/23 acquisition of 75 companies/8,179 employees and THB 1.80M revenue.",
+            "reasoning": "The deck is information-rich across the principal pitch areas and includes concrete product, customer, market, pricing, go-to-market, team, and funding content. However, important support is limited: the market sizing and competitive claims are unsourced, traction metrics lack time period/cohort and retention detail, and financials are headline revenue projections without operating assumptions, historical financial performance, costs, margins, or a detailed forecast. This is stronger than merely functional but not comprehensive or well-supported enough for the top score.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "dcf40ed0-0189-4758-9639-008cfe4455e2",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 27994,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 25,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-ab95-70c2-a300-4e334c9dc29a",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42624,
+            "outputTokens": 450,
+            "reasoningOutputTokens": 104,
+            "totalTokens": 43074
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 42624,
+            "outputTokens": 450,
+            "reasoningOutputTokens": 104,
+            "totalTokens": 43074
+          }
+        },
+        "turnId": "019fc42a-acb3-72c1-ac7e-f22c2a1bf49c"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P124",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "0a048696-9f79-4539-ace0-9578eeaf9941",
+      "documentId": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+      "documentName": "P142-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "confidence_1to5": 5,
+        "confidence_label": "Very confident",
+        "evidence_x": "Deck X presents materially expanded business development: a TAM/SAM/SOM funnel with regional segmentation, four monetization/subscription tiers with hotel counts and ROI/payback metrics, a staged 2023–2029 growth-and-funding timeline, and a dedicated fundraising strategy. It also adds detailed competition, customer-validation, customer-driven improvement, and team slides.",
+        "evidence_y": "Deck Y is a more compact, earlier-form narrative: it uses a single high-level five-year financial summary, a broader 12,000-hotel/$120M market claim, and simpler revenue/go-to-market material. Several concepts that X later elaborates are present but less specific or less operationalized.",
+        "guessed_a5_deck_slot": "Y",
+        "guessed_a8_deck_slot": "X",
+        "pair_id": "P142",
+        "rationale": "X shows clear iteration beyond Y in business-model specificity, market segmentation, financial and funding planning, and supporting evidence; therefore X is the later A8 submission."
+      },
+      "engineMetadata": {
+        "blindSlot": null,
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 79398,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 30,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "none",
+        "secondaryRenderedPageCount": 27,
+        "secondaryTextTruncated": false,
+        "taskKind": "classification",
+        "textTruncated": false,
+        "threadId": "019fc42d-03c7-7641-872b-6377d424e031",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 77919,
+            "outputTokens": 318,
+            "reasoningOutputTokens": 89,
+            "totalTokens": 78237
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 9984,
+            "inputTokens": 77919,
+            "outputTokens": 318,
+            "reasoningOutputTokens": 89,
+            "totalTokens": 78237
+          }
+        },
+        "turnId": "019fc42d-04b9-7140-b364-85e065eb7956"
+      },
+      "taskKind": "classification",
+      "phase": 2,
+      "pairId": "P142",
+      "blindSlot": null
+    },
+    {
+      "taskId": "1037aa49-2a37-49b8-9af1-72c94184c44b",
+      "documentId": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+      "documentName": "P142-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a clear hotel hot-water pain point supported by customer-meeting photos and complaint examples, an IoT monitoring/analysis/optimization product flow, a defined Thailand hotel market (32,564 TAM; 5,000 SOM), customer personas, go-to-market channels, PAC affiliation, and a relevant experienced team. It also presents forecast and subscription-model slides.",
+            "reasoning": "This is a functional and moderately persuasive investment case: the problem, proposed solution, target customer, and strategic fit with PAC are coherent. However, the investment case remains materially unresolved because product-specific traction, pricing and unit economics, evidence behind market/forecast assumptions, competitive substantiation, and a precise fundraising ask/use of funds are not established. Several slides are dense or repetitive, and projected outcomes are presented without enough supporting logic. Overall, it meets the adequate anchor rather than being highly compelling.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20148,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 30,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-b3ae-7b91-aca7-cd7146199296",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47968,
+            "outputTokens": 336,
+            "reasoningOutputTokens": 79,
+            "totalTokens": 48304
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47968,
+            "outputTokens": 336,
+            "reasoningOutputTokens": 79,
+            "totalTokens": 48304
+          }
+        },
+        "turnId": "019fc42a-b505-7572-8bf7-42d007e810a5"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "3f4c9e37-9a7e-4408-a8af-fe2d9b66af8f",
+      "documentId": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+      "documentName": "P142-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slides 5–8 and 24–27 specify hotel hot-water pain points, customer interviews/complaints, safety context with references, and the proposed IoT monitoring, analysis, and optimization workflow. Slides 12–15 quantify TAM/SAM/SOM (32,564/16,540/5,000 hotels), name a Thailand-focused beachhead, identify buyer personas, and include a competitor comparison. Slides 16, 18–20, and 29 outline four revenue options, go-to-market channels, a multiyear unit/revenue projection, ROI/payback figures, and funding stages. Slide 21 identifies five leaders/researchers and relevant experience; slides 11 and 30 show PAC customer endorsements and achievements.",
+            "reasoning": "The deck covers the core informational areas comprehensively: problem, solution, market segmentation, competition, customer profile, business model, go-to-market, financial outlook, funding, team, and supporting context. It is materially more specific than an adequate deck, with numeric market and forecast figures and several visual examples of product and customer activity. However, important support gaps prevent the highest score: key market, forecast, ROI, energy-saving, and customer-endorsement claims are largely presented without methods, dates, source citations, pricing/unit economics, actual PAC MAN traction, or a reconciled financial model. Several slides also repeat claims rather than add verifiable detail.",
+            "score": 6,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 6,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20027,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 30,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-b3ab-7442-a91e-5978e5992264",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47973,
+            "outputTokens": 364,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 48337
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47973,
+            "outputTokens": 364,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 48337
+          }
+        },
+        "turnId": "019fc42a-b4fd-7861-b04c-27da937cba90"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "cf438f8d-dbf7-4c25-8645-e12385725a6b",
+      "documentId": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+      "documentName": "P142-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck uses recurring black title bars, PAC/PAC Technovation branding, page numbering, and numerous product/interface visuals. Several core slides communicate visually through diagrams or structured layouts (e.g., pages 8, 12, 16, and 19). However, many slides are crowded with small text, mixed image styles, and low-contrast gray supporting copy (notably pages 4, 18, 20, 24, 27, and 28). Page 1 contains assignment material, page 2 is an oversized video-link page, and the apparent closing slide at page 22 is followed by additional supporting slides, which weakens sequencing.",
+            "reasoning": "Readable and functional overall, with a recognizable visual system and some effective visual storytelling, but it is not consistently concise or polished. Dense content, variable visual quality, occasional awkward text treatment, and disrupted deck flow keep it at an adequate rather than strong professional standard.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16446,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 30,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-b3ab-7551-aa9b-da593fcc7551",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47970,
+            "outputTokens": 331,
+            "reasoningOutputTokens": 58,
+            "totalTokens": 48301
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47970,
+            "outputTokens": 331,
+            "reasoningOutputTokens": 58,
+            "totalTokens": 48301
+          }
+        },
+        "turnId": "019fc42a-b4fe-7c32-82ed-2c9158d6b23f"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "e0d38545-e0a8-4640-9b16-1fb0eff6d05c",
+      "documentId": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+      "documentName": "P142-X.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The main deck generally follows a pitch sequence from problem and customer evidence (pages 4–7), through solution and differentiation (pages 8–11), market and target customer (pages 12–15), business model/value proposition/GTM (pages 16–18), financial outlook and fundraising (pages 19–20), and team (page 21). However, it presents a thank-you conclusion on page 22 before a further supporting-information section (pages 23–30), and several topics recur after the apparent conclusion.",
+            "reasoning": "The narrative is followable and the core claims are connected: hotel hot-water pain points motivate the IoT monitoring solution, which is then linked to the hotel market, revenue options, go-to-market approach, funding, and team. The flow is weakened by repeated market/problem/solution material, an abrupt post-conclusion appendix, and limited explicit reconciliation between the subscription forecast on page 16 and the broader unit-growth timeline on page 19. This is adequate but uneven rather than tightly integrated.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "c5320ce1-9497-419a-ab4e-6c24a945b4c0",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "X",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 19584,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 30,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-bc8d-7401-8141-0ba9801586fc",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47968,
+            "outputTokens": 386,
+            "reasoningOutputTokens": 96,
+            "totalTokens": 48354
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 47968,
+            "outputTokens": 386,
+            "reasoningOutputTokens": 96,
+            "totalTokens": 48354
+          }
+        },
+        "turnId": "019fc42a-bd07-7812-b7b2-f347f415332d"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "X"
+    },
+    {
+      "taskId": "809cac65-d243-4a48-9628-071454f11f78",
+      "documentId": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+      "documentName": "P142-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "presentational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "presentational",
+            "evidence": "The deck uses a recurring white background, black section headers, PAC branding, and footer treatment across most content slides (pages 4–25). Several slides communicate visually with clear diagrams or structured layouts, including the PAC MAN workflow (page 11), revenue model (page 18), go-to-market flow (page 19), and competition matrix (page 22). However, many slides are text-heavy or contain very small material, notably the executive summary (page 4), problem table (page 7), market/persona slides (pages 14–16), endorsements (page 23), and awards collage (page 25). Visual styles also vary noticeably between the cover/closing slides and the main deck, and page 24 has low-contrast text over a pale photographic background.",
+            "reasoning": "Readable and functional overall, with clear section sequencing and some effective visual communication. It falls short of polished, concise, highly readable communication because density, small type, crowded image collages, inconsistent visual treatments, and occasional weak contrast make several slides difficult to scan in a presentation setting.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 16984,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 27,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-c195-75e3-9cc0-77fba81f9cde",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43934,
+            "outputTokens": 342,
+            "reasoningOutputTokens": 41,
+            "totalTokens": 44276
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43934,
+            "outputTokens": 342,
+            "reasoningOutputTokens": 41,
+            "totalTokens": 44276
+          }
+        },
+        "turnId": "019fc42a-c2c4-7ae3-8b08-cbaa1ef42dc6"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "b68b8c61-8b15-480e-a218-7903b93b3ab6",
+      "documentId": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+      "documentName": "P142-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "logical"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "logical",
+            "evidence": "The deck follows a broadly recognizable pitch sequence: executive summary (p.4), hotel pain and evidence (pp.5–9), PAC MAN solution and operating model (pp.10–13), target customers and market context (pp.14–16), sales/revenue strategy (pp.17–19), financial projection (p.20), positioning/competition (pp.21–22), and team/affiliation before closing (pp.23–27). The problem slides connect consistent hot-water quality, energy cost, maintenance, and Legionella risk to digital monitoring, analysis, and optimization. However, the narrative includes a video-link page before the deck, repeats market/customer validation, introduces positioning and competition after financial projections, and ends with endorsements/awards rather than tying the investment case to a clear conclusion or ask. The stated $120M TAM and later $2.4B hotel electricity figure are not reconciled, while the projected 40% hotel-market share is asserted without an intervening adoption rationale.",
+            "reasoning": "Followable and generally internally aligned on the core problem-solution narrative, but the support for key market and financial conclusions is uneven and the sequencing becomes less disciplined in the latter half. This fits the adequate anchor rather than a tight, fully substantiated narrative.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20181,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 27,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-c195-7d22-b645-6c435f52a399",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43936,
+            "outputTokens": 415,
+            "reasoningOutputTokens": 73,
+            "totalTokens": 44351
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43936,
+            "outputTokens": 415,
+            "reasoningOutputTokens": 73,
+            "totalTokens": 44351
+          }
+        },
+        "turnId": "019fc42a-c2ca-71c3-a61f-090bb6be54c4"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "bd0bcd26-ed61-4832-8a89-e9139a64a677",
+      "documentId": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+      "documentName": "P142-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "overall"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "overall",
+            "evidence": "The deck presents a coherent hotel-focused case for PAC MAN: hotel hot-water failures, energy costs, safety/Legionella risk, IoT monitoring and optimization, target customers, a direct-sales/subscription model, and a team affiliated with PAC Corporation. It includes apparent hotel interviews, customer logos/endorsements, installation imagery, and a product dashboard. However, core commercial claims remain largely asserted: the $120M TAM, 40% five-year market-share target, $10M NPV, 215% IRR, and 1.5–2 year payback lack underlying assumptions, pricing, adoption funnel, or financial model. The competition comparison is self-scored, and the deck does not show PAC MAN-specific deployments, performance outcomes, or contracted traction.",
+            "reasoning": "This is a functional and reasonably complete investment narrative with credible-looking domain experience and a visible product concept. Its persuasiveness is constrained by insufficient validation of market sizing, differentiation, traction, and financial projections, plus dense and uneven slide execution. These unresolved weaknesses keep it at the adequate anchor rather than a highly compelling investment case.",
+            "score": 4,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 4,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 20550,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 27,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-c195-7872-86a6-e6669dd23d88",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43932,
+            "outputTokens": 368,
+            "reasoningOutputTokens": 61,
+            "totalTokens": 44300
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43932,
+            "outputTokens": 368,
+            "reasoningOutputTokens": 61,
+            "totalTokens": 44300
+          }
+        },
+        "turnId": "019fc42a-c2cf-7431-a9dc-9da509d5f0aa"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "Y"
+    },
+    {
+      "taskId": "f2fc7416-9d26-4098-9172-5b37851d3db8",
+      "documentId": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+      "documentName": "P142-Y.pdf",
+      "judgeId": "neutral_blind_reviewer",
+      "judgeName": "Neutral Blind Reviewer",
+      "dimensionIds": [
+        "informational"
+      ],
+      "repetition": 1,
+      "status": "completed",
+      "attemptCount": 1,
+      "progressMessage": "Completed",
+      "errorMessage": null,
+      "result": {
+        "dimension_results": [
+          {
+            "dimension_id": "informational",
+            "evidence": "Slides 4–16 provide a defined hotel problem, Thai target segments/personas, a 12,000-hotel/$120M TAM claim, operational pain points, and three named hotel-engineer voices. Slides 10–13 explain the IoT monitoring, analysis, optimization, integration, and claimed value proposition. Slides 17–19 cover sales channels, buying roles, direct sales and subscription services. Slide 20 supplies headline investment, operating-cost, margin, NPV, IRR, and payback figures; slides 24–25 identify team members, PAC affiliation, and organizational achievements.",
+            "reasoning": "The deck is broadly complete across problem, solution, market, customer, go-to-market, revenue model, financial headlines, team, and competitive positioning. Information is often specific enough to communicate the concept, and the system diagrams and hotel evidence strengthen the narrative. However, important support remains thin: market-size and financial claims have limited sourcing or underlying assumptions, pricing and unit economics are not given, PAC MAN-specific traction/customer outcomes are not quantified, and the competition comparison is largely unsupported. This is stronger than merely functional but not comprehensive or fully substantiated.",
+            "score": 5,
+            "subcriterion_results": []
+          }
+        ],
+        "document_id": "710d8397-7d15-427e-ba0a-37846b1b1b0c",
+        "judge_id": "neutral_blind_reviewer",
+        "overall_score": 5,
+        "repetition": 1
+      },
+      "engineMetadata": {
+        "blindSlot": "Y",
+        "documentRepresentation": "ordered-rendered-pages-plus-extracted-text",
+        "durationMs": 24971,
+        "groundTruthAccess": "none",
+        "model": "gpt-5.6-terra",
+        "protocolKind": "blind-a5-a8",
+        "provider": "Codex",
+        "renderedPageCount": 27,
+        "renderedPageWidth": 1100,
+        "scoreAccess": "current-task-only",
+        "secondaryRenderedPageCount": null,
+        "secondaryTextTruncated": null,
+        "taskKind": "rubric",
+        "textTruncated": false,
+        "threadId": "019fc42a-cb96-7e71-93c4-00d4672c5fa1",
+        "tokenUsage": {
+          "last": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43935,
+            "outputTokens": 392,
+            "reasoningOutputTokens": 75,
+            "totalTokens": 44327
+          },
+          "modelContextWindow": 258400,
+          "total": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 13056,
+            "inputTokens": 43935,
+            "outputTokens": 392,
+            "reasoningOutputTokens": 75,
+            "totalTokens": 44327
+          }
+        },
+        "turnId": "019fc42a-cc2e-71d0-a7b1-0cb303e25e1b"
+      },
+      "taskKind": "rubric",
+      "phase": 1,
+      "pairId": "P142",
+      "blindSlot": "Y"
+    }
+  ]
+}

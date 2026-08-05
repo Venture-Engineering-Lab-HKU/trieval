@@ -1,0 +1,21 @@
+{
+  "total": 340,
+  "valid_pdf_count": 249,
+  "download_status_counts": {
+    "cached": 12,
+    "downloaded": 238,
+    "failed": 90
+  },
+  "validation_status_counts": {
+    "valid_pdf": 249,
+    "not_downloaded": 90,
+    "invalid_pdf": 1
+  },
+  "validation_reason_counts": {
+    "download_error": 90,
+    "no_pdf_header": 1,
+    "missing_eof": 1,
+    "parser_open_failed": 1
+  },
+  "invalid_or_missing_count": 91
+}

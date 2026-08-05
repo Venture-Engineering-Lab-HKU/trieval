@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "2d51289e6dc7f0b0",
+  "cohort": "3",
+  "team_id": "51",
+  "team_name": "Talk to PEACH",
+  "a5_file_title": "Talk_to_PEA_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_051_Talk to PEACH_23102022.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/talk_to_pea_2022katalyst-w5_1zjaqjmndnuhpumjbimjfqjkxbt4y97es.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_051_talk_to_peach_23102022_15cxylevyhmqqkuqxhclr9xmp4v3gjqxy.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "Talk to Peach",
+    "a8_observed_company": "Talk to PEACH",
+    "filename_signal": "Both filenames explicitly mention 'Talk to PEACH' or an abbreviation.",
+    "preview_signal": "Both previews consistently feature the company name 'Talk to Peach/PEACH', the same logo, product description (telemedicine app for sexual wellness), and app screenshots. The content shows a clear progression of the same startup's pitch.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:22:40.686Z"
+}

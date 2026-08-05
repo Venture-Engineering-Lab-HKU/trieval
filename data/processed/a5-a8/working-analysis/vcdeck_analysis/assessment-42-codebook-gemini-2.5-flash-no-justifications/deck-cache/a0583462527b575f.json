@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27668,
+  "deck": {
+    "key": "a0583462527b575f",
+    "cohort": "2",
+    "team_id": "51",
+    "team_name": "MERGE",
+    "version": "A8",
+    "file_title": "Team MERGE-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_merge-cohort_2-_a8_1pg3dlbujststftyvofal4kb1jmicauht.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ImmUn Kitchen",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2600,
+      "ocr_risk": "low factual note"
+    },
+    "deck_text_summary": "ImmUn Kitchen offers a healthy food service for elders, addressing the challenges of an aging society, busy caregivers, and unhealthy local food options. Their solution is an online kitchen providing chewable, digestible, and nutritious meals with familiar tastes, available through a pre-order and subscription model. The target market includes elders and their caregivers in Thailand, with a focus on Bangkok. The company plans to grow by expanding to B2B services and other regions, projecting significant revenue and net profit in its first year. Competitive analysis highlights their unique position in providing appropriate food and convenience for caregivers.",
+    "section_summaries": {
+      "problem": "The problem section highlights the rising aging society and health problems of elders, the busy schedules of offspring/caregivers, and the prevalence of unhealthy food in local markets.",
+      "solution": "The solution is an online kitchen providing healthy and delicious meals tailored for elderly loved ones, featuring a pre-order and subscription model accessible via a mobile app interface.",
+      "customer": "The customer section introduces two personas: Mrs. Pim (daughter/caregiver, economic buyer) who wants convenience and healthy food for her mother, and Mrs. Pranee (mother/elder, end user) who needs chewable, varied, and appropriate food due to health issues.",
+      "market": "The market section presents TAM and SAM figures for elders with caregivers in Thailand and Bangkok, respectively. It also includes an aging society trend chart, showing Thailand transitioning to a 'Super-aged Society' by 2032, and forecasted market values for healthy food.",
+      "business_model": "The business model focuses on a sales strategy utilizing marketing channels like Instagram and Facebook, with LINE Official Account as the main contact point for ordering processes, offering both pre-order and subscription options.",
+      "traction": "The traction section outlines projected growth, targeting 50 units sold per day initially, with plans to build brand presence, promote subscriptions, scale to B2B (nursing homes, hospitals), expand delivery to other regions, and explore additional features for elders.",
+      "competition": "The competition analysis categorizes competitors into Clean Food Providers, Food Stores in Platforms, and Local Food Stores, positioning ImmUn Kitchen as superior in both food appropriateness for elders and convenience for caregivers. Detailed appendix pages further elaborate on the shortcomings of each competitor type.",
+      "team": "The team section introduces four key members: Pirapat (CEO), Chanoknan (CFO & Marketing Officer), Krittapas (Chief Design Officer), and Tanawit (Chief Technology Officer), highlighting their relevant experience in business, marketing, design, and technology.",
+      "financials_ask": "The financials section provides forecasted revenue and net profit for Year 1, projecting 2.53M THB in revenue and 0.96M THB in net profit. An appendix includes a detailed forecasted income statement for Year 1."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 27,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 1,
+      "infographic_count": 4,
+      "text_box_card_count": 15,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product and customer photos, particularly showcasing healthy food dishes and elderly individuals. App screenshots demonstrate the user interface for ordering and subscription. Charts illustrate market trends and financial projections, while a competitor matrix visually positions the company. The team section includes professional headshots, and appendix pages provide detailed data tables and additional competitor examples with photos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The ImmUn logo appearing in the competitor matrix and sales strategy page was counted as a photo. The three icons with text on page 8 for future plans were counted as infographics. The arrow on page 7 was counted as a diagram/flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:30:58.451Z"
+}

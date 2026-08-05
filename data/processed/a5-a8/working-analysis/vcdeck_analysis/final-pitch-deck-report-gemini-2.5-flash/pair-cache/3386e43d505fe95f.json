@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16391,
+  "pair_key": "3386e43d505fe95f",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is one page shorter than A5, with a slight increase in word count, maintaining high readability. A8's summary emphasizes a '5-stage Go-To-Market plan' and a 'call to action to download the app,' whereas A5 highlighted 'significant user and revenue growth' and a 'roadmap for vertical and horizontal expansion.' The most significant change is the complete removal of detailed financial projections and a shift in the traction section from a sales funnel and product roadmap to a structured Go-To-Market plan.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem description saw minor rephrasing, removing 'excessive hustle' and using 'lack of time' instead of 'no time,' but the core issues remained consistent.",
+      "solution": "The A8 solution specifies 'micro-small-medium-sized retailers' and explicitly mentions 'e-commerce integration, connecting to unlimited Android and iOS devices,' which was not detailed in A5's solution description.",
+      "customer": "A8's customer description removes specific demographic details (age, location) and customer goals, instead adding that Mrs. Phornpan is 'currently relying on manual record-keeping in notebooks' as a new pain point.",
+      "market": "The A8 market section rephrases 'top 5 segmentation with high revenue and potential for omni-channel expansion' to 'beachhead market' for online and offline retailers, while retaining the same market size figures.",
+      "business_model": "There was no substantive change in the business model description; both decks detail the same subscription packages and pricing.",
+      "traction": "This section underwent a major change. A5 focused on a sales funnel, a product roadmap, and growth projections. A8 completely replaced this with a '5-stage Go-To-Market plan' detailing product development, marketing, sales, and partnership activities.",
+      "competition": "A8's competition section explicitly lists specific competitors (e.g., Square, LnwSHOP, page365) that were not mentioned in A5's summary of this section, while both decks still position FlowAccount in an 'Untap Area' based on similar criteria.",
+      "team": "Minor details were removed from team member descriptions in A8; specifically, 'product management' for Dao, 'auditing' for Peach, and 'user research' for Pun.",
+      "financials_ask": "The entire content of the financials_ask section, including three-year projections for market share, users, and revenue, along with sales strategy evolution, was removed in A8."
+    },
+    "visual_change_summary": "A8 reduced the total page count by one, while slightly increasing word count. It removed one data table and one comparison matrix, and two infographics, but added one chart/graph and one screenshot. The number of visual-heavy pages decreased from seven to five, while text box cards slightly increased by one.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Complete overhaul of the 'traction' section's content and focus.",
+      "Removal of all detailed financial projections and sales strategy from 'financials_ask' section.",
+      "Introduction of specific competitor names in the 'competition' section."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:47.540Z"
+}

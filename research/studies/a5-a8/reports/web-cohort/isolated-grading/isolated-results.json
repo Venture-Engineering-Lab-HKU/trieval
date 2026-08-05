@@ -1,0 +1,1584 @@
+{
+  "schema_version": 2,
+  "created_at": "2026-07-26T10:14:29.855Z",
+  "updated_at": "2026-07-26T10:15:07.770Z",
+  "status": "blocked_insufficient_credits",
+  "config": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "medium",
+    "assignment_seed": "cohort-1-a5-a8-isolated-v2-2026-07-26",
+    "prompt_hash": "115771e094f10dc9a8a9e2b5f07a32b7129db4fec5e76565e991b1d9025cb524",
+    "score_scale": {
+      "minimum": 1,
+      "maximum": 5,
+      "integer_only": true
+    },
+    "dimensions": [
+      {
+        "id": "novelty",
+        "label": "Idea novelty",
+        "description": "How novel and differentiated the business idea is in Thailand, including emerging industries, new technologies or social phenomena, and how it differs from similar startups or alternatives."
+      },
+      {
+        "id": "market_gap",
+        "label": "Market gap",
+        "description": "Whether the identified gap is realistic and existing solutions are materially unable to serve it."
+      },
+      {
+        "id": "beachhead_early_adopters",
+        "label": "Beachhead and early adopters",
+        "description": "Whether the first target segment is specific, credible, reachable, and likely to adopt or pay."
+      },
+      {
+        "id": "market_attractiveness",
+        "label": "Market size, growth and competition",
+        "description": "Market size and growth, competitive intensity, dominant players, regulation, entry barriers, and the marketing burden required to compete."
+      },
+      {
+        "id": "prototype_solution_fit",
+        "label": "Prototype and problem-solution fit",
+        "description": "Completeness and clarity of the prototype, its features and uniqueness, and how well it addresses the stated market gap."
+      },
+      {
+        "id": "launch_readiness",
+        "label": "Launch readiness",
+        "description": "Feasibility of the sales and go-to-market plan, roadmap, fundraising logic, risk management, defensibility or IP, and the evidence supporting launch."
+      },
+      {
+        "id": "team_potential",
+        "label": "Team potential",
+        "description": "The team’s networks and customer access, resources, knowledge and experience, execution discipline, complementary roles, and cohesion."
+      },
+      {
+        "id": "investment_interest",
+        "label": "Overall investment interest",
+        "description": "Whether the judge would move the team to the next fundraising phase, begin diligence, invest, or introduce the team to other investors."
+      }
+    ],
+    "standard_price_per_million_tokens_usd": {
+      "input": 2.5,
+      "cached_input": 0.25,
+      "output": 15
+    }
+  },
+  "assignment_audit": {
+    "seed": "cohort-1-a5-a8-isolated-v2-2026-07-26",
+    "teams": [
+      {
+        "team_key": "davoytech",
+        "team_name": "Davoy Tech",
+        "a5": [
+          "J103",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J102",
+          "J107",
+          "J109"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "dcglobe",
+        "team_name": "DC Globe",
+        "a5": [
+          "J110",
+          "J102",
+          "J101"
+        ],
+        "a8": [
+          "J105",
+          "J106",
+          "J108"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "deepinvest",
+        "team_name": "DeepInvest",
+        "a5": [
+          "J107",
+          "J103",
+          "J102"
+        ],
+        "a8": [
+          "J109",
+          "J105",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "designxp",
+        "team_name": "Design XP",
+        "a5": [
+          "J105",
+          "J109",
+          "J101"
+        ],
+        "a8": [
+          "J104",
+          "J107",
+          "J110"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "edsy",
+        "team_name": "Edsy",
+        "a5": [
+          "J108",
+          "J110",
+          "J105"
+        ],
+        "a8": [
+          "J106",
+          "J102",
+          "J109"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "envichain",
+        "team_name": "Envichain",
+        "a5": [
+          "J108",
+          "J109",
+          "J104"
+        ],
+        "a8": [
+          "J110",
+          "J101",
+          "J103"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "goconnext",
+        "team_name": "Goconnext",
+        "a5": [
+          "J106",
+          "J102",
+          "J101"
+        ],
+        "a8": [
+          "J110",
+          "J108",
+          "J104"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "gsfroboticsai",
+        "team_name": "GSF Robotics & AI",
+        "a5": [
+          "J110",
+          "J105",
+          "J107"
+        ],
+        "a8": [
+          "J106",
+          "J102",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "hangles",
+        "team_name": "Hangles",
+        "a5": [
+          "J108",
+          "J101",
+          "J109"
+        ],
+        "a8": [
+          "J107",
+          "J103",
+          "J104"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "highskill",
+        "team_name": "HIGHSKILL",
+        "a5": [
+          "J102",
+          "J101",
+          "J103"
+        ],
+        "a8": [
+          "J105",
+          "J110",
+          "J109"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "jaitaladcoltd",
+        "team_name": "JaitaladCoLtd",
+        "a5": [
+          "J105",
+          "J107",
+          "J101"
+        ],
+        "a8": [
+          "J103",
+          "J102",
+          "J110"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "kaspy",
+        "team_name": "Kaspy",
+        "a5": [
+          "J109",
+          "J103",
+          "J105"
+        ],
+        "a8": [
+          "J101",
+          "J110",
+          "J107"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "keenary",
+        "team_name": "Keenary",
+        "a5": [
+          "J109",
+          "J104",
+          "J108"
+        ],
+        "a8": [
+          "J110",
+          "J106",
+          "J105"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "lenkila",
+        "team_name": "Lenkila",
+        "a5": [
+          "J110",
+          "J101",
+          "J103"
+        ],
+        "a8": [
+          "J104",
+          "J107",
+          "J108"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "lukthamdai",
+        "team_name": "Lukthamdai",
+        "a5": [
+          "J107",
+          "J106",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J105",
+          "J104"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "lumos",
+        "team_name": "LUMOS",
+        "a5": [
+          "J101",
+          "J103",
+          "J102"
+        ],
+        "a8": [
+          "J110",
+          "J109",
+          "J105"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "mammon",
+        "team_name": "Mammon",
+        "a5": [
+          "J110",
+          "J108",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J106"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "marvelousstudio",
+        "team_name": "MarvelousStudio",
+        "a5": [
+          "J105",
+          "J102",
+          "J109"
+        ],
+        "a8": [
+          "J110",
+          "J107",
+          "J104"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "myclassme",
+        "team_name": "Myclass.me",
+        "a5": [
+          "J105",
+          "J110",
+          "J106"
+        ],
+        "a8": [
+          "J101",
+          "J109",
+          "J107"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "nabsolute",
+        "team_name": "Nabsolute",
+        "a5": [
+          "J107",
+          "J110",
+          "J104"
+        ],
+        "a8": [
+          "J108",
+          "J102",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "nith",
+        "team_name": "Nith",
+        "a5": [
+          "J110",
+          "J105",
+          "J109"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "paintedmind",
+        "team_name": "Painted mind",
+        "a5": [
+          "J107",
+          "J105",
+          "J103"
+        ],
+        "a8": [
+          "J104",
+          "J106",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "planit",
+        "team_name": "PlanIT",
+        "a5": [
+          "J104",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J106",
+          "J103",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "primo",
+        "team_name": "PRIMO",
+        "a5": [
+          "J106",
+          "J101",
+          "J104"
+        ],
+        "a8": [
+          "J108",
+          "J102",
+          "J110"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "puka",
+        "team_name": "PUKA",
+        "a5": [
+          "J103",
+          "J110",
+          "J109"
+        ],
+        "a8": [
+          "J104",
+          "J108",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "qchang",
+        "team_name": "Q-Chang",
+        "a5": [
+          "J105",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J107",
+          "J106",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "snappink",
+        "team_name": "SnapPink",
+        "a5": [
+          "J103",
+          "J106",
+          "J110"
+        ],
+        "a8": [
+          "J107",
+          "J105",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "studata",
+        "team_name": "STUDATA",
+        "a5": [
+          "J102",
+          "J101",
+          "J108"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J109"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "studie",
+        "team_name": "Studie",
+        "a5": [
+          "J109",
+          "J101",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J107",
+          "J108"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "thailandfreelance",
+        "team_name": "Thailand Freelance",
+        "a5": [
+          "J110",
+          "J101",
+          "J108"
+        ],
+        "a8": [
+          "J109",
+          "J106",
+          "J104"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "thewiseeducation",
+        "team_name": "THE WISE EDUCATION",
+        "a5": [
+          "J103",
+          "J107",
+          "J110"
+        ],
+        "a8": [
+          "J108",
+          "J106",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "theomelet",
+        "team_name": "TheOmelet",
+        "a5": [
+          "J101",
+          "J107",
+          "J104"
+        ],
+        "a8": [
+          "J106",
+          "J103",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "tidtorplatform",
+        "team_name": "TidTor Platform",
+        "a5": [
+          "J109",
+          "J106",
+          "J108"
+        ],
+        "a8": [
+          "J105",
+          "J104",
+          "J102"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "tistek",
+        "team_name": "Tistek",
+        "a5": [
+          "J107",
+          "J102",
+          "J106"
+        ],
+        "a8": [
+          "J104",
+          "J109",
+          "J105"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "wangdatamarket",
+        "team_name": "WangDataMarket",
+        "a5": [
+          "J104",
+          "J109",
+          "J107"
+        ],
+        "a8": [
+          "J103",
+          "J106",
+          "J110"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "wellfinetech",
+        "team_name": "Wellfine Tech",
+        "a5": [
+          "J103",
+          "J108",
+          "J104"
+        ],
+        "a8": [
+          "J107",
+          "J109",
+          "J110"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "whalenessapplication",
+        "team_name": "Whaleness application",
+        "a5": [
+          "J104",
+          "J107",
+          "J103"
+        ],
+        "a8": [
+          "J105",
+          "J109",
+          "J106"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "yhudee",
+        "team_name": "Yhudee",
+        "a5": [
+          "J103",
+          "J105",
+          "J110"
+        ],
+        "a8": [
+          "J106",
+          "J104",
+          "J101"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      },
+      {
+        "team_key": "yoohoo",
+        "team_name": "YooHoo",
+        "a5": [
+          "J103",
+          "J102",
+          "J108"
+        ],
+        "a8": [
+          "J104",
+          "J101",
+          "J105"
+        ],
+        "repeated_judge_ids": [],
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "usage": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0
+  },
+  "results": {
+    "davoytech": {
+      "id": 1,
+      "team_name": "Davoy Tech",
+      "source_files": {
+        "a5": "Team Davoy Tech-cohort 1- A5.pdf",
+        "a8": "[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J102",
+          "J107",
+          "J109"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "dcglobe": {
+      "id": 2,
+      "team_name": "DC Globe",
+      "source_files": {
+        "a5": "Team DC Globe-cohort 1- A5.pdf",
+        "a8": "[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J102",
+          "J101"
+        ],
+        "a8": [
+          "J105",
+          "J106",
+          "J108"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "deepinvest": {
+      "id": 3,
+      "team_name": "DeepInvest",
+      "source_files": {
+        "a5": "Team DeepInvest-cohort 1- A5.pdf",
+        "a8": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J107",
+          "J103",
+          "J102"
+        ],
+        "a8": [
+          "J109",
+          "J105",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "designxp": {
+      "id": 4,
+      "team_name": "Design XP",
+      "source_files": {
+        "a5": "Team Design XP-cohort 1- A5.pdf",
+        "a8": "[x] - NiyaEerkusolkul - A8_006_Design XP_090521_pdf.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J105",
+          "J109",
+          "J101"
+        ],
+        "a8": [
+          "J104",
+          "J107",
+          "J110"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "edsy": {
+      "id": 5,
+      "team_name": "Edsy",
+      "source_files": {
+        "a5": "Team Edsy-cohort 1- A5.pdf",
+        "a8": "Edsy Pitch Deck August 2021 vF.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J108",
+          "J110",
+          "J105"
+        ],
+        "a8": [
+          "J106",
+          "J102",
+          "J109"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "envichain": {
+      "id": 6,
+      "team_name": "Envichain",
+      "source_files": {
+        "a5": "Team Envichain-cohort 1- A5.pdf",
+        "a8": "[x] - sshalong - A8_009_Envichain_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J108",
+          "J109",
+          "J104"
+        ],
+        "a8": [
+          "J110",
+          "J101",
+          "J103"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "goconnext": {
+      "id": 7,
+      "team_name": "Goconnext",
+      "source_files": {
+        "a5": "Team Goconnext-cohort 1- A5.pdf",
+        "a8": "[x] - Sittha_Sriaroonnirun - A8_011_Goconnext_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J106",
+          "J102",
+          "J101"
+        ],
+        "a8": [
+          "J110",
+          "J108",
+          "J104"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "gsfroboticsai": {
+      "id": 8,
+      "team_name": "GSF Robotics & AI",
+      "source_files": {
+        "a5": "Team GSF Robotics & AI-cohort 1- A5.pdf",
+        "a8": "[x] - EktanatPupat - A8_012_GSF Robotics & AI_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J105",
+          "J107"
+        ],
+        "a8": [
+          "J106",
+          "J102",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "hangles": {
+      "id": 9,
+      "team_name": "Hangles",
+      "source_files": {
+        "a5": "Team Hangles-cohort 1- A5.pdf",
+        "a8": "[x] - Lkpenpitcha - Assignment 8_013_Hangles_09052021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J108",
+          "J101",
+          "J109"
+        ],
+        "a8": [
+          "J107",
+          "J103",
+          "J104"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "highskill": {
+      "id": 10,
+      "team_name": "HIGHSKILL",
+      "source_files": {
+        "a5": "Team HIGHSKILL-cohort 1- A5.pdf",
+        "a8": "[x] - Choopinij - A8_015_HIGHSKILL_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J102",
+          "J101",
+          "J103"
+        ],
+        "a8": [
+          "J105",
+          "J110",
+          "J109"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "jaitaladcoltd": {
+      "id": 11,
+      "team_name": "JaitaladCoLtd",
+      "source_files": {
+        "a5": "Team JaitaladCoLtd-cohort 1- A5.pdf",
+        "a8": "[x] - DrKitsada - A8_017_JaitaladCoLtd_3082021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J105",
+          "J107",
+          "J101"
+        ],
+        "a8": [
+          "J103",
+          "J102",
+          "J110"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "kaspy": {
+      "id": 12,
+      "team_name": "Kaspy",
+      "source_files": {
+        "a5": "Team Kaspy-cohort 1- A5.pdf",
+        "a8": "Kaspy Business Plan Full Pitchdeck (ENGLISH).pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J109",
+          "J103",
+          "J105"
+        ],
+        "a8": [
+          "J101",
+          "J110",
+          "J107"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "keenary": {
+      "id": 13,
+      "team_name": "Keenary",
+      "source_files": {
+        "a5": "Team Keenary-cohort 1- A5.pdf",
+        "a8": "[x] - keenary_A8_019_080521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J109",
+          "J104",
+          "J108"
+        ],
+        "a8": [
+          "J110",
+          "J106",
+          "J105"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "lenkila": {
+      "id": 14,
+      "team_name": "Lenkila",
+      "source_files": {
+        "a5": "Team Lenkila-cohort 1- A5.pdf",
+        "a8": "[x] - lenkila - 8_021_Katalyst_050921.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J101",
+          "J103"
+        ],
+        "a8": [
+          "J104",
+          "J107",
+          "J108"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "lukthamdai": {
+      "id": 15,
+      "team_name": "Lukthamdai",
+      "source_files": {
+        "a5": "Team Lukthamdai-cohort 1- A5.pdf",
+        "a8": "[x] -  W8_056_LukThamDai_0509.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J107",
+          "J106",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J105",
+          "J104"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "lumos": {
+      "id": 16,
+      "team_name": "LUMOS",
+      "source_files": {
+        "a5": "Team LUMOS-cohort 1- A5.pdf",
+        "a8": "[x] - PratchayaWat - A8_023_LUMOS_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J101",
+          "J103",
+          "J102"
+        ],
+        "a8": [
+          "J110",
+          "J109",
+          "J105"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "mammon": {
+      "id": 17,
+      "team_name": "Mammon",
+      "source_files": {
+        "a5": "Team Mammon-cohort 1- A5.pdf",
+        "a8": "[x] - jajasaruta - Mammon Katalyst 2nd evaluation.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J108",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J106"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "marvelousstudio": {
+      "id": 18,
+      "team_name": "MarvelousStudio",
+      "source_files": {
+        "a5": "Team MarvelousStudio-cohort 1- A5.pdf",
+        "a8": "[x] - songklod_S - A8_025_MarvelousStudio_05092021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J105",
+          "J102",
+          "J109"
+        ],
+        "a8": [
+          "J110",
+          "J107",
+          "J104"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "myclassme": {
+      "id": 19,
+      "team_name": "Myclass.me",
+      "source_files": {
+        "a5": "Team Myclass.me-cohort 1- A5.pdf",
+        "a8": "[x] - Myclass.me - Homeweek8.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J105",
+          "J110",
+          "J106"
+        ],
+        "a8": [
+          "J101",
+          "J109",
+          "J107"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "nabsolute": {
+      "id": 20,
+      "team_name": "Nabsolute",
+      "source_files": {
+        "a5": "Team Nabsolute-cohort 1- A5.pdf",
+        "a8": "[x] - Puttimon - A8_028_Nabsolute_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J107",
+          "J110",
+          "J104"
+        ],
+        "a8": [
+          "J108",
+          "J102",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "nith": {
+      "id": 21,
+      "team_name": "Nith",
+      "source_files": {
+        "a5": "Team Nith-cohort 1- A5.pdf",
+        "a8": "[x] - NITH_A8_052_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J105",
+          "J109"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "paintedmind": {
+      "id": 22,
+      "team_name": "Painted mind",
+      "source_files": {
+        "a5": "Team Painted mind-cohort 1- A5.pdf",
+        "a8": "[x] - Niradavisa - A8_029_painted mind_05092021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J107",
+          "J105",
+          "J103"
+        ],
+        "a8": [
+          "J104",
+          "J106",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "planit": {
+      "id": 23,
+      "team_name": "PlanIT",
+      "source_files": {
+        "a5": "Team PlanIT-cohort 1- A5.pdf",
+        "a8": "[x] - nitsawan - A8_033_PlanIT_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J104",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J106",
+          "J103",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "primo": {
+      "id": 24,
+      "team_name": "PRIMO",
+      "source_files": {
+        "a5": "Team PRIMO-cohort 1- A5.pdf",
+        "a8": "[x] - veesira - A8_034_PRIMO_09052021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J106",
+          "J101",
+          "J104"
+        ],
+        "a8": [
+          "J108",
+          "J102",
+          "J110"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "puka": {
+      "id": 25,
+      "team_name": "PUKA",
+      "source_files": {
+        "a5": "Team PUKA-cohort 1- A5.pdf",
+        "a8": "[x] - Puka - A8_090564_35.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J110",
+          "J109"
+        ],
+        "a8": [
+          "J104",
+          "J108",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "qchang": {
+      "id": 26,
+      "team_name": "Q-Chang",
+      "source_files": {
+        "a5": "Team Q-Chang-cohort 1- A5.pdf",
+        "a8": "A08_036_Q-Chang_090621.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J105",
+          "J108",
+          "J110"
+        ],
+        "a8": [
+          "J107",
+          "J106",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "snappink": {
+      "id": 27,
+      "team_name": "SnapPink",
+      "source_files": {
+        "a5": "Team SnapPink-cohort 1- A5.pdf",
+        "a8": "[x] - WineSnapPink - A8_039_SnapPink_05092021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J106",
+          "J110"
+        ],
+        "a8": [
+          "J107",
+          "J105",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "studata": {
+      "id": 28,
+      "team_name": "STUDATA",
+      "source_files": {
+        "a5": "Team STUDATA-cohort 1- A5.pdf",
+        "a8": "STUDATA_Katalyst.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J102",
+          "J101",
+          "J108"
+        ],
+        "a8": [
+          "J103",
+          "J104",
+          "J109"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "studie": {
+      "id": 29,
+      "team_name": "Studie",
+      "source_files": {
+        "a5": "Team Studie-cohort 1- A5.pdf",
+        "a8": "[x] - tooonn - A8_041_Studie_090421.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J109",
+          "J101",
+          "J102"
+        ],
+        "a8": [
+          "J103",
+          "J107",
+          "J108"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "thailandfreelance": {
+      "id": 30,
+      "team_name": "Thailand Freelance",
+      "source_files": {
+        "a5": "Team Thailand Freelance-cohort 1- A5.pdf",
+        "a8": "003_Thailand freelance_05092021.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J110",
+          "J101",
+          "J108"
+        ],
+        "a8": [
+          "J109",
+          "J106",
+          "J104"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "thewiseeducation": {
+      "id": 31,
+      "team_name": "THE WISE EDUCATION",
+      "source_files": {
+        "a5": "Team THE WISE EDUCATION-cohort 1- A5.pdf",
+        "a8": "[x] - Samreeloy - A8_043_The WISE Education_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J107",
+          "J110"
+        ],
+        "a8": [
+          "J108",
+          "J106",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "theomelet": {
+      "id": 32,
+      "team_name": "TheOmelet",
+      "source_files": {
+        "a5": "Team TheOmelet-cohort 1- A5.pdf",
+        "a8": "[x] - kate_omelet - A8_042_TheOmelet_050921.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J101",
+          "J107",
+          "J104"
+        ],
+        "a8": [
+          "J106",
+          "J103",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "tidtorplatform": {
+      "id": 33,
+      "team_name": "TidTor Platform",
+      "source_files": {
+        "a5": "Team TidTor Platform-cohort 1- A5.pdf",
+        "a8": "TidTor Platform_Katalyst rev2 (assignment8).pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J109",
+          "J106",
+          "J108"
+        ],
+        "a8": [
+          "J105",
+          "J104",
+          "J102"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "tistek": {
+      "id": 34,
+      "team_name": "Tistek",
+      "source_files": {
+        "a5": "Team Tistek-cohort 1- A5.pdf",
+        "a8": "[x] - Adividha - A8_044_TISTEK_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J107",
+          "J102",
+          "J106"
+        ],
+        "a8": [
+          "J104",
+          "J109",
+          "J105"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "wangdatamarket": {
+      "id": 35,
+      "team_name": "WangDataMarket",
+      "source_files": {
+        "a5": "Team WangDataMarket-cohort 1- A5.pdf",
+        "a8": "[x] - KritG - A8_046_WangDataMarket_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J104",
+          "J109",
+          "J107"
+        ],
+        "a8": [
+          "J103",
+          "J106",
+          "J110"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "wellfinetech": {
+      "id": 36,
+      "team_name": "Wellfine Tech",
+      "source_files": {
+        "a5": "Team Wellfine Tech-cohort 1- A5.pdf",
+        "a8": "[x] - A8_048_Wellfine Tech_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J108",
+          "J104"
+        ],
+        "a8": [
+          "J107",
+          "J109",
+          "J110"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "whalenessapplication": {
+      "id": 37,
+      "team_name": "Whaleness application",
+      "source_files": {
+        "a5": "Team Whaleness application-cohort 1- A5.pdf",
+        "a8": "[x] - Parntep_Whaleness - A8_049_Whaleness Application_090521.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J104",
+          "J107",
+          "J103"
+        ],
+        "a8": [
+          "J105",
+          "J109",
+          "J106"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "yhudee": {
+      "id": 38,
+      "team_name": "Yhudee",
+      "source_files": {
+        "a5": "Team Yhudee-cohort 1- A5.pdf",
+        "a8": "050_Yhudee .pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J105",
+          "J110"
+        ],
+        "a8": [
+          "J106",
+          "J104",
+          "J101"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    },
+    "yoohoo": {
+      "id": 39,
+      "team_name": "YooHoo",
+      "source_files": {
+        "a5": "Team YooHoo-cohort 1- A5.pdf",
+        "a8": "YooHoo Pitch Deck 20210906.pptx.pdf"
+      },
+      "assignments": {
+        "a5": [
+          "J103",
+          "J102",
+          "J108"
+        ],
+        "a8": [
+          "J104",
+          "J101",
+          "J105"
+        ]
+      },
+      "a5": {},
+      "a8": {}
+    }
+  },
+  "errors": [
+    {
+      "task": "davoytech:a5:c",
+      "at": "2026-07-26T10:15:04.528Z",
+      "status": 429,
+      "code": "insufficient_quota",
+      "message": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+    },
+    {
+      "task": "davoytech:a5:b",
+      "at": "2026-07-26T10:15:05.737Z",
+      "status": 429,
+      "code": "insufficient_quota",
+      "message": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+    },
+    {
+      "task": "davoytech:a5:a",
+      "at": "2026-07-26T10:15:07.767Z",
+      "status": 429,
+      "code": "insufficient_quota",
+      "message": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+    }
+  ]
+}

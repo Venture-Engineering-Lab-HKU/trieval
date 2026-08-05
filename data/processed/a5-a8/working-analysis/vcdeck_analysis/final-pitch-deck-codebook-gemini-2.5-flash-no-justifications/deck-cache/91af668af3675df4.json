@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34950,
+  "deck": {
+    "key": "91af668af3675df4",
+    "cohort": "3",
+    "team_id": "22",
+    "team_name": "HealthTAG",
+    "version": "A5",
+    "file_title": "HealthTAG_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/healthtag_2022katalyst-w5_1ma-hzpnnrqnirfhgcrofhjjxvybcxl9m.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "HealthTAG",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "HealthTAG is building a blockchain-based personal health record project, aiming to be a decentralized healthcare builder. The team consists of healthcare providers and deep technology officers with experience in digital health products. They address the problem of fragmented health data, medication errors, and communication failures across patients, providers, and government. HealthTAG's solution involves standardizing data with HL7 FHIR, connecting care via Web 3.0 infrastructure, and providing a health wallet for patients to own and manage their data. Their business model includes installation and maintenance fees for hospitals, premium subscriptions for patients, and transaction fees for healthcare services, targeting a TAM of 9.91 Billion bath.",
+    "section_summaries": {
+      "problem": "The problem section highlights data silos and lack of connectivity in healthcare, leading to patients being unaware of their health data, medication errors, and increased costs. Providers face communication failures, administrative workload, and delays in treatment, while the government lacks a single platform for policy decisions, leading to increased IT and healthcare costs.",
+      "solution": "HealthTAG's solution involves standardizing health data using HL7 FHIR, building a Web 3.0 healthcare infrastructure to connect care, and offering a 'Health Wallet' web application for patients. This wallet enables patients to own, manage, and bridge their personal health records, share care information, manage emergency contacts, and access personalized care plans, connecting them to healthcare providers, caregivers, and health platforms.",
+      "customer": "The deck implicitly addresses patients as the primary users of the Health Wallet, enabling them to manage their personal health records. Hospitals and healthcare providers are also customers, benefiting from data standardization and connected care infrastructure. The government is identified as a stakeholder that would benefit from a unified data platform.",
+      "market": "The total market includes 38,512 hospitals and 66,159,679 patients. The beachhead market focuses on 707 hospitals with more than 120 beds, serving 48,000,000 patients. The Total Addressable Market (TAM) is estimated at 9.91 Billion bath, indicating significant growth potential.",
+      "business_model": "HealthTAG operates on a B2G2C2B model. Hospitals pay an installation and maintenance fee (500 K-7 M++). Patients subscribe for premium features. Healthcare services incur a transaction fee (API per call) of 3-25%. The platform also integrates with 3rd party applications (telemedicine, health promotion, homecare) and leverages decentralized AI for personalized disease screening, aiming for the healthcare global market.",
+      "traction": "",
+      "competition": "",
+      "team": "The 'Super Team' comprises Dechowat Promda (M.D., Founder & CEO), Nawarat (Pharm.D., COO), Wara (Blockchain Developer CTO), Nattakorn (Pharm.D., Health Informatics MSc., CIGO), and Chanon Chatchaluay (Bachelor of Engineering, MM). The team has experience in healthcare and deep technology, including R&D of digital health products and telemedicine startups.",
+      "financials_ask": "The financial projection shows a 5-year ambition with a CAGR of 142%, projecting revenue growth from 206 MB in 2023 to 7,095 MB in 2027. Key metrics include projected hospitals (11 to 121), patients (1.8M to 39.9M), and subscriptions (0.09M to 3.99M) over this period. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 8,
+      "photo_count": 11,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 4,
+      "infographic_count": 4,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually heavy, featuring numerous diagrams and screenshots to explain the problem and solution. A complex network diagram illustrates data silos in the problem section. The solution is depicted with flow diagrams showing data movement and multiple app screenshots showcasing the user interface, health records, and vaccine passport. Team photos and product photos (HealthTAG cards) are also present. Financial projections are clearly presented with a bar chart and accompanying data table.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The numbers below the financial chart were counted as a data table. The problem boxes and solution cards with icons were counted as text box cards. The top circles on page 6 and the data silo visual on page 8 were counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:22.154Z"
+}

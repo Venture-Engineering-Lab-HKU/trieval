@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24761,
+  "deck": {
+    "key": "b351ee854efc3d6c",
+    "cohort": "2",
+    "team_id": "53",
+    "team_name": "Pingkaii",
+    "version": "A5",
+    "file_title": "Team Pingkaii-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_pingkaii-cohort_2-_a5_1j0ck2rwhscyucvgzcn_qflv4jynkec5u.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Pingkaii",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1110,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Pingkaii is a website and application platform focused on long-term rental places, aiming to simplify the rental process for customers. It addresses problems like difficulty finding places, time-consuming searches, and complex documentation. The solution involves video reviews, promotions, and management tools for owners. The beachhead market is university students, and the business model relies on a 7-15% commission per transaction. Pingkaii positions itself as an affordable and convenient option in the market, with a team of four co-founders and officers, and a 3-year projection for growth and platform improvement.",
+    "section_summaries": {
+      "problem": "Customers face challenges finding suitable long-term rental places, spending too much time searching, struggling to contact owners, and dealing with complex booking processes and documentation.",
+      "solution": "Pingkaii offers a platform with video/live reviews of rental places, promotions (e.g., 15% discount for upfront payments), and tools for rental place owners to manage rentals and documents, aiming to save time and money for customers.",
+      "customer": "The beachhead market is university students, especially those from outside the city (approx. 80%) seeking rentals. These students are tech-savvy and use social media, which can aid Pingkaii's promotion through word-of-mouth.",
+      "market": "Based on Thailand's population, the student market is 7.32 million, and there are 54,200 hotels/apartments. Pingkaii targets 20% of rental apartments, approximately 20,000 rooms in rural and local areas, differentiating from short-term tourist rentals.",
+      "business_model": "Pingkaii operates on a commission-based model, taking 7-15% on each transaction. For example, a 4000฿/month rental would yield 350-500฿ for Pingkaii. The platform promotes and supports owners, connecting them with customers via the app.",
+      "traction": "The company's 3-year projection includes starting the company, building productive teams, expanding market size, launching the application platform, and gathering customer feedback in Aug 2022. Years 2023-2024 focus on developing and improving the team and platform, and further expanding the market.",
+      "competition": "Pingkaii positions itself as affordable and convenient, contrasting with competitors who are either expensive, inconvenient, or both. Its comparative advantages include lower pricing, one-stop payment, promotions, simple design, and streamlined online contracts, unlike competitors with complex processes and agent-only interactions.",
+      "team": "The team consists of Thanawat Jamphon (Chief Executive Officer), Kumponchai Wongsununt (Co Founder), Thanupakon Chinnaket (Chief System Operations Officer), and Akkharaphon Thongpoon (Co Founder)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 5,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck includes a screenshot of the Pingkaii website, showcasing its interface and features like contract forms and price details. A business model diagram illustrates the flow between owners, Pingkaii, and customers. A 2x2 market positioning matrix visually places Pingkaii as affordable and convenient relative to competitors. The team page features individual photos of the four team members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Price detail' section on page 3 was counted as a data table. The Pingkaii logo on page 2 was counted as a photo, along with the team photos. App store icons were considered product visuals, not screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:32:58.196Z"
+}

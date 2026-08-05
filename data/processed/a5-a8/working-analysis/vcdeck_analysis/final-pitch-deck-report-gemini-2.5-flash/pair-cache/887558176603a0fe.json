@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18630,
+  "pair_key": "887558176603a0fe",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly more comprehensive than A5, increasing from 14 to 18 pages and nearly tripling in word count from 983 to 2700. While both maintained high readability, A8 introduced substantial new content, particularly in previously empty sections. It provided a detailed competition analysis and a clear financials and ask section. The problem and solution statements were refined with more specific details and a user journey, and the traction section shifted from projections to actual survey data. The team section was also expanded to include advisors.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement was expanded to include specific customer segments (35-55, busy professionals, group travelers), detailed reasons for planning difficulties (too many options, inflexible programs, costs, info overload, group decisions), and new survey data indicating a need for personalization and app usage.",
+      "solution": "The solution description was refined to specify types of hyper-personalization (on-demand rule-based, on-demand ML-based, inspirational ML-based) and explicitly outlined the user journey steps from telling interests to booking.",
+      "customer": "The customer persona was slightly refined, specifying 'busy executives/business owners/doctors' instead of just 'busy group travelers' and removing 'require scheduled activities' as a distinct trait.",
+      "market": "The market section provided a more detailed breakdown of the Serviceable Obtainable Market (SOM) calculation, including specific spending by inbound tourists, assumed market share, and affiliate commission rates.",
+      "business_model": "The business model section became more specific by providing examples of commission rates (e.g., 4-7% for Agoda.com, 10% for inbound operators) and clarifying supplier types.",
+      "traction": "This section underwent a significant change, shifting from projected user growth and income milestones to presenting actual pre-demo and post-demo market survey results, along with more specific go-to-market strategies including B2B customers.",
+      "competition": "This section was added, identifying specific competitors (e.g., Google, Tripadvisor, Expedia) and detailing how PlanIT differentiates itself by offering real-time, automated, full-trip itineraries.",
+      "team": "The team section was expanded to include a list of advisors with their specific areas of expertise (Testing, Data Analytics, Data Science).",
+      "financials_ask": "This section was added, detailing the fundraising strategy (grants and business revenue until product-market fit) and providing historical and projected core and non-core revenue figures for 2020-2022."
+    },
+    "visual_change_summary": "The A8 deck saw a notable increase in visual elements, with screenshots rising from 10 to 16 and the addition of 8 decorative photos. The number of text box cards dramatically increased from 9 to 30, suggesting a more structured and detailed presentation of textual information. While data tables, charts, and flow diagrams remained consistent, the overall visual heavy page count increased, and two text-heavy pages were introduced.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in traction data from projections to survey results",
+      "Addition of detailed competition analysis",
+      "Addition of detailed financials and ask"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:15.775Z"
+}

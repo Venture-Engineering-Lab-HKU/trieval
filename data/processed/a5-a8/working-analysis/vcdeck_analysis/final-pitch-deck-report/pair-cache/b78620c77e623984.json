@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11582,
+  "pair_key": "b78620c77e623984",
+  "analysis": {
+    "overall_change_summary": "S2S Selected significantly expanded its pitch deck from A5 to A8, with the page count increasing from 19 to 63 pages and the word count growing from 1,200 to 4,200 words. The platform refined its target market valuation in Thailand from 55,000 million Baht in A5 to 80,000 million Baht within a larger 100,000 million Baht healthy food market in A8. The business model shifted from a mix of product sales, SaaS fees, advertising, and consulting to a structured breakdown of food sales (60%), subscriptions (25%), and telemedicine consultations (15%). Traction details evolved from a projected three-phase scaling plan to concrete validation metrics, including a 90% user appreciation rate and secured funding from NIA and NSTDA. Additionally, the team introduced a dedicated financials and fundraising strategy in A8, focusing on government grants and agricultural bank support before pursuing venture capital.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Refined to focus on limited access to specialized nutritional info, scarcity of suitable food options, and low accuracy in existing nutritional estimation technologies.",
+      "solution": "Expanded from general AI-driven recommendations to a sophisticated system combining user preferences, health history, customized recipes, and direct delivery of ready-made meals or ingredients.",
+      "customer": "Shifted focus specifically to early adopters among NCD patients (diabetes, kidney disease, hypertension) and individuals with specific nutritional requirements or food allergies.",
+      "market": "Updated the Thai personalized food market valuation from 55,000 million Baht to 80,000 million Baht within a broader 100,000 million Baht healthy food and beverage market.",
+      "business_model": "Transitioned from general product sales, advertising, SaaS, and consulting fees to a specific revenue split: food sales (60%), subscriptions (25%), and telemedicine dietitian consultations (15%).",
+      "traction": "Shifted from a projected three-phase scaling plan (10k to 500k users) to actual validation metrics (90% user appreciation), secured funding from NIA and NSTDA, and hospital collaborations.",
+      "competition": "Changed competitors from Modish and Vistakitchen to traditional meal delivery, hospitals, and food startups, highlighting direct traceability from a farmer network as a key differentiator.",
+      "team": "Maintained Dr. Nong as leader, adding 'farmer' to her credentials, alongside digital, data science/AI, medical, and agricultural experts.",
+      "financials_ask": "Added a complete fundraising strategy focusing on securing government grants (NIA, NSTDA, NHSO, NRCT) and agricultural bank support (BAAC) before raising venture capital."
+    },
+    "visual_change_summary": "The deck's visual elements increased dramatically, with data tables rising from 1 to 3, comparison matrices from 1 to 2, and charts/graphs from 1 to 3. Screenshots grew from 20 to 29, photos increased from 21 to 39, and diagram flows and infographics both surged to 9 each. These additions resulted in visual-heavy pages increasing from 12 to 35, while text-heavy pages rose from 1 to 15.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:53.350Z"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12121,
+  "pair_key": "3cef20311fcfdfb7",
+  "analysis": {
+    "overall_change_summary": "The Wolf Spirit pitch deck expanded significantly from A5 to A8, with the page count increasing from 25 to 37 pages and the word count more than doubling from 1,800 to 3,800 words. The overall focus of the platform expanded to explicitly target the ASEAN region and introduced a social impact element of empowering disabled individuals with digital jobs. The deck's structure remained consistent, retaining all nine core sections from A5 to A8. However, the content within these sections was substantially detailed, adding specific customer acquisition strategies, concrete traction metrics, and explicit financial projections. Visually, the deck became much more comprehensive, nearly doubling its text box cards and visual-heavy pages to accommodate the new information.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded to include process inefficiency alongside the existing analog security, paperwork, data, manpower, and communication pain points.",
+      "solution": "Added specific features like digital access control, emergency rescue alerts, and digital walkie-talkies, while shifting focus to PMOC TechTalk and 3D VR property visualization.",
+      "customer": "Shifted from targeting residential communities and residents to focusing on developers, security guard companies, and property management companies, introducing specific reach strategies like REA membership and revenue-sharing models.",
+      "market": "Refined market size estimates (changing PAAS for security guard companies from 80MB/year to THB 80M/year and SaaS for VR from THB 700MB/year to THB 700M/year) and projected growth opportunities across Thailand and ASEAN.",
+      "business_model": "Added specific pricing details for Guard Panel (1,990 THB/month) and Guard Talk (500 THB/month) and projected revenue growth from 2020 to 2024.",
+      "traction": "Updated traction from organic growth projections to concrete achievements, highlighting over 800 deployed communities, 30-50 new site deployments monthly, active marketing campaigns (YouTube SEO, influencer reviews, seminars), and customer testimonials.",
+      "competition": "Updated the competitor matrix to compare against Silverman instead of generic apps, while maintaining the comparison of 15 competitors across modules like operations.",
+      "team": "Added support managers in project, marketing, and experience roles to the core leadership team.",
+      "financials_ask": "Added concrete financial projections showing revenue growing to 750M THB by 2024 and outlined a fundraising roadmap to transition into a tech & data-enabled startup, while retaining the ask for partner investments for the Reskill & Upskill Academy."
+    },
+    "visual_change_summary": "The visual elements of the deck increased significantly, with data tables growing from 3 to 7, screenshots from 31 to 42, and photos from 33 to 50. Text box cards nearly doubled from 46 to 86, and visual-heavy pages increased from 16 to 35. Conversely, decorative photos decreased to 0, diagram flows decreased from 2 to 1, and infographics increased from 1 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The file name for A8 contains a typo ('Wofl Spirit' instead of 'Wolf Spirit').",
+      "The market section changed units from 'MB' (e.g., 80MB/year, 500MB/month, 700MB/year) in A5 to 'M' (THB 80M/year, THB 500M/month, THB 700M/year) in A8.",
+      "Traction shifted from future projections (2019 to 2024) in A5 to actual current deployments (800+ communities) and active marketing strategies in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:43.276Z"
+}

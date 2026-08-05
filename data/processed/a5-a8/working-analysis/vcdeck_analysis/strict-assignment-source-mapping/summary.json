@@ -1,0 +1,27 @@
+{
+  "roster_rows": 159,
+  "manifest_rows": 339,
+  "pair_status_counts": {
+    "ready_for_coding": 154,
+    "manual_review_required": 5
+  },
+  "a5_status_counts": {
+    "ready_unique": 154,
+    "alias_manual_review": 1,
+    "ready_duplicate_resolved_full_deck": 2,
+    "missing_exact_match": 1,
+    "ready_duplicate_identical_hash": 1
+  },
+  "a8_status_counts": {
+    "ready_unique": 149,
+    "alias_manual_review": 1,
+    "invalid_exact_match": 1,
+    "ready_duplicate_resolved_full_deck": 6,
+    "duplicate_manual_review": 2
+  },
+  "outputs": {
+    "strict_source_mapping": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/vcdeck_analysis/strict-assignment-source-mapping/strict_source_mapping.csv",
+    "ready_source_mapping": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/vcdeck_analysis/strict-assignment-source-mapping/ready_source_mapping.csv",
+    "manual_review_required": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/working_analysis/vcdeck_analysis/strict-assignment-source-mapping/manual_review_required.csv"
+  }
+}

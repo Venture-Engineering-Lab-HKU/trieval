@@ -1,0 +1,99 @@
+Customer Personas
+PictureDetailsGoal
+This is Mr.Beast
+Roles: a famous online
+influencer
+Mr.beast wants to have his
+community of the people who’re
+interested in his content, who
+will give him content ideas.
+Mr.Beast may not need our
+solution, but it works for him.
+I want my fans to
+join my
+community to
+give me new
+content ideas. But
+I want it bigger
+and better!
+
+Business Plan
+Leap
+-
+$10 per month
+-
+Custom emojis and
+backgrounds.
+-
+Create batch limit = Unlimited
+-
+Batch joining limit = Unlimited
+-
+Member limit = Unlimited
+Our platform trial version (Known as “Uprank classic”) is
+completely free, and it also has no time limits. which
+means you can use it for the rest of your life. But dont
+get this wrong, even tho it’s a trial version, doesn’t mean
+it’s potential is less, it’s ability is small. It has only little
+limitations. Like you can only join 100 communities and if
+you own a community you can have no more than 45
+people in that community. Which is kind of a lot to
+sustain a little community.
+However! If you’re somone who wants to break all the
+limits. Just $10 per month. With you now being able to
+join unlimited communities. And you can have as
+many people in your community as you want!
+
+Marketing Plan
+We plan to influence it online. As you can see we have our own discord
+server which is gradually gaining more people thanks to our members
+who helps spread the influence online. We plan to use the same model
+as well as catching on an interesting topic that is popular. Then bring
+some people(which will drag more people) into uprank. Also we’ll find
+additional way to advertise Uprank. through some way we can find that
+doesnt take much of our budget because our startup isn’t that high
+cost.
+
+Current Progress
+So far we’ve developed the welcome and login pages. You can get in.
+Create an account(or sign in with google) and pre joined uprank! We got
+our host and websites already deployed at https://itsuprank.com. Now
+we’re working on mainpages . Planning to release in 2023. And the paid
+version will be releaseed in 2024 with the compleate batch owning and
+loads more stuff. Like custom emojis. Custom background. Etc.
+
+Growth Projection
+US$0
+US$20
+US$40
+US$60
+US$80
+US$100
+2022202320242025
+Note:From the estimate
+crowdfunding value.We wont
+reach absolute zero in
+2022/23
+Since we’ll launch our free trial of the platform in the midyear
+of 2023. Which doesn't include any payments yet. Means that
+our buisness growth will stay at 0 till 2024. Even tho this year
+we earn $300 from an unofficial fundraising. But we still aren't
+that succesfull in earning money. However in 2024 our paid
+version of the platform is planned to be released. And since
+then we will earn money form the monthly subscription for the
+paid version. We plan to influence our platform into viral trends.
+The follow up will be some influencers and people settling in.
+As the viral grows and the community becomes bigger and the
+influence spreads. There will be a community so big that it
+reaches the limit. And will be willing to pay For unlocking their
+people’s limit as with adding new elements like custom banners
+or emojis to their batch. Consider that if someone have that big
+of a community. $10 Per month subscription shouldn’t really be
+a big deal and they will be willing to pay for sure.
+
+Future and Directions
+We will continue developing our program as well as spreading the
+influence by the plan listed in the slides above. As well as find
+investors and crowdfund the project. We’ll keep ourselves on track
+and work for the best result. Collecting early users. And fully
+release uprank in 2024!

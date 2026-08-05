@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 10578,
+  "deck": {
+    "key": "f5afc7e62ae5fce7",
+    "cohort": "4",
+    "team_id": "2",
+    "team_name": "ArokaGO",
+    "version": "A8",
+    "file_title": "A8_002_5-min Pitching for ArokaGO Platform.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_002_5-min_pitching_for_arokago_platform_1vdumncglgjriwsskd5ck211ishgxsljn.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Unknown",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "none",
+      "estimated_total_words": 1,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The document contains only a Google Drive link and no pitch deck content for analysis. No startup information or pitch sections are visible.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The document contains only a Google Drive link. No visual evidence such as charts, photos, or diagrams from a pitch deck is present.",
+    "confidence": "low",
+    "manual_review_flags": [
+      "No pitch deck content visible, only a Google Drive link."
+    ],
+    "counting_notes": "All counts are zero as no pitch deck content was visible, only a URL."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:08.577Z"
+}

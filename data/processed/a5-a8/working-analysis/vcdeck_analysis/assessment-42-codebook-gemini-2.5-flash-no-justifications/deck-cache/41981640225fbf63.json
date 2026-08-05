@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41079,
+  "deck": {
+    "key": "41981640225fbf63",
+    "cohort": "3",
+    "team_id": "104",
+    "team_name": "Volutist",
+    "version": "A5",
+    "file_title": "Team Volutist-cohort 3- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_3-_a5/team_volutist-cohort_3-_a5_1-m9sqznhvdocrl4ma89n46abaf7pcygo.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Voluntist",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 925,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Voluntist addresses the problem of Thai people needing to improve English but lacking time and suitable learning applications. Their solution is an online English learning application and class designed by Thai people, based on Thai language structure, offering TOEIC practice, vocab games, and conversation practice. The target market is 20-40 year old women in Bangkok, with a projected revenue of 1.8 million THB/year from 200 students. The service includes online classes at 2,400 THB/month, with a 10% bottom-line profit. Traction is shown through Facebook ads reaching 1,455 people and generating 10 direct contacts. The team consists of a CEO, Academic Consultant, Co-founder, IT Manager, and Project Manager.",
+    "section_summaries": {
+      "problem": "Thai people need to improve English skills but lack time, and existing English learning applications are not tailored to Thai language structure or needs.",
+      "solution": "Voluntist offers an online English learning application and classes designed by Thai people, based on Thai language structure, focusing on TOEIC practice, vocab games, and conversation, with European teachers and onsite meeting options.",
+      "customer": "The beachhead persona is a 20-40 year old woman in Bangkok, interested in improving English for travel or career, with a salary of 20-30K THB, who may be single or a single mom.",
+      "market": "The total market size is 20 million people, with Voluntist targeting 0.1% interest (20,000 students) to use their app, and 5% of those (200 students) to buy online classes.",
+      "business_model": "The business model is based on online classes priced at 2,400 THB/month, with a 15% margin and 5% operation cost, resulting in a 10% bottom-line profit. Profits are also used to help small schools.",
+      "traction": "Voluntist uses Facebook ads and brochures to reach customers, achieving 1,455 reach and 10 direct contacts from a recent ad campaign, indicating good feedback.",
+      "competition": "The deck states that no competitor offers both European teachers and onsite student meetings with the teacher team.",
+      "team": "The team includes CEO Winyoo (Business Dev), Academic Consultant Pontiwa, Co-founder Ponsawan (Public Relations), IT Manager Jitti (Dev, Android/iOS, Server), and Project Manager Arthy (Trainer/Spokesman).",
+      "financials_ask": "The financial projection estimates 1,800,000 THB a year for 3 years from 200 students buying 2.5 months of online classes, based on 0.1% market interest and 5% conversion. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 15,
+      "photo_count": 6,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck heavily uses line drawings for decorative purposes, depicting a globe, a thinking head, a person with a laptop, and a team. Key visuals include a bar graph illustrating growth projections and multiple app screenshots detailing the user flow for assessment, TOEIC practice, and score tracking. Photos of a classroom setting with an online class overlay and Facebook ad creatives demonstrate the service and marketing efforts.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Line drawings are counted as decorative photos. App flow diagrams are counted as diagram_flow_count. Bulleted lists are not counted as text_box_card_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:50:00.415Z"
+}

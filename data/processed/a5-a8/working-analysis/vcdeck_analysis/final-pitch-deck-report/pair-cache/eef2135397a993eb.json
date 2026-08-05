@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15129,
+  "pair_key": "eef2135397a993eb",
+  "analysis": {
+    "overall_change_summary": "FoodDee Delivery's pitch deck expanded from 17 pages and 850 words in A5 to 18 pages and 1,200 words in A8. The startup updated its core offering by replacing 'car booking' with 'service booking' and noting operations in 40 provinces. The customer and market sections were simplified, removing specific city names, buyer roles, and detailed TAM segment dollar values. The team section was updated to highlight the founders' professional backgrounds, such as the CTO's former role at LinkedIn, while removing the mention of eight supporting employees. Finally, the financials and ask section removed the 15% equity offer and profit projections, replacing them with a detailed breakdown of how the $1.25 million USD funding will be allocated.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Adjusted slightly to add restricted delivery areas for customers and limited delivery capabilities for businesses as pain points.",
+      "solution": "Replaced 'Car Booking' with 'service booking' in the suite of services.",
+      "customer": "Removed specific mentions of Mae Sai and Chiang Rai, as well as 'economic buyers' and 'champions', focusing broadly on end-users wanting local delivery and bookings.",
+      "market": "Removed specific TAM segment breakdowns (Food, Mart, Express, Hotel, Car Booking) and instead highlighted that small and medium cities represent over 300K of the 600K+ total restaurants.",
+      "business_model": "Slight phrasing changes, replacing licensing partners with licensing platforms.",
+      "traction": "No changes; traction metrics remain identical with 2,500+ daily orders, 10K+ partners, 100K+ MAU, and $2.2M+ GMV.",
+      "competition": "Slightly rephrased to emphasize major competitors' concentration in major cities.",
+      "team": "Added professional backgrounds for the founders (Advanced Solution and Platform Corp for the CEO, and former LinkedIn Software Engineer in Silicon Valley for the CTO) while removing the mention of 8 supporting employees.",
+      "financials_ask": "Removed the 15% equity offer, 2021 GMV, and $48M profit projection. Added a specific breakdown of the $1.25M USD ask: $250K for product development, $300K for new hires, and $700K for marketing."
+    },
+    "visual_change_summary": "The visual layout changed significantly, introducing 9 text boxes/cards, 8 visual-heavy pages, and 1 text-heavy page, which were all zero in A5. Additionally, diagrams increased from 1 to 3 and charts from 1 to 2, while infographics decreased from 7 to 3, and data tables decreased from 2 to 1.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:54.355Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24202,
+  "deck": {
+    "key": "3f50bc5f5b175873",
+    "cohort": "3",
+    "team_id": "31",
+    "team_name": "LikeLaw",
+    "version": "A8",
+    "file_title": "A8_031_LikeLaw_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_031_likelaw_102322_1wvghd74mckfufz314n7xfm_obkvvq3cd.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LikeLaw",
+    "version": "A8",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LikeLaw is an online lawyer marketplace platform aiming to make legal solutions affordable and accessible. It addresses the problems of unaffordable legal fees for SMEs and startups, businesses lacking legal background, and independent lawyers struggling to acquire clients. The platform offers easy-to-understand legal materials and a service that suits everyone, connecting users with lawyers and providing legal libraries. LikeLaw targets SMEs, estimating a beachhead market of 1,500 million THB, and partners with various organizations to reach customers. Its business model includes commissions from consulting fees and material sales, plus advertising. The company differentiates itself by offering affordable, user-friendly services with a 100% job delivery guarantee, contrasting with more expensive and less user-friendly competitors. Marketing focuses on user acquisition through trial codes and personal branding, and customer retention via knowledge-sharing and a \"cash-back\" token system. The team is seeking THB 600k for commercial launch, leveraging grants, crowdfunding, and angel investors.",
+    "section_summaries": {
+      "problem": "Legal fees are unaffordable for SMEs and startups, businesses lack the background to identify legal issues and appropriate lawyers, and independent lawyers struggle to acquire clients.",
+      "solution": "LikeLaw provides an online lawyer marketplace platform where legal solutions are affordable, legal materials are easy-to-understand, and services are tailored to suit everyone. The platform connects users with lawyers and offers legal libraries.",
+      "customer": "Customers express frustration with Google's legal information and the high cost of lawyers. LikeLaw aims to be the go-to app for individuals like business owners and mothers seeking legal assistance.",
+      "market": "The primary market target is SMEs, with at least 3.2 million businesses. Based on interviews and problem value, the beachhead market is estimated at 1,500 million THB.",
+      "business_model": "LikeLaw generates revenue through a 10% commission on consulting fees, 5% on materials sold, and advertisement. Services include on-demand requests (emergency, tailor-made, monitoring lawyers) and pre-screening services.",
+      "traction": "LikeLaw partners with organizations like SME Development Bank and Thai Startup Trade Association to reach customers. Marketing campaigns include '1 Friend 1 Free Trial Code', personal branding with legal influencers, roadshows, weekly legal knowledge-sharing on social media, and a 'Cash-back' token system.",
+      "competition": "LikeLaw differentiates itself by being affordable and user-friendly with a 100% guarantee of job delivery, positioning itself against less affordable and user-unfriendly traditional law firms and other legal tech platforms.",
+      "team": "The team consists of Nithiroj Bunditkamolporn as CEO (Project management & Business Analyst), Kamolnich Swasdiphanich as COO (Legal Specialist & Business Development), and Koravit Moonmuang as CTO (System Engineer & IT Solution).",
+      "financials_ask": "LikeLaw is seeking THB 600k for its 1st phase to be ready for commercial launch. Fundraising sources include academic and government free grants, crowdfunding, and angel investors/VCs."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 8,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck features 8 app screenshots on the solution page, showcasing the platform's user interface for finding lawyers and legal materials. There are 7 substantive photos, including customer testimonials on pages 3 and 6, and team headshots on page 11. A simple flow diagram on page 10 illustrates the fundraising strategy. The competition page uses logos and arrows to visually compare LikeLaw against competitors.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Customer photos on page 3 and page 6 are of the same individuals but counted separately as they serve distinct purposes on each page. Text boxes on pages 7, 8, 9, and 10 include various shapes (ovals, rectangles) used to frame key concepts or lists."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:08:21.960Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25342,
+  "deck": {
+    "key": "66a6b8b339403850",
+    "cohort": "3",
+    "team_id": "20",
+    "team_name": "GoTrekking",
+    "version": "A5",
+    "file_title": "GoTrekking_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/gotrekking_2022katalyst-w5_1b3q506sblz6mqbvm9qgbc-zi3whmqt-v.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GoTrekking",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GoTrekking is a social gathering application for trekking, aiming to build a strong trekking society. It addresses problems like unstructured trip posting, lack of trust in organizers, and traditional payment methods. The solution involves providing a platform for matching, identity verification, and in-app payment. The target market includes various traveler personas, with a business model based on a 5% commission fee. The team consists of a CEO and COO with relevant experience, and the deck includes financial projections for TAM and revenue.",
+    "section_summaries": {
+      "problem": "The problems identified are the lack of a specified place for organizers and joiners to meet, inefficient matching processes, joiners' distrust of organizers, and reliance on traditional payment and confirmation methods.",
+      "solution": "GoTrekking offers a platform for matching organizers and joiners, promotes available trips, implements an identity verification system for organizers, and provides an in-app payment and trip confirmation system.",
+      "customer": "The target customers include organizers (small groups, companies, share travel) and joiners (beginner travelers, adventure lovers, adventure aholics). Persona cards detail their age, gender, status, occupation, and insights.",
+      "market": "The market analysis includes TAM calculations based on prospect customers, average trip cost, and a 5% commission fee. Projected TAM revenue shows growth from 1.9M THB in FY2023 to 3.0M THB in FY2025. Market segmentation identifies 'Group tour/Cruise traveler' and 'Adventure/Active Traveler' as the beachhead.",
+      "business_model": "The business model is based on a 5% commission fee on each transaction. An example provided is a 160 THB fee for a 3,200 THB trip per person.",
+      "traction": "The sale strategy focuses on building supply by acquiring 15 organizers, connecting with communities, and running ads. Demand is built through SEED marketing, content marketing with micro-influencers, targeted ads, and partnerships with equipment rental or service value chains.",
+      "competition": "GoTrekking positions itself as 'Specified/Unique' and 'Simplicity' compared to competitors like Instagram, Meetup, Local Alike, TakeMeTour, Facebook groups, Line groups, and traditional travel agent websites.",
+      "team": "The team consists of Atiyut Singhakarn (CEO) and Apichon Jaruksin (COO). Both have MBA degrees and relevant experience in corporate enterprises, engineering, and a passion for organizing trekking trips.",
+      "financials_ask": "The deck projects expected TAM revenue of 1,932,000 THB for FY2023, 2,574,000 THB for FY2024, and 3,027,420 THB for FY2025. No explicit ask amount is stated."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 7,
+      "photo_count": 10,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 24,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck features several app screenshots demonstrating the user interface for trip browsing, payment, and identity verification. Persona cards with photos illustrate target customers. Bar charts visualize market value and TAM projections. A 2x2 matrix positions GoTrekking against competitors based on 'Complexity/Simplicity' and 'Generic/Specified/Unique' axes. Team photos are included for the CEO and COO.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes problem/solution boxes and persona/insight cards. The two bar charts are identical on pages 2 and 6."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:47.469Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27733,
+  "deck": {
+    "key": "4b788827f8db2a54",
+    "cohort": "2",
+    "team_id": "53",
+    "team_name": "Pingkaii",
+    "version": "A8",
+    "file_title": "Team Pingkaii-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_pingkaii-cohort_2-_a8_1mf2oghh8h0ahofgubwi9z0wh6gzr6di-.pdf",
+    "page_count": "17",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Pingkaii",
+    "version": "A8",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Pingkaii is a website and application platform focused on matching demand and supply for long-term rental rooms. It helps tenants find suitable rooms with features like filters, video calls, and online payments, while assisting lessors with advertising, content improvement, and a backyard management system. The deck outlines two main customer types: tenants seeking long-term rentals and lessors of apartments, condominiums, and houses. It details sales and promotion strategies for both B2C and B2B segments, including online and offline channels. The market analysis provides a bottom-up Total Addressable Market calculation, and a 5-year sales projection is included. The deck concludes by introducing the Pingkaii team and their roles.",
+    "section_summaries": {
+      "problem": "The problem section introduces two customer types: tenants looking for long-term rental rooms and lessors of apartments, condominiums, and houses, implying their respective needs and challenges in the rental market.",
+      "solution": "Pingkaii offers a website and application platform to match long-term rental demand and supply. It provides tenants with search filters, live video calls with lessors, online payment, and discounts. For lessors, Pingkaii offers an online market channel, media services for content improvement, and a backyard management system.",
+      "customer": "Customer Type 1 (Tenants) includes students, first/second jobbers, and workers/employees who need long-term rentals, seeking privacy, affordability, and convenience. Customer Type 2 (Lessors) includes owners of medium/small apartments (5-50 rooms) located in or near main cities, who may lack internet skills but need online visibility and systematic business management.",
+      "market": "The Total Addressable Market (TAM) is calculated bottom-up, estimating 606,480 long-term rental rooms in Thailand. Based on an average rental price of 4,000 baht/month and a 7% commission fee, the TAM for Pingkaii is projected to be 2,037,772,800 Baht/year. The beachhead market focuses on specific tenant and lessor profiles.",
+      "business_model": "The business model is based on a sales strategy for both B2C (tenants) and B2B (lessors). For tenants, it involves hot deals, tiered pricing for longer rentals, discount prices for automatic payments, and free discount coupons. For lessors, it offers increased visibility, support for content creation, a systematic management system, customer database access, and corruption prevention tools. Revenue is generated through a commission fee from rental prices.",
+      "traction": "A 5-year sales projection is provided, starting with a Udonthani market tryout in Year 1 (9,676,800 Baht) and expanding to cover 90% of Udonthani in Year 2 (17,236,800 Baht). Year 3 projects a significant take-off in Bangkok Metropolitan regions (273,913,920 Baht), with continued growth to Year 5 (787,268,160 Baht) from rental fees, online advertisements, and media production services.",
+      "competition": "",
+      "team": "The Pingkaii team consists of four members: Thanawat Jamphon (Chief Executive Officer), Kumponchai Wongsununt (Co Founder), Thanupakon Chinnaket (Chief System Operations Officer), and Akkharaphon Thongpoon (Co Founder).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 3,
+      "photo_count": 12,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck includes multiple product screenshots on page 3, showcasing the website and application interface for rental listings and agreement signing. Page 6 features four photos illustrating different customer types: students, first/second jobbers, workers/employees, and apartment/condominium/house lessors. The promotion strategy is visually supported by logos of online platforms (Facebook, TikTok, YouTube, Google Ads, WeTV) on page 13 and photos of offline activities (meetings, billboards, flyers) on page 14. The team is presented with four individual headshots on page 17.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "App store buttons on page 2 and 12 are counted as logos/icons, not screenshots. The YouTube image on page 12 is a logo with a collage of YouTubers, not a screenshot of the Pingkaii app on YouTube."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:33:26.931Z"
+}

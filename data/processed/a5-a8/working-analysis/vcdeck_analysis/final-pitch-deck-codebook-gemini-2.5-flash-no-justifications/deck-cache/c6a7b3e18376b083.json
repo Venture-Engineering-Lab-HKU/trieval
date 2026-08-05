@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24869,
+  "deck": {
+    "key": "c6a7b3e18376b083",
+    "cohort": "4",
+    "team_id": "21",
+    "team_name": "HEKA (ThaiFit)",
+    "version": "A5",
+    "file_title": "A5_021_HEKA_10052023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_021_heka_10052023_1qswl05e6egic_zafy4qst_ll31w-_vq7.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "THAIFIT",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "THAIFIT is presented as a one-stop online platform for organizing sport events, offering automated and customized services for virtual activities. The platform emphasizes user-friendliness and a seamless interface for both organizers and participants. It has a broad customer base, including private and public companies, running clubs, and alumni associations, and claims to be the biggest and most profitable platform in Thailand. The business model includes event hosting fees, registration fees, design/consultation fees, merchandise sales, and event management. The team is seeking capital and partners to expand into other Asian countries and strengthen its team, products, market, and competitive advantage, offering up to 35% stock share.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "ThaiFit is a one-stop online platform for organizing sport events, offering automated and customized services for virtual activities. It provides event registration, result submission, full-service event design, promotion, merchandise production/distribution, and consultation, compatible with all devices and OSs. The platform is user-friendly, allowing easy registration and result submission in 3-4 clicks, and features a seamless interface for both event organizers and participants.",
+      "customer": "The platform is designed to be user and customer friendly, accessible to users of all ages, from school children to senior citizens. Clients include private and public companies, running clubs, and alumni associations, who use Thai.Fit for internal and public events and social campaigns, demonstrating a broad customer base.",
+      "market": "The goal is to become Asia's biggest event organizing service hub by 2024. The company plans to explore expansion into other Asian countries (Malay.Fit, Indonesia.Fit, VietNam.Fit, HongKong.Fit, Taiwan.Fit, Asia.Fit) and is open to domestic partnerships for media campaigns, on-site event services, related merchandises, and new opportunities.",
+      "business_model": "Revenues are generated from event hosting service fees, registration/transaction fees, design and consultation fees, sale of merchandises (tied to sport events/campaigns), and event and campaign management (in collaboration with partners).",
+      "traction": "Since opening in 2021, Thai.Fit has provided services to over 100 clients, many of whom are recurring customers. Visual evidence includes examples of past client campaigns and a comprehensive list of client logos.",
+      "competition": "Thai.Fit asserts itself as the 'NUMBER ONE' platform, claiming to be the biggest, most popular, and most profitable online event organizer and virtual run registration service in Thailand, despite the presence of other services.",
+      "team": "The co-founders include Kanlaya Srinantawong (Co-Founder, CEO of Thai.Fit, MBA in Marketing and IT, experienced product manager), Sukthawee Suwannachairop (Co-Founder, Consultant of UNICEF, International Technical Advisor/Consultant for UN agencies), and Hassadee Pimsuwan (CTO of Thai.Fit, Technical Team Leader/Software development project manager, Master of Innopreneurship and Business Design).",
+      "financials_ask": "The company is seeking more capital and partners to grow/strengthen its team and products, expand its market and community, strengthen its competitive advantage, and build a partner ecosystem. Specific financial and services support needed for 2023-2024 includes development in other ASIAN countries, brand awareness, customer acquisition, and partnerships. Up to 35% stock share is available."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 6,
+      "photo_count": 10,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 1,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck includes several screenshots showcasing the mobile application and web dashboard, demonstrating the user interface and administrative features. There are also substantive photos of e-tickets/certificates and client campaign posters, providing evidence of product output and client engagement. A large infographic-style display of over 100 client logos highlights the broad customer base. A single decorative photo is used on the title slide.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The client logo wall on page 8 is counted as one infographic due to its comprehensive and explanatory nature as a visual representation of the broad customer base."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:17:33.807Z"
+}

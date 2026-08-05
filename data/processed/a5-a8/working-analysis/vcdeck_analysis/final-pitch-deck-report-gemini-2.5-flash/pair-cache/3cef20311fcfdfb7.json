@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 11754,
+  "pair_key": "3cef20311fcfdfb7",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded compared to A5, increasing from 25 to 37 pages and more than doubling its word count from 1600 to 3500, while maintaining a high readability. A8 refines the overall narrative, providing a more focused summary of MyMooBan's digital operations platform, its traction, and mission. It introduces a clearer fundraising timeline and enhances the detail in several key sections, particularly around customer targeting and traction metrics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8's problem statement is slightly more concise, removing specific phrases like 'killing points' and 'community BPO' but retaining the core issues of analog processes and inefficiencies.",
+      "solution": "A8's solution description is more streamlined, emphasizing digital transformation for security, property management, and sales, and integrating features into an 'interactive digital operations platform' rather than listing individual tools.",
+      "customer": "This section underwent a significant change. A5 broadly targeted residents, tenants, committees, and empowered various individuals. A8 narrows the focus to specific B2B customers: security guard companies, property developers, and property management companies, detailing their acquisition channels.",
+      "market": "A8's market description is more focused on security guard companies (PAAS/SAAS) and VR-enabled services (SAAS) with revenue projections, whereas A5 included a broader range of digital tools and a detailed acquisition strategy within this section.",
+      "business_model": "A8's business model description is more concise, reiterating PAAS and SAAS models and projecting substantial growth from security operations and VR services, expanding VR applications beyond real estate to include hotels and restaurants.",
+      "traction": "A8 presents significantly more detailed and quantified traction, stating 'over 800 community deployments in three years' and 'deploy 30-50 sites per month.' It highlights ISO certifications, partnerships, customer testimonials, and specific marketing activities, replacing A5's digital pipeline roadmap and user/revenue milestones chart.",
+      "competition": "A8's competition summary is more direct, positioning MyMooBan as the 'best market-fit security solution' with a comprehensive suite of features, compared to A5's more general statement about a detailed comparison matrix.",
+      "team": "A8's team description is slightly more concise, removing the specific count of MMB staff, Mahatai staff, and developers, but retaining the core team members and their shared drive.",
+      "financials_ask": "A8 provides a clearer fundraising timeline, stating 'Fundraising is planned to start in 2023 from CVC partners,' and includes financial projections for profit growth, while A5 had a more general call for investment linked to reskilling and job creation."
+    },
+    "visual_change_summary": "A8 significantly increased its data table count from 3 to 8 and chart/graph count from 1 to 3, indicating a greater emphasis on data presentation. While the number of screenshots decreased from 32 to 26, the photo count increased from 38 to 50. A8 also introduced 4 product demo pages, which were absent in A5, and reduced the number of text box cards and text-heavy pages, suggesting a shift towards more structured and visually integrated content.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift in target customer definition from broad community/individual empowerment to specific B2B entities.",
+      "Substantial increase in quantified traction metrics and a clearer fundraising timeline.",
+      "Introduction of product demo pages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:53.319Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32176,
+  "deck": {
+    "key": "86c3ab54031cb43c",
+    "cohort": "3",
+    "team_id": "50",
+    "team_name": "Swoop Buddy",
+    "version": "A8",
+    "file_title": "A8_050_Swoop Buddy_102222.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_050_swoop_buddy_102222_1fetccabnwqfcdhsjqz2gh93m62e-zf8p.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Swoop Buddy",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1250,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Swoop Buddy presents a community clothes swap platform addressing pain points for both \"Givers\" (regret throwing away clothes, overloaded closets) and \"Swappers\" (cost of new styles, doubt in traceability). The platform offers a solution for sustainable fashion, allowing users to swap unworn clothes, enhancing transparency and providing a personalized experience. Their business model includes swap transaction fees and secondhand selling. Targeting employees in medium to large corporates in Bangkok, the startup aims for growth in the secondhand market. They highlight competitive advantages in omnichannel and personalized experience, supported by testimonials and a go-to-market strategy involving events, partnerships, and influencer marketing. The team seeks 12 months of financing for product development, marketing, and operating costs.",
+    "section_summaries": {
+      "problem": "The problem addresses both 'Givers' who regret throwing away good clothes and have overloaded closets, and 'Swappers' who face high costs for new styles and doubt the traceability of clothes. Current solutions like donation or online consignment shops have drawbacks.",
+      "solution": "Swoop Buddy offers a Community Clothes Swap Platform to maximize the benefits of unworn clothes, enhance transparency and traceability, provide a personalized swapping experience, and eliminate the need for users to photograph and upload info about pre-loved items.",
+      "customer": "Target customers include 'The Giver' (women, 26-36, entrepreneurs/freelancers) and 'The Swapper' (women, 44-54, office workers). The beachhead market focuses on employees in medium to large corporates in Bangkok, who are active on social media.",
+      "market": "The total addressable market for employees in medium to large corporates in Bangkok is estimated at 405 Million THB. The secondhand market is a global phenomenon, expected to grow 127% by 2026, with 62% of Gen Z and Millennials looking for secondhand items.",
+      "business_model": "The business model includes a 75 THB fee per swap transaction (when checking out) and an average of 300 THB per piece for selling secondhand items.",
+      "traction": "Testimonials from users (K.Kaimook, K.Wan, K.Benz) highlight benefits like utilizing unworn clothes, convenience, and real benefits for friends. The go-to-market strategy includes offline clothes swap events, sponsorship and partnerships, and influencer marketing, all supported by digital marketing and SEO.",
+      "competition": "The competitive landscape is mapped on a 2x2 matrix, positioning Swoop Buddy as offering a personalized, omnichannel experience. Competitors like Lazada, Shopee, Instagram, and Facebook are single-channel, while LOOPERS, Cleartoo, and kaidee offer more standardized experiences.",
+      "team": "The team consists of Kanin Songartigamas (Business Management & Operation), Suwijak Nimnual (Data Science & Digital Technology), Tina Sutjiadi (Fashion Management & Business), and Thawanya Wilson (Digital Marketing & Content Mgt.), each with relevant professional and educational backgrounds.",
+      "financials_ask": "Swoop Buddy is seeking 12 months of financing to reach 8,900 clothes swap transactions. The funds will be allocated to Product Development (54%), Marketing (32%), and Operating Cost (14%). They project 1 M THB in revenue over 12 months and 154 K lbs of Carbon Emissions Saving, in addition to a 1.4 M THB government grant."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 16,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple product screenshots of the mobile app and website, demonstrating the swap platform's interface. Numerous photos showcase people interacting with clothes, team members, and event activities, providing a strong sense of community and product use. A 2x2 comparison matrix clearly positions Swoop Buddy against competitors, while a pie chart illustrates the fundraising allocation. Testimonials are presented in distinct text boxes alongside headshots, enhancing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The '405 Million THB' on page 7 is counted as a large number, not a chart. The poster on page 11 is counted as an infographic due to its composed explanatory nature."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:10:43.961Z"
+}

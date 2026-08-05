@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 3628,
+  "pair_key": "366706c87302c77d",
+  "analysis": {
+    "overall_change_summary": "No specific changes in deck content or structure can be determined from the provided data, as both A5 and A8 sections and totals are empty. The comparison is limited by the lack of detailed information for both deck versions.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "No specific changes in visual elements (tables, charts, screenshots, photos, diagrams, infographics, cards) can be determined from the provided data, as both A5 and A8 totals are empty. Therefore, no comparison of visual content is possible.",
+    "material_change_level": "none",
+    "manual_review_flags": [
+      "Insufficient data to perform comparison"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:06.549Z"
+}

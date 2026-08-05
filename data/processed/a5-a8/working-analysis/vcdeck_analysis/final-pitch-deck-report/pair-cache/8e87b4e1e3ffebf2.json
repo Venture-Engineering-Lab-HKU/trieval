@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13378,
+  "pair_key": "8e87b4e1e3ffebf2",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Design XP expanded its pitch deck from 16 to 23 pages, accompanied by a massive word count increase from 850 to 7,500 words. The deck transitioned from a highly visual format with 9 visual-heavy pages and 13 text box cards to a text-heavy format with 15 text-heavy pages and no text box cards. While the core business model of a 25% commission and THB 150M revenue projection remained the same, the A8 deck introduced AR virtual fitting room technology to the solution. It also provided deeper details on customer demographics, added new competitors like Etsy and Amazon, and outlined a structured 7-year expansion and fundraising roadmap. Additionally, the traction section was updated to highlight a prototype in progress and an expanded list of brand partners.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added that 72% of returns are caused by poor fit, emphasizing customer dissatisfaction and wasted time/money alongside the existing return rate and landfill waste statistics.",
+      "solution": "Introduced AR virtual fitting room technology alongside AI and image processing to provide personalized size and style suggestions.",
+      "customer": "Refined the target demographic to specify Late Gen Y and Mid Gen X, high-income office workers, those experiencing weight gain, and those with limited time to shop.",
+      "market": "Remained consistent, maintaining the THB 60,000M total Thailand online fashion market size and THB 600M target market spending.",
+      "business_model": "Explicitly defined the B2C marketplace model and integrated the THB 50M profit projection directly into this section.",
+      "traction": "Added details about a prototype in progress with mobile UI screenshots and added 'MO VIENNA' to the list of reputable brand partners.",
+      "competition": "Expanded the competitor list to include Etsy, Pinkoi, and Amazon, while grouping Shopee and Lazada directly into the competitor set.",
+      "team": "Slightly updated Niya Eerkusolkul's role to include 'Legal' alongside CEO & Designer.",
+      "financials_ask": "Added a detailed timeline (Year 3 expansion to Singapore/Malaysia, Year 5 to East Asia, Year 7 IPO) and specified fundraising sources including Katalyst, DEPA, and VCs."
+    },
+    "visual_change_summary": "The visual presentation shifted dramatically, with text-heavy pages increasing from 1 to 15, while visual-heavy pages dropped from 9 to 0 and text box cards fell from 13 to 0. However, structured visual elements increased, including doubling data tables (1 to 2) and comparison matrices (1 to 2), adding 2 diagram flows, and slightly increasing screenshots (6 to 7) and photos (15 to 19).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Massive word count increase from 850 to 7500 words",
+      "Complete structural shift from visual-heavy to text-heavy pages"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:31:48.123Z"
+}

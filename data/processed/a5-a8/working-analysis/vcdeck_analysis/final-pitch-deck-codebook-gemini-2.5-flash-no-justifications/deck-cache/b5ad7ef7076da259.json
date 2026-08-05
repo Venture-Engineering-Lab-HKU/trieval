@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22834,
+  "deck": {
+    "key": "b5ad7ef7076da259",
+    "cohort": "3",
+    "team_id": "14",
+    "team_name": "Finddive",
+    "version": "A5",
+    "file_title": "Finddive_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/finddive_2022katalyst-w5_1daspfuxlah3i9stga2t1pyvzqz6vgozq.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Finddive",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1060,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Finddive is an online platform for scuba diving tourism, connecting customers, dive professionals, and entrepreneurs. The platform addresses pain points like inconvenience in booking, business growth needs for professionals, and difficulty finding information. Finddive offers a B2C and P2P marketplace, along with CRM and data management tools for businesses. The Thailand market for scuba diving tourism is significant, with the business model based on a 10% transaction commission. The go-to-market strategy includes merchant events, SEO/SEM, social media, and partnerships. The team highlights first-mover advantage, a strong diving community, and comprehensive activity offerings as competitive advantages.",
+    "section_summaries": {
+      "problem": "The problem section highlights convenience as a key factor for customers booking travel activities online, the business need for dive entrepreneurs and professionals to grow their business, and the difficulty in finding information about dive masters and instructors. It concludes that there is no comprehensive online channel for scuba diving tourism activities.",
+      "solution": "Finddive is presented as an online platform for diving tourism activities, offering both B2C and P2P services. It provides a system and software for dive professionals and entrepreneurs to improve CRM, data management, and financial reporting, with potential for online learning in the future. Screenshots of a mobile app and a dashboard are shown.",
+      "customer": "The deck identifies three key stakeholders: customers (diving students, tourists), dive professionals (Dive Master, Dive Instructor), and entrepreneurs (Dive shop, Dive school, Liveaboard). Customer feedback from social media and interviews indicates pain points related to convenience, finding information, and the need for a better platform. Merchants also express demand for sales, marketing, and business process improvement.",
+      "market": "The Thailand market for scuba diving tourism is estimated at over 17,998 million Baht (USD500M), with approximately 1,700,000 tourists and a 5-6% growth rate. This data pertains to the international inbound tourism market, excluding domestic tourism.",
+      "business_model": "The business model is based on a 10% commission on transactions. Projections for 2023-2025 include 250,000 bookings, leading to 262,000,000 Baht in revenue, assuming a 20% market share of international tourism online booking and an average spending of 10,510 Baht per person. Additional revenue is expected from accommodations, transportation, and insurance.",
+      "traction": "The 'Go To Market' strategy includes hosting merchant events to recruit professionals and entrepreneurs, SEO/SEM to capture travelers searching for activities, social media campaigns (successful in diving-related Facebook groups), and partnerships with the Tourism Authority of Thailand, ferry companies, and airlines.",
+      "competition": "Competitive advantages include being the first diving tourism platform in Thailand for all scuba activities and the first P2P market connecting dive professionals and customers. The team also leverages an existing diving community of over 2,000 members and offers an all-in-one platform for managing diving activities and business operations.",
+      "team": "The team consists of Tinnawat (Chulalongkorn University, 10+ years project management, entrepreneurship), Apinya (ICT Mahidol University, project management, entrepreneurship), Sujin (PADI Open Water Instructor, dive shop manager, 8 years in scuba diving industry), and Weera (Programmer of travel startup, 10 years experience in tech, online marketing agency)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 13,
+      "photo_count": 7,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of social media interactions, chat conversations, and the Finddive website/app interface, demonstrating customer and merchant engagement and product functionality. Several pages use large background photos of divers or underwater scenes, enhancing the theme. Team photos are included, and key data points for market and business model are presented in distinct text boxes or cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Social media posts and chat conversations were counted as screenshots. Market numbers and business model figures presented in distinct, bounded areas were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:32.484Z"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12326,
+  "pair_key": "065a0b7a27f7f9b8",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 decks, Roller Truck transitioned from a general marketplace pitch to a more detailed cloud-based platform offering. The page count decreased from 12 to 11, but the word count increased significantly from 650 to 1050 words, reflecting a shift to a more text-heavy presentation. Key changes include a redefined problem and solution focusing on GPS tracking and maintenance downtime rather than empty backhauls. The target customer was narrowed down to Broker Trucks/Owner Transportation, and the business model added transaction fees for holding deposits. Additionally, the traction section was completely removed, while a new financials and ask section was introduced to outline fundraising strategies.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from empty backhauls, lack of credit ratings, and manual coordination to inefficiencies in finding product owners, high fuel costs, maintenance downtime, and lack of real-time visibility.",
+      "solution": "Changed from a platform connecting shippers and truck owners for shared economy benefits to a cloud-based platform offering a marketplace, maintenance tracking, driver management, and GPS tracking.",
+      "customer": "Shifted from general users, truck owners, and drivers to a specific focus on Broker Trucks / Owner Transportation (e.g., Mr. Chaiwat), representing 44% of the population (535,480).",
+      "market": "Maintained the 1.2M truck market size but specified 400K for hire and explicitly named competitors (Deliveree, Giztix, Movemax, Cargolink).",
+      "business_model": "Added an extra charge for holding deposits between job owners and truck owners to the existing monthly subscription model, removing the specific 789 Baht/month and 20M Baht revenue targets.",
+      "traction": "Removed entirely in A8 (was focused on truck association events, partnerships, and a 6-month free trial in A5).",
+      "competition": "Remained the same, positioning Roller as a full truck load, fixed-cost solution compared to commission-based or parcel-focused competitors.",
+      "team": "Updated names to nicknames (Jee, Mart, Pop, Tangmo) and added their professional backgrounds in logistics, engineering, and digital marketing.",
+      "financials_ask": "Added in A8, outlining a fundraising strategy that includes Angel/VC funding, crowdfunding, strategic partnerships, government grants, and accelerators."
+    },
+    "visual_change_summary": "The visual layout shifted dramatically, with text-heavy pages increasing from 0 to 5, while text box/card counts dropped from 14 to 1. Screenshots, decorative photos, and diagram flows present in A5 were completely removed in A8. Both decks kept 1 comparison matrix, 1 chart/graph, and 5 photos.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section completely removed in A8",
+      "Financials/Ask section added in A8",
+      "Significant shift from visual elements to text-heavy pages"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:45.602Z"
+}

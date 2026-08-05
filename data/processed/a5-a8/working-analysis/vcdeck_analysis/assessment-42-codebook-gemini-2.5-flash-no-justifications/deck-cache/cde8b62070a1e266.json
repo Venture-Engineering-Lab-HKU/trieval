@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34791,
+  "deck": {
+    "key": "cde8b62070a1e266",
+    "cohort": "4",
+    "team_id": "120",
+    "team_name": "Blue Oak",
+    "version": "A8",
+    "file_title": "Team Blue Oak-cohort 4- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_blue_oak-cohort_4-_a8_19gaza_v88jmfiqjpzpmzbprebevs9osv.pdf",
+    "page_count": "25",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BLUE OAK",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Blue Oak addresses the problem of elderly falls and health monitoring at home, where existing solutions like wearables and cameras are often rejected due to privacy or inconvenience. Their solution is a floor vibration-sensing IoT device that detects falls, distress calls via floor taps, and tracks health through footsteps, all without privacy intrusion. The company targets a growing aging population market, offering two business models: a monthly subscription or device sales with a recurring fee. Blue Oak has demonstrated traction through testing, partnerships, and awards, and is seeking seed/pre-A funding to scale its technology and market presence.",
+    "section_summaries": {
+      "problem": "Elderly falling without help causes pain and fear, and existing tech solutions (wearables, cameras) face low adoption due to privacy concerns or user rejection. Previous attempts to use floor vibration data failed due to hardware flaws and noisy data.",
+      "solution": "Blue Oak offers a Home Health Hub using innovative hardware design for clean floor vibration data acquisition. This IoT device detects falls, interprets floor taps as distress calls, and analyzes footsteps to track health and prescreen for mobility-related pathologies, all without privacy intrusion.",
+      "customer": "The primary customers are families of the elderly. Blue Oak is analyzing three market segments: Residential Management Firms, Hospitals & Nursing Homes, and direct Households. Personas include Household Buyer, Hospital Buyer, and Nursing Home Buyer.",
+      "market": "The falls problem is growing with an aging population, projected to reach 2.1 billion elderly by 2050. The fall prevention and detection market shows a 39.8% annual growth, with the home health tech market valued at $6.4 billion.",
+      "business_model": "Blue Oak proposes two recurring revenue models: a Monthly Subscription (USD 100/month) ideal for Nursing Homes and Long-Stay Wellness Centers, and a Device Sales + Monthly Fee (USD 200 device + USD 12/month) for Property Development Firms, Short-Stay Wellness Centers, and Households.",
+      "traction": "Traction includes 170+ electronic configurations tested, 10 security service firms with cloud API integration, 1,000+ simulated fall event data, 8 floor structure types tested, 50+ B2C waitlist, 300+ B2B leads, 1 patent pending, and 11 pilot sites. They have R&D and service partnerships with universities, medical institutions, and security/IoT firms, and have received multiple awards and grants.",
+      "competition": "Existing solutions like caretakers, wearables, and CCTVs are rejected by elders due to independence and privacy concerns. Blue Oak's vibration tech offers advantages over wearables, video cameras, and radar by being always in use, having no privacy issues, and no signal interference or regulation issues.",
+      "team": "The founding team comprises Pat Lee (CEO), Kunanon Kittipute (CTO), and Somboon Chiewcharnpipat (COO), bringing 20+ years in analog circuit design, 30+ years in data analytics, and 20+ years in technology business. Advisors include experts in manufacturing, product design, risk management, medicine, and IoT business development.",
+      "financials_ask": "Blue Oak is seeking a seed/pre-A round, aiming to raise $800K to perfect their tech and launch 500 products in Thailand. Funds will be allocated to IP filings, scaling operations, production, and sales & marketing. They are actively looking for investors, customers, and partners."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 18,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 17,
+      "visual_heavy_page_count": 16,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck features a prominent logo of a blue oak tree. Key visuals include photos of an elderly woman thinking and another fallen, illustrating the problem. A market slide includes a stacked bar chart showing market growth. The solution is depicted with a diagram of the device, cloud, and alerts. Team and customer slides feature multiple headshots. The competition slide uses a comparison matrix with icons and checkmarks/crosses. Traction and business model slides utilize distinct text box cards to present information clearly.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The comparison on page 10 is counted as a comparison matrix. The business models on page 16 and traction points on page 17 are counted as text box cards due to their distinct bounded layouts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:54:47.247Z"
+}

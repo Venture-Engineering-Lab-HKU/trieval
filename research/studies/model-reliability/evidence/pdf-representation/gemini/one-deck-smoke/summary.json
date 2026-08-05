@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "condition_count": 4,
+  "successful_count": 4,
+  "failure_count": 0,
+  "total_attempts": 4,
+  "cost_usd": 0.04389,
+  "by_representation": {
+    "original": {
+      "completed_conditions": 1,
+      "mean_overall_score": 49,
+      "min_overall_score": 49,
+      "max_overall_score": 49
+    },
+    "text_layout": {
+      "completed_conditions": 1,
+      "mean_overall_score": 52.6,
+      "min_overall_score": 52.6,
+      "max_overall_score": 52.6
+    },
+    "text_linear": {
+      "completed_conditions": 1,
+      "mean_overall_score": 51.6,
+      "min_overall_score": 51.6,
+      "max_overall_score": 51.6
+    },
+    "visuals_layout": {
+      "completed_conditions": 1,
+      "mean_overall_score": 26,
+      "min_overall_score": 26,
+      "max_overall_score": 26
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16077,
+  "deck": {
+    "key": "92affe9af7d7b61f",
+    "cohort": "4",
+    "team_id": "17",
+    "team_name": "Geerang",
+    "version": "A8",
+    "file_title": "A8_017_Geerang.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_017_geerang_1sibdy9d5mkyzp63xbnczxpj0oqpec9-s.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 160,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This document is an email from Songklod V. of Geerang, confirming the submission of the A8_017_Geerang_10312023.pdf file. It also provides a Canva link to the pitch deck. The sender notes difficulties uploading the file to the system and mentions attaching a screenshot as evidence of the error.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The email references an attached file named 'Screen Shot 2566-10-31 at 20.45.37.png', which serves as evidence for system upload errors. This screenshot is not visually present within the document itself.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Not a pitch deck"
+    ],
+    "counting_notes": "The 'screenshot_count' refers to an attached file mentioned in the email, not a visual element within the OCR'd document."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:42.376Z"
+}

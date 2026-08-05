@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13199,
+  "pair_key": "10ca20d4b82a5154",
+  "analysis": {
+    "overall_change_summary": "Finddive's pitch deck evolved significantly from version A5 to A8, expanding from 12 to 15 pages and more than doubling its word count from 850 to 2,100 words. The market size valuation for Thailand's scuba diving tourism was updated from 17,998 million Baht to over 24,000 million Baht, with the projected revenue increasing from 262 million Baht to 346.5 million Baht based on an increased target of 330,000 bookings. The problem and solution sections were expanded to detail specific customer pain points and a broader suite of business tools. The competition section shifted from general advantages to naming specific competitors like Klook and Divebooker, highlighting Finddive's unique positioning. Additionally, the team section was updated with specific educational backgrounds and years of industry experience. Visually, the deck transitioned to a more structured format, adding four data tables and three text-heavy pages while significantly reducing decorative photos and text boxes.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "A5 focused generally on booking inconvenience and difficulty for entrepreneurs to grow. A8 expands on this, noting that tourists spend hours comparing fragmented sources and that sellers lack the funding, technical knowledge, and tools to digitize.",
+      "solution": "A5 offered B2C/P2P connections and tools for CRM, data management, and financial reporting. A8 adds instant booking and secure payments for customers, and expands seller tools to include booking management and resource allocation.",
+      "customer": "A5 identified three stakeholders and showed positive feedback screenshots. A8 shifts to customer validation through interviews and social media campaigns, detailing specific desires like transparency and trust for tourists, and better marketing channels for sellers.",
+      "market": "The Thailand market value was updated from over 17,998 million Baht (USD 500M) in A5 to over 24,000 million Baht in A8. A8 also introduces a Total Addressable Market (TAM) for online bookings estimated at 3,188 million Baht.",
+      "business_model": "While both maintain a 10% commission, A8 increases projections from 250,000 bookings and 262 million Baht in revenue to 330,000 bookings and 346.5 million Baht in revenue (2023-2025), adding potential revenue from accommodation, transportation, and equipment commissions.",
+      "traction": "The traction section, which demonstrated demand through social media comments and chat screenshots in A5, was removed in A8.",
+      "competition": "A5 highlighted general competitive advantages like first-mover status and a Facebook group. A8 names specific competitors (Klook, Viator, GetYourGuide, Divebooker, Liveaboard.com), details their limitations, and positions Finddive as the only platform covering courses, trips, resorts, liveaboards, and direct P2P connections.",
+      "team": "The same four members are listed, but A8 adds specific details including universities (Chulalongkorn University, ICT Mahidol University) and years of experience (8 years for Sujin, 10 years for Weera).",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The deck expanded from 12 to 15 pages, with a significant word count increase that introduced 3 text-heavy pages. Visually, the deck added 4 data tables and increased screenshots from 14 to 18. Conversely, it reduced photos from 7 to 4, decorative photos from 6 to 1, infographics from 3 to 1, and text boxes/cards from 16 down to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "traction section removed in A8",
+      "significant word count increase from 850 to 2100 words",
+      "market size and revenue projections adjusted upwards",
+      "addition of four data tables in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:43.460Z"
+}

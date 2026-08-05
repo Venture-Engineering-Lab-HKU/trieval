@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37176,
+  "deck": {
+    "key": "5b49fbc7a2966670",
+    "cohort": "3",
+    "team_id": "35",
+    "team_name": "Oho Chat",
+    "version": "A5",
+    "file_title": "Oho_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/oho_2022katalyst-w5_1neqtwui8xmqcaboaqjrw2o1ncsexa_kd.pdf",
+    "page_count": "23",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Oho Chat",
+    "version": "A5",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Oho Chat presents an omnichannel chat platform designed to improve customer experience for SMEs. The platform addresses the challenge businesses face in managing customer interactions across multiple chat channels. It offers features like all-in-one chat management, customer data and case management, automation with chatbots, and a real-time dashboard. Oho Chat targets SMEs with high customer lifetime value and a need for better team collaboration, focusing initially on the Health & Wellness sector. The business operates on a SaaS subscription model and has demonstrated significant growth in active users and businesses, with projections for continued expansion in paid users and revenue.",
+    "section_summaries": {
+      "problem": "Customers chat with businesses to inquire and purchase, but SMEs struggle to manage these interactions effectively across multiple channels, leading to poor customer experience and missed opportunities.",
+      "solution": "Oho Chat provides an all-in-one omnichannel chat platform with features including unified chat management, customer data management (tag, categorize, export), customer case management, automation (chatbot and AI assistant), and a real-time activity dashboard.",
+      "customer": "Target customers are SMEs that manage multiple chat channels, have high Customer Lifetime Value (CLV) customers, need to improve team collaboration, and have implemented or are seeking a CRM. The first target market is Health & Wellness businesses.",
+      "market": "The Total Addressable Market (TAM) is 3.1 million MSMEs in Thailand. The Service Obtainable Market (SOM) is 88,892, focusing on specific service categories (Health & Hospitality, Food & Beverage, Finance, IT, Real Estate, Education) and registered S,M size businesses.",
+      "business_model": "Oho Chat operates on a Software as a Service (SaaS) subscription model, offering Basic, Pro, Premium, and Enterprise tiers with varying admin counts. A 30-day free trial is available.",
+      "traction": "Oho Chat achieved 285% growth in active members and 222% growth in active businesses from January to September 2022. Monthly Recurring Revenue (MRR) reached 69,000 THB by the end of September 2022.",
+      "competition": "Oho Chat positions itself strongly in both Chatbot and Support/Sales functionalities, differentiating from competitors who may focus more narrowly on either Chatbot or general Chat Management/Commerce.",
+      "team": "The team consists of four co-founders: Rapee (CTO), Thiti (CEO), Yoonjo (COO), and Puripant (CDO). They bring diverse expertise in software engineering, human-centered design, product management, and data visualization, with strong academic backgrounds and industry experience.",
+      "financials_ask": "The 3-year projection aims to grow the number of paid users from 100 (2022) to 2,500 by 2025. Average Revenue Per Paying User (ARPPU) is projected to increase from 10,000 THB/year (2022) to 15,000 THB/year (2025)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 15,
+      "screenshot_count": 12,
+      "photo_count": 19,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck heavily uses product screenshots to illustrate the solution's features, including dashboard views and mobile interfaces. Case studies are supported by photos of clinics and battery swap stations. Team headshots are provided, and financial projections are visualized with bar and line graphs. A 2x2 matrix shows competitive positioning, and market size is depicted with a pie chart. Pricing is presented in clear text box cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Pages 8, 11, 12, 13 contain identical solution feature layouts and screenshots; these were counted once for unique visual elements. Photos of people illustrating customer/SME problems were counted as substantive photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:18.292Z"
+}

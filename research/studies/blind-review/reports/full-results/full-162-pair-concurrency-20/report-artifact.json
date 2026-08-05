@@ -1,0 +1,1089 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "AI Blind Review: Full 162-Pair Results",
+    "description": "Manager-ready comparison of independent AI and human A5/A8 classification and four-dimension rubric scoring.",
+    "generatedAt": "2026-08-02T21:32:08.736Z",
+    "cards": [
+      {
+        "id": "ai_accuracy",
+        "description": "Correctly identified the later A8 deck across all official pairs.",
+        "dataset": "headline",
+        "sourceId": "headline_sql",
+        "metrics": [
+          {
+            "label": "AI accuracy",
+            "field": "aiAccuracy",
+            "format": "percent"
+          },
+          {
+            "label": "vs human",
+            "field": "aiAdvantage",
+            "format": "percent",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "human_accuracy",
+        "description": "Human classification accuracy on the same 162 pairs.",
+        "dataset": "headline",
+        "sourceId": "headline_sql",
+        "metrics": [
+          {
+            "label": "Human accuracy",
+            "field": "humanAccuracy",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "wall_time",
+        "description": "End-to-end experiment wall time at configured concurrency 20.",
+        "dataset": "headline",
+        "sourceId": "headline_sql",
+        "metrics": [
+          {
+            "label": "Wall time, minutes",
+            "field": "wallMinutes",
+            "format": "number"
+          },
+          {
+            "label": "Tasks per minute",
+            "field": "tasksPerMinute",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "completion",
+        "description": "All independent rubric and classification tasks completed on the first attempt.",
+        "dataset": "headline",
+        "sourceId": "headline_sql",
+        "metrics": [
+          {
+            "label": "Task completion",
+            "field": "completionRate",
+            "format": "percent"
+          },
+          {
+            "label": "Failures",
+            "field": "failures",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "accuracy_chart",
+        "title": "A5/A8 classification accuracy",
+        "subtitle": "Correct identification of the later A8 deck across all 162 official pairs.",
+        "type": "horizontalBar",
+        "dataset": "accuracy",
+        "sourceId": "accuracy_sql",
+        "intent": "comparison",
+        "question": "How accurately did AI and the human reviewer identify the later deck?",
+        "rationale": "Two horizontal bars provide the clearest zero-based comparison.",
+        "comparisonContext": {
+          "denominator": "162 official pairs",
+          "unit": "share correct"
+        },
+        "encodings": {
+          "x": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          "tooltip": [
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct pairs"
+            },
+            {
+              "field": "total",
+              "type": "quantitative",
+              "label": "Total pairs"
+            },
+            {
+              "field": "lower95",
+              "type": "quantitative",
+              "label": "95% lower",
+              "format": "percent"
+            },
+            {
+              "field": "upper95",
+              "type": "quantitative",
+              "label": "95% upper",
+              "format": "percent"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Accuracy",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "paired_outcomes_chart",
+        "title": "Paired correctness outcomes",
+        "subtitle": "Every pair is counted once; categories sum to 162 pairs.",
+        "type": "horizontalBar",
+        "dataset": "paired_outcomes",
+        "sourceId": "paired_outcomes_sql",
+        "intent": "comparison",
+        "question": "Where did AI and human decisions differ on the same pairs?",
+        "rationale": "A categorical bar chart preserves the four mutually exclusive paired outcomes.",
+        "comparisonContext": {
+          "denominator": "162 official pairs",
+          "unit": "pairs"
+        },
+        "encodings": {
+          "x": {
+            "field": "outcome",
+            "type": "nominal",
+            "label": "Outcome"
+          },
+          "y": {
+            "field": "pairs",
+            "type": "quantitative",
+            "label": "Pairs",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "share",
+              "type": "quantitative",
+              "label": "Share",
+              "format": "percent"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "yAxisTitle": "Pairs",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "confidence_chart",
+        "title": "Observed accuracy at each AI confidence level",
+        "subtitle": "Confidence 2 contains one pair; confidence 3–5 contain 39, 72, and 50 pairs.",
+        "type": "bar",
+        "dataset": "confidence",
+        "sourceId": "confidence_sql",
+        "intent": "comparison",
+        "question": "Does self-reported AI confidence separate stronger from weaker classifications?",
+        "rationale": "Ordered zero-based bars show observed accuracy across the declared confidence scale.",
+        "comparisonContext": {
+          "denominator": "pairs at each confidence level",
+          "unit": "share correct"
+        },
+        "encodings": {
+          "x": {
+            "field": "confidence",
+            "type": "ordinal",
+            "label": "Confidence"
+          },
+          "y": {
+            "field": "observedAccuracy",
+            "type": "quantitative",
+            "label": "Observed accuracy",
+            "format": "percent"
+          },
+          "tooltip": [
+            {
+              "field": "pairs",
+              "type": "quantitative",
+              "label": "Pairs"
+            },
+            {
+              "field": "correct",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "incorrect",
+              "type": "quantitative",
+              "label": "Incorrect"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "yAxisTitle": "Observed accuracy",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        }
+      },
+      {
+        "id": "mean_scores_chart",
+        "title": "Mean rubric score by dimension and evaluator",
+        "subtitle": "Scores use the same 1–7 scale across all 324 decks.",
+        "type": "bar",
+        "dataset": "mean_scores",
+        "sourceId": "mean_scores_sql",
+        "intent": "comparison",
+        "question": "How did average AI and human scoring levels differ across dimensions?",
+        "rationale": "Grouped bars compare same-unit means within each of four dimensions.",
+        "comparisonContext": {
+          "denominator": "324 decks",
+          "unit": "mean score on 1–7 scale"
+        },
+        "encodings": {
+          "x": {
+            "field": "dimension",
+            "type": "nominal",
+            "label": "Dimension"
+          },
+          "y": {
+            "field": "meanScore",
+            "type": "quantitative",
+            "label": "Mean score",
+            "format": "number"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "decks",
+              "type": "quantitative",
+              "label": "Deck comparisons"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "yAxisTitle": "Mean score (1–7)",
+        "layout": "full",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "score_alignment_table",
+        "title": "Rubric score alignment",
+        "subtitle": "AI versus human scores for 324 decks on the common 1–7 scale.",
+        "dataset": "score_alignment",
+        "sourceId": "score_alignment_sql",
+        "defaultSort": {
+          "field": "dimension",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "dimension",
+            "label": "Dimension",
+            "type": "text"
+          },
+          {
+            "field": "aiMean",
+            "label": "AI mean",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "humanMean",
+            "label": "Human mean",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "aiMinusHuman",
+            "label": "AI − human",
+            "type": "number",
+            "format": "number",
+            "movement": true
+          },
+          {
+            "field": "meanAbsoluteDifference",
+            "label": "Mean absolute gap",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "exactAgreement",
+            "label": "Exact agreement",
+            "type": "percent",
+            "format": "percent"
+          },
+          {
+            "field": "withinOne",
+            "label": "Within 1 point",
+            "type": "percent",
+            "format": "percent"
+          },
+          {
+            "field": "pearsonCorrelation",
+            "label": "Pearson r",
+            "type": "number",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "latency_table",
+        "title": "Task latency by phase",
+        "subtitle": "Provider-reported task duration in seconds; wall time benefits from parallel execution.",
+        "dataset": "latency",
+        "sourceId": "latency_sql",
+        "defaultSort": {
+          "field": "taskType",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "taskType",
+            "label": "Task type",
+            "type": "text"
+          },
+          {
+            "field": "tasks",
+            "label": "Tasks",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "meanSeconds",
+            "label": "Mean, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "medianSeconds",
+            "label": "Median, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "p95Seconds",
+            "label": "P95, sec",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "maximumSeconds",
+            "label": "Maximum, sec",
+            "type": "number",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "validated_metrics",
+        "label": "Validated full-study metrics",
+        "path": "validated-study-metrics.json"
+      },
+      {
+        "id": "ai_results",
+        "label": "Sealed AI blind-review results",
+        "path": "ai-blind-162-pair-concurrency-20-run-results.json"
+      },
+      {
+        "id": "human_review",
+        "label": "Human blind review — Harsimran Singh",
+        "path": "blind-review-harsimran.csv"
+      },
+      {
+        "id": "truth_key",
+        "label": "Official administrative A5/A8 pair key",
+        "path": "admin-pair-key.csv"
+      },
+      {
+        "id": "headline_sql",
+        "label": "Headline metric snapshot",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns the decision-level accuracy, execution, and completion metrics used in the KPI cards.",
+          "sql": "SELECT aiAccuracy, aiAdvantage, humanAccuracy, wallMinutes, tasksPerMinute, completionRate, failures FROM headline;",
+          "tables_used": [
+            "headline"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "AI accuracy = 126 correct classifications / 162 official pairs.",
+            "Human accuracy = 97 correct classifications / 162 official pairs.",
+            "AI advantage = AI accuracy minus human accuracy on the same pairs."
+          ]
+        }
+      },
+      {
+        "id": "accuracy_sql",
+        "label": "Classification accuracy comparison",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns evaluator accuracy and Wilson 95% interval bounds.",
+          "sql": "SELECT evaluator, accuracy, correct, total, lower95, upper95 FROM accuracy ORDER BY accuracy DESC;",
+          "tables_used": [
+            "accuracy"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Accuracy = correct A8 classifications / 162 official pairs."
+          ]
+        }
+      },
+      {
+        "id": "paired_outcomes_sql",
+        "label": "Paired correctness outcomes",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns four mutually exclusive AI/human correctness outcomes.",
+          "sql": "SELECT outcome, pairs, share FROM paired_outcomes ORDER BY CASE outcome WHEN 'Both correct' THEN 1 WHEN 'AI correct; human incorrect' THEN 2 WHEN 'Human correct; AI incorrect' THEN 3 ELSE 4 END;",
+          "tables_used": [
+            "paired_outcomes"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Share = pairs in outcome / 162 official pairs."
+          ]
+        }
+      },
+      {
+        "id": "confidence_sql",
+        "label": "AI confidence calibration",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns observed accuracy and pair counts for every populated AI confidence level.",
+          "sql": "SELECT confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence ORDER BY confidenceLevel;",
+          "tables_used": [
+            "confidence"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Observed accuracy = correct classifications / pairs at the stated confidence level."
+          ]
+        }
+      },
+      {
+        "id": "mean_scores_sql",
+        "label": "Mean rubric scores",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns mean 1–7 rubric score by dimension and evaluator.",
+          "sql": "SELECT dimension, evaluator, meanScore, decks FROM mean_scores ORDER BY dimension, evaluator;",
+          "tables_used": [
+            "mean_scores"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Mean score = unweighted mean across 324 deck-level scores for a dimension and evaluator."
+          ]
+        }
+      },
+      {
+        "id": "score_alignment_sql",
+        "label": "Rubric score alignment",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns deck-level score agreement and distance metrics by rubric dimension.",
+          "sql": "SELECT dimension, aiMean, humanMean, aiMinusHuman, meanAbsoluteDifference, exactAgreement, withinOne, pearsonCorrelation, spearmanCorrelation FROM score_alignment ORDER BY dimension;",
+          "tables_used": [
+            "score_alignment"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "Within-one = share of 324 paired deck scores with absolute difference no greater than one.",
+            "Mean absolute difference = mean absolute AI–human score gap on the 1–7 scale."
+          ]
+        }
+      },
+      {
+        "id": "latency_sql",
+        "label": "Task latency summary",
+        "path": "report-data.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "description": "Returns provider-reported latency summaries by task phase.",
+          "sql": "SELECT taskType, tasks, meanSeconds, medianSeconds, p95Seconds, maximumSeconds FROM latency ORDER BY taskType;",
+          "tables_used": [
+            "latency"
+          ],
+          "filters": [
+            "Complete official 162-pair blind-review study; no sampling"
+          ],
+          "metric_definitions": [
+            "P95 uses the nearest-rank 95th percentile of completed task durations."
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# AI Blind Review: Full 162-Pair Results"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Executive Summary\n\n- **AI classified the later A8 deck substantially better than the human reviewer.** GPT-5.6 Terra was correct on **126/162 pairs (77.8%)**, versus **97/162 (59.9%)** for the human review—a paired advantage of **+17.9 pp**. The paired difference was statistically credible (approximate 95% interval **+9.5 pp to +26.3 pp**; exact McNemar p < 0.001).\n- **Confidence helped identify safer decisions.** Accuracy was **96.0%** at confidence 5 (48/50), **77.8%** at confidence 4 (56/72), and **56.4%** at confidence 3 (22/39).\n- **Rubric scores were not interchangeable.** Across four dimensions, exact AI–human agreement was only **25.6%–28.7%** and Pearson correlations were **0.20–0.38**. Use the AI classification result, but do not treat its 1–7 scores as a direct substitute for one human rater's scores.\n- **The full workflow was operationally clean.** All **1,458 tasks** completed on their first attempt with zero failures in **37.9 minutes** at concurrency 20."
+      },
+      {
+        "id": "headline_metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "ai_accuracy",
+          "human_accuracy",
+          "wall_time",
+          "completion"
+        ]
+      },
+      {
+        "id": "accuracy_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## AI was materially more accurate at identifying A8\n\nThe AI made **29 more correct decisions** on the same 162 pairs. Its 95% Wilson interval was **70.8%–83.5%**, compared with **52.2%–67.1%** for the human reviewer. This supports using the AI as a strong chronology classifier, while retaining adjudication because **36 pairs** were still wrong."
+      },
+      {
+        "id": "accuracy_visual",
+        "type": "chart",
+        "chartId": "accuracy_chart",
+        "layout": "full"
+      },
+      {
+        "id": "paired_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## The advantage came from many AI-only wins\n\nBoth evaluators were correct on **85 pairs**. On disagreements in correctness, AI alone was correct on **41 pairs**, while the human alone was correct on **12**. They selected the same A8 slot on **109/162 pairs (67.3%)**, but that agreement was only modest after accounting for their X/Y choice rates (Cohen's κ = 0.35)."
+      },
+      {
+        "id": "paired_visual",
+        "type": "chart",
+        "chartId": "paired_outcomes_chart",
+        "layout": "full"
+      },
+      {
+        "id": "confidence_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Confidence separated strong from weak classifications\n\nObserved accuracy rose monotonically from confidence 3 through 5. Confidence 5 produced only **2 errors in 50 pairs**; confidence 3 was close to chance at **56.4%**. Confidence 2 had only one observation and should not be interpreted as a stable rate. **Operational implication:** automate or lightly review confidence-5 decisions; route confidence 1–3 to a second reviewer or model, and choose the treatment of confidence 4 based on error tolerance."
+      },
+      {
+        "id": "confidence_visual",
+        "type": "chart",
+        "chartId": "confidence_chart",
+        "layout": "full"
+      },
+      {
+        "id": "score_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Rubric scoring remained a different judgment task\n\nThe AI was stricter on average for informational (**-0.7 points**), logical (**-0.4**), and overall quality (**-0.7**); presentation means were nearly identical. Yet deck-level correlations stayed weak, peaking at **0.38** for presentation. Classification success therefore did not translate into score equivalence."
+      },
+      {
+        "id": "mean_scores_visual",
+        "type": "chart",
+        "chartId": "mean_scores_chart",
+        "layout": "full"
+      },
+      {
+        "id": "score_detail_text",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Most score gaps were small, but exact agreement was uncommon\n\nDepending on dimension, **69.8%–82.1%** of deck scores were within one point, while only **25.6%–28.7%** matched exactly. The strongest practical use is comparative screening with evidence, not reproducing a single human's absolute score."
+      },
+      {
+        "id": "score_alignment_detail",
+        "type": "table",
+        "tableId": "score_alignment_table",
+        "layout": "full"
+      },
+      {
+        "id": "execution_finding",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Concurrency 20 delivered the full study in under 38 minutes\n\nThe workflow processed **38.5 tasks per minute** with effective average concurrency **16.8**. Median rubric latency was **16.8 seconds**; median classification latency was **24.7 seconds** because classifiers received both PDFs. The long-deck tail reached **272.2 seconds**, but no task timed out or retried. Token telemetry recorded **60.1M input tokens** (including **19.4M cached input**) and **0.49M output tokens**; ChatGPT plan usage is not directly inferable from token counts."
+      },
+      {
+        "id": "latency_detail",
+        "type": "table",
+        "tableId": "latency_table",
+        "layout": "full"
+      },
+      {
+        "id": "scope",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## This run measured one model, one prompt, and one neutral reviewer\n\nThe blind profile used **4 dimensions**: informational, logical, presentational, and holistic overall quality. It used **one neutral reviewer configuration**, not a panel of personas; **one locked prompt/protocol**; **GPT-5.6 Terra at medium reasoning**; and **one independent run per task**. Every rubric had its own fresh thread, and classifications ran later in separate threads with no score or truth access. The study therefore measures AI–human differences under one fixed configuration—it **does not decompose variance into model, prompt-engineering, persona, or run-to-run components**."
+      },
+      {
+        "id": "recommendations",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n1. **Use the AI classification as a first-pass A5/A8 detector.** Confidence-5 decisions are the strongest automation candidate; send lower-confidence cases to adjudication.\n2. **Keep rubric scores separate from human scores.** Report AI and human scores as different raters until a multi-rater calibration study shows interchangeability.\n3. **Run a repeated factorial variance study.** Cross at least two models, two prompt variants, and the intended persona set, with 3–5 independent repetitions per cell. Estimate variance components with pair/deck random effects.\n4. **Add a second human reviewer.** Inter-human reliability is needed to interpret whether low AI–human score correlation reflects AI error, human subjectivity, or both."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Further questions\n\n- Does the 77.8% AI accuracy reproduce on a second independent run?\n- Which of the 36 AI errors are genuinely ambiguous versus systematic failure modes?\n- Do confidence-based adjudication rules preserve accuracy while reducing review time?\n- How much score variance comes from model choice, prompt wording, reviewer persona, and stochastic repetition?"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "sourceId": "validated_metrics",
+        "body": "## Caveats and assumptions\n\n- The score comparison has **one human reviewer**, so human scores are a comparator, not objective ground truth.\n- The official A5/A8 key establishes chronology; it does not prove that every A8 deck is better on every rubric.\n- AI confidence is self-reported and not a calibrated probability. Confidence 2 has n=1 and confidence 1 has n=0.\n- **8 of 324 decks** lacked usable machine-readable text; every page was still supplied as an ordered 1100-pixel rendering.\n- The paired accuracy interval is an approximate normal interval; the exact McNemar test supports the same directional conclusion.\n- Results apply to this fixed model, prompt, representation, and neutral-reviewer configuration."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-02T21:32:08.736Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "aiAccuracy": 0.7777777777777778,
+          "aiAdvantage": 0.17901234567901236,
+          "humanAccuracy": 0.5987654320987654,
+          "wallMinutes": 37.86418333333334,
+          "tasksPerMinute": 38.506046391246606,
+          "completionRate": 1,
+          "failures": 0
+        }
+      ],
+      "accuracy": [
+        {
+          "evaluator": "AI — GPT-5.6 Terra",
+          "accuracy": 0.7777777777777778,
+          "correct": 126,
+          "total": 162,
+          "lower95": 0.7077435063192943,
+          "upper95": 0.8349434709902033
+        },
+        {
+          "evaluator": "Human reviewer",
+          "accuracy": 0.5987654320987654,
+          "correct": 97,
+          "total": 162,
+          "lower95": 0.5218442898289594,
+          "upper95": 0.6711110798810841
+        }
+      ],
+      "paired_outcomes": [
+        {
+          "outcome": "Both correct",
+          "pairs": 85,
+          "share": 0.5246913580246914
+        },
+        {
+          "outcome": "AI correct; human incorrect",
+          "pairs": 41,
+          "share": 0.25308641975308643
+        },
+        {
+          "outcome": "Human correct; AI incorrect",
+          "pairs": 12,
+          "share": 0.07407407407407407
+        },
+        {
+          "outcome": "Both incorrect",
+          "pairs": 24,
+          "share": 0.14814814814814814
+        }
+      ],
+      "confidence": [
+        {
+          "confidence": "2 — Somewhat uncertain",
+          "confidenceLevel": 2,
+          "observedAccuracy": 0,
+          "pairs": 1,
+          "correct": 0,
+          "incorrect": 1
+        },
+        {
+          "confidence": "3 — Moderate",
+          "confidenceLevel": 3,
+          "observedAccuracy": 0.5641025641025641,
+          "pairs": 39,
+          "correct": 22,
+          "incorrect": 17
+        },
+        {
+          "confidence": "4 — Confident",
+          "confidenceLevel": 4,
+          "observedAccuracy": 0.7777777777777778,
+          "pairs": 72,
+          "correct": 56,
+          "incorrect": 16
+        },
+        {
+          "confidence": "5 — Very confident",
+          "confidenceLevel": 5,
+          "observedAccuracy": 0.96,
+          "pairs": 50,
+          "correct": 48,
+          "incorrect": 2
+        }
+      ],
+      "mean_scores": [
+        {
+          "dimension": "Informational",
+          "evaluator": "AI",
+          "meanScore": 4.256172839506172,
+          "decks": 324
+        },
+        {
+          "dimension": "Informational",
+          "evaluator": "Human",
+          "meanScore": 4.929012345679013,
+          "decks": 324
+        },
+        {
+          "dimension": "Logical",
+          "evaluator": "AI",
+          "meanScore": 4.12037037037037,
+          "decks": 324
+        },
+        {
+          "dimension": "Logical",
+          "evaluator": "Human",
+          "meanScore": 4.503086419753086,
+          "decks": 324
+        },
+        {
+          "dimension": "Presentational",
+          "evaluator": "AI",
+          "meanScore": 4.16358024691358,
+          "decks": 324
+        },
+        {
+          "dimension": "Presentational",
+          "evaluator": "Human",
+          "meanScore": 4.182098765432099,
+          "decks": 324
+        },
+        {
+          "dimension": "Overall",
+          "evaluator": "AI",
+          "meanScore": 3.712962962962963,
+          "decks": 324
+        },
+        {
+          "dimension": "Overall",
+          "evaluator": "Human",
+          "meanScore": 4.416666666666667,
+          "decks": 324
+        }
+      ],
+      "score_alignment": [
+        {
+          "dimension": "Informational",
+          "aiMean": 4.256172839506172,
+          "humanMean": 4.929012345679013,
+          "aiMinusHuman": -0.6728395061728395,
+          "meanAbsoluteDifference": 1.0679012345679013,
+          "exactAgreement": 0.25617283950617287,
+          "withinOne": 0.7222222222222222,
+          "pearsonCorrelation": 0.21803659100809497,
+          "spearmanCorrelation": 0.1608767714765633
+        },
+        {
+          "dimension": "Logical",
+          "aiMean": 4.12037037037037,
+          "humanMean": 4.503086419753086,
+          "aiMinusHuman": -0.38271604938271603,
+          "meanAbsoluteDifference": 0.9259259259259259,
+          "exactAgreement": 0.2777777777777778,
+          "withinOne": 0.8209876543209876,
+          "pearsonCorrelation": 0.20707786946698842,
+          "spearmanCorrelation": 0.16134145372423775
+        },
+        {
+          "dimension": "Presentational",
+          "aiMean": 4.16358024691358,
+          "humanMean": 4.182098765432099,
+          "aiMinusHuman": -0.018518518518518517,
+          "meanAbsoluteDifference": 1.1049382716049383,
+          "exactAgreement": 0.25925925925925924,
+          "withinOne": 0.7037037037037037,
+          "pearsonCorrelation": 0.37596811397466484,
+          "spearmanCorrelation": 0.342072384450192
+        },
+        {
+          "dimension": "Overall",
+          "aiMean": 3.712962962962963,
+          "humanMean": 4.416666666666667,
+          "aiMinusHuman": -0.7037037037037037,
+          "meanAbsoluteDifference": 1.0740740740740742,
+          "exactAgreement": 0.28703703703703703,
+          "withinOne": 0.6975308641975309,
+          "pearsonCorrelation": 0.19811378761227008,
+          "spearmanCorrelation": 0.12391071081699057
+        }
+      ],
+      "latency": [
+        {
+          "taskType": "All tasks",
+          "tasks": 1458,
+          "meanSeconds": 26.18779012345679,
+          "medianSeconds": 17.301,
+          "p95Seconds": 98.14,
+          "maximumSeconds": 272.18
+        },
+        {
+          "taskType": "Rubric review",
+          "tasks": 1296,
+          "meanSeconds": 22.263246913580247,
+          "medianSeconds": 16.756,
+          "p95Seconds": 52.775,
+          "maximumSeconds": 186.605
+        },
+        {
+          "taskType": "A5/A8 classification",
+          "tasks": 162,
+          "meanSeconds": 57.584135802469135,
+          "medianSeconds": 24.723,
+          "p95Seconds": 155.69,
+          "maximumSeconds": 272.18
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "validated_metrics",
+      "label": "Validated full-study metrics",
+      "path": "validated-study-metrics.json"
+    },
+    {
+      "id": "ai_results",
+      "label": "Sealed AI blind-review results",
+      "path": "ai-blind-162-pair-concurrency-20-run-results.json"
+    },
+    {
+      "id": "human_review",
+      "label": "Human blind review — Harsimran Singh",
+      "path": "blind-review-harsimran.csv"
+    },
+    {
+      "id": "truth_key",
+      "label": "Official administrative A5/A8 pair key",
+      "path": "admin-pair-key.csv"
+    },
+    {
+      "id": "headline_sql",
+      "label": "Headline metric snapshot",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns the decision-level accuracy, execution, and completion metrics used in the KPI cards.",
+        "sql": "SELECT aiAccuracy, aiAdvantage, humanAccuracy, wallMinutes, tasksPerMinute, completionRate, failures FROM headline;",
+        "tables_used": [
+          "headline"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "AI accuracy = 126 correct classifications / 162 official pairs.",
+          "Human accuracy = 97 correct classifications / 162 official pairs.",
+          "AI advantage = AI accuracy minus human accuracy on the same pairs."
+        ]
+      }
+    },
+    {
+      "id": "accuracy_sql",
+      "label": "Classification accuracy comparison",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns evaluator accuracy and Wilson 95% interval bounds.",
+        "sql": "SELECT evaluator, accuracy, correct, total, lower95, upper95 FROM accuracy ORDER BY accuracy DESC;",
+        "tables_used": [
+          "accuracy"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Accuracy = correct A8 classifications / 162 official pairs."
+        ]
+      }
+    },
+    {
+      "id": "paired_outcomes_sql",
+      "label": "Paired correctness outcomes",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns four mutually exclusive AI/human correctness outcomes.",
+        "sql": "SELECT outcome, pairs, share FROM paired_outcomes ORDER BY CASE outcome WHEN 'Both correct' THEN 1 WHEN 'AI correct; human incorrect' THEN 2 WHEN 'Human correct; AI incorrect' THEN 3 ELSE 4 END;",
+        "tables_used": [
+          "paired_outcomes"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Share = pairs in outcome / 162 official pairs."
+        ]
+      }
+    },
+    {
+      "id": "confidence_sql",
+      "label": "AI confidence calibration",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns observed accuracy and pair counts for every populated AI confidence level.",
+        "sql": "SELECT confidence, confidenceLevel, observedAccuracy, pairs, correct, incorrect FROM confidence ORDER BY confidenceLevel;",
+        "tables_used": [
+          "confidence"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Observed accuracy = correct classifications / pairs at the stated confidence level."
+        ]
+      }
+    },
+    {
+      "id": "mean_scores_sql",
+      "label": "Mean rubric scores",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns mean 1–7 rubric score by dimension and evaluator.",
+        "sql": "SELECT dimension, evaluator, meanScore, decks FROM mean_scores ORDER BY dimension, evaluator;",
+        "tables_used": [
+          "mean_scores"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Mean score = unweighted mean across 324 deck-level scores for a dimension and evaluator."
+        ]
+      }
+    },
+    {
+      "id": "score_alignment_sql",
+      "label": "Rubric score alignment",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns deck-level score agreement and distance metrics by rubric dimension.",
+        "sql": "SELECT dimension, aiMean, humanMean, aiMinusHuman, meanAbsoluteDifference, exactAgreement, withinOne, pearsonCorrelation, spearmanCorrelation FROM score_alignment ORDER BY dimension;",
+        "tables_used": [
+          "score_alignment"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "Within-one = share of 324 paired deck scores with absolute difference no greater than one.",
+          "Mean absolute difference = mean absolute AI–human score gap on the 1–7 scale."
+        ]
+      }
+    },
+    {
+      "id": "latency_sql",
+      "label": "Task latency summary",
+      "path": "report-data.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "description": "Returns provider-reported latency summaries by task phase.",
+        "sql": "SELECT taskType, tasks, meanSeconds, medianSeconds, p95Seconds, maximumSeconds FROM latency ORDER BY taskType;",
+        "tables_used": [
+          "latency"
+        ],
+        "filters": [
+          "Complete official 162-pair blind-review study; no sampling"
+        ],
+        "metric_definitions": [
+          "P95 uses the nearest-rank 95th percentile of completed task durations."
+        ]
+      }
+    }
+  ]
+}

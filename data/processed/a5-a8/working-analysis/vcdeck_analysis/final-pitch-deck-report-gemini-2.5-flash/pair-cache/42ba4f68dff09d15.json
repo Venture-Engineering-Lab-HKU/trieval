@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16996,
+  "pair_key": "42ba4f68dff09d15",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded from A5, increasing from 12 to 15 pages and 740 to 1300 words. It shifts the market focus from Thailand to the broader Southeast Asia region, providing specific market size projections. The A8 deck also introduces a clear funding ask with allocation details and specific expansion countries, which was absent in A5. The problem statement becomes more data-driven, and the traction section includes a specific go-to-market strategy and customer acquisition goals. Overall, A8 presents a more detailed, data-backed, and strategically mature pitch.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 uses specific statistics (22% time on routine tasks, 20% annual data growth) to quantify the issue, replacing the anecdotal examples (98-page reports, 6 data sources) found in A5.",
+      "solution": "The core solution remains consistent, but A8 emphasizes an 'end-to-end solution' and 'replacing manual data compilation' more explicitly.",
+      "customer": "No significant change in the target customer segments or the identified beachhead market.",
+      "market": "A major shift occurred, with A8 expanding the market scope from 'Thailand's digital marketing landscape' to the broader 'Southeast Asia E-commerce market,' providing specific market size projections ($115 Billion by 2025 for E-commerce, $15 Billion by 2026 for Digital Advertising).",
+      "business_model": "A8 removes the specific THB pricing range (10,000 to 100,000 per month) mentioned in A5, but adds examples of add-on services like 'customization and advanced analytics.'",
+      "traction": "A8 introduces a specific go-to-market strategy focusing on direct outreach and partnerships, along with a short-term customer goal (10 customers within two months of launch). The 2024 revenue projection of 58 million Baht remains consistent with A5.",
+      "competition": "A8 explicitly names specific competitors (Supermetrics, PowerMyAnalytics, and Adverity), whereas A5 referred to 'other tools' and highlighted 'Thailand-specific integrations,' which is removed in A8.",
+      "team": "A8 condenses the team descriptions, removing specific company names (Shopee, aCommerce, Sony, Central JD Fintech) and focusing on broader expertise and regional experience ('Southeast Asia').",
+      "financials_ask": "A major change, as A8 explicitly states a funding ask (10 million THB for product development and a subsequent 50 million THB) and allocates it to specific activities like product development, new features, and market expansion into Singapore, Vietnam, and Indonesia. A5 only reiterated revenue projections."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, adding 4 charts/graphs and 3 infographics, which were absent in A5. It also increased screenshots by one and diagrams by one. Conversely, A8 reduced data tables by one and text box cards by six, suggesting a move towards more integrated and impactful visual storytelling. The number of visual-heavy pages increased from 9 to 14.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift in market focus from Thailand to Southeast Asia with specific market projections.",
+      "Introduction of a clear funding ask with detailed allocation and specific expansion countries.",
+      "More data-driven problem statement and named competitors."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:18.734Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30955,
+  "deck": {
+    "key": "dfea6c6d10d9ed04",
+    "cohort": "4",
+    "team_id": "49",
+    "team_name": "Sense Info Tech",
+    "version": "A8",
+    "file_title": "A8_049_SENSEINFOTECH_103023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_049_senseinfotech_103023_1rymhagqexiroeqq2kf5dlnqbhrcnbfwl.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Sense Infotech",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1825,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Sense Infotech presents a web application platform called 'Legal System' to address the problem of increasing bad debt (NPL) in the legal system. The platform aims to reduce and manage bad debt for banks, finance companies, asset management companies, lawyers, debtors, and citizens. It offers features like case process recording, status monitoring, online document verification, e-signing, and case appointment scheduling. The market size is estimated at $6 billion globally, with a focus on the Thailand market. The business model includes implementation fees, maintenance, and a subscription model. The team consists of a CEO & CFO & CLO, CTO, CAO, and CDO.",
+    "section_summaries": {
+      "problem": "The problem is the economic downturn leading to increased household debt and bad debt (NPL) for banks. Banks struggle to track information, and ordinary people find it difficult to access loans, often defaulting on repayments due to extravagant spending.",
+      "solution": "The solution is a web application platform called 'Legal System' that records case processes, monitors status, verifies debt documents online with e-signatures, and manages case appointment information. This aims to reduce transport time and cost, use standard templates, and provide alert notifications.",
+      "customer": "Target customers include banks, finance companies, asset management companies, lawyers, debtors, and citizens. Each group has specific needs, such as reducing bad debt, streamlining processes, reducing paper documents, and facilitating tracking and monitoring.",
+      "market": "The Total Addressable Market (TAM) is $6 billion globally for financial institutions and non-banks. The Serviceable Available Market (SAM) in Thailand is 25 million people in debt, representing $435 million. The Serviceable Obtainable Market (SOM) in Thailand is 6.5 million people in bad debt, representing $177 million.",
+      "business_model": "Revenue models include income from system implementation and development in the first year, maintenance and extra support in the second year, and a subscription model for users from the third year. Go-to-market strategies involve walk-in meetings, social media advertising, booths, events, and seminars for various customer segments.",
+      "traction": "The deck highlights social media usage in Thailand, noting 52.25 million social media users and Facebook as the most widely used platform (91% usage rate). A projection chart shows anticipated revenue growth over four years from banks, finance, asset management debt, and subscription models.",
+      "competition": "Competitors are categorized into internal and external services. Internal services include inhouse applications and common office software (Excel, Word, PDF, TXT) which cannot track and monitor processes. Sense Infotech is positioned as an external service that can track and monitor processes.",
+      "team": "The team consists of Miss Patsorn Bhavabhutanonda na Mahasarakham (CEO & CFO & CLO), Mr. Ruangdech Kurunat (CTO), Mr. Nontapat Srihapol (CAO), and Mr. Santhanaphong Wongthongdee (CDO).",
+      "financials_ask": "The fundraising strategy outlines a total ask of $2,726,600 over three years, detailing costs for recruiting developers and infrastructure. Projections show increasing revenue over four years from different customer segments and a subscription model."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck uses a mix of text boxes, icons, and charts to convey information. Key visuals include a competitor quadrant matrix, market size circles, and bar charts for social media usage and financial projections. Team photos are provided. Several pages feature structured lists with icons or text boxes to present problems, solutions, and customer segments.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Icon sets on pages 2, 4, 8 were counted as text_box_card_count due to their structured list-like presentation with distinct labels. The 'OVERVIEW OF SOCIAL MEDIA USE' on page 9 was counted as an infographic due to its composite nature of metrics and icons."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:46.943Z"
+}

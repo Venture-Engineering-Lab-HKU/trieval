@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 21622,
+  "pair_key": "ae0318724e22f440",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion and refinement from A5, nearly doubling in page count (74 to 131) and word count (5,000 to 12,000) while maintaining high readability. The A8 summary explicitly mentions seeking funding and refines the target market to 'capital and industrial cities'. It also introduces a clearer go-to-market strategy and highlights the team's diverse skill set, indicating a more developed and investor-focused presentation. The overall narrative became more detailed and specific, particularly in financial and strategic aspects.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 elaborated on the problem by adding that 'Existing solutions are often inadequate or too expensive for SMEs, leading to owners and employees struggling to resolve issues themselves,' providing more context on the current pain points.",
+      "solution": "A8 added 'data loss insurance' and 'QR code payment' as new key features, and explicitly stated the platform aims to provide 'fast, flexible, and cost-effective IT solutions,' enhancing the value proposition.",
+      "customer": "A8 refined the target customer by specifying 'SME owners and employees in capital and industrial districts' and provided named personas (Peter and Susan) with clearer motivations, making the customer segment more concrete.",
+      "market": "A8 introduced a 'serviceable available market (SAM) of 3.8 billion Baht/Year' and explicitly stated the focus on 'SMEs in capital and industrial cities,' providing a more granular market segmentation and clearer targeting.",
+      "business_model": "A8 maintained similar revenue streams but added a description of 'Sales processes... for one-time, regular, and contract customers, utilizing digital and SME sales teams,' detailing the operational aspect of revenue generation.",
+      "traction": "A8 introduced 'LTV/CAC analysis' with specific ratios (45x for contract, 93x with other services) and refined customer growth forecast to '300,000 users and 10,000 contract customers,' adding more sophisticated metrics and clearer targets.",
+      "competition": "A8 explicitly stated that IT Hero 'considers strategic alliances with indirect competitors for expansion,' indicating a more mature competitive strategy beyond just differentiation.",
+      "team": "A8 provided specific names for the key team members (PUI, TOEI, TOP, GOLF, TOR, LIT, TON, BAY) and their respective C-level or Head roles, adding a personal and more detailed touch to the team slide.",
+      "financials_ask": "A8 significantly expanded this section by outlining a detailed 'fundraising strategy' (seed, Series A, VC), specifying a 'total investment capital required of 58 million baht for 2 years,' detailing funding sources and percentages, and stating a company valuation of '200M Baht' with '30% VC sharing.' This is a major overhaul from A5's simple projection summary."
+    },
+    "visual_change_summary": "A8 significantly increased the number of data tables (3 to 9), introduced comparison matrices (0 to 2), and added more charts/graphs (4 to 5) and diagrams/flows (6 to 10). Conversely, it reduced screenshots (31 to 28), photos (10 to 5), decorative photos (24 to 0), infographics (14 to 10), and text box cards (33 to 10). This shift indicates a move towards more structured data presentation and analytical visuals, with fewer decorative elements and text boxes, while increasing text-heavy pages (17 to 25) and decreasing visual-heavy pages (42 to 40).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in detail and specificity across all sections, particularly in customer, market, traction, and financials_ask.",
+      "Introduction of LTV/CAC analysis in traction suggests a more sophisticated financial understanding.",
+      "Detailed fundraising strategy and valuation in financials_ask indicates a clear move towards investor readiness.",
+      "Shift in visual elements from decorative to analytical."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:31.363Z"
+}

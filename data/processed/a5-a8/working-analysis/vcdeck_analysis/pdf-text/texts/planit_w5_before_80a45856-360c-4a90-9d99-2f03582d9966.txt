@@ -1,0 +1,195 @@
+Personalize your trip in a minute
+Website : https://www.planittripplanner.com/
+Product Demo : https://youtu.be/BlFmmB65kBg
+Pitching Video : shorturl.at/eilLT
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Problem
+Travelers spend
+12 weeks
+on planning
+prior to the trip!
+Ref:(1) Think with Google https://www.thinkwithgoogle.com/consumer-insights/travel-experience-marketing/
+No Time?
+Service
+Follower
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Our Solution
+1-Min Planning
+1-Stop Service
+Hyper-
+Personalization
+On-Demand
+Rule-Based
+On-Demand
+ML-Based
+Inspirational
+ML-Based
+Group Itinerary
+1 min
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Suppliers (OTA)
+(lodgings, restaurants, flights,
+car rentals, tours, etc.)
+Travelers
+Booking Referral
+Travelers make bookings from our
+personalized itinerary recommendations
+Affiliate Commission
+Service providers share us booking
+commission through their affiliate programs
+Commission Rate
+•4-7% forAgoda.com
+•10%for Inbound Operators
+•3-5%for Outbound Operators
+Revenue Model (1/2)
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+By Product (FIT)
+Travelers book each product from the app
+Revenue Model (2/2)
+By Trip (Group Tour)
+Travelers book the whole trip from the app
+฿12,000
+฿15,000
+20% OFF
+Selection Criteria
+•Expertise
+•Review / Rating
+•Price
+•Speed
+•Content
+Book
+Pay
+Book
+Pay
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Normal
+Price
+Separate
+Price
+Hotel
+$100$90$95
+Show
+$40
+$30
+$20
+Total
+$140$120$115
+Disc.
+-14%-18%
+Value Propositions
+Flexible Pricing
+$
+Personalization
+Fast & Easy
+฿12,000
+฿15,000
+20% OFF
+VS
+1 Click
+Several
+Clicks
+
+Customer Persona
+•Inbound tourists in TH
+•Age 35-55
+•Busy, required activities
+scheduled
+•Plan before booking
+•Group travelers
+•English speaking
+Ref:(1) Condorhttps://www.condorferries.co.uk/solo-travel-statistics, (2) Demographic Trend, Aging and the Macroeconomy: Long-Term Implications of an Older Population.
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Market Size -Primary
+Global Travel Market (TAM)
+Travelers in Thailand (SAM)
+•100 BnUSD: 65 BnUSDinbounds, and
+35 BnUSDlocals
+Inbound -PlanIT(SOM)
+•2.4 BnUSDspending fit the persona
+•Assume 8.4% market share
+•Assume 7% affiliate commission
+•2.4 BnUSDx 8.4% x 7%
+12 TnUSD
+100 BnUSD
+14 MUSD
+Ref:(1) Ministry of Tourism & Sportshttps://www.mots.go.th/, (2) The World Bankhttps://data.worldbank.org/indicator/ST.INT.RCPT.CD, (3) The Economisthttps://www.economist.com/
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Milestones
+20212022
+# Signup Users: 60k
+Income: $60k
+2023
+# Signup Users:300k
+Income: $300k
+ValidationLaunch
+Growth
+✓Winner,IDE Competition ‘21
+✓+50% signup ratefrom
+share/invite features
+•+ Food and transportation
+•+ Price prediction
+•+ Copy of trip itineraries
+•Partnership ↑
+•UX/UI / Content quality ↑
+•Marketing
+•IN/PHcustomers
+•Explore secondary markets:
+Japan travel
+•UX/UI / Content quality ↑
+•Marketing
+•Asian customers
+•Explore secondary markets:
+dialysis patients
+# Signup Users:1k
+Income: $1k
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Go-to-Market
+Share & ReferralsPartners
+Travel CommunitiesTravel Org.
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+Product & Analytics
+Nitsawan
+Katerattanakul
+Customer / Partnership
+Patana
+Nitipatanapanya
+Team
+•Product Owner, Agoda
+•Consultant, Accenture
+•Analyst, Coca-Cola, US
+•Programmer, Imagimax
+•Software Engineer, LSEG
+•Software Engineer,  KBTG
+•Software Dev Engineer,
+Bombardier
+•20+ yrsin travel industry
+•129k FB likes, J-Plan Holiday
+•67.5k YouTube  subscribers,
+JapanXTV
+Engineering
+Passakorn
+Hengprasert
+•Senior Consultant,
+Ernst & Young
+•Senior Auditor, KPMG
+Operations
+Natcha
+Katerattanakul
+© 2021 PlanITCo., Ltd. All Rights Reserved.
+
+THANK YOU
+
+APPENDIX
+
+User Journey
+Tell InterestsGet ItineraryModify & Share ItBook It
+© 2021 PlanITCo., Ltd. All Rights Reserved.

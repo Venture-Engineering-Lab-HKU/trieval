@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26681,
+  "deck": {
+    "key": "016dce8cc4d1a2ef",
+    "cohort": "4",
+    "team_id": "47",
+    "team_name": "SABLE",
+    "version": "A8",
+    "file_title": "A8_047_Sable_analytics (EN) (1).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_047_sable_analytics_en_1_1xvufgjf6jklpx_n6upv44skg-hyqxk8h.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SABLE",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SABLE is an AI Marketing Platform offering sales automation and a customer data platform. The problem it addresses is scattered customer data, making it hard to identify the same person across platforms and manage first-party data. SABLE's solution involves collecting data from multiple sources, unifying customer profiles, and using AI for analytics and automation. The platform offers various products like CDP, Loyalty, Automation, Analytics, and AI-driven segmentation and recommendations. It targets B2C offline (high involvement like house/car) and online (beauty products) customers, showing a significant market opportunity in the CDP space and media spending in Thailand. The business model includes platform customization and digital/marketing consulting services, with early traction and pre-seed investment.",
+    "section_summaries": {
+      "problem": "The problem highlights that customer data is scattered across various platforms, making it difficult to identify the same person and effectively manage first-party data.",
+      "solution": "SABLE offers a solution to collect and manage data from multiple sources (offline, online, social, marketplace), integrate and transform it into a unified customer profile. This profile is then used for AI-driven analytics (churn prediction, customer clustering, segmentation, recommendation) and automation across channels like SMS, email, app, Messenger, LINE, Whatsapp, and Facebook. The solution aims to provide seamless customer experiences through 5 core concepts: Reach, Connect, Analyze & Predict, Communicate & Loyalty, and More Experience.",
+      "customer": "SABLE targets B2C Offline - High Involvement sectors (e.g., House, Car) and B2C Online - High Involvement sectors (e.g., Beauty products). The platform helps businesses understand their customers better through a 'Customer 360 degree' view to increase sales.",
+      "market": "The U.S. CDP market size is presented, showing growth from USD 1,663.5 million in 2020 to a forecast of USD 5,661.6 million in 2025, indicating a 4x growth. Thailand Media Spending by Industry is also shown, highlighting various sectors' advertising expenditures.",
+      "business_model": "SABLE's business model is based on its products: SABLE CDP, SABLE Loyalty, SABLE Sense and AI, SABLE Automation, SABLE Analytics, and SABLE Search. Revenue is generated from these products with customization. The company also offers digital and marketing consulting services.",
+      "traction": "SABLE has 4 businesses currently paying for its service. The company has secured pre-seed investment for a 150 million baht valuation.",
+      "competition": "A slide titled 'Thai Martech Providers' categorizes various competitors in Advertising & Promotion, Social & Relationships (CRM for B2C/B2B, Event, Influencer Marketing), Commerce & Sales (Shopping Cart, Chat Commerce, Affiliate Marketing, Multichannel Management & Fulfillment, Payment Gateway), Data (Social Listening), and Collaboration & Management.",
+      "team": "The team includes Issaret Prachitmutita (Max) as Founder and CEO, with experience as Vice President of Thai Programmer Association and Managing Director of AiPEN Studio. The organizational chart shows a General Manager, HR Team, Business Team, Product Team, Software Team, and an Advisor (Pawoot pongvitayapanu).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 11,
+      "screenshot_count": 9,
+      "photo_count": 13,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 3,
+      "infographic_count": 12,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 24,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the SABLE platform's UI and dashboards, demonstrating its functionalities for data collection, analytics, and automation. Infographics are frequently used to explain concepts like scattered data, customer 360, product offerings, and solution features. Bar charts illustrate market size and media spending, while funnel and line charts show customer journey and RFM segments. The team section includes an organizational chart with individual headshots, and the competition is presented as a categorized list of logos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Thai Martech Providers' slide was counted as an infographic due to its categorized logo grid format, rather than a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:09.353Z"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13541,
+  "pair_key": "e12bcf578a693d62",
+  "analysis": {
+    "overall_change_summary": "Digix significantly expanded its pitch deck from A5 to A8, increasing the page count from 19 to 25 and nearly doubling the word count from 750 to 1,440. The target audience was broadened from general independent retailers to explicitly include grocery stores and the HoReCa sector. The market sizing was refined from a flat THB 12 billion TAM to a detailed breakdown of a 1.8 Trillion THB total opportunity, highlighting specific segments like grocery stores and coffee shops. Additionally, a comprehensive competition section was introduced, and the team composition was updated by removing one member while adding professional experience details for the remaining leadership.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded to include a complex 20-step purchasing journey for retailers and HoReCa, while framing the pandemic as an accelerator for digital transformation.",
+      "solution": "Refined to highlight that the platform helps retailers find goods specifically with wholesale pricing and manages shippers.",
+      "customer": "Broadened the target customer definition from small independent retailers to explicitly include grocery stores and HoReCa (hotels, restaurants, cafes).",
+      "market": "Updated from a general THB 12 billion TAM (50,000+ retailers) to a 1.8 Trillion THB total opportunity, specifically detailing 40,000+ grocery stores (THB 9.6 billion) and 5,000+ coffee shops & bakeries (THB 1.8 billion).",
+      "business_model": "Slightly rephrased to clarify that commissions are based on total order amount, delivery services, and installment transactions.",
+      "traction": "Added specific take rate targets (3% in 2023 and 6% in 2024) to the existing milestone projections.",
+      "competition": "Newly added section comparing GrowCart against major players like Makro, Big C, Lotus, Tops, and local wholesalers, emphasizing GrowCart's unique personal shopping assistants and installment options.",
+      "team": "Removed Pawinee Wongchanma (Financial Services Mngr) and added professional experience details, such as the CEO's 20 years in IT and the Supply Chain Manager's 30 years in retail/wholesale.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual layout evolved by adding 2 comparison matrices and 1 infographic, while photos decreased from 12 to 8 and 1 decorative photo was introduced. Both visual-heavy pages (increasing from 9 to 18) and text-heavy pages (increasing from 2 to 7) grew substantially, while charts, screenshots, diagrams, and text boxes remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Team member Pawinee Wongchanma was removed in A8",
+      "Competition section was newly populated in A8",
+      "Market sizing metrics were completely restructured"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:35.001Z"
+}

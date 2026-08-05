@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35985,
+  "deck": {
+    "key": "747020b68deef7e3",
+    "cohort": "3",
+    "team_id": "4",
+    "team_name": "Botio.io",
+    "version": "A8",
+    "file_title": "A8_004_botio.io_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_004_botio.io_231022_1odtoeob6gtn4drw65topxeesqdz4r8vq.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Botio.io",
+    "version": "A8",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "Botio.io presents Rocket Voucher, a platform designed to manage and sell e-coupons within LINE chat, targeting service businesses like hotels and spas. The solution addresses the challenges of managing and scaling voucher sales in chat, offering easy integration, fraud protection, and branding support. Rocket Voucher provides a comprehensive management dashboard and integrates with LINE SHOPPING for direct sales. The go-to-market strategy focuses on service and retail businesses with large LINE followings, offering a subscription model with a free trial. The team comprises a CEO with chatbot platform experience, a CTO with a PhD in supercomputing, and a COO experienced in project management.",
+    "section_summaries": {
+      "problem": "Selling vouchers through chat is easy but difficult to manage and scale, leading to issues with coupon service delivery and branding.",
+      "solution": "Rocket Voucher is a platform that integrates with LINE to manage e-coupons, offering fraud protection via QR scanning, easy integration, and design aligned with the service industry. It includes a voucher management system, dashboard reports, and enables direct voucher sales in LINE.",
+      "customer": "The beachhead market is service businesses (Hotel, Spa, Event, Concert, Wellness, Health industries) that provide customer service in LINE chat, specifically those with over 40k LINE APP followers who need better tools for voucher management.",
+      "market": "Chat commerce is a mega trend reducing buying friction, and service businesses rely on social media for CRM. Rocket Voucher unlocks the potential of voucher/ticket systems in chat to re-engage brands and increase revenue.",
+      "business_model": "Botio.io offers a subscription model with pricing tiers: 3 months for 99 USD, 6 months for 169 USD, and 1 year for 289 USD, including a 1-month free trial.",
+      "traction": "The go-to-market strategy involves direct outreach to service/retail businesses with over 70k followers, SEO, and Facebook ads. They also partner with LINE SHOPPING sales teams, offering discounts for businesses selling over 3,000 USD/month.",
+      "competition": "Direct international competitors in the hotel business (Hotelfriend, hotelierkit) offer e-commerce to sell vouchers but lack chat commerce tools. Local software houses (ex10.tech) offer custom solutions but require high investment and long development times.",
+      "team": "The team includes Songphon Buasathit (CEO, ex-CEO of a chatbot DIY platform), Dr. Putt Sakdhnagool (CTO, PhD in supercomputing), and Sirin Promsoot (COO, 5 years of project management experience).",
+      "financials_ask": "The fund-raising strategy involves seeking investment from angel investors/Venture Capital and Corporate Venture Capital (CVC) from Thai banks aligned with empowering businesses with commerce tools."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 5,
+      "photo_count": 28,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck heavily uses product screenshots to demonstrate the Rocket Voucher platform, showing the e-coupon in a chat interface, the checkout process, QR code scanning for redemption, and the comprehensive management dashboard. It also includes an infographic illustrating chat commerce, a detailed competitor matrix, and numerous brand logos to highlight potential customers and fundraising partners. Pricing is clearly presented in text box cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The comparison matrix on page 10 is also counted as a data table. Small voucher images on page 5 are counted as product photos. The 'YES' sign on page 13 is considered a decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:27.906Z"
+}

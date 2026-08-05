@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14159,
+  "pair_key": "ada948a7e59bebb6",
+  "analysis": {
+    "overall_change_summary": "Decarb's pitch deck expanded significantly from A5 to A8, with the page count increasing from 18 to 23 pages and the word count growing from 850 to 1,450 words. The overall focus shifted to include a concrete financial ask of $500K USD in seed funding and a dedicated competition section, while the future traction roadmap present in A5 was removed. The target addressable market (TAM) in Thailand was revised downward from USD 82.3 million in A5 to USD 70.32 million in A8. Additionally, the team members' names were updated from informal names (Nut, Benz, Ling, Bom) to formal names (Kanatash, Vorrachet, Sarita, Sorrawat) with more specific roles defined. Visually, the deck transitioned from having zero visual-heavy pages to containing six visual-heavy pages and seventeen text-heavy pages.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "In A5, the problem focused broadly on global greenhouse gas emissions and climate change targets. In A8, it shifted to specific local challenges faced by companies in Thailand, such as strict government regulations, lack of carbon accounting knowledge, shortage of skilled personnel, and high consulting costs.",
+      "solution": "In A8, the solution description added the use of AI to generate decarbonization roadmaps and automated compliance reports, and framed the platform specifically as an easy-to-use SaaS platform.",
+      "customer": "A8 expanded the customer description to explicitly mention companies listed on the SET, MAI, and export companies affected by international regulations like the EU's CBAM, while A5 focused on banks like Kasikorn Bank and CSR staff.",
+      "market": "The estimated Total Addressable Market (TAM) in Thailand decreased from USD 82.3 million in A5 to $70,320,000 USD in A8.",
+      "business_model": "The business model remained highly similar, focusing on monthly subscriptions as the main revenue stream supplemented by consulting, auditing, and training, though A8 explicitly highlights subscriptions as the primary stream.",
+      "traction": "The traction section, which outlined a future roadmap (beta in Q2 2023, full launch in Q4 2023, and SEA expansion by 2025) in A5, was completely removed in A8.",
+      "competition": "This section was added in A8, identifying traditional consulting firms (McKinsey, BCG, PwC, EY) and global carbon accounting SaaS startups (Planetly, Persefoni, Watershed) as competitors.",
+      "team": "The team member names changed from Nut, Benz, Ling, and Bom in A5 to Kanatash (CEO), Vorrachet (CTO), Sarita (UX/UI Designer), and Sorrawat (Advisor) in A8, though their years of experience and backgrounds remained consistent.",
+      "financials_ask": "This section was added in A8, detailing a request for $500K USD in seed funding with a $30K USD monthly burn rate for hiring and product development, offering up to 20% equity."
+    },
+    "visual_change_summary": "The visual composition changed with the addition of two comparison matrices, one chart/graph, and one product screenshot in A8, none of which were present in A5. Meanwhile, the number of data tables decreased from two to one, and both photos and decorative photos decreased. Text-heavy pages increased from 3 to 17, and visual-heavy pages increased from 0 to 6.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "TAM value decreased from USD 82.3M to USD 70.32M",
+      "Traction section removed in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:30.809Z"
+}

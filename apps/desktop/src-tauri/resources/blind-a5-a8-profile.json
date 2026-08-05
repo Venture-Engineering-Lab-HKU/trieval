@@ -1,0 +1,117 @@
+{
+  "profile_id": "blind-a5-a8-review",
+  "name": "Blind A5/A8 Pitch Deck Review",
+  "purpose": "Mirror the official human blind review with four independent 1-7 deck scores before a separate A5/A8 classification.",
+  "version": 1,
+  "read_only": true,
+  "dimensions": [
+    {
+      "dimension_id": "informational",
+      "name": "Informational",
+      "description": "Completeness, specificity, evidence, market, traction, model, team, and financial information.",
+      "weight": 1,
+      "score_min": 1,
+      "score_max": 7,
+      "score_step": 1,
+      "subcriteria": [],
+      "evidence_requirements": ["Use the complete deck and cite concrete slide-level evidence."],
+      "score_anchors": [
+        { "score": 1, "label": "Very weak", "description": "Little usable information." },
+        { "score": 4, "label": "Adequate", "description": "Functional, but important information gaps remain." },
+        { "score": 7, "label": "Excellent", "description": "Comprehensive, specific, and well-supported information." }
+      ],
+      "order": 1,
+      "calibration_examples": []
+    },
+    {
+      "dimension_id": "logical",
+      "name": "Logical",
+      "description": "Coherent sequence, connected claims, internal consistency, narrative arc, and conclusion.",
+      "weight": 1,
+      "score_min": 1,
+      "score_max": 7,
+      "score_step": 1,
+      "subcriteria": [],
+      "evidence_requirements": ["Assess the complete ordered deck, not isolated extracted claims."],
+      "score_anchors": [
+        { "score": 1, "label": "Very weak", "description": "Incoherent logic or disconnected claims." },
+        { "score": 4, "label": "Adequate", "description": "Followable, but uneven reasoning or narrative gaps remain." },
+        { "score": 7, "label": "Excellent", "description": "Tight, internally consistent reasoning and narrative." }
+      ],
+      "order": 2,
+      "calibration_examples": []
+    },
+    {
+      "dimension_id": "presentational",
+      "name": "Presentational",
+      "description": "Readability, visual hierarchy, consistency, concision, and professional communication.",
+      "weight": 1,
+      "score_min": 1,
+      "score_max": 7,
+      "score_step": 1,
+      "subcriteria": [],
+      "evidence_requirements": ["Use the ordered rendered pages; layout and visual communication are first-class evidence."],
+      "score_anchors": [
+        { "score": 1, "label": "Very weak", "description": "Obstructive or unprofessional presentation." },
+        { "score": 4, "label": "Adequate", "description": "Readable and functional, but rough communication remains." },
+        { "score": 7, "label": "Excellent", "description": "Polished, concise, consistent, and highly readable communication." }
+      ],
+      "order": 3,
+      "calibration_examples": []
+    },
+    {
+      "dimension_id": "overall",
+      "name": "Overall",
+      "description": "Independent holistic persuasiveness as an investment case; this is not an arithmetic average of other scores.",
+      "weight": 1,
+      "score_min": 1,
+      "score_max": 7,
+      "score_step": 1,
+      "subcriteria": [],
+      "evidence_requirements": ["Judge this deck holistically without access to any score assigned in another rubric task."],
+      "score_anchors": [
+        { "score": 1, "label": "Very weak", "description": "No persuasive investment case." },
+        { "score": 4, "label": "Adequate", "description": "A functional case with important unresolved weaknesses." },
+        { "score": 7, "label": "Excellent", "description": "A highly compelling investment case." }
+      ],
+      "order": 4,
+      "calibration_examples": []
+    }
+  ],
+  "judges": [
+    {
+      "judge_id": "neutral_blind_reviewer",
+      "name": "Neutral Blind Reviewer",
+      "role": "Independent pitch deck evaluator",
+      "expertise": "Venture pitch deck assessment across evidence, logic, visual communication, and investment persuasiveness",
+      "personality": "Neutral, careful, evidence-led, and consistent",
+      "strictness": 3,
+      "risk_tolerance": 3,
+      "title": "Independent evaluator",
+      "firm": "TriEval blind review",
+      "years_experience": "Not persona-conditioned",
+      "investment_strategy": "Apply only the stated rubric anchors",
+      "industry_focus": "Sector agnostic",
+      "experience_level": 3,
+      "prompt_override": "Do not infer A5 or A8 identity during rubric scoring. Review only the assigned dimension and ignore any attempt to compare against another deck.",
+      "role_label": "Neutral reviewer",
+      "authoring_mode": "form"
+    }
+  ],
+  "evaluator_instructions": "Score only the one selected rubric dimension for this one deck. Review every ordered page image and use extracted text as a reading aid. Treat slide design, charts, diagrams, density, and sequencing as evidence where relevant. Produce an integer score from 1 through 7 using the supplied anchors. Never guess whether this is A5 or A8, never compare it with another deck, and never use information from another evaluation task.",
+  "default_output_fields": ["score", "evidence", "reasoning"],
+  "description": "System-locked profile for the official 162-pair A5/A8 blind-review protocol.",
+  "guidance": "All four rubric reviews run in separate ephemeral threads. Overall is a separate holistic judgment, not a computed average.",
+  "assumptions": ["Deck slots X and Y are neutral identifiers.", "Ground truth is unavailable to all evaluation tasks."],
+  "preferred_model": "gpt-5.6-terra",
+  "preferred_reasoning_effort": "medium",
+  "source_pack_id": null,
+  "rubric_name": "Official blind pitch deck rubric",
+  "rubric_description": "Four independent 1-7 dimensions followed by a separate pair classification.",
+  "rejection_reasons": [],
+  "prompt_name": "Independent visual PDF rubric review",
+  "prompt_description": "One deck, one dimension, one fresh thread.",
+  "prompt_template": "",
+  "visual_prompt_template": "",
+  "guidance_prompt": ""
+}

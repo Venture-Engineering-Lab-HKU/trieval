@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 10921,
+  "pair_key": "0c542f6b05dc8f55",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, Thailand Freelance expanded its pitch deck from 16 to 24 pages, with the word count increasing from 747 to 1,100 words. The most significant content addition is the introduction of a detailed financial ask of 3.3 million Baht for pre-seed funding, which was entirely absent in A5. The problem and solution sections were updated to highlight high agency costs and lower-cost alternatives. Additionally, the traction section was updated to note active testing on Facebook and Google. Visually, the deck underwent a complete transformation, shifting entirely from text-heavy pages to visual-heavy pages.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added 'lack of sales' and 'high agency prices' to the list of freelance employment challenges.",
+      "solution": "Shifted focus to emphasize consistent quality, easy communication, and lower costs, removing the specific mention of the tracking and coordination system.",
+      "customer": "No material changes were made to this section.",
+      "market": "No material changes were made to this section.",
+      "business_model": "No material changes were made to this section.",
+      "traction": "Added that testing is currently underway on Facebook and Google, and removed the mention of 35 categories.",
+      "competition": "No material changes were made to this section.",
+      "team": "Added that the CEO & CMO (MAN) is certified.",
+      "financials_ask": "Added a new financial ask seeking 3.3 million Baht in pre-seed funding, allocated to website redesign (1M), hiring staff (1.3M), and digital marketing campaigns (1M)."
+    },
+    "visual_change_summary": "The deck's visual presentation shifted dramatically, moving from 8 text-heavy pages in A5 to 8 visual-heavy pages in A8. This transition involved removing 5 text box cards and 1 infographic, and introducing 6 screenshots. The counts for charts (1), photos (2), and diagrams (1) remained unchanged.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:15.647Z"
+}

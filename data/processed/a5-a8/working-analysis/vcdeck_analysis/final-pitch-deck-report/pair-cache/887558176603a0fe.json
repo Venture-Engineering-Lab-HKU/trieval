@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 10181,
+  "pair_key": "887558176603a0fe",
+  "analysis": {
+    "overall_change_summary": "PlanIT's pitch deck expanded from 14 pages in A5 to 18 pages in A8, with the word count nearly doubling from 777 to 1,450 words. The A8 deck introduces a dedicated financials and fundraising ask section, which was completely empty in A5. The problem section was expanded to include specific pain points for tour groups and free individual travelers, backed by market survey statistics. The market section was updated to include secondary target markets such as domestic travel, outbound travel, and hemodialysis patients. Additionally, the traction section shifted focus from user growth projections to actual milestones, including winning the IDE Competition, securing a depa grant, and launching B2B incentive trips. The competition section also changed from comparing pricing against OTAs to analyzing why existing solutions like Google and Tripadvisor fail to provide real-time automated itineraries.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from a general statement about planning time to detail specific pain points for tour groups (inflexibility, high cost) and free individual travelers (time, information, group decisions), adding survey data showing 30% find matching interests painful and 84% trust app suggestions.",
+      "solution": "Added details on the user journey, which consists of telling interests, getting an itinerary, modifying/sharing it, and booking it in one click.",
+      "customer": "Refined the target persona to include specific examples of busy inbound tourists, such as executives, business owners, and doctors.",
+      "market": "Added secondary markets including domestic travel, outbound travel, and hemodialysis patients, while keeping the primary TAM, SAM, and SOM metrics the same.",
+      "business_model": "Added mention of flexible pricing with up to an 18% discount compared to normal separate bookings.",
+      "traction": "Shifted from user and income growth projections (2021-2023) to concrete milestones, including an MVP launch in 2020, an IDE Competition win, a depa grant, $3k/month non-core revenue, and 2022 B2B partnerships with Amway and HUBBA.",
+      "competition": "Changed from a pricing and convenience comparison against OTAs (Agoda, Klook, etc.) to a qualitative analysis of why existing solutions (Google, Tripadvisor, Expedia, etc.) fail to provide real-time automated itineraries.",
+      "team": "Added advisors specializing in testing, data analytics, and data science, while keeping the core team members the same.",
+      "financials_ask": "This section was empty in A5. In A8, it outlines a fundraising strategy relying on grants and business revenue, detailing a $50k TED Fund grant, $36k in 2021 non-core revenue, and 2022 revenue projections ($100k B2B, $10k B2C)."
+    },
+    "visual_change_summary": "The deck increased its visual-heavy pages from 11 to 15, adding more screenshots (from 10 to 16), photos (from 4 to 7), and charts/graphs (from 1 to 3). Conversely, the number of diagram flows decreased from 6 to 4, while text box cards increased from 10 to 16. Both decks maintained 1 data table and 0 comparison matrices or infographics.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:23.425Z"
+}

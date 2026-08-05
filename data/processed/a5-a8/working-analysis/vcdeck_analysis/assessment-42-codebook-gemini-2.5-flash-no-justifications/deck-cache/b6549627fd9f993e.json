@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29455,
+  "deck": {
+    "key": "b6549627fd9f993e",
+    "cohort": "2",
+    "team_id": "40",
+    "team_name": "21Lab",
+    "version": "A5",
+    "file_title": "Team 21Lab-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_21lab-cohort_2-_a5_1vpatitnjtnlaxui9xsfhpdju5vvlxnfa.pdf",
+    "page_count": "17",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MOMME",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MOMME addresses the problem of redundant, subjective, and unrelated skill-learning recommendations for children, especially for working parents in Thailand. The solution is a personalized, community-based platform offering easy-to-digest, non-biased recommendations with development milestones, tracking, and planning assistance. The target market is new moms, with a growth model including free and premium memberships, ads, and commission fees. Financial projections show significant revenue from ads and commissions, and the team consists of experts in UX design, marketing, and technology.",
+    "section_summaries": {
+      "problem": "30% of Thai children suffer developmental delays, and 80% of early-aged children's parents are working, leaving them with limited time. Existing online recommendations are redundant, subjective, and unrelated to individual child capabilities or family preferences, leading to wasted time and missed opportunities for skill development.",
+      "solution": "MOMME provides an easy-to-digest, community-based, and personalized platform. It offers curated recommendations tailored to family lifestyles, child's age, and learning stage, includes development milestones, non-biased reviews, and tracking/planning assistance to guide parents.",
+      "customer": "First-time mothers aged 21-40 with children 0-3 years old, who have middle to high income and are concerned about their child's skill learning and development stages.",
+      "market": "The total available market for mother and child products has increased by 23%. MOMME targets the 'New Mom' segment (children 0-3 years) as its beachhead, due to their high penetration size and spending period, aiming for 20% of the child development market within 2-3 years.",
+      "business_model": "The business model includes a freemium membership (free and premium tiers), advertising (banner, billboard, audio ads), and a commission fee from consumer purchases or reservations made through the platform. A growth model outlines engagement, pre-purchase, purchase, and post-purchase strategies including referrals and retention programs.",
+      "traction": "",
+      "competition": "Competitors like 'theAsianparent', 'KRUNAMFON', 'KhunLook', and various Facebook groups offer either one-size-fits-all child healthcare or skill-learning content. MOMME differentiates itself by offering personalized skill-learning, requiring user data for tailored recommendations.",
+      "team": "The team consists of Nathapon A. (CEO & User experience design), Nutcha B. (Marketing & Business Strategy), and Tiwa S. (Development & technology), bringing expertise in user research, child development projects, consumer market research, and technology development.",
+      "financials_ask": "First-year projected revenue is 70 MB from membership fees, 814.5 MB from ads (banner, billboard, audio), and 480 MB from commission fees, totaling over 1.3 billion THB."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 3,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 34,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually clean with a consistent color palette. Key visuals include a 2x2 matrix for market penetration and competitor analysis, four app screenshots demonstrating product features, and three team headshots. Market opportunity is illustrated with concentric circles and percentages in circles, while the problem and solution are presented using distinct text cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size circles and percentage circles were not counted as charts/graphs as they lack axes or data points beyond the numbers themselves. The 'Decision making units' on page 11 was counted as a diagram."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:17:48.275Z"
+}

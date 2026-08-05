@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 52009,
+  "deck": {
+    "key": "f55952a6b0d10651",
+    "cohort": "4",
+    "team_id": "6",
+    "team_name": "Bio ink Co.,Ltd.",
+    "version": "A8",
+    "file_title": "A8_006_Bio ink Co., Ltd._103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_006_bio_ink_co._ltd._103123_1lapeh5qqjg2zrjzmejjz95grke_sehuo.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bio ink Co., Ltd.",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Bio ink Co., Ltd. presents an innovative pet healthcare solution, BIO EXOSOME Regen-cMSCs-exosome, for systemic injection to treat incurable diseases like kidney and liver conditions and diabetes in pets. The product aims to address the high cost and supportive-only nature of current treatments by offering a high-quality, cost-effective, and safe curative option. The market in Thailand shows high pet ownership and a significant pet population, with a substantial total addressable market for kidney disease treatment. Bio ink targets veterinarians, animal hospitals, and pet owners through B2C and B2B strategies, leveraging CEO networks and various promotional channels. The company outlines a detailed roadmap for product development, clinical studies, and FDA registration with a total budget of THB 32 million, and highlights its competitive advantage in quality, cost, and safety against stem cell-based therapies. The team comprises experienced veterinarians and researchers, supported by strong academic and industry partnerships.",
+    "section_summaries": {
+      "problem": "Systemic diseases in pets, such as kidney and liver diseases and diabetes, are prevalent and often incurable, leading to long-term, costly, and merely supportive treatments. This creates significant financial and emotional burdens for pet owners and veterinarians, with existing treatments posing risks and degrading the animals' quality of life.",
+      "solution": "Bio ink Co., Ltd. offers BIO EXOSOME Regen-cMSCs-exosome for systemic injection, a cell-free therapy that provides a high-quality, cost-effective, and safe alternative. This exosome-based product aims to cure degenerative systemic diseases, offering benefits like minimal immune response, long-term stability, no ethical issues, and multiple delivery routes, making it user-friendly for veterinarians.",
+      "customer": "The primary customers are veterinarians, owners of animal hospitals and clinics, and pet owners in Thailand. The company employs a dual sales strategy: B2C (50-70% profit) targeting clinicians who prescribe and administer the drug, and pet owners directly; and B2B (30-50% profit) targeting animal hospital and clinic owners for wholesale distribution.",
+      "market": "Thailand has a large pet population (18.5 million, 73% of people own pets) with a significant demand for pet healthcare services. The total addressable market (TAM) for kidney disease treatment is estimated at THB 60 billion, with a service available market (SAM) of THB 720 million, based on a product price of THB 5,000 per unit and a 1.2% prevalence of kidney disease in dogs.",
+      "business_model": "Bio ink's business model involves developing and commercializing an exosome-based therapy for pets, with a focus on high quality, cost-effectiveness, and safety. Revenue is generated through B2C retail sales (clinicians, pet owners) and B2B wholesale to animal hospitals. The company plans extensive market promotion via websites, online advertising, direct outreach to veterinarians, and participation in industry events, supported by a THB 32 million budget for R&D, clinical trials, and FDA registration.",
+      "traction": "",
+      "competition": "The market for regenerative therapy is growing, but exosome-based products currently lack FDA approval. Bio ink positions its BIO EXOSOME product as a high-quality, low-cost, and safer alternative compared to existing stem cell-based products, specifically mentioning Precision Vet Thailand as a competitor that offers high quality at a high cost.",
+      "team": "The team is led by Asst. Prof. Dr. Chenphop Sawangmake (CEO), an experienced veterinarian, and includes Dr. Hiranradh Chaowapatanachoke (CMO), Dr. Watchareewan Rodprasert (CTO), a Senior Researcher, a Researcher, and a Financial Officer. The team has strong academic ties and partnerships with Chulalongkorn University's Veterinary Stem Cell & Bioengineering Innovation Center and other related entities.",
+      "financials_ask": "The total budget for product development, clinical studies, and FDA registration is THB 32,000,000, spanning from 2023 to 2028. The company plans to fundraise from networks, internal pitching events, and external events, and mentions a product price of THB 5,000/unit, leading to a TAM of THB 60 billion and SAM of THB 720 million. An explicit \"ask\" amount or valuation is not provided."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 12,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 4,
+      "infographic_count": 15,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics that combine text, icons, and illustrations to explain concepts like pet ownership statistics, disease problems, and market segmentation. Key visuals include a competitive landscape matrix comparing Bio ink's product (high quality, low cost) against a competitor, a detailed exosome process diagram, and a comprehensive roadmap outlining the product's development and regulatory journey. The team section includes professional headshots, and the partnership section showcases various institutional logos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Illustrations were distinguished from photos. Market size numbers presented with icons and text were counted as infographics and charts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:01.269Z"
+}

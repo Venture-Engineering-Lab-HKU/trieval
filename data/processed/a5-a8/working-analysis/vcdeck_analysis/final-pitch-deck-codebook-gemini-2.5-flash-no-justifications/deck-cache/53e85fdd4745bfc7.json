@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36196,
+  "deck": {
+    "key": "53e85fdd4745bfc7",
+    "cohort": "3",
+    "team_id": "10",
+    "team_name": "Ecolotech",
+    "version": "A8",
+    "file_title": "A8_010_Ecolotech_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_010_ecolotech_231022_1udzgvkb8rhh18pr6nqhctq_3tjrqtrq6.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Ecolotech",
+    "version": "A8",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Ecolotech is a Greentech company using Air to Water (AWG) technology to produce organic, chemical-free drinking water, addressing the environmental impact of bottled water and poor tap water quality. They target \"Family First,\" \"Health Geeks,\" and \"Green Consumers\" with a subscription model for home AWG units and public water stations. Their solution emphasizes state-of-the-art design, lower cost, AI-driven quality control, and a take-back recycling model. The market size in Thailand for refill bottles is 28M USD, with a TAM of 1.5B USD. They plan a multi-stage fundraising strategy, seeking 3M USD initially for prototypes and AI development, targeting global expansion.",
+    "section_summaries": {
+      "problem": "The bottled water market globally produces 1 million plastic bottles per minute, with only 10% recycled. Poor tap water quality leads to reliance on bottled water, which has significant environmental and health impacts, including microplastic contamination.",
+      "solution": "Ecolotech offers an Air to Water (AWG) technology that produces organic, chemical-free atmospheric water with premium mineralization. The solution features state-of-the-art design, lower manufacturing costs, AI technology for real-time water quality tracking, a water subscription model, exclusive aftersales services, and a take-back model for recycling, aiming to revolutionize drinking water.",
+      "customer": "Ecolotech targets three main customer segments: \"Family First\" (30-50, concerned with family health, convenience, and cost), \"Health Geeks\" (30-65, wellness-oriented, active, seeking organic water), and \"Green Consumers\" (20-65, thoughtful, sustainable, eco-friendly, interested in green technology and environmental impact).",
+      "market": "The refill bottle market size in Thailand is 28M USD, representing 2 million bottles. The Total Addressable Market (TAM) is estimated at 1.5B USD, the Serviceable Available Market (SAM) at 750M USD, and the Serviceable Obtainable Market (SOM) at 600M USD.",
+      "business_model": "Ecolotech operates on a subscription-based revenue model. Customers pay a deposit (300-420 USD) and a monthly fee (20-40 USD) for 5 years, which includes an AWG unit (15 or 30 liters/day) and annual filter service. A 'Complete Package' adds public water machine access and carbon negative bonuses for an additional 10 USD per person monthly.",
+      "traction": "Customer feedback after the MVP launch indicates positive reception regarding smaller size, 15-liter capacity, affordability, easier maintenance, suitability of new technology, water taste, 10-year lifespan, green energy connectivity, and good water test results. The company outlines a timeline for marketing, business development, and sales activities.",
+      "competition": "The AWG global market landscape includes competitors categorized by price (high/low) and focus (industrial/home). Ecolotech differentiates itself with a lower cost subscription model (300-420 USD deposit + monthly fee vs. 1000-2000 USD+ selling price), premium mineralization from Switzerland, AI technology, and a focus on design and sustainability.",
+      "team": "The core team includes Pakpoum M. (Bobby) as Founder and CEO, Ass. Prof. Kovit as Co-Founder (Scientist & Environmentalist), and Orn-Anong J. (Gigi) as Co-Founder (Business Management & Investor Relations). Key R&D partners are Nam Jae El (President & CEO AirWaterKorea) and Michel Poyet (President & CEO World Water Solution).",
+      "financials_ask": "Ecolotech's fundraising strategy involves three stages: Stage 1 seeks 3M USD for 12 months (5% equity) for prototypes and AI development. Stage 2 aims for 10M USD over 24 months (10% equity) for product launch, stock, sales/marketing, team, and technology development. Stage 3 targets 50M USD over 24 months for global market expansion and third-generation product development. Targeted investors include Impact, Angel, Mega trend, Greentech, Government funds, Crowdfunding, and Venture Capital."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 23,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 43,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck features numerous product photos of the Air to Water Generator and public water stations, illustrating the solution. Customer personas are supported by photos of target demographics. Market size is shown with a nested circle chart, and competition is mapped on a 2x2 matrix. Customer feedback is presented as a series of paired text boxes with arrows, showing before-and-after perspectives. The team section includes headshots and detailed bios.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 16's water molecules diagram is counted as a diagram. The icons on page 7 are counted as text box cards due to their distinct bounded nature and accompanying text. The persona details and package descriptions are also counted as text box cards. The customer feedback section on page 11 is counted as 14 text box cards due to the distinct question/feedback pairs."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:14.109Z"
+}

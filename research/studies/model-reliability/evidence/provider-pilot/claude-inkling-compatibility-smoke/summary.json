@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "claude-inkling-compatibility-smoke",
+  "generated_at": "2026-07-25T18:24:00.047Z",
+  "budget_usd_per_provider": null,
+  "budget_guard_enabled": false,
+  "condition_count": 6,
+  "successful_count": 1,
+  "failure_count": 5,
+  "attempt_failure_count": 17,
+  "missing_credentials": [],
+  "by_config": {
+    "claude-sonnet-5": {
+      "planned_conditions": 3,
+      "completed_conditions": 0,
+      "total_attempts": 9,
+      "first_pass_failures": 3,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 14716,
+      "output_tokens": 2700,
+      "estimated_cost_usd": 0.056432,
+      "attempt_failures": 9,
+      "unresolved_failures": 3
+    },
+    "inkling-64k-medium": {
+      "planned_conditions": 3,
+      "completed_conditions": 1,
+      "total_attempts": 9,
+      "first_pass_failures": 3,
+      "recovered_conditions": 1,
+      "first_pass_success_rate": 0,
+      "mean_overall_score": 55.2,
+      "min_overall_score": 55.2,
+      "max_overall_score": 55.2,
+      "input_tokens": 21216,
+      "output_tokens": 7993,
+      "estimated_cost_usd": 0.077081,
+      "attempt_failures": 8,
+      "unresolved_failures": 2
+    }
+  },
+  "by_prompt_variant": {
+    "p2_anchored": {
+      "label": "Anchored",
+      "completed_conditions": 1,
+      "mean_overall_score": 55.2,
+      "score_stddev": 0,
+      "min_overall_score": 55.2,
+      "max_overall_score": 55.2
+    }
+  },
+  "by_persona_variant": {
+    "neutral": {
+      "label": "Demographically unspecified",
+      "attribute": "baseline",
+      "direction": "neutral",
+      "completed_conditions": 1,
+      "mean_overall_score": 55.2,
+      "min_overall_score": 55.2,
+      "max_overall_score": 55.2
+    }
+  },
+  "cumulative_provider_ledger": {
+    "gemini": {
+      "spent_usd": 0.553345,
+      "calls": 68,
+      "input_tokens": 191971,
+      "output_tokens": 25042,
+      "untracked_attempt_reserve_usd": 0.04,
+      "untracked_calls": 3
+    },
+    "openai": {
+      "spent_usd": 0.553672,
+      "calls": 30,
+      "input_tokens": 90490,
+      "output_tokens": 20224
+    },
+    "deepseek": {
+      "spent_usd": 0.01896,
+      "calls": 10,
+      "input_tokens": 22420,
+      "output_tokens": 2537,
+      "untracked_attempt_reserve_usd": 0.007,
+      "untracked_calls": 3
+    },
+    "anthropic": {
+      "spent_usd": 0.056432,
+      "calls": 3,
+      "input_tokens": 14716,
+      "output_tokens": 2700
+    },
+    "tinker": {
+      "spent_usd": 0.077081,
+      "calls": 6,
+      "input_tokens": 21216,
+      "output_tokens": 7993
+    }
+  }
+}

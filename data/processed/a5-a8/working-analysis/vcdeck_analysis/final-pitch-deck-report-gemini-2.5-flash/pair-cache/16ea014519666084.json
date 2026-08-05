@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 11510,
+  "pair_key": "16ea014519666084",
+  "analysis": {
+    "overall_change_summary": "From A5 to A8, Swoop Buddy refined its pitch by segmenting its target customer more specifically, moving from a general 'office employee' to distinct 'Giver' and 'Swapper' profiles with age ranges and professional contexts. The total addressable market estimate increased from 315 Million THB to 405 Million THB. A significant change was the introduction of a dedicated 'Competition' section, clearly outlining Swoop Buddy's personalized and omnichannel differentiation. The 'Financials & Ask' section evolved from a long-term revenue projection to a detailed 12-month financing request with specific fund allocations and impact metrics, including carbon emission savings. The deck also incorporated customer testimonials into its 'Traction' section and slightly increased its overall word count while reducing page count.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 expanded to include the shortcomings of current solutions like donation and online consignment, in addition to the pain points for Givers and Swappers.",
+      "solution": "A8's solution description added the benefit of simplifying the swapping process by eliminating the need to upload photos.",
+      "customer": "The customer section underwent a major refinement, shifting from a single persona ('Kaimook') to two distinct, segmented profiles: 'The Giver' (women, 26-36, entrepreneurs/freelancers) and 'The Swapper' (women, 44-54, office workers in medium/large corporations in Central Bangkok who use social media).",
+      "market": "The total addressable market (TAM) increased from 315 Million THB to 405 Million THB, with the target refined to 'employees in medium to large corporations in Bangkok'.",
+      "business_model": "A8 added a minor clarification to the swap transaction fee, specifying it occurs 'when checking out'.",
+      "traction": "A8 introduced customer testimonials to validate the platform's benefits and provided a more detailed outline of the go-to-market strategy for awareness, acquisition, and community expansion.",
+      "competition": "This section, which was empty in A5, was fully developed in A8 to position Swoop Buddy with a personalized and omnichannel experience, differentiating it from single-channel platforms (Lazada, Shopee) and standardized experience providers (Kaidee, Cleartoo, Loopers).",
+      "team": "A8 added a brief statement emphasizing that each team member possesses 'relevant professional backgrounds'.",
+      "financials_ask": "The financial ask significantly changed from a 'Growth Projection' with a long-term CAGR and revenue target to a specific request for 12 months of financing, detailing fund allocation (product development, marketing, operating costs), a target of 8,900 swap transactions, 1M THB revenue, and 154K lbs of carbon emissions saving."
+    },
+    "visual_change_summary": "A8 introduced a comparison matrix and an infographic, which were absent in A5. The number of photos increased from 12 to 16, and text box cards saw a substantial rise from 1 to 10. Conversely, decorative photos were completely removed in A8, down from 5 in A5. Overall, A8 became less text-heavy, with text-heavy pages decreasing from 4 to 0, and slightly more visual-heavy, increasing from 11 to 12 visual-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant refinement of target customer segmentation.",
+      "Introduction of a dedicated and detailed competition analysis.",
+      "Shift from long-term revenue projections to a specific, short-term financing ask with detailed allocation and impact metrics.",
+      "Substantial changes in visual elements, including the addition of new visual types and a shift away from text-heavy pages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:49.018Z"
+}

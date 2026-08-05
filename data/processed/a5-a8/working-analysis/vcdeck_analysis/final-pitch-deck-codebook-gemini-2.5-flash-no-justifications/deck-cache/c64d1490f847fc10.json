@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39878,
+  "deck": {
+    "key": "c64d1490f847fc10",
+    "cohort": "4",
+    "team_id": "50",
+    "team_name": "Simply Creation",
+    "version": "A5",
+    "file_title": "A5_050_SimplyCreation_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_050_simplycreation_100823_1enfbs98wyvcbg7_0ilwefm3maboqz6je.pdf",
+    "page_count": "29",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Simply Creation",
+    "version": "A5",
+    "page_count_observed": 29,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Simply Creation addresses the challenges faced by e-commerce sellers, particularly micro and small businesses in Thailand, regarding customer chat management, slow response times, and lead tracking. The problem is highlighted by statistics on lost sales due to inefficient customer service and high staff costs. Their MVP product offers an AI-powered chatbot for automated customer responses with a human touch, real-time social media engagement management, and customer journey tracking within a sales funnel. The solution integrates with major social media platforms like Facebook, Instagram, Line, YouTube, and TikTok. User testing feedback led to improvements in onboarding, feature focus, and a potential exclusive loan system for high-performing sellers.",
+    "section_summaries": {
+      "problem": "E-commerce sellers lose customers due to slow replies, high staff costs for 24/7 support, and inability to track customer journeys. Detailed statistics show 33% frustration with being on hold, 29% annoyance with scripted chats, 10% employee time lost finding info, and 53% abandonment of purchases due to unanswered questions.",
+      "solution": "Simply Creation offers an AI Chatbot for automated, personalized customer responses, real-time engagement management across social media, and customer tracking through the sales funnel to retarget lost customers.",
+      "customer": "E-commerce sellers who are not tech-savvy, run micro and small businesses, and want to manage their social media traffic efficiently, reply quickly, and retain customers.",
+      "market": "The total addressable market (TAM) in Thailand is 1.66 Billion (Total Number of MSMEs that currently sells online), with a serviceable addressable market (SAM) of 927 Million. This is based on 3.2 million MSMEs in Thailand and 66% of people shopping through social platforms.",
+      "business_model": "",
+      "traction": "User testing feedback (5 sessions) led to changes like designing a step-by-step onboarding flow, focusing on core marketing/sales features, implementing an invite-only loan system based on seller data, adding sales channel breakdown graphs, and developing custom user permissions for larger corporations. MVP feedback from distributors, social media managers, and marketing managers highlighted the need for accuracy, ease of use, and clear feature demonstration.",
+      "competition": "Simply Creation differentiates itself by offering easy setup with drag-and-drop chatbot templates, managing all social media activities in one place, automatic lead grouping for retargeting, and transparent pricing for micro/small businesses. Competitors like Chatcone, ZWIZ.AI, AIYA, ChatBot, and Amity Solutions are mapped on a 2x2 matrix based on \"Automated chatbot setup\" and \"Integrates with Facebook, Instagram, Tiktok and Line\" vs \"Manage all social media activities real-time\" and \"Auto Lead Collection\".",
+      "team": "The team consists of Janistar (CEO) with 4+ years in e-commerce and international markets, Pek (CTO) with experience as a full-stack software engineer and project manager, and Panita (COO) with experience in e-commerce and customer behavior and over 40 million baht in online sales.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 9,
+      "screenshot_count": 15,
+      "photo_count": 19,
+      "decorative_photo_count": 11,
+      "diagram_flow_count": 4,
+      "infographic_count": 13,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the AI chatbot interface, drag-and-drop builder, and audience segmentation. Infographics with large numbers and circular charts effectively highlight market statistics and customer chat behavior. A competitor matrix clearly positions Simply Creation against its rivals. User testing photos and a detailed feedback table demonstrate iterative product development and responsiveness to user needs.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size circles (TAM/SAM) were counted as charts. The 'Common Problems' card on P25 was counted as an infographic due to its combined text, icons, and layout."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:58.832Z"
+}

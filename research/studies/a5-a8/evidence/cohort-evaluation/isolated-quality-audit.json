@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-07-26T10:15:07.771Z",
+  "expected_calls": 6,
+  "completed_calls": 0,
+  "completed_panels": 0,
+  "expected_panels": 2,
+  "identical_judge_score_vectors": 0,
+  "compared_judge_pairs": 0,
+  "differentiated_judge_pair_percentage": null,
+  "mean_panel_standard_deviation": null,
+  "mean_panel_range": null,
+  "panels": []
+}

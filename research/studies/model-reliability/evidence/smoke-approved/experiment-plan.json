@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-22T18:01:35.506Z",
+  "endpoint": "http://localhost:3001/api/dev/trieval-experiment",
+  "base_model": "gemini-3-flash-preview",
+  "requested_models": [
+    "gemini-3-flash-preview",
+    "gemini-3.6-flash"
+  ],
+  "factors": [
+    "model"
+  ],
+  "repeats": 1,
+  "condition_count": 2,
+  "conditions": [
+    {
+      "id": "model__gemini-3-flash-preview__01-snappink__gemini-3-flash-preview__p3_structured__EXP_NEUTRAL__repeat-1",
+      "run_mode": "fast",
+      "factor": "model",
+      "level": "gemini-3-flash-preview",
+      "deck_id": "01-snappink",
+      "file_path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_winesnappink_-_a8_039_snappink_05092021_1po61bfjv3v3fr88r8iezifnqff-ml6nb.pdf",
+      "model": "gemini-3-flash-preview",
+      "prompt_variant": "p3_structured",
+      "judge": {
+        "id": "EXP_NEUTRAL",
+        "name": "Alex",
+        "role": "Generalist Early-Stage Investor",
+        "title": "Investment Reviewer",
+        "expertise": "Broad early-stage venture evaluation across product, market, evidence, team, and execution",
+        "personality": "Balanced, attentive, and neither unusually lenient nor unusually strict",
+        "strategy": "Use a balanced evidence standard and weigh upside, risk, narrative, and execution equally."
+      },
+      "repeat": 1
+    },
+    {
+      "id": "model__gemini-3.6-flash__01-snappink__gemini-3.6-flash__p3_structured__EXP_NEUTRAL__repeat-1",
+      "run_mode": "fast",
+      "factor": "model",
+      "level": "gemini-3.6-flash",
+      "deck_id": "01-snappink",
+      "file_path": "/Users/harsimran/Documents/dev/HKU/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/vcdeck_downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_winesnappink_-_a8_039_snappink_05092021_1po61bfjv3v3fr88r8iezifnqff-ml6nb.pdf",
+      "model": "gemini-3.6-flash",
+      "prompt_variant": "p3_structured",
+      "judge": {
+        "id": "EXP_NEUTRAL",
+        "name": "Alex",
+        "role": "Generalist Early-Stage Investor",
+        "title": "Investment Reviewer",
+        "expertise": "Broad early-stage venture evaluation across product, market, evidence, team, and execution",
+        "personality": "Balanced, attentive, and neither unusually lenient nor unusually strict",
+        "strategy": "Use a balanced evidence standard and weigh upside, risk, narrative, and execution equally."
+      },
+      "repeat": 1
+    }
+  ]
+}

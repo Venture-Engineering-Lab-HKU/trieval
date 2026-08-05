@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33070,
+  "deck": {
+    "key": "018cd0cad489dca3",
+    "cohort": "1",
+    "team_id": "6",
+    "team_name": "Design XP",
+    "version": "A8",
+    "file_title": "[x] - NiyaEerkusolkul - A8_006_Design-XP_090521_pdf.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_niyaeerkusolkul_-_a8_006_design-xp_090521_pdf_1gsih2nxm4nxx8fdj3qi_2kfq8jyzf-19.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DESIGN-XP",
+    "version": "A8",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DESIGN-XP is a fashion multi-store online marketplace in Asia offering virtual styling services to lifestyle customers. The platform addresses the high return rate of apparel from online shopping due to wrong size and style, which contributes to significant clothing waste. Their solution uses AI and image processing for style and size suggestions, including a virtual fitting room, to increase customer satisfaction and reduce returns. The target market is urban ladies aged 32-48 who are frequent shoppers concerned with image and lifestyle. The business model is a 25% commission on transactions, with projected revenue of THB 150M by 2024. The team comprises experienced professionals in fashion design, IT, finance, and business development.",
+    "section_summaries": {
+      "problem": "Online apparel shopping suffers from a 43% return rate, largely due to wrong size and style, leading to customer dissatisfaction and 2.3 million tons of clothing waste annually in US landfills. Current solutions like measurement charts are ineffective and time-consuming for customers.",
+      "solution": "DESIGN-XP offers a styling marketplace platform with AI-powered style and size suggestions, mix & match features, image processing, and a virtual fitting room. This aims to increase satisfaction, save money/time/energy on returns, and reduce waste by ensuring better fit and style for customers.",
+      "customer": "The target customers are urban ladies aged 32-48, high-income, mid-level management, frequent online shoppers concerned with social image and lifestyle, who have experienced bad fit and style from online purchases. They seek convenience and confidence in their clothing choices.",
+      "market": "The total Thailand online fashion clothes market size is THB 60,000M. DESIGN-XP estimates a target market spending of THB 600M on its site, with 20,000 transactions per month at an average of THB 2,500. The market trend is driven by rapid online growth and technology adoption due to changing customer behavior.",
+      "business_model": "DESIGN-XP operates on a merchant model, collecting a 25% commission on each transaction from brand partners. Additional revenue streams include potential upsells from mix & match features and a subscription service for VVIP styling. Estimated revenue is THB 150M by the end of 2024.",
+      "traction": "A prototype platform is in progress, showcasing product listings and basic functionality. The company plans market validation campaigns, including influencer marketing, leading to a product launch by early December 2021. They have reputable brand partners in their network.",
+      "competition": "The competitive landscape in Thailand for virtual styling services is low. Existing online marketplaces like Shopee, Lazada, Etsy, Pinkoi, and Amazon do not offer styling services. DESIGN-XP positions itself in the 'Affordable Luxury' and 'Styling' quadrant, differentiating from competitors by being the first in Asia with this B2C marketplace model.",
+      "team": "The founding team consists of Niya Eerkusolkul (CEO & Designer, with legal and online platform experience), Nathaphol Chintana (CFO/CMO, with retail, real estate, and garment business background), Chavanath Chatchaiyan (CTO, with 15 years in IT software and application management), and Kanyanit Apipatcharasin (Business Development, an engineer bringing a younger generation perspective).",
+      "financials_ask": "The company projects an estimated revenue of THB 150M and profit of THB 50M by 2024. They plan to seek funding from programs like Katalyst, DEPA, and venture capitalists to support platform launch, marketing, and operations."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 14,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 14
+    },
+    "visual_evidence_summary": "The deck includes a comparison matrix illustrating the competitive landscape. A screenshot of the prototype platform demonstrates the user interface and product listings. There are multiple photos of models, clothing piles, and frustrated customers to highlight the problem. Team headshots are provided, and brand partner Facebook pages are shown as evidence of network connections. Two decorative photos are used for aesthetic purposes.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'STRATEGY & PLAN' section on page 7/20 was counted as a structured list/timeline rather than a data table. Product images within the prototype screenshot were counted as part of the single screenshot."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:48:02.437Z"
+}

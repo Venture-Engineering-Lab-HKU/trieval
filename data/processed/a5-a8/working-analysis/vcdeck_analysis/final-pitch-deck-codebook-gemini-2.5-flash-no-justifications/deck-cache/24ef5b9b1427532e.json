@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31212,
+  "deck": {
+    "key": "24ef5b9b1427532e",
+    "cohort": "3",
+    "team_id": "40",
+    "team_name": "PetPaw",
+    "version": "A8",
+    "file_title": "A8_040_PetPaw_102122.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_040_petpaw_102122_1j0lzswfh90uvah-xvtsnmm4yf7bywfdt.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PetPaw",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PetPaw offers a seamless solution for pet businesses, providing digital infrastructure to reduce costs and increase efficiency. They target small pet shop owners, prospective owners, and vet pet stores, addressing pain points like stock management, supplier dealings, and inventory risks. Their solution includes a B2B Catalogue & POS system, fulfillment services, franchise stores, and online marketplace distribution. The market in Thailand is significant, with PetPaw positioning itself as a high-technology, high-product variety competitor. The go-to-market strategy involves phases for innovators, early adopters, and early majority, with a clear revenue model and fundraise plan. The team consists of experienced professionals in pet business, product management, technical development, and marketing.",
+    "section_summaries": {
+      "problem": "PetPaw identifies common pain points for pet businesses, including challenges with increasing shelf variety, time spent contacting suppliers, reduced negotiation power due to varied product orders, and inventory risks like out-of-stock or dead stock.",
+      "solution": "PetPaw offers a comprehensive solution including a B2B Catalogue & POS system for managing stores and transactions, a fulfillment service (storage, supply chain software, pick & pack, shipping), PetPaw Franchise Stores for smart pet store experiences, and an Online Marketplace service for product distribution and marketing.",
+      "customer": "Three customer personas are detailed: Ae, a small pet shop owner struggling with management systems and stock; Toy, a prospective pet shop owner seeking an easy-to-start business; and Nui, a vet pet store owner who needs help operating the business to focus on pet care.",
+      "market": "The pet industry is fast-growing (18-20% YOY), with Thailand being the 7th largest market globally at 50,000 M THB. The market is segmented by pet (Dog 33%, Cat 23%) and spending (Pet food 41%, Pet Hospital 29%, Pet Accessories 19%, Pet Service 11%). PetPaw targets existing small pet stores and prospective pet shop owners, with a focus on Vet Pet Stores as a beachhead market.",
+      "business_model": "PetPaw's revenue model includes Logistic Margin and Service fees from its Fulfillment Service, Subscription fees and Product Sale Margin from its B2B Catalogue - POS, and Franchise fees and Product Sale Margin from its Franchise Store model.",
+      "traction": "The go-to-market strategy is phased: Phase I (Q4/2022) targets Vet Pet Stores (Innovators, Early Adopters, Early Majority) via direct sales and demonstrations. Phase II (Q3/2023) targets Existing Pet Stores, and Phase III (Q3/2023) targets Prospect Pet Store Owners (Franchise) through online channels and expo events. Campaigns include online advertising and seminars with promotions.",
+      "competition": "PetPaw positions itself in a competitive landscape as a high-technology, high-product variety solution. Competitors include SeniorSoft (professional offline POS, low focus on pet industry), traditional pet stores (low technology, high product variety), and other pet-focused businesses like Pet Lovers Centre and Manoon Pet Shop.",
+      "team": "The PetPaw team includes Ken (CEO) with 15 years of pet business experience and strong networks; Cheer (Product Manager/UI/UX) with 6 years full-stack experience; Kao (Technical Lead) with POS system software ownership; Nat (Business/Marketing) with 6 years retail business experience; and Jean (Business/Marketing) with 4 years digital marketing experience.",
+      "financials_ask": "The fundraise plan outlines stages: Idea (MVP) for 500,000 THB, Seed (Commercial) for 5-20M THB, Series A (Expansion) for 30-50M THB, Series B (Profit&Growth) for 100-300M THB, leading to an IPO (Ecosystem). The Total Addressable Market for Vet Pet Stores alone is estimated at 93,420,000 THB/Year."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 9,
+      "photo_count": 29,
+      "decorative_photo_count": 14,
+      "diagram_flow_count": 4,
+      "infographic_count": 9,
+      "text_box_card_count": 10,
+      "visual_heavy_page_count": 21,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of pet shops, events, and team members, alongside product screenshots of the POS system and mobile app. Infographics are used effectively to convey market data, social impact, and campaign details. A 2x2 comparison matrix illustrates the competitive landscape, and a bar chart tracks business user growth. Diagrams explain service flows and the revenue model, enhancing clarity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on page 11 representing competitors were counted as substantive photos. Renderings of physical stores (e.g., franchise stores) were counted as photos, not screenshots. Campaign advertisements on pages 20-21 were counted as infographics due to their combined visual and textual explanatory nature."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:52.207Z"
+}

@@ -1,0 +1,343 @@
+HealBetween
+An AI-powered Workflow and Continuous-Care
+Operating System for Mental Health
+
+Big Picture: Hong Kong's Therapy and Mental Health System
+System is overwhelmed and queues are long, especially public services and NGO services1.
+Huge Gaps between each session, from months to quarters2.
+Contents and Tips are forgotten without any systems → Poor outcomes3.
+1–2 weeks: Private Clinics
+Questions build up, but no way to contact the therapist.
+2 weeks–2 months: NGO Services
+It's hard to keep up doing Homework weekly.
+6–12 months: Hospital Authority (HKHA)
+Patients lose track and focus.
+
+The Threefold Problems
+Without effective tools and systems, three critical problems emerge:
+1. Clients: Drop Out and
+Weakened Outcomes
+22%
+Clients Stop Therapy Early
+1
+Disengaged clients show ~50% less
+improvement
+2
+Disengaged clients → 65% higher
+likelihood of dropout
+3
+2. Therapists: Heavy Burden,
+Lost Productivity
+HKD 264k
+lost per therapist per year
+4
+High administrative load outside
+sessions
+Potential Burnouts
+Fragmented tools, for notes, homework,
+and progress tracking (missed
+sessions, dropouts, inefficiencies)
+3. Organizations & Society:
+Compounding Costs
+HKD 234M
+~Extra Societal Cost per year
+5
+Higher dropout → repeated intakes and
+crisis escalation
+Increased use of emergency, hospital,
+and acute services (healthcare, crisis
+care, lost productivity)
+1: Sagayadevan et al., Ann Acad Med Singapore (2015); 2. Shart et al. (2010); 3. Kazantzis et al. (2016); 5. 「檢討香港精神健康政策」議案進度報告 & LC Paper No.
+CB(4)977/2023(05)
+
+Therapists are trapped in an inefficient system
+Existing tools and systems fail to address what therapists and counsellors actually need to provide the best patient care:
+What
+Therapists
+Need
+Current
+Practices
+Clients' progresses are
+scatterd in pages of
+session notes and
+Multi-tasking to write
+down part of the
+notes then the full
+report after sessions
+No system to track tests
+scores and homework
+Review and Catch Up
+Clients' Progresses
+effectively via an
+oragnised system
+Full Attention
+towards Clients
+via taking little notes
+Track Client's Progress
+via tests and homework
+
+The Solution: Two-Layer Architecture
+1. Web OS for Practitioner & Organization
+Appointment scheduling & client records
+AI-assisted session note & report generation
+Homework & resource assignment
+Progress tracking dashboards
+2. Continuous-care Mobile App for Client
+Access personalized content & homework
+Self-tracking: mood, goals, journaling
+Activity reminders & check-ins
+AI-assisted triage and monitored chatbot
+→ Improve 1. Clients' engagement & outcomes; 2. Therapists' efficiency & quality of care; 3. Organizations' satisfactions & cost-effectiveness
+
+1. Web OS for Therapists & Organizations:
+Let Therapist Focus on Practising & Care
+1. Client List & Profile
+Complete client history and progress in one place. Easy access to past sessions, treatment plans, and key insights.
+
+1. Web OS for Therapists & Organizations:
+Let Therapist Focus on Practising & Care
+2. Structured Session Notes and Reports Automations
+Conversations are automatically written down. We organize them into clear, editable client profiles.
+
+1. Web OS for Therapists & Organizations:
+Let Therapist Focus on Practising & Care
+3. Assignment Tracking System
+See which assignments clients finished between sessions. Easily check how well they are sticking to their homework.
+
+1. Web OS for Therapists & Organizations:
+Let Therapist Focus on Practising & Care
+4. Analytics & Progress Tracking
+We show how symptoms, mood, and behavioral outcomes change over time, to provide actionable insights to therapists
+
+2. Mobile App for Clients: A Continuous-Care System
+01
+Create Personalized Tasks
+Homework that is personalized based on clients' profile.
+02
+Gamified Progress and Self-care Reminders
+Seeing progress and motivations keeps clients going
+03
+AI-assisted Triage & Monitored Chatbot
+Boundary-defined check-ins & supports with escalation to human
+care
+
+Research & Development: Evidence & Long-Term Moat
+1
+Continuous-Care Research
+Continuously study with institutions
+what reduces disengagement and
+dropout in real use
+2
+Automation accuracy &
+practicality
+Validate summaries, task tracking, and
+workflows with practicing therapists
+3
+Care effectiveness
+Institutional clinical trials (RCT) in
+progress to evaluate clinically meaningful
+improvement for clients, and increased
+efficiency for therapists
+4
+Longitudinal, consented engagement data
+Structured session transcripts & annotations with clinical
+oversight and technical expertise
+5
+Defensible infrastructure & IP
+Workflow-embedded infrastructure create durable advantage and
+institutional trust
+R&D ensures HealBetween remains safe, effective, and trusted at scale.
+
+Current Competitors DO NOT target ~$7 billion   APAC Market.
+1
+CompetitorYearSize/ FundsCountryWorkflow
+Automation
+Client
+Continuous-Care
+Local
+Support
+Price
+(HKD/Month)
+HealBetween2026NAHong Kong✅✅✅1200
+Oasys2025Seeds
+USD4M
+NY, US✅❌❌780
+Perspective
+Health
+2024YC Seeds
+USD500K
+CHI, US✅❌❌500
+mdhub2023YC Seeds
+USD500K
+SF, US✅❌❌950
+Upheal2021Series A
+USD10M
+MIA, US✅❌❌780
+Tacklit2020USD3.4MMEL, AUS✅❌❌400
+Quenza2019NANL
+[❌✅❌680
+
+Business Model
+Recurring Revenue Streams
+Subscription-based model:
+Individual Practitioners: HKD $1,200/month subscription
+Organizations: HKD $1,000/month per therapist
+Key Partnerships
+NGOs & community services
+Hospitals & healthcare institutions
+Universities & educational institutions
+Total Addressable
+Market
+APAC Mental health
+Professionals Market (+482k)
+HKD 6.94B
+Serviceable Available
+Market
+10k HK Mental Health
+Professionals Market*
+HKD 144M
+Serviceable Obtainable
+Market
+30% (~3000) of HK Mental
+Health Professionals Market
+HKD 43.2M
+ARR calculation assumption: (number of therapists)*1200*12
+Mental Health Professionals include psychologists, counsellors, wellbeing practitioners, social workers, psychiatric nurses, and psychiatrists
+
+Early Traction & Validation
+1. Practitioner-Led Co-Creation
+20+ practicing therapists interviewed
+and co-created with
+Two structured feedback & iteration
+cycles with live demos
+Strong positive feedback from
+practitioners and clinical advisors
+Product judged as ready for initial
+launch to the market
+"Built with therapists, not for them."
+2. Early Adoption & Pilot
+Commitments
+Collected 10+ sessions information
+for Mind HK trial
+Exploring inclusion in Mind HK iACT
+Well-being Practitioner Programme
+(serving 70+ practitioners)
+University-Led Research Trial in
+proposal
+"Bottom-up adoption with top-down institutional
+pathways."
+3. Product Readiness
+Prototype completed and
+launch-ready
+Core therapist web OS + client
+mobile app implemented
+Designed to integrate without
+replacing existing clinical
+systems
+From problem validation → co-creation → pilot adoption
+
+Go-To-Market Strategy: From Practitioners to Institutions
+1. Entry Point: Private
+Practitioners
+Peer referrals & professional
+networks
+Workflow-driven adoption (daily
+use)
+Channels:
+The Hong Kong Psychological
+Society
+Personal referrals/ Word of mouth
+"Win daily users first."
+2. Institutional Conversion:
+NGOs & Universities
+Pilot outcome sharing & advocacy
+Position HealBetween as a program
+support tool, not an EMR
+Channels:
+Mind HK (iACT Programme)
+HKU / CUHK Faculty networks &
+training programmes
+"Turn practitioner use into organizational
+buy-in."
+3. Scaled Rollout: Repeatable
+Playbook
+Program-level contracts
+Standardized onboarding &
+reporting
+Replicate across institutions, then
+APAC
+Channels:
+Leverage established practitioner &
+institutional networks
+Strategic partnerships for regional
+expansion
+"Standardize → replicate → expand."
+Bottom-up trust, top-down scale.
+
+2026–2027 Roadmap
+1
+Phase 1 — Pilot & Validation (Q2 2026)
+Goal: Prove engagement & workflow value
+Launch MVP with early adopter therapists
+Run pilots via NGOs and private practices
+Validation & Define success metrics (usage,
+retention...)
+2
+Phase 2 — Institutional Adoption &
+Expansion in Hong Kong (Q3–Q4 2026)
+Goal: Convert usage into organizational contracts
+Deploy at program level (NGOs, Universities)
+Secure first institutional agreements
+Refine onboarding & reporting workflows
+Establish a repeatable HK deployment playbook
+3
+Phase 3 — Replication & Regional
+Expansion (2027)
+Goal: Prove scalability beyond a single market
+Enter select APAC markets (e.g. GBA, Singapore)
+Replicate across NGOs and Universities
+Adapt for local compliance & workflows
+
+Financial Projections: Revenue and Costs
+Category2026 (Entry)2027 (Expansion)
+Revenue (ARR) 3.2M (~250 users)23.0M (~1500 users)
+Headcount39
+Total Salaries (at HK$240k/FTE)0.72M2.16M
+Operating Costs
+UX/UI & Product Design0.2M1.0M
+Cloud Hosting & Infrastructure & Security0.15M0.9M
+Sales & Marketing Campaigns0.3M2.5M
+Legal/Accounting/Office0.1M0.4M
+Total Operating Costs0.75M4.8M
+Total Costs (Salaries + Ops)2.25M6.96M
+Net Profit / (Loss)1.73M16.04M
+
+Founding Team
+Harry Tsui
+Co-Founder, Product & Engagement
+PhD Candidate in Psychiatry, HKU
+Brandon Lo
+Co-Founder, Technology Development
+Software Engineer, Citadel Securities | BSc, HKUST
+Charlie Wong
+Co-Founder, Clinical Lead
+Clinical Psychologist Trainee, CUHK
+Advisors
+Prof. Sherry Chan
+Psychiatrist
+Clinical Associate Professor, HKU
+Psychiatry
+Dr. Gloria Chan
+Clinical Psychologist
+Professional Consultant, CUHK
+Psychology
+Kwong Sham
+Entrepreneur; Head of Technology &
+Digital Transformation, Mind HK
+
+Thank You
+At HealBetween, we are reimagining therapy to be more
+accessible, effective, and profoundly human-centered.
+Connect with us to learn more:
+Email: info@healbetween.com
+Website: www.healbetween.com

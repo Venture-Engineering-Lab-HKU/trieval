@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33138,
+  "deck": {
+    "key": "836282a8df9d2f74",
+    "cohort": "3",
+    "team_id": "23",
+    "team_name": "Homie More",
+    "version": "A8",
+    "file_title": "A8_023_Homiemore_10232022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_023_homiemore_10232022_1plynxr-y0suk5d9mscq0pnhdp2vutova.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Homie Service",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The Homie Service pitch deck introduces a platform for home services and jobs, addressing issues like unreliable scheduling, unclear costs, and lack of warranty. The solution provides transparent pricing, service person profiles, warranties, and on-time service. The business model includes B2C commissions and advertising, with a freemium community management app. Financial projections show significant growth, and the team seeks seed funding. The deck also outlines market segments, competitive landscape, and a detailed marketing action plan.",
+    "section_summaries": {
+      "problem": "Many people struggle to find good home services due to issues with service persons not adhering to schedules, unclear costs, and a lack of service warranties.",
+      "solution": "Homie Service offers solutions by providing transparent service costs and promotions, allowing customers to know the service person's profile beforehand, ensuring all services come with a warranty, and guaranteeing on-time service.",
+      "customer": "The beachhead market targets approved service persons with licenses and no criminal records, and customers in social media groups discussing home problems. It also focuses on seasonal home repair needs like roofing in rainy season and air conditioning in summer.",
+      "market": "The total addressable market (TAM) for home fixing is 12,000B per year, with a serviceable available market (SAM) of 8,000B in BKK and nearby provinces. The serviceable obtainable market (SOM) for the team's beachhead market in BKK is 100M.",
+      "business_model": "The business plan includes B2C commissions from services (projected 12,750,000 THB from 100,000 services in 2023) and advertising. It leverages a freemium model with a \"Homie More\" community management app and a \"Homie Service\" mobile application.",
+      "traction": "Financial projections show revenue growing from 100M in 2023 to 1,000M in 2025, with 10M income projected for 2023 from 12,000 service times. An action plan details Q1-Q3 activities for social media ads, website ads, app installation, freemium, discounts, and KOLs.",
+      "competition": "The competitive landscape positions Homie Service in the \"High price\" and \"Compare Price\" quadrant, differentiating it from competitors like Q-Chang, Seekster, HomeService, ServisHero, and Fixer, which are mostly in the \"Non-Compare Price\" category.",
+      "team": "The founding team includes Natthawan Phongwittayapanu (Founder/CEO), Nonthawatt Phongwittayapanu (Founder/CTO), and Nontawat Boonba (Founder/CMO). The broader team includes UI/UX designers, developers, marketing/fundraiser, and a tester.",
+      "financials_ask": "The startup is seeking seed funding, with an Angel Investor contributing 2,200,000 THB and Grants of 500,000 THB. Benefits for investors include 1% stock shares for 100,000 THB funding, business joint plug-ins, and dividends after break-even."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 10,
+      "photo_count": 10,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 5,
+      "infographic_count": 5,
+      "text_box_card_count": 23,
+      "visual_heavy_page_count": 19,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the Homie Service mobile application, demonstrating its user interface and service listings. Infographics and diagrams are frequently used to explain the business model, market segments, marketing plan, and financial projections, making complex information accessible. The competitive landscape is clearly presented in a 2x2 matrix, and the team section includes professional headshots of the founders and key team members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos of competitors on P8 are counted as photos. The Gantt chart on P18 is considered a data table. Curved lines connecting elements in diagrams are counted as diagram_flow elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:44:31.114Z"
+}

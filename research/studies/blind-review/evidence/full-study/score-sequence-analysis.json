@@ -1,0 +1,405 @@
+{
+  "generatedAt": "2026-08-03T16:40:00.229Z",
+  "population": {
+    "pairs": 162,
+    "decks": 324,
+    "scoreDimensions": 4
+  },
+  "human": {
+    "label": "Human",
+    "deckCount": 324,
+    "pairCount": 162,
+    "scoreScale": {
+      "min": 1,
+      "max": 7
+    },
+    "scoreMean": 4.507716,
+    "scoreStandardDeviation": 1.264888,
+    "scoreCounts": [
+      {
+        "score": 1,
+        "count": 39,
+        "share": 0.03009259259259259
+      },
+      {
+        "score": 2,
+        "count": 62,
+        "share": 0.047839506172839504
+      },
+      {
+        "score": 3,
+        "count": 124,
+        "share": 0.09567901234567901
+      },
+      {
+        "score": 4,
+        "count": 346,
+        "share": 0.26697530864197533
+      },
+      {
+        "score": 5,
+        "count": 459,
+        "share": 0.3541666666666667
+      },
+      {
+        "score": 6,
+        "count": 234,
+        "share": 0.18055555555555555
+      },
+      {
+        "score": 7,
+        "count": 32,
+        "share": 0.024691358024691357
+      }
+    ],
+    "firstThreeTraits": {
+      "meanWithinDeckRange": 1.438272,
+      "allEqualRate": 0.070988,
+      "withinOneRate": 0.604938,
+      "rangeAtLeastTwoRate": 0.395062,
+      "meanUniqueScores": 2.209877,
+      "adjacentMeanAbsoluteDifference": 0.907407,
+      "nonAdjacentMeanAbsoluteDifference": 1.061728,
+      "adjacentMinusNonAdjacent": -0.154321
+    },
+    "allFourDimensions": {
+      "meanWithinDeckRange": 1.527778,
+      "allEqualRate": 0.049383,
+      "withinOneRate": 0.555556,
+      "rangeAtLeastTwoRate": 0.444444,
+      "meanUniqueScores": 2.385802,
+      "meanAbsoluteOverallMinusTraitMean": 0.530864
+    },
+    "traitTransitions": {
+      "count": 648,
+      "meanAbsoluteDifference": 0.907407,
+      "exactMatchRate": 0.276235,
+      "withinOneRate": 0.853395,
+      "previousNextCorrelation": 0.599886,
+      "upwardRate": 0.233025,
+      "unchangedRate": 0.276235,
+      "downwardRate": 0.490741,
+      "byTransition": [
+        {
+          "transition": "Informational to Logical",
+          "count": 324,
+          "meanAbsoluteDifference": 0.765432,
+          "exactMatchRate": 0.345679,
+          "withinOneRate": 0.916667,
+          "correlation": 0.642015
+        },
+        {
+          "transition": "Logical to Presentational",
+          "count": 324,
+          "meanAbsoluteDifference": 1.049383,
+          "exactMatchRate": 0.20679,
+          "withinOneRate": 0.790123,
+          "correlation": 0.569739
+        }
+      ]
+    },
+    "allTransitions": {
+      "count": 972,
+      "meanAbsoluteDifference": 0.86214,
+      "exactMatchRate": 0.304527,
+      "withinOneRate": 0.863169,
+      "previousNextCorrelation": 0.62299,
+      "upwardRate": 0.284979,
+      "unchangedRate": 0.304527,
+      "downwardRate": 0.410494,
+      "byTransition": [
+        {
+          "transition": "Informational to Logical",
+          "count": 324,
+          "meanAbsoluteDifference": 0.765432,
+          "exactMatchRate": 0.345679,
+          "withinOneRate": 0.916667,
+          "correlation": 0.642015
+        },
+        {
+          "transition": "Logical to Presentational",
+          "count": 324,
+          "meanAbsoluteDifference": 1.049383,
+          "exactMatchRate": 0.20679,
+          "withinOneRate": 0.790123,
+          "correlation": 0.569739
+        },
+        {
+          "transition": "Presentational to Overall",
+          "count": 324,
+          "meanAbsoluteDifference": 0.771605,
+          "exactMatchRate": 0.361111,
+          "withinOneRate": 0.882716,
+          "correlation": 0.74585
+        }
+      ]
+    },
+    "pairChoice": {
+      "correct": 97,
+      "incorrect": 65,
+      "accuracy": 0.598765,
+      "meanAbsoluteDeckGap": 0.660494,
+      "meanAbsoluteDeckGapWhenCorrect": 0.654639,
+      "meanAbsoluteDeckGapWhenIncorrect": 0.669231,
+      "incorrectWithGapAtMostHalfRate": 0.615385,
+      "selectedHigherRate": 0.722222,
+      "selectedTieRate": 0.166667,
+      "selectedLowerRate": 0.111111,
+      "meanActualA8MinusA5Score": 0.132716,
+      "confidenceLevels": [
+        {
+          "confidence": 1,
+          "count": 22,
+          "correct": 12,
+          "accuracy": 0.545455
+        },
+        {
+          "confidence": 2,
+          "count": 30,
+          "correct": 18,
+          "accuracy": 0.6
+        },
+        {
+          "confidence": 3,
+          "count": 33,
+          "correct": 16,
+          "accuracy": 0.484848
+        },
+        {
+          "confidence": 4,
+          "count": 32,
+          "correct": 15,
+          "accuracy": 0.46875
+        },
+        {
+          "confidence": 5,
+          "count": 45,
+          "correct": 36,
+          "accuracy": 0.8
+        }
+      ]
+    }
+  },
+  "ai": {
+    "label": "AI",
+    "deckCount": 324,
+    "pairCount": 162,
+    "scoreScale": {
+      "min": 1,
+      "max": 6
+    },
+    "scoreMean": 4.063272,
+    "scoreStandardDeviation": 0.645036,
+    "scoreCounts": [
+      {
+        "score": 1,
+        "count": 3,
+        "share": 0.0023148148148148147
+      },
+      {
+        "score": 2,
+        "count": 10,
+        "share": 0.007716049382716049
+      },
+      {
+        "score": 3,
+        "count": 171,
+        "share": 0.13194444444444445
+      },
+      {
+        "score": 4,
+        "count": 842,
+        "share": 0.6496913580246914
+      },
+      {
+        "score": 5,
+        "count": 258,
+        "share": 0.19907407407407407
+      },
+      {
+        "score": 6,
+        "count": 12,
+        "share": 0.009259259259259259
+      },
+      {
+        "score": 7,
+        "count": 0,
+        "share": 0
+      }
+    ],
+    "firstThreeTraits": {
+      "meanWithinDeckRange": 0.694444,
+      "allEqualRate": 0.361111,
+      "withinOneRate": 0.950617,
+      "rangeAtLeastTwoRate": 0.049383,
+      "meanUniqueScores": 1.675926,
+      "adjacentMeanAbsoluteDifference": 0.398148,
+      "nonAdjacentMeanAbsoluteDifference": 0.592593,
+      "adjacentMinusNonAdjacent": -0.194444
+    },
+    "allFourDimensions": {
+      "meanWithinDeckRange": 0.91358,
+      "allEqualRate": 0.197531,
+      "withinOneRate": 0.895062,
+      "rangeAtLeastTwoRate": 0.104938,
+      "meanUniqueScores": 1.898148,
+      "meanAbsoluteOverallMinusTraitMean": 0.522634
+    },
+    "traitTransitions": {
+      "count": 648,
+      "meanAbsoluteDifference": 0.398148,
+      "exactMatchRate": 0.614198,
+      "withinOneRate": 0.987654,
+      "previousNextCorrelation": 0.425375,
+      "upwardRate": 0.169753,
+      "unchangedRate": 0.614198,
+      "downwardRate": 0.216049,
+      "byTransition": [
+        {
+          "transition": "Informational to Logical",
+          "count": 324,
+          "meanAbsoluteDifference": 0.382716,
+          "exactMatchRate": 0.62963,
+          "withinOneRate": 0.987654,
+          "correlation": 0.441778
+        },
+        {
+          "transition": "Logical to Presentational",
+          "count": 324,
+          "meanAbsoluteDifference": 0.41358,
+          "exactMatchRate": 0.598765,
+          "withinOneRate": 0.987654,
+          "correlation": 0.450638
+        }
+      ]
+    },
+    "allTransitions": {
+      "count": 972,
+      "meanAbsoluteDifference": 0.460905,
+      "exactMatchRate": 0.566872,
+      "withinOneRate": 0.972222,
+      "previousNextCorrelation": 0.392984,
+      "upwardRate": 0.134774,
+      "unchangedRate": 0.566872,
+      "downwardRate": 0.298354,
+      "byTransition": [
+        {
+          "transition": "Informational to Logical",
+          "count": 324,
+          "meanAbsoluteDifference": 0.382716,
+          "exactMatchRate": 0.62963,
+          "withinOneRate": 0.987654,
+          "correlation": 0.441778
+        },
+        {
+          "transition": "Logical to Presentational",
+          "count": 324,
+          "meanAbsoluteDifference": 0.41358,
+          "exactMatchRate": 0.598765,
+          "withinOneRate": 0.987654,
+          "correlation": 0.450638
+        },
+        {
+          "transition": "Presentational to Overall",
+          "count": 324,
+          "meanAbsoluteDifference": 0.58642,
+          "exactMatchRate": 0.472222,
+          "withinOneRate": 0.941358,
+          "correlation": 0.388069
+        }
+      ]
+    },
+    "pairChoice": {
+      "correct": 126,
+      "incorrect": 36,
+      "accuracy": 0.777778,
+      "meanAbsoluteDeckGap": 0.283951,
+      "meanAbsoluteDeckGapWhenCorrect": 0.279762,
+      "meanAbsoluteDeckGapWhenIncorrect": 0.298611,
+      "incorrectWithGapAtMostHalfRate": 0.916667,
+      "selectedHigherRate": 0.401235,
+      "selectedTieRate": 0.314815,
+      "selectedLowerRate": 0.283951,
+      "meanActualA8MinusA5Score": 0.046296,
+      "confidenceLevels": [
+        {
+          "confidence": 2,
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "confidence": 3,
+          "count": 39,
+          "correct": 22,
+          "accuracy": 0.564103
+        },
+        {
+          "confidence": 4,
+          "count": 72,
+          "correct": 56,
+          "accuracy": 0.777778
+        },
+        {
+          "confidence": 5,
+          "count": 50,
+          "correct": 48,
+          "accuracy": 0.96
+        }
+      ]
+    }
+  },
+  "pairedComparison": {
+    "humanMinusAiMeanRangeFirstThree": 0.743827,
+    "humanMinusAiMeanRangeFirstThree95": [
+      0.633145,
+      0.854509
+    ],
+    "humanMinusAiMeanRangeAllFour": 0.614198,
+    "humanMinusAiMeanRangeAllFour95": [
+      0.504008,
+      0.724387
+    ]
+  },
+  "humanPace": {
+    "timestampCoveragePairs": 162,
+    "observationWindowHours": 30.447443,
+    "activeIntervalDefinition": "Time between consecutive pair-completion timestamps greater than 0 and no more than 30 minutes; the first pair of each session is excluded.",
+    "activeIntervals": 156,
+    "excludedSessionBreakOrDuplicateIntervals": 5,
+    "medianSecondsBetweenCompletions": 28.296,
+    "p25SecondsBetweenCompletions": 20.62925,
+    "p75SecondsBetweenCompletions": 69.88,
+    "p90SecondsBetweenCompletions": 157.676,
+    "completedWithinTwoMinutesRate": 0.858974,
+    "completedWithinFiveMinutesRate": 0.980769,
+    "buckets": [
+      {
+        "bucket": "2 minutes or less",
+        "pairs": 134,
+        "correct": 81,
+        "accuracy": 0.604478
+      },
+      {
+        "bucket": "Over 2 to 5 minutes",
+        "pairs": 19,
+        "correct": 12,
+        "accuracy": 0.631579
+      },
+      {
+        "bucket": "Over 5 to 10 minutes",
+        "pairs": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      {
+        "bucket": "Over 10 to 30 minutes",
+        "pairs": 3,
+        "correct": 1,
+        "accuracy": 0.333333
+      }
+    ],
+    "limitation": "Completion gaps are only a pace proxy. They do not measure active reading time, interruptions, start time for the first pair in a session, or which pages were viewed."
+  },
+  "interpretationGuardrail": "Score similarity is compatible with sequential anchoring or halo, but it is not causal proof because genuine deck quality can affect multiple dimensions. AI dimensions were scored in independent tasks, providing a useful non-sequential comparison rather than an experimental control for the human review."
+}

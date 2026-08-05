@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provider Comparison for Judge Evaluation</title>
+  <style>
+    :root{--ink:#1f2430;--muted:#667085;--border:#d7dbe7;--panel:#fff;--surface:#fcfcfd;--blue:#5477c4;--orange:#cc6f47;--olive:#71b436;--pink:#bd569b}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    main{max-width:1180px;margin:0 auto;padding:34px 24px 56px}
+    h1{font-size:42px;line-height:1.05;margin:0 0 18px;letter-spacing:0}
+    h2{font-size:24px;margin:34px 0 12px;letter-spacing:0}
+    h3{font-size:17px;margin:22px 0 8px;letter-spacing:0}
+    p{font-size:16px;color:var(--muted);max-width:930px}
+    .eyebrow{font-size:12px;text-transform:uppercase;font-weight:900;letter-spacing:.06em;color:#0f766e;margin-bottom:8px}
+    .summary{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin:18px 0}
+    .summary ul{margin:0;padding-left:20px}
+    .summary li{margin:9px 0;color:#344054}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+    .card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:15px;min-height:104px}
+    .label{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:900}
+    .metric{font-size:32px;font-weight:900;margin-top:6px}
+    .good{color:#027a48}.bad{color:#b42318}.warn{color:#b54708}
+    figure{margin:22px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px}
+    figure img{display:block;width:100%;height:auto;border-radius:6px}
+    figcaption{font-size:13px;color:var(--muted);margin:10px 4px 0}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:14px}
+    th{text-align:left;color:#475467;font-size:12px;text-transform:uppercase;border-bottom:1px solid var(--border);padding:10px 9px;background:#f8fafc}
+    td{border-bottom:1px solid #edf1f6;padding:10px 9px;vertical-align:top}
+    .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+    .muted{color:var(--muted)}
+    .note{border-left:4px solid #b42318;background:#fff1f0;padding:12px 14px;border-radius:4px;color:#344054}
+    .ok{border-left-color:#027a48;background:#ecfdf3}
+    @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+    @media(max-width:560px){.cards{grid-template-columns:1fr}main{padding:24px 16px}h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Stage 1 provider bakeoff</div>
+  <h1>Provider Comparison for Judge Evaluation</h1>
+
+  <section>
+    <h2>Executive Summary</h2>
+    <div class="summary">
+      <ul>
+        <li><strong>OpenAI current/direct is the only run that fixes the upper-tail problem.</strong> It reached mean 67.1, max 86.1, 45% scores at 70+, and 13.8% scores at 80+ across 80 valid judge calls.</li>
+        <li><strong>The calibrated anchor pipeline failed on both providers.</strong> OpenAI calibrated topped out at 60 with 0% at 70+; DeepSeek calibrated topped out at 50.5 with 0% at 70+ and 10 malformed-output errors.</li>
+        <li><strong>DeepSeek differentiates judges but remains too strict.</strong> Its current/direct run had 85% differentiated panels, but mean 41, max 77.3, and 0% at 80+.</li>
+        <li><strong>Recommendation: do not move the calibrated algorithm to Stage 2.</strong> The next Stage 1 test should use OpenAI current/direct as the candidate and retest version sensitivity on before/after decks before any UI page is built.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="headline metrics">
+    <div class="card"><div class="label">Best candidate</div><div class="metric good">OpenAI current</div></div>
+    <div class="card"><div class="label">OpenAI current 80+</div><div class="metric good">13.8%</div></div>
+    <div class="card"><div class="label">OpenAI calibrated 80+</div><div class="metric bad">0%</div></div>
+    <div class="card"><div class="label">DeepSeek calibrated errors</div><div class="metric bad">10</div></div>
+  </section>
+
+  <section>
+    <h2>OpenAI current is the only healthy score distribution</h2>
+    <p><strong>The distribution evidence is clear:</strong> OpenAI current/direct uses the 70-90 range while the calibrated variants collapse into low bins. This is not threshold tuning; it is the model and prompt path changing the score behavior.</p>
+    <figure>
+      <img src="assets/score_distribution.svg" alt="Score distribution by 10-point bins for OpenAI and DeepSeek current and calibrated pipelines">
+      <figcaption>Same five pitch samples, four rubrics, and four judges. The OpenAI current/direct run is the only one with a visible upper tail above 80.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The calibrated anchor algorithm is not ready</h2>
+    <p><strong>Calibration made the scoring stricter, not better.</strong> On OpenAI, the same model could produce 80+ scores in current/direct mode, but the calibrated anchor path had max 60 and mean 36. On DeepSeek, calibrated scoring was lower and less reliable.</p>
+    <figure>
+      <img src="assets/score_health_metrics.svg" alt="Percent of scores above 70 and 80 plus judge differentiation percentage by provider and pipeline">
+      <figcaption>Upper-tail and judge-differentiation metrics. OpenAI current is materially better on score range; DeepSeek current differentiates judges but still lacks an 80+ tail.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Provider behavior is a real product decision</h2>
+    <p><strong>The earlier Groq result was not universal.</strong> OpenAI current/direct produced a much healthier range than both DeepSeek current and the historical Groq run. This means judge quality cannot be validated only by prompt text; provider/model selection must be part of the evaluation product.</p>
+    <figure>
+      <img src="assets/score_level_metrics.svg" alt="Mean and max score by provider and pipeline">
+      <figcaption>Mean and max score by provider/pipeline. OpenAI current/direct is the only tested configuration that reaches the 80-90 band.</figcaption>
+    </figure>
+    <p class="muted">Historical Groq reference from the earlier blocked folder: mean 34, max 67.2, &gt;=80 0%. Groq could not be rerun in this pass because the provider returned 403 access denied after a wait/retry.</p>
+  </section>
+
+  <section>
+    <h2>Audit Table</h2>
+    <table>
+      <thead><tr><th>Provider</th><th>Model</th><th>Pipeline</th><th>Valid</th><th>Errors</th><th>Mean</th><th>Median</th><th>Max</th><th>&gt;=70</th><th>&gt;=80</th><th>Panel range</th><th>Diff panels</th></tr></thead>
+      <tbody><tr><td>OpenAI</td><td>gpt-4o-mini</td><td>current</td><td class="num">80</td><td class="num">0</td><td class="num">67.1</td><td class="num">69</td><td class="num">86.1</td><td class="num">45%</td><td class="num">13.8%</td><td class="num">16.1</td><td class="num">75%</td></tr><tr><td>OpenAI</td><td>gpt-4o-mini</td><td>calibrated</td><td class="num">80</td><td class="num">0</td><td class="num">36</td><td class="num">33</td><td class="num">60</td><td class="num">0%</td><td class="num">0%</td><td class="num">7.1</td><td class="num">50%</td></tr><tr><td>DeepSeek</td><td>deepseek-chat</td><td>current</td><td class="num">80</td><td class="num">0</td><td class="num">41</td><td class="num">41.9</td><td class="num">77.3</td><td class="num">5%</td><td class="num">0%</td><td class="num">9.8</td><td class="num">85%</td></tr><tr><td>DeepSeek</td><td>deepseek-chat</td><td>calibrated</td><td class="num">70</td><td class="num">10</td><td class="num">22.1</td><td class="num">17</td><td class="num">50.5</td><td class="num">0%</td><td class="num">0%</td><td class="num">4.5</td><td class="num">30%</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>10-Point Bin Counts</h2>
+    <table>
+      <thead><tr><th>Score bin</th><th>OpenAI current</th><th>OpenAI calibrated</th><th>DeepSeek current</th><th>DeepSeek calibrated</th></tr></thead>
+      <tbody><tr><td>0-10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>10-20</td><td class="num">0</td><td class="num">0</td><td class="num">11</td><td class="num">40</td></tr><tr><td>20-30</td><td class="num">0</td><td class="num">28</td><td class="num">7</td><td class="num">14</td></tr><tr><td>30-40</td><td class="num">0</td><td class="num">30</td><td class="num">16</td><td class="num">7</td></tr><tr><td>40-50</td><td class="num">5</td><td class="num">13</td><td class="num">25</td><td class="num">8</td></tr><tr><td>50-60</td><td class="num">15</td><td class="num">8</td><td class="num">7</td><td class="num">1</td></tr><tr><td>60-70</td><td class="num">24</td><td class="num">1</td><td class="num">10</td><td class="num">0</td></tr><tr><td>70-80</td><td class="num">25</td><td class="num">0</td><td class="num">4</td><td class="num">0</td></tr><tr><td>80-90</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>90-100</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Recommended Next Steps</h2>
+    <div class="summary">
+      <ol>
+        <li><strong>Do not build the temporary upload UI for the calibrated anchor algorithm.</strong> It failed Stage 1 on both providers.</li>
+        <li><strong>Run the before/after version-sensitivity benchmark on OpenAI current/direct.</strong> This specifically tests whether improved deck versions receive higher scores without judge memory.</li>
+        <li><strong>Only after version sensitivity passes, build the temporary manual test page.</strong> The page should expose provider, model, rubric, judge profile, score distribution, and raw judge rationales.</li>
+        <li><strong>Keep DeepSeek as a secondary reference only.</strong> It is useful for strictness comparison, but current results are too low and calibrated output had JSON reliability failures.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Caveats and Assumptions</h2>
+    <p class="note">This benchmark used five selected pitch-deck text samples, four rubrics, and four judges. It proves provider/pipeline differences, but it does not yet prove before/after version sensitivity. Groq could not be rerun because the provider returned 403 access denied after retry.</p>
+    <p class="muted">Generated Jun 29, 2026, 2:14 AM. Source result JSON files are preserved beside the provider benchmark reports.</p>
+  </section>
+</main>
+</body>
+</html>

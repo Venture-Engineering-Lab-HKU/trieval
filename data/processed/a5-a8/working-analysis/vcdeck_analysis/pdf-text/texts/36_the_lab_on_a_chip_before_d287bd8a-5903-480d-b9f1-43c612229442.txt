@@ -1,0 +1,310 @@
+The Lab-on-a-Chip
+Raheela Sajjad
+Wasim Ullah
+Pritika Vasandani
+
+Table of Contents
+Personna Analaysis
+Why Now
+The Problem
+Our Inspiration
+Our Solution
+Competitive Analysis
+Future Impact
+User Journey
+Business Model
+Next Plan
+3
+4
+7
+6
+8
+11
+14
+9
+13
+10
+
+                          Persona Analysis
+Voltaren Ng- 54 year old (Cancer Patient)
+3
+→ Stress and fatigue from repeated hospital blood tests
+⟶ longer wait ⟶ repeated intervals
+
+Why Now
+As of 2020/21 out of 31% (around 2.2
+million), 47% aged 65 or over had
+Chronic health diseases
+HA patients ⟶ Chronic disease
+projected to reachc 3 mil by 2039
+All Chronic disease patients
+need blood test (CBC) as the
+base line investigation to rule
+out other relevant causes
+ Increased Aged
+pop
+Increased % of
+CD
+Increased need
+for Blood testing
+;CBC
+More burden on
+central labs, more
+waiting time
+4
+
+Concern
+Public A&E (Critical Patients
+- Cat I & II)
+Public A&E / SOPC (Non-
+Critical - Cat IV & V)
+Private Sector (Clinics/Labs)
+Waiting time for test
+Immediate (0 minutes) upon
+triage.
+Very Long: 2–11 hours (A&E
+wait for doctor) or 23–117
+weeks (SOPC appointment
+wait)
+Short: Walk-in or same-day
+appointment
+Time for Results
+1–2 hours (urgent "stat" lab
+processing).
+Weeks to Months: Results
+reviewed at next follow-up
+appointment
+24–48 hours (standard).
+Same-day "results" available
+for a fee
+Cost to Patient
+Fully exempted (free) under
+2026 regulations.
+Standard public hospital fees
+apply (subsidized).
+Market rate (varies by test
+and clinic, e.g., ~HKD 200-
+upto 550)
+Why Now
+5
+
+Centralized Labs
+Difficult sampling
+Neonatal challenges
+The Problem
+6
+
+Our Inspiration : CBC at the core of POC
+Most common blood test
+e.g Queen Mary hospital⟶ 2500 daily
+10,000-20,000 thousand CBC tests
+are performed across Hongkong
+daily (estimated)
+Have pivotal role in decision
+making and patient care
+management
+Serial complete blood count
+test runs on admitted patients
+daily
+7
+
+Core Innovation
+Portable Microfluidic
+Biochip
+Single Prick Method
+Minimal Sample requirement
+Purely Electrical sensing
+On-Chip Progressing < 20 mins
+8
+
+PRODUCT OVERVIEW
+10
+Future Impact/Innovation Opportunities
+Global Health
+Telemedicine-ready
+diagnostics for
+resource-limited regions.
+Oncology
+Rapid Bone Marrow health
+checks (anemia/platelets)
+prior to treatment
+The ICU
+Real-time sepsis alerts and
+immune status monitoring
+
+User Journey
+
+ProductALiA BioChip Platform – by ALiA BioTech
+BioIC Microfluidic Allergy Test – by BioIC
+Technology International Limited
+Microfluidic Immunoassay Analyzer – by
+JIEZLAB Diagnostics
+Target Customers
+Hospitals, clinics, and frontline healthcare
+providers needing rapid diagnostics.
+Hospitals, allergy clinics, and diagnostic labs.
+Small clinics, emergency departments, and
+diagnostic labs.
+Strengths (Pros)
+Portable point-of-care testing (POCT)
+system
+Uses microfluidic-microarray biochips for
+multiple tests
+Provides results in ~15 minutes
+Automated workflow reduces human error
+Detects multiple allergens from a small
+blood sample
+High-sensitivity microfluidic chip platform
+Multiplex testing (many allergens in one
+test)
+Portable and easy to operate
+Produces results in ~12 minutes
+“Sample-in, result-out” automated testing
+system
+Weaknesses (Cons)
+Requires dedicated analyzer equipment
+Mainly targeted to professional medical
+environments
+Mainly focused on allergy diagnostics only
+Requires clinical lab workflow
+Requires disposable chips and reagents
+Mainly targeted for clinical biomarker
+testing
+Key Features
+Self-contained microfluidic lab-on-chip
+Optical detection system
+Small sample volume required
+Designed for infectious disease diagnostics
+Microfluidic biochip for blood-based allergy
+testing
+Multiplex allergen detection
+Small blood volume required
+Microfluidic immunoassay technology
+Detects cardiac markers, inflammatory
+markers, and other biomarkers
+Automated sample processing and
+detection
+Competitive Analysis:
+
+Business Model
+13
+Diagnostic laboratories
+Hospitals/research
+labs
+Biochip manufacturers
+component /reagent
+suppliers
+semiconductor
+companies
+Venture Capitalists
+Investors
+Market
+research(primary
+       &secondary)
+Financial feasibility
+Manufacturing search
+Outreach
+Funding search
+Chip design
+Regeants sourcing
+Capital securing
+Prototype
+manufacturing
+Clinical Advisor
+Scientific Advisor
+Clinics
+ Research-based partnerships
+Customers :
+pay-per-use
+joint services
+Sustainable
+Innovation/
+Consumption
+Renewable Resources
+High-tech-low-fee
+The ONLY blood test
+by “Prick method”
+Quick point-of-care
+blood tests
+AI automated blood
+repoprts for
+public/ordinary users
+Insurance registration
+Issuance of permits
+BioChip manufacturing
+Lab equipement cost if any
+Chip-run machine manufacturing
+Patients' with
+emergency needs
+Pharmaceutical
+companies
+Regional distributors
+Distributors
+Direct Selling
+Small and medium
+       startups
+Active participation in
+industry events
+Online platforms ?
+Continuous feedback
+loops
+Personalized support
+for healthcare
+providers
+Transparent and
+ethical communication
+with all stakeholders
+
+Next Plan
+14
+Prototyope
+development
+and testing
+Techinical
+Validation
+Clinical Pilot
+studies
+Strategic
+Partenships
+Manufacturing
+Development
+Early Adoption
+Q1Q2Q3
+
+Team
+BSc: Biotechnology &Molecular
+Biology (HKU)
+Instructor : Phonicsplus
+Founder
+Raheela Sajjad
+Hong Kong Centre for Cerebro
+Cardiovascular Health Engineering
+Position: Associate Research Scientist
+(March 2023 - September 2025)
+Department of Electrical Engineering,
+Wuhan University Position: Postdoctoral
+Fellowship Duration: September 2019 -
+March 2023
+R&D
+Wasim Ullah
+CMO
+Pritika Vasandani
+BCom (Technology Managment)
+University of Alberta
+Edmonton, Canada
+Teaching Assistant
+Business Professionalism and
+Responsible Impact
+
+References
+FREOPP. (2024, December 21). Hong Kong: #16 in the 2024 World Index of Healthcare Innovation. Foundation for
+Research on Equal Opportunity.  from https://freopp.org/hong-kong-16-in-the-2024-world-index-of-healthcare-
+innovation/
+Hospital Authority. (2026). Accident & Emergency (A&E) service guides. Retrieved March 15, 2026, from
+https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10051&Lang=ENG
+B12 Metabolic Clinic. (2024). The role of blood tests in diagnosing chronic conditions. Retrieved March 15, 2026, from
+https://b12metabolicclinic.co.uk/the-role-of-blood-tests-in-diagnosing-chronic-conditions
+Hospital Authority. (2023). Blood: Decode the secret of health from blood. HASLink, (105). Retrieved March 16, 2026, from
+https://www3.ha.org.hk/ehaslink/issue105/en/cover-03.html
+
+The End

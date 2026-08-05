@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26013,
+  "deck": {
+    "key": "987b6c134227e4b0",
+    "cohort": "1",
+    "team_id": "39",
+    "team_name": "TidTor Platform",
+    "version": "A5",
+    "file_title": "Team TidTor Platform-cohort 1- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a5/team_tidtor_platform-cohort_1-_a5_1xgqkkzst1jlg75_9acauljzdpydofkmt.pdf",
+    "page_count": "10",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "TidTor Platform",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "TidTor Platform aims to help businesses achieve sales targets through B2B lead generation. The platform addresses common lead generation problems like wasted time on wrong contacts and high costs, offering a solution with 100K+ B2B contacts and 10K+ decision-makers with 90% accuracy. It targets medium-sized B2B companies in specific industries and offers a pay-per-use and subscription revenue model. The deck includes market size projections, a 3-year growth forecast, and introduces the founder's extensive B2B sales experience.",
+    "section_summaries": {
+      "problem": "Lead Generation's Problems and Market Needs include sales spending time on wrong contacts, inability to reach decision-makers, ineffective cold calling, high costs for outsourced telesales, difficulty generating qualified leads, high email bounce rates, expensive advertising with poor quality leads, and inability to prove ROI for marketing campaigns.",
+      "solution": "TidTor Platform is a B2B lead generation web application designed to connect users with decision-makers. It offers 100K+ B2B contacts with telephone and email, 10K+ decision-makers (C-level, VP, Director), data on top 500+ companies in Thailand, and guarantees 90% accuracy. The mission is to be a platform connecting business people across Asia with B2B intelligence.",
+      "customer": "The beachhead market targets B2B companies with 50-100 employees in industries such as Computer Software, IT Services, Marketing & Advertising, Manufacturing, Computer Hardware, Internet, and Financial Services. Target personas include Business owners/Founders, CEOs, Head of Sales, Head of Marketing, and Head of Business Development.",
+      "market": "The Lead Generation Solution Market Size is projected to reach US$ 9,589.1 million by 2028 from US$ 2,763.8 million in 2020, growing at a CAGR of 17.5% from 2021-2028. Key trends include personalized outreach with buyer intent data, better sales and marketing alignment, improved customer retention, video sales, and automation.",
+      "business_model": "The revenue model is based on pay-per-use and subscription plans: Basic (990 THB/month for 20 credits), Professional (2,900 THB/month for 80 credits), and Elite (4,900 THB/month for 200 credits), each offering different features. Customer acquisition channels include website visitors, direct sales, social media advertising (Facebook, LinkedIn, Line), B2B connections, and influencer marketing.",
+      "traction": "The deck provides a 3-year growth projection: 1st year with 3,000,000 THB revenue and 200 users (beachhead customers in Thailand), 2nd year with 6,000,000 THB revenue and 400 users (expansion to other B2B areas), and 3rd year with 10,000,000 THB revenue and 700 users (expansion to Singapore market).",
+      "competition": "",
+      "team": "The team section introduces Tony Suppakorn, Founder & CEO, an Entrepreneur, Leader, Sales Expert & Trainer with 18 years of experience in B2B Sales Management (IT, Marketing, and Engineering). His background includes working at IBM, Huawei, Schneider Electric, Sage Software, and Zendesk, as well as experience in leading sales teams, sales training, business coaching, and public speaking.",
+      "financials_ask": "Financials are presented as a 3-year growth projection, showing expected annual revenue and user base. The average bill per user is stated as 15,000 THB Annually, with companies potentially purchasing multiple user logins."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 9,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes a group photo of a team huddle on the title page and another group photo of a team collaborating on the mission page. Six individual headshots are used on the solution page to represent different decision-maker personas. The team page features a headshot of the founder. Three distinct pricing cards detail the revenue model. A structured data table presents the 3-year growth projections.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "All photos were counted as substantive as they contribute to the themes of team success, collaboration, and illustrating target personas/founder."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:16:53.854Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27002,
+  "deck": {
+    "key": "bb620728c8885f8c",
+    "cohort": "1",
+    "team_id": "40",
+    "team_name": "STUDATA",
+    "version": "A5",
+    "file_title": "STUDATA_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/studata_2021katalyst-w5_1afprm1b6mbqifuvh4hpw6mabn0dcabo6.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "STUDATA",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "STUDATA aims to be the new standard of education by providing a hyper-personalized learning solution that optimizes student performance. They address the problem of standardized learning paths not suiting individual student differences in strengths, weaknesses, and learning pace. Their solution is a personalized algorithm that finds the best learning path for each user based on performance data. The business model involves licensing to academic institutions and expanding to corporate training, with significant market potential identified in Thailand and globally. STUDATA demonstrates traction by reducing SAT study time and has partnerships with educational institutions. The team consists of a CEO, CMO, CFO, and CTO with diverse professional and academic backgrounds, and financial projections show growth in revenue and profit.",
+    "section_summaries": {
+      "problem": "The problem identified is that standardized learning is not suitable for students due to their different strengths, weaknesses, and learning paces, implying that 'one solution does not fit all'.",
+      "solution": "STUDATA offers a HYPER-PERSONALIZED learning solution that enhances student's performance by optimizing learnings. This is achieved through a 'Learning Optimizer' algorithm that finds the best learning path for each user based on their performance data.",
+      "customer": "Target clients include academic institutions (Phase 1) and corporate customers for training (Phase 2). End users are students within these institutions and employees within corporations. The deck projects growth in both institutions/corporates and end users from 2021 to 2028.",
+      "market": "The market sizing for academic institutions shows a global market of USD 3,829 BN for educational products and services, with a potential market value acquired by STUDATA (Thailand) of USD 7.9 MN. For corporate training, the global market is USD 433 BN, with a potential market value acquired by STUDATA (Thailand) of USD 10 MN.",
+      "business_model": "The business model has two phases: Phase 1 targets academic institutions with personalized learning solutions, program maintenance, and data storage, charging installation, maintenance, and subscription fees. Phase 2 expands to corporate training, offering English personalized learning courses to corporates, also with installation, maintenance, and subscription fees.",
+      "traction": "STUDATA demonstrates performance traction for SAT, showing 1-3 months to reach 700 marks and 80 marks increased on average in 1 month, compared to 4-10 months for self-study and 2-6 months for tutoring. They have KNC (SAT tutorial institution with 500 annual active students) and LEARN CORPORATION (biggest educational institution in Thailand with 100,000+ annual active students) in their portfolio.",
+      "competition": "",
+      "team": "The team includes Teeraphat (CEO, Management Associate at Citibank, TH), Kuntinun (CMO, Tech Consultant at Accenture Solution, TH), Narawich (CFO, Investment Banking Analyst at Third500, TH), and Nankamolpon (CTO, Software Developer at Goldman Sachs, HK).",
+      "financials_ask": "Financial projections for 2021-2028 show increasing revenue from academic institutions and corporate training, with a corresponding growth in profit. Total revenue is projected to reach USD 7,147 thousand from academic institutions and USD 5,730 thousand from corporate training by 2028, with profit reaching USD 5,644 thousand."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 6,
+      "screenshot_count": 0,
+      "photo_count": 5,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 6,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually balanced with a strong use of blue and white branding. Key visuals include team member headshots, a diagram illustrating the personalized learning algorithm's path optimization, and flowcharts detailing the two-phase business model. Market sizing is effectively communicated through concentric circle charts, while traction and financial projections are presented using bar and line graphs. The timeline is also presented as a detailed process flow with key focus points.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Team member details on page 3 are counted as data tables due to their structured presentation of role and education. The timeline on page 13 is counted as both a data table for the 'Key Focus' sections and a diagram flow for the overall timeline visualization. The performance traction on page 6 is counted as a chart/graph due to its comparative numerical presentation."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:00:13.229Z"
+}

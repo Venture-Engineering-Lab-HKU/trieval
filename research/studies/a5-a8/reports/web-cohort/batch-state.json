@@ -1,0 +1,2997 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "profile_id": "c70838ee-8a99-4fcf-a751-cceb4902d76a",
+    "name": "Cohort 1 — A5/A8 Pitch Evaluation",
+    "rubric_version_id": "c4d89ef5-38ba-474b-94d3-8bfdcd37f113",
+    "prompt_version_id": "f08125b6-4936-48d9-85ea-a46619fc2449"
+  },
+  "teams": {
+    "davoytech": {
+      "team_name": "Davoy Tech",
+      "source_files": {
+        "a5": "Team Davoy Tech-cohort 1- A5.pdf",
+        "a8": "[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf"
+      },
+      "import": {
+        "submission_id": "44cadef2-e4cb-4287-95a4-d70469ca680c",
+        "a5": {
+          "version_id": "f93029d7-f513-48f2-8272-f7a780051679",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/davoy-tech/a5-8e952b0934a25af2.pdf",
+            "sha256": "8e952b0934a25af24af1e87767e354cc0e6bd1198cc484534ad567d298ea0aba",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/davoy-tech/a5-8e952b0934a25af2.pdf"
+          }
+        },
+        "a8": {
+          "version_id": "5173833a-236e-4b7c-84db-d490090ea3d4",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/davoy-tech/a8-3e6e08b5e60ce3ae.pdf",
+            "sha256": "3e6e08b5e60ce3aefbaa1d05295ba66d908ebdb6cfc60b3b06df5e003d22b7fe",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/davoy-tech/a8-3e6e08b5e60ce3ae.pdf"
+          }
+        }
+      },
+      "a5": {
+        "job_id": "18396965-1f80-4a40-a524-cd04e17adaa7",
+        "status": "completed",
+        "selected_judge_ids": [
+          "J105",
+          "J101",
+          "J102"
+        ],
+        "error_message": null,
+        "report": {
+          "report_id": "6ff9a833-519d-428d-b4cb-04b9dde170f7",
+          "job_id": "18396965-1f80-4a40-a524-cd04e17adaa7",
+          "average_score": 47.7,
+          "pass_count": 0,
+          "reviewer_count": 3,
+          "pass_rate": 0,
+          "decision": "not_recommended",
+          "criteria_averages": {
+            "Idea Novelty": 50.3,
+            "Team Potential": 47.8,
+            "Solution Potential": 47.2,
+            "Market Attractiveness": 49.9,
+            "Overall Investment Interest": 43
+          },
+          "strengths": [],
+          "concerns": [],
+          "recommendations": [],
+          "created_at": "2026-07-26T07:34:16.153931+00:00",
+          "judges": [
+            {
+              "reviewer_evaluation_id": "654eae09-375a-4148-90da-75795cff012f",
+              "judge_id": "J101",
+              "judge_name": "Maya",
+              "judge_role": "Early-Stage Vision Investor",
+              "overall_score": 52.36,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 54,
+                "team_potential": 51.8,
+                "solution_potential": 47,
+                "market_attractiveness": 57,
+                "overall_investment_interest": 52
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+                "team_potential": "Localized Thailand connectors and agency workflow insight create a credible wedge; I would need live users and retention evidence before leaning in.",
+                "solution_potential": "The local data-connectivity wedge is investable only if it becomes a workflow and insight layer, not another reporting dashboard.",
+                "market_attractiveness": "Local commerce and ad-platform integrations could create founder-led distribution leverage, but I need evidence that this is more than a services-heavy BI layer.",
+                "overall_investment_interest": "I see a credible local workflow wedge, but need proof it becomes scalable SaaS rather than customized analytics services."
+              },
+              "comments": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 54,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+                  "visual_grounding": "The deck shows a credible dashboard and a feature matrix, but its visual differentiation rests mainly on local connectors.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 5.4
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Automating marketing reporting is established; DataMate’s visible differentiation is Thai LINE, Shopee and Lazada coverage plus local support."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Dashboard screenshot combines ad, analytics, storefront, and SQL data in one report.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Feature matrix claims unique Thailand Ads and storefront connectors versus listed global tools.",
+                      "slide_number": "5"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 57,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Local commerce and ad-platform integrations could create founder-led distribution leverage, but I need evidence that this is more than a services-heavy BI layer.",
+                  "visual_grounding": "A polished dashboard screenshot and connector matrix make the workflow tangible, but market charts and competitor claims lack sources or proof.",
+                  "criterion_scores": {
+                    "market_gap": 6.2,
+                    "beachhead_early_adopters": 6.4,
+                    "market_size_growth_competition": 4.8
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "The six-source, 98-page biweekly reporting pain is concrete, and local LINE, Shopee, and Lazada connectors suggest a plausible Thailand wedge.",
+                    "beachhead_early_adopters": "Marketing agencies are clearly selected and priced as the beachhead, but no named pilots, customer quotes, or acquisition proof establishes adoption.",
+                    "market_size_growth_competition": "The deck sizes Thailand segments at 900m THB annually, yet offers no sourcing, current growth evidence, or defensibility versus established automation vendors."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible product dashboard and multi-platform connector display substantiate the proposed workflow.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Explicitly highlights agencies as beachhead, with customer counts, pricing, and market-size claims.",
+                      "slide_number": "6"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 47,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The local data-connectivity wedge is investable only if it becomes a workflow and insight layer, not another reporting dashboard.",
+                  "visual_grounding": "A polished dashboard screenshot and connector map make the product tangible, but most slides are claim-led and lack customer proof.",
+                  "criterion_scores": {
+                    "ip_defensibility": 3,
+                    "launch_readiness": 3.5,
+                    "prototype_problem_solution_fit": 6
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Thailand-specific connectors, local support, and customization offer a wedge, but no proprietary data, technical moat, integrations proof, or switching-cost evidence appears.",
+                    "launch_readiness": "Pricing and a broad journey are shown, but the deck lacks pilots, customer logos, conversion metrics, roadmap, funding ask, and risk planning.",
+                    "prototype_problem_solution_fit": "Slide 3 visibly shows a unified dashboard across ads, analytics, storefronts, and SQL, directly addressing the report-production burden on slide 2."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshot presents KPI reporting, charts, tables, filters, and integrations across major marketing and commerce sources.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Feature matrix positions local LINE and Shopee/Lazada coverage, but it also shows comparable end-to-end automation from Adverity.",
+                      "slide_number": "5"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 51.8,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Localized Thailand connectors and agency workflow insight create a credible wedge; I would need live users and retention evidence before leaning in.",
+                  "visual_grounding": "A clean, coherent deck shows a working dashboard screenshot and localized connector positioning, but no customer, funding, or partnership proof.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 3.5,
+                    "execution_capability": 5,
+                    "knowledge_experience": 7,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "The two-person CEO/CTO split is complementary, but the deck offers no shared-history, operating process, or collaboration evidence.",
+                    "capital_resources": "The deck identifies a local support team and technical product, but provides no evidence of financing, hiring capacity, or formal partners.",
+                    "execution_capability": "The dashboard screenshot and detailed connector matrix suggest product progress, but revenue forecasts are projections rather than demonstrated traction.",
+                    "knowledge_experience": "Lin's Southeast Asian marketing and BI experience complements Zac's data architecture and product-management background.",
+                    "network_customer_access": "The agency beachhead is explicit, and Lin's Shopee/aCommerce background is relevant, but no customer relationships or pilots are shown."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible dashboard and multi-platform source layout support that a product prototype exists.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Team slide visually presents complementary marketing/data and technical/data founder backgrounds.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 52,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I see a credible local workflow wedge, but need proof it becomes scalable SaaS rather than customized analytics services.",
+                  "visual_grounding": "Clean, legible deck with a real dashboard screenshot, but the dated forecast chart and sparse evidence weaken credibility.",
+                  "criterion_scores": {
+                    "next_step_interest": 5.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Local Thai connectors and founder fit are compelling, but no customers, retention, usage, or validation supports the projected growth."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Dashboard screenshot and multi-platform connector layout make the product tangible.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "2022–2024 growth forecast is visually clear but unsupported by underlying traction metrics.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "8a18bae7-6675-4605-ab40-11906bfe7ca7",
+              "judge_id": "J102",
+              "judge_name": "Daniel",
+              "judge_role": "Financial Risk Reviewer",
+              "overall_score": 42.5,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 43,
+                "solution_potential": 44,
+                "market_attractiveness": 45.5,
+                "overall_investment_interest": 35
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+                "team_potential": "Pricing tiers and ambitious forecasts are presented without unit economics, current ARR, churn, CAC, margins, or validation of willingness to pay.",
+                "solution_potential": "The monetization story is incomplete: subscription price points and aggressive forecasts are not tied to customer counts, costs, churn, or evidence.",
+                "market_attractiveness": "Pricing tiers are stated, but there is no unit economics, retention, sales-cycle, CAC, or evidence that customization will scale as SaaS.",
+                "overall_investment_interest": "I need verified traction and a bottoms-up model linking accounts, pricing, churn, implementation cost, and margins before diligence."
+              },
+              "comments": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+                  "visual_grounding": "The deck shows a conventional multi-source marketing dashboard and a feature-comparison grid, with local Thai connectors as its visible distinction.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Automated marketing reporting is established; Thailand-specific LINE, Shopee and Lazada integration is differentiated but unsupported by proof or defensibility."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Dashboard mockup aggregates standard ad, analytics, storefront and SQL data sources.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Comparison table claims unique local connectors and end-to-end automation, but provides no validation.",
+                      "slide_number": "5"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 45.5,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Pricing tiers are stated, but there is no unit economics, retention, sales-cycle, CAC, or evidence that customization will scale as SaaS.",
+                  "visual_grounding": "Clear problem, product-dashboard, competitor-table, and target-segment visuals, but claims lack sources, customer proof, or validated economics.",
+                  "criterion_scores": {
+                    "market_gap": 5,
+                    "beachhead_early_adopters": 5.5,
+                    "market_size_growth_competition": 3.5
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slide 2 quantifies reporting burden and slide 5 shows local connectors, but the gap versus established automation tools is asserted rather than proven.",
+                    "beachhead_early_adopters": "Slide 6 identifies Thai online marketing agencies and pricing, yet provides no named prospects, pilots, adoption data, or acquisition evidence.",
+                    "market_size_growth_competition": "Slide 6 gives unsupported market-size figures; slide 9 is a revenue forecast, while competition, barriers, and expansion costs remain underdeveloped."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Feature matrix visually positions local LINE and Shopee/Lazada connectors against global competitors, without substantiating differentiation.",
+                      "slide_number": "5"
+                    },
+                    {
+                      "reason": "Agency beachhead, customer counts, monthly pricing, and annual market-size claims are shown but lack methodology or validation.",
+                      "slide_number": "6"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 44,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The monetization story is incomplete: subscription price points and aggressive forecasts are not tied to customer counts, costs, churn, or evidence.",
+                  "visual_grounding": "The deck shows a polished dashboard screenshot and integration matrix, but relies on generic diagrams and unsupported forecast charts.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2.5,
+                    "launch_readiness": 3.5,
+                    "prototype_problem_solution_fit": 5.5
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Local connectors, support, and customization are claimed, yet no proprietary data, IP, exclusive access, or switching-cost evidence is provided.",
+                    "launch_readiness": "Pricing tiers and a customer-journey graphic are shown, but there is no traction, unit economics, funding ask, roadmap, or risk plan.",
+                    "prototype_problem_solution_fit": "Slide 3 visibly demonstrates a multi-channel dashboard, fitting reporting pain, but feature depth, customer use and claimed analysis are unproven."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Dashboard screenshot and listed ad, analytics, storefront, and SQL data sources provide prototype evidence.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Subscription tiers are visible, but pricing lacks acquisition, servicing, margin, retention, or unit-economics support.",
+                      "slide_number": "8"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 43,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Pricing tiers and ambitious forecasts are presented without unit economics, current ARR, churn, CAC, margins, or validation of willingness to pay.",
+                  "visual_grounding": "The deck shows a polished dashboard screenshot and two complementary founders, but no customer, funding, or operating proof.",
+                  "criterion_scores": {
+                    "team_cohesion": 3,
+                    "capital_resources": 2.5,
+                    "execution_capability": 4,
+                    "knowledge_experience": 6.5,
+                    "network_customer_access": 4
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "The two roles appear complementary, but the deck provides no evidence of prior collaboration, decision processes, or team operating history.",
+                    "capital_resources": "No funding, runway, headcount beyond two founders, strategic partners, or resource commitments are disclosed.",
+                    "execution_capability": "A functioning-looking dashboard is shown, but the growth chart is forecast-only and lacks revenue, retention, customer, or delivery evidence.",
+                    "knowledge_experience": "The CEO's Southeast Asia marketing and BI background and CTO's data-architecture experience fit the product well.",
+                    "network_customer_access": "Lin's ex-Shopee and aCommerce roles suggest relevant access, but no customers, partnerships, pilots, or sales pipeline are shown."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible marketing dashboard and multi-source integrations provide limited product-build evidence.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Two-person team slide shows complementary marketing/data and engineering/data backgrounds.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 35,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I need verified traction and a bottoms-up model linking accounts, pricing, churn, implementation cost, and margins before diligence.",
+                  "visual_grounding": "Clean, readable slides show a dashboard mockup and pricing tiers, but no customer, revenue, retention, or unit-economics evidence.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.5
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Pricing is stated, but the 2022–24 forecast lacks assumptions and actuals, while TAM and differentiation claims are unsupported."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Three SaaS tiers are visible, but no cost-to-serve, gross margin, conversion, or retention evidence accompanies them.",
+                      "slide_number": "8"
+                    },
+                    {
+                      "reason": "The forecast chart shows ambitious 2022–24 revenue projections and a wide case range without customer or operating assumptions.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "288c699e-89ca-42eb-b367-16b0edb54bfc",
+              "judge_id": "J105",
+              "judge_name": "Marcus",
+              "judge_role": "Market Adoption Reviewer",
+              "overall_score": 48.1,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 52,
+                "team_potential": 48.5,
+                "solution_potential": 50.7,
+                "market_attractiveness": 47.3,
+                "overall_investment_interest": 42
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+                "team_potential": "The agency pain and pricing are plausible, but investability needs proof of repeatable agency acquisition and paid retention.",
+                "solution_potential": "Agency willingness to pay is plausible, but investment needs named design partners, paid pilots, retention, and a repeatable acquisition channel.",
+                "market_attractiveness": "The wedge is plausible, but I need paid pilots, agency channel economics, onboarding time, and proof customers switch from established reporting tools.",
+                "overall_investment_interest": "The agency beachhead is credible, but diligence needs paid pilot evidence, onboarding effort, channel economics, and proof local integrations drive wins."
+              },
+              "comments": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 52,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+                  "visual_grounding": "The product dashboard and competitor matrix visibly position DataMate as an integrated local reporting tool.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 5.2
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Local LINE, Shopee, and Lazada connectors differentiate it, but the deck shows established similar tools and no defensible technical proof."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Positioning chart claims affordable automation and Thailand tailoring against named incumbents.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Feature matrix shows local-source coverage, while Adverity matches most automated capabilities.",
+                      "slide_number": "5"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 47.3,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The wedge is plausible, but I need paid pilots, agency channel economics, onboarding time, and proof customers switch from established reporting tools.",
+                  "visual_grounding": "Clear product dashboard and competitor matrix, but market and growth slides rely on unsupported internal claims and projections.",
+                  "criterion_scores": {
+                    "market_gap": 5.5,
+                    "beachhead_early_adopters": 5.2,
+                    "market_size_growth_competition": 3.8
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slides show a credible reporting burden and local connectors, but no customer proof that existing tools are materially insufficient.",
+                    "beachhead_early_adopters": "Agencies are explicitly highlighted with pricing, yet no named design partners, conversion evidence, or repeatable agency acquisition path is shown.",
+                    "market_size_growth_competition": "The 360m THB agency estimate and revenue forecast lack sources; incumbents, switching burden, API dependence, and barriers are thinly addressed."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "The competitor matrix visually claims differentiated Thailand connectors and end-to-end automation, but provides no validation.",
+                      "slide_number": ","
+                    },
+                    {
+                      "reason": "Agencies are boxed as the beachhead with >1,000 prospects and 10k–100k THB pricing, without evidence of reachability or adoption.",
+                      "slide_number": "6"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 50.7,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Agency willingness to pay is plausible, but investment needs named design partners, paid pilots, retention, and a repeatable acquisition channel.",
+                  "visual_grounding": "A polished dashboard screenshot and connector logos make the product tangible, but GTM and forecast slides are largely generic and unvalidated.",
+                  "criterion_scores": {
+                    "ip_defensibility": 3,
+                    "launch_readiness": 3.8,
+                    "prototype_problem_solution_fit": 6.5
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Local connectors, support, and customization may aid adoption, but no proprietary data, technical moat, contracts, or switching-cost evidence is shown.",
+                    "launch_readiness": "Pricing is defined, but the customer-journey diagram lacks channel owners, conversion evidence, pilots, sales metrics, or launch milestones.",
+                    "prototype_problem_solution_fit": "Slide 3 shows a usable-looking dashboard consolidating ad, analytics, storefront, and SQL data against a specific reporting burden."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible product dashboard and multi-platform source map support the reporting-automation use case.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Customer-journey graphic lists PR, partnerships, SEO/SEM, and referrals without an executable sales motion.",
+                      "slide_number": "7"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 48.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The agency pain and pricing are plausible, but investability needs proof of repeatable agency acquisition and paid retention.",
+                  "visual_grounding": "The deck shows a polished dashboard prototype and a two-person complementary team, but no customer logos, pilots, partnerships, or traction evidence.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 3,
+                    "execution_capability": 5,
+                    "knowledge_experience": 7,
+                    "network_customer_access": 4
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Clear CEO/CTO role split is shown, but the deck provides no evidence of prior collaboration or operating cadence.",
+                    "capital_resources": "No funding, runway, hiring plan, strategic partners, or committed operating resources are presented.",
+                    "execution_capability": "A detailed product dashboard and connector scope indicate build capability, but forecasts are unsupported by actual adoption metrics.",
+                    "knowledge_experience": "Lin's Shopee, aCommerce, dtac BI and research background complements Zac's data architecture and engineering leadership experience.",
+                    "network_customer_access": "Agency beachhead is identified, but no direct relationships, customer validation, or channel partners are visibly evidenced."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible multi-source dashboard demonstrates a concrete product prototype and integration ambition.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Team slide shows complementary marketing/data and IT/data backgrounds across two founders.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 42,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The agency beachhead is credible, but diligence needs paid pilot evidence, onboarding effort, channel economics, and proof local integrations drive wins.",
+                  "visual_grounding": "Clear product dashboard and connector visuals, but the deck is sparse on adoption proof and uses an unsupported forecast chart.",
+                  "criterion_scores": {
+                    "next_step_interest": 4.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Agency pain, pricing, and Thai-local connectors are plausible, but no customers, pilots, retention, sales funnel, or partner commitments validate repeatable demand."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows a usable-looking dashboard and integrations across ad, analytics, storefront, and SQL sources.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Projects 7.5m to 58m Baht growth, but shows no assumptions, customer counts, or evidence behind the forecast.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "a8": {
+        "job_id": "9cb1f50a-4461-4833-b0a2-f2e06b84dcd0",
+        "status": "completed",
+        "selected_judge_ids": [
+          "J108",
+          "J103",
+          "J110"
+        ],
+        "error_message": null,
+        "report": {
+          "report_id": "925df37e-870c-44c4-94c9-5f77048504e3",
+          "job_id": "9cb1f50a-4461-4833-b0a2-f2e06b84dcd0",
+          "average_score": 49.2,
+          "pass_count": 0,
+          "reviewer_count": 3,
+          "pass_rate": 0,
+          "decision": "not_recommended",
+          "criteria_averages": {
+            "Idea Novelty": 49,
+            "Team Potential": 52.2,
+            "Solution Potential": 50.3,
+            "Market Attractiveness": 51.3,
+            "Overall Investment Interest": 43
+          },
+          "strengths": [],
+          "concerns": [],
+          "recommendations": [],
+          "created_at": "2026-07-26T07:35:12.512048+00:00",
+          "judges": [
+            {
+              "reviewer_evaluation_id": "128f8c43-87ba-4d2b-be1c-82f88d3abad8",
+              "judge_id": "J108",
+              "judge_name": "Sofia",
+              "judge_role": "Impact & Mission Reviewer",
+              "overall_score": 50.78,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 54,
+                "team_potential": 53,
+                "solution_potential": 51.5,
+                "market_attractiveness": 53.4,
+                "overall_investment_interest": 42
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+                "team_potential": "The time-saving proposition may help agency teams, but the deck lacks measurable stakeholder outcomes, user validation, and responsible data-governance evidence.",
+                "solution_potential": "The solution could improve marketing teams' productive capacity, but stakeholder benefit and responsible data-governance evidence remain unmeasured.",
+                "market_attractiveness": "The time-saving case could improve marketer capacity, but impact claims need measured hours saved and responsible data-governance evidence.",
+                "overall_investment_interest": "Automation may improve marketer productivity, but no impact thesis, access outcome, measurement plan, or responsible-data approach is shown."
+              },
+              "comments": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 54,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+                  "visual_grounding": "Product dashboard, architecture, positioning matrix, and competitor table visibly support an integrated reporting offering.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 5.4
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Automation is established; differentiation rests on Thailand-specific LINE, Shopee, and Lazada connectors plus local support, without defensibility evidence."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Positioning chart frames DataMate as affordable, automated, and locally tailored.",
+                      "slide_number": "7"
+                    },
+                    {
+                      "reason": "Competitor matrix visually claims unique Thailand ads and storefront coverage.",
+                      "slide_number": "8"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 53.4,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The time-saving case could improve marketer capacity, but impact claims need measured hours saved and responsible data-governance evidence.",
+                  "visual_grounding": "Clean diagrams and dashboard screenshots make the workflow tangible, but the market charts provide limited substantiation.",
+                  "criterion_scores": {
+                    "market_gap": 6,
+                    "beachhead_early_adopters": 5.8,
+                    "market_size_growth_competition": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slide 2 quantifies reporting burden and slides 7–8 show a plausible local-connector gap, but customer validation is absent.",
+                    "beachhead_early_adopters": "Agencies are clearly highlighted with pricing and a funnel, yet willingness-to-pay and early customer evidence are only asserted.",
+                    "market_size_growth_competition": "Slides 6 and 9 present growth and TAM claims, but competition, entry barriers, regulation, and acquisition economics are thin."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Feature matrix visually positions local LINE, Shopee, and Lazada connectors against named global competitors.",
+                      "slide_number": "8"
+                    },
+                    {
+                      "reason": "Highlighted agency beachhead shows >1,000 targets, THB 10k–100k monthly pricing, and a THB 360m estimate.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 51.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The solution could improve marketing teams' productive capacity, but stakeholder benefit and responsible data-governance evidence remain unmeasured.",
+                  "visual_grounding": "A dashboard screenshot and detailed Azure architecture make the product tangible, but the deck lacks customer proof and risk planning.",
+                  "criterion_scores": {
+                    "ip_defensibility": 3.5,
+                    "launch_readiness": 4.5,
+                    "prototype_problem_solution_fit": 6
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Local LINE, Shopee, and Lazada integrations offer contextual know-how, but no proprietary data, IP, or durable switching-cost evidence is presented.",
+                    "launch_readiness": "The agency funnel and pricing are clear, but no pilot results, conversion assumptions, delivery milestones, or risk mitigations are shown.",
+                    "prototype_problem_solution_fit": "Slide 4 visually shows a functioning marketing dashboard, aligned to the stated manual multi-source reporting burden."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible dashboard comparison demonstrates the intended shift from manually downloaded Excel files to one automated report.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Agency-focused funnel, channels, free trial, and ten-customer goal provide launch intent but not validation.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 53,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The time-saving proposition may help agency teams, but the deck lacks measurable stakeholder outcomes, user validation, and responsible data-governance evidence.",
+                  "visual_grounding": "The deck visually shows a polished product dashboard, architecture diagram, and two complementary founders, but no customer proof or delivery metrics.",
+                  "criterion_scores": {
+                    "team_cohesion": 4.5,
+                    "capital_resources": 4,
+                    "execution_capability": 5,
+                    "knowledge_experience": 7,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Two roles appear complementary, but the deck offers no shared operating history, governance, or evidence of collaboration under pressure.",
+                    "capital_resources": "Funding stages show a self-funded THB 500k start and future THB 10m/50m needs, without confirmed capital or staffing.",
+                    "execution_capability": "A credible dashboard screenshot and detailed Azure architecture suggest a prototype, but forecasts replace evidence of launched customers or retention.",
+                    "knowledge_experience": "The team slide presents complementary marketing/data and engineering/data backgrounds, including Shopee, aCommerce, Sony, and fintech experience.",
+                    "network_customer_access": "GTM names ex-colleagues, LinkedIn, and agency referrals, but provides no named partners, pilots, or customer commitments."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visual team profiles show complementary CEO marketing/data and CTO engineering/data experience.",
+                      "slide_number": "13"
+                    },
+                    {
+                      "reason": "Agency-focused funnel and ex-colleague outreach indicate an early, unvalidated customer-access plan.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 42,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Automation may improve marketer productivity, but no impact thesis, access outcome, measurement plan, or responsible-data approach is shown.",
+                  "visual_grounding": "Clear, consistently styled slides show a dashboard and architecture, but lack impact outcomes, customer proof, or ethical safeguards.",
+                  "criterion_scores": {
+                    "next_step_interest": 4.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "The real reporting pain and local integrations are credible, but the deck offers projections rather than traction or measurable stakeholder benefit."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Dashboard screenshot visibly illustrates consolidation of manual Excel reporting into one automated report.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Growth chart presents ambitious 2022–24 forecasts but no customer, retention, or realized revenue evidence.",
+                      "slide_number": "12"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "b1c9dfb9-c8c7-4b3f-a1a7-cdb51777d05c",
+              "judge_id": "J110",
+              "judge_name": "Lina",
+              "judge_role": "Data & Metrics Reviewer",
+              "overall_score": 47.54,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 51,
+                "solution_potential": 50.2,
+                "market_attractiveness": 49.5,
+                "overall_investment_interest": 42
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+                "team_potential": "The key missing proof is measurable traction: activated accounts, reporting frequency, trial conversion, retention, and paid cohort outcomes.",
+                "solution_potential": "The central investment gap is measurement: validate time saved, report accuracy, activation, retained agencies, and trial-to-paid conversion by cohort.",
+                "market_attractiveness": "The deck needs measured agency workflows: hours saved, trial-to-paid conversion, usage frequency, retention, and price validation.",
+                "overall_investment_interest": "I would require dated MRR, active accounts, retention, onboarding time, and trial-to-paid conversion before diligence."
+              },
+              "comments": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+                  "visual_grounding": "The deck shows a conventional Azure/Power BI reporting stack, dashboard screenshot, and a competitor matrix with claimed local connectors.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Automated marketing reporting is established; differentiation rests on claimed Thailand-specific LINE, Shopee/Lazada coverage and local support, without proof."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Architecture visually combines common APIs, Azure warehouse, Power BI, and exports.",
+                      "slide_number": "5"
+                    },
+                    {
+                      "reason": "Competitor matrix claims unique Thai ads and storefront coverage, but provides no validation.",
+                      "slide_number": "8"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 49.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The deck needs measured agency workflows: hours saved, trial-to-paid conversion, usage frequency, retention, and price validation.",
+                  "visual_grounding": "Clear product dashboard and architecture visuals, but market charts rely on broad, dated claims and sparse competitor evidence.",
+                  "criterion_scores": {
+                    "market_gap": 5,
+                    "beachhead_early_adopters": 5.5,
+                    "market_size_growth_competition": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slides 2, 4, and 8 show a credible reporting burden and local-source wedge, but lack customer validation or quantified savings.",
+                    "beachhead_early_adopters": "Slide 9 specifically prioritizes 1,000+ agencies and pricing, with reachable channels on slide 10, but no pilots or conversion data.",
+                    "market_size_growth_competition": "Broad SEA growth and a feature matrix are shown, but TAM assumptions, competitor pricing, barriers, and regulatory risks are not substantiated."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Feature matrix visually positions local LINE and Shopee/Lazada connectors against named global alternatives.",
+                      "slide_number": "8"
+                    },
+                    {
+                      "reason": "Target-market table identifies agencies as beachhead, with customer counts, monthly prices, and annual market-size claims.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 50.2,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The central investment gap is measurement: validate time saved, report accuracy, activation, retained agencies, and trial-to-paid conversion by cohort.",
+                  "visual_grounding": "A polished dashboard screenshot and detailed Azure architecture make the concept tangible, but charts show forecasts rather than operating evidence.",
+                  "criterion_scores": {
+                    "ip_defensibility": 3,
+                    "launch_readiness": 4.3,
+                    "prototype_problem_solution_fit": 6
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Thai-specific LINE, Shopee, and Lazada coverage plus customization may help locally, but no proprietary data, IP, exclusive access, or switching proof is shown.",
+                    "launch_readiness": "The agency-focused funnel and pricing are explicit, yet the 10-customer goal lacks conversion assumptions, traction, retention, risk controls, or current milestones.",
+                    "prototype_problem_solution_fit": "Slides 3–5 show a clear connect-to-report flow, dashboard output, and source architecture, but no live workflow, customer results, or usage metrics."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible dashboard screenshot demonstrates intended consolidated marketing reporting, though it provides no proof of active customer use.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "The visual funnel names channels and a launch goal, but contains no lead volumes, funnel conversion rates, CAC, or trial results.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 51,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The key missing proof is measurable traction: activated accounts, reporting frequency, trial conversion, retention, and paid cohort outcomes.",
+                  "visual_grounding": "A clean 15-slide deck shows product architecture, dashboard imagery, and two complementary founders, but no customer or usage evidence.",
+                  "criterion_scores": {
+                    "team_cohesion": 5,
+                    "capital_resources": 4,
+                    "execution_capability": 4.5,
+                    "knowledge_experience": 6.5,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "CEO and CTO roles appear complementary, but the deck gives no operating history, ownership, or evidence of collaborative execution.",
+                    "capital_resources": "The funding slide shows a claimed THB 500k first investment and future funding needs, without committed capital or resource proof.",
+                    "execution_capability": "Architecture and a dashboard screenshot suggest a prototype, but launch goals and revenue curves are forecasts rather than delivered results.",
+                    "knowledge_experience": "The team slide presents relevant marketing, BI, data-product, architecture, Shopee, and aCommerce backgrounds across CEO and CTO.",
+                    "network_customer_access": "The GTM slide names ex-colleagues, LinkedIn, and referrals, but provides no pipeline, partner, or customer validation."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "GTM funnel and ex-colleague/referral channels are proposed, with a goal of 10 customers rather than results.",
+                      "slide_number": "10"
+                    },
+                    {
+                      "reason": "Visual team slide establishes complementary marketing/data and technical/data experience for two founders.",
+                      "slide_number": "13"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 42,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I would require dated MRR, active accounts, retention, onboarding time, and trial-to-paid conversion before diligence.",
+                  "visual_grounding": "Clear, consistent slides show a dashboard and architecture, but charts are forecast-heavy and lack actual operating metrics.",
+                  "criterion_scores": {
+                    "next_step_interest": 4.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "A credible prototype is shown, but no customer, usage, retention, funnel-conversion, or revenue evidence supports the ambitious forecast."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible dashboard screenshot demonstrates a tangible reporting product.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Revenue projection shows scenarios through 2024 but no underlying customer, churn, or conversion assumptions.",
+                      "slide_number": "12"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "b3eebdd9-bc43-4ff8-a32c-f823f88c816b",
+              "judge_id": "J103",
+              "judge_name": "Priya",
+              "judge_role": "Technical Diligence Partner",
+              "overall_score": 49.16,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 48,
+                "team_potential": 52.5,
+                "solution_potential": 49.3,
+                "market_attractiveness": 51,
+                "overall_investment_interest": 45
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+                "team_potential": "The product is technically feasible, but durable integration operations and customer-validated execution remain unproven.",
+                "solution_potential": "Prove connector reliability, data-model quality, security, and repeatable onboarding before relying on the broad platform claim.",
+                "market_attractiveness": "The architecture is plausible, but API-maintenance burden and local connectors are execution work, not demonstrated durable technical defensibility.",
+                "overall_investment_interest": "I would require a working demo, connector/API coverage, data freshness and failure metrics, tenant security design, and evidence of repeatable onboarding."
+              },
+              "comments": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 48,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+                  "visual_grounding": "The deck shows a polished Power BI dashboard and a conventional Azure-based data-integration architecture.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.8
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Thai LINE, Shopee, and Lazada connectors offer local relevance, but the competitor matrix shows largely comparable automation capabilities."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Architecture depicts standard APIs, Azure storage/Synapse, Power BI, and exports rather than proprietary technology.",
+                      "slide_number": "5"
+                    },
+                    {
+                      "reason": "Competitor matrix positions DataMate on Thai-source coverage and automation, but does not evidence a durable technical moat.",
+                      "slide_number": "8"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 51,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The architecture is plausible, but API-maintenance burden and local connectors are execution work, not demonstrated durable technical defensibility.",
+                  "visual_grounding": "The deck shows a credible dashboard screenshot and integration architecture, but market claims rely on sparse, dated visuals and an unsubstantiated comparison matrix.",
+                  "criterion_scores": {
+                    "market_gap": 5.5,
+                    "beachhead_early_adopters": 5.5,
+                    "market_size_growth_competition": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slides 2–4 clearly depict manual multi-source reporting pain and a dashboard solution, but provide no customer validation or quantified switching evidence.",
+                    "beachhead_early_adopters": "Slide 9 names Thai online marketing agencies, gives pricing and a customer count, while slide 10 offers reachable channels but no pilots or conversion proof.",
+                    "market_size_growth_competition": "Slides 6–8 cite broad regional growth and list competitors, but lack sourced TAM methodology, current market data, buyer alternatives, and entry-barrier analysis."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Competitor matrix claims local-source and workflow advantages, but does not substantiate competitor capabilities or defensibility.",
+                      "slide_number": "8"
+                    },
+                    {
+                      "reason": "Explicit agency beachhead, pricing range, and market-size claim are shown, without validation of willingness to pay.",
+                      "slide_number": "9"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 49.3,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Prove connector reliability, data-model quality, security, and repeatable onboarding before relying on the broad platform claim.",
+                  "visual_grounding": "A polished dashboard screenshot and detailed Azure architecture support feasibility, but the deck shows no live-product, customer, or integration proof.",
+                  "criterion_scores": {
+                    "ip_defensibility": 3.1,
+                    "launch_readiness": 4.3,
+                    "prototype_problem_solution_fit": 5.8
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "The stack relies on standard Azure, Power BI, and public platform APIs; Thailand-specific connectors and support are not durable protection.",
+                    "launch_readiness": "Pricing and an agency funnel are specified, yet launch evidence is limited to a 10-customer goal and dated forecast assumptions.",
+                    "prototype_problem_solution_fit": "Slides show a credible reporting dashboard and multi-source architecture, but claimed automation, ML, and connectors lack validation evidence."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible dashboard screenshot illustrates the proposed consolidated marketing report.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Architecture diagram specifies API ingestion, Azure storage/Synapse, Power BI, and export layers.",
+                      "slide_number": "5"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 52.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product is technically feasible, but durable integration operations and customer-validated execution remain unproven.",
+                  "visual_grounding": "The deck shows a credible Azure-based architecture and dashboard screenshot, but no customer proof, pilots, or delivery metrics.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 4,
+                    "execution_capability": 5,
+                    "knowledge_experience": 7,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "A compact CEO/CTO pairing is complementary, but the deck offers no tenure together, operating process, or evidence of collaboration.",
+                    "capital_resources": "The funding slide states a self-funded THB 500k start and future THB 10m/50m asks, without committed capital or staffing evidence.",
+                    "execution_capability": "Architecture and a dashboard visual indicate plausible product work, but forecasts replace evidence of shipped integrations, uptime, or paying users.",
+                    "knowledge_experience": "The two founders present complementary marketing/data and big-data engineering backgrounds from Shopee, aCommerce, Sony, and Central JD.",
+                    "network_customer_access": "GTM cites ex-colleagues, LinkedIn, and agency referrals, but provides no named partners, pipeline, or customer validation."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Detailed Azure, SQL/Synapse, API/data-lake, Power BI architecture supports technical plausibility.",
+                      "slide_number": "5"
+                    },
+                    {
+                      "reason": "Visual team slide identifies complementary CEO marketing/data and CTO engineering/data backgrounds.",
+                      "slide_number": "13"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I would require a working demo, connector/API coverage, data freshness and failure metrics, tenant security design, and evidence of repeatable onboarding.",
+                  "visual_grounding": "Visible Azure architecture and dashboard screenshot suggest a plausible build, but slides are dated, generic, and lack product proof or operational metrics.",
+                  "criterion_scores": {
+                    "next_step_interest": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Technically feasible integrations and a relevant CTO are shown, but no live-product evidence, API reliability, security, data-model, or customer-validation metrics support defensibility."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Architecture maps connectors, Azure storage/Synapse, Power BI and exports, but offers no evidence of implementation or scalability.",
+                      "slide_number": "5"
+                    },
+                    {
+                      "reason": "Team slide shows a CTO with big-data architecture and engineering experience, supporting baseline execution credibility.",
+                      "slide_number": "13"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fresh_judge_check": {
+        "passed": true,
+        "repeated_judge_ids": []
+      }
+    },
+    "dcglobe": {
+      "team_name": "DC Globe",
+      "source_files": {
+        "a5": "Team DC Globe-cohort 1- A5.pdf",
+        "a8": "[x] - kbutphrom - A8 - 004 - DC Globe - 05.09.21.pdf"
+      },
+      "import": {
+        "submission_id": "a352ae25-28bc-4445-9112-fdac5bc42395",
+        "a5": {
+          "version_id": "2376f43e-fac7-45c7-8f05-48176639a8ae",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/dc-globe/a5-2898d50eb79f1a5e.pdf",
+            "sha256": "2898d50eb79f1a5e1729a76a0852e86f8a95ddcb5a50e68e4018fc39e58aec72",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/dc-globe/a5-2898d50eb79f1a5e.pdf"
+          }
+        },
+        "a8": {
+          "version_id": "b39152f7-7f1d-4bb9-bcf6-bb958fcd4adc",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/dc-globe/a8-f51f2210c433d1e3.pdf",
+            "sha256": "f51f2210c433d1e3b20844b9875b09b2e455e65e84e935987a5812d05800b99d",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/dc-globe/a8-f51f2210c433d1e3.pdf"
+          }
+        }
+      },
+      "a5": {
+        "job_id": "8f20646c-5769-4709-80a4-b3961bb3d99e",
+        "status": "completed",
+        "selected_judge_ids": [
+          "J104",
+          "J105",
+          "J106"
+        ],
+        "error_message": null,
+        "report": {
+          "report_id": "5e98d898-20f5-4689-a759-bf1cd5de5701",
+          "job_id": "8f20646c-5769-4709-80a4-b3961bb3d99e",
+          "average_score": 39.9,
+          "pass_count": 0,
+          "reviewer_count": 3,
+          "pass_rate": 0,
+          "decision": "not_recommended",
+          "criteria_averages": {
+            "Idea Novelty": 45,
+            "Team Potential": 47.6,
+            "Solution Potential": 40.5,
+            "Market Attractiveness": 33.5,
+            "Overall Investment Interest": 32.7
+          },
+          "strengths": [],
+          "concerns": [],
+          "recommendations": [],
+          "created_at": "2026-07-26T08:48:59.260613+00:00",
+          "judges": [
+            {
+              "reviewer_evaluation_id": "03a405db-32ac-49aa-a416-11abd37db937",
+              "judge_id": "J104",
+              "judge_name": "Elena",
+              "judge_role": "Design Story Operator",
+              "overall_score": 39.1,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 47.8,
+                "solution_potential": 35.7,
+                "market_attractiveness": 33,
+                "overall_investment_interest": 34
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The customer journey is tangible in the screenshots, yet the story never explains why artists and collectors would switch or stay.",
+                "team_potential": "The product is visually demonstrated, but the story does not credibly explain how trust, provenance, fulfilment, and a two-sided community will be operated.",
+                "solution_potential": "The prototype has enough surface area to test demand, but customer trust, transaction safety, and the launch story need much sharper proof.",
+                "market_attractiveness": "The MVP screens help usability credibility, but the story lacks a focused first customer and a believable path to marketplace liquidity.",
+                "overall_investment_interest": "The customer flow is more credible than the story; clarify a narrow Thailand wedge and prove buyer-seller liquidity."
+              },
+              "comments": "The customer journey is tangible in the screenshots, yet the story never explains why artists and collectors would switch or stay.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The customer journey is tangible in the screenshots, yet the story never explains why artists and collectors would switch or stay.",
+                  "visual_grounding": "Polished early product screens show auction listings and asset uploads, but differentiation is presented mainly as a feature checklist.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "User-created art auctions combine social feeds, escrow, AI checks, NFTs and rankings, but the deck provides no defensible mechanism or Thailand-specific proof."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows a generic upload-to-bid-to-escrow workflow with AI, smart contract and ownership-transfer claims.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Competition framing names Instagram and broad marketplaces, but omits a substantive art-auction comparison.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 33,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The MVP screens help usability credibility, but the story lacks a focused first customer and a believable path to marketplace liquidity.",
+                  "visual_grounding": "Polished visual hierarchy and extensive product screenshots show an MVP, but charts and competitor framing are dated and thin.",
+                  "criterion_scores": {
+                    "market_gap": 4,
+                    "beachhead_early_adopters": 3,
+                    "market_size_growth_competition": 3
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slide 3 names real trust, payment, IP, and access pains, but does not prove current alternatives fail materially.",
+                    "beachhead_early_adopters": "Artists, bidders, and collectors are broad segments; the claimed first 10,000 subscribers lack a reachable acquisition plan.",
+                    "market_size_growth_competition": "Market charts rely on old COVID-era data, while slide 25 reduces direct competition to Instagram and omits art-market incumbents."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visual problem map identifies payment commitment, debut access, IP, damage, and gallery-access concerns.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Competition visual labels Instagram direct and Pinterest, Facebook, Etsy, and eBay indirect, showing incomplete framing.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 35.7,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The prototype has enough surface area to test demand, but customer trust, transaction safety, and the launch story need much sharper proof.",
+                  "visual_grounding": "Screens show a usable marketplace flow, but the deck is visually dated, fragmented, and weakly connects trust claims to product proof.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2,
+                    "launch_readiness": 2.8,
+                    "prototype_problem_solution_fit": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Claims of smart contracts, NFTs, compression, and streaming lack architecture, proprietary data, patents, or evidence of durable switching costs.",
+                    "launch_readiness": "The deck offers pricing and expansion claims, but no phased launch plan, operating model, compliance plan, acquisition proof, or credible financial assumptions.",
+                    "prototype_problem_solution_fit": "Slides 4 and 18 show auction, listing, upload, and account screens, but escrow, AI checks, and ownership verification are not demonstrated."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Solution flow claims AI violation checks, smart-contract signatures, bidding, escrow, and transfer without implementation detail.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product screenshots visibly demonstrate marketplace browsing, asset upload, profiles, and bidding-oriented listing pages.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 47.8,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product is visually demonstrated, but the story does not credibly explain how trust, provenance, fulfilment, and a two-sided community will be operated.",
+                  "visual_grounding": "Polished but inconsistent deck uses product screenshots, dated 2021 UI, broad feature claims, and sparse proof of customers or operating partners.",
+                  "criterion_scores": {
+                    "team_cohesion": 5,
+                    "capital_resources": 3.5,
+                    "execution_capability": 5,
+                    "knowledge_experience": 5.5,
+                    "network_customer_access": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Roles appear complementary across commercial, PR, engineering, and design, but the deck shows no operating cadence or collaboration evidence.",
+                    "capital_resources": "No committed capital, logistics, payments, authentication, or IP-enforcement resources are evidenced.",
+                    "execution_capability": "Multiple UI screens demonstrate a tangible prototype, yet screenshots show zero followers and no reliable traction metrics.",
+                    "knowledge_experience": "Team combines event leadership, PR, engineering, and UX, but art-market, trust, and cross-border commerce expertise is unproven.",
+                    "network_customer_access": "Claims an exclusive gallery and artist connection, but provides no named partners, customer pipeline, or validation."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots show a functional-looking marketplace flow, accounts, assets, bidding, and upload interfaces.",
+                      "slide_number": "18-23"
+                    },
+                    {
+                      "reason": "Team slide identifies complementary roles and experience, but lacks evidence of art-market or operational expertise.",
+                      "slide_number": "28"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 34,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The customer flow is more credible than the story; clarify a narrow Thailand wedge and prove buyer-seller liquidity.",
+                  "visual_grounding": "Polished section styling and product screenshots show a usable prototype, but the deck is long, text-heavy, and visually inconsistent.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.4
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "The prototype is tangible, but projected traction, vague differentiation, outdated market data, and unsupported valuation do not justify diligence."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Screenshots visibly show an art browsing, auction, account, and upload flow.",
+                      "slide_number": "10"
+                    },
+                    {
+                      "reason": "A ฿500M valuation is asserted from a 50x P/E without operating evidence.",
+                      "slide_number": "14"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "9043117c-ea6c-4a2e-9d4b-54462dcef384",
+              "judge_id": "J105",
+              "judge_name": "Marcus",
+              "judge_role": "Market Adoption Reviewer",
+              "overall_score": 39.98,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 46.5,
+                "solution_potential": 41.9,
+                "market_attractiveness": 34.5,
+                "overall_investment_interest": 32
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The prototype is useful, but adoption depends on exclusive artist supply and trusted transactions; neither is substantiated.",
+                "team_potential": "A marketplace needs provable artist supply, collector demand, trusted transaction partners, and repeatable acquisition—not broad TAM claims.",
+                "solution_potential": "A marketplace needs a repeatable local supply-and-demand launch wedge; this deck shows product screens but not a credible path to liquidity.",
+                "market_attractiveness": "The prototype is tangible, but adoption depends on acquiring trusted supply and liquidity; neither channel is credibly defined.",
+                "overall_investment_interest": "Art marketplaces require concentrated supply, verified buyers, and repeatable local acquisition; the deck provides none of these GTM proofs."
+              },
+              "comments": "The prototype is useful, but adoption depends on exclusive artist supply and trusted transactions; neither is substantiated.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The prototype is useful, but adoption depends on exclusive artist supply and trusted transactions; neither is substantiated.",
+                  "visual_grounding": "Visible product screens show a functioning art listing, auction, asset-upload, and profile flow, but differentiation is mostly asserted.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Social art discovery combined with auctions, escrow, NFT and provenance features is plausible, but the deck shows no defensible Thailand-specific edge."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Workflow visually combines AI violation checks, e-signatures, bidding, escrow, and ownership transfer.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Competition slide compares mainly against Instagram and broad marketplaces, omitting specialist art-auction alternatives.",
+                      "slide_number": "12"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 34.5,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The prototype is tangible, but adoption depends on acquiring trusted supply and liquidity; neither channel is credibly defined.",
+                  "visual_grounding": "Product screens show a usable auction concept, but market slides rely on dated charts and broad, unsubstantiated claims.",
+                  "criterion_scores": {
+                    "market_gap": 4.5,
+                    "beachhead_early_adopters": 3,
+                    "market_size_growth_competition": 3
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slide 3 identifies payment, IP, access, and shipping pain points, but does not prove existing art platforms fail materially.",
+                    "beachhead_early_adopters": "Artists, bidders, and collectors are shown as broad targets, while the 10,000-subscriber claim lacks a channel or conversion evidence.",
+                    "market_size_growth_competition": "Market charts are dated and competition omits specialist art marketplaces; no Thailand regulatory, barrier, or CAC analysis is shown."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visual problem map lists payment commitment, IP, beginner access, and damaged-artwork issues.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "10,000-subscriber projection is presented without acquisition funnel, customer proof, or repeatable distribution channel.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 41.9,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "A marketplace needs a repeatable local supply-and-demand launch wedge; this deck shows product screens but not a credible path to liquidity.",
+                  "visual_grounding": "The deck shows polished product screenshots, but its large-format slides are sparse and the live-marketplace workflows remain unproven.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2.3,
+                    "launch_readiness": 3.4,
+                    "prototype_problem_solution_fit": 5.2
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Data compression and streaming are named as advantages, but no proprietary evidence, patents, unique data, or switching-cost mechanism is shown.",
+                    "launch_readiness": "The stated 10,000-subscriber traction is a TAM-based calculation, with no acquisition channel, launch plan, partnerships, or verified sales.",
+                    "prototype_problem_solution_fit": "Screens show discovery, profiles, uploads, and bidding, yet no proof validates escrow, AI IP checks, or auction liquidity."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible marketplace and auction screens demonstrate a basic prototype, including listings, bids, profiles, and asset upload.",
+                      "slide_number": "10"
+                    },
+                    {
+                      "reason": "The traction visual derives 10,000 subscribers from 10% of a 1M TAM rather than reporting observed adoption.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 46.5,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "A marketplace needs provable artist supply, collector demand, trusted transaction partners, and repeatable acquisition—not broad TAM claims.",
+                  "visual_grounding": "Polished product screenshots show a working-looking marketplace, but access, funding, and adoption claims remain largely unsupported.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 2.5,
+                    "execution_capability": 5.5,
+                    "knowledge_experience": 5.5,
+                    "network_customer_access": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Clear functional roles are shown, but the deck provides no evidence of prior collaboration, governance, or team operating cadence.",
+                    "capital_resources": "VC+ICO is presented as a future fundraising route, with no committed capital, strategic partners, or resource plan shown.",
+                    "execution_capability": "Detailed marketplace, account, asset-upload, and bidding screenshots indicate prototype work, but there are no validated traction or operating metrics.",
+                    "knowledge_experience": "The four-person team covers events, PR, engineering, and UX, but art-market, payments, and compliance expertise is not evidenced.",
+                    "network_customer_access": "The deck claims exclusive artist/gallery connections but provides no named partners, pipeline, customer references, or channel metrics."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screens visually demonstrate marketplace, account, asset upload, and auction workflow concepts.",
+                      "slide_number": "18"
+                    },
+                    {
+                      "reason": "Team slide shows complementary event, PR, engineering, and UX roles but only high-level biographies.",
+                      "slide_number": "28"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 32,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Art marketplaces require concentrated supply, verified buyers, and repeatable local acquisition; the deck provides none of these GTM proofs.",
+                  "visual_grounding": "Polished early sections and product UI screenshots show a prototype, but later visuals rely on dated charts and unsupported projections.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Prototype screens are visible, but “traction” is a subscriber-revenue projection and no repeatable acquisition, buyer liquidity, or paid adoption evidence is shown."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Traction is presented as an assumed 10,000 subscribers and revenue arithmetic, not observed usage or sales.",
+                      "slide_number": "17"
+                    },
+                    {
+                      "reason": "Product screenshots demonstrate a working-looking marketplace interface, including listings and auction flows.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "3c89e346-f0cf-464e-a7bd-910a2e98e5ae",
+              "judge_id": "J106",
+              "judge_name": "Nora",
+              "judge_role": "Product-Led Growth Reviewer",
+              "overall_score": 40.5,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 48.5,
+                "solution_potential": 44,
+                "market_attractiveness": 33,
+                "overall_investment_interest": 32
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The product prototype is encouraging, but no activation, repeat-usage, liquidity, or retention loop makes its social-auction combination distinctive.",
+                "team_potential": "The prototype is a promising activation foundation, but investment readiness needs real funnel data: activation, listings, bids, repeat buyers, and seller retention.",
+                "solution_potential": "The MVP is more credible than the growth case; prove activation, repeat bidding, seller supply, and completed transaction retention.",
+                "market_attractiveness": "The product UI suggests an MVP, but there is no activation, repeat bidding, liquidity, retention, or acquisition evidence for a two-sided PLG loop.",
+                "overall_investment_interest": "The product has plausible creator and buyer loops, but diligence needs funnel metrics, repeat auctions, bidder liquidity, and retention cohorts."
+              },
+              "comments": "The product prototype is encouraging, but no activation, repeat-usage, liquidity, or retention loop makes its social-auction combination distinctive.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product prototype is encouraging, but no activation, repeat-usage, liquidity, or retention loop makes its social-auction combination distinctive.",
+                  "visual_grounding": "Screenshots show a functioning art listing, bidding, account, and upload flow, but the feature table relies on broad checkmark claims.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "Combining art social feeds, auctions, escrow, provenance and NFTs is coherent, but the deck does not substantiate a Thailand-specific or defensible difference."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows the proposed upload-to-auction flow with AI checks, e-signature, escrow and ownership transfer.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "The competition view names mostly broad platforms and does not compare specialist art marketplaces or prove differentiation.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 33,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product UI suggests an MVP, but there is no activation, repeat bidding, liquidity, retention, or acquisition evidence for a two-sided PLG loop.",
+                  "visual_grounding": "The deck shows polished marketplace screens and auction flows, but market slides use dated charts and a simplistic competitor comparison.",
+                  "criterion_scores": {
+                    "market_gap": 4,
+                    "beachhead_early_adopters": 3,
+                    "market_size_growth_competition": 3
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slide 3 lists real buyer, IP, shipping, and access pains, but provides no user validation or evidence that auction incumbents fail materially.",
+                    "beachhead_early_adopters": "Artists, bidders, and collectors are broad targets; the 10,000-subscriber plan is an unsupported TAM assumption rather than a reachable first segment.",
+                    "market_size_growth_competition": "A global online-art chart supports category scale, but competition omits major art marketplaces and provides no Thailand regulation, barriers, or CAC analysis."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible problem map identifies payment commitment, IP, shipping damage, and beginner-access issues.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "The traction slide projects 10,000 subscribers from an unsupported 1M-person TAM assumption.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 44,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The MVP is more credible than the growth case; prove activation, repeat bidding, seller supply, and completed transaction retention.",
+                  "visual_grounding": "Polished feature slides and detailed web-product screenshots show an auction workflow, but no live usage or retention evidence is visible.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2.5,
+                    "launch_readiness": 3.5,
+                    "prototype_problem_solution_fit": 5.5
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "AI checks, smart contracts and compression are asserted, but no technical detail, proprietary data, patents, or defensible implementation is shown.",
+                    "launch_readiness": "The deck projects 10,000 subscribers and regional expansion, yet gives no acquisition funnel, launch milestones, operating plan, or measured traction.",
+                    "prototype_problem_solution_fit": "Screens show sign-up, asset upload, profiles, listings and bidding, supporting a tangible auction MVP, but validation and differentiation remain thin."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows the proposed upload-to-bid-to-shipping-verification workflow.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Shows a functioning-looking marketplace interface with artwork listings and sold labels.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 48.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The prototype is a promising activation foundation, but investment readiness needs real funnel data: activation, listings, bids, repeat buyers, and seller retention.",
+                  "visual_grounding": "Polished product screenshots show an auction workflow, but projections and feature-comparison slides outweigh evidence of live adoption.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 3,
+                    "execution_capability": 5,
+                    "knowledge_experience": 6,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Complementary roles are displayed, but the deck provides no evidence of prior collaboration, decision processes, or delivery history together.",
+                    "capital_resources": "VC+ICO is presented as a fundraising plan, not secured capital; no runway, investors, resource commitments, or operating partners are shown.",
+                    "execution_capability": "Multiple detailed interface screenshots suggest a working prototype, but the 10,000-subscriber traction is a target calculation rather than observed usage.",
+                    "knowledge_experience": "The four-person team combines event leadership, PR, engineering, and UX/UI experience, providing relevant commercial and product coverage.",
+                    "network_customer_access": "The deck claims exclusive artist/gallery connections, while the event-agency CEO may offer Thai arts access, but no named partners or customer commitments appear."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots depict exploration, account, asset upload, and auction interfaces.",
+                      "slide_number": "18"
+                    },
+                    {
+                      "reason": "Team slide presents complementary event, PR, engineering, and UX/UI backgrounds.",
+                      "slide_number": "28"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 32,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product has plausible creator and buyer loops, but diligence needs funnel metrics, repeat auctions, bidder liquidity, and retention cohorts.",
+                  "visual_grounding": "Polished early product screenshots show an auction flow, but slides are text-heavy and use dated, inconsistent market charts and feature comparisons.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "A visible MVP and experienced event/PR founders help, but there is no verified usage, activation, retention, supply acquisition, or scalable growth evidence."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Screenshots show browse, bid, signup, profile, upload, and asset views, supporting prototype-stage product evidence.",
+                      "slide_number": "10"
+                    },
+                    {
+                      "reason": "The stated 10,000 subscribers is a TAM assumption, not traction, and lacks cohort, conversion, or transaction proof.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "a8": {
+        "job_id": "cb159ee9-e7f3-4e45-91f1-119806f7074e",
+        "status": "completed",
+        "selected_judge_ids": [
+          "J101",
+          "J103",
+          "J110"
+        ],
+        "error_message": null,
+        "report": {
+          "report_id": "e0b1a10a-4115-463d-8f17-539ddd906f39",
+          "job_id": "cb159ee9-e7f3-4e45-91f1-119806f7074e",
+          "average_score": 42.5,
+          "pass_count": 0,
+          "reviewer_count": 3,
+          "pass_rate": 0,
+          "decision": "not_recommended",
+          "criteria_averages": {
+            "Idea Novelty": 45,
+            "Team Potential": 50.5,
+            "Solution Potential": 42.3,
+            "Market Attractiveness": 39.2,
+            "Overall Investment Interest": 35.3
+          },
+          "strengths": [],
+          "concerns": [],
+          "recommendations": [],
+          "created_at": "2026-07-26T08:54:40.336627+00:00",
+          "judges": [
+            {
+              "reviewer_evaluation_id": "18827cb7-4c54-4bc3-8b0e-b740fb756255",
+              "judge_id": "J101",
+              "judge_name": "Maya",
+              "judge_role": "Early-Stage Vision Investor",
+              "overall_score": 46.94,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 50,
+                "team_potential": 54.5,
+                "solution_potential": 45.7,
+                "market_attractiveness": 42.5,
+                "overall_investment_interest": 42
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The prototype is encouraging, but I need a sharper founder-led insight on why this liquidity network wins over existing discovery and commerce channels.",
+                "team_potential": "A real prototype plus an event-industry founder creates seed-worthy optionality, but marketplace liquidity and current user proof remain the gating risks.",
+                "solution_potential": "The usable prototype is encouraging, but a seed-scale bet needs proof that trusted provenance and supply acquisition work in Thailand.",
+                "market_attractiveness": "The MVP visuals and founder access create optionality, but this consumer marketplace needs sharper wedge validation before a seed bet.",
+                "overall_investment_interest": "I would test whether the team has a sharp creator-supply wedge and real transaction behavior before underwriting this two-sided marketplace."
+              },
+              "comments": "The prototype is encouraging, but I need a sharper founder-led insight on why this liquidity network wins over existing discovery and commerce channels.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 50,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The prototype is encouraging, but I need a sharper founder-led insight on why this liquidity network wins over existing discovery and commerce channels.",
+                  "visual_grounding": "Product screenshots show a working art-auction flow, but feature and comparison slides rely on broad, unsupported claims.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "The social art marketplace combines auctions, escrow, provenance and NFT claims, but these are familiar mechanisms with no clear Thailand-specific moat."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows the proposed upload-to-ownership workflow with AI checks, smart contracts, bidding and shipping escrow.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Screenshots visibly demonstrate an explore feed, auction listing, ownership dashboard and upload flow.",
+                      "slide_number": "10"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 42.5,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The MVP visuals and founder access create optionality, but this consumer marketplace needs sharper wedge validation before a seed bet.",
+                  "visual_grounding": "Clickable-looking product screens show an MVP, but oversized text, dated charts, and a thin competitor matrix weaken evidence quality.",
+                  "criterion_scores": {
+                    "market_gap": 4.5,
+                    "beachhead_early_adopters": 5,
+                    "market_size_growth_competition": 3.5
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slides 3–4 identify trust, payment, IP, and access pains, but do not prove their severity or why current marketplaces fail materially.",
+                    "beachhead_early_adopters": "Slides 25–26 define social-media-native buyers aged 25–40 and emerging artists aged 23–26, but lack a Thailand acquisition path or willingness-to-pay proof.",
+                    "market_size_growth_competition": "Slide 6 uses an old global online-art chart and slide 27 omits specialist art platforms, regulation, logistics, and the cost of overcoming network effects."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Workflow visually shows upload, AI review, smart contract, bidding, escrow, refund, and ownership transfer.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Buyer beachhead is visually specified as tech-savvy social-media art discoverers, aged 25–40.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 45.7,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The usable prototype is encouraging, but a seed-scale bet needs proof that trusted provenance and supply acquisition work in Thailand.",
+                  "visual_grounding": "Functional-looking marketplace, auction, upload, and account UI screens are shown, but feature diagrams and claims exceed demonstrated proof.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2.5,
+                    "launch_readiness": 3.8,
+                    "prototype_problem_solution_fit": 5.6
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "No patents, proprietary data, technical architecture, or validated exclusive artist agreements are evidenced; compression and streaming are asserted only.",
+                    "launch_readiness": "The deck shows generic promotions and a Thailand-to-global plan, while traction is a subscriber projection and ICO fundraising adds execution risk.",
+                    "prototype_problem_solution_fit": "Screens show an art discovery, upload, ownership, and bidding flow, but AI, smart contracts, escrow, and authenticity claims lack validation."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Seven-step solution diagram promises AI checks, smart contracts, escrow, refunds, and ownership transfer.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product section visibly shows a branded explore grid, auction listing, signup, account, and upload interfaces.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 54.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "A real prototype plus an event-industry founder creates seed-worthy optionality, but marketplace liquidity and current user proof remain the gating risks.",
+                  "visual_grounding": "Visible product screens show a working marketplace concept, but the deck is text-heavy and offers limited current proof of adoption or resources.",
+                  "criterion_scores": {
+                    "team_cohesion": 5,
+                    "capital_resources": 3,
+                    "execution_capability": 5.5,
+                    "knowledge_experience": 6.5,
+                    "network_customer_access": 6
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Complementary roles are visibly defined, but there is no evidence of shared operating history, decision process, or collaboration outcomes.",
+                    "capital_resources": "The deck lists VC/ICO fundraising as a plan, with no committed capital, resource partners, or operating budget evidenced.",
+                    "execution_capability": "Detailed marketplace, bidding, upload, and account screenshots demonstrate a prototype, but traction is a projection rather than verified activity.",
+                    "knowledge_experience": "The four-person team combines event leadership, PR, software development, and UX/UI experience relevant to a consumer art platform.",
+                    "network_customer_access": "The CEO's leadership of Index Creative Village and claimed artist connections suggest access, but no partner or customer validation is shown."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots visibly show browse, auction, account, asset upload, and shipping-related flows.",
+                      "slide_number": "18"
+                    },
+                    {
+                      "reason": "Team slide visibly identifies complementary leadership, PR, engineering, and UX/UI roles and experience.",
+                      "slide_number": "32"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 42,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I would test whether the team has a sharp creator-supply wedge and real transaction behavior before underwriting this two-sided marketplace.",
+                  "visual_grounding": "A functional-looking marketplace prototype is shown, but the deck is visually dated and relies on oversized, weakly substantiated claims.",
+                  "criterion_scores": {
+                    "next_step_interest": 4.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Prototype screens support execution, but no verified usage or GMV, stale 2021 artifacts, broad claims, and unclear NFT/ICO compliance block conviction."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots show browse, asset pages, sign-up, portfolios, uploads, and bidding flows.",
+                      "slide_number": "18-23"
+                    },
+                    {
+                      "reason": "Traction is presented as a 10,000-subscriber revenue projection rather than observed metrics.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "08aa3528-20ca-4839-829c-33beb0691f7a",
+              "judge_id": "J103",
+              "judge_name": "Priya",
+              "judge_role": "Technical Diligence Partner",
+              "overall_score": 39.98,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 40,
+                "team_potential": 48.5,
+                "solution_potential": 40.4,
+                "market_attractiveness": 39,
+                "overall_investment_interest": 32
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The core trust, provenance, IP-detection, and escrow claims require credible implementation and defensibility evidence, not feature labels.",
+                "team_potential": "AI IP checks, smart contracts, escrow, and global auctions require security, provenance, payment, and compliance proof not shown.",
+                "solution_potential": "The core risk is not UI feasibility but reliable identity, provenance, payment custody, dispute handling and IP enforcement at marketplace scale.",
+                "market_attractiveness": "Escrow, identity, provenance, IP enforcement, and cross-border logistics are hard technical and regulatory systems; the deck shows UI, not validation.",
+                "overall_investment_interest": "I would require architecture, security and custody design, AI evaluation evidence, and a stronger engineering plan before diligence."
+              },
+              "comments": "The core trust, provenance, IP-detection, and escrow claims require credible implementation and defensibility evidence, not feature labels.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 40,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The core trust, provenance, IP-detection, and escrow claims require credible implementation and defensibility evidence, not feature labels.",
+                  "visual_grounding": "Screens show a basic art marketplace prototype; diagrams present AI, smart contracts, escrow, and NFT features without technical proof.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "The social-art auction concept combines familiar marketplace features, while the claimed AI/NFT moat lacks architecture, validation, or proprietary evidence."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Workflow visually lists AI checking, smart contracts, e-signatures, bidding, escrow, and ownership transfer.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product screenshots demonstrate a functional-looking marketplace UI but not differentiated technical capabilities.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 39,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "Escrow, identity, provenance, IP enforcement, and cross-border logistics are hard technical and regulatory systems; the deck shows UI, not validation.",
+                  "visual_grounding": "Product screenshots show a functional-looking marketplace flow, but the deck relies on sparse, dated charts and simplistic comparison tables.",
+                  "criterion_scores": {
+                    "market_gap": 4,
+                    "beachhead_early_adopters": 5,
+                    "market_size_growth_competition": 3
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Slides 3-4 identify genuine trust, payment, shipping, and discovery issues, but do not prove these gaps are unmet by existing art marketplaces.",
+                    "beachhead_early_adopters": "Slides 25-26 define buyer and artist personas by behavior and age, but give no Thailand-specific reach, willingness-to-pay, or acquisition proof.",
+                    "market_size_growth_competition": "Slide 6 uses an outdated 2024 forecast, while slides 27 and 30 omit major art-marketplace competitors, regulation, and defensible entry barriers."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visual problem map lists payment commitment, IP, shipping damage, and beginner-access pain points.",
+                      "slide_number": "3"
+                    },
+                    {
+                      "reason": "Buyer beachhead is tech-savvy, social-media art discoverers aged 25-40, with an unsupported Instagram statistic.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 40.4,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The core risk is not UI feasibility but reliable identity, provenance, payment custody, dispute handling and IP enforcement at marketplace scale.",
+                  "visual_grounding": "The deck shows a usable web prototype through multiple UI screenshots, but feature diagrams are promotional and lack technical substantiation.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2,
+                    "launch_readiness": 3.1,
+                    "prototype_problem_solution_fit": 5.2
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Claims of data compression and streaming lack technical detail, benchmarks, proprietary-data evidence, patents, or an implementation advantage.",
+                    "launch_readiness": "Pricing and revenue slides provide unsupported assumptions, while no delivery roadmap, compliance plan, payment architecture or risk controls are shown.",
+                    "prototype_problem_solution_fit": "Screenshots show browsing, profiles, uploads and bidding screens, but AI violation checks, smart contracts and escrow are not demonstrated."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Solution flow claims AI checking, smart contracts, escrow and ownership transfer without implementation evidence.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product screenshots visibly demonstrate an early marketplace UI, including exploration, listings, profiles and upload flows.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 48.5,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "AI IP checks, smart contracts, escrow, and global auctions require security, provenance, payment, and compliance proof not shown.",
+                  "visual_grounding": "Product screenshots show a functional-looking web prototype, but technical architecture and operating evidence are absent.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 3,
+                    "execution_capability": 5,
+                    "knowledge_experience": 6,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Four complementary roles are presented, but no shared operating history, ownership, governance, or collaboration evidence is supplied.",
+                    "capital_resources": "The deck lists VC+ICO fundraising as a plan, without committed capital, partners, infrastructure, or compliance resources.",
+                    "execution_capability": "Screens depict sign-up, listings, assets, and bid flows, yet they show a 2021 prototype and no uptime, users, transactions, or security evidence.",
+                    "knowledge_experience": "The team combines event, PR, UX, and software experience, but lacks demonstrated art-market, payments, AI, or blockchain depth.",
+                    "network_customer_access": "The Index Creative Village CEO and claimed artist connections suggest access, but no named partners or user commitments appear."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Visible product screens demonstrate basic marketplace and account workflows, including listing, bid, and asset views.",
+                      "slide_number": "18-23"
+                    },
+                    {
+                      "reason": "Team slide identifies event/PR, engineering, and UX roles and their stated experience levels.",
+                      "slide_number": "32"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 32,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I would require architecture, security and custody design, AI evaluation evidence, and a stronger engineering plan before diligence.",
+                  "visual_grounding": "Polished but oversized slides show clickable-looking product screens, while technical claims lack architecture or validation.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "Screenshots show a basic marketplace prototype, but AI, smart contracts, NFT value, and escrow claims lack technical design, metrics, or proof."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Workflow names AI checking, smart contracts, signatures, and escrow without implementation detail.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product screenshots demonstrate marketplace UI, but not the claimed trust or blockchain systems.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "4d4337c7-0ff1-4f80-91c5-d1959b7a6cf5",
+              "judge_id": "J110",
+              "judge_name": "Lina",
+              "judge_role": "Data & Metrics Reviewer",
+              "overall_score": 40.46,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 45,
+                "team_potential": 48.5,
+                "solution_potential": 40.8,
+                "market_attractiveness": 36,
+                "overall_investment_interest": 32
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "The deck shows product screens, but no measurable evidence that its claimed features improve trust, liquidity, or creator outcomes versus alternatives.",
+                "team_potential": "The product exists visually, but decision-quality proof needs dated funnel, active-user, repeat-use, GMV, and completed-sale cohorts.",
+                "solution_potential": "A functional prototype exists, but the decision-grade metrics needed to validate a two-sided marketplace are absent.",
+                "market_attractiveness": "The core missing metric is a two-sided marketplace funnel: verified artists, active buyers, bid-to-sale conversion, GMV, repeat purchase, and retention.",
+                "overall_investment_interest": "I would need dated dashboard exports for supply, buyers, GMV, take rate, repeat purchase, and retention before diligence."
+              },
+              "comments": "The deck shows product screens, but no measurable evidence that its claimed features improve trust, liquidity, or creator outcomes versus alternatives.",
+              "pros": [],
+              "cons": [],
+              "recommendations": [],
+              "rejection_reasons": [],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": 45,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The deck shows product screens, but no measurable evidence that its claimed features improve trust, liquidity, or creator outcomes versus alternatives.",
+                  "visual_grounding": "Product screens show a functioning art-listing and bidding concept, but the feature comparison is broad and unsupported.",
+                  "criterion_scores": {
+                    "novelty_differentiation": 4.5
+                  },
+                  "criterion_reasoning": {
+                    "novelty_differentiation": "The social art marketplace combines auctions, escrow, NFTs and artist profiles, but these are familiar components without a proven Thailand-specific moat."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Shows the proposed AI, smart contract, e-signature, bidding, escrow and ownership-transfer flow.",
+                      "slide_number": "4"
+                    },
+                    {
+                      "reason": "Product screenshots substantiate an art marketplace prototype but do not demonstrate a differentiated mechanism.",
+                      "slide_number": "18"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": 36,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The core missing metric is a two-sided marketplace funnel: verified artists, active buyers, bid-to-sale conversion, GMV, repeat purchase, and retention.",
+                  "visual_grounding": "The deck shows polished product UI and an auction screen, but its charts, market claims, and projections are dated and lightly evidenced.",
+                  "criterion_scores": {
+                    "market_gap": 4,
+                    "beachhead_early_adopters": 4,
+                    "market_size_growth_competition": 3
+                  },
+                  "criterion_reasoning": {
+                    "market_gap": "Payment, discovery, IP, and shipping pain points are plausible, but no customer data quantifies their frequency or proves current alternatives fail.",
+                    "beachhead_early_adopters": "Buyer and artist personas specify ages and behavior, yet lack Thailand geography, acquisition funnel, willingness-to-pay, or validated user cohorts.",
+                    "market_size_growth_competition": "A Statista chart supports broad online-art demand, but competition omits major art marketplaces and provides no regulatory, barrier, or current market analysis."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "The 10,000-subscriber target is a projection based on an unsupported 10% of a stated 1M TAM, not observed traction.",
+                      "slide_number": "17"
+                    },
+                    {
+                      "reason": "Buyer persona specifies tech-savvy, Instagram-using 25–40-year-olds and cites 80%, but offers no source detail or conversion evidence.",
+                      "slide_number": "25"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 40.8,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "A functional prototype exists, but the decision-grade metrics needed to validate a two-sided marketplace are absent.",
+                  "visual_grounding": "Visible product screens show browsing, profiles, asset upload and bidding, but claims exceed the demonstrated flow.",
+                  "criterion_scores": {
+                    "ip_defensibility": 2.4,
+                    "launch_readiness": 3.1,
+                    "prototype_problem_solution_fit": 5.2
+                  },
+                  "criterion_reasoning": {
+                    "ip_defensibility": "Data compression and streaming are asserted as advantages, with no technical proof, IP filings, proprietary dataset, or switching-cost evidence.",
+                    "launch_readiness": "The deck projects 10,000 subscribers without cohort, conversion, retention, GMV, launch timeline, or risk evidence.",
+                    "prototype_problem_solution_fit": "Screens show a usable art listing and auction UI, but escrow, AI infringement checks, and smart contracts are not evidenced."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots visibly demonstrate browse, asset detail, auction pricing, signup, and upload screens.",
+                      "slide_number": "10"
+                    },
+                    {
+                      "reason": "Traction is a modeled revenue calculation, not observed subscriber, transaction, retention, or cohort data.",
+                      "slide_number": "17"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": 48.5,
+                  "recommendation": "borderline",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "The product exists visually, but decision-quality proof needs dated funnel, active-user, repeat-use, GMV, and completed-sale cohorts.",
+                  "visual_grounding": "Screenshots show a functioning marketplace flow, but the deck uses dated 2021 screens and projected rather than measured traction.",
+                  "criterion_scores": {
+                    "team_cohesion": 4,
+                    "capital_resources": 3,
+                    "execution_capability": 5,
+                    "knowledge_experience": 6,
+                    "network_customer_access": 5
+                  },
+                  "criterion_reasoning": {
+                    "team_cohesion": "Roles are complementary, but the deck provides no evidence of joint operating history, governance, or how decisions are made.",
+                    "capital_resources": "No committed funding, runway, named partners, or resourcing plan is shown; VC+ICO appears only as a proposed funding route.",
+                    "execution_capability": "Product screens demonstrate work across signup, uploads, profiles, listings, and bidding, but show no cohort, conversion, or transaction evidence.",
+                    "knowledge_experience": "The four-person team covers events, PR, software, and UX, though art-market, payments, IP, and logistics expertise is not evidenced.",
+                    "network_customer_access": "Claims exclusive artist connections, while the Index Creative Village founder provides plausible Thai event-industry access."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Product screenshots visibly cover marketplace discovery, account setup, listing, auction, shipping, and verification flows.",
+                      "slide_number": "18-23"
+                    },
+                    {
+                      "reason": "Team slide names four complementary functions and their stated experience levels.",
+                      "slide_number": "32"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": 32,
+                  "recommendation": "no",
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": "I would need dated dashboard exports for supply, buyers, GMV, take rate, repeat purchase, and retention before diligence.",
+                  "visual_grounding": "Polished product screenshots show a prototype, but screens show zero followers and 2021-era auction dates.",
+                  "criterion_scores": {
+                    "next_step_interest": 3.2
+                  },
+                  "criterion_reasoning": {
+                    "next_step_interest": "The deck offers projections and TAM assumptions, not actual revenue, GMV, cohorts, retention, conversion, or experiment results."
+                  },
+                  "slide_references": [
+                    {
+                      "reason": "Subscriber and commission figures are modeled assumptions, including a 10% TAM conversion claim.",
+                      "slide_number": "17"
+                    },
+                    {
+                      "reason": "Auction UI provides product evidence, but visible static final price and dated workflow do not establish traction.",
+                      "slide_number": "23"
+                    }
+                  ],
+                  "repaired_json": false,
+                  "error": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fresh_judge_check": {
+        "passed": true,
+        "repeated_judge_ids": []
+      }
+    },
+    "deepinvest": {
+      "team_name": "DeepInvest",
+      "source_files": {
+        "a5": "Team DeepInvest-cohort 1- A5.pdf",
+        "a8": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf"
+      },
+      "import": {
+        "submission_id": "3342e683-779b-4401-b022-aee60a60c393",
+        "a5": {
+          "version_id": "fd602415-ccb8-4d7a-9d7a-c6639c8881c7",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/deepinvest/a5-e72bcd419cbb1f88.pdf",
+            "sha256": "e72bcd419cbb1f88e2b476f405b1795bdbde833f9691ad5e248ac3afc1154426",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/deepinvest/a5-e72bcd419cbb1f88.pdf"
+          }
+        },
+        "a8": {
+          "version_id": "c878c0b3-740e-4e4b-9e79-9f09f1548a3b",
+          "status": "uploaded",
+          "upload": {
+            "storage_path": "batch-imports/cohort-1-a5-a8/deepinvest/a8-c78286598a1cddb5.pdf",
+            "sha256": "c78286598a1cddb5b248ec31a48b530eb1830e268976fb8f301c745e7241be1b",
+            "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/deepinvest/a8-c78286598a1cddb5.pdf"
+          }
+        }
+      },
+      "a5": {
+        "job_id": "ea82e762-50bc-43e1-8dfd-d81cd93873ca",
+        "status": "completed",
+        "selected_judge_ids": [
+          "J108",
+          "J102",
+          "J109"
+        ],
+        "error_message": null,
+        "report": {
+          "report_id": "784fb57a-78ed-4bdf-bb77-3455839b2e1f",
+          "job_id": "ea82e762-50bc-43e1-8dfd-d81cd93873ca",
+          "average_score": 0,
+          "pass_count": 0,
+          "reviewer_count": 3,
+          "pass_rate": 0,
+          "decision": "partial",
+          "criteria_averages": {
+            "Idea Novelty": 0,
+            "Team Potential": 0,
+            "Solution Potential": 0,
+            "Market Attractiveness": 0,
+            "Overall Investment Interest": 0
+          },
+          "strengths": [],
+          "concerns": [
+            "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+          ],
+          "recommendations": [],
+          "created_at": "2026-07-26T09:11:28.556642+00:00",
+          "judges": [
+            {
+              "reviewer_evaluation_id": "d225ce10-7392-4739-8acc-e48d227cd726",
+              "judge_id": "J102",
+              "judge_name": "Daniel",
+              "judge_role": "Financial Risk Reviewer",
+              "overall_score": 0,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 0,
+                "team_potential": 0,
+                "solution_potential": 0,
+                "market_attractiveness": 0,
+                "overall_investment_interest": 0
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "team_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "solution_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "market_attractiveness": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "overall_investment_interest": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              },
+              "comments": "Daniel completed a direct PDF review.",
+              "pros": [],
+              "cons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "recommendations": [],
+              "rejection_reasons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "9d5f5a3f-7275-42cb-a200-e6ea456ba746",
+              "judge_id": "J108",
+              "judge_name": "Sofia",
+              "judge_role": "Impact & Mission Reviewer",
+              "overall_score": 0,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 0,
+                "team_potential": 0,
+                "solution_potential": 0,
+                "market_attractiveness": 0,
+                "overall_investment_interest": 0
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "team_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "solution_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "market_attractiveness": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "overall_investment_interest": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              },
+              "comments": "Sofia completed a direct PDF review.",
+              "pros": [],
+              "cons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "recommendations": [],
+              "rejection_reasons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                }
+              ]
+            },
+            {
+              "reviewer_evaluation_id": "2ded9bc1-2a69-4e82-bb95-e95665c8463d",
+              "judge_id": "J109",
+              "judge_name": "Omar",
+              "judge_role": "Founder Resilience Reviewer",
+              "overall_score": 0,
+              "pass_fail": false,
+              "recommend_vote": "N",
+              "criterion_scores": {
+                "idea_novelty": 0,
+                "team_potential": 0,
+                "solution_potential": 0,
+                "market_attractiveness": 0,
+                "overall_investment_interest": 0
+              },
+              "criterion_reasoning": {
+                "idea_novelty": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "team_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "solution_potential": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "market_attractiveness": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "overall_investment_interest": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              },
+              "comments": "Omar completed a direct PDF review.",
+              "pros": [],
+              "cons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "recommendations": [],
+              "rejection_reasons": [
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+                "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+              ],
+              "rubric_evaluations": [
+                {
+                  "rubric_id": "idea_novelty",
+                  "rubric_name": "Idea Novelty",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "market_attractiveness",
+                  "rubric_name": "Market Attractiveness",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "solution_potential",
+                  "rubric_name": "Solution Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "team_potential",
+                  "rubric_name": "Team Potential",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                },
+                {
+                  "rubric_id": "overall_investment_interest",
+                  "rubric_name": "Overall Investment Interest",
+                  "run_mode": "detailed",
+                  "overall_score": null,
+                  "recommendation": null,
+                  "strengths": [],
+                  "concerns": [],
+                  "recommendations": [],
+                  "judge_specific_take": null,
+                  "visual_grounding": null,
+                  "criterion_scores": {},
+                  "criterion_reasoning": {},
+                  "slide_references": [],
+                  "repaired_json": false,
+                  "error": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "a8": {
+        "job_id": "46d56171-cb11-4287-839a-473e5a6064d4",
+        "status": "queued",
+        "selected_judge_ids": [
+          "J101",
+          "J110",
+          "J104"
+        ]
+      }
+    }
+  },
+  "created_at": "2026-07-26T07:32:53.473Z",
+  "updated_at": "2026-07-26T09:11:42.876Z"
+}

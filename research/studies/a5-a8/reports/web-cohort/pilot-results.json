@@ -1,0 +1,1326 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-26T07:36:55.045Z",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "medium",
+  "stored_score_scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "ten_point_conversion": "stored_score / 10"
+  },
+  "evaluation_depth": "detailed",
+  "profile": {
+    "profile_id": "c70838ee-8a99-4fcf-a751-cceb4902d76a",
+    "name": "Cohort 1 — A5/A8 Pitch Evaluation",
+    "rubric_version_id": "c4d89ef5-38ba-474b-94d3-8bfdcd37f113",
+    "prompt_version_id": "f08125b6-4936-48d9-85ea-a46619fc2449"
+  },
+  "source_files": {
+    "a5": "Team Davoy Tech-cohort 1- A5.pdf",
+    "a8": "[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf"
+  },
+  "validation": {
+    "team_name": "Davoy Tech",
+    "pdf_count": 2,
+    "versions": {
+      "a5": {
+        "status_completed": true,
+        "reviewer_count": 3,
+        "unique_judge_count": 3,
+        "rubric_evaluation_count": 15,
+        "expected_rubric_evaluation_count": 15,
+        "rubric_error_count": 0,
+        "invalid_score_count": 0,
+        "repaired_json_count": 0,
+        "passed": true
+      },
+      "a8": {
+        "status_completed": true,
+        "reviewer_count": 3,
+        "unique_judge_count": 3,
+        "rubric_evaluation_count": 15,
+        "expected_rubric_evaluation_count": 15,
+        "rubric_error_count": 0,
+        "invalid_score_count": 0,
+        "repaired_json_count": 0,
+        "passed": true
+      }
+    },
+    "total_unique_judges": 6,
+    "repeated_judge_ids": [],
+    "zero_judge_overlap": true,
+    "passed": true
+  },
+  "team": {
+    "team_name": "Davoy Tech",
+    "source_files": {
+      "a5": "Team Davoy Tech-cohort 1- A5.pdf",
+      "a8": "[x] - lin_davoy - A8_003_Davoy Tech_090521.pdf"
+    },
+    "import": {
+      "submission_id": "44cadef2-e4cb-4287-95a4-d70469ca680c",
+      "a5": {
+        "version_id": "f93029d7-f513-48f2-8272-f7a780051679",
+        "status": "uploaded",
+        "upload": {
+          "storage_path": "batch-imports/cohort-1-a5-a8/davoy-tech/a5-8e952b0934a25af2.pdf",
+          "sha256": "8e952b0934a25af24af1e87767e354cc0e6bd1198cc484534ad567d298ea0aba",
+          "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/davoy-tech/a5-8e952b0934a25af2.pdf"
+        }
+      },
+      "a8": {
+        "version_id": "5173833a-236e-4b7c-84db-d490090ea3d4",
+        "status": "uploaded",
+        "upload": {
+          "storage_path": "batch-imports/cohort-1-a5-a8/davoy-tech/a8-3e6e08b5e60ce3ae.pdf",
+          "sha256": "3e6e08b5e60ce3aefbaa1d05295ba66d908ebdb6cfc60b3b06df5e003d22b7fe",
+          "public_url": "https://jlvaamfttnwgvtogviiq.supabase.co/storage/v1/object/public/pitch-decks/batch-imports/cohort-1-a5-a8/davoy-tech/a8-3e6e08b5e60ce3ae.pdf"
+        }
+      }
+    },
+    "a5": {
+      "job_id": "18396965-1f80-4a40-a524-cd04e17adaa7",
+      "status": "completed",
+      "selected_judge_ids": [
+        "J105",
+        "J101",
+        "J102"
+      ],
+      "error_message": null,
+      "report": {
+        "report_id": "6ff9a833-519d-428d-b4cb-04b9dde170f7",
+        "job_id": "18396965-1f80-4a40-a524-cd04e17adaa7",
+        "average_score": 47.7,
+        "pass_count": 0,
+        "reviewer_count": 3,
+        "pass_rate": 0,
+        "decision": "not_recommended",
+        "criteria_averages": {
+          "Idea Novelty": 50.3,
+          "Team Potential": 47.8,
+          "Solution Potential": 47.2,
+          "Market Attractiveness": 49.9,
+          "Overall Investment Interest": 43
+        },
+        "strengths": [],
+        "concerns": [],
+        "recommendations": [],
+        "created_at": "2026-07-26T07:34:16.153931+00:00",
+        "judges": [
+          {
+            "reviewer_evaluation_id": "654eae09-375a-4148-90da-75795cff012f",
+            "judge_id": "J101",
+            "judge_name": "Maya",
+            "judge_role": "Early-Stage Vision Investor",
+            "overall_score": 52.36,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 54,
+              "team_potential": 51.8,
+              "solution_potential": 47,
+              "market_attractiveness": 57,
+              "overall_investment_interest": 52
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+              "team_potential": "Localized Thailand connectors and agency workflow insight create a credible wedge; I would need live users and retention evidence before leaning in.",
+              "solution_potential": "The local data-connectivity wedge is investable only if it becomes a workflow and insight layer, not another reporting dashboard.",
+              "market_attractiveness": "Local commerce and ad-platform integrations could create founder-led distribution leverage, but I need evidence that this is more than a services-heavy BI layer.",
+              "overall_investment_interest": "I see a credible local workflow wedge, but need proof it becomes scalable SaaS rather than customized analytics services."
+            },
+            "comments": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 54,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The Thai data-integration wedge is plausible, but it needs proof that workflow insight—not connectors alone—creates durable advantage.",
+                "visual_grounding": "The deck shows a credible dashboard and a feature matrix, but its visual differentiation rests mainly on local connectors.",
+                "criterion_scores": {
+                  "novelty_differentiation": 5.4
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Automating marketing reporting is established; DataMate’s visible differentiation is Thai LINE, Shopee and Lazada coverage plus local support."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Dashboard screenshot combines ad, analytics, storefront, and SQL data in one report.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Feature matrix claims unique Thailand Ads and storefront connectors versus listed global tools.",
+                    "slide_number": "5"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 57,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Local commerce and ad-platform integrations could create founder-led distribution leverage, but I need evidence that this is more than a services-heavy BI layer.",
+                "visual_grounding": "A polished dashboard screenshot and connector matrix make the workflow tangible, but market charts and competitor claims lack sources or proof.",
+                "criterion_scores": {
+                  "market_gap": 6.2,
+                  "beachhead_early_adopters": 6.4,
+                  "market_size_growth_competition": 4.8
+                },
+                "criterion_reasoning": {
+                  "market_gap": "The six-source, 98-page biweekly reporting pain is concrete, and local LINE, Shopee, and Lazada connectors suggest a plausible Thailand wedge.",
+                  "beachhead_early_adopters": "Marketing agencies are clearly selected and priced as the beachhead, but no named pilots, customer quotes, or acquisition proof establishes adoption.",
+                  "market_size_growth_competition": "The deck sizes Thailand segments at 900m THB annually, yet offers no sourcing, current growth evidence, or defensibility versus established automation vendors."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible product dashboard and multi-platform connector display substantiate the proposed workflow.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Explicitly highlights agencies as beachhead, with customer counts, pricing, and market-size claims.",
+                    "slide_number": "6"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 47,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The local data-connectivity wedge is investable only if it becomes a workflow and insight layer, not another reporting dashboard.",
+                "visual_grounding": "A polished dashboard screenshot and connector map make the product tangible, but most slides are claim-led and lack customer proof.",
+                "criterion_scores": {
+                  "ip_defensibility": 3,
+                  "launch_readiness": 3.5,
+                  "prototype_problem_solution_fit": 6
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "Thailand-specific connectors, local support, and customization offer a wedge, but no proprietary data, technical moat, integrations proof, or switching-cost evidence appears.",
+                  "launch_readiness": "Pricing and a broad journey are shown, but the deck lacks pilots, customer logos, conversion metrics, roadmap, funding ask, and risk planning.",
+                  "prototype_problem_solution_fit": "Slide 3 visibly shows a unified dashboard across ads, analytics, storefronts, and SQL, directly addressing the report-production burden on slide 2."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Product screenshot presents KPI reporting, charts, tables, filters, and integrations across major marketing and commerce sources.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Feature matrix positions local LINE and Shopee/Lazada coverage, but it also shows comparable end-to-end automation from Adverity.",
+                    "slide_number": "5"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 51.8,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Localized Thailand connectors and agency workflow insight create a credible wedge; I would need live users and retention evidence before leaning in.",
+                "visual_grounding": "A clean, coherent deck shows a working dashboard screenshot and localized connector positioning, but no customer, funding, or partnership proof.",
+                "criterion_scores": {
+                  "team_cohesion": 4,
+                  "capital_resources": 3.5,
+                  "execution_capability": 5,
+                  "knowledge_experience": 7,
+                  "network_customer_access": 5
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "The two-person CEO/CTO split is complementary, but the deck offers no shared-history, operating process, or collaboration evidence.",
+                  "capital_resources": "The deck identifies a local support team and technical product, but provides no evidence of financing, hiring capacity, or formal partners.",
+                  "execution_capability": "The dashboard screenshot and detailed connector matrix suggest product progress, but revenue forecasts are projections rather than demonstrated traction.",
+                  "knowledge_experience": "Lin's Southeast Asian marketing and BI experience complements Zac's data architecture and product-management background.",
+                  "network_customer_access": "The agency beachhead is explicit, and Lin's Shopee/aCommerce background is relevant, but no customer relationships or pilots are shown."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible dashboard and multi-platform source layout support that a product prototype exists.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Team slide visually presents complementary marketing/data and technical/data founder backgrounds.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 52,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "I see a credible local workflow wedge, but need proof it becomes scalable SaaS rather than customized analytics services.",
+                "visual_grounding": "Clean, legible deck with a real dashboard screenshot, but the dated forecast chart and sparse evidence weaken credibility.",
+                "criterion_scores": {
+                  "next_step_interest": 5.2
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "Local Thai connectors and founder fit are compelling, but no customers, retention, usage, or validation supports the projected growth."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Dashboard screenshot and multi-platform connector layout make the product tangible.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "2022–2024 growth forecast is visually clear but unsupported by underlying traction metrics.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          },
+          {
+            "reviewer_evaluation_id": "8a18bae7-6675-4605-ab40-11906bfe7ca7",
+            "judge_id": "J102",
+            "judge_name": "Daniel",
+            "judge_role": "Financial Risk Reviewer",
+            "overall_score": 42.5,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 45,
+              "team_potential": 43,
+              "solution_potential": 44,
+              "market_attractiveness": 45.5,
+              "overall_investment_interest": 35
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+              "team_potential": "Pricing tiers and ambitious forecasts are presented without unit economics, current ARR, churn, CAC, margins, or validation of willingness to pay.",
+              "solution_potential": "The monetization story is incomplete: subscription price points and aggressive forecasts are not tied to customer counts, costs, churn, or evidence.",
+              "market_attractiveness": "Pricing tiers are stated, but there is no unit economics, retention, sales-cycle, CAC, or evidence that customization will scale as SaaS.",
+              "overall_investment_interest": "I need verified traction and a bottoms-up model linking accounts, pricing, churn, implementation cost, and margins before diligence."
+            },
+            "comments": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 45,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Local integrations may support pricing, but the deck does not establish durable barriers against established reporting tools or custom agency workflows.",
+                "visual_grounding": "The deck shows a conventional multi-source marketing dashboard and a feature-comparison grid, with local Thai connectors as its visible distinction.",
+                "criterion_scores": {
+                  "novelty_differentiation": 4.5
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Automated marketing reporting is established; Thailand-specific LINE, Shopee and Lazada integration is differentiated but unsupported by proof or defensibility."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Dashboard mockup aggregates standard ad, analytics, storefront and SQL data sources.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Comparison table claims unique local connectors and end-to-end automation, but provides no validation.",
+                    "slide_number": "5"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 45.5,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Pricing tiers are stated, but there is no unit economics, retention, sales-cycle, CAC, or evidence that customization will scale as SaaS.",
+                "visual_grounding": "Clear problem, product-dashboard, competitor-table, and target-segment visuals, but claims lack sources, customer proof, or validated economics.",
+                "criterion_scores": {
+                  "market_gap": 5,
+                  "beachhead_early_adopters": 5.5,
+                  "market_size_growth_competition": 3.5
+                },
+                "criterion_reasoning": {
+                  "market_gap": "Slide 2 quantifies reporting burden and slide 5 shows local connectors, but the gap versus established automation tools is asserted rather than proven.",
+                  "beachhead_early_adopters": "Slide 6 identifies Thai online marketing agencies and pricing, yet provides no named prospects, pilots, adoption data, or acquisition evidence.",
+                  "market_size_growth_competition": "Slide 6 gives unsupported market-size figures; slide 9 is a revenue forecast, while competition, barriers, and expansion costs remain underdeveloped."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Feature matrix visually positions local LINE and Shopee/Lazada connectors against global competitors, without substantiating differentiation.",
+                    "slide_number": "5"
+                  },
+                  {
+                    "reason": "Agency beachhead, customer counts, monthly pricing, and annual market-size claims are shown but lack methodology or validation.",
+                    "slide_number": "6"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 44,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The monetization story is incomplete: subscription price points and aggressive forecasts are not tied to customer counts, costs, churn, or evidence.",
+                "visual_grounding": "The deck shows a polished dashboard screenshot and integration matrix, but relies on generic diagrams and unsupported forecast charts.",
+                "criterion_scores": {
+                  "ip_defensibility": 2.5,
+                  "launch_readiness": 3.5,
+                  "prototype_problem_solution_fit": 5.5
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "Local connectors, support, and customization are claimed, yet no proprietary data, IP, exclusive access, or switching-cost evidence is provided.",
+                  "launch_readiness": "Pricing tiers and a customer-journey graphic are shown, but there is no traction, unit economics, funding ask, roadmap, or risk plan.",
+                  "prototype_problem_solution_fit": "Slide 3 visibly demonstrates a multi-channel dashboard, fitting reporting pain, but feature depth, customer use and claimed analysis are unproven."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Dashboard screenshot and listed ad, analytics, storefront, and SQL data sources provide prototype evidence.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Subscription tiers are visible, but pricing lacks acquisition, servicing, margin, retention, or unit-economics support.",
+                    "slide_number": "8"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 43,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Pricing tiers and ambitious forecasts are presented without unit economics, current ARR, churn, CAC, margins, or validation of willingness to pay.",
+                "visual_grounding": "The deck shows a polished dashboard screenshot and two complementary founders, but no customer, funding, or operating proof.",
+                "criterion_scores": {
+                  "team_cohesion": 3,
+                  "capital_resources": 2.5,
+                  "execution_capability": 4,
+                  "knowledge_experience": 6.5,
+                  "network_customer_access": 4
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "The two roles appear complementary, but the deck provides no evidence of prior collaboration, decision processes, or team operating history.",
+                  "capital_resources": "No funding, runway, headcount beyond two founders, strategic partners, or resource commitments are disclosed.",
+                  "execution_capability": "A functioning-looking dashboard is shown, but the growth chart is forecast-only and lacks revenue, retention, customer, or delivery evidence.",
+                  "knowledge_experience": "The CEO's Southeast Asia marketing and BI background and CTO's data-architecture experience fit the product well.",
+                  "network_customer_access": "Lin's ex-Shopee and aCommerce roles suggest relevant access, but no customers, partnerships, pilots, or sales pipeline are shown."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible marketing dashboard and multi-source integrations provide limited product-build evidence.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Two-person team slide shows complementary marketing/data and engineering/data backgrounds.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 35,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "I need verified traction and a bottoms-up model linking accounts, pricing, churn, implementation cost, and margins before diligence.",
+                "visual_grounding": "Clean, readable slides show a dashboard mockup and pricing tiers, but no customer, revenue, retention, or unit-economics evidence.",
+                "criterion_scores": {
+                  "next_step_interest": 3.5
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "Pricing is stated, but the 2022–24 forecast lacks assumptions and actuals, while TAM and differentiation claims are unsupported."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Three SaaS tiers are visible, but no cost-to-serve, gross margin, conversion, or retention evidence accompanies them.",
+                    "slide_number": "8"
+                  },
+                  {
+                    "reason": "The forecast chart shows ambitious 2022–24 revenue projections and a wide case range without customer or operating assumptions.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          },
+          {
+            "reviewer_evaluation_id": "288c699e-89ca-42eb-b367-16b0edb54bfc",
+            "judge_id": "J105",
+            "judge_name": "Marcus",
+            "judge_role": "Market Adoption Reviewer",
+            "overall_score": 48.1,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 52,
+              "team_potential": 48.5,
+              "solution_potential": 50.7,
+              "market_attractiveness": 47.3,
+              "overall_investment_interest": 42
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+              "team_potential": "The agency pain and pricing are plausible, but investability needs proof of repeatable agency acquisition and paid retention.",
+              "solution_potential": "Agency willingness to pay is plausible, but investment needs named design partners, paid pilots, retention, and a repeatable acquisition channel.",
+              "market_attractiveness": "The wedge is plausible, but I need paid pilots, agency channel economics, onboarding time, and proof customers switch from established reporting tools.",
+              "overall_investment_interest": "The agency beachhead is credible, but diligence needs paid pilot evidence, onboarding effort, channel economics, and proof local integrations drive wins."
+            },
+            "comments": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 52,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Local integrations may aid adoption, but generic GTM channels and no customer proof weaken the differentiation’s commercial credibility.",
+                "visual_grounding": "The product dashboard and competitor matrix visibly position DataMate as an integrated local reporting tool.",
+                "criterion_scores": {
+                  "novelty_differentiation": 5.2
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Local LINE, Shopee, and Lazada connectors differentiate it, but the deck shows established similar tools and no defensible technical proof."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Positioning chart claims affordable automation and Thailand tailoring against named incumbents.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "Feature matrix shows local-source coverage, while Adverity matches most automated capabilities.",
+                    "slide_number": "5"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 47.3,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The wedge is plausible, but I need paid pilots, agency channel economics, onboarding time, and proof customers switch from established reporting tools.",
+                "visual_grounding": "Clear product dashboard and competitor matrix, but market and growth slides rely on unsupported internal claims and projections.",
+                "criterion_scores": {
+                  "market_gap": 5.5,
+                  "beachhead_early_adopters": 5.2,
+                  "market_size_growth_competition": 3.8
+                },
+                "criterion_reasoning": {
+                  "market_gap": "Slides show a credible reporting burden and local connectors, but no customer proof that existing tools are materially insufficient.",
+                  "beachhead_early_adopters": "Agencies are explicitly highlighted with pricing, yet no named design partners, conversion evidence, or repeatable agency acquisition path is shown.",
+                  "market_size_growth_competition": "The 360m THB agency estimate and revenue forecast lack sources; incumbents, switching burden, API dependence, and barriers are thinly addressed."
+                },
+                "slide_references": [
+                  {
+                    "reason": "The competitor matrix visually claims differentiated Thailand connectors and end-to-end automation, but provides no validation.",
+                    "slide_number": ","
+                  },
+                  {
+                    "reason": "Agencies are boxed as the beachhead with >1,000 prospects and 10k–100k THB pricing, without evidence of reachability or adoption.",
+                    "slide_number": "6"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 50.7,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Agency willingness to pay is plausible, but investment needs named design partners, paid pilots, retention, and a repeatable acquisition channel.",
+                "visual_grounding": "A polished dashboard screenshot and connector logos make the product tangible, but GTM and forecast slides are largely generic and unvalidated.",
+                "criterion_scores": {
+                  "ip_defensibility": 3,
+                  "launch_readiness": 3.8,
+                  "prototype_problem_solution_fit": 6.5
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "Local connectors, support, and customization may aid adoption, but no proprietary data, technical moat, contracts, or switching-cost evidence is shown.",
+                  "launch_readiness": "Pricing is defined, but the customer-journey diagram lacks channel owners, conversion evidence, pilots, sales metrics, or launch milestones.",
+                  "prototype_problem_solution_fit": "Slide 3 shows a usable-looking dashboard consolidating ad, analytics, storefront, and SQL data against a specific reporting burden."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible product dashboard and multi-platform source map support the reporting-automation use case.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Customer-journey graphic lists PR, partnerships, SEO/SEM, and referrals without an executable sales motion.",
+                    "slide_number": "7"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 48.5,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The agency pain and pricing are plausible, but investability needs proof of repeatable agency acquisition and paid retention.",
+                "visual_grounding": "The deck shows a polished dashboard prototype and a two-person complementary team, but no customer logos, pilots, partnerships, or traction evidence.",
+                "criterion_scores": {
+                  "team_cohesion": 4,
+                  "capital_resources": 3,
+                  "execution_capability": 5,
+                  "knowledge_experience": 7,
+                  "network_customer_access": 4
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "Clear CEO/CTO role split is shown, but the deck provides no evidence of prior collaboration or operating cadence.",
+                  "capital_resources": "No funding, runway, hiring plan, strategic partners, or committed operating resources are presented.",
+                  "execution_capability": "A detailed product dashboard and connector scope indicate build capability, but forecasts are unsupported by actual adoption metrics.",
+                  "knowledge_experience": "Lin's Shopee, aCommerce, dtac BI and research background complements Zac's data architecture and engineering leadership experience.",
+                  "network_customer_access": "Agency beachhead is identified, but no direct relationships, customer validation, or channel partners are visibly evidenced."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible multi-source dashboard demonstrates a concrete product prototype and integration ambition.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Team slide shows complementary marketing/data and IT/data backgrounds across two founders.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 42,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The agency beachhead is credible, but diligence needs paid pilot evidence, onboarding effort, channel economics, and proof local integrations drive wins.",
+                "visual_grounding": "Clear product dashboard and connector visuals, but the deck is sparse on adoption proof and uses an unsupported forecast chart.",
+                "criterion_scores": {
+                  "next_step_interest": 4.2
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "Agency pain, pricing, and Thai-local connectors are plausible, but no customers, pilots, retention, sales funnel, or partner commitments validate repeatable demand."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Shows a usable-looking dashboard and integrations across ad, analytics, storefront, and SQL sources.",
+                    "slide_number": "3"
+                  },
+                  {
+                    "reason": "Projects 7.5m to 58m Baht growth, but shows no assumptions, customer counts, or evidence behind the forecast.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "a8": {
+      "job_id": "9cb1f50a-4461-4833-b0a2-f2e06b84dcd0",
+      "status": "completed",
+      "selected_judge_ids": [
+        "J108",
+        "J103",
+        "J110"
+      ],
+      "error_message": null,
+      "report": {
+        "report_id": "925df37e-870c-44c4-94c9-5f77048504e3",
+        "job_id": "9cb1f50a-4461-4833-b0a2-f2e06b84dcd0",
+        "average_score": 49.2,
+        "pass_count": 0,
+        "reviewer_count": 3,
+        "pass_rate": 0,
+        "decision": "not_recommended",
+        "criteria_averages": {
+          "Idea Novelty": 49,
+          "Team Potential": 52.2,
+          "Solution Potential": 50.3,
+          "Market Attractiveness": 51.3,
+          "Overall Investment Interest": 43
+        },
+        "strengths": [],
+        "concerns": [],
+        "recommendations": [],
+        "created_at": "2026-07-26T07:35:12.512048+00:00",
+        "judges": [
+          {
+            "reviewer_evaluation_id": "128f8c43-87ba-4d2b-be1c-82f88d3abad8",
+            "judge_id": "J108",
+            "judge_name": "Sofia",
+            "judge_role": "Impact & Mission Reviewer",
+            "overall_score": 50.78,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 54,
+              "team_potential": 53,
+              "solution_potential": 51.5,
+              "market_attractiveness": 53.4,
+              "overall_investment_interest": 42
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+              "team_potential": "The time-saving proposition may help agency teams, but the deck lacks measurable stakeholder outcomes, user validation, and responsible data-governance evidence.",
+              "solution_potential": "The solution could improve marketing teams' productive capacity, but stakeholder benefit and responsible data-governance evidence remain unmeasured.",
+              "market_attractiveness": "The time-saving case could improve marketer capacity, but impact claims need measured hours saved and responsible data-governance evidence.",
+              "overall_investment_interest": "Automation may improve marketer productivity, but no impact thesis, access outcome, measurement plan, or responsible-data approach is shown."
+            },
+            "comments": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 54,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The local integrations could improve access for Thai agencies, but measurable stakeholder outcomes and responsible data practices are absent.",
+                "visual_grounding": "Product dashboard, architecture, positioning matrix, and competitor table visibly support an integrated reporting offering.",
+                "criterion_scores": {
+                  "novelty_differentiation": 5.4
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Automation is established; differentiation rests on Thailand-specific LINE, Shopee, and Lazada connectors plus local support, without defensibility evidence."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Positioning chart frames DataMate as affordable, automated, and locally tailored.",
+                    "slide_number": "7"
+                  },
+                  {
+                    "reason": "Competitor matrix visually claims unique Thailand ads and storefront coverage.",
+                    "slide_number": "8"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 53.4,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The time-saving case could improve marketer capacity, but impact claims need measured hours saved and responsible data-governance evidence.",
+                "visual_grounding": "Clean diagrams and dashboard screenshots make the workflow tangible, but the market charts provide limited substantiation.",
+                "criterion_scores": {
+                  "market_gap": 6,
+                  "beachhead_early_adopters": 5.8,
+                  "market_size_growth_competition": 4.5
+                },
+                "criterion_reasoning": {
+                  "market_gap": "Slide 2 quantifies reporting burden and slides 7–8 show a plausible local-connector gap, but customer validation is absent.",
+                  "beachhead_early_adopters": "Agencies are clearly highlighted with pricing and a funnel, yet willingness-to-pay and early customer evidence are only asserted.",
+                  "market_size_growth_competition": "Slides 6 and 9 present growth and TAM claims, but competition, entry barriers, regulation, and acquisition economics are thin."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Feature matrix visually positions local LINE, Shopee, and Lazada connectors against named global competitors.",
+                    "slide_number": "8"
+                  },
+                  {
+                    "reason": "Highlighted agency beachhead shows >1,000 targets, THB 10k–100k monthly pricing, and a THB 360m estimate.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 51.5,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The solution could improve marketing teams' productive capacity, but stakeholder benefit and responsible data-governance evidence remain unmeasured.",
+                "visual_grounding": "A dashboard screenshot and detailed Azure architecture make the product tangible, but the deck lacks customer proof and risk planning.",
+                "criterion_scores": {
+                  "ip_defensibility": 3.5,
+                  "launch_readiness": 4.5,
+                  "prototype_problem_solution_fit": 6
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "Local LINE, Shopee, and Lazada integrations offer contextual know-how, but no proprietary data, IP, or durable switching-cost evidence is presented.",
+                  "launch_readiness": "The agency funnel and pricing are clear, but no pilot results, conversion assumptions, delivery milestones, or risk mitigations are shown.",
+                  "prototype_problem_solution_fit": "Slide 4 visually shows a functioning marketing dashboard, aligned to the stated manual multi-source reporting burden."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible dashboard comparison demonstrates the intended shift from manually downloaded Excel files to one automated report.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "Agency-focused funnel, channels, free trial, and ten-customer goal provide launch intent but not validation.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 53,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The time-saving proposition may help agency teams, but the deck lacks measurable stakeholder outcomes, user validation, and responsible data-governance evidence.",
+                "visual_grounding": "The deck visually shows a polished product dashboard, architecture diagram, and two complementary founders, but no customer proof or delivery metrics.",
+                "criterion_scores": {
+                  "team_cohesion": 4.5,
+                  "capital_resources": 4,
+                  "execution_capability": 5,
+                  "knowledge_experience": 7,
+                  "network_customer_access": 5
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "Two roles appear complementary, but the deck offers no shared operating history, governance, or evidence of collaboration under pressure.",
+                  "capital_resources": "Funding stages show a self-funded THB 500k start and future THB 10m/50m needs, without confirmed capital or staffing.",
+                  "execution_capability": "A credible dashboard screenshot and detailed Azure architecture suggest a prototype, but forecasts replace evidence of launched customers or retention.",
+                  "knowledge_experience": "The team slide presents complementary marketing/data and engineering/data backgrounds, including Shopee, aCommerce, Sony, and fintech experience.",
+                  "network_customer_access": "GTM names ex-colleagues, LinkedIn, and agency referrals, but provides no named partners, pilots, or customer commitments."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visual team profiles show complementary CEO marketing/data and CTO engineering/data experience.",
+                    "slide_number": "13"
+                  },
+                  {
+                    "reason": "Agency-focused funnel and ex-colleague outreach indicate an early, unvalidated customer-access plan.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 42,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Automation may improve marketer productivity, but no impact thesis, access outcome, measurement plan, or responsible-data approach is shown.",
+                "visual_grounding": "Clear, consistently styled slides show a dashboard and architecture, but lack impact outcomes, customer proof, or ethical safeguards.",
+                "criterion_scores": {
+                  "next_step_interest": 4.2
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "The real reporting pain and local integrations are credible, but the deck offers projections rather than traction or measurable stakeholder benefit."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Dashboard screenshot visibly illustrates consolidation of manual Excel reporting into one automated report.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "Growth chart presents ambitious 2022–24 forecasts but no customer, retention, or realized revenue evidence.",
+                    "slide_number": "12"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          },
+          {
+            "reviewer_evaluation_id": "b1c9dfb9-c8c7-4b3f-a1a7-cdb51777d05c",
+            "judge_id": "J110",
+            "judge_name": "Lina",
+            "judge_role": "Data & Metrics Reviewer",
+            "overall_score": 47.54,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 45,
+              "team_potential": 51,
+              "solution_potential": 50.2,
+              "market_attractiveness": 49.5,
+              "overall_investment_interest": 42
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+              "team_potential": "The key missing proof is measurable traction: activated accounts, reporting frequency, trial conversion, retention, and paid cohort outcomes.",
+              "solution_potential": "The central investment gap is measurement: validate time saved, report accuracy, activation, retained agencies, and trial-to-paid conversion by cohort.",
+              "market_attractiveness": "The deck needs measured agency workflows: hours saved, trial-to-paid conversion, usage frequency, retention, and price validation.",
+              "overall_investment_interest": "I would require dated MRR, active accounts, retention, onboarding time, and trial-to-paid conversion before diligence."
+            },
+            "comments": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 45,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The local connector claim needs measurable proof: live coverage, refresh reliability, adoption, and reporting-time reduction versus alternatives.",
+                "visual_grounding": "The deck shows a conventional Azure/Power BI reporting stack, dashboard screenshot, and a competitor matrix with claimed local connectors.",
+                "criterion_scores": {
+                  "novelty_differentiation": 4.5
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Automated marketing reporting is established; differentiation rests on claimed Thailand-specific LINE, Shopee/Lazada coverage and local support, without proof."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Architecture visually combines common APIs, Azure warehouse, Power BI, and exports.",
+                    "slide_number": "5"
+                  },
+                  {
+                    "reason": "Competitor matrix claims unique Thai ads and storefront coverage, but provides no validation.",
+                    "slide_number": "8"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 49.5,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The deck needs measured agency workflows: hours saved, trial-to-paid conversion, usage frequency, retention, and price validation.",
+                "visual_grounding": "Clear product dashboard and architecture visuals, but market charts rely on broad, dated claims and sparse competitor evidence.",
+                "criterion_scores": {
+                  "market_gap": 5,
+                  "beachhead_early_adopters": 5.5,
+                  "market_size_growth_competition": 4.5
+                },
+                "criterion_reasoning": {
+                  "market_gap": "Slides 2, 4, and 8 show a credible reporting burden and local-source wedge, but lack customer validation or quantified savings.",
+                  "beachhead_early_adopters": "Slide 9 specifically prioritizes 1,000+ agencies and pricing, with reachable channels on slide 10, but no pilots or conversion data.",
+                  "market_size_growth_competition": "Broad SEA growth and a feature matrix are shown, but TAM assumptions, competitor pricing, barriers, and regulatory risks are not substantiated."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Feature matrix visually positions local LINE and Shopee/Lazada connectors against named global alternatives.",
+                    "slide_number": "8"
+                  },
+                  {
+                    "reason": "Target-market table identifies agencies as beachhead, with customer counts, monthly prices, and annual market-size claims.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 50.2,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The central investment gap is measurement: validate time saved, report accuracy, activation, retained agencies, and trial-to-paid conversion by cohort.",
+                "visual_grounding": "A polished dashboard screenshot and detailed Azure architecture make the concept tangible, but charts show forecasts rather than operating evidence.",
+                "criterion_scores": {
+                  "ip_defensibility": 3,
+                  "launch_readiness": 4.3,
+                  "prototype_problem_solution_fit": 6
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "Thai-specific LINE, Shopee, and Lazada coverage plus customization may help locally, but no proprietary data, IP, exclusive access, or switching proof is shown.",
+                  "launch_readiness": "The agency-focused funnel and pricing are explicit, yet the 10-customer goal lacks conversion assumptions, traction, retention, risk controls, or current milestones.",
+                  "prototype_problem_solution_fit": "Slides 3–5 show a clear connect-to-report flow, dashboard output, and source architecture, but no live workflow, customer results, or usage metrics."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible dashboard screenshot demonstrates intended consolidated marketing reporting, though it provides no proof of active customer use.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "The visual funnel names channels and a launch goal, but contains no lead volumes, funnel conversion rates, CAC, or trial results.",
+                    "slide_number": "10"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 51,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The key missing proof is measurable traction: activated accounts, reporting frequency, trial conversion, retention, and paid cohort outcomes.",
+                "visual_grounding": "A clean 15-slide deck shows product architecture, dashboard imagery, and two complementary founders, but no customer or usage evidence.",
+                "criterion_scores": {
+                  "team_cohesion": 5,
+                  "capital_resources": 4,
+                  "execution_capability": 4.5,
+                  "knowledge_experience": 6.5,
+                  "network_customer_access": 5
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "CEO and CTO roles appear complementary, but the deck gives no operating history, ownership, or evidence of collaborative execution.",
+                  "capital_resources": "The funding slide shows a claimed THB 500k first investment and future funding needs, without committed capital or resource proof.",
+                  "execution_capability": "Architecture and a dashboard screenshot suggest a prototype, but launch goals and revenue curves are forecasts rather than delivered results.",
+                  "knowledge_experience": "The team slide presents relevant marketing, BI, data-product, architecture, Shopee, and aCommerce backgrounds across CEO and CTO.",
+                  "network_customer_access": "The GTM slide names ex-colleagues, LinkedIn, and referrals, but provides no pipeline, partner, or customer validation."
+                },
+                "slide_references": [
+                  {
+                    "reason": "GTM funnel and ex-colleague/referral channels are proposed, with a goal of 10 customers rather than results.",
+                    "slide_number": "10"
+                  },
+                  {
+                    "reason": "Visual team slide establishes complementary marketing/data and technical/data experience for two founders.",
+                    "slide_number": "13"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 42,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "I would require dated MRR, active accounts, retention, onboarding time, and trial-to-paid conversion before diligence.",
+                "visual_grounding": "Clear, consistent slides show a dashboard and architecture, but charts are forecast-heavy and lack actual operating metrics.",
+                "criterion_scores": {
+                  "next_step_interest": 4.2
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "A credible prototype is shown, but no customer, usage, retention, funnel-conversion, or revenue evidence supports the ambitious forecast."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible dashboard screenshot demonstrates a tangible reporting product.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "Revenue projection shows scenarios through 2024 but no underlying customer, churn, or conversion assumptions.",
+                    "slide_number": "12"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          },
+          {
+            "reviewer_evaluation_id": "b3eebdd9-bc43-4ff8-a32c-f823f88c816b",
+            "judge_id": "J103",
+            "judge_name": "Priya",
+            "judge_role": "Technical Diligence Partner",
+            "overall_score": 49.16,
+            "pass_fail": false,
+            "recommend_vote": "N",
+            "criterion_scores": {
+              "idea_novelty": 48,
+              "team_potential": 52.5,
+              "solution_potential": 49.3,
+              "market_attractiveness": 51,
+              "overall_investment_interest": 45
+            },
+            "criterion_reasoning": {
+              "idea_novelty": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+              "team_potential": "The product is technically feasible, but durable integration operations and customer-validated execution remain unproven.",
+              "solution_potential": "Prove connector reliability, data-model quality, security, and repeatable onboarding before relying on the broad platform claim.",
+              "market_attractiveness": "The architecture is plausible, but API-maintenance burden and local connectors are execution work, not demonstrated durable technical defensibility.",
+              "overall_investment_interest": "I would require a working demo, connector/API coverage, data freshness and failure metrics, tenant security design, and evidence of repeatable onboarding."
+            },
+            "comments": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+            "pros": [],
+            "cons": [],
+            "recommendations": [],
+            "rejection_reasons": [],
+            "rubric_evaluations": [
+              {
+                "rubric_id": "idea_novelty",
+                "rubric_name": "Idea Novelty",
+                "run_mode": "detailed",
+                "overall_score": 48,
+                "recommendation": "no",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The implementation appears feasible for the team, but connector breadth and dashboarding are replicable without proof of proprietary data models or reliability.",
+                "visual_grounding": "The deck shows a polished Power BI dashboard and a conventional Azure-based data-integration architecture.",
+                "criterion_scores": {
+                  "novelty_differentiation": 4.8
+                },
+                "criterion_reasoning": {
+                  "novelty_differentiation": "Thai LINE, Shopee, and Lazada connectors offer local relevance, but the competitor matrix shows largely comparable automation capabilities."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Architecture depicts standard APIs, Azure storage/Synapse, Power BI, and exports rather than proprietary technology.",
+                    "slide_number": "5"
+                  },
+                  {
+                    "reason": "Competitor matrix positions DataMate on Thai-source coverage and automation, but does not evidence a durable technical moat.",
+                    "slide_number": "8"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "market_attractiveness",
+                "rubric_name": "Market Attractiveness",
+                "run_mode": "detailed",
+                "overall_score": 51,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The architecture is plausible, but API-maintenance burden and local connectors are execution work, not demonstrated durable technical defensibility.",
+                "visual_grounding": "The deck shows a credible dashboard screenshot and integration architecture, but market claims rely on sparse, dated visuals and an unsubstantiated comparison matrix.",
+                "criterion_scores": {
+                  "market_gap": 5.5,
+                  "beachhead_early_adopters": 5.5,
+                  "market_size_growth_competition": 4.5
+                },
+                "criterion_reasoning": {
+                  "market_gap": "Slides 2–4 clearly depict manual multi-source reporting pain and a dashboard solution, but provide no customer validation or quantified switching evidence.",
+                  "beachhead_early_adopters": "Slide 9 names Thai online marketing agencies, gives pricing and a customer count, while slide 10 offers reachable channels but no pilots or conversion proof.",
+                  "market_size_growth_competition": "Slides 6–8 cite broad regional growth and list competitors, but lack sourced TAM methodology, current market data, buyer alternatives, and entry-barrier analysis."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Competitor matrix claims local-source and workflow advantages, but does not substantiate competitor capabilities or defensibility.",
+                    "slide_number": "8"
+                  },
+                  {
+                    "reason": "Explicit agency beachhead, pricing range, and market-size claim are shown, without validation of willingness to pay.",
+                    "slide_number": "9"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "solution_potential",
+                "rubric_name": "Solution Potential",
+                "run_mode": "detailed",
+                "overall_score": 49.3,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "Prove connector reliability, data-model quality, security, and repeatable onboarding before relying on the broad platform claim.",
+                "visual_grounding": "A polished dashboard screenshot and detailed Azure architecture support feasibility, but the deck shows no live-product, customer, or integration proof.",
+                "criterion_scores": {
+                  "ip_defensibility": 3.1,
+                  "launch_readiness": 4.3,
+                  "prototype_problem_solution_fit": 5.8
+                },
+                "criterion_reasoning": {
+                  "ip_defensibility": "The stack relies on standard Azure, Power BI, and public platform APIs; Thailand-specific connectors and support are not durable protection.",
+                  "launch_readiness": "Pricing and an agency funnel are specified, yet launch evidence is limited to a 10-customer goal and dated forecast assumptions.",
+                  "prototype_problem_solution_fit": "Slides show a credible reporting dashboard and multi-source architecture, but claimed automation, ML, and connectors lack validation evidence."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Visible dashboard screenshot illustrates the proposed consolidated marketing report.",
+                    "slide_number": "4"
+                  },
+                  {
+                    "reason": "Architecture diagram specifies API ingestion, Azure storage/Synapse, Power BI, and export layers.",
+                    "slide_number": "5"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "team_potential",
+                "rubric_name": "Team Potential",
+                "run_mode": "detailed",
+                "overall_score": 52.5,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "The product is technically feasible, but durable integration operations and customer-validated execution remain unproven.",
+                "visual_grounding": "The deck shows a credible Azure-based architecture and dashboard screenshot, but no customer proof, pilots, or delivery metrics.",
+                "criterion_scores": {
+                  "team_cohesion": 4,
+                  "capital_resources": 4,
+                  "execution_capability": 5,
+                  "knowledge_experience": 7,
+                  "network_customer_access": 5
+                },
+                "criterion_reasoning": {
+                  "team_cohesion": "A compact CEO/CTO pairing is complementary, but the deck offers no tenure together, operating process, or evidence of collaboration.",
+                  "capital_resources": "The funding slide states a self-funded THB 500k start and future THB 10m/50m asks, without committed capital or staffing evidence.",
+                  "execution_capability": "Architecture and a dashboard visual indicate plausible product work, but forecasts replace evidence of shipped integrations, uptime, or paying users.",
+                  "knowledge_experience": "The two founders present complementary marketing/data and big-data engineering backgrounds from Shopee, aCommerce, Sony, and Central JD.",
+                  "network_customer_access": "GTM cites ex-colleagues, LinkedIn, and agency referrals, but provides no named partners, pipeline, or customer validation."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Detailed Azure, SQL/Synapse, API/data-lake, Power BI architecture supports technical plausibility.",
+                    "slide_number": "5"
+                  },
+                  {
+                    "reason": "Visual team slide identifies complementary CEO marketing/data and CTO engineering/data backgrounds.",
+                    "slide_number": "13"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              },
+              {
+                "rubric_id": "overall_investment_interest",
+                "rubric_name": "Overall Investment Interest",
+                "run_mode": "detailed",
+                "overall_score": 45,
+                "recommendation": "borderline",
+                "strengths": [],
+                "concerns": [],
+                "recommendations": [],
+                "judge_specific_take": "I would require a working demo, connector/API coverage, data freshness and failure metrics, tenant security design, and evidence of repeatable onboarding.",
+                "visual_grounding": "Visible Azure architecture and dashboard screenshot suggest a plausible build, but slides are dated, generic, and lack product proof or operational metrics.",
+                "criterion_scores": {
+                  "next_step_interest": 4.5
+                },
+                "criterion_reasoning": {
+                  "next_step_interest": "Technically feasible integrations and a relevant CTO are shown, but no live-product evidence, API reliability, security, data-model, or customer-validation metrics support defensibility."
+                },
+                "slide_references": [
+                  {
+                    "reason": "Architecture maps connectors, Azure storage/Synapse, Power BI and exports, but offers no evidence of implementation or scalability.",
+                    "slide_number": "5"
+                  },
+                  {
+                    "reason": "Team slide shows a CTO with big-data architecture and engineering experience, supporting baseline execution credibility.",
+                    "slide_number": "13"
+                  }
+                ],
+                "repaired_json": false,
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fresh_judge_check": {
+      "passed": true,
+      "repeated_judge_ids": []
+    }
+  }
+}

@@ -1,0 +1,770 @@
+Don’t Gamble
+Your Future Away!
+前途窩，點可以估估下？
+EDVise惟思教育科技
+Our Big Data Enabled Platform
+for High-Schoolers
+Cole
+Niki
+Carson
+Hin
+Maverick
+
+At
+We make life decisions easy for
+students through Big Data.
+We target secondary schools and their students to enable
+them to maximize return from career counselling sessions.
+
+65,000+
+F.6 students
+(HKDSE, IB, A-Levels)
+Source: HKEAA
+Every single year, there are...
+500+
+Secondary School
+(Local and International Schools)
+Source: Education Bureau
+
+80%
+Are uncertain for
+their career path
+Source: SCMP
+8%
+receive sufficient
+career guidance
+Source: Education Bureau,
+EDViseResearch
+while...
+Students want guidance. But there is NONE.
+
+Students wants guidance. But there is none.
+80%
+Are uncertainfor
+their career path
+Source: SCMP
+8%
+receive sufficient
+career guidance
+Source: Education Bureau,
+EDViseResearch
+while...
+Teachers want it to be
+easyand tailored.
+Students want it to be
+directand accurate.
+HOW?
+
+EDVisePlatform
+Users’ input
+6
+Ability
+Interests
+Proprietary EDViseQuiz to test...
+DSE Score
+Platform’s output
+University programmerecommendation
+& selection strategies
+%
+Probability of
+entrance
+Degree of fitness
+Tailored user feedback report
+Why We are Different
+
+7
+Core Student Abilitytest
+Student’s Interest Exploration AIGetting your Tailored Report
+123
+To understand the ability of the student in 5
+key HKDSE categories
+To understand the interests and
+preferences the student value
+Interconnected holistic overview of overall
+capabilities & recommendations
+D
+esign
+Technology
+Student’s Point
+Of View
+LLM
+LLM
+SR
+SR
+In progress
+Pending resources
+Tech
+Large Language Modelpowered quizbank
+Computerized adaptive testing algorithm
+Proprietary weighted matrix projection
+Semantic Retrievalfrom database
+Embedding of programmesinformation
+Vectorization of student’s interest profile
+ML
+ML
+Machine learningpowered recommendation
+Comprehensive data-based clustering
+Collaborative Filtering & Matrix Factorization
+In progress
+Students benefit from LLM and Machine Learning rooted tech...
+
+Direct students to supporting test to
+move forward advise to next step
+Quickly understand needs of different
+types of students by chatting with
+Eddy
+Overview byalgorithm test results of students to
+cater to special needs and features of school
+identified
+D
+esign
+8
+Direct students to specific tests
+Kickstart with AI Counsellor Eddy
+Start from Student’s Reports
+3
+2
+1
+Retrieval-Augmented Generation
+Enhanced LLM with accurate & up-to-date
+data & information
+Anomaly Detection with advanced
+algorithm to do clustering
+Big data aggregation
+Big data analytics to compare with benchmark data to
+identify common issues across school
+Technology
+Teacher’s Point
+Of View
+... while Teachers can fast-trackthe student career counselling process.
+Pending resources
+Refining
+Pending resources
+RAG
+RAG
+AD
+AD
+Big Data
+BigData
+
+Stand-alone Interest
+exploration AI Chatbot
+Lite Ability test
+Last 2 years’ standard
+database
+Integrated  coach with
+Test  results
+Full access to all subject-
+specific tests
+Tailored database based
+on:
+School offerings & Past
+university  graduates
+9
+Our 2-tier pricing
+strategy
+$150,000/
+year
+10K+
+Total
+students
+2028 Goal
+35+
+System
+Installed
+$60 /
+month OR
+$600/
+year
+(2 Free Months)
+30%
+Of the
+HKDSE
+market
+$7.05 Mn /
+year
+Source: Education  Bureau, HKEAA. Assuming 30% of the  students  are annually  subscribed.
+We adopt a freemium approach with subscription pricing model, aiming to
+help 10K+ students and install our database in 35+ schools in HK by 2028
+
+10
+Buyer Decision Factors
+Personalized
+Comprehensiveness
+Convenience & Speed
+Advice Reasoning Clarity
+Services Provided
+Local admission support
+Interest & Ability Testing
+Majors & Elective Advice
+Overseas Support
+Not favourableFavourable
+EDVise
+*
+Traditional
+EduTrack
+Uni-D
+DSE升學易
+Source: Company  Website, EDViseAnalysis            *: Planned timeline   by  2028.
+We provide personalized, comprehensive, & clear adviceto students.
+
+z
+11
+聯招模擬選科
+2025
+9
+70+
+Pro bono JUPAS
+Consultation
+500+
+PlatformUsers
+2,200+
+Usages of
+JUPASelect
+Retail B2C
+Social Media Promotion
+Collab with Student KOLs &
+Campus Ambassadors
+Education Fair Promotion
+Public Exposure in Overseas
+University Education Fairs
+2026
+1
+2,000+
+Likes
+3,000+
+Reposts
+327,000+
+Views
+OpenJUPAS
+聯招公開數據
+Schools B2B
+Free Trial Database
+Pilot Programmeto test-base our
+existing school workflow
+Workshop & Webinars
+To expand school based network &
+collect user feedback
+Our recent achievements
+Our marketing is pinpoint-targetedto local students and teachers.
+Route-to-Market
+
+We are the team of
+Withdata,wemakelifedecisionseasy.
+WeareateamoflocalDSEgraduatesonamissionto
+providetimelysupporttoDSEstudents.Leveragingour
+extensivenetworkoflocalandGBAsecondaryschools,
+weprovidestudentswithguidancethatisbothculturally
+relevantandacademicallygrounded.
+12
+Niki
+Chief Executive Officer
+HKU Arts & Tech, Marketing & Science Entrepreneurship
+Implementation, Fund Sourcing & Coordination
+Finalist at Local Tech & Web3 Case Competitions
+JUPAS Consultation Service Provider
+Cole
+Chief TechnologyOfficer HKU Arts & Tech
+System Engineering & Platform Designing
+Finalist at Local Social Impact Case Competition
+Student Ambassador for HKU Admissions Office
+Carson
+Chief Operations Officer
+HKU Quantitative Finance & Entrepreneurship
+Product design, Data & Algorithms
+Finalist at Local Tech & Web3 Case Competitions
+Oversea study experience at Singapore & Japan
+Hin
+Chief Research OfficerHKU Psychology & Neuroscience
+Product Design & Educational Backbone Research
+Undergraduate Research Fellow at HKU N-CAM Lab
+Laidlaw Scholar in Gamified Education
+Dr. Kal Ng
+Professor Advisor
+HKU Arts
+Chief Strategy Officer HKU Finance & Law
+Strategy, Objectives & Pitching
+Managing Director atEurekaConsultingGroup
+Champions at Overseas & Local Case Competitions
+Maverick
+
+-15.0%
+-10.0%
+-5.0%
+0.0%
+5.0%
+10.0%
+15.0%
+0
+10,000
+20,000
+30,000
+40,000
+50,000
+60,000
+70,000
+80,000
+90,000
+2014201520162017201820192020202120222023202420252026202720282029
+Private candidatesDay School candidatesEvening School candidatesYoY (%)Linear (YoY (%))
+13
+Source: HKEAA, EDViseAnalysis
+Appendix
+Number of students taking HKDSE to rebounce to 2014 level by 2030, intensifying
+the competition of JUPAS Admission
+
+14
+Standardized
+Pricey
+Value
+Backlog
+Tailored
+Boutique
+•Case-by-case
+consultation
+•English training classes
+•University collaborated
+education
+•DSE Score based
+university advice
+•University programme
+comparison
+Free
+$200,000 / year
+Free
+Free
+with paid consultation
+$120,000 / year
+$98,000 / year
+$60 / month
+Students
+$15,000 / year
+School
+•DSE Score based
+university advice
+•University programme
+comparison
+•Ability & Interest Test
+•Enabling career
+counsellors for case-by-
+case consultation
+Remarks  for  Price: Per UniD-D’s website,  premium services such as writing  and interview  skill assessments are charged with an undisclosed fee. For EF, assuming  the  students  take  the  University  Into  Foundation  course,  fully  virtual,  which  charges  around  NTD$600,000 (HKD$147,2 05) for 9 months;
+For Linkedu,  assume  average  students  needs  15 one-on-one  consultation  session  (each  HKD$8,000) a year;  For Crimson,  assume  the  student  takes  the  foundation  package,  which  charges  around  NTD$400,000 (~HKD$98,000).
+Affordable
+Personalized
+Our goal is to provide personalizedservices while keeping our pricing model
+affordable, and this is why students and teachers love us.
+Appendix
+
+Test Results and AnalyticsTest Structure and ScoringAlgorithmTheories, Logic and Design
+We selected a few abilities from the theory of
+intelligence by Thurstone(1938) and adjusted
+some of them to fit HKDSE curriculum. We set 6
+criteria, each with an absolute standard from level
+0 to 5. Eachsubject was then evaluated and
+transformed into a 6-dimension model.
+•Ability to manipulate
+numbers
+Numerical
+(N)
+Reasoning
+•Ability to make logical
+deduction
+Logical (L)
+Reasoning
+•Ability to manipulate
+graphs
+Graphical
+(G)
+Reasoning
+•Ability to manipulate
+texts
+Verbal (V)
+Reasoning
+•Ability to memorize
+information
+Memory (M)
+•Ability to adaptand
+create
+Creativity
+(C)
+The test is designed to estimate the extent of
+Cara's aptitudeand potentialin each criterion.
+The test result is then compared with our model of
+all subjects to obtain the fitting rates for making
+recommendations.
+The test consists of a series of questions in the
+same format, different levels. A computerized
+adaptive testing (CAT)algorithm is designedto
+select a fitting question from a question base to
+optimize the test process. The flowchart briefly
+demonstrate the CAT for 1 dimension X.
+Participant default score for any dimension S
+X
+= 1.5
+Each question assigned a base score S
+Q
+∈[1.5, 4]
+Each answer assigned a bonus score S
+A
+∈[0, 1.2]
+Always Find a question Q with biggest S
+Q
+but S
+Q
+≤S
+X
+S
+Q
++ S
+A
+≥S
+X
+?
+S
+X
+= S
+Q
++ S
+A
+Fail Count = 0
+Participant final score S
+X
+Fail Count == 1 ?
+Fail Count = 1
+End process and
+finalize S
+X
+Note that in actual practice, we test all 6
+dimensions and will get [S
+N
+, S
+L
+, S
+G
+, S
+V
+, S
+M
+, S
+C
+].
+Yes
+No
+Yes
+No
+After obtaining the testscore of participant for all 6
+dimensions, we will compare this dataset with the
+model of every elective subjects. All subject
+models and standards listed next page.
+Participant input an
+answer A
+Gap in a single dimension X between subject
+Y’s requirement and tested level:
+ε
+X
+= max(0, S
+X,Y
+-S
+X
+)
+Fitting rate for any subject Y:
+휌
+Y
+= (100 -5Σ[ε
+X
+2
+])%
+# Example
+Your Result:
+[5, 4, 3, 2, 3, 4]
+Requirement  of Physics:
+[4, 5, 5, 2, 2, 3]
+휌
+Physics
+= 100% -5(1
+2
++2
+2
+)% =
+75%
+0
+1
+2
+3
+4
+5
+Numerical
+Reasoning
+Logical
+Reasoning
+Graphical
+Reasoning
+Verbal Reasoning
+Memory
+Creativity
+Your Result
+Physics
+15
+Our tests utilizes a Computerized Adaptive Testing (CAT) algorithmto match
+students with respective requirements of university programmes
+Appendix
+
+MERN Stack Website &
+Database
+Data Structure
+Optimization
+Vectorization of
+course data by
+Embedding
+Data Analysis
+Breakthrough
+LoRAfine-tuning &
+RAG LLM
+AI-Powered Quick
+Consultation
+Personality and
+Interest test logic
+pipeline
+Personality and Interest
+Factoring
+DSE score
+calculation and
+Ability vetting
+Skill and DSE Result
+Factoring
+Requirements
+Achievements
+We have achieved 5 major technical advancements currently across our entire
+service chain
+Appendix
+
+React
+Website Rendering
+User Questionnaire
+User Chatbot Dialogue
+User Profile Page
+Express
+Server Hosting
+API Routing
+Database Handling
+Node.js
+Runtime Handling
+Input Processing
+Data Management
+Libraries
+Classification Algorithm
+Llama API
+Mongoose
+MongoDB
+User Account
+School Account
+Research Data
+Quantitative and Qualitative
+MERN Stack
+We will utilize the large language model (LLM)of
+Llama to provide qualitative analyses, in addition to
+systematic quantitative metrics.
+We cater to each Cara as a unique individual.
+Development with the MERN Stack framework
+allows for simple cross-platform deployment.
+Githubto Render.com
+Our prototype​ is being developed on a Github
+repository, which can be rapidly deployedon
+Render's server-hosting service. Migration to other
+services will also be considered once we scale up
+our services for commercial usage.
+Scalability & Dynamic Content
+Our systemwill be built on scalable frameworks
+which allows our services to grow with our user
+base. Being a web service means that we can be
+accessed by students and teachers from all
+locations, from campus to their homes.
+Our content can also be customized based on
+user profilesstored on our database, allowing for
+dynamic accessto information.
+Mongoose and MongoDB
+Non-relational databasefor flexible data types.
+17
+Our System Architecture relies mainly on the MERN Stack & LLM modelling to
+allow scalability
+Appendix
+
+18
+Research
+Pipeline
+ML-Driven Pattern
+Discovery
+Expert Algorithm
+Optimization
+Data-Informed
+Personalization
+Our R&D currently focuses on validatinghow our proprietary ability & interest
+assessment effectively tests students’ characteristics
+Appendix
+
+Llama AI
+Best balance
+between speed and
+output quality
+86% of 500 surveyed students claim:
+AI counsellor clarified admission
+requirements better than traditional FAQ
+pages
+19
+Picturing HKDSE Competencies: An
+Exploratory Factor Analysis Of Skillsets
+Underlying Examination Performance
+Across HKDSE Subjects
+Hin
+An Novel LLM For Hong Kong
+Careers Counselling: Contextualizing
+Ability And Interest In Accessible AI
+Careers Consultation
+Hin
+Current Research: AI use case in career counselling
+Evidence based development for
+student welfare
+First to contextualize research to
+HKDSE
+Our Future Own Research: Finding Evidence for our Algorithm Development
+We are developing our current LLM Application in Career Coaching with the following
+research, while also conducting our own research in the future to support our framework
+Appendix
+
+20
+2026 Q32026 Q42027 1H2027 2H2028 1H2028 2H2029 & Beyond
+UX/UIDesign: Interactive App Prototype
+Integration Requirement:SIT / UAT
+Platform Enhancement & Feedback: Loop and Iteration
+Development: Ability & Interest test Development
+May 2027 –Test Launch
+DataCollection: JUPAS Results & Elective matching for refining
+LLM
+R&D: Ability & Interest Test Research
+2026 Q2
+–Pilot Testing
+–Evaluation
+Marketing:OpenJUPAS
+Marketing:DSE Support & Consultation
+May 2028: Full Launch
+Quality Assurance: Regular user simulation tests
+Data Collection:
+JUPAS Results Collection
+Platform Design
+Test Framework
+Developing
+Marketing &
+Data
+We aim to roll out the core ability & interest test by July 2026 and focus on data refinement for our LLM this year.
+Marketing:OpenJUPAS
+Data Collection:
+JUPAS Results Collection
+Overseas: Tailoring Database for
+Overseas Universities
+We aim to launch HKDSE Local by May 2028 and HKDSE Global by May 2030
+Appendix
+
+-10.0
+-11.8
+4.0
+11.2
+13.3
+-41.3
+-45.9
+10.9
+28.4
+30.5
+Estimated  Net Profit,  26E –30E (in HK’000)
+2026E
+2027E
+2028E2029E
+2030E
+R&D
+Test
+Scale
+Student  Customers
+School Customers
+21
+Breakeven
+target
+60%
+27%
+13%
+AI Model (Azure)
+AI Model (Storage)
+Hardware &
+Miscellaneous
+$30.8K
+2026E
+System  CostBusiness  Cost
+34%
+19%
+3%
+29%
+15%
+Marketing  and
+Partnership
+Salaries & Training
+Coaching
+Cost
+R&D
+Miscellaneous
+$145.6K
+2026E
+KPIs by 2030E
+5%
+Net Profit Margin
+19K+
+Students served
+537K+
+messages with
+Chatbot
+145.6
+242.7
+284.5
+425.0
+617.5
+1715.4
+30.9
+53.4
+62.8
+95.5
+140.3
+382.9
+0
+500
+1000
+1500
+2000
+2500
+2026E2027E2028E2029E2030ETotal
+Estimated  Operational  Cost, 26E –30E (in HK’000)
+System
+Cost
+Business
+Cost
+Total
+2098.3
+We require HKD1Mfunding input to operate before breakeven and we envision to achieve 5% NPM and serve 19K+
+students by 2030
+Appendix
+
+Projected Income Statement
+Detailed Operational Cost Breakdown
+Key Assumptions
+Reference  growth  rate  of  revenue
+Global personal & professional coaching market CAGR = 6.7%
+Source:Bodly
+CaseStudyonExpensesProjection(KeyFacts)
+High School
+Online Tutoring
+758%
+Business Cost –R&D
+Cost Ratio
+Test  Prep tutoring
+34.1%
+Marketing expenses
+22
+Our Key Financial Assumptions
+Appendix

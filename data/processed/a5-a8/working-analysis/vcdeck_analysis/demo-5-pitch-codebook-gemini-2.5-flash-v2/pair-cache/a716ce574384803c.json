@@ -1,0 +1,168 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36075,
+  "pair_key": "a716ce574384803c",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a problem section, so A8 did not add one."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a solution section, so A8 did not add one."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a customer section, so A8 did not add one."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a market section, so A8 did not add one."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a competition section, so A8 did not add one."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a business model section, so A8 did not add one."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a traction section, so A8 did not add one."
+      },
+      "financials_section_added": {
+        "answer": 0,
+        "justification": "A5 already included a financials_ask section, so A8 did not add one."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 reframes the problem by adding 'painful for kids' and emphasizing the gap in immersive, communicative learning."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 clarifies the solution as pursuing both 1-on-1 and group class models, a material change from A5 implying a pivot."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds more detailed customer preferences, including 'game-based classes,' 'passionate topics,' and kids' role in decision-making."
+      },
+      "market_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 expands the market scope from Thailand to include Indonesia and CLMV, providing a broader TAM range."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds specific online self-learning apps and 1-on-1 platforms, and reframes Edsy's goal to 'create a new category'."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 provides specific pricing and revenue share for both models, and details GTM channels, which A5 lacked."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds new metrics like WoW sales growth, heavy users, and school partners, while removing LTV/CAC and conversion."
+      },
+      "team_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds advisors and generalizes some team roles, providing a more complete picture of the leadership and support."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "A5 already included pilot results and market insights. A8 reiterates satisfaction but doesn't add new types of evidence."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds new quantitative data including WoW sales growth, heavy users, school partners, specific pricing, and revenue share."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "A5 already listed competitors and made a cost comparison. A8 updates competitors but doesn't add a new comparison format."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value of democratizing quality English learning via immersive models remains consistent. The strategic approach evolved, but the fundamental benefit is similar."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 specifies 'G1-9 students in affluent and established middle-class segments' and details parent/kid preferences."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8 explicitly adds GTM channels like Facebook ads, influencers, referrals, and free trials for schools, which A5 lacked."
+      },
+      "visual_design_overhauled": {
+        "answer": 1,
+        "justification": "A8 shows a significant shift from 8 visual-heavy pages to 5, and 7 text-heavy to 14, indicating a design change."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 1,
+        "justification": "A8 has 32 photos compared to A5's 30, indicating an addition of photos."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "Insufficient information in the summaries to determine if slide order was reorganized beyond simple additions/deletions."
+      },
+      "cover_slide_redesigned": {
+        "answer": 0,
+        "justification": "Insufficient information in the summaries to determine if the cover slide was redesigned."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "Insufficient information in the summaries to determine if bullet formatting changed without content changes."
+      },
+      "a5_slide_count": {
+        "answer": 15,
+        "justification": "A5 deck has 15 pages as per the input data."
+      },
+      "a8_slide_count": {
+        "answer": 20,
+        "justification": "A8 deck has 20 pages as per the input data."
+      },
+      "slides_added_net": {
+        "answer": 5,
+        "justification": "A8 has 20 slides, and A5 has 15 slides, resulting in a net addition of 5 slides."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 10,
+        "justification": "Most sections were substantially revised or expanded, and new GTM/financial details were added, likely spanning many slides."
+      },
+      "overall_change_magnitude": {
+        "answer": 4,
+        "justification": "Most sections were substantially revised, new quantitative data, GTM added, market expanded, and business model detailed."
+      },
+      "substantive_change_magnitude": {
+        "answer": 4,
+        "justification": "The business model, market scope, GTM, and detailed customer insights represent significant strategic and content evolution."
+      },
+      "surface_change_magnitude": {
+        "answer": 3,
+        "justification": "The shift in visual/text heavy pages and photo count suggests a noticeable, but not complete, visual overhaul."
+      },
+      "change_summary": {
+        "answer": "Edsy's A8 deck substantially revised most sections, detailing the business model with pricing, expanding market scope to SE Asia, and adding GTM strategy. It clarified the solution as complementary 1-on-1 and group classes, and updated traction metrics.",
+        "justification": "Summary of key changes across sections."
+      }
+    },
+    "overall_change_summary": "The Edsy pitch deck underwent substantial revisions from A5 to A8, reflecting an evolution in strategy and increased detail. Most core sections, including Problem, Solution, Customer, Market, Business Model, Traction, and Team, were materially updated. A8 clarified the solution as pursuing both 1-on-1 and group class models, expanded the market scope to Southeast Asia, and introduced specific pricing and go-to-market strategies. New quantitative data points were added, and the deck shifted towards a more text-heavy visual presentation.",
+    "section_change_summaries": {
+      "problem": "Revised to emphasize the pain for kids and the gap in immersive learning, beyond just affordability/effectiveness.",
+      "solution": "Clarified to pursue both 1-on-1 and group class models, rather than implying a full pivot to group classes.",
+      "customer": "More detailed customer preferences were added, including kids' role in decision-making and specific class attributes.",
+      "market": "Expanded the TAM scope from Thailand to include Indonesia and CLMV, providing a broader market estimate range.",
+      "business_model": "Detailed specific pricing and revenue share for both 1-on-1 and group class models, and added GTM channels.",
+      "traction": "Updated with new metrics like WoW sales growth, heavy users, and school partners, while removing LTV/CAC.",
+      "competition": "Added specific online self-learning and 1-on-1 platforms, and reframed Edsy's goal to create a new category.",
+      "team": "Added advisors and generalized some team roles, providing a more complete picture of the leadership and support.",
+      "financials_ask": "A8 added specific next steps for fundraising and expansion, which was absent in A5's summary."
+    },
+    "visual_change_summary": "A8 shows a shift in visual design, moving from a more balanced visual/text approach to a significantly more text-heavy presentation. The number of photos slightly increased, but visual-heavy pages decreased.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:33:43.525Z"
+}

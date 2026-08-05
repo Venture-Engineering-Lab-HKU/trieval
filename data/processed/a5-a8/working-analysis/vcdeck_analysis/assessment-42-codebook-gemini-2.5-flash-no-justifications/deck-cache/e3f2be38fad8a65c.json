@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 50079,
+  "deck": {
+    "key": "e3f2be38fad8a65c",
+    "cohort": "2",
+    "team_id": "48",
+    "team_name": "InDistinct",
+    "version": "A8",
+    "file_title": "Team InDistinct-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_indistinct-cohort_2-_a8_1-oabvlwhdvxcp5hqxacbpmtxbbw8dw6l.pdf",
+    "page_count": "41",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "InDistinct",
+    "version": "A8",
+    "page_count_observed": 41,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1700,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "InDistinct offers an AI-powered automatic customer onboarding (eKYC) solution for digital transformation, addressing issues like identity fraud and inefficient manual verification processes. Their solution aims to reduce verification time from days to minutes, improve accuracy to 98%, and save up to 90% on costs through features like automatic ID capture, AI & OCR, liveness detection, and face verification. The company targets regulated businesses, startups needing eKYC, and document management sectors, with a market size estimated at over 500 million baht. InDistinct has a clear business plan, including SDK releases and ETDA certification, and has demonstrated traction through workshops, awards, and partnerships with various organizations.",
+    "section_summaries": {
+      "problem": "Traditional customer onboarding and KYC processes are prone to fraud, inefficiency, and high costs, as highlighted by news of identity theft and the government's move to digital verification. Manual processes are time-consuming and error-prone, leading to significant financial and operational burdens for businesses.",
+      "solution": "InDistinct provides an AI-driven eKYC solution that automates ID capture, uses AI and OCR for identity document processing, performs liveness detection, and conducts face verification. This solution aims to reduce verification time from 7 days to 15 minutes, increase accuracy from 40% to 98%, and cut costs by 90% (from 500 to 50 ฿ per verification).",
+      "customer": "The target groups for InDistinct's Digital ID eKYC solution include businesses under regulation (e.g., BOT, SEC, AMLO, OIC), enterprises and startups requiring eKYC for operations (e.g., membership, crypto trading), and various document management sectors (e.g., recruitment, accounting, insurance claims).",
+      "market": "The digital onboarding market size for EKYC and digital transformation is estimated at over 500 million baht, with the first business adopters representing 100 million baht, and InDistinct's first-year market sharing projected at 5 million baht. The solution is positioned for early majority adoption in regulated industries like cryptocurrency, investment, insurance, health tech, and digital government.",
+      "business_model": "InDistinct's revenue model is based on a multi-AI combination model, generating revenue streams through subscription fees (scaled by transaction), usage fees (per transaction), license fees (per OS per app ID per year), and turnkey solutions (white-label eKYC templates).",
+      "traction": "InDistinct has demonstrated traction through participation in Digital ID workshops with ETDA, winning the Huawei Cloud Thailand Contest 2020 with their Digital ID Solution, and being a finalist in the MEID Hackathon. They also list trusted partners and customers including MULA, Roche, DGA, and Rajavithi Hospital. Their business plan includes SDK releases for Major Cineplex, banks, and partners, and ETDA service provider certification.",
+      "competition": "InDistinct positions itself as an affordable startup offering Image Quality AI, OCR, Face Recognition, and Document AI Reader services. Competitors like Appman (famous, mid-range) offer OCR, Insurance System, Face Recognition, AI, while BNG (fair, expensive) and Skyict (fair, mid-range) primarily offer Face Service API and OCR Service API.",
+      "team": "The team consists of four members: Satheanpong Jeungudomporn (10 years experience in innovation, presale, consultant, UX/UI, AI, Mobile, Web, Financial, Banking, Insurance, Investment, Digital ID, EKYC, Digital Service, Paperless), Verachad Wongsawangtham (10 years experience FullStack Mobile, Agoda, Fastwork), Thanapon Noraset (PhD AI and Machine learning from North Western), and Thrid Muangplub (UX/UI Designer for Health, Agricultural, HRM, Loan application, eKYC).",
+      "financials_ask": "The deck presents digital onboarding cost comparisons, showing that InDistinct's current solution offers significantly lower average onboarding costs (5-50 THB per person) and faster onboarding times (5-15 min) compared to Bank & NDID solutions (250-500 THB per person, 5 min - 7 days). It also outlines initial investment and maintenance service agreement costs for both. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 40,
+      "photo_count": 34,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 5,
+      "infographic_count": 6,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 37,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous app and web screenshots demonstrating the eKYC solution and its various applications, including visitor management, employee tracking, and loan applications. It includes photos of ID cards, crime scene evidence to illustrate the problem, and team headshots. Key visuals include an adoption curve, a competitor matrix, and several infographics detailing solution benefits, target groups, market size, and service offerings. Data tables compare costs and competitor features.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on page 19 were not counted as photos. Market size visual on page 20 was counted as both a chart and an infographic due to its combined nature. The background pattern on most pages was not counted as a decorative photo as it's a subtle texture."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:27:53.908Z"
+}

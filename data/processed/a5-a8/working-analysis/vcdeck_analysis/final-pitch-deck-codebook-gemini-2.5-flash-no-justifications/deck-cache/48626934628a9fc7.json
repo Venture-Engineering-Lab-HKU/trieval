@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30341,
+  "deck": {
+    "key": "48626934628a9fc7",
+    "cohort": "4",
+    "team_id": "40",
+    "team_name": "PolarBear100X",
+    "version": "A8",
+    "file_title": "A8_040_PolarBear100X_102923.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_040_polarbear100x_102923_1x82frzeplbklf1z641gisf2q7l-ncamd.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PolarBear100X",
+    "version": "A8",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 5500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PolarBear100X presents AutoCopyX, a Social ROBO Investing Network, and BlockFundX, an advanced platform linked by blockchain technology. The platform addresses pain points like managing multiple assets, interoperability, and access to professional strategies by offering a unified, secure, and transparent solution for diversified investment portfolios. It targets individual investors, financial firms, and hedge funds, leveraging a B2C2B revenue model with subscriptions, commissions, and blockchain fees. The go-to-market strategy focuses on awareness, early adoption, growth, and monetization, supported by a multi-stage fundraising plan and a diverse team in finance, engineering, and business.",
+    "section_summaries": {
+      "problem": "Investors face challenges managing multiple asset classes, lack interoperability between trading platforms, have limited access to professional strategies, experience inefficiency in trade execution, and are concerned about transparency and security. Detailed insights from surveys and reports confirm these pain points, affecting a significant percentage of investors and financial firms.",
+      "solution": "The solution is a unified platform combining the Social ROBO Investing Network (AutoCopyX) and BlockFundX. AutoCopyX enables seamless trade copying across Metatrader4 (FX) and Metatrader5 (Futures) brokers. BlockFundX utilizes blockchain, Web3.0 Dapps, and cloud technology to integrate investment strategies, offering automated trading, robo-advisors, and real-time BUSD rewards, ensuring transparency and security.",
+      "customer": "Primary target customers are individual investors, financial firms, and hedge funds seeking portfolio diversification across Forex, Futures, Stocks, and Cryptocurrencies. Secondary customers include licensed Forex brokers. The beachhead market focuses on individual retail Forex traders, small to mid-sized hedge funds, and crypto enthusiasts, reached through online channels, partnerships, and community building.",
+      "market": "The total addressable market is estimated at over $100 trillion, encompassing Forex ($6.6T/day), Stock ($95T), Futures ($30T), and Cryptocurrency ($2T) markets. Market trends show a shift towards automation, blockchain adoption, and growing individual participation. A market segmentation table breaks down TAM, SAM, and SOM across various customer types and geographical regions, totaling $2.55 billion TAM.",
+      "business_model": "The B2C2B revenue model is diversified, including subscription fees (basic/premium), trading commissions on successful trades, licensing to financial firms (white-labeling, API access), blockchain transaction fees, affiliate partnerships, data monetization, Asset Under Management (AUM) fees, advertising/sponsorships, and in-platform purchases.",
+      "traction": "The Go-to-Market (GTM) strategy is phased: Phase 1 (Awareness and Education) uses content, social media, and PR. Phase 2 (Early Adoption) employs limited-time offers, referral programs, and beta testing. Phase 3 (Growth and Expansion) focuses on partnerships, targeted marketing, and community engagement. Phase 4 (Monetization and Scaling) introduces subscription models, in-app purchases, and global expansion. Phase 5 (Sustain and Innovate) involves regular updates, retention programs, and R&D.",
+      "competition": "Current solutions for managing multiple assets (Robo-advisors), interoperability (multi-asset platforms), professional strategies (newsletters, courses), trade execution (HFT, algorithmic trading), and security (wallets, 2FA) are described as partially effective, limited, or out of reach for individual investors. The platform differentiates by offering a unified, broker-agnostic solution with advanced automated strategies, efficiency, and blockchain-integrated transparency.",
+      "team": "The team comprises Dr. Maytinee T. (CMO, specialist in start-up innovation, marketing, cybersecurity), Kittinu M. (CEO, PhD candidate, M.Eng, financial technology/AlgoQuant trading), Phume Ng (CTO, Master of Mathematics, Statistics, AI/ML, Blockchain), Dr. Ronnakorn V. (COO, PhD in Innovation Management, ecosystem builder, incubator, strategic advisor), and Kiam A. (Advisor, MBA, CCO, specialist in financial & commercial practice, corporate governance).",
+      "financials_ask": "The fundraising strategy is multi-stage: Seed Funding (3M USD) for product development and initial marketing (Angel Investors, Startup Grants). Series A (30M USD) for scaling team, marketing, and customer acquisition (Venture Capital, Strategic Partners). Series B and Beyond for market expansion, profitability, and new features (Institutional Investors). An ICO/Token Sale is considered for blockchain-specific developments. Exit strategies include Mergers and Acquisitions or an IPO."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 5,
+      "decorative_photo_count": 17,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 11
+    },
+    "visual_evidence_summary": "The deck features screenshots of the AutoCopyX and BlockFundX platforms on both laptop and mobile interfaces, demonstrating the product's functionality. A detailed diagram illustrates the BlockFundX ecosystem, showing its integration of AI-Robots, Robo Advisors, and blockchain technology. The team page includes professional headshots of key personnel, organized around a central \"Perfect Startup Team\" diagram.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The gold coin/chip appearing on every page is counted as a decorative photo. The product screenshots on pages 2 and 3 are counted as 4 individual screenshots (laptop and phone for each product)."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:21:56.966Z"
+}

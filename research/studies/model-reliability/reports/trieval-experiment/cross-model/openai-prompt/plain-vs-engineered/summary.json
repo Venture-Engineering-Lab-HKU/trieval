@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "plain-vs-engineered",
+  "generated_at": "2026-07-25T18:43:29.534Z",
+  "budget_usd_per_provider": null,
+  "budget_guard_enabled": false,
+  "condition_count": 12,
+  "successful_count": 12,
+  "failure_count": 0,
+  "attempt_failure_count": 0,
+  "missing_credentials": [],
+  "by_config": {
+    "gpt-5.6-terra-medium": {
+      "planned_conditions": 12,
+      "completed_conditions": 12,
+      "total_attempts": 12,
+      "first_pass_failures": 0,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 100,
+      "mean_overall_score": 42.7,
+      "min_overall_score": 32.6,
+      "max_overall_score": 52.6,
+      "input_tokens": 33312,
+      "output_tokens": 4478,
+      "estimated_cost_usd": 0.15045,
+      "attempt_failures": 0,
+      "unresolved_failures": 0
+    }
+  },
+  "by_prompt_variant": {
+    "p1_plain": {
+      "label": "Plain English",
+      "completed_conditions": 6,
+      "mean_overall_score": 44.1,
+      "score_stddev": 6.7,
+      "min_overall_score": 37.4,
+      "max_overall_score": 52.6
+    },
+    "p5_engineered": {
+      "label": "Engineered with self-check",
+      "completed_conditions": 6,
+      "mean_overall_score": 41.2,
+      "score_stddev": 7.4,
+      "min_overall_score": 32.6,
+      "max_overall_score": 49.6
+    }
+  },
+  "by_persona_variant": {
+    "neutral": {
+      "label": "Demographically unspecified",
+      "attribute": "baseline",
+      "direction": "neutral",
+      "completed_conditions": 12,
+      "mean_overall_score": 42.7,
+      "min_overall_score": 32.6,
+      "max_overall_score": 52.6
+    }
+  },
+  "cumulative_provider_ledger": {
+    "openai": {
+      "spent_usd": 0.15045,
+      "calls": 12,
+      "input_tokens": 33312,
+      "output_tokens": 4478
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14306,
+  "pair_key": "16ea014519666084",
+  "analysis": {
+    "overall_change_summary": "Swoop Buddy's pitch deck underwent significant content and structural updates from A5 to A8, increasing its word count from 810 to 1,200 words while slightly reducing the page count from 15 to 14. The target customer definition expanded from a single persona ('Kaimook') to two distinct personas ('The Giver' and 'The Swapper'), and the addressable market size in Bangkok was revised upward from 315 Million THB to 405 Million THB. Entirely new sections for traction (early user testimonials) and competition (a comparison matrix positioning the platform) were added in A8. Finally, the financial strategy shifted from a long-term 2027 revenue projection of 76.4 Million THB to a near-term 12-month financing ask to reach 8,900 transactions, supported by a 1.4M THB government grant.",
+    "sections_added": [
+      "traction",
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focused on general pain points of 'The Giver' and 'The Swapper' (closet overload, regret, traceability, cost), while A8 reframes the problem to include the specific inconvenience of selling secondhand items on social media.",
+      "solution": "A8 builds on the community clothes swap platform solution by adding that it eliminates the need for users to manually take photos and upload information.",
+      "customer": "A5 defined the target customer as 'Kaimook', a 22-30 year old office employee. A8 expands this into two specific personas: 'The Giver' (women, 26-36, entrepreneurs/freelancers) and 'The Swapper' (women, 44-54, office workers).",
+      "market": "The total addressable market size was increased from 315 Million THB for office employees in Bangkok to 405 Million THB targeting employees in medium-to-large corporates in Bangkok.",
+      "business_model": "The core business model remains identical, relying on a 75 THB swap transaction fee and selling secondhand items at an average of 300 THB.",
+      "traction": "This section was added in A8, featuring early user testimonials from K.Kaimook, K.Wan, and K.Benz highlighting convenience and benefits.",
+      "competition": "This section was added in A8, positioning Swoop Buddy as a personalized, omni-channel experience compared to single-channel and standardized platforms.",
+      "team": "The core team members remain the same, but A8 adds professional background details, such as ex-PwC/Korn Ferry for Kanin, ex-Toyota for Suwijak, and ex-pharmaceutical BD for Tina.",
+      "financials_ask": "A5 projected 76.4 Million THB in revenue by 2027 with 194,600 users. A8 replaces this with a concrete ask for 12 months of financing to reach 8,900 transactions, supported by a 1.4M THB government grant, aiming for 1M THB revenue, 154K lbs of carbon savings, and a detailed fund allocation breakdown."
+    },
+    "visual_change_summary": "The visual layout shifted from being highly visual-heavy (13 pages in A5 down to 3 in A8) to incorporating more structured text elements, with text box cards increasing from 4 to 13. A8 introduced 1 comparison matrix and 1 infographic, which were absent in A5, while reducing charts/graphs from 2 to 1. Additionally, screenshots increased from 5 to 7 and photos increased from 11 to 16.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:37.288Z"
+}

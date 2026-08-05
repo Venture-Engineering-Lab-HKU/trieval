@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "tinker": {
+      "spent_usd": 0.162575,
+      "calls": 12,
+      "input_tokens": 34086,
+      "output_tokens": 21118
+    }
+  },
+  "updated_at": "2026-07-25T18:58:09.182Z"
+}

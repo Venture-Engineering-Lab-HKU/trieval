@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14514,
+  "pair_key": "78431539d5bda6e1",
+  "analysis": {
+    "overall_change_summary": "BACCOM's pitch deck underwent a significant strategic refinement between A5 and A8, shifting from a broad multi-audience approach to a highly targeted niche. In A5, the platform targeted international students, expats, and domestic relocators, whereas A8 narrows its focus exclusively to international students, specifically starting with Thai students. The business model evolved from a general four-step framework to a concrete pricing structure with specific service fees. Traction metrics improved from over 100 students placed to 324 clients served. Furthermore, A8 introduces a competitive positioning analysis and a formal fundraising ask of £50K, both of which were entirely absent in the A5 deck. The team structure was also consolidated from a 9-member general team to a 5-member founding team of UK alumni with defined C-level roles.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from a general focus on all remote renters (including expats and domestic relocators) to focusing specifically on the challenges faced by international students, such as lack of time and local information.",
+      "solution": "Refined to focus on matching clients with local 'spotters' who provide physical viewings, detailed reports, contract negotiations, and move-in day support.",
+      "customer": "Narrowed the target customer from a broad group (international students, expats, and domestic relocators) to strictly international students, specifically starting with Thai students relocating to the UK.",
+      "market": "Replaced general UK market growth percentages for students, expats, and relocators with a structured TAM/SAM/SOM breakdown focused on international and Thai students, valuing the TAM at £90.7M and SOM at £107K.",
+      "business_model": "Transitioned from a general four-step revenue model to a detailed pricing structure with specific fees (e.g., £20 for calling, £150 for viewing, dealing, and move-in), while keeping partner commissions and advertising as future streams.",
+      "traction": "Updated traction from over 100 international students placed to 324 clients served, highlighting acquisition channels like Facebook, word-of-mouth, and Google Search instead of a long-term roadmap.",
+      "competition": "Added a new competitive positioning section, contrasting BACCOM as a customer-oriented representative against traditional agencies, prop-tech platforms like Airbnb, and real estate websites.",
+      "team": "Consolidated the team from a 9-member functional group to a 5-member founding team of UK alumni with specific C-level executive roles (CEO/CSO, COO, CTO/CMO, CBO/CDO, CFO/CIO).",
+      "financials_ask": "Added a fundraising ask of approximately £50K on a £10K-£100K valuation, detailing the allocation across marketing (10%), platform development (30%), operations (20%), and expansion (40%)."
+    },
+    "visual_change_summary": "The A8 deck is significantly more detailed and text-heavy, with its word count increasing from 1,100 to 4,500 words and text-heavy pages rising from 0 to 5. Visually, A8 introduces 11 data tables, 1 comparison matrix, and 1 infographic, none of which were present in A5. Additionally, screenshots increased dramatically from 7 to 26, and text boxes/cards grew from 21 to 33, while photos slightly decreased from 34 to 30.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The target market was significantly narrowed by removing expats and domestic relocators to focus solely on international students (specifically Thai students).",
+      "The team size decreased from 9 members in A5 to 5 founding members in A8.",
+      "A8 introduces a specific fundraising ask of £50K on a startup valuation of £10K-£100K."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:20.459Z"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14144,
+  "pair_key": "84510915ad94f3da",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded from A5, increasing from 14 to 22 pages and nearly doubling in word count from 930 to 1750. The A8 version explicitly introduces a fundraising ask of $1.5 million USD, which was absent in A5. It refines the target audience to 'project managers in HR, marketing, and partnership managers' and adds a fifth team member. The A8 deck also provides more specific details across sections, including market segmentation, business model quantification, and updated traction metrics, while becoming much more visually heavy.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement was broadened from 'HR managers' to 'Project managers in HR, marketing, and branding roles' and new challenges like 'budget uncertainty' and 'lack of design expertise' were added.",
+      "solution": "The solution was enhanced by specifying a 'design generator for mockups' and clarifying 'flexible payment and delivery options' to include 'bulk or direct-to-user delivery'.",
+      "customer": "The customer description became slightly more specific for 'Business Partnership Managers' and 'Event Planners', but the core target of 'Tech Business Professionals' remained consistent.",
+      "market": "The market section in A8 added a specific geographic focus on 'tech companies in Southeast Asia and medium-sized companies in Thailand' and introduced market segmentation into 'Tech Companies and Large Corporates' with defined end-users.",
+      "business_model": "The business model was quantified in A8, specifying a 'simple markup model (45%)' and detailing the calculation (COGS plus sales and operation costs, plus markup) and product sourcing channels.",
+      "traction": "A8 expanded on traction by adding more specific brand examples (MiiR, LAMY, Moleskine, AWS), providing a revenue growth timeline (2021 to 2024), setting specific targets (200+ brands, corporate contracts by 2023-2024), and mentioning strategic partnerships.",
+      "competition": "The competition section in A8 quantified the product range to 'over 250 unique products', specified 'global door-to-door delivery', and added that 'Competitive analysis shows SwagOn excels in quality, ease of use, and product range with quick turnaround times'.",
+      "team": "A new fifth team member, Pacharapor 'Ta' (CSO), was added in A8, and Chanigarn 'Amm's role changed from COO to CCO.",
+      "financials_ask": "This section was empty in A5 but in A8 explicitly states a fundraising ask of '$1.5 million USD by Q2 2023', identifying target investors and fund allocation for new hires and lead generation."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, adding 2 data tables, 2 comparison matrices, 5 diagrams/flowcharts, and 1 infographic. The number of text box cards doubled from 11 to 22. Consequently, A8 became much more visual-heavy, with 19 visual-heavy pages compared to A5's 8, and eliminated all text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Explicit fundraising ask added",
+      "New team member added and role change",
+      "Significant increase in visual elements and overall deck length",
+      "Refined problem statement and market segmentation"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:39.564Z"
+}

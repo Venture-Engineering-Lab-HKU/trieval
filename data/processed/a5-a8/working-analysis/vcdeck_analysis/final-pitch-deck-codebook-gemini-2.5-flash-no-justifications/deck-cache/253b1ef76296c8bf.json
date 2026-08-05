@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30985,
+  "deck": {
+    "key": "253b1ef76296c8bf",
+    "cohort": "3",
+    "team_id": "15",
+    "team_name": "FitSloth",
+    "version": "A8",
+    "file_title": "A8_015_FitSloth_241022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_015_fitsloth_241022_1u8zeyiqvtpfieyabs8ie80oy1wnzi95q.pdf",
+    "page_count": "28",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FitSloth",
+    "version": "A8",
+    "page_count_observed": 28,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "FitSloth addresses the growing problem of Non-Communicable Diseases (NCDs) and obesity in Thailand, particularly among 30-45 year old office workers at risk. The solution is an AI-powered 'Eat Well Tool' that recommends personalized meals from local restaurants based on health status, with direct delivery. The business model includes B2C transaction fees and B2B API services for health and insurance apps, with future integration into hospital NCDs care. FitSloth demonstrates traction through partnerships with over 300 restaurants and major corporates like Muang Thai Life, social media engagement, and a clear 3-year financial projection for both check-up and NCDs markets. The team comprises medical doctors, computer engineers, and communication experts, supported by a strong advisory board.",
+    "section_summaries": {
+      "problem": "The problem highlights that 30+ year olds often receive abnormal check-up results, leading to NCDs like diabetes, hypertension, and obesity. 17 million Thais suffer from diabetes & hypertension, costing $5 billion annually, and 60% of Thais are overweight. Existing solutions like diet supplements and clean food diets are often unsustainable or ineffective.",
+      "solution": "FitSloth offers an 'Eat Well Tool' that provides AI-recommended meals from local restaurants based on individual health status, with direct delivery. The app guides users through a 'Balance' flow: Hungry -> Search -> Select menu with nutrition data -> Order -> Eat -> Record -> AI suggests next meal, aiming for easier, tastier, and healthier eating.",
+      "customer": "The target customer is 30-45 year old office workers in urban areas, at risk of NCDs, who are digital literate, frequent food delivery users, foodies, and middle to high income. They are actively searching for convenient and effective health solutions and rely on social media for lifestyle updates.",
+      "market": "The beachhead market is defined by 4 million monthly active users on LINE MAN, focusing on 1.64 million users aged 30-45, and further narrowing to 984,000 overweight individuals. The diet supplement market is 400M USD/year, and the healthy food market is 5.5B USD/year. The TAM for the beachhead delivery market is projected at 3.5M USD/year, expanding to 136M USD/year for NCDs patients in the second phase.",
+      "business_model": "FitSloth operates as a B2C business generating income from transaction fees in food delivery. It also has a B2B model, partnering with health and insurance apps through API services, charging approximately 5k USD/month/company. The second phase targets NCDs patients in hospitals, with a yearly subscription model (10 USD per patient) paid by hospitals as a medical service.",
+      "traction": "FitSloth has partnered with over 300 restaurants and is growing. Strategic corporate partnerships, such as with Muang Thai Life (MTL), include integration into the MTL Fit health application (100K+ users), social media campaigns (1M+ followers), offline events, medical check-up programs, and influencer collaborations. Social media engagement shows high reach and low cost per engagement.",
+      "competition": "A comparison matrix evaluates competitors like Pulse by Prudential, Cal Diary, เบาใจ, and Healthy & Me across criteria such as personalized local meal, meal sourcing, local menu database, smart & dynamic menu, and user-friendliness. FitSloth shows strong performance in personalized local meals, meal sourcing, local menu database, and smart & dynamic menu.",
+      "team": "The team includes Nattadhanai Rajatanavin (MD, MPH Health Management from Harvard) and Titiporn Tuangratananon (MD, MSc Nutrition). The extended team includes Naveen Pitipornvivat (B.Eng, MS Computer Science), Patipan Prasertsom (BSc, MS Computer Science), Ruj Chulajata (BA Communication Arts), and Suteekan Supamit (BA Communication Arts, Filmmaking & Directing Certificate). They are supported by health advisors including Prof. Emeritus Thep Himathongkam, Prof. Emeritus Rajata Rajatanavin, Assoc. Prof. Phet Rotaree, and Assoc. Prof. Uraiporn Chittchang.",
+      "financials_ask": "Financial projections span 3 years, targeting a TAM of 3.5M USD for the check-up market and 136M USD for the NCDs market. Revenue projections show growth from $430,000/yr (100,000 users, 5,000 restaurants) in 2023 to $2,150,000/yr (500,000 users) plus $2,000,000/yr (200,000 patients) with 30,000 restaurants by 2025."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 5,
+      "photo_count": 32,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 5,
+      "infographic_count": 2,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of doctors, patients, food, and the team. Key visuals include app screenshots demonstrating the 'Eat Well Tool' functionality and user interface. Infographics and diagrams illustrate the problem, solution flow, and market segmentation. A competitor comparison matrix and data tables for social media engagement and financial projections provide quantitative evidence.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Restaurant logos were not counted as photos. Small images within social media posts were not counted individually, but large food collages were counted as photos. The 3-year projection on page 24 was counted as a data table, not a chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:58.185Z"
+}

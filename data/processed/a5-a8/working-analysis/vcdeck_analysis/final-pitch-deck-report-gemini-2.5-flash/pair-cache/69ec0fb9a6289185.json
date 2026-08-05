@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15393,
+  "pair_key": "69ec0fb9a6289185",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for Greennex significantly expanded from A5, increasing from 15 to 22 pages and 1300 to 2330 words, while maintaining high readability. The core message evolved to emphasize an online platform addressing unstable waste quality and poor CO2 data management, in addition to the lack of a marketplace. A key strategic shift was the introduction of a dual revenue model and the presentation of specific, quantifiable traction. The A8 deck also included a detailed competition analysis and a refined fundraising strategy, moving beyond general opportunities to specific asks and investor targets.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement refined its focus, shifting from 'high gathering costs' to 'unstable quality and quantity of agri-waste' and introducing 'insufficient data management for CO2 emission calculations' as a key issue, alongside the existing lack of an effective marketplace.",
+      "solution": "The A8 solution explicitly added a 'CO2 emission dashboard' to its delivery feature, emphasizing data management for CO2 calculation as a core offering, in addition to connecting farmers, verifying quality, and managing logistics with traceability.",
+      "customer": "The A8 customer section provided more specific examples of farmer middlemen (e.g., rice mills, sugar, cassava, coconut factories) and added the critical need for biomass power plants to 'track CO2 emissions' to their requirements for continuous, quality supply.",
+      "market": "The A8 market section clarified that Greennex aims to capture '10% of this available market' (3.2 million tons from public biomass power companies) as the basis for its 0.3 million tons purchasing volume target, with no change in the overall market figures.",
+      "business_model": "The A8 business model introduced a new revenue stream: a 360,000 THB annual subscription fee from each biomass power plant, projected to generate 32 million THB in 3 years. This created a dual revenue model, increasing the total projected 3-year revenue from 112 million THB to 144 million THB.",
+      "traction": "The A8 traction section moved from general adoption strategies to specific, quantifiable achievements, detailing established connections with 2 farmer middlemen (720 tons coconut waste/year) and 1 biomass power plant with an MOU, along with updated forward traction and business valuation figures.",
+      "competition": "The A5 deck had an empty competition section. A8 introduced a comprehensive competition analysis, describing market segmentation, positioning Greennex with systematic data and premium service, and differentiating from named competitors like Mitr Phol, KSL, ACE, Clover, and ABM.",
+      "team": "The A8 team section removed Pasit's CRO role and added 'The Center of Excellence in Biomass (COE)' as a CRO and partner, providing specialized biomass expertise.",
+      "financials_ask": "The A8 financials_ask section shifted from outlining external opportunities to a specific fundraising strategy, detailing a 1-2 million THB ask from government funds for the seed stage and targeting public companies for Series A & B, prioritizing partnerships over funding."
+    },
+    "visual_change_summary": "The A8 deck saw a notable shift in its visual composition. It introduced 2 comparison matrices and increased diagrams/flows from 1 to 4, and infographics from 2 to 3, enhancing structured comparisons and process explanations. Conversely, the number of charts/graphs decreased from 7 to 3, and photos significantly dropped from 17 to 7. Text box cards were also reduced from 21 to 11, suggesting a move towards more integrated and less fragmented visual information, with a slight increase in visual-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift from single to dual revenue model",
+      "Introduction of CO2 emission tracking as a core solution and customer need",
+      "Specific fundraising ask and strategy outlined",
+      "Quantifiable traction metrics presented"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:09.710Z"
+}

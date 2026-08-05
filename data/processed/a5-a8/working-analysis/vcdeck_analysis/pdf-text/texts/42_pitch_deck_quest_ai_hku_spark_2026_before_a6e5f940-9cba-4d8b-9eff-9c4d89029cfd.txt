@@ -1,0 +1,295 @@
+1
+Quest AI
+27 Mar 2026Presented by: Quest AI
+An adaptive learning platform that turns any curriculum
+topic into interactive, personalized learning experiences.
+
+2
+The Problem
+Source: McKinsey, How artificial intelligence will impact K–12
+teachers (2020); OECD, Results from TALIS 2024 (2025)
+Extreme workload of teachers and
+"One-Size-Fits-All" teaching due to curriculum
+pressure.
+
+Students are left behind without personalized
+support; teachers are burnt out without
+adequate preparation time.
+
+3
+What is Quest AI?
+Quest AI – an adaptive learning platform that helps
+school teachers create interactive, personalized
+experiences for students. We help teachers reduce
+planning time while giving every student tailored
+activities, real‑time feedback, and individualized
+learning paths.
+
+4
+Main Workflow
+Mapping to curriculum + knowledge graph building
+from teacher input
+Teacher dashboard shows insights and
+recommended next steps.
+Engine generates differentiated activities
+01.
+02.
+03.
+04.
+Student feedback delivered and to be used in the
+next activities
+
+5
+End-to-End Workflow for Teachers
+Adaptive-Difficulty
+Question Generation
+Real-time personalization of
+questions, hints, and scaffolds
+based on student
+performance and behavior.
+Lesson Plans &
+Teaching Materials
+One-click generation of
+lesson plans, activities, and
+assessments aligned to
+curriculum standards.
+Learning Pathways
+Individualized feedback
+and learning paths for
+each student.
+
+6
+Agentic Adaptive Learning Engine
+that continuously adjusts
+difficulty, scaffolding, and
+modality (quiz, simulation,
+reflection, project) based
+on student performance
+and behavior.
+Multi-agent Adaptive
+learning engine
+●Curriculum knowledge graph ensures coverage and
+sequencing match local standards.
+●Evidence-based design baked in: retrieval practice,
+spaced review, formative checks, worked examples.
+●Teacher-in-the-loop controls to review, edit, and
+override AI-generated content.
+
+7
+R&D
+Progress to Date
+that includes mastery
+estimation and
+difficulty adjustment
+logic based on
+correctness, response
+time, and hint usage.
+Adaptive difficulty
+modelling
+Prototype teacher
+dashboard
+with teachers to
+identify the
+highest-friction
+planning and grading
+tasks suitable for
+automation.
+Pilot interviews and
+workflow mapping
+with class overview,
+grouping suggestions,
+and suggested
+interventions.
+of evidence-based
+instructional design
+principles (e.g.,
+retrieval practice,
+formative
+assessment)
+Review and
+synthesis
+
+8
+R&D
+Technologies Developed
+Internal curriculum
+mapping and tagging
+system turning topics
+into structured learning
+objectives and skills.
+Multi-step
+content-generation
+agents
+objectives → lesson
+outline → activities →
+formative checks →
+feedback.
+Adaptive logic engine with
+rule-based and
+model-based components
+for difficulty adjustment
+and activity selection.
+
+9
+R&D
+12-month Plan
+●Q1–Q2:
+●Pilot test with 1-2 classrooms and collect MVP feedback
+●Improve adaptive difficulty modeling with more robust mastery estimation and
+misconception detection.
+●Q2–Q3:
+●Launch teacher-facing content editing tools and template libraries.
+●Integrate with at least two major LMS/SIS platforms. E.g. eClass, Google Classroom
+●Q3–Q4:
+●Run pilots with schools to validate learning outcomes and teacher time savings.
+●Develop analytics layer for cohort-level insights and impact reporting (for school leaders).
+●Explore regional curriculum localization and language support for additional markets.
+
+10
+Competitor Analysis
+Core Strengths
+Adaptive Engine Beyond Quizzes
+Quest AI features adaptive difficulty in
+question generation, dynamic hints, and
+personalized learning paths based on
+individual performance, unlike many static
+quiz tools.
+Comprehensive Teacher Workflow
+Quest AI offers a complete solution that
+includes standards-aligned lesson plans,
+activities, assessments, real-time classroom
+adaptation, and personalized feedback.
+Curriculum Alignment and Time Savings
+Quest AI provides one-click plans and
+assessments aligned with curriculum standards,
+emphasizing efficiency compared to tools that
+prioritize engagement or require more manual
+effort from teachers.
+FeatureQuest AIWayground
+(Quizizz)
+NearpodCuripodQuizalizeKahoot!
+End-to-End Teaching
+Workflow
+✅ Full
+workflow
+(prep-class →
+in-class →
+post-class)
+❌❌❌❌❌
+Adaptive Learning
+Pathways
+✅ Auto-creates
+unique paths
+❌❌❌❌❌
+
+11
+FeatureQuest AIWayground
+(Quizizz)
+NearpodCuripodQuizalizeKahoot!
+Differentiated Content
+by Student Level
+✅ Tailored to
+student ability
+❌❌❌✅
+
+❌
+
+Personalized Feedback &
+Support
+✅ Real-time
+feedback &
+guidance
+❌❌✅❌❌
+Student & Class Analytics✅ Real-time
+feedback &
+guidance
+✅ ✅ ✅ ✅ ❌
+Gamified Learning
+Experiences
+✅ Gamified
+learning
+activities
+✅ ❌❌✅ ✅
+Competitor Analysis
+
+12
+Perceptual Map
+
+13
+Business Model: B2B2C + Pay-as-you-go
+Multiple revenue streams from B2B2C, token based
+charging and strategic partnerships
+Revenue Streams
+●B2B2C Subscription – Schools, NGOs, and corporates purchase enterprise plans
+●Pay-as-you-go – Token base usage model i.e. 10 tokens per lesson
+●Enterprise Partnerships – Collaborations with companies to support employee learning programs.
+●Sponsored Initiatives – Institutional backing to integrate AI education
+Key Customers
+●Organizations: Primary schools, school networks; tutoring centers; B2B edtech partners.
+●End-users: Classroom teachers, primary school students, school leaders using analytics.
+●Market: Growing global primary school digital learning and AI-in-education segment; focus on
+APAC and global market
+
+14
+Go-to-market Plan
+SAM (Serviceable Available Market)
+●Educational Institutions in Hong Kong, 1,100+ primary & secondary schools, 20+ universities
+●Corporate Learning Programs: 74% large companies investing in employee education (3.1% of
+salary budget)
+●Targeted Student & Young Adult Users: 5–24-year-olds (~1.1M users).
+TAM (Total Addressable Market)
+●Global AI-powered Education Market: Estimated at $9.58B USD  by 2026.
+●AI-Powered Education Market Growth: Projected 34.52% CAGR driven by increased digital
+adoption.
+SOM (Serviceable Obtainable Market)
+●Market Penetration:
+○1% market capture of the total available market (~11K users).
+○$1.32M USD (~10.3M HKD) potential revenue based on $10 USD/month pricing
+model.
+○Expansion into APAC and then global market in later phases.
+Global
+100M Users
+Hong Kong
+ 1.1M Users
+Penetrable
+Market
+11K Users
+
+15
+Market Penetration Strategy
+Launch in Hong Kong, expand globally
+PhaseTimelineTargetTactics
+HK PilotsQ1–Q2 10–15 primary schoolsFree pilots via EdCity networks; teacher PD; 30% time savings proof
+HK Scale-upQ3–Q4 50+ schoolsEDB policy alignment; LMS integration; HKD 200–400/student/year
+Global ExpansionEarly 2027
+Global expansion:
+Singapore + Australia +
+Rest of the world
+HK case studies; English-medium core subjects; marketplaces
+Pilot → Prove → Scale → Globalize
+
+16
+Charisse Mok
+CEO, Co-founder
+Current HKU MBA student on a
+unique path from education to
+business.
+With extensive teaching
+experience across primary and
+secondary sectors to drive
+product growth.
+
+Jonathan Ma
+CTO, Co-founder
+Technologist with deep
+expertise in Generative AI,
+large language models and
+enterprise-grade machine
+learning deployments. ex-JPM,
+ex-DBS
+Quest AI Founding Team
+
+17
+Click to view
+https://youtu.be/h4VsvE5s9Vw
+Demo

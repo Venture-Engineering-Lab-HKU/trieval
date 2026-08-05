@@ -1,0 +1,3 @@
+Model,Successful evaluations,Excluded failed attempts,Median within-evaluation rubric range,Minimum within-evaluation rubric range,Maximum within-evaluation rubric range,Evaluations with range under 10,Evaluations with range 10-19.9,Evaluations with range 20+
+GPT Terra,63,0,25,15,38,0,9,54
+Gemini,63,3,25,8,45,1,10,52

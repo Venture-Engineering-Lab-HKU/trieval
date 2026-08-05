@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "initial-smoke",
+  "generated_at": "2026-07-25T17:09:03.084Z",
+  "budget_usd_per_provider": 4,
+  "condition_count": 15,
+  "successful_count": 3,
+  "failure_count": 12,
+  "missing_credentials": [
+    {
+      "config_id": "claude-sonnet-5",
+      "required_env": "ANTHROPIC_API_KEY"
+    },
+    {
+      "config_id": "inkling-64k-medium",
+      "required_env": "TINKER_API_KEY"
+    }
+  ],
+  "by_config": {
+    "gemini-3.5-flash": {
+      "planned_conditions": 3,
+      "completed_conditions": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0,
+      "failures": 3
+    },
+    "gpt-5.6-terra-medium": {
+      "planned_conditions": 3,
+      "completed_conditions": 3,
+      "mean_overall_score": 54.5,
+      "min_overall_score": 45.2,
+      "max_overall_score": 61.2,
+      "input_tokens": 10076,
+      "output_tokens": 1187,
+      "estimated_cost_usd": 0.042996,
+      "failures": 0
+    },
+    "claude-sonnet-5": {
+      "planned_conditions": 3,
+      "completed_conditions": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0,
+      "failures": 3
+    },
+    "deepseek-v4-pro": {
+      "planned_conditions": 3,
+      "completed_conditions": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0,
+      "failures": 3
+    },
+    "inkling-64k-medium": {
+      "planned_conditions": 3,
+      "completed_conditions": 0,
+      "mean_overall_score": null,
+      "min_overall_score": null,
+      "max_overall_score": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0,
+      "failures": 3
+    }
+  },
+  "cumulative_provider_ledger": {
+    "gemini": {
+      "spent_usd": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "openai": {
+      "spent_usd": 0.042996,
+      "calls": 3,
+      "input_tokens": 10076,
+      "output_tokens": 1187
+    },
+    "deepseek": {
+      "spent_usd": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  }
+}

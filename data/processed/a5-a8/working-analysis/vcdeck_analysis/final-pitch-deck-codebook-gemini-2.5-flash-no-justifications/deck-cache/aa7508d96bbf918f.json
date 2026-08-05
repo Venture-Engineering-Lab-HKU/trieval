@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24947,
+  "deck": {
+    "key": "aa7508d96bbf918f",
+    "cohort": "1",
+    "team_id": "21",
+    "team_name": "Lenkila",
+    "version": "A5",
+    "file_title": "Lenkila_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/lenkila_2021katalyst-w5_1lxqczbneymuurureeupai-q0wkvinxdv.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Lenkila",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Lenkila is a sports pitch-hire booking platform aiming to solve pain points for both sports enthusiasts and stadiums. For enthusiasts, it addresses outdated information and lack of participants, while for stadiums, it tackles cancellations and inefficient facility use. The platform offers online booking, payment, and promotes available timeslots, generating revenue through transaction fees, commissions, and advertising. Lenkila has secured initial traction with active players and transactions, projecting significant financial growth. The team, J.L.E. Digital, Co. Ltd., has a background in sports-related projects and startup competitions.",
+    "section_summaries": {
+      "problem": "Sports enthusiasts face outdated information and difficulty finding participants, while stadiums experience 10% cancellations and 50% inefficient facility use.",
+      "solution": "Lenkila provides an online reservation marketplace with exclusive events/offers, QR/cards payment compatibility, and support for academies and sports groups. It ensures the best experience for players and more revenue for stadiums through unbooked pitches.",
+      "customer": "The platform serves two main customer segments: sports enthusiasts seeking to play sports with the best experience, and stadiums looking for more revenue and customers through unbooked pitches.",
+      "market": "The total available market in Thailand for sports pitch-hire is estimated at 40,000M Baht. The target market for Football is 13,000M Baht and Badminton is 3,000M Baht, with a market share in Bangkok projected at 7,500M+ Baht for Football and 1,200M Baht for Badminton.",
+      "business_model": "Lenkila's revenue model includes a 3-5% online transaction fee from stadiums and sports academies/groups, a 25-30% commission fee from free/unwanted resources, bidding advertising, freemium options, and advertising for sports brands/beverages.",
+      "traction": "During its Beta Release, Lenkila secured 9,000 Baht/week and 100 active players/week through 'Buffet' campaigns, achieving ~100 transactions, ~250 new users, and 5% organic weekly growth.",
+      "competition": "",
+      "team": "J.L.E. Digital, Co. Ltd. was founded in 2018. The team consists of Jump (Business Development), Lew (Developer), Boom (Developer), and Top (Sales&Marketing), with backgrounds in Computer Engineering and Economics, and experience in startup competitions.",
+      "financials_ask": "Financial projections show growth from 300K/month in Sep 2021 to 90M/month in Aug 2023, with increasing active users, buffet transactions, event/offer transactions, transaction fees, and stadium partnerships."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 6,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually heavy, featuring app screenshots on multiple pages to demonstrate the platform's interface and functionality. Diagrams illustrate the revenue model and go-to-market strategy. Market size is presented with a map of Thailand and large numerical figures. The financial projections are shown with a clear bar and line chart. Team photos and a timeline highlight the founders' experience and achievements.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos are counted for the recurring background image. Stadium logos on page 10 were not counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:38.322Z"
+}

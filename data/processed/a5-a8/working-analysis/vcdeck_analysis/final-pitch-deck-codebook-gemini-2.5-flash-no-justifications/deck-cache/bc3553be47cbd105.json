@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 43142,
+  "deck": {
+    "key": "bc3553be47cbd105",
+    "cohort": "4",
+    "team_id": "30",
+    "team_name": "Modgut",
+    "version": "A8",
+    "file_title": "A8_030_modgut_291023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_030_modgut_291023_1qct4wl4uekzrva_8bphur8rbe4n1fogf.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "modgut",
+    "version": "A8",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1640,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Modgut offers a convenient and non-invasive gut microbiome test, providing personalized and localized food recommendations to address chronic symptoms and non-communicable diseases (NCDs) in ASEAN. The current healthcare approach is symptom-based and often ineffective, leading to long-term medication with side effects. Modgut's solution is root-cause based, personalized, and preventive, aiming to reverse symptoms for good. The company has demonstrated traction with 1,300 patients and significant digital reach, supported by a strong team and scientific advisory board. Modgut is seeking Series A funding to expand its operations and enhance healthspan across Southeast Asia.",
+    "section_summaries": {
+      "problem": "160 million people in ASEAN suffer from chronic symptoms (e.g., constipation, IBS, bloating, fatigue) and non-communicable diseases (NCDs), which account for 62% of deaths. Current healthcare solutions are symptom-based, one-size-fits-all, corrective, and often lead to lifelong drug dependency with unwanted side effects, failing to address root causes.",
+      "solution": "Modgut provides a microbiome-based approach that is a breakthrough solution. It reveals the root cause of chronic symptoms/diseases, offers personalized and sustainable solutions, and is preventive, able to detect issues before symptoms appear, aiming to reverse symptoms for good. The test is convenient, non-invasive, and includes localized food recommendations.",
+      "customer": "The target customers are individuals in ASEAN suffering from chronic symptoms like IBS, bloating, and sleeping difficulties, as well as patients with NCDs who are on long-term medications. Personas include a 35-year-old office worker with IBS, a 9-year-old with persistent tooth decay and abdomen pain, and a 40-year-old businessman with stress and sleep problems, all seeking natural and sustainable alternatives.",
+      "market": "The Total Addressable Market (TAM) for Modgut is estimated at $9 billion in Southeast Asia, targeting middle-income individuals with chronic health problems. The Serviceable Available Market (SAM) in Thailand is $1.8 billion, focusing on urban residents aged 30+ seeking proactive health solutions. The initial Target Market is $13 million, comprising patients in anti-aging/wellness clinics and health-progressive online users in Thailand.",
+      "business_model": "Modgut offers a convenient and non-invasive gut microbiome test. The process involves home or hospital testing, next-generation sequencing analysis, online report access with doctor interaction, and personalized diet, supplement, and treatment recommendations. The service has been commercialized since 2022 and has achieved product-market fit.",
+      "traction": "Modgut has served 1,300 patients to date, with its digital platforms reaching 352,552 people and accumulating 3,500 followers. The service is currently used in 20 clinics. Customer testimonials highlight success in resolving chronic constipation, fatty liver symptoms, tooth decay in children, bloating, and improving muscle building while addressing loose stools.",
+      "competition": "Modgut positions itself as a premier choice in the Thai market with promising prospects across Southeast Asia. Its competitive advantages include high-accuracy with a unique ASEAN database, personalized and locally customized food solutions, suitability for both prevention and treatment using next-generation sequencing, and effective disease screening via proprietary algorithms and a 'Gut Dysbiosis Index'.",
+      "team": "The Modgut team comprises Business Development (CEO, Managing Director), Microbiologists, Medical professionals, a Bioinformatician, and a Data Engineer. The Scientific Advisory Board includes distinguished professors and doctors specializing in gastroenterology, microbiology, biochemistry, nanomedicine, and food science, providing strong scientific and medical expertise.",
+      "financials_ask": "Modgut's financial highlights show actual revenue of $54K in 2022 (first launch), with an expected $285K in 2023, and a projection of $7.14 million by 2027. Margins are projected to grow from 33% in 2022 to 48% in 2027, with EBITDA moving from -400K to 28%. The fundraising strategy for Series A targets current shareholders, government startup accelerator agencies, and corporate venture capital from the food, beverage, and pharmaceutical industries."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 7,
+      "photo_count": 53,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of team members, customers, and product packaging, including a recurring speaker photo on almost every page. Key visuals include a 2x2 competitive landscape matrix, nested circles illustrating market size (TAM, SAM, Target Market), and a pie chart showing gut microbiome genus abundance. Process flow diagrams explain Modgut's service delivery and future vision. Several text box cards highlight problem statements, Modgut's advantages, market segment descriptions, and traction metrics. Social media post screenshots and an infographic detailing food ingredients further support the narrative.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The recurring speaker photo on most pages was counted as a substantive photo. Social media posts on page 10 were counted as individual screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:19:47.737Z"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15272,
+  "pair_key": "d5469e72b3dbfb30",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant evolution from A5, increasing in length from 19 to 24 pages and nearly doubling in word count from 1330 to 2305. The core concept of an AI tool for copyright infringement remains, but A8 refines the problem statement, details the solution with specific AI methods like reverse image searches, and clarifies the customer segmentation into B2C artists and B2B corporates. A major shift is seen in the business model, which diversifies with commissions from legal cases and API renting to the Department of Intellectual Property, alongside a more detailed, multi-stage financial ask targeting government grants. The A8 deck also explicitly claims a 'Blue Ocean' market position and outlines a more strategic go-to-market approach.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the problem by emphasizing the 'constant risk' of theft, brand reputation damage, and creators' confusion regarding post-detection steps, moving beyond A5's focus on manual tracking ineffectiveness.",
+      "solution": "A8 specifies 'reverse image searches' as the AI method and highlights providing 'guidance' and connecting artists with 'experts' for legal processes, whereas A5 broadly mentioned consultation and legal services.",
+      "customer": "A8 explicitly labels customers as B2C digital artists and B2B IP owner corporates, maintaining similar age ranges but omitting the income specifics detailed in A5.",
+      "market": "A8 introduces the concept of a 'Blue Ocean' market in Thailand, providing specific market valuations (650M Baht total, 453M Baht target) with references, which was absent in A5.",
+      "business_model": "A8 diversifies the business model by adding revenue streams from commissions on legal cases facilitated with partner law firms and API renting to the Department of Intellectual Property, in addition to subscription packages.",
+      "traction": "A8 shifts from reporting past traction (MVP, surveys) to outlining a detailed, phased go-to-market 'strategy' with specific short-term B2C campaigns like 'No More Copy Cat' and a 'Word of Mouth Strategy'.",
+      "competition": "A8 explicitly addresses competition by identifying Artmosphere as a 'Blue Ocean' company with no direct competitors, acknowledging only future potential, a significant addition from A5's empty section.",
+      "team": "A8 reduces the team count from six to five members (removing the CXO) and provides more specific, impactful descriptions of each member's background and expertise, such as 'Silicon Valley Experience' for the CEO.",
+      "financials_ask": "A8 significantly refines the financial ask into two distinct rounds (1.6M THB Seed for B2C, 5M THB Pre-Series A for B2B) with specific funding sources (government grants) and promises detailed 5-year projections including CAC and LTV, a more granular approach than A5's single investment ask."
+    },
+    "visual_change_summary": "A8 significantly increased its visual content, featuring 4 data tables (up from 1), 2 charts/graphs (up from 1), 10 screenshots (up from 6), 18 photos (up from 12), 24 decorative photos (up from 19), 6 diagrams (up from 3), 3 infographics (up from 1), and 46 text boxes (up from 27). Despite the increase in individual visual elements, the number of visual-heavy pages decreased from 15 to 10, and text-heavy pages decreased from 4 to 1, suggesting a more integrated and balanced visual presentation across the deck.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift from general legal services to a partnership-driven solution model",
+      "Introduction of 'Blue Ocean' market claim and specific market valuations",
+      "Diversification of revenue streams with API renting and legal case commissions",
+      "Refined, multi-stage financial ask with specific funding sources (government grants)",
+      "Reduction in team members with more detailed individual descriptions",
+      "Shift from reporting past traction to outlining a future-oriented go-to-market strategy"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:23.355Z"
+}

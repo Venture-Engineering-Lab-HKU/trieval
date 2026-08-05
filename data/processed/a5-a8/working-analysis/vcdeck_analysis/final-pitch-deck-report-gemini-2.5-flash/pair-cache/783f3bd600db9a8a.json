@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23444,
+  "pair_key": "783f3bd600db9a8a",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is more concise, reducing page count from 16 to 15 and word count from 1180 to 1000, while maintaining high readability. The core product, Maxflow, remains consistent, but A8's summary highlights its mechanism (vortex and magnetic fields) and emphasizes recent milestones and partnerships over lab testing. The overall narrative shifted towards higher-level achievements and future funding plans, streamlining some detailed numerical data present in A5.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 slightly refined the problem statement by removing \"due to climate change\" and \"CO2 in food production\" from agricultural issues, and simplifying water quality problems from specific mineral names to general pipe clogging and lime scale.",
+      "solution": "A8 removed specific quantitative benefits (e.g., 30% speed up, 94% germination) and descriptive terms like \"CO2 neutral\" and \"eco-friendly.\" Instead, it introduced the technical mechanism of \"vortex water and a permanent magnetic field\" to explain how hard water is transformed.",
+      "customer": "The entire content detailing key clients and their adoption was removed from the `customer` section in A8.",
+      "market": "A8 removed specific monetary values for individual market segments (e.g., Hydroponic Farms, Organic Farms) and the timeframe for SOM. It also introduced a new metric, \"Serviceable Available Market (SAM) of $563M,\" which was not present in A5.",
+      "business_model": "No substantive change; only minor rephrasing occurred.",
+      "traction": "This section underwent a major overhaul. A5 focused on detailed lab testing results (e.g., 94% seed germination, 47% increased plant height) and specific past revenue milestones. A8 completely removed this data, replacing it with new, higher-level milestones such as a $200K grant fund, an exclusive partnership with TESCO PLC, and future funding plans (Seed Stage, Serie A).",
+      "competition": "A8 removed specific price points for competing solutions (e.g., $20K for chemical use, +$1599 for analogue solutions), generalizing them as \"more expensive.\"",
+      "team": "A8 removed the specific names of team members, retaining only their titles and key qualifications (e.g., \"Founder with a NASA award\" instead of \"Founder (Ph.D. Kongpop U-yen, NASA Engineering Award)\").",
+      "financials_ask": "A8 removed the specific fixed and total gross burn rate figures ($65,000 USD/month and $83,000 USD/month) and instead stated that it provides \"18-month projections for gross burn rate, revenue, cash balance, and net burn rate, showing positive trends,\" implying more comprehensive but less specific detail in the summary."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual emphasis, eliminating all text-heavy pages and making the entire deck visually heavy. It dramatically increased the number of charts and graphs from 1 to 6 and doubled the text box cards from 6 to 12. Conversely, A8 reduced data tables from 4 to 2, removed all screenshots, and decreased diagrams and infographics, while slightly increasing the total photo count.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Removal of specific client names and detailed lab results in favor of higher-level partnerships and funding milestones.",
+      "Shift from specific numerical data to more generalized statements in several sections (solution, market, competition, financials_ask).",
+      "Complete removal of the `customer` section content.",
+      "Significant restructuring of visual elements, including the elimination of text-heavy pages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:22.300Z"
+}

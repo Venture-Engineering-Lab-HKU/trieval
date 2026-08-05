@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 38836,
+  "deck": {
+    "key": "2ecb327bdd7c3717",
+    "cohort": "2",
+    "team_id": "47",
+    "team_name": "GIFTINY",
+    "version": "A8",
+    "file_title": "Team GIFTINY-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_giftiny-cohort_2-_a8_1j865ow_bfy1t6fggirrjuen6mwato2oa.pdf",
+    "page_count": "18",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GIFTINY",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GIFTINY is an online comprehensive art fair aiming to assist illustrators by providing a platform and back-end services. The deck highlights common problems faced by artists, such as limited income, lack of time, and difficulties with sales and marketing. GIFTINY offers a solution through a comprehensive online marketplace with services like sales, marketing, funding, reordering, and package delivery. The target customers are both established and new artists, as well as art enthusiasts. The market analysis focuses on Thai artists and their potential for online sales, with a comparison to competitors like Redbubble and Zazzle. The business model outlines multiple revenue streams, and the team and key partners are introduced.",
+    "section_summaries": {
+      "problem": "Artists face difficulties in earning income from drawing due to lack of capital, time, and business knowledge. Other problems include limited sales channels, social structures discouraging artistic development, inadequate space, price competition, exploitation, and lack of access to education and equipment. Many artists struggle with managing stock, price wars, and balancing work with personal life.",
+      "solution": "GIFTINY provides a comprehensive online art fair offering back-end creator services. This includes a sales page website, payment processing, a profit dashboard, marketing assistance (brand collaboration, YouTuber outreach), help with obtaining funds, reordering services (exclusive gifts, CRM), and package packing and delivery (QC, video packing). The platform aims to lower risk, increase earning potential, improve artist welfare, simplify workflows, and reduce production costs.",
+      "customer": "There are two main customer groups: artists and buyers. Artists include those with a stable customer base and brand-new painters of all ages with artistic abilities. Buyers consist of an artist's fan base, fans of cute things, and people interested in activity events. GIFTINY understands the artist community and how to attract painters.",
+      "market": "The market segmentation includes artists on Shopee International and Thai artists looking to expand globally, as well as those within the country. A market size calculation for Thai artists estimates 57 million baht, potentially growing to 86 million baht by increasing orders. The deck references Redbubble's financial summary and market data to contextualize the opportunity.",
+      "business_model": "GIFTINY's revenue streams include product sales, product cost reduction, freight charges, illustrators' service fees, customer membership fees, advertising, and brand collaborations. The platform offers a comprehensive back-end service for artists, handling sales, marketing, and logistics, with payment for goods due monthly. Pricing examples for products and shipping costs are also provided.",
+      "traction": "",
+      "competition": "GIFTINY competes with platforms like Redbubble, Cultees, and Zazzle. A comparison matrix highlights GIFTINY's position as a 'More Flexible & Personal product' and an 'E-marketplace (One Stop Service & POD)' compared to competitors, which are often 'Less Features & Mass Product' or 'E-marketplace (One way)'. A feature table details differences in artist focus, mass product offerings, sales channels, and artist services.",
+      "team": "The founding team includes Wasinee (CEO), Neramit (CMO), Shareef (CFO), Poopha (CTO & CDO), and Sorawee (CTO), with their respective expertise in business management, marketing, finance, and technology. Key partners include a factory, hosting website provider, banks (Kasikorn, PayPal), an artist network, shipping services, an accounting consultant, and startup club members.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 19,
+      "photo_count": 9,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 3,
+      "infographic_count": 6,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous screenshots of the GIFTINY platform and competitor websites, illustrating product listings, dashboards, and social media groups. Infographics are used effectively to convey problems, solutions, customer types, revenue streams, and benefits, often incorporating cute cat illustrations. Flowcharts detail the artist and customer processes. The team section includes clear headshots, and market analysis is supported by a stock chart and financial data tables from comparable companies.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The '9 Benefits of GIFTINY' on page 16 are counted as one infographic due to their collective explanatory layout. Product displays on pages 13 and 15 are counted as screenshots if they appear as part of an online interface, except for a clear product photo of a bouquet on page 15."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:26:34.571Z"
+}

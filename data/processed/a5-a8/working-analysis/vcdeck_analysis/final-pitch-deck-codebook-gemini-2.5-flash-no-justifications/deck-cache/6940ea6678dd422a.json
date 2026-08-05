@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23432,
+  "deck": {
+    "key": "6940ea6678dd422a",
+    "cohort": "4",
+    "team_id": "54",
+    "team_name": "Talent Wizard",
+    "version": "A5",
+    "file_title": "A5_054_Talent Wizard_081023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_054_talent_wizard_081023_1rlehrnps7gmrj2hx7pa1selclqvpot1r.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Talent Wizard",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 430,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Talent Wizard addresses the significant time and cost associated with creating product requirement documents (PRDs) for web3 projects, highlighting issues like blur requirements and delays. Their AI-powered solution aims to automate PRD generation, task listing, cost estimation, and timeline planning. The company targets a large global and SEA market, offering an API subscription for freelance platforms and a Magic+ plan for individual users. They leverage an unfair advantage of 350+ freelancers and a clear roadmap for growth, supported by an experienced team.",
+    "section_summaries": {
+      "problem": "Web3 product owners spend 14,400 minutes (10 days) creating PRDs, leading to blur requirements, infinite delays, and increasing costs, with 90% lacking technical communication.",
+      "solution": "AI will help by automating sprint planning, creating requirement documents, listing all tasks, estimating costs, and planning timelines, as shown through product screenshots.",
+      "customer": "",
+      "market": "The global market value is $4,300M, with the SEA market at $193M, and Thailand/Vietnam representing $58M (30% of SEA). Market opportunities exist in freelance platforms and marketing agencies.",
+      "business_model": "The business model includes an API Subscription for freelance platforms (connecting projects with talent, generative AI for setup, 400K API requests/response) and a Magic+ plan for $20/month (10 projects, 5 types, detailed PRD, editable, PDF download, beta access).",
+      "traction": "Talent Wizard has an 'Unfair Advantage' with 350+ freelancers in their talent pool and lists several partner logos. The roadmap outlines milestones from Q2 2023 (inception) to Q4 2025 (becoming a leading AI-powered platform), including acquiring 1,000 paying customers by Q4 2023 and 50,000 by Q1 2025. The team also highlights past awards and affiliations.",
+      "competition": "Competitors or market opportunities include Fastwork, Upwork, Thai Freelance Agency, and Marketing Agencies. Partner logos like Loom, ELEE, UP, Varmeta, and CMC Global are also shown.",
+      "team": "The team consists of Kunanon Jarat (Founder, Ex-Bitkub), Nanont N. (Head of Engineering, Ex-GBDI), and Phatsara T. (Business Development, 2nd Winner of Huawei Hackathon).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 3,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 1,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses product screenshots to illustrate the AI solution's interface and capabilities. A cartoon diagram effectively visualizes the problem of miscommunication in project development. Market size is presented using a concentric circle chart, and the business model is detailed in two distinct pricing cards. Team headshots and a group photo with an award provide credibility and humanize the team.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The market value concentric circles on page 6 are counted as a chart/graph. The cartoon on page 2 is counted as a diagram/flow. The problem icons with connecting lines on page 3 are counted as an infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:24:20.379Z"
+}

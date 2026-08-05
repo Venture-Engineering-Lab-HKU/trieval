@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17446,
+  "pair_key": "58816c170f090b61",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is a more detailed and comprehensive update to A5, increasing from 18 to 19 pages and doubling in word count from 1100 to 2200, while maintaining high readability. A8 explicitly frames itself as a 'business plan' for the MGR-aaS solution, emphasizing GHG reduction, a scalable and self-fast-deployable IoT system, and integration with existing ERP/MRP systems. Crucially, A8 introduces dedicated sections for 'Traction' and 'Financials/Ask' which were absent in A5, indicating a progression towards a more complete business proposal. The updated deck also refines market projections and business model specifics.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement in A8 is refined, removing the specific 'tanning tank example' and adding a statistic that '90% of issues related to production and energy,' making it more concise while retaining the core challenges.",
+      "solution": "A8's solution description emphasizes a 'scalable, self-fast-deployable IoT system' and 'precise carbon footprint reporting,' explicitly mentioning integration with 'existing ERP/MRP systems,' which was not detailed in A5. The 'Digital Lean Transformation Visualization Dashboard System' is condensed into the broader MGR-aaS description.",
+      "customer": "A8 broadens the target sectors for customers to 'agro, industrial, and consumer' and consolidates the persona descriptions into a single statement of their goals, removing the explicit detailing of each persona's focus and the specific mention of DMUs.",
+      "market": "A8 updates the 2024 target from 10 companies (3M THB) to 15 companies (generating 15M THB), suggesting a significant increase in projected per-company revenue or a correction. The detail about a '10% annual increase in target companies' is removed in A8, though the 2026 target of 50 companies remains consistent.",
+      "business_model": "A8 increases the deployment fee range from 100K-300K THB to 200K-500K THB and slightly adjusts the annual subscription fee from a fixed 25% to a range of 15%-25% of the deployment fee. It also explicitly mentions a 'phased go-to-market strategy.'",
+      "traction": "This section was empty in A5 but is significantly added in A8, outlining projected market growth from 15 to 50 customers by 2026, indicating early market adoption and a clear path to scaling.",
+      "competition": "A8 simplifies the competitive positioning, moving from a specific 'Niche Player' label within a '2x2 matrix' to a more general description of SMART Sense as a 'modular and low-cost solution' differentiating from 'specific or high-cost competitors in the local market.'",
+      "team": "The team structure and core roles remain largely consistent between A5 and A8, with only minor phrasing differences such as the removal of 'IoT System Expert' detail for the CTO.",
+      "financials_ask": "This section was empty in A5 but is significantly added in A8, detailing a fundraising strategy involving strategic partnerships (CPL public company), accelerators/incubators (Katalyst program), and seeking strategic investors (K-Banks, Beacon Venture) from 2024 onwards."
+    },
+    "visual_change_summary": "A8 introduced a data table and significantly increased the number of diagrams/flows (from 2 to 5) and infographics (from 1 to 6). Conversely, A8 completely eliminated charts/graphs (from 3 to 0) and reduced text box cards (from 18 to 10). While the number of visual-heavy pages remained constant, the count of text-heavy pages increased from 1 to 3, suggesting a shift in visual content types and a greater textual density in some areas.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Discrepancy in market revenue projection for 2024 (A5: 3M THB for 10 companies; A8: 15M THB for 15 companies, implying a much higher per-company revenue or a typo in A5).",
+      "Shift in competitive positioning from a specific '2x2 matrix' and 'Niche Player' to a more general 'modular and low-cost solution' description."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:25.997Z"
+}

@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 11915,
+  "pair_key": "70cc9c48825711a7",
+  "analysis": {
+    "overall_change_summary": "A8 is slightly longer, increasing from 30 to 35 pages, with a marginal increase in word count from 1400 to 1405, while maintaining high readability. The overall pitch in A8 broadens the problem statement to include publishers and refines the solution to an \"academic e-book marketplace.\" It also incorporates new traction details from social media campaigns and partnerships, and provides a more specific competitive analysis. The deck's visual density significantly increased, with more screenshots, diagrams, infographics, and text box cards.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded the problem statement to include publishers facing declining sales and copyright infringement due to digitalization, in addition to the challenges faced by students and lecturers.",
+      "solution": "A8 reframed the solution from simply \"converting textbooks to e-books\" to offering an \"academic e-book marketplace,\" while retaining the core features like updates, on-screen notes, and audiobooks.",
+      "customer": "A8 shifted its focus to highlighting the dissatisfaction of students and lecturers with current academic reading methods and how PUKA aims to solve their pain points with a specialized platform.",
+      "market": "A8 added a specific statistic regarding the 26% annual growth in college students using tablets, reinforcing the market potential for digital solutions.",
+      "business_model": "A8 introduced future plans, including expansion to high-school education and partnerships with major book providers for revenue sharing, beyond just e-book sales and writer commissions.",
+      "traction": "A8 added new traction points, specifically mentioning social media campaigns that gained over 80 participants and 20+ inquiries, alongside the existing volunteer experiment data.",
+      "competition": "A8 became more specific by naming existing e-book platforms (Ookbee, Meb) and explicitly highlighting their general focus versus PUKA's academic specialization, also noting a lack of academic e-book providers among Thai startups.",
+      "team": "A8 added details about partnerships with tutors and publishers, indicating an expanded network or strategic collaborations.",
+      "financials_ask": "A8 included a fundraising strategy, specifying targets like venture capital, general support, and corporate venture, which was absent in A5."
+    },
+    "visual_change_summary": "A8 increased the page count by 5 and significantly boosted visual content, adding 2 data tables (from 0), increasing screenshots from 6 to 11, diagrams from 4 to 5, infographics from 4 to 5, and text box cards from 10 to 18. Conversely, chart/graph count decreased from 10 to 8, and photos slightly decreased from 12 to 11. The deck became much more visually heavy, with visual-heavy pages jumping from 10 to 27, and text-heavy pages also increasing from 2 to 8.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant increase in visual-heavy and text-heavy pages suggests a more detailed and comprehensive deck, potentially requiring more time to review."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:20.526Z"
+}

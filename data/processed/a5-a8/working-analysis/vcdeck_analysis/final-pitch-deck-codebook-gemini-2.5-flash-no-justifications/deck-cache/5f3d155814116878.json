@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26871,
+  "deck": {
+    "key": "5f3d155814116878",
+    "cohort": "3",
+    "team_id": "6",
+    "team_name": "Cleartoo",
+    "version": "A8",
+    "file_title": "A8_006_Cleartoo_102822.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_006_cleartoo_102822_1s_znus8zlqesyzz0bwy7qylwp6a87c--.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Cleartoo",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Cleartoo is Thailand's first fashion C2C e-Marketplace, addressing the problem of wasted clothes and lack of integrated solutions for second-hand fashion. The platform offers an all-in-one solution for trading pre-loved fashion with secure payments, buyer insurance, and a rating system. Cleartoo targets urban Thai women aged 20-35, aiming to centralize the second-hand fashion market and promote sustainable consumption. The business model includes free selling for sellers and a 7% + 5THB buying fee for buyer insurance. The company has achieved 220,000 downloads and 25,000 items sold, and is seeking USD 200k to expand operations and team.",
+    "section_summaries": {
+      "problem": "77% of Thai people throw away clothes annually, highlighting a need for a second-hand fashion solution. Customer pains include no all-in-one solution, lack of integrated payments, security issues, and expensive new fashion brands. The market suffers from high import taxes, limited payment channels, online insecurity, and inefficient thrift shops.",
+      "solution": "Cleartoo offers a dedicated, all-in-one marketplace for second-hand clothing, enabling users to easily and safely sell clothes, save money by accessing all brands, and provide a sustainable fashion alternative. Key features include chat, e-wallet, rating, forum, detailed filters, secure integrated payment, and buyer insurance.",
+      "customer": "Cleartoo targets urban Thai women aged 20-35, including university students, service workers, and office workers, who are price-driven, family-focused, and seek to earn/save money and time. Buyer personas include women 20-25 with a budget of 250฿/month, and seller personas include women 25-35 listing 6 items/month.",
+      "market": "The global second-hand market is in full expansion, projected to reach $218B by 2026. Cleartoo estimates a $100M market by 2025 in Thailand, based on 43.5M online shoppers, a 10% conversion rate to second-hand fashion, and an average yearly spending of $78. Market conditions include an emerging market with low sensitivity to recessions, currently dominated by B2C thrift shops.",
+      "business_model": "Cleartoo operates with a proven business model where sellers post and sell items for free. Buyers pay a 7% + 5THB fee, which is marketed as buyer insurance to cover any issues. This model is compared to Vinted, Depop, and Vestiaire Collective.",
+      "traction": "Cleartoo has achieved 220,000 downloads, 200,000 items listed, and 25,000 items sold. The average item price is 145฿, and the average transaction is 135฿. The average buyer is 23 years old with a lifetime spending of 268฿, and the average seller is 27 years old with 4 items listed.",
+      "competition": "The market landscape shows Cleartoo positioned as a high value proposition and high scalability marketplace model, differentiating from consignment models (Loopers, SWXP Buddy, Tokyo Joe) and other marketplaces (Shopee, Facebook Marketplace). Cleartoo offers a competitive advantage with detailed search filters, chat & bargain tools, follow sellers, buyer insurance, integrated payment, and free listing/selling, unlike most competitors.",
+      "team": "The team consists of Guillaume Barre (Founder), with 2+ years in corporate finance and 3+ years in online fashion, having generated over 200K downloads and significantly reduced CAC. Charles Sporrer (acting CTO) has 3+ years experience in web development, specializing in machine learning/AI, and developed the current app for under $9K with scalable technology and cost-efficient Google Cloud integration.",
+      "financials_ask": "Cleartoo is raising USD 200k via a SAFE Note, targeting a Q1 2023 close. Objectives by January 2024 include 2M downloads, $1.5M in transactions, and building a team of 20. The use of funds is allocated to operational costs ($350K), sales & marketing ($280K), general & admin ($70K), and IT investments ($150K). Previous rounds include a $70K founder investment (2020), $100K raised (April 2021), and $100K in-kind value from Google, providing an 18-month runway."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 36,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features a prominent logo on the title page and throughout. Key visuals include two circular flow diagrams illustrating the problem and solution, effectively conveying complex information. Two comparison matrices highlight Cleartoo's market positioning and competitive advantages. A bar chart visualizes the global market expansion, and four photos are used for team headshots and customer personas.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:23.371Z"
+}

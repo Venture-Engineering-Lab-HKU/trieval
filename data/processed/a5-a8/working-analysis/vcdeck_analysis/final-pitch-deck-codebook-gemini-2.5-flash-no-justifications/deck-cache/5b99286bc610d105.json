@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 22331,
+  "deck": {
+    "key": "5b99286bc610d105",
+    "cohort": "4",
+    "team_id": "9",
+    "team_name": "CERT+",
+    "version": "A5",
+    "file_title": "A5_009_CERT+_100723.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_009_cert_100723_13wwge6uid-a5_nkelolnkvuvb6je_wck.pdf",
+    "page_count": "11",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "CERT+",
+    "version": "A5",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "team",
+      "financials_ask",
+      "competition"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "CERT+ addresses the climate crisis and the need for carbon offsets through reforestation by digitalizing carbon credit verification for the forest industry. The current verification process is manual, costly, and inaccurate, covering only 1% of the area. CERT+ offers a 3D satellite-based solution for 100% area coverage, aiming for 80% accuracy and being 558x faster. The market shows high demand for reforestation, with existing verifiers struggling with scale. The team comprises experienced professionals in process simulation, data science, and simulation technology, and the deck includes market sizing and financial projections.",
+    "section_summaries": {
+      "problem": "The problem highlights the climate crisis, the corporate drive for net-zero, and the reliance on reforestation for carbon offsets. The current verification process is manual, expensive (34,000 THB per 100 rai, 4 times in 10 years), prone to high error (>20%), and only samples 1% of the area, making it unscalable for large projects.",
+      "solution": "CERT+ offers an 'Online Carbon Credit Verification & Digitalization for Forest Industry' using 3D satellite technology. This solution aims to combine the best of both worlds, providing 100% area coverage with an accuracy target of 80% and being 558x faster than traditional methods.",
+      "customer": "The customers are companies seeking carbon offsets through reforestation (145 companies identified, 80% seeking reforestation) and verifiers approved by TGO who need more efficient and scalable verification methods.",
+      "market": "The market section presents both demand and supply for reforestation projects. Demand is high, with 145 companies seeking carbon offsets, 80% of which are looking for reforestation. Supply includes existing verifiers like SGS and Bureau Veritas, who face challenges with the current manual verification methods for large projects. Market sizing (TAM, SAM, SOM) is provided for Asia and Thailand, broken down by Eucalyptus, Rubber, and Mixed forests.",
+      "business_model": "The business model is implied as a service for online carbon credit verification and digitalization for the forest industry, leveraging 3D satellite technology to provide faster, more accurate, and comprehensive verification.",
+      "traction": "No historical traction is presented. The deck includes financial projections for service area and revenue from 2023 to 2027, showing significant growth (4x to 30x increase in service area).",
+      "competition": "The competition is primarily the existing manual verification methods used by current verifiers (e.g., SGS, Bureau Veritas, Kasetsart University, University of Phayao). These methods are characterized by high cost, high error rates, and limited coverage, which CERT+ aims to disrupt with its digital solution.",
+      "team": "The team consists of Eve (CEO & Team Leader, Process Simulation, 7 years in digital tools for Petrochemical industry), Guide (CTO & Data Scientist, 5 years in Process simulation & data analytic, 2 years in IOT technology), and Sunny (CSO & Manager, Simulation Technology, 15+ years in digital simulation technology, R&D experience in USA and Thailand).",
+      "financials_ask": "The financials section provides a forecast of service area (Rai) and revenue (MB) from 2023 to 2027, projecting substantial growth. There is no explicit ask for funding or specific financial targets beyond the revenue forecast."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 0,
+      "photo_count": 7,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 1,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck uses a mix of visuals to convey its message. Page 3 includes a process flow diagram illustrating the current manual verification steps, accompanied by four photos of people performing these measurements. Page 7 features a diagram of the CERT+ AI chip, symbolizing the integration of satellite and 3D data for the solution. Market sizing is presented through three pie charts on page 9, and financial projections are shown with a combined bar and line chart on page 10. Team headshots are provided on page 8.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 3D renderings on page 7 are considered part of the solution diagram. The lists of companies on page 4 are not counted as data tables. The forecast chart on page 10 is counted as a chart/graph."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:15:17.481Z"
+}

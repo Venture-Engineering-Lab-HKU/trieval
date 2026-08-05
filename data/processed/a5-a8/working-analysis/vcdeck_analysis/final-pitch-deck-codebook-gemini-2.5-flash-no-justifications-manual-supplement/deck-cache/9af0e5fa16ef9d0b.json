@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41500,
+  "deck": {
+    "key": "9af0e5fa16ef9d0b",
+    "cohort": "3",
+    "team_id": "51",
+    "team_name": "Talk to PEACH",
+    "version": "A5",
+    "file_title": "Talk_to_PEA_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/talk_to_pea_2022katalyst-w5_1zjaqjmndnuhpumjbimjfqjkxbt4y97es.pdf",
+    "page_count": "17",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Talk to PEACH",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Talk to PEACH is a telemedicine application designed to connect users with doctors and sexologists anonymously for sexual wellness concerns. The platform addresses the challenges of finding experts and the social stigma associated with discussing sexual health in Thailand. It offers features like video calls, anonymous mode, and easy appointment scheduling. The target market includes straight men with sexual health issues, LGBTQ+ individuals, and young adults. The business model is based on a 30% commission per session, projecting $129M in total revenue by 2024. The deck highlights competitive advantages, traction since MVP launch, and introduces the founding team and advisors.",
+    "section_summaries": {
+      "problem": "Users face difficulties finding sexology experts in Thailand, embarrassment discussing sexual topics, lack of anonymity, and inconvenient scheduling for appointments with specialists. Sexual health is a serious concern, and there's no easy way to book a sexologist or discuss issues discreetly.",
+      "solution": "Talk to PEACH is a telemedicine application enabling anonymous video conferences with doctors and sexologists from anywhere, at any time. Key features include clear video calls, an anonymous mode, easy appointment creation, and session notifications to ensure users never miss a discussion.",
+      "customer": "The primary customer segments include straight men with sexual health issues (beachhead), individuals with sexual intercourse experiences, members of the LGBTQIAN+ community, and young adults seeking to discuss sexual wellness. Personas like Mark (insecure about sex), Ruby (STD risk), and Victor (gender transitioning hormones) illustrate specific user needs.",
+      "market": "The Total Addressable Market (TAM) is estimated at $284 Million for straight men with sexual wellbeing issues, based on 7.1 million potential users in Thailand paying $40 per session. Other segments include 4.15M young adults with sexual intercourse experience and 3.6M LGBTQ+ individuals.",
+      "business_model": "Talk to PEACH operates on a commission-based model, taking a 30% fee per session. With an average fee of $10 per session (from a $33 average sexologist fee), the serviceable market is projected at $43M, leading to a total revenue of $129M by 2024.",
+      "traction": "Since its MVP launch in September 2022, Talk to PEACH has onboarded 13 sexologists, accumulated over 300 LINE OA additions and app downloads, and conducted more than 10 paid sessions.",
+      "competition": "The competitive landscape is mapped on a 2x2 matrix, positioning Talk to PEACH as an online, sexology-specialized telemedicine platform. Competitors include offline gender health clinics, general clinics, mental health telemedicine, and general telemedicine services.",
+      "team": "The team includes Wendy as Chief Executive Officer (a sexologist and CEO of Wendays), and Nope and Taro as Board of Advisers (CEOs of TakeMeTour and Orange Cap Innovative, recognized by Forbes 30 Under 30 Asia). Orange Cap Innovative also provides UI/UX, development, and marketing expertise.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 6,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually engaging, featuring large, vibrant images of peaches on cover pages and as decorative elements. Product screenshots of the mobile application are prominently displayed on pages 2, 6, 7, and 15, illustrating the user interface for consultations and scheduling. Persona photos on page 9 and team headshots on page 16 provide a human element. The competition matrix on page 12 clearly maps the market, and various icons are used throughout to highlight features, advantages, and traction points.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The market size calculation on page 10 is presented as a large visual number, counted as a chart/graph. Various feature, advantage, traction, persona, and segment descriptions are consistently formatted as distinct text boxes or cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:25.278Z"
+}

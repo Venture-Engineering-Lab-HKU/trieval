@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13394,
+  "pair_key": "bdd2400fb03bb21f",
+  "analysis": {
+    "overall_change_summary": "Work@ expanded its pitch deck from 7 pages (475 words) in A5 to 12 pages (750 words) in A8, narrowing its target market from a broad audience to secondary school students in Thailand. The solution evolved to incorporate simulation-based learning using GeoGebra alongside Metaverse self-checks. The business model adjusted the Metaverse subscription price from 100 THB/month to 50 THB/month and introduced active revenue from open courses at 600 THB/month. Additionally, A8 introduced a competition section and updated its financial projections to target 1.2M THB passive revenue and 120k THB active revenue with a 10-month break-even goal. The team section was also updated to explicitly name all five team members and their respective roles.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Remained largely similar, focusing on student math anxiety, exam struggles, and difficult classroom materials.",
+      "solution": "Shifted from custom milestone courses and a flexible course catalog to personalized support and simulation-based learning using GeoGebra, while retaining Metaverse self-checks.",
+      "customer": "Narrowed from a broad target (grades 1-12, undergraduate students, and workers) to specific segments of secondary students: 'laggers' (lacking confidence, fearing failure) and 'leaders' (seeking advanced content).",
+      "market": "Refined from targeting 2.1 million grades 7-9 students and military families' sons in Kanchanaburi to 2.1 million secondary students in Thailand, with a TAM of 400k extra learners and a first-year target of 2k users.",
+      "business_model": "Adjusted the Metaverse subscription from 100 THB/month to 50 THB/month (passive revenue) and changed the online course card system (600 THB/card) to active revenue from open courses at 600 THB/month, while detailing specific social media video lengths for marketing.",
+      "traction": "",
+      "competition": "Added a new competitive analysis identifying competitors like OnDemand, Kumon, TutorCU, We, and Sup'k Center, highlighting Work@'s unique simulation-based teaching.",
+      "team": "Named the specific team members (Athisak Phuthanaprayun, Chaowanut Pinthong, Thirawat Samngamnu, Nattapong kurasee) and clarified their roles alongside leader Weera Yukunthorn.",
+      "financials_ask": "Updated projections from a 3-year scale (120k to 400k THB) to 1.2M THB passive revenue and 120k THB active revenue, with a projected break-even point of 10 months."
+    },
+    "visual_change_summary": "The visual elements increased significantly in A8, which added 1 comparison matrix, 5 charts/graphs, and 4 screenshots, none of which were present in A5. The number of photos increased from 5 to 11, and text boxes/cards grew from 8 to 20. Conversely, diagram flows decreased from 2 to 1, and both visual-heavy and text-heavy pages were reduced to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:47.732Z"
+}

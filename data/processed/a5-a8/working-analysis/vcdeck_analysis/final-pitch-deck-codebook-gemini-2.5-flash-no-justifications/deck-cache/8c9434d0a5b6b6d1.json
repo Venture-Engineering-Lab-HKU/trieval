@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 51642,
+  "deck": {
+    "key": "8c9434d0a5b6b6d1",
+    "cohort": "1",
+    "team_id": "11",
+    "team_name": "Goconnext",
+    "version": "A5",
+    "file_title": "0-A5_011_Goconnext_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_011_goconnext_081521_1g4qsmuc0p0at3xk8yoigxgexmmpo7tk8.pdf",
+    "page_count": "74",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ITHERO",
+    "version": "A5",
+    "page_count_observed": 74,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2930,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "IT Hero proposes an IT MA Outsourcing Service Application Platform for SMEs in Thailand, addressing common IT problems, workforce shortages, and high costs of in-house IT staff. The platform offers free remote support, case-by-case on-site services, and comprehensive contract support. Its business model diversifies revenue through service fees, subscriptions, project solutions, and commissions. IT Hero targets a significant SME market share, with a roadmap for expansion across Thailand and into Southeast Asia, backed by an experienced team.",
+    "section_summaries": {
+      "problem": "SMEs face numerous everyday IT problems, a growing IT workforce shortage, and high costs associated with hiring and retaining IT staff. Owners and employees often lack IT knowledge, leading to inefficiencies and data loss, highlighting a critical need for external IT support.",
+      "solution": "IT Hero offers an IT MA Outsourcing Service Application Platform providing management and troubleshooting for SMEs. It includes free remote support, case-by-case on-site services, and comprehensive contract support with features like IT asset control, user skill upgrades, and IT management tools, acting as a virtual IT department.",
+      "customer": "The primary customers are SME Owners and Employees. Owners seek to focus on core business, save IT costs, and get fast support, often lacking IT knowledge and facing high IT staff turnover. Employees rely heavily on IT but lack troubleshooting skills, desiring quick and reliable IT assistance.",
+      "market": "The total addressable market (TAM) for IT staff costs in SMEs is estimated at 54.7 billion Baht/year. IT Hero aims to capture a significant portion of this, projecting a potential market size of 1.15 billion Baht/year, focusing on small and medium-sized companies with expected growth rates of 20-30% annually.",
+      "business_model": "Revenue streams are diversified, including service contracts (25%), case-by-case services (20%), subscription services (15%), IT project solutions (15%), creative development (10%), gap profit from vendors (5%), government subsidies (5%), and donations (3%).",
+      "traction": "IT Hero forecasts significant growth, aiming for 10,000 contract customers and 1 billion Baht in revenue within 10 years. The projections show a 6-year payback period, with accumulated profit exceeding 326 million Baht by year 10, demonstrating strong sales performance and growth ratios.",
+      "competition": "Direct competitors are identified as \"NO Platform\" due to IT Hero's unique platform-based service. Indirect competitors include traditional IT maintenance companies, system integrators, large computer equipment distributors, general computer repair shops, and freelancers.",
+      "team": "The team consists of experienced professionals in key leadership roles (CEO, CFO, COO, CMO, CPO, CTO, HX, HP). They collectively possess over 10 years of experience in IT outsourcing and 5 years in application development, demonstrating strong expertise and commitment.",
+      "financials_ask": "While an explicit 'ask' slide is not present, the deck provides detailed financial forecasts, including revenue growth projections of 1 billion Baht within 10 years, customer acquisition targets, and a 6-year payback period, indicating a clear financial outlook for potential investors."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 5,
+      "screenshot_count": 26,
+      "photo_count": 11,
+      "decorative_photo_count": 14,
+      "diagram_flow_count": 5,
+      "infographic_count": 18,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 43,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the user experience for both remote and on-site support, as well as contract management. Infographics are extensively used to explain complex concepts like everyday IT problems, customer pain points, market segmentation, and the overall business model. Key charts illustrate market size, revenue growth, customer acquisition, and financial projections, providing clear quantitative evidence.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The speech script pages (62-74) were included in the word count but not in visual counts as they are supporting text, not pitch slides. Composite screenshots (P38, P39) were counted as single screenshots. Infographics were counted when layout, icons, numbers, and text formed a cohesive explanatory visual, distinct from simple lists or single charts."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:55:24.322Z"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13897,
+  "pair_key": "760cefc1d96568e9",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded from A5, increasing from 15 to 25 pages and 1150 to 2430 words. While core problem, solution, customer, market, and business model descriptions remained largely consistent, A8 introduced substantial new content. Key additions include a detailed go-to-market strategy in the 'Traction' section, a comprehensive 'Competition' analysis, and a 'Financials & Ask' section outlining TAM and a multi-stage fundraise plan. The overall deck became more comprehensive, addressing critical business and financial aspects previously absent.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement remained largely consistent, with minor rephrasing.",
+      "solution": "The solution description remained largely consistent, with minor rephrasing and the removal of the specific phrase 'PetPaw Experience Stores'.",
+      "customer": "The customer personas remained the same (Ae, Toy, Nui) but were reordered and slightly rephrased.",
+      "market": "The market description remained largely consistent, with specific pet types (Dog, Cat, Bird, Fish) and 'Service' added to spending categories.",
+      "business_model": "The business model description remained largely consistent, with minor rephrasing.",
+      "traction": "The 'Traction' section significantly changed focus from A5's business projections (user growth forecasts) to A8's detailed go-to-market strategy, targeting innovators, early adopters, and early majority customers through specific channels and campaigns.",
+      "competition": "The 'Competition' section, which was empty in A5, was fully populated in A8 with a competitive landscape analysis, differentiating PetPaw from other systems and traditional pet stores.",
+      "team": "The team description remained largely consistent, with A8 adding specific experience years for the CEO (Ken).",
+      "financials_ask": "The 'Financials & Ask' section, which was empty in A5, was fully populated in A8, including a Total Addressable Market (TAM) calculation and a detailed fundraise plan across multiple stages (MVP, Seed, Series A, Series B, IPO)."
+    },
+    "visual_change_summary": "The A8 deck saw a significant increase in visual elements. It added 1 comparison matrix, 2 screenshots, 4 photos, and notably, 10 decorative photos and 22 text box cards. While chart/graph, diagram/flow, and infographic counts remained stable, the overall visual density increased, with 6 more visual-heavy pages, indicating a more visually rich and structured presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant content addition in 'Competition' and 'Financials & Ask' sections.",
+      "Complete shift in content focus for the 'Traction' section.",
+      "Substantial increase in overall deck length and visual elements."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:35.505Z"
+}

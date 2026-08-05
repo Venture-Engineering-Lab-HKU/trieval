@@ -1,0 +1,92 @@
+SOPet business model (MVP): 25% commission for each
+consultation's price
+
+Commission 25%
+ChatCallVideo Call
+Overall revenue
+Vet's revenue
+SOPet
+revenue
+139 baht
+101 baht
+35 baht
+159 baht
+119 baht
+40 baht
+179 baht
+134 baht
+45 baht
+
+Customer behavior: 66% of the users doesn't have regular
+hospitals/clinics that they visit or prefer
+Already has a regular
+hospitals/clinics
+34%
+Doesn’t have a regular
+hospitals/clinics
+66%
+
+The purpose of using the service: 35% are looking for more
+information on first aid strategies and/or safe-to-use medicines
+First aid information and
+safe-to-use medicine
+35%
+Second opinion from
+another professionals
+23%
+First aid information prior  to
+taking their pets to the
+hospital/general questions
+22%
+Assessment of the needs to
+take their pets to the
+hospital/clinics
+20%
+
+Business Model
+(Future Development)
+
+To build upon our current SOPet service: AI SmartCheck
+Pet owners chooses
+their pet’s symptoms
+(Choice-based)
+1.2.3.
+Assessment of
+possible risks by the
+system
+Suggestions or first
+aids + available option
+for online consultation
+UTC
+Chula
+Underdevelopment
+
+To build upon our current SOPet service: PetMall
+Wants an option to buy
+first aid kits or general and
+health-related pet products
+right after consultation
+24%
+Products are available to
+be added to cart right
+after consultation
+Underdevelopment
+
+Pitch video
+https://drive.google.com/drive/folders/1JL0g3C9W3NmG70alz
+tLlTAhaZu3eJhlp?usp=sharing
+
+SOPet
+Business Plan and Business Model Deck
+
+Needs to visit hospital/clinics after
+consultation
+62%
+
+Not necessary to visit hospital/clinics
+after consultation if medicine
+or first aids kits are available
+24%
+Not necessary to visit hospital/clinics
+after consultation
+15%

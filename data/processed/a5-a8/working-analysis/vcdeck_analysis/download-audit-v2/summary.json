@@ -1,0 +1,22 @@
+{
+  "total": 922,
+  "valid_pdf_count": 876,
+  "valid_total_bytes": 5729537641,
+  "download_status_counts": {
+    "downloaded": 882,
+    "unsupported_video": 27,
+    "failed": 13
+  },
+  "validation_status_counts": {
+    "valid_pdf": 876,
+    "not_downloaded": 40,
+    "invalid_pdf": 6
+  },
+  "validation_reason_counts": {
+    "unsupported_video": 27,
+    "download_error": 13,
+    "no_pdf_header": 6,
+    "parser_open_failed": 4
+  },
+  "invalid_or_missing_count": 46
+}

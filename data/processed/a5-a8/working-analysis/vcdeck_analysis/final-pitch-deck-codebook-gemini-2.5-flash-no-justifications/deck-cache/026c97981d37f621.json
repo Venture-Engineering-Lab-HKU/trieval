@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31990,
+  "deck": {
+    "key": "026c97981d37f621",
+    "cohort": "3",
+    "team_id": "59",
+    "team_name": "Work@",
+    "version": "A8",
+    "file_title": "A8_059_WORK@_102322 (2).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_059_work_102322_2_1zejrpcqhivgezxpk2tt7ioq3n-ybxux1.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Work@ Maths Services",
+    "version": "A8",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 730,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Work@ Maths Services aims to reduce math anxiety by providing a platform with self-check, support, and simulation-based learning. They target secondary students in Thailand, addressing issues like lack of confidence, fear of failure, and need for advanced topics. The platform offers features like a personal literacy reflex, direct support, and open courses. Their digital marketing strategy uses short video clips to attract users, leading to deeper engagement. The business model includes passive and active revenue streams, with a projected break-even in 10 months. They differentiate themselves from competitors by offering simulation-based teaching.",
+    "section_summaries": {
+      "problem": "Learners experience math anxiety, lack confidence, fear failure, or need more advanced topics, often feeling unprepared for exams or finding class material insufficient.",
+      "solution": "The platform helps by building learners' reflex potential, providing support, and offering alternative simulation-based math learning. Key features include self-check in a Metaverse, direct support for problems, a list of open courses tailored to needs, and information about the team and services.",
+      "customer": "The service targets 'lagger,' 'not lagger/leader,' and 'leader' students who are not confident, need help overcoming fear of failure, or seek more advanced/interesting content.",
+      "market": "The total market in Thailand is 2.1 million secondary students. Work@ estimates 1/5 interest in extra learning, totaling 400k. Based on O-NET scores, 30% are lagging, 10% are leading, and 60% (240k) are in between. They aim for 0.01% market interest in the first year.",
+      "business_model": "Revenue streams include a passive model from Feature 1 (2000 units * 12 months * 50 THB = 1,200,000 THB) and an active model from Feature 3 (50 units * 12 months * 600 THB = 120,000 THB).",
+      "traction": "Digital marketing involves upstream VDO clips (Tips Maths < 1 min, Tricks Maths < 30 min) on TikTok, Facebook, and YouTube to reach <18 year olds. Interested users are then directed to LINE OA or Spatial for more detailed information and course catalogs.",
+      "competition": "Competitors include OnDemand, Kumon, TUTORCU, The Brain, Sup'k Center, and Σαηηθρ. Work@ positions itself as the 'First time teaching with simulation' and competes across categories like 'More Confident,' 'Reduce Anxiety,' 'Fullfill with Sim,' and 'Price.'",
+      "team": "The team consists of Weera Yukunthorn (Executive & Marketing), Athisak Phuthanaprayun (Procurement & Operating), Chaowanut Pinthong (Digital & Admin), Thirawat Samngamnu (Information & Risk), and Nattapong kurasee (Finance & Technology).",
+      "financials_ask": "The financial plan shows fixed costs (Marketing 300,000 THB) and variable costs (Platform service 30,000 THB, Employee 240,000 THB). The projected break-even point is 10 months."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 6,
+      "screenshot_count": 4,
+      "photo_count": 13,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 25,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck heavily uses visuals, including multiple screenshots of the platform's UI demonstrating features like self-assessment with a radar chart and course listings. Several charts and graphs illustrate market size, segmentation, and financial projections, notably a break-even point chart. Photos include student groups, a portrait of Albert Einstein, and headshots of the five-member team. A competitor matrix visually compares Work@ against other services.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Calculator icons are treated as logos and not counted as photos. Text blocks with clear borders and distinct content are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:02.527Z"
+}

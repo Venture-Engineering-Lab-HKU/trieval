@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14282,
+  "pair_key": "9b9de0c25375d4ab",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is significantly expanded from A5, increasing from 16 to 26 pages and nearly tripling in word count from 1000 to 2816. While the core concept of a digital platform connecting owners and designers remains, A8 provides a much deeper dive into specific pain points for both user groups. It introduces customer personas, refines the market analysis with additional data, and presents a more structured competitive landscape. The traction section completely shifted from a sales strategy to effectiveness metrics, and the team expanded. Overall, A8 offers a more detailed, data-backed, and visually rich presentation of the YHUDEE platform.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 significantly expanded to detail specific pain points for both designers (inconsistent job offerings, inflexible schedules, vague career paths) and owners (difficulty finding, communicating, style matching, risk of swindling), moving beyond the general inefficiencies outlined in A5.",
+      "solution": "A8's solution section became more specific, detailing features like a photo pool and requirement filling, and explicitly adding benefits for designers such as advertising channels and portfolio optimization, which were not present in A5.",
+      "customer": "A8 introduced two specific customer personas (Andrew, a freelancer; Mint, an owner with past negative experiences) to illustrate the target audience, a significant refinement from A5's general description of freelance designers and homeowners.",
+      "market": "A8 retained the Thai design market value but added the self-home building market value and refined the Total Addressable Market (TAM) calculation to a specific monetary value, providing more granular market data than A5.",
+      "business_model": "While retaining the 5% transaction fee, A8 added a detailed go-to-market strategy targeting specific demographics for both designers and owners, and introduced branding emphasis, which was absent in A5.",
+      "traction": "This section underwent a major change. A5 outlined a three-year sales strategy with specific designer and transaction targets. A8 completely shifted focus to 'effectiveness metrics' for tracking customer acquisition, KOL engagement, registrations, and online platform engagement.",
+      "competition": "A8 provided a much more structured competitive analysis, identifying specific competitors (Facebook Groups, Fastwork, traditional connections) and positioning YHUDEE against them with specific differentiators, whereas A5 only listed YHUDEE's differentiators without naming competitors.",
+      "team": "The team expanded from two members (CEO, CFO) in A5 to four members in A8, adding an IT Consultant and an Interior-Arch Consultant.",
+      "financials_ask": "A8 focused on justifying the TAM calculation with specific numbers for potential customers and average project value, rather than A5's projection of market penetration growth."
+    },
+    "visual_change_summary": "The A8 deck saw a substantial increase in visual elements, with the total photo count jumping from 16 to 60, diagram/flow counts doubling from 2 to 4, and chart/graph counts increasing from 3 to 4. Text box/card counts more than doubled from 22 to 46. Conversely, screenshot counts significantly decreased from 4 to 1, and infographics were removed entirely. The deck became much more visually heavy, with visual-heavy pages doubling from 5 to 10.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of problem and solution details",
+      "Introduction of specific customer personas",
+      "Complete shift in traction section from sales strategy to effectiveness metrics",
+      "Detailed competitive analysis with named competitors",
+      "Team expansion with new roles",
+      "Substantial increase in overall visual content, particularly photos and diagrams"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:57.919Z"
+}

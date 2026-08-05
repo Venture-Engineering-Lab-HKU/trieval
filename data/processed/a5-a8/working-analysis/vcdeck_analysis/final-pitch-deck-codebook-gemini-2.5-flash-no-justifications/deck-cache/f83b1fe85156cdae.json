@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30996,
+  "deck": {
+    "key": "f83b1fe85156cdae",
+    "cohort": "4",
+    "team_id": "4",
+    "team_name": "ATELO",
+    "version": "A8",
+    "file_title": "A8_004_Atelo_10312023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_004_atelo_10312023_1gmdbg1jgtpzn65ou03dzdztduue_syhx.pdf",
+    "page_count": "24",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SAMA",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SAMA is a digital platform designed to replace physical activity logbooks for high school students, aiming to simplify activity recording, tracking, and analysis. The platform addresses issues like student workload, teacher inability to track activities, and environmental impact of paper logbooks. SAMA offers B2B services to schools (installation and subscription fees) and B2C services to students (portfolio generation fees), targeting high schools in ASEAN with a focus on university admissions. The team has a clear go-to-market and fundraising strategy, including a pre-seed round and future seed round, and is supported by experienced advisors.",
+    "section_summaries": {
+      "problem": "Physical activity logbooks cause student workload, prevent teachers from tracking activities, and generate significant carbon waste (2700 tons/year) and budget cost (438M baht/year). 83.1% of students face difficulties with logbooks, and 35.5% cannot track activity history.",
+      "solution": "SAMA is a digital platform that replaces physical logbooks, enabling teachers to manage and track student activity progress, analyze interests, and will evolve into Thailand's student E-portfolio. It offers features like activity recording, checking, historical search, university submission, and customization.",
+      "customer": "The beachhead market is Thailand High Schools, specifically high school students (end-users), teachers (economic buyers), school directors/presidents (economic buyers), parents (champions), and student councils (champions). Early adopters include science schools, with early majority being schools in capital cities with over 200 students.",
+      "market": "The total addressable market (TAM) for SAMA's current features is estimated at $206.04M (7,406 M THB) within 3 years in ASEAN, comprising B2C portfolio generation ($3.79M) and B2B installation/registration fees ($202.24M). The Asia Pacific Learning Management System (LMS) market is projected to grow significantly, with a CAGR of 23.4% from 2023-2030.",
+      "business_model": "SAMA operates on a hybrid B2B and B2C model. For B2B, schools pay an installation fee of 40,000 THB and a registration fee of 90 THB/user/year (3-year contract) covering application, service, and maintenance. For B2C, students pay 50 THB/portfolio for generated portfolios, minimum admission requirements, and program recommendations (future development).",
+      "traction": "The team has over 5 years of experience, with a 7-member team and 2 specialists in LMS and Thai Education systems. The fundraising strategy outlines Q2-Q4 2024 for implementation in early adopter schools (PCSHS) and E-portfolio development, with a go-to-market in early majority schools by Q1 2025.",
+      "competition": "SAMA positions itself in a competitive landscape against 'Next School', 'School Bright', and 'Power School'. SAMA aims to differentiate by offering an analytical, convenient, and customizable activity recording system, excelling in both customization and data-driven analytics, unlike competitors who are either fixed or lack analytics.",
+      "team": "The ATELO Team consists of Chayangoorn Sonsena (CEO), Phittinon Kongsri (Developer), Sakkraphop Jetiyanon (CIO), Sukontee Pakahan (CMO), Phudis Tansakul (CTO), Naphat Satienkijwanich (COO), and Chutiwat Suksankaisorn (CDO). They are supported by academic advisors Asst. Prof. Piyawan Visessuvanapoom (Ph.D. Educational Psychology) and Assoc. Prof. Atiwong Suchato (Ph.D. Electrical Engineering and Computer Science).",
+      "financials_ask": "SAMA is currently pitching for a $42K pre-seed fund from TED Fund Thailand for complete product development, with a breakdown for operation, UX/UI, marketing, tech product, and team costs. They plan to raise an additional $150K seed fund in Q2 2025 from the Ministry of Education Thailand and Depa Thailand for scalable E-portfolio marketing."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 14,
+      "photo_count": 45,
+      "decorative_photo_count": 12,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 29,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots of the SAMA mobile application demonstrating its various features like activity recording, tracking, and portfolio generation. Key data is presented through line and bar graphs for market trends and a pie chart for fundraising allocation. Infographics effectively illustrate the problem's impact and the decision-making unit. The team and advisor sections include clear headshots and company logos, enhancing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photo count includes distinct people, logos, and substantive icons. Decorative photo count includes background cityscapes and books. Text box card count includes distinct bounded content blocks like problem/solution statements, pricing cards, and marketing funnel stages."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:59.255Z"
+}

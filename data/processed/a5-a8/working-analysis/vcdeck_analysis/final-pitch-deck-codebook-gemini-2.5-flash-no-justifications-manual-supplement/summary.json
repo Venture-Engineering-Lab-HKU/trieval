@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-06-03T09:49:36.830Z",
+  "model": "gemini-2.5-flash",
+  "pair_plan": "notes/final_available_manual_supplement_pair_plan.csv",
+  "selected_high_confidence_pairs": 13,
+  "total_high_confidence_pairs_available": 13,
+  "manual_or_missing_pairs": 0,
+  "unique_decks_analyzed": 26,
+  "failed_deck_analyses": 0,
+  "failed_pair_comparisons": 0,
+  "include_justifications": false,
+  "output_files": [
+    "pitch_deck_35_variable_coding_dataset.csv"
+  ]
+}

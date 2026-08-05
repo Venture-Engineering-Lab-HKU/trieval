@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29472,
+  "deck": {
+    "key": "5e9f6fff1e625634",
+    "cohort": "3",
+    "team_id": "61",
+    "team_name": "Young In Heart Topia Social Business Company Limited",
+    "version": "A8",
+    "file_title": "A8_061_YoungInHeart_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_061_younginheart_102322_1qxw6gzlrnpxyq5mrwvjfkqhqb1oak3jm.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "WeWake Tech",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "WeWake Tech is a social impact company combining hardware with a digital active learning platform for meditators. It aims to increase meditation success rates by using real user data and pulse pattern processing AI to track concentration levels. The solution differentiates itself by offering scientific tools for progression tracking, motivation through gamification, and the ability to donate to environmental charities based on meditation success. The company targets a global meditation market, with a freemium business model including IoT device sales and subscriptions. They plan to reach customers through online campaigns and B2B partnerships, with a fundraising strategy that includes personal, angel, crowdfunding, and Series A funding.",
+    "section_summaries": {
+      "problem": "Meditators lack tools to measure their progress, leading to frustration, lack of motivation, and eventually giving up. Existing solutions like guided meditation apps are not effective enough and often lack scientific validation or correlation with actual mental states.",
+      "solution": "WeWake Tech offers an active learning meditation platform with pulse pattern processing AI to examine user concentration. It provides a learning platform, concentration detection, and level tracking, leading to motivation, feedback, discipline, and a sense of progression. Users can also donate to environmental charities based on their meditation improvement.",
+      "customer": "Target customers are meditators who want to know how well they're meditating, people interested in meditation practice, those practicing regularly, and individuals seeking a wellness-improving lifestyle. The beachhead market includes general people and personas reached via online campaigns (B2C) and companies for human resources development (B2B).",
+      "market": "The global meditation market is valued at $5.2 billion, with 200-300 million people interested in meditation globally. The mindfulness meditation application market is $533 million. WeWake Tech identifies a SAM of 198 million worldwide and a SOM with a 3-5% annual growth.",
+      "business_model": "The business model is freemium, including selling a WeWake IoT device with a user ID for those without a smartwatch. For smartwatch users, there are two premium subscription tiers, one for general use and another for those interested in challenges, rewards, and future DEFI investment opportunities. B2B revenue comes from human resources development plans and licensing.",
+      "traction": "No explicit traction section, but the go-to-market strategy outlines a plan to reach 100K general people/month and 10K target personas/month for B2C, and 2 target companies/month for B2B. They also mention a response from Metropolitan Electricity Authority regarding product consideration.",
+      "competition": "Major meditation apps include Calm, Headspace, and Mediotopia. The competitive landscape for health and fitness apps is broad, with Fitbit, Calm, MyFitnessPal, and Headspace leading in revenue. The market also sees many startups, with at least 64 Health Tech startups in Thailand as of May 2021.",
+      "team": "The team consists of Warutdhon Kongyoo (International Respondent and team leader), Monkarn Dhanajira (Co-founder and specialist), Sermsak Kongyoo (Co-founder), Slynrya Kongyoo (Graphic designer), Panupong Thanarukwuttikorn (CFO), Tanakorn Singpolngam (Programmer), and Putti Sirisawat (Partner).",
+      "financials_ask": "The fundraising strategy outlines a timeline: Personal Funding (Late 2019: $25,000; Mid 2022: $18,500), Prototype Funding (Early 2020: $2,000), Reward Crowdfunding (Nov 2022: $5,000), Angel Funding (Feb 2023: $100,000), and Series A Funding (Late 2023: $1,000,000)."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 2,
+      "photo_count": 7,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 5,
+      "infographic_count": 2,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes several bar charts illustrating market size, app downloads, and revenue trends. Diagrams are used to explain problem-solution flows, the go-to-market strategy, and fundraising timeline. A world map infographic highlights global meditation statistics, and a grid of logos showcases the competitive landscape. Product photos of a wearable device and app UI screenshots provide visual context for the solution, complemented by team headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box cards were counted for distinct bounded text blocks explaining problems, solutions, and overview sections. The competitive landscape grid of logos was counted as an infographic due to its structured explanatory nature."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:06.420Z"
+}

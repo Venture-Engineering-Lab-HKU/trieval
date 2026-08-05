@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11164,
+  "pair_key": "c0b1c11820f431e1",
+  "analysis": {
+    "overall_change_summary": "LocoPack's pitch deck underwent a major expansion from A5 to A8, nearly doubling its page count from 8 to 15 and more than doubling its word count from 1100 to 2410. The updated deck introduces two previously missing sections: Competition and Financials/Ask. The target customer segment was refined from a broad B2B/B2C audience to focus specifically on B2B ordinary persons, micro-SMEs, and small businesses. The market opportunity was also quantified with specific figures, detailing a 37.2 Billion THB total addressable market in Thailand. Additionally, the business model transitioned from general margins and future SaaS plans to a defined 10-15% commission fee on packaging orders.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from general customer branding/cost issues and factory vacant capacity to specify B2B ordinary persons using standard packaging with stickers due to high MOQs, and small/medium printers struggling with unused capacity, lack of systems for fragmented orders, and lack of designers.",
+      "solution": "Shifted from a general automated platform with templates and tracking to offering full-color printing and custom sizes starting from 100 pieces, helping customers check prices, choose suppliers, design graphics, and track orders, while helping printers fulfill capacity.",
+      "customer": "Refined from B2B/B2C personal businesses, SMEs, and large-medium enterprises to specifically target B2B ordinary persons, micro-SMEs, and small businesses (such as homemade donut shops, cosmetic brands, and premium candle makers).",
+      "market": "Changed from a general Thailand market size with millions of MSMEs to specific figures: a total addressable market of 37.2 Billion THB, with 18.2 Billion THB specifically for ordinary persons, targeting a 5% share (912 Million THB).",
+      "business_model": "Shifted from margins on packaging orders with future SaaS plans to a specific 10-15% commission fee acting as an intermediary.",
+      "traction": "Added a 30% repeat customer rate, while maintaining the 2 years of operation and 600+ customers.",
+      "competition": "This section was added in A8. It identifies competitors like AliExpress, Lazada, Tumtook, SCG, Dezpax, and Bizongo, and highlights LocoPack's differentiation in offering affordable prices for custom sizes/prints at low volumes with short lead times.",
+      "team": "Remains largely the same, detailing the co-founders' experience, but slightly refines Bopit Towaranon's role to 15 years as a software engineer (previously 15 years in tech).",
+      "financials_ask": "This section was added in A8. It outlines a fundraising strategy targeting financial institutions, large packaging factories, and packaging material/equipment producers."
+    },
+    "visual_change_summary": "The visual presentation expanded significantly, with visual-heavy pages increasing from 5 to 11 and screenshots doubling from 5 to 10. The deck introduced two comparison matrices and increased diagram flows from 1 to 3, while charts and graphs decreased from 3 to 1. Photos also saw a slight increase from 22 to 26, supporting the overall growth in deck length.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:12.217Z"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 62231,
+  "deck": {
+    "key": "287b8cc533cd1521",
+    "cohort": "4",
+    "team_id": "46",
+    "team_name": "S2S Selected : Personalized Food",
+    "version": "A8",
+    "file_title": "A8_046_S2S Selected_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_046_s2s_selected_103123_1x8w66j5msufxbpcas-ikfizcd_5bwsgh.pdf",
+    "page_count": "63",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "S2S Selected : Personalized Food",
+    "version": "A8",
+    "page_count_observed": 63,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "S2S Selected offers a personalized food platform targeting early adopters, NCDs patients, and individuals with specific dietary needs. The platform addresses pain points like limited access to specialized nutritional information, scarcity of suitable food options, and accuracy issues with existing technologies. Their solution provides personalized food recommendations, dietary advice, customized recipes, and cooking instructions, with options for ingredient and meal delivery, and online consultations. The market in Thailand for personalized health food is growing, driven by increasing health awareness and NCDs. The business model includes food sales, subscriptions, and telemedicine, with a focus on trust and traceability from farm to consumer. The team has secured initial funding and is collaborating with hospitals and government sectors to scale.",
+    "section_summaries": {
+      "problem": "Target customers, including NCDs patients and those with specific dietary needs, face challenges with limited access to precise nutritional advice, scarcity of tailored food options, and low accuracy in existing nutritional tracking technologies. Real-world examples show severe allergic reactions and NCD patients struggling to find appropriate food.",
+      "solution": "S2S Selected provides an AI-driven personalized food platform that combines user preferences, dietary restrictions, allergies, and health history with comprehensive nutritional data. It offers personalized food recommendations, dietary advice, customized recipes, and cooking instructions, with plans for ingredient and ready-made meal delivery, and online consultations. The solution aims for an easy-to-use frontend with AI/Voice Chatbot and Image Processing.",
+      "customer": "The primary target customers are early adopters, NCDs patients (e.g., heart disease, diabetes, kidney disease), and individuals with specific dietary requirements (e.g., low sugar, low sodium, gluten-free, vegan, high fiber, high protein). The platform also targets those needing dietary control due to limitations or special requirements.",
+      "market": "The global health and wellness food market is projected to grow significantly, with the Thai market for healthy food and beverages valued at 100,000 MB, and personalized food at 80,000 MB. There's increasing health awareness, a rise in NCDs, and demand for safe, quality, natural, and organic food, driving growth in personalized nutrition solutions.",
+      "business_model": "The revenue stream is primarily from food sales (60% - ingredients, processed food, fresh produce, medical food), subscriptions (25% - ready-to-eat, ready-to-cook courses), and telemedicine (15% - dietitian consultations). The strategy involves direct sales, government collaborations to address nutritionist shortages, and leveraging collected data for future value.",
+      "traction": "The project has secured funding from NIA and NSTDA, with plans for further funding from NHSO, NRCT, and BAAC. A roadmap outlines development from database recommendations (2023) to chatbots/voice chatbots (2024), image processing (2025), and full AI personalized food (2027). Customer validation shows high satisfaction with the assistant but challenges with mobile usability and ingredient sourcing.",
+      "competition": "The personalized food market in Thailand is dynamic with various players including meal delivery, food startups, restaurants, and traditional manufacturers. S2S Selected differentiates itself through a diverse range of services and products, involvement across the entire value chain, and a focus on traceability from farmers. A comparison matrix highlights its strengths in dietitian recommendations, marketplace, ingredients, and community.",
+      "team": "The team comprises a CEO (Dentist, Farmer, Lecturer, Researcher, Social Entrepreneur), CMO, COO, CTO (Data Science and AI Expert), CPO (Pharmacist), Co-Founders (Dentists), a Dietitian, and advisors including an Accountant, DITP Coach, Engineer/Organic Farmer Leader, and a Diabetic/Cancer Patient/Community Leader.",
+      "financials_ask": "The funding strategy involves securing grants from government agencies (NIA, NSTDA, NHSO, NRCT, BAAC) in phases to establish a robust organization and national policy integration before seeking venture capital. Initial funding has supported data collection and farmer networks."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 7,
+      "screenshot_count": 34,
+      "photo_count": 67,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 9,
+      "infographic_count": 9,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 44,
+      "text_heavy_page_count": 19
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the personalized food platform's UI for recording health data, selecting preferences, and viewing recommendations. Infographics and diagrams illustrate pain points, the AI-driven solution architecture, market adoption strategies, and the \"OrganiX Movement\" value chain. Multiple charts present market size, NCD statistics, and revenue streams, while photos show customer interactions, product examples, team members, and event participation, providing strong evidence of product development and engagement.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Comparison matrices on pages 24, 25, 57 are counted. Screenshots include app UIs, chat logs, video frames, and social media posts. Photo count includes individual headshots, product photos, and customer interaction photos. Decorative photos are background elements or general stock images. Diagram/flow counts include process flows, architecture diagrams, and value chain maps. Infographics include icon-based explanatory visuals and target audience breakdowns."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:23:42.790Z"
+}

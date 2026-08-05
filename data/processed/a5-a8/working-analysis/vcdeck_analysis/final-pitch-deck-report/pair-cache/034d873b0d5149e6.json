@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12165,
+  "pair_key": "034d873b0d5149e6",
+  "analysis": {
+    "overall_change_summary": "Sense Info Tech's pitch deck expanded significantly from A5 to A8, with the page count increasing from 14 to 19 pages and the word count nearly tripling from 550 to 1,450 words. The core product remains a Legal System web application designed to manage and reduce bad debt (NPL). In A8, the team added previously empty sections for traction and competition, detailing financial projections and competitors like manual tools and in-house apps. The market section was updated with specific TAM, SAM, and SOM figures, including a $177M SOM in Thailand. Additionally, the financials and ask section was updated to include a specific fundraising request of $2,726,600 over three years for developer recruitment, infrastructure, and cloud costs, which was not present in A5.",
+    "sections_added": [
+      "traction",
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Remained largely the same, focusing on rising household debt and economic downturns leading to high NPLs that banks struggle to track.",
+      "solution": "Slightly streamlined, removing the mention of reducing transport costs and time, but keeping the core features of recording case processes, monitoring status, verifying debt documents, and e-signing online.",
+      "customer": "Shifted target personas from specific roles (CEOs of Debt Management, Business Owners, Lawyers) to broader entities (banks, financial institutions, asset management companies, and citizens).",
+      "market": "Updated from a general description of financial businesses and banks to specific market sizing metrics, including a $6B global TAM, $435M Thailand SAM, and $177M Thailand SOM.",
+      "business_model": "Remained consistent, detailing implementation fees in Year 1, maintenance in Year 2, and a subscription model in Year 3.",
+      "traction": "Added in A8, showcasing 4-year financial projections across bank, finance, asset management, and subscription segments (which was previously shown in the financials/ask section of A5).",
+      "competition": "Added in A8, identifying competitors as in-house applications and manual tools like Excel, Word, and PDF that cannot track and monitor processes.",
+      "team": "Remained the same, led by Miss Patsorn (CEO/CFO/CLO), Mr. Ruangdech (CTO), Mr. Nontapat (CAO), and Mr. Santhanaphong (CDO), though titles were slightly abbreviated.",
+      "financials_ask": "Updated from a general 4-year projection chart in A5 to a specific fundraising ask of $2,726,600 over 3 years for developer recruitment, infrastructure, and cloud platform costs in A8."
+    },
+    "visual_change_summary": "The visual composition of the deck changed significantly, adding four data tables, one comparison matrix, two screenshots, and one infographic in A8, none of which were present in A5. The number of text box cards increased dramatically from 7 to 21, while decorative photos decreased from one to zero. Despite the overall page count increase, text-heavy pages decreased from four to one, and visual-heavy pages decreased from three to two.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction and competition sections were empty in A5 and populated in A8.",
+      "Financial projections shifted from the financials_ask section in A5 to the traction section in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:58.769Z"
+}

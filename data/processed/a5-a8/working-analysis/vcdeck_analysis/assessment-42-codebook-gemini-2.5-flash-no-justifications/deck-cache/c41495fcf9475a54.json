@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 43614,
+  "deck": {
+    "key": "c41495fcf9475a54",
+    "cohort": "2",
+    "team_id": "57",
+    "team_name": "SOPet",
+    "version": "A8",
+    "file_title": "Team SOPet-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_sopet-cohort_2-_a8_17sdks8nf2mhdjhuqmvwsczeqxgqqacqc.pdf",
+    "page_count": "35",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SOPet",
+    "version": "A8",
+    "page_count_observed": 35,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SOPet is a vet-telemedicine platform in Thailand addressing the need for accessible, reliable, and affordable pet care. It offers instant online consultations via chat, call, or video call, with a 25% commission model. The platform has achieved significant traction with over 3,000 paid users and a 96% CSAT score, demonstrating strong market fit and user satisfaction. SOPet plans to expand into an AI-powered symptom checker (SmartCheck AI) and an e-commerce PetMall, aiming to become a comprehensive pet-ecosystem platform. The team is supported by strong academic and industry advisors and has secured seed-stage funding.",
+    "section_summaries": {
+      "problem": "Pet owners want their pets to be healthy, but sickness is inevitable, and situations might not always be convenient for vet visits. There's a need for accessible, reliable, and affordable veterinary services anytime, anywhere.",
+      "solution": "SOPet provides instant online veterinary consultations via chat, call, or video call, starting from 139 baht. It offers fast response, diverse services, easy accessibility, and affordable prices. Future developments include an AI SmartCheck symptom checker and a PetMall for product purchases, aiming to build a complete pet-ecosystem platform.",
+      "customer": "The beachhead market is pet owners aged 18-50 with internet access, seeking fast, convenient, reliable, and accessible services. User demographics show 66% don't have regular vets. Consultation objectives include home treatment opinions (35%), second opinions (23%), first-aid info (22%), and assessing hospital necessity (20%).",
+      "market": "Thailand's pet market is valued at ฿42 billion with 17.1 million registered pets in 2021, growing 10-15% annually. The health-related sector accounts for 32% of this market, indicating significant opportunities for vet-telemedicine platforms like SOPet.",
+      "business_model": "SOPet operates on a 25% commission model for each consultation. For example, a 139 baht chat service yields 35 baht for SOPet. The revenue model for 2023 projects 72% from SOPet Commission, 26% from PetMall commission, and 2% from advertisement, totaling an expected revenue of $72,460.",
+      "traction": "SOPet is in its MVP phase with ~3,100 paid users, a 96% CSAT score, and 18 professional vets. It achieved a 127% increase in revenue from Q2-Q4 2020-2021 with minimal advertisement spending ($29.11). User testimonials highlight saved time, money, and in-depth diagnoses.",
+      "competition": "SOPet differentiates itself from competitors like VetLIVE, PetCoach, and Vet4 Hospital by offering chat, call, and video call services with a faster response time (~1-5 mins) and more affordable pricing, starting at 45 baht, across multiple channels (app, website, Facebook, Line@).",
+      "team": "The SOPet team includes Chawin Viriyasopon (Business decision maker), Napat Sienglue (Accounting supervisor), Wachirawit Siridachanon (Technology specialist), Bhakamol Intanil (Design specialist), Chosiya Losuwonkul (Vet and customer coordinator), Chananya Asawaworarit (Content manager), Emiri Hiraoka (Content Creator), and Kophong Ruangwattanakul (UX/UI Specialist). Dr. Theerawat Wongsuwan (DVM) and Dr. Prawee Kruachotkul (AI & Deeptech specialist) serve as advisors for AI SmartCheck.",
+      "financials_ask": "SOPet has been offered seed-stage funding investment from angel investors. The expected revenue for 2023 is $72,460, with a revenue model primarily driven by SOPet commissions (72%), PetMall commissions (26%), and advertisements (2%)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 13,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 31,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product screenshots demonstrating the platform's chat, call, and video consultation interfaces, as well as vet profiles and case summaries. Key visuals include a comparison matrix highlighting SOPet's competitive advantages, a pie chart illustrating the revenue model, and flow diagrams for future service expansion. Team photos and advisor headshots are prominently displayed, reinforcing credibility.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on every page are not counted as decorative photos. Cartoon illustrations and animal icons are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:38:13.135Z"
+}

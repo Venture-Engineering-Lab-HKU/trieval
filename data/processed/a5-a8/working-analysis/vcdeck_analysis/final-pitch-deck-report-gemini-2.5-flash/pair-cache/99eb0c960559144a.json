@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16503,
+  "pair_key": "99eb0c960559144a",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant evolution from A5, increasing in length from 13 to 16 pages and nearly doubling in word count (853 to 1610 words). While A5 focused on personalized gut microbiome assessment in Thailand, A8 broadened the geographic scope to Southeast Asia and explicitly addressed chronic symptoms and non-communicable diseases (NCDs). A8 provided more specific, quantified traction metrics, introduced a scientific advisory board, and clarified the funding ask as a Series A round, indicating a more mature and investor-ready presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement evolved from a list of specific chronic symptoms in Thailand to a broader, regional issue of 160 million ASEAN people suffering from chronic symptoms and NCDs, highlighting the limitations of current symptom-based treatments.",
+      "solution": "The solution description shifted from detailing the components of the assessment service to emphasizing Modgut's unique approach as root-cause based, personalized, preventive, and aiming to reverse symptoms, explicitly contrasting it with conventional healthcare.",
+      "customer": "The customer description moved from a general demographic (urban, middle-class adults in Thailand) to specific customer personas (Ann, Goya, Ball) who have chronic symptoms, have tried conventional solutions without success, and prefer natural alternatives.",
+      "market": "The market definition expanded significantly from an $800 million beachhead in Thailand to a full TAM/SAM/Target Market breakdown of $9 billion, $1.8 billion, and $13 million respectively, with a broader focus on Southeast Asian middle-income individuals.",
+      "business_model": "A5 described revenue streams and distribution channels, while A8 focused on detailing the step-by-step process of the core gut microbiome test service, from home/hospital testing to customized recommendations.",
+      "traction": "Traction was significantly quantified in A8, moving from general positive feedback and testimonials in A5 to specific numbers like 1,300 patients served, 352,552 digital reach, 3,500 followers, and usage in 20 clinics.",
+      "competition": "A competition section was newly introduced in A8, outlining Modgut's competitive advantages in the Thai market, including high accuracy, a unique ASEAN database, personalized food solutions, and effective disease screening.",
+      "team": "A8 added specific names for the CEO and Managing Director and introduced the presence of a \"distinguished scientific advisory board,\" enhancing the team's credibility beyond just listing roles and qualifications.",
+      "financials_ask": "While revenue and margin projections remained consistent, A8 clarified the funding round as \"Series A\" and specified target investors as current shareholders, government agencies, and corporate VCs, compared to A5's general \"Investment opportunity\" title."
+    },
+    "visual_change_summary": "The A8 deck increased its visual complexity and structure, adding a comparison matrix and two more diagram/flow visuals. It also significantly increased the number of text box cards from 7 to 20 and screenshots from 2 to 4, suggesting a more organized and illustrative presentation of information. Conversely, the number of general photos decreased from 41 to 32, and decorative photos from 2 to 1, indicating a shift towards more functional and less purely aesthetic imagery.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of market definition and scope.",
+      "Addition of a dedicated competition section.",
+      "Shift in focus for the business model description.",
+      "Quantification of traction."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:28.928Z"
+}

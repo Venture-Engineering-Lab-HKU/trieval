@@ -1,0 +1,800 @@
+® savety
+ASSIGNMENT 8
+SECOND EVALUATION
+Security Management Solutions
+
+Excutive Summary
+Major pain and solution of  each Target Customer
+1.Property developer company
+Pain -  The data is  quite large and not online cause the data transmission and verification is  both slow.
+Solution -  All  information can be  checked instantly in  one system.
+2.Security Guard company
+Pain -  The management team is  unable to  track security guards’ daily work, and job routine information has been written by  security
+guards.
+Solution -  Improve the guard control system so  that it  is  more systematic and accurate, that the management team can check
+information from anywhere, and allow them to  can check information from their smartphone.
+3.Factory
+Pain -  The majority of  the works rely on  humans, which can take a  long time typing information. The factory focuses on  high security
+and therefore collects a  lot  of  contact information but the visitor's data is  not stored in  a  systematic way, making it  impossible to  find
+the original information.
+Solution -  Reduce visitor recording time while recording in  details.
+4.  Property management
+Pain -  The property management team cannot verify and check visitors when have emergency circumstance with residents
+Solution -  All  visitors are verified before entering the residential area and when situation occur, can check visitor's information in
+system immediately.
+5.Residents
+Pain -  Getting help from security guards suddenly when have an  emergency
+Solution -  Residents can send an  emergency message to  security guard to  let  them know what is  happening in  their home.
+
+Target Customer
+Security Guard Property
+Customer Property developer .
+. company Factory management Residents
+Segmentation company
+End user Property developer Juristic person
+. p_ y b Sales team leader Factory manager P Villagers
+(Primary user) project manager manager
+Large and medium Large and medium Large and medium
+Company Size 9 . 9 . Large companies 9 . N/A
+companies companies companies
+Main cities and suburb Main cities and Main cities and Main cities and
+Neigh h .BKK, CNX .BKK N/A
+eighbourhood ex. BKK,  ONX, suburb ex.  BKK,  CNX suburb ex. BKK, suburb ex.  BKK,  CNX
+Nakhonratchasima Samutpakarn
+Bangkok and Bangkok and
+9 . Bangkok and 9 . Bangkok and
+surrounding provinces, . surrounding i
+. . surrounding . surrounding
+Location central region, provinces, central N/A
+northeast region, east
+region
+provinces, central
+region
+region, northeast
+region, east region
+provinces, central
+region
+
+Customer
+Segmentation
+Property developer
+company
+Security Guard
+company Factory
+Property
+management Residents
+Application
+Monitoring staffs
+performance in  the
+house project and
+ensuring the  safety
+of  residents
+Increasing the  work
+performance of  the
+security guards and
+monitor the  work of
+the  staffs who take
+care of  the  project
+Monitoring staffs
+performance in  the
+factory and
+ensuring the
+safety of
+employees in  the
+factory
+Ensuring all  visitors
+are  verified before
+entering the
+residential area and
+supporting job  related
+to  residential juristic
+person
+Ensuring all  visitors
+are  verified before
+entering to
+residential area and
+easily requesting
+assistance when
+critical event occurs
+Benefit
+They can build
+a  strong brand
+reputation and trust
+by  improving the
+quality of  life  and
+safety to  the
+residents and staff
+productivity
+They can expand their
+businesses and
+enhance the  abilities of
+professional security
+guards to  be  more
+punctual, precise,
+trustworthy and to
+protect residents
+They canincrease
+the satisfaction of
+the  employees by
+creating a  safer
+workplace
+environment in  the
+factory
+They canincrease the
+satisfaction of  the
+residents by
+increasing the
+standard of  security
+management in  the
+community
+They can gain the
+streamlined and
+experience of
+convenience,
+confidence, security
+and safety in  their
+daily lives.
+Medium
+To  build awareness of  Savety brand, we  create facebook advertising and google display. We  also have blogs and content
+marketing to  educate our  system, benefit, value proposition to  their business and attract the  customer from the  search
+(SEO and SEM) to  visitor our  website to  find more information and contact us.  Direct person is  the  other way for  contact
+with security companies and property developer to  build strong relationship.
+
+Section 2
+The  needs/pain points: why customers have that
+needs or  pain? Can you  justify by  providing your
+interview data or  secondary data? What are  the
+current solutions? Are  they effective?
+
+Problems
+We  interviewed the residents and track the
+mentions from the social media to  find the
+insight of  customers. Customers have pain
+because ....
+Human Error
+The majority of  the  works rely  on  human
+could take of  lot  of  time and  easy to  mistake
+Incompleted information
+Delay in  forwarding information and
+lack of  interconnectivity
+Delayed Acknowledgement
+Management team cannot respond
+and  solve the  problem on  time
+Difficult to  measure the  performance
+Management and  supervisor cannot
+review and  evaluate the  results
+® savety
+Thefts and  accidents in  community
+Although, the  residential areas assign security guards to  protect the  neighbourhood.
+There are  still  have dangers to  your property and life  cause the  low  reliability of  security guards.
+|  @fl
+lflfl@Ufllh’fl
+lulsuuau
+Josnn.u.san¥andt
+3
+ieu
+|  hszahdaaic... R
+f ani@nvisfiun
+Tassmadeadiahu
+\ Tainsamuuuunaenens ~
+!"‘IIH' ELOTEITY
+1
+ildiiamglesnssn
+"  wionTalfiwsanuiviaveu
+
+Pains and Solutions
+The current situation, we  have adjusted the  visitor management system to  be  more systematic, accurate, allow the  staff monitoring
+information easily wherever they are  with their smartphone. Importantly, we  solve problems that affect directly residents first.
+Target Founder/CEO of  security guard
+company, Bangkok, age  30-60
+Sales Manager, property
+development
+Bangkok, age  28-55
+Resident committee, living in
+modern house project, Bangkok,
+Men age  35-60, Married with kid
+Need and
+Want
+(Pains)
+This system increase the  effectiveness of
+security protection, trustworthiness of
+security for  residents, and monitoring
+employee performance in  real-time
+simple and easy to  use.
+The system raises the  community's
+security management standards,
+which increases resident satisfaction.
+The system that improves their
+daily lives' convenience,
+confidence, security, and safety.
+Shared Value
+(Value
+Proposition)
+We  provide the  system that enhance the
+abilities of  professional security guards
+to  be  more professional to  protect
+residents and  give free trial
+We  provide the  system that verified
+visitors before they enter residential
+areas and supporting job  relating to
+residential juristic person
+We  offer a  system that allows
+people to  easily ask  for  help when
+a  serious situation arises and for
+visitors to  be  confirmed before
+entering residential areas.
+Product and
+Service
+Visitor Management System and Guard
+Control System
+Visitor Management System and
+Guard Control System
+Visitor Management System and
+Proactive monitoring and  Alert
+
+The result of  interview and MVP03
+The result of  10  lastst interviews with target market companies such as  Head of  security guard, Purchaser
+and Executive director, of  whom 5  were beachhead. They provided the insight to  next MVP as  following
+e  The major problem of  unable tracking and monitoring
+the security guard in  real time is  the severe problem
+that both security guard companies and real estate
+development is  facing nowadays.
+e  They want the security guard tracking system of
+Savety that will  allow them to  monitor the security
+guard closely and track their performance real -time
+from any location at  online, improving the security
+guard performance efficiency.
+e  They want the security guard tracking system that
+notified security guard job such as  the guard patrol
+automatically
+e  We learned from MVP week 3,  which improved the
+picture recognition process to  raise accuracy from
+80% to  85%. However, the network system
+occasionally remains inactive and does not respond
+quickly, limiting use of  the Smart Gate to  open the
+entrance and requiring manual opening instead.
+Our next MVP steps of  Smart Gate:
+l.install the  back camera for  capturing the
+motorcycle license plates.
+2.Looking for  alternative solutions to  ensure the
+stability of  the  network
+
+Section 3
+Your solution: what is  your solution? How does your
+solution differentiate or  compete over existing
+solutions?
+
+Existing Solution
+before launching our  product to  the  market, we  compared the  services of  the  direct competitors and the  type of  features
+that customers want in  order to  ensure and enhance our  business strategy and gain a  market competitive advantage. We
+compared our  products with 3  competitors which are  MyMooban, Sansiri and Kadson in  the  table below
+The device s Comprehensive Management Features for
+easy to features for and monitoring emergency
+.
+maintain
+safety
+system
+assistance
+competitors
+Easy connect
+with residents
+My  Mooban
+Sansiri
+Kadson
+
+The  competitive landscape
+The demand for  safety management system market is  projected to  grow due to  the  rising need to  track visitor
+actions in  various estate development and organisations. We  have developed our  uniques of  visitor management
+solutions to  more effective and seamless which include improved accuracy and consistency, the  replacement of
+paper documents with tools [  techniques, and the  simplicity of  visitor registrations, reporting, and monitoring.
+Competition
+High
+>
+e
+Mooban is  major players
+®savety
+Enhance seamless security
+Focus on  particular feature
+»   High
+There are  quite a  lot  of  competitors in  this market.
+As  existing competitors are  rapidly expanding their
+reach into various business models, such as
+factories, companies, as  well as  real estate
+developers, are  also developing their own security
+applications.
+Although our  company have a  relatively lower size
+with a  less market share. We  are  strategising to
+attract new customer markets. We  customised the
+features base on  the  requirements to  attract the
+different kind of  business and hire more sale teams
+in  upcountries. It  can help us  to  penetrate our
+marketshare gradually. Moreover, we  dre  going to
+expand the  system to  the  security guard
+companies in  upcountries which provide them the
+special privilege.
+
+Section 4
+Market: how is  big  the  market is?  The  trend? The
+competitive landscape? Who are  the  major players?
+Do  many startups enter the  market?
+
+Market Opportunity
+Scale up
+to  international
+125,000,000
+C
+E
+75M‘150M
+Avg. Growth
+100% per  Year
+75,000,000
+Isvviugaaikassy ua:AavIUA
+Factories and warehouses
+50,000,000
+Iasva1snaganAg
+25,000,000 LT
+Properties
+6,000,000
+0
+Y  2022 Y  2023 Y  2024 Y  2025 Y  2026
+
+Real Estate: Land development permit issuance
+Residence that has been issued a  land development permit under the  Land allocation, counting only projects that have
+issued a  license to  allocate "Whole project” only. The growth rate of  house project is  around 10% per  year.
+Province 2003 2004 2005 2006 2007
+Bangkok and surrounding areas 31 330 322 226 291
+North region 17 25 28 33 40
+Central region 3 6 19 25 32
+East region 37 70 85 108 129
+Northeast region 10 25 38 27 30
+West region 7 6 13 9 18
+South region 18 28 56 40 4]
+Total 403 490 561 468 581
+
+Register real estate business establishments
+Business registration data in  November 2015 found that the  business with the  highest registered capital value is
+real estate business with a  registered capital of  3,338 million baht. Most of  them are  registered in  Bangkok and
+surrounding areas.
+North 2,622 (5%)
+West 2,167 (4%)
+Central 5,130 (11%)
+BKK  20,137 (40%)
+THAILAND
+10,474 (21%)
+South 8,232 (16%)
+[Z]  NORTHREGION
+(]  NORTHEAST REGION
+(]  CENTRAL REGION
+[  EASTREGION
+[  WEST  REGION
+[  SOUTH  REGION
+1,706 (3%)
+The real estate business has 50,468 businesses
+operating across the  country, divided into
+46,707 limited companies, 3,663 limited
+partnerships/juristic partnerships, and 98  public
+companies
+Considering the  total number of  property
+management in  the real estate business of  50,468, it
+was found that most of  them were located in  the
+ared, Bangkok at  40%, followed by  the  eastern region
+at  21%  and the  southern region at  16%, respectively.
+Oour savety Management solution will  focus on
+expand our  business according to  the  expansion of
+real estate and we  see  the  potential expansion in
+the  upcountry
+https:/ /www.dbd.go.th/download/document_file/Statisic/2558/T26 _201511.pdf
+
+www.krungsri.com
+Real Estate construction in  upcountry
+Generally, real estate is  divided into three main categories: residential, commercial, and industry. Real estate
+accounts for  approximately two-thirds of  the  real estate market in  Thailand (Source: World Bank).
+Figure 1:  C{:J"s"”‘ft“’"bpfrm't_s Nationwide Figure 2:  Construction Permits in  Upcountry
+Rpin ] Proportion (by  Segment)
+% =  BMR B  Upcountry
+100 % |  Condominium ®  Low-rise
+100
+20
+20
+60
+60
+40
+40
+20
+20
+0
+2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 0
+2010 2011 2012 2013 2014 2015 2016 2017 2018 2019
+Source: Real Estate Information Center (REIC)
+Mote: -  Bangkok Metropolitan Region {BMR) is  defined as  Bangkok and  the  five Source: REIC
+;g'acj“; pll;:wnce; ;:  N?:tgmllhpathflmr Pathum Thani, Nonthabur, Mote: *Low-rise housing includes detached houses, semi-detached houses and
+m rakan, an m drkhon.
+-  Construction Permits including self-built houses townhouses .
+Residents in  provincial areas accounted for  an  average of  60% of  all  residential construction permits (Figure 1).  Most of  the
+project developments were low-rise housing[2] rather than high-rise (Figure 2).  In  addition, the  land price is  not  very high. The
+average price per  area of  low-rise houses is  more cost-effective than condominiums, which have higher construction costs
+per  square meter. The regional market therefore responds to  low-rise houses more than condominiums.
+
+Real
+Estate
+construction
+in
+=
+Housingrrojects
+invpcountry
+u
+pcou
+nt
+ry
+Figure
+4:
+Construction
+Permits:
+Low-rise
+o [   1+  majar prn:winoes m  Other prcwinces
+1
+Fu
+&
+.
+100
+Figure 3:  Housing in  6  major provinces
+80
+it CERTEEEE RS ®  Chiang Mai 60
+40
+20
+®   Khon Kaen
+Y 0
+®  Nakhon e dggaasapen
+Ratchasima R    R    R   RRIRRKRKRLRR
+Residential business in  the  region grew and concentrated in  six  major
+provinces, namely Chiang Mai, Chonburi, Rayong, Nakhon Ratchasima,
+Khon Kaen and Phuket, as  reflected in  the 2019 construction permit
+application, which accounted for  23% of  the  total area of  application permits
+across the  country. (24% of  horizontal and 13%  of  horizontal and high-rise
+applications, respectively) and 39% of  all  provincial areas. (37% horizontal
+and 73% high-rise of  both horizontal and high-rise application areas in  the
+provinces, respectively) (Figure 4  and  5)
+"’"":'- ---------- .  Phuket
+Source: REIC
+
+Factory market size total 72,504 in  2021
+40,000
+32,247
+30,000
+20,000
+10,000 8
+6,876
+6,309
+6200
+g4
+3,336
+3,335
+2131
+2,000
+1,888
+0
+o
+o
+N
+8
+S
+e
+3
+®
+’
+&
+&
+0%9
+Q
+g
+&‘&Q
+"6‘06\
+zfio(\%
+&@
+QQ;P
+Q’é\@
+a
+>
+O
+*
+&
+&
+3
+<
+S
+N
+N
+y
+©
+£
+S
+S
+¢
+o
+&
+N
+&
+i
+(o,b
+(o’b
+Q’b
+é’b
+o(\
+Cg\
+o(\
+S
+&
+%’b
+é
+«’b
+Q‘(\
+Accumulated statistics of  the  number of  factories that are  allowed to  operate in  accordance with the  Factory Act  B.E.  2535 and the  Factory Act  (No. 2)  B.E.  2562
+
+The total addressable market
+TAM Market Sizing
+(THB in  thousands) 2021A 2022E 2023E 2024E 2025E 2026E
+Total Addressable Customers
+Factories 72,504 73,954 75,433 76,942 78,481 80,050
+%  Growth in  Facetories n.a. 2.0% " 2.0% " 2.0% " 2.0% " 2.0%
+Mid-Sized Enterprise (SME) and  Large Enterpris 44,000 45,320 46,680 48,080 49,522 51,008
+%  Growth in  Large Enterprise n.a. 3.0% 3.0% 3.0% 3.0% 3.0%
+Total Customers 116,504 119,274 122,113 125,022 128,003 131,058
+Annual Contract Value (ACV)
+Factories THB 46,800.00 THB 47,268.00 THB 47,740.68 THB 48,218.09 THB 48,700.27 THB 49,187.27
+%  Growth in  Facetories n.a. 1.0% " 1.0% " 1.0% 7 1.0% 7 1.0%
+Mid-Sized Enterprise (SME) and Large Enterpris THB 46,800.00 THB 47,736.00 THB 48,690.72 THB 49,664.53 THB 50,657.83 THB 51,670.98
+%  Growth in  Large Enterprise ACV n.a. 2.0% 2.0% 2.0% 2.0% 2.0%
+Total Addressable Market (TAM)
+Factories
+Mid-Sized Enterprise (SME) and Large Enterpris
+THB 3,393,187,200.00
+2,059,200,000
+THB 3,495,661,453.44 THB 3,601,230,429.33 THB 3,709,987,588.30 THB 3,822,029,213.47
+2,163,395,520 2,272,863,333 2,387,870,218 2,508,696,451
+THB 3,937,454,495.71
+2,635,636,491
+Total TAM Market Sizing THB 5,452,387,200.00 THB 5,659,056,973.44 THB 5,874,093,762.65 THB 6,097,857,806.28 THB 6,330,725,664.47 THB 6,573,090,987.14
+Both social and economic, such as  the population, the relocation of  population, Covid, infrastructure
+development plans and public transport routes will  be  a  factor affecting the  purchasing decision of  the  people in
+country to  rise  from the  past 2-3  years ago, it  will  help open up  the  area of  the  real estate market, especially in
+Bangkok including tourism provinces to  grow even more. We  have projected to  grow more 2%  for  factories and
+3%  for  real estate development. Savety will  focus on  the  middle and high-end housing projects first because
+there is  the  most demand in  the  low-rise housing group which has the  purchasing power.
+
+The  total accumulated house projects in /\
+° Thailand are  estimated to  be  around °
+Mq rket SIze 50,000-70,000 projects from 1982 -  2022 N
+~100,000 real estate and factory projects x  THB 4,500 x12 months
+5.4 Billion
+TAM SAM SOM
+*Reference from the total number of  registered factories and properties (department of  industrial work, 2021)
+
+Section b
+Where are the beachhead market customers?
+How can you reach them?
+
+Beachhead
+Market
+c Property development company
+When first starting a  business, We  chose the property development
+companies as  early adopters because our management and team
+are in  the real estate industry. This group also is  aware of  the
+security management system and familiar with this technology
+because they've used it  with other brands before. Importantly, they
+has a  budget for  purchasing this system. However, we  discovered
+that security companies are the purchasers and actual users of  the
+product in  real estate projects.
+° Security Guard company
+Currently, we choose this group because the security guard
+companies are a  group of  real users. They require the technology to
+improve the performance of  security guards in  order to  create an
+opportunity to  get hired in  real estate projects. This group has an
+open mind to  try  new technology that is  relevant with our business
+purpose. We allow our customers to  try  the service first. Moreover,
+this group also has a   network of  working in   many real estate
+projects, helping our  business to  expand easily.
+
+Bottom up  beachhead market
+Security Guard Property Development Factory
+Company Company Bangkok and surrounding
+Eastern Thailand Central Thailand province
+Security
+Guard
+Property
+Development
+Company
+Company
+Central Thailand Bangkok and surrounding
+province
+Marketing
+expansion
+\
+Security
+Guard
+/‘
+Marketing
+penetration
+Company adding the  critical features that will
+targeting the  same kind of
+customer, but  in  different regions Bangkok and surrounding pull  the  trigger to  the  different
+province
+businesses
+
+Beachhead Market
+Champion * * *
+Resident
+committee
+Resident committee
+Property Developer
+company
+Property management
+company
+Founder/CEO of  security guard
+Security Guard
+Company
+Sale manager, property
+End
+user
++
+Economic
+buyer
+management
+
+Section 6
+What is  your business revenue model?
+
+Revenue model: Subscription based: 4,500 THB/project/month
+Sale channel
+-
+<
+R
+Offline
+Sale representatives
+Demonstration
+Event
+Free trial
+)
+100% Conversion rate
+/
+Online
+e  Website lead
+e  SEO, SEM
+e  Social network
+.
+S
+*Offline channels is  preferable as  our business is  B2B business
+
+Section 7
+Why do  your customers want to  buy from you?
+
+We  introduce the  features and device system into the  current markets, requiring a’s  comprehensive of  factors including
+market forces, consumer behaviour, purchasing power, and purchasing habits. Now we  would like  to  introduce new
+service to  customer which is  Smart Gate that enhance the  seamlessly visitor management feature to  our brand Savety
+
+Savety: security management solutions
+We  recognise the  significance of  raising the  standard for  management, safety, and security in  response to  the
+new way of  life  to  build sustainable, healthy communities that thrive peacefully with a  safe environment. Our
+business develop the  products and services from the  customer insight. We  can gain trust and credibility from
+experienced team and awards from various organisations
+*  We  provide seamlessly integrated all  required features
+into one platform including Visitor management, Guard
+Vo  Sy  actions control system and Proactive monitoring &  alert system
+e *  We  Increase sdfety standards in  the  property area
+e  Our system can traceadble and reduce human error
+e  Our equipment is  simple, ipad which provide low  cost
+sty maintenance
+entnemoRNasos e  We  enhance the  efficiency for  staffs, security guards to  be
+2 anyunere Y vser-friendy more professional
+e *  We provide the brand assets such as  brand standard,
+tool and manual to  partner
+e  We  provide free training support, equipment installation
+service and equipment rental
+»  We  offer free trials running up  to  a  month
+®  savety
+QuanunnA NALa
+(V)  naaovtdws
+(V)  usmstRwgUnsal
+(V)  usmis@advaunsaiua:asu3sidou A
+2
+PEN
+°
+TEDFuND
+=
+NI/N INNOYA_II_QN w e A =M
+Enterprse Development Fund
+
+Section 8
+What is  your go-to-market strategy?
+
+Go  to  market strategy
+We  develop a  tactical framework that explains each step necessary to  succeed in  a  current market or  audience
+group. Our company wants to  increase sales of  products and services in  the  growth market. The risks are  minimal
+because we  are  familiar enough with the  consumer base and  market. To  reach more marketshare with the  existing
+product using a  market penetration strategy, we  create a  marketing strategy and marketing plan in  6  steps as
+following
+Goal of  each step
+.
+To
+ensure
+that
+we
+could
+gain
+Step
+Market
+Analysis
+competitiveness
+in
+the
+market
+. . To  analyse the strength and
+Step Savety product &  service analysis _— Weakngss of  our  pro%ucts
+To  plan how we  launch our (new)
+features of  product to  the market
+Step Go  to  market plan ——
+To  create awareness and engagement
+with our potential customers
+Step
+Marketing
+plan
+—
+To  collect customer feedback and
+adjust features if  needed
+Step
+Execution
+plan
+—
+
+Section 9
+What is  your fundraising strategy?
+
+Fundraising strategy in  2023
+We are planing the strategy for  next year that we  look for  expanding
+our market share
+We have met some angle investor
+network that they would like to  invest in
+our business and we plan to  schedule
+and pitch our business model. However,
+we  also look for  more investors who.
+could match with our current business
+stage.
+Ql Q2 Q3 Q4
+e
+O
+o
+©
+Preparing for  the
+pitch to  an
+investors
+Fundraising for
+expanding team
+as  we  require more
+people in  sale team
+for  scaling up  our
+market
+We also require
+budget for
+marketing as  well
+so  estimate
+amount is  around
+TOM-20M THB
+due diligence
+due diligence
+
+Section 10
+Your team
+
+NEXTATE
+NEXTATE TECHNOLOGY CO, LTD.
+Business development and
+management team
+6
+Management
+Sale
+and
+marketing
+Product
+development
+® #
+Marketing Sale Sale CTO Full-Stack Full-Sstack Mobile Quality Full-Stack UX  designer
+Web Engineer Web Engineer developer  assurance Web Engineer

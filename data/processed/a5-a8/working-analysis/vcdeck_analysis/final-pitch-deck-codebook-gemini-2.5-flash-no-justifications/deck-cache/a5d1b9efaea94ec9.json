@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24034,
+  "deck": {
+    "key": "a5d1b9efaea94ec9",
+    "cohort": "3",
+    "team_id": "20",
+    "team_name": "GoTrekking",
+    "version": "A8",
+    "file_title": "A8_020_GoTrekking_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_020_gotrekking_102322_1hnjkfvnjwx1bwy9nnafaoqgnyxbspi7o.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GoTrekking",
+    "version": "A8",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GoTrekking is an app for adventure travelers and organizers, aiming to solve the problem of finding and organizing trips efficiently. It offers a convenient trip matching platform, trip management tools, and identity verification for organizers. The app differentiates itself from social media groups and traditional travel agents by providing a specified search space, in-app payment, and a review system. The market analysis shows a growing interest in trekking, with a significant number of potential users on social media. GoTrekking plans to generate revenue through a 5% commission on transactions and has a phased go-to-market and fundraising strategy. The team consists of a CEO with corporate and startup experience and a CTO with an engineering background and a passion for organizing trips.",
+    "section_summaries": {
+      "problem": "Adventure travelers struggle to find suitable trips and waste time organizing via social media groups. Organizers face trip cancellations, delays in posting, and low reach for their posts, leading to financial losses and inefficiency.",
+      "solution": "GoTrekking offers a convenient trip matching platform, a trip management center for organizers, and an identity verification and review system. This provides a dedicated space for posting and finding trips, reliable information, and handy organizing tools.",
+      "customer": "Joiners (consumers) face challenges like difficulty finding matching trips, too many unrelated posts, lack of confidence in unverified organizers, and trip cancellations. Organizers (guides) struggle with trip cancellations, long waits for post approval on social media, and low post visibility. The beachhead market is 'Nature lover' (Adventure, trekking trip).",
+      "market": "The market shows a strong trend in trekking, with a Facebook group having 229.3K members and an estimated 295 new people joining daily. The Serviceable Available Market (SAM) is estimated at 1,932,000 THB in 2022, based on 12,075 projected customers and an average trip price of 3,200 THB.",
+      "business_model": "GoTrekking operates on a commission-based model, taking a 5% commission on each transaction when a joiner confirms a trip. This is projected to generate 1 Million THB in revenue in the first year, based on 12,075 projected customers and an average fee of 160 THB per trip.",
+      "traction": "The deck highlights the growth of a Facebook trekking group with 229,273 total members and 293 newcomers per day, indicating a strong and active community interested in trekking. This serves as evidence of market interest and potential user base.",
+      "competition": "GoTrekking differentiates itself from Facebook groups, Line groups, and individual travel agent websites by offering a specified search space, convenient trip setup, identity verification, and in-app payment. It positions itself as 'Specified/Unique' and 'Simplicity' compared to competitors like Facebook (Complexity), Line (Complexity), Local alike, TakeMeTour, and Meetup (Generic/Simplicity).",
+      "team": "The team consists of Atiyut Singhakarn (CEO), an MBA graduate with experience in corporate enterprises and startups, and Apichon Jaruksin (CTO), an MBA with an engineering background and a passion for organizing trekking trips, who originated the app idea.",
+      "financials_ask": "The fundraising strategy outlines milestones from 2023 to 2026, targeting customer and organizer growth, and increasing revenue from 1,000,000 THB to 50,000,000 THB. Funding rounds include Series Angle (500,000 THB), Series Seed (3,000,000 THB), Series A (6,000,000 THB), and Series A-2 (12,000,000 THB), using convertible notes and priced equity from accelerators, VCs, and banks."
+    },
+    "totals": {
+      "data_table_count": 6,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 0,
+      "screenshot_count": 8,
+      "photo_count": 3,
+      "decorative_photo_count": 17,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses app UI screenshots to demonstrate the product's functionality and user experience. Comparison matrices effectively illustrate GoTrekking's differentiation and competitive positioning. A Facebook group screenshot provides visual evidence of market traction and user engagement. Team photos introduce the founders, and data tables present market size, segmentation, and financial projections clearly.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photos counted as one per page for background images. Text box cards counted only for distinct, bounded numerical summaries on page 13."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:07:05.976Z"
+}

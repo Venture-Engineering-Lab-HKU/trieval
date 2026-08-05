@@ -1,0 +1,847 @@
+1
+Private & Confidential.All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECTNAME
+Dr Jerry Wang, HKU
+Smart Horizon Limited
+Large language model-enhanced abnormal monitoring
+platform for smart manufacturing equipment
+-Committed to providing one-stop AI solutions for manufacturing equipment
+
+2
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECTSUMMARY
+Product with quality problem
+Product recalls and affects reputation
+Equipment abnormal signal
+Safety incident and traffic crash
+Warning!!!
+
+3
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECTSUMMARY
+⚫Abnormal monitoring depends on workers
+× Tremendouslabor costs
+× Misjudgment by human
+× Longer testing time
+
+☺
+⚫Opportunity: LLM and AI-based monitoring software
+✓High accuracy detection
+✓Lower costs of labor
+✓High efficiency
+
+4
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES-SOFTWARE ARCHITECTURE
+•How can the product solve market problem / fulfill market needs?
+•What is the technology involved?
+•What is the Innovativeness?
+•Overall, our goal is to design and develop a software
+system that combines the most advanced artificial
+intelligence and LLM technology to achieve high-
+speed and high-precision abnormal detection of
+manufactured products. The system mainly includes the
+following key technical modules:
+•Key technology 1: Lightweight design of custom LLM to
+achieve high precision inspection.
+•Key technology 2:Human-machine data augmentation
+to achieve less labor for maintenance.
+•Key technology 3:Cloud-edge collaborative computing
+to achieve less calculation time.
+LLM forroot cause reasoning
+Humanand data augmentation
+Incremental lightweight training
+Physics informed-machine learning
+Less computation time
+Less labor for maintenance
+Cloud-edge collaborative computing
+Abnormal detection and localization
+Industrial internet of things
+Large language model-enhanced manufacturing abnormal monitoring software
+Lightweight Custom LLM
+Human-Machine Data Augmentation
+Cloud-Edge Collaborative
+D
+a
+t
+a
+
+f
+o
+r
+m
+a
+t
+
+c
+o
+n
+v
+e
+r
+s
+i
+o
+n
+V
+i
+s
+u
+a
+l
+
+d
+e
+t
+e
+c
+t
+i
+o
+n
+
+e
+q
+u
+i
+p
+m
+e
+n
+t
+P
+h
+y
+s
+i
+c
+a
+l
+
+d
+e
+v
+i
+c
+e
+s
+S
+e
+n
+s
+o
+r
+s
+
+a
+n
+d
+
+R
+F
+I
+D
+
+r
+e
+a
+d
+e
+r
+s
+D
+a
+t
+a
+
+p
+r
+e
+p
+r
+o
+c
+e
+s
+s
+i
+n
+g
+R
+e
+a
+l
+-
+t
+i
+m
+e
+
+a
+n
+a
+l
+y
+s
+i
+s
+D
+a
+t
+a
+
+s
+t
+o
+r
+a
+g
+e
+T
+r
+a
+i
+n
+i
+n
+g
+
+A
+I
+
+m
+o
+d
+e
+l
+s
+I
+n
+d
+u
+s
+t
+r
+i
+a
+l
+
+d
+a
+t
+a
+
+m
+i
+n
+i
+n
+g
+Q
+u
+a
+l
+i
+t
+y
+
+m
+a
+n
+a
+g
+e
+m
+e
+n
+t
+E
+q
+u
+i
+p
+m
+e
+n
+t
+
+m
+a
+n
+a
+g
+e
+m
+e
+n
+t
+
+w
+o
+r
+k
+s
+h
+o
+p
+
+r
+e
+s
+o
+u
+r
+c
+e
+
+s
+c
+h
+e
+d
+u
+l
+i
+n
+g
+P
+e
+r
+c
+e
+p
+t
+i
+o
+n
+
+l
+a
+y
+e
+r
+E
+d
+g
+e
+
+d
+e
+v
+i
+c
+e
+
+l
+a
+y
+e
+r
+
+C
+l
+o
+u
+d
+
+c
+e
+n
+t
+e
+r
+
+l
+a
+y
+e
+r
+S
+e
+r
+v
+i
+c
+e
+
+l
+a
+y
+e
+r
+O
+P
+C
+
+U
+A
+O
+P
+C
+
+U
+A
+O
+P
+C
+
+U
+A
+H
+T
+T
+P
+/
+M
+Q
+T
+T
+M
+a
+n
+u
+f
+a
+c
+t
+u
+r
+i
+n
+g
+
+m
+a
+c
+h
+i
+n
+e
+...
+...
+...
+...
+M
+a
+n
+u
+f
+a
+c
+t
+u
+r
+i
+n
+g
+
+m
+a
+c
+h
+i
+n
+e
+A
+s
+s
+e
+m
+b
+l
+y
+
+m
+a
+c
+h
+i
+n
+e
+I
+n
+d
+u
+s
+t
+r
+i
+a
+l
+
+c
+o
+m
+p
+u
+t
+e
+r
+P
+r
+i
+v
+a
+t
+e
+
+c
+l
+o
+u
+d
+
+c
+e
+n
+t
+e
+r
+Data from manufacturing
+
+Data augmentation for
+original data
+Training prediction model
+Obtain good quality
+prediction model
+New product demand
+Offine training
+Online prediction
+Workers
+Customers
+Workers
+Process engineers
+
+5
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH AND DEVELOPMENT CONTENT
+Core Technology and IP
+Key Technology 1: Lightweight customLLM
+[1] Chen, S., Xiong, M., Liu, J., Wu, Z., Xiao, T., Gao, S., & He, J. (2024). In-context sharpness as alerts: An inner representation
+perspective for hallucination mitigation. International Conference on Machine Learning (ICML) . (TOP AI conference, China
+Computer Federation-A)
+[2]Chen, S., Zhao, Y., Zhang, J., Chern, I., Gao, S., Liu, P., & He, J. (2023). Felm: Benchmarking factuality evaluation of large
+language models.Advances in Neural Information Processing Systems (NeurIPS),36, 44502-44523. (TOP AI conference, China
+Computer Federation-A)
+Key Technology 2: Human-machine data augmentation
+[3] Wang, T., Peng, T., Hu, B., Zhong, R., Feng, Y., Chen, X., & Tan, J. (2024). Two-stage imbalanced learning-based quality
+prediction method for wheel hub assembly. Advanced Engineering Informatics, 59, 102309. (SCI, TOP Journal of Smart
+Manufacturing, IF=9.9)
+[4] Wang, T., & Li, H. X. (2024). Dual-Scale Learning-Based Online Modeling of Nonlinear Distributed Parameter Systems Under
+Time-Varying Boundary Conditions. IEEE Transactions on Industrial Informatics, 20(4), 6946–6953. (SCI, TOP Journal of Smart
+Manufacturing, IF=12.3)
+Key Technology 3: Cloud-edge collaborative computing in manufacturing
+[5] Wang, T., & Li, H. X. (2025). Sparse Information Completion-Based Incremental Learning for Modeling of Complex
+Distributed Parameter Systems.IEEE Transactions on Industrial Informatics,
+ custom
+ 21(7), 5245-5253. (SCI, TOP Journal of
+Smart Manufacturing, IF=12.3)
+[6] Wang, T., & Wang, Y. (2025). Incomplete cost-sensitive collaborative learning-based manufacturing quality predictive
+modeling method under heterogeneous sensing.Reliability Engineering & System Safety, 111950. (SCI, TOP Journal of Smart
+Manufacturing, IF=11)
+
+6
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH AND DEVELOPMENT CONTENT
+Prototype system
+Data query and presentation
+Feature selection and modeling
+Equipment anomaly detection
+Equipment parameter optimization
+
+7
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT FEATURES
+•How can the product solve market problem / fulfill market needs?
+•What is the technology involved?
+•What is the Innovativeness?
+•Eliminating downtime： Our platform directly tackles the root cause of financial losses by
+predicting equipment failures before they occur. This proactive AI approach minimizes
+unplanned downtime, protecting both production schedules and profit margins.
+•Powering the smart manufacturing: We deploy cutting-edge AI and cloud-edge computing to
+deliver the intelligent, real-time monitoring that modern industry demands. This provides high
+precision and speed detection necessary for businesses to thrive in the Industry 4.0 era.
+•Safeguarding operations: Beyond preventing costly accidents, our solution ensures
+operational reliability and safety. This reliability provides the stable foundation required for
+companies to confidently pursue re-industrialization and long-term expansion.
+
+8
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PRODUCT
+•How can the product solve market problem / fulfill market needs?
+•What is the technology involved?
+•What is the Innovativeness?
+Large language model-enhanced abnormal monitoring software cansignificantlyimprovethe
+overallquality,efficiency,andcost-effectivenessofmanufacturing. Its innovation lies in the following
+three points:
+⚫High accuracy: The LLM enhanced-AI system is suitable for precision of quality inspections,
+reducing the chances of defective products reaching customers and minimizing false positives.
+⚫Lower Cost: By catching defects early, the system reduces waste and rework costs. The
+automation of the inspection process also reduces labor costs viaHuman-machine data
+augmentation.
+⚫High efficiency:Cloud-edge collaborative computing-enabled automated inspections speed
+up the quality control process, allowing for faster production cycles and reducing downtime.
+
+9
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH AND DEVELOPMENT CONTENT
+Team Award
+Our team has won numerous national-
+level innovation and entrepreneurship
+competition awards, such as...
+⚫1st Prize of Challenge Cup National College
+Students' Entrepreneurship Competition
+⚫2nd Prize of China College Students' Energy
+Conservation and Emission Reduction
+Competition
+⚫Outstanding Academic Performance
+Awards of City University of Hong Kong
+⚫1st Prize of Shandong College Students'
+Mechanical and Electrical Innovation Design
+Competition
+⚫Shandong University Jicheng Enterprise
+Innovation Scholarship
+⚫............
+
+10
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+COMPETITOR ANALYSIS
+[1] Traditional automobile manufacturers, such as Wanxiang Group https://www.wanxiang.com.cn/en/
+[2] Perceptron.inc (Top American machine vision company) https://www.perceptron.inc/
+[3] Hikvision.inc (Top Chinese machine vision company)  https://www.hikvision.com/en/
+Product Costs
+(HKD)
+Monitoring
+objects
+Monitoring
+efficiency
+False positive
+rate
+Market
+positioning
+Our product50K
+Physical
+properties
+<1s<2%Blue Ocean
+Manual
+monitoring [1]
+10W/year+laborsSurface defectsa few hours15%Red Ocean
+General AI Vision
+[2]
+300K+Surface defects1 min10%Red Ocean
+Hardware Vision
+[3]
+500k+Surface defects10min5%Red Ocean
+
+11
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+SALES AND MARKETING PLAN
+Market Overview
+•According to a report released by Boston Consulting Group in October 2024, the global artificial intelligence (AI)
+market size in the manufacturing industry was over US$ 2.6 billion in last year and has been growing very fast
+every year.
+•Manufacturing defects can lead to huge financial losses, regulatory penalties, and damage to brand reputation.
+Target Customer Analysis
+•The main customers of this system include manufacturing companies in the automotive, aerospace, battery
+manufacturing, precision machining and other industries.
+•A manufacturing company in Zhejiang Province found in 2023 that its automobile wheel hub bearing defect rate
+reached 3.5%, far exceeding the 1.5% target. The financial losses caused by quality problems over RMB 5 million
+each year, so our products have big market.
+Market size calculation
+•According to the National Bureau of Statistics, China has 400,000 large-scale manufacturing enterprises, with
+40,000 in key industries like automotive, electronics.
+•Among them, 20,000 have a certain level of automation and potential demand for AI quality inspection. At a 3%
+penetration rate, approximately 600 enterprises may adopt AI-driven quality prediction systems. The market size
+of our product is expected to over RMB 100 million, assuming an average investment of 200,000 RMB per
+enterprise.
+
+12
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+BUSINESS MODEL
+•Explain your revenue model and pricing strategy
+Our revenue model is driven by a"Hardware + Software"dual-engine approach with B2B Business Model.
+1. Hardware Sales
+We sell AI-powered inspection terminals (including edge computing devices) for¥ 49,800 per unit. We use a cost-plus
+model targeting a45-50% gross marginto ensure hardware profitability.
+2. AI Software Subscription
+We offer a tiered SaaS pricing model for our AI inspection and analytics platform:
+•Starter:¥ 3,000/month (Basic detection, single production line).
+•Pro:¥ 9,800/month (Multi-line analytics, OEE tracking, predictive insights).
+•Enterprise:Custom quote (Private deployment, group-level data integration).
+Pricing Logic:Our Pro plan helps manufacturers reduce defect costs by ~¥ 300K–500K/year. Our annual fee represents
+only20-30% of the valuewe create, ensuring a strong ROI for clients.
+3. Go-to-Market & Phased Pricing
+•Phase 1 (Early Adopters):"Buy hardware, get 1-year software free" for the first 50 clients to build reference cases.
+•Phase 2 (Scaling):Separate hardware and software pricing. Introduce upgrade programs for existing users.
+•Phase 3 (Ecosystem):Monetize data insights and offer custom AI model training services as premium add-ons.
+
+13
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+RESEARCH AND DEVELOPMENT CONTENT
+Quarter_1: Marketing behavior research and ensuring software requirements.
+Quarter_2: AI system design and development, and API integration.
+Quarter_3: System testing and optimization, developing market strategies.
+Quarter_4: Apply for IP and register a company in Hong Kong.
+⚫Quarterly milestone task
+⚫Quarterly milestone taskplan
+Months24681012
+Quarter_1
+Quarter_2
+Quarter_3
+Quarter_4
+
+14
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECT SCHEDULE
+Describe your next 12 months plan on :
+•Business development, Finance & Technology Development
+EXAMPLE
+Q1Q2Q3Q4
+Business
+Development Plan
+Q1 step is focused on
+customer demand market
+research with
+manufactures.
+Q2 step focuses on the
+design and development
+of the product system.
+Q3 step willperform
+customer testing.
+Q4 step willinitial
+marketingpromotion
+activities and operation
+management.
+Technology
+Development
+Q1: Evaluate market demand
+and refine the quality
+prediction system's
+objectives.
+Q2: Collect quality
+inspection data, develop AI-
+driven prediction models
+and system.
+Q3: Quality prediction
+system testing and
+optimization.
+Q4: Launch the quality
+prediction workable
+prototype system.
+Finance Planning
+&
+Others
+Bank account openingIP register for game
+character
+Negotiate payment gateway
+with customers and banks
+Business cooperation and
+promotion fee
+
+15
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+TEAM
+•Our founding team consists of PhD graduates from prestigious universities in Hong Kong, the UK, and
+mainland China, bringing deep technical expertise in AI, computer vision, and business. The team
+members have interdisciplinary and complementary backgrounds. This unique blend enables the team
+to ensure we can tackle both technological challenges and commercial execution.
+•The team invited Prof Tan J. R., the academician of the Chinese Academy of Engineering, to serve as the
+project‘s mentor, laying a solid foundation for the project’s progress. Meanwhile, in 2025, team members
+began a research collaboration with Dr Yan Wang, at Tencent AI, dedicated to promoting the application of
+large-scale models in the industrial manufacturing sector.
+◆Ph. D. in Eng
+◆Person-in-
+charge
+◆AI algorithm
+◆Ph. D. in Comp
+Sci
+◆LLM algorithm
+◆ Software
+development
+◆Ph. D. in
+Business
+◆Marketing
+◆Opera. Manage.
+Dr. Tianyue Wang
+Dr. Shiqi Chen
+Dr. Jingjing Tong
+◆M. S. in Eng
+◆UI design
+◆Software
+development
+Mr. Yuchen Ou
+The University of Hong Kong
+The University of Hong Kong
+University of Oxford
+City University of Hong Kong
+CEO
+CTO
+CFO
+COO
+
+16
+Private & Confidential. All Rights Reserved.
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PROJECTSUMMARY
+•Introduction of your product within 30-40 words :
+•Expected contents:
+- What is your product?
+- Who are your target customers?
+- What is the problem you are trying to solve?
+•Solution product：This project proposes an innovative intelligent Large Language Model (LLM)
+and Artificial intelligence (AI)-based monitoring software platform to achieve high-speed and
+high-precision anomaly detection in critical manufacturing equipment.
+•Target customers: Our initial clients are auto parts manufacturers with our software systems
+and services via a B2B business Model. After building our reputation, we will expand to unicorn
+manufacturing companies in Greater Bay Area, offering customized solutions and service.
+•Problem to solve：Hong Kong's re-industrialization policy is fully promoting the development of
+advanced manufacturing. However, manufacturing equipment failures have become a serious
+challenge, causing companies to 1) Lose tens of millions in costs for maintenance every year. 2)
+Consumes tremendous labor costs.

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26975,
+  "deck": {
+    "key": "f24a98935f7ec716",
+    "cohort": "3",
+    "team_id": "51",
+    "team_name": "Talk to PEACH",
+    "version": "A8",
+    "file_title": "A8_051_Talk to PEACH_23102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_051_talk_to_peach_23102022_15cxylevyhmqqkuqxhclr9xmp4v3gjqxy.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Talk to PEACH",
+    "version": "A8",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Talk to PEACH is a telemedicine application addressing the problem of inadequate sexual health clinics and the consciousness people feel about seeking help in Thailand. It offers anonymous video conferences with doctors and sexologists anytime, anywhere. The target audience is digitally literate males, females, and LGBTQIAN+ individuals aged 20-40 with middle to high incomes. The platform features anonymous mode, online appointments, payment, notifications, and a rating system. It operates on a business model taking a 30% commission per session, projecting $76M in total revenue by 2024. The team includes a Chief Executive Officer and Board of Advisers, with a focus on influencer and performance marketing for its go-to-market strategy.",
+    "section_summaries": {
+      "problem": "The problem highlights inadequate and hard-to-find sexual health clinics in Thailand, coupled with people feeling conscious about seeking help for sexual well-being issues in hospitals. Pain points include discomfort in disclosing sexual problems, limited access to specialized clinics, and difficulty finding accurate solutions online.",
+      "solution": "Talk to PEACH is a telemedicine application enabling anonymous video conferences with doctors and sexologists from anywhere, at any time. Key features include video calls, an anonymous mode, easy appointment creation, and session notifications. Updated features include sexologist selection, online payment, and the ability to generate prescriptions and medical certificates.",
+      "customer": "The target audience includes males, females, and LGBTQIAN+ individuals aged 20-40 with sexual well-being issues, who are middle to high-income and digitally literate. Their needs include easy access to sexology consult platforms, the ability to seek help anonymously, flexible appointment booking, and the option to choose a sexologist based on specialty.",
+      "market": "The total addressable market for telehealth for females aged 20-40 is estimated at $169M, based on 2.11M potential users, $40 per session, and 2 times/year usage. The go-to-market strategy focuses on online platforms like Twitter and forums, leveraging social listening data that indicates these are common places for anonymous discussions about sexual health in Thailand.",
+      "business_model": "The business model involves taking a 30% commission on each session. With a serviceable market of 15% of the available market ($25M) and an average fee of $12 per session (based on an average sexologist fee of $40/session), the projected total revenue by 2024 is $76M.",
+      "traction": "Traction includes 13 sexologists on board, over 300 LINE OA additions and app downloads, and more than 10 paid sessions conducted since the MVP launched in September 2022.",
+      "competition": "The competition matrix positions Talk to PEACH as specializing in sexology and offering anonymous services, differentiating it from general clinics, gender health clinics (disclosed), general telemedicine, and mental health telemedicine (anonymous but not sexology-focused). Competitive advantages include being first to market for sexual health, ease of use, partnerships with physical clinics, and connections with sexologists and influencers.",
+      "team": "The team consists of Wendy as Chief Executive Officer (Sexologist, CEO of Wendays), Nope as Board of Advisers (CEO of TakeMeTour, Forbes 30 Under 30 Asia), Taro as Board of Advisers (CEO of TakeMeTour, Forbes 30 Under 30 Asia), and Orange Cap Innovative providing UI/UX, development, and marketing specialists.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 2,
+      "photo_count": 4,
+      "decorative_photo_count": 13,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring app screenshots on pages 2 and 4 to illustrate the product's interface and features. A 2x2 comparison matrix on page 5 clearly positions the startup against competitors. Traction is presented with large numbers and icons on page 7. Market analysis includes a line graph on page 10 showing social media mentions and a pie chart on page 11 detailing budget allocation. Team photos are provided on page 12. Numerous decorative peach and circle elements are used throughout the deck for branding and visual appeal.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes distinct large peach and sphere images used for branding across multiple pages."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:25.688Z"
+}

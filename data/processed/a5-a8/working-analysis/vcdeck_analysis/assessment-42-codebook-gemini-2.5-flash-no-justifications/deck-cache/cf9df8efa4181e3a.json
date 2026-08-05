@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41199,
+  "deck": {
+    "key": "cf9df8efa4181e3a",
+    "cohort": "2",
+    "team_id": "58",
+    "team_name": "Team Success",
+    "version": "A5",
+    "file_title": "Team Team Success-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_team_success-cohort_2-_a5_1vsfonyespdfvc4s8e4x6dxok1z1nb0l3.pdf",
+    "page_count": "16",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "TidTor",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "TidTor is a B2B lead generation platform aiming to increase sales pipelines by connecting users with decision-makers in their target markets. It operates on a pay-per-use and subscription model, offering accurate B2B contact data. The platform addresses common B2B sales and marketing problems like finding qualified leads, reaching decision-makers, and high advertisement costs. TidTor's solution includes a database of over 100K B2B contacts and 8K decision-makers in Thailand, with monthly additions. The company targets a 10% market share in Thailand's lead generation market within five years, projecting 50-60M THB annual revenue.",
+    "section_summaries": {
+      "problem": "B2B businesses struggle with sales spending time on wrong contacts, inability to reach decision-makers, high cold calling efforts, and difficulty finding new connections. Marketing faces challenges in generating qualified leads, high email bounce rates, and low ROI on campaigns.",
+      "solution": "TidTor offers a B2B lead generation platform to help users connect with and close decision-makers. It provides accurate and actionable B2B contact data through pay-per-use and subscription models. The platform features powerful contact search, export to Excel/CRM, and a cloud-based system with over 100,000 B2B contacts in Thailand.",
+      "customer": "TidTor targets B2B companies, specifically medium-sized businesses (50-500 employees) in industries like Computer Software, IT Services, Marketing, Advertising, Manufacturing, Computer Hardware, Internet, and Financial Services. Customer feedback highlights needs for faster leads, specific market leads, and leads within large enterprises.",
+      "market": "The lead generation solution market size in Thailand was estimated at 456M THB annually in 2020, with a 10-15% annual growth rate. TidTor aims for 10% market share within 5 years, targeting 50-60M THB annual revenue.",
+      "business_model": "TidTor uses a subscription-based model with monthly and yearly options, offering Free Trial, Basic (฿3,900/month), Professional (฿9,900/2 months), and Elite (฿15,900/2 months) plans. Each plan includes unlimited search, credits for contacts, and export functionality. Go-to-market strategies include direct sales, social media ads, email marketing, inbound marketing, and continuous platform improvement.",
+      "traction": "TidTor has secured several clients, including Zilingo, Ninjavan, Wisible, Buzzebees, Primo, Auk.Industries, PeopleStrong, Triforce, Acktec, Pendulum, GoDigit, and Oneweb, demonstrating 12 months of customer acquisition.",
+      "competition": "Competitors include Zoominfo (high cost, no Thai support), LinkedIn (low response rate, inactive accounts), Digital Agency (high cost, time-consuming), and Yellow Pages (only company phone/email, no internal contacts). TidTor positions itself as a ready, affordable, and customizable solution.",
+      "team": "The team includes Tony Suppakorn (Co-founder & CEO), an Entrepreneur, Leader, Sales Expert & Trainer with 18 years in B2B Sales Management and 2 years as an Entrepreneur. Kaewpin Papin (Co-founder & COO) is an Entrepreneur, Marketing, People management expert with 14 years in Financial Service Industry and 2 years as an Entrepreneur.",
+      "financials_ask": "The revenue projector plan shows annual revenue growing from 2.5M THB in the 1st year to 50M THB in the 5th year, with installed bases increasing from 100 to 2,000 users. The contribution to investors starts from 30% of gross profit in the 2nd year (0.5-1M THB) and reaches 20% share of company's value (10-15M THB) in the 5th year."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 6,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck includes a group photo on the title page and a team page with headshots and a group photo. A data table outlines B2B problems, complemented by a photo of a tired man. Customer needs are presented in another data table. The solution is illustrated with a B2B sales funnel diagram, a sales increase graph, and a screenshot of the platform UI. Market size is shown with a pie chart, and competition is analyzed in a 2x2 matrix. Pricing plans are presented as distinct text cards, and traction is shown through a page of client logos. The final mission page features another group photo.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'survey tablet' on page 5 was counted as a decorative photo due to its small size and illustrative nature rather than a full infographic. The sales increase visual on page 6 was counted as a chart/graph."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:38:55.338Z"
+}

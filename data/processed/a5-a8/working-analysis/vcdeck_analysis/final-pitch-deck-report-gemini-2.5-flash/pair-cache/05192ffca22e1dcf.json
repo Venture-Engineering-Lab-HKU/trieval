@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15609,
+  "pair_key": "05192ffca22e1dcf",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion from A5, increasing from 10 to 16 pages and nearly doubling its word count from 1330 to 2360 words, while maintaining a high readability level. The updated deck introduced specific go-to-market strategies and detailed fundraising plans, including a $1 million seed funding ask, which were not present in the A5 summary. It also provided more specific examples of initial traction and refined market figures.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement is slightly rephrased to emphasize \"increasing operating costs\" and clarifies that manufacturers focus on passenger vehicles, leaving a gap for commercial EVs.",
+      "solution": "Minor rephrasing occurred; the core solution and benefits, including the 2.5-year payback period, remain consistent between A5 and A8.",
+      "customer": "A8 refined the economic buyer's focus to include \"green branding with a 3-year payback, charging, and maintenance availability\" and updated champions to include \"CINO\" and focus on \"Net-Zero Emissions.\"",
+      "market": "A8 provided unit counts for TAM (1.3 million units) and significantly increased the SOM value from $1.6 billion to $3.84 billion USD (0.24 million units), while keeping the TAM value consistent at $20.8 billion USD.",
+      "business_model": "No substantive change in the business model description, with the one-time conversion fee and yearly power subscription remaining the same, targeting $110 million in revenue from 5,000 units by 2025.",
+      "traction": "A8 significantly expanded this section by detailing specific go-to-market strategies (website, direct sales, LinkedIn B2B marketing) and providing concrete examples of initial interest from companies like Thailand Post, BETAGRO, and PT for Proof of Concept (POC).",
+      "competition": "A8 introduced a competitive positioning framework (\"For Logistic, Convert old vehicles\" quadrant) and named specific competitors (Panus, CTV CHO, Energy Absolute), categorizing them by their focus, while reiterating that existing competitors cannot pass regulatory tests.",
+      "team": "A8 added \"in embedded systems\" to the CEO & CTO's engineering background and slightly rephrased the Technology Advisor's expertise to \"EV conversion technologies.\"",
+      "financials_ask": "This section was empty in A5 and fully detailed in A8, outlining a two-stage fundraising strategy: $300K bootstrapping followed by a $1M seed round, specifying use of funds and target investors."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, adding 2 data tables and 1 comparison matrix, which were absent in A5. While charts/graphs decreased from 4 to 0, photos increased from 5 to 7, diagrams/flows from 2 to 3, and infographics from 1 to 2. The number of text box cards also grew from 6 to 10, and visual-heavy pages tripled from 4 to 12, indicating a substantial shift towards more visually rich communication.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Inconsistency: The solution section in both A5 and A8 states a \"2.5-year payback period,\" but the A8 customer section for economic buyers mentions a \"3-year payback.\""
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:12.671Z"
+}

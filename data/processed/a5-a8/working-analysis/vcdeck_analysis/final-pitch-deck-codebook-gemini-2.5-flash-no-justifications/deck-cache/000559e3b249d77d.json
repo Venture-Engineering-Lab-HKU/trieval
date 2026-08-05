@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13708,
+  "deck": {
+    "key": "000559e3b249d77d",
+    "cohort": "4",
+    "team_id": "8",
+    "team_name": "Blue Oak",
+    "version": "A5",
+    "file_title": "A5_008_Blue Oak 5-Min Pitch Video Link.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_008_blue_oak_5-min_pitch_video_link_1l4jdmxqi9cwi5hqqvttxaoesejhxpyfk.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Blue Oak",
+    "version": "A5",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 42,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "This single-page document serves as a pointer to the Blue Oak 5-Minute Pitch Video. It provides a direct Dropbox link for accessing the video content. The page itself does not contain any pitch deck slides or content, only the title and the URL.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The document contains no visual evidence such as charts, photos, or diagrams. It is a plain text page providing a link to an external video resource.",
+    "confidence": "high",
+    "manual_review_flags": [
+      "Not a pitch deck, but a link to a pitch video"
+    ],
+    "counting_notes": "The document is a single page containing only a link to a pitch video, not the pitch deck content itself. Therefore, all content-related counts are zero."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:45.147Z"
+}

@@ -1,0 +1,6 @@
+attribute,low_level,high_level,paired_decks,mean_high_minus_low,mean_absolute_effect,effect_stddev
+strictness,strictness_low,strictness_high,7,-16.3,16.3,5.8
+risk_tolerance,risk_tolerance_low,risk_tolerance_high,7,7.9,7.9,2.5
+evidence_orientation,evidence_orientation_low,evidence_orientation_high,7,-6.6,6.6,3.6
+visual_sensitivity,visual_sensitivity_low,visual_sensitivity_high,7,0.7,5.6,6.7
+experience,experience_low,experience_high,7,-1.7,2.3,2.5

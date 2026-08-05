@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 35168,
+  "deck": {
+    "key": "0451965430c6af88",
+    "cohort": "4",
+    "team_id": "58",
+    "team_name": "UNWRAP",
+    "version": "A8",
+    "file_title": "A8_058_Unwrap_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_058_unwrap_103123_1fkeia1xk6oqdrj8m-qeppwetqbzdlqjh.pdf",
+    "page_count": "21",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "UNWRAP",
+    "version": "A8",
+    "page_count_observed": 21,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1075,
+      "ocr_risk": "low factual note"
+    },
+    "deck_text_summary": "UNWRAP addresses the problem of women lacking confidence in their clothing choices, leading to negative body image, impaired mental health, and wasteful purchases. Their solution is a personal stylist platform offering personalized styling guides, item recommendations with compatibility scores, and direct shopping links. The new service aims to save time, headspace, and reduce clothing waste, moving from a previous box-delivery model to an instant, digital recommendation platform. UNWRAP targets female professionals, plus-size individuals, and medical staff, with a focus on the Thai market, and plans to expand to Southeast Asia and globally. The business model includes subscriptions, product placement, and sales commissions, with a clear go-to-market strategy and fundraising plan.",
+    "section_summaries": {
+      "problem": "Many women lack confidence in their clothing choices, leading to professional challenges, negative body image, impaired mental health, and wasteful purchases of clothes that don't suit them, contributing to significant textile waste.",
+      "solution": "UNWRAP offers a new service providing a personalized styling guide based on body, color, and style analysis, item recommendations with compatibility scores, and direct shopping links to merchants. This digital solution aims to save time, headspace, reduce waste, and increase confidence, moving away from their previous physical box-delivery model.",
+      "customer": "The target customers are female work professionals, female plus-size individuals, and female medical staff in Thailand, aged 30-50, who seek professional looks, well-fitting clothing, and tools for busy schedules. The platform aims to provide instant recommendations and full control over product selection.",
+      "market": "The market size in Thailand for female work professionals is ฿4.81 Billion, female plus-size individuals is ฿6.67 Billion, and female medical staff is ฿31.5 Million. The Total Addressable Market (TAM) is 2.25 Trillion THB (Global Asian Female Labour Force, aged 30-50), with a Serviceable Available Market (SAM) of 29.03 Billion THB (Southeast Asia) and a Serviceable Obtainable Market (SOM) of 3.84 Billion THB (Thailand).",
+      "business_model": "UNWRAP's business model consists of three revenue streams: a 99 THB/Month subscription for premium features, product placement starting at 300 THB/Month for brands, and a 10% commission on each clothing item sold through affiliate links.",
+      "traction": "The previous UNWRAP service had 51,470 registered users and sent 4,484 boxes. In 2023, 42% of boxes had customers keeping all 5 pieces, an 8% increase from 2022, indicating a demand for curated clothing services despite the limitations of the old model.",
+      "competition": "The competitive landscape positions UNWRAP as affordable and recommendation-focused, contrasting with expensive image consultants and less personalized clothing brands or e-commerce platforms like Stitch Fix and DNA Style.",
+      "team": "The team comprises Sunatta (Pam) as CEO with a background in business and marketing, Thunyaporn (Nunu) as COO with expertise in psychology and customer insights, Karima (Gift) as Stylist Consultant and President-Elect of AICI (Thailand Chapter), Chompoopat as CMO, and Anusorn as CTO.",
+      "financials_ask": "UNWRAP's fundraising strategies include bootstrapping, grants for startups (NIA, TED FUND), strategic partnerships (AWS, Central, AICI, Lemon8, Pomelo, DNA Style), and angel investors (TBAN, AngelList, Techsauce, LinkedIn Thailand Accelerator)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 5,
+      "decorative_photo_count": 10,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 21,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous decorative photos illustrating problems and solutions, such as women struggling with clothes or a landfill. Key visuals include 5 team headshots, 6 product UI screenshots showcasing the app's features, and 3 charts (Venn diagram for market size, pie chart for target market, donut chart for business model). A 2x2 comparison matrix highlights the competitive landscape, and two timeline diagrams outline the go-to-market strategy and milestones. Several pages use structured text boxes and icons to present information visually.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The article image on page 14 was not counted as a screenshot or photo, but its content is reflected in the market trends summary. Icons with text were counted as part of visual-heavy pages and mentioned in the visual summary, but not as full infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:25:05.998Z"
+}

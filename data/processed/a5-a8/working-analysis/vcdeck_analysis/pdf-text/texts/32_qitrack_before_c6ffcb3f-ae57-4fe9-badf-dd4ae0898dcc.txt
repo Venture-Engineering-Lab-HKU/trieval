@@ -1,0 +1,290 @@
+QiTrack: TCM-Powered
+Smart Bracelet
+Integrating SmartWatches with AI and Traditional Chinese Medicine
+Presented by Ryan Wong, Year 4 Medical Student, HKU
+HKSTP SEED PROGRAM
+
+Wearables Were Never
+Designed for the Elderly
+The people who need wearable health technology the most are the
+least likely to wear it.
+
+Why Current Solutions Fail
+Poor Visibility
+Cultural Distance
+Different Health
+Philosophy
+
+Introducing Our Solution:
+QiTrack
+Screen-less, Cultural meaningful, Zero learning curve
+
+Technology Design
+From Cold Numbers ³ Warm, Actionable TCM Insights
+Other Wearables
+Your HR is 88 bpm.
+You slept for 8 hours.
+Your SpO2 is 99%.
+You blood pressure is 120/80.
+QiTrack
+Your Spleen Qi is low - suggesting
+indigestion and fatigue
+Here's a food suggestion list » &
+acupressure point to support your
+energy M
+
+Technological Feasibility
+Qi Track is a small yet compacted bracelet that is as sensitivity as conventional smartwatches using the AFE4950 sensor.
+Adaptive cancelling + Quality-aware processing makes
+reliable HRV feasible on our smart bracelet.
+ArtefactsEffectsCounter
+MovementsMotion artifactsAdaptive noise cancellation
+SweatLight scatteringAdaptive LED brightness,
+waterproof coating
+
+Scientific Feasibility: TCM Smart Wearable
+The high/low rhythm of HRV indicates the autonomic (parasympathetic/sympathetic) tone of our body, which is interpret as the
+balanced/imbalanced status of one's "Qi" using TCM's perspective - that is what we are offering.
+HRV: Validated Biomarker
+Heart Rate Variability (HRV) is a widely used and validated biomarker,
+reflecting sympathetic-parasympathetic balance - crucial for wellness
+monitoring. (Ramos et al., 2017)
+TCM Patterns in HRV
+Studies have found significant physiological correlates between specific
+TCM constitutions (e.g., qi-deficient) and distinct HRV parameters.
+(Chung et al., 2017)
+ML for TCM Classification
+Recent study showed that machine learning successfully classifies TCM
+patterns, with a 75.9% accuracy in differentiating cold/hot syndromes.
+(Zhang et al., 2021)
+Emerging Research Trend
+A 2024 review confirms that the integration of machine learning with
+TCM is a credible and rapidly emerging research direction, validating
+our approach. (Chung et al., 2024)
+
+User Journey
+Unlike cold, conventional wearables, QiTrack feels like heritage jewelry that is made specifically for the elderly.
+1
+Discovers QiTrack
+Elderlies find QiTrack
+through recommendations
+via our partner channel
+2
+Purchases
+Elderlies buy the
+beautiful
+bead bracelet 4 a
+meaningful, culturally
+resonant wearable
+3
+Effortless Onboarding
+No screens, no setup -
+elderlies worn it naturally
+with zero learning curve
+4
+Passive Health Tracking
+Health is monitored
+continuously without any
+user interaction
+5
+Daily TCM Insights
+"Drink Water to Balance
+Kidney Qi
+" - reminders are
+send to the user daily
+6
+Improved Daily Wellbeing
+Small habit changes lead to
+noticeable health
+improvements
+7
+Peace Of Mind
+Caregiver dashboard and
+health alerts keep the
+whole family assured
+8
+Becomes Part of Daily Life
+Worn consistently, trusted,
+and recommended to
+others
+
+Market Opportunity
+The elderly contributes up to 20% of China's population making a gap of 300 million customers in the market.
+Market Size
+China is the world's largest smart wearable market with
+approximately 53% of the entire population owning a smart
+wearable. Yet China's elderly - those who need health
+monitoring most - are almost entirely excluded from this
+population.
+Total Addressable Market
+Chinese smart wearables: $15B
+Serviceable Available Market
+Elderly smart wearables in China: $1.5B
+Serviceable Obtainable Market
+1% of SAM captured: $150M
+
+Competitive Analysis
+D No competitor combines screen-less design + TCM AI + elder-specific UX - putting us in the unorthodox zone where no one else plays.
+QiTrack 4 Uncontested Territory
+FeaturesQi-TrackWatch2CareWhoopHuaweiApple
+HRV Tracking77777
+TCM Integration77444
+Screen-less Design74744
+Cultural Design74444
+Price  (HKD)
+2,0002,9802,8005003,800
+
+Business Model: Three-Phase Evolution
+Our revenue model evolves in three deliberate phases - from hardware foundation to scalable B2B platform.
+Phase 1: B2C Modal
+Hardware First (Year 1-2)
+Direct-to-consumer hardware sales.
+Competitive price margin at $1,50032,500
+per unit.
+Phase 2: Freemium Modal
+Software Subscriptions (Year 2-3)
+Monthly subscription ($150) for TCM Qi
+analysis and personalized insights.
+High-margin recurring revenue.
+Phase 3: B2B Modal
+B2B Partnerships (Year 3+)
+Institutional partnerships with nursing
+homes, insurers, and community health
+providers.
+Hardware builds the foundation. Software drives the margins. B2B unlocks the scale.
+
+Sales & Marketing Strategy
+Our multi-channel strategy is tailored to each phase of our business model, focusing on the unique needs of our customers and
+partners.
+Each phase builds on the last, establishing market presence and diversifying revenue streams.
+Phase 1: B2C  Customer
+Acquisition
+Target: Elderly (g 60 years-old) and
+caregivers
+E-commerce platforms and social media.
+Phase 2: Subscription
+Growth
+Target: hardware owners to recurring
+subscribers
+Premium features
+Promotion package offers
+Phase 3: B2B Partnerships
+Elderly center, nursing homes, community
+centers, and insurance providers
+partnership
+Business tier package solutions.
+
+Research & Development Roadmap
+Here is exactly where we stand and what we are building. We are not guessing 4 we are building with milestones.
+Q2 2026 7
+Prototype Development
+Product design completed with 3D printed
+sample available.
+Hardware sensors validated.
+ML model (XGBoostSHARP) developed.
+Q3 2026
+AI Model v1, Bracelet v1
+TCM ML Model trained with open source,
+pre-labelled clinical data
+Clinical advisor partnership signed.
+SZ factories partnership confirmed.
+Hardware v1 produced.
+Q4 2026
+Clinical Validation
+Partner with TCM clinics to validate
+accuracy on 100-user elderly cohort.
+Integration of HRV-mood prediction modal
+and BP estimation modal.
+Q1 2027
+Pilot Launch
+50-unit limited release through
+community health channels.
+App subscription modal developed.
+App UX refined for large-print
+accessibility.
+Q2 2027
+Market Launch
+1,00-unit production run, software
+subscription live.
+B2C direct-to-consumer sales.
+Subscription features refinement two.
+
+Summary - Business Modal
+Key Partners
+GBA manufacturers
+TCM clinical partners
+Elder-care institutions
+Key Activities
+TCM AI model
+Sensor & form-factor
+Elderly penetration
+Value Propositions
+Faceless bead bracelet
+TCM Qi-balance analysis
+Culture friendly design
+Customer Relationships
+Family app + caregiver
+dashboard
+Subscription community
+Customer Segments
+Chinese seniors 60+
+(300M+)
+Caregivers
+Elderly institutions
+Channels
+Direct-to-consumer e-
+commerce (i.e., social
+media)
+Elder-care partnerships
+Key Resources
+ Medical student network
+UCLA engineering support
+Experience in AI devlopment
+Revenue
+Hardware sales
+Software subscription
+B2B contracts
+Cost Structure
+Hardware manufacturing (<$300/unit target)
+AI training & clinical validation
+Marketing campaigns
+Unit Economics
+$2000 ASP vs $200 COGS = strong hardware
+margin, which is further amplified by high-
+margin subscription layer (150/mon)
+Path to Scale
+D2C gifting ³ elder-care B2B ³ platform
+ecosystem across 300M+ elderly population in
+China
+
+Our Team
+Professor Wang Ning, TCM Advisor
+School of Chinese Medicine, HKU
+Associate Professor, Assistant Director (Research), Stream Co-ordinator (Clinical Pharmacy) of MChinMed Programme
+Provides fundamental TCM guidance to our project and assist in our ML model training.
+Ryan Wong, Co-founder
+Medicine, HKU
+Expertise in interpreting
+biometrics and health data.
+Provide foundation for pulse
+emulation and evidence based
+HRV analysis.
+Gene Weng, Co-founder
+Computer Science, BU
+Specializes in AI software
+development. Design initial TCM
+ML modal, AI integration tools
+and software product.
+Ryman Wong, Engineer
+Engineering, UCLA
+Experience in sensor design
+and signal processing. Provide
+hardware design and technical
+foundation of the product.
+Irene Kuo, Business Advisor
+MBA, UChicago
+Experience in Business
+Management. Serve as
+business advisory for the team
+and provide network
+opportunities.

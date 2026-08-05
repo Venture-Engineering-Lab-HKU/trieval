@@ -1,0 +1,137 @@
+Scattered Assets : No easy single point
+for portfolio/wealth tracker.
+Forgotten Assets : People lose track of
+their assets after invest in many assets
+throughout their life.
+Unknown Assets Status : People don’t
+know how wealthy they are.
+From Interview Persona :
+Miss May spends weeks to list her assets in excel.
+Mr. Aon updates portfolio manually every time in application to see his wealth status.
+Miss Puu never tracks her assets because she has no time.
+
+One stop dashboard to see your up-
+to-date wealth status.
+Say goodbye to spreadsheet to
+record what assets you have.
+Never forget what is your financial
+goal again.
+An application to track portfolio and wealth of a person in real time as possible :
+
+Wallet
+Story –
+Expense
+manager App
+• Over 100,000
+Downloads (Android
+only)
+Wealth
+Majik –
+Financial
+Assets Port
+App
+• Over 50,000 Download
+(Android only)
+Source : Google Play Store 2022
+
+1.5M+ Accounts
+Deposit : 37.9M
+Mutual Fund : 1.5M (+9%YoY)
+Stock : 3.0M (+30%YoY)
+Crypto : 0.70M(+++)
+Assurance : 6.8M
+149MB
+(~5 MUSD)
+TAM
+Investors 1.5M * Annual Service
+Fee  99 THB
+105MB
+(~3 MUSD)
+Beachhead Market
+Gen Y of Mutual Fund investors
+which are white collar, familiar
+with financial investment,
+technology, and social media
+(easy to access)
+* Annual Service Fee
+Source : Sec.or.th and Set.or.th 2020-2021
+
+Free Version
+Limited Assets to Track
+Upgrade Version
+99 THB/Year (~3 USD)
+(compare to Wallet Story – Free
+version to 1,175 THB lifetime
+access (~35 USD), Wealth Majik
+– Free version to 949 THB/Year
+(~28 USD))
+50MB
+Per Year in Revenue
+(~1.5MUSD) in 3Y (50% of
+Beachhead Market)
+with 5 MB (~0.15 MUSD) in
+conservative case
+(On assumption of 50,000
+download as in Wealth Majik
+Application)
+2 Options : Advertisement or Ad-Free version
+Decision Unit : End users who hold multiple assets
+
+Automatically
+Manually
+Less variety of
+assets to track
+More variety of
+assets to track
+No Thai Stocks/Funds
+Tracking Assets by key-in value, not update
+automatically
+Limited Asset Class, Thailand
+Focus
+More Assets Class/No Thai
+Funds
+Flexible Asset Class, Thailand Focus
+
+Automatically
+Manually
+Less variety of
+assets to track
+More variety of
+assets to track
+Free version to 1,800 THB/Year
+(~52 USD)
+Free version to 1,175 THB lifetime access
+(~35 USD)
+Free version to 949 THB/Year
+(~28 USD)
+Free version to 1,500 THB/Year
+(~42 USD)
+Free version to 99 THB/Year
+(~3 USD)
+
+Event
+Money Expo (Avg. over million
+visits per year)
+Set in the city (Over 100K
+visitors per year)
+Online
+Social media (Facebook,
+Instagram, tiktok), Web-page,
+Influencer
+On site
+Partner with Leading financial
+institution
+Aim to be omni channel
+
+Jirachote (Moo)
+CEO,CTO,CFO Leader, Friend/Colleague of
+Nattapas, like to work with data, has some
+background in financial/tech sector, has
+passion to create product to deliver value
+Nattapas (Boom)
+COO,CMO Initiator of the idea (experience of
+pain himself), has background in
+financial/insurance/property sector, easy-
+going, has skills of selling and good at
+making conversation, strong executor with
+part-time job portfolio

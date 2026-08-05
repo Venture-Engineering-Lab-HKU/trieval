@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31713,
+  "deck": {
+    "key": "65aa4e43668bcd9a",
+    "cohort": "2",
+    "team_id": "51",
+    "team_name": "MERGE",
+    "version": "A5",
+    "file_title": "Team MERGE-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_merge-cohort_2-_a5_1hdtpoumtfyzkixp3gjho747ths6d_gep.pdf",
+    "page_count": "10",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Imm-un",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 780,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Imm-un proposes a healthy food service for elders, addressing health, food, and convenience needs in an aging Thai society. Their solution is a nutritious food delivery platform, primarily via an app with subscription and pre-order options. The target market is 45-65 year olds in Bangkok, with a projected total addressable market of 6,862.42 Million THB. The business model includes online channels like LINE and social media, with future plans for offline kiosks and a dine-in branch. The team consists of a CEO, CTO, CDO, and CMO/CFO, with projected growth in revenue and customer base over three years.",
+    "section_summaries": {
+      "problem": "Elders face health concerns, unhealthy food options, and difficulty in food preparation, often leading to unchewable, hard-to-digest, or overpriced healthy food. Middle-aged employees also struggle to prepare appropriate meals for their parents.",
+      "solution": "Imm-un offers a nutritious and healthy food delivery platform for elders, accessible via an app with features like promotions, subscriptions, and meal planning. The service aims to provide beneficial and delicious food for everyone.",
+      "customer": "The beachhead market includes adults/elders aged 45-65, unisex, residing in the Bangkok Metropolitan Region with an income of 30,000+ THB. A persona, Mrs. Pranee (56, employee, 100,000 THB income), is provided as an example target customer.",
+      "market": "Thailand is an aging society, with the population aged 60+ projected to account for 20% by 2022 and becoming a 'Super-aged Society' by 2032 (65+ > 20%). The total addressable market is estimated at 6,862.42 Million THB, targeting 1,143,737 people aged 45-65 in Bangkok concerned about health.",
+      "business_model": "The revenue model is based on sales from healthy food, offering a monthly subscription (5 meals/week for 2,000 THB) or pre-order per menu (99-139 THB/meal). Sales channels include online platforms like Facebook, Instagram, LINE Official Account, and LINE SHOPPING, with future plans for offline kiosks for market testing.",
+      "traction": "Initial reach is projected at 50 customers in the first month, with a monthly growth of 10% in customer numbers. Revenue and net profit are projected to grow significantly over three years, with Year 1 focusing on Bangkok, Year 2 expanding to other regions and R&D, and Year 3 exploring new features and a dine-in branch.",
+      "competition": "",
+      "team": "The team consists of Pirapat Thanasupakorn (CEO), Tanawit Sinsukudomchai (CTO), Krittapas Boonpasart (CDO), and Chanoknan Jaengkarn (CMO/CFO).",
+      "financials_ask": "Financial projections show increasing revenue and net profit over three years, with a total addressable market value of approximately 6,862.42 Million THB. The annual contract value is 6,000 THB/year per customer."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 9,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 3,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses a population pyramid to illustrate demographic shifts and a bar chart to show projected revenue and net profit. App screenshots demonstrate the user interface and functionality of the food delivery platform. Photos of food, elderly individuals, and a family highlight the problem, solution, and target customer. Team headshots are included on the 'Our Team' page. Infographics are used to present market needs and growth metrics.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The app flow on page 4 is counted as one infographic, containing 4 distinct screenshots. The three circular icons on page 3 are counted as one infographic. The growth icons on page 8 are counted as one infographic. The cover page food image is counted as a decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:30:29.781Z"
+}

@@ -1,0 +1,60 @@
+Pitching Deck
+Hire Me Platform
+Demo: https://youtu.be/pun0cs7azs0
+
+Customer Pain Points :
+-Don’t know what form of department will be used
+-Don’t know how to fill the form
+-Don’t know what documents are required
+-Don’t want to waste all day time and don’t know the
+finish time
+-Don’t want to come twice for dealing with the government
+-Don’t know how much money is required to prepare
+-Don’t know what payment channels serve from government
+
+Our Solutions :
+-Get intermediary to integrate between users and
+professional which know about process or any documents
+and dealing with the government
+-Tracking system status to know which step process will
+be
+-Don’t waste quality time to waiting for long queue the
+process
+
+Customer Personas :
+High level manager in corporate
+Her time is worth as she is always busy in the meeting and does not
+want to spend more than 8 hours for a full time job. This is because
+she has got a family and twin girls. She would like to spend all the rest
+of time with them. She would not like to waste any minutes on the
+things that other people can do for her. Money can buy time for her.
+Importantly, she needs more time and professional workers who is
+reliable to trust. She would not like to get messy and believes that
+contacting with the government wastes her time all day.
+Consequently, she needs to work after working hours and doesn't
+have time for her family. Thus, HireMe would be the platform for her
+desirable assistance.
+Age: 34 years old
+
+Goal: More time, Professional worker
+
+Sales Strategy :
+Revenue model
+-Fixed cost 2,000 baht per case
+-We do one stop service to deal with the department of
+land
+Channels to customers
+-Directly through customers for online channels
+
+In the next 3 years
+***Refer to the report from the department of land https://bit.ly/2U72UJk
+
+Why Keenery team
+Thanaporn Thanavanichkul
+CTO
+Onprissaa Phuangto
+CMO
+Patcharaporn Plathong
+CEO
+Haathaiphan Khantayaporn
+CFO

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 14857,
+  "pair_key": "a8c3c1a5ee04290e",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 versions, the Whaleness application pitch deck expanded from 20 to 24 pages, and the word count increased from 1,150 to 1,500 words. The most significant content update is the addition of an explicit funding ask in A8, seeking 3M THB in Seed Round funding for 15% equity with a detailed allocation breakdown. Additionally, the customer section was reframed to focus on the customer health journey, and the market section was refined to target medium enterprises in Bangkok and surrounding areas as the beachhead market. The team section was also updated with more specific engineering and IT titles for the co-founders and CTO.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Remained virtually identical, focusing on global and local NCD mortality rates and the difficulties users face in understanding and comparing health checkup results.",
+      "solution": "Remained highly similar, describing the OCR and AI-driven application that generates graphical dashboards and provides AI-driven health advice.",
+      "customer": "Shifted from a basic target definition of B2C individuals and B2B corporate clients to a descriptive customer health journey transitioning from confused and inactive to healthy and well-informed.",
+      "market": "Refined the market focus by targeting medium enterprises in Bangkok and surrounding areas as the beachhead market, while removing the specific 12.8 billion THB segment representing companies with over 100 employees.",
+      "business_model": "Remained unchanged, detailing the B2C free-to-use app with paid packages and the B2B bulk corporate packages, both operating on a 10-15% margin.",
+      "traction": "",
+      "competition": "Remained identical, positioning Whale-ness as a universal solution with OCR and AI capabilities against competitors like Agnos, Dietz, Joey Doctor, MeDiSee, and HealthSmile.",
+      "team": "Updated the team credentials, specifying 'B.Eng. Mechanical' for the CEO and COO, changing the CTO's degree/field to 'IT & Management', and simplifying the Medical Advisor's degree to 'Medical Technology'.",
+      "financials_ask": "Introduced a specific Seed Round funding ask of 3M THB for 15% equity, detailing the fund allocation (50% team expansion, 30% technology development, 20% marketing), while maintaining the Year 5 projections of 65,000 active users and 130M THB in revenue."
+    },
+    "visual_change_summary": "The visual composition shifted toward a more structured, text-heavy layout, with text box cards increasing from 4 to 16, visual-heavy pages increasing from 12 to 16, and text-heavy pages increasing from 3 to 8. Infographics decreased from 4 to 1, charts/graphs decreased from 3 to 2, and decorative photos were completely eliminated, while diagram flows increased from 1 to 2.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:06.317Z"
+}

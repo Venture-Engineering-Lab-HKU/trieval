@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33395,
+  "deck": {
+    "key": "d32252057c853151",
+    "cohort": "3",
+    "team_id": "57",
+    "team_name": "Vulcan Coalition",
+    "version": "A5",
+    "file_title": "Vulcan_Coalition_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/vulcan_coalition_2022katalyst-w5_1d11bktbt4t07rlzr4chdtyzkv24blcri.pdf",
+    "page_count": "22",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Vulcan Coalition",
+    "version": "A5",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Vulcan Coalition is an AI startup driven by people with disabilities (PWDs), with 9 out of 10 team members being PWDs. They address two problems: high unemployment among PWDs and the lack of high-quality data for AI training. Their solution leverages the \"superpowers\" of PWDs (e.g., visual-impaired processing audio faster) to produce data. The business model involves data labeling, AI model development, and AI products, with PWDs acting as AI trainers. They have established a working ecosystem with quota partners and have developed various AI technologies like home automation, audiobooks, and depression detection. The company aims to create over 1,000,000 jobs for PWDs and become a leading AI company in Thailand.",
+    "section_summaries": {
+      "problem": "Thailand faces high unemployment among people with disabilities (PWDs), with 2.1 million unemployed and only 36.87% having employment opportunities. Simultaneously, AI development is hindered by the high cost and large number of data labelers required to generate sufficient data.",
+      "solution": "Vulcan Coalition's solution is to empower PWDs as AI trainers, leveraging their unique cognitive \"superpowers\" (e.g., visual-impaired processing audio faster, deaf having wider eyesight, autistic recognizing patterns) to produce high-quality data. They provide an accessible platform and training for PWDs to become data labelers.",
+      "customer": "The customers are \"Quota Partners\" (companies seeking to fulfill disability employment quotas) and \"Clients/Customers\" who purchase AI products and services. PWDs are also a key part of the ecosystem as \"AI Trainers\" or \"Data Labellers.\"",
+      "market": "The market addresses the significant number of unemployed PWDs in Thailand (2.1 million, with 300,000 relying on disability funds) and the global demand for data labeling services, which is a key obstacle for AI training due to high cost and labor requirements.",
+      "business_model": "The revenue model is based on three pillars: Data Labeling services, selling AI Models, and developing AI Products. They operate through a \"Vulcan Model\" where quota partners directly hire PWDs for data labeling, with Vulcan facilitating the platform, training, and data ownership/revenue sharing.",
+      "traction": "Vulcan Coalition has developed various AI technologies including Home Automation, Audio Books, and AI screens for depression. They have onboarded up to 600 AI trainers in 2022 and secured numerous \"Quota Partners\" including major companies like Agoda, Denso, Electrolux, EY, Mitsubishi Electric, and PwC.",
+      "competition": "",
+      "team": "The team is led by Methawee Thatsanasateankit (CEO) and Niran Pravithana (CBO), with a strong emphasis on diversity, stating that 9 out of 10 team members are people with disabilities. The organizational chart details key roles including Chief Research Officer, Head of Learning & Development, Head of Communication, Head of Partnership, and Chief Financial Officer, along with various specialists and engineers.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 9,
+      "photo_count": 31,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 3,
+      "infographic_count": 2,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of the diverse team, including many members with disabilities, highlighting their inclusive work environment. Several screenshots showcase their AI products and applications, such as home automation, audiobooks, and depression detection tools. Diagrams illustrate their working ecosystem and business model, detailing the flow from quota partners to PWD data labelers and clients. Infographics explain the unique cognitive 'superpowers' of PWDs and the brain's adaptation to sensory input.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Screenshot count includes duplicate sets of app screenshots shown on different pages (P12, P17, P18). Photo count includes individual headshots within the team organization chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:20.535Z"
+}

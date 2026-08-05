@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32249,
+  "deck": {
+    "key": "a9d89a70d6d08c10",
+    "cohort": "4",
+    "team_id": "28",
+    "team_name": "Link Together",
+    "version": "A5",
+    "file_title": "A5_028_Link Together_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_028_link_together_100823_1fw0hxc5oetey0zq4rc5zqputcl7fu5pg.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Kru Buddy",
+    "version": "A5",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Kru Buddy is an AI-enabled web app designed to automate lesson preparation for Thai educators, addressing their overwhelming workload. The solution offers customized, high-quality teaching materials that integrate with popular tools like Canva and Google Classroom, and can function offline. The business model includes a freemium offering, a premium subscription at $100 annually, and school licensing options. The beachhead market is primary school teachers in urban areas, with a calculated TAM of $10.89 million. The team comprises a CEO/Designer, COO/UX/UI, and CTO/AI/Developer, with a roadmap for market penetration, expansion, and scaling over three years.",
+    "section_summaries": {
+      "problem": "Thai educators face an overwhelming workload, with 95% considering it a significant issue, leading to less time for teaching and student interaction. 94.6% work more than 8 hours daily.",
+      "solution": "Kru Buddy is an AI-enabled web app that automates lesson preparation, allowing teachers to create tailored lesson plans, worksheets, and classroom activities anytime, anywhere, even offline, in less time. This frees up teachers to focus on student engagement.",
+      "customer": "The deck presents three teacher personas: Chart, an Early Career Science Teacher (male, 25, single, 2 years experience, 17,000 baht income); Pim, an Experienced English Teacher (female, 40, married, 15 years experience, 30,000 baht income); and Sri, a Special Education Teacher (female, 45, married, 20 years experience, 40,000 baht income).",
+      "market": "The beachhead market is primary school teachers in urban areas who want to enhance teaching efficacy and reduce workload. A market segmentation matrix analyzes primary schools, secondary schools, higher education, private tutoring, online education platforms, and corporate training programs. The TAM for primary school teachers in urban areas is calculated at $10,891,700.",
+      "business_model": "Kru Buddy offers a freemium model with a free basic version (50,000 tokens/month) and a PRO subscription ($100/year for 150,000 tokens/month). It also provides school licensing options. Channels to customers include online marketing, partnerships, referral programs, and direct sales. Marketing ideas include a community-based website for sharing resources, learning, and feedback.",
+      "traction": "",
+      "competition": "The competition matrix positions Kru Buddy in the 'Onlin/Off-line use' and 'Automatic / fast results' quadrant. Competitors like LIVEWORKSHEETS are 'Manual/Time demanding' and 'Online only', while Canva is 'Automatic / fast results' but 'Online only'.",
+      "team": "The team consists of Thirathat Thongkaew (Chief Executive Officer, Designer, Frontend), Rinrada Thepkaew (Chief Operating Officer, UX/UI), and Kanawat Vilasri (Chief Technical Officer, AI, Data, Developer).",
+      "financials_ask": "The Total Addressable Market (TAM) is calculated as 108,917 primary school teachers in urban areas multiplied by $100/year, resulting in $10,891,700. No explicit ask for funding is stated."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 6,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 36,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 13
+    },
+    "visual_evidence_summary": "The deck features several product screenshots showcasing the app's UI for character selection, lesson plan generation, and content editing. Key visuals include a competition matrix, market segmentation matrix, and a bar chart illustrating teacher workload. Persona cards with teacher photos are used to define target customers. The TAM is visualized with a pie chart and supported by detailed data tables. A community website demo page includes AI-generated images.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The Google Classroom and Canva logos on page 7 are considered part of the screenshot context rather than separate decorative photos. The Kru Buddy character on page 2 is counted as a decorative photo."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:58.647Z"
+}

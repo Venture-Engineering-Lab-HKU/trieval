@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24894,
+  "deck": {
+    "key": "352e2a9a7a3f703d",
+    "cohort": "1",
+    "team_id": "56",
+    "team_name": "Lukthamdai",
+    "version": "A5",
+    "file_title": "Lukthamdai_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/lukthamdai_2021katalyst-w5_19scy-im_hiur7hyjyeyfb76epsqanswb.pdf",
+    "page_count": "2",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Lukthamdai",
+    "version": "A5",
+    "page_count_observed": 2,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 690,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Lukthamdai addresses the problem of delayed child development, affecting 1 in 5 children, by offering a service on the LINE OA platform. The service tracks, identifies, alerts, and fulfills early-stage child development needs through customized content and milestone checks. Their market includes 1.2 million new parents in Thailand, targeting full-time working parents aged 25-35 active in online parenting groups. The business model is B2C (free to users) and B2B (licensing to public health offices). The team includes Dr. Khwan Ross, an early childhood development expert, ensuring content accuracy. The startup aims for 100% brand awareness and government grants, aligning with national strategy.",
+    "section_summaries": {
+      "problem": "One in five children experiences delayed development, and parents are concerned about doing their best for their child's developmental milestones.",
+      "solution": "Lukthamdai offers a LINE OA-based service to track, identify, alert, and fulfill early-stage child development. It provides customized activities, developmental milestone checks, and red flag notifications, all accessible without downloading an app.",
+      "customer": "New parents in Thailand, aged 25-35, working full-time, living in urban/suburban areas, and active in online parenting groups, are the target customers.",
+      "market": "The market includes 1.2 million new parents in Thailand annually, with a beachhead market of 825,000 followers on a single parenting Facebook page.",
+      "business_model": "The business model is B2C, offering free services to end-users, and B2B, licensing the service to government public health offices.",
+      "traction": "Lukthamdai communicates its service via Facebook (1,500 followers), LINE Timeline, and a website, using each channel for different purposes like credibility and prospect gathering.",
+      "competition": "",
+      "team": "The team includes Dr. Khwan Ross, a clinical psychologist and early childhood education expert with over 15 years of experience, who audits all content for accuracy.",
+      "financials_ask": "The startup projects 100% brand awareness and aims to receive government grants, aligning with the national strategy for addressing social problems."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 2
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "problem",
+        "primary_layout": "text_heavy",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 350,
+        "text_density": "high",
+        "visual_density": "low",
+        "confidence": "high",
+        "visible_text_excerpt": "Two things are significant for parents: How could I do the best for my child? How do they meet or excel in their developmental milestone? Every 1 out of 5 children has delayed development condition.",
+        "page_text_summary": "This page introduces the problem of delayed child development and presents Lukthamdai's LINE OA-based solution for tracking and supporting early development.",
+        "key_claims": [
+          "1 in 5 children has delayed development.",
+          "Lukthamdai offers a service to track, identify, alert, and fulfill early child development."
+        ],
+        "evidence": "No visual evidence",
+        "ambiguity_note": ""
+      },
+      {
+        "page_number": 2,
+        "likely_section": "solution",
+        "primary_layout": "text_heavy",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 340,
+        "text_density": "high",
+        "visual_density": "low",
+        "confidence": "high",
+        "visible_text_excerpt": "Overall, we track, identify, alert, and fulfill the early stage of children's development efficiently. In the Year 2020, there are about 1.2 M new parents in Thailand.",
+        "page_text_summary": "This page continues the solution, details the market size and target customer, outlines the B2C and B2B business model, and introduces the team's expertise.",
+        "key_claims": [
+          "1.2 million new parents in Thailand annually.",
+          "Dr. Khwan Ross, a clinical psychologist, ensures content accuracy."
+        ],
+        "evidence": "No visual evidence",
+        "ambiguity_note": ""
+      }
+    ],
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T22:51:48.338Z"
+}

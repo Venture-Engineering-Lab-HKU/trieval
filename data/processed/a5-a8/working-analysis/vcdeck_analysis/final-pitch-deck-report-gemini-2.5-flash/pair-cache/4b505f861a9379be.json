@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16055,
+  "pair_key": "4b505f861a9379be",
+  "analysis": {
+    "overall_change_summary": "From A5 to A8, the pitch deck became more concise in page count (25 to 19 pages) but significantly denser in content, with the word count more than doubling (800 to 1605 words) while maintaining high readability. The A8 deck refined the problem and solution statements, making them more specific to seller and buyer pain points. A major shift occurred in the 'traction' section, moving from presenting achieved metrics to outlining future market adoption strategies. The 'financials_ask' section was entirely removed in A8, indicating a change in the deck's purpose or stage. Overall, the A8 deck appears to be a more focused and text-rich presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 became more specific, explicitly separating seller pain points (bursting closets, time, brand image) from buyer pain points (online fraud, difficulty finding items, trust issues), moving away from general environmental impact and market inefficiencies highlighted in A5.",
+      "solution": "A8's solution section clarified the offering as a 'resale fashion community' and explicitly detailed which features benefit 'sellers' versus 'buyers,' making the value proposition more targeted compared to A5's general description.",
+      "customer": "A8 narrowed the target customer demographic to 'women aged 18-27 in Bangkok, Thailand' and refined the motivations for both sellers (discreet selling) and buyers (seeking affordable fashion safely), removing less critical details like 'cafe hopping' from A5.",
+      "market": "A8's market section removed specific social media validation numbers (Instagram hashtags, Facebook group members) and details about market adoption strategies and targeted products, focusing solely on the Thai secondhand market size and Hangles' projected share. (Note: adoption strategies moved to 'traction' in A8).",
+      "business_model": "The business model remained largely consistent, with A8 providing a minor clarification that 'Hangles Girls' manage their own listings, while the 5% and 30% tiered service fees for standard and end-to-end users, respectively, were unchanged.",
+      "traction": "This section underwent a major change: A5 focused on achieved metrics (users, sellers, listings, sold rates), whereas A8 completely shifted to outlining future market adoption strategies, including influencer engagement (TikTok & Twitter), strategic partnerships, and event participation.",
+      "competition": "A8's competition section removed specific competitor names (Lazada, Amazon, Poshmark, ThredUp) and the 'SECURE & NICHE' positioning from A5. Instead, it focused on differentiating Hangles from general marketplaces and highlighted a specific gap in the Thai market for mid-range secondhand fashion.",
+      "team": "A8 provided slightly more specific details about the professional expertise and backgrounds of each core team member (CEO, CMO, CTO), directly linking their skills to their roles, compared to A5's more general descriptions.",
+      "financials_ask": "The entire 'financials_ask' section, including next steps and financial projections present in A5, was completely removed in A8."
+    },
+    "visual_change_summary": "A8 introduced data tables (1) and diagrams/flowcharts (2) which were absent in A5. Concurrently, there was a significant reduction in screenshots (21 to 10), infographics (5 to 1), and decorative photos (3 to 1). Regular photos slightly increased (8 to 11). Overall, the deck shifted from being heavily reliant on screenshots and infographics to incorporating more structured data and process visuals, resulting in a decrease in visual-heavy pages (19 to 10) and an increase in text-heavy pages (1 to 3).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'traction' section content completely changed from presenting achieved metrics to outlining future market adoption strategies.",
+      "The 'financials_ask' section was entirely removed in A8.",
+      "Word count significantly increased while page count decreased, suggesting denser content per page."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:36.791Z"
+}

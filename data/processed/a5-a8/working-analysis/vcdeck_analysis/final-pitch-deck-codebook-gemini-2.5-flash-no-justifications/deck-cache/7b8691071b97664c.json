@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40525,
+  "deck": {
+    "key": "7b8691071b97664c",
+    "cohort": "3",
+    "team_id": "10",
+    "team_name": "Ecolotech",
+    "version": "A5",
+    "file_title": "Ecolotech_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/ecolotech_2022katalyst-w5_1wdr8srs6h8574kd4akbxydldcpnkhx93.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Ecolotech",
+    "version": "A5",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "medium",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Ecolotech addresses the global plastic bottle crisis and water scarcity by providing clean, affordable water through air-to-water technology. The company highlights consumer pains related to water quality, cost, and environmental impact, projecting severe water stress by 2040. Their solution involves a decade of research, resulting in an Atmospheric Water Generator (AWG) that offers organic quality, no microplastics, and reduced CO2. Ecolotech operates on a subscription-based business model with different packages and targets significant subscriber growth in Southeast Asia. They position themselves in the AWG market and showcase a diverse team and network.",
+    "section_summaries": {
+      "problem": "The problem section highlights that humans produce 1 million plastic bottles per minute, leading to increased pollution, undrinkable tap water, microplastics in bottled water, and rising costs. It also addresses water scarcity in remote areas and the inability of current purification systems to protect against pollution. A world map illustrates projected water stress by country in 2040, indicating a severe global issue.",
+      "solution": "Ecolotech's vision is to accelerate the world's transition to a sustainable economy by providing low-carbon, clean, and affordable air-to-water technology. Their mission is to replace bottled water with accessible solutions. The company showcases 10 years of research and product evolution, emphasizing the impact of their AWG machine: organic quality, availability everywhere, cheaper price, no microplastic, and significant reductions in plastic bottles, water usage, and CO2 emissions.",
+      "customer": "",
+      "market": "The market section identifies Southeast Asia, with a population of 760 million, as a key target. It projects subscriber growth over four years, aiming for 10,000 subscribers in Year 1, growing to 270,000 subscribers by Year 4, indicating a substantial addressable market for their AWG technology.",
+      "business_model": "Ecolotech operates on a subscription-based business model offering three packages: Basic (15 liters/day AWG, $300 deposit, $20/month for 5 years), Family (30 liters/day AWG, $420 deposit, $40/month for 5 years), and Complete (subscription to one of the above, free water from public machines, $10/person/month, and carbon negative bonuses). All packages include filter service once a year.",
+      "traction": "Traction is demonstrated through '10 Years of Research' showing the evolution of their AWG product. Future traction is projected with subscriber targets: 10,000 in Year 1, 30,000 in Year 2, 90,000 in Year 3, and 270,000 in Year 4 for Southeast Asia.",
+      "competition": "The competition section presents a 2x2 matrix mapping the AWG global market landscape based on price (high/low) and application (industrial/home). Competitors like WaterGen, GOODWATER, Aqua Sciences, Island Sky, KONIA Australia, ATLANTIS, and others are positioned within this matrix, with Ecolotech's product shown in both home and industrial categories.",
+      "team": "The team and network section introduces five key individuals: Nam Jae El (Product Engineer, President & CEO AirWaterKorea), Pakpoum M. (Bobby) (Founder and CEO, Ecologist), Ass. Prof. Kovit (Co-Founder, Scientist & Environmentalist), Orn-Anong J. (Gigi) (Co-Founder, Business Management & Investor relations), and Michel Poyet (Product Engineer, President & CEO World Water Solution). It highlights manufacturing and R&D partnerships.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 15,
+      "decorative_photo_count": 9,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring product photos of the Atmospheric Water Generator (AWG) machine and its evolution. A world map illustrates water stress, and a bar chart projects subscriber growth. A 2x2 matrix maps the competitive landscape. Decorative photos include futuristic cityscapes, a water drop with Earth, and a superhero child, emphasizing the environmental mission and future vision. Team headshots are also included.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The world map on page 5 and the subscriber growth chart on page 13 are counted as chart/graph. The product evolution on page 8 is counted as a diagram/flow. The competitor matrix on page 12 is counted as a comparison matrix. The package descriptions on page 11, the checklist items on page 15, and the team member descriptions on page 16 are counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:05:17.197Z"
+}

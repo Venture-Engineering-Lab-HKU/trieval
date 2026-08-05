@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "0e41d069a9a249d5",
+  "cohort": "4",
+  "team_id": "45",
+  "team_name": "S C M Technologies Co., Ltd.",
+  "a5_file_title": "A5_045_SCMTechnologies_100523.pdf",
+  "a8_file_title": "A8_045_SCM.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_045_scmtechnologies_100523_1xm1cg-zv5gcpv094vorkrudybqsiuty-.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_045_scm_1pxttkbmq2rhpmc363qagfoo4xfv6uffo.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "S C M Technologies Co., Ltd.",
+    "a8_observed_company": "SCM team (45) / scmtechnologies.co.th",
+    "filename_signal": "Both filenames contain '045' and 'SCM' or 'SCMTechnologies'.",
+    "preview_signal": "A5 explicitly states 'S C M Technologies Co., Ltd.' and 'Team ID:45'. A8 is an email with sender 'bundith.m at scmtechnologies.co.th' and signature 'SCM team (45)', confirming the same team and company.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:24:51.009Z"
+}

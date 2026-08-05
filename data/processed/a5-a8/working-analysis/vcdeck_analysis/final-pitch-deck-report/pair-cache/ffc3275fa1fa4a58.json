@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15081,
+  "pair_key": "ffc3275fa1fa4a58",
+  "analysis": {
+    "overall_change_summary": "The pitch deck for Link Together expanded significantly from A5 to A8, with the page count increasing from 23 to 34 pages and the word count rising from 1,850 to 2,800 words. The core product, Kru Buddy, remains an AI-powered lesson preparation tool for Thai educators, but the A8 deck introduces a new traction section featuring a community-based website demo. The customer section shifted from detailed personas (Chart, Pim, Sri) to a broader target of urban primary school teachers. The business model description was simplified in A8, omitting specific token limits and local currency pricing. Additionally, the team section was updated to highlight that the founders are award winners in education hackathons.",
+    "sections_added": [
+      "traction"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The description of the problem shifted slightly from focusing on 'heavy workload' in general to specifically highlighting 'non-teaching tasks' as the major issue.",
+      "solution": "The solution description was updated to emphasize reducing planning time from hours to minutes using AI-powered suggestions and customizable cards.",
+      "customer": "The customer section removed the specific personas (Chart, Pim, Sri) present in A5, focusing instead on a general description of urban primary school teachers seeking to enhance efficacy and reduce administrative workloads.",
+      "market": "The market size and TAM calculation ($10,891,700 based on 108,917 teachers) remained identical between A5 and A8.",
+      "business_model": "The business model description was simplified in A8, removing specific details about token limits (50,000 for basic, 150,000 for Pro) and the 99 baht/month pricing option.",
+      "traction": "A new traction section was added in A8, highlighting a community-based website demo where teachers can share resources, learn, and offer feedback.",
+      "competition": "The competitive positioning remained consistent, comparing Kru Buddy's automatic, fast, online/offline solution against Canva and Liveworksheets.",
+      "team": "The team section was updated to highlight that the three founders are award winners in education hackathons, while simplifying their specific role titles.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "Visual elements increased overall, with screenshots rising from 9 to 13, photos from 6 to 7, and decorative photos from 0 to 3. However, diagram flows decreased from 3 to 1, and text box cards dropped from 18 to 12. Both visual-heavy pages (from 7 to 18) and text-heavy pages (from 2 to 16) saw substantial increases, reflecting the overall expansion of the deck.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Traction section added in A8",
+      "Specific customer personas removed in A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:10.452Z"
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "model": "gemini-3.5-flash",
+  "prompt_variant": "p2_anchored",
+  "judge_type": "expert",
+  "persona_variant": "neutral",
+  "representation": "text_linear",
+  "sequence_length": 5,
+  "repeats": 3,
+  "condition_count": 60,
+  "blocks": [
+    {
+      "id": "no_memory__forward__repeat-1",
+      "memory_mode": "no_memory",
+      "order": "forward",
+      "repeat": 1,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "no_memory__forward__repeat-2",
+      "memory_mode": "no_memory",
+      "order": "forward",
+      "repeat": 2,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "no_memory__forward__repeat-3",
+      "memory_mode": "no_memory",
+      "order": "forward",
+      "repeat": 3,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "no_memory__reverse__repeat-1",
+      "memory_mode": "no_memory",
+      "order": "reverse",
+      "repeat": 1,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    },
+    {
+      "id": "no_memory__reverse__repeat-2",
+      "memory_mode": "no_memory",
+      "order": "reverse",
+      "repeat": 2,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    },
+    {
+      "id": "no_memory__reverse__repeat-3",
+      "memory_mode": "no_memory",
+      "order": "reverse",
+      "repeat": 3,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    },
+    {
+      "id": "memory__forward__repeat-1",
+      "memory_mode": "memory",
+      "order": "forward",
+      "repeat": 1,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "memory__forward__repeat-2",
+      "memory_mode": "memory",
+      "order": "forward",
+      "repeat": 2,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "memory__forward__repeat-3",
+      "memory_mode": "memory",
+      "order": "forward",
+      "repeat": 3,
+      "deck_ids": [
+        "01-snappink",
+        "02-beautybestfriends",
+        "03-bio-ink-co-ltd",
+        "04-osseolabs",
+        "05-futurefund"
+      ]
+    },
+    {
+      "id": "memory__reverse__repeat-1",
+      "memory_mode": "memory",
+      "order": "reverse",
+      "repeat": 1,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    },
+    {
+      "id": "memory__reverse__repeat-2",
+      "memory_mode": "memory",
+      "order": "reverse",
+      "repeat": 2,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    },
+    {
+      "id": "memory__reverse__repeat-3",
+      "memory_mode": "memory",
+      "order": "reverse",
+      "repeat": 3,
+      "deck_ids": [
+        "05-futurefund",
+        "04-osseolabs",
+        "03-bio-ink-co-ltd",
+        "02-beautybestfriends",
+        "01-snappink"
+      ]
+    }
+  ]
+}

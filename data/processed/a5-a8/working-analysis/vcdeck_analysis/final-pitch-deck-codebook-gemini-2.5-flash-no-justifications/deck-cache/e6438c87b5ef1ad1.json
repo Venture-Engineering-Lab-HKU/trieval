@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 44987,
+  "deck": {
+    "key": "e6438c87b5ef1ad1",
+    "cohort": "4",
+    "team_id": "36",
+    "team_name": "PAC MAN",
+    "version": "A5",
+    "file_title": "A5_036_PAC_MAN_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_036_pac_man_100823_1zn8zo2c_tj5yai1f5w0yzemry3_b_3-o.pdf",
+    "page_count": "27",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PAC MAN",
+    "version": "A5",
+    "page_count_observed": 27,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PAC MAN introduces a digital water-heating and energy management system aimed at revolutionizing energy efficiency in the hotel industry, particularly in Thailand. The solution addresses critical market needs such as inconsistent hot water supply, high energy costs, and outdated systems, which lead to guest dissatisfaction and operational inefficiencies. PAC MAN offers IoT-based monitoring, data analysis, and customized integration, leveraging its affiliation with PAC Corporation for enhanced market presence and technological advantage. The business targets mid to high-end hotels in tourist hubs, projecting significant growth and financial viability within five years. The deck highlights a strong team, a clear go-to-market strategy, and extensive customer endorsements and awards.",
+    "section_summaries": {
+      "problem": "The problem section highlights the immediate need for consistent hot water in hotels, global energy challenges, and the prevalence of outdated, inefficient water-heating systems in Thai establishments. It details various issues like low/unstable/too hot water temperatures, insufficient volume, and brown water, which lead to guest complaints, health risks (Legionnaires' disease), and high operational costs for hotels. The typical water-heating system pathway shows decreasing efficiency and hardware failures over time, necessitating costly renovations.",
+      "solution": "PAC MAN offers a comprehensive solution including digital monitoring via IoT sensors, expert data analysis for performance insights, and consultation for optimal operations. It provides customized integration for existing and new setups, supported by strategic alliances and continuous innovation. The system works by collecting data from IoT modules, sending it to a cloud server for analysis, and then optimizing the water-heating system through hybrid operation and system integration, often leveraging PAC Corporation's dual energy-saving technologies like waste heat and solar energy.",
+      "customer": "The customer section focuses on luxury and eco-conscious hotels in Thailand, particularly in Bangkok and Phuket. Detailed personas include the Hotel Owner/Director, concerned with energy costs, guest satisfaction, and maintenance, and the Facility Manager/Chief Engineer/Operator, who seeks efficient, real-time monitoring and quick issue resolution. The deck emphasizes the 'Voice of Hotels/Resorts' by listing their pain points (high energy costs, guest complaints, frequent breakdowns) and goals (reduce operational costs, enhance guest satisfaction, sustainable operations).",
+      "market": "The market focus is on the hotel segment in Thailand, with a Total Addressable Market (TAM) of 12,000 mid to high-end hotels, valued at $120 million. Hotels account for 12% of Thailand's annual electricity consumption. The market is segmented by hotel size (XL, L, M, S) with corresponding electricity bills. The target market and expansion plan map highlights key regions like Phuket, Krabi, Samui, Hua-hin, Bangkok, and Koh Chang, indicating a high demand for consistent hot water supply in these areas.",
+      "business_model": "The business model includes a strategic go-to-market approach with direct sales, online marketing, event participation, referral marketing, and government collaborations. Strategic revenue streams are generated through direct sales of the PAC MAN system and subscription models for two types of services: Monitoring Service (dashboard + consulting) and Monitoring + Management + Maintenance Service. This dual approach ensures both upfront revenue and recurring income.",
+      "traction": "PAC MAN demonstrates strong traction through extensive customer endorsements from various hotels and resorts, showcasing their products' impact on energy and cost savings. The deck also highlights PAC's significant achievements and awards, including the IP Champion 2020, Prime Minister's Export Awards, National Innovation Award, and participation in numerous international forums and events, underscoring their industry recognition and successful track record.",
+      "competition": "The competition analysis compares PAC Man against J7, Jonhson Control, and Altotech across key criteria: Heating Control, Heating Expertise, Reference, Energy Saving, and Brand Trust. PAC Man rates highly (medium to high) in all categories, indicating a strong competitive position, particularly in Heating Control, Heating Expertise, and Energy Saving, where it often surpasses competitors.",
+      "team": "The team section introduces key members: Ms. Atchara (CEO, Co-founder) with 15+ years in energy-saving systems and business innovation, and Mr. Apichat (CTO, Co-founder), an expert in air conditioning/water-heating engineering. The team also includes dedicated researchers (Dr. Krai, Dr. Natthapong, Dr. Papop) specializing in engineering, product design, and carbon footprint management. PAC Technovation, an affiliate of PAC Corporation, provides shared resources, expertise, and infrastructure, emphasizing a diverse team with a mission to solve with innovation.",
+      "financials_ask": "The business growth projection outlines an initial capital investment of ~$110,000 (40% hardware, 60% software) and estimated yearly operational costs of ~$43,000. Revenue projections target ~40% of the total hotel market share in Thailand over five years, with profit margins around 20% per unit sale. Financial metrics include an NPV of ~$10 M, an IRR of ~215%, and a payback period of 1.5-2.0 years, indicating strong financial viability."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 2,
+      "screenshot_count": 15,
+      "photo_count": 111,
+      "decorative_photo_count": 60,
+      "diagram_flow_count": 7,
+      "infographic_count": 10,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product UI screenshots demonstrating the digital monitoring and management system. It includes many photos of hotel environments, product installations, and team members, providing concrete evidence of the target market and operational aspects. Infographics and diagrams effectively explain complex processes like Legionella growth, system pathways, and the 'How PAC MAN works' flow. The presence of customer logos and event photos in the traction section strongly supports the company's achievements and market acceptance.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Hotel logos on pages 18 were counted as decorative photos as they illustrate a category rather than being direct endorsements. Customer logos on page 23 were counted as substantive photos as they are explicitly presented as 'Customer Endorsements'."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:54.502Z"
+}

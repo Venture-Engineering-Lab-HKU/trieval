@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12941,
+  "pair_key": "76eb58d0595f8cee",
+  "analysis": {
+    "overall_change_summary": "The pitch deck for Lynx Social (formerly LYNX Social) underwent a major expansion and strategic pivot from A5 to A8, with the page count increasing from 12 to 18 and the word count nearly tripling from 815 to 2,200 words. The business model shifted from a general influencer marketing platform to an AI-based influencer marketing platform and digital media agency specifically targeting Thailand. Key additions include a detailed financials and ask section, specific Thailand-focused market sizing (TAM/SAM/SOM), and concrete product differentiators like social listening and an AI-driven sales guarantee. Conversely, the future traction roadmap and expansion plans to Indonesia and Malaysia were entirely removed. The team structure was also downsized from nine members to eight, with the COO position removed.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Expanded to include micro-businesses and added specific pain points regarding high costs and the lack of guaranteed results or performance tracking.",
+      "solution": "Shifted from a basic one-stop digital platform to an all-in-one digital marketing management and consulting service, introducing key differentiators like a social listening tool and an AI-driven sales guarantee.",
+      "customer": "Refined target customers into two distinct groups (new to digital marketing vs. experienced with low ROI) and defined beachhead markets, including offline SMEs affected by COVID-19 and online SMEs looking to scale.",
+      "market": "Replaced global third-party statistics with Thailand-specific digital media spending data, defining a TAM of 22.8 billion THB, SAM of 1.8 billion THB, and a first-year SOM of 18 million THB.",
+      "business_model": "Replaced platform subscription fees with customized packages (such as bundle packages and influencer pool access) and specified pricing for influencer training courses (averaging 2,000 THB).",
+      "traction": "The entire traction section, including the three-year roadmap, revenue targets, and regional expansion plans to Indonesia and Malaysia, was removed.",
+      "competition": "Replaced general competitive advantages with a direct comparison against named competitors (Revu, Tellscore, Anytag, Pickle), highlighting the lack of social listening and sales guarantee systems in rival platforms.",
+      "team": "The team size was reduced from nine to eight members, with Lek (COO) removed from the leadership listing.",
+      "financials_ask": "Added a new section detailing their current seeding stage, bootstrap funding sources, and active search for angel investors from media agencies and specific corporate/UK connections."
+    },
+    "visual_change_summary": "The deck transitioned from a highly visual layout to a much more text-heavy presentation, going from zero to 8 text-heavy pages while visual-heavy pages decreased from 4 to 3. All charts, graphs, screenshots, and diagram flows were removed. In their place, the deck added a comparison matrix, increased photos from 9 to 12, added a decorative photo, and more than doubled the number of text box cards from 10 to 22.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section completely removed in A8",
+      "Lek (COO) removed from team roster in A8",
+      "Complete pivot from global market statistics to Thailand-specific TAM/SAM/SOM"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:51.762Z"
+}

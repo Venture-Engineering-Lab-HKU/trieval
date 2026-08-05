@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 48597,
+  "deck": {
+    "key": "d72447ae3254eaa0",
+    "cohort": "4",
+    "team_id": "50",
+    "team_name": "Simply Creation",
+    "version": "A8",
+    "file_title": "A8_050_SimplyCreation_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_050_simplycreation_103123_1ipzt7byf9mqw7_7_6nvnf99zywitfzyh.pdf",
+    "page_count": "33",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Simply Creation",
+    "version": "A8",
+    "page_count_observed": 33,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Simply Creation addresses common problems faced by small businesses in Thailand, including losing customers due to slow service, high staff costs, and expensive advertising. Their solution involves an AI-powered chatbot for automated customer communication, real-time engagement management across social media, and retargeting old chats to reduce marketing spend. The platform aims to simplify business communications and operations for micro and small e-commerce sellers, particularly those not tech-savvy. They target the significant Thai MSME market, which heavily uses social commerce, and have developed an MVP with features like AI replies, custom chatbot sequences, and customer tracking. The team has relevant e-commerce and software engineering experience, and their roadmap includes user testing, launch, and an affiliate marketing model.",
+    "section_summaries": {
+      "problem": "Small businesses face losing customers due to slow replies, high customer service staff costs (starting at $400+/month), and expensive social media advertising (6-7x more expensive to acquire new customers). Customer service frustrations include being put on hold, repeating questions, and wrong answers from staff, leading to lost sales.",
+      "solution": "Simply Creation offers an AI-integrated chatbot for automated, personalized customer responses, real-time engagement management across social media channels, and reduced marketing spending by retargeting old chats. The platform aims to systemize business communications and manage all social media activities in one place.",
+      "customer": "The target customers are e-commerce sellers who are not tech-savvy, run micro and small businesses, and want to manage their social media traffic efficiently. Survey feedback indicates these customers struggle with finding new customers, slow replies, and managing internal systems.",
+      "market": "The market is Thailand, with 3.2 million MSMEs, 99.6% of which are micro and small businesses. 66% of people shop through social platforms, and 51.6% of businesses sell online. The Total Addressable Market (TAM) is estimated at $46 Million, with a Serviceable Addressable Market (SAM) of $25.7 Million.",
+      "business_model": "Simply Creation's revenue model is subscription-based, starting at 99 baht/month, which is 30% cheaper than competitors. They offer core features like AI chatbot integration with major social media platforms and free tools like expense trackers and task management.",
+      "traction": "The MVP has received feedback from interviews, with overall satisfaction ranging from 3/5 to 4.5/5. The roadmap includes user testing in December, official launch in January, and aiming for 100 paid users by February 1st, followed by an affiliate marketing model.",
+      "competition": "Simply Creation positions itself with easy drag-and-drop chatbot setup, integrated social media management, automatic lead grouping for retargeting, and transparent pricing. A comparison matrix shows competitors like Chatcone, ZWIZ.AI, AIYA, ChatBot, and Amity Solutions, highlighting Simply Creation's unique combination of features.",
+      "team": "The team consists of Janistar (CEO), Pek (CTO), and Panita (COO). Janistar has experience building a brand selling in the US/UK/Spain and e-commerce. Pek has 25+ years as a full-stack software engineer and project manager. Panita has experience in e-commerce and customer behavior with over 40 million baht in online sales.",
+      "financials_ask": "The deck mentions \"Fundraising + Roadmap\" and competing in grants and competitions for fundraising, but does not explicitly state a financial ask or provide detailed financial projections."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 12,
+      "screenshot_count": 18,
+      "photo_count": 53,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 6,
+      "infographic_count": 1,
+      "text_box_card_count": 83,
+      "visual_heavy_page_count": 28,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous charts and graphs to illustrate market trends and statistics, particularly in social commerce and MSME data. Multiple product screenshots demonstrate the MVP's AI chatbot, real-time engagement, and customer tracking features. The team section includes professional headshots, and various photos depict customer problems and market behavior, enhancing the narrative.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Thai Shoppers Consumer Behaviour' section on page 3 was counted as one infographic due to its integrated layout of stats, icons, and text. Small UI elements within screenshots were not counted as separate text boxes or icons."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:24:07.951Z"
+}

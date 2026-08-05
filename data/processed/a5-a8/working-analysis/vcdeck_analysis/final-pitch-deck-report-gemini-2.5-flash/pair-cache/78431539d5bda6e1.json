@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14068,
+  "pair_key": "78431539d5bda6e1",
+  "analysis": {
+    "overall_change_summary": "The BACCOM pitch deck underwent significant development from A5 to A8. The deck increased in length from 33 to 38 pages and more than doubled in word count from 1700 to 4900, indicating a substantial increase in detail and content. The customer focus narrowed from international students, expats, and domestic people to primarily international students in the UK. A8 introduced a clear funding ask of approximately £50K, which was absent in A5. The concept of 'trained spotters' became more central to the solution, and the traction section shifted from past achievements to a detailed future-oriented marketing and go-to-market strategy. Furthermore, previously empty sections for 'competition' and 'financials_ask' were fully developed with specific content.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 became more focused, directly addressing the challenges faced by international students in the UK (lack of time, scams, inability to view properties), removing the broader analogy of online shopping for clothes present in A5.",
+      "solution": "A8's solution emphasized the 'platform' connecting clients with 'trained spotters' for on-site viewing, while A5 described a more general 'one-stop service' with a client interface for finding spotters and booking appointments.",
+      "customer": "The customer section in A8 narrowed its primary target to international students in the UK, explicitly mentioning validation through customer interviews, whereas A5 included expats and domestic people and used a persona example.",
+      "market": "A8 provided a specific, quantified Total Addressable Market (TAM) of £90,769,500 for international students in the UK, a more detailed and financially oriented market analysis compared to A5's general numbers and growth percentages across multiple segments.",
+      "business_model": "The core revenue streams remained consistent (service fees, commissions, advertising), but A8 presented them more concisely. A5 included marketing and sales funnel strategies within this section, which were elaborated upon in A8's traction section.",
+      "traction": "A8's traction section shifted focus from past achievements (100+ students placed in A5) and a high-level roadmap to a detailed multi-channel marketing strategy, go-to-market timeline, and process plan for platform launch and growth.",
+      "competition": "This section was empty in A5 but was fully developed in A8, outlining BACCOM's differentiation from traditional agencies, prop-tech platforms, and real estate websites through customer-orientation and on-site viewing.",
+      "team": "The team description changed from eight members with specific roles in A5 to five UK alumni founders with diverse relevant experiences in A8, supported by a core team.",
+      "financials_ask": "This section was empty in A5 but was fully developed in A8, clearly stating a funding ask of approximately £50K, a startup valuation range, and the allocation of funds for platform development, expansion, operations, and marketing."
+    },
+    "visual_change_summary": "A8 significantly increased the number of data tables (from 1 to 10), screenshots (from 7 to 21), infographics (from 3 to 14), and text box cards (from 7 to 42), indicating a move towards a more structured, data-rich, and information-dense presentation. A comparison matrix was also added in A8. Conversely, the number of general photos decreased (from 38 to 21), and decorative photos were entirely removed (from 13 to 0), suggesting a shift away from purely aesthetic imagery. While diagram/flow counts remained stable, the increase in text-heavy pages (from 5 to 10) and decrease in visual-heavy pages (from 24 to 19) further supports a more content-driven visual approach.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section content changed significantly from past achievements to future marketing strategy.",
+      "Team size and description changed.",
+      "Customer focus narrowed considerably.",
+      "Competition and Financials Ask sections were developed from empty to substantial content."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:13.992Z"
+}

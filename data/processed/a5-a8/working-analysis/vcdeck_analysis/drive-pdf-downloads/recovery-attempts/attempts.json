@@ -1,0 +1,94 @@
+[
+  {
+    "drive_file_id": "1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "file_title": "A8_049_SwagOn_102322.pdf",
+    "source_url": "https://drive.google.com/uc?export=download&id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "http_status": 400,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://drive.usercontent.google.com/download",
+    "download_ms": 29946,
+    "validation_status": "invalid_pdf",
+    "validation_reasons": "no_pdf_header;missing_eof;parser_open_failed",
+    "byte_size": 1695,
+    "page_count": "",
+    "sha256": "84fdfef1540e2ef98469a09a1e95a8e03f79a003795ce3aa84e422f12bdcfbd2",
+    "header_offset": -1,
+    "has_eof": false,
+    "parser_error": "Invalid PDF structure.",
+    "chain": [
+      {
+        "url": "https://drive.google.com/uc?export=download&id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+        "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "byte_size": 2433
+      },
+      {
+        "url": "https://drive.usercontent.google.com/download",
+        "final_url": "https://drive.usercontent.google.com/download",
+        "http_status": 400,
+        "content_type": "text/html; charset=utf-8",
+        "byte_size": 1695
+      }
+    ]
+  },
+  {
+    "drive_file_id": "1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "file_title": "A8_049_SwagOn_102322.pdf",
+    "source_url": "https://drive.google.com/uc?export=download&confirm=t&id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "http_status": 400,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://drive.usercontent.google.com/download",
+    "download_ms": 29656,
+    "validation_status": "invalid_pdf",
+    "validation_reasons": "no_pdf_header;missing_eof;parser_open_failed",
+    "byte_size": 1695,
+    "page_count": "",
+    "sha256": "f236802618b07e0749a8a1d7d1a6822dae950fae3c748cdfa93211deadf7e440",
+    "header_offset": -1,
+    "has_eof": false,
+    "parser_error": "Invalid PDF structure.",
+    "chain": [
+      {
+        "url": "https://drive.google.com/uc?export=download&confirm=t&id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+        "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "byte_size": 2433
+      },
+      {
+        "url": "https://drive.usercontent.google.com/download",
+        "final_url": "https://drive.usercontent.google.com/download",
+        "http_status": 400,
+        "content_type": "text/html; charset=utf-8",
+        "byte_size": 1695
+      }
+    ]
+  },
+  {
+    "drive_file_id": "1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "file_title": "A8_049_SwagOn_102322.pdf",
+    "source_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+    "http_status": 200,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+    "download_ms": 30569,
+    "validation_status": "valid_pdf",
+    "validation_reasons": "",
+    "byte_size": 18569066,
+    "page_count": 22,
+    "sha256": "eca73cead35829ead255e73da8c9a1a46e710f62706cb72d023b2d853d8efba8",
+    "header_offset": 0,
+    "has_eof": true,
+    "parser_error": "",
+    "chain": [
+      {
+        "url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+        "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+        "http_status": 200,
+        "content_type": "application/octet-stream",
+        "byte_size": 18569066
+      }
+    ]
+  }
+]

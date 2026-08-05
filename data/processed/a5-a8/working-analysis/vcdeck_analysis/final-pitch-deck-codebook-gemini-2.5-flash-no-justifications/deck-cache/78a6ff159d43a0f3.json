@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31273,
+  "deck": {
+    "key": "78a6ff159d43a0f3",
+    "cohort": "3",
+    "team_id": "34",
+    "team_name": "Nextate Technology",
+    "version": "A5",
+    "file_title": "Copy of A5_034_Nextate Technology_02102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_034_nextate_technology_02102022_1flrkh71r47x5ve7uti18w7gsxs4fywkj.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Savety",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Savety offers a security management solution to enhance safety standards in residential and factory projects. The pitch deck highlights problems like human error, incomplete information, and delayed acknowledgements in current security systems, leading to thefts and accidents. Savety's solution integrates visitor management, guard control, and proactive monitoring, accessible via mobile apps for security guards, management, and residents. The company targets a significant market in Thailand with a subscription-based revenue model and shows strong growth projections. The team structure and recent awards demonstrate their capability and early traction.",
+    "section_summaries": {
+      "problem": "The current security systems in residential areas suffer from human error, incomplete information, delayed acknowledgements, and difficulty in performance measurement, leading to low reliability of security guards and increased risks of thefts and accidents.",
+      "solution": "Savety provides a security management solution designed to increase safety standards through three main features: Visitor Management, Guard Control, and Proactive Monitoring & Alert. It offers seamless integration for security guards, management teams, and residents via mobile applications and LINE notifications.",
+      "customer": "The target customers include security guards, management teams, and residents within residential communities and factory projects. The beachhead market involves resident committees, property developer companies, property management companies, and security guard companies, with end-users and economic buyers being key stakeholders.",
+      "market": "The total accumulated house projects in Thailand are estimated at 50,000-70,000. Savety targets approximately 100,000 real estate and factory projects, estimating a Total Addressable Market (TAM) of 5.4 Billion THB, a Serviceable Available Market (SAM) of 1.1 Billion THB, and a Serviceable Obtainable Market (SOM) of 110 Million THB.",
+      "business_model": "Savety operates on a subscription-based revenue model, charging 4,500 THB per project per month. Sales channels include both offline methods like sales representatives, demonstrations, events, and free trials, and online methods such as website leads, SEO, SEM, and social networks.",
+      "traction": "Savety demonstrates its solution in action with screenshots of the app being used by security guards and showing LINE notifications for visitor management. The company has received recognition and support from the National Innovation Agency and awards at startup events, indicating early validation and progress.",
+      "competition": "",
+      "team": "The team is structured into Business Development and Management, Sale and Marketing, and Product Development. Each sub-team has defined responsibilities, from raising brand recognition and generating leads to product development, user research, and ensuring product success.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 17,
+      "photo_count": 22,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the Savety platform in use by security guards and showing LINE notifications for residents. There are multiple photos of security guards actively using the product, alongside images of award ceremonies. Market size is illustrated with three large circle charts, and market opportunity is presented via a line graph. Diagrams explain the beachhead market and team structure, enhancing clarity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": ""
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:10.495Z"
+}

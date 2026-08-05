@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 12743,
+  "pair_key": "4bed3c3942b558d8",
+  "analysis": {
+    "overall_change_summary": "The pitch deck underwent a significant expansion from A5 to A8, increasing from 16 pages and 1006 words to 27 pages and 3500 words. While A5 focused on an application for personalized tutor matching with a 15% commission and 221M revenue projection, A8 broadened the scope to 'mobilize knowledge' by addressing specific pain points for both parents and tutors. A8 introduced more detailed solutions, including flexible fees, free materials, and community support, and elaborated on competitive advantages beyond just expert recommendations. The revenue projection of 221M was maintained but specified for 2024, and the deck incorporated more concrete traction metrics and future expansion plans.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section expanded significantly in A8 to detail specific pain points for both parents (inflexible schedules, high costs, impersonal learning) and tutors (connection, support, financial instability), whereas A5 provided a more general statement about difficulty finding suitable study options.",
+      "solution": "A8 elaborated on the solution by detailing specific benefits for both parents (setting fees/schedules, free materials, 24/7 support) and tutors (setting fees/times, free materials, community, no teaching fees), moving beyond A5's general 'one-stop service' description.",
+      "customer": "A8 refined the customer personas by adding age (35 for parent, 23 for tutor) and specifying their tech-savviness, along with more nuanced desires like 'non-committal' for parents and 'paid per class' for tutors.",
+      "market": "A8 added market trends, including increasing homeschooling, private tutor popularity, and demand for additional skills, which were not present in A5, while maintaining the core market validation data.",
+      "business_model": "A8 specified the revenue projection timeframe as 'per year from 2022-2024' and introduced go-to-market strategies for both parents and tutors, which were absent in A5.",
+      "traction": "A8 significantly expanded the traction section by adding specific competitive advantages like a 40% retention rate, over 3,500 existing students, and over 6,000 registered tutors, along with future projections for business expansion and decentralizing education, beyond just testimonials mentioned in A5.",
+      "competition": "A8 provided more detailed comparisons within its 2x2 matrix, highlighting HIGHSKILL's specific advantages in commitment, personalized lessons, flexible fees, one-on-one teaching, provided materials, and schedule/tutor selection, which was a more granular analysis than A5's general positioning.",
+      "team": "No significant change was observed in the description of the team members or their roles between A5 and A8.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The visual composition shifted notably from A5 to A8. A8 introduced a data table and increased the number of comparison matrices from 1 to 3. While screenshots and decorative photos decreased (from 9 to 7 and 11 to 9 respectively), text box cards saw a substantial increase from 19 to 48. This change correlates with a decrease in visual-heavy pages (15 to 12) and a significant rise in text-heavy pages (1 to 12), indicating a move towards more detailed textual content and structured data presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:34.660Z"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "gemini": {
+      "spent_usd": 0.464967,
+      "calls": 66,
+      "input_tokens": 187168,
+      "output_tokens": 20468
+    }
+  },
+  "updated_at": "2026-07-25T18:30:22.862Z"
+}

@@ -1,0 +1,836 @@
+No.BeachheadCustomerCategoryPain Points
+1YesYongdo ClinicBeauty ClinicCan’t track the admins’ KPI about the resolution time & customer-waiting time
+2YesRomrawin ClinicBeauty ClinicWould like to know how long the administrators let the customers wait
+3YesAMARA ClinicBeauty ClinicWant to reduce customers waiting time and keep track of admins’ performance
+4YesBaojiOnline ShoesWants to measure administrator’s work and follow-up the cases that happened
+5YesFast TabienReserve Car Plate OnlineNeed to track admin’s performance by looking at the dashboard summary
+6NoAdviceIT ProductsCan’t supervise admins from various branches all at once
+7Yes
+Maethongsuk
+Online Gold TradingNot able to identify each customers cases easily
+8YesBTC CargoImport-ExportHas many admins so manager can’t track their performances
+9YesZero TopupOnline Game Top-upHas to check every single chats of admins to measure their performances
+10YesMedParkHospitalNeed to check how fast the admins work and how good they give service
+11NoOmnoi GroupSell motorcyclesCan’t track the admins’ performances daily
+12NoTaobinSelf-Service MachinesWants to collect data of how many and how fast the admins reply to customers
+After doing a Customers Interview we found that over half is our beachhead target and the rest is potential
+lead user who have same pain point.
+User interview
+
+NationalityThai
+StatusMarried with 2 kids
+OccupationCEO and Hotel Owner
+IndustryReal Estate and Hospitality
+Income฿ 200k
+Hangout placeCentral Embassy, Sports club
+How to contact
+Ratana, 48
+A boutique hotel owner who loves to
+explore new things and is not afraid of
+new ideas. She is very organized and
+likes to plan on what she is buying,
+including comparing the price of the
+products that she wants to purchase.
+Pain Points :
+-Poor communication among the
+team
+-Unprofessional and slow service
+from a previous software provider
+-Not a tech-savvy, doesn’t like
+complicated process
+Want
+-To keep track of everything
+-To increase chat response rates
+-Reasonable price platform that can
+custom special features for the
+hotel
+-Exceptional customer service from
+Thai team
+Goal
+-Obtain the Best Guest Experience
+award chosen after a thorough
+review of customer service
+
+Goal
+-Become a number one
+online-learning platform in
+Thailand
+NationalityThai - Taiwan
+StatusSingle
+OccupationInstructor, Co-founder
+Industry
+Edtech : Online Course provider
+Income฿ 130k
+Hangout placeDigital Seminar event, Gym
+How to contact
+Pheem , 29
+A founder of an online learning platform
+for those who wanted to upgrade new
+skills especially in aata programming. He
+has a strong network of marketing and
+enjoys attending conferences to meet new
+people.
+Want
+-Application for managing chats
+in one place
+-Reduce admin workload
+-No more complaint about late
+reply from client
+Pain Point
+-Too hard to manage chat when
+the messages keep coming
+from several channels
+-Almost impossible to gain useful
+insights from data
+
+Poppy, 32
+Super tech-savvy manager and
+loves to help other, she’s also a
+cautious person so she finds it
+difficult to find a  100% trusted
+online seller or service provider.
+NationalityThai
+StatusSingle
+OccupationMarketing and Sales Manager
+IndustryVirtual Health Consultation :
+Healthcare
+Income฿ 68k
+Hangout placeBeauty Clinic, Supermarket,
+Trendy Cafe
+How to contact
+Pain Point :
+-Too many promotions and services
+to remember
+-Too hard to manage team who is
+taking care of which channel and
+what topics
+Want
+-Take care of her customers better
+-Admin performance monitoring
+Goal
+-No more drama in Sales Team
+
+Administrator
+Performance
+Most of business
+owners and managers
+concern about their
+administrators’
+performance whether
+they’re providing
+good enough services
+such as politeness
+and quickness. Some
+have various teams
+to monitor across
+platforms and they
+don’t have tools to
+analyze this data.
+Customers
+Waiting Time
+Follow-Up
+Cases
+They want to reduce
+the FRT rate
+(First-Time Response)
+as it’s one of admin’s
+KPI. The problem is
+that they don’t have
+any tools to measure
+the customers’
+waiting time as soon
+as the message is
+sent.
+As customers have
+various types of
+problems
+continuously, the
+software doesn’t
+support information
+about how many
+cases are closed and
+how satisfied are the
+customers of those
+cases. As well, they
+want to collect data
+of how each
+administrators are
+involved with each
+cases.
+We analyze all interview result and found that our client don’t just need an Omnichannel Chat platform but
+they still need more. So we summarize it in 3 common pain points and needs.
+Pain point & Needs
+
+Part 3
+Solution
+
+Support and Sales
+Commerce
+Chatbot
+Chat management
+Positioning
+Oho solution is a chat
+management software which
+focus on Support and Sales
+activity while others focus on
+Chatbot solution or Commerce
+activity.
+
+All chats
+in one place
+Response your customer quicker
+Customer data
+management
+Tag, Categorize and Export
+Automation
+Easy to set up Chatbot
+and AI assistant
+Dashboard
+Monitor activities and behaviour
+in realtime
+Integration
+Connect with popular softwares
+Solution
+
+Customer data
+management
+Tag, Categorize and Export
+
+Automation
+Easy to set up Chatbot and
+AI assistant
+
+Dashboard
+Monitor activities and behaviour
+in realtime
+
+Integration
+Connect with popular softwares
+Call center
+system
+
+Performance Dashboard
+Customer requests matched
+with our competitor landscape
+analysis. There is a gap in the
+market
+One of the biggest pain point we have
+learned from our users is “Unable to
+measure performances of their team and
+business on chats”. Facebook and LINE
+provided limited information for
+messaging. Since they are not built
+specifically for Customer Experience
+team, crucial metrics are not enabled
+such as;
+-First response time
+-Resolution time
+-Occupancy time
+-Satisfaction score
+-Etc.
+Also 2 different platforms give totally
+different views. Businesses are struggling
+to measure their performance from
+different social channels.
+Moreover, based on our competitor
+analysis, we discovered that the
+Performance Dashboard is overlooked by
+others.
+Talk to users
+Our team always ask
+for feedbacks and
+research with users
+After launching First MVP
+
+Even though our users request for a
+“Dashboard”, we have learned that users
+often don’t know what they want to know or
+what else they should see. That’s why we
+sketched many versions and reviewed with
+users until the final version. We also put the
+design in our proposal for potential users to
+gain feedbacks before we even start building.
+The very first sketch is based
+on industry best practice and
+available dataset from our
+product.
+We can’t ship fake data
+dashboard for users. They need to
+see the real performance. So it’s
+several version of MVP but the
+working one is a very tricky one.
+
+Set up
+business on
+social
+Set up admin
+team
+Integrate
+CRM
+Facilitate
+team
+collaboration
+Manage
+answers
+Set goal and
+Follow up
+KPI
+Now our users can
+measure performances
+of their team and
+services which they
+can’t find from others
+product!
+The new version of Oho KPI
+tools is now release.We call
+it CASE !!!
+
+It’s another step of MVP we’d say. Now Oho user can measure their admin performance by doing nothing more
+because we make it automatically. We tracks the time that admin spend in any period along the chat and
+analyse them to support business decision.
+CASE track and follow
+every customer case at
+real-time
+●All case status in one place.
+●Easy to use and support admin
+management task.
+●No more missing your special
+client.
+●Analysed on your personal
+Dashboard.
+
+Part 4
+Market Outlook
+
+3.6M SME are using LINE OA (90% of 4M LINE OA)
+Market Trend
+Oho targets the market who use Facebook page and LINE OA to communicate with their customers. Since
+each Facebook pages’ objectives can be vague, LINE OA alone can give us the size of Thai market. Here are
+supported information:
+There are 9,366 organization who Oho can target as enterprise customers. These type of customers has
+long sales cycle but higher budget (Oho enterprise started at 18,000 THB/m). 3.6M LINE OA users are not
+our Total Addressable Market but the number confirms that SME and Public services rely heavily on chat.
+
+Oho target market is Digital Business, with company size of S and M. According to the data from ThaiSME,
+Oho adjust the attributes as shown below
+88K potential Thai SMEs
+ThaiSME big data dashboard adjusted based on Oho target market
+
+3,134,442 MSME
+OSMEP White Paper on MSME 2021 stats
+4M LINE OA
+LINE Thailand
+ڔ
+88,892
+SOM
+Service Obtainable Market
+3.6M SME are using LINE OA
+(90% of 4M LINE OA)
+TAM approx. 3M
+SOM approx. 88K
+●Omnichannel approach with
+Admin Teams
+●Online and Service category
+and registered S,M size
+(Micro SME is not included)
+●Only Focused market
+○Health & Hospitality
+○Food & Beverage
+○Product Service & Finance
+●Approx. 300+USD/ Bus./ Yr.
+Total Addressable Market
+
+SOMCustomer
+Approx. Revenue/ Customer/ Y
+(THB)
+Yearly Revenue
+(THB)
+10%8,88910,00088,892,000
+20%17,77810,000177,784,000
+If Oho based the target market on the dashboard, Oho TAM will be 88,892 customers not including Micro,
+public services and enterprise. The number is just 2.4% of SMEs on LINE OA. Although, the dashboard
+accuracy is not 100%, it is the best public tool to calculate TAM at this moment. Service obtainable market
+(SOM) for this TAM could be;
+Market Opportunity
+
+●Size of the market : Even though there are 3.3M MSME in Thailand, Oho focuses on
+selected industries that TAM is big enough to scale and sustain domestically.
+Customers are able to pay :  Targeted customers are comfortable to pay Oho asking
+price. They don’t recognized Oho as a free service.
+●Customers are able to reach : Oho team are able to reach out to them. The
+product targeted President of the country is harder to reach than company's head
+of marketing or admin.
+●Blue ocean landscape : Oho can grow under the radar because everyone is only
+focusing on e-commerce market and it is to hard for outsider to understand Thai
+SME need than local business like Oho.
+●Lower CAC overtime : Oho targeted customers should be able to reach with lower
+cost overtime. This might mean Oho has higher retention, word of mouth, product
+market fit, stickiness and so on. Oho doesn't rely on paid ads to reach the target.
+Instead, Oho must pave the way for them to come to us and hard to leave.
+There still no winner in this market but everyone is going to support only e-commerce market but Oho is
+focusing on make customer experience better which has a bigger market and low competitiveness in
+Thailand.
+Market landscape
+
+Support and Sales
+Commerce
+Chatbot
+Chat management
+There are around 7-10 key player in this market in Thailand and Oho is positioning ourselves under the
+radar.
+The competitive landscape (Positioning)
+
+Omnichannel Chat
+Chat bot
+Customer Data management (CRM)
+Business intelligent (Dashboard)
+Admin management system
+Case management system
+Mobile Application
+*
+*
+The competitive landscape (Functionality)
+
+Competitive metrics
+Customer side metrics
+●Manage more than one chat channels
+●Have high CLV customer
+●Need to improve team collaboration
+●Have already implemented CRM or seeking one
+Oho side metrics
+●Big market size
+●Short sales cycle
+●Able to pay and reach
+●Lower CAC overtime
+
+Part 5
+Beachhead Market
+Customer
+
+Digital
+business
+Hospit
+ality
+Health
+Care
+E-Com
+merce
+Online
+Service
+Agency
+Governm
+ent
+Food
+Software
+Retail
+Market Penetration
+Market Expansion
+Beachhead Market
+Our beachhead target customers is digital business. Who build their customer touch point by using online
+channel.
+
+Digital
+business
+E-Com
+merce
+Agency
+Governm
+ent
+Food
+Software
+Retail
+Health &
+Wellness
+Hospitality
+Online Products
+& Services
+Hospitality
+Health
+Care
+Online
+Service
+Target Customer
+We are focusing on Health & Wellness and Online Product Service business who need high human trust for
+service.because these business need to communicate directly to their client through admin officer by
+using Facebook or LINE chat in everyday.
+
+We have build a script like web crawling and search engine optimization to explore over the internet to find
+where is our target customer by set up 4 criteria.
+●Do they have a Facebook page?
+●Do they have a LINE Official Account?
+●Do they use a widget chat?
+●Do they have a website?
+Our assumption is that if business have more than 1 channel to promote their business they trend to have a
+same pain point with our beachhead target and if they invest to build their own website to promote their
+business that mean they have high potential to be a serious business owner. So that mean Oho can make
+their customer experience better and they could be Oho user as well.
+How we can reach out to the customer?
+
+Customer list
+Here is an example of our target customer list and we still have more than 2,390++.
+
+Part 6
+Business Revenue
+Model
+
+Business Model
+Basic
+499฿
+2+ Admin
+Pro
+899฿
+5+ Admin
+Premium
+1,499฿
+10+ Admin
+Enterprise
+Contact sales
+Unlimited
+Software as a Service Subscription Model
+In addition, we also have other revenue stream on our roadmap
+-Import chat history from LINE OA platform to Oho chat
+-Set up all features ready for business to use
+-Extra training for admin team
+-[Future] AI plugin for admin assistant
+-[Future] Customer Experience data analytics service and report
+-[Future] Outsource social media admin (Sales and Support)
+-[Future] Revenue sharing with partner (digital agency, 3rd party software)
+
+Part 7
+Why Customer buy
+
+Why do your customers want to buy from you?
+Top 5 reasons
+Why customers buy our product
+1.Able to combine all chat channels in one place
+2.Able to measure business and admin performance
+3.Easy to use
+4.Excellence customer service
+5.Affordable
+
+Part 8
+Go-to-market
+
+Go-to-market strategy
+Oho chat goal is to build efficient growth engine which workable and measurable. Oho Growth team consist
+of Marketing, BD/Sales and Customer Success. This pillars are working together to create full experience
+for customers from Awareness to Loyalty stage.
+
+Visitor 50%
+Lead 30%
+Active user 15%
+Loyal customer 5%
+We use this percentage to help guide
+our decision whether what kind of blog
+we are going to post or ads we are
+going to spent.
+We map customer and buyer
+journey to our marketing strategies
+to form the funnel (above). Currently
+our marketing efforts gear towards
+Oho landing site Visitor as we put
+50% then Lead, Active user and
+Loyal customer by order. Developing
+a fully product-led omnichannel
+collaboration product requires
+patience and a constant emphasis
+on micro-improvements. This year
+these aspects of the user journey
+will be refined before we rebalance
+beyond Awareness (Visitor)
+Go-to-market execution
+
+1.Acquisition New customers are driven to our social accounts, content marketing and online ads. They
+move to our landing site (www.oho.chat) to learn more and begin the onboarding flow.
+2.Activation  Customers registered new free account and connect at least a channel with Oho chat.
+3.Retention Customer keep login and use Oho chat feature. Currently we monitor active user who login
+at least 10 days/ m. In the future, users who use Oho chat at least 5 days/ week is our real active
+users.
+4.Revenue  Customer decide to pay for a package or ask for customization in Enterprise cases.
+5.Referral Customer decide to invite their network to join Oho chat. Oho chat currently hasn’t
+implement marketing campaign such as free 1 month if you bring new business. However, Oho chat is
+focusing on organic network effects by inviting other admin to use the service.
+Our go-to-market continues to be shaped by a
+product-led motion:
+
+Acquisition is the main growth
+activities in 2022. We invest
+our resources on social media
+and content marketing. We are
+also planning to launch Oho
+partnership (to grow user base
+together), Academy (to up-skill
+admin and streamline
+onboarding experience) and
+Open API (to build community
+and product with developer
+network and digital agency) in
+near future.
+
+Oct 21
+Redesign Landing page & Blog sesion
+Oho team redesigned landing page and
+added Blog to attract visitors. Clients
+can connect their Instagram channel to
+our system.
+Dec 21
+Christmas Campaign
+Oho Chat  corroborated with depa
+program, giving client a holiday discount,
+up to 10,000 baht, allowed them to use
+Oho for free for 1 year.
+.
+Mar 21
+Beta launch : Free  for everyone
+Promote via Facebook page and LINE
+official account
+Aug 21
+Public Launch
+Oho Chat offered 30 days free trial with
+subscription plan. Instagram account and
+Youtube channel has been created.
+Marketing Timeline
+Operate by Oho internal team members
+
+Oct 22
+Partnership program
+partner with third parties (Digital
+marketing agency) who agree to
+promote Oho to their  audiences.
+Nov 22
+Mobile application and Seminar
+Oho Chat will be able to operate in iOS and
+Android and our first seminar will be organized
+in order to attract our target customer : Clinic
+owner
+20XX
+Testimonial  and Case study section on
+Website
+Explaining in depth how we have helped
+our current  client solve a problem and
+the results that followed
+May 22
+Pricing strategy
+Focus  on promoting our reasonable
+subscription plan which is our killing
+point on Facebook ads
+Dec 22
+Sticker & Emoji for Admin
+Oho Chat will be the first Chat
+management platform in Thailand to
+have its own Sticker and Emoji
+Marketing Timeline
+Operate by Oho internal team members
+
+Result : 6,680 visitor within first 5 months
+              211 business sign up  (3.1%)
+Product launch campaign : Free for everyone during Covid19!
+When Covid-19 struck, It forced companies to look
+into creative digital solutions so that the
+organizations could continue to function remotely
+and continue to serve their client base. Thus, many
+Business have used this crisis point as an
+opportunity to finally pursue digital transformation.
+Therefore, Oho Chat  decided to offer free access
+to our services on our Beta launch day last year,
+(15 March 21) aimed for business who aware that
+the omnichannel customer engagement chat is a
+way to increase customer service support, which
+increases customer retention rate. Leads to
+customer satisfaction. We promoted the campaign
+on our Facebook page first to lead visitor to our
+website.
+
+key benefits
+1. Increase revenue
+Converts prospects into loyal customers with
+better customer experience
+2. Reduce cost
+Setting up Oho Chat in 30 Seconds is all you
+need
+3. Support
+Enjoy our prompt support with any
+difficulties you may have
+4. Easy to use
+Oho Chat is easy to use for everyone
+5. Safety
+Your data is securely handled and only you
+have an access
+Our Marketing Message
+
+Google ads ฿25,000
+Facebook ads $200
+Blog ฿10,000
+/ Month
+Marketing Budget
+Oho Chat acquisition cost, marketing budget especially ads, is low compared to competitors. Oho chat
+monitor competitor activities on weekly basis. We learned from what they do and gather knowledge and
+our own target audiences in each channel. Now we are confident that marketing investment can reach high
+ROI rate in 1-2 months to come.
+
+Cold call
+●Calling seem regular
+but still work!
+●LINE OA board-cast
+●Qualified leads
+automation
+*2,390 leads waiting
+Inbound
+marketing
+●Content marketing
+●SEO
+●Case study
+●Community and
+Seminar
+●Demo
+Advertising
+●Google Ads Keyword
+●Influencer
+Marketing Activity
+How do we reach out to our lovely customers to test our product? we are promoting with passively and
+proactively marketing like.
+
+Oho Chat account on 5 Social media platforms
+Website
+Facebook Page
+Instagram
+LINE OA
+www.oho.chat
+Youtube
+
+Google Ads - CTR (Click-through rate)
+this metric help us assess how relevant our ads are
+to viewers. Our goal is not below 4.5% in each Ad
+group
+CAC (Cost per conversion)
+Aim for an LTV:CAC of 3:1 to maximise growth
+Sign up rate
+ Our goal is  200 per month
+Paid rate
+Our goal is  15 per month
+
+Marketing KPI
+
+Part 9
+Fundraising
+
+What is your fundraising strategy?
+Idea stage: Bootstrap
+Even though Oho market size is suitable for VC to invest, the
+ability to scale is immense and future of Data and AI for
+customer experience is endless. We didn’t pitch to any investors
+until we have traction and confidence that it’s a real business.
+Oho! People need our solution!
+Product market fit: Seed fund
+We will raise seed fund in 2022. It’s clear that we need to go
+faster to prove to customers that we are the market leader. We
+want to be the winner in “Omnichannel chat platform
+for all-in-one Customer Experience” in Thailand in 2023. We have
+to go blitzscaling or close to that term.
+Oho! Our customers love us!
+Growth: Serie A+
+We have reached Product market fit at this point. We prove that
+our valuation now grow 3-10 times from Seed round. We worth
+another round to grow even more. We should confidence on our
+business model, revenue stream and solution.
+Oho! Our customers trust us!
+
+Part 10
+Team
+
+Puripant (PhD)
+CDO
+Thiti
+CEO
+Rapee
+CTO
+Yoonjo
+COO
+Oho Data
+- PhD in Data Visualization, Stony
+Brook University, USA and Korea
+- Master in Computer Science,
+Computer Graphic, University of
+Tokyo, Japan
+- Data visualization lecturer at
+business school of No.1 Thai
+university
+- Japanese government
+scholarship and Fulbright
+scholarship
+- Former IBM Watson, USA
+Oho Operation
+- Product manager and business
+expansion expert
+- Master in Interactive
+Telecommunications Program, New
+York University, USA
+- Bachelor of Psychology, Carnegie
+Mellon University, USA
+- Founded 2 companies
+- Former Rakuten and LINE, Japan
+Oho Tech
+- Software engineer and cloud
+technology expert
+- Master in Computer Science,
+Computer Graphic, University of
+Tokyo, Japan
+- Japanese government
+scholarship
+- Former Cyberagent, Japan
+Oho Business and Product
+- Human-centered interaction
+design and data design expert
+- Master in Interactive
+Telecommunications Program, New
+York University, USA
+- Founded  3 companies, 2
+products
+- Former Interaction design lecturer
+at No.1 Thai university
+- Fulbright scholarship
+Team
+
+Paranun
+Senior Software Engineer
+Charn
+Product Designer
+Palida
+Customer Success
+Piraya
+Product Marketer
+Puripant
+CDO
+Thiti
+CEO
+Rapee
+CTO
+Yoonjo
+COO
+Team
+
+Paranun
+Senior Software Engineer
+Charn
+Product Designer
+Palida
+Customer Success
+Thiti
+CEO
+Rapee
+CTO
+Puripant
+CDO
+Yoonjo
+COO
+Size: Program participation
+Pink color : Business team
+Blue color : Product team
+Team role and responsibilities
+
+Get in touch with
+Sign up for 30 days free trial
+website : www.oho.chat
+Learn more
+youtube : shorturl.at/nuv34
+Help center : help.oho.chat

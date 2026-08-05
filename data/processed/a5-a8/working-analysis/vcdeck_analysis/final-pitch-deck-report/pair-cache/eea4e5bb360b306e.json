@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 20819,
+  "pair_key": "eea4e5bb360b306e",
+  "analysis": {
+    "overall_change_summary": "OsseoLabs significantly expanded its pitch deck from A5 to A8, with the page count increasing from 16 to 27 and the word count more than doubling from 1,800 to 3,800 words. The A8 deck introduces a concrete financial ask of 70-140M THB for Pre-series A funding in late 2024, which was entirely absent in A5. The business model section was updated with specific pricing details for surgical guides, screws, cages, and personalized implants. Traction details shifted from future milestones to concrete achievements, including interviews with 19 surgeons and adoption by over 15 leading hospitals in Thailand. Additionally, the team section was expanded to detail a staff of 20, including 6 PhDs and 5 surgeon partners, and the competition section now names specific competitors like Orthopeasia and restor3d.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Expanded from focusing on non-patient-specific devices and operation times to include complex/high-risk procedures, limited durability, and poor osseointegration leading to bone loss.",
+      "solution": "Shifted focus from 3x higher load-bearing capacity to AI-aided computational design to create personalized, porous implants.",
+      "customer": "Clarified primary customers as spine surgeons in hospitals, specifying 22 medical schools in Thailand as the beachhead market.",
+      "market": "Changed from global market projections (USD 16.74B by 2030) and a Thailand beachhead TAM of 202.7M Baht to APAC market value (9.4B Baht/year) and Thailand market value (787.04M Baht/year).",
+      "business_model": "Added specific pricing details for surgical guides (10k THB), porous pedicle screws (20k THB), porous interbody cages (30k THB), and personalized implants (300k THB), replacing the general mention of product sales and service fees.",
+      "traction": "Replaced future milestones (ISO certification by mid-2024, ASEAN expansion) with concrete validation data: 90% of 19 interviewed surgeons interested and over 15 leading hospitals in Thailand currently using the technology.",
+      "competition": "Named specific competitors (Orthopeasia and restor3d) and highlighted AI-driven continuous porous designs, whereas A5 focused generally on patented porous-based technology and in-house manufacturing.",
+      "team": "Expanded from naming the CEO and CTO to detailing a total staff of 20, including 6 PhDs and 5 surgeon partners.",
+      "financials_ask": "Added a specific funding request of 70-140M THB in Pre-series A funding in late 2024 to support in vivo tests, ISO certification, product launch, and international expansion (previously empty)."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted significantly, with visual-heavy pages increasing from 6 to 15 and text-heavy pages increasing from 1 to 12. The number of data tables grew from 1 to 4, and a comparison matrix was added in A8. While chart and graph counts decreased from 5 to 1 and diagram flows decreased from 4 to 2, photos increased from 10 to 17 and infographics doubled from 1 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:32.274Z"
+}

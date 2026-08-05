@@ -1,0 +1,117 @@
+preencoded.png
+BUSINESS POTENTIAL
+Sales & Marketing Strategy
+Target Customers
+Chinese population interested in
+monitoring their health and wellness
+through an integrative scope of TCM and
+Western Medicine.
+Primary:  Chinese individuals in GBA
+area aged 40~65 years-old.
+Secondary: Family purchasers for elderly
+health monitoring with shared data access.
+Market Opportunity
+Total Addressable Market: China's
+wearable market is around 10.6B USD
+(2025), which is projected to reach 114B
+USD by 2035.
+Serviceable Available Market: Captures
+1% of TAM, generating 100M USD
+market.
+Serviceable Obtainable market:
+Captures 1% of SAM, generating 1M USD
+market.
+Marketing Channels
+Social Media: Douyin, Xiaohongshu, and
+Weibo influencer campaigns
+Partnerships: TCM clinics, gyms,
+wellness centers across GBA.
+E-commerce: Taobao, HKTV Mall.
+Local Events: Health expos in
+HK/Shenzhen/Bejing/Shanghai
+
+preencoded.png
+Hybrid Model: B2C with Freemium Growth Model
+Our business model is a B2C model with an addition of freemium approach.
+Majority of the revenue stream will come from B2C sales of the wearable product
+while the remaining comes from Freemium/Premium modal and B2B partnerships.
+The wristband will be sold at a competitive margins while the subscription modal
+drives recurring revenue, creating predictable cash flow and high customer lifetime
+value.
+Key Advantages:
+•Low customer acquisition cost via competitive margins
+•Recurring revenue streams via premium subscription
+•Reduced risks via multiple revenue streams
+55
+B2C Sales – 55%
+Premium wristband priced at HKD 2000 with
+competitive margins through Shenzhen manufacturing
+partnerships.
+30
+Subscription Model – 30%
+Tiered monthly plans: Basic (core TCM feature, free)
+and Premium (mood prediction, HKD 150-250/month).
+15
+B2B Partnerships – 15%
+Revenue from insurance companies (wellness
+incentives), corporate wellness programs, and
+gym/clinic integrations.
+BUSINESS POTENTIAL
+Business Model & Revenue Stream
+
+preencoded.png
+RESEARCH & DEVELOPMENT
+R&D Achievements & Roadmap
+1
+Current Achievements
+Ideation stage with product blueprint design ready.
+Developing TCM algorithms using open-source API.
+2
+Q2 2026: Prototype Development
+Partnership with Shenzhen manufacturers to produce prototype and
+refine sensor accuracy and form factor.
+Finalize industrial design for production.
+3
+Q3 2026: User Validation
+Launch free-trials with 50-100 users to validate HRV-mood prediction
+accuracy and TCM correlations.
+4
+Q4 2026: AI Enhancement
+Expand machine learning models for improved mood prediction and
+personalized TCM recommendations based on user feedback data.
+5
+Q1 2027: Beta Launch
+Deploy beta program with 100 users across Hong Kong and Shenzhen.
+Collect user experience data and refine product for full launch.
+Research Foundation: Reviewed 20+ peer-reviewed papers on HRV-mood correlation and TCM wearable applications.
+
+preencoded.png
+INDIVIDUAL & TEAM COMPETENCY
+Our Team
+Ryan Wong, Co-founder
+Medicine, HKU
+Expertise in interpreting biometrics and
+health data. Provide foundation for pulse
+emulation and HRV analysis.
+Gene Weng, Co-founder
+Computer Science, BU
+Specializes in AI software development.
+Design initial TCM algorithm and AI
+integration tools.
+Peggy Chan, Co-founder
+Medicine, CUHK
+Experience in HRV-mood prediction
+modal. Provide connection with Professors
+in the field.
+Seeking Partnerships: Currently in discussions with Shenzhen manufacturers for production. HKSTP Seed funding will be crucial for us to confirm the partnerships and
+accelerate product development.
+Ryman Wong, Engineer
+Engineering, UCLA
+Experience in sensor design and signal
+processing. Provide hardware design and
+technical foundation of the product.
+Irene Kuo, Business Advisor
+MBA, University of Chicago
+Experience in Business Management.
+Serve as business advisory for the team
+and provide network opportunities.

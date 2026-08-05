@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27980,
+  "deck": {
+    "key": "86b54c9041c3711a",
+    "cohort": "2",
+    "team_id": "44",
+    "team_name": "Digital4Peace",
+    "version": "A5",
+    "file_title": "Team Digital4Peace-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_digital4peace-cohort_2-_a5_1kmzrmsb-5ijrvnkrcbeqvxyrzzb0ajll.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Jariah",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Jariah is a donation platform for a better society, focusing on social investment within an Islamic context. The platform addresses issues of trust, transparency, changing user behavior, and the need for tangible social impact, while adhering to Islamic donation conditions like Zakat and Sadaqa. It aims to provide a Muslim-friendly and Sharia-compliant solution for beneficiaries, social service providers, social givers, and social investors. Jariah offers features like web/app access, categorization for Islamic funding, online payments, an e-wallet, and blockchain technology. The business model includes a commission on donations and a fee for Zakat management, targeting Muslim businesspersons as a beachhead market.",
+    "section_summaries": {
+      "problem": "The problem section highlights challenges in donation, including a lack of trust and transparency, changing user purchasing behavior, difficulty in measuring tangible social impact, and specific Islamic conditions on donations (Zakat, Fitrah, Sadaqa, Interest).",
+      "solution": "Jariah is presented as a social investment ecosystem platform that connects beneficiaries/social service providers with social givers/investors. It aims to provide trust, transparency, adapt to user behaviors, offer tangible social impact, and be Muslim-friendly and Sharia-compliant. Key features include web/app access, categorization for Islamic funding, online payments, an e-wallet, and blockchain technology, along with a Zakat calculator and social network features.",
+      "customer": "The beachhead market is identified as Muslim businesspersons, characterized by high purchasing power, regular donations as required by Islam, struggles with pain points, and a need for tax reduction.",
+      "market": "The market size for donations in Thailand is substantial, with Thai people donating 70,000 Million ฿ annually and Muslim Thais donating 3,780 Million ฿ annually. The emphasis is on effectively managing donation funding. A sales strategy curve illustrates market adoption from innovators to laggards over 3 years.",
+      "business_model": "The business model includes two revenue streams: a 7% commission on donation projects (capped at 15,000 THB per transaction, excluding Zakat and Interest) and 360,000 ฿/Year from Zakat donation project management. Projections for 3 years include 26 Million ฿ crowdfunded with Jariah (10% of available market) and an estimated revenue of 79 Million ฿ by 2025.",
+      "traction": "",
+      "competition": "A benchmark comparison matrix evaluates Facebook Fundraisers, GoFundMe, Taejai.com, and Jariah across criteria like unique advantage, well-known in Thailand, various payment channels, trust and transparency, and Muslim-friendly/Sharia compliance. Jariah is positioned with trust, transparency, various payment channels, and Muslim-friendly features.",
+      "team": "The team consists of Muttkin Kuteh (Chief Finance Officer), Maruf Chebueraheng (Chief Executive Officer), and Abdulrosa Yaring (Chief Marketing & Community Officer). Their backgrounds include Islamic Jurisprudence, Cryptocurrency, Islamic Finance, Entrepreneurship, Innovation Management, Social Innovation, and Marketing for Startups. The team is incubated by JUMP Thailand, NIA, trueINCUBE, UNDP, and partnered with various Islamic and student associations.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 2,
+      "photo_count": 3,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 17,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck is visually rich, starting with illustrative images of a man donating and various social activities. Key visuals include an infographic detailing different social activities and their connection to social media, and another infographic explaining Islamic donation types (Zakat, Fitrah, Sadaqa) with money illustrations. A diagram illustrates the 'Social Investment Eco System' with Jariah at its center. Product screenshots of the Jariah app and website are included. A market adoption curve visualizes the sales strategy, and the team page features three professional headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative images are illustrations, not photos. Text boxes on page 10 were considered feature labels rather than distinct content cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:22:42.222Z"
+}

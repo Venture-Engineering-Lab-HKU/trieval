@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-07-26T07:36:55.045Z",
+  "team_name": "Davoy Tech",
+  "a5_judges": [
+    {
+      "judge_id": "J101",
+      "judge_name": "Maya"
+    },
+    {
+      "judge_id": "J102",
+      "judge_name": "Daniel"
+    },
+    {
+      "judge_id": "J105",
+      "judge_name": "Marcus"
+    }
+  ],
+  "a8_judges": [
+    {
+      "judge_id": "J108",
+      "judge_name": "Sofia"
+    },
+    {
+      "judge_id": "J110",
+      "judge_name": "Lina"
+    },
+    {
+      "judge_id": "J103",
+      "judge_name": "Priya"
+    }
+  ],
+  "repeated_judge_ids": [],
+  "passed": true
+}

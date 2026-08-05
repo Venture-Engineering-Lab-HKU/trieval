@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 43182,
+  "deck": {
+    "key": "ca6e97b5edf0c23c",
+    "cohort": "4",
+    "team_id": "120",
+    "team_name": "Blue Oak",
+    "version": "A5",
+    "file_title": "Team Blue Oak-cohort 4- A5 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_blue_oak-cohort_4-_a5_2_1dyi69n6mjr5dv0fa80rfb-pznsvpxvky.pdf",
+    "page_count": "22",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Blue Oak",
+    "version": "A5",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Blue Oak presents an innovative smart home IoT system for fall detection and health tracking using floor vibration sensing. The technology addresses the growing elderly monitoring market by overcoming privacy and compliance issues associated with cameras and wearables. Their core tech captures clean vibration data, enabling superior AI for fall detection, SOS calls, and health tracking via footstep patterns. Blue Oak offers two business models with recurring revenue and is seeking investors for seed/pre-A funding and partners for market penetration and R&D. The team has strong tech and business experience, supported by significant traction in testing, partnerships, and awards.",
+    "section_summaries": {
+      "problem": "Elderly falling at home often goes unnoticed, leading to urgent help delays. Existing solutions like caretakers, wearables, and CCTVs are rejected by elders due to privacy concerns and intrusion on independence.",
+      "solution": "Blue Oak offers a smart home IoT system that senses and analyzes floor vibration data to detect falls, distress calls (floor taps), and track health conditions via footstep patterns. This proprietary tech provides superior data capture, enabling industry-leading AI without privacy or compliance issues.",
+      "customer": "Target customers include Residential Management Firms, Hospitals & Nursing Homes, and direct Households. Personas include Household Buyer, Hospital Buyer, and Nursing Home Buyer.",
+      "market": "The elderly population is growing from 703 million in 2023 to 2.1 billion in 2050. Falls are the #1 cause of deaths and disabilities among older citizens. The fall prevention and detection market is experiencing 39.8% annual growth, part of a larger $6.4 billion home health tech market.",
+      "business_model": "Two recurring revenue models: Monthly Subscription (USD 100/month for Nursing Homes, Long-Stay Wellness Centers) and Device Sales + Monthly Fee (USD 200 device + USD 12/month for Property Development Firms, Short-Stay Wellness Centers, Households).",
+      "traction": "Achieved 170+ electronic configurations tested, 10 security service firm integrations, 1,000+ simulated fall event data collected, 8 floor structure types tested, 50+ B2C waitlist, 300+ B2B leads, 1 patent pending, and 11 pilot sites. Also has R&D and service partnerships and multiple awards/grants.",
+      "competition": "Existing solutions (wearables, video cameras, radar) have issues with privacy, being always in use, or signal interference/regulation. Blue Oak's vibration tech offers advantages in all these areas, providing a non-intrusive, always-on solution.",
+      "team": "The founding team comprises Pat Lee (CEO, 10+ years experience), Kunanon Kittipute (CTO, D.Eng. in Vibration Systems, 20 years in Analog Circuit Design), and Somboon Chiewcharnpipat (COO, MBA, 15+ years in Data Analysis & Finance). Supported by 5 advisors in manufacturing, product design, risk management, medicine, and IoT business development.",
+      "financials_ask": "The 3-year plan includes launching product versions, achieving 500 units installed in Thailand, completing US pilot trials, and fundraising for a pre-A round by Q1 2024 and a Series A round by 2026. They are looking for investors for seed/pre-A rounds, as well as customers and partners."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 0,
+      "photo_count": 16,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 1,
+      "infographic_count": 9,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics to explain market size, problem/solution, advantages, and traction. A key comparison matrix highlights the benefits of vibration tech over competitors. Substantive photos include customer personas, product-in-use, team headshots, and an award ceremony. A bar chart illustrates market growth, reinforcing the market opportunity.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'infographic_count' includes several pages with structured icon-based lists or grids that convey information visually, such as the rejection icons, market numbers, problem/solution layout, tech moat, advantages, traction cards, partnerships grid, awards list, and looking for cards. 'Photo_count' includes all distinct substantive photos of people, products, or events."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:54:11.453Z"
+}

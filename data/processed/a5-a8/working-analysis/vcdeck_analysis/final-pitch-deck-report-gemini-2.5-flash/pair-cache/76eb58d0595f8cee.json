@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 14166,
+  "pair_key": "76eb58d0595f8cee",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 12 to 18 pages and 1090 to 3000 words. The platform's description evolved from a general 'full-service influencer marketing platform' to an 'AI-based' one, specifically highlighting 'social listening tools' and 'sales guarantees'. A8 introduced a 'Freemium' go-to-market strategy and shifted its 'financials_ask' from a long-term growth roadmap to an immediate request for 'fundraising from angel investors' for its seeding stage. The overall narrative became more detailed and focused on specific features and funding needs.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 deck expanded the target to include 'micro-businesses' and added 'difficulty tracking influencer performance' as a key problem, while removing 'slow success' and 'scarcity of attractive content' from the A5 description.",
+      "solution": "A8 refined the solution to be 'AI-based digital marketing management' with 'social listening tools' and introduced 'sales guarantees,' moving from a more general 'one-stop digital marketing platform' with 'insight tools' in A5.",
+      "customer": "A8 shifted from general descriptions of SMEs to more detailed 'customer personas' outlining specific needs like efficient influencers, digital marketing advice, and data-driven, fair-priced platforms.",
+      "market": "A8 narrowed the market focus from global influencer marketing growth to specific 'digital media spending in Thailand' and provided a concrete THB figure for the influencer market in 2020.",
+      "business_model": "A8 replaced 'fees for a comprehensive one-stop service' with 'customized packages' and explicitly incorporated a 'Freemium' go-to-market strategy into its business model.",
+      "traction": "The content for the traction section was removed in the A8 deck, leaving it empty.",
+      "competition": "A8 moved from describing internal competitive advantages to listing specific competitors (Revu, Tellscore, Anytag, Pickle) and differentiating with 'social listening tools and sales guarantees.'",
+      "team": "A8 provided a more general description of the team's expertise in various technical and marketing fields, removing specific names and roles mentioned in A5.",
+      "financials_ask": "A8 completely changed this section from a future growth roadmap (SMEs, influencers, regional expansion) to an immediate request for 'fundraising from angel investors' for the 'seeding stage.'"
+    },
+    "visual_change_summary": "The A8 deck introduced a comparison matrix, an infographic, and a decorative photo, which were absent in A5. It removed all screenshots and reduced the number of charts/graphs from three to one. Concurrently, A8 significantly increased the number of photos (from 8 to 11) and text boxes/cards (from 10 to 26), resulting in more visual-heavy and text-heavy pages overall.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section content was removed in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:43.471Z"
+}

@@ -1,0 +1,455 @@
+Drone-Based Hyperspectral Inspection System
+For Fire-Retardant Safety Nets in Hong Kong
+
+2
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+MEET OUR TEAM
+James Fok
+Bioinformatics
+Information System & Analytics
+Anson Wong
+Civil Engineering
+Alex Lai
+Mechanical Engineering
+
+8 years of project
+management experience
+2 years of UAS design
+and assembling
+experience;
+Leader of HKU UAS
+5 years of UAV operation
+experience
+
+3
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+MEET OUR ADVISOR
+3
+Dr. Wilton W.T. Fok
+Associate Dean (Students Enrichment) of the Faculty
+of Engineering of The University of Hong Kong
+
+Director of Sport AI Lab (HKUIT)
+Director e-Learning Development Lab (iClass)
+
+4
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+STRENGTHS OF OUR TEAM
+4
+Vast Experiences:
+●Led CCMF drone delivery initiative:
+ Software development, successful POC
+●Experienced in project management and drone operations:
+ Drone Delivery, Machine Learning with drone visual data,
+Drone Project Guidance Counselor (保良局蕭漢森小學)
+
+5
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+●UAV Specialist: HKU UAS team leader,
+experienced in Unmanned Aerial System Designs
+and Assembling
+●UAV Pilots: CAD-licensed (A1) operators for UAV
+maneuvering
+●Empirical Studies: Academic evidences supporting
+the practical viability of this proposed technique
+5
+STRENGTHS OF OUR TEAM
+
+6
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+6
+Current Supports/Partners:
+●Tam Wing Fan Innovation Fund & Philomathia Foundation Innovation
+Fund (granted by Innovation Academy, Faculty of Engineering, HKU)
+●Partnership with HKUIT (Visual Data Modeling)
+STRENGTHS OF OUR TEAM
+
+CONTENTS
+01
+Current Practice for Safety Nets Inspection
+02
+Proposed Solution
+03
+Sensor Comparison & Feasibility Study
+04
+Implementation Timeline
+05
+Budget
+
+01
+Current Practice for Safety Nets Inspection
+
+Pre-Installation Testing (Mandatory)
+Nets/meshes sampled on-site upon
+delivery using government-prescribed
+method.
+Entire sampling process must be fully
+video-recorded.
+Samples sent to designated government
+laboratory for flame-retardant testing.
+Testing focuses on flame-retardant efficacy
+& full compliance with standards.
+Nets cannot be installed until lab approval
+is received.
+
+In-Use Random Inspection
+Surprise Sampling
+BD and supervisory departments conduct
+surprise random sampling from installed
+scaffolding.
+Laboratory Re-testing
+Samples are sent to accredited laboratories
+for rigorous re-testing to ensure
+compliance.
+Enforcement Actions
+Non-compliance triggers immediate
+removal orders, work suspension, and
+significant fines.
+
+Major Limitations
+Highly Disruptive &
+Time-Consuming
+The process is manual and
+can take days per site,
+causing significant delays
+and disruption to construction
+schedules.
+Spot-Checks Only
+Inspections rely on small
+sample portions, which
+means there is a high risk of
+missing non-compliant nets
+installed elsewhere on the
+building.
+Manual Bottlenecks
+The reliance on manual labor
+creates inefficiencies and
+potential safety gaps in the
+inspection process.
+
+02
+Proposed Solution
+
+Drone-Based Hyperspectral Inspection System
+Non-destructive, real-time verification of fire-retardant safety nets
+Non-destructive Testing
+No need to cut samples, preserving the integrity of the
+safety net.
+Real-time Analysis
+Immediate data processing and classification on-site.
+Full-facade Coverage
+The drone can efficiently scan the entire building
+facade.
+High Accuracy (>95%)
+High precision in distinguishing treated vs untreated
+nets.
+*Supported by Academic Literatures***
+
+Pipeline
+01. Automated
+Scan
+DJI Matrice 350 RTK
+drone equipped with
+a hyperspectral
+sensor scans the
+building facade.
+02. Spectral
+Capture
+The sensor emits
+waves and captures
+unique reflected
+spectral signatures
+of the safety net
+material.
+03. AI Analysis
+AI  (PLS  regression)
+identifies  chemical
+peaks  indicative  of
+flame-retardant
+additives.
+04. Real-time
+Class
+System classifies
+netting as "Treated"
+(green) or "Untreated"
+(red)
+05. Report Gen
+Automated PDF
+compliance report
+is generated for
+submission to the
+Buildings
+Department.
+
+Hyperspectral
+Sensor
+Material Sample
+Emitted/Reflected
+EM Waves
+Spectral Signature Graph
+
+Spectral Bands Required
+• No Full Spectrum Needed: Full 400–2500 nm coverage is unnecessary for this
+application
+
+• Critical Peaks Covered: FigSpec FS-62C (900–1700 nm) fully covers all critical peaks
+for detection: 1440 nm (ATH), 1580 nm (APP), 1700–1750 nm (polymer baseline)
+
+• Practical Minimum: 20–50 contiguous bands in the SWIR range are sufficient for
+robust performance
+
+• Band Selection: Even 3–6 targeted bands work for basic screening, but 20–50
+bands are optimal for field reliability
+
+Mechanism of Hyperspectral Sensor on
+Material Identification:
+
+Viability
+Commercially Available
+Uses existing commercial technology, eliminating
+the need for custom hardware development.
+High Accuracy (>95%)
+Accurately distinguishes treated vs. untreated safety
+nets (nylon/polypropylene with additives).
+Safe Operation Range
+Operates effectively at safe drone distances of
+10-50m, with an optimal range of 15-30m.
+Proven Hyperspectral Tech
+Adapted from proven flame-retardant detection in
+the polymer industry for Hong Kong's scaffolding.
+Leverages Existing Work
+Builds directly on DJI Matrice 350 RTK, ensuring a solid foundation for rapid development.
+
+03
+Sensor Comparison & Feasibility Study
+
+Sensor Comparison – Feasibility Study
+Sensor TypeAccuracy
+Drone
+Compatibility
+Optimal
+Distance
+Key LimitationsFeasibility (HK)
+Traditional Lab100% (Lab)N/AN/ASlow, DisruptiveImpractical
+Visual/Thermal<30%Excellent10-100m
+No Chemical
+Detection
+Low
+NIR Spectrometer90-95%Good0.5-5mSlow ScanningMedium
+Hyperspectral
+(Chosen)
+>95%Excellent10-50m
+Requires
+Calibration/AI
+Highest
+Terahertz (THz)85-93%Moderate1-20mWeather-sensitiveHigh
+mmWave Radar<50%Excellent5-100m
+Poor Chemical
+Sensitivity
+Low
+
+Conclusion from Feasibility Study
+Technical Superiority
+Hyperspectral Imaging offers the best
+combination of accuracy, speed,
+drone compatibility, and
+non-destructive full-facade coverage.
+Regulatory Compliance
+It is clearly superior to current manual
+methods and other drone sensors for
+ensuring compliance with post-Tai Po
+fire safety regulations in Hong Kong.
+
+Business Model
+
+24
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+COMPETITOR ANALYSIS
+Features/Problems SolvedOur SystemSkycat DroneRaSpectviAct viAER
+Hyperspectral Material Detection,
+specializing on safety net (e.g. Retardant)
+✔✘✘✘
+Compliance with Post-Tai Po Net Regs
+✔Partial (Visual)Partial (Visual)
+Partial (Safety
+Monitoring)
+Accuracy on Identification
+High
+(Sensor specialised for
+safety net materials)
+Low
+(General)
+Low
+(General)
+Low
+(General)
+
+25
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+PERCEPTUAL MAPPING
+Lower Price
+Higher Price
+Lower Quality
+Higher Quality
+
+26
+Private & Confidential.  All Rights Reserved.  
+Do not copy or distribute without written
+permission from Hong Kong Science and
+Technology Parks Corporation
+Lower Price
+Higher Price
+Lower Quality
+Higher Quality
+PERCEPTUAL MAPPING
+As the first-mover post-Tai Po Incident with BD integration and deep domain specialization (HK-certified
+nets + anomaly detection), we deliver the only regulatory-grade chemical verification solution for
+post-Tai Po fire-retardant safety nets —attaining a higher accuracy than visual competitors at a mid-tier
+price point.
+
+04
+Implementation Timeline
+
+Implementation Timeline: Phase 1 & 2
+Phase 1: Equipment Preparation
+Drone Platform
+Acquire DJI Matrice 350 RTK with LiDAR for 3D
+mapping (Optional), ensuring SkyPort
+compatibility.
+Hyperspectral Sensor
+Procure CHNSpec FigSpec FS-62C hyperspectral
+sensor (900–1700 nm SWIR, 1024 bands) for key
+spectral band capture.
+Ground Support
+Prepare Spectralon panel, handheld
+spectrometer, and high-performance laptop.
+Calibration & Setup
+Mount sensor, perform
+dark-current/white-reference calibrations, and
+verify GPS/RTK.
+Phase 2: Data Collection
+Ground-Truth Samples
+Collect diverse treated/untreated net samples,
+including weathered ones.
+Lab Collection
+Capture controlled hyperspectral scans under
+varying lighting/angles to build dataset.
+Drone Collection
+Conduct field flights at mock/real sites to collect
+data from installed safety nets.
+Metadata Logging
+Log all relevant data (distance, GPS, lighting,
+sample ID) for later processing.
+
+Implementation Timeline: Phase 3 & 4
+Phase 3: Data Processing
+Formatting & Integration
+Convert raw data to ENVI BIL/GeoTIFF and
+integrate with LiDAR for 3D georeferencing
+(optional)
+Preprocessing & Cleaning
+Apply radiometric calibration, noise reduction
+(SNV), and remove bad atmospheric bands.
+Feature Extraction
+Compute absorbance values and extract key
+spectral peaks (e.g. 1440nm, 1580nm, 2130nm)
+Phase 4: Quantitative Analysis
+Calibration Model (PLS)
+Build a Partial Least Squares regression model
+correlating spectral features with known additive
+percentages.
+Accuracy Target (RMSEC)
+Aim for a Root Mean Square Error of Calibration of
+less than 1%, benchmarked against literature.
+Quantitative Output
+Generate detailed maps reporting the
+percentage of flame-retardant additive for each
+analyzed area.
+
+Implementation Timeline: Phase 5 & 6
+Phase 5: Model Training
+Dataset Split
+Divide processed data into training, validation,
+and test sets for unbiased evaluation.
+Algorithm Selection
+Train PLS-DA, SVM, and Random Forest models
+to distinguish treated vs untreated nets.
+Optimization
+Optimize parameters via cross-validation
+aiming for F1-score > 0.95 and ROC-AUC > 0.98.
+Augment data for robustness.
+Phase 6: Threshold Finding
+ROC Analysis
+Plot ROC curve using validation set to determine
+the optimal classification threshold.
+Safety Focus
+Adjust threshold to minimize false-negative rate
+(undetected non-compliant) to < 2%.
+Final Validation
+Test the final threshold on the hold-out test
+dataset to ensure reliability before deployment.
+
+Implementation Timeline: Phase 7 & 8
+Phase 7: Real-Time Deployment
+On-Drone Inference
+Deploy model onto NVIDIA Jetson companion
+computer for real-time processing.
+Output Product Development
+UI overlay for 3D models and automated PDF
+compliance report generation.
+Full Validation
+Blind tests on real sites comparing drone results
+with traditional lab sampling.
+Safety & Regulatory
+Ensure CAD certification and address data
+privacy concerns.
+Phase 8: Scaling & Maintenance
+System Maintenance
+Regular calibration schedule to monitor sensor
+drift and ensure accuracy.
+Future Expansion
+Explore inspection capabilities for other
+fire-retardant materials like coatings.
+MVP Cost Estimation
+Total estimated cost to reach MVP is
+approximately HKD 500k.
+
+Summary
+A Superior Solution
+Our drone-based hyperspectral system offers a
+non-destructive, efficient, and highly accurate
+alternative to current manual inspection methods
+for fire-retardant safety nets.
+Addresses Critical Limitations
+It directly solves the problems of disruption, limited
+coverage, and inefficiency inherent in the current
+process.
+Enables Proactive Compliance
+The system provides the Buildings Department with
+a powerful tool for real-time, full-facade compliance
+verification, enhancing public safety.
+Ready for Action
+With existing technology and a clear, detailed
+roadmap, this solution is ready for implementation
+to meet Hong Kong's new safety regulations.

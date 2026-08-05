@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 45184,
+  "deck": {
+    "key": "75edd84150b1e835",
+    "cohort": "4",
+    "team_id": "143",
+    "team_name": "Planet C",
+    "version": "A8",
+    "file_title": "Team Planet C-cohort 4- A8 (2).pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a8/team_planet_c-cohort_4-_a8_2_13ybljrkn9156atfinnhmh2ox4598fiqn.pdf",
+    "page_count": "24",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Planet C",
+    "version": "A8",
+    "page_count_observed": 24,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Planet C introduces C-FOOT, an event-based personal GHG emission tracking platform. It addresses the complex data collection and reporting needs of event organizers, businesses, and the tourism industry for carbon footprint assessment. C-FOOT simplifies tracking, raises environmental awareness through gamification, and provides actionable advice for emission reduction and compensation. The platform targets international running events as a beachhead market, aligning with mandates for carbon footprint assessments. Revenue models include sponsorship, per-event/year fees, climate activity payments, carbon credit sales, service fees, and certification.",
+    "section_summaries": {
+      "problem": "Event organizers, businesses, and the tourism industry face challenges complying with sustainability frameworks, streamlining Scope 3 emissions reporting, and fostering environmental awareness. They struggle with complex data collection and calculation for carbon footprint assessment, especially in getting individual participant data, and often rely on inaccurate worst-case scenarios or manual methods.",
+      "solution": "C-FOOT offers a user-friendly platform for event-based personal GHG emission tracking, simplifying data collection with fun questionnaires and instant results. It provides total GHG emissions data for organizers' reports, helps individuals track their annual carbon footprint, and offers actionable advice and products/services for emission reduction and compensation. The platform aims to simplify, demonstrate sustainability commitment, and encourage eco-friendly practices through gamification and sharing.",
+      "customer": "Target customers include Event Organizers and Event Owners needing to comply with sustainability frameworks and enhance attendee awareness; Businesses and Corporations seeking to streamline Scope 3 emissions reporting and foster workforce environmental education; and Hotels and the Tourism Industry aiming to offer sustainable travel packages and eco-friendly services.",
+      "market": "The total addressable market includes international labeled and eco-friendly events in Thailand and Asian countries, estimated at 100 events/year with 1 million participants, and a business value of 30 million Baht per year for sustainability management. The beachhead market is running events, particularly international ones mandated by the World Athletics Association for carbon footprint assessments, with Bangsaen21 as a key partner.",
+      "business_model": "C-FOOT's revenue models include Pay for Sponsorship (branded segments), Pay per Event (platform access fees), Pay per Year (subscription plans), Pay per Climate Activity (add-ons for participants), Pay per Carbon Credit (offsetting emissions), Pay per Service (consulting), and Pay per Certification (for eco-friendly events).",
+      "traction": "The go-to-market strategy involves showcasing C-FOOT at the Bangsaen21 Event with an on-site platform launch and QR code engagement. It also includes establishing a strong digital presence and social media engagement, developing content marketing via a \"Sustainable Journey\" YouTube channel, collaborating with eco-friendly brands, and expanding to MICE organizations.",
+      "competition": "The competitive landscape includes environmental consultants, waste management startups, and organizations that handle CSR events or manage sustainability internally. C-FOOT positions itself as a \"Sustainability Program\" that leads to carbon neutrality and raises participant awareness, differentiating from solutions focused solely on data collection or internal efforts.",
+      "team": "The founder team consists of Nathawee (CEO, Energy & CO2 project initiation, ESG consultant), Anan (CTO, IOT and digital platform outsource development), Kannikar (Environmentalist & Product Design, Carbon Footprint consultant), Dr. Cheema (Sustainability Consultant, Envir Engineering Professor), and Yai (Project Planner, Construction project management).",
+      "financials_ask": "The fundraising strategy involves seeking Seed Funding and Angel Investors for initial development and operations, pursuing Government Grants and Sustainability Funds (e.g., NIA, DEPA), and securing Sponsorship from eco-conscious companies. The deck implies an ask for funds to support these strategies."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 5,
+      "photo_count": 18,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 12
+    },
+    "visual_evidence_summary": "The deck is visually engaging, featuring numerous photos of running events, team members, and environmental scenes, alongside app screenshots demonstrating the C-FOOT platform's user interface. Key visuals include a bar chart illustrating GHG emission sources, a 2x2 competition matrix, and diagrams explaining the circular flow of sustainability actions and revenue models. Infographics like the \"Personal Carbon Account\" and a \"money tree\" further enhance the presentation of complex information.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Running event logos on page 17 were not counted as photos but as visual elements. CO2 clouds and trees on pages 3, 4, 5, 6, 10 were considered icons/diagrams rather than photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T19:00:28.658Z"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15575,
+  "pair_key": "9cdbc4f53795af6a",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, iFaem's pitch deck expanded significantly, with the page count increasing from 13 to 22 and the word count rising from 1,040 to 1,800. The updated deck introduces previously missing sections for competition and financials/ask, providing a more comprehensive business overview. The target customer profile was refined from a general 20-29 age bracket earning 15,000-30,000 THB to individuals aged 22-30 in Bangkok earning 15,000+ THB. Traction details shifted from early social media marketing campaigns to the creation and testing of an MVP alongside partner research. Additionally, the visual presentation underwent a major restructuring, shifting from text-heavy cards to a highly visual layout featuring more screenshots, data tables, and a comparison matrix.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Added details about the hassle of finding urgent money and the difficulty of managing debts after obtaining loans.",
+      "solution": "Refined to emphasize a single platform where users upload documents once to reduce loss and speed up approval.",
+      "customer": "Refined target to individuals aged 22-30 in Bangkok earning 15,000+ THB, and updated Ohm's persona to a fresh graduate restructuring credit card debt.",
+      "market": "Remained the same, maintaining a TAM of 280M Baht (~7.4M USD) based on the same formula.",
+      "business_model": "Remained the same, charging a 1% commission fee on approved loans from financial institutions.",
+      "traction": "Shifted from social media marketing campaigns on Facebook and TikTok to MVP creation, small-group testing, and partner research.",
+      "competition": "Added competitor analysis identifying Rabbit Care, 1213.or.th, Money Guru, and Priceza Money, highlighting iFaem's digital loan options.",
+      "team": "Remained the same, listing the same five co-founders.",
+      "financials_ask": "Added fundraising strategy seeking VC and angel investment through startup events and competitions."
+    },
+    "visual_change_summary": "The visual layout shifted toward a more image-centric design, with visual-heavy pages increasing from 5 to 12 and text boxes/cards dropping from 17 to 4. The team added 2 data tables, 1 comparison matrix, and an additional diagram flow, while screenshots more than doubled from 6 to 15. Photo and chart counts remained stable at 6 and 3, respectively.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:08.793Z"
+}

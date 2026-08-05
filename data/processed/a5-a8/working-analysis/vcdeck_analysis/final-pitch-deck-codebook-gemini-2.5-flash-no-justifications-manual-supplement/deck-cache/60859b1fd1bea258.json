@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34214,
+  "deck": {
+    "key": "60859b1fd1bea258",
+    "cohort": "3",
+    "team_id": "45",
+    "team_name": "ROLLBOX TEAM",
+    "version": "A5",
+    "file_title": "rollbox_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/rollbox_2022katalyst-w5_1a1nllcnga9a5gvzwik0kzu9btog7crpe.pdf",
+    "page_count": "6",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "ROLLBOX",
+    "version": "A5",
+    "page_count_observed": 6,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 520,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The deck introduces a business solution for the delivery market, highlighting high consumer dissatisfaction with current services and a willingness to pay more for better quality. It uses empathy-driven visuals to illustrate delivery frustrations and proposes ROLLBOX dexpress, a 24-hour automatic parcel locker service, as the core solution. The deck maps the competitive landscape of on-demand and scheduled delivery services and presents significant operational and financial data, likely from a major player, to demonstrate market potential and scale. The solution aims to provide an easy, convenient, and safe delivery experience.",
+    "section_summaries": {
+      "problem": "Consumers are highly dissatisfied with service (87% in Thailand), with service quality and price being key issues. Over 80% are willing to pay more for better service. The deck also highlights the frustration of waiting for deliveries and the risk of scams related to parcel delivery.",
+      "solution": "The proposed solution is \"ROLLBOX dexpress,\" a 24-hour automatic parcel locker service designed to be easy, convenient, and safe. It aims to address the inefficiencies and frustrations of traditional delivery, potentially by reducing travel costs and improving user experience.",
+      "customer": "The deck identifies various stakeholders in the delivery ecosystem: franchisees (economic buyers), transport companies (champions), delivery drivers (compliance officers), online stores/e-commerce platforms (influencers), and end customers (end users).",
+      "market": "The market is the delivery service industry, segmented into on-demand and scheduled delivery, with various competitors like Grab, LINE, Lalamove, Shopee, Kerry, and Thailand Post. The deck positions these competitors on a potential matrix.",
+      "business_model": "The business model is centered around a 24-hour automatic parcel locker service, implying a network of lockers for convenient drop-off and pick-up. The GrabExpress 4-hour service is mentioned as a benchmark or comparison for efficient delivery.",
+      "traction": "The deck presents significant operational data, likely from a major player like Kerry Express (mentioned explicitly), indicating a large market with 2.7 million parcels delivered daily, a low return rate of 1.2%, and a strong network of 26,000+ service points and 1,400+ distribution centers.",
+      "competition": "The competitive landscape includes both on-demand (PANDA, LINE, Grab, Lalamove) and scheduled delivery services (SHOPEE, Flash, J&T, Kerry, Thai Post, Ninja van, Best). These are mapped on a potential matrix.",
+      "team": "",
+      "financials_ask": "The deck includes financial transaction values, stating 7.1 billion baht in average monthly transaction value and 16.7 billion baht in e-payment transaction value, likely from a major delivery player. No explicit ask is present."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 2,
+      "photo_count": 10,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck uses a mix of infographics, diagrams, and photos to illustrate its points. Page 1 features an infographic on consumer behavior and a warning about delivery scams. Page 2 uses multiple meme-like images to evoke empathy for delivery frustrations. Page 3 includes a diagram of a delivery network and a GrabExpress ad screenshot. Page 4 presents a 2x2 matrix mapping competitors in the delivery market. Page 5 showcases the core product, a 24-hour automatic parcel locker, with a delivery person and various app icons. Page 6 uses an infographic-style layout to present key business and financial metrics.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The data on page 6 is counted as one data table due to its structured presentation of numerical data. The consumer behavior section on page 1 and the business/financial data on page 6 are counted as infographics. The bullet points on page 1 and data points on page 6 are counted as text box cards. The meme-like images on page 2 are counted as photos due to their substantive context."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:45:48.710Z"
+}

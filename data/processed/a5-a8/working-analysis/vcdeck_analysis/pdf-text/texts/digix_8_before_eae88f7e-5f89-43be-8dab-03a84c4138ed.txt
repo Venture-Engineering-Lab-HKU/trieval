@@ -1,0 +1,337 @@
+1
+B2B E-commerce
+Digix Technology Co.,Ltd.
+B2B E-commerce
+www.digix.co.th
+A8_008_Digix
+
+22
+Executive Summary
+GrowCart is a B2B commerce platform that provides
+a range of products for FMCG and Food & Beverage
+Ingredients such as pasta, olive oil and snacks. It
+connects retailers with brands and wholesalers on a
+centralized platform.
+We provide F&B ingredients to small and
+medium-sized  grocery stores and HoReCa, to offer a
+smooth ordering process, delivery services, availability
+of stocks and transparent pricing.
+Our platform designed to digitize the process of
+brands and wholesalers selling to business customers.
+HoReCa is an abbreviation of Hotel / Restaurant / Café
+
+33
+GrowCart, a commerce platform
+that connects wholesalers and retailers
+
+44
+The Pandemic
+accelerated the shift
+towards Digital
+Transformation by years
+
+Thailand market currently
+lacks the platforms to
+find wholesale goods
+Problem
+
+5
+Wholesale Business
+●Wholesalers
+
+●Local Modern Trade (LMT)
+●Shop Closed due to Lockdown
+
+●Need Online Sales Channels
+
+●Poor Logistic Management
+Pain
+
+6
+HoReCa/Grocery Store
+
+●Small and medium-sized retailers
+
+●Hotel / Restaurant / Café
+●The purchasing journey includes
+20 steps and takes several hours
+that they eventually bring back
+to their stores
+
+●Need Online Ordering & Shipping
+Services
+
+●Short-Term Financing
+
+●Non-Transparent Promotions
+Pain
+
+77
+Our product is cloud-based B2B commerce
+platform that helps retailers easily find goods
+with wholesale pricing.
+
+GrowCart provides small and medium-sized
+grocery stores and HoReCa, with more choice,
+better pricing, and more efficient logistics
+through economies of scale and it offers
+reduced costs and better end-customer level
+data.
+
+Solution
+Solution
+
+8
+Solution
+Cloud-based B2B Commerce
+Platform
+Integrate with wholesale
+back-end systems
+Shippers & Logistics Service
+Provider Mngt.
+Flexible Payment Options with
+Banks & Financial Institutions
+Solution
+
+9
+Retailers
+B2B Commerce Platform
+Local Logistic
+Providor
+Financial
+Institutions
+Wholesale 1
+Wholesale 2
+Wholesale 3
+Wholesale 4
+HoReCa
+We provide logistic services with local logistic service
+partner and flexible payment options with financial institutions
+
+1010
+Product
+We are using technology in three areas
+1.Transactional tech for a fast & convenient ordering
+experience - ensuring a smooth, scalable.
+This is a key differentiating factor from traditional
+players.
+
+1111
+Product
+2.Operation tech for backend efficiency as used by large
+distributors, logistics players or e-commerce players
+- to leverage on the economies of scale effectively
+such as Inventory Management, Pick & Pack, Logistics
+Planning, Demand & Supply Forecasting
+
+1212
+Product
+
+3.Financial tech for key pillar for our long term vision
+- for the time being, the focus is on data collection.
+We have to secure Financial partners to offer financing
+to our customers
+
+1313
+Market Opportunity
+E-commerce growth has moderated in Thailand as
+consumers return to physical stores and we see greater
+number of consumers purchasing online. Today, the market
+for Retail & Wholesale represents 1.8 Trillion THB total market
+opportunity.
+
+https://www.krungsri.com/th/research/industry/industry-outlook/wholesale-retail/modern-trade/io/io-modern-trade-21
+
+14
+TAM [Grocery Store]
+14
+We are targeting Thailand's 40,000+ independently owned
+small and medium-sized grocery store across Thailand. The
+total immediately addressable market size is THB 9.6 billion.
+
+•40,000+ relevant small & medium-sized grocery stores
+•THB 240,000 avg per trans/year
+
+•40,000 x 240,000 = THB 9.6 billion
+
+PrincialDistributorsWholesalers
+Grocery
+Stores
+End
+Customers
+Target Market
+40,000+ addressable &
+relvant grocery stores
+(average/store/month:
+20,000 THB)
+
+15
+ TAM [Coffee Shop & Bakery]
+15
+And we are targeting Thailand's 5,000+ independently owned
+coffee shop and bakery across Thailand. The total
+immediately addressable market size is THB 1.8 billion.
+
+•5,000+ relevant non-chained coffee shop
+•THB 360,000 avg per trans/year
+
+•5,000 x 360,000 = THB 1.8 billion
+
+5,000+ addressable & relvant non-chained coffee shop
+(average/store/month: 30,000 THB)
+
+16
+Competitive Landscape
+16
+>> Online Channel Benchmarking in Thailand
+Competitors E-commerce
+Low Price
+Delivery
+Service
+Well
+Known
+Brand
+Personal
+Shopping
+Assistant
+Installment
+GrowCart
+Makro
+(Cash and Carry)
+
+Big C
+(Hypermarket)
+
+Lotus
+(Hypermarket)
+
+Tops
+(Supermarket)
+
+Local-Wholesaler
+
+1717
+Low price
+ High price
+More productLess product
+Competitive Landscape
+Makro is the major player, operate the member-based
+wholesale center in Thailand.
+
+1818
+●Based in Bangkok, Freshket simplifies the
+process of getting fresh produce from farms to
+tables. Launched in 2017, the startup has now
+raised a $3 million Series A.
+
+●Founded in 2021 with HQ in Bangkok, The
+Mungmee marketplace app is currently assisting
+3,900 mom-and-pop shops, mainly in 3 provinces
+in the Northeastern region of Thailand, the
+startup has now raised a $1 million Seed Round.
+B2B E-Commerce Startup in Thailand
+
+1919
+Beachhead
+We are targeting the general trade sector which
+mainly consists of small and medium-sized independent
+retailers, restaurants, coffee shop & bakery and hotels
+who are not part of large chains or supermarkets.
+Within FMCG, we are currently in the market segment
+of fast moving packaged food and beverage products
+and F&B ingredients.
+Our Sales and Customer Success should invest in
+customer relationships. Our team should start the
+relationship and continue it throughout the course of the
+customer's time. Help them as the assistant to make
+them business run smoother.
+
+2020
+Business Model
+Business Model
+Rev Stream 1 :
+Takes a
+commission based
+on the total order
+amount
+Rev Stream 2 :
+Takes a
+commission for
+delivery services
+Rev Stream 3 :
+Take a commission
+for each
+installment
+transaction
+We take a 3-8% commission on each transaction
+
+2121
+Go-to-market strategy
+Customer Acquisition : Go to meet the retailer owner and
+non-chained HoReCa, And introduce our platform by
+guidance on how to order via platform, by fulfillling our
+customers's daily needs with our team, technology and
+support excellence.
+
+We separate the budget in 2 parts
+
+1. Budget for setup the customer success team go to meet
+target customers as start to make relationship and
+introduce platform
+
+2. Budget for marketing promotion for referral program
+
+2222
+Go-to-market strategy
+Leverage Social Proof : We will show customer testimonials
+on our website and online media. This kind of social proof
+is particularly powerful when displayed on our channels.
+
+2323
+Milestones
+Product Launch
+End of Q4
+1,000 active
+retailers
+Take Rate: 3%
+8,000  retailers
+Take Rate: 6%
+Digitized financial
+data on 20,000 stores
+- to provide financing
+2022
+2023
+2024
+2025
+Fund Raising &
+Spinoff
+Our Progress to Date, We’re in product development stage and We have
+successful deal with a local wholesalers and brands in our area to forward sales
+orders when the customer has placed order to us.
+Within 2 years, we aim to be the famous in the FMCG space in Thailand, with
+8,000 actively buying retailers across the country which put us into a strong
+position for a future fundraising round
+
+2424
+Team
+We have a team together of Technology, Retail & Wholesale,
+Banking Service, Supply Chain & Logistic and eCommerce.
+
+Narit  Junyanitat
+Supply Chain Mngr.
+Disakul Waidee
+CEO
+Janjira Senajorhor
+Partner & Business
+Development Mngr.
+Phaksiri Weerawichianphas
+CTO
+I’m Founder of Digix. We are a digital transformation
+consultancy and software development company. I’ve
+experience in IT in business for 20 years
+And Narit, He’s work as purchasing and warehouse manager
+at his wholesale business and he has expertise in retail and
+wholesale business for 30 years
+
+2525
+Thank you

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26268,
+  "deck": {
+    "key": "c163873b6a87c106",
+    "cohort": "3",
+    "team_id": "8",
+    "team_name": "Digix",
+    "version": "A8",
+    "file_title": "A8_008_Digix_231022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_008_digix_231022_1vrocdbjz5k8taobou2t666eomzykg2um.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Digix",
+    "version": "A8",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Digix presents GrowCart, a B2B e-commerce platform connecting retailers with brands and wholesalers in Thailand. The platform addresses the lack of wholesale goods platforms and digitizes the ordering process for small/medium grocery stores and HoReCa businesses. GrowCart offers a range of FMCG and F&B ingredients with smooth ordering, delivery, stock availability, and transparent pricing. The business model relies on commissions from order amounts, delivery services, and installment transactions. Digix targets a significant market opportunity in Thailand's retail and wholesale sector, with a clear go-to-market strategy and milestones for growth.",
+    "section_summaries": {
+      "problem": "The pandemic accelerated digital transformation, but the Thailand market lacks platforms for finding wholesale goods. Wholesalers face shop closures and need online sales channels and better logistics. HoReCa/grocery stores endure long purchasing journeys, need online ordering/shipping, short-term financing, and transparent promotions.",
+      "solution": "GrowCart is a cloud-based B2B commerce platform that helps retailers find wholesale goods with competitive pricing. It provides small and medium-sized grocery stores and HoReCa with more choice, better pricing, efficient logistics through economies of scale, reduced costs, and end-customer data. The platform integrates with wholesale back-end systems, offers shipper/logistics management, and flexible payment options with financial institutions.",
+      "customer": "GrowCart targets Thailand's 40,000+ independently owned small and medium-sized grocery stores and 5,000+ non-chained coffee shops and bakeries. These customers are independent retailers, restaurants, coffee shops, bakeries, and hotels not part of large chains or supermarkets, primarily within the FMCG and F&B ingredients segments.",
+      "market": "E-commerce growth in Thailand has moderated, but the market for Retail & Wholesale represents a 1.8 Trillion THB total market opportunity. The Total Addressable Market (TAM) for grocery stores is THB 9.6 billion (40,000+ stores x THB 240,000 avg per trans/year), and for coffee shops & bakeries is THB 1.8 billion (5,000+ shops x THB 360,000 avg per trans/year).",
+      "business_model": "GrowCart operates on a commission-based model, taking 3-8% on each transaction. Revenue streams include a commission based on the total order amount, a commission for delivery services, and a commission for each installment transaction.",
+      "traction": "GrowCart is in the product development stage with successful deals with local wholesalers and brands. Milestones include achieving 1,000 active retailers with a 3% take rate, fund raising and spinoff in 2023, reaching 8,000 retailers with a 6% take rate by 2024, and digitizing financial data on 20,000 stores by 2025 to provide financing. The goal is to be famous in the FMCG space in Thailand within two years.",
+      "competition": "GrowCart competes with traditional players like Makro, Big C, Lotus, Tops, and local wholesalers. A competitive matrix shows GrowCart excels in e-commerce, low price, delivery, and installment options, while traditional players often lack these or have poor logistics. Makro is identified as a major member-based wholesale player. Other B2B e-commerce startups in Thailand include Freshket (raised $3M Series A) and Mungmee (raised $1M Seed Round).",
+      "team": "The team comprises Disakul Waidee (CEO), Narit Junyanitat (Supply Chain Mngr.), Phaksiri Weerawichianphas (CTO), and Janjira Senajorhor (Partner & Business Development Mngr.). The founder of Digix has 20 years of experience in IT and digital transformation consultancy. Narit has 30 years of expertise in retail and wholesale business as a purchasing and warehouse manager."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 3,
+      "screenshot_count": 5,
+      "photo_count": 10,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 7,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck uses a mix of visuals including a prominent GrowCart logo, photos of wholesale environments and grocery stores to illustrate the problem and customer, and screenshots of the GrowCart app and dashboard. Diagrams explain the solution's logistics flow and payment options. Market data is presented with bar charts, and competitive analysis includes both a feature matrix and a 2x2 quadrant map. Milestones are shown on a timeline graph, and the team section features headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 10 contains 3 mobile app screenshots. Page 13 contains 2 distinct bar charts. Page 16 contains a competitor feature matrix. Page 17 contains a 2x2 competitor quadrant map."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:59.644Z"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16689,
+  "pair_key": "0411ce2d6d4f9fcd",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for Fuzik Connex is significantly more concise than A5, reducing from 52 pages and 2800 words to 20 pages and 656 words. The focus shifted from a broad 'fans and artists' collaboration platform to specifically addressing 'musicians' challenges, though still catering to fans in the customer section. The business model was refined to a clearer 50/50 revenue split, and the investment ask changed substantially from 5M THB for 10% equity to 150K USD with a different allocation strategy. Notably, the A8 deck removed the 'Traction' section content and streamlined most other sections, indicating a more focused and condensed pitch.",
+    "sections_added": [],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "A5 focused on high cost and limited access for *fans* to connect with artists. A8 shifted to *musicians* facing challenges with connections and high production costs.",
+      "solution": "A5 described a web platform with video editing for low-cost collaboration and passive income. A8 concisely presented an online platform for music collaboration with artists, emphasizing video editing and multi-track synchronization.",
+      "customer": "A5 detailed a persona, Emma, an 'undergrats' fan. A8 generalized to users/fans, highlighting a data point (71.2%) showing strong desire to collaborate with favorite artists.",
+      "market": "A5 presented a target of 100 million users from a TAM of 902M TikTok users, with data on willingness to pay. A8 focused on the projected 9.5% annual growth of the in-app purchase music market.",
+      "business_model": "A5 outlined a Freemium SaaS model with subscriptions and 'Pay per use', retaining 50% (or 30%) commission. A8 simplified to a freemium model where users pay 10-50 USD, with a clear 50/50 revenue split between Fuzik and the artist.",
+      "traction": "The A5 deck detailed beta users, waiting lists, paid user goals, and awards. The A8 deck's traction section was empty, indicating its removal.",
+      "competition": "A5 listed several international competitors and claimed to be the first in Thailand. A8 narrowed competitors to Jamkazam and Jammr, emphasizing Fuzik's convenient access to artists.",
+      "team": "A5 listed the CEO, CMO, and CTO with their general expertise. A8 provided more specific details for each team member, including their musical roles (e.g., Keyboardist, Guitarist/Vocalist, Bassist) alongside their professional expertise.",
+      "financials_ask": "A5 sought 5M THB for 10% equity, allocating funds to market testing and prototype development, with revenue forecasts. A8 requested 150K USD, allocating funds to marketing, team expansion, and product development, without mentioning equity or revenue forecasts."
+    },
+    "visual_change_summary": "The A8 deck significantly reduced its visual content compared to A5. It eliminated data tables, reduced charts from 11 to 3, screenshots from 15 to 6, and infographics from 7 to 1. While photo counts decreased slightly, decorative photos increased. A8 introduced a comparison matrix, which was absent in A5, and drastically cut down on text box cards and visual/text-heavy pages, resulting in a much leaner presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shift in problem statement target from 'fans and artists' to 'musicians' while customer section still refers to 'fans'.",
+      "Significant reduction in detail and scope, particularly the removal of specific traction metrics and revenue forecasts."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:55.326Z"
+}

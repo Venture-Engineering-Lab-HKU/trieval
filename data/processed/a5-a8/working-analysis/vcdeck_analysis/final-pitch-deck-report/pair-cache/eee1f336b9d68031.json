@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16731,
+  "pair_key": "eee1f336b9d68031",
+  "analysis": {
+    "overall_change_summary": "Between A5 and A8, LikeLaw expanded its pitch deck from 10 to 11 pages while significantly reducing the word count from 750 to 450 words. The target audience was broadened to include individuals alongside SMEs and startups. A major shift occurred in the financials and ask, moving from a 2025 revenue projection of 8 million THB to an active funding request of 600k THB for the first phase. Additionally, a brand new competition section was introduced to position LikeLaw against specific competitors. The market validation was also updated to reference insights from 50 customer interviews.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "No material changes; both versions highlight unaffordable legal fees for SMEs/startups and client acquisition struggles for independent lawyers.",
+      "solution": "Shifted from highlighting bidding and pre-screening to focusing on affordable legal solutions tailored to everyone.",
+      "customer": "Oil's persona changed from an online shop owner to a mother, and the text added specific details about the difficulty of understanding legal information on Google.",
+      "market": "Added a target of 3.2 million SMEs and specified that the 1,500 million THB beachhead market estimate is backed by 50 customer interviews.",
+      "business_model": "Refined the description of additional fees to specify on-demand requests such as tailor-made, emergency, and monitoring services.",
+      "traction": "Replaced the adoption strategy of referral codes, influencer collaborations, and cash-back tokens with a focus on business events and social media marketing.",
+      "competition": "Newly added section positioning LikeLaw as highly affordable with a 100% job delivery guarantee against competitors like LawRai, Thaiger, Umpire Legal, Tilleke & Gibbins, and Baker McKenzie.",
+      "team": "No changes; the core team of Nithiroj Bunditkamolporn, Kamolnich Swasdiphanich, and Koravit Moonmuang remains identical.",
+      "financials_ask": "Completely pivoted from projecting 8 million THB in revenue by 2025 to seeking a 600k THB funding ask for the first phase, utilizing grants (including NIDA), crowdfunding, and angel/VC investors."
+    },
+    "visual_change_summary": "The visual presentation shifted away from data tables (decreasing from 4 to 0) and diagram flows (decreasing from 1 to 0) to incorporate a comparison matrix. Text box cards increased significantly from 4 to 14, while text-heavy pages were completely eliminated. Screenshots decreased from 7 to 6, while photos remained stable at 7.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Verify the shift in Oil's persona from online shop owner to mother.",
+      "Verify the complete pivot in the financials_ask section from revenue projections to a 600k THB funding ask."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:16.899Z"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "074532985de14d3d",
+  "cohort": "4",
+  "team_id": "41",
+  "team_name": "PreceptorAI",
+  "a5_file_title": "A5_041_PreceptorAI_100823.pdf",
+  "a8_file_title": "A8_041_PreceptoAI_103123.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_041_preceptorai_100823_1hrz6edtgw8cx4kau_rc0lyfygu4tnuj-.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_041_preceptoai_103123_1tv5tlegbinrq4nv4ytomjlcgvkt2k3ba.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "",
+    "a8_observed_company": "PreceptorAI",
+    "filename_signal": "Filenames for both A5 and A8 contain 'PreceptorAI' (A8 has a minor typo 'PreceptoAI').",
+    "preview_signal": "A5 page 2 ('Problems') is identical to A8 page 3 ('Unsafe Care'), including text, layout, images, and references. Both previews share the same logo and address the same core problem of medical errors and unsafe care.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:24:27.619Z"
+}

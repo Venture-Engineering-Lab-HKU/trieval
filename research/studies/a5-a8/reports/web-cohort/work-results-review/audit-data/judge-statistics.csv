@@ -1,0 +1,11 @@
+judge_id,judge_name,judge_role,assignments,mean_score,population_sd,min_score,max_score
+J101,Maya,Early-Stage Vision Investor,21,60.42,10.92,28.8,76.22
+J102,Daniel,Financial Risk Reviewer,24,55.53,6.01,39.58,72.04
+J103,Priya,Technical Diligence Partner,23,58.61,9.01,27.4,75.42
+J104,Elena,Design Story Operator,22,55.5,10.51,27.6,70.22
+J105,Marcus,Market Adoption Reviewer,26,59.57,10.01,27.8,75.64
+J106,Nora,Product-Led Growth Reviewer,22,59.95,6.82,41,70.48
+J107,Isaac,Enterprise Sales Operator,24,58.25,9.5,29.6,75.44
+J108,Sofia,Impact & Mission Reviewer,25,57.63,10.7,26.6,69.82
+J109,Omar,Founder Resilience Reviewer,24,56.83,10.25,27.4,70.88
+J110,Lina,Data & Metrics Reviewer,23,58.46,7.27,39.4,73.42

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39508,
+  "deck": {
+    "key": "520fd2e599c6fadd",
+    "cohort": "3",
+    "team_id": "57",
+    "team_name": "Vulcan Coalition",
+    "version": "A8",
+    "file_title": "A8_057_Vulcan Coalition_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_057_vulcan_coalition_102322_1ob4d1agazibihovsefcqwqj2wxf8ffdr.pdf",
+    "page_count": "27",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Vulcan Coalition",
+    "version": "A8",
+    "page_count_observed": 27,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Vulcan Coalition is an AI startup driven by people with disabilities (PWDs) aiming to solve the dual problems of PWD unemployment and the lack of data for AI training. They leverage the unique abilities of PWDs for data labeling, creating an accessible platform for them to work. Their business model involves partnering with companies to fulfill PWD hiring quotas and providing AI products and services. The company has demonstrated traction through numerous PWD hires, quota partners, and media coverage, with ambitious goals for job creation and AI technology advancement in Thailand and globally.",
+    "section_summaries": {
+      "problem": "Two main problems are identified: high unemployment among people with disabilities (2.1M in Thailand, with only 36.87% employment opportunities) and the lack of sufficient, high-quality data for AI training, which is costly and requires many labelers.",
+      "solution": "Vulcan Coalition's solution is to employ PWDs as AI data labelers, leveraging their 'superpowers' (e.g., visual-impaired processing audio faster, deaf having wider eyesight, autistic recognizing patterns). They provide an accessible working platform for data labeling (voices and pictures) using AI assist tools, laptops, and smartphones.",
+      "customer": "Customers include AI and data industry companies needing data labelers, companies with over 100 employees required by law to hire PWDs (Quota Partners), and clients for their AI products/services.",
+      "market": "The market includes the large pool of unemployed PWDs in Thailand (300,000 needing subsidies) and the global AI industry's demand for data labeling services, which often relies on crowdsourcing platforms.",
+      "business_model": "The revenue model is based on data labeling services, AI models, and AI products. Vulcan Coalition directly hires PWDs, collects and labels raw data, trains AI models, and provides these to clients. They offer work and CSR value to quota partners, with data ownership and revenue sharing.",
+      "traction": "Vulcan Coalition has hired up to 600 'AI Trainers' (PWDs) in 2022 and secured numerous 'Quota Partners' including major companies like Agoda, Electrolux, EY, Lineman, Makro, Mitsubishi Electric, PwC, Shopee, and Thai Union. They have also received significant media coverage.",
+      "competition": "",
+      "team": "The team is composed of 9 out of 10 people with disabilities, including a Chief Executive Officer, Chief Business Officer, Chief Research Officer, and various heads of departments, software engineers, AI scientists, and disability specialists. They emphasize a strong AI scientist team and a platform development team specializing in user experience design for PWDs.",
+      "financials_ask": "For 2023, Vulcan Coalition aims to create over 1,000 positions for PWDs in technology career paths and develop accurate AI technology for business. In the next 3-5 years, they aspire to be a leading AI company in Thailand, making Thai AI technology internationally recognized and creating over 1,000,000 jobs for PWDs globally."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 12,
+      "photo_count": 42,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 26,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of the diverse team, including PWDs working and in group settings. Screenshots of their data labeling platform and AI applications are provided, demonstrating the product. Diagrams illustrate the working ecosystem, revenue model, and the unique cognitive abilities of PWDs. A prominent logo wall showcases their extensive list of quota partners, providing strong visual evidence of traction.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 20, a 'Quota Partners' slide, is counted as a visual-heavy page due to the density of company logos. Individual headshots in the org chart on page 27 are counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:26.944Z"
+}

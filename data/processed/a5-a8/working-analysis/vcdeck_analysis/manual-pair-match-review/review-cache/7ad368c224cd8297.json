@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "7ad368c224cd8297",
+  "cohort": "3",
+  "team_id": "13",
+  "team_name": "EVO (M.A.A.S TEC)",
+  "a5_file_title": "Copy of A5_013_EVO(M.A.A.S)_100222.pdf",
+  "a8_file_title": "A8_010_Ecolotech_231022.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_013_evo_m.a.a.s_100222_1gtuouyg1lpmyttmuujllfd12tjgh3d0r.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_010_ecolotech_231022_1udzgvkb8rhh18pr6nqhctq_3tjrqtrq6.pdf",
+  "analysis": {
+    "match_decision": "different_company",
+    "confidence": "high",
+    "recommended_action": "reject_pair",
+    "a5_observed_company": "MAAS",
+    "a8_observed_company": "Ecolotech / ECOLO+ECH",
+    "filename_signal": "A5 filename contains 'MAAS', A8 filename contains 'Ecolotech'.",
+    "preview_signal": "A5 preview shows 'MAAS' logo and discusses 'Fleet Management System' and 'Parcel Delivery'. A8 preview shows 'ECOLO+ECH' and 'Ecolotech' and discusses 'bottled water market' and 'Air to water technology'. These are distinct businesses.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:19:35.673Z"
+}

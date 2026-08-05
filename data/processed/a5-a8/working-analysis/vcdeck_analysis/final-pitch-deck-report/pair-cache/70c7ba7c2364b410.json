@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13344,
+  "pair_key": "70c7ba7c2364b410",
+  "analysis": {
+    "overall_change_summary": "The pitch deck for Jaifull by NEXEP Health Solutions underwent a major expansion from version A5 to A8, with the page count increasing from 33 to 41 and the word count more than doubling from 2,200 to 4,500 words. Key structural changes include the addition of previously empty sections for competition and financials/ask. The team structure was updated, elevating Yodspat Tohsanguanpun to CEO and Chanchai Apiwatsakulchai to Co-founder. The business model transitioned from flat pricing to tiered subscriptions and pay-per-use packages. Additionally, the market section was refined to target a specific 1% market share, and the traction details were updated with new early adopters and workshops.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section was updated to quantify the financial impact of workplace stress, stating it costs companies at least 6M THB annually in lost productivity.",
+      "solution": "The solution description was refined to highlight a comprehensive platform featuring 3D assessments, a LineOA listening service, and online consultations.",
+      "customer": "The target customer focus shifted from general HR managers and corporate decision-makers to specific B2B segments (tech startups, consulting, social enterprises, FMCG) with detailed beachhead personas.",
+      "market": "The market section added a specific target of capturing a 1% market share (~$2.27M) of the projected $227.9M Thai mental health market.",
+      "business_model": "The business model transitioned from flat B2B/B2B2C rates ($3,000/month) to B2B subscription tiers ranging from $3,000 to $5,000 per month, alongside pay-per-use packages.",
+      "traction": "The traction section updated its early adopters (adding Jenosize and removing CrCF, Taiki-Sha, and MFEC) and highlighted the addition of mental health talks and workshops.",
+      "competition": "This section was added in A8, identifying local competitors (iStrong, RelationFlip, and Ooca) and establishing differentiation through proactive care and NLP coaching.",
+      "team": "The team roles were updated: Yodspat Tohsanguanpun changed from Deputy CEO to CEO, Chanchai Apiwatsakulchai changed from Advisor/Tech Lead to Co-founder/IT, and Apinya Amnualskul's role was simplified to Marketing.",
+      "financials_ask": "This section was added in A8, detailing a request for $100K in Seed/Pre-Series A funding to cover 24 months of operations and target $200K-$250K in annual revenue by 2026."
+    },
+    "visual_change_summary": "Visually, the A8 deck introduced 3 data tables, 3 comparison matrices, and 45 text box cards, none of which were present in A5. It also increased screenshots from 11 to 17 and diagram flows from 2 to 4. However, chart/graph counts decreased from 6 to 2, and infographics were reduced from 8 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant team role changes (Deputy CEO to CEO, Advisor to Co-founder)",
+      "Traction client list changes (removed CrCF, Taiki-Sha, MFEC; added Jenosize)",
+      "Addition of previously missing competition and financials/ask sections"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:57.849Z"
+}

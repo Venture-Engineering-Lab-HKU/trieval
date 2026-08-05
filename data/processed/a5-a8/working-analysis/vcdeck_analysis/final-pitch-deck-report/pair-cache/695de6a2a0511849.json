@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11803,
+  "pair_key": "695de6a2a0511849",
+  "analysis": {
+    "overall_change_summary": "In A5, HEKA (ThaiFit) presented a comprehensive 16-page pitch deck detailing their virtual sport event organizing platform. This deck included detailed information on their solution, customers, market expansion, business model, traction, competition, team, and financial ask. In contrast, the A8 document is a single-page email containing only a link and password to a pitching video on Vimeo. As a result, the word count dropped significantly from 850 words in A5 to just 75 words in A8. All business sections that were populated in A5 are completely empty in A8, representing a complete shift from a slide-based pitch deck to a video link submission.",
+    "sections_added": [],
+    "sections_removed": [
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "This section was empty in both A5 and A8.",
+      "solution": "The A5 deck described ThaiFit's user-friendly, automated platform for virtual sport event registration, result submission, and full-service event design, which was completely removed in A8.",
+      "customer": "The A5 deck detailed serving private and public companies, running clubs, and alumni associations, but this information was entirely removed in A8.",
+      "market": "The A5 deck outlined expansion plans to Malaysia, Indonesia, Vietnam, Hong Kong, and Taiwan, which was completely removed in A8.",
+      "business_model": "The A5 deck listed revenue streams including event hosting, transaction, and design fees, merchandise sales, and campaign management, all of which were removed in A8.",
+      "traction": "The A5 deck highlighted over 100 clients since 2021, including PTT, SCG, and Garmin, which was completely removed in A8.",
+      "competition": "The A5 deck claimed to be the biggest and most profitable virtual run registration platform in Thailand, but this was completely removed in A8.",
+      "team": "The A5 deck introduced co-founders Kanlaya Srinantawong, Sukthawee Suwannachairop, and Hassadee Pimsuwan, which was completely removed in A8.",
+      "financials_ask": "The A5 deck sought financial and services support for regional expansion in exchange for up to 35% stock share, which was completely removed in A8."
+    },
+    "visual_change_summary": "The A5 deck featured a highly visual layout with 19 screenshots, 10 photos, 1 diagram flow, and 3 text boxes across 6 visual-heavy pages. In A8, all visual elements were completely eliminated, leaving 0 screenshots, photos, diagrams, or cards. The document structure shifted entirely to a single text-heavy page containing only the email text.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The A8 document contains no pitch deck slides, only an email with a video link and password."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:46.596Z"
+}

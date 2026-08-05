@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33283,
+  "deck": {
+    "key": "f71092fc275c3dda",
+    "cohort": "4",
+    "team_id": "7",
+    "team_name": "BKK Management Group",
+    "version": "A5",
+    "file_title": "A5_007_BKK Management Group_0929231.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_007_bkk_management_group_0929231_1xai4lo36u49xg_u9ul_ux5fzntcvl-zv.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BLUEHIVE ERP",
+    "version": "A5",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 970,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The pitch deck for BLUEHIVE ERP, by BKK Management Group, addresses the growing problem of online order returns and associated costs for retailers. It highlights how existing platforms fail to prevent common return reasons like wrong items or late deliveries. BLUEHIVE ERP offers an order fulfillment solution that simplifies and automates order management, picking, and packing processes, including recording pack videos to prevent fraud. The platform targets local medium online retailers, aiming to help them scale, manage overwhelming orders, and reduce returns. The business model is based on monthly subscriptions and consultation services, with a clear roadmap for national and regional expansion and projected valuations. The team comprises experienced professionals in management, tech, and business, supported by relevant awards.",
+    "section_summaries": {
+      "problem": "Online shopping is increasing, and so are returns, leading to significant costs for merchandise returns and fraud. Existing fulfillment platforms lack features to prevent top return reasons like incorrect items, broken goods, or late deliveries, and do not offer detailed pick/pack processes or video recording.",
+      "solution": "BLUEHIVE ERP provides an order fulfillment system to simplify and automate order management, picking, and packing. Key features include automated order fulfillment, pick lists, record pack processes (including video), and record backup to prevent return fraud. It offers real-time progress tracking and efficiency boosting for picking and packing.",
+      "customer": "The beachhead market is local medium online retailers (4,087 firms). Their specific needs include scaling their business, managing overwhelming orders, improving inventory management, outgrowing smaller systems, needing affordable ERP solutions, and wanting to reduce returning orders.",
+      "market": "The Total Addressable Market (TAM) for local medium online retailers is estimated at ~1.6 Billion THB, with an average of 400k THB per customer.",
+      "business_model": "Revenue is generated through monthly subscriptions, with pricing dependent on the size of the firm. Additional income streams include business and digital strategy consultation, and on-demand services including customization.",
+      "traction": "The 2023 soft launch achieved 7 retailers (2 switched from SAP), 4 official partners, and 200 potential clients in the pipeline. Future milestones include national expansion to 2000 retailers in Thailand by 2024 with $5m estimated revenue, and regional expansion to 12,000 retailers across China and SEA by 2025 with $30m estimated revenue and $150m estimated valuation.",
+      "competition": "BLUEHIVE ERP differentiates itself from competitors like ZORT and ZOHO by offering multi-level warehouse management, bin location barcode management, mobile picking, and the ability to record packing video clips to orders, which competitors lack.",
+      "team": "The team consists of a CEO (Maneerin Pongsiriwan), CTO (Nonthawat Ritsumreaj), COO (Arunrung Changprayad), and two Board of Directors (Jirapat Yaovatsakul, Kriangkrai Pipatvilaikul), all with relevant work experience and education. The team also highlights achievements in reducing operation time, paper use, and increasing performance, along with awards from Microsoft and Huawei.",
+      "financials_ask": "The deck projects estimated revenue of $5m in 2024 and $30m in 2025, with an estimated valuation of $30m in 2024 and $150m in 2025, indicating future financial goals and growth."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 0,
+      "screenshot_count": 4,
+      "photo_count": 6,
+      "decorative_photo_count": 5,
+      "diagram_flow_count": 0,
+      "infographic_count": 9,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually heavy, utilizing infographics to present data on market trends, problem costs, solution features, and business models. It includes four product screenshots demonstrating the BLUEHIVE ERP system's order management, mobile picking, packing, and leaderboard functionalities. Five professional headshots introduce the diverse team, and a comparison matrix clearly outlines BLUEHIVE's competitive advantages.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The data table on page 14 is embedded within a screenshot of a dashboard. The team section on page 19 is counted as one infographic due to its complex, composed layout of multiple elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:46.899Z"
+}

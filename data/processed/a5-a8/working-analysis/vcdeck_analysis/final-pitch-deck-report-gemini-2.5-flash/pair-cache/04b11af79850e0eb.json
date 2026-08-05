@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16174,
+  "pair_key": "04b11af79850e0eb",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is slightly more concise than A5, reducing the page count from 21 to 20 and the word count from 800 to 775, while maintaining a 'high' readability. The overall deck summary for A8 explicitly mentions competitive analysis, which was implied in A5. The core narrative and problem/solution statements remain largely consistent, with minor rephrasing for conciseness.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement adds 'making it challenging for human investors' to the description of market volatility, data overload, and 24-hour trading.",
+      "solution": "The A8 solution description is slightly more concise, removing specific data inputs like 'asset information, news, and social media' and changing 'time investors spend on monitoring' to 'time commitment for users'.",
+      "customer": "",
+      "market": "The market section content is essentially unchanged, with minor rephrasing of the introductory sentence.",
+      "business_model": "The A8 business model expands upon the AI-managed crypto funds with 1% management and 20% performance fees by adding 'alongside subscription services and B2B offerings for brokers'.",
+      "traction": "The traction summary in A8 is a minor rephrasing of A5, changing 'The company also highlights its credentials' to 'a page detailing partnerships, institutional affiliations, and awards'.",
+      "competition": "Minor rephrasing from 'AI Fund and Cryptocurrency sectors' to 'AI fund in the cryptocurrency space', and a capitalization change for 'FINNOMENA' to 'Finnomena'.",
+      "team": "The A8 team summary removes the specific count of 'six core members' and 'four advisors', instead listing roles and referring to 'a group of experienced advisors'.",
+      "financials_ask": "The A8 financials/ask summary is more concise, removing the specific revenue model example of a $10 million fund generating $0.6 million income and the specific $21.6 million performance fee target, focusing on general 'increasing capital, profit, and performance fees'."
+    },
+    "visual_change_summary": "The A8 deck saw a notable reduction in infographics, decreasing from 11 to 3, and one less chart/graph. Conversely, it introduced 2 text box cards and added 1 photo. Other visual elements like data tables, comparison matrices, screenshots, decorative photos, and diagrams/flows remained consistent in count. The number of visual-heavy pages remained unchanged.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Customer section remains empty in both versions.",
+      "Significant reduction in infographics suggests a shift in visual communication strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:19.915Z"
+}

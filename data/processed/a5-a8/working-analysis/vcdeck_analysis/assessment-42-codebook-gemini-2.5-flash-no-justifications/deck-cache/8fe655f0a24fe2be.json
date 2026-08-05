@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 34631,
+  "deck": {
+    "key": "8fe655f0a24fe2be",
+    "cohort": "2",
+    "team_id": "43",
+    "team_name": "Bidable - AIS Product Team",
+    "version": "A8",
+    "file_title": "Team Bidable - AIS Product Team-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_bidable_-_ais_product_team-cohort_2-_a8_1rfxqpo_clvbtoodqh0ghkdlfwgqohpro.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Bidable",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "none"
+    },
+    "deck_text_summary": "Bidable is a table bidding application for high-end restaurants, addressing customer pain points like inability to reserve in time and restaurant needs for discoverability and profit maximization. It targets affluent millennials willing to bid for last-minute reservations. The business model involves an 80:20 revenue share on bids and fees for listing boosts. The team comprises a CEO/CTO, CFO, COO, CDO, and CMO, with front-end development completed. Financial projections show 163M THB in 3rd-year revenue, with detailed breakdowns for bidding fees and revenue shares.",
+    "section_summaries": {
+      "problem": "Customers face issues with changing plans and inability to reserve tables in time. Well-established restaurants struggle with connecting to the right customers and generating more revenue without expanding, while new restaurants need better discoverability.",
+      "solution": "Bidable offers a table bidding application allowing customers to discover and bid for tables at high-end restaurants, ensuring reservations and enhancing dining experiences. For restaurants, it helps differentiate, maximize profits from limited seating, and attract active, high-value diners.",
+      "customer": "The target customer is a \"Convenience and Privilege orientated\" millennial, always seeking new experiences to share. Restaurant owners are categorized as \"Well established\" (enhancing reputation, serving high-value customers, increasing revenue without expansion) and \"New\" (spreading reputation, serving early customers, generating revenue from an expanded base).",
+      "market": "The total market value is estimated at 280M THB. A top-down analysis identifies 127K potential monthly users from 300K upper-income millennials, 42% of whom frequent high-end restaurants. A bottom-up approach estimates 16K serviceable reservations monthly, based on average spending of 5,000-15,000 THB per meal and a willingness to bid approximately 1,500 THB for a table.",
+      "business_model": "Bidable operates on an 80:20 revenue sharing model with restaurants for successful in-app bids. Additionally, it offers \"Listing Boosts\" for 50 THB per 7 days, with a 5% extra revenue share fee if the boosted listing leads to a successful reservation. Channels include own website content and physical ads, while partners include restaurants' social media and exclusive membership clubs.",
+      "traction": "",
+      "competition": "Bidable positions itself as the only platform guaranteeing tables via bidding for high-end establishments. Competitors include Hungry Hub (first-come, first-serve, mass restaurants), Grab Food (food ordering only), and Wongnai (food discovery only).",
+      "team": "The Bidable team consists of Sanphot Thiewprasertkul (CEO & CTO), Nina Charusilawong (CFO), Thitipha Sasing (COO), Aphinya Chokwareephorn (CDO), and Nipattha Parnkhow (CMO). They possess extensive field knowledge, access to AIS startup funding, and have completed the front-end development.",
+      "financials_ask": "First-year projected targets include 50% of last-minute reservations at 300 establishments, 94K winning bids, 18K boosted listings, and an average of 1500 THB per winning bid, leading to a projected 163M THB in 3rd-year revenue. A detailed revenue model table shows projections for bidding fees and revenue shares for Biddable and restaurants across Y2023-Y2025."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 13,
+      "photo_count": 7,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 39,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple mobile app screenshots demonstrating the Bidable user flow from discovery to payment. It includes persona cards, pain point cards, and solution cards with clear icons. A 2x2 comparison matrix effectively positions Bidable against competitors. Financials are supported by a detailed data table and a bar chart showing revenue projections. Team photos and various decorative images enhance the presentation.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The app icons for competitors were counted as screenshots due to their direct representation of competitor products. Simple icon-text pairs were counted as text box cards rather than infographics or diagrams."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:22:13.239Z"
+}

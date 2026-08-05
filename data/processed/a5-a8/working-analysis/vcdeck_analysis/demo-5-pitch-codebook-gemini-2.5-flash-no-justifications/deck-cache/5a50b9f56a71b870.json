@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24582,
+  "deck": {
+    "key": "5a50b9f56a71b870",
+    "cohort": "1",
+    "team_id": "3",
+    "team_name": "Davoy Tech",
+    "version": "A5",
+    "file_title": "0-A5_003_Davoytech_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_003_davoytech_081521_1cfzq0uzhqqc8eo9oxe-urer1uosb2gho.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DataMate",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DataMate offers report automation for online marketing, addressing the pain of marketers spending excessive time on manual reporting across multiple data sources. Their solution provides a fully-automated dashboard integrating various online marketing platforms, analytics tools, and storefront data. The company targets online marketing agencies as its beachhead market in Thailand, offering a SaaS monthly subscription model with different tiers and add-on services. DataMate differentiates itself through end-to-end automation, local support, and customization, aiming for significant growth by expanding into Southeast Asian markets. The team comprises experienced professionals in online marketing, data, IT, and big data architecture.",
+    "section_summaries": {
+      "problem": "Online marketers face significant pain creating bi-weekly reports (98 pages for 1 client from 6 data sources), diverting focus from ads performance and optimization. This manual reporting process is time-consuming and could be automated.",
+      "solution": "DataMate provides a fully-automated online marketing dashboard that integrates data from multiple sources, including various ad platforms (Facebook, Google, TikTok), analytics tools (Google Analytics, AppsFlyer), and e-commerce storefronts (Shopee, Lazada, SQL DB), offering comprehensive analysis.",
+      "customer": "DataMate targets Online E-commerce Sellers, In-house Marketing Departments, and Online Marketing Agencies. The beachhead market is online marketing agencies in Thailand, identified due to their significant pain points and willingness to pay for automation.",
+      "market": "The total market size for DataMate in Thailand is estimated at 900 million Baht/year, with Online Marketing Agencies representing the largest segment at 360 million Baht/year. The company plans future expansion into Singapore, Vietnam, and Indonesia.",
+      "business_model": "DataMate operates on a SaaS monthly subscription model with three tiers: Basic (THB 10,000/month), Standard (THB 50,000/month), and Scale (THB 100,000/month), offering varying numbers of accounts and dashboards. Add-on services like customization, benchmarking, and advanced analytics are also available.",
+      "traction": "The company projects significant growth from 7.5 million Baht in 2022 to 58 million Baht in 2024, driven by add-on services, market adoption from manual work, market penetration from competitors, and expansion into new Southeast Asian markets.",
+      "competition": "DataMate competes with manual download & pivot methods, Supermetrics, Power My Analytics, and Adverity. DataMate offers a more comprehensive solution, particularly for Thailand-specific data sources, and is positioned as automated and affordable compared to some competitors.",
+      "team": "The team consists of Lin (CEO), with expertise in online marketing and data from Shopee and aCommerce, and Zac (CTO), a Big Data Architect and Engineering Lead from Sony and Central JD Fintech startup.",
+      "financials_ask": "The deck presents a growth prediction showing projected revenue increasing from 7.5 million Baht in 2022 to 58 million Baht in 2024, but does not explicitly state an \"ask\" for funding."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 2,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck effectively uses visuals, including a dashboard screenshot to illustrate the automated reporting solution and a competitor matrix to highlight DataMate's comprehensive data source integration and affordability. Growth projections are clearly presented with a line/area chart, and the team is introduced with professional headshots. A 2x2 market opportunity matrix visually positions DataMate as automated and affordable.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The competitor analysis on page 5 is counted as a comparison matrix, which also functions as a data table. The 2x2 quadrant on page 4 is also counted as a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:47:19.357Z"
+}

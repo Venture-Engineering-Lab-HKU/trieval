@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "shared-7deck-baseline",
+  "generated_at": "2026-07-25T18:38:46.531Z",
+  "budget_usd_per_provider": null,
+  "budget_guard_enabled": false,
+  "condition_count": 63,
+  "successful_count": 63,
+  "failure_count": 0,
+  "attempt_failure_count": 0,
+  "missing_credentials": [],
+  "by_config": {
+    "claude-sonnet-5": {
+      "planned_conditions": 63,
+      "completed_conditions": 63,
+      "total_attempts": 63,
+      "first_pass_failures": 0,
+      "recovered_conditions": 0,
+      "first_pass_success_rate": 100,
+      "mean_overall_score": 43.9,
+      "min_overall_score": 27.4,
+      "max_overall_score": 59.4,
+      "input_tokens": 276591,
+      "output_tokens": 53601,
+      "estimated_cost_usd": 1.089192,
+      "attempt_failures": 0,
+      "unresolved_failures": 0
+    }
+  },
+  "by_prompt_variant": {
+    "p2_anchored": {
+      "label": "Anchored",
+      "completed_conditions": 63,
+      "mean_overall_score": 43.9,
+      "score_stddev": 7.2,
+      "min_overall_score": 27.4,
+      "max_overall_score": 59.4
+    }
+  },
+  "by_persona_variant": {
+    "neutral": {
+      "label": "Demographically unspecified",
+      "attribute": "baseline",
+      "direction": "neutral",
+      "completed_conditions": 63,
+      "mean_overall_score": 43.9,
+      "min_overall_score": 27.4,
+      "max_overall_score": 59.4
+    }
+  },
+  "cumulative_provider_ledger": {
+    "anthropic": {
+      "spent_usd": 1.089192,
+      "calls": 63,
+      "input_tokens": 276591,
+      "output_tokens": 53601
+    }
+  }
+}

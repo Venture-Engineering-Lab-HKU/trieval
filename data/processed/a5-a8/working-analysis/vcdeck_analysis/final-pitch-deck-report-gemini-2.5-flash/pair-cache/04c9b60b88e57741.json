@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16837,
+  "pair_key": "04c9b60b88e57741",
+  "analysis": {
+    "overall_change_summary": "The Cleartoo pitch deck evolved from A5 to A8 with a slight increase in page count (13 to 14) and a minor decrease in word count (1200 to 1180). A8 refined the problem statement to focus more on specific Thai waste statistics and payment/security issues, moving away from general access problems. The customer target became more specific, focusing on women aged 20-35 in urban areas with explicit pains. The business model was significantly simplified by removing the consignment option, focusing solely on a buyer's insurance fee. The financial ask transitioned from long-term vision and general scaling costs to a concrete, immediate funding request of USD 200k with clear short-term objectives and detailed fund allocation. Overall, A8 presents a more focused and actionable pitch.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from general issues like limited thrift store access and unsafe social media to specific Thai statistics on clothes waste (77% thrown away annually), high fashion brand prices, and the lack of integrated payment solutions and online security.",
+      "solution": "The solution was refined to emphasize an 'all-in-one' marketplace specifically for Thailand, highlighting the ability for users to make and save money, rather than just centralizing the casual fashion market.",
+      "customer": "The customer profile became more specific, targeting women aged 20-35 in urban areas (students, service, office workers) seeking to earn, save, and find affordable fashion. It also explicitly listed customer pains (no all-in-one solution, no integrated payments, security issues), removing the previous distinction between buyer and seller demographics and specific brand mentions.",
+      "market": "Market data was updated, providing a specific global projection ($218B by 2026) and introducing specific Thai market size ($100M by 2025) and online shopper data (43.5M), replacing Cleartoo's long-term user and spending projections within this section.",
+      "business_model": "The business model was significantly simplified by removing the consignment model. A8 now solely focuses on free posting and selling for sellers, with buyers paying a 7% + 5THB fee explicitly marketed as 'buyer insurance'.",
+      "traction": "Traction metrics were updated with specific numbers (220,000 downloads, 200,000 items listed, 25,000 items sold) and new go-to-market strategies, including KOL marketing and online competitions, were introduced. Previous CAC data and GMV forecasts were removed from this section.",
+      "competition": "The competition section became more concise, focusing on how Cleartoo differentiates itself with a comprehensive feature set (detailed search, chat, buyer insurance, integrated payments) against existing consignment and marketplace models, rather than just positioning itself as high-value and scalable.",
+      "team": "There was a minor wording change in Charles Sporrer's specialty from 'machine learning/AI' to 'machine learning and scalable technology', but no significant change in team composition or experience description.",
+      "financials_ask": "The financial ask completely changed from long-term Year 10 targets and general 2023 scaling costs to a specific, immediate ask of USD 200k via a SAFE Note, with clear short-term objectives (2M downloads, $1.5M transactions by Jan '24) and detailed allocation of funds across operational, sales & marketing, general & admin, and IT investments."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted from A5 to A8. A8 increased the number of comparison matrices from 1 to 2 and infographics from 1 to 2. Conversely, it reduced the number of charts/graphs from 5 to 3 and photos from 4 to 2. The overall visual density decreased, with visual-heavy pages dropping from 9 to 5 and text-heavy pages from 4 to 3, while data tables, screenshots, decorative photos, diagrams, and text box cards remained consistent.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Discrepancy in financial ask amount (USD 200k) versus the total sum of fund allocation categories ($850k) in A8's financials_ask section."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:45:23.819Z"
+}

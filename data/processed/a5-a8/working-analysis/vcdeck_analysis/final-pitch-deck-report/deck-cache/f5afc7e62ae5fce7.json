@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11123,
+  "deck": {
+    "key": "f5afc7e62ae5fce7",
+    "cohort": "4",
+    "team_id": "2",
+    "team_name": "ArokaGO",
+    "version": "A8",
+    "file_title": "A8_002_5-min Pitching for ArokaGO Platform.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_002_5-min_pitching_for_arokago_platform_1vdumncglgjriwsskd5ck211ishgxsljn.pdf",
+    "page_count": "1",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Unknown",
+    "version": "A8",
+    "page_count_observed": 1,
+    "pitch_sections_present": [],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 9,
+      "ocr_risk": "No OCR risk; text is a single clear URL."
+    },
+    "deck_text_summary": "This document contains no pitch deck slides. It consists of a single page containing only a Google Drive folder link.",
+    "section_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 0,
+      "text_heavy_page_count": 0
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "likely_section": "unknown",
+        "primary_layout": "text_only",
+        "data_table_count": 0,
+        "comparison_matrix_count": 0,
+        "chart_graph_count": 0,
+        "screenshot_count": 0,
+        "photo_count": 0,
+        "decorative_photo_count": 0,
+        "diagram_flow_count": 0,
+        "infographic_count": 0,
+        "text_box_card_count": 0,
+        "logo_usage": "none",
+        "icon_density": "none",
+        "readable_text_quality": "high",
+        "word_count_estimate": 9,
+        "text_density": "low",
+        "visual_density": "low",
+        "confidence": "high",
+        "visible_text_excerpt": "https://drive.google.com/drive/folders/1LEdWIemCgl7ZHvl5UuMkc62wew_clZi8?usp=share_link",
+        "page_text_summary": "The page contains only a single Google Drive folder link.",
+        "key_claims": [],
+        "evidence": "No visual elements, charts, tables, or cards are present.",
+        "ambiguity_note": "The document is a placeholder containing only a link instead of a standard pitch deck."
+      }
+    ],
+    "confidence": "high",
+    "manual_review_flags": [
+      "empty_deck_placeholder_link"
+    ],
+    "counting_notes": "No visual elements or structured content were present to count."
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T13:44:00.428Z"
+}

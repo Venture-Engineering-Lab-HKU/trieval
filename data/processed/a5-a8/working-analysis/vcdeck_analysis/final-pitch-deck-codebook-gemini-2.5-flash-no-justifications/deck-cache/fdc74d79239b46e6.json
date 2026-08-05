@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 29014,
+  "deck": {
+    "key": "fdc74d79239b46e6",
+    "cohort": "3",
+    "team_id": "17",
+    "team_name": "FoodDee Delivery and Booking",
+    "version": "A8",
+    "file_title": "A8_017_FoodDeeDeliveryandBooking_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_017_fooddeedeliveryandbooking_102322_1d5xgbzfpltxr2shby3tyy7v7fhxht6hp.pdf",
+    "page_count": "18",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FoodDee Delivery",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "FoodDee Delivery positions itself as the next SEA Super App, offering food delivery, express services, hotel booking, service booking, and reviews. The company targets small and medium cities in Thailand, where competition is lower but transaction potential is high, addressing the limitation of existing food delivery services to major areas. FoodDee generates revenue through sales commissions, advertisement fees, business intelligence subscriptions, and profit sharing from licensing. The company has shown significant growth with 2500+ daily orders, 10K+ restaurant partners, 100K+ MAU, and $2.2M+ GMV in the last 18 months. FoodDee is seeking $1.25 million USD to fund product development, new hires, and marketing activities to achieve 10x growth.",
+    "section_summaries": {
+      "problem": "Food delivery is limited to certain areas, and both local businesses and customers need more local alternatives. Businesses face high commissions and promotion difficulties, while customers experience high prices, lack of recommendations, and limited service areas.",
+      "solution": "FoodDee offers a comprehensive super app solution including food delivery, mart delivery, express/car booking, hotel booking, and service booking. The platform provides features like search, recommendations, order management, delivery, ratings, and customer relationship management tools.",
+      "customer": "The target customers are users in medium and small cities who want to order food, groceries, parcels, book hotels, and services online. Local businesses are also customers, seeking alternatives to high commissions and limited promotion options.",
+      "market": "FoodDee targets small and medium cities, which represent a prime opportunity with less competition but high transaction potential. The total addressable market (TAM) for its services is substantial, with food delivery alone at $80M USD and a total delivery and hotel market size of $3 billion USD with 60% growth rate in Thailand.",
+      "business_model": "FoodDee generates revenue from restaurants and hotels through sales commissions (15-30%), advertisement fees, and subscriptions to business intelligence tools. Additionally, it earns profit sharing through licensing its platform to partners.",
+      "traction": "FoodDee has demonstrated tremendous growth in the last 18 months, achieving over 2500 daily orders, 10,000+ restaurant partners, 100,000+ monthly active users (MAU), and over $2.2 million in Gross Merchandise Value (GMV). Local business reviews also show significant traffic growth, with visits increasing by 52.18% to 16.3K in the last month.",
+      "competition": "Major competitors like Grab Food, M, foodpanda, and Robinhood are concentrated in major cities. FoodDee differentiates itself by focusing on hyper-locality and targeting small and medium cities, where it has less competition and a strong growth rate.",
+      "team": "The team consists of Miss Wiyada Pattapongwat (Wi), Founder and CEO, and Mr. Sathoon Cheawpanitch (Paul), CTO and CEO of SC Spark Solution. Miss Pattapongwat has experience in solution and platform corporations, while Mr. Cheawpanitch is a former software engineer from LinkedIn. The team currently has 8 employees.",
+      "financials_ask": "Financial projections show significant growth in GMV and profit, with GMV projected to reach $148 million and profit $48 million by 2025. FoodDee is seeking $1.25 million USD to grow 10x, allocated to product development ($250,000), new hires ($300,000), and marketing activities ($700,000)."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 3,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 22,
+      "visual_heavy_page_count": 5,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck effectively uses visual evidence, including maps of Thailand to illustrate competitor concentration versus FoodDee's wider provincial reach. App screenshots showcase the multi-service platform for food, mart, express, and hotel booking. A competitive landscape matrix visually positions FoodDee against rivals. Financial projections are presented with a clear stacked bar chart, and team photos introduce the founders. Decorative photos of a restaurant setting frame the pitch.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count includes distinct problem/solution/positioning cards, pain point cards, revenue stream cards, traction cards, traffic metrics card, and ask breakdown cards. Diagram flow count includes the pain points diagram, timeline/features diagram, revenue streams diagram, and marketing channels diagram."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:06:37.202Z"
+}

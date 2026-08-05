@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41042,
+  "deck": {
+    "key": "c5948a6576570ef8",
+    "cohort": "4",
+    "team_id": "5",
+    "team_name": "Berry",
+    "version": "A8",
+    "file_title": "A8_005_Berry_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_005_berry_103123_16nfqx5qddnjfn0_g7ruybdhdvmfpc41o.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Berry",
+    "version": "A8",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 4025,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Berry is a healthcare app addressing the problem of unreliable self-assessment and overwhelming health check programs. It offers personalized health check recommendations based on symptoms and scanned health reports, aiming for early detection and chronic condition management. The business model relies on a 10% commission from health package purchases and performance-based advertising. The target market includes yearly health check-up buyers aged 30-49 in Asia, with a focus on Thailand. The team comprises experienced professionals in UX/UI, product design, and tech, supported by a clear fundraising and go-to-market strategy.",
+    "section_summaries": {
+      "problem": "Users face unreliable online self-assessment and overwhelming, non-personalized health check programs, leading to potential misunderstandings or neglect of crucial health checks. A survey by BERRY indicates that existing health check programs are too broad.",
+      "solution": "Berry provides a healthcare app for proactive health management. Users can input symptoms or scan health check-up reports to receive personalized health check package recommendations and routines. Key features include symptom observation, health book scanning, and a dashboard for health data analysis and disease risk assessment.",
+      "customer": "The target market consists of individuals aged 30-49, particularly yearly health check-up package buyers (Symptom-Tracking Seekers & Health Enthusiasts). These users desire initial health awareness, cost-effective packages, and a centralized place for their health data. Survey insights show 35% don't fully understand results, 66% desire customized packages, and 83% benefit from health tracking.",
+      "market": "The Total Addressable Market (TAM) in Asian countries is estimated at 224M USD/year. The Serviceable Addressable Market (SAM) for Thailand + Medical Tourism is 12M USD/year, and the Serviceable Obtainable Market (SOM) for Thailand is 3.5M USD/year. Berry positions itself in preventive healthcare, focusing on user/patient-centric health management.",
+      "business_model": "The app is free to download. Revenue is generated primarily from a 10% commission (700 THB or 19 USD) on health package purchases through the Berry platform (80% of revenue). The remaining 20% comes from a performance-based advertising model for partners, charging based on clicks, impressions, and conversions.",
+      "traction": "The go-to-marketing strategy involves user registration through pre-screening questions, aiming for 10K users. Awareness is driven by social media (TikTok, Pantip), Google Ads, SEO, and email marketing. Building partnerships with hospitals and health centers is crucial, involving cold outreach, tailored pitches, pilot integrations, and collaborative promotions.",
+      "competition": "Berry is positioned in the 'Preventive Healthcare' and 'User/Patient-centric health management' quadrant. Competitors like OCARE HEALTH HUB are in 'Preventive Healthcare' but 'Provider-centric', while Doctor at Home is in 'Curative Healthcare' and 'User/Patient-centric'.",
+      "team": "The founding team includes Pongpath Pongsupath (Business & Marketing Lead), Chatsuree Siripolsomsuk (Product Design Lead), and Chaiyapod Tuntimanigun (Tech Lead). They bring extensive experience from companies like PALO IT, RentSpree, Nestlé, RISE, Athena, Syndacast, Oriflame, and H LAB. The team is supported by mentors including Dr. Kid Supachai Parchariyanon (CEO and Co-founder RISE) and Dr. Napaporn Sriden (Medical Scientist, National Institute of Health of Thailand).",
+      "financials_ask": "The fundraising strategy aims to target venture capital firms in Southeast Asia, focusing on countries like Singapore and the Philippines, given the rising healthcare expenditure in the region. The planned burn rate allocates 40% to product development, 30% to marketing and sales, 20% to infrastructure, and 10% to general expenses."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 4,
+      "screenshot_count": 10,
+      "photo_count": 12,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 33,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck heavily uses app screenshots to illustrate the product's features and user interface, showing symptom input, health book scanning, and the dashboard. Founder and mentor headshots are prominently featured. Market sizing is presented with a nested circle diagram, and market positioning is shown via a 2x2 matrix. Pie charts are used to visualize survey insights, burn rate allocation, and disease risk. User journeys and marketing strategies are depicted with flow diagrams.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The TAM/SAM/SOM visuals on pages 3 and 13 are counted as data tables due to their structured numerical data presentation. The large percentage numbers on page 6 are counted as chart/graph elements as they represent survey results visually."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:14:21.436Z"
+}

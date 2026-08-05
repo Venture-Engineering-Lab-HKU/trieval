@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30595,
+  "deck": {
+    "key": "96143f2fea974325",
+    "cohort": "3",
+    "team_id": "7",
+    "team_name": "Decarb",
+    "version": "A8",
+    "file_title": "A8_007_Decarb_102822.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_007_decarb_102822_1kqxnffslb1rkebf5ogyoo-ufpcimw15d.pdf",
+    "page_count": "23",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DeCarb",
+    "version": "A8",
+    "page_count_observed": 23,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3800,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "DeCarb is a carbon footprint management platform designed to help businesses, especially in Thailand, measure, reduce, and report their carbon emissions. The startup addresses the pain points of companies lacking knowledge, skilled personnel, and affordable consulting services for decarbonization. DeCarb aims to simplify compliance with growing national and international regulations, such as the Paris Agreement and EU's CBAM, by offering an AI-powered SaaS solution. The platform targets the financial segment as a beachhead market due to regulatory commitments and significant carbon emissions from lending activities. DeCarb operates on a monthly subscription model, with additional consulting and training services, and is seeking 500K USD in seed funding.",
+    "section_summaries": {
+      "problem": "Thousands of companies in Thailand are mandated to disclose their carbon footprint and create decarbonization roadmaps but lack the knowledge, skilled personnel, and affordable consulting services to do so. Consulting services are expensive and have low supply, leading to long project completion times.",
+      "solution": "DeCarb is a carbon footprint management platform that collects data, visualizes carbon footprint, uses AI to create decarbonization roadmaps, and automates report validation following various protocols (GHG, ISO 14064, GRI, SBTI, TCFD, CDP, SET). It is designed to be user-friendly, not requiring specialized skills, and operates as a SaaS to overcome consultant supply limitations.",
+      "customer": "Customers should choose Decarb because it solves their pain points, is user-friendly and customized, saves costs compared to consulting firms, speeds up the process, and operates in Thailand and Southeast Asia, unlike other platforms focused on the EU and USA.",
+      "market": "The global market is driven by climate change and net-zero commitments, with millions of companies expected to be forced to measure carbon footprints by 2030, creating a 100-200 billion USD market. In Thailand, nearly 1,000 companies on the Stock Exchange must report emissions, and millions more will be affected by new climate acts and carbon taxes by 2024. The total addressable market in Thailand for 2022 is estimated at USD 70,320,000, targeting SET, MAI, and export companies to the EU. The financial segment is chosen as a beachhead market due to net-zero commitments and upcoming mandates.",
+      "business_model": "The main revenue stream is a monthly subscription. Additional revenue comes from decarbonization consulting services, carbon footprint audit services, and sustainability training services.",
+      "traction": "The deck highlights a strategic opportunity to partner with banks, especially given that financial institutions' Scope 3 emissions from investing and lending are significantly higher than their operational emissions. Banks are expected to recommend Decarb to their customers and stakeholders to help them measure and reduce emissions.",
+      "competition": "The competitive landscape primarily consists of traditional consulting firms (e.g., McKinsey, BCG, PwC) and a few SaaS startups (e.g., planetly.com, persefoni.com). Major players are in consulting, not SaaS platforms. Decarb aims to differentiate by operating in Thailand and Southeast Asia.",
+      "team": "The founding team includes Kanatash (CEO, 8 years in business development/project management), Vorrachet (CTO, 4 years in software/startups), and Sarita (UX/UI Designer, design school/startup competitions). Sorrawat serves as an advisor (9 years in sustainability/carbon footprint consulting).",
+      "financials_ask": "DeCarb is seeking 500K USD in a seed round, with an expected monthly burning rate of 30K USD. The funds will be used for hiring and product development. A maximum of 20% stock will be given to investors, with an expected deal closure time of 3 months. Potential VCs and CVCs are listed."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 1,
+      "screenshot_count": 1,
+      "photo_count": 4,
+      "decorative_photo_count": 19,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 5,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 14
+    },
+    "visual_evidence_summary": "The deck features a line graph illustrating global GHG emissions pathways to 2050, emphasizing the need for significant reduction. A data table quantifies the total addressable market in Thailand. Comparison matrices effectively highlight how Decarb's solutions address customer pain points. A screenshot of a Bloomberg article supports the market opportunity in the financial sector, and team headshots introduce the founding members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Decorative photo count includes pages with background images even if other substantive visuals are present on top of them. Comparison matrix count includes the 2x2 Go-to-Market strategy grid."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:04:38.465Z"
+}

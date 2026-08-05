@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 48210,
+  "deck": {
+    "key": "9298d91b7ce6ea67",
+    "cohort": "4",
+    "team_id": "18",
+    "team_name": "Global R&D",
+    "version": "A8",
+    "file_title": "A8_018_Global R&D_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_018_global_r_d_103123_1btgkur0nth81uffzosuczceimppsq-uz.pdf",
+    "page_count": "95",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DistilAI",
+    "version": "A8",
+    "page_count_observed": 95,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 5500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DistilAI by Global R&D offers an AI/ML-driven hybrid optimizer for distillation processes, addressing high energy consumption, manual operations, and limited optimization solutions in the biodiesel, ethanol, and green chemical industries in Thailand. The solution provides automated parameter optimization, real-time monitoring, and energy savings. The market is sizable, with a clear business model based on software installation and maintenance. The team comprises experienced engineers, and the company seeks 5.5 million THB for development and marketing.",
+    "section_summaries": {
+      "problem": "The problem highlights energy-intensive distillation systems, high operating expenses for methanol recovery, manual parameter adjustments leading to inefficiencies and errors, limited real-time monitoring capabilities, and a lack of affordable, locally supported optimization solutions for the biodiesel and ethanol industries.",
+      "solution": "DistilAI is an AI/ML-driven Smart Distillation Process Software that offers automated process optimization, adaptability to varying conditions, precision in parameter adjustments, real-time monitoring with remote control, and significant energy savings (over 5%). It combines chemical engineering principles with real-time data for enhanced efficiency.",
+      "customer": "Target customers are the biodiesel, ethanol, and green chemical industries in Thailand, particularly smaller-sized businesses in the eastern region. These include process engineers, operators, and plant managers seeking robust and automatic energy optimization.",
+      "market": "The market in Thailand for biodiesel and ethanol distillation is sizable, with an estimated 2,370 distillation towers. The total market value is approximately 79 billion baht. The company targets around 40 potential customers, aiming to install in 20 units within five years, with projected revenue growth.",
+      "business_model": "The business model involves a software unit price of 1.5 million THB per set and an annual maintenance license fee of 10% of the software value. Revenue projections over 10 years show a total revenue of 874 million THB.",
+      "traction": "Traction is demonstrated through customer interviews identifying pain points and needs, a detailed go-to-market strategy with pre-launch, launch, and post-launch phases, and projected product usage and revenue growth over five years. Marketing activities include industry events, online presence, direct outreach, and customer success stories.",
+      "competition": "DistilAI differentiates itself from competitors like APC (Emerson, Yokogawa), Regression Modelling (Consultants), and A.I. Process Data Analytics (Algorithmica) by offering a cost-effective, system-specific fine-tuning solution with a strong theoretical foundation, local support, and independence from foreign solutions.",
+      "team": "The team consists of Mr. Pongsatorn Jantharak (Sales Engineer Manager), Mr. Ittikon Sujiphinyo (Business Development Manager), Ms. Piyarat Chuenprasaeng (General Manager/Acting CEO), Ms. Kanungnit Chawong (Research & Development Manager), and Mr. Krittaprot Tangkittikun (Technology Developer), bringing diverse expertise in distillation, AI, and sales.",
+      "financials_ask": "The initial investment required is 5,500,000 THB for product development, hiring, and marketing over a three-year period."
+    },
+    "totals": {
+      "data_table_count": 11,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 14,
+      "photo_count": 35,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 3,
+      "text_box_card_count": 99,
+      "visual_heavy_page_count": 55,
+      "text_heavy_page_count": 38
+    },
+    "visual_evidence_summary": "The deck heavily utilizes tables for comparing solutions, presenting market data, and outlining marketing strategies and revenue models. Screenshots of online meetings and dashboards provide evidence of customer engagement and product interface. Photos showcase industrial operations, team members, and branding materials. Infographics and diagrams explain the software features and process flows, enhancing the understanding of the technical solution.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Dashboards and process interfaces containing multiple charts or diagrams are counted as single screenshots or diagrams, not individual charts within them. Duplicate tables/infographics appearing on different pages are counted as distinct instances if they are separate visual elements."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:17:39.578Z"
+}

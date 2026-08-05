@@ -1,0 +1,243 @@
+1. Executive summary with a very clear description of your target
+customers, their pain points and the solution you provide.
+WeWake Tech
+Overview
+For meditators who want to know how well they're meditating.  WeWake Tech is a social impact company that combines
+hardware with a digital active learning platform.
+Unlike Muse, Headspace and Calm, we use real user data to systematically instruct meditators. We massively increase
+the success-rate of meditation and accelerate the path to enlightenment.
+We generate impact and motivation through gamification. We allocate a portion of user subscriptions towards
+sustainability donations that users have to earn through successful meditation. Users can see how many trees their
+meditation has planted.
+Solution
+WeWake Tech is an active learning meditation
+platform with pulse pattern processing AI to
+examine user's concentration level while they
+activate mindfulness session.
+Return value of their improvement ability is an
+opportunity to donate to environmental charities.
+Pain
+Meditation becomes worldwide wellness
+improvement trend. Lots of people have given
+up neither without knowing how well they did
+nor having no tool to measure the achievement
+concretely.
+Even though they have acknowledged that it’s
+beneficial to theirwellness.
+This is just a concept art. It doesn’t represent the end product.
+
+2. The needs/pain points: why customers have that needs or pain? Can you justify by providing
+your interview data or secondary data? What are the current solutions? Are they effective?
+Problems
+“How do I meditate?”
+“Am I practicing the right meditation?”
+“Which level of concentration am I in?”
+“Is my mental health really improved”
+Frustrations
+Lack of motivation
+Lack of discipline
+See no progression
+Failure
+Give up
+Many quit meditation or other practice
+Do not receive any benefit
+Practice without any benefit
+cause
+Leading to
+
+2. The needs/pain points: why customers have that needs or pain? Can you justify by providing
+your interview data or secondary data? What are the current solutions? Are they effective?
+From the interview done previously, most customers’ feedback are:
+•Interested in meditation but lack of know-how.
+•Lack of motivation to practice consistently.
+•Noscientific tool to display the progression of practicing.
+•Theexistedsolutions such as guided meditation apps is not
+the way to practice the right meditation.
+From the feedback of using other existed solution:
+•some customers have negative feedback:
+“This product is overhyped. Over price. Not worth for the price
+(350 USD)”
+“For mindfulness does not correlate with EEG.”
+It may conclude that the existed solution is not effective enough.
+
+Solutions
+Learning Platform
+Concentration Detection
+Concentration Level Tracking
+cause
+Leading to
+Fulfillment
+Tranquil Mind
+Calm mind is the main benefit of wellness practice
+Sense of Accomplishment
+Receive benefit
+Enjoying benefit of meditation
+Positivity
+Motivation
+Feedback & Discipline
+Sense of Progression
+3. Your solution: what is your solution? How does your solution
+differentiate or compete over existing solutions?
+
+3. Your solution: what is your solution? How does your solution
+differentiate or compete over existing solutions?
+WeWake tech differentiation:
+•Coming from personal experiment of Buddhist Philosophy more than 6 years.
+•The first pioneer tracking concentration level from pulse patterncoming from collected data of
+long term meditators in Buddhism.
+•The first wearable device being able to measure subconscious awareness during the right
+concentration.
+•Creating an opportunity for users to use their good concentration abilities as donation power.
+•Having return value on wellness improvement .
+•Mindfulness proven test result.
+•Help desk available online/offline for user by expert meditators.
+WeWake Tech
+
+4. Market: how is big the market is?
+≈35M practicing
+meditation every
+day.
+200 –300M are interesting in meditation
+globally
+≈1.5M using Smartwatch.
+≈2.5M meditating.
+≈900K living with that life
+style.
+≈6M people doing
+meditation.
+TAM
+SAM
+SOM
+•300M people worldwide doing meditation = global
+meditation market = 5.2 B USD 1
+•Wellness activities market worldwide value = 4T
+USD 2
+•Mindfulness meditation application market value
+= 533M USD 3
+•In Thailand: 3.2M are likely to be end users
+•In UK: 3.9M are likely to be end users
+•In USA: 23.1M are likely to be end users
+•Worldwide: 198M are likely to be end users
+•General people = 48,000 end users
+X 2,500 = 120M THB/year
+•Personas = 79,200 end users X
+2500 = 198M THB/year
+•3-5% growth each year
+SOM calculation is based from ...
+A.4% Click Through Rate (CTR) from Facebook ADS.  B.66% of 60 interviewees (40 of 60 potential end-user).
+Plan to reach 100K general people/month, 10K personas/month, and 2 persona companies/month.
+TAM reference
+1 prnewswire.com(2022)
+2 biospace.com (2020)
+3 globenewswire.com (2022)
+
+According to FinancesOnline, there are three major meditation applications in 2020:
+1.Calm –14.99 USD per month and 69.99 USD per year.
+2.Headspace –12.99 per month and 69.99 USD per year.
+3.Mediotopia–about 50 USD per year.
+4. Who are the major players?
+
+According to FinancesOnline, Meditation or Mindfulness application occupies 34% of the trend of
+purchased Health Apps in US as of 2020
+4. Market trend
+
+4. The competitive landscape
+
+The competitive landscape of Health and Fitness apps worldwide in 2021
+4. The competitive landscape
+
+There are at least 64 Health Tech start up in the market as of May 2021.
+4. Do many startups enter the market?
+
+5. Where are the beachhead market customers? How can you reach them?
+Market typesChannelHow to
+B2CUse online market campaign
+•General people and personas
+•Social platforms such as Facebook, Line,
+LinkedIn to find end users
+B2B
+•Cold e-mail and phone contact
+•Representative
+•Cold e-mail and phone to screen for
+potential customers
+•Representative sent to see
+•Economic buyers or
+•Champions
+forpotential customers and personas.
+* Recently, we have received a respondfromMetropolitan Electricity
+Authority that our product is under board consideration.
+
+6. What is your business revenue model?
+ModelExpected income from
+Freemium
+mode
+Selling WeWake IOT device
+including user ID.
+Personas who have not gotten a smartwatch
+yet
+Two kinds of subscription for
+premium mode
+Personas who has already gotten a
+smartwatch
+Personas who has already gotten a
+smartwatch
+and interested more in Challenge & Reward
+and future opportunity in DEFI investment
+WeWake Tech
+
+6. What is your business revenue model?
+Selling WeWake Band, an IOT device
+Human resources development plan
+B2CB2B
+Subscription for premium mode
+Licensing
+WeWake Tech
+
+7. Why do your customers want to buy from you?
+Why the customer need WeWake Tech?
+Because our method is a genuine way to improve mental wellness. There is an active learning of
+how to do the right meditation that have been being practiced over 2,000 years.
+Our duty is to scientifically prove this intangible mind activity. People interestedinpracticing
+meditation are able to use WeWake Tech to benefit their training. Itis not only a way to boost
+their self esteem naturally,but also costworthy.
+The significant advantage is We are certain that “Remarkable Mind Can Create World Peace”
+WeWake Tech
+
+8. What is your go-to-market strategy?
+•Meditation Application
+with Know-How
+•Concentration Tracking Device
+•Providing the tool to detect concentration
+level
+•ProvidingKnow-Howtomeditation
+•Providing wellness improvement method
+•Providing opportunity to donate to
+environmental charity
+•Creatingeco-systemwellness society
+B2C
+•People interested in meditation practice
+•People practicing meditation regularly
+•People with wellness improving life style
+B2B
+•Human resources development
+Digitalplatform
+•Freemium Model
+Plan toreach:
+B2C
+•100K general people/month
+•10K target persona/month
+B2B
+•2targetcompanies/month
+April 2023
+WeWake Tech
+Picture source:zenithtechs.com
+
+9. What is your fundraising strategy?
+WeWake Tech
+Picture source:https://powerslides.com
+
+10. Our team
+WeWake Tech
+
+“The Hidden Treasure of Human Is Having Healthy Mind”
+WeWake Tech

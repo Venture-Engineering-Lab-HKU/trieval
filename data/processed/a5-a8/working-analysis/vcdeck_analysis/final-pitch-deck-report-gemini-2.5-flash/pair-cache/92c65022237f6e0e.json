@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 19287,
+  "pair_key": "92c65022237f6e0e",
+  "analysis": {
+    "overall_change_summary": "The Songholder pitch deck underwent a major transformation from A5 to A8, drastically reducing its length from 13 pages to 3 pages while maintaining a similar word count (790 to 770). A8 presents a more concise and refined narrative, explicitly framing the core problem around artists' financial and industry support challenges. The solution in A8 expands on platform capabilities and introduces a specific differentiator for the Thai market. Customer targeting became significantly narrower, focusing on independent artists aged 18-28. A8 also introduced detailed content for previously empty 'traction' and 'financials_ask' sections, outlining go-to-market and fundraising strategies, respectively, while the 'team' section became empty.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the problem statement to explicitly highlight \"financial and industry support challenges\" for music artists and the ineffectiveness of existing solutions like sending demos, which was less explicit in A5.",
+      "solution": "A8 expands the solution's scope, detailing a community platform where artists can connect, collaborate, share work, accept funds, sell merchandise, and get hired, and adds a key differentiator by focusing intensely on the artist community in Thailand. A5 focused more generally on portfolios and discovery.",
+      "customer": "A8 significantly narrows the target customer from a broad range of music industry professionals to specifically \"Independent artists/musicians aged 18-28,\" also identifying their main pain points as audience discovery and monetization.",
+      "market": "A8 simplifies the market opportunity, presenting the TAM as a monthly figure and integrating competitor mentions within this section, which was not present in A5's market description. A5 also provided a beachhead TAM.",
+      "business_model": "A8 streamlines the business model description, removing the phased roadmap and sales strategy details, while adding a \"premium model\" alongside transaction fees, commissions, and advertising.",
+      "traction": "This section was empty in A5 but is fully developed in A8, outlining a clear go-to-market strategy leveraging micro-influencers and social media platforms.",
+      "competition": "This section was empty in A5 but is fully developed in A8, identifying specific competitors like music streaming platforms and labels, and positioning them on a matrix.",
+      "team": "The detailed team information present in A5, including names and roles, was completely removed, leaving this section empty in A8.",
+      "financials_ask": "This section was empty in A5 but is fully developed in A8, detailing a fundraising strategy focused on user base growth, data forecasting, and seeking funds from investors, partners, and government subsidies."
+    },
+    "visual_change_summary": "The visual presentation underwent a dramatic shift. A5 featured a variety of visuals including 2 charts/graphs, 2 screenshots, 5 photos, 1 decorative photo, 3 diagrams/flows, 1 infographic, and 6 text box cards, with 4 visual-heavy pages. In stark contrast, A8 eliminated all these visual elements, introducing only 1 comparison matrix, and shifted entirely to 2 text-heavy pages with no visual-heavy pages, indicating a move towards a much more text-dense and less graphically supported presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The 'traction', 'competition', and 'financials_ask' sections were empty in A5 but gained substantial content in A8, while the 'team' section was filled in A5 but became empty in A8. These represent significant content changes despite the section keys existing in both versions."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:43.591Z"
+}

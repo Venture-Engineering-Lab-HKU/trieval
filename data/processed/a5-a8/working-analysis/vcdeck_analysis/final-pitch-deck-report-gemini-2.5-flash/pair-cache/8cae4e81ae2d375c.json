@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13030,
+  "pair_key": "8cae4e81ae2d375c",
+  "analysis": {
+    "overall_change_summary": "The A8 deck for Plant Origin significantly expanded in content, increasing from 18 to 21 pages and more than doubling its word count from 780 to 1715. While maintaining a high readability, the A8 version refined its narrative, shifting focus from specific product attributes and financial projections to broader strategic alignment with Net Zero/SDG goals, comprehensive fundraising, and detailed B2B customer needs. The problem statement broadened to include food affordability, and the business model evolved to include IP licensing and joint ventures for global expansion. The 'financials_ask' section underwent a complete strategic overhaul.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focused on health risks, resource intensity, and supply chain disruptions. A8 broadened the problem to include decreased food affordability and emphasized the shift towards plant-based alternatives driven by environmental concerns and supply chain issues.",
+      "solution": "A5 detailed EXX's specific nutritional benefits and allergen-free status. A8 maintained these points but strongly emphasized EXX's role in helping companies meet Net Zero and Sustainable Development Goals through its sustainable, allergen-free, and resource-efficient properties.",
+      "customer": "A5 targeted B2B food manufacturers and the HoReCa sector. A8 refined the customer focus specifically to B2B food manufacturers seeking sustainable, allergen-free, clean, and versatile plant-based protein alternatives, with less explicit mention of HoReCa.",
+      "market": "A5 presented market size and target share. A8 added a strategic emphasis on the necessity for large companies to meet Net Zero and SDG goals within the context of the global egg market.",
+      "business_model": "A5 outlined a B2B strategy with bulk supply and collaboration. A8 expanded this to include direct sales, customization services, and a joint venture/licensing model for global IP expansion, targeting industrial and food service sectors.",
+      "traction": "A5 mentioned taste-testing and a 1-year production scale-up roadmap. A8 replaced the roadmap with specific partnerships with major food companies (Thai Union, Nestle, Givaudan) alongside expert taste testing, indicating more concrete industry engagement.",
+      "competition": "",
+      "team": "A5 listed team roles and technology origin. A8 added the team's combined experience of over 50 years in the plant-based industry and their overarching mission to change the food system.",
+      "financials_ask": "A5 provided specific financial projections for sales and net profit. A8 completely shifted to outlining a comprehensive fundraising strategy, including various funding sources (grants, equity, VC, impact investing, crowdfunding) and emphasizing continuous innovation and impact reporting, without specific financial figures."
+    },
+    "visual_change_summary": "The A8 deck increased its visual content with more charts/graphs (from 2 to 4) and diagrams/flows (from 2 to 3), and added more text box cards (from 8 to 12). However, it removed data tables (from 2 to 0) and reduced decorative photos (from 6 to 2) and infographics (from 2 to 1). The overall shift indicates a move towards more analytical visuals and structured text, resulting in a decrease in visual-heavy pages (17 to 15) and a significant increase in text-heavy pages (1 to 5).",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Complete overhaul of 'financials_ask' from specific projections to fundraising strategy",
+      "Removal of data tables while increasing charts/graphs"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:51.180Z"
+}

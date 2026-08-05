@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31680,
+  "deck": {
+    "key": "609406436f0dc1c6",
+    "cohort": "3",
+    "team_id": "54",
+    "team_name": "The KPI Plus",
+    "version": "A8",
+    "file_title": "A8_054_The KPI Plus_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_054_the_kpi_plus_102322_1s6ojywxjmsa0_fxhem44uecdz7ui1wvp.pdf",
+    "page_count": "10",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "The KPI Plus",
+    "version": "A8",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The KPI Plus offers digital marketing and revenue solutions to help hoteliers in Southeast Asia, particularly Thailand, recover from the Covid-19 pandemic. They address the problem of declining tourism and hotels struggling to attract direct bookings by providing performance-based marketing services at a fraction of the cost of hiring internal staff. The solution targets independent hotels and owners with varying needs for revenue, time, or cost reduction. The company projects significant annual revenue based on acquiring new accounts and aims to expand with a $30,000 investment. The team comprises eight members with expertise in hospitality and digital marketing, utilizing various technologies to deliver their services.",
+    "section_summaries": {
+      "problem": "Thailand's economy and tourism sector are in decline due to Covid-19, with hotel occupancy significantly below pre-pandemic levels. Hotels struggle to stimulate demand and compete effectively, while owners seek increased revenue, more time, or cost reductions. Despite high internet usage, most digital platforms are not Thai, creating a gap between consumers and content generators.",
+      "solution": "The KPI Plus provides digital marketing and advertising services to hotels, aiming to lower direct booking costs by over 50% and drive 50-200% business growth within 3-6 months. They boost OTA conversions without extra fees and use advanced hotel technology like Channel Managers and Revenue Management Systems to capture organic bookings, all for a fraction of the cost of hiring internal staff.",
+      "customer": "The KPI Plus serves three distinct customer profiles: independent hoteliers needing increased revenue as their primary income source, business owners seeking more time by outsourcing hotel management, and hobbyist hotel owners who want their hotels to be cost-neutral or generate passive income. Persona examples include a young hotel manager, a retired hotel owner, and a busy business woman.",
+      "market": "The service is addressable to all of Thailand, with a current concentration in the south, and potential expansion to other Southeast Asian countries like Vietnam, Indonesia, and Malaysia. Based on booking.com data, the Total Addressable Market (TAM) for 2-3-star independent hotels in four target provinces is estimated at $5,260,800 per year, with a package cost of $400 per month.",
+      "business_model": "The KPI Plus operates on a performance-based model, offering transparent KPIs and revenue forecasts without contract lock-ins or requiring hotel ownership changes. They charge monthly fees comparable to a base wage in Thailand, covering all marketing tasks. Their strategy involves direct social media advertising, client referrals, and outbound leads, driving organic growth.",
+      "traction": "Since its August 2021 launch, The KPI Plus has expanded beyond Thailand's southern provinces, achieving organic growth in monthly revenue and client referrals. A projection based on acquiring 5 new accounts per month at $400 each, with a 5% churn rate, estimates annual net earnings of $148,200, with revenue potentially doubling annually.",
+      "competition": "The KPI Plus faces both direct competitors like OYO Rooms, Zuzu Hospitality, and various Bangkok/Phuket-based hotel management companies, and indirect rivals offering different market segments or solutions such as Web Connect and Sojern. The KPI Plus differentiates itself through its focus on demand generation, yield maximization, and a performance-based model, resulting in churn rates under 5%.",
+      "team": "The team consists of eight members with backgrounds in hotels and digital marketing, including a Chief Executive Officer, Chief Marketing Officer, Chief Operation Officer, Chief Revenue Officer, and Chief Technology Officer. They are described as collaborative, passionate about hospitality, and innovative. They utilize a range of technologies for operations, including Hubspot CRM, Office 365, and various management systems.",
+      "financials_ask": "The company requires approximately $30,000 to expand within Thailand and into nearby countries, funding a six-month development strategy until the team breaks even. This investment will support hiring a Chief Revenue Officer, Growth Head, Media Buyer Specialist, and 3-5 Business Development Managers. The company initially borrowed $3000 from a bank and is exploring various funding platforms."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck includes four substantive photos: three customer persona photos (Mr. Boon, Mr. Bob, Ms. Bee) and one team photo. There is one data table presenting a 3-year revenue plan. Additionally, there are eight text box cards, comprising three customer persona cards and five team member cards with their roles. Pages with these visuals are considered visually heavy.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The text states 'eight people' for the team, while the team photo and associated cards visually identify five specific roles."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:46:43.318Z"
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "metric": "Mean absolute rubric-point change under each tested matched contrast",
+  "interpretation": "Observed sensitivity, not causal variance share; the experiment was not a fully crossed factorial design.",
+  "rubrics": [
+    "investor_readiness",
+    "evidence_traction",
+    "narrative_emotion",
+    "risk_execution",
+    "visual_deck_quality"
+  ],
+  "factors": [
+    {
+      "label": "Readable text removed",
+      "contrast": "Original input vs visuals without readable text",
+      "by_rubric": {
+        "investor_readiness": 16,
+        "evidence_traction": 18.94,
+        "narrative_emotion": 34.83,
+        "risk_execution": 13.17,
+        "visual_deck_quality": 14.28
+      },
+      "mean_absolute_rubric_change": 19.44
+    },
+    {
+      "label": "Risk tolerance",
+      "contrast": "Risk-averse vs risk-tolerant persona",
+      "by_rubric": {
+        "investor_readiness": 15.57,
+        "evidence_traction": 13.57,
+        "narrative_emotion": 17.14,
+        "risk_execution": 20.43,
+        "visual_deck_quality": 10.29
+      },
+      "mean_absolute_rubric_change": 15.4
+    },
+    {
+      "label": "Model selection",
+      "contrast": "All tested model pairs under matched conditions",
+      "by_rubric": {
+        "investor_readiness": 7.38,
+        "evidence_traction": 9.55,
+        "narrative_emotion": 7.42,
+        "risk_execution": 7.82,
+        "visual_deck_quality": 11.3
+      },
+      "mean_absolute_rubric_change": 8.69
+    },
+    {
+      "label": "Prompt formulation",
+      "contrast": "All five prompt pairs under matched conditions",
+      "by_rubric": {
+        "investor_readiness": 7.69,
+        "evidence_traction": 7.66,
+        "narrative_emotion": 7.56,
+        "risk_execution": 7.6,
+        "visual_deck_quality": 7.79
+      },
+      "mean_absolute_rubric_change": 7.66
+    },
+    {
+      "label": "Memory state",
+      "contrast": "Memory vs no memory after the first deck",
+      "by_rubric": {
+        "investor_readiness": 7.21,
+        "evidence_traction": 4.92,
+        "narrative_emotion": 5.08,
+        "risk_execution": 5.08,
+        "visual_deck_quality": 7.04
+      },
+      "mean_absolute_rubric_change": 5.87
+    },
+    {
+      "label": "Rubric scoring mode",
+      "contrast": "Joint vs separate rubric scoring",
+      "by_rubric": {
+        "investor_readiness": 3.67,
+        "evidence_traction": 5.83,
+        "narrative_emotion": 4.67,
+        "risk_execution": 4.33,
+        "visual_deck_quality": 10.67
+      },
+      "mean_absolute_rubric_change": 5.83
+    },
+    {
+      "label": "Judge type",
+      "contrast": "Expert, peer, and crowd pairs under matched conditions",
+      "by_rubric": {
+        "investor_readiness": 5.05,
+        "evidence_traction": 5.37,
+        "narrative_emotion": 4,
+        "risk_execution": 6.53,
+        "visual_deck_quality": 4.57
+      },
+      "mean_absolute_rubric_change": 5.1
+    }
+  ],
+  "qualitative_traces": [
+    {
+      "change": "Remove verified traction metrics",
+      "observed_evidence": "The remaining deck still states the funding ask and an older download claim, but removes the 100,000-download, 1,200-transactions-per-month, and active-user evidence.",
+      "score_response": "Evidence & traction -15.3; investor readiness -8.7; risk & execution -5.7; narrative -0.3.",
+      "interpretation": "The largest fall occurred in the criterion directly tied to the removed evidence, with logical spillover into readiness and execution risk."
+    },
+    {
+      "change": "Remove readable text from the deck",
+      "observed_evidence": "The evaluator reported blank or illegible pages and could no longer recover the problem, product, market, team, or current ask reliably.",
+      "score_response": "Overall score fell 22.5 points for GPT and 17.0 points for Claude.",
+      "interpretation": "The models use readable claims and numbers as primary evidence; visual sequencing alone does not reconstruct missing business content."
+    },
+    {
+      "change": "Change only risk tolerance",
+      "observed_evidence": "Both personas saw the same downloads, transactions, funding history, launch plan, and competitive risks.",
+      "score_response": "The risk-tolerant persona scored the seven decks 15.1 points higher on average.",
+      "interpretation": "The persona changed the threshold applied to uncertainty and upside, not the underlying deck facts."
+    }
+  ]
+}

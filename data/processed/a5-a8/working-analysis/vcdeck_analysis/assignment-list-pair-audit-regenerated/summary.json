@@ -1,0 +1,24 @@
+{
+  "roster_rows": 159,
+  "manifest_pdf_rows": 339,
+  "valid_pdf_rows": 338,
+  "invalid_pdf_rows": 1,
+  "ready_high_confidence_pairs": 154,
+  "not_ready_pairs": 5,
+  "readiness_counts": {
+    "invalid_pdf": 1,
+    "missing_or_unmatched": 2,
+    "needs_manual_match_review": 2,
+    "ready_high_confidence": 154
+  },
+  "a5_confidence_counts": {
+    "high": 155,
+    "medium": 2,
+    "unmatched": 2
+  },
+  "a8_confidence_counts": {
+    "high": 156,
+    "medium": 2,
+    "unmatched": 1
+  }
+}

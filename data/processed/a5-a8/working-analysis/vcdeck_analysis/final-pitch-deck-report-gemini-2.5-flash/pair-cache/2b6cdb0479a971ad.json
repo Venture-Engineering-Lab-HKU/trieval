@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 15453,
+  "pair_key": "2b6cdb0479a971ad",
+  "analysis": {
+    "overall_change_summary": "A8 represents a major evolution from A5, significantly increasing the depth and detail of the pitch. While the page count decreased from 14 to 10, the word count more than doubled from 1420 to 2900, indicating a much denser and more information-rich presentation per page. The deck transitioned from a foundational overview to a comprehensive, data-driven pitch, particularly by developing previously empty sections into detailed content. This shift suggests a move towards a more mature and investor-ready presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 broadly described issues with traditional booking and lack of technology. A8 provided more specific customer pain points (finding, booking, paying) and merchant challenges (managing, staff performance, acquiring new customers).",
+      "solution": "A5 outlined platform features and future AI development. A8 emphasized a 'one-stop marketplace' with integrated booking management, highlighting differentiation by combining SaaS with the marketplace from day one.",
+      "customer": "A5 used customer personas (Pim, Foam) and defined a beachhead market (small/medium clinics in Bangkok). A8 shifted to demographic targeting (age 20-45, internet banking familiarity, economic cities) and a clear need for a single platform.",
+      "market": "A5 stated a $5,000M market with a $10M SnapPink opportunity. A8 updated the total market value to $8 billion and provided more ambitious and specific targets for merchants (13,020) and users (900,000) by 2022, with corresponding revenue projections.",
+      "business_model": "A5 detailed a 35%/7% commission structure and $23/month SaaS. A8 revised the commission to 17-20% overall, introduced a broader subscription range (700-2,500 THB), and specified new (30%) vs. existing (4-5%) user commissions.",
+      "traction": "This section was empty in A5. A8 introduced significant traction data, including pre-seed and seed funding, 100,000 downloads, 1,200 transactions/month, 12,000-15,000 active users, and future growth targets.",
+      "competition": "This section was empty in A5. A8 identified a direct competitor (Gowabi) and clearly articulated SnapPink's differentiation through integrated marketplace and SaaS, aiming to be the first automated booking platform.",
+      "team": "A5 listed co-founders by role and general experience. A8 provided more specific industry experience for the co-founders, including roles like a beauty aesthetic business owner and a beauty brand sole-distributor.",
+      "financials_ask": "This section was empty in A5. A8 provided comprehensive financial details, including pre-seed and seed round specifics (amounts, shares, valuations), the current Pre-series A ask ($1M for 10%), and a projected exit valuation ($47 billion by 2026)."
+    },
+    "visual_change_summary": "A5 was visually rich, featuring 1 screenshot, 6 photos, 2 decorative photos, 4 diagrams, 1 infographic, and 2 text box cards, with 9 visual-heavy pages. A8 completely removed these illustrative visual elements, instead incorporating 3 data tables and 1 comparison matrix, resulting in 6 text-heavy pages. This represents a significant shift from illustrative visuals to structured, data-driven presentation.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant increase in word count despite fewer pages, indicating higher information density.",
+      "Complete overhaul of visual elements from illustrative to data-driven.",
+      "Substantial development of 'traction', 'competition', and 'financials_ask' sections from empty to detailed."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:44:29.139Z"
+}

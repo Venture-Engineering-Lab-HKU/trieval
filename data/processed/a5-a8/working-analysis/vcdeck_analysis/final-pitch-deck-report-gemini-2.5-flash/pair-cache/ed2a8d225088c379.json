@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 12730,
+  "pair_key": "ed2a8d225088c379",
+  "analysis": {
+    "overall_change_summary": "A8 expanded the deck from 21 to 26 pages, though the total word count slightly decreased from 1402 to 1304. The most significant addition in A8 is a dedicated \"financials_ask\" section, detailing funding requirements and allocation. The problem statement was refined to emphasize the high value of equipment and repair costs, while the solution added specific features like meter records and purchasing approvals. A8 also provided a global market context and explicitly named competitors, moving beyond general mentions in A5. The team section evolved from describing experience to listing specific members and their roles.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 expanded the problem description to include the extensive number of sites and units, the high value of equipment requiring maintenance, and the resulting damage and high repair costs from inefficient manual processes, which was less explicit in A5.",
+      "solution": "A8's solution description added \"electricity/water meter records\" and \"approval for purchasing equipment/spare parts\" to the list of features, providing more detail than A5.",
+      "customer": "",
+      "market": "A8 introduced a global context by mentioning the projected growth of the CMMS software market before detailing the specific Bangkok targets, which A5 focused on exclusively.",
+      "business_model": "",
+      "traction": "",
+      "competition": "A8 significantly enhanced this section by explicitly naming several competitors (IBM Maximo, Odoo, Facilio, Factorium, Cimco, Simmpro) and positioning Unizorn as a high-performance, medium-cost solution, whereas A5 only mentioned direct and indirect competitors without specific names.",
+      "team": "A8 provided a detailed list of specific team members and their roles (CEO, CFO, CTO, CMO, Engineering, PM), moving beyond A5's general description of team experience and partner logos.",
+      "financials_ask": "This section was newly introduced in A8, outlining a request for 5M THB for 10% equity and detailing the allocation of funds across marketing, technology, and team expansion."
+    },
+    "visual_change_summary": "A8 increased the total page count by 5, with a notable increase in photo_count (from 4 to 11) and text_box_card_count (from 7 to 11). A comparison_matrix_count of 1 was added in A8, which was absent in A5. Conversely, infographic_count decreased from 2 to 1. The deck became more visually heavy, with 3 additional visual-heavy pages, and also included 2 more text-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Word count decreased while page count and text-heavy pages increased, suggesting more concise text per page or more visual content with less descriptive text."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:50.242Z"
+}

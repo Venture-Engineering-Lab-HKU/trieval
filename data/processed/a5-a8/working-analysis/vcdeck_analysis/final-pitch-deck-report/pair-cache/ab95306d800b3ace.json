@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16965,
+  "pair_key": "ab95306d800b3ace",
+  "analysis": {
+    "overall_change_summary": "In the transition from A5 to A8, PRIMO's pitch deck decreased in length from 18 to 16 pages, but increased in word count from 850 to 1150 words. The most significant strategic shift is the complete removal of the traction section (which previously highlighted THB 20M+ in revenue and 180k+ merchants) in favor of adding a detailed financials and ask section focused on securing Corporate Venture Capital. Additionally, the customer section was restructured into a beachhead strategy categorizing early adopters versus early majority, and the market section removed all quantitative TAM/SAM/SOM metrics. The competition section also shifted from a single partnership highlight to a direct comparison with local and global competitors.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Remained highly similar, focusing on the lack of tools and coordination for data-driven marketing between malls and tenants.",
+      "solution": "Remained consistent, describing the three-part platform consisting of merchant tools, a centralized portal, and an advertisement portal.",
+      "customer": "Shifted from listing specific potential customers to categorizing Thai shopping malls into early adopters (e.g., Central, Siam Piwat) and expected early majority (e.g., Siam Future, Terminal 21).",
+      "market": "Removed all quantitative TAM/SAM/SOM metrics (previously totaling THB 450B/50B/5B) and expansion plans, focusing instead on the qualitative struggle of mall owners to find partnership platform tools.",
+      "business_model": "Remained consistent, detailing the dual revenue model of a one-time implementation fee and a monthly SaaS license fee.",
+      "traction": "Completely removed in A8; A5 had highlighted 2 corporate clients, 180k+ merchants, and over THB 20M in revenue.",
+      "competition": "Shifted from highlighting its role as a tech partner for 'The 1 Biz' to a direct comparison with competitors like Perx, Soho, Commarch, and Buzzbees.",
+      "team": "Remained nearly identical, with minor spelling and role description updates for the CEO and CMO.",
+      "financials_ask": "Newly added in A8, detailing past funding from SOSV and Infinity Technologies, and a current strategy to secure Corporate Venture Capital (CVC) for market access."
+    },
+    "visual_change_summary": "A8 introduced 3 data tables and increased infographics from 2 to 3, while completely removing the single chart/graph from A5. Screenshots decreased from 7 to 6, photos decreased from 7 to 4, and diagram flows decreased from 2 to 1. Visual-heavy pages dropped significantly from 12 in A5 to 5 in A8, reflecting a shift toward more text-dense layouts.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Traction section completely removed in A8",
+      "Financials/ask section newly added in A8",
+      "All quantitative market size metrics (TAM/SAM/SOM) removed in A8",
+      "CEO last name spelling changed from Sirasontorn to Sirasoontorn"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:35.735Z"
+}

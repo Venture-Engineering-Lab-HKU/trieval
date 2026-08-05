@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17594,
+  "pair_key": "5f6ddbfe3c53f18c",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a substantial expansion from A5, increasing from 16 to 25 pages and more than doubling in word count (1545 to 3465). While both decks maintain the core problem of trust and information gaps in elderly product e-commerce and the solution of caregiver consultations, A8 provides significantly more detail and specificity. Key shifts include a more refined solution description, a detailed short-term Go-to-Market strategy replacing general long-term traction projections, and a comprehensive breakdown of funding secured and sought, including equity offered. The revenue projections also evolved from a year-one target to a year-three GMV projection.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the problem statement by specifying \"lack trusted reviews and information\" instead of \"insufficient knowledge\" and \"inconvenient purchases\" instead of \"reliance on medical supply stores,\" maintaining the core issue.",
+      "solution": "A8 enhances the solution by specifying \"licensed professional elderly caregivers who are real product users\" for consultations and \"trusted, licensed brands\" for products, adding credibility and detail.",
+      "customer": "Minor wording adjustments were made; \"seeking health improvement products\" became \"health-conscious\" for elderly customers, but the core customer personas remained consistent.",
+      "market": "A8 removes the broader market CAGR but adds a specific GMV projection of $120M by the third year, alongside the existing $480M beachhead and 5% initial market share goal, clarifying growth strategy.",
+      "business_model": "A8 simplifies the description by removing explicit mentions of channels but clarifies the 15% gross margin split between OLDK (5%) and professional caregivers (10%), maintaining the core revenue model.",
+      "traction": "A8 significantly shifts from general long-term market share and revenue projections to a detailed, short-term (3-month) Go-to-Market plan with specific metrics like targeted GMV (THB 9.45M), web visitors, orders, and average basket size.",
+      "competition": "A8 refines the competitive differentiation by emphasizing the lack of \"trusted real-user information\" among competitors and highlighting OLDK's \"certified caregiver experts who are real product users\" as a key advantage.",
+      "team": "A8 adds \"Co-founder\" titles for the CEO and CMO and provides slightly more specific details regarding each team member's relevant experience.",
+      "financials_ask": "A8 introduces a comprehensive fundraising strategy, detailing prior funding from co-founders, an incubator, TED Fund, and brand partners, and explicitly states the amount sought from angel investors (THB 5M) for a 5% equity share, a major expansion from A5's revenue projections."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content, featuring more than double the data tables (4 to 10), screenshots (4 to 17), and photos (10 to 22). There were also increases in comparison matrices, charts, diagrams, and text box cards. Despite this substantial increase in individual visual elements, the number of visual-heavy pages decreased from 12 to 8, and text-heavy pages decreased from 3 to 1, suggesting a more integrated presentation of text and visuals across more pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant shift from general projections to detailed Go-to-Market plan and comprehensive funding ask.",
+      "Increased visual elements but decreased 'visual-heavy' page count suggests a more balanced integration of text and visuals."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:37.241Z"
+}

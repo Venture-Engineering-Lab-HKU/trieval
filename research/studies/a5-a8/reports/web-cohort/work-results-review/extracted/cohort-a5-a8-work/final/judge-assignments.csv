@@ -1,0 +1,235 @@
+team_name,team_key,version,judge_slot,judge_id,judge_name,judge_role,assignment_seed,workload_before_assignment,selection_key,a5_a8_overlap_check
+Davoy Tech,davoytech,A5,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.07525287316507373,pass
+Davoy Tech,davoytech,A5,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.02166132509635511,pass
+Davoy Tech,davoytech,A5,C,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.10201769348088077,pass
+Davoy Tech,davoytech,A8,A,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.09112453942741065,pass
+Davoy Tech,davoytech,A8,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.2080301729353095,pass
+Davoy Tech,davoytech,A8,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.1911764543525392,pass
+DC Globe,dcglobe,A5,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.3342153050929442,pass
+DC Globe,dcglobe,A5,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.025157812210652948,pass
+DC Globe,dcglobe,A5,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.26463127478604265,pass
+DC Globe,dcglobe,A8,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.06770776815482468,pass
+DC Globe,dcglobe,A8,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.49119039750668697,pass
+DC Globe,dcglobe,A8,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,1.619292663172335,pass
+DeepInvest,deepinvest,A5,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.18348414149326256,pass
+DeepInvest,deepinvest,A5,B,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,0,0.20835246956588585,pass
+DeepInvest,deepinvest,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.6379386432115203,pass
+DeepInvest,deepinvest,A8,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,1.270901414812312,pass
+DeepInvest,deepinvest,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.004997608774462916,pass
+DeepInvest,deepinvest,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.14940588445839673,pass
+Design XP,designxp,A5,A,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.08271858383050967,pass
+Design XP,designxp,A5,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,1.0409553781489247,pass
+Design XP,designxp,A5,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.27690045996881346,pass
+Design XP,designxp,A8,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.22365140670410763,pass
+Design XP,designxp,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.35732419355345235,pass
+Design XP,designxp,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,1.1296852625848248,pass
+Edsy,edsy,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,1,0.08386344322160316,pass
+Edsy,edsy,A5,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,1.2395521071266282,pass
+Edsy,edsy,A5,C,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.10927649625926023,pass
+Edsy,edsy,A8,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.27434086357408827,pass
+Edsy,edsy,A8,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.215026408084792,pass
+Edsy,edsy,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.2889586261149609,pass
+Envichain,envichain,A5,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,0.012327912900848526,pass
+Envichain,envichain,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,1.5863567425695015,pass
+Envichain,envichain,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.37346351130256816,pass
+Envichain,envichain,A8,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.6468664152068698,pass
+Envichain,envichain,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,1.552819179292625,pass
+Envichain,envichain,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.7774621773177941,pass
+Goconnext,goconnext,A5,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.04075783533774083,pass
+Goconnext,goconnext,A5,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.10388693254494713,pass
+Goconnext,goconnext,A5,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,2,0.8998571726895647,pass
+Goconnext,goconnext,A8,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,4.707314604834927,pass
+Goconnext,goconnext,A8,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,1.0371004104068187,pass
+Goconnext,goconnext,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,1.0437027209605598,pass
+GSF Robotics & AI,gsfroboticsai,A5,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.12644336216448385,pass
+GSF Robotics & AI,gsfroboticsai,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.9608018687697213,pass
+GSF Robotics & AI,gsfroboticsai,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.22995367301145678,pass
+GSF Robotics & AI,gsfroboticsai,A8,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,2.9933318078321576,pass
+GSF Robotics & AI,gsfroboticsai,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,0.17045988453811195,pass
+GSF Robotics & AI,gsfroboticsai,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.20425131436635632,pass
+Hangles,hangles,A5,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.12705424434287088,pass
+Hangles,hangles,A5,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,1.5918819521071002,pass
+Hangles,hangles,A5,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.1086175888952245,pass
+Hangles,hangles,A8,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,1.1641813518551989,pass
+Hangles,hangles,A8,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,3,0.27781065178771147,pass
+Hangles,hangles,A8,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,1.4310323962700036,pass
+HIGHSKILL,highskill,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,1.8467138734868296,pass
+HIGHSKILL,highskill,A5,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.04948015183246778,pass
+HIGHSKILL,highskill,A5,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,0.1470547794932958,pass
+HIGHSKILL,highskill,A8,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,0.4865793751709053,pass
+HIGHSKILL,highskill,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,0.4961985699067326,pass
+HIGHSKILL,highskill,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,0.9028038140304603,pass
+JaitaladCoLtd,jaitaladcoltd,A5,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.09018758055665282,pass
+JaitaladCoLtd,jaitaladcoltd,A5,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,1.826890513986074,pass
+JaitaladCoLtd,jaitaladcoltd,A5,C,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.8590964144052543,pass
+JaitaladCoLtd,jaitaladcoltd,A8,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.9849064598676275,pass
+JaitaladCoLtd,jaitaladcoltd,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,1.547912372423323,pass
+JaitaladCoLtd,jaitaladcoltd,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.603728469828912,pass
+Kaspy,kaspy,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,1.480571041260761,pass
+Kaspy,kaspy,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,0.8076759586223586,pass
+Kaspy,kaspy,A5,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,1.3519537615904915,pass
+Kaspy,kaspy,A8,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.2186923273973576,pass
+Kaspy,kaspy,A8,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,4,3.0558222461325566,pass
+Kaspy,kaspy,A8,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,2.135563154689615,pass
+Keenary,keenary,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,3.3013042159269923,pass
+Keenary,keenary,A5,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,0.114958662494637,pass
+Keenary,keenary,A5,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,5,0.2948019352205487,pass
+Keenary,keenary,A8,A,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,1.827021733156476,pass
+Keenary,keenary,A8,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,4.694809150001016,pass
+Keenary,keenary,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,3.073837001673952,pass
+Lenkila,lenkila,A5,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,0.4978912794264903,pass
+Lenkila,lenkila,A5,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,0.434601979134035,pass
+Lenkila,lenkila,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.6967467544286708,pass
+Lenkila,lenkila,A8,A,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,0.26434942432026065,pass
+Lenkila,lenkila,A8,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.1815026882734588,pass
+Lenkila,lenkila,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,4.5083896112794,pass
+Lukthamdai,lukthamdai,A5,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,2.402696839809875,pass
+Lukthamdai,lukthamdai,A5,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,6,1.0142805616904078,pass
+Lukthamdai,lukthamdai,A5,C,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,3.2037403367483286,pass
+Lukthamdai,lukthamdai,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,0.3931699885465917,pass
+Lukthamdai,lukthamdai,A8,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,2.7594653181827598,pass
+Lukthamdai,lukthamdai,A8,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,1.1703364804588197,pass
+LUMOS,lumos,A5,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,1.2323250619705781,pass
+LUMOS,lumos,A5,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,7,0.43258866351972164,pass
+LUMOS,lumos,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,0.9466621761540501,pass
+LUMOS,lumos,A8,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,0.4437572462556449,pass
+LUMOS,lumos,A8,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,10.54812680433058,pass
+LUMOS,lumos,A8,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,1.679861409900472,pass
+Mammon,mammon,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,2.354479595059055,pass
+Mammon,mammon,A5,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,0.194747335035842,pass
+Mammon,mammon,A5,C,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,0.8035815606873017,pass
+Mammon,mammon,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,0.44497017013954715,pass
+Mammon,mammon,A8,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,0.9541258028721985,pass
+Mammon,mammon,A8,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,2.908816830469184,pass
+MarvelousStudio,marvelousstudio,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,1.3509795716503106,pass
+MarvelousStudio,marvelousstudio,A5,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,8,2.2762989407765395,pass
+MarvelousStudio,marvelousstudio,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,5.338986900962267,pass
+MarvelousStudio,marvelousstudio,A8,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,2.988695465848152,pass
+MarvelousStudio,marvelousstudio,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,7.312941002918811,pass
+MarvelousStudio,marvelousstudio,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,2.7668573273984247,pass
+Myclass.me,myclassme,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,0.19852704857299003,pass
+Myclass.me,myclassme,A5,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,1.0466723192629754,pass
+Myclass.me,myclassme,A5,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,1.1071601031757752,pass
+Myclass.me,myclassme,A8,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,3.9360306336245925,pass
+Myclass.me,myclassme,A8,B,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,2.946557300595896,pass
+Myclass.me,myclassme,A8,C,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,2.3269410535034147,pass
+Nabsolute,nabsolute,A5,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,2.7185609929175603,pass
+Nabsolute,nabsolute,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,3.900878545442063,pass
+Nabsolute,nabsolute,A5,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,0.4027810790582632,pass
+Nabsolute,nabsolute,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,4.285672118663889,pass
+Nabsolute,nabsolute,A8,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,9,0.25965915363381425,pass
+Nabsolute,nabsolute,A8,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,1.0585295225144726,pass
+Nith,nith,A5,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,10,4.346250313023012,pass
+Nith,nith,A5,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,0.935472120684114,pass
+Nith,nith,A5,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,3.3852299600914244,pass
+Nith,nith,A8,A,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,3.9263316389138465,pass
+Nith,nith,A8,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,2.0107475577410976,pass
+Nith,nith,A8,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,0.9615115780915424,pass
+Painted mind,paintedmind,A5,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,1.0000143327201136,pass
+Painted mind,paintedmind,A5,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,1.7691376152758014,pass
+Painted mind,paintedmind,A5,C,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,1.7645117743124548,pass
+Painted mind,paintedmind,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,0.9449913771128825,pass
+Painted mind,paintedmind,A8,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,2.14693396350311,pass
+Painted mind,paintedmind,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,11,0.7152485200777541,pass
+PlanIT,planit,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,0.7299819284346897,pass
+PlanIT,planit,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,1.511255714746932,pass
+PlanIT,planit,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,1.125607496454916,pass
+PlanIT,planit,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,2.477048371755027,pass
+PlanIT,planit,A8,B,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,1.091085203012896,pass
+PlanIT,planit,A8,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,8.22006814019898,pass
+PRIMO,primo,A5,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,1.4801672797430743,pass
+PRIMO,primo,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,4.094835002291808,pass
+PRIMO,primo,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,2.22664710511867,pass
+PRIMO,primo,A8,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,0.6261422027699507,pass
+PRIMO,primo,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,2.46240869991588,pass
+PRIMO,primo,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,12,0.24143440863613194,pass
+PUKA,puka,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.2722819180608837,pass
+PUKA,puka,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,0.786740632202394,pass
+PUKA,puka,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,0.645625669131919,pass
+PUKA,puka,A8,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,6.816373944617781,pass
+PUKA,puka,A8,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,2.182868146236394,pass
+PUKA,puka,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,8.794874137288998,pass
+Q-Chang,qchang,A5,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,0.4442635334484543,pass
+Q-Chang,qchang,A5,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,0.9532432573227169,pass
+Q-Chang,qchang,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.7173438052669628,pass
+Q-Chang,qchang,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,3.9156775713901677,pass
+Q-Chang,qchang,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,13,0.6204238083558191,pass
+Q-Chang,qchang,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.4415663828711852,pass
+SnapPink,snappink,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,0.14527616324385859,pass
+SnapPink,snappink,A5,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,0.272699535705813,pass
+SnapPink,snappink,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.7978238761627271,pass
+SnapPink,snappink,A8,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.4940893306532937,pass
+SnapPink,snappink,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,1.1515849035735801,pass
+SnapPink,snappink,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,1.7029472009954427,pass
+STUDATA,studata,A5,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,3.107616380370086,pass
+STUDATA,studata,A5,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,2.957557549020477,pass
+STUDATA,studata,A5,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,14,5.146682864981082,pass
+STUDATA,studata,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,10.313228222300493,pass
+STUDATA,studata,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,6.243673924855568,pass
+STUDATA,studata,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,1.1515234977363384,pass
+Studie,studie,A5,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,0.7597231244328242,pass
+Studie,studie,A5,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,1.1879460711603609,pass
+Studie,studie,A5,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,1.7650293455832247,pass
+Studie,studie,A8,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,2.5780147015946557,pass
+Studie,studie,A8,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,15,0.9793320365151117,pass
+Studie,studie,A8,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.9283708249190591,pass
+Thailand Freelance,thailandfreelance,A5,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.21797080361239912,pass
+Thailand Freelance,thailandfreelance,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.29869116867804,pass
+Thailand Freelance,thailandfreelance,A5,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,1.5214133873219888,pass
+Thailand Freelance,thailandfreelance,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,6.768121397747168,pass
+Thailand Freelance,thailandfreelance,A8,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,0.261720405653174,pass
+Thailand Freelance,thailandfreelance,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,4.112007900462597,pass
+THE WISE EDUCATION,thewiseeducation,A5,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.32663729548296794,pass
+THE WISE EDUCATION,thewiseeducation,A5,B,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,2.2269718409484827,pass
+THE WISE EDUCATION,thewiseeducation,A5,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,0.4117685575706842,pass
+THE WISE EDUCATION,thewiseeducation,A8,A,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,0.02404253496545154,pass
+THE WISE EDUCATION,thewiseeducation,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,4.305388814256639,pass
+THE WISE EDUCATION,thewiseeducation,A8,C,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,4.148851597944228,pass
+TheOmelet,theomelet,A5,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,1.658651190340103,pass
+TheOmelet,theomelet,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,7.60042961461045,pass
+TheOmelet,theomelet,A5,C,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,0.8461388891909845,pass
+TheOmelet,theomelet,A8,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,16,0.5558372273907696,pass
+TheOmelet,theomelet,A8,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,7.450510236554268,pass
+TheOmelet,theomelet,A8,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.45996657485070447,pass
+TidTor Platform,tidtorplatform,A5,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,0.6904713625819274,pass
+TidTor Platform,tidtorplatform,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,0.5434099292146981,pass
+TidTor Platform,tidtorplatform,A5,C,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,0.44704561723354946,pass
+TidTor Platform,tidtorplatform,A8,A,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,14.945649162701805,pass
+TidTor Platform,tidtorplatform,A8,B,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,1.8823089878689827,pass
+TidTor Platform,tidtorplatform,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,9.496503104175694,pass
+Tistek,tistek,A5,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,4.858193415229008,pass
+Tistek,tistek,A5,B,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,17,0.5053615358354966,pass
+Tistek,tistek,A5,C,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,1.2571410738554871,pass
+Tistek,tistek,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,3.5864373148548125,pass
+Tistek,tistek,A8,B,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,3.157459324868537,pass
+Tistek,tistek,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,0.5272364175873014,pass
+WangDataMarket,wangdatamarket,A5,A,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,0.16616392686319081,pass
+WangDataMarket,wangdatamarket,A5,B,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,1.8130118316020785,pass
+WangDataMarket,wangdatamarket,A5,C,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,4.533945233826068,pass
+WangDataMarket,wangdatamarket,A8,A,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,18,4.559757089625713,pass
+WangDataMarket,wangdatamarket,A8,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,3.988012488302893,pass
+WangDataMarket,wangdatamarket,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,3.792112897603318,pass
+Wellfine Tech,wellfinetech,A5,A,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,1.178406830391699,pass
+Wellfine Tech,wellfinetech,A5,B,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,5.922819433252786,pass
+Wellfine Tech,wellfinetech,A5,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,19,3.0511246889327874,pass
+Wellfine Tech,wellfinetech,A8,A,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,8.838818141300774,pass
+Wellfine Tech,wellfinetech,A8,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,4.207200779542106,pass
+Wellfine Tech,wellfinetech,A8,C,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,1.9828768800856293,pass
+Whaleness application,whalenessapplication,A5,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,3.291972896124868,pass
+Whaleness application,whalenessapplication,A5,B,J110,Lina,Data & Metrics Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,3.6607049247611605,pass
+Whaleness application,whalenessapplication,A5,C,J106,Nora,Product-Led Growth Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,2.8696563010036993,pass
+Whaleness application,whalenessapplication,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,23,1.4392079589284816,pass
+Whaleness application,whalenessapplication,A8,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,2.56618980164399,pass
+Whaleness application,whalenessapplication,A8,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,1.6555890061177654,pass
+Yhudee,yhudee,A5,A,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,2.7574905227353366,pass
+Yhudee,yhudee,A5,B,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,0.4701899612352992,pass
+Yhudee,yhudee,A5,C,J104,Elena,Design Story Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,21,4.820746004098678,pass
+Yhudee,yhudee,A8,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,24,3.6653649736598815,pass
+Yhudee,yhudee,A8,B,J107,Isaac,Enterprise Sales Operator,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,23,4.048940131182755,pass
+Yhudee,yhudee,A8,C,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,23,1.1713549161946804,pass
+YooHoo,yoohoo,A5,A,J105,Marcus,Market Adoption Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,25,0.6337212884724728,pass
+YooHoo,yoohoo,A5,B,J103,Priya,Technical Diligence Partner,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,22,13.608486401058023,pass
+YooHoo,yoohoo,A5,C,J101,Maya,Early-Stage Vision Investor,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,20,2.521206896496595,pass
+YooHoo,yoohoo,A8,A,J109,Omar,Founder Resilience Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,23,1.1759653050339398,pass
+YooHoo,yoohoo,A8,B,J108,Sofia,Impact & Mission Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,24,5.772449404127518,pass
+YooHoo,yoohoo,A8,C,J102,Daniel,Financial Risk Reviewer,COHORT1-A5A8-WORK-TERRA-MEDIUM-V1,23,1.7004801231917384,pass

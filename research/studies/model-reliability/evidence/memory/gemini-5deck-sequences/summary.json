@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "model": "gemini-3.5-flash",
+  "condition_count": 60,
+  "successful_count": 59,
+  "failure_count": 1,
+  "total_attempts": 70,
+  "by_memory_mode": {
+    "no_memory": {
+      "completed_conditions": 30,
+      "mean_overall_score": 50.6,
+      "min_overall_score": 36,
+      "max_overall_score": 62,
+      "cost_usd": 0.209559
+    },
+    "memory": {
+      "completed_conditions": 29,
+      "mean_overall_score": 51,
+      "min_overall_score": 33,
+      "max_overall_score": 71.4,
+      "cost_usd": 0.207962
+    }
+  }
+}

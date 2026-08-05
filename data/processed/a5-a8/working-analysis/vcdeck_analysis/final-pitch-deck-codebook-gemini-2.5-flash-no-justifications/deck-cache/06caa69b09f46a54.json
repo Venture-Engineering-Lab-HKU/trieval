@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 33396,
+  "deck": {
+    "key": "06caa69b09f46a54",
+    "cohort": "3",
+    "team_id": "3",
+    "team_name": "BeautyBestFriends",
+    "version": "A8",
+    "file_title": "A8_003_BeautyBestFriends_102822.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_003_beautybestfriends_102822_15mzk_b-1qcex-9l1bje8apic-x28v64v.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "BeautyBestFriends",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "BeautyBestFriends is a beauty community platform addressing the lack of reliable, non-advertisement reviews for aesthetic and plastic surgery in Thailand. The platform aims to provide transparent information, real user experiences, and a star-ranking system for over 1,000 clinics and hospitals. It targets beauty seekers and clinics, offering solutions to pain points like misleading advertisements and lack of side-effect information. The business model involves connecting beauty lovers to clinics, providing reliable information, and allowing users to earn commissions for reviews. The go-to-market strategy leverages existing Facebook groups with 280,000 members and collaborations with clinics.",
+    "section_summaries": {
+      "problem": "The problem highlights that most beauty/surgery information online is advertisement, making it difficult to find real reviews and information on side effects. This lack of transparency makes informed decisions challenging for those considering aesthetic procedures.",
+      "solution": "The solution is a platform where beauty lovers can discover, share experiences, and earn money. It provides reliable information on aesthetic and surgery services, lists possible side effects, ensures clinics use FDA-approved products, and offers non-advertisement reviews.",
+      "customer": "The target customers are 'Beauty seekers/Beauty lovers' looking for reliable information and 'beauty clinics' seeking transparent promotion. The platform aims to serve individuals making decisions about beauty enhancements and clinics wanting to showcase quality services.",
+      "market": "Thailand's beauty aesthetic and plastic surgery market is valued at USD 2 billion, ranking 10th globally with a 10% annual growth rate. The platform aims to capture this market by offering a unique value proposition of real experiences over discount deals, differentiating from competitors.",
+      "business_model": "The business model connects aspiring beauty seekers with beauty aesthetic & surgery clinics. Seekers read reviews and comments, then book services. The platform receives sponsorship from Beauty Award Institutes and Beauty Advocators, consolidates information, and earns commission from bookings.",
+      "traction": "The go-to-market strategy involves promoting the platform to 280,000 members in existing private Facebook groups and collaborating with clinics for sponsorships. The expected goal is 600 new organic users per day (18,000 per month) after launch.",
+      "competition": "Competitors primarily focus on selling discount deals. BeautyBestFriends differentiates itself by providing informative, real user experiences and reviews, positioning itself as a source of reliable information rather than a commercial deal platform.",
+      "team": "The team consists of (Oilli) Piyapa Poosuwan as CMO with a background in digital marketing and entrepreneurship, (Fang) Suparat Ngamrattanagul as CEO/CFO with expertise in beauty and investment banking, and (Pond) Pongsakorn Supapanwadee as CTO with a background in business computer and programming.",
+      "financials_ask": "The fundraising strategy outlines a three-step approach: bootstrapping with personal savings, joining an accelerator program for funding and training, and finally seeking Angel investor or Venture Capital for business expansion."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 6,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck includes photos illustrating the pain points of surgery gone wrong and side effects. A key visual is the business model flow diagram, showing interactions between seekers, clinics, and the platform. A competitive landscape matrix positions the startup against competitors. The solution page uses three distinct text box cards with icons to highlight key features. The team page features professional headshots of the three core members.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Icons representing entities in the business model diagram were counted as part of the diagram, not as separate photos. The title page logo and fundraising road graphic are counted as decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:03:46.497Z"
+}

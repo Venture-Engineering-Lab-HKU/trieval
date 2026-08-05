@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 10933,
+  "pair_key": "29c82c120f29c3a3",
+  "analysis": {
+    "overall_change_summary": "A5 was a comprehensive 17-page pitch deck for 'Carbon Garden,' detailing the problem, solution, market, and team, with a total of 1454 words. In stark contrast, A8 is a single-page administrative email from Nathawee Pong-ajarn of Planet C, with only 175 words. The email informs recipients about a re-submission of assignment 8 due to an incorrect link and missing summary/detail slides in the original submission. The content shifted entirely from a business pitch to an administrative communication, indicating a complete absence of the pitch deck content in A8.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "A5 detailed the challenges small garden owners face in accessing carbon credit markets; A8 contained no problem statement.",
+      "solution": "A5 presented Carbon Garden as an Airbnb-like marketplace with Lidar technology and profit-sharing; A8 contained no solution description.",
+      "customer": "A5 identified Garden Owners, Project Developers, and Carbon Credit Buyers as target customers; A8 contained no customer segment information.",
+      "market": "A5 described the growing global and Thai carbon credit market, especially in fruit orchards; A8 contained no market analysis.",
+      "business_model": "A5 outlined revenue from transaction fees, subscriptions, consulting, and profit-sharing; A8 contained no business model details.",
+      "traction": "A5 detailed a sales strategy and a 3-year projection for expansion; A8 contained no traction information.",
+      "competition": "",
+      "team": "A5 introduced the team members and their expertise, including partnerships; A8 contained no team details.",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "A5 was visually rich, featuring 2 charts/graphs, 7 photos, 2 decorative photos, 2 diagrams/flows, 3 infographics, and 6 text box cards, with 9 visual-heavy pages. A8 contained no visual elements whatsoever, having zero counts across all categories and no visual-heavy pages.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 is an administrative email regarding re-submission, not a pitch deck.",
+      "All pitch deck content sections are empty in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:44.273Z"
+}

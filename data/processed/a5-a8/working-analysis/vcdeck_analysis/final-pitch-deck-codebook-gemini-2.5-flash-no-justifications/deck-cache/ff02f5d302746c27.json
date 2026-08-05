@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41540,
+  "deck": {
+    "key": "ff02f5d302746c27",
+    "cohort": "3",
+    "team_id": "58",
+    "team_name": "Wolf Spirit",
+    "version": "A8",
+    "file_title": "A8_058_Wofl Spirit_23102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_058_wofl_spirit_23102022_1llnxesaqpcpkx9tusvhgfpwpr5jj0owb.pdf",
+    "page_count": "37",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MYMooBan",
+    "version": "A8",
+    "page_count_observed": 37,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MYMooBan offers a digital operations platform for community management, targeting security guard companies, property developers, and property management. It addresses pain points like analog processes, paper-heavy work, and lack of data analytics by transforming operations to digital, paperless, and cloud-based systems. The platform provides solutions for access control, emergency response, asset monitoring, parcel management, billing, and maintenance, aiming to create a \"Digital Lifestyle\" for residents. MYMooBan has achieved significant traction with over 800 communities and plans for fundraising to expand its data-enabled business, focusing on empowering various community members, including the disabled, with digital job opportunities.",
+    "section_summaries": {
+      "problem": "Communities face pain points such as analog security processes, extensive paper documentation, lack of traceable data and analytics, manpower redundancy, wasted time, process inefficiency, and communication breakdowns.",
+      "solution": "MYMooBan provides an interactive and responsive digital operations platform for community management, transforming analog processes to digital, paper to paperless, and manual records to digital dashboards. It offers modules for access control, emergency, asset monitoring, parcel, billing, news, and maintenance, creating a \"Digital Lifestyle\" for residents.",
+      "customer": "The primary target customers are Security Guard Companies, Property Developers, and Property Management companies. The platform also serves residents, tenants, and community committees.",
+      "market": "MYMooBan targets a significant market size in Thailand, including 4000 security guard companies (80MB/year), 100,000 sites for digital tools (THB500MB/month), and a VR/real estate market (THB700MB/year). The long-term vision is to serve 20K residential communities, 6KK house units, 12KK families, and their associated needs.",
+      "business_model": "The revenue model is primarily SAAS (Software as a Service) and PAAS (Platform as a Service), with recurring monthly/yearly fees for various digital tools like Guard Panel, Guard Talk, PMOC Tech Talk, and MyHomeVR solutions.",
+      "traction": "After 3 years, MYMooBan has achieved over 800 communities, deploying 30-50 sites per month. They are ISO certified (ISO/IEC 29110-4-1:2018) and are members of several industry associations, demonstrating credibility and market acceptance. Customer testimonials and marketing efforts via YouTube and online seminars are also highlighted.",
+      "competition": "MYMooBan positions itself as providing the \"Best Market Fit Security Solution,\" comparing its comprehensive module offerings (Sales, Tenancy, Asset, Operations, Security, Facilities, Accounting, Smart Home, S2B/S2C Market Place) against 12 other competitors, showing a strong advantage in feature completeness.",
+      "team": "The team consists of Mr. Henry Ong (CEO, Ex Huawei, Ex Skyworth), Mr. Kanok Thongsonghor (CSO), Mr. Tanakorn (Business Development Manager), Mr. Noppakrit (Project Manager), Ms. Ramida (Marketing Manager), and Ms. Parichat (Experiences Manager), emphasizing their \"Passions, Enthusiasm, Determinations.\"",
+      "financials_ask": "MYMooBan is seeking fund-raising starting from 2023, with projected revenue growing from 0.97MB in 2019 to 750MB in 2024, and profit increasing from -3.73MB to 150MB in the same period. They have signed MOUs with CVCs and plan to use funds to expand their data-enabled business, including MyMooBan Wallet, Rewards, DAAS P2.0, and ASEAN expansion. The ask is framed as an investment to create an Academy of Reskill & Upskill and job opportunities."
+    },
+    "totals": {
+      "data_table_count": 10,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 5,
+      "screenshot_count": 55,
+      "photo_count": 63,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 37,
+      "visual_heavy_page_count": 29,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product/app screenshots demonstrating the platform's UI and features. It includes many photos of security guards, technicians, team members, and customer sites, providing strong visual evidence of operations and traction. Several data tables present market size, revenue projections, and competitor comparisons. The deck also uses diagrams, a timeline, and an infographic to explain the solution flow, fundraising journey, and market scope.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Duplicate tables and screenshots appearing on different pages are counted as separate instances. Photo counts are based on distinct photo groups or individuals."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:35.979Z"
+}

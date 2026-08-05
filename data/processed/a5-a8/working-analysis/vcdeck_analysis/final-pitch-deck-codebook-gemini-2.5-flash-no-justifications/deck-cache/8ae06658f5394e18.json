@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27832,
+  "deck": {
+    "key": "8ae06658f5394e18",
+    "cohort": "4",
+    "team_id": "37",
+    "team_name": "PairCare",
+    "version": "A5",
+    "file_title": "A5_037_PairCare_100823 (Pitch deck).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_037_paircare_100823_pitch_deck_1j1blramw7nulpvzbzgp8r2d7tho20voa.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "PairCare",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "PairCare addresses the challenge of finding trustworthy caregivers and matching caregivers with suitable jobs. The platform, implemented as a Line Chatbot for accessibility, connects care seekers with qualified caregivers for elderly care. It offers value propositions like ease, accessibility, and trustworthiness for seekers, and job opportunities, quality control, and precise matchmaking for givers. The business model includes a matching fee for care seekers and a platform fee for caregivers, with additional services available. Financial projections indicate a break-even point in 27 months, supported by a detailed marketing strategy and a five-member team with diverse expertise.",
+    "section_summaries": {
+      "problem": "Care seekers struggle to find trustworthy caregivers, while many caregivers find it tough to secure jobs matching their skills. This problem was validated through interviews with 50 care seekers and 30 caregivers.",
+      "solution": "PairCare is a pioneer platform connecting people with trustworthy caregivers for elderly care. It leverages a Line Chatbot for ease of use and accessibility, offering value propositions such as easy & fast, accessible, and trustworthy services for care seekers, and job opportunities, quality control, and precise matchmaking for care givers.",
+      "customer": "The customer persona, Miss Paweena, is a 35-year-old Marketing Manager in Bangkok, who is the primary caregiver for her chronically ill mother. Her pain points include finding trustworthy and skilled nurses, balancing work with care, and concerns about her mother's safety. Her needs are access to skilled nursing care, a reliable platform, and peace of mind.",
+      "market": "For care seekers, the Total Addressable Market (TAM) in Thailand is 65 million people (2022), the Serviceable Available Market (SAM) for seniors is 9.5 million (2022), and the Serviceable Obtainable Market (SOM) for high-purchasing-power seniors is 360,000 (2022). For care givers, the TAM (Healthcare Professionals) is 210,226 (2020), SAM (Nurse, Nurse aid, Care giver) is 180,000 (2020), and SOM (who do home service) is 90,000 (2020).",
+      "business_model": "Care Seekers pay a 4,000 THB one-time matching fee, with optional extra services (Progression Note, Online Consulting, Onsite visit) ranging from 500-1000 THB/month. Care Givers pay a 500 THB/month platform fee.",
+      "traction": "Problem validation was conducted through interviews. Marketing campaigns for care seekers include offline workshops, referral programs, customer reviews, social media ads, and medical influencers. For care givers, campaigns involve offline outreach, cooperation with Nurse Aid schools, referral programs, and social media ads. Financial projections show a break-even point in 27 months.",
+      "competition": "PairCare competes with at least four other services in Thailand. PairCare emphasizes professional service (72 hours training), high accessibility, and quick matching. Matching fees among competitors range from 3,000 to 5,000 THB, with PairCare's fee set at 4,000 THB.",
+      "team": "The PairCare Hunting Team consists of five members: Preeyaporn Rojpatanasathaporn (CEO), Si Thu Maung (COO), Thalerngsak Sangpech (CMO), Min Myat Swan (CTO), and Nannapass Phiboonwittayaruk (Product Design Director). They bring expertise in healthcare, operations, digital marketing, technology, and product design.",
+      "financials_ask": "Financial projections are provided, showing a break-even point in 27 months. The EBITDA is projected to turn positive in the first half of Year 3, reaching 1,832,536 THB by the end of Year 3. No explicit ask amount is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 3,
+      "photo_count": 15,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 0,
+      "infographic_count": 2,
+      "text_box_card_count": 1,
+      "visual_heavy_page_count": 14,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck features several visual elements, including a title page photo of a caregiver and an elderly person, and a customer persona card with a photo. There are multiple screenshots of chat interfaces and video calls from customer interviews. Market size is illustrated with concentric circle charts, and financial projections are shown with a bar chart and a detailed data table. A competitor comparison matrix uses bubble sizes to indicate performance. The team section includes individual headshots and group photos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size charts (pages 13, 14) are counted as charts. The competitor comparison (page 15) is counted as a comparison matrix. The business model breakdown (page 16) is structured text, not a data table. The financial projection table (page 20) is counted as a data table."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:55.377Z"
+}

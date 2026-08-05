@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13247,
+  "pair_key": "9cd8a08a7c625eed",
+  "analysis": {
+    "overall_change_summary": "Between the A5 and A8 pitch decks, Q-Chang expanded its scope and significantly increased its growth projections. The target market expanded from a $960 million Thailand-only market to a $5 billion Southeast Asian market including Indonesia, Vietnam, and the Philippines. Consequently, the 2026 projected GMV was raised from $19.88 million (98,480 orders) to $79.15 million (621,450 orders). The business model fee structure was adjusted from a flat ~20% to a 10-20% range. Additionally, the A8 deck introduced entirely new sections detailing key competitors and a funding timeline from Seed to Series B.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Remained consistent, focusing on the same four core issues: loss of sales, scheduling friction, lack of transparency, and poor job tracking.",
+      "solution": "Remained the same, describing the three-part Home Service Management System consisting of a client website, admin portal, and contractor mobile app.",
+      "customer": "Remained unchanged, focusing on the same three retail store personas: salespeople, sales administrators, and shop managers.",
+      "market": "Expanded significantly from a $960 million TAM in Thailand (8,000 stores) to a $5 billion TAM across Southeast Asia (34,000 retailers in Thailand, Indonesia, Vietnam, and the Philippines).",
+      "business_model": "Adjusted the transaction fee from an approximate 20% fee to a 10-20% range after settling with contractors, while maintaining commission incentives.",
+      "traction": "Significantly increased 2026 projections from $19.88M GMV (98,480 orders) to $79.15M GMV (621,450 orders), and adjusted the 2021 starting GMV from $0.27M to $0.33M.",
+      "competition": "Added a new section identifying key competitors (HomePro, 24 FIX, and Servis Hero) and outlining Q-Chang's differentiation through user-friendly tools and comprehensive portfolios.",
+      "team": "Remained identical, featuring the same five executive team members and their respective roles.",
+      "financials_ask": "Added a new funding timeline detailing Seed funding in 2020 from SCG Home, Series A in Q1 2022, and Series B in Q3 2023."
+    },
+    "visual_change_summary": "The A8 deck increased both visual-heavy pages (from 4 to 8) and text-heavy pages (from 1 to 5). Visually, the single data table from A5 was removed, while screenshots increased from 3 to 5, photos increased from 11 to 12, and diagram flows increased from 2 to 3. Text boxes and cards were reduced from 12 to 7, while charts and infographics remained constant.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Market scope expanded from Thailand to Southeast Asia",
+      "2026 GMV projection increased from $19.88M to $79.15M",
+      "Added previously empty competition and financials sections"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:35.407Z"
+}

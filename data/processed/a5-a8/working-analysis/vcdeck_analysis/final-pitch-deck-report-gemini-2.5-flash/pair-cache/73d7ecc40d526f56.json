@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 16942,
+  "pair_key": "73d7ecc40d526f56",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, nearly doubling its page count from 13 to 28 and almost tripling its word count from 900 to 2500. The overall pitch evolved from a general description of building a blockchain-based personal health record project to a more detailed and specific proposal for a patient-centric, decentralized health data integration solution. This iteration provided much more concrete information, particularly in areas of traction, competition, and financial asks.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem section in A8 became more specific and impactful by adding statistics on vaccination recall, medical error deaths, and associated costs, which were not present in A5.",
+      "solution": "The A8 solution description added the detail of the dApp Health Wallet being accessible 'via NFC-enabled devices,' making the implementation more concrete than in A5.",
+      "customer": "The customer section in A8 shifted from a general patient-centric description to a detailed segmentation and targeting strategy focused on hospitals (Class A and B) and specific population coverage in Thailand, a significant change from A5.",
+      "market": "The market section in A8 introduced a specific E-Health market projection for Thailand with a CAGR and presented a bottom-up analysis with a USD market value, replacing the previous TAM in Baht and slightly adjusting the patient count from A5.",
+      "business_model": "The A8 business model description added the phrase 'providing a trustless healthcare platform,' but the core B2G2C2B model and revenue streams remained consistent with A5.",
+      "traction": "The traction section was completely developed in A8, detailing a successful pilot with Siriraj Group, specific metrics (cost reduction, speed, transactions, data points), and projected growth, which was entirely absent (empty string) in A5.",
+      "competition": "The competition section was fully elaborated in A8, outlining HealthTAG's unique positioning as the first blockchain-based PHR and differentiating it from specific centralized competitors, a section that was empty in A5.",
+      "team": "The A8 team description provided more specific roles and qualifications (e.g., M.D., Pharm.D., MSc.) for the team members and added a 'Tech Coordinator' role, increasing the detail and implicitly the team size compared to A5.",
+      "financials_ask": "The A8 financials_ask section explicitly stated the funding ask ($4M USD Pre-Seed for 15% equity) and detailed the allocation of funds, which was entirely new information compared to A5's focus solely on revenue projections."
+    },
+    "visual_change_summary": "The A8 deck significantly increased its visual content across almost all categories. It introduced 2 comparison matrices, doubled the charts/graphs (from 2 to 4), screenshots (from 5 to 10), and diagram/flow counts (from 4 to 8). Photos more than doubled (from 10 to 21), and infographics increased from 3 to 7. Text box cards also saw a substantial increase from 9 to 20. The deck became more visually heavy, with 23 visual-heavy pages compared to A5's 13, and introduced one text-heavy page.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant expansion of content and detail across all sections.",
+      "Introduction of specific funding ask and allocation.",
+      "Development of previously undeveloped sections (Traction, Competition).",
+      "Substantial increase in visual elements and overall deck length."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:46:00.374Z"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17893,
+  "pair_key": "8e87b4e1e3ffebf2",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion from A5, increasing from 16 pages and 1220 words to 23 pages and 6000 words. While the core offering of an AI-powered virtual styling marketplace remained consistent, A8 provided more refined details on the target customer, expanded the competitive landscape, and introduced a comprehensive go-to-market strategy. The problem statement was reinforced, and the financial projections for 2024 remained stable, but A8 added specifics on fundraising. A notable shift occurred in the deck's composition, moving towards a more text-heavy presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The A8 problem statement is slightly rephrased to emphasize customer dissatisfaction as a direct consequence of high return rates, but the core statistics and issues remain identical.",
+      "solution": "A8 adds 'mix & match features' and clarifies 'save money/time on returns' instead of just 'save money,' providing a slightly more detailed description of the solution's benefits and features.",
+      "customer": "A8 refines the customer profile by adding 'high-income, mid-level management' and specifying 'bad online buying experiences' instead of just 'unmatched size and style,' making the target audience more precise.",
+      "market": "A8 removes the specific monthly transaction and revenue breakdown (THB 50M monthly from 20,000 transactions) but adds the status of the 'prototype platform is in progress,' which was previously in the traction section of A5.",
+      "business_model": "No substantive change; the wording is slightly rephrased but the content is identical.",
+      "traction": "A8 significantly expands on the go-to-market strategy, detailing specific steps like market research, styling quizzes, influencer campaigns, and a product launch timeline. It removes the mention of established brand partnerships, which was present in A5.",
+      "competition": "A8 expands the list of competitors (adding Lazada, Pinkoi, OZEEKIT, Pixibo) and explicitly states DESIGN-XP's claim to be 'the first in Asia with this model,' strengthening its differentiation.",
+      "team": "A8 provides more specific details on the 'diverse expertise' of the team members, listing 'fashion, IT, finance, and operations.'",
+      "financials_ask": "A8 adds details about the fundraising strategy, mentioning 'Katalyst program, DEPA, and venture capitalists,' while maintaining the same revenue, profit, expansion, and IPO targets."
+    },
+    "visual_change_summary": "The A8 deck increased the number of data tables and comparison matrices from one to two each. However, it reduced the number of screenshots from six to three and photos from fifteen to thirteen. The overall visual presentation shifted significantly, with visual-heavy pages decreasing from eight to four, while text-heavy pages dramatically increased from three to fifteen, indicating a move towards more detailed textual content.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Removal of specific monthly transaction/revenue breakdown from 'market' section in A8.",
+      "Removal of 'established partnerships with reputable brands' from 'traction' section in A8.",
+      "Shift in emphasis from visual to text-heavy pages."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:43:23.634Z"
+}

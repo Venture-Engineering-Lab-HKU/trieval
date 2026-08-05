@@ -1,0 +1,1479 @@
+{
+  "surface": "report",
+  "manifest": {
+    "title": "Cohort 4 A8 Scores — Provenance & Parameter Audit",
+    "version": 1,
+    "surface": "report",
+    "description": "Technical audit of the parameters, provenance, scoring schema, prompt evidence, and model-attribution limits in the Cohort 4 A8 scoring workbook.",
+    "generatedAt": "2026-08-04T16:01:55Z",
+    "sources": [
+      {
+        "id": "source-workbook",
+        "label": "Cohort 4 - A8 scores.xlsx",
+        "path": "Cohort 4 - A8 scores.xlsx"
+      },
+      {
+        "id": "source-ooxml-audit",
+        "label": "Read-only OOXML audit",
+        "path": "evidence/workbook_ooxml_audit.json"
+      },
+      {
+        "id": "source-analysis-summary",
+        "label": "Workbook score and language summary",
+        "path": "evidence/analysis_summary.json"
+      },
+      {
+        "id": "source-report-sql",
+        "label": "Materialized report evidence",
+        "path": "evidence/report_evidence.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "executed_at": "2026-08-04T16:01:55Z",
+          "sql": "-- Final reviewed datasets for the provenance report.\n-- Each SELECT was executed against evidence/report_evidence.sqlite.\n\nSELECT \"evaluator\", \"rating\", \"score_count\", \"total_score_cells\", \"share\" FROM \"score_distribution\" ORDER BY _row_order;\n\nSELECT \"evaluator\", \"teams\", \"criteria_per_team\", \"score_cells\", \"mean_score\", \"median_score\", \"population_sd\", \"minimum_score\", \"maximum_score\", \"average_feedback_words\" FROM \"evaluator_summary\" ORDER BY _row_order;\n\nSELECT \"evaluator_pair\", \"teams\", \"correlation_of_team_mean_scores\", \"mean_absolute_difference\" FROM \"pairwise_comparisons\" ORDER BY _row_order;\n\nSELECT \"evaluator\", \"comments\", \"average_words\", \"generic_opening_count\", \"generic_opening_rate\", \"assignment_mention_count\", \"assignment_mention_rate\", \"overall_mention_count\", \"overall_mention_rate\" FROM \"linguistic_signals\" ORDER BY _row_order;\n\nSELECT \"criterion\", \"canonical_key\", \"fanny_hoss_cell\", \"fanny_hoss_wording\", \"scott_cell\", \"scott_wording\", \"inclusion\" FROM \"scoring_schema\" ORDER BY _row_order;\n\nSELECT \"order\", \"section\", \"source_cell\", \"instruction\" FROM \"rubric_lines\" ORDER BY _row_order;\n\nSELECT \"order\", \"parameter\", \"status\", \"recovered_value\", \"evidence\", \"confidence\" FROM \"provenance_parameters\" ORDER BY _row_order;\n\nSELECT \"sheet\", \"state\", \"observed_range\", \"physical_cells\", \"nonblank_cells\", \"formulas\", \"merged_ranges\", \"hyperlinks\", \"data_validations\", \"conditional_format_blocks\" FROM \"package_inventory\" ORDER BY _row_order;\n",
+          "description": "Selected the final reviewed chart and table rows from the SQLite evidence snapshot after deterministic workbook extraction and normalization.",
+          "filters": [
+            "All report datasets preserved in source order",
+            "Common-score comparisons use the eight criteria shared by all evaluators",
+            "No individual usernames or full feedback comments exposed in report datasets"
+          ],
+          "metric_definitions": [
+            "Score share: rating count divided by all entered score cells for that evaluator.",
+            "Generic opening rate: share of nonblank comments beginning with a predeclared generic praise/project phrase.",
+            "Pairwise team-mean correlation: Pearson correlation of the same 50 teams using the eight common score fields."
+          ],
+          "tables_used": [
+            "score_distribution",
+            "evaluator_summary",
+            "pairwise_comparisons",
+            "linguistic_signals",
+            "scoring_schema",
+            "rubric_lines",
+            "provenance_parameters",
+            "package_inventory"
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Cohort 4 A8 Scores — Provenance & Parameter Audit"
+      },
+      {
+        "id": "technical-summary",
+        "type": "markdown",
+        "body": "## Technical summary\n\n- **No exact model or historical LLM prompt can be recovered from this file.** The workbook contains no model/provider name, prompt transcript, temperature, top-p, token limit, seed, request ID, or generation log.\n\n- **This is a static evaluator workbook, not a formula-driven model report.** It holds 50 teams, three evaluator tabs, 1,250 entered 1–5 scores, and 150 feedback comments. It contains zero formulas and no aggregate or ranking sheet.\n\n- **The embedded rubric and score-column questions are the only prompt-like instructions that can be verified.** A reproduction prompt can be reconstructed from them, but it would not be evidence of the original prompt.\n\n- **Hoss's feedback is markedly more formulaic than the other tabs, but style is not model provenance.** The pattern is consistent with possible AI assistance; it cannot identify whether AI was used, which provider/model was used, or whether a human edited the text.\n\n**Decision implication:** treat the workbook as a source of evaluator judgments, not as a reproducible AI run. Before using it as a benchmark or training/evaluation dataset, resolve the unequal 8-versus-9 scoring schema and recover original authoring history if model attribution matters."
+      },
+      {
+        "id": "provenance-finding",
+        "type": "markdown",
+        "body": "## The workbook does not contain the requested model-run parameters\n\n**The strongest finding is an absence of reproducibility metadata, not a hidden model configuration.** The OOXML package has no core, application, or custom document-properties files; no prompt sheet; no cell comments; no formulas; no macros; no external data connections; and no API log. The evaluator names **Fanny**, **Scott**, and **Hoss** are worksheet labels, not proof of human authorship or model identity.\n\nThe audit table separates verified facts, descriptive signals, inferences, and unknowns. “Unknown” means the parameter is not recoverable from the inspected workbook or adjacent workspace evidence—not that the parameter never existed elsewhere."
+      },
+      {
+        "id": "provenance-table-block",
+        "type": "table",
+        "tableId": "provenance-parameters",
+        "layout": "full"
+      },
+      {
+        "id": "score-distribution-finding",
+        "type": "markdown",
+        "sourceId": "source-report-sql",
+        "body": "## Evaluator calibrations differ enough to block a naive composite score\n\n**The three tabs use the same teams but not the same scoring distribution.** Fanny's mean across 400 scores is **3.02** with a standard deviation of **1.46**; Scott's mean across 450 scores is **3.68** with a standard deviation of **0.70**; Hoss's mean across 400 scores is **3.90** with a standard deviation of **0.87**.\n\nThe grouped bars show each rating's share within an evaluator. Scott never uses 1, Hoss never uses 1, while Fanny uses the full scale heavily. These are calibration differences, not evidence that one evaluator is more accurate. They mean raw averages should not be pooled until the ninth Scott-only field, weighting, and scale normalization are defined."
+      },
+      {
+        "id": "score-distribution-chart-block",
+        "type": "chart",
+        "chartId": "score-distribution",
+        "layout": "full"
+      },
+      {
+        "id": "evaluator-table-note",
+        "type": "markdown",
+        "sourceId": "source-report-sql",
+        "body": "### Exact score summaries and agreement checks\n\nThe exact lookup table preserves the denominators behind the chart. Pairwise correlations of team-level means are low (**0.078–0.280**) across the 50 teams; this describes limited alignment in relative ranking and should not be interpreted as a reliability coefficient for a formally standardized instrument."
+      },
+      {
+        "id": "evaluator-summary-table-block",
+        "type": "table",
+        "tableId": "evaluator-summary",
+        "layout": "full"
+      },
+      {
+        "id": "pairwise-table-block",
+        "type": "table",
+        "tableId": "pairwise-comparisons",
+        "layout": "full"
+      },
+      {
+        "id": "authorship-finding",
+        "type": "markdown",
+        "sourceId": "source-report-sql",
+        "body": "## Hoss is stylistically distinctive, but no model can be identified\n\n**Hoss's feedback has a repeated template-like surface:** 62% of comments start with a generic praise/project opening, 58% use the word “assignment,” and 68% use “overall.” The corresponding rates are much lower for Fanny and Scott.\n\nThis is useful as a flag for provenance follow-up, not as a forensic classifier. A person can write formulaically, a model can produce varied prose, and either can edit the other's text. Without an original chat transcript, API log, account history, or versioned source document, model/provider/version attribution remains unknown."
+      },
+      {
+        "id": "linguistic-signals-table-block",
+        "type": "table",
+        "tableId": "linguistic-signals",
+        "layout": "full"
+      },
+      {
+        "id": "scope-definitions",
+        "type": "markdown",
+        "body": "## Scope and scoring definitions\n\n**Population:** 50 teams, identified by the same 50 IDs in the same order on all three evaluator tabs. IDs are not consecutive; that does not create missing rows within the workbook's selected population.\n\n**Unit of analysis:** one team–evaluator record. Each record contains rubric scores and one feedback comment.\n\n**Scale:** all observed scores are integers from 1 to 5. The workbook does not define behavioral anchors for the five values.\n\n**Schema mismatch:** Fanny and Hoss score eight fields. Scott scores those eight plus a ninth field named **Size/Growth/Competitiveness**. The workbook supplies no rule for reconciling the difference."
+      },
+      {
+        "id": "scoring-schema-table-block",
+        "type": "table",
+        "tableId": "scoring-schema",
+        "layout": "full"
+      },
+      {
+        "id": "rubric-intro",
+        "type": "markdown",
+        "body": "### The rubric is the only verified instruction layer\n\nThe table below transcribes every nonblank instruction line from **Rubrics!A2:B30** in source order. It defines five conceptual sections—novelty, market attractiveness, solution potential, team potential, and overall feeling—but it does not define a scoring formula, weighting, or model prompt envelope."
+      },
+      {
+        "id": "rubric-table-block",
+        "type": "table",
+        "tableId": "rubric-lines",
+        "layout": "full"
+      },
+      {
+        "id": "prompt-reconstruction",
+        "type": "markdown",
+        "body": "## The historical prompt is unavailable; this is the closest defensible reconstruction\n\n**The following text is a synthesized reproduction prompt, not a recovered historical prompt.** It preserves the common eight score fields and the free-text feedback requirement while making the Thailand context explicit. It deliberately flags the Scott-only ninth field and the missing score anchors.\n\n```text\nReview one team's A8 pitch deck in the context of Thailand. Use the workbook's rubric and provide an integer score from 1 to 5 for each criterion below:\n\n1. Novelty of the business idea.\n2. Realism of the identified market gap.\n3. Clarity and plausibility of the early-adopter or beachhead customer.\n4. Market attractiveness, considering growth, competition, regulation, and entry barriers.\n5. Solution potential, including prototype communication, uniqueness, and product–market fit.\n6. Launch readiness, including sales strategy, go-to-market strategy, roadmap, fundraising realism, risk, data, and evidence.\n7. Team potential, including network, capital, knowledge, execution, and conflict resolution.\n8. Overall investment interest: whether you would move the team to the next fundraising or diligence phase.\n\nAlso provide a free-text Comment / Feedback response grounded in the deck.\n\nImportant: this is a reconstruction from workbook fields, not the historical prompt. The workbook does not define score anchors, weighting, output JSON, model behavior, or a separate Size/Growth/Competitiveness field for all evaluators.\n```\n\nA production LLM prompt would still need an input contract, output schema, evidence/citation rules, refusal behavior, language policy, handling of missing slides, and a fixed model configuration. None of those are present here."
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "body": "## Methodology: read-only package audit plus descriptive checks\n\n1. Computed a SHA-256 digest of the source workbook.\n2. Inspected the XLSX as an OOXML ZIP package: workbook relationships, all worksheet cells, shared strings, formulas, document properties, styles, hyperlinks, drawings, macros, external links, and hidden-sheet state.\n3. Exported the four observed cell grids to reviewable CSV evidence without modifying the source workbook.\n4. Normalized the three evaluator tabs, verified team/ID alignment, checked score bounds and blanks, summarized distributions, and compared the eight common criteria.\n5. Counted a predeclared set of surface-language patterns to describe—not classify—the feedback style.\n\nThe preferred spreadsheet inspection library was unavailable in this runtime. Because this was a read-only audit and no workbook was authored or modified, extraction used Python's standard ZIP, XML, CSV, and statistics modules. The source workbook remained unchanged."
+      },
+      {
+        "id": "package-inventory-table-block",
+        "type": "table",
+        "tableId": "package-inventory",
+        "layout": "full"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## Limitations, uncertainty, and robustness checks\n\n- **A later export can erase provenance.** Missing document properties prove only that this copy does not contain them; the original online spreadsheet or earlier file may have version history.\n\n- **Style is non-identifying.** Formulaic language can motivate follow-up, but it cannot prove AI use or name a model. No external AI detector was used.\n\n- **Filesystem times describe this local copy.** They are not reliable creation times for the original workbook or feedback. ZIP timestamps have no timezone.\n\n- **The workbook is not self-aggregating.** Any downstream total, ranking, normalization, or evaluator weighting would be an external transformation and must be documented separately.\n\n- **Scott's ninth score changes denominators.** Cross-evaluator comparison in this report uses the eight shared criteria; Scott's extra field is included only in Scott's all-score distribution and explicitly disclosed.\n\n- **Adjacent workspace search found no file that records this workbook's exact historical prompt or model.** Other LLM pilot prompts in the workspace are separate later workflows and are not attributed to this workbook."
+      },
+      {
+        "id": "recommended-next-steps",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n1. **Recover the original spreadsheet history.** Locate the native online sheet or earlier workbook and inspect version history, ownership, cell edit history, and export activity.\n\n2. **Ask each evaluator directly.** Confirm whether Fanny, Scott, or Hoss used an LLM, which model/account/surface was used, whether text was edited, and whether scores were also model-generated.\n\n3. **Request primary provenance artifacts.** Preserve chat transcripts, API request/response JSON, prompt templates, provider/model versions, timestamps, request IDs, and the exact input deck hashes.\n\n4. **Resolve the scoring contract.** Decide whether Size/Growth/Competitiveness is a separate ninth criterion, a subcomponent of market attractiveness, or an accidental duplicate; then define weights and 1–5 anchors.\n\n5. **For any new automated report, log a reproducibility manifest** containing model provider and immutable version, system/developer/user prompts, temperature, top-p, max output tokens, seed where supported, tool configuration, code commit, input hashes, output schema version, and run timestamps.\n\n6. **Do not train or benchmark on assumed authorship.** Label Hoss as “provenance unknown / possible AI assistance” until primary evidence is recovered."
+      },
+      {
+        "id": "further-questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Is **Hoss** a person, an evaluator alias, or a label for an AI-assisted workflow?\n\n- Does the original native spreadsheet still exist with version history?\n\n- Was the Hoss feedback generated in one batch, and were the numeric scores generated at the same time as the comments?\n\n- Which score schema is authoritative: the eight common fields or Scott's nine-field version?\n\n- Should evaluator differences be preserved as separate judgments, normalized, or combined under an explicit weighting rule?"
+      }
+    ],
+    "cards": [],
+    "charts": [
+      {
+        "id": "score-distribution",
+        "title": "Score distribution by evaluator",
+        "subtitle": "Share of all entered numeric scores; Scott has nine fields per team, Fanny and Hoss eight",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "How differently did the evaluators use the 1–5 score scale?",
+        "rationale": "Grouped bars compare the full five-point distribution while normalizing unequal score-cell denominators.",
+        "comparisonContext": {
+          "denominator": "All entered numeric score cells within evaluator",
+          "grain": "Evaluator × rating value",
+          "unit": "Share of evaluator score cells"
+        },
+        "type": "bar",
+        "dataset": "score_distribution",
+        "sourceId": "source-report-sql",
+        "encodings": {
+          "x": {
+            "field": "rating",
+            "type": "ordinal",
+            "label": "Rating"
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Share of scores"
+          },
+          "color": {
+            "field": "evaluator",
+            "type": "nominal",
+            "label": "Evaluator"
+          },
+          "tooltip": [
+            {
+              "field": "evaluator",
+              "type": "nominal",
+              "label": "Evaluator"
+            },
+            {
+              "field": "rating",
+              "type": "ordinal",
+              "label": "Rating"
+            },
+            {
+              "field": "score_count",
+              "type": "quantitative",
+              "label": "Score cells"
+            },
+            {
+              "field": "total_score_cells",
+              "type": "quantitative",
+              "label": "Evaluator total"
+            },
+            {
+              "field": "share",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Share"
+            }
+          ]
+        },
+        "xAxisTitle": "Rating value",
+        "yAxisTitle": "Share of entered scores",
+        "valueFormat": "percent",
+        "layout": "full",
+        "labels": {
+          "values": "all"
+        },
+        "legend": {
+          "position": "bottom",
+          "sort": "spec",
+          "title": "Evaluator"
+        },
+        "maxRows": 15,
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "categoryLabelPolicy": "wrap",
+          "showValues": true,
+          "sort": "none"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "provenance-parameters",
+        "title": "Recovered parameters and evidence status",
+        "subtitle": "Verified, inferred, unresolved, and absent fields from the workbook and adjacent evidence",
+        "showDescription": true,
+        "dataset": "provenance_parameters",
+        "defaultSort": {
+          "field": "order",
+          "direction": "asc"
+        },
+        "density": "dense",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "order",
+            "label": "#",
+            "format": "number"
+          },
+          {
+            "field": "parameter",
+            "label": "Parameter",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "recovered_value",
+            "label": "Recovered value",
+            "type": "text"
+          },
+          {
+            "field": "evidence",
+            "label": "Evidence / interpretation",
+            "type": "text"
+          },
+          {
+            "field": "confidence",
+            "label": "Confidence",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "evaluator-summary",
+        "title": "Evaluator score summaries",
+        "subtitle": "All entered numeric fields within each evaluator tab",
+        "showDescription": true,
+        "dataset": "evaluator_summary",
+        "defaultSort": {
+          "field": "mean_score",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "evaluator",
+            "label": "Evaluator",
+            "type": "text"
+          },
+          {
+            "field": "teams",
+            "label": "Teams",
+            "format": "number"
+          },
+          {
+            "field": "criteria_per_team",
+            "label": "Score fields",
+            "format": "number"
+          },
+          {
+            "field": "score_cells",
+            "label": "Score cells",
+            "format": "number"
+          },
+          {
+            "field": "mean_score",
+            "label": "Mean",
+            "format": "number"
+          },
+          {
+            "field": "median_score",
+            "label": "Median",
+            "format": "number"
+          },
+          {
+            "field": "population_sd",
+            "label": "Population SD",
+            "format": "number"
+          },
+          {
+            "field": "minimum_score",
+            "label": "Min",
+            "format": "number"
+          },
+          {
+            "field": "maximum_score",
+            "label": "Max",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "pairwise-comparisons",
+        "title": "Pairwise alignment on the eight common criteria",
+        "subtitle": "Team-level mean scores across the same 50 teams; descriptive, not a formal reliability estimate",
+        "showDescription": true,
+        "dataset": "pairwise_comparisons",
+        "defaultSort": {
+          "field": "correlation_of_team_mean_scores",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "evaluator_pair",
+            "label": "Evaluator pair",
+            "type": "text"
+          },
+          {
+            "field": "teams",
+            "label": "Teams",
+            "format": "number"
+          },
+          {
+            "field": "correlation_of_team_mean_scores",
+            "label": "Pearson correlation",
+            "format": "number"
+          },
+          {
+            "field": "mean_absolute_difference",
+            "label": "Mean absolute difference",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "linguistic-signals",
+        "title": "Feedback-language pattern counts",
+        "subtitle": "Predeclared surface patterns across 50 nonblank comments per evaluator; not an AI detector",
+        "showDescription": true,
+        "dataset": "linguistic_signals",
+        "defaultSort": {
+          "field": "generic_opening_rate",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "evaluator",
+            "label": "Evaluator",
+            "type": "text"
+          },
+          {
+            "field": "comments",
+            "label": "Comments",
+            "format": "number"
+          },
+          {
+            "field": "average_words",
+            "label": "Average words",
+            "format": "number"
+          },
+          {
+            "field": "generic_opening_count",
+            "label": "Generic openings",
+            "format": "number"
+          },
+          {
+            "field": "generic_opening_rate",
+            "label": "Generic-opening rate",
+            "format": "percent"
+          },
+          {
+            "field": "assignment_mention_count",
+            "label": "‘Assignment’ mentions",
+            "format": "number"
+          },
+          {
+            "field": "assignment_mention_rate",
+            "label": "‘Assignment’ rate",
+            "format": "percent"
+          },
+          {
+            "field": "overall_mention_count",
+            "label": "‘Overall’ mentions",
+            "format": "number"
+          },
+          {
+            "field": "overall_mention_rate",
+            "label": "‘Overall’ rate",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "scoring-schema",
+        "title": "Exact score-field schema",
+        "subtitle": "Workbook wording and cell locations; Scott alone has a ninth numeric field",
+        "showDescription": true,
+        "dataset": "scoring_schema",
+        "defaultSort": {
+          "field": "criterion",
+          "direction": "asc"
+        },
+        "density": "dense",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "criterion",
+            "label": "Normalized criterion",
+            "type": "text"
+          },
+          {
+            "field": "inclusion",
+            "label": "Included for",
+            "type": "text"
+          },
+          {
+            "field": "fanny_hoss_cell",
+            "label": "Fanny/Hoss cell",
+            "type": "text"
+          },
+          {
+            "field": "fanny_hoss_wording",
+            "label": "Fanny/Hoss exact wording",
+            "type": "text"
+          },
+          {
+            "field": "scott_cell",
+            "label": "Scott cell",
+            "type": "text"
+          },
+          {
+            "field": "scott_wording",
+            "label": "Scott exact wording",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "rubric-lines",
+        "title": "Exact rubric instruction lines",
+        "subtitle": "Every nonblank instruction in Rubrics!A2:B30, preserved in source order",
+        "showDescription": true,
+        "dataset": "rubric_lines",
+        "defaultSort": {
+          "field": "order",
+          "direction": "asc"
+        },
+        "density": "dense",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "order",
+            "label": "#",
+            "format": "number"
+          },
+          {
+            "field": "section",
+            "label": "Rubric section",
+            "type": "text"
+          },
+          {
+            "field": "source_cell",
+            "label": "Cell",
+            "type": "text"
+          },
+          {
+            "field": "instruction",
+            "label": "Exact instruction",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "package-inventory",
+        "title": "Worksheet-level package inventory",
+        "subtitle": "Observed ranges and embedded worksheet features in the audited XLSX copy",
+        "showDescription": true,
+        "dataset": "package_inventory",
+        "defaultSort": {
+          "field": "sheet",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "sourceId": "source-report-sql",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "sheet",
+            "label": "Sheet",
+            "type": "text"
+          },
+          {
+            "field": "state",
+            "label": "State",
+            "type": "text"
+          },
+          {
+            "field": "observed_range",
+            "label": "Observed range",
+            "type": "text"
+          },
+          {
+            "field": "physical_cells",
+            "label": "Physical cells",
+            "format": "number"
+          },
+          {
+            "field": "nonblank_cells",
+            "label": "Nonblank cells",
+            "format": "number"
+          },
+          {
+            "field": "formulas",
+            "label": "Formulas",
+            "format": "number"
+          },
+          {
+            "field": "merged_ranges",
+            "label": "Merged ranges",
+            "type": "text"
+          },
+          {
+            "field": "hyperlinks",
+            "label": "Hyperlinks",
+            "format": "number"
+          },
+          {
+            "field": "data_validations",
+            "label": "Data validations",
+            "format": "number"
+          },
+          {
+            "field": "conditional_format_blocks",
+            "label": "Conditional-format blocks",
+            "format": "number"
+          }
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "status": "ready",
+    "generatedAt": "2026-08-04T16:01:55Z",
+    "datasets": {
+      "score_distribution": [
+        {
+          "evaluator": "Fanny",
+          "rating": "1",
+          "score_count": 85,
+          "total_score_cells": 400,
+          "share": 0.2125
+        },
+        {
+          "evaluator": "Fanny",
+          "rating": "2",
+          "score_count": 67,
+          "total_score_cells": 400,
+          "share": 0.1675
+        },
+        {
+          "evaluator": "Fanny",
+          "rating": "3",
+          "score_count": 102,
+          "total_score_cells": 400,
+          "share": 0.255
+        },
+        {
+          "evaluator": "Fanny",
+          "rating": "4",
+          "score_count": 48,
+          "total_score_cells": 400,
+          "share": 0.12
+        },
+        {
+          "evaluator": "Fanny",
+          "rating": "5",
+          "score_count": 98,
+          "total_score_cells": 400,
+          "share": 0.245
+        },
+        {
+          "evaluator": "Scott",
+          "rating": "1",
+          "score_count": 0,
+          "total_score_cells": 450,
+          "share": 0
+        },
+        {
+          "evaluator": "Scott",
+          "rating": "2",
+          "score_count": 15,
+          "total_score_cells": 450,
+          "share": 0.03333333333333333
+        },
+        {
+          "evaluator": "Scott",
+          "rating": "3",
+          "score_count": 163,
+          "total_score_cells": 450,
+          "share": 0.3622222222222222
+        },
+        {
+          "evaluator": "Scott",
+          "rating": "4",
+          "score_count": 225,
+          "total_score_cells": 450,
+          "share": 0.5
+        },
+        {
+          "evaluator": "Scott",
+          "rating": "5",
+          "score_count": 47,
+          "total_score_cells": 450,
+          "share": 0.10444444444444445
+        },
+        {
+          "evaluator": "Hoss",
+          "rating": "1",
+          "score_count": 0,
+          "total_score_cells": 400,
+          "share": 0
+        },
+        {
+          "evaluator": "Hoss",
+          "rating": "2",
+          "score_count": 12,
+          "total_score_cells": 400,
+          "share": 0.03
+        },
+        {
+          "evaluator": "Hoss",
+          "rating": "3",
+          "score_count": 136,
+          "total_score_cells": 400,
+          "share": 0.34
+        },
+        {
+          "evaluator": "Hoss",
+          "rating": "4",
+          "score_count": 131,
+          "total_score_cells": 400,
+          "share": 0.3275
+        },
+        {
+          "evaluator": "Hoss",
+          "rating": "5",
+          "score_count": 121,
+          "total_score_cells": 400,
+          "share": 0.3025
+        }
+      ],
+      "evaluator_summary": [
+        {
+          "evaluator": "Fanny",
+          "teams": 50,
+          "criteria_per_team": 8,
+          "score_cells": 400,
+          "mean_score": 3.0175,
+          "median_score": 3,
+          "population_sd": 1.4551,
+          "minimum_score": 1,
+          "maximum_score": 5,
+          "average_feedback_words": 109.72
+        },
+        {
+          "evaluator": "Scott",
+          "teams": 50,
+          "criteria_per_team": 9,
+          "score_cells": 450,
+          "mean_score": 3.6756,
+          "median_score": 4,
+          "population_sd": 0.7034,
+          "minimum_score": 2,
+          "maximum_score": 5,
+          "average_feedback_words": 50.26
+        },
+        {
+          "evaluator": "Hoss",
+          "teams": 50,
+          "criteria_per_team": 8,
+          "score_cells": 400,
+          "mean_score": 3.9025,
+          "median_score": 4,
+          "population_sd": 0.8678,
+          "minimum_score": 2,
+          "maximum_score": 5,
+          "average_feedback_words": 63.14
+        }
+      ],
+      "pairwise_comparisons": [
+        {
+          "evaluator_pair": "Fanny–Scott",
+          "teams": 50,
+          "correlation_of_team_mean_scores": 0.2798,
+          "mean_absolute_difference": 1.05
+        },
+        {
+          "evaluator_pair": "Fanny–Hoss",
+          "teams": 50,
+          "correlation_of_team_mean_scores": 0.0781,
+          "mean_absolute_difference": 1.165
+        },
+        {
+          "evaluator_pair": "Scott–Hoss",
+          "teams": 50,
+          "correlation_of_team_mean_scores": 0.1932,
+          "mean_absolute_difference": 0.45
+        }
+      ],
+      "linguistic_signals": [
+        {
+          "evaluator": "Fanny",
+          "comments": 50,
+          "average_words": 109.72,
+          "generic_opening_count": 1,
+          "generic_opening_rate": 0.02,
+          "assignment_mention_count": 0,
+          "assignment_mention_rate": 0,
+          "overall_mention_count": 5,
+          "overall_mention_rate": 0.1
+        },
+        {
+          "evaluator": "Scott",
+          "comments": 50,
+          "average_words": 50.26,
+          "generic_opening_count": 7,
+          "generic_opening_rate": 0.14,
+          "assignment_mention_count": 1,
+          "assignment_mention_rate": 0.02,
+          "overall_mention_count": 0,
+          "overall_mention_rate": 0
+        },
+        {
+          "evaluator": "Hoss",
+          "comments": 50,
+          "average_words": 63.14,
+          "generic_opening_count": 31,
+          "generic_opening_rate": 0.62,
+          "assignment_mention_count": 29,
+          "assignment_mention_rate": 0.58,
+          "overall_mention_count": 34,
+          "overall_mention_rate": 0.68
+        }
+      ],
+      "scoring_schema": [
+        {
+          "criterion": "Novelty",
+          "canonical_key": "novelty",
+          "fanny_hoss_cell": "D2",
+          "fanny_hoss_wording": "Doe the business idea sound novel to you? Please consider the context is Thailand",
+          "scott_cell": "C1",
+          "scott_wording": "Doe the business idea sound novel to you? Please consider the context is Thailand",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Market-gap realism",
+          "canonical_key": "market_gap_realism",
+          "fanny_hoss_cell": "E2",
+          "fanny_hoss_wording": "Is the identified market gap realistic? Do you think the existing solution is not good enough",
+          "scott_cell": "D1",
+          "scott_wording": "Is the identified market gap realistic? Do you think the existing solution is not good enough",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Early-adopter clarity",
+          "canonical_key": "early_adopter_clarity",
+          "fanny_hoss_cell": "F2",
+          "fanny_hoss_wording": "Do you think the early-adopters or beachhead  customers are clearly explained? Do you agree that they are  idea  early adopters?",
+          "scott_cell": "E1",
+          "scott_wording": "Do you think the early-adopters or beachhead  customers are clearly explained? Do you agree that they are  idea  early adopters?",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Market attractiveness",
+          "canonical_key": "market_attractiveness",
+          "fanny_hoss_cell": "G2",
+          "fanny_hoss_wording": "Viewing on growth, competition, regulation, entry barriers",
+          "scott_cell": "F1",
+          "scott_wording": "Viewing on growth, competition, regulation, entry barriers",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Solution quality / product–market fit",
+          "canonical_key": "solution_quality_fit",
+          "fanny_hoss_cell": "H2",
+          "fanny_hoss_wording": "Please consider if the prototype demo and features are well communicated. If prototype is unique from existing solutions? If the product fits the market gap?",
+          "scott_cell": "G1",
+          "scott_wording": "Please consider if the prototype demo and features are well communicated. If prototype is unique from existing solutions? If the product fits the market gap?",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Launch readiness",
+          "canonical_key": "launch_readiness",
+          "fanny_hoss_cell": "I2",
+          "fanny_hoss_wording": "Launch readiness: Please consider if the sales strategy and go-to-market strategy  are clear and feasible. The roadmap and fundraising strategy is realistics. The projects are backed with data and evidence.",
+          "scott_cell": "H1",
+          "scott_wording": "Launch readiness: Please consider if the sales strategy and go-to-market strategy  are clear and feasible .  the roadmap and fundraising  strategy is realistics. The projects are backed with data and evidence",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Size / growth / competitiveness",
+          "canonical_key": "size_growth_competitiveness",
+          "fanny_hoss_cell": "—",
+          "fanny_hoss_wording": "Not a separate score field",
+          "scott_cell": "I1",
+          "scott_wording": "Size/Growth/Competitiveness",
+          "inclusion": "Scott only"
+        },
+        {
+          "criterion": "Team potential",
+          "canonical_key": "team_potential",
+          "fanny_hoss_cell": "J2",
+          "fanny_hoss_wording": "List out resources each team member has. A typical resource can be: Network: the team can reach beachhead market users easily; Capital: the team has money to recruit more capable employees; Execution capability: the team reacts very fast and executes all missions in high quality and a very disciplined manner; The team can resolve conflicts and disagreements in a very rational and professional way without \"hating\" each other; Knowledge and experiences: the team can use these resources to develop unique solutions",
+          "scott_cell": "J1",
+          "scott_wording": "Team Potential",
+          "inclusion": "All three"
+        },
+        {
+          "criterion": "Investment interest",
+          "canonical_key": "investment_interest",
+          "fanny_hoss_cell": "K2",
+          "fanny_hoss_wording": "As an investor, whether the grader wants to move you to the next phase of fundraising such as starting to do dual diligence, become angel investor or introduce other investors to the team",
+          "scott_cell": "K1",
+          "scott_wording": "Overall Investment Interest",
+          "inclusion": "All three"
+        }
+      ],
+      "rubric_lines": [
+        {
+          "order": 1,
+          "section": "1",
+          "source_cell": "B2",
+          "instruction": "The novelty of the idea:"
+        },
+        {
+          "order": 2,
+          "section": "1",
+          "source_cell": "B3",
+          "instruction": "The novelty of the idea can be evaluated by whether the graders know other startups pitched about similar needs."
+        },
+        {
+          "order": 3,
+          "section": "1",
+          "source_cell": "B4",
+          "instruction": "The novelty can come from a new social phenomenon, an emerging industry or some newly invented technologies."
+        },
+        {
+          "order": 4,
+          "section": "1",
+          "source_cell": "B5",
+          "instruction": "If the idea has already been addressed by existing businesses, what makes yours unique from existing ones?"
+        },
+        {
+          "order": 5,
+          "section": "2",
+          "source_cell": "B6",
+          "instruction": "The attractiveness of the market"
+        },
+        {
+          "order": 6,
+          "section": "2",
+          "source_cell": "B7",
+          "instruction": "The size of the market"
+        },
+        {
+          "order": 7,
+          "section": "2",
+          "source_cell": "B8",
+          "instruction": "The growth rate of the market"
+        },
+        {
+          "order": 8,
+          "section": "2",
+          "source_cell": "B9",
+          "instruction": "The competitiveness of the market"
+        },
+        {
+          "order": 9,
+          "section": "2",
+          "source_cell": "B10",
+          "instruction": "List out bigger firms (about 5+ years old) and small new entrant firms"
+        },
+        {
+          "order": 10,
+          "section": "2",
+          "source_cell": "B11",
+          "instruction": "The pain level of users' needs"
+        },
+        {
+          "order": 11,
+          "section": "2",
+          "source_cell": "B12",
+          "instruction": "Is it a need or is it a want?"
+        },
+        {
+          "order": 12,
+          "section": "2",
+          "source_cell": "B13",
+          "instruction": "If it is a need, are you sure that once you develop a solution, users will absolutely pay? If it is a want, do you think you are targeting a beachhead who has a high influence on the rest of the market, that once the beachhead users start to buy your product, others will follow? Examples of want-driven businesses, the fashion industry, TVs, etc."
+        },
+        {
+          "order": 13,
+          "section": "2",
+          "source_cell": "B14",
+          "instruction": "Entry barrier"
+        },
+        {
+          "order": 14,
+          "section": "2",
+          "source_cell": "B15",
+          "instruction": "Is the market competitive? How many dominating players are there?"
+        },
+        {
+          "order": 15,
+          "section": "2",
+          "source_cell": "B16",
+          "instruction": "Do you think dominating players are going to punish you once you enter?"
+        },
+        {
+          "order": 16,
+          "section": "2",
+          "source_cell": "B17",
+          "instruction": "Do you need to do a lot of marketing activities to compete with dominant players?"
+        },
+        {
+          "order": 17,
+          "section": "3",
+          "source_cell": "B18",
+          "instruction": "The potential  of the solution"
+        },
+        {
+          "order": 18,
+          "section": "3",
+          "source_cell": "B19",
+          "instruction": "The quality the solution: Please consider inventiveness, uniqueness and completion of the prototype."
+        },
+        {
+          "order": 19,
+          "section": "3",
+          "source_cell": "B20",
+          "instruction": "The readiness of launching: Please consider the sales strategy, go-to-market strategy and potential risk management "
+        },
+        {
+          "order": 20,
+          "section": "3",
+          "source_cell": "B21",
+          "instruction": "Whether owning patents"
+        },
+        {
+          "order": 21,
+          "section": "4",
+          "source_cell": "B22",
+          "instruction": "The potential of the team"
+        },
+        {
+          "order": 22,
+          "section": "4",
+          "source_cell": "B23",
+          "instruction": "List out resources each team member has. A typical resource can be"
+        },
+        {
+          "order": 23,
+          "section": "4",
+          "source_cell": "B24",
+          "instruction": "Network: the team can reach beachhead market users easily"
+        },
+        {
+          "order": 24,
+          "section": "4",
+          "source_cell": "B25",
+          "instruction": "Capital: the team has money to recruit more capable employees."
+        },
+        {
+          "order": 25,
+          "section": "4",
+          "source_cell": "B26",
+          "instruction": "Knowledge and experiences: the team can use these resources to develop unique solutions"
+        },
+        {
+          "order": 26,
+          "section": "4",
+          "source_cell": "B27",
+          "instruction": "Execution capability: the team reacts very fast and executes all missions in high quality and a very disciplined manner"
+        },
+        {
+          "order": 27,
+          "section": "4",
+          "source_cell": "B28",
+          "instruction": "The team can resolve conflicts and disagreements in a very rational and professional way without \"hating\" each other."
+        },
+        {
+          "order": 28,
+          "section": "5",
+          "source_cell": "B29",
+          "instruction": "Overall feeling"
+        },
+        {
+          "order": 29,
+          "section": "5",
+          "source_cell": "B30",
+          "instruction": "As an investor, whether the grader wants to move you to the next phase of fundraising"
+        }
+      ],
+      "provenance_parameters": [
+        {
+          "order": 1,
+          "parameter": "Artifact type",
+          "status": "Verified",
+          "recovered_value": "Static XLSX evaluator workbook; no aggregate report sheet",
+          "evidence": "Four visible sheets: three evaluator tabs and one rubric tab",
+          "confidence": "High"
+        },
+        {
+          "order": 2,
+          "parameter": "Source filename",
+          "status": "Verified",
+          "recovered_value": "Cohort 4 - A8 scores.xlsx",
+          "evidence": "Filesystem and package inspection",
+          "confidence": "High"
+        },
+        {
+          "order": 3,
+          "parameter": "SHA-256",
+          "status": "Verified",
+          "recovered_value": "a75b0fa36951dbda9ca53a9c371c7e2a8c6acb97ea2039d759379b6948eb4637",
+          "evidence": "Full-file cryptographic digest",
+          "confidence": "High"
+        },
+        {
+          "order": 4,
+          "parameter": "File size",
+          "status": "Verified",
+          "recovered_value": "45,231 bytes",
+          "evidence": "Filesystem stat",
+          "confidence": "High"
+        },
+        {
+          "order": 5,
+          "parameter": "Filesystem creation time",
+          "status": "Verified",
+          "recovered_value": "26 Jul 2026, 11:04:12 IST",
+          "evidence": "macOS birth time; this is not the original document-creation time",
+          "confidence": "High for local copy"
+        },
+        {
+          "order": 6,
+          "parameter": "Filesystem modification time",
+          "status": "Verified",
+          "recovered_value": "26 Jul 2026, 11:04:54 IST",
+          "evidence": "macOS modification time for this local copy",
+          "confidence": "High for local copy"
+        },
+        {
+          "order": 7,
+          "parameter": "Internal ZIP-part timestamp",
+          "status": "Verified",
+          "recovered_value": "2026-07-25T14:21:50 (timezone not stored)",
+          "evidence": "All 20 OOXML package parts carry the same ZIP timestamp",
+          "confidence": "High"
+        },
+        {
+          "order": 8,
+          "parameter": "Creator / last editor",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "docProps/core.xml is absent",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 9,
+          "parameter": "Exporting application",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "docProps/app.xml is absent",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 10,
+          "parameter": "Exporter fingerprint",
+          "status": "Inferred",
+          "recovered_value": "Consistent with an online-spreadsheet export, but the application cannot be named safely",
+          "evidence": "No document properties; Arial-heavy styles; empty drawing parts; web-style hyperlink formatting",
+          "confidence": "Low"
+        },
+        {
+          "order": 11,
+          "parameter": "Visible worksheets",
+          "status": "Verified",
+          "recovered_value": "Fanny; Scott; Hoss; Rubrics",
+          "evidence": "xl/workbook.xml",
+          "confidence": "High"
+        },
+        {
+          "order": 12,
+          "parameter": "Hidden worksheets",
+          "status": "Verified",
+          "recovered_value": "0",
+          "evidence": "Every sheet state is visible",
+          "confidence": "High"
+        },
+        {
+          "order": 13,
+          "parameter": "Team population",
+          "status": "Verified",
+          "recovered_value": "50 teams",
+          "evidence": "All three evaluator tabs contain the same 50 IDs and teams in the same order",
+          "confidence": "High"
+        },
+        {
+          "order": 14,
+          "parameter": "Evaluator records",
+          "status": "Verified",
+          "recovered_value": "150 team–evaluator records",
+          "evidence": "50 rows × 3 evaluator tabs",
+          "confidence": "High"
+        },
+        {
+          "order": 15,
+          "parameter": "Entered numeric scores",
+          "status": "Verified",
+          "recovered_value": "1,250",
+          "evidence": "Fanny 400; Scott 450; Hoss 400",
+          "confidence": "High"
+        },
+        {
+          "order": 16,
+          "parameter": "Feedback comments",
+          "status": "Verified",
+          "recovered_value": "150 nonblank comments",
+          "evidence": "One per evaluator record",
+          "confidence": "High"
+        },
+        {
+          "order": 17,
+          "parameter": "Observed score scale",
+          "status": "Verified",
+          "recovered_value": "Integers 1–5",
+          "evidence": "All 1,250 score cells are within 1–5",
+          "confidence": "High"
+        },
+        {
+          "order": 18,
+          "parameter": "Written score anchors",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "No definition of what 1, 2, 3, 4, or 5 means",
+          "confidence": "High that they are absent"
+        },
+        {
+          "order": 19,
+          "parameter": "Scoring schema",
+          "status": "Verified",
+          "recovered_value": "Fanny and Hoss: 8 fields; Scott: 9 fields",
+          "evidence": "Scott alone includes Size/Growth/Competitiveness as an extra numeric field",
+          "confidence": "High"
+        },
+        {
+          "order": 20,
+          "parameter": "Weighting",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "No formulas, weighting cells, or aggregation instructions",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 21,
+          "parameter": "Composite / total score",
+          "status": "Not implemented",
+          "recovered_value": "No workbook total or ranking",
+          "evidence": "0 formulas and no aggregate sheet",
+          "confidence": "High"
+        },
+        {
+          "order": 22,
+          "parameter": "Formulas",
+          "status": "Verified",
+          "recovered_value": "0",
+          "evidence": "All four worksheet XML parts inspected",
+          "confidence": "High"
+        },
+        {
+          "order": 23,
+          "parameter": "Defined names",
+          "status": "Verified",
+          "recovered_value": "0",
+          "evidence": "xl/workbook.xml",
+          "confidence": "High"
+        },
+        {
+          "order": 24,
+          "parameter": "Macros / VBA",
+          "status": "Verified absent",
+          "recovered_value": "None",
+          "evidence": "No vbaProject.bin",
+          "confidence": "High"
+        },
+        {
+          "order": 25,
+          "parameter": "External data connections",
+          "status": "Verified absent",
+          "recovered_value": "None",
+          "evidence": "No connections.xml or external-link parts",
+          "confidence": "High"
+        },
+        {
+          "order": 26,
+          "parameter": "Tables / pivots",
+          "status": "Verified absent",
+          "recovered_value": "None",
+          "evidence": "No table or pivot-table parts",
+          "confidence": "High"
+        },
+        {
+          "order": 27,
+          "parameter": "Hyperlinks",
+          "status": "Verified",
+          "recovered_value": "6 hyperlink relationships across evaluator tabs",
+          "evidence": "Four in Fanny, one in Scott, one in Hoss",
+          "confidence": "High"
+        },
+        {
+          "order": 28,
+          "parameter": "Exact LLM system prompt",
+          "status": "Unknown",
+          "recovered_value": "Not stored in the workbook or adjacent provenance files",
+          "evidence": "No prompt sheet, custom property, note, comment, or generation log",
+          "confidence": "High that this file does not contain it"
+        },
+        {
+          "order": 29,
+          "parameter": "Exact LLM user prompt",
+          "status": "Unknown",
+          "recovered_value": "Not stored; only rubric and column questions are recoverable",
+          "evidence": "Rubrics!A1:B30 plus evaluator headers",
+          "confidence": "High that this file does not contain it"
+        },
+        {
+          "order": 30,
+          "parameter": "Model provider / model / version",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "No model identifier anywhere in the OOXML package",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 31,
+          "parameter": "Temperature / top-p / token limit / seed",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "No request or generation metadata",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 32,
+          "parameter": "API endpoint / request ID / response ID",
+          "status": "Unknown",
+          "recovered_value": "Not recorded",
+          "evidence": "No API logs or embedded metadata",
+          "confidence": "High that it is absent"
+        },
+        {
+          "order": 33,
+          "parameter": "AI versus human authorship",
+          "status": "Unresolved",
+          "recovered_value": "The workbook names evaluator tabs but does not establish how each comment was authored",
+          "evidence": "Style cannot identify a model; no chat transcript or API log is present",
+          "confidence": "High that attribution is unresolved"
+        },
+        {
+          "order": 34,
+          "parameter": "Hoss feedback style",
+          "status": "Descriptive signal",
+          "recovered_value": "More formulaic than the other tabs; possible AI assistance remains an unverified hypothesis",
+          "evidence": "62% generic openings, 58% mention ‘assignment’, 68% mention ‘overall’",
+          "confidence": "Moderate for style; low for AI attribution"
+        },
+        {
+          "order": 35,
+          "parameter": "Rubric content",
+          "status": "Verified",
+          "recovered_value": "Five conceptual sections with 29 instruction lines",
+          "evidence": "Rubrics!A2:B30",
+          "confidence": "High"
+        },
+        {
+          "order": 36,
+          "parameter": "Workbook provenance completeness",
+          "status": "Verified assessment",
+          "recovered_value": "Insufficient for exact model-run reproduction",
+          "evidence": "Missing prompt, model, decoding settings, original author/export history, input hashes, and request logs",
+          "confidence": "High"
+        }
+      ],
+      "package_inventory": [
+        {
+          "sheet": "Fanny",
+          "state": "visible",
+          "observed_range": "A1:L52",
+          "physical_cells": 621,
+          "nonblank_cells": 616,
+          "formulas": 0,
+          "merged_ranges": "D1:F1, H1:I1",
+          "hyperlinks": 4,
+          "data_validations": 0,
+          "conditional_format_blocks": 0
+        },
+        {
+          "sheet": "Scott",
+          "state": "visible",
+          "observed_range": "A1:L51",
+          "physical_cells": 612,
+          "nonblank_cells": 612,
+          "formulas": 0,
+          "merged_ranges": "None",
+          "hyperlinks": 1,
+          "data_validations": 0,
+          "conditional_format_blocks": 0
+        },
+        {
+          "sheet": "Hoss",
+          "state": "visible",
+          "observed_range": "A1:L52",
+          "physical_cells": 621,
+          "nonblank_cells": 616,
+          "formulas": 0,
+          "merged_ranges": "D1:F1, H1:I1",
+          "hyperlinks": 1,
+          "data_validations": 0,
+          "conditional_format_blocks": 0
+        },
+        {
+          "sheet": "Rubrics",
+          "state": "visible",
+          "observed_range": "A1:B30",
+          "physical_cells": 60,
+          "nonblank_cells": 35,
+          "formulas": 0,
+          "merged_ranges": "None",
+          "hyperlinks": 0,
+          "data_validations": 0,
+          "conditional_format_blocks": 0
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "source-workbook",
+      "label": "Cohort 4 - A8 scores.xlsx",
+      "path": "Cohort 4 - A8 scores.xlsx"
+    },
+    {
+      "id": "source-ooxml-audit",
+      "label": "Read-only OOXML audit",
+      "path": "evidence/workbook_ooxml_audit.json"
+    },
+    {
+      "id": "source-analysis-summary",
+      "label": "Workbook score and language summary",
+      "path": "evidence/analysis_summary.json"
+    },
+    {
+      "id": "source-report-sql",
+      "label": "Materialized report evidence",
+      "path": "evidence/report_evidence.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "executed_at": "2026-08-04T16:01:55Z",
+        "sql": "-- Final reviewed datasets for the provenance report.\n-- Each SELECT was executed against evidence/report_evidence.sqlite.\n\nSELECT \"evaluator\", \"rating\", \"score_count\", \"total_score_cells\", \"share\" FROM \"score_distribution\" ORDER BY _row_order;\n\nSELECT \"evaluator\", \"teams\", \"criteria_per_team\", \"score_cells\", \"mean_score\", \"median_score\", \"population_sd\", \"minimum_score\", \"maximum_score\", \"average_feedback_words\" FROM \"evaluator_summary\" ORDER BY _row_order;\n\nSELECT \"evaluator_pair\", \"teams\", \"correlation_of_team_mean_scores\", \"mean_absolute_difference\" FROM \"pairwise_comparisons\" ORDER BY _row_order;\n\nSELECT \"evaluator\", \"comments\", \"average_words\", \"generic_opening_count\", \"generic_opening_rate\", \"assignment_mention_count\", \"assignment_mention_rate\", \"overall_mention_count\", \"overall_mention_rate\" FROM \"linguistic_signals\" ORDER BY _row_order;\n\nSELECT \"criterion\", \"canonical_key\", \"fanny_hoss_cell\", \"fanny_hoss_wording\", \"scott_cell\", \"scott_wording\", \"inclusion\" FROM \"scoring_schema\" ORDER BY _row_order;\n\nSELECT \"order\", \"section\", \"source_cell\", \"instruction\" FROM \"rubric_lines\" ORDER BY _row_order;\n\nSELECT \"order\", \"parameter\", \"status\", \"recovered_value\", \"evidence\", \"confidence\" FROM \"provenance_parameters\" ORDER BY _row_order;\n\nSELECT \"sheet\", \"state\", \"observed_range\", \"physical_cells\", \"nonblank_cells\", \"formulas\", \"merged_ranges\", \"hyperlinks\", \"data_validations\", \"conditional_format_blocks\" FROM \"package_inventory\" ORDER BY _row_order;\n",
+        "description": "Selected the final reviewed chart and table rows from the SQLite evidence snapshot after deterministic workbook extraction and normalization.",
+        "filters": [
+          "All report datasets preserved in source order",
+          "Common-score comparisons use the eight criteria shared by all evaluators",
+          "No individual usernames or full feedback comments exposed in report datasets"
+        ],
+        "metric_definitions": [
+          "Score share: rating count divided by all entered score cells for that evaluator.",
+          "Generic opening rate: share of nonblank comments beginning with a predeclared generic praise/project phrase.",
+          "Pairwise team-mean correlation: Pearson correlation of the same 50 teams using the eight common score fields."
+        ],
+        "tables_used": [
+          "score_distribution",
+          "evaluator_summary",
+          "pairwise_comparisons",
+          "linguistic_signals",
+          "scoring_schema",
+          "rubric_lines",
+          "provenance_parameters",
+          "package_inventory"
+        ]
+      }
+    }
+  ]
+}

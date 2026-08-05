@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15588,
+  "pair_key": "62e3bfdb544260a0",
+  "analysis": {
+    "overall_change_summary": "GoTrekking's pitch deck evolved from A5 to A8 by narrowing its target customer focus, refining its market metrics, and introducing a concrete fundraising plan. The deck's page count decreased from 19 to 17, while the word count increased from 2,450 to 3,500 words. In A8, the problem definition was updated to highlight a specific 15% monthly cancellation rate, and the solution added trip management tools. The customer focus shifted from broad organizer and joiner personas to a specific 'Nature Lovers' segment aged 20-45. Additionally, Apichon Jaruksin's role shifted from COO to CTO, and a phased fundraising plan of 500,000 THB Angel and 3,000,000 THB Seed rounds was introduced.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from general matching, trust, and manual payment issues to highlighting fragmented coordination on Facebook/Line and a specific 15% monthly cancellation rate.",
+      "solution": "Added trip management tools alongside matching, identity verification, and secure in-app payments.",
+      "customer": "Shifted from detailed personas of Organizers and Joiners to a primary target of 'Nature Lovers' aged 20-45 who use Facebook or Line.",
+      "market": "Changed from a TAM projection of 1.9M THB (FY2023) to 3.0M THB (FY2025) to a SAM of 1.93M THB in 2022 targeting online trekking communities growing at 16-23% annually.",
+      "business_model": "Maintained the 5% commission fee but shifted from an average trip price calculation to projecting 12,075 customers and 1 Million THB in first-year revenue.",
+      "traction": "Shifted from Facebook group member growth metrics to a structured three-phase Go-To-Market strategy focusing on organizer acquisition and website/society building.",
+      "competition": "Added Local Alike and TakeMeTour as competitors, and specified differentiation through specialized search, verification, and in-app payments.",
+      "team": "Apichon Jaruksin's role changed from COO to CTO, and his 8 years of process engineering experience was explicitly highlighted.",
+      "financials_ask": "Introduced a phased fundraising plan seeking a 500,000 THB Angel round in 2023 and a 3,000,000 THB Seed round in 2024."
+    },
+    "visual_change_summary": "The visual composition shifted significantly, with data tables increasing from 4 to 9 and comparison matrices increasing from 1 to 3. Conversely, charts and graphs were completely removed (dropping from 2 to 0), and photos decreased from 8 to 2. Additionally, an infographic was introduced in A8, while the overall page count of visual-heavy pages decreased from 10 to 5, and text-heavy pages decreased from 9 to 2.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Apichon Jaruksin role changed from COO to CTO",
+      "Financials/ask section was added with specific funding amounts",
+      "Traction section shifted from historical FB group growth to future GTM phases"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:34:00.050Z"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 10265,
+  "pair_key": "627f52fc167177dc",
+  "analysis": {
+    "overall_change_summary": "The pitch deck underwent a major reduction from A5 to A8. In A5, ArokaGO presented a comprehensive 15-page pitch deck detailing their digital platform for medical tourism in Thailand, including problem, solution, customer, market, business model, traction, and team sections. In contrast, A8 contains no pitch deck slides at all, consisting of a single page with only a Google Drive folder link. This change reduced the word count from 1,650 to just 9 words. All structured content, business details, and visual elements from the original deck have been completely removed in the A8 document.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "section_change_summaries": {
+      "problem": "Removed. A5 detailed the distance, cost, information, language, and quality challenges faced by wellness tourists, which is completely absent in A8.",
+      "solution": "Removed. A5 described a three-part solution including a search engine, marketing tools, and an accreditation standard, all of which are missing in A8.",
+      "customer": "Removed. A5 outlined target Thai healthcare providers and international patients, but A8 contains no customer information.",
+      "market": "Removed. A5 projected the global and Thai medical tourism market values, whereas A8 contains no market data.",
+      "business_model": "Removed. A5 detailed a subscription-based model and customer acquisition channels, which are entirely absent in A8.",
+      "traction": "Removed. A5 presented a timeline from 2022 to 2026 with specific provider and user milestones, while A8 has no traction details.",
+      "competition": "No change; this section was empty in both A5 and A8.",
+      "team": "Removed. A5 introduced the core leadership team of Dr. Kulabutr Komenkul, Dr. Watthanasak Jeamwatthanachai, and Dr. Thiti Samuthrat, but A8 contains no team information.",
+      "financials_ask": "No change; this section was empty in both A5 and A8."
+    },
+    "visual_change_summary": "All visual assets from A5 were completely removed in A8, resulting in zero visual elements. This includes the loss of 11 screenshots, 25 photos, 4 decorative photos, 1 diagram flow, 1 infographic, and 5 text box cards. Visual-heavy pages dropped from 4 to 0, and text-heavy pages dropped from 2 to 0.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 contains no pitch deck slides, only a Google Drive link",
+      "Complete loss of content from A5 to A8"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:35:01.875Z"
+}

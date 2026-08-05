@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32549,
+  "deck": {
+    "key": "89b0a08fe11d4dd6",
+    "cohort": "2",
+    "team_id": "62",
+    "team_name": "Monoceros",
+    "version": "A8",
+    "file_title": "Team Monoceros-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_monoceros-cohort_2-_a8_1o-ksxpdynwbuzgngkceofmpct4zfmtjm.pdf",
+    "page_count": "10",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Monoceros",
+    "version": "A8",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Monoceros presents \"Connected Things,\" an IoT platform addressing the challenges of managing numerous IoT devices, including lack of visibility and complex on-site support. Their solution offers a one-stop service with device, connectivity, and platform management, featuring IoT SIM location tracking, remote access, and multi-channel notifications. The business model is consumption-based, supported by a team of experts. Projections show significant subscription growth and positive financial results over three years, targeting various sectors like electric vehicles and micro branches.",
+    "section_summaries": {
+      "problem": "Customers face challenges with lack of IoT device visibility, the need for on-site engineers to solve problems, and the difficulty of managing many diverse IoT devices. This leads to wasted resources (costs, time, manpower) and the absence of a single platform for different device types.",
+      "solution": "Monoceros offers a \"Connected Things Platform\" as a one-stop service for total solutions, including device selection, package customization, and device management. The platform provides device monitoring and management, simplifying operations and maintenance for numerous IoT/M2M devices across multiple form factors. Key features include IoT SIM location tracking, device remote access, open API for easy connection, and multi-channel notifications (SMS, Email, Line).",
+      "customer": "The target customers include System Integrators (B2B2B), companies focused on innovation, and electric vehicle companies. Customer personas include a Project Manager needing network monitoring tools, an Innovation Manager seeking modern technology application, and a Marketer requiring real-time device problem alerts for EV chargers.",
+      "market": "The total addressable market is projected to grow significantly from 2022 to 2024, with a summary showing an increase from approximately 23 million THB to over 40 million THB. Key segments include Electric Vehicle, Safety & Securities, Micro Branches, Advertising, and Telemetering.",
+      "business_model": "The revenue model is consumption-based with no up-front investment, offering suitable packages. It provides an end-to-end device + SIM management solution. Channels involve Business Consultants for offering and coordination, Technical Consultants for design and advice, a Sale Support Team for onboarding and billing, and Engineers for customer support.",
+      "traction": "Subscription forecasts project 6,000 in Year 1, 15,000 in Year 2, and 25,000 in Year 3. Financial evaluation results over 3 years show a WACC of 11%, NPV of 2,589,736 THB, NPAT of 31%, and IRR of 39%.",
+      "competition": "",
+      "team": "The Monoceros team consists of Pongsakorn Naklamai (Product Owner), Patcharawee Onkchareon (Program Mgt. Officer), Thanach Kan-Upat (Connectivity Expert), Worawat Tanakiatveerakul (Platform Expert), and Jaturonk Saengow (Technical Consultant).",
+      "financials_ask": "Financial projections for the Connected Things platform indicate a positive outlook over three years, with a Net Present Value (NPV) of 2,589,736 THB, a Net Profit After Tax (NPAT) of 31%, and an Internal Rate of Return (IRR) of 39%."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 1,
+      "photo_count": 8,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 19,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck features several diagrams illustrating the Connected Things ecosystem, business idea flow, solution architecture, and revenue channels. A key screenshot displays the Connected Things platform UI. Quantitative data is presented through a bar chart on problem visibility and a line graph for the total addressable market. The team and customer personas are highlighted with individual headshot photos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Illustrations of people and devices were not counted as photos. Stylized maps were counted as diagrams. Icons and logos were not counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:43:57.283Z"
+}

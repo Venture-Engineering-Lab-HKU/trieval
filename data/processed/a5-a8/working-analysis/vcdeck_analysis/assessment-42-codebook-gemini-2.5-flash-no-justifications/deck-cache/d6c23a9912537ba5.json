@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31572,
+  "deck": {
+    "key": "d6c23a9912537ba5",
+    "cohort": "4",
+    "team_id": "130",
+    "team_name": "HEKA (ThaiFit)",
+    "version": "A5",
+    "file_title": "Team HEKA (ThaiFit)-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_heka_thaifit_-cohort_4-_a5_1l18tbupzxznl2aqlguo9bttixnwiprjs.pdf",
+    "page_count": "16",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Thai.Fit",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Thai.Fit, by HEKA moment, is presented as a one-stop online platform for organizing sport events, particularly virtual activities, with automated and customized services. The platform offers full-service event design, promotion, merchandise production, and support, compatible with all devices. It emphasizes user-friendliness and a seamless interface for both organizers and participants. Since its opening in 2021, Thai.Fit has served over 100 clients, including private and public companies, running clubs, and alumni associations, many of whom are recurring customers. The company claims to be the biggest, most popular, and most profitable platform in Thailand in its niche. By 2024, Thai.Fit aims to become Asia's biggest event organizing service hub, seeking capital and partners for international expansion and team growth, offering up to 35% stock share.",
+    "section_summaries": {
+      "problem": "The problem implied is the complexity and lack of ease in organizing and participating in sport events, especially virtual activities, which Thai.Fit aims to solve with its automated and customized online platform.",
+      "solution": "Thai.Fit is a 'One-stop Sport event organising online platform' offering automated and customized services for launching virtual activities with ease. It provides virtual activity registration, result submission, full-service event design, promotion, merchandise production and distribution, consultation, and support, compatible with all devices and OSs. The platform is designed to be user-friendly for all ages.",
+      "customer": "Thai.Fit serves users of all ages, from school children to senior citizens, for event participation. Its clients for event organization include private and public companies, running clubs, and alumni associations, who use the platform for internal and public events and social campaigns.",
+      "market": "Currently established in Thailand, Thai.Fit aims to expand its market to other Asian countries by 2024, with plans to explore markets like Malay.Fit, Indonesia.Fit, VietNam.Fit, HongKong.Fit, Taiwan.Fit, and Asia.Fit, aspiring to become Asia's biggest event organizing service hub.",
+      "business_model": "Thai.Fit generates revenue through event hosting service fees, registration/transaction fees, design and consultation fees, sale of merchandises tied to sport events/campaigns, and event and campaign management in collaboration with partners.",
+      "traction": "Since opening in 2021, Thai.Fit has provided services to over 100 clients, with many being recurring customers. Examples of past clients include AEON, PTT, OR, NECTEC, and SPECIAL FORCES, showcasing a broad customer base.",
+      "competition": "Thai.Fit asserts itself as 'NUMBER ONE' in Thailand, claiming to be 'by far the biggest, most popular, and most profitable platform' compared to other online event organizers and virtual run registration services.",
+      "team": "The co-founders are Kanlaya Srinantawong (Co-Founder, CEO of Thai.Fit, with an MBA in Marketing and IT project management experience), Sukthawee Suwannachairop (Co-Founder, International Technical Advisor/Consultant for UN agencies, World Bank, USAID), and Hassadee Pimsuwan (Technical Team Leader/CTO of Thai.Fit, with experience in software development project management in Germany, Singapore, and Thailand).",
+      "financials_ask": "Thai.Fit is seeking financial and services support for 2023-2024 to develop platforms in other ASIAN countries, raise brand awareness, expand community outreach, acquire customers through marketing, and establish partnerships. They are offering up to 35% stock share."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 7,
+      "photo_count": 5,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 14,
+      "visual_heavy_page_count": 4,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck includes several screenshots of the Thai.Fit mobile application and desktop website, demonstrating the user interface for event registration and result submission. There are also examples of client events and social media posts, along with photos of participants. Page 6 features three pie-like charts illustrating activity metrics. A collage of small photos on the title slide visually represents diverse activities. Client logos are extensively displayed across two pages, highlighting the broad customer base.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The triangular photo collage on page 2 is counted as one decorative photo. The mobile app registration flow on page 5 is counted as one diagram/flow. The 'Milestone' section on page 7 is considered a list rather than a chart."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:56:35.918Z"
+}

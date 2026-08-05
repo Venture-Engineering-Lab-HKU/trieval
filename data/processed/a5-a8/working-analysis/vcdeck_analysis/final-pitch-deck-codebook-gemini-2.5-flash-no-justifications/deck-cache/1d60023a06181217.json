@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 102536,
+  "deck": {
+    "key": "1d60023a06181217",
+    "cohort": "1",
+    "team_id": "18",
+    "team_name": "Kaspy",
+    "version": "A8",
+    "file_title": "Kaspy Business Plan Full Pitchdeck (ENGLISH).pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/kaspy_business_plan_full_pitchdeck_english_10v_kigo99hhixgwf5cwofyjslhuqtukc.pdf",
+    "page_count": "103",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Expected ',' or '}' after property value in JSON at position 391 (line 20 column 4)",
+  "analyzed_at": "2026-06-03T08:50:06.163Z"
+}

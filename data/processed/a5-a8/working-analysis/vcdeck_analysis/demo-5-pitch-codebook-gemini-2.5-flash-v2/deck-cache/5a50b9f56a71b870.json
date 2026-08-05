@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24679,
+  "deck": {
+    "key": "5a50b9f56a71b870",
+    "cohort": "1",
+    "team_id": "3",
+    "team_name": "Davoy Tech",
+    "version": "A5",
+    "file_title": "0-A5_003_Davoytech_081521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/0-a5_003_davoytech_081521_1cfzq0uzhqqc8eo9oxe-urer1uosb2gho.pdf",
+    "page_count": "12",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DataMate",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DataMate offers report automation for online marketing, addressing the pain of marketers spending excessive time on manual reporting. Their solution provides a fully-automated dashboard integrating multiple data sources from online marketing platforms, analytics tools, and storefronts. The company targets online marketing agencies as its beachhead market, offering SaaS monthly subscriptions with different tiers and add-on services. DataMate projects significant growth, expanding into Southeast Asian markets, and is led by a team with expertise in online marketing, data, IT, and big data architecture. The pitch highlights a clear market opportunity for an affordable, automated, and localized solution.",
+    "section_summaries": {
+      "problem": "Online marketers spend too much time creating manual reports (e.g., 98 PowerPoint pages bi-weekly for one client from 6 data sources), diverting focus from ad performance and optimization.",
+      "solution": "DataMate provides a fully-automated online marketing dashboard that integrates data from various sources like Facebook Ads, Google Ads, TikTok, Google Analytics, Shopee, and Lazada, offering analysis and reporting.",
+      "customer": "The primary target market is online marketing agencies (>1,000 agencies, 10,000-100,000 THB/month, 360 million Baht/year market size), followed by in-house marketing departments and e-commerce sellers.",
+      "market": "DataMate identifies a market opportunity for an automated and affordable solution, positioning itself against expensive automated tools (Adverity) and manual processes (Supermetrics, Power My Analytics). The total market size for online marketing agencies, in-house departments, and e-commerce sellers is estimated at 900 million Baht/year.",
+      "business_model": "DataMate operates on a SaaS monthly subscription model with three tiers: Basic (10,000 THB/month), Standard (50,000 THB/month), and Scale (100,000 THB/month), offering varying numbers of accounts and dashboards. Add-on services include customization, benchmarking, and advanced analytics.",
+      "traction": "The company predicts significant growth from a 2021 soft launch, projecting 7.5 million Baht in 2022, 31 million Baht in 2023, and 58 million Baht in 2024, driven by add-on services, market adoption, penetration, and expansion into Singapore, Vietnam, and Indonesia.",
+      "competition": "Competitors include manual download & pivot, Supermetrics, Power My Analytics, and Adverity. DataMate differentiates itself by offering end-to-end automation, being tailored to the Thailand digital marketing landscape, providing local support, and customization, covering more data sources and automated processes at a competitive price point.",
+      "team": "The team consists of Lin (CEO), with expertise in online marketing and data from Shopee and aCommerce, and Zac (CTO), a Big Data Architect and Engineering Lead from Sony and Central JD Fintech startup.",
+      "financials_ask": "No explicit ask is stated, but the growth prediction slide shows projected revenue for 2022-2024, indicating financial projections."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 3,
+      "screenshot_count": 1,
+      "photo_count": 2,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck uses a large decorative photo on the title page. Key visuals include a dashboard screenshot with two integrated charts and a data table on the solution page. A 2x2 market opportunity matrix and a detailed competitor analysis table visually represent market positioning and competitive advantages. The customer journey is depicted as a flow diagram, and pricing plans are presented as distinct text box cards. A prominent line chart illustrates growth predictions, and team members are introduced with headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The competitor analysis on page 5 is counted as both a data table and a comparison matrix. The customer journey steps on page 7 are considered part of the diagram flow."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:31:17.811Z"
+}

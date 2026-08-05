@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39356,
+  "deck": {
+    "key": "deb30ddb994507ed",
+    "cohort": "4",
+    "team_id": "14",
+    "team_name": "FutureFund",
+    "version": "A8",
+    "file_title": "A8_014_Futurefund_102923.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_014_futurefund_102923_1meihi09c23ncno18zsqcf2fmcofgsqxf.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "FutureFund",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1600,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "FutureFund is a web platform connecting investors with Small and Medium-sized Enterprises (SMEs) to bridge funding gaps. It addresses challenges like high interest rates for SMEs, foreign capital penetration, and the need for environmental initiatives by providing globally verified ratings and facilitating fundraising. The platform allows SMEs to present projects and investors to find opportunities and make money. FutureFund's business model includes subscription fees for SMEs and transaction fees for investments, with financial projections showing positive NPV and IRR. The team consists of Kanwara Jitmat (Business) and Teerapat Phengchuay (Design).",
+    "section_summaries": {
+      "problem": "SMEs face decreasing debt repayment ability and funding access due to high interest rates, lack of information, and non-compliant eligibility criteria. There's also increasing market penetration of foreign capital and a growing need for environmental initiatives like ESG and Net Zero goals.",
+      "solution": "FutureFund is a web platform that acts as a bridge between investors and SMEs. It enables users to find opportunities, make money, and access globally verified ratings (FutureFund Rating). The platform streamlines fundraising for SMEs and provides investors with informed decision-making tools.",
+      "customer": "The beachhead market is Small Enterprises (SMEs with income under 50 million baht/year and fewer than 30 employees), particularly those without access to traditional funding. A persona, \"Uncle Daeng,\" a 60-year-old Thai restaurant owner, illustrates an SME needing capital for expansion but unable to secure bank loans due to age and documentation.",
+      "market": "The market needs addressed include SMEs' funding challenges, the impact of foreign capital, and the increasing importance of ESG and environmental initiatives. The platform targets the largest segment of SMEs lacking funding access, profitable businesses willing to pay for assistance, and diverse business types.",
+      "business_model": "The sales strategy involves offering free SME platform access for investor attraction in the first year, followed by an equity-based transaction model with a 1,099 Baht monthly subscription for investors and a 799 Baht monthly subscription for SMEs. Transaction fees are 1% for reward-based and 1.5% for equity-based investments, with an option for donation fees.",
+      "traction": "",
+      "competition": "",
+      "team": "The team comprises Kanwara Jitmat, specializing in Business and Global Investment Product Management, and Teerapat Phengchuay, a Junior UX/UI Designer from Ignite Innovation Lab.",
+      "financials_ask": "The initial investment in Platform Year 0 is ฿4,456,000.00. Financial projections show a positive NPV of ฿371,497.36 (at a 30% discount rate), an IRR of 32.61%, and a payback period of 3.39 years. User projections for both reward-based and sustainable business models are provided for 5 years."
+    },
+    "totals": {
+      "data_table_count": 5,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 19,
+      "photo_count": 5,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 4,
+      "infographic_count": 1,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 10
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots (19 total) that demonstrate the platform's user interface for both SMEs and investors, including project creation, rating display, and portfolio management. Infographics and diagrams illustrate pain points, market segments, and the sales strategy. Team photos and a detailed customer persona card provide a human element. Financial data is presented in clear tables, and the overall design is clean and professional.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'result' section on page 17 was counted as a data table due to its structured presentation of key financial metrics. The persona template on page 11 was counted as a text box card. The growth potential table on page 18 was counted as a data table."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:25.598Z"
+}

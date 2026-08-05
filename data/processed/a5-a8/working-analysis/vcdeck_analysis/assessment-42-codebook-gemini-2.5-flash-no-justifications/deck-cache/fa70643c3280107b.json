@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26343,
+  "deck": {
+    "key": "fa70643c3280107b",
+    "cohort": "2",
+    "team_id": "47",
+    "team_name": "GIFTINY",
+    "version": "A5",
+    "file_title": "Team GIFTINY-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_giftiny-cohort_2-_a5_10m00urbpuvpienphjk39yal7f8g6vas1.pdf",
+    "page_count": "3",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GIFTINY",
+    "version": "A5",
+    "page_count_observed": 3,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2000,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GIFTINY is an online art fair assisting illustrators from manufacturing to delivery, offering 5 automatic systems for sales, marketing, funding, reordering, and packing. It addresses artist problems like low income, limited sales channels, and time constraints by providing comprehensive back-end services and a welfare system. The platform aims to increase earning potential, simplify workflows, and lower production costs for artists. GIFTINY differentiates itself from competitors like Redbubble and Cultees by focusing on original characters and low-cost domestic production, targeting a significant market in Thailand and internationally.",
+    "section_summaries": {
+      "problem": "Artists face difficulties earning income, resistance from others, limited sales channels, competition, exploitation, lack of access to education/equipment, no funds for production (95% interested but fear loss), and no time due to other jobs.",
+      "solution": "GIFTINY provides a comprehensive back-end service with 5 automatic systems: helping with sales (4 channels), marketing (multiple platforms), obtaining funds (multi-language/currency storefront), reordering support, and package packing/delivery. It aims to lower risk, increase earning potential, improve welfare, simplify workflow, and reduce costs.",
+      "customer": "The primary customer is the artist, specifically illustrators creating original characters. GIFTINY offers artist services like trademark registration, accident insurance, and benefits based on accumulated points.",
+      "market": "The total addressable market in Thailand is 400,000 people, with a beachhead market of 800,000 artists who have strong client bases. The foreign market is estimated at $12,573M.",
+      "business_model": "GIFTINY operates as an online art fair, assisting artists with manufacturing, sales, marketing, funding, reordering, and delivery. It supports various product types with no minimums and offers benefits to artists.",
+      "traction": "",
+      "competition": "Competitors include bigger firms like Redbubble (5+ years old) and small new entrants like Cultees. GIFTINY differentiates by focusing on original characters, offering low-cost domestic production, and providing comprehensive back-end services.",
+      "team": "",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 2,
+      "screenshot_count": 10,
+      "photo_count": 44,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 28,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product photos, website screenshots, and illustrative diagrams. Page 1 showcases GIFTINY's platform and services with examples of products and payment methods. Page 2 uses a series of small, illustrative photos to depict artist problems, alongside a pie chart for time allocation. Page 3 includes screenshots of competitors and a bar chart showing financial summaries of 'similar businesses,' not GIFTINY itself.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Product images are counted as photos. The CRM diagram is counted once despite being repeated. The '1H FY22 Financial Summary' is noted as being for 'similar businesses' and not GIFTINY's traction."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:25:54.733Z"
+}

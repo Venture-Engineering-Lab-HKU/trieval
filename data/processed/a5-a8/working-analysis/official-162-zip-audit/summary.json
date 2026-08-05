@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-08-01T10:12:09.672Z",
+  "rosterPath": "162 Teams - Pitch Decks' URL.xlsx - Sheet1.csv",
+  "datasetRoot": "downloads/official-162-zip-v1",
+  "rosterTeams": 162,
+  "extractedFiles": 348,
+  "pdfFiles": 340,
+  "supportingFiles": 8,
+  "validationCounts": {
+    "valid_pdf": 340
+  },
+  "pdfCountsByCohortWave": {
+    "cohort_1_A5": 39,
+    "cohort_1_A8": 39,
+    "cohort_2_A5": 26,
+    "cohort_2_A8": 26,
+    "cohort_3_A5": 48,
+    "cohort_3_A8": 48,
+    "cohort_4_A5": 55,
+    "cohort_4_A8": 59
+  },
+  "pairStatusCounts": {
+    "duplicate_candidates": 12,
+    "ready": 150
+  },
+  "unmatchedFileCount": 3
+}

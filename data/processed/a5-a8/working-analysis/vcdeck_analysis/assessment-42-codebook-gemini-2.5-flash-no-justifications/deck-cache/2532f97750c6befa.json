@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41793,
+  "deck": {
+    "key": "2532f97750c6befa",
+    "cohort": "4",
+    "team_id": "127",
+    "team_name": "Geerang",
+    "version": "A5",
+    "file_title": "Team Geerang-cohort 4- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_4-_a5/team_geerang-cohort_4-_a5_1daddqrzadqzsnqpkfecqh5fyqi4yo3iv.pdf",
+    "page_count": "13",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Geerang presents a comprehensive HR management ecosystem designed to address common pain points in management, people, and processes, including issues like insufficient knowledge and missed opportunities. Their solution involves a pipeline for human resource development, encompassing recruitment, management, evaluation, and training, supported by various modules like HRM, HRD, and Payroll. The ecosystem integrates multiple services, from Fintech to Smart Production, and aims to serve companies with under 1,000 employees, targeting HR officers. Financial projections show significant income and primary profit growth from 2024 to 2026, supported by a portfolio of established partners. The team comprises experienced professionals in management and project development.",
+    "section_summaries": {
+      "problem": "The problem section highlights 'PAIN' points related to Management, People, and Process, as well as issues like MISS, Insufficient knowledge, and ETC.",
+      "solution": "Geerang offers a 'Main pipeline for improve Human to successor program' covering Recruit, Management, Evaluate, and Train stages. The solution is an ecosystem (WTS, GTS, CMS) providing various services like Fintech, Human Tech, GeeJob, GeePlaza, and specific HR support modules (HRM, HRD, Payroll) with features like Noti-Anytime, Smart Calendar, KPI support, Disciplinary tools, and Fast, Effective, and Accurate payroll processing.",
+      "customer": "The customer section defines 'Persona' as Human Resource Officers, aged 25-40, who are social media lovers and engage with HR community groups, seminars, and online groups.",
+      "market": "The 'MARKET SEGMENT' focuses on a 'Beachhead' of companies below 1,000 employees, with medium HR skill, in industrial and commercial office sectors.",
+      "business_model": "The business model is implied through the Geerang Ecosystem diagram, which shows various integrated services (Fintech, Human Tech, SCM & VCM, GeeJob, GeeMedia, etc.) and a partnership model involving TeleMED, Insurance, Leisure, Shopping, and engagement with Ruler or HR, Employee, and Legal or Gov. entities.",
+      "traction": "Traction is demonstrated through a 'Portfolio' page showcasing logos of 15 established companies and organizations, indicating existing partnerships or clients.",
+      "competition": "",
+      "team": "The team consists of three experienced individuals: one with 25 years in management of 35 MUSD projects, another with 30 years in top management overseeing 200M USD annually, and a third with 25 years developing projects for top 3 Thai companies.",
+      "financials_ask": "Financial projections for 2024-2026 show increasing Sale Unit Yearly (30,000 to 50,000), stable Sale price (30 US), and Cost per Unit (0.1 US). Income is projected to grow from 900,000 US to 1,500,000 US, with Primary Profit increasing from 815,000 US to 1,390,000 US. First investment is stated as 280,000 US."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 18,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 4,
+      "text_box_card_count": 27,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring a prominent ecosystem diagram detailing Geerang's integrated services and a pipeline for human resource development. Multiple app screenshots illustrate the functionality of HRM, HRD, and Payroll modules. A pie chart on the market segment page visually represents target market distribution. The traction section is visually supported by a portfolio of 15 company logos, and the team is introduced with three professional headshots. Financials are presented in a clear data table.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'pain' diagram on page 2 and the feature lists on pages 6, 7, and 8 are counted as infographics due to their combined visual and textual explanatory nature. Company logos on page 11 are counted as photos as they serve as substantive evidence of partnerships/clients."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:55:30.042Z"
+}

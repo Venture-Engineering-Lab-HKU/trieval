@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 13672,
+  "pair_key": "96389897bccf9c56",
+  "analysis": {
+    "overall_change_summary": "The Nith team's pitch deck evolved from A5 to A8 by increasing the page count from 11 to 12 and doubling the word count from 325 to 650 words. The core business, Bonsi, shifted its focus from a general plant marketplace to specifically addressing social media scams and frauds. The business model was revised downward from a projection of ฿900 Million/year to a more conservative ฿75 Million/year, which now includes advertising fees alongside the 10% commission. Additionally, the A8 deck introduces a formal team slide and a specific financial ask of 5 Million Baht for 20% equity, which were both entirely absent in A5. The target customer segment was also refined from broad categories to a specific beachhead of Caladium Facebook groups.",
+    "sections_added": [
+      "team",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from general item precision, friction, and lack of identification to specific social media issues like seller scams, wrong descriptions, and damaged plant deliveries.",
+      "solution": "Added verified sellers and standard packaging/warranty to the existing AI plant ID database to address the newly specified social media delivery and scam issues.",
+      "customer": "Refined from broad segments (beginners, collectors, farm owners) to a specific beachhead targeting 855 Caladium Facebook groups with 6.1 million members.",
+      "market": "Maintained the same TAM (9.6 Billion Baht), SAM (3.8 Billion Baht), and target market share (168 Million Baht), but specified the TAM as being for 'plant exports' and added percentage breakdowns (40% SAM, 5% share).",
+      "business_model": "Significantly revised projected revenue down from ฿900 Million/year (based on ฿2.5 Million/day) to ฿75 Million/year. Added advertising fees (฿21.6 Million/year) to complement the 10% transaction commission (฿54 Million/year).",
+      "traction": "",
+      "competition": "Expanded the comparison to include 'The Collector' and evaluated competitors across a more detailed set of features (social network, specifications, health delivery process, etc.) beyond just trust and knowledgebase.",
+      "team": "Added a dedicated team section introducing Poonwit Wongthai (CEO), Pongsak Gransamran (CTO), Pitchaya Phatcharasinolan (CMO), and Gidsada Ungmaneeprasert (Advisor).",
+      "financials_ask": "Added a specific funding ask of 5 Million Baht from an Angel Investor in exchange for 20% of stock during months 7-18."
+    },
+    "visual_change_summary": "Visually, the deck transitioned from using 9 text boxes/cards and 1 diagram flow in A5 to using 0 text boxes/cards and 0 diagram flows in A8. Instead, A8 added 1 data table and increased the photo count from 1 to 4. The number of screenshots (3), comparison matrices (1), and visual-heavy pages (2) remained constant, while text-heavy pages increased from 0 to 1.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant downward revision of business model revenue projections from 900M Baht/year to 75M Baht/year.",
+      "Market TAM definition shifted from general plant market to plant exports."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:11.955Z"
+}

@@ -1,0 +1,900 @@
+Assignment #5
+15 Aug 2021
+
+VDO Clip Link
+1
+Presentation
+2
+speech script
+3
+Link: https://goconnext365-my.sharepoint.com/:v:/g/personal/sittha_goconnext_com/ER375etPQypDo53x96GNav4BhaKch7BBx5uldMO-KDTeLQ?e=9QZPZl
+
+IT MA Outsourcing
+Application Platform
+Service
+
+https://goconnext365-my.sharepoint.com/:v:/g/personal/sittha_goconnext_com/Ecb0Cb2uPSpNl64FPoYuzDABZ8ZBX0hFCuqMk46CalXRzw?e=2opqoj
+VDO Clip Link
+
+Slow ComputerBlue screen
+Hang
+Data Loss
+System CrashSlow Internet
+Spam e-mailAdspop-up
+Porn website
+Popup
+E-mail hackedDisconnect
+Non-working
+printer sharing
+Cannot access
+sharing drive
+Program stop
+working
+Cannot install
+Wi-Fi loss
+connect
+Cannot print
+Virus/Malware/
+Ransomware
+
+201820192020202120222023
+Economic | IT Need | Real-Workforce
+EconomicNeedReal
+
+SMEs
+
+“ hello ”
+
+A central application platform to provide management and
+troubleshooting computer problems for SMEs by acting like
+an organization's IT department.
+IT MA Outsourcing
+Application Platform
+Service
+
+Hero Operation
+Service
+SMEs
+Hardware
+Software
+Network
+Data & Policy
+Security
+
+Freeremote support
+Tell
+problem
+Solving
+or
+Free
+Donate
+
+Case by Case On-Site support
+Give
+information
+SolvingPayment
+Confirm
+service
+Tracking
+delivery
+
+‘More feature on Contract
+Package with IT Hero Standard’
+Contract support
+
+Highlight features: IT Fix and Support
+SME
+Owner
+Specific, female or
+male for IT Man
+Booking
+and Appointment
+insurance due to data
+loss or data theft
+Extra request to monitor
+the service operations
+Chat, Voice,
+VDO Conf
+Smart searching and
+matching for IT Hero Man
+Tracking troubleshooting
+Comment and Review
+QR Code payment
+and e-Tax document
+Tracking traveling
+
+Highlight features: Contract Customer
+Virtual IT
+Department on
+hand
+with IT system report
+daily with Smart
+MonitoringSystem
+IT Asset and
+Budget Control
+with Big Data suggest
+and offer suitable to buy
+invest IT stuff
+Motivation and
+Upgrade User
+skill in IT Tech
+with Learning
+Management System:
+LMS
+Matching IT News,
+Knowledge and
+Seminar to  SME
+Delivering information
+accurately, at the right
+place, at the right time
+All IT Management
+and be more
+professional
+with collection of policy,
+document and blueprint are
+here
+
+Pay 1 man but
+get 10 mans
+It's like getting employees from the whole
+department to take care of and solve IT
+problems.
+10mans
+Fast Service
+like flying in
+You can call for quick IT troubleshooting
+services at your fingertips. as if having a
+private IT staff Access the service in less
+than 5 minutes.
+5Mins
+Reduce costs
+immediately.
+Reduce costs, hiring full-time IT staff,
+reduce more than 75%, do not have to
+bear the burden and take care of
+employee welfare
+75%
+IT One Stop Service
+Eliminate company-wide IT problems with a single platform that gives you
+more than a simple IT department. Start a new era of trouble-free use of IT.
+0
+problem
+Value Proposition
+Customer
+
+Market Segmentation
+
+Market Segmentation
+Segment
+SmallEnterprises
+Medium
+Enterprises
+Branch
+Office/Remote
+Office
+Individual
+(Freelance/Worker
+(WFH)
+Manufacturing
+plant
+AgriculturalGovernment
+Education
+(Teacher/
+Student)
+Cooperation
+Company
+End-User
+-Owner
+-Employee
+-Owner
+-Manager
+-Employee
+-Manager
+Branch Officer
+-General people
+-Home User
+-Supervisor
+-Main IT
+support
+department
+-Smart farmer
+-Government
+employee
+-Government
+IT Team
+-Education
+Administrator
+-Teacher
+-Student
+Main IT support
+department
+Benefit
+-Fast solve IT
+problem
+-Continue
+working
+-Get advice
+about IT
+-More
+understandin
+g in IT
+system
+-Complicated IT
+system problem
+can be solved
+-Can get IT
+support team
+immediately
+-Get private IT
+consultant
+-Gain trust in IT
+service support
+-As an
+additional IT
+team
+-Can help
+give advice
+and
+consulting IT.
+-Help support
+and help with
+the use of IT.
+-Help alleviate
+minor problems
+for users in a
+timely manner.
+-As an
+additional IT
+team
+-Get private IT
+consultant
+-Gain trust in
+IT service
+support
+-As an
+additional IT
+team
+-Help
+alleviate
+minor
+problems for
+users in a
+timely
+manner.
+Expecte
+d
+Growth
+Rate
+30% /
+Year
+20 % /
+Year
+10% /Year15 % / Year3% / Year
+2% / Year--1% / Year
+
+Potential Market Size
+Calculation
+
+54,768 M/year
+What is the market and its value?
+10%
+SMEs
+
+TAM
+No. of SMEs 3,042,670 SMEs
+No. of Using IT estimate 10% = 304,267 SMEs
+Value IT Staff Cost = (15,000 Baht / Month / Person) x 12 Month x 304,267 SMEs =
+54,768,060,000 Baht/Year
+SAM
+No. of SMEs if no competitor = 304,367 x 30% = 91,310 SMEs
+Value with minimum package of service 3,500 Baht = 3,500 Baht x 12 Months x 91,310 SMEs =
+3,835,020,000 Baht/Year
+SOM
+No. of SMEs IT Hero Target Market is = 30% of SAM = 27,393 SMEs
+Value with minimum package of service = 3,500 Baht x 12 Months x 13,696 SMEs
+= 1,150,506,000 Baht/Year
+Potential Market Size Calculation
+TAM
+SAM
+SOM
+Reference: The Office of SMEs Promotion (OSMEP) : https://www.sme.go.th/
+
+Customer Personas
+
+Picture and NameDetailGoal
+Customer Personas: SMEs Owner
+He want to focus on main business
+activity only, and try to applyIT device,
+IT Solution and new IT Process to
+improve work process in his business.
+For IT personnel, he wants to have a
+teamwith skill, knowledge anddirect
+experience to be able to take full
+responsibility andhandle all IT matters.
+•Focus on main business
+•Save IT staff cost
+•Fast support in IT Service
+Peter
+(SME Owner)
+
+Customer Personas: Owner
+SME
+Owner
+modern & Busy
+businessman
+Little IT knowledge
+Transformmanual
+work process to
+more digital
+Don't know
+how to recruit
+IT staff
+Want to expand
+business with IT
+applications
+Want to change
+the direction of
+business as usual
+to become a more
+modern direction
+Want to reduce the cost of hiring
+full-time IT staffsuch as welfare,
+overtime
+Was called by his subordinates
+to help solve computer
+problems
+Business owners who
+have lost data
+Betrayed
+by IT staff
+Facing the
+problem of
+hiring
+permanent
+IT staff
+Facing
+problems with
+a high rate
+ofIT staff
+turnover
+
+Picture and NameDetailGoal
+Customer Personas: SMEs Employee
+Susan
+(SME Employee)
+She is a person who constantly relies
+on computer equipment. But she
+doesn't know much about IT. When
+there is a problem related to IT, She
+will not help herself much. Because she
+was worried and afraid that if she
+tried to solve the problem herself, it
+might get worse.
+•Want someone, who can
+help and solve IT problem.
+•Focus on main business
+•Want fast delivery IT
+support.
+
+Customer Personas: Employee
+SME
+Employee
+Little IT
+knowledge
+Timidto fix problem
+yourself. doubtpeople
+Like to let others come to
+help when facing problems.
+Busy people, people
+who love comfort
+Old people, a person
+with low technology
+Like to work as
+ancient working
+style
+Lazy people, who don’t
+like researching solutions.
+
+Competitor Analysis
+
+Who are your competitors
+-IT Maintenance Service Company.
+-IT Service provider of design and installation of large IT systems
+-System Integrator (SI) Service Provider
+-Large computer equipment distributors such as Advice IT, Banana IT, JIB.
+-General computer repair shop.
+-Freelance
+-Currently, Thailand still hasn't found a platform that has the same service characteristics that the IT Hero
+Platform is going to provide.
+-At present, there are approximately 300 companies providing computer system administration services to
+the business sector, comprising small and medium-sized companies.
+-For companies that provide services to develop and install computer systems or maintain large computer
+systems. Also known as large systems, there will be about 50-100 companies, which target customers of
+large companies that are customers of the type. Large public and private auctions only which those
+customer groups are different target customers of the market that we are interested in
+
+Small Business
+Medium Business
+Be SMEIT
+Team
+--ท
+ี
+มไอท
+ี
+ในแบบ SME--
+2M
+SMEs
+#เปล
+ี่
+ยนเรื่องไอท
+ี
+ปวดหัว
+ให้เป็นเรื่องของเรา”
+#Turning IT
+headaches to our
+stories.
+
+Customer Journey
+High Revenue
+Low Number of Customer
+Go-to-market Strategy
+Free
+Customer
+•Free service trial 12 times/SMEs
+•Free consult
+•Knowledge sharing Community
+•Organize a seminar with the
+government
+Case by Case
+Customer
+•Service Case by Case
+•Knowledge sharing Community
+•Organize a seminar with the
+government
+Contract
+Customer
+•Service Contract
+•Extra Features
+•Free Training for SMEs
+
+Co-Partner with
+Bank/Telecom ISP
+Client of Banking or ISP/Telecom Service Provider: Give free
+service for them
+Government Subsidize
+by Thailand Strategy
+To support SMEs, adopt IT and Digital
+Digital Marketing
+Focus on SMEs Owner pain point.
+Make IT Community
+IT Problem, IT Suggest, IT Adoption, IT Knowledge
+Freemium services
+To create a distinctive point, Build a
+reputation for IT Hero Service Platform
+Free remote support, consult, training
+
+Data of IT Asset and
+License to offering IT
+investing be worth
+Big Data
+Offering application service
+and solution such as ERP
+and HR application platform
+to be come the next
+generation of SMEs
+Extend Value
+Information IT Skill in SMEs and Provide IT
+Training Service
+Perfect
+Knowledge
+Share revenue any payment with
+Outsource and Partner by crypto
+currency
+Crypto
+
+Revenue model
+
+Revenue
+donation
+3%
+Case by case
+20%
+Service Contract
+25%
+Service
+Subscription
+15%
+Domain, e-mail, software, cloud,
+hosting, ssl, vps
+IT Project
+15%
+Solution
+Cabling, Security, Server, Network, Wi-Fi, AD, File Sharing, Data Storage,
+Virtualization, Cloud, VoIP, VDO Conference, Backup, Access Control, CCTV
+government fund
+Subsidize
+from
+5%
+Stream
+Revenue
+Gap profit
+from vendors
+PC, Notebook, Server, NAS, Access Point,
+5%
+Customize: Website, Web Application, Mobile Application
+Creative Develop
+from website & application
+10%
+2%
+Commission
+from partner
+ERP Implement, Human Resource
+Platform, Training Service
+
+Sale channel and team
+
+Sale
+channel
+B2B
+E-Mail/
+SMS
+Post mail
+Onsite Sale
+Team
+SMEs Sale Team
+Mobile/Web
+Application
+Website
+Social
+Media
+Digital Sale Team
+2 team
+2 staffs
+x
+4 team
+2 staffs
+x
+
+Phase 1:
+capital and industrial city
+For competitors in phase 1, they may experience indirect competition with competitors. Because the computer
+maintenance service Currently, competitors already offer this service. But no competitor has a platform like IT Hero
+for this kind of service. Which is similar tothe taxi service in the past that we had to wave or call for service. But now
+we have Grab App that can be called through these platforms more conveniently.
+Next Phase: It can be re-produced when
+executing in other Southeast Asian Countries
+Phase 2: All local in country (Thailand: 77 Province)
+If phase 1 is successful We will expand the service to cover all over Thailand. We will further improve the functionality
+of partner labor management. to support the volume of service requests to be able to cover the whole country
+
+Sales performance
+
+Sales development
+~ 50
+Free
+Customer
+Generate Revenue per customer
+Growth Ratio
+> ~185%
+~ 10,000
+Baht/month
+Case by Case
+Customer
+~ 500
+Value Contract
+Customer
+Contract
+Customer
+~ 3,500
+Baht/month
+Service
+Subscription
+Domain, e-mail, software, cloud, hosting, ssl, vps
+IT Solution
+Project
+Cabling, Security, Server, Network, Wi-Fi, AD, File Sharing,
+Data Storage, Virtualization, Cloud, VoIP, VDO Conference,
+Backup, Access Control, CCTV
+Customize: Website, Web Application, Mobile Application
+Creative Develop
+from website & application
+
+ -
+ 200,000,000
+ 400,000,000
+ 600,000,000
+ 800,000,000
+ 1,000,000,000
+ 1,200,000,000
+Y1Y2Y3Y4Y5Y6Y7Y8Y9Y10
+DonateCase by CaseIT MA Plan SSIT MA Plan SIT MA Plan MIT MA Plan LIT MA Plan XL
+Sales performance forecast
+Revenue Growth
+1,000 Mmillion baht per year
+within 10 years
+1,086
+
+190
+269
+509
+945
+1,793
+3,400
+4,989
+7,360
+9,500
+10,450
+Y1Y2Y3Y4Y5Y6Y7Y8Y9Y10
+Target Contract Customer
+No. of Customer Growth
+10,000Customers
+within 10 years
+
+P/L Accumulate,
+326,882,125
+Revenue,
+1,114,090,840
+Sum Cost,
+1,022,996,382
+ (200,000,000)
+ -
+ 200,000,000
+ 400,000,000
+ 600,000,000
+ 800,000,000
+ 1,000,000,000
+ 1,200,000,000
+ Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10
+Revenue –Cost = Profit
+6 Years Payback Period
+Profit Begin
+Payback
+
+Operation Process
+
+Service Process
+Customer
+IT Service Hub
+(ITSH)
+Outsource Hero
+(OH)
+Hero Operation Service Hub
+(HosH)
+Hero Expert Hub
+(HeH)
+Internal Hero
+(IH)
+Hero System Admin
+(HSA)
+
+Outsourcing Partner model
+
+Application > Clarify > Interview
+Teach > Train
+Evaluation > Approval
+Test + Workshop
+University
+Student/Freelances
+Workers
+
+Capacity
+Currently
+1
+250
+:
+5
+Company
+Users
+Man
+8
+Man
+IT Hero
+40
+~2,000
+Users
+Company
+
+Benefit of IT HERO
+Donate
+Ratio
+Average
+Revenue
+10,000 –18,000
+IT HERO
+Student / Freelance
+80 % : 20%
+Baht/month
+18,000 –28,000
+IT HERO
+Outsourcing Partner
+80 % : 20%
+Baht/month
+IT HERO
+Permanence
+25,000 –35,000
+70 % : 30%
+Baht/month
+
+ROADMAP
+Year in IT Outsourcing
+Service & Solution for SMEs
+Year in Application
+Development
+2023
+5
+10
+Start IT Hero PlatformProject
+Propose Project for
+Investor fundraising
+PHASE One: IT Hero
+Platform
+“During Design and Create Prototype”
+
+Our
+Experience
+Year in IT Outsourcing
+Service & Solution for SMEs
+10
+We have more than 10 years of experience in providing computer system maintenance services and we also provide comprehensive IT Business Solution services for Thailand SMEs.
+In addition, we have more than 5 years of experience in developing program systems for government organizations and large organizations.
+8
+40
+~2,000
+Users
+Company
+Man
+IT Hero
+20
+application
+develop
+Year in Application
+Development
+5
+x
+x
+
+PUI : Chief Executive Officer (CEO)
+Direction | Strategy | Planning| Connection
+TOEI : Chief Finance Officer (CFO)
+Finance | Accounting | Supplier Partner | HR | Legal
+BAY : Head of Experience (HX)
+Creative | Design | UX| UI
+LIT : Chief Product Officer (CPO)
+Application | System Design | App Technology
+GOLF : Chief Operation Officer (COO)
+Service Operation | Outsource | IT Center Support
+TOR : Chief Technology Officer (CTO)
+Knowledge | Solution | Expert| Infra Technology
+TEAM
+TOP: Chief MarketingOfficer (CMO)
+Sale | Branding| Marketing | PR| Content Story
+TON: Headof Programming (HP)
+Programming | Lead of Coding| CI/CD| Source Control
+
+Coming soon!
+เข้าร่วมกับเรา
+join us
+
+Hello everyone, we’re IT Hero team. It’s such an honor to be part of the Katalyst
+proj. So, let’s get started, shall we?
+
+That’s one of many scenarios that can happen in real life,
+
+not to mention the most complicated factor of all “man” e.g. workforce shortages,
+personal issues, limited knowledge and specialty, turnover, even corrupted.
+
+For SMEs, IT is needed more than ever, but they’re unlikely to take full advantage of
+it and problems do occur. So what’s the answer?
+
+We are.
+
+Today, we proudly present “IT Hero” a solution platform for everything IT.
+
+We’re not just one man, but a network of IT Hero connecting with each other ready
+to save your day!
+ We offer 2 types of service including
+One-Time or Case-by-Case
+and
+Contract Service.
+
+A one-time remote support only is free of charge (donation accepted) while a one-
+time onsite service starts from 500 baht with a range of functions.
+
+ For Contract type, we’ll provide the service for the whole year with a monthly fee
+starting from 3,500 baht.
+
+Way.....cheaper than hiring one permanent IT staff.
+
+Fully equipped with even more features specially designed to suit SMEs need.
+
+ Your problems will be solved easier, faster, and safer.
+
+ Extras for Contract Customers will make them feel as if there were IT experts within
+their reach.
+
+ In short, IT Hero will reduce IT cost over 75%. Bringing you faster, more reliable
+service by a team of experts with a small price to pay. The all-in-one solution is now
+at your fingertip.
+
+Our focused markets are small and medium size companies.
+
+The value of hiring a full-time IT staff in SMEs is over 50 billion baht a year.
+
+We aim to capture 10% of SMEs which is 10,000 – 20,000 companies that will
+generate around 1-billion-baht income for the platform per year.
+
+2 types of customer personas are
+
+Owners who normally focus on their core business and daily operation, so IT issues
+are not their main concern at all. That’s where it can hurt.
+
+ Another is company employees whose need for IT is undeniable.
+
+There’s no director competitor to this platform as of yet. Only indirect ones that can
+be found as a general computer maintenance provider.
+
+The concept is to act as their reliable IT dept.
+We “turn their IT headaches to our responsibility”.
+
+We’ll open an opportunity with new customers by giving them free service. After
+gaining their trust, our goal is to convert these one-time customers to contract
+customers which give us a leap and sustainable income.
+
+First phase marketing strategy is to make our name known by offering freemium
+service, communicating and creating our own IT social network while looking to join
+force with banks and telecom giants. Seeking indirect government support via their
+digitalization policy.
+
+Next, Big Data, a more advance tech like ERP, HR app, and Crypto will take them to
+another level of digitalization.
+
+A Hero Shield logo in vivid orange & black portrays a simple and clear brand image,
+yet striking and easily recognizable.
+
+Building a character as an easy-going, fun and playful guy who filled with IT
+knowledge.
+
+Revenue is mostly from service fee both one-time and contract, rental fee, system
+design and development, and hardware sales.
+
+The nature of our business is B2B.
+Sales team is categorized in 2 including Digital and SMEs Sale team
+
+Our expansion has an ultimate goal to go for ASEAN market.
+
+After building trust with free-of–charge customers, they would become a valued
+contract customer whom we can get 10,000 baht per month from monthly fee and
+other IT offerings.
+
+Revenue growth has a potential to reach over 1 billion baht in 10 years!
+
+Which would result from capturing 10,000 SMEs over the same period of time.
+
+Our projection shows ROI could be within 6 years.
+
+A team is well designed for systematic service.
+
+The platform welcomes all qualified IT talents and aim to join force with
+educational institutes across Thailand to handle future expansion.
+
+There’s a qualification procedure and training for “IT guy” candidates before they
+can join our squad and become an “IT Hero”.
+
+The expansion capability is very high since it is proved one IT Hero can serve a large
+number of customers.
+
+We can assure a fair shared benefit to every related party.
+
+Currently, it’s in a prototype stage and still searching for the right investors to join
+the project expected to go live in 2023.
+
+With 10 plus years of experience in IT system service and management along with
+over 20 large projects development, we’re confident we have the needed tools and
+knowledge to make IT Hero successful especially if we got support from the right
+investors.
+
+We’re an experienced team full of passion, determination, and unwavering
+commitment to make a real difference!
+
+Look out for us future Hero!
+See you soon.

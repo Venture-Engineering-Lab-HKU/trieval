@@ -1,0 +1,238 @@
+WISE
+Space
+An  online learning platform offering anyone,
+anywhere, access to  the  best online learning
+environment and experience.
+
+Executive Summar
+\
+5
+To  solve the  problems in  education system under current situation, WISE Space emerges the
+online learning platform which allows users to  interact as  community, and also provides digital
+learning environments with necessary tools (online video, live  course, digital assignment and quiz,
+digital learning materials, self-test generation for  practice, study plan according to  foundation
+education from government, as  well  as  online examination system).
+The platforms can  be  accessed anywhere and anytime for  users who have internet connection,
+where the  price is  affordable for  basic access, while the  advanced features are  add-ons
+
+o~
+Core Problems
+Limitation of  existing Inefficient environment Lack of  adequate digital
+tools
+and
+platforms
+for
+online
+learning
+learning
+material
+
+Current Situation
+TASKS
+Grading Tool
+==    Attendance Counter
+Private Chat
+=    Live Chat
+Course Content Management
+Assignment Submission
+Timetable
+Question Pool
+WISE
+Space
+
+N
+"  Solution
+e
+WISE Space
+®
+Prototype Preview
+
+Unique Value Proposition
+>  -
+O=
+simple
+Content
+|  O=3| Single Platform . . Management
+2
+UX/UI
+Design
+fl
+o)
+00
+Portfolio
+Generation
+Timetable Live Class
+Calendar Streaming
+Question
+Community
+Qy
+24/7
+Customer
+Forum
+7
+Support
+Pool
+
+v‘v/ V4 @Tfi
+Qeachhea
+ustomer
+o
+Grade
+98&12 Love Studying
+Age 16 18
+AII genders
+Seek to  Enter
+Test Prep
+Student
+PC,  Laptop, Tablets, Mac,
+iPad
+Top  School
+Need the  Best Tool for
+Familiar with Online : -
+Online Learning
+Learning
+5  Major Provinces
+[Bangkok, Chiang Mai, Khon Khaen, Song Kla,  Udon Thani]
+
+Market Size
+TAM  |  SAM  |  SOM
+$2468.5M
+Note: At  Minimum Price Charge 19.99$ per  year
+SOUTHEAST ASIA E-LEARNING MARKET
+SIZE 2017-2027
+[Source: https://www.gminsights.com]
+Growth by  3.2  times
+2017
+|-
+2018
+2019
+|
+—
+=3
+S
+N
+2021 2022 2023 2024 2025 2026 2027
+
+Marketing Strategy
+B2B
+@ FREE TRIAL
+Company Website
+-  Promoting Brand
+s
+-
+Providing
+Information
+B2C
+BRAND AWARENESS: SEO, Facebook Ads
+INTEREST: Re-Targeting
+DESIRE: Offer promotion
+and  freemium
+ACTION: Send Mail
+to  close sale
+
+Business Models
+Model 1:  Software Subscription
+B2B
+Subscription Packages
+©)  Bronze
+B2C
+Subscription Fees
+(rRee» Freemium
+Model 2:  Marketplace
+B2C
+0
+-
+®
+P
+B
+=
+Commission Fees (  Tutor)
+Paid Courses
+Advertising Fees (  Third-party )
+Course Advertisement
+Book Store
+Standard Test Provider
+Stationary Provider
+Laptop and  Tablet Store
+
+Growth Projection
+Target Growth (Million $)  2022-2025
+300
+GROWTH PLAN
+250
+Year 2022 :  Grade 9  &  Grade 12  in  Five Major Provinces
+(Bangkok, Chiang Mai, Udon Thani, Khon Khaen, Song Kla)
+200
+Year 2023 :  Expand to  all  grades in  other 20  Provinces
+. Year 2024 :  Expand to  all  grades in  other 45  Provinces
+- Year 2025 :  Expand to  all  grades (country wide)
+I Year 2026 :  Expand to  Southeast Asia
+0 ==
+2022 2023 2024 2025
+8
+
+Roadmap
+[Test the  Market] [   Complete Demo Version ]
+asprotoype |   ||  2w  protonpe |
+Starting
+[
+S
+Go
+to
+the
+Market
+Business
+Concept
+1t
+Launch
+START  10Jul 1-31Aug  1-15Sep 16-30Sep 10  Oct 10-31 Oct LAUNCH
+3Jan 21 1  Nov 21
+
+M.Eng Honour
+18  Years of  Academic Lecturer
+Professional Licenses Financial Planner
+B.Eng &  B.Mgt Honours
+SIEMENS Software Engineer
+Teerawut.ungmaneeprasert@wisespace.org Theerapong.samreeloy@wisespace.org
+
+B2B Subscription Packages
+Free Future Upgrades
+Features Bronze |  Silver Gold
+Participants 25 50 150
+Live class duration 40mins |  60mins |  Unlimited
+Cloud Storage (per Course) 5GB 10GB 20GB
+Course
+Content
+Management
+v
+v
+4
+Assignment
+and
+Quiz
+v
+v
+v
+Portfolio
+Generation
+x
+v
+v
+Self-test
+Generation
+x
+v
+v
+Teacher
+Supporting
+System
+x
+x
+v
+School
+Management
+System
+x
+x
+v
+x x v

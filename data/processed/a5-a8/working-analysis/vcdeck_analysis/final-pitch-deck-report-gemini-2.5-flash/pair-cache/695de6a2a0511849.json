@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 9574,
+  "pair_key": "695de6a2a0511849",
+  "analysis": {
+    "overall_change_summary": "The A5 deck was a comprehensive 16-page pitch deck for ThaiFit, detailing their platform, business model, traction, and financial ask with 830 words. In stark contrast, the A8 submission is not a pitch deck but an email forwarding a link to a pitching video. This resulted in a dramatic reduction to a single page and 108 words, with all substantive pitch content being absent. The A8 document serves purely an administrative function, providing access to an external video rather than presenting the pitch itself.",
+    "sections_added": [],
+    "sections_removed": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "The problem statement, clearly defined in A5, is entirely absent in A8 as it is not a pitch deck.",
+      "solution": "The detailed solution presented in A5 is not included in the A8 submission.",
+      "customer": "Customer information, present in A5, is omitted from the A8 document.",
+      "market": "The market overview and expansion plans from A5 are not found in A8.",
+      "business_model": "The business model, outlined in A5, is completely absent in A8.",
+      "traction": "The traction details from A5 are not present in the A8 submission.",
+      "competition": "The competition analysis from A5 is missing in A8.",
+      "team": "Team information, provided in A5, is not included in A8.",
+      "financials_ask": "The financial ask and stock share offer from A5 are not present in A8."
+    },
+    "visual_change_summary": "The A5 deck was visually rich, featuring 11 screenshots, 6 photos, 1 decorative photo, and 12 text box cards. The A8 submission, being an email, contains no visual elements whatsoever. This represents a complete removal of all visual aids and presentation components.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "A8 is an email forwarding a video link, not a pitch deck.",
+      "All pitch content sections are absent in A8."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:05.205Z"
+}

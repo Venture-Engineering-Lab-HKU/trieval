@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 37649,
+  "deck": {
+    "key": "f7106697e31c538a",
+    "cohort": "4",
+    "team_id": "26",
+    "team_name": "Kaona application",
+    "version": "A5",
+    "file_title": "A5_026 _application kaona team_100723.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_026_application_kaona_team_100723_1v4qwt_oiqary9um59bxgiba1vjvbnpzh.pdf",
+    "page_count": "14",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Whisper",
+    "version": "A5",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "The pitch deck introduces Whisper, an AI-powered shopping concierge designed to simplify online shopping and boost e-commerce sales. It addresses the problem of decision fatigue from too many online choices. Whisper offers features like product selection and booking, using AI characters for personalized recommendations. The business model involves commissions from sales and platform partnerships. The team outlines a beachhead market strategy and a business plan for global expansion, concluding with a special offer for a free trial and discounts.",
+    "section_summaries": {
+      "problem": "Online shopping is overwhelming due to many products and services, causing difficulty in decision-making and potential losses. A 2022 Google study indicates consumers spend an average of 2 hours researching products, highlighting a need for a more efficient solution.",
+      "solution": "Whisper is an AI-powered shopping concierge that helps users with product selection, ticket booking, product purchase, hotel booking, product booking, and checking products. Users interact by selecting a Whisper character and speaking or typing their product needs, receiving tailored recommendations. It functions as a plug-in for e-commerce platforms.",
+      "customer": "E-commerce platforms can increase sales by up to 10% within 6 months and improve operational efficiency by up to 50%, leading to enhanced customer satisfaction. Users benefit from saving time, saving money through better deals, ensuring data security, and enjoying new, exciting online shopping experiences.",
+      "market": "The beachhead market includes Kbank (from The Katalyst Program), True Digital Park (from The Katalyst Program), and Konvy.com (medium-sized e-commerce companies in Thailand), presenting a strategic opportunity for initial targeting.",
+      "business_model": "The income model has two forms: a 1-10% commission on the profit from the sale of goods, and a 10-20% profit from bringing goods from the customer's platform to sell, both based on agreed terms.",
+      "traction": "The business plan outlines a 'Road to Success' from 2024 to 2026, focusing on building brand awareness in Thailand, testing systems with partners, expanding to ASEAN, and eventually promoting the brand to the global market through various venues and partnerships.",
+      "competition": "",
+      "team": "The team consists of Danai Kayai (Programmer), Sadayut Maikami (CEO), and Patthanan Sukman (General Coordinator). They possess expertise in software engineering, system design/UX/UI development, and legal/documentation, respectively.",
+      "financials_ask": "A special offer is presented: a free trial for 3 months, a 10% discount immediately, and a free installation fee for signing up for the campaign."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 16,
+      "photo_count": 5,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 4,
+      "infographic_count": 4,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the Whisper UI, character selection, and chat interactions. Infographics illustrate the AI's benefits, the platform's features, and the business roadmap. Diagrams show the plug-in system and market connections. Product photos and team headshots provide concrete examples and humanize the team. A decorative photo of hands holding a heart emphasizes the value proposition.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'ai' circles on page 1 are counted as text box cards and contribute to one infographic. The feature list on page 4 is counted as an infographic, and individual features as text box cards. The character/product cards on page 6 are counted as text box cards and contribute to one infographic. The 'how to use' section on page 7 is counted as a diagram flow due to its numbered steps and sequential screenshots. The business plan on page 12 is counted as both a diagram flow and an infographic due to its visual representation of a roadmap with connections and logos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:18:27.232Z"
+}

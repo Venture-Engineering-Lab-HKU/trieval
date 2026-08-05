@@ -1,0 +1,977 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Blind Review Results: A5 vs A8",
+    "description": "Manager-ready analysis of 162 paired blind-review decisions and 324 deck ratings.",
+    "generatedAt": "2026-08-02T18:25:58Z",
+    "sources": [
+      {
+        "id": "blind-review-csv",
+        "label": "Blind review export — Harsimran Singh",
+        "path": "blind-review-harsimran.csv",
+        "query": {
+          "engine": "DuckDB",
+          "sql": "CREATE OR REPLACE TEMP VIEW deck_rows AS SELECT * FROM read_csv_auto('blind-review-harsimran.csv', header = true);\nCREATE OR REPLACE TEMP VIEW pair_level AS SELECT pair_id, MAX(CASE WHEN lower(CAST(prediction_correct AS VARCHAR)) = 'true' THEN 1 ELSE 0 END) AS correct_flag, MAX(CAST(guess_confidence_1to5 AS INTEGER)) AS confidence, MAX(CASE WHEN regexp_matches(lower(coalesce(note_optional, '')), '(assignment|assessment).{0,40}number|number.{0,40}(assignment|assessment)') THEN 1 ELSE 0 END) AS direct_number_cue FROM deck_rows GROUP BY pair_id;\nSELECT COUNT(*) AS pairs, SUM(correct_flag) AS correct_count, COUNT(*) - SUM(correct_flag) AS incorrect_count, AVG(correct_flag) AS accuracy FROM pair_level;\nSELECT 'All pairs' AS scope, COUNT(*) AS pair_count, SUM(correct_flag) AS correct_count, AVG(correct_flag) AS accuracy FROM pair_level UNION ALL SELECT 'Direct-number noted', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 1 UNION ALL SELECT 'No direct-number note', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 0;\nSELECT confidence, 'All pairs' AS scope, COUNT(*) AS pair_count, SUM(correct_flag) AS correct_count, AVG(correct_flag) AS accuracy FROM pair_level GROUP BY confidence UNION ALL SELECT confidence, 'No direct-number note', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 0 GROUP BY confidence;\nCREATE OR REPLACE TEMP VIEW deck_rows_unpivot AS UNPIVOT deck_rows ON informational_1to7, logical_1to7, presentational_1to7, overall_1to7 INTO NAME dimension VALUE score;\nSELECT actual_wave, dimension, COUNT(*) AS deck_count, AVG(CAST(score AS DOUBLE)) AS mean_score FROM deck_rows_unpivot GROUP BY actual_wave, dimension;",
+          "description": "Grouped the export by pair_id for classification metrics and by actual_wave for deck-rating metrics. Direct-number cases were identified only when the optional note documented an assignment or assessment number.",
+          "executed_at": "2026-08-02T18:25:58Z",
+          "language": "Python 3 standard library",
+          "filters": [
+            "study_id = trieval-blind-official-162-v1",
+            "rater_id = Harsimran Singh",
+            "pair_status = complete",
+            "All 162 unique pair_id values retained",
+            "Direct-number cohort requires an optional note containing assignment/assessment and number"
+          ],
+          "metric_definitions": [
+            "Classification denominator: one decision per unique pair_id; the prediction fields are duplicated across the pair's two deck rows.",
+            "Observed accuracy: correct pair decisions divided by 162 completed pairs.",
+            "No-documented-cue accuracy: correct decisions among the 139 pairs without an optional note documenting an assignment/assessment number.",
+            "Confidence accuracy: correct pair decisions within each 1–5 confidence level.",
+            "Quality means: arithmetic mean of 1–7 ratings across 162 decks per actual wave.",
+            "Paired score difference: A8 score minus A5 score within each pair.",
+            "Accuracy confidence intervals use the 95% Wilson interval; chance tests use a two-sided exact binomial test against 50%.",
+            "Paired rating p-values use a two-sided exact sign test after excluding ties; mean-difference intervals are approximate 95% intervals."
+          ],
+          "tables_used": [
+            "blind-review-harsimran.csv"
+          ]
+        }
+      }
+    ],
+    "cards": [
+      {
+        "id": "pairs-reviewed",
+        "description": "All pairs are complete; each pair contains one A5 and one A8 deck.",
+        "dataset": "headline_metrics",
+        "sourceId": "blind-review-csv",
+        "metrics": [
+          {
+            "label": "Pairs reviewed",
+            "field": "pairs",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "correct-rate",
+        "description": "97 correct pair decisions out of 162.",
+        "dataset": "headline_metrics",
+        "sourceId": "blind-review-csv",
+        "metrics": [
+          {
+            "label": "Correct decisions",
+            "field": "correct_rate",
+            "format": "percent"
+          },
+          {
+            "label": "vs. 50% chance",
+            "field": "correct_gap_to_chance",
+            "format": "percent",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "incorrect-rate",
+        "description": "65 incorrect pair decisions out of 162.",
+        "dataset": "headline_metrics",
+        "sourceId": "blind-review-csv",
+        "metrics": [
+          {
+            "label": "Incorrect decisions",
+            "field": "incorrect_rate",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "direct-cue-rate",
+        "description": "22 correct out of 23 pairs with a documented on-slide assignment/assessment number.",
+        "dataset": "headline_metrics",
+        "sourceId": "blind-review-csv",
+        "metrics": [
+          {
+            "label": "Direct-number cases",
+            "field": "direct_cue_accuracy",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "no-cue-rate",
+        "description": "75 correct out of 139 pairs with no direct-number cue documented in the optional note.",
+        "dataset": "headline_metrics",
+        "sourceId": "blind-review-csv",
+        "metrics": [
+          {
+            "label": "No documented cue",
+            "field": "no_cue_accuracy",
+            "format": "percent"
+          },
+          {
+            "label": "vs. 50% chance",
+            "field": "no_cue_gap_to_chance",
+            "format": "percent",
+            "signed": true
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "accuracy-by-evidence-scope",
+        "title": "Pair-decision accuracy by evidence scope",
+        "subtitle": "One decision per pair; dashed reference marks 50% forced-choice chance",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "How does observed accuracy change when documented direct-number cases are separated?",
+        "rationale": "Three deliberately important cohorts are compared against the same chance baseline.",
+        "comparisonContext": {
+          "baseline": "50% forced-choice chance",
+          "denominator": "Unique completed pairs",
+          "grain": "Evidence scope",
+          "unit": "Percent correct"
+        },
+        "type": "horizontalBar",
+        "dataset": "accuracy_scope",
+        "sourceId": "blind-review-csv",
+        "encodings": {
+          "x": {
+            "field": "scope",
+            "type": "nominal",
+            "label": "Evidence scope"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Accuracy"
+          },
+          "label": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "format": "percent"
+          },
+          "tooltip": [
+            {
+              "field": "pair_count",
+              "type": "quantitative",
+              "label": "Pairs"
+            },
+            {
+              "field": "correct_count",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "incorrect_count",
+              "type": "quantitative",
+              "label": "Incorrect"
+            },
+            {
+              "field": "accuracy",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Accuracy"
+            }
+          ]
+        },
+        "xAxisTitle": "Evidence scope",
+        "yAxisTitle": "Pair-decision accuracy",
+        "valueFormat": "percent",
+        "layout": "full",
+        "labels": {
+          "values": "all"
+        },
+        "maxRows": 3,
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "referenceLines": [
+          {
+            "axis": "y",
+            "color": "neutral",
+            "label": "50% chance",
+            "lineStyle": "dashed",
+            "value": 0.5
+          }
+        ],
+        "settings": {
+          "orientation": "horizontal",
+          "showValues": true,
+          "sort": "none"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      },
+      {
+        "id": "confidence-calibration",
+        "title": "Accuracy by stated confidence",
+        "subtitle": "Observed accuracy before and after excluding 23 documented direct-number cases",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "Did higher confidence consistently correspond to higher classification accuracy?",
+        "rationale": "Grouped bars separate the apparent calibration produced by direct labels from the remaining judgments.",
+        "comparisonContext": {
+          "baseline": "50% forced-choice chance",
+          "denominator": "Unique completed pairs within confidence level",
+          "grain": "Confidence level and evidence scope",
+          "unit": "Percent correct"
+        },
+        "type": "bar",
+        "dataset": "confidence_accuracy",
+        "sourceId": "blind-review-csv",
+        "encodings": {
+          "x": {
+            "field": "confidence_level",
+            "type": "ordinal",
+            "label": "Confidence"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Accuracy"
+          },
+          "color": {
+            "field": "scope",
+            "type": "nominal",
+            "label": "Evidence scope"
+          },
+          "tooltip": [
+            {
+              "field": "pair_count",
+              "type": "quantitative",
+              "label": "Pairs"
+            },
+            {
+              "field": "correct_count",
+              "type": "quantitative",
+              "label": "Correct"
+            },
+            {
+              "field": "accuracy",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Accuracy"
+            }
+          ]
+        },
+        "xAxisTitle": "Confidence level",
+        "yAxisTitle": "Pair-decision accuracy",
+        "valueFormat": "percent",
+        "layout": "full",
+        "labels": {
+          "values": "all"
+        },
+        "legend": {
+          "position": "bottom",
+          "sort": "spec",
+          "title": "Evidence scope"
+        },
+        "maxRows": 10,
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "referenceLines": [
+          {
+            "axis": "y",
+            "color": "neutral",
+            "label": "50% chance",
+            "lineStyle": "dashed",
+            "value": 0.5
+          }
+        ],
+        "settings": {
+          "groupMode": "grouped",
+          "categoryLabelPolicy": "wrap",
+          "showValues": true,
+          "sort": "none"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      },
+      {
+        "id": "mean-quality-scores",
+        "title": "Mean quality ratings by actual wave",
+        "subtitle": "162 A5 decks and 162 A8 decks; ratings use a 1–7 scale",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "How did A5 and A8 decks compare across the four rating dimensions?",
+        "rationale": "Grouped bars show the two actual waves on a common 1–7 scoring basis.",
+        "comparisonContext": {
+          "denominator": "162 decks per actual wave",
+          "grain": "Rating dimension and actual wave",
+          "unit": "Mean score on 1–7 scale"
+        },
+        "type": "bar",
+        "dataset": "quality_means",
+        "sourceId": "blind-review-csv",
+        "encodings": {
+          "x": {
+            "field": "dimension",
+            "type": "nominal",
+            "label": "Rating dimension"
+          },
+          "y": {
+            "field": "mean_score",
+            "type": "quantitative",
+            "format": "number",
+            "label": "Mean score"
+          },
+          "color": {
+            "field": "wave",
+            "type": "nominal",
+            "label": "Actual wave"
+          },
+          "tooltip": [
+            {
+              "field": "deck_count",
+              "type": "quantitative",
+              "label": "Decks"
+            },
+            {
+              "field": "mean_score",
+              "type": "quantitative",
+              "format": "number",
+              "label": "Mean score"
+            },
+            {
+              "field": "paired_difference_a8_minus_a5",
+              "type": "quantitative",
+              "format": "number",
+              "label": "A8 − A5"
+            }
+          ]
+        },
+        "xAxisTitle": "Rating dimension",
+        "yAxisTitle": "Mean score (1–7)",
+        "valueFormat": "number",
+        "unit": "/7",
+        "layout": "full",
+        "labels": {
+          "values": "all"
+        },
+        "legend": {
+          "position": "bottom",
+          "sort": "spec",
+          "title": "Actual wave"
+        },
+        "maxRows": 8,
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "settings": {
+          "groupMode": "grouped",
+          "showValues": true,
+          "sort": "none"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "accuracy-audit",
+        "title": "Exact classification results",
+        "subtitle": "Pair-level counts, uncertainty, and two-sided exact tests against 50% chance",
+        "showDescription": true,
+        "dataset": "accuracy_scope",
+        "defaultSort": {
+          "field": "pair_count",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "blind-review-csv",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "scope",
+            "label": "Evidence scope",
+            "type": "text"
+          },
+          {
+            "field": "pair_count",
+            "label": "Pairs",
+            "format": "number"
+          },
+          {
+            "field": "correct_count",
+            "label": "Correct",
+            "format": "number"
+          },
+          {
+            "field": "incorrect_count",
+            "label": "Incorrect",
+            "format": "number"
+          },
+          {
+            "field": "accuracy",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          {
+            "field": "ci_95",
+            "label": "95% CI",
+            "type": "text"
+          },
+          {
+            "field": "p_vs_chance",
+            "label": "p vs. 50%",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "paired-rating-audit",
+        "title": "Paired A5/A8 rating differences",
+        "subtitle": "A8 minus A5 within each pair; higher/tie/lower counts use the A8 perspective",
+        "showDescription": true,
+        "dataset": "paired_quality",
+        "defaultSort": {
+          "field": "difference",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "blind-review-csv",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "dimension",
+            "label": "Dimension",
+            "type": "text"
+          },
+          {
+            "field": "a5_mean",
+            "label": "A5 mean",
+            "format": "number"
+          },
+          {
+            "field": "a8_mean",
+            "label": "A8 mean",
+            "format": "number"
+          },
+          {
+            "field": "difference",
+            "label": "A8 − A5",
+            "format": "number",
+            "movement": true
+          },
+          {
+            "field": "mean_diff_ci_95",
+            "label": "95% CI of mean difference",
+            "type": "text"
+          },
+          {
+            "field": "a8_higher",
+            "label": "A8 higher",
+            "format": "number"
+          },
+          {
+            "field": "tie",
+            "label": "Tie",
+            "format": "number"
+          },
+          {
+            "field": "a5_higher",
+            "label": "A5 higher",
+            "format": "number"
+          },
+          {
+            "field": "sign_test_p",
+            "label": "Sign-test p",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "overall-direction-signal",
+        "title": "Classification accuracy by overall-score direction",
+        "subtitle": "Direction compares the actual A8 and A5 overall ratings within each pair",
+        "showDescription": true,
+        "dataset": "overall_direction",
+        "defaultSort": {
+          "field": "pair_count",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "sourceId": "blind-review-csv",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "direction",
+            "label": "Overall-score direction",
+            "type": "text"
+          },
+          {
+            "field": "pair_count",
+            "label": "Pairs",
+            "format": "number"
+          },
+          {
+            "field": "correct_count",
+            "label": "Correct",
+            "format": "number"
+          },
+          {
+            "field": "incorrect_count",
+            "label": "Incorrect",
+            "format": "number"
+          },
+          {
+            "field": "accuracy",
+            "label": "Accuracy",
+            "format": "percent"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Blind Review Results: A5 vs A8"
+      },
+      {
+        "id": "executive-summary",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## Executive Summary\n\n- **Observed accuracy was 59.9%.** The reviewer identified the A8 deck correctly in **97 of 162 pairs** and incorrectly in **65 pairs**. This is 9.9 percentage points above a 50% forced-choice baseline (95% CI: 52.2%–67.1%; exact p = 0.015).\n\n- **Explicit on-slide numbers materially change the interpretation.** Optional notes documented an assignment or assessment number in **23 pairs**; **22 of those 23** were correct (95.7%), almost all at confidence 5. Among the other **139 pairs**, accuracy was **75/139 (54.0%)**, which is not distinguishable from chance (exact p = 0.396).\n\n- **A8 had small content and overall-score advantages, but not a presentation advantage.** On the 1–7 scale, A8 averaged +0.22 for information, +0.18 for logic, −0.07 for presentation, and +0.20 overall versus A5. The paired median difference was zero in every dimension, so the average gains should be treated as modest.\n\n- **Manager takeaway:** report both the observed **59.9%** result and the cleaner **54.0% no-documented-cue estimate**. The first describes answer-key performance; the second is more informative about identification without a recorded direct label."
+      },
+      {
+        "id": "headline-strip",
+        "type": "metric-strip",
+        "cardIds": [
+          "pairs-reviewed",
+          "correct-rate",
+          "incorrect-rate",
+          "direct-cue-rate",
+          "no-cue-rate"
+        ]
+      },
+      {
+        "id": "cue-finding",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## Direct deck labels account for most of the above-chance signal\n\n**The classification result is valid against the answer key, but the source of that result matters.** The 23 documented direct-number cases represent 14.2% of all pairs yet were correct 95.7% of the time. Removing only those documented cases reduces accuracy from 59.9% to 54.0% and removes the statistically detectable advantage over chance.\n\nThe direct-number cohort is a documented minimum, not a complete audit of every slide: notes were optional. If the study's purpose is to test whether a reviewer can infer A5 versus A8 from deck characteristics, visible assignment or assessment numbers are a blinding leak. If the purpose is simply answer-key accuracy on the decks as delivered, those answers remain correctly scored."
+      },
+      {
+        "id": "cue-chart-block",
+        "type": "chart",
+        "chartId": "accuracy-by-evidence-scope",
+        "layout": "full"
+      },
+      {
+        "id": "cue-table-explanation",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "### Exact counts and uncertainty\n\nThe table below preserves the precise denominators and uncertainty behind the chart. The no-documented-cue confidence interval spans 50%, while the all-pair interval sits just above it."
+      },
+      {
+        "id": "accuracy-audit-block",
+        "type": "table",
+        "tableId": "accuracy-audit",
+        "layout": "full"
+      },
+      {
+        "id": "confidence-finding",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## Confidence was strongest when a direct number was available\n\n**Confidence is not smoothly calibrated across the full review.** Very-confident decisions were 36/45 correct (80.0%) overall, but 22 of those 45 decisions came from the documented direct-number cohort and all 22 were correct. After excluding documented direct-number cases, very-confident accuracy falls to 14/23 (60.9%).\n\nAcross the remaining judgments, high confidence (levels 4–5) reached 29/54 (53.7%), medium confidence reached 16/33 (48.5%), and low confidence reached 30/52 (57.7%). The appropriate interpretation is that explicit evidence supported justified high confidence, while confidence alone did not reliably separate correct from incorrect inference-based judgments."
+      },
+      {
+        "id": "confidence-chart-block",
+        "type": "chart",
+        "chartId": "confidence-calibration",
+        "layout": "full"
+      },
+      {
+        "id": "quality-finding",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## A8's gains were small and concentrated in content and overall quality\n\n**A8 was rated modestly higher for information, logic, and overall quality, while presentation was essentially unchanged.** Mean overall score increased from 4.31 for A5 to 4.52 for A8 (+0.20 on a seven-point scale). Information increased by +0.22 and logic by +0.18; presentation decreased by 0.07.\n\nThe paired evidence is directionally consistent but not universal: A8's overall score was higher in 58 pairs, tied in 70, and lower in 34. Because every paired median difference is zero and the scale is ordinal, these are small distribution shifts rather than broad, dramatic improvements."
+      },
+      {
+        "id": "quality-chart-block",
+        "type": "chart",
+        "chartId": "mean-quality-scores",
+        "layout": "full"
+      },
+      {
+        "id": "quality-table-explanation",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "### Paired score evidence\n\nThe exact paired differences below show both magnitude and direction. Information and overall score have positive sign-test evidence; logic is borderline, and presentation shows no meaningful separation. These tests are descriptive support for this single-reviewer study, not a substitute for replication."
+      },
+      {
+        "id": "paired-rating-block",
+        "type": "table",
+        "tableId": "paired-rating-audit",
+        "layout": "full"
+      },
+      {
+        "id": "identification-signal",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## Perceived overall quality appears to have been a classification cue\n\n**The rating direction and A8 guess moved together strongly.** When the actual A8 deck received the higher overall score, 53 of 58 pairs were classified correctly. When the actual A5 deck received the higher score, only 2 of 34 pairs were classified correctly; in 32 cases the higher-rated A5 deck was effectively treated as A8. Tied overall scores produced 42 correct decisions in 70 pairs.\n\nThis pattern is consistent with a judgment rule that associates the higher-quality deck with A8. It helps explain the classifications, but it is an association—not causal proof—because ratings and wave guesses were recorded in the same review task."
+      },
+      {
+        "id": "overall-direction-block",
+        "type": "table",
+        "tableId": "overall-direction-signal",
+        "layout": "full"
+      },
+      {
+        "id": "recommended-next-steps",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n1. **Submit two accuracy figures together:** 59.9% observed accuracy and 54.0% accuracy after excluding documented direct-number cases. Label the latter as a sensitivity analysis, not a replacement score.\n\n2. **For a clean blind replication, scrub direct identifiers** from slide text, filenames, metadata, footers, and assignment labels before randomization. Preserve a separate answer key.\n\n3. **Add an evidence-type field** to the review form: direct label, content/style inference, or uncertain. This removes reliance on optional notes when separating identification routes.\n\n4. **Use multiple independent raters** and report inter-rater agreement. A single review cannot distinguish a stable deck signal from an individual reviewer's heuristic.\n\n5. **Log review start and finish times** if efficiency matters. The current export contains completion timestamps but no reliable active duration per pair."
+      },
+      {
+        "id": "further-questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Were visible assignment/assessment numbers intended to remain in the blind materials?\n\n- Can the same 162 pairs be re-exported after identifier scrubbing and re-rated independently?\n\n- Which model, prompt, and persona configurations produced A5 and A8? Those fields are not present in this CSV, so variance attributable to model versus prompt versus persona cannot be estimated here.\n\n- Is efficiency an evaluation objective? If yes, pair-level start time, end time, and interruption handling should be defined before the next run."
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "sourceId": "blind-review-csv",
+        "body": "## Caveats and assumptions\n\n- **Classification is pair-level.** The CSV contains 324 deck rows, but prediction and confidence fields are repeated across the two rows in each of 162 pairs. Counting rows would double-count every decision.\n\n- **The direct-number cohort is note-derived.** It includes 23 pairs where optional notes explicitly mention an assignment or assessment number. Optional notes were blank in 281 of 324 deck rows, so 23 is the documented count, not proof that no other deck contained a cue.\n\n- **This is one reviewer.** The results describe Harsimran Singh's completed review of this study export and do not estimate inter-rater reliability.\n\n- **Rating scales are ordinal.** Means and approximate intervals are useful summaries, but small decimal differences should not be overinterpreted. Paired medians were zero across all four dimensions.\n\n- **Efficiency is not measurable from this file.** Completion timestamps show when records were saved, not active review duration.\n\n- **Model, prompt, and persona variance is out of scope for this export.** The available fields identify actual wave (A5/A8), guesses, ratings, confidence, and notes, but not the generating configurations."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-02T18:25:58Z",
+    "status": "ready",
+    "datasets": {
+      "headline_metrics": [
+        {
+          "pairs": 162,
+          "correct_count": 97,
+          "incorrect_count": 65,
+          "correct_rate": 0.5987654321,
+          "incorrect_rate": 0.4012345679,
+          "correct_gap_to_chance": 0.0987654321,
+          "direct_cue_pairs": 23,
+          "direct_cue_correct": 22,
+          "direct_cue_accuracy": 0.9565217391,
+          "no_cue_pairs": 139,
+          "no_cue_correct": 75,
+          "no_cue_accuracy": 0.5395683453,
+          "no_cue_gap_to_chance": 0.0395683453
+        }
+      ],
+      "accuracy_scope": [
+        {
+          "scope": "All pairs",
+          "pair_count": 162,
+          "correct_count": 97,
+          "incorrect_count": 65,
+          "accuracy": 0.5987654321,
+          "ci_low": 0.5218442898,
+          "ci_high": 0.6711110799,
+          "ci_95": "52.2%–67.1%",
+          "p_vs_chance": 0.0146123631,
+          "mean_confidence": 3.2962962963
+        },
+        {
+          "scope": "Direct-number noted",
+          "pair_count": 23,
+          "correct_count": 22,
+          "incorrect_count": 1,
+          "accuracy": 0.9565217391,
+          "ci_low": 0.7900884493,
+          "ci_high": 0.9922833339,
+          "ci_95": "79.0%–99.2%",
+          "p_vs_chance": 0.000005722,
+          "mean_confidence": 4.9565217391
+        },
+        {
+          "scope": "No direct-number note",
+          "pair_count": 139,
+          "correct_count": 75,
+          "incorrect_count": 64,
+          "accuracy": 0.5395683453,
+          "ci_low": 0.4567587808,
+          "ci_high": 0.6202496739,
+          "ci_95": "45.7%–62.0%",
+          "p_vs_chance": 0.396415085,
+          "mean_confidence": 3.0215827338
+        }
+      ],
+      "confidence_accuracy": [
+        {
+          "confidence_level": "1 · Very uncertain",
+          "confidence_score": 1,
+          "scope": "All pairs",
+          "pair_count": 22,
+          "correct_count": 12,
+          "incorrect_count": 10,
+          "accuracy": 0.5454545455
+        },
+        {
+          "confidence_level": "1 · Very uncertain",
+          "confidence_score": 1,
+          "scope": "No direct-number note",
+          "pair_count": 22,
+          "correct_count": 12,
+          "incorrect_count": 10,
+          "accuracy": 0.5454545455
+        },
+        {
+          "confidence_level": "2 · Somewhat uncertain",
+          "confidence_score": 2,
+          "scope": "All pairs",
+          "pair_count": 30,
+          "correct_count": 18,
+          "incorrect_count": 12,
+          "accuracy": 0.6
+        },
+        {
+          "confidence_level": "2 · Somewhat uncertain",
+          "confidence_score": 2,
+          "scope": "No direct-number note",
+          "pair_count": 30,
+          "correct_count": 18,
+          "incorrect_count": 12,
+          "accuracy": 0.6
+        },
+        {
+          "confidence_level": "3 · Moderate",
+          "confidence_score": 3,
+          "scope": "All pairs",
+          "pair_count": 33,
+          "correct_count": 16,
+          "incorrect_count": 17,
+          "accuracy": 0.4848484848
+        },
+        {
+          "confidence_level": "3 · Moderate",
+          "confidence_score": 3,
+          "scope": "No direct-number note",
+          "pair_count": 33,
+          "correct_count": 16,
+          "incorrect_count": 17,
+          "accuracy": 0.4848484848
+        },
+        {
+          "confidence_level": "4 · Confident",
+          "confidence_score": 4,
+          "scope": "All pairs",
+          "pair_count": 32,
+          "correct_count": 15,
+          "incorrect_count": 17,
+          "accuracy": 0.46875
+        },
+        {
+          "confidence_level": "4 · Confident",
+          "confidence_score": 4,
+          "scope": "No direct-number note",
+          "pair_count": 31,
+          "correct_count": 15,
+          "incorrect_count": 16,
+          "accuracy": 0.4838709677
+        },
+        {
+          "confidence_level": "5 · Very confident",
+          "confidence_score": 5,
+          "scope": "All pairs",
+          "pair_count": 45,
+          "correct_count": 36,
+          "incorrect_count": 9,
+          "accuracy": 0.8
+        },
+        {
+          "confidence_level": "5 · Very confident",
+          "confidence_score": 5,
+          "scope": "No direct-number note",
+          "pair_count": 23,
+          "correct_count": 14,
+          "incorrect_count": 9,
+          "accuracy": 0.6086956522
+        }
+      ],
+      "quality_means": [
+        {
+          "dimension": "Information",
+          "wave": "A5",
+          "deck_count": 162,
+          "mean_score": 4.8209876543,
+          "paired_difference_a8_minus_a5": 0.2160493827
+        },
+        {
+          "dimension": "Information",
+          "wave": "A8",
+          "deck_count": 162,
+          "mean_score": 5.037037037,
+          "paired_difference_a8_minus_a5": 0.2160493827
+        },
+        {
+          "dimension": "Logic",
+          "wave": "A5",
+          "deck_count": 162,
+          "mean_score": 4.4135802469,
+          "paired_difference_a8_minus_a5": 0.1790123457
+        },
+        {
+          "dimension": "Logic",
+          "wave": "A8",
+          "deck_count": 162,
+          "mean_score": 4.5925925926,
+          "paired_difference_a8_minus_a5": 0.1790123457
+        },
+        {
+          "dimension": "Presentation",
+          "wave": "A5",
+          "deck_count": 162,
+          "mean_score": 4.2160493827,
+          "paired_difference_a8_minus_a5": -0.0679012346
+        },
+        {
+          "dimension": "Presentation",
+          "wave": "A8",
+          "deck_count": 162,
+          "mean_score": 4.1481481481,
+          "paired_difference_a8_minus_a5": -0.0679012346
+        },
+        {
+          "dimension": "Overall",
+          "wave": "A5",
+          "deck_count": 162,
+          "mean_score": 4.3148148148,
+          "paired_difference_a8_minus_a5": 0.2037037037
+        },
+        {
+          "dimension": "Overall",
+          "wave": "A8",
+          "deck_count": 162,
+          "mean_score": 4.5185185185,
+          "paired_difference_a8_minus_a5": 0.2037037037
+        }
+      ],
+      "paired_quality": [
+        {
+          "dimension": "Information",
+          "pair_count": 162,
+          "a5_mean": 4.8209876543,
+          "a8_mean": 5.037037037,
+          "difference": 0.2160493827,
+          "mean_diff_ci_95": "+0.044 to +0.388",
+          "median_difference": 0,
+          "a8_higher": 43,
+          "tie": 95,
+          "a5_higher": 24,
+          "sign_test_p": 0.0271199924
+        },
+        {
+          "dimension": "Logic",
+          "pair_count": 162,
+          "a5_mean": 4.4135802469,
+          "a8_mean": 4.5925925926,
+          "difference": 0.1790123457,
+          "mean_diff_ci_95": "+0.010 to +0.348",
+          "median_difference": 0,
+          "a8_higher": 46,
+          "tie": 87,
+          "a5_higher": 29,
+          "sign_test_p": 0.0639499165
+        },
+        {
+          "dimension": "Presentation",
+          "pair_count": 162,
+          "a5_mean": 4.2160493827,
+          "a8_mean": 4.1481481481,
+          "difference": -0.0679012346,
+          "mean_diff_ci_95": "−0.306 to +0.170",
+          "median_difference": 0,
+          "a8_higher": 43,
+          "tie": 70,
+          "a5_higher": 49,
+          "sign_test_p": 0.6024122777
+        },
+        {
+          "dimension": "Overall",
+          "pair_count": 162,
+          "a5_mean": 4.3148148148,
+          "a8_mean": 4.5185185185,
+          "difference": 0.2037037037,
+          "mean_diff_ci_95": "+0.024 to +0.384",
+          "median_difference": 0,
+          "a8_higher": 58,
+          "tie": 70,
+          "a5_higher": 34,
+          "sign_test_p": 0.0160202748
+        }
+      ],
+      "overall_direction": [
+        {
+          "direction": "A8 scored higher",
+          "pair_count": 58,
+          "correct_count": 53,
+          "incorrect_count": 5,
+          "accuracy": 0.9137931034
+        },
+        {
+          "direction": "Overall-score tie",
+          "pair_count": 70,
+          "correct_count": 42,
+          "incorrect_count": 28,
+          "accuracy": 0.6
+        },
+        {
+          "direction": "A5 scored higher",
+          "pair_count": 34,
+          "correct_count": 2,
+          "incorrect_count": 32,
+          "accuracy": 0.0588235294
+        }
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [
+    {
+      "id": "blind-review-csv",
+      "label": "Blind review export — Harsimran Singh",
+      "path": "blind-review-harsimran.csv",
+      "query": {
+        "engine": "DuckDB",
+        "sql": "CREATE OR REPLACE TEMP VIEW deck_rows AS SELECT * FROM read_csv_auto('blind-review-harsimran.csv', header = true);\nCREATE OR REPLACE TEMP VIEW pair_level AS SELECT pair_id, MAX(CASE WHEN lower(CAST(prediction_correct AS VARCHAR)) = 'true' THEN 1 ELSE 0 END) AS correct_flag, MAX(CAST(guess_confidence_1to5 AS INTEGER)) AS confidence, MAX(CASE WHEN regexp_matches(lower(coalesce(note_optional, '')), '(assignment|assessment).{0,40}number|number.{0,40}(assignment|assessment)') THEN 1 ELSE 0 END) AS direct_number_cue FROM deck_rows GROUP BY pair_id;\nSELECT COUNT(*) AS pairs, SUM(correct_flag) AS correct_count, COUNT(*) - SUM(correct_flag) AS incorrect_count, AVG(correct_flag) AS accuracy FROM pair_level;\nSELECT 'All pairs' AS scope, COUNT(*) AS pair_count, SUM(correct_flag) AS correct_count, AVG(correct_flag) AS accuracy FROM pair_level UNION ALL SELECT 'Direct-number noted', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 1 UNION ALL SELECT 'No direct-number note', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 0;\nSELECT confidence, 'All pairs' AS scope, COUNT(*) AS pair_count, SUM(correct_flag) AS correct_count, AVG(correct_flag) AS accuracy FROM pair_level GROUP BY confidence UNION ALL SELECT confidence, 'No direct-number note', COUNT(*), SUM(correct_flag), AVG(correct_flag) FROM pair_level WHERE direct_number_cue = 0 GROUP BY confidence;\nCREATE OR REPLACE TEMP VIEW deck_rows_unpivot AS UNPIVOT deck_rows ON informational_1to7, logical_1to7, presentational_1to7, overall_1to7 INTO NAME dimension VALUE score;\nSELECT actual_wave, dimension, COUNT(*) AS deck_count, AVG(CAST(score AS DOUBLE)) AS mean_score FROM deck_rows_unpivot GROUP BY actual_wave, dimension;",
+        "description": "Grouped the export by pair_id for classification metrics and by actual_wave for deck-rating metrics. Direct-number cases were identified only when the optional note documented an assignment or assessment number.",
+        "executed_at": "2026-08-02T18:25:58Z",
+        "language": "Python 3 standard library",
+        "filters": [
+          "study_id = trieval-blind-official-162-v1",
+          "rater_id = Harsimran Singh",
+          "pair_status = complete",
+          "All 162 unique pair_id values retained",
+          "Direct-number cohort requires an optional note containing assignment/assessment and number"
+        ],
+        "metric_definitions": [
+          "Classification denominator: one decision per unique pair_id; the prediction fields are duplicated across the pair's two deck rows.",
+          "Observed accuracy: correct pair decisions divided by 162 completed pairs.",
+          "No-documented-cue accuracy: correct decisions among the 139 pairs without an optional note documenting an assignment/assessment number.",
+          "Confidence accuracy: correct pair decisions within each 1–5 confidence level.",
+          "Quality means: arithmetic mean of 1–7 ratings across 162 decks per actual wave.",
+          "Paired score difference: A8 score minus A5 score within each pair.",
+          "Accuracy confidence intervals use the 95% Wilson interval; chance tests use a two-sided exact binomial test against 50%.",
+          "Paired rating p-values use a two-sided exact sign test after excluding ties; mean-difference intervals are approximate 95% intervals."
+        ],
+        "tables_used": [
+          "blind-review-harsimran.csv"
+        ]
+      }
+    }
+  ]
+}

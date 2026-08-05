@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25237,
+  "deck": {
+    "key": "72cd248fad9e8a4a",
+    "cohort": "2",
+    "team_id": "63",
+    "team_name": "Aunjai IoT (อุ่นใจ IoT)",
+    "version": "A5",
+    "file_title": "Team Aunjai IoT (อุ่นใจ IoT)-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_aunjai_iot_iot_-cohort_2-_a5_1tzrxuttqhiuvgoweruqtnrdsw8irspsc.pdf",
+    "page_count": "12",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Aunjai IoT",
+    "version": "A5",
+    "page_count_observed": 12,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 550,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Aunjai IoT presents a business plan for AIS Smart Meter, an end-to-end smart metering service. The problem addresses the need for automatic electricity metering systems, high upfront investment, complexity, and lack of data access for end-users. The solution offers zero-cost investment, end-to-end service, and transparency & efficiency. The product is a comprehensive Smart Meter System as a Service, including integration, connectivity, and maintenance. The market targets single-owner rental buildings and dormitories in Thailand, with a business model based on subscription pricing per meter. The deck also outlines marketing strategies, competitive advantages, and introduces the team.",
+    "section_summaries": {
+      "problem": "Existing automatic electricity metering systems require heavy upfront investment, have long ROI periods (over 3 years), are complex to manage, and often do not provide end-users with data access or billing systems.",
+      "solution": "The solution provides a smart metering service with zero upfront investment, offers an end-to-end service, and ensures transparency and efficiency in electricity metering and billing.",
+      "customer": "The target customers are single-owner buildings for rental that resell power, including existing office buildings in Bangkok and dormitories in Thailand that currently use manual metering.",
+      "market": "The total available smart meter market is over 6 billion THB, with a serviceable available market of 1.14 billion THB for single-own buildings for rent. AIS aims for a 30% share of this available market, equating to 342 million THB.",
+      "business_model": "The business model involves a subscription-based pricing model (per month or year) for a minimum 3-year contract, with an average price of 350 THB/meter. This projects a revenue of 32.8 MTHB based on market share growth over 3 years.",
+      "traction": "Marketing strategy includes an Account Plan for targeted accounts and pre-launch for exclusive customers, Partner Management with real estate leaders and electricity authorities, and Marketing Events & Digital Campaigns via AIS Business social media and webinars.",
+      "competition": "Competitive advantages include being first to market, leveraging AIS's No. 1 telecom network, being a trusted brand, strong cash flow, an alliance partner network, and existing customer relationships.",
+      "team": "The team consists of Pra-onrat Keeratiphajon (IoT Smart Solution Development & Business Development), Dujrudee Triyawatt (IoT Smart Solution Development & Business Development), Kampanat Mongkholrangsalid (Design system architecture, Solution and Product support), and Sinpatchanida Klanghla (Partner Center and Product Marketing Department)."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 0,
+      "photo_count": 4,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 9,
+      "visual_heavy_page_count": 3,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck includes a decorative green character on the title page. Market validation is supported by large numbers and a small map of Thailand indicating dormitory rooms. Market size is visually represented by three bubble charts. The team page features four professional headshots of the team members. Key solution points and competitive advantages are presented in distinct text box cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size bubbles on page 7 are counted as chart/graph. The map on page 6 is considered a visual representation of data rather than a complex infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:44:23.524Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36071,
+  "deck": {
+    "key": "6413a69fdcedc7b6",
+    "cohort": "1",
+    "team_id": "46",
+    "team_name": "WangDataMarket",
+    "version": "A8",
+    "file_title": "[x] - KritG - A8_046_WangDataMarket_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_kritg_-_a8_046_wangdatamarket_090521_14ib4bdlmhhjd19vnk7j0dkr5ieovwihb.pdf",
+    "page_count": "42",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wang Data Market",
+    "version": "A8",
+    "page_count_observed": 42,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "low factual note"
+    },
+    "deck_text_summary": "Wang Data Market is a crowdsourcing platform for data labeling and collection, addressing the time-consuming and inefficient nature of traditional data gathering for AI/ML development. It connects data requesters (universities, companies, government) with contributors who perform micro-tasks for rewards. The platform supports various data types, offers competitive advantages like quality checks and diverse data, and has demonstrated significant user and data submission growth since its 2019 launch. The business model includes transaction fees, project-based services, and data sharing.",
+    "section_summaries": {
+      "problem": "AI/ML development is hindered by the slow, resource-intensive, and undiversified processes of data collection and labeling. Traditional methods are inefficient, costly, and unscalable, leading to wasted time and unemployment.",
+      "solution": "Wang Data Market provides a central online platform where data requesters can build and publish micro-tasks for data collection and labeling. Contributors, utilizing their 'free time' (Wang means free time in Thai), complete these tasks and earn rewards. The platform supports text, image, video, and audio data, streamlining the data acquisition process.",
+      "customer": "Current customers include VISTEC-depa Thailand AI Research Institute, WISESIGHT, Chulalongkorn University, and King Chulalongkorn Memorial Hospital, with 8 successful projects, 2 in progress, and many upcoming.",
+      "market": "The Total Addressable Market (TAM) is estimated at $14 billion, with a Serviceable Available Market (SAM) of $4 billion and a Serviceable Obtainable Market (SOM) of $0.95 billion, spanning industries like banking, airline, telecom, and AI/ML consulting.",
+      "business_model": "Wang Data Market operates on three models: transaction fees (from rewards paid by requesters), project-based services (Wang manages the entire data collection project), and a sharing model (multiple requesters combine budgets for the same dataset at a lower cost).",
+      "traction": "Since its launch in Q2 2019, Wang has grown to 16K users and 800K data submissions, with 300K baht in confirmed revenue within its first year. The company has secured partnerships with AI research institutions and received a TED Fund Grant, along with numerous industry awards.",
+      "competition": "Wang differentiates itself from competitors like Amazon Mturk and Appen through features such as cheat detection, worker verification, quality check systems, ID card number verifying, strong partnerships, contributor incentives, ease of use, and data diversity.",
+      "team": "The team comprises six members with expertise in full-stack development, software engineering, machine learning engineering, business development, sales, data analytics, product management, marketing, and content creation.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 3,
+      "chart_graph_count": 4,
+      "screenshot_count": 8,
+      "photo_count": 40,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 6,
+      "infographic_count": 16,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 33,
+      "text_heavy_page_count": 9
+    },
+    "visual_evidence_summary": "The deck is visually rich, using infographics, diagrams, and screenshots to explain the platform and its benefits. Key visuals include a flowchart of inefficient old methods, a central platform diagram, and step-by-step UI screenshots for task creation and completion. Traction is clearly shown with a timeline of milestones and a growth chart. Competitive advantages are highlighted through a detailed comparison matrix and an infographic of unique features. The team page features headshots and brief bios.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Comparison matrices were also counted as data tables. Logos of customers and partners were counted as photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:01:36.862Z"
+}

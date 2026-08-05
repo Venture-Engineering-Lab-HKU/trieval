@@ -1,0 +1,244 @@
+Assignment 5 - Katalyst
+
+Cleartoo Pitch Video:
+https://youtu.be/4sseGUo5FQ8
+
+OUR
+VISION
+Creating the largest
+marketplace, for second-
+hand clothes in APAC region
+in10 years
+Building an eco-friendly
+communitywith highest
+value proposition for both
+sellers & buyers
+2
+Year 10: 30M users–450M Net Sales -25% EBITDA
+
+THE PROBLEM
+80%
+*
+of ourclosetsremains
+un-worn
+7 in 10
+**
+people throw away their
+clothesduring the years
+No current easyand
+safesolution to enjoy
+Thrifting
+Social media marketplace are
+a paradise for scammers
+3
+Thrift shopshave limited stock
+& are difficultto access
+*yougov.com** https://www.businessinsider.com/people-dont-wear-most-of-their-clothes-2013-4
+
+THE CLEARTOOSOLUTION
+Centralize 2
+nd
+hand
+“casual” fashion
+market on a single
+unique and user-
+friendly app
+Dedicated marketplace for second-
+hand clothing
+Selling clothes made easy &safe
+24/7
+Sustainable alternative to Fashion
+4
+Make all brands accessible to
+everybody
+The only marketplace whereyoucanbe a seller& a buyer atthesametime
+
+THE CLEARTOO MARKETPLACE
+Key Features Targeted CustomersTargeted Brands
+Chat
+E-wallet
+Rating
+Forum
+Cleartoo 4 you
+Seller –
+Woman 25 –35, married,  Bangkok
+Office worker
+Listing 6 items / Month
+Buyer –
+Woman 18 –25, single , Bangkok
+Service worker
+Budget 20 USD / Month
+(Consignment service)
+
+PROVEN BUSINESS MODEL
+Seller Fee
+FREE
+Buying Fees
+7% + 5THB
+Posting and selling on the
+platform is completely
+free for Sellers
+Marketed as Buyer Insurance
+&acts as insurance for Buyer
+ineventof issues
+6
+Seller Fee
+50% -20%
+Marketplace Model Consignment model
+Takingchargeofselling
+processforsellers
+&
+
+A MARKET IN FULL EXPANSION
+7
+0
+50
+100
+150
+200
+250
+202120222023202420252026
+Market Size
+Expected to
+Doublein the
+next4 year
+*Expected growth source: ThredUp resale report 2022
+30M
+Target number of users per year
+$15
+Average Spending per user
+450M $
+Market value by 2032
+Cleartoomarket by ‘32
+Global 2nd hand fashion market
+X
+
+(Thrift Shops)
+Consigment model
+Marketplace
+model
+Value proposition
+Scalabilty
+MARKETLANDSCAPE
+8
+
+9
+Adoption, Adoption, Adoption
+Action #1Scale Marketing team
+Action #2Increase KOL marketing
+Action #3Drive traffic from website to app
+Core KPI –$25K Sales / Month
+Best in Class UX
+#1 –Build robust UX team
+#2 –Launch community feedback tool
+#3 –Omni-channel strategy with consignment
+model (App, Website, Social media sales channel)
+Core KPIs -Reduce sales leakage to 30%
+SCALING STRATEGY ‘23
+Mass-Volume Ready platform
+Action #1Scale & internalize IT team
+Action #2Expand delivery & payment methods
+Action #3Develop selection algorithm
+Core KPI –From 15h to 5h downtime
+$80k
+$30k
+$90k
+
+10
+CURRENT TRACTION
+0
+50,000
+100,000
+150,000
+200,000
+250,000
+300,000
+350,000
+Aug
+Sept
+Oct
+NovDec
+Jan
+FebMar
+Apr
+May
+June
+JulyAug
+Sept
+Oct
+NovDec
+Downloads and items
+Items OnlineDownloads
+CAC /
+Download
+Q2 ‘21Q3 ‘21 Q1 ‘22Q2 ‘22Q3’22
+Forecast2$2.2$2.2$2.45$2.5$
+Reality 1.6$0.2$0.2$0.04$0.05$
+0
+5,000
+10,000
+15,000
+20,000
+25,000
+30,000
+Sept
+Oct
+NovDec
+Jan
+FebMar
+Apr
+May
+June
+July
+August
+Sept
+Oct
+NovDec
+GMV
+GMV (Actual)
+GMV (Forecast)
+Units / USD
+USD
+*
+* Decreased our marketing expenses and focus on tech development
+
+PLATFORM ROADMAP
+LIFECYCLE
+Revenue ($)
+SOFTWARE
+Downloads
+2021
+2022
+20232024
+2025
+0
+100k
+300K
+1.5M
+3M
+1.5k
+200K
+1M
+2M
+2026
+11
+5M
+WEBSITE
+BIG DATA àPREDICITVE ANALYTICS
+AI POWERED SERVICES à1 USER 1 HOME PAGEMVP & CONSIGNMENT MODEL
+ADOPTION & SCALING
+1M USERS / 700K ITEMS / 1M$ GMV
+POC
+GROWTH VECTORS
+PUSHED-ITEMS / SEA EXPANSION /
+CORPORATE SELLERS
+UNLOCKING
+NETWORK VALUE
+
+THE TEAM
+GuillaumeBarre–Founder
+CharlesSporrer –(acting CTO)
+2+ years in corportate finance (listed company to local startups)
+3+yearsexperience in the online fashion industry
+3+ years experience as CTO in web development agency (Senegal)
+Speciality in machine learning/AI

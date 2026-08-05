@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36556,
+  "deck": {
+    "key": "b5dc7ca601ad456b",
+    "cohort": "4",
+    "team_id": "16",
+    "team_name": "GATI Team",
+    "version": "A5",
+    "file_title": "A5_016_GATI Team_100823.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_016_gati_team_100823_1lzajcihph_qjrvr8uayxhhkjnyuhcn4o.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "GATI",
+    "version": "A5",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "GATI presents a smart farming solution for the Thai shrimp industry, which faces high mortality rates, disease, and declining exports. Their \"Go Green, Smart Farming & Well-Being\" system integrates AI, Big Data, IoT, Cloud, and Chatbot technologies to help farmers manage shrimp health, optimize farm environment, and save energy. The solution aims to reduce mortality, increase profit, and improve environmental sustainability. GATI targets 26,607 shrimp farmers in Thailand, a market valued at 2,234 MB, and plans to expand to the SEA market. They offer an integrated solution for 84,000 Baht, with additional fees for aftersales services. The team comprises experts in technology, business, finance, and shrimp farming.",
+    "section_summaries": {
+      "problem": "The Thai shrimp industry faces a high mortality rate due to chronic diseases, leading to significant profit loss and debt for farmers. Thailand has fallen from the world's No.1 shrimp exporter to No.6, with production declining and market share shrinking. Key issues include sudden death diseases (EMS, YHD, WSD, WFS), slow growth, rising costs (electricity, labor), untimely surveillance, and lack of expert advice. Farmers also suffer from a lack of systematic planning, funding, and government control.",
+      "solution": "GATI offers a \"Go Green, Smart Farming & Well-Being\" system that integrates AI, Big Data, IoT, Cloud, and Chatbot technologies. This system helps farmers manage shrimp quality of life, adapt to environmental changes, and save energy. The solution aims to achieve faster growth, reduced mortality, good profit, reduced emissions, a good environment, and energy savings. Features include population and individual monitoring, clinical diagnosis, deep learning for decision support, and notifications via LINE Notify.",
+      "customer": "The primary target customers are White leg shrimp farmers in Thailand, specifically those in the middle region (Samut Prakan & Samut Sakron) and eastern region (Chachoengsao) due to their high quantity (369,320 tons, 94.78% of industry) and proximity to Bangkok. GATI plans to access this market through Thai shrimp associations and select early adopters for testing.",
+      "market": "The total addressable market in Thailand consists of 26,607 shrimp farmers, with a market size of 2,234 MB. GATI plans to seize areas in the middle part of Thailand within the first 3 years and cover all of Thailand within 5 years, with future exploration into the Southeast Asian market.",
+      "business_model": "GATI charges 84,000 Baht for its integrated solution, which includes hardware. Additional fees apply for aftersales services such as consultation and separately upgraded modules.",
+      "traction": "GATI has developed a water quality monitoring prototype (9 in 1 WQM) as their MVP, which helps farmers detect abnormalities. Early adopter farmers have provided positive feedback, expressing interest in using the product, its energy-saving features, and its potential for commercialization and expansion to other shrimp types. The growth plan outlines forming the business and confirming the solution with 1-100 customers in 2023, expanding to central farmers and seeking first-round fundraising by 2025, and covering all Thai farmers and exploring the SEA market by 2027.",
+      "competition": "GATI claims to be the first to develop such a comprehensive solution in Thailand, with no direct competitors. Their solution, \"GO GREEN, SMART FAMING WELL-BEING,\" offers Deep Learning for AI (shrimp health and FCR management), Full Sensors for IoT water quality, and features like data loss prevention, Chatbot Consultant, LINE Notify, and warranty, which current solutions (often using Machine Learning and Partial Sensors) lack.",
+      "team": "The team comprises 5 members with diverse expertise: Dr. Sutthathip K. (CEO) is an experienced farmer and researcher; Chanawut Sawasdee (CMO) is a startup ecosystem player; Suwit Sornprab (CIO) specializes in IT innovation management; Traipoap Hunthong (CTO) is an AI Technology Developer and Cloud Expert; and Sumita Nobnom (CFO) is a pharmacist and financial expert.",
+      "financials_ask": "The deck mentions a \"1st round of fundraising\" by 2025 and a \"Next round of fundraising\" by 2027, but does not specify an ask amount."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 1,
+      "photo_count": 18,
+      "decorative_photo_count": 8,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck features numerous background photos of shrimp and shrimp farms, setting the industry context. Key visuals include an infographic illustrating the decline of the Thai shrimp industry, a system flow diagram detailing GATI's smart farming solution, and a product UI screenshot of their water quality monitor. There are also photos of the prototype device, customer feedback photos from early adopters, and headshots of the five-member team.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 6 benefit cards on page 7 are counted as part of an infographic, not as separate text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:12.246Z"
+}

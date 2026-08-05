@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30166,
+  "deck": {
+    "key": "11c190a1336205de",
+    "cohort": "3",
+    "team_id": "58",
+    "team_name": "Wolf Spirit",
+    "version": "A5",
+    "file_title": "Copy of A5_058_Wolf Spirit_02102022.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/copy_of_a5_058_wolf_spirit_02102022_1or1ljfndqsrt5qhmwyoh5rniqqmxkkwh.pdf",
+    "page_count": "25",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MyMooBan",
+    "version": "A5",
+    "page_count_observed": 25,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2500,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MyMooBan is a digital operations platform aiming to transform community management by addressing pain points like analog processes, paper-heavy work, and communication breakdowns. The platform offers solutions for security, property, and technician management, transitioning from analog to digital, paperless, and touchless operations. It targets residents, tenants, and committees, with a market size estimated in the hundreds of millions of THB annually across various services. MyMooBan generates revenue through PAAS and SAAS models for digital tools and VR services, showing significant traction and growth projections. The team comprises experienced professionals, and the company is ISO certified, seeking investment to expand its academy for reskilling and upskilling, creating job opportunities.",
+    "section_summaries": {
+      "problem": "A 2019 survey of 500 MooBan communities revealed pain points including analog processes, excessive paperwork, lack of traceable data, no data analytics, manpower redundancy, wasted time, process inefficiency, and communication breakdowns.",
+      "solution": "MyMooBan provides an interactive and responsive digital operations platform for community management, transforming security, property, and technician/sales processes from analog to digital, paperless, touchless, and cloud-based. It offers modules for access control, emergency & rescue, area & asset monitoring, time attendance, parcel management, billing, news announcements, and VR solutions for property sales/rent and maintenance.",
+      "customer": "The platform serves residents, tenants, and committees. It also aims to empower security guards, property management staff, technicians, maids, farmers, OTOP/SME businesses, fresh graduates, and disabled individuals by providing digital tools, job opportunities, and market access.",
+      "market": "MyMooBan targets a significant market size across various services: Security Guard Operations Center (PAAS) with a market size of 80MB/year, Digital Tools (SAAS) like Guard Panel, Guard Talk, and PMOC Tech/Maid Talk with a market size of THB500MB/month, and VR services (SAAS) for real estate, hotels, restaurants, and facilities management with a market size of THB700MB/year.",
+      "business_model": "The business model is based on PAAS (Platform as a Service) for Security Guard Operations Center and SAAS (Software as a Service) for various digital tools and VR solutions. Revenue projections are provided for 2020-2024, showing substantial growth in MB (Million Baht) for each service category.",
+      "traction": "MyMooBan launched in Jan 2019, followed by SGOC (Feb 2020) and PMOC (Oct 2020). Key launches in 2022 included a new UI, MyHomeVR, MyProperty, and MyFMVR. The company projects significant growth from 100+ units/THB1MB in 2019 to 10000+ units/THB1B by 2024, with funding rounds from Pre-Series A to Series B planned.",
+      "competition": "A competitor analysis matrix compares MyMooBan against 14 other apps/companies (TheLivingOS, Urbanice, SilverMan, Knight Frank, Century21 QConnect, Smart World, Living Plus, RueJai, TheLiving, LPNvCare, Sabai, Sena360, Origin Connect, Gold Care) across 10 modules including Sales Management, Tenancy Management, Asset Management, Operations Module, Security Module, Facilities Management, Accounting Module, Smart Home, S2B Market Place, and S2C Market Place, highlighting MyMooBan's comprehensive feature set.",
+      "team": "The team includes Mr. Henry Ong (CEO, ex-Huawei, ex-Skyworth), Mr. Kanok Thongsonghor (CSO), Mr. Tanakorn (Business Development Manager), Mr. Noppakrit (Project Manager), Ms. Ramida (Marketing Manager), and Ms. Parichat (Experiences Manager). The Thailand team consists of 20 MMB and 2 Mahatai members, with 7 developers in the Malaysia team.",
+      "financials_ask": "The deck presents detailed revenue projections for PAAS and SAAS models from 2020 to 2024, showing growth from 0.5MB to 24MB for SGOC PAAS, and significant MB figures for various digital tools and VR services. It also outlines funding rounds (Pre-Series A, Series A, Series B) and an exit plan via IPO. The final slide asks for investment from partners to create an Academy of Reskill & Upskill, providing job opportunities nationwide for disabled and fresh graduates."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 32,
+      "photo_count": 37,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 62,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots demonstrating the platform's various modules for security, property management, and maintenance. It includes photos of the team, target communities, and staff using the system. Key visuals include a competitor matrix, revenue projection tables, and a traction growth chart. The design is consistent with a blue background and clear text, effectively conveying the platform's features and market position.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The SGOC dashboard pie chart appears on pages 3 and 7, counted each time it is present on a page. The 'Visions' section on page 15 is a layout of text boxes and photos, not a single infographic. The two bottom images on page 15 are simple illustrations, not complex infographics. The competitor analysis on page 10 is a matrix, counted as a comparison matrix."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:11:24.133Z"
+}

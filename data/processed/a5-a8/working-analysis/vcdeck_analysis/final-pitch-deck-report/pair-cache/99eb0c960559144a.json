@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 11602,
+  "pair_key": "99eb0c960559144a",
+  "analysis": {
+    "overall_change_summary": "Modgut's pitch deck expanded from 13 pages and 750 words in A5 to 16 pages and 1,800 words in A8, representing a significant increase in detail and a strategic pivot. The market focus shifted from a Thailand-specific beachhead market to a broader Southeast Asian (ASEAN) expansion. The problem and solution definitions were updated to address non-communicable diseases (NCDs) and root-cause prevention rather than just localized chronic symptoms. Additionally, the A8 deck introduced a dedicated competition section comparing Modgut to regional competitors and provided much more specific traction metrics.",
+    "sections_added": [
+      "competition"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "Shifted from focusing on localized chronic symptoms (constipation, bloating, acid reflux, acne, insomnia) to a broader regional scope addressing 160 million people in ASEAN suffering from chronic symptoms and NCDs, which cause 62% of deaths.",
+      "solution": "Evolved from offering personalized testing and recommendations to a root-cause based, preventive, and symptom-reversing approach using non-invasive gut microbiome tests.",
+      "customer": "Expanded from urban, middle-class working adults in Thailand with poor eating habits to individuals with chronic GI, neuro, or metabolic symptoms, health-progressive individuals, and patients at anti-aging/wellness clinics.",
+      "market": "Expanded from a US$ 800 million beachhead market of 4 million individuals in Thailand to a $9 billion TAM in Southeast Asia, with a $1.8 billion SAM in Thailand and a $13 million target market.",
+      "business_model": "Transitioned from listing revenue streams (Test/Lab fees, Supplement/Food sales, Data Subscriptions) to a structured 4-step model: Test, Analysis, Report, and Enhancing Healthspan.",
+      "traction": "Updated from general positive customer feedback and distribution expansion to specific metrics: over 1,300 patients treated, 352k digital platform reach, 3,500 followers, and 20 clinics using Modgut.",
+      "competition": "Added a competitive positioning section, highlighting Modgut's specific ASEAN database and holistic prevention compared to competitors like AMILI and GC Genome.",
+      "team": "Remained consistent, led by CEO Ms. Nijaporn Chongudomliuk and MD Ms. Titawadee Kiatnikorn, supported by microbiologists, medical doctors, bioinformaticians, and data engineers.",
+      "financials_ask": "Maintained the same revenue projections ($54K in 2022 to $7.14M in 2027 with 48% margin) but added details on Series A target investors, including current shareholders, government agencies, and corporate venture capital."
+    },
+    "visual_change_summary": "The visual composition of the deck shifted, with visual-heavy pages decreasing from 11 to 6, while the word count more than doubled. Visual elements increased overall, with photos rising from 40 to 53, diagram flows from 2 to 3, and text boxes/cards doubling from 8 to 16. Additionally, the A8 deck introduced 1 comparison matrix, 2 charts/graphs, 1 decorative photo, and 1 infographic, while screenshots decreased from 5 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:36:10.453Z"
+}

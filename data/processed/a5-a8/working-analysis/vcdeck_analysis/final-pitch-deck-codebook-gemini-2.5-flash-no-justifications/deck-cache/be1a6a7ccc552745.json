@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 36726,
+  "deck": {
+    "key": "be1a6a7ccc552745",
+    "cohort": "3",
+    "team_id": "32",
+    "team_name": "LocoPack",
+    "version": "A8",
+    "file_title": "A8_032_LocoPack_102322.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_032_locopack_102322_1tjjsbd5lv_vq5funfbbmnoytirsspidn.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "LocoPack",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "LocoPack offers customized packaging solutions for B2B customers, particularly small businesses and individuals, addressing pain points like high MOQ, lack of branding, and long lead times. Their solution allows orders from 100 pieces, offers customized sizes and full-color printing, and simplifies the process with online price checks, supplier choice, order tracking, and delivery. LocoPack operates as a platform connecting customers with small to medium printers, creating a sharing economy and packaging ecosystem. They highlight a significant market size for customized packaging, especially for ordinary persons, and detail their go-to-market and fundraising strategies, emphasizing financial promotions and partnerships.",
+    "section_summaries": {
+      "problem": "B2B customers, especially personal business segments, struggle to find customized packaging due to high Minimum Order Quantity (MOQ), leading to generic branding. They lack simple ways to produce small-batch customized packaging and face long lead times from traditional factories.",
+      "solution": "LocoPack provides customized packaging starting from 100 pieces, offering full-color printing and custom sizes. The platform simplifies the process with online price checks, supplier selection, order tracking, and direct delivery. It also helps small to medium printers fulfill available capacity and manage fragmented orders through a system and design support.",
+      "customer": "The target customers are B2B personal business segments who want unique, memorable branding and customized packaging that perfectly fits their product. They have small capital and need low MOQ (100pc) and shorter lead times. The beachhead market is ordinary persons within MSMEs, a large group of 2.28 million units.",
+      "market": "The market for customized packaging is substantial, with a total size of 37.2 Billion THB, and 18.2 Billion THB for ordinary persons. LocoPack targets a 5% share, equating to 912 MTHB. The trend shows more individuals starting businesses and needing their own brands. The competitive landscape lacks direct competitors, with customers currently using workarounds like standard packaging with stickers.",
+      "business_model": "LocoPack's revenue model is based on a commission fee (10-15%) from the packaging price. Their go-to-market strategy focuses on financial promotions like 0% installment plans, online design tools, and monthly discounts, as these have shown high customer interest. They also use social media, SEO, trade shows, and SME hubs for awareness and consideration.",
+      "traction": "LocoPack has been operating for 2 years, serving over 600 customers, with a repeat customer rate of 30%+. They enable customized packaging in budget, starting from $74.41/100pc, and offer production lead times from 5 days after artwork approval.",
+      "competition": "LocoPack differentiates itself by offering affordable prices for customized sizes and prints at low order quantities (100-500pcs) with short lead times. Existing solutions like AliExpress and Lazada offer standard sizes, while traditional printers and packaging factories often have higher prices, longer lead times, or require larger MOQs for customization.",
+      "team": "The team consists of Nichaya Anantawong (Co-Founder & CEO) with 18 years in packaging design and business development, Krit Fungfu (Co-Founder & COO) with 17 years in packaging industry and a design patent, and Bopit Towaranon (CTO) with 15 years as a software engineer in Tech Industry, experienced in user growth.",
+      "financials_ask": "The fundraising strategy involves leveraging small customer transactions to demonstrate business health to financial institutions. They also aim to partner with large packaging factories for future volume and connect with packaging material/equipment producers, positioning LocoPack as a hub."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 1,
+      "screenshot_count": 8,
+      "photo_count": 28,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 4,
+      "infographic_count": 0,
+      "text_box_card_count": 0,
+      "visual_heavy_page_count": 10,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses product photos, especially of customized donut boxes, to illustrate the problem and solution. Diagrams effectively show the LocoPack ecosystem connecting customers and factories. Screenshots of the LocoPack website demonstrate the online ordering process, pricing, and factory comparison. Two comparison matrices clearly position LocoPack against competitors based on price, lead time, and customization. A pie chart illustrates the market segmentation of MSMEs.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos within the comparison matrices were not counted as individual photos. Tables embedded within screenshots were not counted as separate data tables."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:09:00.971Z"
+}

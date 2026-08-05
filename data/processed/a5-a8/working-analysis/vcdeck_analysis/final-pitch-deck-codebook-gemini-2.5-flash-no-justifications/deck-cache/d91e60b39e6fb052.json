@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32454,
+  "deck": {
+    "key": "d91e60b39e6fb052",
+    "cohort": "1",
+    "team_id": "15",
+    "team_name": "HIGHSKILL",
+    "version": "A5",
+    "file_title": "HIGHSKILL_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/highskill_2021katalyst-w5_1anuzps_ln0etb-rqdyng8u5oqiqirmnh.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Highskill",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "HIGHSKILL addresses the problem of finding personalized tutors, offering an application that matches students with tutors for flexible and convenient private tutoring. The platform targets parents of 7-12 year olds in private schools and fresh graduate tutors. Market validation shows significant numbers of students in tutorial schools and tutors on social media. HIGHSKILL operates on a 15% commission, projecting 221M revenue per year by 2022-2024. The company emphasizes its competitive advantages in education expertise and lighting-fast tutor matching, with future plans for expansion and decentralizing education.",
+    "section_summaries": {
+      "problem": "Students struggle to find suitable study options like institutes, full courses, or video courses, highlighting a strong need for personal tutors.",
+      "solution": "HIGHSKILL Application provides a one-stop service for private tutoring, offering personal tutor matching, flexible scheduling, and convenient management.",
+      "customer": "Two personas are presented: Dusita Sukcharoen (Parent), who is tech-savvy, prefers online payments, and seeks personalized one-to-one tutoring for her kids; and Neranut Sangvivake (Tutor), who wants an app to find students, be paid per class without brokerage, and dislikes traditional institutes.",
+      "market": "The beachhead market includes parents of 7-12 year olds in private schools and fresh graduate tutors. Market validation shows 415K students in tutorial schools in Thailand and 100K tutors in Facebook job groups. The total market value for tutorial schools in Thailand is 1B, with HIGHSKILL aiming for a 5% share, translating to 2.95M classes per year.",
+      "business_model": "HIGHSKILL operates on a 15% commission per transaction. With an average fee of 75B (500฿/2 hrs/class) and a projected 2.95M classes per year, the estimated revenue is 221M per year for 2022-2024.",
+      "traction": "Customer testimonials from Paradee Buangon, Yuttana Sappakitkumjorn, and Jurarak Thavornpan praise HIGHSKILL for its ease of use, convenience, and efficiency in finding tutors.",
+      "competition": "A 2x2 matrix positions competitors based on \"Personalize\" vs. \"Non-Personalize\" and \"Flexible\" vs. \"Non-Flexible\". HIGHSKILL is positioned as both Personalize and Flexible, alongside TUTOR HAUS. Other competitors include Wall Street English, OnDemand, PURE CHEM CENTER, BENZTUTOR ONLINE, and Bm.",
+      "team": "The team consists of Pisitpong Choopinij (CEO), Watcharin Unwet (COO), Arnon Puitrakul (CTO), Benyapa Kawngam (CMO), and Petcharat Boonjan (CFO), with diverse backgrounds in education, technology, and business.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 0,
+      "screenshot_count": 8,
+      "photo_count": 10,
+      "decorative_photo_count": 11,
+      "diagram_flow_count": 0,
+      "infographic_count": 0,
+      "text_box_card_count": 29,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple app screenshots demonstrating the solution's interface and functionality. Customer and team photos add a personal touch, while illustrations are used to represent market segments, problems, and competitive advantages. A key visual is the 2x2 competition matrix, clearly positioning HIGHSKILL against other players. The use of large number cards effectively highlights market size and financial projections.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Large numbers presented in cards are counted as text_box_card_count and not chart_graph_count as they lack graphical elements. Small screenshots within testimonial cards are counted as screenshot_count."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:02.376Z"
+}

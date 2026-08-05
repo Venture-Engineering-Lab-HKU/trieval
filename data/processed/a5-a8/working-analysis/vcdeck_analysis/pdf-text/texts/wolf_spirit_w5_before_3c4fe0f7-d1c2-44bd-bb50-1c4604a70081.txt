@@ -1,0 +1,549 @@
+a community transformer
+Digital operations platform for community
+
+Tonnesof Paper
+Work
+Analog Process
+No Data Analytic
+No Trace-Able Data
+Aftersurvey 500 MooBanin 2019
+Wefoundoutbelow
+Pain Points and Killing Point of BPO
+inside each Communities
+Manpower
+Redundancy
+Waste of times
+Process InefficiencyCommunication
+Breakdown
+
+ผู้พักอาศัย
+Resident
+Create Best Benefit
+Digital Lifestyle
+Inter-Active &
+Responsive
+Digital Operations
+Platform
+Residents
+Tenants
+Commitee
+Security Guards
+How MyMooBanWork?
+Property Management
+Maintenance Technician
+Clealiness Maid
+
+Emergency
+& Rescue
+Access
+Control
+Time
+Attendance
+Area &
+Asset
+Monitoring
+Security
+Transformation
+Analog -> Digital
+Paper -> Paperless
+Touch -> Touchless
+Program -> Cloud
+Manual Record ->
+Digital Record
+Manual Report ->
+Digital Dash Board
+Summary
+
+Billing
+Management
+Parcel
+Management
+Analog
+Walkie
+Talkie
+News
+Annoucement
+Digital
+Walkie
+Talkie
+Parcel
+Management
+Systems
+MyBilling
+Property
+Management
+Transformation
+Analog -> Digital
+Paper -> Paperless
+Touch -> Touchless
+Program -> Cloud
+Manual Record ->
+Digital Record
+Manual Report ->
+Digital Dash Board
+Summary
+
+FM
+Management
+(Manual check)
+FM
+Management
+(Analog Check List)
+Preventive
+Maintenance
+CMMS
+VR Preventive
+Maintenance
+SOP
+Property
+For
+Sales 2D
+Property
+For
+Rent 2D
+Technician
+& Sales
+Transformation
+Analog -> Digital
+Paper -> Paperless
+Touch -> Touchless
+Program -> Cloud
+Manual Record ->
+Digital Record
+Manual Report ->
+Digital Dash Board
+Summary
+2D to 3D VR
+Virtualize
+Your space
+Into 3DVR
+Virtualize
+Your space
+Into 3DVR
+
+Revenue 1 l PAAS per year
+การดูแล24 ชม. 7 วัน
+24/7 Monitoring
+การปฏิบัติการ24 ชม. 7 วัน
+24/7 Action
+การรายงาน24 ชม. 7 วัน
+24/7 Reporting
+Launch Feb 2020Market SizeSAAS THB20202021202220232024
+Secuity Guard Company4000 company25623006001200
+Security Guard Staff350000 staffs
+SGOC Revenue80MB/ Year19,900/year0.5MB1.24MB6MB12MB24MB
+Security Guard
+Operations Center
+Market Size (80MB/ Year)
+4000      X 19,900    SG Company
+350,000 X 100         Staffs TA & CRD
+
+Revenue 2 l SAAS l Digital Tools per month
+Digital ToolsMarket SizeSAAS/ Month201920202021202220232024
+SGOC Guard Panel100,000 Site1,990/mNil11.5MB26MB52MB
+SGOC Guard Panel Lite100,000 site1390/mNil6.8MB26MB61MB
+SGOC Guard Talk100,000 site500/mNil3.3MB8MB16MB
+PMOC TechTalk100,000 site990/mNil1.4MB10MB27MB
+PMOC Maid Talk100,000 site500/mNil
+Market Size (THB500MB/ Month)
+100,000  X1,390/m  Access Control
+100,000  X   500/m  Patrol Check Point
+100,000  X   990/m  Equipment Maintenance Point
+100,000  X   500/m  Facilities Clealiness Point
+
+Revenue 3 l SAAS per year
+CategoryMarket SizeLaunchSAAS/ Year20212022202320242025
+Real Estate Samples House
+5000 Houses/Y
+Jan 2022> 2,990/year0.25MB16MB28MB34MBTBA
+MyMooBan Resident, Broker,
+Agent (Sell & Rent)
+50,000 Houses/Y
+Jan 2022> 2990/yearNIL15MB32MB67MBTBA
+Property Online Platform
+(Partner) (Sell & Rent)
+50,000 Houses/Y
+Jul 2022> 2,000/yearNIL4MB11MB27MBTBA
+Hotel & Mice (Booking)
+30,000 Hotels
+Jan 2022> 2,000/year2.5MB15MB32MB75MBTBA
+Restaurant & Cafeteria
+100,000
+Jan 2022> 2,990/yearNIL2MB8MB30MBTBA
+VRFM Facilities Maintenances
+100,000 Building
+Mar 2022> 2,990/yearNIL2MB8MB30MBTBA
+VRFarm l Agricultural
+10,000 Agricultural
+Jan 2022
+Depa Voucher
+THB10,000
+NIL3.4MB5MB5MBTBA
+Market Size (THB700MB/ Year)
+100,000  X2000/y     VR House/Room for Sales/ Rent
+100,000  X2000/y     VR MyHomeQC
+100,000  X2000/y     VR Facilities Management (100K )
+
+Competitor Analysis
+Apps Name
+MyMooB
+an
+TheLivin
+gOS
+UrbaniceSilverMan
+Knight
+Frank
+Century21
+QConnec
+t
+Smart
+World
+Living PlusRueJaiTheLivingLPNvCareSabaiSena360
+Origin
+Connect
+Gold Care
+Customer Size6002000550300300100350300300120300300100202020
+Users>50K< 50K>100K30K<10K<5K<10K>50K>50K>10K>50K>20K> 20K> 10K< 5K< 5K
+Developer/CompanySCGPort 80
+Knight
+Frank
+Century
+21
+QPMAPSansiriSC AssetPruksaLPNSupalaiSenaOrigin
+Golden
+Land
+Sales Management
+Tenancy Management
+Q2
+2022
+Asset Management
+Operations Module
+Security Module
+Facilities Management
+Accounting Module
+Q3
+2022
+Smart Home
+Q4
+2022
+S2B Market Place
+Q3
+2022
+S2C Market Place
+Q3
+2022
+
+Key Competitive Advantage
+World Class
+Digital Technology
+Partnership
+Payment
+Wallet
+Crypto
+Real Estate Developer
+Security Guards Co
+Property Management Co
+Property Owner
+Residential Juristic
+Resident
+Subscriptions &
+Recurring
+Revenue Stream
+Core
+Technology
+& IP Patented
+Multiple
+Partner Type
+& Revenue
+Source
+Strong
+Relationship
+Key
+Financial Tech
+Partner
+PAAS
+SAAS
+DAAS Coming soon
+#Visitor Management
+System
+#Security Guard
+Operations Center
+#Digital Asset
+#VR FM
+Online Training
+Reskill & UpSkill
+KPI
+
+Market Acquisition Strategy
+Security Guard
+Where?
+Who ?
+Property
+Management
+Where ?
+Who ?
+Define (Where & Who)
+Developer
+Where?
+Who?
+Planning (How)
+Measure & Review (what)
+Execute (How Fast)
+#Each province
+REA membership
+#Depa Voucher
+#MyHomeVR
+#Weekly OKR &
+Review
+#experience
+team
+#Weekly Online
+Orientations &
+Training
+#Security
+Associations
+#Depa Voucher
+#MyHomeVR
+#revenue sharing
+model
+#MyHomeVR
+#MyParcelOut
+#Weekly OKR &
+Review
+#experience
+team
+#Weekly OKR &
+Review
+#experience
+team
+#Weekly Online
+Orientations &
+Training
+#Weekly Online
+Orientations &
+Training
+
+Online l Youtubel Facebook
+Brand Exposures
+On Site
+1.1. Call up and Invite to Online Seminar
+2.2. After Online Seminar meet at office for Demo
+3.3. After Demo , POC for 1
+st
+site
+4.4. Training Customer’s Sales Team and gave
+them Online Tooldsand Scale Up
+5.
+
+Mission
+To Create
+Safety
+Smart,
+Healthy
+Digital Lifestyle
+in Asean communities
+
+EMPOWER
+Security Guards
+Property Management
+Technicians
+Maid
+Re-Skill & Up-Skill
+Increase Efficiency
+Reduce mistake &
+errors
+EMPOWER
+Fresh
+Graduates
+To have
+Digital Job
+Opportunities
+Economic ImpactSocial Impact
+Visions
+EMPOWER
+Residents
+have
+Digital Lifestyle &
+Seamless finance
+EMPOWER
+Farmers
+OTOP
+SME
+Sell in Market Place
+Reduce monopoly of
+Giant
+Empower grass root of
+Thailand Economy
+EMPOWER
+Disabled
+To have
+Digital Job
+Opportunies
+
+Thailand Team
+MMB       -20
+Mahatai-2
+Malaysia Team
+Developers -7
+
+Mr Henry Ong
+CEO
+Mobile Distributions
+Ex Huawei
+Ex Skyworth
+MrTanakorn
+Business
+Development
+Manager
+Mr Kanok Thongsonghor
+CSO
+Team
+Passions
+Enthusiasm
+Determinations
+Keep us move forwards
+
+MrNoppakrit
+Project Manager
+MsParichat
+Experiences
+Manager
+MsRamida
+Marketing Manager
+Team
+Passions
+Enthusiasm
+Determinations
+Keep us move forwards
+
+WE AREISOCERTIFIED
+2023
+2024
+
+DIGITALPROVIDERASSOCIATIONMEMBER
+
+We made (CDP) Customer Data Platform & ERP to trace results
+And maximiseinternal efficiency and ready to scale up
+
+Digital Pipeline
+2019
+2021
+2020
+2022
+2023
+2024
+#MyMooBan
+Launch
+#SGOC
+Launch
+#PMOC
+Launch
+#MyHomeVR
+Beta
+#MyHomeVR
+#MyMooBan New UI
+#MMB +Partnership
+#MMB Accounting
+#MMB Vendor
+Platform
+#MMB DAAS P1.0
+#MyFaztory,
+MyPMOC
+HoMiReCa
+HoViCo
+#MyMooBan Wallet
+#MyMooBan
+Rewards
+#DAAS P2.0
+#MyMooBan to
+Asean
+#MyMooBan DAAS
+Phase 3.0
+From SME Software Company
+To Tech & Data Enabled Start Up
+
+Our Journey l S2C l Data Enable Business from 2023 onwards
+20K
+Residential
+Communities
+6KK
+House
+Unit
+3KK
+Vehicles
+12KK
+Families
+600K
+Pets
+30KK
+Home
+Appliances
+600K
+Elders
+All of them need protections & maintenance
+
+Tractions & Organic Growth
+100+
+THB1MB
+250+
+THB5MB
+600+
+THB15MB
+1000+
+THB30MB
+2020
+2021
+2022
+2019
+Phase 1  l Jan 2019 MyMooBan
+Launch
+Phase 2  l Feb 2020
+SGOC Launch
+Phase 2.1 l Oct 2020
+PMOC Launch
+Phase 3 l Jan 2022
+New UI Launch
+MyHomeVR
+MyProperty
+MyFMVR
+Phase 4 l Q3 2022
+MyProducts
+MyService
+Phase 5.0 Q4 2022
+MyWallet , MyInsurance
+MyHomeSafe, MyCarSafe
+300%
+> 1000%
+2023
+2000+
+THB100MB
+> 300%
+2024
+10000+
+THB1B
+> 300%
+Pre-Series A
+USD2M
+THB70M
+Series A
+USD5M
+THB150M
+Series B
+USD10M
+THB300M
+Exit Plan
+IPO
+
+Each Baht,
+Each Satang
+Investment from partner
+Will help to create
+Academy of
+Reskill & Upskill
+Enlightenment &
+Job Opportunities to
+Nationwide
+Disabled &
+Fresh Graduates
+Are you
+ready ?

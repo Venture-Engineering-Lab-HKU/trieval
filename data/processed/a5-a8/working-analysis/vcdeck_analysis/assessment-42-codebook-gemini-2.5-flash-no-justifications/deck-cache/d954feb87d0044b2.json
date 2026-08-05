@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32110,
+  "deck": {
+    "key": "d954feb87d0044b2",
+    "cohort": "1",
+    "team_id": "6",
+    "team_name": "Envichain",
+    "version": "A5",
+    "file_title": "Team Envichain-cohort 1- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_1-_a5/team_envichain-cohort_1-_a5_10gcpdgzxanj_gfyxeck8z0pjx6mvvsy3.pdf",
+    "page_count": "11",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Envichain",
+    "version": "A5",
+    "page_count_observed": 11,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Envichain is a website platform designed to connect eco-conscious individuals with eco-friendly products. The core problem addressed is the lack of customer control in selecting eco-products due to insufficient environmental focus from producers and retailers. Envichain's solution offers a seamless eco-experience, providing transparency about product lifecycles. The target market includes office workers in Bangkok who are environmentally active. The business model relies on premium subscription tiers for eco-stores, offering enhanced visibility and marketing support. The deck outlines a strategic plan with phased growth and projects cumulative revenue over three years, supported by a five-member founding team with diverse expertise.",
+    "section_summaries": {
+      "problem": "The biggest problem is that people lack control in choosing eco-friendly products in their daily lives because producers and retailers do not sufficiently care about the environment or provide adequate information.",
+      "solution": "Envichain proposes a website platform to deliver seamless eco-experiences by connecting eco-people with real eco-products from various eco-stores, providing transparency about the product's lifecycle.",
+      "customer": "The target customer is an \"Eco-People\" persona, specifically office workers aged 22-30 in Bangkok who are passionate about their work, seek new ideas, want to reduce stress, and desire a nature-friendly environment.",
+      "market": "The beachhead market is office workers in Bangkok (age 22-30) who love environmental activities. The Total Addressable Market (TAM) is projected at 15.5 million Baht per month, based on 31% of Thai office workers spending 100 Baht/month on eco-products.",
+      "business_model": "Envichain's business model involves offering monthly subscription tiers (Premium at 219 baht/month and Brand Premium at 299 baht/month) to eco-stores for enhanced visibility, \"recommended\" tags, and marketing support (articles, videos).",
+      "traction": "The strategic plan outlines four phases: building a Facebook community (Phase 1, breakeven Sep 2021), offering eco-products from stores (Phase 2, breakeven Sep 2021), driving community to the website for subscriptions (Phase 3, breakeven Oct 2021-2023), and exploring new revenue opportunities like eco-travelling (Phase 4, breakeven Apr 2022-Oct 2022).",
+      "competition": "",
+      "team": "The team consists of five co-founders: Shalong Samretngan (CEO), Akaponruk Chearmook (CCO), Thikhamporn Daengbudda (CMO), Wacharakorn Pangjunda (Marketing Operation), and Pattanai Jiworawiwat (CPO), bringing expertise in product development, customer service, marketing, and engineering.",
+      "financials_ask": "The projection shows cumulative revenue growing from 0.69 Million Baht in Year 1 (20% growth) to 7.4 Million Baht in Year 2 (15% growth), reaching 20 Million Baht in Year 3 (5% growth), equating to 6.7 Million Baht per year."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 4,
+      "photo_count": 11,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 13,
+      "visual_heavy_page_count": 6,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck effectively uses product screenshots to illustrate the website platform's functionality, including product listings, unique product stories, and the order confirmation process. A clear line chart projects cumulative revenue over three years, demonstrating financial growth. Team headshots and an organizational diagram provide transparency about the founding members and their roles. Decorative tree illustrations are used consistently throughout the deck, reinforcing the eco-friendly theme.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Small team photos on page 3 are counted as photos. The strategic planning phases on page 7 and the team structure on page 10 are counted as diagram flows."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:13:25.397Z"
+}

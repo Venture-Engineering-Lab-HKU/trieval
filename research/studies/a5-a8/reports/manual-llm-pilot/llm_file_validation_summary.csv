@@ -1,0 +1,6 @@
+model,records,unique_deck_judge_repeat_keys,duplicates,missing_expected_repeat1_records,unexpected_records,repeat_numbers,deck_count,judge_count,status
+Gemini,50,50,0,0,0,1,10,5,PASS
+GPT,50,50,0,0,0,1,10,5,PASS
+DeepSeek,50,50,0,0,0,1,10,5,PASS
+Kimi,50,50,0,0,0,1,10,5,PASS
+Grok,50,50,0,0,0,1,10,5,PASS

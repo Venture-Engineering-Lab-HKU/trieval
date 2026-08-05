@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 40175,
+  "deck": {
+    "key": "0adae27e8eaf566e",
+    "cohort": "4",
+    "team_id": "35",
+    "team_name": "OsseoLabs",
+    "version": "A8",
+    "file_title": "A8_035_OsseoLabs_103123.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_035_osseolabs_103123_1ftwy4wdbzo8evm8cwm3uthcuvzdhqxfx.pdf",
+    "page_count": "27",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "OsseoLabs",
+    "version": "A8",
+    "page_count_observed": 27,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3300,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "OsseoLabs is developing next-generation spinal care solutions by integrating 3D-printing, biomechanics, and AI technology. They address problems in spine surgery such as complex procedures, non-patient-specific implants, durability issues, and osseointegration challenges, which lead to high risks for patients and hospitals. Their solution includes personalized implants, AI-aided computational design, and patented porous designs for enhanced osseointegration and durability. Products include surgical guides, porous pedicle screws, porous interbody cages, and personalized sacral/pelvic implants. OsseoLabs targets spine surgeons in medical schools in Thailand as their beachhead market, with strong customer interest and testimonials. They project significant market growth in Asia Pacific and Thailand, with a revenue model based on product sales. The company is seeking 70-140M THB in Pre-series A funding for product development, international expansion, and advanced software.",
+    "section_summaries": {
+      "problem": "Spine surgery faces challenges including complex, long, and high-risk procedures due to non-patient-specific, standardized implants. This leads to limited durability, poor osseointegration, and varied outcomes, resulting in elevated workload, increased costs, and reputational risks for hospitals, and inconsistent efficacy, pain, and re-surgery risks for patients.",
+      "solution": "OsseoLabs offers a next-generation spinal care solution integrating 3D-printing, biomechanics, and AI technology. This enables personalized implants that fit unique bone features, AI-aided computational design for optimal load-bearing and spine support, and patented porous designs for enhanced osseointegration and prolonged instrument life. Their products include surgical guides, porous pedicle screws, porous interbody cages, and personalized sacral and pelvic implants.",
+      "customer": "OsseoLabs targets spine surgeons in hospitals capable of performing spine surgeries, with a beachhead market of 22 medical schools in Thailand. Customer testimonials indicate high interest (90% of 19 interviewees) in their 3D-printing spinal care technology, praising its innovation, patient-specific approach, and potential for improved surgical outcomes. User testing with surgeons B and C further validates the product's design and market appeal, highlighting its potential to address screw loosening and improve reconstruction methods.",
+      "market": "The spinal implant market in Asia Pacific is valued at $9.4B, with Thailand's market at ฿787.04M, estimated to grow at a 4.64% CAGR. The Thai market is segmented into public hospitals (279.22M Baht/year), private hospitals (269.07M Baht/year), medical schools (167.55M Baht/year), and specialized spinal care centers (71.2M Baht/year). OsseoLabs targets medical schools as its beachhead market, which are hubs for research-focused surgeons.",
+      "business_model": "OsseoLabs' revenue model is based on selling surgical guides (10k THB), porous pedicle screws (20k THB), porous interbody cages (30k THB), and personalized sacral and pelvic implants (300k THB). They project 12.5M THB in 2024 from the beachhead market (5% penetration), 41.6M THB in 2025 by accessing all local market segments (5% penetration), and 83.3M THB in 2026 from the Asia Pacific market (10% penetration).",
+      "traction": "OsseoLabs has established strong relations with target customers, with 90% of 19 interviewees interested in adopting their technology. Customers praise their products as innovative, patient-specific, and a breakthrough in reconstruction methods. They currently serve over 15 leading hospitals in Thailand.",
+      "competition": "OsseoLabs, a startup from Thailand, offers fully personalized implants with AI-driven optimization design and continuous porous structures, manufactured via 3D-printing. Competitors include Orthope.Asia (Major player, Thailand, standard sizing, conventional design, solid structure, machining) and restor3d (Startup US, batch-based personalized, optimization design, porous structure, 3D-printing). OsseoLabs differentiates with its full personalization and continuous porous structure.",
+      "team": "The OsseoLabs team comprises 20 total staff, including 6 with Ph.D.s and 5 surgeon partners, boasting over 40 years of combined engineering/medical experience. Key members include Vikram Ahuja (CEO and Co-founder, Ph.D. in Business, specialized in BioTech/MedTech), Patcharapit Promoppatum (CTO and Co-founder, Ph.D. in Mechanical Engineering, specialized in MedTech/Additive Manufacturing), Thanaporn Lertanan (Production Engineer), Naruporn Jitkla (Design Engineer), and Aingfa Pinyonitikasem (Research Engineer).",
+      "financials_ask": "OsseoLabs is seeking 70-140M THB in Pre-series A funding in late 2024. These funds are intended to support in vivo tests and pre-clinical trials, ISO certification, product launch of Osseo-enhanced TPMST™ porous Ti-implants, international expansion, and the second phase of automated surgical planning software and ML/AI-driven orthopedic device design, with a concept for artificial organs."
+    },
+    "totals": {
+      "data_table_count": 4,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 0,
+      "photo_count": 22,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 21,
+      "infographic_count": 0,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck features numerous medical images and diagrams illustrating the problems of spine surgery and OsseoLabs' innovative solutions, including personalized implants and porous designs. Key visuals include stress analysis diagrams demonstrating improved load-bearing capacity of their MVP model. Customer testimonials are supported by photos of surgeons interacting with the product, and the team section includes professional headshots. Market size is clearly presented with pie charts.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Social media logos on page 11 were not counted as photos. Product images on page 13 are considered diagrams/illustrations. Pages 23-26 are counted as data tables due to their structured interview summaries."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:20:37.915Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27936,
+  "deck": {
+    "key": "9bfc2c473d69ccdc",
+    "cohort": "2",
+    "team_id": "55",
+    "team_name": "Rapiddle",
+    "version": "A8",
+    "file_title": "Team Rapiddle-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_rapiddle-cohort_2-_a8_1hv7svle2lxw3gpr-ttt0xxdq8t9bhiny.pdf",
+    "page_count": "18",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Catalyst",
+    "version": "A8",
+    "page_count_observed": 18,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "competition",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Catalyst is an NFT Marketplace aiming to simplify NFT buying for newcomers. The current process for buying NFTs is complex, requiring cryptocurrency and crypto wallets. Catalyst's solution includes a cash-to-NFT service, an online cloud-based wallet, and multi-chain technology to make buying NFTs as easy as buying music on iTunes. The business model relies on transaction fees, marketplace fees, currency exchange fees, and advertisement revenue. Catalyst targets people interested in NFTs but deterred by complexity, projecting 19 Million Thai Baht in yearly revenue from 545k users in Thailand.",
+    "section_summaries": {
+      "problem": "The problem highlights that the current NFT buying experience is unfriendly to newcomers, requiring significant learning, cryptocurrency, and crypto wallets, making it difficult for the average user and prone to theft.",
+      "solution": "Catalyst offers a solution with a 'Buy-NFT-with-Cash Service', an 'Online Cloud-based Wallet' with private keys secured by the platform, and 'Multi-chain Technology'. This simplifies the NFT buyer's journey from 7 steps to 3, making it as easy as buying music on iTunes.",
+      "customer": "Customer segments include people interested in NFTs but deterred by complexity, existing NFT investors, and users seeking an easier experience. Early adopters are curious about NFTs, have limited experience, are open to learning, and like to explore new digital collectibles.",
+      "market": "NFTs have gone mainstream, with news articles highlighting significant sales. The market in Thailand has 54.5 million internet users. Catalyst projects to acquire 1% of these users (545k) and generate 1 USD revenue per user annually.",
+      "business_model": "Revenue streams include transaction fees, marketplace fees, and currency exchange fees (for cash service). Additional revenue comes from advertisement banners on the app/website and traditional advertisements on articles and videos in their knowledge base.",
+      "traction": "",
+      "competition": "Existing alternatives include Bitkub NFT (locally-developed) and international marketplaces like Rarible & OpenSea. Catalyst differentiates with its server-side crypto wallet and newcomer-friendly UX.",
+      "team": "",
+      "financials_ask": "The deck projects a yearly revenue of 19 Million Thai Baht, assuming 545k users each generate 1 USD of revenue per year from purchase fees and advertisement. The price breakdown per NFT includes base price, transaction fee, marketplace fee, and currency exchange fee."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 3,
+      "photo_count": 0,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 5,
+      "infographic_count": 0,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses diagrams to illustrate the complex NFT buyer's journey and how Catalyst simplifies it. It includes screenshots of news articles to show NFT's mainstream adoption and website UI mockups demonstrating ad placements. A map of Thailand is used to visualize the market size. Page 16 features a lean canvas-like layout with 12 distinct text boxes summarizing key business aspects.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 5 and 10 show the same 'First-time NFT Buyer's Journey' diagram; only counted once as a distinct diagram. Page 11 shows a simplified version, counted as a separate diagram."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:35:23.939Z"
+}

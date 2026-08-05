@@ -1,0 +1,140 @@
+VRMed Pitch Deck — Full Text Extraction
+Version
+（共 24 页）
+
+Page 1 — Cover
+Virtual Reality for Medical Training
+VRMed
+
+Page 2 — Countdown
+3
+2
+1
+
+Page 3 — New Doctors, No Practice
+“80% once practicing”
+(强调新人医生缺乏练习机会)
+
+Page 4 — Problem Statement (1)
+NO EXPERIENCE
+“I’m a doctor — but...”
+
+Page 5 — Problem Statement (2)
+MAY COST 1 life
+I’m a doctor
+
+But no experience
+1 life may be at risk
+
+Page 6 — Pain Points & Solutions
+Pain Points
+• COVID-19 pandemic
+• Limited patient cases for practicing
+• Lack of medical lecturers/trainers
+Solutions
+• Operating room in your hand
+• All cases repeatable & simulated
+• Correct theory from medical lecture
+
+Page 7 — Value Proposition
+Practice anytime, anywhere
+• Procedure simulations
+• Students choose specific lessons
+More Accurate
+• Repeat mistakes safely
+• Try again with one click
+Save Cost
+• Lower training cost for schools
+• No need for TA supervision
+Save Time
+• No random cases required
+• Direct procedure selection
+
+Page 8 — Revenue Model
+Per procedure: ฿100,000
+Subscription per year: (implied recurring fee)
+Potential revenue in Thailand:
+• Must learn 30 lessons → 100,000 × 30
+• 25 medical schools + 86 nursing schools
+→ Maximum revenue = 333 million THB
+
+Page 9 — Cost Advantage
+Human Patient Simulator: ฿3,000,000 per simulation
+VR Human Patient Simulator: ฿100,000
+Save 30×
+
+Page 10 — Evidence VR Works
+1,000+ medical students
+→ more confidence + more accuracy
+(“Can VR really use? VR Medical Training”)
+
+Page 11 — Why VR Is Different
+• Interact
+• Real surrounding
+• Patient customs
+(3-panel visual showing immersive VR compared to real surgery)
+
+Page 12 — Market Size
+
+Total Available Market (Digital Healthcare): ฿4.87 Trillion
+Serviceable Available Market (Global VR in Healthcare): ฿26.6 Billion
+Serviceable Obtainable Market (Thailand, Phase 1): ฿26.6 Million
+Sources: Allied Market Research, Fortune Business Insights
+
+Page 13 — Market Opportunity
+VR in Healthcare = ฿26.6 Billion
+Data: Polaris Market Research
+No competitor in Thailand
+
+Page 14 — Execution Roadmap (1)
+1. Team + Connection
+
+Page 15 — Execution Roadmap (2)
+2. Minimum viable product
+
+Page 16 — Execution Roadmap (3)
+3. Well-known VR education
+
+Page 17 — Beachhead Market
+First Phase:
+25 medical faculties in Thailand
+• Known
+• Have purchasing power
+
+Page 18 — Scale Up
+Expansion to multiple segments
+(icons: hospitals, training centers, students, etc.)
+
+Page 19 — Team
+• Medical Specialist: Ploi Lakanavisid (Medical Doctor & Lecturer)
+• CEO / Business Analyst: Natacha Punyathanasub
+• CTO / VR-Unity Developer: Jakkapat Chongsuwat
+• CDO / Designer: Tarin Phichartphat
+
+Page 20 — Vision
+“We want to be a standard in Thailand medical training technology”
+
+Page 21 — Milestones / Mission
+• Team recruiting
+• Funding
+• Market validation
+• Product development
+• Launch with universities
+• First customer acquisition
+• Raise more funds
+1-year goal: break even with ฿2,000,000 / month
+
+Page 22 — Financial Projection
+Graph shows 7-year projection
+Key highlights:
+• Break even in 1 year with ฿2M revenue
+
+• Year 3: reach 70 medical schools with ฿54M/month
+• Year 7: ฿745,000,000 total revenue
+
+Page 23 — Closing Message
+“More practice, more life saved”
+
+Page 24 — Prototype
+Images of VR prototype headset
+Caption: PROTOTYPE

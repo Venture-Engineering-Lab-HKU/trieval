@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23280,
+  "deck": {
+    "key": "68b6256fb74ba39d",
+    "cohort": "1",
+    "team_id": "25",
+    "team_name": "MarvelousStudio",
+    "version": "A5",
+    "file_title": "MarvelousStudio_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/marvelousstudio_2021katalyst-w5_1vvzdhwyufna2daludv9cdemvzdou2bsk.pdf",
+    "page_count": "17",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Coding Thailand",
+    "version": "A5",
+    "page_count_observed": 17,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1100,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Coding Thailand presents an interactive computer science platform for Thai students, addressing problems like extensive paperwork and lack of teacher expertise and resources. The solution is a one-stop platform offering lesson plans, interactive content, minigames, and progress tracking to save teachers time and enhance student learning. The platform targets private general education schools, specifically grades 1-6, with a subscription-based business model. Traction is demonstrated through current platform users, minigame participants, and positive feedback from teachers. The team comprises experienced professionals in technology, education, and R&D.",
+    "section_summaries": {
+      "problem": "Teachers face challenges with 83% paper works and 63% lacking subject expertise, leading to limited resources, time, and student attention, resulting in lower quality learning experiences.",
+      "solution": "Coding Thailand offers a one-stop platform with lesson plans, teaching slides, tips, training, interactive content, minigames, quizzes, and reporting tools to save teachers time before, during, and after class.",
+      "customer": "The platform targets teachers and students in Thailand, aiming to provide an engaging computer science learning experience for all Thais.",
+      "market": "The total addressable market is 1.7 million students in private general education schools (850M THB), with a focus on 1 million Grade 1-6 students (500M THB). The estimated revenue from 5% of potential customers (90,000 students) at 500 THB per student is 45 million THB.",
+      "business_model": "The business model includes a 'FREE PACK' with basic content and worksheets, and a 'School Subscription' for 500 THB per user/year, which includes premium content, classroom management, data analytics, online training, courses, materials, and lesson plans.",
+      "traction": "Traction is shown through market adoption events, partnerships, and a Facebook page. Current platform users include 17,500 FB page followers, 75,000 minigame participants, and 5,348 platform users. Teacher feedback confirms the need for the service.",
+      "competition": "The competition matrix positions Coding Thailand as a 'One Stop Platform' for 'Specific Subject On Computing Science', differentiating it from competitors offering only parts of resources or focusing on other subjects.",
+      "team": "The team consists of Songklod Saengvoratip (CEO, Head of Technology), Apinya Hiranyawech (COO, Head of Education), and Suthat Ronglong (CTO, Head of R&D), each with extensive experience in their respective fields."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 11,
+      "photo_count": 3,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 0,
+      "infographic_count": 2,
+      "text_box_card_count": 2,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple screenshots of the platform, including its dashboard, minigames, and a Google Slides presentation. Two pie charts illustrate problem statistics, and a nested box infographic details market size. The business model is presented with two distinct pricing cards. Team members are introduced with professional headshots, and a competition matrix visually positions the startup. Several decorative illustrations and photos enhance the presentation.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 9 and 17 are minimal text pages, not counted as text-heavy. Page 1 and 17 are title/thank you pages. The partnership logos on page 12 are counted as one infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:34.271Z"
+}

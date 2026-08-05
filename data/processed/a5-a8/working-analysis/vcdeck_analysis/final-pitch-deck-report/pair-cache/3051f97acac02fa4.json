@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 15908,
+  "pair_key": "3051f97acac02fa4",
+  "analysis": {
+    "overall_change_summary": "Kaspy's pitch deck underwent a massive expansion from A5 to A8, with the page count increasing from 20 to 103 pages and the word count growing from 1,200 to 12,500 words. The A8 deck introduces previously missing sections for competition and financials/ask, transforming the pitch into a comprehensive business plan. The market sizing was significantly revised, with the TAM increasing from 1.98 billion Baht to 166.9 billion Baht, alongside more detailed SAM and SOM breakdowns. The business model expanded from a single 15% gross profit margin to multiple revenue streams, including subscription fees and wholesale commissions. Additionally, the team structure was updated with Dr. Suthat Ronglong joining as CTO and Peerapong Sutinrerk shifting to CIO.",
+    "sections_added": [
+      "competition",
+      "financials_ask"
+    ],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A5 focused on buyer pain points like lack of choices and Covid grocery shopping, and seller pain points like supply fluctuations. A8 shifts focus to toxic food consumption, delayed/damaged shipping, and high delivery fees for buyers, and unfair trade via middlemen and complicated exporting processes for sellers.",
+      "solution": "A5 presented Kaspy Select, Kaspy Certified, Kaspy Now, and seller dashboards. A8 refines this to certified platform badges ('Kaspy Selected'), reliable delivery ('Kaspy Now'), subscription options, and direct-to-consumer marketing that eliminates middlemen.",
+      "customer": "A5 defined a specific primary target persona named 'Nuii' who wants fresh organic produce. A8 broadens the target customer definition to include health-conscious consumers, busy professionals, families, and restaurants/hotels.",
+      "market": "A5 estimated a Total Addressable Market of THB 1.98B with a beachhead of 19,250 households. A8 dramatically increases the TAM to 166.9 billion Baht for agricultural retail, adding a SAM of 8.3 billion Baht and a SOM target of 417.3 million Baht.",
+      "business_model": "A5 detailed a single 15% gross profit margin strategy utilizing multi-channel touchpoints. A8 expands this to multiple revenue streams: a 15% commission (GP) on B2C sales, a 20% subscription fee, and a 12% commission on B2B wholesale transactions.",
+      "traction": "A5 showed user traction from Q2-01 to Q3-01 (369 sellers, 2,421 users) and a 3-year forecast. A8 shows organic growth during its beta phase (April - August 2021) from 2,745 to 4,686 users and 195 to 356 sellers, with a total revenue of 98,315 Baht.",
+      "competition": "This section was empty in A5. A8 adds direct competitors (Farmto, Thailand Postmart, Freshket, Blue Basket, Lemon Farm) and outlines Kaspy's differentiation through certification, training, and subscriptions.",
+      "team": "A5 listed founders Rangsi Thuwirat (CEO), Wuttichai Chevasutho (COO), and Peerapong Sutinrerk (CTO). A8 updates the leadership to include Dr. Suthat Ronglong as CTO, while Peerapong Sutinrerk transitions to CIO, and adds academic, logistics, and business consultants.",
+      "financials_ask": "This section was empty in A5. A8 adds a 5-year financial projection (best, medium, worst-case) and a funding ask of 50 million Baht for an 18-month runway (40% Marketing, 35% Development, 25% Operations)."
+    },
+    "visual_change_summary": "The visual elements scaled up dramatically, with data tables increasing from 0 to 11, comparison matrices from 0 to 2, and diagram flows from 1 to 22. Text boxes/cards grew from 3 to 36, and photos increased from 31 to 68 (with decorative photos rising from 4 to 35). While visual-heavy pages increased from 18 to 65, text-heavy pages also saw a massive jump from 1 to 38, reflecting the deck's transition to a highly detailed business plan.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Significant market sizing revision (TAM changed from 1.98B to 166.9B Baht)",
+      "Major team leadership restructuring (CTO changed to CIO, new CTO added)",
+      "Massive page and word count expansion (20 to 103 pages, 1.2k to 12.5k words)"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:03.915Z"
+}

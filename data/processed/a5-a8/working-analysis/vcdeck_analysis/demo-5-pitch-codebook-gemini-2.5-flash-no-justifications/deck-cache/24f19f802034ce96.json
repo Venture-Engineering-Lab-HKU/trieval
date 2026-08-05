@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24394,
+  "deck": {
+    "key": "24f19f802034ce96",
+    "cohort": "1",
+    "team_id": "3",
+    "team_name": "Davoy Tech",
+    "version": "A8",
+    "file_title": "[x] - lin_davoy - A8_003_DavoyTech_090521.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_lin_davoy_-_a8_003_davoytech_090521_1uxnxanbrugvbr_6uw16czsmffwstlugo.pdf",
+    "page_count": "15",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DataMate",
+    "version": "A8",
+    "page_count_observed": 15,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 750,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DataMate offers report automation for online marketing, addressing the pain points of marketers spending significant time on routine data tasks. Their solution connects various online marketing platforms and analytics tools to provide fully automated reports and dashboards. The platform architecture leverages Microsoft Azure Cloud and Power BI for data processing and visualization. DataMate targets the expanding Southeast Asian e-commerce and digital advertising market, with a beachhead strategy focused on online marketing agencies. The business model is a SaaS monthly subscription with tiered pricing and add-on services, projecting significant growth. The team consists of a CEO with online marketing and data expertise and a CTO with big data architecture experience, seeking funding for product development and market expansion.",
+    "section_summaries": {
+      "problem": "Online marketers spend 22% of their time on routine tasks like collecting and analyzing data from a growing number of sources, hindering their focus on ads performance and optimization.",
+      "solution": "DataMate provides a solution to automate report generation by allowing users to log in, connect various marketing data sources, and receive automated reports and dashboards, eliminating manual data collection and analysis.",
+      "customer": "DataMate targets online E-commerce Sellers, In-house Marketing Departments, and Online Marketing Agencies, with agencies identified as the beachhead market due to their significant pain points and willingness to pay.",
+      "market": "The Southeast Asia E-Commerce Market is projected to grow from $77 Billion in 2021 to $115 Billion in 2025, with a 10.3% CAGR. The Digital Advertising Market is expected to grow from $13 Billion in 2021 to $15 Billion in 2026, with a 2.7% CAGR.",
+      "business_model": "DataMate operates on a SaaS monthly subscription model with three tiers: Basic (THB 10,000/month), Standard (THB 50,000/month), and Scale (THB 100,000/month), offering varying numbers of accounts and dashboards. Add-on services like customization, benchmarking, and advanced analytics are also available.",
+      "traction": "The go-to-market strategy targets online marketing agencies through ex-colleagues, decision-makers on LinkedIn, and online marketing platforms. It includes free trials and partnership/referral programs, with a goal of 10 customers within 2 months of launch. Growth factors include add-on services, market adoption, market penetration, and expansion to Singapore, Vietnam & Indonesia by 2024.",
+      "competition": "DataMate positions itself as an automated and affordable solution compared to competitors like Adverity (expensive, automated), PowerMyAnalytics (affordable, manual), and Supermetrics (affordable, manual). A comparison matrix highlights DataMate's comprehensive data source integration and automated processes.",
+      "team": "The team consists of Lin (CEO), with expertise in online marketing and data, having experience from Shopee, aCommerce, dtac BI, and Intage Marketing research. Zac (CTO) brings IT and data expertise as a Big Data Architect and Engineering Lead, with experience from Sony and Central JD Fintech startup.",
+      "financials_ask": "DataMate outlines three funding stages: an initial 500k THB self-funded investment for prototype development and customer acquisition, a next 10 million THB investment for product development, and a subsequent 50 million THB investment for continuous product development, new features, and market expansion."
+    },
+    "totals": {
+      "data_table_count": 3,
+      "comparison_matrix_count": 2,
+      "chart_graph_count": 7,
+      "screenshot_count": 2,
+      "photo_count": 2,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 4,
+      "infographic_count": 2,
+      "text_box_card_count": 6,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses diagrams and screenshots to illustrate the product's functionality and architecture. Charts and infographics are used to present market pain points, market size, and growth predictions. A detailed competitor matrix and a market opportunity quadrant visually position the company. Team photos are included on the 'Team' slide.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The comparison matrix on page 8 is counted as both a data table and a comparison matrix due to its structured nature and comparative purpose. The dashboard screenshot on page 4 contains multiple charts and a table, which are counted individually. The funding stages diagram on page 14 contains two small pie charts, which are counted."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:47:29.170Z"
+}

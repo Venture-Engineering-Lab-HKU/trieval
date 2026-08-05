@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 16212,
+  "pair_key": "3386e43d505fe95f",
+  "analysis": {
+    "overall_change_summary": "The FlowAccount - Mobile POS pitch deck underwent several strategic updates from version A5 to A8, including a reduction in page count from 15 to 14 and word count from 950 to 850. A major structural change is the complete removal of the financials and ask section in A8. The target customer profile shifted from a specific Chinatown shop owner to a broader focus on retailers like Mrs. Phornpan, highlighting pain points like cash shrinkage. The market strategy was revised to replace the grocery store SAM with a beachhead focus on online and offline retailers. Additionally, the traction section transitioned from a product roadmap to a five-stage Go-To-Market plan, and the team slide added key achievements such as Yim's success in launching FlowAccount to over 60,000 users.",
+    "sections_added": [],
+    "sections_removed": [
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "Slightly rephrased to frame the problem as business being 'more of a hustle than needed' while maintaining the core issues of manual work and high cost barriers.",
+      "solution": "Refined to emphasize syncing inventory and auto-recording accounting transactions directly from smartphones.",
+      "customer": "Shifted from a 45-year-old Chinatown shop owner to Mrs. Phornpan, focusing on inventory syncing, cash/inventory shrinkage, and cash flow.",
+      "market": "Replaced the 1.5 Billion Baht grocery store SAM with a beachhead focus on online and offline retailers valued at 161,992 million THB.",
+      "business_model": "Added specific details to the Pro package, defining it as Mobile POS + FlowAccount + Inventory.",
+      "traction": "Replaced the Q3-2022 to Q3-2024 product roadmap milestones with a 5-stage Go-To-Market (GTM) plan.",
+      "competition": "Shifted positioning from 'software DNA and payment DNA' to balancing 'Online Focus with Software DNA' against offline-only POS and payment-heavy players.",
+      "team": "Added specific details, such as Yim launching FlowAccount to 60,000+ users and Pun's focus on User Research.",
+      "financials_ask": "This section was completely removed in the A8 deck."
+    },
+    "visual_change_summary": "Visually, the deck shifted toward a much more graphic-heavy layout, with visual-heavy pages increasing from 3 to 10. While data tables, comparison matrices, screenshots, and infographics decreased, the deck added a chart/graph and increased its photo count from 9 to 12. Decorative photos were completely eliminated in the updated version.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "financials_ask_section_removed"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:33:52.216Z"
+}

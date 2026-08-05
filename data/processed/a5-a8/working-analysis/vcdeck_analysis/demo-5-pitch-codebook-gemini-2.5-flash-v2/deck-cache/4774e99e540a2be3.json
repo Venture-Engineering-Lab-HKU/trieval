@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 25088,
+  "deck": {
+    "key": "4774e99e540a2be3",
+    "cohort": "1",
+    "team_id": "5",
+    "team_name": "DeepInvest",
+    "version": "A8",
+    "file_title": "[x] - peth532545 - A8_005_DeepInvest_09052021.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_8/x_-_peth532545_-_a8_005_deepinvest_09052021_10odtzzelpefn9qjc5genzcohoyyak1iw.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "DeepInvest",
+    "version": "A8",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 650,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "DeepInvest presents an AI-driven investment advisor for the cryptocurrency market. The problem addresses high volatility, overwhelming data, and the 24-hour nature of the market. The solution is an AI that analyzes, predicts asset prices, and identifies buy/sell points, reducing investor time. The business model involves managing a crypto fund with a 1% management fee and a 20% performance fee, with plans for subscriptions and B2B services. Traction is shown through a back-test demonstrating a 35% profit difference and various awards and partnerships. The team and advisors are also introduced.",
+    "section_summaries": {
+      "problem": "The problem in cryptocurrency investment includes high market volatility, an overwhelming amount of data, and the continuous 24-hour market operation, making it challenging for human investors.",
+      "solution": "Deep Invest A.I. provides analysis like an investor, identifies buy/sell points, predicts asset prices, and reduces the time commitment for investors. It processes asset information, news, and social media to generate investment signals. A back-test from 2021 shows a 35% profit difference.",
+      "customer": "The target customers are cryptocurrency investors who struggle with the complexities and demands of the volatile 24-hour market, seeking an intelligent advisor to manage their investments.",
+      "market": "The total cryptocurrency market cap is $2 trillion, with the cryptocurrency fund market valued at $25 billion. Deep Invest aims to manage a crypto fund starting at $10 million.",
+      "business_model": "Deep Invest operates a crypto fund managed by AI, charging a 1% management fee and a 20% performance fee from profit. The business plan includes monthly and yearly subscriptions, AI-driven investment, and B2B services for broker customers.",
+      "traction": "Traction is demonstrated by a DeepInvest back-test in 2021 showing a 35% profit difference. The company also highlights its credentials, including partnerships with AVA, affiliations with institutions like AIAT and NECTEC, and awards such as AIROBIC201 and JSTP#21.",
+      "competition": "Competitors in the stock and fund AI space include Jitta, Deepscope, and FINNOMENA. Deep Invest positions itself as an AI Fund specifically for cryptocurrency, differentiating from traditional stock/fund AI solutions.",
+      "team": "The team consists of Patarakorn Nicharankun (CEO & CTO), Wildan Longluwa (AI Scientist), Srisanga Chotrueangnapa (Business Development), Chinnawat Chanket (UX/UI Design), and Bukorree Madthing (Application Developer). Advisors include Niran Pravithana, Ramade Silapapom, Thanarak Phongphatar, and Dr. Sanparith Marukatat.",
+      "financials_ask": "The revenue model projects that a $10M fund can generate $3M in profit, leading to $0.6M in income. The growth plan forecasts reaching a $360M fund cap with $21.6M in total income (profit + performance fee) by the fifth year."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 11,
+      "screenshot_count": 4,
+      "photo_count": 12,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 8,
+      "visual_heavy_page_count": 20,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous charts and graphs to illustrate market volatility, data volume, and back-test results. Product screenshots showcase the Deep Invest AI application interface for asset prediction, portfolio management, and asset ranking. Team and advisor headshots are prominently displayed. Infographics are used for value proposition and business plan elements, while a diagram explains the AI's input-output process. Awards and institutional affiliations are presented with photos and logos.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 8 small charts on page 4 are counted individually. The man studying on page 5 is counted as a decorative photo as it illustrates a general problem rather than a specific product/customer interaction. The circles on page 2 and icons on page 15 are counted as infographics."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:31:48.222Z"
+}

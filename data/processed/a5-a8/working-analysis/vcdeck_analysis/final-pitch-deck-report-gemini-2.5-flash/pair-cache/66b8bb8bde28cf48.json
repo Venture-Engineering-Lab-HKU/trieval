@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13263,
+  "pair_key": "66b8bb8bde28cf48",
+  "analysis": {
+    "overall_change_summary": "The A8 deck represents a significant expansion and refinement from A5, increasing from 14 to 20 pages and 1370 to 4300 words. The core offering evolved from an 'AI-powered shopping concierge' to a broader 'AI-powered search platform' aimed at replacing traditional search systems. The problem statement shifted focus from consumer decision fatigue to e-commerce businesses losing revenue due to search limitations. A8 introduced stronger emphasis on personalized recommendations based on individual behavior and included mentions of AI evaluation results, indicating a more mature and data-driven presentation.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from consumer difficulty with too many choices to e-commerce businesses losing revenue due to traditional search limitations, supported by a new statistic.",
+      "solution": "The solution was refined to emphasize the use of customer behavior and purchase history for accurate, fast, and personalized recommendations, explicitly stating it outperforms general chatbots.",
+      "customer": "The target customer description broadened to include specific verticals like hotel/plane/event tickets and companies with many products, focusing on meeting diverse needs through personalized AI.",
+      "market": "The market section transitioned from listing specific beachhead partnerships to presenting a Total Addressable Market (TAM) with global and Thai e-commerce growth projections.",
+      "business_model": "The business model moved from specific commission percentages to a broader description of platform integration, main target markets (Shopee, Lazada), an expansion roadmap, and a value proposition focused on increasing sales, improving customer experience, and reducing costs.",
+      "traction": "The traction section added specific mentions of participation in the KBank KATALYST project and True Digital Park, while maintaining the roadmap for brand awareness and market expansion.",
+      "competition": "This section, which was empty in A5, was fully developed in A8 to acknowledge the rise of AI companies and differentiate Kaona by emphasizing its unique approach to AI-driven behavioral product recommendations.",
+      "team": "The team description was slightly refined to specify the expertise of members in programming, system design, and legal coordination.",
+      "financials_ask": "The financials and ask section changed from outlining a sales strategy with free trials and discounts to detailing a comprehensive income model with specific product, selling product, and ad commission percentages, alongside a fundraising strategy."
+    },
+    "visual_change_summary": "A8 significantly increased visual content, introducing 2 data tables and 6 charts/graphs where A5 had none. Diagram and flow counts doubled from 4 to 8, and text box cards increased substantially from 25 to 41. Screenshots and photos saw minor increases. Conversely, decorative photos were removed, and infographics decreased from 5 to 1, indicating a shift towards more data-driven and structured visual elements.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Competition section went from empty to having content, indicating a significant improvement in competitive analysis.",
+      "Financials_ask section changed from a sales strategy to a detailed income model and fundraising strategy, showing a more mature financial plan.",
+      "Problem statement reframed, suggesting a deeper understanding or re-evaluation of the core issue being addressed."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:10.590Z"
+}

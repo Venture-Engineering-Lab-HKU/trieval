@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 41552,
+  "deck": {
+    "key": "c0aca895dcb79eba",
+    "cohort": "2",
+    "team_id": "42",
+    "team_name": "BA BA BEARS",
+    "version": "A8",
+    "file_title": "Team BA BA BEARS-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_ba_ba_bears-cohort_2-_a8_11a2vn35e6lf1desmb0yosholl9mfck5r.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Pettie",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 950,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Pettie is a platform and marketplace for exotic pet enthusiasts, focusing on rabbits as the most popular exotic pet. The platform addresses the pain points of unreliable information and the need for credible stores by offering a community for expert knowledge and a marketplace for trusted products. Pettie targets a beachhead market of 15-24 year olds in Thailand, projecting a total addressable market of 200 million baht/year. The business model relies on ads, marketplace commissions, and user donations to writers. The deck includes detailed prototypes for community forums, chat, and shopping functionalities, and outlines a strategy for growth to 200,000 users in three years by expanding to other exotic pets. The team consists of a CEO, COO, and two designers.",
+    "section_summaries": {
+      "problem": "The problem highlights unreliable information about exotic pets and customer dissatisfaction with shopping for pet products in stores, indicating a need for credible knowledge and trusted marketplaces.",
+      "solution": "Pettie offers a community for credible knowledge from experts and a marketplace to choose credible stores and products, with prototypes showcasing pet type selection, information feeds, forums, chat, and a shopping experience.",
+      "customer": "The target customer is Pitchayamon Sawaittipapirom, a 20-year-old female student with a Netherland dwarf rabbit, seeking information on first aid and food. The beachhead market is 15-24 year olds in Thailand, active in exotic pet groups, concerned about mistrustful sources, and spending over 5 hours on social media.",
+      "market": "The market shows over 120% growth and is valued at 19 billion. The total addressable market (TAM) for Pettie is estimated at 200 million baht/year, based on 2000 users aged 15-24 who raise rabbits and use the platform, with a price of 100,000 Baht/year per customer.",
+      "business_model": "The sales strategy involves revenue from advertisements, marketplace commissions from users to Pettie, and commissions from Pettie to writers, alongside user donations to writers.",
+      "traction": "Future plans include reaching 200,000 users in the next 3 years by organizing campaigns to add and retain users, and expanding into other exotic pets beyond rabbits.",
+      "competition": "Pettie is compared against 'PET 'N ME' and 'Tailybuddy', scoring 5 stars for both credible knowledge and community, while competitors score lower or lack community features.",
+      "team": "The team consists of Ganniga Sukjairungwattana (CEO, Faculty of Public Health), Nichakarn Attawinit (COO, Faculty of Engineer), Visidsiri Ngamcharoensuksakul (Design, Faculty of Data Science), and Sopida Rakprathum (Design, High School).",
+      "financials_ask": "The total addressable market (TAM) is calculated as 200 million baht/year, based on 2000 customers and a price of 100,000 Baht/year per customer, serving as a financial projection."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 1,
+      "screenshot_count": 10,
+      "photo_count": 8,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 2,
+      "infographic_count": 2,
+      "text_box_card_count": 18,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is highly visual, featuring numerous product screenshots demonstrating the app's UI for pet type selection, information feeds, community forums, chat, and a full shopping experience from product browsing to checkout. Key diagrams illustrate the 'About Pettie' platform flow and the sales strategy. Infographics highlight market data and customer acquisition channels. A competition matrix visually compares Pettie's strengths against competitors. The team is introduced with individual headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The TAM concentric circle diagram on page 8 is counted as a chart. The Beachhead Market diagram on page 7 and Channel Customer icons on page 16 are counted as infographics. The 'Prototype' pages (10-14) each contain two distinct UI screenshots. The animals on page 18 are considered decorative photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:21:08.363Z"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 26213,
+  "deck": {
+    "key": "ef0e9746d637d0fb",
+    "cohort": "1",
+    "team_id": "50",
+    "team_name": "Yhudee",
+    "version": "A5",
+    "file_title": "Yhudee_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/yhudee_2021katalyst-w5_1uxpanrntqwmdm28mfnrob4ve-mscsto1.pdf",
+    "page_count": "16",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Yhudee",
+    "version": "A5",
+    "page_count_observed": 16,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 2200,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Yhudee proposes a digital platform to connect property owners with designers, addressing inefficiencies in traditional hiring, communication issues, and lack of trust. The platform aims to provide an efficient channel, communication tools, secure payments, and design insurance. It targets freelance designers and home owners, operating within the Thai design market, which is valued at 59.3 Billion Thai Baht. The business model is based on a 5% transaction fee, with projections to capture 15% of the Total Addressable Market (TAM) within three years. The team consists of Phranai Danthanachai (CEO) and Patitta Ekviriyakij (CFO).",
+    "section_summaries": {
+      "problem": "Traditional designer hiring is inefficient, relying on connections leading to style mismatches and dissatisfaction. Communication of design requirements is often inaccurate, and there's a lack of trust due to overpricing and difficulty in verifying designer credit.",
+      "solution": "Yhudee offers a digital platform that matches owners and designers, providing an efficient channel, communication tools, design references, a secure payment system, and design insurance.",
+      "customer": "The beachhead market includes freelance designers (undergraduate students or fresh graduates seeking stable, flexible work) and home owners (seeking functional or aesthetic homes, viewing their house as self-fulfillment).",
+      "market": "The Thai designing market value is 59.3 Billion Thai Baht, with residential accommodation making up 54%. The Total Addressable Market (TAM) is calculated as 1,009,800,000 Baht based on 38,250 designers and an average project value.",
+      "business_model": "The revenue model is a 5% transaction fee on the average price of designing, which is 132,000 Baht per project, resulting in a 6,600 Baht fee per transaction.",
+      "traction": "The sale strategy outlines phases: 1-6 months (platform promotion, designer training, 4,000 transactions), 6 months-1 year (promote commercial building, 11,600 transactions, 3,800 designers), 2nd year (distribute to other provinces), and 3rd year (industrial factories and public sector). Projections show TAM capture increasing from 5% to 15% over three years.",
+      "competition": "Key differentiators include offering various styles of designers, diverse prices for different demands, a universe of designing requirements, affordable and reasonable pricing, a secure payment system, designing insurance, members-only access, and qualified designers.",
+      "team": "The team consists of Phranai Danthanachai as CEO and Patitta Ekviriyakij as CFO.",
+      "financials_ask": "Projections indicate capturing 5% of TAM in 1-6 months, 8% in 6 months-1 year, 10% in the 2nd year, and 15% in the 3rd year. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 3,
+      "screenshot_count": 6,
+      "photo_count": 8,
+      "decorative_photo_count": 33,
+      "diagram_flow_count": 2,
+      "infographic_count": 0,
+      "text_box_card_count": 16,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 3
+    },
+    "visual_evidence_summary": "The deck heavily uses decorative mood board-style images on many pages to convey aesthetic and lifestyle. Key visuals include UI mockups demonstrating the platform's workflow, a pie chart and bar chart for market size, and a projection bar chart with arrows. Photos of the team members and customer personas are also included.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The list of calculations on page 9 was not counted as a data table due to lack of formal table structure. Photos were carefully distinguished between substantive (team, customer, product examples) and decorative (stock, ambience, general interior design)."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:02:03.146Z"
+}

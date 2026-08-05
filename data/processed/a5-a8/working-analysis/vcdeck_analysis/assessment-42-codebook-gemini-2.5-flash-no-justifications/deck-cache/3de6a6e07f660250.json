@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 24956,
+  "deck": {
+    "key": "3de6a6e07f660250",
+    "cohort": "2",
+    "team_id": "62",
+    "team_name": "Monoceros",
+    "version": "A5",
+    "file_title": "Team Monoceros-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_monoceros-cohort_2-_a5_1w3hk5ck3vuypyb3lr0wzqy_wjihpkj02.pdf",
+    "page_count": "10",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Connected Things",
+    "version": "A5",
+    "page_count_observed": 10,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 215,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Connected Things addresses the problem of managing IoT devices, offering a centralized platform for monitoring and device management. The solution integrates with any IoT device and AIS M2M SIMs, connecting to customer servers. The market size and share for various segments like Electric Vehicle and Telemetering are projected to grow. The business model involves providing devices, connectivity, and a platform. The company aims to differentiate itself through high signal quality and ease of use, with a go-to-market strategy including webinars, websites, and strategic partnerships. Milestones for 2022 include market research, system design, product launch, and customer acquisition.",
+    "section_summaries": {
+      "problem": "The problem section highlights the lack of IoT device visibility, the need for on-site engineers, the absence of a single platform for diverse IoT devices, and the difficulty in managing numerous devices.",
+      "solution": "The solution involves a centralized platform for device monitoring and management, integrating with any IoT device using AIS M2M SIMs, and connecting to customer servers/data centers. A product demo showcases the dashboard and various IoT device management features.",
+      "customer": "",
+      "market": "The market size section presents addressable market and market share projections in THB for 2022-2024 across segments like Electric Vehicle, Safety & Securities, Micro Branches, Advertising, and Telemetering, showing growth trends.",
+      "business_model": "The business model is presented in two options: providing Devices + Connectivity + Platform, or just Connectivity + Platform, with AIS as the connectivity provider.",
+      "traction": "Traction is demonstrated through a Go-to Market Plan including webinars, websites, business consult offers, and strategic partnerships. Milestones for 2022 cover market research, solution design, procurement, system design, product implementation, prototype development, internal process setup, product launch, strategic customer focus, strategic partner engagement, and webinars.",
+      "competition": "The competition analysis uses a 2x2 matrix, positioning AIS (Monoceros) with high signal quality and ease of use, against Operator D (low signal quality, easy to use) and Operator T (high signal quality, difficult to use).",
+      "team": "The Monoceros team consists of Pongsakorn Naklamai (Product Owner), Patcharawee Onkchareon (Program Mgt. Officer), Thanach Kan-Upat (Connectivity Expert), Worawat Tanakiatveerakul (Platform Expert), and Jaturonk Saengow (Technical Consultant).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 3,
+      "photo_count": 9,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 3,
+      "text_box_card_count": 4,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 1
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a prominent infographic on the title slide illustrating connected devices. The problem section uses an infographic layout with icons for each problem. The solution is explained with a system architecture diagram and a large product dashboard screenshot. Market data is presented through two line charts. The business model is clarified with a diagram, and competition is mapped on a 2x2 matrix. Team headshots are provided on the final slide.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The table on page 4 is counted as part of a screenshot, not a standalone data table. The problem statements on page 2 are counted as text box cards due to their distinct visual separation and icon pairing."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:43:23.729Z"
+}

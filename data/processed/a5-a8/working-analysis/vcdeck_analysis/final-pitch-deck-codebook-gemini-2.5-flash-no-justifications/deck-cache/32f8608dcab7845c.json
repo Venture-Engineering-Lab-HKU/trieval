@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 50885,
+  "deck": {
+    "key": "32f8608dcab7845c",
+    "cohort": "4",
+    "team_id": "61",
+    "team_name": "Wake Up Waste",
+    "version": "A8",
+    "file_title": "A8_061_WakeUpWaste_102923.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_8/a8_061_wakeupwaste_102923_1hzahnzo7swninaoescdq6zmucvdl25o8.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Wake Up Waste",
+    "version": "A8",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1542,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Wake Up Waste aims to make the recycling journey more efficient by addressing pains for waste sellers, transporters, and processors. Their solution involves a mobile compress service and waste management platform for sorting, collecting, compressing, and transporting waste to suitable factories. They offer value through upstream sorting, route optimization, and data transparency, leading to better prices and supply for stakeholders. The company has demonstrated traction with growing sales, customer base, and a 90% retention rate, serving 210 buildings. Their go-to-market strategy includes direct acquisition and partnerships, with financial projections showing significant growth and profitability. The team and advisors are presented, along with an 18-month plan for scaling operations and technology.",
+    "section_summaries": {
+      "problem": "Waste sellers (condos/hotels) face low prices and garbage overflow from mixed recyclable waste and limited storage. Transporters experience low income, wasted time and gas due to low-value waste and inefficient collection. Waste processors/recycling plants suffer from insufficient supply and feedstock problems, often importing from other countries.",
+      "solution": "Wake Up Waste offers a Mobile Compress Service & Waste Management Platform. This solution involves a waste sorting process, efficient collection, compression, and transport, and providing the most suitable factory. Key features include upstream sorting to \"A\" grade products, bypassing middlemen, route optimization, and data transparency (pick-up schedules, electronic receipts, summary reports).",
+      "customer": "The company serves Hotel/Condo/Building waste sellers (210 buildings total, 88 condos, 122 non-condos). Customers are motivated by real-time pricing, up to 50% more income, behavioral change, tidy storage rooms, time allocation, and one-time pick-up. Customer sales data shows growth in both condo and non-condo segments.",
+      "market": "The total addressable market (TAM) for recyclable waste business is 140,000 buildings in Thailand (3,500 MB), with a serviceable addressable market (SAM) of 38,000 buildings and a serviceable obtainable market (SOM) of 24,000 buildings in BKK (1,000 MB). The regional market is estimated at 10,000 MB, including cities like Jakarta, Ho-chi-min, Manila, and Phnom Penh.",
+      "business_model": "The business model generates income from buying and selling recyclable waste. Additional income is derived from developing applications and a cloud platform to meet customer needs. The value proposition for building customers includes real-time pricing, increased income, behavioral change, tidy storage, time allocation, and one-time pick-up.",
+      "traction": "Wake Up Waste has achieved a gross profit of 41%, an average basket size of 2,500 B/Unit/Month, and a CLTV > CAC of 10X. They have grown from 26 condos in Q1 to 180 buildings in Q1 (Aug-Oct 22 to Aug 23), with total sales volume of 2.84 MB and 414 tons. They boast a 90% customer retention rate, calculated from customers who sell more than one time.",
+      "competition": "The competitors' journey involves multiple steps: collecting all types of recyclable waste, transport, sorting, selling to a junk shop, and finally to a recycling plant, with varying prices per kg at each stage. Wake Up Waste's solution streamlines this process by integrating collection, compression, and direct delivery to suitable factories.",
+      "team": "The core team includes Witchakarn Plodkratoke (Product Owner/Grinder System part), Pataraporn Vongpiyasatit (Product Owner/Design part/Content Creator), and Bunwalee Jindajamroonkul (Product Owner/Business Planning/Financials). The staff comprises 3 Digital Sales, 1 Admin, 2 Digital Sales, and 1 DEV, supported by advisors.",
+      "financials_ask": "Financial projections show sales growing from 7.55 MB in 2023 to 1,000 MB in 2030, with net profit breaking even in 2024 and reaching 200 MB by 2030. The customer base is projected to grow from 520 in 2023 to 24,000 buildings in 2030. The fundraising strategy involves presenting ideas within SCG, achieving business goals, networking with external investors, and participating in pitch events."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 9,
+      "screenshot_count": 20,
+      "photo_count": 76,
+      "decorative_photo_count": 4,
+      "diagram_flow_count": 7,
+      "infographic_count": 7,
+      "text_box_card_count": 18,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 4
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous photos of waste, trucks, and operational processes, along with app screenshots demonstrating the platform's functionality. Infographics are used extensively to explain complex concepts like stakeholder pains, value propositions, and market positioning. Traction is clearly shown through various charts, including stacked bar charts for sales volume, pie charts for waste composition, and line graphs for customer growth and retention. The team section includes professional headshots, and the financial projections are presented with clear bar charts and data tables.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Petty Patent', 'Asset', and 'Web App' images on page 6 were counted as photos as they represent specific assets/products. The circular diagrams on pages 2 and 19 were counted as decorative photos due to their branding/ambience nature rather than explanatory infographic function."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:25:27.813Z"
+}

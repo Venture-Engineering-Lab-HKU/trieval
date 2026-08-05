@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30415,
+  "deck": {
+    "key": "5ecb5e5344ad46ff",
+    "cohort": "4",
+    "team_id": "3",
+    "team_name": "Artmosphere",
+    "version": "A5",
+    "file_title": "A5_003_Artmosphere_081023.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/a5_003_artmosphere_081023_1jwsedbxif_dejl7mgnpdd5gvd9vqhszu.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Artmosphere",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Artmosphere is an AI tool designed to track and manage copyright infringement for creators. The problem it addresses is the ineffective and time-consuming manual process of identifying and dealing with copyright violations, which affects thousands of artists and IP owner companies. Artmosphere offers an automated solution that detects unauthorized use, provides instant notifications, and gathers evidence for legal support, including consultation and legal services. The business model is subscription-based, with different packages for digital artists and IP owners, and includes monitoring, reporting, and negotiation for compensation. The company has an MVP with 15 artists and positive survey results, with a clear go-to-market strategy and financial projections.",
+    "section_summaries": {
+      "problem": "Copyright infringement is a significant problem for creators, characterized by ineffective manual tracking, human error, and wasted time in identifying and dealing with violations. This issue affects 248 IP owner companies and over 100,000 targeted artists in Thailand, who struggle to monitor millions of pictures.",
+      "solution": "Artmosphere provides AI tools for copyright tracking to protect creators' ideas from being stolen. The artwork tracker functions like a personal assistant, detecting unauthorized use online, providing instant notifications, and gathering essential evidence for legal support. It also offers consultation and legal services, including evidence preparation, negotiation for settlement, and support for filing lawsuits.",
+      "customer": "Artmosphere targets two main customer segments: medium-large size IP owners (age 28-50, income 100,000-2,000,000/month) who seek efficient and faster IP protection, and digital artists (age 23-42, income 20,000-50,000/month) who want to ensure their creations are not used improperly.",
+      "market": "The target market includes various industries such as E-commerce, Legal, Creative, and Entertainment, encompassing all creative industries in Thailand. The digital content industry, specifically IP owners, represents a significant market, with medium-large size companies holding a 40% market share, valued at 188.4 million Baht within a larger 65,000 million Baht market.",
+      "business_model": "Artmosphere operates on a monthly subscription model, with pricing varying based on creation value and sector. Digital Artist packages start from 199-299 Baht/month, with a 3-7% collection by pieces if creation value exceeds 20,000 Baht. IP owner packages collect 10% for every piece tracked (min 10,000 Baht/month), increasing to 10-20% if creation value exceeds 100,000 Baht. Both packages include full artwork tracker and legal services, with additional charges for monitoring (3-20% by product value) and compensation negotiation (5-15% by case value).",
+      "traction": "Artmosphere employs a bottom-up go-to-market strategy, starting with personal artists via community to build trust, use cases, and reputation, then expanding to IP owner companies. Sales experiments include a 3-month free trial for target personas and collaborations with famous artists to spread awareness. An MVP is currently live with 15 artists, and a survey of 330 target users shows 92% are interested and willing to pay 199-299 Baht/month.",
+      "competition": "",
+      "team": "The Artmosphere team consists of six members: Boss Chirapat (CEO, Startup Founder with Silicon Valley Experience), Ploy Inthira (CLO, Legal Expert with Corporate Startup Experience), Aim Anna (Lead Designer, Self-Taught Artist Enthusiast with Accounting Skills), Ait Phuchit (CTO, Top Thai University Computer Engineering Scholarship Recipient), Pun Panawat (CXO, Creative Expert with UX/UI Design and Certification), and Tonlhiw Chonticha (CMO, Marketer with love for creative industry).",
+      "financials_ask": "Artmosphere projects an investment of 1.5 million THB (40,000 USD), with a user growth of 200% per year. The company aims to break even within 3 years, achieving an ROI of 26%. A financial table details costs for development, domain & API, marketing, and legal, alongside projected revenue, user growth, and net balance over three years."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 6,
+      "photo_count": 8,
+      "decorative_photo_count": 7,
+      "diagram_flow_count": 3,
+      "infographic_count": 0,
+      "text_box_card_count": 20,
+      "visual_heavy_page_count": 12,
+      "text_heavy_page_count": 7
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring a financial projection table and a market size chart. There are multiple screenshots showcasing the product UI and social media engagement from sales experiments. Substantive photos include team headshots and images of artists participating in the sales experiment. Decorative photos illustrate problem scenarios, personas, and general concepts. Several diagrams and flows explain the legal service process, business model, and go-to-market strategy. Numerous text box cards are used to highlight key information, problems, solutions, and customer testimonials.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Photos of artists in the sales experiment (P14) were counted as substantive due to their role in demonstrating traction. Persona photos (P11) were counted as decorative as they are stock images representing the target audience, not actual customer photos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:13:30.390Z"
+}

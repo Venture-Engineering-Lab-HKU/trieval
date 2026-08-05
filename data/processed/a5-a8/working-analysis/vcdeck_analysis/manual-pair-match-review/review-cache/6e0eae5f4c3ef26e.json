@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "6e0eae5f4c3ef26e",
+  "cohort": "3",
+  "team_id": "39",
+  "team_name": "Pacific 5",
+  "a5_file_title": "Pacific _2022katalyst-w5.pdf",
+  "a8_file_title": "A8_039_Pacific 5_231022.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/pacific_2022katalyst-w5_1m7d1bjdcvjgp-6np86jankm5xphohkxx.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_039_pacific_5_231022_1_02xms2ezkwsl5dgp4mwtdnxifrvl8a8.pdf",
+  "analysis": {
+    "match_decision": "same_company",
+    "confidence": "high",
+    "recommended_action": "accept_pair",
+    "a5_observed_company": "Pacific 5 TRIPEDIA",
+    "a8_observed_company": "Pacific 5 TRIPEDIA",
+    "filename_signal": "Both filenames contain 'Pacific 5' and the team ID '039' is present in A8's filename and both documents' headers.",
+    "preview_signal": "Both documents prominently feature 'Pacific 5' and 'TRIPEDIA' on the cover page and in the header of subsequent pages, along with the same logo and consistent branding. The core problem and solution (trip planning app 'Tripedia') are identical.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:21:46.938Z"
+}

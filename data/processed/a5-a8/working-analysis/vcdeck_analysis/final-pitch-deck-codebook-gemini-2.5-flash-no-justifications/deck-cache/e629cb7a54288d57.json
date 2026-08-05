@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 23585,
+  "deck": {
+    "key": "e629cb7a54288d57",
+    "cohort": "3",
+    "team_id": "64",
+    "team_name": "Avalon",
+    "version": "A5",
+    "file_title": "Avalon_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/avalon_2022katalyst-w5_1f963cqf97rtaymlrccwpr72u9pcef8-3.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Avalon",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 850,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Avalon is a metaverse operating system aiming to disrupt the web2.0 industry by enabling decentralized web3.0 metaverse platforms for economics assets. It addresses problems like identity hacking, unclear digital contracts for 'scholar jobs,' and unstable cryptocurrency payments. The solution involves an operating system providing safe identity, built trust through scholar contracts, and easy payments via digital coupons. Avalon's products include Avalon Realm (NODE), Avalon Wallet, Judge, Scholar Contract, Business Connect, and Invest Radar. The business model involves a 5% commission on transactions, projecting $7.1 billion in revenue by 2025.",
+    "section_summaries": {
+      "problem": "The problems identified are identity hacking for metaverse avatars, lack of clear digital contracts and history for 'scholar jobs,' and the difficulty of using unstable cryptocurrencies for various services.",
+      "solution": "Avalon offers an operating system where users can run businesses with safe identity (Judge License), build trust (scholar contract), and enable easy payments (digital coupons). Key products include Avalon Realm (NODE), Avalon Wallet, Judge, Scholar Contract, Business Connect, and Invest Radar.",
+      "customer": "The decision-making unit for GuildFi Company/Scholar Contract Service includes End Users, Champions, and Economic Buyers, each with varying degrees of influence and responsibilities, such as accountability, ownership, and management.",
+      "market": "The total available market for Sale Operating System (Global) is over $44 billion, the service available market for Metaverse Platform (Global) is $16 billion, and Avalon's share of the market for Sale Operating System is projected at $7 billion (15% of the available market).",
+      "business_model": "Avalon operates on a 5% commission on each transaction. The projected revenue by 2025 is $7.1 billion, with the commission split among investors (50%), entrepreneurs (45%), and Avalon (5%).",
+      "traction": "Market validation shows GuildFi.com has 120,000 total users, and Yieldguild.io has 15,000 scholar lists per month in Q1 2022.",
+      "competition": "",
+      "team": "The team consists of Kampee Wongnikom (CEO), Chaiwat Nuntapanich (Software Developer), and Puttida Yuansuwan (Front-end developer).",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 2,
+      "photo_count": 3,
+      "decorative_photo_count": 1,
+      "diagram_flow_count": 1,
+      "infographic_count": 2,
+      "text_box_card_count": 3,
+      "visual_heavy_page_count": 8,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck includes a market size chart showing three large circles representing market values. There are two mobile app screenshots demonstrating the Scholar Contract and CBDCs Wallet features. Three team member headshots are provided. The solution is presented with three distinct text box cards, and products are illustrated with a set of icons. A simple flow diagram explains the business model.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Market size circles on page 6 counted as one chart. Solution cards on page 4 counted as one infographic and three text box cards. Product icons on page 9 counted as one infographic."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:12:32.019Z"
+}

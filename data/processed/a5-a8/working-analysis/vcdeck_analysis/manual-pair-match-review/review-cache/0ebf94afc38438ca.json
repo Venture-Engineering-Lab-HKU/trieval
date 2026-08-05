@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "pages_reviewed_per_pdf": 3,
+  "review_key": "0ebf94afc38438ca",
+  "cohort": "3",
+  "team_id": "1",
+  "team_name": "Advisable",
+  "a5_file_title": "PetPaw_2022katalyst-w5.pdf",
+  "a8_file_title": "A8_001_Advizable.pdf",
+  "a5_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/petpaw_2022katalyst-w5_1_lnxqsnkgk-uy2c-awbhc_059mutulcy.pdf",
+  "a8_local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_001_advizable_1_5hsmq6gynlvlcxu6s3-wxcpxipigvw0.pdf",
+  "analysis": {
+    "match_decision": "different_company",
+    "confidence": "high",
+    "recommended_action": "reject_pair",
+    "a5_observed_company": "PetPaw",
+    "a8_observed_company": "Advizable",
+    "filename_signal": "Filenames clearly indicate different company names: 'PetPaw' for A5 and 'Advizable' for A8.",
+    "preview_signal": "The company names, logos, and industry focus (pet business vs. financial advisory) are distinct in the A5 and A8 previews.",
+    "concerns": ""
+  },
+  "error": "",
+  "reviewed_at": "2026-06-03T09:19:13.632Z"
+}

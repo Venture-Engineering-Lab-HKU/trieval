@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 18745,
+  "pair_key": "a77d0a5cac287806",
+  "analysis": {
+    "overall_change_summary": "The A8 deck refines MorOnline's mission by adding \"accountable\" to its core values, alongside accessible and affordable. It provides a more explicit and detailed market opportunity, emphasizing drivers like high healthcare costs and an aging population. Crucially, A8 introduces a specific funding ask of 1M USD for a 20% equity share, along with a clear allocation of funds, which was absent in A5's general financial outlook. The A8 deck also highlights strategic alliances within the team section, indicating a more mature and connected venture, while maintaining the same page and word counts.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8 refines the problem statement by replacing \"inconvenience in accessing care\" with \"inefficiencies in traditional healthcare\" and explicitly stating the creation of a \"significant market gap for digital health solutions.\"",
+      "solution": "Minor wording adjustments from \"healthtech\" to \"health tech\" and \"solutions\" to \"services\"; no substantial content change.",
+      "customer": "A8 introduces \"B2B2C/B2G2C\" for health providers and streamlines the B2C customer description for conciseness.",
+      "market": "A8 adds specific market size projections (USD 490 million by 2027 with 10.03% CAGR) and mentions \"government support\" as a growth driver, while removing mentions of private clinics/pharmacies and employee wellness programs from this section's summary.",
+      "business_model": "A8 enhances the business model description by adding specific value propositions and benefits for each segment (B2C, B2B2C/B2G2C, B2B/B2G).",
+      "traction": "A8 removes the \"36,000 downloads\" metric and specifies the 6-month period for monthly active users (Dec 2022-May 2023), while simplifying the roadmap description from funding rounds to key tasks.",
+      "competition": "Minor wording adjustments from \"applications\" to \"players\" and \"solution\" to \"one-stop health tech service\"; no substantial content change.",
+      "team": "A8 explicitly highlights \"strategic alliances with various healthcare and tech entities,\" which was not mentioned in A5's team summary.",
+      "financials_ask": "A8 makes a significant change by stating a specific funding ask (1M USD for 20% equity) and detailing the fund allocation, moving from a general financial outlook and future funding rounds in A5."
+    },
+    "visual_change_summary": "The A8 deck shows a notable increase in visual elements, including one more data table, four additional charts/graphs, and six more photos. The number of text box cards nearly doubled, from 10 to 19, contributing to a significant increase in visual-heavy pages (from 15 to 25). Conversely, decorative photos decreased from 7 to 3, suggesting a shift towards more substantive visual content.",
+    "material_change_level": "moderate",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:31.338Z"
+}

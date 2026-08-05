@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 27840,
+  "deck": {
+    "key": "f5de0f4bad6748e8",
+    "cohort": "2",
+    "team_id": "45",
+    "team_name": "Fika & Sustainabilitie",
+    "version": "A8",
+    "file_title": "Team Fika & Sustainabilitie-cohort 2- A8.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a8/team_fika_sustainabilitie-cohort_2-_a8_1lo8dztucgc_tc8y8ag0k06ao5hmypjmy.pdf",
+    "page_count": "14",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Fika & Sustainabilitie",
+    "version": "A8",
+    "page_count_observed": 14,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Fika & Sustainabilitie aims to disrupt business card production with a web application called NameME™. The current process for obtaining business cards is inefficient, frustrating, and costly, leading to unattractive designs and long waiting times. Their solution offers a self-design platform for business cards, promising new experiences, cost reduction, and a greener, cheaper process. The target market includes SMEs in ASEAN, with a focus on Thailand, and the company projects significant growth and printing volumes over three phases. The team consists of a CEO, CMO, and COO, with expertise in strategic development, digital transformation, logistics, and operations.",
+    "section_summaries": {
+      "problem": "The current business card production process is characterized by low productivity, user frustration with design, wasted time, and increased costs due to unattractive designs, additional editing charges, lack of contact with designers, and high design/file costs.",
+      "solution": "The solution is a web application, NameME™, that allows users to self-design business cards, offering new experiences, reducing product costs, promoting low-carbon printing, and automating production. The process involves designing by oneself, saving the file, ordering print, and receiving delivery.",
+      "customer": "The beachhead market is Small and Medium-sized Enterprises (SMEs), specifically business owners like 'Mr. M' (age 30-45) who want to expand their business, appear professional, and build trust by exchanging business cards with customers and partners.",
+      "market": "The market opportunity is significant, with 21 million SMEs in ASEAN. The company estimates a potential for 20 million cards printed per day across ASEAN, and 3.45 million per day in Thailand, indicating a large addressable market for their service.",
+      "business_model": "The business model involves a web-based graphics printing platform that charges per sale (average price of 7 units). The growth strategy outlines scaling through online marketing, targeting SMEs in Thailand, and expanding to the broader ASEAN market through partnerships.",
+      "traction": "Phase 1 (1-12 months) includes web application development, market testing, and acquiring 1000+ pilot SMEs and 5000+ card printings. Phase 2 (12-24 months) targets 3.8 million SMEs in Thailand and aims for 12 million printings in the first year of operation, representing just 1% of the market.",
+      "competition": "",
+      "team": "The team comprises Patcharaphon Poobanchao as CEO, Jaturong Srisawangwong as CMO, and Korakoach Poobanchao as COO. Their expertise covers strategic organization development, product, logistics, supply chain management, digital transformation, and operation improvement.",
+      "financials_ask": "Financial projections for three years show increasing sales from 60 million to 101.4 million, with a consistent average price per sale of 7 and cost per sale of 3. Gross profit rises from 34.2 million to 57.9 million, and EBIT grows from 13.4 million to 22.4 million over the period."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 0,
+      "screenshot_count": 0,
+      "photo_count": 14,
+      "decorative_photo_count": 3,
+      "diagram_flow_count": 1,
+      "infographic_count": 0,
+      "text_box_card_count": 11,
+      "visual_heavy_page_count": 9,
+      "text_heavy_page_count": 5
+    },
+    "visual_evidence_summary": "The deck uses a mix of photos to illustrate problems (frustrated users), showcase the product (various business card designs), and introduce the team. A key diagram on page 7 outlines the simple three-step process of design, print, and delivery. Page 9 features a detailed customer persona card, and page 12 presents a clear financial projection table. Several pages use icon-based text boxes to highlight key benefits and solutions.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Page 6 and 10 were counted as text-heavy due to the dominance of text and simple icons/numbers over complex visuals. Page 12, while containing a table, was also considered text-heavy as the table itself is the primary content and is text-based."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:24:22.234Z"
+}

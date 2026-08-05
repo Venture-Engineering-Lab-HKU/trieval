@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32351,
+  "pair_key": "42ba4f68dff09d15",
+  "analysis": {
+    "codebook_variables": {
+      "problem_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated problem section."
+      },
+      "solution_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated solution section."
+      },
+      "customer_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated customer section."
+      },
+      "market_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated market section."
+      },
+      "competition_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated competition section."
+      },
+      "business_model_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated business model section."
+      },
+      "traction_section_added": {
+        "answer": 0,
+        "justification": "Both A5 and A8 decks contain a dedicated traction section."
+      },
+      "financials_section_added": {
+        "answer": 1,
+        "justification": "A8 explicitly details a multi-stage funding ask, which was not present in A5's financials section."
+      },
+      "problem_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 quantifies the problem with specific percentages (22% time, 20% growth), making it more precise than A5."
+      },
+      "solution_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds architectural details, specifying Microsoft Azure Cloud and Power BI, which were not in A5."
+      },
+      "customer_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 clarifies online marketing agencies as the beachhead market with a rationale, specifying the target."
+      },
+      "market_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 shifts to broader SEA e-commerce and digital advertising market growth with new quantitative data and CAGRs."
+      },
+      "competition_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The core differentiation points and listed competitors remain largely consistent between A5 and A8."
+      },
+      "business_model_section_substantially_revised": {
+        "answer": 0,
+        "justification": "The business model, pricing tiers, and add-on services are identical in both A5 and A8."
+      },
+      "traction_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 adds a detailed go-to-market strategy, including channels and initial customer targets, not present in A5."
+      },
+      "team_section_substantially_revised": {
+        "answer": 1,
+        "justification": "A8 expands Lin's (CEO) experience to include 'dtac BI, and Intage Marketing research', adding new details."
+      },
+      "customer_evidence_added": {
+        "answer": 0,
+        "justification": "Neither deck summary mentions specific customer evidence like interviews, surveys, or testimonials."
+      },
+      "quantitative_data_added": {
+        "answer": 1,
+        "justification": "A8 adds new percentages for problem, SEA market sizes/CAGRs, initial customer targets, and explicit funding asks."
+      },
+      "competitor_comparison_added": {
+        "answer": 0,
+        "justification": "Both decks list the same competitors and differentiation points; A8 reduced comparison matrices."
+      },
+      "value_proposition_substantially_revised": {
+        "answer": 0,
+        "justification": "The core value proposition of automated reporting/analysis for marketers remains consistent across both decks."
+      },
+      "target_customer_narrowed_or_specified": {
+        "answer": 1,
+        "justification": "A8 specifies online marketing agencies as the 'beachhead market' with a clear rationale, clarifying the focus."
+      },
+      "gtm_strategy_added_or_detailed": {
+        "answer": 1,
+        "justification": "A8 explicitly details a go-to-market strategy with channels and initial customer targets, which A5 lacked."
+      },
+      "visual_design_overhauled": {
+        "answer": 0,
+        "justification": "While A8 adds more visuals, there's no evidence of a complete overhaul of template, typography, or color system."
+      },
+      "stock_photos_or_logos_added": {
+        "answer": 0,
+        "justification": "The counts for photos and decorative photos remain the same in both A5 and A8."
+      },
+      "slide_order_reorganized": {
+        "answer": 0,
+        "justification": "The provided summaries do not contain enough information to determine if slide order was reorganized."
+      },
+      "cover_slide_redesigned": {
+        "answer": 0,
+        "justification": "The provided summaries do not contain enough information to determine if the cover slide was redesigned."
+      },
+      "bullet_format_changed_without_content_change": {
+        "answer": 0,
+        "justification": "The provided summaries do not contain enough information to assess formatting changes without content changes."
+      },
+      "a5_slide_count": {
+        "answer": 12,
+        "justification": "A5 deck has a page count of 12."
+      },
+      "a8_slide_count": {
+        "answer": 15,
+        "justification": "A8 deck has a page count of 15."
+      },
+      "slides_added_net": {
+        "answer": 3,
+        "justification": "A8 has 15 slides, A5 has 12 slides, resulting in a net addition of 3 slides."
+      },
+      "slides_with_substantive_new_content": {
+        "answer": 4,
+        "justification": "New financials, detailed GTM, and significant revisions to problem, solution, market, and team sections suggest new content across multiple slides."
+      },
+      "overall_change_magnitude": {
+        "answer": 4,
+        "justification": "Many sections were substantially revised, new quantitative data added, and a detailed ask introduced."
+      },
+      "substantive_change_magnitude": {
+        "answer": 4,
+        "justification": "Problem, solution, customer, market, traction, team, and financials all received significant content updates."
+      },
+      "surface_change_magnitude": {
+        "answer": 3,
+        "justification": "Increased charts, diagrams, and infographics, plus net 3 slides, indicate a moderate visual update."
+      },
+      "change_summary": {
+        "answer": "A8 significantly revised the problem, solution, customer, market, traction, team, and financials sections. It added specific quantitative data, a detailed go-to-market strategy, and an explicit funding ask. The deck also increased its visual content, particularly charts and diagrams."
+      }
+    },
+    "overall_change_summary": "The A8 deck represents a substantial update from A5, expanding on key business aspects. It introduces more specific quantitative data in the problem and market sections, details the solution architecture, and clarifies the target customer strategy. A significant addition is the explicit funding ask and a detailed go-to-market plan. The deck also incorporates more visual elements like charts and diagrams.",
+    "section_change_summaries": {
+      "problem": "A8 quantified the problem with specific percentages for time spent and data growth, making it more precise.",
+      "solution": "A8 added architectural details, specifying the use of Microsoft Azure Cloud and Power BI for data processing and visualization.",
+      "customer": "A8 clarified online marketing agencies as the beachhead market, providing a rationale based on their pain points and willingness to pay.",
+      "market": "A8 shifted focus to broader Southeast Asia e-commerce and digital advertising market growth with new quantitative projections and CAGRs.",
+      "business_model": "No substantive changes; the model, tiers, and pricing remained identical.",
+      "traction": "A8 introduced a detailed go-to-market strategy, including channels and initial customer targets, alongside existing growth projections.",
+      "competition": "No substantive changes; differentiation points and listed competitors remained largely the same.",
+      "team": "A8 expanded Lin's (CEO) experience to include dtac BI and Intage Marketing research, adding more depth to her profile.",
+      "financials_ask": "A8 explicitly detailed a three-stage funding strategy with specific amounts for product development and market expansion, which was absent in A5."
+    },
+    "visual_change_summary": "A8 increased the number of charts, graphs, diagrams, and infographics, adding more visual elements to convey information. The net slide count also increased by three.",
+    "confidence_overall": "high",
+    "LLM_handled_well": "yes",
+    "manual_review_flags": []
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:33:33.797Z"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 77400,
+  "deck": {
+    "key": "db11df4433236d41",
+    "cohort": "2",
+    "team_id": "64",
+    "team_name": "@WISE2",
+    "version": "A5",
+    "file_title": "Team @WISE-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_wise-cohort_2-_a5_1vnzqwwqvijfkb-n9_pygive04nf8l2xm.pdf",
+    "page_count": "15",
+    "match_confidence": "confirmed_assignment_folder_manual_title_override",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": null,
+  "error": "Expected ',' or '}' after property value in JSON at position 412 (line 20 column 4)",
+  "analyzed_at": "2026-06-09T18:46:09.578Z"
+}

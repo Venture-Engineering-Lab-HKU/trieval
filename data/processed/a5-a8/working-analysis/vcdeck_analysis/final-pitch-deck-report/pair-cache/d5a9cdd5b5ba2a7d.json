@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 17410,
+  "pair_key": "d5a9cdd5b5ba2a7d",
+  "analysis": {
+    "overall_change_summary": "STUDATA's pitch deck underwent a significant strategic pivot between A5 and A8, shifting its primary focus from a student-centric hyper-personalized learning platform to an AI-driven Corporate Learning Management System (CLMS) focused on talent development. The deck's length decreased from 16 to 10 pages, yet the word count increased from 850 to 1,300 words, indicating a denser presentation. Key sections present in A5—including detailed customer projections, traction metrics (such as SAT prep results and partnerships), and financial projections—were entirely removed in A8. The market sizing metrics also shifted from USD to THB. Despite these changes, the core team remained identical across both versions.",
+    "sections_added": [],
+    "sections_removed": [
+      "customer",
+      "traction",
+      "financials_ask"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from standardized learning being unsuitable for individual students (A5) to companies struggling with high costs and busy employees when trying to develop talent in a disruptive world (A8).",
+      "solution": "Evolved from a hyper-personalized learning path optimizer for students (A5) to an AI-driven Corporate Learning Management System (CLMS) featuring talent management, hybrid learning, and close skill monitoring (A8).",
+      "customer": "Completely removed in A8; A5 had detailed target clients for academic and corporate phases with 2028 end-user projections.",
+      "market": "Changed from USD-denominated market sizes for international education and Thai tutoring (A5) to THB-denominated global and potential acquired Thai market sizes for academic and corporate training (A8).",
+      "business_model": "Maintained the two-phase academic-to-corporate model with installation, maintenance, and subscription fees, but A8 adds a focus on expanding corporate training with partners.",
+      "traction": "Completely removed in A8; A5 highlighted SAT prep time reductions and active student counts with KNC and Learn Corporation.",
+      "competition": "No changes; this section remained empty in both decks.",
+      "team": "No changes; both decks profile the same four co-founders (Teeraphat, Kuntinun, Narawich, and Nankamolpon) and their respective backgrounds.",
+      "financials_ask": "Completely removed in A8; A5 projected USD 12.8 million in revenue and USD 5.6 million in profit by 2028."
+    },
+    "visual_change_summary": "The visual layout shifted from a highly visual presentation to a more text-dense format, with visual-heavy pages dropping from 14 to 0. Charts and graphs decreased from 5 to 2, diagrams/flows decreased from 6 to 3, and infographics were eliminated. Conversely, text box cards increased from 9 to 12, and a single screenshot was introduced in A8.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Pivot from student-focused learning platform to corporate LMS (CLMS)",
+      "Removal of traction, customer, and financial projection sections",
+      "Currency denomination change in market sizing from USD to THB"
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:43.168Z"
+}

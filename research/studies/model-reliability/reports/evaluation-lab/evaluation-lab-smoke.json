@@ -1,0 +1,355 @@
+{
+  "provider": "deepseek",
+  "judge_count": 3,
+  "runs_per_file": 2,
+  "files": [
+    {
+      "path": "/Users/harsimran/Documents/dev/vc-deck/pitch_deck_pdf_evaluation_workspace/downloads/Lenkila_2021katalyst-w5.pdf",
+      "name": "Lenkila_2021katalyst-w5.pdf",
+      "text_chars": 3087,
+      "runs": [
+        {
+          "run_index": 0,
+          "judges": [
+            "LAB_STRICT_GROWTH",
+            "LAB_EARLY_VISION",
+            "LAB_TECHNICAL_DILIGENCE"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_STRICT_GROWTH",
+              "judge_name": "Strict Growth Partner",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has relevant engineering and business degrees from top Thai universities but lacks startup or domain experience in sports tech.",
+                "business_development_potential": "Early traction with 100 weekly active users and 9K baht/week is promising but very small scale for Series A; market size estimates lack credible segmentation.",
+                "innovativeness": "The model is a standard two-sided marketplace for sports pitch booking with no clear differentiation or defensible moat.",
+                "research_and_development": "No technical depth or R&D roadmap presented; the platform appears to be a simple booking app with no proprietary technology."
+              },
+              "comments": "The team has solid academic backgrounds but the business is still pre-revenue with minimal traction. The marketplace model is undifferentiated and the market sizing is unconvincing. Not ready for Series A.",
+              "pros": [
+                "Founders have strong educational credentials from reputable universities",
+                "Early organic growth of 5% weekly is a positive signal",
+                "Clear identification of a real pain point in sports facility booking"
+              ],
+              "cons": [
+                "Revenue is negligible (~$260/week) for a Series A stage",
+                "No evidence of partnerships, strategic accounts, or scalable acquisition channels",
+                "Market size analysis is flawed and not credible for Thailand"
+              ],
+              "recommendations": [
+                "Focus on achieving meaningful revenue and user numbers before seeking Series A",
+                "Develop a clear differentiation or technology moat to stand out from existing solutions",
+                "Provide concrete partnership letters or pilot results with stadiums"
+              ]
+            },
+            {
+              "judge_id": "LAB_EARLY_VISION",
+              "judge_name": "Early-Stage Vision Investor",
+              "overall_score": 6.8,
+              "score_range": 6,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 9,
+                "business_development_potential": 5,
+                "innovativeness": 7,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Strong team with complementary skills (engineering, sales, business dev) from top Thai universities and UK experience, plus early traction.",
+                "business_development_potential": "Clear two-sided marketplace with revenue model but limited evidence of scalable GTM beyond Bangkok buffet campaigns.",
+                "innovativeness": "Differentiated as a sports pitch marketplace with buffet model and data pool, but similar platforms exist regionally.",
+                "research_and_development": "No technical depth or R&D evidence beyond basic app development; no defensible IP or advanced tech."
+              },
+              "comments": "Promising team and early traction in a large market, but lacks technical moat and scalable GTM execution.",
+              "pros": [
+                "Strong, well-rounded founding team with relevant education and experience.",
+                "Early traction with 100 weekly active users and 5% organic growth.",
+                "Large addressable market (40B Baht) with clear pain points."
+              ],
+              "cons": [
+                "No technical differentiation or defensible IP (R&D score low).",
+                "GTM strategy relies heavily on manual networking and buffet campaigns, unclear scalability.",
+                "Financial projections lack credible unit economics and path to profitability."
+              ],
+              "recommendations": [
+                "Develop a technology edge (e.g., dynamic pricing, AI matching) to improve defensibility.",
+                "Validate scalable acquisition channels beyond personal networks.",
+                "Provide clearer unit economics and a realistic path to 200 stadiums."
+              ]
+            },
+            {
+              "judge_id": "LAB_TECHNICAL_DILIGENCE",
+              "judge_name": "Technical Diligence Partner",
+              "overall_score": 5.25,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has three engineers from top Thai university and a sales lead, but no domain expertise in sports or marketplace operations.",
+                "business_development_potential": "Early traction with 100 weekly players and 5% organic growth is promising but small, and the B2B stadium acquisition strategy is unclear.",
+                "innovativeness": "The concept is a standard two-sided marketplace for sports booking with no technical or business model differentiation.",
+                "research_and_development": "No evidence of technical depth, proprietary algorithms, or R&D roadmap; the product appears to be a simple booking platform."
+              },
+              "comments": "The team is solid technically but lacks sports marketplace experience, and the product is not innovative. Early traction is modest. R&D depth is missing. The weighted score is 5.25, below the 5.5 threshold.",
+              "pros": [
+                "Strong technical background from Chulalongkorn University",
+                "Early user traction with 100 weekly active players",
+                "Clear revenue model with transaction fees and advertising"
+              ],
+              "cons": [
+                "No technical differentiation or defensible IP",
+                "Small team with no sports industry experience",
+                "Market size estimates may be inflated"
+              ],
+              "recommendations": [
+                "Demonstrate unique technology or data advantage",
+                "Hire or partner with sports industry experts",
+                "Provide more detailed go-to-market plan for stadiums"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.77,
+            "min": 5.25,
+            "max": 6.8,
+            "range": 1.55,
+            "stdDev": 0.73,
+            "uniqueRounded": 2,
+            "compressed": false
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7.67,
+              "min": 7,
+              "max": 9,
+              "range": 2,
+              "stdDev": 0.94,
+              "uniqueRounded": 2,
+              "compressed": false
+            },
+            "business_development_potential": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 5,
+              "min": 4,
+              "max": 7,
+              "range": 3,
+              "stdDev": 1.41,
+              "uniqueRounded": 2,
+              "compressed": false
+            },
+            "research_and_development": {
+              "mean": 3,
+              "min": 3,
+              "max": 3,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_same_rounded_score:business_development_potential",
+            "metric_low_panel_spread:business_development_potential",
+            "metric_same_rounded_score:research_and_development",
+            "metric_low_panel_spread:research_and_development"
+          ]
+        },
+        {
+          "run_index": 1,
+          "judges": [
+            "LAB_DESIGN_STORY",
+            "LAB_FINANCIAL_RISK",
+            "LAB_FOUNDER_OPERATOR"
+          ],
+          "reviewers": [
+            {
+              "judge_id": "LAB_DESIGN_STORY",
+              "judge_name": "Design Story Operator",
+              "overall_score": 5.7,
+              "score_range": 4,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 7,
+                "business_development_potential": 6,
+                "innovativeness": 5,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has strong engineering backgrounds from Chulalongkorn and Warwick, but lacks domain experience in sports or marketplace operations.",
+                "business_development_potential": "Early traction with 100 weekly active players and a buffet campaign shows some GTM execution, but market size estimates are generic and partnership depth is unclear.",
+                "innovativeness": "The platform is a standard two-sided marketplace with no clear differentiation from existing booking apps beyond regional focus.",
+                "research_and_development": "No evidence of proprietary technology, data science, or product roadmap; R&D appears minimal with basic app development."
+              },
+              "comments": "The deck shows a competent founding team with good technical backgrounds and early traction, but the business model is undifferentiated and the R&D depth is shallow. The market size estimates are inflated and lack credible bottom-up validation. The team needs to demonstrate stronger defensibility and a clearer path to scaling beyond Bangkok.",
+              "pros": [
+                "Strong engineering team with complementary skills",
+                "Early traction with 100 active players and organic weekly growth",
+                "Clear revenue model with multiple streams"
+              ],
+              "cons": [
+                "Low defensibility and lack of technical moat",
+                "Market size estimates are top-down and unconvincing",
+                "No evidence of R&D pipeline or sustained product improvement"
+              ],
+              "recommendations": [
+                "Develop a unique data or community feature to differentiate from competitors",
+                "Provide bottom-up market sizing with specific stadium partnerships",
+                "Invest in R&D to build a defensible technology advantage, such as dynamic pricing or AI-based matching"
+              ]
+            },
+            {
+              "judge_id": "LAB_FINANCIAL_RISK",
+              "judge_name": "Financial Risk Reviewer",
+              "overall_score": 4.85,
+              "score_range": 3,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 6,
+                "business_development_potential": 5,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Team has relevant technical education and some business/sales background, but lacks domain experience in sports or marketplace operations.",
+                "business_development_potential": "Early traction with 100 weekly active users and 9,000 Baht/week is modest, and the GTM relies heavily on manual networking and buffet campaigns without scalable partnerships.",
+                "innovativeness": "The platform is a standard two-sided booking marketplace with no clear differentiation from existing players in Thailand or regionally.",
+                "research_and_development": "No technical depth or R&D details are provided; the product appears to be a simple booking app with no defensible technology or roadmap."
+              },
+              "comments": "Early-stage sports booking platform with modest traction and a competent but inexperienced team; the business model and market claims are unvalidated, and the innovation is low.",
+              "pros": [
+                "Team has solid technical education from reputable universities",
+                "Early user growth and revenue from buffet campaigns show some product-market fit signal",
+                "Clear pain points in the sports facility booking market"
+              ],
+              "cons": [
+                "Market size calculation appears inflated and unsupported by credible sources",
+                "No clear competitive advantage or defensible moat",
+                "Financial projections lack realistic assumptions and cost breakdown"
+              ],
+              "recommendations": [
+                "Validate market size with primary research and realistic bottom-up analysis",
+                "Develop a clear differentiation strategy beyond being a booking platform",
+                "Build a more experienced advisory board or hire domain experts in sports and marketplace operations"
+              ]
+            },
+            {
+              "judge_id": "LAB_FOUNDER_OPERATOR",
+              "judge_name": "Founder Operator Judge",
+              "overall_score": 5.85,
+              "score_range": 5,
+              "compressed_scores": false,
+              "criterion_scores": {
+                "team_competency": 8,
+                "business_development_potential": 6,
+                "innovativeness": 4,
+                "research_and_development": 3
+              },
+              "criterion_reasoning": {
+                "team_competency": "Founders have strong technical backgrounds from top Thai universities and domain-relevant experience, with early traction showing execution capability.",
+                "business_development_potential": "Clear two-sided marketplace model with early partnerships and a realistic GTM strategy, but market size calculations and scaling assumptions need more validation.",
+                "innovativeness": "The platform is a straightforward booking marketplace with limited differentiation from existing sports booking solutions in Thailand.",
+                "research_and_development": "Limited evidence of technical depth or product roadmap beyond basic booking features; no mention of IP or sustained R&D capability."
+              },
+              "comments": "Solid team with early traction and a clear market need, but the solution lacks differentiation and the R&D depth is thin. The business model is viable but requires stronger proof of network effects.",
+              "pros": [
+                "Founders have complementary skills and relevant engineering backgrounds from top universities",
+                "Early traction with 100 active users/week and 9,000 Baht/week revenue shows execution ability",
+                "Clear understanding of the two-sided marketplace dynamics and pain points"
+              ],
+              "cons": [
+                "Low innovativeness as a simple booking platform with no defensible moat",
+                "R&D depth is minimal with no technical differentiation or product roadmap",
+                "Market size assumptions and financial projections lack detailed validation"
+              ],
+              "recommendations": [
+                "Develop a unique feature or data-driven insight that differentiates from existing booking platforms",
+                "Provide more granular unit economics and customer acquisition cost analysis",
+                "Strengthen the technical moat by highlighting any proprietary algorithms, AI, or integrations"
+              ]
+            }
+          ],
+          "overall_stats": {
+            "mean": 5.47,
+            "min": 4.85,
+            "max": 5.85,
+            "range": 1,
+            "stdDev": 0.44,
+            "uniqueRounded": 2,
+            "compressed": true
+          },
+          "criterion_stats": {
+            "team_competency": {
+              "mean": 7,
+              "min": 6,
+              "max": 8,
+              "range": 2,
+              "stdDev": 0.82,
+              "uniqueRounded": 3,
+              "compressed": false
+            },
+            "business_development_potential": {
+              "mean": 5.67,
+              "min": 5,
+              "max": 6,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "innovativeness": {
+              "mean": 4.33,
+              "min": 4,
+              "max": 5,
+              "range": 1,
+              "stdDev": 0.47,
+              "uniqueRounded": 2,
+              "compressed": true
+            },
+            "research_and_development": {
+              "mean": 3,
+              "min": 3,
+              "max": 3,
+              "range": 0,
+              "stdDev": 0,
+              "uniqueRounded": 1,
+              "compressed": true
+            }
+          },
+          "flags": [
+            "metric_low_panel_spread:business_development_potential",
+            "metric_low_panel_spread:innovativeness",
+            "metric_same_rounded_score:research_and_development",
+            "metric_low_panel_spread:research_and_development",
+            "panel_low_overall_spread"
+          ]
+        }
+      ]
+    }
+  ],
+  "cross_file_flags": [
+    "Lenkila_2021katalyst-w5.pdf: 4 compression/variance flags in run 0",
+    "Lenkila_2021katalyst-w5.pdf: 5 compression/variance flags in run 1"
+  ]
+}

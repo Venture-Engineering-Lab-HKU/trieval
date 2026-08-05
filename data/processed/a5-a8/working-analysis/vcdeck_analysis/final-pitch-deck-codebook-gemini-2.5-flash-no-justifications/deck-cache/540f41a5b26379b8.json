@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 32800,
+  "deck": {
+    "key": "540f41a5b26379b8",
+    "cohort": "1",
+    "team_id": "27",
+    "team_name": "Myclass.me",
+    "version": "A5",
+    "file_title": "myclass.me_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/myclass.me_2021katalyst-w5_1twefimy4baiffd4mhb6zf7_j15mhlfdd.pdf",
+    "page_count": "19",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Myclass.me",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1200,
+      "ocr_risk": "low"
+    },
+    "deck_text_summary": "Myclass.me is a platform aiming to be a global classroom, connecting users with various activities, workshops, and classes. The deck identifies pain points in finding and booking local activities, proposing a solution through a centralized platform for events, workshops, classes, and activities. It outlines a value proposition for partners and customers, detailing a revenue stream based on commissions and advertising. Market validation shows strong interest from both users and partners, and the deck presents a competitive analysis and marketing plan. The team behind Myclass.me is also introduced.",
+    "section_summaries": {
+      "problem": "The problem section highlights the difficulty in discovering and booking local businesses, exclusive events, and activities, often requiring users to navigate multiple channels like websites, social media, and direct calls to book.",
+      "solution": "Myclass.me offers a platform for events, workshops, classes, and activities, connecting various user types (organizers, owners, students, tourists, content creators) globally. It provides a centralized hub for booking courses, buying content, and accessing a blog, simplifying the process of finding and engaging in diverse learning and leisure experiences.",
+      "customer": "The platform targets a broad range of customers including retirees, foreign tourists, collegians, students, working-age adults, parents, and handicapped children, as well as event organizers, workshop owners, activity owners, academy owners, and content creators.",
+      "market": "The market potential for cooking classes, outdoor activities, and water activities is estimated at 946 Million Baht/year. Myclass.me aims for a 5% market share, translating to 47 Million Baht/year, with an 18% commission rate yielding 8.5 Million Baht/year.",
+      "business_model": "The revenue stream is primarily based on commissions (18%) from user payments for content and courses. Additionally, the platform generates revenue from advertising, with a portion (50-70%) paid to bloggers based on view counts.",
+      "traction": "Market validation indicates high interest: 87% of target users (age 25-60) are interested in using the platform, and 62% of potential partners are ready to sign up, with an additional 23% interested but undecided.",
+      "competition": "Myclass.me positions itself in a 2x2 matrix against competitors like KLOOK, Meetup, CAMPHUB, bestkru, and TECHSPOT, differentiating itself by offering a variety of activities for both large and small businesses. Its competitive advantages include being first to market, scaling globally, targeting a specific audience, and offering exclusive activities and events.",
+      "team": "The MCM team consists of Korpong Luksanapunpong (Founder and Product Development), Karl Nuchmai (Co-Founder and Developer), Sahachart Junkan (Co-Founder and UX/UI Designer), Mattanyu Jaengthong (Co-Founder and Business Development), Chantanat Sensupa (iOS Developer), Thanatnan Anuraksilpakul (Android Developer), Aphinya Sri-ngernyuang (Sales and Marketing), and Mantana Laokwang (Admin and Tester).",
+      "financials_ask": "The deck presents market potential calculations and a revenue stream model, projecting 8.5 Million Baht/year from commissions. However, there is no explicit ask for funding or specific financial projections beyond market share."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 3,
+      "screenshot_count": 16,
+      "photo_count": 29,
+      "decorative_photo_count": 9,
+      "diagram_flow_count": 4,
+      "infographic_count": 2,
+      "text_box_card_count": 32,
+      "visual_heavy_page_count": 11,
+      "text_heavy_page_count": 6
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app screenshots to illustrate the product and user journey, and diverse photos depicting various activities and target customer segments. Key diagrams include a pain point flow, a solution relationship map, and a revenue stream diagram. Market validation is presented with pie charts, and competitive positioning is shown via a 2x2 matrix. The team page includes clear headshots.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The bar chart on page 14 is qualitative but visually functions as a chart. The infographic on page 6 is a collection of icons and text, serving an infographic purpose. Text box card count includes various bounded text elements that serve as distinct information cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:57:59.391Z"
+}

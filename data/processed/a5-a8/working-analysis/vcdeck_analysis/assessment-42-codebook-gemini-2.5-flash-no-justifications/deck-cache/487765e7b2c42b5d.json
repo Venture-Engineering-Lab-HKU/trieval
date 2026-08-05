@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 30437,
+  "deck": {
+    "key": "487765e7b2c42b5d",
+    "cohort": "2",
+    "team_id": "57",
+    "team_name": "SOPet",
+    "version": "A5",
+    "file_title": "Team SOPet-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_sopet-cohort_2-_a5_1e0iykbdrf5u0rpjmm4xevhlkpsizsauk.pdf",
+    "page_count": "19",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "SOPet",
+    "version": "A5",
+    "page_count_observed": 19,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 700,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "SOPet addresses the pain points of pet owners in Thailand who find it inconvenient to visit clinics and need immediate veterinary help. Their solution is an online platform offering instant chat, call, and video consultations with professional vets, supported by a SmartForm system for case information. The Thai pet market is substantial and growing, with a significant portion spent on wellness services. SOPet operates on a 25% commission model and has achieved notable traction as an MVP with high user satisfaction and low ad spending. Future plans include an AI SmartCheck for symptom assessment and a PetMall for product sales. The deck also details their competitive advantages and a strong team and advisory board.",
+    "section_summaries": {
+      "problem": "Pet owners in Thailand face challenges with veterinary care, including inconvenience in taking pets to clinics (67%) and the need for immediate help or preliminary consultations (53%).",
+      "solution": "SOPet offers instant online veterinary consultations via chat, call, and video call services. Users can choose vets based on animal types, symptoms, and professional records, with 18 vets covering 10+ animal types. A SmartForm system allows users to send case information and pictures, initiating consultations within 5 minutes, and provides case summaries and advice. Future developments include an AI SmartCheck for symptom assessment and a PetMall for purchasing first aid and health products.",
+      "customer": "66% of users do not have a regular veterinary hospital or clinic. The primary purposes for using SOPet's service include seeking first aid information and safe-to-use medicines (35%), getting a second opinion (23%), obtaining first aid information before hospital visits (22%), and assessing the need for a hospital visit (20%).",
+      "market": "Thailand's pet market in 2021 had 17.1 million registered pets and a valuation of 42,642 million baht, showing 10-15% YoY growth. The market is segmented by pet type (dogs 61%, cats 24%, others 11%) and spending categories (food 45%, wellness/clinics/hospitals 32%, items 23%).",
+      "business_model": "SOPet operates on a 25% commission model for each consultation. For example, a 139 baht chat consultation yields 35 baht for SOPet, a 159 baht call yields 40 baht, and a 179 baht video call yields 45 baht.",
+      "traction": "As an MVP, SOPet has become a leading veterinary platform in Thailand, with 1,998 users and 185,116 baht in revenue. It boasts a 96% CSAT score, achieved with only 1,000 baht ($29.21) in advertisement spending over one year.",
+      "competition": "SOPet differentiates itself by offering chat, call, and video call services with a rapid response time of 1-5 minutes, compared to competitors like Pettinee.com (chat only, 2 hrs response), osdco.net (email only, 1 day response), and Vet4 Hospital (video call, 1 day response). SOPet also provides supporting features like pet profiles, telemedicine functions, and vet ratings.",
+      "team": "The team includes Chawin Viriyasopon (CEO), Bhakamol Intanil (Design specialist), Chananya Asawaworarit (Content manager), Wachirawit Siridachanon (Technology specialist), and Chosiya Losuwonkul (Vet and customer coordinator). Advisors include Dr. Ronnakorn Vaiyavuth, Suthichoke Kultrailak (D.V.M., Cert. Vet. Acu.), and Dr. Teerakorn Ananthothai.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 1,
+      "chart_graph_count": 2,
+      "screenshot_count": 4,
+      "photo_count": 10,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 1,
+      "infographic_count": 3,
+      "text_box_card_count": 21,
+      "visual_heavy_page_count": 15,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring infographics to present market data and pain points, such as pie charts for market segmentation and large numbers for market size. Screenshots of the SOPet mobile interface demonstrate the online consultation process, including chat, call, video call, and the SmartForm system. A clear data table illustrates the business model's commission structure, and a comparison matrix highlights SOPet's competitive advantages. The team page includes professional headshots of all members and advisors. Future developments are shown with a process diagram for AI SmartCheck and a website screenshot for PetMall.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos are counted as photos if they represent a partner or entity, otherwise as decorative. The main SOPet logo on title pages is decorative. Logos on page 15 are counted as photos as they represent partners."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:37:28.517Z"
+}

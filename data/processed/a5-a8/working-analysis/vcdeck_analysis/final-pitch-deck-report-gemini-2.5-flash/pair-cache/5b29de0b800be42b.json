@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13941,
+  "pair_key": "5b29de0b800be42b",
+  "analysis": {
+    "overall_change_summary": "The provided input data for both the A5 and A8 pitch decks for Tambaan.co is empty, specifically lacking any details on sections or their content. Consequently, a factual comparison of changes between the two deck versions cannot be performed. No information is available regarding additions, removals, or modifications to any standard pitch deck sections such as problem, solution, or market. Without this foundational data, it is impossible to describe any evolution in the deck's narrative or strategic focus. Therefore, no specific changes can be identified or summarized based on the supplied JSON.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "",
+      "solution": "",
+      "customer": "",
+      "market": "",
+      "business_model": "",
+      "traction": "",
+      "competition": "",
+      "team": "",
+      "financials_ask": ""
+    },
+    "visual_change_summary": "The input JSON does not contain any data regarding visual elements for either the A5 or A8 deck. There are no counts or descriptions of tables, charts, screenshots, photos, diagrams, infographics, or cards. As a result, it is impossible to compare any visual changes or enhancements between the two pitch deck versions. No assessment of visual evolution can be made.",
+    "material_change_level": "none",
+    "manual_review_flags": [
+      "Input data for sections and totals is empty for both A5 and A8, preventing any comparison."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:49:24.686Z"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "drive_file_id": "1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD",
+    "file_title": "A8_049_SwagOn_102322.pdf",
+    "source_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+    "http_status": 200,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+    "download_ms": 30569,
+    "validation_status": "valid_pdf",
+    "validation_reasons": "",
+    "byte_size": 18569066,
+    "page_count": 22,
+    "sha256": "eca73cead35829ead255e73da8c9a1a46e710f62706cb72d023b2d853d8efba8",
+    "header_offset": 0,
+    "has_eof": true,
+    "parser_error": "",
+    "chain": [
+      {
+        "url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+        "final_url": "https://drive.usercontent.google.com/download?id=1qRw0edUBgQ5tbH3nWJMuu3HzSHx78SbD&export=download&confirm=t",
+        "http_status": 200,
+        "content_type": "application/octet-stream",
+        "byte_size": 18569066
+      }
+    ],
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_8/a8_049_swagon_102322_1qrw0edubgq5tbh3nwjmuu3hzshx78sbd.pdf"
+  }
+]

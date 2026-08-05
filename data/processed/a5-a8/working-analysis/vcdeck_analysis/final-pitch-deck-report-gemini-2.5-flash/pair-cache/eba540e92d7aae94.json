@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 13929,
+  "pair_key": "eba540e92d7aae94",
+  "analysis": {
+    "overall_change_summary": "The A8 deck significantly expanded upon A5, increasing from 14 to 19 pages and nearly doubling the word count from 1210 to 2300. The core concept evolved from a 'mental technology' with 'digital tokens' to a 'social impact company' offering an 'active learning meditation platform' that includes a unique feature allowing users to donate to environmental charities. The A8 deck provided a much more detailed market analysis, introduced a comprehensive competitive landscape, and presented a clear fundraising ask, which were largely absent or undeveloped in A5. The team also expanded, and the traction section shifted from future projections to secured funding and a fundraising roadmap.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "The problem statement shifted from highlighting the co-founder's personal experience with chronic stress and general meditation difficulties to a more specific focus on meditators' lack of progress measurement tools and a critique of existing, often unscientific, solutions.",
+      "solution": "While retaining the IOT device and AI for concentration, the A8 solution removed the explicit mention of 'digital tokens' and introduced a new, unique feature allowing users to donate to environmental charities based on their meditation improvement. It also emphasized active learning, motivation, and feedback.",
+      "customer": "The B2C target customer definition was refined in A8 to specifically include meditators who want to track progress and regular practitioners, while the B2B focus narrowed to 'human resources development' from a broader 'economic buyers and champions'.",
+      "market": "The market section in A8 was substantially expanded and quantified, moving from a general launch plan and estimated TAM to detailed global market values, SAM, SOM, and specific monthly reach targets, providing a much more robust market analysis.",
+      "business_model": "A8 introduced a 'freemium' model and clarified B2B revenue streams to include human resources development plans and licensing, while removing the specific mention of 'DeFi investment opportunities' from premium subscriptions found in A5.",
+      "traction": "The traction section in A8 completely changed from future business growth projections and long-term token/cryptocurrency milestones to actual secured personal and prototype funding, along with a clear, near-term fundraising roadmap for crowdfunding, Angel, and Series A funding.",
+      "competition": "This section was completely empty in A5 but was significantly developed in A8, providing a detailed analysis of major meditation app players (Calm, Headspace), the broader competitive landscape, and the number of health tech startups in Thailand.",
+      "team": "The team expanded from 3 members in A5 to 7 members in A8, with new roles such as CFO and Graphic Designer, and a clearer leadership structure, indicating a more developed organizational structure.",
+      "financials_ask": "A8 introduced a clear and explicit funding ask, seeking Angel Funding of 100,000 USD and Series A Funding of 1,000,000 USD, which was entirely absent in A5 where only a 3-year growth forecast was presented."
+    },
+    "visual_change_summary": "The A8 deck shows a significant shift towards a more visual presentation, increasing visual-heavy pages from 5 to 12 while decreasing text-heavy pages from 7 to 3. It added 3 charts/graphs and 3 infographics, which were absent in A5. Photos increased from 4 to 7, with an additional decorative photo. Conversely, data tables decreased from 7 to 2, and text box cards saw a drastic reduction from 29 to 2, indicating a move away from dense textual elements towards more graphical representations.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "Shifted value proposition from 'digital tokens' and 'DeFi' to 'social impact' and 'environmental charities'.",
+      "Professionalized market analysis and fundraising strategy."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:47:04.948Z"
+}

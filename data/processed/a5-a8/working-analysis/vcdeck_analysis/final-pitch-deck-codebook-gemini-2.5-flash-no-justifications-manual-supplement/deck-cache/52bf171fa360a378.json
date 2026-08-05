@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 42417,
+  "deck": {
+    "key": "52bf171fa360a378",
+    "cohort": "3",
+    "team_id": "60",
+    "team_name": "Yakya™ (แยะหยะ) by Smart Environment",
+    "version": "A5",
+    "file_title": "Yakya_2022katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_3_-_week_5/yakya_2022katalyst-w5_1hebcmvoplfvxo51qxzs61vpzlgxlwbi0.pdf",
+    "page_count": "22",
+    "match_confidence": "medium",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Yakya",
+    "version": "A5",
+    "page_count_observed": 22,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1450,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Yakya™ presents an at-source waste management decarbonization platform targeting schools to drive carbon reduction and create carbon credits. The platform addresses the lack of individual-level action in GHG reduction by engaging students and allowing funding for climate-friendly waste practices. It leverages blockchain for transparency and traceability in carbon credit registration. Yakya offers an end-to-end solution including process improvement, data solutions (mobile app, partner dashboard), and logistics, generating higher cash from trash, carbon credit tokens, and ESG reports. The multi-sided market includes supply-side (schools/end-users) benefiting from financial incentives and reputation, and demand-side (recycling manufacturers) benefiting from reduced post-segregation costs. The business model involves charging schools, earning sales margin on collected waste, and taking a fee on carbon credit token exchange, with a focus on private schools in Thailand.",
+    "section_summaries": {
+      "problem": "Public policies don't reach individuals, private sectors struggle to implement deep changes, and people lack motivation/convenience to change behavior, expecting ease from others.",
+      "solution": "Yakya provides an end-to-end waste segregation and decarbonization platform with a process improvement framework, data solution (mobile app, partner dashboard), and operational logistics. It aims to increase cash from trash, generate carbon credit tokens, and foster behavioral change and sustainability skills.",
+      "customer": "The platform serves multi-sided markets: supply-side (schools, students, teachers, janitors) gain cash, rewards, reputation, and financial services; demand-side (recycling material manufacturers) benefit from reduced post-segregation operation costs and carbon footprint. Decision-Making Units (DMUs) and influencers are identified for schools.",
+      "market": "The total available market (TAM) in Thailand for all recyclable trash is B116 Billion, with a serviceable available market (SAM) of B35 Billion for recyclable plastics. The serviceable obtainable market (SOM) is targeted at B350 Million (1% direct market potential). APAC market size is also presented in USD.",
+      "business_model": "Yakya operates a B2B2C model, connecting business consumers (private schools) with recyclers and carbon credit markets (TCNN, TGO Listing). Revenue streams include a per-student fee, sales margin on collected waste, and a fee on carbon credit token exchange.",
+      "traction": "The go-to-market strategy involves geographical mapping, selecting a POC reference site (childhood school), and identifying DMUs. Execution plans include setting up the environment, workshops, developing MVP, managing operations, and working with VVBs to register carbon credits. Short-term impact targets 12 study classes, 60 leaders, and 6,000 students. Milestones include MVP launch, product launch, and market adoption.",
+      "competition": "",
+      "team": "Thitiwat Tanitchodnuntasiri (Todd) is listed with expertise in Business Development, B2B Sales, Partnership, Project Management, Business Analysis, and Process Transformation. Two other team members are listed as \"NOT AVAILABLE\" but with skill sets (Design Thinking, User Research, Information Architecture, User Interface Design, Prototype Testing; Financial Research, Blockchain Research, Software Development, System Architecture, Data Analytics).",
+      "financials_ask": "The revenue model details charges per student (10 THB), sales margin per kg of waste (3 THB), and a 10% fee on carbon credit token exchange. Projected annual revenue is 30 Million Bahts from schools, 86.4 Million Bahts from waste sales, and 742.3 Thousand Bahts from carbon credits. Starting working capital of 100,000 (currency not specified, but likely THB given other numbers) is mentioned for setup and MVP."
+    },
+    "totals": {
+      "data_table_count": 2,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 8,
+      "photo_count": 2,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 7,
+      "infographic_count": 6,
+      "text_box_card_count": 26,
+      "visual_heavy_page_count": 7,
+      "text_heavy_page_count": 15
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous infographics to explain complex concepts like SDGs, value propositions for multi-sided markets, and execution plans. Several diagrams illustrate the business model and operational flows. Screenshots of the mobile app, partner dashboard, and analytical tools provide glimpses into the platform's functionality and underlying data. Market size is presented with a clear chart, and team members are introduced with a photo and skill cards.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Text box card count excludes simple bulleted lists and focuses on distinct, bounded content blocks. Screenshots of tables/infographics were counted as screenshots, not the underlying visual type, unless the underlying visual was also presented directly on the page."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T09:47:16.878Z"
+}

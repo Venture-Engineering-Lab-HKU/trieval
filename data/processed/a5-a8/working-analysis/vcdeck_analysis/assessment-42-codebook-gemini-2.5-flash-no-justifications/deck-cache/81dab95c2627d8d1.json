@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 47952,
+  "deck": {
+    "key": "81dab95c2627d8d1",
+    "cohort": "2",
+    "team_id": "52",
+    "team_name": "nicetynine",
+    "version": "A5",
+    "file_title": "Team nicetynine-cohort 2- A5.pdf",
+    "local_path": "downloads/assignment-list-drive-v1/cohort_2-_a5/team_nicetynine-cohort_2-_a5_18wuljcwnxxgxfoatvb8qu0tatzzsmj4f.pdf",
+    "page_count": "35",
+    "match_confidence": "confirmed_assignment_folder",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "MindDay",
+    "version": "A5",
+    "page_count_observed": 35,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "competition",
+      "team"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 3400,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "MindDay is an application for pre-analyzing mental disorders using voice acoustics as a biomarker, aiming to solve the problem of low reliability in self-mental health check-ups and high dropout rates from clinical treatment. The solution leverages a Deep Learning model (DVAD) for depression detection and a Deep Factorization Machines model for program recommendations. The pitch identifies B2C, B2B, and SaaS customer personas and outlines a multi-tiered pricing model. Market analysis focuses on smartphone-addicted Gen Y+Z in Thailand, projecting a significant potential market. The team comprises data scientists, developers, and domain experts, with a clear business direction and marketing strategy.",
+    "section_summaries": {
+      "problem": "Many people are unaware of their mental health issues due to unreliable online self-assessments (less than 30% accuracy for K6 assessment). A significant number of diagnosed patients (78.5%) drop out of clinical treatment due to perceived high costs, time commitment, and social stigma, leading to worsening conditions.",
+      "solution": "MindDay proposes using \"Voice acoustic\" as a biomarker to pre-analyze mental disorders from speech patterns. It employs a Smart Voice Recognition based on Deep Learning (DVAD model) for depression diagnosis and a Deep Factorization Machines (DFM) model to recommend suitable mental treatment programs.",
+      "customer": "Three personas are identified: Ice (B2C Art Director seeking private self-analysis), Christina (B2B HR in a large enterprise needing to assess new employees' mental state), and Nuttee (SaaS Entrepreneur/YouTuber wanting to integrate mental health solutions into campaigns).",
+      "market": "The potential market in Thailand is focused on 21.316 million Gen Y+Z individuals who are mobile addicts and may suffer from mental issues. The B2C market (SOM) is estimated at 255,792 USD, with larger B2B and B2D (SaaS) opportunities reaching millions of USD.",
+      "business_model": "MindDay offers three pricing models: Personal Mind Coaching (B2C) at 10-1,000 USD/Enrollment, DevKit (SaaS) at 10K USD/100K access for developers, and HR Trainer (B2B) at 1,000 USD/Month for corporate screening and monitoring.",
+      "traction": "The solution's core technology, Smart Voice Recognition based on Deep Learning for Depression Diagnosis, has been validated with a performance validity of 74.22% sensitivity, 72.48% specificity, and 73.36% accuracy on a testing set of 443 minutes of audio.",
+      "competition": "MindDay differentiates itself by being robust to noise and linguistic diversity, pioneering internalizing behavior detection via Thai voice, using only 60 seconds of voice data, and requiring no external device. Competitors include Cerebral, Voicesense, Alexa, Clova, and Nemesysco, with varying F1-Scores and language support.",
+      "team": "The team includes Sukit Suparatpinyo (Team Leader/CEO/Founder, Data Scientist), Kamol Phloyphisut (Project Manager/CFO), Sittichok Hongthong (Project Manager/CTO), and other Flutter Developers, Business Analysts, and UI/UX Designers. Domain experts include psychiatrists and machine learning supervisors.",
+      "financials_ask": ""
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 8,
+      "screenshot_count": 18,
+      "photo_count": 19,
+      "decorative_photo_count": 6,
+      "diagram_flow_count": 5,
+      "infographic_count": 4,
+      "text_box_card_count": 12,
+      "visual_heavy_page_count": 27,
+      "text_heavy_page_count": 8
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous app UI screenshots demonstrating the MindDay application's user flow, from self-diagnosis and program selection to payment and exercise tracking. Key diagrams illustrate the voice acoustic analysis process, the ML recommendation model, and the user journey. Market size is presented through funnel and bar charts, while team members and partners are introduced with headshots and logos. The competition is visualized with an infographic comparing F1-scores and features.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "The 'Contents' page and 'Communication Channels' page were counted as infographics due to their combined use of icons and text for explanatory purposes. The competitor comparison on P23 was also counted as an infographic. Persona cards were counted as text box cards."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-09T18:31:47.406Z"
+}

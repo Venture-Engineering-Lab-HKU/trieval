@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 17421,
+  "pair_key": "f07c3a3182fc32dd",
+  "analysis": {
+    "overall_change_summary": "The A8 deck is slightly longer, increasing from 27 to 30 pages and 3700 to 4000 words. While maintaining the core focus on digital water-heating and energy management for hotels in Thailand, A8 refines the solution by explicitly mentioning AI-driven analytics and predictive maintenance. The market section introduces a Serviceable Obtainable Market (SOM), and the business model details more diversified revenue streams. Crucially, the financial ask shifts from detailed projections and metrics in A5 to a clear funding strategy for Seed and Series A rounds in A8, alongside pursuing grants.",
+    "sections_added": [],
+    "sections_removed": [],
+    "section_change_summaries": {
+      "problem": "A8's problem summary is more concise, removing specific evidence types and adding 'operational inefficiencies' as an outcome.",
+      "solution": "A8 explicitly introduces 'AI for data analysis' and 'predictive maintenance' as key components, refining the solution's advanced capabilities compared to A5's more general 'data analysis' and 'continuous innovation'.",
+      "customer": "A8 refines the customer description by adding 'particularly in tourist hubs' for market segmentation and more explicitly stating customer goals, while removing the mention of 'personas'.",
+      "market": "A8 significantly refines the market by introducing a 'serviceable obtainable market (SOM) of 5,000 hotels in Southern and Bangkok regions', providing a more focused target than A5's general market quantification.",
+      "business_model": "A8 diversifies the revenue blueprint by adding 'hot-water selling' and 'shared cost savings' and emphasizes 'clear ROI and payback periods', moving away from A5's detailed go-to-market strategy elements in the summary.",
+      "traction": "A8 broadens the description of affiliations from 'PAC Corporation' to 'strategic alliances with various organizations' and specifies 'major hotel brands' for customer endorsements.",
+      "competition": "The competition summary remains largely consistent, with only minor rephrasing between A5 and A8.",
+      "team": "A8 provides more specific details on the team's expertise, listing fields like 'innovation management, process engineering, energy technology, IoT, and data science', and mentions 'academic and corporate affiliations' instead of a single corporate affiliation.",
+      "financials_ask": "This section undergoes a major change: A5 detailed specific investment, operational costs, revenue projections, and financial metrics (NPV, IRR, payback period), whereas A8 shifts to outlining a funding strategy with 'Seed Round' and 'Series A round' asks, and mentions pursuing 'grants for green technology', with only general reference to 'financial growth'."
+    },
+    "visual_change_summary": "A8 shows a notable increase in data tables (+3), screenshots (+9), photos (+24), diagrams (+2), and infographics (+3), suggesting a more data-rich and explanatory visual approach. Conversely, decorative photos decreased significantly (-17) and text box cards were reduced (-14), indicating a shift towards more substantive and less decorative visual content. The number of visual-heavy pages remained stable, while text-heavy pages slightly decreased.",
+    "material_change_level": "moderate",
+    "manual_review_flags": [
+      "Significant shift in financial ask from detailed projections to funding rounds.",
+      "Introduction of AI as a key solution component.",
+      "Refinement of market segmentation with the introduction of SOM.",
+      "Substantial changes in visual content composition, favoring data-driven elements over decorative ones."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-06-02T23:48:48.089Z"
+}

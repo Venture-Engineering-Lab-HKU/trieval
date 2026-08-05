@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "gemini-3.5-flash",
+  "duration_ms": 12850,
+  "pair_key": "a7d6ed549ed9140b",
+  "analysis": {
+    "overall_change_summary": "The Myclass.me pitch deck underwent a significant structural and content shift from A5 to A8, transitioning from a 19-page visual-heavy deck of 550 words to a 5-page text-heavy academic homework submission of 1,500 words. The platform's focus narrowed from a broad local events and workshops booking platform to a specialized recommendation and booking platform for adventure and local cultural activities. The target customer base shifted from a diverse set of segments, including retirees and parents, to a specific beachhead market of adventure tourists active in Facebook groups. The business model was updated to include Google Ads and sponsor advertising alongside commissions, while the traction section was completely removed. Additionally, a new financials/ask section was introduced in A8, outlining plans to seek venture capital funding post-release.",
+    "sections_added": [
+      "financials_ask"
+    ],
+    "sections_removed": [
+      "traction"
+    ],
+    "section_change_summaries": {
+      "problem": "Shifted from a general fragmented booking process across multiple communication channels to customers experiencing boredom at home and finding it difficult to search across platforms for outdoor activities fitting specific limitations like time, place, and price.",
+      "solution": "Changed from a unified global platform for booking diverse events and classes to a platform aggregating and recommending activities using a Suggestion Filter system and expert blogs.",
+      "customer": "Shifted from a broad audience (retirees, foreign tourists, students, parents, and handicapped children) to a specific beachhead market of adventure tourists active in Facebook groups.",
+      "market": "Changed from a quantitative market validation (946 Million Baht/year TAM, 5% market share target) to a qualitative description of the growing adventure and activity tourism market in Thailand ('Slow-life tourism') and a list of major competitors.",
+      "business_model": "Shifted from an 18% booking commission and sharing ad revenue with bloggers to a model based on platform booking commissions, Google Advertisements, and sponsor advertising.",
+      "traction": "The detailed marketing and traction plans (local agency partnerships, influencer promoters, and customer loyalty programs) present in A5 were completely removed in A8.",
+      "competition": "Shifted from a quadrant mapping of variety vs. specific activities and large vs. small business to a direct list of major foreign competitors (Klook, Airbnb, Eventpop, Local Alike, TripAdvisor).",
+      "team": "The 8-member team remained the same, but A8 added specific roles/platforms for some members (e.g., iOS, Android, Sales/Marketing, Admin/Tester) and updated the spelling of some names.",
+      "financials_ask": "Added a new section in A8 outlining plans to seek venture capital funding post-release to support advertising and public relations, which was empty in A5."
+    },
+    "visual_change_summary": "The visual presentation shifted dramatically from a highly visual 16-page layout in A5 to a text-heavy 4-page layout in A8. Visual elements were drastically reduced, with photos dropping from 35 to 8, screenshots from 9 to 0, charts/graphs from 3 to 0, and infographics from 3 to 0. The comparison matrix was eliminated, and text box cards were reduced from 12 to 3.",
+    "material_change_level": "major",
+    "manual_review_flags": [
+      "The traction section was completely removed in A8.",
+      "The financials_ask section was newly introduced in A8.",
+      "The platform's core value proposition shifted from general local events/workshops to adventure and cultural activities."
+    ]
+  },
+  "error": "",
+  "analyzed_at": "2026-05-25T14:32:17.767Z"
+}

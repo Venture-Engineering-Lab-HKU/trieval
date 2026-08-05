@@ -1,0 +1,160 @@
+Cohort,ID,Team,A5,A8,Assignment_Team_ID,Assigned_LLM
+1,1,Davoy Tech,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,1,Gemini
+1,2,DC Globe,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,2,Gemini
+1,3,DeepInvest,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,3,DeepSeek
+1,4,Design XP,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,4,Claude
+1,5,Edsy,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,5,DeepSeek
+1,6,Envichain,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,6,Claude
+1,7,Goconnext,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,7,DeepSeek
+1,8,GSF Robotics & AI,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,8,Grok
+1,9,Hangles,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,9,ChatGPT (GPT-5)
+1,10,HIGHSKILL,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,10,DeepSeek
+1,11,JaitaladCoLtd,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,11,Grok
+1,12,Kaspy,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,12,ChatGPT (GPT-5)
+1,13,Keenary,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,13,Claude
+1,14,Lenkila,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,14,DeepSeek
+1,15,LUMOS,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,15,Grok
+1,16,Mammon,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,16,Gemini
+1,17,MarvelousStudio,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,17,Claude
+1,18,Myclass.me,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,18,Claude
+1,19,Nabsolute,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,19,Claude
+1,20,Painted mind,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,20,DeepSeek
+1,21,PlanIT,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,21,ChatGPT (GPT-5)
+1,22,PRIMO,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,22,Claude
+1,23,PUKA,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,23,ChatGPT (GPT-5)
+1,24,Q-Chang,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,24,ChatGPT (GPT-5)
+1,25,SnapPink,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,25,Grok
+1,26,STUDATA,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,26,Grok
+1,27,Studie,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,27,Gemini
+1,28,TheOmelet,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,28,DeepSeek
+1,29,THE WISE EDUCATION,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,29,Gemini
+1,30,Tistek,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,30,ChatGPT (GPT-5)
+1,31,WangDataMarket,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,31,Grok
+1,32,Wellfine Tech,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,32,DeepSeek
+1,33,Whaleness application,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,33,ChatGPT (GPT-5)
+1,34,Yhudee,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,34,Grok
+1,35,YooHoo,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,35,Gemini
+1,36,Lukthamdai,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,36,DeepSeek
+1,37,Nith,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,37,ChatGPT (GPT-5)
+1,38,Thailand Freelance,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,38,Grok
+1,39,TidTor Platform,https://drive.google.com/drive/folders/1pp5Wb27JVXTj6K6UcAmNjEoE9sTYClWF,https://drive.google.com/drive/folders/1QvEk4F19u4GWMNe9eYrd7iTxevLDJIW5,39,ChatGPT (GPT-5)
+2,40,21Lab,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,40,Grok
+2,41,ABBY,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,41,Gemini
+2,42,BA BA BEARS,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,42,ChatGPT (GPT-5)
+2,43,Bidable - AIS Product Team,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,43,Gemini
+2,44,Digital4Peace,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,44,DeepSeek
+2,45,Fika & Sustainabilitie,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,45,Grok
+2,46,Food Busters,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,46,Gemini
+2,47,GIFTINY,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,47,DeepSeek
+2,48,InDistinct,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,48,ChatGPT (GPT-5)
+2,49,Last Words,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,49,DeepSeek
+2,50,LUNAR,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,50,Grok
+2,51,MERGE,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,51,DeepSeek
+2,52,nicetynine,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,52,ChatGPT (GPT-5)
+2,53,Pingkaii,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,53,Grok
+2,54,PuifAI,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,54,Claude
+2,55,Rapiddle,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,55,Grok
+2,56,Room 32,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,56,Gemini
+2,57,SOPet,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,57,Gemini
+2,58,Team Success,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,58,Grok
+2,59,Uprank,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,59,Gemini
+2,60,VRMed,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,60,Grok
+2,61,Wang,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,61,Claude
+2,62,Monoceros,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,62,Gemini
+2,63,Aunjai IoT (อุ่นใจ IoT),https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,63,Claude
+2,64,@WISE2,https://drive.google.com/drive/folders/1EC_RL3KHgZDoCsJ-83spliWMthbH3t46,https://drive.google.com/drive/folders/1JNsepmhXMVXjXVXzsnn7fOW1aiizUaj0,64,Claude
+3,65,Advisable,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,65,Grok
+3,66,BACCOM,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,66,ChatGPT (GPT-5)
+3,67,BeautyBestFriends,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,67,DeepSeek
+3,68,Botio.io,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,68,Grok
+3,69,Cleartoo,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,69,Gemini
+3,70,Decarb,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,70,ChatGPT (GPT-5)
+3,71,Digix,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,71,Gemini
+3,72,Ecolotech,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,72,Claude
+3,73,Energy of Thing,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,73,Grok
+3,74,EVO (M.A.A.S TEC),https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,74,Grok
+3,75,Finddive,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,75,Claude
+3,76,FitSloth,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,76,Grok
+3,77,FlowAccount - Mobile POS,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,77,Claude
+3,78,FoodDee Delivery and Booking,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,78,Gemini
+3,79,Gaorai,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,79,ChatGPT (GPT-5)
+3,80,GoTrekking,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,80,Gemini
+3,81,HealthTAG,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,81,Claude
+3,82,Homie More,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,82,DeepSeek
+3,83,iFaem,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,83,Grok
+3,84,Iflowtech,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,84,DeepSeek
+3,85,Joy Ride Thailand,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,85,Claude
+3,86,Keramos Technology,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,86,DeepSeek
+3,87,LEET CARBON,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,87,Gemini
+3,88,LikeLaw,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,88,Grok
+3,89,LocoPack,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,89,ChatGPT (GPT-5)
+3,90,Mooz,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,90,Gemini
+3,91,Nextate Technology,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,91,Grok
+3,92,Oho Chat,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,92,DeepSeek
+3,93,OLDK,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,93,Claude
+3,94,Pacific 5,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,94,Grok
+3,95,PetPaw,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,95,ChatGPT (GPT-5)
+3,96,ROLLBOX TEAM,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,96,ChatGPT (GPT-5)
+3,97,Songholder,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,97,ChatGPT (GPT-5)
+3,98,SwagOn,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,98,DeepSeek
+3,99,Swoop Buddy,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,99,Claude
+3,100,Talk to PEACH,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,100,ChatGPT (GPT-5)
+3,101,ThaiHand Massage,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,101,Claude
+3,102,The KPI Plus,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,102,Gemini
+3,103,Unizorn,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,103,ChatGPT (GPT-5)
+3,104,Volutist,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,104,Gemini
+3,105,Vulcan Coalition,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,105,ChatGPT (GPT-5)
+3,106,Wolf Spirit,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,106,ChatGPT (GPT-5)
+3,107,Work@,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,107,Claude
+3,108,Yakya™ (แยะหยะ) by Smart Environment,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,108,Claude
+3,109,Young In Heart ,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,109,Claude
+3,110,Athena,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,110,Gemini
+3,111,Avalon,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,111,Grok
+3,112,EV,https://drive.google.com/drive/folders/1e_wHbp_quRtIG_ZFkjuTuXdm-ZX_kNxc,https://drive.google.com/drive/folders/1ymE_z6kHRpEn7yCTY7OKnGTKtmzgdnpT,112,DeepSeek
+4,113,Aden,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,113,Gemini
+4,114,ArokaGO,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,114,ChatGPT (GPT-5)
+4,115,Artmosphere,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,115,Gemini
+4,116,ATELO,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,116,Grok
+4,117,Berry,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,117,ChatGPT (GPT-5)
+4,118,"Bio ink Co.,Ltd.",https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,118,DeepSeek
+4,119,BKK Management Group,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,119,ChatGPT (GPT-5)
+4,120,Blue Oak,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,120,Claude
+4,121,CERT+,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,121,Gemini
+4,122,Eyequila,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,122,DeepSeek
+4,123,Favpo,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,123,ChatGPT (GPT-5)
+4,124,FutureFund,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,124,Claude
+4,125,Fuzik Connex,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,125,DeepSeek
+4,126,GATI Team,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,126,Grok
+4,127,Geerang,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,127,Claude
+4,128,Global R&D,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,128,Grok
+4,129,Greennex,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,129,DeepSeek
+4,130,HEKA (ThaiFit),https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,130,Claude
+4,131,Hospify,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,131,Gemini
+4,132,Jaifull by NEXEP Health Solutions,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,132,Gemini
+4,133,Kaona application,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,133,ChatGPT (GPT-5)
+4,134,Keen Profile,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,134,ChatGPT (GPT-5)
+4,135,Link Together,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,135,DeepSeek
+4,136,Meya,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,136,Claude
+4,137,Modgut,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,137,Claude
+4,138,MorOnline,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,138,Gemini
+4,139,Orderkub,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,139,Gemini
+4,140,OsseoLabs,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,140,Grok
+4,141,PAC MAN,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,141,Claude
+4,142,PairCare,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,142,ChatGPT (GPT-5)
+4,143,Planet C,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,143,Claude
+4,144,Plant Origin,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,144,DeepSeek
+4,145,PolarBear100X,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,145,Grok
+4,146,PreceptorAI,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,146,Gemini
+4,147,Remotion,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,147,Gemini
+4,148,Roller Truck,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,148,DeepSeek
+4,149,S C M Technologies,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,149,Gemini
+4,150,S2S Selected,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,150,DeepSeek
+4,151,SABLE,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,151,Grok
+4,152,SATI,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,152,DeepSeek
+4,153,Sense Info Tech,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,153,ChatGPT (GPT-5)
+4,154,Simply Creation,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,154,DeepSeek
+4,155,SMART SENSE,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,155,Claude
+4,156,Talent Wizard,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,156,DeepSeek
+4,157,Tambaan.co,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,157,DeepSeek
+4,158,UNWRAP,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,158,ChatGPT (GPT-5)
+4,159,Wake Up Waste,https://drive.google.com/drive/folders/17C_j0lVG2NSY4SnUGwmO6QnkE6nMzoSS,https://drive.google.com/drive/folders/1YuqlHNLuF8vl-l6LXB3JoCHxcYzeD_7K,159,Claude

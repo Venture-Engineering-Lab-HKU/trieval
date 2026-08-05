@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 39711,
+  "deck": {
+    "key": "2c64edbf7e8b780c",
+    "cohort": "4",
+    "team_id": "17",
+    "team_name": "Geerang",
+    "version": "A5",
+    "file_title": "1- Geerang Pitch Deck Sasin.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_4_-_week_5/1-_geerang_pitch_deck_sasin_1ocicfxsacaasq_xoy4tdjnqztor1ldnp.pdf",
+    "page_count": "13",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Geerang",
+    "version": "A5",
+    "page_count_observed": 13,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 900,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Geerang presents a comprehensive HR management ecosystem designed to address common pain points in management, people, and processes, including issues like insufficient knowledge and missed opportunities. Their solution offers a pipeline for human resource development, covering recruitment, management, evaluation, and training, with a focus on improving asset management and business performance. The ecosystem integrates various HR functions like HRM, HRD, and Payroll support, leveraging technology for efficiency and accuracy. Geerang targets companies with under 1,000 employees and medium HR skill, projecting significant primary profit growth over the next few years. The deck also showcases a portfolio of clients and introduces a team with extensive experience in project management and development.",
+    "section_summaries": {
+      "problem": "The problem section highlights \"PAIN\" points in organizations, categorized into \"Management, People, Process\" and \"MISS, Insufficient Knowledge, ETC.\", suggesting inefficiencies and gaps in current HR practices.",
+      "solution": "Geerang offers a multi-faceted solution including a \"Main pipeline for improve Human to successor program\" (Recruit, Management, Evaluate, Train), a \"Geerang Ecosystem\" integrating various HR and business functions (Fintech, Human Tech, SCM & VCM, GeeJob, GeePlaza, etc.), and dedicated \"Support HRM\", \"Support HRD\", and \"Support Payroll\" systems with features like real-time tracking, paperless operations, and performance measurement.",
+      "customer": "The customer section defines \"Persona\" as Human Resource Officers (25-40 yr, male/female, social media lover) and outlines \"Beachhead\" companies as those with below 1,000 employees, medium HR skill, in industrial and commercial office sectors.",
+      "market": "The market segment is defined by the \"Beachhead\" and \"Persona\" descriptions, focusing on companies under 1,000 employees and HR professionals within specific age and interest groups, reachable through HR community groups, seminars, and online platforms.",
+      "business_model": "The business model is implied through the \"Geerang Ecosystem\" and \"Partnership\" slides, suggesting a platform-based approach integrating various services (TeleMED, Insurance, Leisure, Shopping) and catering to different stakeholders (Ruler or HR, Employee, Legal or Gov., Global) through engagement, content, personal rights, and enforcement.",
+      "traction": "Traction is demonstrated through a \"Portfolio\" slide showcasing logos of 15 diverse companies, including well-known brands like Ford, BMW, Yamaha, Suzuki, 7-Eleven, and Cafe Amazon, indicating successful client acquisition.",
+      "competition": "",
+      "team": "The team consists of three individuals: one with \"25 Year Experience Management 35 MUSD Project\", another with \"30 years Experienced Top management 10years Hand Over 200M.USD Annually\", and a third with \"25 years Experienced Develop Project with top 3 thai company\".",
+      "financials_ask": "The \"FINANCIAL PROJECTION\" slide provides estimated sales units, sale price, cost per unit, income, and primary profit for 2024, 2025, and 2026, showing projected growth in income from 900,000 US to 1,500,000 US and primary profit from 815,000 US to 1,390,000 US, with a first investment of 280,000 US mentioned. No explicit ask is stated."
+    },
+    "totals": {
+      "data_table_count": 1,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 1,
+      "screenshot_count": 5,
+      "photo_count": 25,
+      "decorative_photo_count": 2,
+      "diagram_flow_count": 2,
+      "infographic_count": 4,
+      "text_box_card_count": 23,
+      "visual_heavy_page_count": 13,
+      "text_heavy_page_count": 0
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring multiple infographics to explain complex systems like the \"PAIN\" points, the HR ecosystem, and the various support modules (HRM, HRD, Payroll). Several app screenshots demonstrate the user interface and functionality of Geerang's solutions. A pie chart illustrates market segmentation, and a data table presents financial projections. The \"Portfolio\" slide prominently displays 15 client logos, providing strong visual evidence of traction, while team photos introduce the key personnel.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Logos on the title page and within ecosystem/support pages are counted as photos. The numbered lists with icons and descriptive text for HRM, HRD, and Payroll support are classified as infographics. All pages are considered visual-heavy due to the prevalence of diagrams, infographics, screenshots, charts, or large images/logos."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T08:16:58.935Z"
+}

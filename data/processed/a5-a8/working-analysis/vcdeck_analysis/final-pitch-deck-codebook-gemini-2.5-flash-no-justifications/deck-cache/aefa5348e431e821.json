@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 31895,
+  "deck": {
+    "key": "aefa5348e431e821",
+    "cohort": "1",
+    "team_id": "18",
+    "team_name": "Kaspy",
+    "version": "A5",
+    "file_title": "Kaspy_2021katalyst-w5.pdf",
+    "local_path": "downloads/pitch-decks-drive-v1/cohort_1_-_week_5/kaspy_2021katalyst-w5_1rlzbzdfmyzt9onvcer3lguiqnosccpls.pdf",
+    "page_count": "20",
+    "match_confidence": "high",
+    "validation_status": "valid_pdf"
+  },
+  "analysis": {
+    "detected_startup_name": "Kaspy",
+    "version": "A5",
+    "page_count_observed": 20,
+    "pitch_sections_present": [
+      "problem",
+      "solution",
+      "customer",
+      "market",
+      "business_model",
+      "traction",
+      "team",
+      "financials_ask"
+    ],
+    "text_extraction": {
+      "overall_readability": "high",
+      "estimated_total_words": 1800,
+      "ocr_risk": "short factual note"
+    },
+    "deck_text_summary": "Kaspy Katalyst aims to solve problems for both buyers and sellers in the agricultural market. Buyers face limited choices and health concerns, while sellers struggle with supply, logistics, and knowledge gaps. Kaspy offers a solution through curated, certified, and same-day shipping options for buyers, and tools for content promotion, sales, and market insights for sellers. The platform launched its beta in April 2021 and shows growing user traction. Kaspy targets a significant market in Thailand, projecting substantial user growth and revenue, supported by a strong founding team and numerous community, learning, marketing, technology, and shipping partners.",
+    "section_summaries": {
+      "problem": "Buyers face limited choices, health consciousness, and difficulties with grocery shopping during COVID-19. Sellers struggle with fluctuating supply and demand, logistical issues, and a lack of knowledge.",
+      "solution": "Kaspy provides buyers with high-quality products within a day through 'Kaspy Select' (curated), 'Kaspy Certified' (verified organic/halal), and 'Kaspy Now' (same-day shipping). For sellers, Kaspy offers tools to promote content, join promotions, and access a dashboard with market insights and sales data.",
+      "customer": "The primary target customer, P' Nui, is health-conscious, seeks fresh, quality produce for her loved ones, and wants to support local farmers, especially for organic options, without the hassle of traditional grocery shopping.",
+      "market": "The total addressable market is THB 1.98B. Online grocery sales in Thailand are 5% and projected to reach 10% by 2025. The market includes 18.2M households, with a focus on 19,250 beachhead households spending 3,000 baht per month.",
+      "business_model": "Kaspy's sales strategy targets a 15% gross profit margin, aiming for 104 million THB. They employ a multi-channel approach to reach customers via app, website, social media, email, customer service, and a 'Butler' service.",
+      "traction": "Kaspy launched its beta on April 7th, 2021. User traction shows growth from Q2-01 to Q3-01, with active users increasing from 2,840 to 3,746.",
+      "competition": "",
+      "team": "The founding team consists of Rangsi Thuwirat (CEO), Wuttichai Chevasutho (COO), and Peerapong Sutinrerk (CTO), bringing expertise in visual communication, advertising/branding, and software development, respectively.",
+      "financials_ask": "Kaspy projects significant business growth over the next three years, with active users increasing from 750 in 2021 to 112,500 in 2024."
+    },
+    "totals": {
+      "data_table_count": 0,
+      "comparison_matrix_count": 0,
+      "chart_graph_count": 4,
+      "screenshot_count": 14,
+      "photo_count": 31,
+      "decorative_photo_count": 0,
+      "diagram_flow_count": 2,
+      "infographic_count": 1,
+      "text_box_card_count": 39,
+      "visual_heavy_page_count": 18,
+      "text_heavy_page_count": 2
+    },
+    "visual_evidence_summary": "The deck is visually rich, featuring numerous product and app screenshots demonstrating the platform's functionality for both buyers and sellers. Key visuals include a market size infographic, a customer persona card, and charts illustrating user traction and projected business growth. The team and partner sections are supported by headshots and logos, providing strong visual evidence of the network supporting Kaspy.",
+    "confidence": "high",
+    "manual_review_flags": [],
+    "counting_notes": "Small line graphs in the seller dashboard were counted as charts. UI elements showing shipping options were considered part of the app screenshots."
+  },
+  "error": "",
+  "analyzed_at": "2026-06-03T07:56:06.221Z"
+}
