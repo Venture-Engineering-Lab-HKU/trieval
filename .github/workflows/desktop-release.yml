@@ -10,16 +10,8 @@ permissions:
 
 jobs:
   macos:
-    name: macOS ${{ matrix.arch }}
+    name: macOS Apple Silicon
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: Apple Silicon
-            target: aarch64-apple-darwin
-          - arch: Intel
-            target: x86_64-apple-darwin
 
     steps:
       - name: Check out repository
@@ -39,7 +31,7 @@ jobs:
       - name: Install Rust target
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: aarch64-apple-darwin
 
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
@@ -53,11 +45,11 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Trieval Desktop v__VERSION__
           releaseBody: |
-            Download the DMG matching your Mac: Apple Silicon for M-series Macs, or Intel for older Macs.
+            Download this DMG for Apple Silicon Macs with an M-series processor.
 
             This public build contains no embedded API credentials. macOS may warn that the app is from an unidentified developer until Apple signing and notarization are configured.
           releaseDraft: false
           prerelease: false
           uploadUpdaterJson: false
           releaseAssetNamePattern: Trieval-Desktop_[version]_[arch].[ext]
-          args: --bundles dmg --target ${{ matrix.target }}
+          args: --bundles dmg --target aarch64-apple-darwin

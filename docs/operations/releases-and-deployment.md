@@ -20,8 +20,8 @@ make release-desktop
 
 That command refuses a dirty worktree, validates all three version declarations,
 creates an annotated `desktop-v<version>` tag, and pushes only that tag. The
-`desktop-release.yml` workflow then builds Apple Silicon and Intel DMGs and
-publishes them to GitHub Releases. Ordinary release builds never include
+`desktop-release.yml` workflow then builds an Apple Silicon DMG and publishes it
+to GitHub Releases. Ordinary release builds never include
 `TriEval.shared.env` or any other private credential.
 
 For a local macOS package without creating a release:
