@@ -31,6 +31,32 @@ pnpm research:validate-inventory
 The HTML package is produced from the canonical artifact rather than authored
 independently.
 
+## Publish to the admin experiment library
+
+The repository remains the scientific source of truth. Migration
+`infra/supabase/migrations/48_create_research_catalog.sql` creates the read-only
+research projection and private `research-artifacts` bucket used by the web app.
+
+Preview the publication mapping without database access:
+
+```bash
+pnpm research:publish:dry-run
+```
+
+After applying migration 48 and configuring `NEXT_PUBLIC_SUPABASE_URL` plus
+`SUPABASE_SERVICE_ROLE_KEY` in `apps/web/.env.local`, publish metadata only or
+the complete approved artifact set:
+
+```bash
+pnpm research:publish --metadata-only
+pnpm research:publish
+```
+
+Raw lifecycle files are indexed for provenance but are not uploaded by default.
+An operator must set `TRIEVAL_RESEARCH_UPLOAD_RAW=1` deliberately to include
+them. Every publication records the Git commit, catalog/inventory checksums, and
+reconciled experiment, run, artifact, and link counts.
+
 ## Study map
 
 | Study | What it contains | Current evidence status |

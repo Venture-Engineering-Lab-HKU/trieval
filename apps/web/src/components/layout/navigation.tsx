@@ -26,6 +26,7 @@ const superAdminNavItems: readonly NavItem[] = [
   { href: '/admin/judges', label: 'Judges', group: 'admin' },
   { href: '/admin/human-assignments', label: 'Human Review', group: 'admin' },
   { href: '/admin/analytics', label: 'Analytics', group: 'admin' },
+  { href: '/admin/experiments', label: 'Experiments', group: 'admin' },
   { href: '/admin/quality-lab', label: 'Quality Lab', group: 'admin' },
   { href: '/admin/gemini-pdf-lab', label: 'Gemini Lab', group: 'admin' },
   { href: '/admin/settings/evaluation', label: 'Settings', group: 'admin' },

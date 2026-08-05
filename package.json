@@ -16,6 +16,8 @@
     "research:validate": "node tooling/build-research-catalog.mjs --check",
     "research:build-inventory": "node tooling/build-artifact-inventory.mjs",
     "research:validate-inventory": "node tooling/build-artifact-inventory.mjs --check",
+    "research:publish": "node --env-file-if-exists=apps/web/.env.local tooling/publish-research-catalog.mjs",
+    "research:publish:dry-run": "node tooling/publish-research-catalog.mjs --dry-run",
     "research:model-reliability": "pnpm --dir apps/web run trieval:analyze-full",
     "research:a5-a8:plan": "pnpm --dir apps/web run cohort:a5-a8",
     "research:architecture": "pnpm --dir apps/web run validate:evaluation-architecture"

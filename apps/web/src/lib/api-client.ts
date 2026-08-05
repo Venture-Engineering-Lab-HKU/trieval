@@ -10,6 +10,7 @@ const RESPONSE_CACHE_TTL_MS = 10_000
 const RESPONSE_CACHE_MAX_ENTRIES = 80
 const CACHEABLE_API_PREFIXES = [
   '/api/admin/analytics',
+  '/api/admin/experiments',
   '/api/cohorts',
   '/api/decks',
   '/api/human-assignment-requests',
