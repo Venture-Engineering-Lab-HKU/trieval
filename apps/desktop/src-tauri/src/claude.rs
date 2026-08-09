@@ -18,6 +18,10 @@ use crate::{
 };
 
 const EVALUATION_TIMEOUT: Duration = Duration::from_secs(300);
+// CC Switch writes the active compatible provider into Claude Code's user
+// configuration. Load that scope while keeping project/local instructions out
+// of the isolated TriEval task workspace.
+const CLAUDE_SETTING_SOURCES: &str = "user";
 
 #[derive(Clone, Debug)]
 pub struct ClaudeAccountStatus {
@@ -56,7 +60,7 @@ fn verify_account_with_executable(
             "--mcp-config",
             "{\"mcpServers\":{}}",
             "--setting-sources",
-            "",
+            CLAUDE_SETTING_SOURCES,
         ]);
         if let Some(model) = requested_model {
             command.args(["--model", model]);
@@ -130,8 +134,8 @@ fn verify_account_with_executable(
     {
         return Err("Claude Code did not confirm the connection.".to_string());
     }
-    let authentication_category =
-        configured_authentication().or_else(|| Some("Claude Code account".to_string()));
+    let authentication_category = configured_authentication()
+        .or_else(|| Some("Claude Code user configuration".to_string()));
     let model = envelope
         .get("model")
         .and_then(Value::as_str)
@@ -196,11 +200,6 @@ pub fn begin_login(app_data_dir: &Path) -> Result<(), String> {
 pub fn evaluate_task(task: &EvaluationTaskPackage) -> Result<StoredEvaluation, String> {
     let executable = locate_executable()
         .ok_or_else(|| "Claude Code is not installed on this Mac.".to_string())?;
-    if configured_authentication().is_none() {
-        return Err(
-            "Claude Code is signed out. Open Connections and connect Claude Code.".to_string(),
-        );
-    }
 
     let (document_text, was_truncated) = codex::extract_pdf_text(Path::new(&task.document_path))?;
     let workspace = PathBuf::from(codex::create_task_workspace(task)?);
@@ -249,7 +248,7 @@ pub fn evaluate_task(task: &EvaluationTaskPackage) -> Result<StoredEvaluation, S
         "--mcp-config",
         "{\"mcpServers\":{}}",
         "--setting-sources",
-        "",
+        CLAUDE_SETTING_SOURCES,
     ]);
     if let Some(model) = task.model.as_deref() {
         command.args(["--model", model]);
@@ -519,16 +518,24 @@ if [ "$input" != "Reply with exactly TRIEVAL_CONNECTED." ]; then
   exit 64
 fi
 selected_model=""
+setting_sources=""
 while [ "$#" -gt 0 ]; do
   if [ "$1" = "--model" ]; then
     shift
     selected_model="$1"
+  elif [ "$1" = "--setting-sources" ]; then
+    shift
+    setting_sources="$1"
   fi
   shift
 done
 if [ "$selected_model" != "sonnet" ]; then
   echo "selected model was not supplied" >&2
   exit 65
+fi
+if [ "$setting_sources" != "user" ]; then
+  echo "user Claude settings were not enabled" >&2
+  exit 66
 fi
 printf '%s\n' '{"is_error":false,"result":"TRIEVAL_CONNECTED","model":"fake-claude"}'
 "#,

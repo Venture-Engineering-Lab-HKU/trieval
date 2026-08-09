@@ -117,8 +117,9 @@ files, or use a command line. The values are never returned to the interface, lo
 SQLite.
 
 Connections contains only the user-selectable evaluation engines: Codex and Claude Code. Codex
-opens provider-owned ChatGPT browser sign-in. Claude Code opens its own sign-in experience and keeps
-its credentials in provider-owned storage. Scout and Opik start automatically from the packaged
+opens provider-owned ChatGPT browser sign-in. Claude Code uses the user-level Claude Code
+configuration, so a compatible provider selected through CC Switch is used by TriEval; official
+Claude sign-in remains provider-owned. Scout and Opik start automatically from the packaged
 internal configuration and do not appear as connections.
 
 Scout conversations are temporary workspace memory. Closing and reopening the Scout drawer keeps the

@@ -635,8 +635,9 @@ function ConnectionsView({
             <StatusBadge status={claude?.status ?? "not-checked"} />
           </div>
           <p>
-            Open Claude Code&apos;s own sign-in, choose your Claude subscription or Anthropic
-            account, and return here when it is complete.
+            TriEval uses Claude Code&apos;s user configuration, including the active compatible
+            provider selected in CC Switch. For the official Claude account, open Claude Code&apos;s
+            own sign-in and return here when it is complete.
           </p>
           <ProviderModelSetting
             provider="Claude"
