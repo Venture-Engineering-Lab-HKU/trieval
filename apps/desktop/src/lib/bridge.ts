@@ -229,6 +229,14 @@ export async function beginClaudeLogin(): Promise<DashboardSnapshot> {
   return invoke<DashboardSnapshot>("begin_claude_login");
 }
 
+export async function setConnectionModel(
+  provider: "Codex" | "Claude",
+  model: string | null,
+): Promise<DashboardSnapshot> {
+  if (!isTauriRuntime()) requireNative();
+  return invoke<DashboardSnapshot>("set_connection_model", { provider, model });
+}
+
 export async function exportExperiment(
   experimentId: string,
   format: ExportFormat,

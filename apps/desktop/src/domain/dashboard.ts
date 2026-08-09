@@ -289,6 +289,8 @@ export type ConnectionSummary = {
   accountLabel: string | null;
   lastCheckedAt: string | null;
   model: string | null;
+  resolvedModel: string | null;
+  availableModels: string[];
 };
 
 export type RunnerSummary = {

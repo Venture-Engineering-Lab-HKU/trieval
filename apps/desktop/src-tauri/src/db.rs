@@ -427,6 +427,7 @@ impl AppState {
 
     pub fn create_experiment(&self, input: &CreateExperimentInput) -> Result<String, String> {
         validate_create_input(input)?;
+        let engine_model = self.connection_model_for_experiment(&input.execution_engine)?;
 
         let name = input.name.trim();
         let inspection = documents::inspect_document_selections(&input.documents)?;
@@ -522,7 +523,8 @@ impl AppState {
                         failed_tasks, created_at, updated_at, profile_snapshot_json,
                         selected_dimension_ids_json, selected_judge_ids_json, repetitions,
                         requested_output_fields_json, custom_output_instruction, concurrency,
-                        document_representation, protocol_kind, protocol_manifest_json
+                        document_representation, protocol_kind, protocol_manifest_json,
+                        engine_model
                     )
                     VALUES (
                         ?1, ?2, ?3, 'queued', ?4, ?5, ?6, ?7, 0, ?8, 0, 0,
@@ -530,7 +532,7 @@ impl AppState {
                         CASE
                             WHEN ?4 = 'Claude' THEN 'local-pdf-plus-extracted-text'
                             ELSE 'ordered-rendered-pages-plus-extracted-text'
-                        END, ?17, ?18
+                        END, ?17, ?18, ?19
                     )
                     "#,
                     params![
@@ -552,6 +554,7 @@ impl AppState {
                         input.concurrency,
                         input.protocol_kind,
                         protocol_manifest_json,
+                        engine_model,
                     ],
                 )
                 .map_err(|error| format!("Could not create the experiment: {error}"))?;
@@ -867,7 +870,8 @@ impl AppState {
                     e.profile_snapshot_json, e.requested_output_fields_json,
                     e.custom_output_instruction, e.execution_engine,
                     t.task_kind, e.protocol_kind, t.pair_id, t.blind_slot,
-                    t.secondary_document_id, d2.display_name, d2.local_cache_path
+                    t.secondary_document_id, d2.display_name, d2.local_cache_path,
+                    e.engine_model
                 FROM evaluation_tasks t
                 JOIN experiment_documents d ON d.document_id = t.document_id
                 JOIN experiments e ON e.experiment_id = t.experiment_id
@@ -905,6 +909,7 @@ impl AppState {
                         row.get::<_, Option<String>>(15)?,
                         row.get::<_, Option<String>>(16)?,
                         row.get::<_, Option<String>>(17)?,
+                        row.get::<_, Option<String>>(18)?,
                     ))
                 },
             )
@@ -930,6 +935,7 @@ impl AppState {
             secondary_document_id,
             secondary_document_name,
             secondary_document_path,
+            model,
         )) = row
         else {
             return Ok(None);
@@ -986,6 +992,7 @@ impl AppState {
             task_id,
             experiment_id: experiment_id.to_string(),
             execution_engine,
+            model,
             document_id,
             document_name,
             document_path,
@@ -1375,28 +1382,17 @@ impl AppState {
         status: &str,
         authentication_category: Option<&str>,
         account_label: Option<&str>,
-        model: Option<&str>,
+        resolved_model: Option<&str>,
+        available_models: Option<&[String]>,
     ) -> Result<(), String> {
-        let metadata = serde_json::to_string(&json!({ "model": model }))
-            .map_err(|error| format!("Could not prepare connection metadata: {error}"))?;
-        self.lock_connection()?
-            .execute(
-                r#"
-                UPDATE connection_metadata
-                SET status = ?1, authentication_category = ?2, account_label = ?3,
-                    last_checked_at = ?4, metadata_json = ?5
-                WHERE provider = 'Codex'
-                "#,
-                params![
-                    status,
-                    authentication_category,
-                    account_label,
-                    Utc::now().to_rfc3339(),
-                    metadata
-                ],
-            )
-            .map_err(|error| format!("Could not save Codex connection state: {error}"))?;
-        Ok(())
+        self.update_connection_state(
+            "Codex",
+            status,
+            authentication_category,
+            account_label,
+            resolved_model,
+            available_models,
+        )
     }
 
     pub fn update_claude_connection(
@@ -1404,27 +1400,118 @@ impl AppState {
         status: &str,
         authentication_category: Option<&str>,
         account_label: Option<&str>,
-        model: Option<&str>,
+        resolved_model: Option<&str>,
     ) -> Result<(), String> {
-        let metadata = serde_json::to_string(&json!({ "model": model }))
+        self.update_connection_state(
+            "Claude",
+            status,
+            authentication_category,
+            account_label,
+            resolved_model,
+            None,
+        )
+    }
+
+    pub fn selected_connection_model(&self, provider: &str) -> Result<Option<String>, String> {
+        let connection = self.lock_connection()?;
+        let metadata = read_connection_metadata(&connection, provider)?;
+        Ok(selected_model_from_metadata(provider, &metadata))
+    }
+
+    pub fn set_connection_model(&self, provider: &str, model: Option<&str>) -> Result<(), String> {
+        validate_connection_provider(provider)?;
+        let selected_model = normalize_connection_model(provider, model)?;
+        let connection = self.lock_connection()?;
+        let mut metadata = read_connection_metadata(&connection, provider)?;
+        set_json_field(
+            &mut metadata,
+            "selectedModel",
+            selected_model
+                .as_deref()
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+        );
+        set_json_field(
+            &mut metadata,
+            "model",
+            selected_model
+                .as_deref()
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+        );
+        set_json_field(&mut metadata, "resolvedModel", Value::Null);
+        let metadata_json = serde_json::to_string(&metadata)
+            .map_err(|error| format!("Could not prepare the model setting: {error}"))?;
+        connection
+            .execute(
+                r#"
+                UPDATE connection_metadata
+                SET status = 'not-checked', last_checked_at = NULL, metadata_json = ?1
+                WHERE provider = ?2
+                "#,
+                params![metadata_json, provider],
+            )
+            .map_err(|error| format!("Could not save the {provider} model setting: {error}"))?;
+        Ok(())
+    }
+
+    fn connection_model_for_experiment(&self, provider: &str) -> Result<Option<String>, String> {
+        let connection = self.lock_connection()?;
+        let metadata = read_connection_metadata(&connection, provider)?;
+        Ok(json_string_field(&metadata, "resolvedModel")
+            .or_else(|| selected_model_from_metadata(provider, &metadata)))
+    }
+
+    fn update_connection_state(
+        &self,
+        provider: &str,
+        status: &str,
+        authentication_category: Option<&str>,
+        account_label: Option<&str>,
+        resolved_model: Option<&str>,
+        available_models: Option<&[String]>,
+    ) -> Result<(), String> {
+        validate_connection_provider(provider)?;
+        let connection = self.lock_connection()?;
+        let mut metadata = read_connection_metadata(&connection, provider)?;
+        if !metadata
+            .as_object()
+            .is_some_and(|object| object.contains_key("selectedModel"))
+        {
+            let selected = selected_model_from_metadata(provider, &metadata);
+            set_json_field(
+                &mut metadata,
+                "selectedModel",
+                selected.as_deref().map(Value::from).unwrap_or(Value::Null),
+            );
+        }
+        if let Some(model) = resolved_model {
+            set_json_field(&mut metadata, "resolvedModel", Value::from(model));
+            set_json_field(&mut metadata, "model", Value::from(model));
+        }
+        if let Some(models) = available_models {
+            set_json_field(&mut metadata, "availableModels", json!(models));
+        }
+        let metadata_json = serde_json::to_string(&metadata)
             .map_err(|error| format!("Could not prepare connection metadata: {error}"))?;
-        self.lock_connection()?
+        connection
             .execute(
                 r#"
                 UPDATE connection_metadata
                 SET status = ?1, authentication_category = ?2, account_label = ?3,
                     last_checked_at = ?4, metadata_json = ?5
-                WHERE provider = 'Claude'
+                WHERE provider = ?6
                 "#,
                 params![
                     status,
                     authentication_category,
                     account_label,
                     Utc::now().to_rfc3339(),
-                    metadata
+                    metadata_json,
+                    provider,
                 ],
             )
-            .map_err(|error| format!("Could not save Claude connection state: {error}"))?;
+            .map_err(|error| format!("Could not save {provider} connection state: {error}"))?;
         Ok(())
     }
 
@@ -1432,6 +1519,83 @@ impl AppState {
         self.connection
             .lock()
             .map_err(|_| "The local database is busy.".to_string())
+    }
+}
+
+fn validate_connection_provider(provider: &str) -> Result<(), String> {
+    if matches!(provider, "Codex" | "Claude") {
+        Ok(())
+    } else {
+        Err("Choose Codex or Claude Code before changing the model.".to_string())
+    }
+}
+
+fn normalize_connection_model(
+    provider: &str,
+    model: Option<&str>,
+) -> Result<Option<String>, String> {
+    let model = model.map(str::trim).filter(|value| !value.is_empty());
+    if provider == "Codex" && model.is_none() {
+        return Err("Choose a Codex model.".to_string());
+    }
+    if let Some(model) = model {
+        if model.len() > 120
+            || !model.chars().all(|character| {
+                character.is_ascii_alphanumeric()
+                    || matches!(character, '-' | '_' | '.' | ':' | '/')
+            })
+        {
+            return Err(
+                "Model names may contain only letters, numbers, hyphens, underscores, dots, colons, and slashes."
+                    .to_string(),
+            );
+        }
+        return Ok(Some(model.to_string()));
+    }
+    Ok(None)
+}
+
+fn read_connection_metadata(connection: &Connection, provider: &str) -> Result<Value, String> {
+    validate_connection_provider(provider)?;
+    let metadata: String = connection
+        .query_row(
+            "SELECT metadata_json FROM connection_metadata WHERE provider = ?1",
+            params![provider],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|error| format!("Could not read {provider} model settings: {error}"))?
+        .ok_or_else(|| format!("The {provider} connection could not be found."))?;
+    serde_json::from_str(&metadata)
+        .ok()
+        .filter(Value::is_object)
+        .ok_or_else(|| format!("The saved {provider} model settings are invalid."))
+}
+
+fn json_string_field(metadata: &Value, field: &str) -> Option<String> {
+    metadata
+        .get(field)
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_string)
+}
+
+fn selected_model_from_metadata(provider: &str, metadata: &Value) -> Option<String> {
+    if metadata
+        .as_object()
+        .is_some_and(|object| object.contains_key("selectedModel"))
+    {
+        return json_string_field(metadata, "selectedModel");
+    }
+    let legacy = json_string_field(metadata, "model")
+        .filter(|model| model != "Claude Code default" && model != "Checked after sign-in");
+    legacy.or_else(|| (provider == "Codex").then(|| crate::codex::DEFAULT_MODEL.to_string()))
+}
+
+fn set_json_field(metadata: &mut Value, field: &str, value: Value) {
+    if let Some(object) = metadata.as_object_mut() {
+        object.insert(field.to_string(), value);
     }
 }
 
@@ -2076,23 +2240,42 @@ fn query_connections(connection: &Connection) -> Result<Vec<ConnectionSummary>, 
         .map_err(|error| format!("Could not read connections: {error}"))?;
     let rows = statement
         .query_map([], |row| {
-            let metadata: String = row.get(6)?;
-            let model = serde_json::from_str::<Value>(&metadata)
+            let provider: String = row.get(1)?;
+            let metadata_json: String = row.get(6)?;
+            let metadata = serde_json::from_str::<Value>(&metadata_json)
                 .ok()
-                .and_then(|value| {
-                    value
-                        .get("model")
-                        .and_then(Value::as_str)
+                .filter(Value::is_object)
+                .unwrap_or_else(|| json!({}));
+            let model = selected_model_from_metadata(&provider, &metadata);
+            let resolved_model = if metadata
+                .as_object()
+                .is_some_and(|object| object.contains_key("resolvedModel"))
+            {
+                json_string_field(&metadata, "resolvedModel")
+            } else {
+                json_string_field(&metadata, "model")
+            };
+            let available_models = metadata
+                .get("availableModels")
+                .and_then(Value::as_array)
+                .map(|models| {
+                    models
+                        .iter()
+                        .filter_map(Value::as_str)
                         .map(str::to_string)
-                });
+                        .collect()
+                })
+                .unwrap_or_default();
             Ok(ConnectionSummary {
                 connection_id: row.get(0)?,
-                provider: row.get(1)?,
+                provider,
                 status: row.get(2)?,
                 authentication_category: row.get(3)?,
                 account_label: row.get(4)?,
                 last_checked_at: row.get(5)?,
                 model,
+                resolved_model,
+                available_models,
             })
         })
         .map_err(|error| format!("Could not map connections: {error}"))?;
@@ -2260,6 +2443,95 @@ mod tests {
             concurrency: 1,
             protocol_kind: "standard".to_string(),
         }
+    }
+
+    #[test]
+    fn saves_editable_provider_model_defaults() {
+        let directory = temporary_database_directory();
+        fs::create_dir_all(&directory).expect("temporary database directory should exist");
+        let state = initialize_database(&directory).expect("database should initialize");
+
+        state
+            .set_connection_model("Codex", Some("gpt-custom"))
+            .expect("a Codex model should be saved");
+        state
+            .set_connection_model("Claude", Some("sonnet"))
+            .expect("a Claude alias should be saved");
+        state
+            .update_codex_connection(
+                "ready",
+                Some("ChatGPT account"),
+                Some("test@example.com"),
+                Some("gpt-custom"),
+                Some(&["gpt-custom".to_string(), "gpt-other".to_string()]),
+            )
+            .expect("the Codex model should be verified");
+        state
+            .update_claude_connection(
+                "ready",
+                Some("Claude subscription"),
+                Some("Connection verified"),
+                Some("claude-sonnet-test"),
+            )
+            .expect("the Claude model should be verified");
+
+        let snapshot = state.snapshot().expect("connections should be readable");
+        let codex = snapshot
+            .connections
+            .iter()
+            .find(|connection| connection.provider == "Codex")
+            .expect("Codex should be present");
+        assert_eq!(codex.model.as_deref(), Some("gpt-custom"));
+        assert_eq!(codex.resolved_model.as_deref(), Some("gpt-custom"));
+        assert_eq!(codex.available_models, ["gpt-custom", "gpt-other"]);
+        let claude = snapshot
+            .connections
+            .iter()
+            .find(|connection| connection.provider == "Claude")
+            .expect("Claude should be present");
+        assert_eq!(claude.model.as_deref(), Some("sonnet"));
+        assert_eq!(claude.resolved_model.as_deref(), Some("claude-sonnet-test"));
+
+        state
+            .set_connection_model("Claude", None)
+            .expect("Claude should allow its provider default");
+        assert_eq!(
+            state
+                .selected_connection_model("Claude")
+                .expect("the Claude selection should be readable"),
+            None
+        );
+        assert!(state.set_connection_model("Codex", None).is_err());
+        let _ = fs::remove_dir_all(directory);
+    }
+
+    #[test]
+    fn snapshots_the_selected_model_before_tasks_are_queued() {
+        let directory = temporary_database_directory();
+        fs::create_dir_all(&directory).expect("temporary database directory should exist");
+        let pdf_path = directory.join("source.pdf");
+        crate::documents::write_test_pdf(&pdf_path, "Source");
+        let state = initialize_database(&directory).expect("database should initialize");
+        state
+            .set_connection_model("Codex", Some("gpt-first"))
+            .expect("the first model should be saved");
+
+        let experiment_id = state
+            .create_experiment(&input_for(&pdf_path))
+            .expect("the experiment should be created");
+        state
+            .set_connection_model("Codex", Some("gpt-second"))
+            .expect("the later default should be saved");
+        state
+            .set_experiment_status(&experiment_id, "running")
+            .expect("the experiment should start");
+        let task = state
+            .claim_next_task(&experiment_id)
+            .expect("the task should be claimable")
+            .expect("one task should exist");
+
+        assert_eq!(task.model.as_deref(), Some("gpt-first"));
+        let _ = fs::remove_dir_all(directory);
     }
 
     #[test]

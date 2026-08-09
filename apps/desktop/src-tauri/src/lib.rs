@@ -52,6 +52,7 @@ pub fn run() {
             commands::begin_codex_login,
             commands::refresh_claude_connection,
             commands::begin_claude_login,
+            commands::set_connection_model,
             commands::export_experiment,
         ])
         .run(tauri::generate_context!())

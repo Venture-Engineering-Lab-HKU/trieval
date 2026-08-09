@@ -436,6 +436,8 @@ pub struct ConnectionSummary {
     pub account_label: Option<String>,
     pub last_checked_at: Option<String>,
     pub model: Option<String>,
+    pub resolved_model: Option<String>,
+    pub available_models: Vec<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -472,6 +474,7 @@ pub struct EvaluationTaskPackage {
     pub task_id: String,
     pub experiment_id: String,
     pub execution_engine: String,
+    pub model: Option<String>,
     pub document_id: String,
     pub document_name: String,
     pub document_path: String,

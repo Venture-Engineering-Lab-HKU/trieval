@@ -44,6 +44,7 @@ import {
   saveEvaluationProfile,
   saveProfileDraft,
   sendScoutMessage,
+  setConnectionModel,
   setExperimentStatus,
 } from "../lib/bridge";
 
@@ -331,6 +332,24 @@ export function App() {
     }
   };
 
+  const saveConnectionModel = async (
+    provider: "Codex" | "Claude",
+    model: string | null,
+  ) => {
+    setConnectionBusy(true);
+    setError(null);
+    try {
+      setSnapshot(await setConnectionModel(provider, model));
+      setNotice(
+        `${provider === "Claude" ? "Claude Code" : "Codex"} default model saved. Verify the connection before starting a new experiment.`,
+      );
+    } catch (nextError) {
+      setError(errorMessage(nextError));
+    } finally {
+      setConnectionBusy(false);
+    }
+  };
+
   const exportRun = async (experimentId: string, format: ExportFormat) => {
     setBusy(true);
     setError(null);
@@ -483,6 +502,7 @@ export function App() {
               onRefreshCodex={refreshConnection}
               onConnectClaude={loginClaude}
               onRefreshClaude={refreshClaude}
+              onSaveModel={saveConnectionModel}
             />
           ) : null}
         </section>
@@ -520,6 +540,7 @@ function ConnectionsView({
   onRefreshCodex,
   onConnectClaude,
   onRefreshClaude,
+  onSaveModel,
 }: {
   codex?: ConnectionSummary;
   claude?: ConnectionSummary;
@@ -528,6 +549,7 @@ function ConnectionsView({
   onRefreshCodex: () => Promise<void>;
   onConnectClaude: () => Promise<void>;
   onRefreshClaude: () => Promise<void>;
+  onSaveModel: (provider: "Codex" | "Claude", model: string | null) => Promise<void>;
 }) {
   return (
     <div className="connections-workspace">
@@ -557,6 +579,12 @@ function ConnectionsView({
             Sign in with ChatGPT in your browser. TriEval then runs each evaluation in a fresh,
             isolated Codex task.
           </p>
+          <ProviderModelSetting
+            provider="Codex"
+            connection={codex}
+            busy={busy}
+            onSave={onSaveModel}
+          />
           <dl className="connection-details">
             <ConnectionDetail
               label="Connection"
@@ -566,7 +594,10 @@ function ConnectionsView({
               label="Account"
               value={codex?.accountLabel ?? "No account detected"}
             />
-            <ConnectionDetail label="Model" value={codex?.model ?? "Checked after sign-in"} />
+            <ConnectionDetail
+              label="Verified model"
+              value={codex?.resolvedModel ?? "Verify after choosing a model"}
+            />
             <ConnectionDetail
               label="Last checked"
               value={codex?.lastCheckedAt ? formatDate(codex.lastCheckedAt) : "Not checked yet"}
@@ -607,6 +638,12 @@ function ConnectionsView({
             Open Claude Code&apos;s own sign-in, choose your Claude subscription or Anthropic
             account, and return here when it is complete.
           </p>
+          <ProviderModelSetting
+            provider="Claude"
+            connection={claude}
+            busy={busy}
+            onSave={onSaveModel}
+          />
           <dl className="connection-details">
             <ConnectionDetail
               label="Connection"
@@ -616,7 +653,10 @@ function ConnectionsView({
               label="Account"
               value={claude?.accountLabel ?? "No account detected"}
             />
-            <ConnectionDetail label="Model" value={claude?.model ?? "Managed by Claude Code"} />
+            <ConnectionDetail
+              label="Verified model"
+              value={claude?.resolvedModel ?? "Verify after choosing a model"}
+            />
             <ConnectionDetail
               label="Last checked"
               value={claude?.lastCheckedAt ? formatDate(claude.lastCheckedAt) : "Not checked yet"}
@@ -663,6 +703,70 @@ function ConnectionDetail({ label, value }: { label: string; value: string }) {
       <dt>{label}</dt>
       <dd>{value}</dd>
     </div>
+  );
+}
+
+function ProviderModelSetting({
+  provider,
+  connection,
+  busy,
+  onSave,
+}: {
+  provider: "Codex" | "Claude";
+  connection?: ConnectionSummary;
+  busy: boolean;
+  onSave: (provider: "Codex" | "Claude", model: string | null) => Promise<void>;
+}) {
+  const [model, setModel] = useState(connection?.model ?? "");
+  const savedModel = connection?.model ?? "";
+  const modelOptions = Array.from(
+    new Set([
+      ...(savedModel ? [savedModel] : []),
+      ...(connection?.availableModels ?? []),
+      ...(provider === "Claude" ? ["sonnet", "opus", "haiku"] : []),
+    ]),
+  );
+
+  useEffect(() => setModel(savedModel), [savedModel]);
+
+  return (
+    <form
+      className="connection-model-setting"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void onSave(provider, model.trim() || null);
+      }}
+    >
+      <label className="field-label">
+        Default model for new experiments
+        <select
+          value={model}
+          disabled={busy}
+          onChange={(event) => setModel(event.target.value)}
+        >
+          {provider === "Claude" ? <option value="">Provider default</option> : null}
+          {modelOptions.map((option) => (
+            <option value={option} key={option}>
+              {provider === "Claude" && ["sonnet", "opus", "haiku"].includes(option)
+                ? `${titleCase(option)} (latest)`
+                : option}
+            </option>
+          ))}
+        </select>
+        <small>
+          {provider === "Codex"
+            ? "Check again refreshes this list with available PDF-capable models."
+            : "Choose Claude Code's provider default or a stable model family alias."}
+        </small>
+      </label>
+      <button
+        className="secondary-button"
+        type="submit"
+        disabled={busy || model.trim() === savedModel || (provider === "Codex" && !model.trim())}
+      >
+        Save model
+      </button>
+    </form>
   );
 }
 
@@ -1366,6 +1470,7 @@ function NewExperimentView({
                   <span>
                     <strong>{engine === "Codex" ? "Codex" : "Claude Code"}</strong>
                     <small>{description}</small>
+                    <small>Default model: {connectionModelLabel(connection, engine)}</small>
                     <em>{providerConnectionLabel(engine === "Codex" ? "Codex" : "Claude Code", connection)}</em>
                   </span>
                   <StatusBadge status={connection?.status ?? "not-checked"} />
@@ -1495,6 +1600,10 @@ function NewExperimentView({
             <div>
               <dt>Connection</dt>
               <dd>{connectionLabel(selectedEngineName, selectedConnection)}</dd>
+            </div>
+            <div>
+              <dt>Model</dt>
+              <dd>{connectionModelLabel(selectedConnection, executionEngine)}</dd>
             </div>
             <div>
               <dt>Document representation</dt>
@@ -4088,6 +4197,18 @@ function providerConnectionLabel(provider: string, connection?: ConnectionSummar
     return connection.authenticationCategory ?? "Connection check failed";
   }
   return "Not checked yet";
+}
+
+function connectionModelLabel(
+  connection: ConnectionSummary | undefined,
+  provider: "Codex" | "Claude",
+) {
+  if (connection?.model && connection.resolvedModel && connection.model !== connection.resolvedModel) {
+    return `${connection.model} → ${connection.resolvedModel}`;
+  }
+  if (connection?.model) return connection.model;
+  if (connection?.resolvedModel) return `${connection.resolvedModel} (provider default)`;
+  return provider === "Claude" ? "Claude Code provider default" : "Not selected";
 }
 
 function formatBytes(bytes: number) {

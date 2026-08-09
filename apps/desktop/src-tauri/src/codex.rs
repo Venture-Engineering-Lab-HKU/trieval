@@ -22,7 +22,7 @@ use crate::{
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(45);
 const TURN_TIMEOUT: Duration = Duration::from_secs(300);
 const MAX_EXTRACTED_CHARACTERS: usize = 180_000;
-const REQUIRED_MODEL: &str = "gpt-5.6-terra";
+pub(crate) const DEFAULT_MODEL: &str = "gpt-5.6-terra";
 const REQUIRED_REASONING_EFFORT: &str = "medium";
 
 #[derive(Clone, Debug)]
@@ -31,27 +31,32 @@ pub struct CodexAccountStatus {
     pub authentication_category: Option<String>,
     pub account_label: Option<String>,
     pub model: Option<String>,
+    pub available_models: Vec<String>,
+    pub configuration_error: Option<String>,
 }
 
-pub fn inspect_account() -> Result<CodexAccountStatus, String> {
+pub fn inspect_account(requested_model: &str) -> Result<CodexAccountStatus, String> {
     let mut session = AppServerSession::start()?;
     let account = session.request("account/read", json!({ "refreshToken": false }))?;
-    let requested_model = select_requested_model(
-        &mut session,
-        REQUIRED_MODEL,
-        REQUIRED_REASONING_EFFORT,
-        false,
-    );
+    let available_models = compatible_model_names(&mut session, REQUIRED_REASONING_EFFORT, true)?;
+    let selected_model = available_models
+        .iter()
+        .find(|model| model.as_str() == requested_model)
+        .cloned();
+    let configuration_error = selected_model
+        .is_none()
+        .then(|| unavailable_model_error(requested_model));
     let account_value = account.get("account").cloned().unwrap_or(Value::Null);
     if account_value.is_null() {
         return Ok(CodexAccountStatus {
             ready: false,
             authentication_category: None,
             account_label: None,
-            model: requested_model.ok(),
+            model: selected_model,
+            available_models,
+            configuration_error,
         });
     }
-    let model = requested_model?;
 
     let account_type = account_value
         .get("type")
@@ -74,10 +79,12 @@ pub fn inspect_account() -> Result<CodexAccountStatus, String> {
         .and_then(Value::as_str)
         .map(str::to_string);
     Ok(CodexAccountStatus {
-        ready: true,
+        ready: configuration_error.is_none(),
         authentication_category,
         account_label,
-        model: Some(model),
+        model: selected_model,
+        available_models,
+        configuration_error,
     })
 }
 
@@ -150,7 +157,7 @@ pub fn evaluate_task(task: &EvaluationTaskPackage) -> Result<StoredEvaluation, S
     }
     let model = select_requested_model(
         &mut session,
-        REQUIRED_MODEL,
+        task.model.as_deref().unwrap_or(DEFAULT_MODEL),
         REQUIRED_REASONING_EFFORT,
         true,
     )?;
@@ -929,6 +936,21 @@ fn select_requested_model(
     requested_effort: &str,
     require_image: bool,
 ) -> Result<String, String> {
+    let available_models = compatible_model_names(session, requested_effort, require_image)?;
+    if available_models
+        .iter()
+        .any(|model| model == requested_model)
+    {
+        return Ok(requested_model.to_string());
+    }
+    Err(unavailable_model_error(requested_model))
+}
+
+fn compatible_model_names(
+    session: &mut AppServerSession,
+    requested_effort: &str,
+    require_image: bool,
+) -> Result<Vec<String>, String> {
     let result = session.request(
         "model/list",
         json!({ "limit": 100, "includeHidden": false }),
@@ -937,43 +959,43 @@ fn select_requested_model(
         .get("data")
         .and_then(Value::as_array)
         .ok_or_else(|| "Codex did not return an available model list.".to_string())?;
-    let model = models
+    Ok(models
         .iter()
-        .find(|model| model.get("model").and_then(Value::as_str) == Some(requested_model))
-        .ok_or_else(|| {
-            format!(
-                "{requested_model} is not available in this Codex installation or account. Update Codex, refresh Connections, and try again. TriEval will not silently substitute another model."
-            )
-        })?;
-    let supports_effort = model
-        .get("supportedReasoningEfforts")
-        .and_then(Value::as_array)
-        .is_some_and(|efforts| {
-            efforts.iter().any(|effort| {
-                effort.get("reasoningEffort").and_then(Value::as_str) == Some(requested_effort)
-            })
-        });
-    if !supports_effort {
-        return Err(format!(
-            "{requested_model} does not advertise {requested_effort} reasoning in this Codex installation."
-        ));
-    }
-    if require_image {
-        let supports_image = model
-            .get("inputModalities")
-            .and_then(Value::as_array)
-            .is_none_or(|modalities| {
-                modalities
-                    .iter()
-                    .any(|value| value.as_str() == Some("image"))
-            });
-        if !supports_image {
-            return Err(format!(
-                "{requested_model} does not advertise image input, which this PDF representation requires."
-            ));
-        }
-    }
-    Ok(requested_model.to_string())
+        .filter(|model| {
+            model
+                .get("supportedReasoningEfforts")
+                .and_then(Value::as_array)
+                .is_some_and(|efforts| {
+                    efforts.iter().any(|effort| {
+                        effort.get("reasoningEffort").and_then(Value::as_str)
+                            == Some(requested_effort)
+                    })
+                })
+        })
+        .filter(|model| {
+            !require_image
+                || model
+                    .get("inputModalities")
+                    .and_then(Value::as_array)
+                    .is_none_or(|modalities| {
+                        modalities
+                            .iter()
+                            .any(|value| value.as_str() == Some("image"))
+                    })
+        })
+        .filter_map(|model| {
+            model
+                .get("model")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+        })
+        .collect())
+}
+
+fn unavailable_model_error(requested_model: &str) -> String {
+    format!(
+        "{requested_model} is not available for PDF evaluation in this Codex installation or account. Choose an available model in Connections and try again. TriEval will not silently substitute another model."
+    )
 }
 
 struct AppServerSession {
@@ -1240,6 +1262,7 @@ mod tests {
             task_id: "task-test".to_string(),
             experiment_id: "experiment-test".to_string(),
             execution_engine: "Codex".to_string(),
+            model: Some(DEFAULT_MODEL.to_string()),
             document_id: "document-test".to_string(),
             document_name: "Evidence.pdf".to_string(),
             document_path: String::new(),
@@ -1373,8 +1396,9 @@ mod tests {
     #[test]
     #[ignore = "requires an installed, authenticated Codex app-server and network access"]
     fn real_required_model_is_available() {
-        let account = inspect_account().expect("the required Codex model should be available");
+        let account =
+            inspect_account(DEFAULT_MODEL).expect("the default Codex model should be available");
         assert!(account.ready, "Codex must be authenticated");
-        assert_eq!(account.model.as_deref(), Some(REQUIRED_MODEL));
+        assert_eq!(account.model.as_deref(), Some(DEFAULT_MODEL));
     }
 }

@@ -198,23 +198,39 @@ pub async fn refresh_codex_connection(
     state: State<'_, AppState>,
 ) -> Result<DashboardSnapshot, String> {
     let worker_state = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || match codex::inspect_account() {
-        Ok(account) => worker_state.update_codex_connection(
-            if account.ready { "ready" } else { "signed-out" },
-            account.authentication_category.as_deref(),
-            account.account_label.as_deref(),
-            account.model.as_deref(),
-        ),
-        Err(error) => worker_state.update_codex_connection(
-            if error.contains("not installed") {
-                "not-installed"
-            } else {
-                "error"
-            },
-            Some(&error),
-            None,
-            None,
-        ),
+    tauri::async_runtime::spawn_blocking(move || {
+        let selected_model = worker_state
+            .selected_connection_model("Codex")?
+            .unwrap_or_else(|| codex::DEFAULT_MODEL.to_string());
+        match codex::inspect_account(&selected_model) {
+            Ok(account) => worker_state.update_codex_connection(
+                if account.configuration_error.is_some() {
+                    "error"
+                } else if account.ready {
+                    "ready"
+                } else {
+                    "signed-out"
+                },
+                account
+                    .configuration_error
+                    .as_deref()
+                    .or(account.authentication_category.as_deref()),
+                account.account_label.as_deref(),
+                account.model.as_deref(),
+                Some(&account.available_models),
+            ),
+            Err(error) => worker_state.update_codex_connection(
+                if error.contains("not installed") {
+                    "not-installed"
+                } else {
+                    "error"
+                },
+                Some(&error),
+                None,
+                None,
+                None,
+            ),
+        }
     })
     .await
     .map_err(|error| format!("The Codex connection check stopped unexpectedly: {error}"))??;
@@ -234,7 +250,8 @@ pub async fn refresh_claude_connection(
 ) -> Result<DashboardSnapshot, String> {
     let worker_state = state.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
-        match claude::verify_account() {
+        let selected_model = worker_state.selected_connection_model("Claude")?;
+        match claude::verify_account(selected_model.as_deref()) {
             Ok(account) => worker_state.update_claude_connection(
                 if account.ready { "ready" } else { "signed-out" },
                 account.authentication_category.as_deref(),
@@ -270,12 +287,22 @@ pub async fn begin_claude_login(state: State<'_, AppState>) -> Result<DashboardS
             "sign-in-opened",
             Some("Claude Code account"),
             Some("Complete sign-in in the Claude window"),
-            Some("Claude Code default"),
+            None,
         )?;
         worker_state.snapshot()
     })
     .await
     .map_err(|error| format!("The Claude sign-in flow stopped unexpectedly: {error}"))?
+}
+
+#[tauri::command]
+pub fn set_connection_model(
+    state: State<'_, AppState>,
+    provider: String,
+    model: Option<String>,
+) -> Result<DashboardSnapshot, String> {
+    state.set_connection_model(&provider, model.as_deref())?;
+    state.snapshot()
 }
 
 #[tauri::command]

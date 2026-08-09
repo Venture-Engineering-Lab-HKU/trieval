@@ -27,17 +27,27 @@ pub struct ClaudeAccountStatus {
     pub model: Option<String>,
 }
 
-pub fn verify_account() -> Result<ClaudeAccountStatus, String> {
+pub fn verify_account(requested_model: Option<&str>) -> Result<ClaudeAccountStatus, String> {
     let executable = locate_executable()
         .ok_or_else(|| "Claude Code is not installed on this Mac.".to_string())?;
+    verify_account_with_executable(&executable, requested_model)
+}
+
+fn verify_account_with_executable(
+    executable: &Path,
+    requested_model: Option<&str>,
+) -> Result<ClaudeAccountStatus, String> {
     let workspace = env::temp_dir().join(format!("trieval-claude-check-{}", uuid::Uuid::new_v4()));
     fs::create_dir_all(&workspace)
         .map_err(|error| format!("Could not prepare the Claude Code connection check: {error}"))?;
-    let output = Command::new(executable)
-        .args([
+    let output = (|| {
+        let mut command = Command::new(executable);
+        command.args([
             "-p",
             "--output-format",
             "json",
+            "--input-format",
+            "text",
             "--permission-mode",
             "plan",
             "--system-prompt",
@@ -47,15 +57,43 @@ pub fn verify_account() -> Result<ClaudeAccountStatus, String> {
             "{\"mcpServers\":{}}",
             "--setting-sources",
             "",
+        ]);
+        if let Some(model) = requested_model {
+            command.args(["--model", model]);
+        }
+        command.args([
             "--disallowedTools",
             "Bash,Edit,Write,NotebookEdit,Read,Grep,Glob,WebFetch,WebSearch,Task",
-            "Reply with exactly TRIEVAL_CONNECTED.",
-        ])
-        .env("PATH", codex::provider_process_path())
-        .current_dir(&workspace)
-        .stdin(Stdio::null())
-        .output()
-        .map_err(|error| format!("Claude Code connection verification could not start: {error}"));
+        ]);
+        let mut child = command
+            .env("PATH", codex::provider_process_path())
+            .current_dir(&workspace)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .map_err(|error| {
+                format!("Claude Code connection verification could not start: {error}")
+            })?;
+        let mut stdin = child.stdin.take().ok_or_else(|| {
+            "Claude Code connection verification input was unavailable.".to_string()
+        })?;
+        if let Err(error) = stdin
+            .write_all(b"Reply with exactly TRIEVAL_CONNECTED.")
+            .and_then(|_| stdin.flush())
+        {
+            drop(stdin);
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(format!(
+                "Could not send the Claude Code connection check: {error}"
+            ));
+        }
+        drop(stdin);
+        child
+            .wait_with_output()
+            .map_err(|error| format!("Could not collect the Claude Code connection check: {error}"))
+    })();
     let _ = fs::remove_dir_all(&workspace);
     let output = output?;
     let stdout = String::from_utf8_lossy(&output.stdout);
@@ -194,24 +232,30 @@ pub fn evaluate_task(task: &EvaluationTaskPackage) -> Result<StoredEvaluation, S
     .join(" ");
     let session_id = uuid::Uuid::new_v4().to_string();
 
-    let mut child = Command::new(&executable)
+    let mut command = Command::new(&executable);
+    command.args([
+        "-p",
+        "--output-format",
+        "json",
+        "--input-format",
+        "text",
+        "--permission-mode",
+        "plan",
+        "--session-id",
+        &session_id,
+        "--system-prompt",
+        &system_prompt,
+        "--strict-mcp-config",
+        "--mcp-config",
+        "{\"mcpServers\":{}}",
+        "--setting-sources",
+        "",
+    ]);
+    if let Some(model) = task.model.as_deref() {
+        command.args(["--model", model]);
+    }
+    let mut child = command
         .args([
-            "-p",
-            "--output-format",
-            "json",
-            "--input-format",
-            "text",
-            "--permission-mode",
-            "plan",
-            "--session-id",
-            &session_id,
-            "--system-prompt",
-            &system_prompt,
-            "--strict-mcp-config",
-            "--mcp-config",
-            "{\"mcpServers\":{}}",
-            "--setting-sources",
-            "",
             "--allowedTools",
             "Read",
             "--disallowedTools",
@@ -457,6 +501,48 @@ mod tests {
             .expect("a single fenced JSON object should be accepted");
         assert_eq!(value["overall_score"], 7);
         assert!(parse_result_object("Here is the result: {\"overall_score\":7}").is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn sends_the_connection_check_prompt_through_stdin() {
+        let directory =
+            env::temp_dir().join(format!("trieval-fake-claude-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&directory).expect("the fake Claude directory should be created");
+        let executable = directory.join("claude");
+        fs::write(
+            &executable,
+            r#"#!/bin/sh
+input="$(cat)"
+if [ "$input" != "Reply with exactly TRIEVAL_CONNECTED." ]; then
+  echo "connection prompt was not supplied through stdin" >&2
+  exit 64
+fi
+selected_model=""
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = "--model" ]; then
+    shift
+    selected_model="$1"
+  fi
+  shift
+done
+if [ "$selected_model" != "sonnet" ]; then
+  echo "selected model was not supplied" >&2
+  exit 65
+fi
+printf '%s\n' '{"is_error":false,"result":"TRIEVAL_CONNECTED","model":"fake-claude"}'
+"#,
+        )
+        .expect("the fake Claude executable should be written");
+        fs::set_permissions(&executable, fs::Permissions::from_mode(0o700))
+            .expect("the fake Claude executable should be executable");
+
+        let account = verify_account_with_executable(&executable, Some("sonnet"))
+            .expect("the stdin-backed connection check should succeed");
+
+        assert!(account.ready);
+        assert_eq!(account.model.as_deref(), Some("fake-claude"));
+        let _ = fs::remove_dir_all(directory);
     }
 
     #[cfg(target_os = "macos")]
