@@ -30,6 +30,9 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "Run repeatable evaluation experiments locally.",
-    "longDescription": "Create evaluation profiles, run document evaluation experiments, monitor progress, compare variance, and export structured results."
+    "longDescription": "Create evaluation profiles, run document evaluation experiments, monitor progress, compare variance, and export structured results.",
+    "macOS": {
+      "signingIdentity": "-"
+    }
   }
 }
