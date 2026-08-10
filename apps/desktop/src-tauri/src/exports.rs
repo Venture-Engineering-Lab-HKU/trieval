@@ -213,7 +213,10 @@ fn write_pdf(path: &Path, data: &ExportData) -> Result<(), String> {
             data.model.as_deref().unwrap_or("model not recorded")
         ),
         format!("Evaluation mode: {}", data.evaluation_mode),
-        format!("Document representation: {}", data.document_representation),
+        format!(
+            "Document representation: {} v{}",
+            data.document_representation, data.document_representation_version
+        ),
         format!("Completed tasks: {}", data.completed_tasks),
         format!("Failed tasks: {}", data.failed_tasks),
         String::new(),
@@ -268,7 +271,10 @@ fn write_blind_review_pdf(path: &Path, data: &ExportData) -> Result<(), String> 
         format!("Experiment: {}", data.experiment_name),
         format!("Pairs: {pair_count}"),
         format!("Engine: {} / {} / medium reasoning", data.engine, data.model.as_deref().unwrap_or("model not recorded")),
-        format!("Document representation: {}", data.document_representation),
+        format!(
+            "Document representation: {} v{}",
+            data.document_representation, data.document_representation_version
+        ),
         format!("Rubric tasks sealed: {rubric_completed} of {}", pair_count * 8),
         format!("Score-blind classifications sealed: {classification_completed} of {pair_count}"),
         "Isolation: one fresh thread per rubric; classification received no scores or ground truth.".to_string(),
@@ -366,6 +372,14 @@ fn blind_review_table(data: &ExportData) -> Vec<Vec<Cell>> {
         "pair_id",
         "deck_id",
         "deck_slot",
+        "representation_id",
+        "representation_version",
+        "representation_hash",
+        "source_sha256",
+        "prompt_version",
+        "rubric_version",
+        "judge_version",
+        "latency_ms",
         "informational_1to7",
         "logical_1to7",
         "presentational_1to7",
@@ -476,6 +490,53 @@ fn blind_review_table(data: &ExportData) -> Vec<Vec<Cell>> {
                 Cell::text(&pair_id),
                 Cell::text(deck_id),
                 Cell::text(slot),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .map(|task| task.representation_id.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .map(|task| task.representation_version.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .and_then(|task| task.representation_hash.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .and_then(|task| task.source_sha256.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .map(|task| task.prompt_version.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .map(|task| task.rubric_version.clone())
+                        .unwrap_or_default(),
+                ),
+                Cell::text(
+                    deck_tasks
+                        .first()
+                        .map(|task| task.judge_version.clone())
+                        .unwrap_or_default(),
+                ),
+                deck_tasks
+                    .first()
+                    .and_then(|task| task.latency_ms)
+                    .map(|value| Cell::number(value as f64))
+                    .unwrap_or_else(|| Cell::text("")),
                 score("informational")
                     .map(Cell::number)
                     .unwrap_or_else(|| Cell::text("")),
@@ -534,6 +595,14 @@ struct ResultGroup {
     errors: Vec<String>,
     dimensions: BTreeMap<String, Value>,
     document_fields: BTreeMap<String, Vec<String>>,
+    representation_id: String,
+    representation_version: String,
+    representation_hash: Option<String>,
+    source_sha256: Option<String>,
+    prompt_version: String,
+    rubric_version: String,
+    judge_version: String,
+    latency_ms: Option<i64>,
 }
 
 fn result_table(data: &ExportData) -> Vec<Vec<Cell>> {
@@ -572,6 +641,14 @@ fn result_table(data: &ExportData) -> Vec<Vec<Cell>> {
         }
     }
     header.extend([
+        Cell::text("Representation ID"),
+        Cell::text("Representation version"),
+        Cell::text("Representation hash"),
+        Cell::text("Source SHA-256"),
+        Cell::text("Prompt version"),
+        Cell::text("Rubric version"),
+        Cell::text("Judge version"),
+        Cell::text("Latency ms"),
         Cell::text("Overall score"),
         Cell::text("Status"),
         Cell::text("Error"),
@@ -639,6 +716,21 @@ fn result_table(data: &ExportData) -> Vec<Vec<Cell>> {
                 ));
             }
         }
+        row.push(Cell::text(group.representation_id.clone()));
+        row.push(Cell::text(group.representation_version.clone()));
+        row.push(Cell::text(
+            group.representation_hash.clone().unwrap_or_default(),
+        ));
+        row.push(Cell::text(group.source_sha256.clone().unwrap_or_default()));
+        row.push(Cell::text(group.prompt_version.clone()));
+        row.push(Cell::text(group.rubric_version.clone()));
+        row.push(Cell::text(group.judge_version.clone()));
+        row.push(
+            group
+                .latency_ms
+                .map(|value| Cell::number(value as f64))
+                .unwrap_or_else(|| Cell::text("")),
+        );
         row.push(
             overall_score(data, &group)
                 .map(Cell::number)
@@ -664,6 +756,14 @@ fn result_groups(data: &ExportData) -> BTreeMap<(String, String, i64), ResultGro
             judge: task.judge_name.clone(),
             repetition: task.repetition,
             status: "completed".to_string(),
+            representation_id: task.representation_id.clone(),
+            representation_version: task.representation_version.clone(),
+            representation_hash: task.representation_hash.clone(),
+            source_sha256: task.source_sha256.clone(),
+            prompt_version: task.prompt_version.clone(),
+            rubric_version: task.rubric_version.clone(),
+            judge_version: task.judge_version.clone(),
+            latency_ms: task.latency_ms,
             ..ResultGroup::default()
         });
         if task.status != "completed" {
@@ -1184,6 +1284,7 @@ mod tests {
             model: Some("gpt-test".to_string()),
             evaluation_mode: "efficient".to_string(),
             document_representation: "extracted-text".to_string(),
+            document_representation_version: "legacy".to_string(),
             protocol_kind: "standard".to_string(),
             selected_dimensions: vec![ExportDimension {
                 dimension_id: "evidence_traction".to_string(),
@@ -1227,6 +1328,14 @@ mod tests {
                 phase: 1,
                 pair_id: None,
                 blind_slot: None,
+                representation_id: "legacy_uncontrolled".to_string(),
+                representation_version: "legacy".to_string(),
+                representation_hash: None,
+                source_sha256: None,
+                prompt_version: "legacy".to_string(),
+                rubric_version: "legacy".to_string(),
+                judge_version: "legacy".to_string(),
+                latency_ms: None,
             }],
         }
     }

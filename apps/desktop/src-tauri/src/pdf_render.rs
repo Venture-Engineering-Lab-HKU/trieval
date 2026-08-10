@@ -9,7 +9,7 @@ use std::{
 use serde::{Deserialize, Serialize};
 
 const RENDER_SCRIPT: &str = include_str!("../resources/render-pdf-pages.js");
-const RENDER_WIDTH: u32 = 1100;
+pub(crate) const RENDER_WIDTH: u32 = 1100;
 static RENDER_LOCKS: OnceLock<Mutex<HashMap<String, std::sync::Arc<Mutex<()>>>>> = OnceLock::new();
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

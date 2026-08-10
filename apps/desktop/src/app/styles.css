@@ -3096,6 +3096,11 @@ dd {
   color: white;
 }
 
+.gemini-mark {
+  background: #4285f4;
+  color: white;
+}
+
 .connection-details {
   margin-top: 22px;
 }

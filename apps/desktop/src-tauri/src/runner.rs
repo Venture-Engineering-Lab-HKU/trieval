@@ -5,7 +5,7 @@ use std::{
     time::Duration,
 };
 
-use crate::{claude, codex, db::AppState};
+use crate::{claude, codex, db::AppState, gemini};
 
 static ACTIVE_EXPERIMENTS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
 
@@ -81,12 +81,12 @@ fn run_worker(state: AppState, experiment_id: &str) {
             Err(_) => return,
         };
 
-        let mut last_error = None;
+        let mut attempt_errors = Vec::new();
         for attempt in 1..=2 {
-            let provider = if task.execution_engine == "Claude" {
-                "Claude Code"
-            } else {
-                "Codex"
+            let provider = match task.execution_engine.as_str() {
+                "Claude" => "Claude Code",
+                "Antigravity" | "Gemini" => "Antigravity CLI",
+                _ => "Codex",
             };
             let message = if attempt == 1 {
                 format!("Running an isolated {provider} evaluation")
@@ -97,6 +97,7 @@ fn run_worker(state: AppState, experiment_id: &str) {
             let evaluation = match task.execution_engine.as_str() {
                 "Codex" => codex::evaluate_task(&task),
                 "Claude" => claude::evaluate_task(&task),
+                "Antigravity" | "Gemini" => gemini::evaluate_task(&task),
                 other => Err(format!(
                     "The saved evaluation engine {other} is not supported."
                 )),
@@ -104,19 +105,19 @@ fn run_worker(state: AppState, experiment_id: &str) {
             match evaluation {
                 Ok(evaluation) => {
                     let _ = state.complete_task(&task.task_id, &evaluation);
-                    last_error = None;
+                    attempt_errors.clear();
                     break;
                 }
                 Err(error) => {
-                    last_error = Some(error);
+                    attempt_errors.push(format!("Attempt {attempt}: {error}"));
                     if attempt == 1 {
                         thread::sleep(Duration::from_secs(2));
                     }
                 }
             }
         }
-        if let Some(error) = last_error {
-            let _ = state.fail_task(&task.task_id, &error);
+        if !attempt_errors.is_empty() {
+            let _ = state.fail_task(&task.task_id, &attempt_errors.join("\n"));
         }
     }
 }

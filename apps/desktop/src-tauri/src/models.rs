@@ -1,6 +1,8 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::representation::RepresentationArtifact;
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DocumentSelection {
@@ -106,6 +108,8 @@ pub struct CreateExperimentInput {
     pub requested_output_fields: Vec<String>,
     pub custom_output_instruction: Option<String>,
     pub concurrency: i64,
+    #[serde(default)]
+    pub document_representation: Option<String>,
     #[serde(default = "default_protocol_kind")]
     pub protocol_kind: String,
 }
@@ -491,6 +495,15 @@ pub struct EvaluationTaskPackage {
     pub evaluator_instructions: String,
     pub requested_output_fields: Vec<String>,
     pub custom_output_instruction: Option<String>,
+    pub representation: Option<RepresentationArtifact>,
+    pub secondary_representation: Option<RepresentationArtifact>,
+    pub representation_id: String,
+    pub representation_version: String,
+    pub representation_hash: Option<String>,
+    pub source_sha256: Option<String>,
+    pub prompt_version: String,
+    pub rubric_version: String,
+    pub judge_version: String,
 }
 
 #[derive(Clone, Debug)]
@@ -532,6 +545,14 @@ pub struct EvaluationTaskDetail {
     pub phase: i64,
     pub pair_id: Option<String>,
     pub blind_slot: Option<String>,
+    pub representation_id: String,
+    pub representation_version: String,
+    pub representation_hash: Option<String>,
+    pub source_sha256: Option<String>,
+    pub prompt_version: String,
+    pub rubric_version: String,
+    pub judge_version: String,
+    pub latency_ms: Option<i64>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -555,6 +576,7 @@ pub struct ExperimentDetail {
     pub planned_exports: Vec<String>,
     pub concurrency: i64,
     pub document_representation: String,
+    pub document_representation_version: String,
     pub protocol_kind: String,
     pub documents: Vec<ExperimentDocumentDetail>,
     pub tasks: Vec<EvaluationTaskDetail>,
@@ -603,6 +625,7 @@ pub struct ExportData {
     pub model: Option<String>,
     pub evaluation_mode: String,
     pub document_representation: String,
+    pub document_representation_version: String,
     pub protocol_kind: String,
     pub selected_dimensions: Vec<ExportDimension>,
     pub selected_judges: Vec<String>,

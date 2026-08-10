@@ -1,7 +1,7 @@
 use tauri::{AppHandle, Manager, State};
 
 use crate::{
-    claude, codex,
+    claude, codex, gemini,
     db::AppState,
     documents, exports,
     models::{
@@ -293,6 +293,56 @@ pub async fn begin_claude_login(state: State<'_, AppState>) -> Result<DashboardS
     })
     .await
     .map_err(|error| format!("The Claude sign-in flow stopped unexpectedly: {error}"))?
+}
+
+#[tauri::command]
+pub async fn refresh_antigravity_connection(
+    state: State<'_, AppState>,
+) -> Result<DashboardSnapshot, String> {
+    let worker_state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let selected_model = worker_state.selected_connection_model("Antigravity")?;
+        match gemini::verify_account(selected_model.as_deref()) {
+            Ok(account) => worker_state.update_antigravity_connection(
+                if account.ready { "ready" } else { "signed-out" },
+                account.authentication_category.as_deref(),
+                account.account_label.as_deref(),
+                account.model.as_deref(),
+                Some(&account.available_models),
+            ),
+            Err(error) => {
+                let status = if error.contains("not installed") {
+                    "not-installed"
+                } else if error.contains("authentication") || error.contains("sign-in") {
+                    "signed-out"
+                } else {
+                    "error"
+                };
+                worker_state.update_antigravity_connection(status, Some(&error), None, None, None)
+            }
+        }?;
+        worker_state.snapshot()
+    })
+    .await
+    .map_err(|error| format!("The Antigravity CLI connection check stopped unexpectedly: {error}"))?
+}
+
+#[tauri::command]
+pub async fn begin_antigravity_login(state: State<'_, AppState>) -> Result<DashboardSnapshot, String> {
+    let worker_state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        gemini::begin_login(worker_state.app_data_dir())?;
+        worker_state.update_antigravity_connection(
+            "sign-in-opened",
+            Some("Antigravity CLI account"),
+            Some("Complete sign-in in the Antigravity CLI window"),
+            None,
+            None,
+        )?;
+        worker_state.snapshot()
+    })
+    .await
+    .map_err(|error| format!("The Antigravity CLI sign-in flow stopped unexpectedly: {error}"))?
 }
 
 #[tauri::command]

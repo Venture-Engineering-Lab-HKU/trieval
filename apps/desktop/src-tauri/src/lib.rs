@@ -5,10 +5,12 @@ mod db;
 mod documents;
 mod environment;
 mod exports;
+mod gemini;
 mod models;
 mod opik;
 mod pdf_render;
 mod profile_sources;
+mod representation;
 mod runner;
 mod scout;
 mod scout_llm;
@@ -52,6 +54,8 @@ pub fn run() {
             commands::begin_codex_login,
             commands::refresh_claude_connection,
             commands::begin_claude_login,
+            commands::refresh_antigravity_connection,
+            commands::begin_antigravity_login,
             commands::set_connection_model,
             commands::export_experiment,
         ])

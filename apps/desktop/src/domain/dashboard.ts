@@ -236,7 +236,7 @@ export type ScoutApprovalOutcome = {
 export type CreateExperimentInput = {
   name: string;
   profileVersionId: string;
-  executionEngine: "Codex" | "Claude";
+  executionEngine: ExecutionEngine;
   sourceType: LocalDocumentSource;
   outputFormats: ExportFormat[];
   documents: DocumentSelection[];
@@ -247,8 +247,17 @@ export type CreateExperimentInput = {
   requestedOutputFields: OutputField[];
   customOutputInstruction: string | null;
   concurrency: number;
+  documentRepresentation: DocumentRepresentation;
   protocolKind: ExperimentProtocol;
 };
+
+export type ExecutionEngine = "Codex" | "Claude" | "Antigravity";
+
+export type DocumentRepresentation =
+  | "text_linear"
+  | "page_images"
+  | "hybrid_text_plus_images"
+  | "provider_native_pdf";
 
 export type ExperimentSummary = {
   experimentId: string;
@@ -324,6 +333,14 @@ export type ExperimentDocumentDetail = {
   validationStatus: string;
   pairId: string | null;
   blindSlot: "X" | "Y" | null;
+  representationId: string;
+  representationVersion: string;
+  representationHash: string | null;
+  sourceSha256: string | null;
+  promptVersion: string;
+  rubricVersion: string;
+  judgeVersion: string;
+  latencyMs: number | null;
 };
 
 export type EvaluationTaskDetail = {
@@ -389,6 +406,7 @@ export type ExperimentDetail = {
   plannedExports: ExportFormat[];
   concurrency: number;
   documentRepresentation: string;
+  documentRepresentationVersion: string;
   protocolKind: ExperimentProtocol;
   documents: ExperimentDocumentDetail[];
   tasks: EvaluationTaskDetail[];

@@ -18,6 +18,7 @@ use crate::{
         SaveEvaluationProfileInput, SaveProfileInput, StoredEvaluation,
     },
     profile_sources::StagedProfileSource,
+    representation::{self, DocumentRepresentation, LEGACY_UNCONTROLLED},
 };
 
 const INITIAL_MIGRATION: &str = include_str!("../migrations/0001_initial.sql");
@@ -30,11 +31,15 @@ const PROVIDER_EXECUTION_MIGRATION: &str =
     include_str!("../migrations/0006_provider_execution.sql");
 const BLIND_REVIEW_PROTOCOL_MIGRATION: &str =
     include_str!("../migrations/0007_blind_review_protocol.sql");
+const CONTROLLED_REPRESENTATIONS_MIGRATION: &str =
+    include_str!("../migrations/0008_controlled_document_representations.sql");
 const DEFAULT_PROFILE: &str = include_str!("../resources/default-venture-profile.json");
 const BLIND_A5_A8_PROFILE: &str = include_str!("../resources/blind-a5-a8-profile.json");
-const CURRENT_SCHEMA_VERSION: i64 = 7;
+const CURRENT_SCHEMA_VERSION: i64 = 8;
 const MAX_REPETITIONS: i64 = 20;
 const MAX_CONCURRENCY: i64 = 20;
+const CONTROLLED_PROMPT_VERSION: &str = "desktop-evaluation-prompt-v1";
+const CONTROLLED_JUDGE_VERSION: &str = "profile-judge-v1";
 
 #[derive(Clone)]
 pub struct AppState {
@@ -427,6 +432,7 @@ impl AppState {
 
     pub fn create_experiment(&self, input: &CreateExperimentInput) -> Result<String, String> {
         validate_create_input(input)?;
+        let requested_representation = requested_representation(input)?;
         let engine_model = self.connection_model_for_experiment(&input.execution_engine)?;
 
         let name = input.name.trim();
@@ -465,6 +471,23 @@ impl AppState {
             (parsed, snapshot)
         };
         validate_profile_selections(&profile, input)?;
+        let task_representation = TaskRepresentationPlan {
+            representation_id: requested_representation
+                .map(|representation| representation.id().to_string())
+                .unwrap_or_else(|| LEGACY_UNCONTROLLED.to_string()),
+            representation_version: requested_representation
+                .map(|representation| representation.version().to_string())
+                .unwrap_or_else(|| "legacy".to_string()),
+            prompt_version: requested_representation
+                .map(|_| CONTROLLED_PROMPT_VERSION.to_string())
+                .unwrap_or_else(|| "legacy".to_string()),
+            rubric_version: requested_representation
+                .map(|_| profile.version.to_string())
+                .unwrap_or_else(|| "legacy".to_string()),
+            judge_version: requested_representation
+                .map(|_| CONTROLLED_JUDGE_VERSION.to_string())
+                .unwrap_or_else(|| "legacy".to_string()),
+        };
 
         let experiment_id = uuid::Uuid::new_v4().to_string();
         let managed_documents = self.stage_documents(&experiment_id, &ready_documents)?;
@@ -523,16 +546,13 @@ impl AppState {
                         failed_tasks, created_at, updated_at, profile_snapshot_json,
                         selected_dimension_ids_json, selected_judge_ids_json, repetitions,
                         requested_output_fields_json, custom_output_instruction, concurrency,
-                        document_representation, protocol_kind, protocol_manifest_json,
-                        engine_model
+                        document_representation, document_representation_version,
+                        protocol_kind, protocol_manifest_json, engine_model
                     )
                     VALUES (
                         ?1, ?2, ?3, 'queued', ?4, ?5, ?6, ?7, 0, ?8, 0, 0,
                         ?9, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16,
-                        CASE
-                            WHEN ?4 = 'Claude' THEN 'local-pdf-plus-extracted-text'
-                            ELSE 'ordered-rendered-pages-plus-extracted-text'
-                        END, ?17, ?18, ?19
+                        ?17, ?18, ?19, ?20, ?21
                     )
                     "#,
                     params![
@@ -552,6 +572,8 @@ impl AppState {
                         output_fields_json,
                         input.custom_output_instruction.as_deref(),
                         input.concurrency,
+                        task_representation.representation_id,
+                        task_representation.representation_version,
                         input.protocol_kind,
                         protocol_manifest_json,
                         engine_model,
@@ -611,7 +633,34 @@ impl AppState {
                     blind_slot: blind_identity
                         .as_ref()
                         .map(|identity| identity.slot.clone()),
+                    managed_path: managed_document.managed_path.clone(),
                 });
+            }
+
+            if let Some(representation) = requested_representation {
+                for document in &document_records {
+                    let artifact_root = self
+                        .app_data_dir
+                        .join("experiments")
+                        .join(&experiment_id)
+                        .join("representations")
+                        .join(&document.document_id);
+                    let artifact = representation::build_representation(
+                        &document.managed_path,
+                        &artifact_root,
+                        representation,
+                    )?;
+                    representation::ensure_provider_capability(
+                        &input.execution_engine,
+                        Some(&artifact),
+                    )?;
+                    insert_representation_artifact(
+                        &transaction,
+                        &document.document_id,
+                        &artifact,
+                        &now,
+                    )?;
+                }
             }
 
             if input.protocol_kind == "blind-a5-a8" {
@@ -632,6 +681,7 @@ impl AppState {
                                 blind_slot: document.blind_slot.as_deref(),
                                 secondary_document_id: None,
                             },
+                            &task_representation,
                         )?;
                     }
                 }
@@ -666,6 +716,7 @@ impl AppState {
                             blind_slot: None,
                             secondary_document_id: Some(&y_document_id),
                         },
+                        &task_representation,
                     )?;
                 }
             } else {
@@ -682,6 +733,7 @@ impl AppState {
                                         std::slice::from_ref(dimension_id),
                                         repetition,
                                         TaskPlan::standard(),
+                                        &task_representation,
                                     )?;
                                 }
                             } else {
@@ -693,11 +745,40 @@ impl AppState {
                                     &input.selected_dimension_ids,
                                     repetition,
                                     TaskPlan::standard(),
+                                    &task_representation,
                                 )?;
                             }
                         }
                     }
                 }
+            }
+
+            if requested_representation.is_some() {
+                transaction
+                    .execute(
+                        r#"
+                        UPDATE evaluation_tasks
+                        SET representation_hash = (
+                                SELECT artifact_sha256 FROM representation_artifacts ra
+                                WHERE ra.document_id = evaluation_tasks.document_id
+                                  AND ra.representation_id = evaluation_tasks.representation_id
+                                  AND ra.representation_version = evaluation_tasks.representation_version
+                                ORDER BY ra.created_at DESC LIMIT 1
+                            ),
+                            source_sha256 = (
+                                SELECT source_sha256 FROM representation_artifacts ra
+                                WHERE ra.document_id = evaluation_tasks.document_id
+                                  AND ra.representation_id = evaluation_tasks.representation_id
+                                  AND ra.representation_version = evaluation_tasks.representation_version
+                                ORDER BY ra.created_at DESC LIMIT 1
+                            )
+                        WHERE experiment_id = ?1
+                        "#,
+                        params![experiment_id],
+                    )
+                    .map_err(|error| {
+                        format!("Could not link task metadata to representation artifacts: {error}")
+                    })?;
             }
 
             transaction
@@ -871,7 +952,23 @@ impl AppState {
                     e.custom_output_instruction, e.execution_engine,
                     t.task_kind, e.protocol_kind, t.pair_id, t.blind_slot,
                     t.secondary_document_id, d2.display_name, d2.local_cache_path,
-                    e.engine_model
+                    e.engine_model, t.representation_id, t.representation_version,
+                    t.representation_hash, t.source_sha256, t.prompt_version,
+                    t.rubric_version, t.judge_version,
+                    (
+                        SELECT artifact_json FROM representation_artifacts ra
+                        WHERE ra.document_id = t.document_id
+                          AND ra.representation_id = t.representation_id
+                          AND ra.representation_version = t.representation_version
+                        ORDER BY ra.created_at DESC LIMIT 1
+                    ),
+                    (
+                        SELECT artifact_json FROM representation_artifacts ra
+                        WHERE ra.document_id = t.secondary_document_id
+                          AND ra.representation_id = t.representation_id
+                          AND ra.representation_version = t.representation_version
+                        ORDER BY ra.created_at DESC LIMIT 1
+                    )
                 FROM evaluation_tasks t
                 JOIN experiment_documents d ON d.document_id = t.document_id
                 JOIN experiments e ON e.experiment_id = t.experiment_id
@@ -910,6 +1007,15 @@ impl AppState {
                         row.get::<_, Option<String>>(16)?,
                         row.get::<_, Option<String>>(17)?,
                         row.get::<_, Option<String>>(18)?,
+                        row.get::<_, String>(19)?,
+                        row.get::<_, String>(20)?,
+                        row.get::<_, Option<String>>(21)?,
+                        row.get::<_, Option<String>>(22)?,
+                        row.get::<_, String>(23)?,
+                        row.get::<_, String>(24)?,
+                        row.get::<_, String>(25)?,
+                        row.get::<_, Option<String>>(26)?,
+                        row.get::<_, Option<String>>(27)?,
                     ))
                 },
             )
@@ -936,6 +1042,15 @@ impl AppState {
             secondary_document_name,
             secondary_document_path,
             model,
+            representation_id,
+            representation_version,
+            representation_hash,
+            source_sha256,
+            prompt_version,
+            rubric_version,
+            judge_version,
+            representation_json,
+            secondary_representation_json,
         )) = row
         else {
             return Ok(None);
@@ -987,6 +1102,18 @@ impl AppState {
                     })
             })
             .collect::<Result<Vec<_>, _>>()?;
+        let representation = representation_json
+            .as_deref()
+            .map(serde_json::from_str)
+            .transpose()
+            .map_err(|error| format!("The stored document representation is invalid: {error}"))?;
+        let secondary_representation = secondary_representation_json
+            .as_deref()
+            .map(serde_json::from_str)
+            .transpose()
+            .map_err(|error| {
+                format!("The stored secondary document representation is invalid: {error}")
+            })?;
 
         Ok(Some(EvaluationTaskPackage {
             task_id,
@@ -1009,6 +1136,15 @@ impl AppState {
             evaluator_instructions: profile.evaluator_instructions,
             requested_output_fields,
             custom_output_instruction,
+            representation,
+            secondary_representation,
+            representation_id,
+            representation_version,
+            representation_hash,
+            source_sha256,
+            prompt_version,
+            rubric_version,
+            judge_version,
         }))
     }
 
@@ -1031,6 +1167,16 @@ impl AppState {
             .map_err(|error| format!("Could not serialize the result: {error}"))?;
         let engine_metadata_json = serde_json::to_string(&evaluation.engine_metadata)
             .map_err(|error| format!("Could not serialize engine metadata: {error}"))?;
+        let latency_ms = evaluation
+            .engine_metadata
+            .get("latencyMs")
+            .and_then(Value::as_i64)
+            .or_else(|| {
+                evaluation
+                    .engine_metadata
+                    .get("durationMs")
+                    .and_then(Value::as_i64)
+            });
         let now = Utc::now().to_rfc3339();
         let mut connection = self.lock_connection()?;
         let transaction = connection
@@ -1059,10 +1205,10 @@ impl AppState {
                 r#"
                 UPDATE evaluation_tasks
                 SET status = 'completed', completed_at = ?1, progress_message = 'Completed',
-                    engine_model = ?2
-                WHERE task_id = ?3
+                    engine_model = ?2, latency_ms = ?3
+                WHERE task_id = ?4
                 "#,
-                params![now, evaluation.model, task_id],
+                params![now, evaluation.model, latency_ms, task_id],
             )
             .map_err(|error| format!("Could not finish the evaluation task: {error}"))?;
         update_experiment_counts(&transaction, task_id, &now)?;
@@ -1224,6 +1370,7 @@ impl AppState {
             planned_exports_json,
             concurrency,
             representation,
+            representation_version,
             protocol_kind,
         ): (
             String,
@@ -1235,13 +1382,15 @@ impl AppState {
             i64,
             String,
             String,
+            String,
         ) = connection
             .query_row(
                 r#"
                 SELECT profile_snapshot_json, selected_dimension_ids_json,
                        selected_judge_ids_json, repetitions,
                        requested_output_fields_json, planned_exports_json,
-                       concurrency, document_representation, protocol_kind
+                       concurrency, document_representation, document_representation_version,
+                       protocol_kind
                 FROM experiments WHERE experiment_id = ?1
                 "#,
                 params![experiment_id],
@@ -1256,6 +1405,7 @@ impl AppState {
                         row.get(6)?,
                         row.get(7)?,
                         row.get(8)?,
+                        row.get(9)?,
                     ))
                 },
             )
@@ -1276,6 +1426,7 @@ impl AppState {
             planned_exports: parse_string_list(&planned_exports_json, "planned exports")?,
             concurrency,
             document_representation: representation,
+            document_representation_version: representation_version,
             protocol_kind,
             documents,
             tasks,
@@ -1337,6 +1488,7 @@ impl AppState {
             model: detail.experiment.engine_model,
             evaluation_mode: detail.experiment.evaluation_mode,
             document_representation: detail.document_representation,
+            document_representation_version: detail.document_representation_version,
             protocol_kind: detail.protocol_kind,
             selected_dimensions,
             selected_judges,
@@ -1409,6 +1561,24 @@ impl AppState {
             account_label,
             resolved_model,
             None,
+        )
+    }
+
+    pub fn update_antigravity_connection(
+        &self,
+        status: &str,
+        authentication_category: Option<&str>,
+        account_label: Option<&str>,
+        resolved_model: Option<&str>,
+        available_models: Option<&[String]>,
+    ) -> Result<(), String> {
+        self.update_connection_state(
+            "Antigravity",
+            status,
+            authentication_category,
+            account_label,
+            resolved_model,
+            available_models,
         )
     }
 
@@ -1523,10 +1693,10 @@ impl AppState {
 }
 
 fn validate_connection_provider(provider: &str) -> Result<(), String> {
-    if matches!(provider, "Codex" | "Claude") {
+    if matches!(provider, "Codex" | "Claude" | "Antigravity") {
         Ok(())
     } else {
-        Err("Choose Codex or Claude Code before changing the model.".to_string())
+        Err("Choose Codex, Claude Code, or Antigravity CLI before changing the model.".to_string())
     }
 }
 
@@ -1608,6 +1778,7 @@ struct PlannedDocument {
     document_id: String,
     pair_id: Option<String>,
     blind_slot: Option<String>,
+    managed_path: PathBuf,
 }
 
 struct BlindDeckIdentity {
@@ -1621,6 +1792,14 @@ struct TaskPlan<'a> {
     pair_id: Option<&'a str>,
     blind_slot: Option<&'a str>,
     secondary_document_id: Option<&'a str>,
+}
+
+struct TaskRepresentationPlan {
+    representation_id: String,
+    representation_version: String,
+    prompt_version: String,
+    rubric_version: String,
+    judge_version: String,
 }
 
 impl TaskPlan<'_> {
@@ -1703,6 +1882,11 @@ fn run_migrations(connection: &Connection) -> Result<(), String> {
             .execute_batch(BLIND_REVIEW_PROTOCOL_MIGRATION)
             .map_err(|error| format!("Could not add the blind-review protocol: {error}"))?;
     }
+    if schema_version < 8 {
+        connection
+            .execute_batch(CONTROLLED_REPRESENTATIONS_MIGRATION)
+            .map_err(|error| format!("Could not add controlled document representations: {error}"))?;
+    }
     Ok(())
 }
 
@@ -1766,11 +1950,19 @@ fn seed_initial_data(connection: &mut Connection) -> Result<(), String> {
         )
         .map_err(|error| format!("Could not seed the blind-review profile version: {error}"))?;
 
+    transaction
+        .execute(
+            "UPDATE connection_metadata SET connection_id = 'antigravity', provider = 'Antigravity', authentication_category = 'Antigravity CLI user configuration' WHERE connection_id = 'gemini' AND NOT EXISTS (SELECT 1 FROM connection_metadata WHERE connection_id = 'antigravity')",
+            [],
+        )
+        .map_err(|error| format!("Could not migrate the Gemini CLI connection: {error}"))?;
+
     for (id, provider, auth) in [
         ("codex", "Codex", "ChatGPT account"),
         ("scout", "Scout", "Groq API key"),
         ("opik", "Opik", "Opik API key"),
         ("claude", "Claude", "Provider browser sign-in"),
+        ("antigravity", "Antigravity", "Antigravity CLI user configuration"),
         ("google-drive", "Google Drive", "Google OAuth and Picker"),
     ] {
         transaction
@@ -1874,8 +2066,8 @@ fn validate_create_input(input: &CreateExperimentInput) -> Result<(), String> {
     if input.name.trim().is_empty() {
         return Err("Enter an experiment name.".to_string());
     }
-    if !matches!(input.execution_engine.as_str(), "Codex" | "Claude") {
-        return Err("Choose Codex or Claude Code as the evaluation engine.".to_string());
+    if !matches!(input.execution_engine.as_str(), "Codex" | "Claude" | "Antigravity") {
+        return Err("Choose Codex, Claude Code, or Antigravity CLI as the evaluation engine.".to_string());
     }
     if !matches!(input.protocol_kind.as_str(), "standard" | "blind-a5-a8") {
         return Err("Choose a supported experiment protocol.".to_string());
@@ -1951,6 +2143,17 @@ fn validate_create_input(input: &CreateExperimentInput) -> Result<(), String> {
         return Err("Result field names must use unique snake_case names.".to_string());
     }
     Ok(())
+}
+
+fn requested_representation(
+    input: &CreateExperimentInput,
+) -> Result<Option<DocumentRepresentation>, String> {
+    DocumentRepresentation::parse(
+        input
+            .document_representation
+            .as_deref()
+            .unwrap_or(LEGACY_UNCONTROLLED),
+    )
 }
 
 fn parse_blind_deck_name(display_name: &str) -> Result<BlindDeckIdentity, String> {
@@ -2034,6 +2237,7 @@ fn insert_task(
     dimensions: &[String],
     repetition: i64,
     plan: TaskPlan<'_>,
+    representation: &TaskRepresentationPlan,
 ) -> Result<(), String> {
     transaction
         .execute(
@@ -2042,10 +2246,11 @@ fn insert_task(
                 task_id, experiment_id, document_id, judge_id,
                 dimension_ids_json, repetition, status, attempt_count,
                 progress_message, task_kind, phase, pair_id, blind_slot,
-                secondary_document_id
+                secondary_document_id, representation_id, representation_version,
+                prompt_version, rubric_version, judge_version
             ) VALUES (
                 ?1, ?2, ?3, ?4, ?5, ?6, 'queued', 0, 'Waiting',
-                ?7, ?8, ?9, ?10, ?11
+                ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16
             )
             "#,
             params![
@@ -2060,9 +2265,72 @@ fn insert_task(
                 plan.pair_id,
                 plan.blind_slot,
                 plan.secondary_document_id,
+                representation.representation_id,
+                representation.representation_version,
+                representation.prompt_version,
+                representation.rubric_version,
+                representation.judge_version,
             ],
         )
         .map_err(|error| format!("Could not plan an evaluation task: {error}"))?;
+    Ok(())
+}
+
+fn insert_representation_artifact(
+    transaction: &rusqlite::Transaction<'_>,
+    document_id: &str,
+    artifact: &representation::RepresentationArtifact,
+    created_at: &str,
+) -> Result<(), String> {
+    let metadata = &artifact.metadata;
+    let artifact_json = serde_json::to_string(artifact)
+        .map_err(|error| format!("Could not serialize the representation artifact: {error}"))?;
+    let component_hashes_json = serde_json::to_string(&metadata.component_hashes)
+        .map_err(|error| format!("Could not serialize representation component hashes: {error}"))?;
+    let render_settings_json = metadata
+        .render_settings
+        .as_ref()
+        .map(serde_json::to_string)
+        .transpose()
+        .map_err(|error| format!("Could not serialize representation render settings: {error}"))?;
+    let generation_parameters_json = serde_json::to_string(&metadata.generation_parameters)
+        .map_err(|error| format!("Could not serialize representation generation parameters: {error}"))?;
+    let artifact_id = format!(
+        "{document_id}-{}-{}",
+        metadata.representation_id,
+        &metadata.artifact_sha256[..16]
+    );
+    transaction
+        .execute(
+            r#"
+            INSERT INTO representation_artifacts (
+                artifact_id, document_id, representation_id, representation_version,
+                source_sha256, artifact_sha256, component_hashes_json, page_count,
+                character_count, render_settings_json, truncation_status,
+                generation_parameters_json, artifact_json, created_at
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+            ON CONFLICT(document_id, representation_id, representation_version, artifact_sha256)
+            DO UPDATE SET artifact_json = excluded.artifact_json
+            "#,
+            params![
+                artifact_id,
+                document_id,
+                metadata.representation_id,
+                metadata.representation_version,
+                metadata.source_sha256,
+                metadata.artifact_sha256,
+                component_hashes_json,
+                metadata.page_count as i64,
+                metadata.character_count as i64,
+                render_settings_json,
+                serde_json::to_string(&metadata.truncation_status)
+                    .map_err(|error| format!("Could not serialize truncation status: {error}"))?,
+                generation_parameters_json,
+                artifact_json,
+                created_at,
+            ],
+        )
+        .map_err(|error| format!("Could not persist the representation artifact: {error}"))?;
     Ok(())
 }
 
@@ -2229,11 +2497,12 @@ fn query_connections(connection: &Connection) -> Result<Vec<ConnectionSummary>, 
             SELECT connection_id, provider, status, authentication_category,
                    account_label, last_checked_at, metadata_json
             FROM connection_metadata
-            WHERE connection_id IN ('codex', 'claude')
+            WHERE connection_id IN ('codex', 'claude', 'antigravity')
             ORDER BY CASE provider
                 WHEN 'Codex' THEN 1
                 WHEN 'Claude' THEN 2
-                ELSE 3
+                WHEN 'Antigravity' THEN 3
+                ELSE 4
             END
             "#,
         )
@@ -2324,7 +2593,10 @@ fn query_task_details(
             SELECT t.task_id, t.document_id, d.display_name, t.judge_id,
                    t.dimension_ids_json, t.repetition, t.status, t.attempt_count,
                    t.progress_message, t.error_json, r.result_json, r.engine_metadata_json,
-                   t.task_kind, t.phase, t.pair_id, t.blind_slot
+                   t.task_kind, t.phase, t.pair_id, t.blind_slot,
+                   t.representation_id, t.representation_version, t.representation_hash,
+                   t.source_sha256, t.prompt_version, t.rubric_version, t.judge_version,
+                   t.latency_ms
             FROM evaluation_tasks t
             JOIN experiment_documents d ON d.document_id = t.document_id
             LEFT JOIN evaluation_results r ON r.task_id = t.task_id
@@ -2370,6 +2642,14 @@ fn query_task_details(
                 phase: row.get(13)?,
                 pair_id: row.get(14)?,
                 blind_slot: row.get(15)?,
+                representation_id: row.get(16)?,
+                representation_version: row.get(17)?,
+                representation_hash: row.get(18)?,
+                source_sha256: row.get(19)?,
+                prompt_version: row.get(20)?,
+                rubric_version: row.get(21)?,
+                judge_version: row.get(22)?,
+                latency_ms: row.get(23)?,
             })
         })
         .map_err(|error| format!("Could not map evaluation tasks: {error}"))?;
@@ -2441,6 +2721,7 @@ mod tests {
             requested_output_fields: vec!["score".to_string(), "evidence".to_string()],
             custom_output_instruction: None,
             concurrency: 1,
+            document_representation: None,
             protocol_kind: "standard".to_string(),
         }
     }
@@ -3131,7 +3412,7 @@ mod tests {
                 .iter()
                 .map(|connection| connection.provider.as_str())
                 .collect::<Vec<_>>(),
-            vec!["Codex", "Claude"]
+            vec!["Codex", "Claude", "Antigravity"]
         );
         assert!(snapshot
             .experiments
@@ -3155,6 +3436,55 @@ mod tests {
             .expect("task should exist");
         assert_eq!(task.dimensions[0].dimension_id, "evidence_traction");
         assert_eq!(task.judge.judge_id, "data_metrics");
+
+        drop(state);
+        fs::remove_dir_all(directory).expect("temporary database should be removed");
+    }
+
+    #[test]
+    fn creates_and_links_a_controlled_text_linear_artifact() {
+        let directory = temporary_database_directory();
+        fs::create_dir_all(&directory).expect("temporary directory should exist");
+        let pdf_path = directory.join("source.pdf");
+        crate::documents::write_test_pdf(&pdf_path, "Controlled source");
+        let state = initialize_database(&directory).expect("database should initialize");
+        let mut input = input_for(&pdf_path);
+        input.document_representation = Some("text_linear".to_string());
+
+        let experiment_id = state
+            .create_experiment(&input)
+            .expect("controlled experiment should be created");
+        let detail = state
+            .experiment_detail(&experiment_id)
+            .expect("controlled experiment should load");
+        assert_eq!(detail.document_representation, "text_linear");
+        assert_eq!(detail.document_representation_version, "1");
+        assert_eq!(detail.tasks[0].representation_id, "text_linear");
+        assert_eq!(detail.tasks[0].representation_version, "1");
+        assert!(detail.tasks[0].representation_hash.is_some());
+        assert!(detail.tasks[0].source_sha256.is_some());
+
+        state
+            .set_experiment_status(&experiment_id, "running")
+            .expect("controlled experiment should start");
+        let task = state
+            .claim_next_task(&experiment_id)
+            .expect("controlled task should claim")
+            .expect("controlled task should exist");
+        let artifact = task
+            .representation
+            .expect("controlled task should have an artifact");
+        match artifact.payload {
+            representation::RepresentationPayload::TextLinear { text_path } => {
+                assert!(text_path.is_file());
+                assert!(!text_path
+                    .parent()
+                    .expect("text artifact parent")
+                    .join("page_images")
+                    .exists());
+            }
+            _ => panic!("expected a text_linear payload"),
+        }
 
         drop(state);
         fs::remove_dir_all(directory).expect("temporary database should be removed");

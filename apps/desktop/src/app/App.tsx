@@ -3,6 +3,7 @@ import { Icon } from "../components/Icon";
 import type {
   ConnectionSummary,
   CreateExperimentInput,
+  DocumentRepresentation,
   DashboardSnapshot,
   DocumentCandidate,
   EvaluationProfile,
@@ -24,6 +25,7 @@ import type {
 import {
   beginClaudeLogin,
   beginCodexLogin,
+  beginAntigravityLogin,
   clearScoutSessions,
   createAndStartExperiment,
   decideScoutApproval,
@@ -40,6 +42,7 @@ import {
   pickScoutAttachments,
   refreshCodexConnection,
   refreshClaudeConnection,
+  refreshAntigravityConnection,
   retryFailedTasks,
   saveEvaluationProfile,
   saveProfileDraft,
@@ -162,6 +165,12 @@ export function App() {
           setSnapshot(codexSnapshot);
         } catch (nextError) {
           setError(errorMessage(nextError));
+        }
+        try {
+          const geminiSnapshot = await refreshAntigravityConnection();
+          setSnapshot(geminiSnapshot);
+        } catch (nextError) {
+          setError(errorMessage(nextError));
         } finally {
           setConnectionBusy(false);
         }
@@ -221,7 +230,8 @@ export function App() {
     setBusy(true);
     setError(null);
     try {
-      setSnapshot(await setExperimentStatus(experimentId, status));
+      const next = await setExperimentStatus(experimentId, status);
+      setSnapshot(next);
       await loadDetail(experimentId);
       setNotice(
         status === "paused"
@@ -241,7 +251,8 @@ export function App() {
     setBusy(true);
     setError(null);
     try {
-      setSnapshot(await retryFailedTasks(experimentId));
+      const next = await retryFailedTasks(experimentId);
+      setSnapshot(next);
       await loadDetail(experimentId);
       setNotice("Failed tasks are queued for a fresh isolated evaluation attempt.");
     } catch (nextError) {
@@ -262,7 +273,11 @@ export function App() {
       await loadDetail(outcome.experimentId);
       setNotice(
         `Experiment created. The first real ${
-          input.executionEngine === "Claude" ? "Claude Code" : "Codex"
+          input.executionEngine === "Claude"
+            ? "Claude Code"
+            : input.executionEngine === "Antigravity"
+              ? "Antigravity CLI"
+              : "Codex"
         } task is starting.`,
       );
     } catch (nextError) {
@@ -276,7 +291,8 @@ export function App() {
     setConnectionBusy(true);
     setError(null);
     try {
-      setSnapshot(await refreshCodexConnection());
+      const next = await refreshCodexConnection();
+      setSnapshot(next);
       setNotice("Codex connection refreshed.");
     } catch (nextError) {
       setError(errorMessage(nextError));
@@ -321,7 +337,8 @@ export function App() {
     setConnectionBusy(true);
     setError(null);
     try {
-      setSnapshot(await beginClaudeLogin());
+      const next = await beginClaudeLogin();
+      setSnapshot(next);
       setNotice(
         "Claude Code sign-in opened. Complete Claude's prompts, return here, and choose Check again.",
       );
@@ -332,16 +349,50 @@ export function App() {
     }
   };
 
+  const refreshGemini = async () => {
+    setConnectionBusy(true);
+    setError(null);
+    try {
+      const next = await refreshAntigravityConnection();
+      setSnapshot(next);
+      const connection = next.connections.find((item) => item.provider === "Antigravity");
+      setNotice(
+        connection?.status === "ready"
+          ? "Antigravity CLI connection verified."
+          : "Antigravity CLI still needs attention. Complete sign-in and verify again.",
+      );
+    } catch (nextError) {
+      setError(errorMessage(nextError));
+    } finally {
+      setConnectionBusy(false);
+    }
+  };
+
+  const loginGemini = async () => {
+    setConnectionBusy(true);
+    setError(null);
+    try {
+      const next = await beginAntigravityLogin();
+      setSnapshot(next);
+      setNotice("Antigravity CLI sign-in opened. Complete its prompts, return here, and choose Check again.");
+    } catch (nextError) {
+      setError(errorMessage(nextError));
+    } finally {
+      setConnectionBusy(false);
+    }
+  };
+
   const saveConnectionModel = async (
-    provider: "Codex" | "Claude",
+    provider: "Codex" | "Claude" | "Antigravity",
     model: string | null,
   ) => {
     setConnectionBusy(true);
     setError(null);
     try {
-      setSnapshot(await setConnectionModel(provider, model));
+      const next = await setConnectionModel(provider, model);
+      setSnapshot(next);
       setNotice(
-        `${provider === "Claude" ? "Claude Code" : "Codex"} default model saved. Verify the connection before starting a new experiment.`,
+        `${provider === "Claude" ? "Claude Code" : provider === "Antigravity" ? "Antigravity CLI" : "Codex"} default model saved. Verify the connection before starting a new experiment.`,
       );
     } catch (nextError) {
       setError(errorMessage(nextError));
@@ -367,8 +418,11 @@ export function App() {
   };
 
   const header = headers[activeView];
-  const codex = snapshot?.connections.find((connection) => connection.provider === "Codex");
-  const claude = snapshot?.connections.find((connection) => connection.provider === "Claude");
+  const codex = snapshot?.connections.find((connection) => connection.connectionId === "codex");
+  const claude = snapshot?.connections.find((connection) => connection.connectionId === "claude");
+  const gemini = snapshot?.connections.find(
+    (connection) => connection.connectionId === "antigravity",
+  );
 
   return (
     <div className="app-shell">
@@ -452,6 +506,7 @@ export function App() {
               activeExperiment={activeExperiment}
               codex={codex}
               claude={claude}
+              gemini={gemini}
               onNew={() => changeView("new-experiment")}
               onOpen={(id) => void openExperiment(id)}
             />
@@ -459,8 +514,7 @@ export function App() {
           {snapshot && activeView === "new-experiment" ? (
             <NewExperimentView
               profiles={snapshot.profiles}
-              codex={codex}
-              claude={claude}
+              connections={snapshot.connections}
               busy={busy}
               connectionBusy={connectionBusy}
               onRun={runExperiment}
@@ -468,6 +522,8 @@ export function App() {
               onRefreshCodex={refreshConnection}
               onConnectClaude={loginClaude}
               onRefreshClaude={refreshClaude}
+              onConnectGemini={loginGemini}
+              onRefreshGemini={refreshGemini}
               onProfiles={() => changeView("profiles")}
             />
           ) : null}
@@ -497,11 +553,14 @@ export function App() {
             <ConnectionsView
               codex={codex}
               claude={claude}
+              gemini={gemini}
               busy={connectionBusy}
               onConnectCodex={login}
               onRefreshCodex={refreshConnection}
               onConnectClaude={loginClaude}
               onRefreshClaude={refreshClaude}
+              onConnectGemini={loginGemini}
+              onRefreshGemini={refreshGemini}
               onSaveModel={saveConnectionModel}
             />
           ) : null}
@@ -535,21 +594,27 @@ export function App() {
 function ConnectionsView({
   codex,
   claude,
+  gemini,
   busy,
   onConnectCodex,
   onRefreshCodex,
   onConnectClaude,
   onRefreshClaude,
+  onConnectGemini,
+  onRefreshGemini,
   onSaveModel,
 }: {
   codex?: ConnectionSummary;
   claude?: ConnectionSummary;
+  gemini?: ConnectionSummary;
   busy: boolean;
   onConnectCodex: () => Promise<void>;
   onRefreshCodex: () => Promise<void>;
   onConnectClaude: () => Promise<void>;
   onRefreshClaude: () => Promise<void>;
-  onSaveModel: (provider: "Codex" | "Claude", model: string | null) => Promise<void>;
+  onConnectGemini: () => Promise<void>;
+  onRefreshGemini: () => Promise<void>;
+  onSaveModel: (provider: "Codex" | "Claude" | "Antigravity", model: string | null) => Promise<void>;
 }) {
   return (
     <div className="connections-workspace">
@@ -693,6 +758,44 @@ function ConnectionsView({
             </button>
           </div>
         </article>
+
+        <article className="connection-card panel">
+          <div className="connection-card-top">
+            <span className="provider-mark gemini-mark">G</span>
+            <div>
+              <p className="eyebrow">Google evaluation engine</p>
+            <h2>Antigravity CLI</h2>
+            </div>
+            <StatusBadge status={gemini?.status ?? "not-checked"} />
+          </div>
+          <p>
+            TriEval runs the installed Antigravity CLI in headless mode using its existing local
+            authentication and model configuration. No Gemini API client is used.
+          </p>
+          <ProviderModelSetting provider="Antigravity" connection={gemini} busy={busy} onSave={onSaveModel} />
+          <dl className="connection-details">
+            <ConnectionDetail label="Connection" value={providerConnectionLabel("Antigravity CLI", gemini)} />
+            <ConnectionDetail label="Account" value={gemini?.accountLabel ?? "No account detected"} />
+            <ConnectionDetail label="Verified model" value={gemini?.resolvedModel ?? "Verify after choosing a model"} />
+            <ConnectionDetail label="Last checked" value={gemini?.lastCheckedAt ? formatDate(gemini.lastCheckedAt) : "Not checked yet"} />
+          </dl>
+          {gemini?.status === "not-installed" ? (
+            <Message kind="warning">The standalone Antigravity CLI must be installed on this Mac before it can be connected.</Message>
+          ) : null}
+          <p className="connection-verification-note">
+            Verify connection sends one small headless request through the local Antigravity CLI.
+          </p>
+          <div className="connection-actions">
+            <button className="primary-button" type="button" disabled={busy || gemini?.status === "not-installed"} onClick={() => void onConnectGemini()}>
+              <Icon name="connection" />
+              {gemini?.status === "ready" ? "Change Antigravity account" : "Connect Antigravity CLI"}
+            </button>
+            <button className="secondary-button" type="button" disabled={busy} onClick={() => void onRefreshGemini()}>
+              <Icon className={busy ? "spin" : ""} name="refresh" />
+              Verify connection
+            </button>
+          </div>
+        </article>
       </div>
     </div>
   );
@@ -713,10 +816,10 @@ function ProviderModelSetting({
   busy,
   onSave,
 }: {
-  provider: "Codex" | "Claude";
+  provider: "Codex" | "Claude" | "Antigravity";
   connection?: ConnectionSummary;
   busy: boolean;
-  onSave: (provider: "Codex" | "Claude", model: string | null) => Promise<void>;
+  onSave: (provider: "Codex" | "Claude" | "Antigravity", model: string | null) => Promise<void>;
 }) {
   const [model, setModel] = useState(connection?.model ?? "");
   const savedModel = connection?.model ?? "";
@@ -745,7 +848,7 @@ function ProviderModelSetting({
           disabled={busy}
           onChange={(event) => setModel(event.target.value)}
         >
-          {provider === "Claude" ? <option value="">Provider default</option> : null}
+          {provider !== "Codex" ? <option value="">Provider default</option> : null}
           {modelOptions.map((option) => (
             <option value={option} key={option}>
               {provider === "Claude" && ["sonnet", "opus", "haiku"].includes(option)
@@ -757,7 +860,9 @@ function ProviderModelSetting({
         <small>
           {provider === "Codex"
             ? "Check again refreshes this list with available PDF-capable models."
-            : "Choose Claude Code's provider default or a stable model family alias."}
+            : provider === "Antigravity"
+              ? "Choose Antigravity CLI's provider default or a model identifier accepted by your local CLI."
+              : "Choose Claude Code's provider default or a stable model family alias."}
         </small>
       </label>
       <button
@@ -775,12 +880,14 @@ function OverviewView({
   activeExperiment,
   codex,
   claude,
+  gemini,
   onNew,
   onOpen,
 }: {
   activeExperiment?: ExperimentSummary;
   codex?: ConnectionSummary;
   claude?: ConnectionSummary;
+  gemini?: ConnectionSummary;
   onNew: () => void;
   onOpen: (id: string) => void;
 }) {
@@ -859,6 +966,7 @@ function OverviewView({
           {([
             ["Codex", codex],
             ["Claude Code", claude],
+            ["Antigravity CLI", gemini],
           ] as const).map(([provider, connection]) => (
             <div className="engine-status-item" key={provider}>
               <span className={`connection-dot ${connection?.status === "ready" ? "ready" : ""}`} />
@@ -877,8 +985,7 @@ function OverviewView({
 
 function NewExperimentView({
   profiles,
-  codex,
-  claude,
+  connections,
   busy,
   connectionBusy,
   onRun,
@@ -886,11 +993,12 @@ function NewExperimentView({
   onRefreshCodex,
   onConnectClaude,
   onRefreshClaude,
+  onConnectGemini,
+  onRefreshGemini,
   onProfiles,
 }: {
   profiles: ProfileSummary[];
-  codex?: ConnectionSummary;
-  claude?: ConnectionSummary;
+  connections: ConnectionSummary[];
   busy: boolean;
   connectionBusy: boolean;
   onRun: (input: CreateExperimentInput) => Promise<void>;
@@ -898,8 +1006,15 @@ function NewExperimentView({
   onRefreshCodex: () => Promise<void>;
   onConnectClaude: () => Promise<void>;
   onRefreshClaude: () => Promise<void>;
+  onConnectGemini: () => Promise<void>;
+  onRefreshGemini: () => Promise<void>;
   onProfiles: () => void;
 }) {
+  const codex = connections.find((connection) => connection.connectionId === "codex");
+  const claude = connections.find((connection) => connection.connectionId === "claude");
+  const gemini = connections.find(
+    (connection) => connection.connectionId === "antigravity",
+  );
   const blindProfileVersionId = profiles.find(
     (candidate) => candidate.profileId === "blind-a5-a8-review",
   )?.profileVersionId;
@@ -930,9 +1045,18 @@ function NewExperimentView({
   const [fields, setFields] = useState<OutputField[]>(["score"]);
   const [formats, setFormats] = useState<ExportFormat[]>(["xlsx", "csv", "json", "pdf"]);
   const [customInstruction, setCustomInstruction] = useState("");
-  const [executionEngine, setExecutionEngine] = useState<"Codex" | "Claude">(
-    codex?.status === "ready" ? "Codex" : claude?.status === "ready" ? "Claude" : "Codex",
+  const [documentRepresentation, setDocumentRepresentation] =
+    useState<DocumentRepresentation>("hybrid_text_plus_images");
+  const [executionEngine, setExecutionEngine] = useState<"Codex" | "Claude" | "Antigravity">(
+    codex?.status === "ready"
+      ? "Codex"
+      : claude?.status === "ready"
+        ? "Claude"
+        : gemini?.status === "ready"
+          ? "Antigravity"
+          : "Codex",
   );
+
   const profileSummary = profiles.find(
     (candidate) => candidate.profileVersionId === profileVersionId,
   );
@@ -961,6 +1085,7 @@ function NewExperimentView({
       setMode("detailed");
       setRepetitions(1);
       setConcurrency(20);
+      setDocumentRepresentation("hybrid_text_plus_images");
       setName("AI blind A5/A8 pilot");
     } else {
       const standardProfile = profiles.find(
@@ -980,12 +1105,20 @@ function NewExperimentView({
   }, [profiles, profileVersionId]);
 
   useEffect(() => {
-    const selected = executionEngine === "Codex" ? codex : claude;
-    const alternative = executionEngine === "Codex" ? claude : codex;
-    if (selected?.status !== "ready" && alternative?.status === "ready") {
-      setExecutionEngine(executionEngine === "Codex" ? "Claude" : "Codex");
+    const connectionByEngine = { Codex: codex, Claude: claude, Antigravity: gemini };
+    const selected = connectionByEngine[executionEngine];
+    const alternative = (Object.entries(connectionByEngine) as Array<["Codex" | "Claude" | "Antigravity", ConnectionSummary | undefined]>)
+      .find(([engine, connection]) => engine !== executionEngine && connection?.status === "ready");
+    if (selected?.status !== "ready" && alternative) {
+      setExecutionEngine(alternative[0]);
     }
-  }, [claude, codex, executionEngine]);
+  }, [claude, codex, gemini, executionEngine]);
+
+  useEffect(() => {
+    if (executionEngine === "Codex" && documentRepresentation === "provider_native_pdf") {
+      setDocumentRepresentation("hybrid_text_plus_images");
+    }
+  }, [documentRepresentation, executionEngine]);
 
   const addDocuments = async (source: "local-files" | "folder") => {
     setDocumentBusy(true);
@@ -1067,8 +1200,8 @@ function NewExperimentView({
           selectedJudges.length > 0 &&
           fields.includes("score") &&
           formats.length > 0;
-  const selectedConnection = executionEngine === "Codex" ? codex : claude;
-  const selectedEngineName = executionEngine === "Codex" ? "Codex" : "Claude Code";
+  const selectedConnection = executionEngine === "Codex" ? codex : executionEngine === "Claude" ? claude : gemini;
+  const selectedEngineName = executionEngine === "Codex" ? "Codex" : executionEngine === "Claude" ? "Claude Code" : "Antigravity CLI";
   const ready = selectedConnection?.status === "ready";
 
   const toggle = (values: string[], value: string, setValues: (next: string[]) => void) => {
@@ -1090,6 +1223,7 @@ function NewExperimentView({
       requestedOutputFields: fields,
       customOutputInstruction: customInstruction.trim() || null,
       concurrency,
+      documentRepresentation,
       protocolKind,
     });
 
@@ -1103,14 +1237,15 @@ function NewExperimentView({
         {([
           ["Codex", "ChatGPT", codex, onConnectCodex, onRefreshCodex],
           ["Claude", "Claude", claude, onConnectClaude, onRefreshClaude],
+          ["Antigravity", "Antigravity", gemini, onConnectGemini, onRefreshGemini],
         ] as const).map(([engine, account, connection, connect, refresh]) => (
           <div className="quick-connect-provider" key={engine}>
-            <span className={`provider-mark ${engine === "Codex" ? "codex-mark" : "claude-mark"}`}>
-              {engine === "Codex" ? "C" : "A"}
+            <span className={`provider-mark ${engine === "Codex" ? "codex-mark" : engine === "Claude" ? "claude-mark" : "gemini-mark"}`}>
+              {engine === "Codex" ? "C" : engine === "Claude" ? "A" : "G"}
             </span>
             <span>
-              <strong>{engine === "Codex" ? "Codex" : "Claude Code"}</strong>
-              <small>{providerConnectionLabel(engine === "Codex" ? "Codex" : "Claude Code", connection)}</small>
+              <strong>{engine === "Codex" ? "Codex" : engine === "Claude" ? "Claude Code" : "Antigravity CLI"}</strong>
+              <small>{providerConnectionLabel(engine === "Codex" ? "Codex" : engine === "Claude" ? "Claude Code" : "Antigravity CLI", connection)}</small>
             </span>
             {connection?.status === "ready" ? (
               <StatusBadge status="ready" />
@@ -1127,7 +1262,7 @@ function NewExperimentView({
             <button
               className="icon-button"
               type="button"
-              aria-label={`Check ${engine === "Codex" ? "Codex" : "Claude Code"} connection`}
+              aria-label={`Check ${engine === "Codex" ? "Codex" : engine === "Claude" ? "Claude Code" : "Antigravity CLI"} connection`}
               disabled={connectionBusy}
               onClick={() => void refresh()}
             >
@@ -1457,6 +1592,7 @@ function NewExperimentView({
               {([
                 ["Codex", codex, "OpenAI · ChatGPT sign-in"],
                 ["Claude", claude, "Anthropic · Claude Code sign-in"],
+                ["Antigravity", gemini, "Google · Antigravity CLI local sign-in"],
               ] as const).map(([engine, connection, description]) => (
                 <button
                   className={`engine-choice ${executionEngine === engine ? "selected" : ""}`}
@@ -1465,17 +1601,53 @@ function NewExperimentView({
                   disabled={protocolKind === "blind-a5-a8" && engine !== "Codex"}
                   onClick={() => setExecutionEngine(engine)}
                 >
-                  <span className={`provider-mark ${engine === "Codex" ? "codex-mark" : "claude-mark"}`}>
-                    {engine === "Codex" ? "C" : "A"}
+                  <span className={`provider-mark ${engine === "Codex" ? "codex-mark" : engine === "Claude" ? "claude-mark" : "gemini-mark"}`}>
+                    {engine === "Codex" ? "C" : engine === "Claude" ? "A" : "G"}
                   </span>
                   <span>
-                    <strong>{engine === "Codex" ? "Codex" : "Claude Code"}</strong>
+                    <strong>{engine === "Codex" ? "Codex" : engine === "Claude" ? "Claude Code" : "Antigravity CLI"}</strong>
                     <small>{description}</small>
                     <small>Default model: {connectionModelLabel(connection, engine)}</small>
-                    <em>{providerConnectionLabel(engine === "Codex" ? "Codex" : "Claude Code", connection)}</em>
+                    <em>{providerConnectionLabel(engine === "Codex" ? "Codex" : engine === "Claude" ? "Claude Code" : "Antigravity CLI", connection)}</em>
                   </span>
                   <StatusBadge status={connection?.status ?? "not-checked"} />
                 </button>
+              ))}
+            </div>
+          </div>
+          <div className="config-section">
+            <div className="config-heading">
+              <div>
+                <h3>Document representation</h3>
+                <p>
+                  Hold the source PDF constant while controlling exactly which artifact reaches the
+                  evaluator.
+                </p>
+              </div>
+            </div>
+            <div className="choice-grid">
+              {([
+                ["text_linear", "Text only", "Deterministic extracted text with page boundaries; no OCR, PDF, or images."],
+                ["page_images", "Page images only", "Ordered PDFKit page images at the fixed 1100px render width."],
+                ["hybrid_text_plus_images", "Text + page images", "The exact canonical text_linear and page_images artifacts together."],
+                ["provider_native_pdf", "Provider-native PDF", "The original validated PDF only; available to Claude Code and Antigravity CLI."],
+              ] as const).map(([value, label, description]) => (
+                <label className="choice-card" key={value}>
+                  <input
+                    type="radio"
+                    name="document-representation"
+                    checked={documentRepresentation === value}
+                    disabled={
+                      protocolKind === "blind-a5-a8" ||
+                      (value === "provider_native_pdf" && executionEngine === "Codex")
+                    }
+                    onChange={() => setDocumentRepresentation(value)}
+                  />
+                  <span>
+                    <strong>{label}</strong>
+                    <small>{description}</small>
+                  </span>
+                </label>
               ))}
             </div>
           </div>
@@ -1608,11 +1780,7 @@ function NewExperimentView({
             </div>
             <div>
               <dt>Document representation</dt>
-              <dd>
-                {executionEngine === "Claude"
-                  ? "Read-only local PDF with extracted text"
-                  : "Every page rendered in source order at 1100 px, plus extracted text"}
-              </dd>
+              <dd>{documentRepresentation.replaceAll("_", " ")} · version 1</dd>
             </div>
             <div>
               <dt>Reports</dt>
@@ -1628,7 +1796,7 @@ function NewExperimentView({
                   type="button"
                   disabled={connectionBusy}
                   onClick={() =>
-                    void (executionEngine === "Codex" ? onConnectCodex() : onConnectClaude())
+                    void (executionEngine === "Codex" ? onConnectCodex() : executionEngine === "Claude" ? onConnectClaude() : onConnectGemini())
                   }
                 >
                   Connect
@@ -1639,7 +1807,7 @@ function NewExperimentView({
                   type="button"
                   disabled={connectionBusy}
                   onClick={() =>
-                    void (executionEngine === "Codex" ? onRefreshCodex() : onRefreshClaude())
+                    void (executionEngine === "Codex" ? onRefreshCodex() : executionEngine === "Claude" ? onRefreshClaude() : onRefreshGemini())
                   }
                 >
                   {connectionBusy ? "Checking…" : "Check again"}
@@ -2197,7 +2365,9 @@ function ExperimentDetailView({
               {detail.repetitions} repetition{detail.repetitions === 1 ? "" : "s"}
             </span>
             <span>{detail.concurrency} concurrent</span>
-              <span>{detail.documentRepresentation}</span>
+              <span>
+                {detail.documentRepresentation} · v{detail.documentRepresentationVersion}
+              </span>
             <span>{titleCase(detail.protocolKind)}</span>
           </div>
           <div className="task-table">
@@ -4202,14 +4372,18 @@ function providerConnectionLabel(provider: string, connection?: ConnectionSummar
 
 function connectionModelLabel(
   connection: ConnectionSummary | undefined,
-  provider: "Codex" | "Claude",
+  provider: "Codex" | "Claude" | "Antigravity",
 ) {
   if (connection?.model && connection.resolvedModel && connection.model !== connection.resolvedModel) {
     return `${connection.model} → ${connection.resolvedModel}`;
   }
   if (connection?.model) return connection.model;
   if (connection?.resolvedModel) return `${connection.resolvedModel} (provider default)`;
-  return provider === "Claude" ? "Claude Code provider default" : "Not selected";
+  return provider === "Claude"
+    ? "Claude Code provider default"
+    : provider === "Antigravity"
+      ? "Antigravity CLI provider default"
+      : "Not selected";
 }
 
 function formatBytes(bytes: number) {

@@ -229,8 +229,18 @@ export async function beginClaudeLogin(): Promise<DashboardSnapshot> {
   return invoke<DashboardSnapshot>("begin_claude_login");
 }
 
+export async function refreshAntigravityConnection(): Promise<DashboardSnapshot> {
+  if (!isTauriRuntime()) requireNative();
+  return invoke<DashboardSnapshot>("refresh_antigravity_connection");
+}
+
+export async function beginAntigravityLogin(): Promise<DashboardSnapshot> {
+  if (!isTauriRuntime()) requireNative();
+  return invoke<DashboardSnapshot>("begin_antigravity_login");
+}
+
 export async function setConnectionModel(
-  provider: "Codex" | "Claude",
+  provider: "Codex" | "Claude" | "Antigravity",
   model: string | null,
 ): Promise<DashboardSnapshot> {
   if (!isTauriRuntime()) requireNative();
