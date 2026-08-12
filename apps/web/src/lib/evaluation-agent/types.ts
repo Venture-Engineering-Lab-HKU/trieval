@@ -1,4 +1,5 @@
 import type { EvaluationMetric, Judge } from '@/lib/types'
+import type { StandardEvaluationRun } from '@trieval/evaluation-contracts'
 
 export type EvaluationMode = 'standard' | 'research'
 export type EvaluationDepth = 'fast' | 'detailed'
@@ -32,6 +33,7 @@ export type StartEvaluationInput = {
   avoidPreviousJudges: boolean
   userNotes?: string | null
   evaluationProfileId?: string | null
+  standardRun?: StandardEvaluationRun | null
 }
 
 export type DeckEvidence = {
@@ -160,4 +162,5 @@ export type EvaluationJobSnapshot = {
     metrics?: EvaluationMetric[]
     rejection_reasons?: string[]
   }
+  standard_run?: StandardEvaluationRun | null
 }

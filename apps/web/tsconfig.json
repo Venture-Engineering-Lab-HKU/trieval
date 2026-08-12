@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@trieval/provider-contracts": ["../../packages/provider-contracts/src/index.ts"]
+      "@trieval/provider-contracts": ["../../packages/provider-contracts/src/index.ts"],
+      "@trieval/evaluation-contracts": ["../../packages/evaluation-contracts/src/index.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

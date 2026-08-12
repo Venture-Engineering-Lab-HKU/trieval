@@ -35,6 +35,7 @@ import {
 import {
   SettingsPageShell,
 } from '@/components/settings/settings-shell'
+import { normalizeStandardProfileConfig, type StoredEvaluationProfileConfig } from '@/lib/evaluation-agent/standard-profile'
 
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 const NEW_PROFILE_ID = '__new_profile__'
@@ -52,6 +53,7 @@ type EvaluationProfile = {
   default_custom_judge_ids: string[]
   source_type: 'system' | 'custom'
   is_default: boolean
+  profile_config?: StoredEvaluationProfileConfig | null
 }
 
 type RubricVersion = {
@@ -146,6 +148,12 @@ type ProfileDraft = {
   promptTemplate: string
   visualPromptTemplate: string
   guidancePrompt: string
+  evaluatorInstructions: string
+  defaultOutputFields: string
+  guidance: string
+  assumptions: string
+  preferredModel: string
+  preferredReasoningEffort: string
   judges: ProfileJudgeDraft[]
 }
 
@@ -362,6 +370,12 @@ function profileToDraft(profile: EvaluationProfile, payload: ProfilesPayload): P
     promptTemplate: prompt?.prompt_template || DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
     visualPromptTemplate: prompt?.visual_prompt_template || '',
     guidancePrompt: prompt?.guidance_prompt || '',
+    evaluatorInstructions: profile.profile_config?.evaluator_instructions || '',
+    defaultOutputFields: (profile.profile_config?.default_output_fields || ['score']).join(', '),
+    guidance: profile.profile_config?.guidance || '',
+    assumptions: (profile.profile_config?.assumptions || []).join('\n'),
+    preferredModel: profile.profile_config?.preferred_model || '',
+    preferredReasoningEffort: profile.profile_config?.preferred_reasoning_effort || '',
     judges: profileJudges(profile, payload),
   }
 }
@@ -384,6 +398,12 @@ function newBlankDraft(): ProfileDraft {
     promptTemplate: DEFAULT_EVALUATOR_PROMPT_TEMPLATE,
     visualPromptTemplate: '',
     guidancePrompt: '',
+    evaluatorInstructions: '',
+    defaultOutputFields: 'score',
+    guidance: '',
+    assumptions: '',
+    preferredModel: '',
+    preferredReasoningEffort: '',
     judges: [],
   }
 }
@@ -403,6 +423,12 @@ function copyDraftFromProfile(profile: EvaluationProfile, payload: ProfilesPaylo
     prompt_version_id: null,
     rubricName: `${profile.name} rubric copy`,
     promptName: `${profile.name} instructions copy`,
+    evaluatorInstructions: draft.evaluatorInstructions,
+    defaultOutputFields: draft.defaultOutputFields,
+    guidance: draft.guidance,
+    assumptions: draft.assumptions,
+    preferredModel: draft.preferredModel,
+    preferredReasoningEffort: draft.preferredReasoningEffort,
     judges: templateJudges,
   }
 }
@@ -666,9 +692,9 @@ export default function EvaluationProfilesPage() {
         description: metric.description.trim() || 'No description provided.',
         weight: Number(metric.weight) || 0,
         order: index + 1,
-        min_score: 1,
-        max_score: 10,
-        score_step: 0.1,
+        min_score: Number(metric.min_score) || 1,
+        max_score: Number(metric.max_score) || 10,
+        score_step: Number(metric.score_step) || 0.1,
       }))
 
       const res = await authFetch('/api/user/evaluation-profiles', {
@@ -697,6 +723,17 @@ export default function EvaluationProfilesPage() {
             visual_prompt_template: draft.visualPromptTemplate,
             guidance_prompt: draft.guidancePrompt,
           },
+          profile_config: normalizeStandardProfileConfig({
+            version: 1,
+            read_only: false,
+            evaluator_instructions: draft.evaluatorInstructions,
+            default_output_fields: draft.defaultOutputFields.split(',').map((item) => item.trim()).filter(Boolean),
+            guidance: draft.guidance,
+            assumptions: lines(draft.assumptions),
+            preferred_model: draft.preferredModel.trim() || null,
+            preferred_reasoning_effort: draft.preferredReasoningEffort.trim() || null,
+            source_pack_id: null,
+          }),
           judge_group: draft.judges.map((judge) => ({
             ...judge,
             years_in_vc: judge.years_in_vc ? Number(judge.years_in_vc) : null,
@@ -1018,6 +1055,68 @@ export default function EvaluationProfilesPage() {
                       />
                     </label>
                   </div>
+                  <div className="grid gap-4 rounded-[8px] bg-[#fbfcf8] p-4 shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)] lg:grid-cols-2">
+                    <label className="space-y-1.5 lg:col-span-2">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Evaluator instructions</span>
+                      <Textarea
+                        value={draft.evaluatorInstructions}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, evaluatorInstructions: event.target.value })}
+                        placeholder="Portable instructions that travel with the profile snapshot."
+                        className="min-h-[110px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Default output fields</span>
+                      <Input
+                        value={draft.defaultOutputFields}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, defaultOutputFields: event.target.value })}
+                        placeholder="score, reasoning, evidence"
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Preferred reasoning effort</span>
+                      <Input
+                        value={draft.preferredReasoningEffort}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, preferredReasoningEffort: event.target.value })}
+                        placeholder="medium"
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Preferred model</span>
+                      <Input
+                        value={draft.preferredModel}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, preferredModel: event.target.value })}
+                        placeholder="Use the selected execution engine default"
+                        className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Profile guidance</span>
+                      <Textarea
+                        value={draft.guidance}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, guidance: event.target.value })}
+                        placeholder="Cross-judge guidance and scoring assumptions."
+                        className="min-h-[92px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                    <label className="space-y-1.5 lg:col-span-2">
+                      <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Assumptions (one per line)</span>
+                      <Textarea
+                        value={draft.assumptions}
+                        disabled={lockedSystem}
+                        onChange={(event) => setDraft({ ...draft, assumptions: event.target.value })}
+                        placeholder="State what the evaluator may assume when the material is incomplete."
+                        className="min-h-[92px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                      />
+                    </label>
+                  </div>
                 </div>
               ) : null}
 
@@ -1125,6 +1224,26 @@ export default function EvaluationProfilesPage() {
                               className="min-h-[88px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                             />
                           </label>
+                          <div className="grid gap-3 sm:grid-cols-3 lg:col-span-2">
+                            {([
+                              ['min_score', 'Minimum score', metric.min_score ?? 1],
+                              ['max_score', 'Maximum score', metric.max_score ?? 10],
+                              ['score_step', 'Score step', metric.score_step ?? 0.1],
+                            ] as const).map(([key, label, value]) => (
+                              <label key={key} className="space-y-1.5">
+                                <span className="text-xs font-black uppercase tracking-wide text-[#454745]">{label}</span>
+                                <Input
+                                  type="number"
+                                  value={value}
+                                  disabled={lockedSystem}
+                                  min={key === 'score_step' ? 0.01 : 0}
+                                  step={key === 'score_step' ? 0.01 : 1}
+                                  onChange={(event) => updateMetric(metric.id, { [key]: Number(event.target.value) || 0 })}
+                                  className="h-11 rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                                />
+                              </label>
+                            ))}
+                          </div>
                           <label className="space-y-1.5 lg:col-span-2">
                             <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Evidence signals</span>
                             <Textarea
@@ -1133,6 +1252,18 @@ export default function EvaluationProfilesPage() {
                               onChange={(event) => updateMetric(metric.id, { subcriteria: linesToSubcriteria(event.target.value) })}
                               placeholder="One signal per line. Example: Customer proof: named pilots, users, or revenue."
                               className="min-h-[88px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
+                            />
+                          </label>
+                          <label className="space-y-1.5 lg:col-span-2">
+                            <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Evidence requirements</span>
+                            <Textarea
+                              value={(metric.evidence_requirements || []).join('\n')}
+                              disabled={lockedSystem}
+                              onChange={(event) => updateMetric(metric.id, {
+                                evidence_requirements: lines(event.target.value),
+                              })}
+                              placeholder="One requirement per line."
+                              className="min-h-[76px] rounded-[8px] border-transparent font-semibold shadow-[inset_0_0_0_1px_rgba(14,15,12,0.08)]"
                             />
                           </label>
                         </div>

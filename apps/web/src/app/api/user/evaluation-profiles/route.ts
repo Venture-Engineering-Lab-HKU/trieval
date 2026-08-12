@@ -12,7 +12,12 @@ import {
   updatePromptVersion,
   updateRubricVersion,
 } from '@/lib/profiles/user-evaluation-config'
-import type { EvaluationMetric } from '@/lib/types'
+import type { EvaluationMetric, EvaluationProfile as AppEvaluationProfile } from '@/lib/types'
+import {
+  judgeToStandardProfileJudge,
+  normalizeStandardProfileConfig,
+  toStandardEvaluationProfile,
+} from '@/lib/evaluation-agent/standard-profile'
 
 function strings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
@@ -72,6 +77,80 @@ function judgeDrafts(value: unknown): Record<string, unknown>[] {
   return Array.isArray(value)
     ? value.filter((item): item is Record<string, unknown> => Boolean(object(item)))
     : []
+}
+
+function profileStandardDefinition(input: {
+  profile: AppEvaluationProfile
+  rubrics: Array<{ rubric_version_id: string; name: string; description?: string | null; metrics: EvaluationMetric[]; rejection_reasons?: string[] }>
+  prompts: Array<{ prompt_version_id: string; name: string; description?: string | null; prompt_template: string; visual_prompt_template?: string | null; guidance_prompt?: string | null }>
+  systemJudges: Array<Record<string, unknown>>
+  customJudges: Array<Record<string, unknown>>
+}) {
+  const systemRubric = input.rubrics.find((item) => item.rubric_version_id === 'system-default-rubric') || input.rubrics[0]
+  const systemPrompt = input.prompts.find((item) => item.prompt_version_id === 'system-default-prompt') || input.prompts[0]
+  const rubric = input.rubrics.find((item) => item.rubric_version_id === input.profile.rubric_version_id) || systemRubric
+  const prompt = input.prompts.find((item) => item.prompt_version_id === input.profile.prompt_version_id) || systemPrompt
+  const customIds = new Set((input.profile.default_custom_judge_ids || []).map((id) => id.replace(/^custom:/, '')))
+  const systemIds = new Set(input.profile.default_system_judge_ids || [])
+  const rawJudges = input.profile.source_type === 'system'
+    ? input.systemJudges
+    : input.customJudges.filter((judge) => (
+      judge.evaluation_profile_id === input.profile.profile_id ||
+      (typeof judge.custom_judge_id === 'string' && customIds.has(judge.custom_judge_id))
+    ))
+  const judges = rawJudges
+    .filter((judge) => input.profile.source_type === 'system' && systemIds.size > 0 ? systemIds.has(String(judge.judge_id)) : true)
+    .map((judge, index) => judgeToStandardProfileJudge({
+      judge_id: input.profile.source_type === 'system'
+        ? String(judge.judge_id)
+        : `custom:${String(judge.custom_judge_id)}`,
+      name: String(judge.name || `Judge ${index + 1}`),
+      role_label: typeof judge.role_label === 'string' ? judge.role_label : undefined,
+      title: typeof judge.title === 'string' ? judge.title : undefined,
+      firm: typeof judge.firm === 'string' ? judge.firm : undefined,
+      expertise: typeof judge.expertise === 'string' ? judge.expertise : undefined,
+      personality: typeof judge.personality === 'string' ? judge.personality : undefined,
+      investment_strategy: typeof judge.investment_strategy === 'string' ? judge.investment_strategy : undefined,
+      years_in_vc: typeof judge.years_in_vc === 'number' ? judge.years_in_vc : undefined,
+      traits: {
+        strictness: typeof (judge.traits as { strictness?: unknown } | undefined)?.strictness === 'number'
+          ? (judge.traits as { strictness: number }).strictness : 3,
+        risk_tolerance: typeof (judge.traits as { risk_tolerance?: unknown } | undefined)?.risk_tolerance === 'number'
+          ? (judge.traits as { risk_tolerance: number }).risk_tolerance : 3,
+        experience_level: typeof (judge.traits as { experience_level?: unknown } | undefined)?.experience_level === 'number'
+          ? (judge.traits as { experience_level: number }).experience_level : 3,
+        industry_focus: Array.isArray((judge.traits as { industry_focus?: unknown[] } | undefined)?.industry_focus)
+          ? (judge.traits as { industry_focus: string[] }).industry_focus : [],
+      },
+    }, index))
+
+  return toStandardEvaluationProfile({
+    profile: input.profile,
+    metrics: rubric?.metrics || [],
+    judges: judges.map((judge) => ({
+      judge_id: judge.judge_id,
+      name: judge.name,
+      role_label: judge.role_label,
+      title: judge.title,
+      firm: judge.firm,
+      expertise: judge.expertise,
+      personality: judge.personality,
+      investment_strategy: judge.investment_strategy,
+      years_in_vc: Number(judge.years_experience) || undefined,
+      current_workload: 0,
+      traits: {
+        strictness: judge.strictness,
+        risk_tolerance: judge.risk_tolerance,
+        experience_level: judge.experience_level,
+        industry_focus: judge.industry_focus.split(',').map((item) => item.trim()).filter(Boolean),
+        authoring_mode: judge.authoring_mode === 'prompt' ? 'prompt' : 'form',
+        prompt_override: judge.prompt_override,
+      },
+    })),
+    rubric,
+    prompt,
+    config: input.profile.profile_config,
+  })
 }
 
 async function saveProfileJudgeGroup(input: {
@@ -195,6 +274,13 @@ export async function GET(request: NextRequest) {
       prompts: config.prompts,
       systemJudges: config.systemJudges,
       customJudges: config.customJudges,
+      standardProfiles: profiles.map((profile) => profileStandardDefinition({
+        profile: profile as unknown as AppEvaluationProfile,
+        rubrics: config.rubrics,
+        prompts: config.prompts,
+        systemJudges: config.systemJudges as Array<Record<string, unknown>>,
+        customJudges: config.customJudges as Array<Record<string, unknown>>,
+      })),
     })
   } catch (error) {
     return NextResponse.json(
@@ -354,6 +440,7 @@ export async function POST(request: NextRequest) {
       status: 'active',
       is_default: makeDefault,
       source_profile_id: nullableUuid(body.source_profile_id),
+      profile_config: normalizeStandardProfileConfig(body.profile_config),
     }
 
     const query = id

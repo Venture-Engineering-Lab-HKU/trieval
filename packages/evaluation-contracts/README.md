@@ -1,13 +1,14 @@
 # Evaluation contracts
 
-This package will own the versioned, portable representation of evaluation
-profiles, experiment manifests, task identity, and normalized results.
+This package owns the versioned, portable representation of evaluation profiles
+and standard experiment runs.
 
-The first migration does not declare either existing application model canonical:
+Both applications now consume the same profile shape:
 
-- the web app stores profiles across Supabase records and version tables;
-- the desktop app stores self-contained immutable snapshots in SQLite.
+- the desktop stores it as a self-contained SQLite snapshot;
+- the web app maps its normalized Supabase rubric, prompt, and judge records into
+  this shape and stores the remaining profile defaults in
+  `evaluation_profiles.profile_config`.
 
-Before moving either implementation here, add fixtures proving that both a
-TypeScript adapter and a Rust adapter can round-trip the portable format without
-losing scoring, judge, prompt, evidence, or version metadata.
+Blind A5/A8 remains a desktop-only protocol for now. The hosted flow accepts
+only the standard protocol until its provider-backed implementation is ready.

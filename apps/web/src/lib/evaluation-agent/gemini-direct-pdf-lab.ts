@@ -1409,6 +1409,7 @@ export async function runGeminiDirectPdfLab(input: {
   judgeIds?: string[]
   rubrics?: GeminiDirectRubric[]
   judges?: GeminiDirectJudge[]
+  concurrency?: number
 }): Promise<GeminiDirectLabResult> {
   const startedAt = performance.now()
   const model = normalizeGeminiModel(input.model || resolveGeminiDirectModel())
@@ -1432,7 +1433,9 @@ export async function runGeminiDirectPdfLab(input: {
     if (uploaded.state !== 'ACTIVE') await waitForGeminiFile(uploaded.name)
 
     if (runMode === 'fast') {
-      const concurrency = directLabConcurrency(judges.length)
+      const concurrency = input.concurrency
+        ? Math.min(judges.length, Math.max(1, Math.round(input.concurrency)))
+        : directLabConcurrency(judges.length)
       console.info(`[gemini-direct-pdf-lab] starting ${judges.length} fast judge batches with concurrency ${concurrency}`)
       const judgeRowGroups = await mapWithConcurrency(judges, concurrency, async (judge) => {
         try {
@@ -1474,7 +1477,9 @@ export async function runGeminiDirectPdfLab(input: {
       rows.push(...judgeRowGroups.flat())
     } else {
       const cells = judges.flatMap((judge) => rubrics.map((rubric) => ({ judge, rubric })))
-      const concurrency = directLabConcurrency(cells.length)
+      const concurrency = input.concurrency
+        ? Math.min(cells.length, Math.max(1, Math.round(input.concurrency)))
+        : directLabConcurrency(cells.length)
       console.info(`[gemini-direct-pdf-lab] starting ${cells.length} full judge/rubric cells with concurrency ${concurrency}`)
       const fullRows = await mapWithConcurrency(cells, concurrency, async ({ judge, rubric }) => {
         try {
@@ -1510,7 +1515,9 @@ export async function runGeminiDirectPdfLab(input: {
     })
 
     if (incompleteRows.length) {
-      const fallbackConcurrency = directLabFallbackConcurrency(incompleteRows.length)
+      const fallbackConcurrency = input.concurrency
+        ? Math.min(incompleteRows.length, Math.max(1, Math.round(input.concurrency)))
+        : directLabFallbackConcurrency(incompleteRows.length)
       console.warn(`[gemini-direct-pdf-lab] retrying ${incompleteRows.length} incomplete judge cells individually with concurrency ${fallbackConcurrency}`)
       await mapWithConcurrency(incompleteRows, fallbackConcurrency, async (incompleteRow) => {
         const rubric = rubrics.find((candidate) => candidate.id === incompleteRow.rubric_id)

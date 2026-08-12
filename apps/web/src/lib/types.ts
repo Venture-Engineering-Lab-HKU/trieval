@@ -183,7 +183,9 @@ export interface EvaluationProfile {
   default_custom_judge_ids: string[]
   status: 'draft' | 'active' | 'archived'
   is_default: boolean
+  source_type?: 'system' | 'custom'
   source_profile_id?: string | null
+  profile_config?: Record<string, unknown> | null
   created_at: string
   updated_at: string
 }

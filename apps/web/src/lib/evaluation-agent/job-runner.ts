@@ -7,6 +7,7 @@ import {
 import { getUserEffectiveEvaluationSettings } from '@/lib/profiles/user-evaluation-config'
 import { resolveEvaluationProfileRuntime } from '@/lib/profiles/evaluation-profiles'
 import type { EvaluationMetric, Judge, VideoAnalysisNormalizedOutput } from '@/lib/types'
+import type { StandardEvaluationRun } from '@trieval/evaluation-contracts'
 import { normalizeDeckEvidence } from './deck-evidence'
 import { getSafeErrorMessage } from './errors'
 import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
@@ -137,6 +138,24 @@ function directRubricsFromEvaluationMetrics(metrics: EvaluationMetric[]): Gemini
       })),
     }
   }).filter((rubric) => rubric.id && !defaultIds.has(`legacy_${rubric.id}`))
+}
+
+function metricsForStandardRun(
+  settings: EffectiveEvaluationSettings,
+  standardRun?: StandardEvaluationRun | null,
+): EffectiveEvaluationSettings {
+  const selectedIds = new Set(standardRun?.selected_dimension_ids || [])
+  if (selectedIds.size === 0) return settings
+
+  const selectedMetrics = settings.evaluation_metrics.filter((metric) => selectedIds.has(metric.id))
+  return selectedMetrics.length > 0
+    ? { ...settings, evaluation_metrics: selectedMetrics }
+    : settings
+}
+
+function repeatJudges(judges: Judge[], repetitions: number): Judge[] {
+  const count = Math.max(1, Math.min(20, Math.round(repetitions || 1)))
+  return Array.from({ length: count }, () => judges).flat()
 }
 
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
@@ -286,6 +305,7 @@ async function runProductionReviewerPanel(input: {
   settings: EffectiveEvaluationSettings
   evaluationDepth: EvaluationDepth
   material?: GeminiProductionReviewMaterial
+  concurrency?: number
 }): Promise<ReviewerEvaluationResult[]> {
   return runGeminiProductionReviewerPanel(input)
 }
@@ -470,6 +490,7 @@ async function runDirectLabProductionPipeline(input: {
   judges: Judge[]
   evaluationDepth: EvaluationDepth
   settings: EffectiveEvaluationSettings
+  concurrency?: number
 }): Promise<{
   result: GeminiDirectLabResult
   reviewerEvaluations: ReviewerEvaluationResult[]
@@ -487,6 +508,7 @@ async function runDirectLabProductionPipeline(input: {
     rubrics: directRubricsFromEvaluationMetrics(input.settings.evaluation_metrics),
     judges: directJudges,
     guidancePrompt: input.settings.guidance_prompt,
+    concurrency: input.concurrency,
   })
   const reviewerEvaluations = directRowsToReviewerEvaluations({
     result,
@@ -543,15 +565,20 @@ export async function startEvaluationJob(input: {
       cohortId: deck.cohort_id,
       explicitProfileId: input.payload.evaluationProfileId,
     })
-    const settings = profileRuntime?.settings
+    const settings = metricsForStandardRun(profileRuntime?.settings
       ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+      , input.payload.standardRun)
+    const standardJudgeIds = input.payload.standardRun?.selected_judge_ids || []
     const hasManualPayloadSelection =
-      input.payload.reviewerSelection === 'manual' && input.payload.requestedJudgeIds.length > 0
+      input.payload.reviewerSelection === 'manual' &&
+      (input.payload.requestedJudgeIds.length > 0 || standardJudgeIds.length > 0)
     const reviewerSelection = hasManualPayloadSelection
       ? input.payload.reviewerSelection
       : profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
     const requestedJudgeIds = hasManualPayloadSelection
-      ? input.payload.requestedJudgeIds
+      ? input.payload.requestedJudgeIds.length > 0
+        ? input.payload.requestedJudgeIds
+        : standardJudgeIds
       : profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
     const judges = await withOpikSpan({
       name: 'evaluation.start.select_reviewers',
@@ -577,6 +604,7 @@ export async function startEvaluationJob(input: {
       requestedJudgeIds,
       candidateJudgeIds: profileRuntime?.candidateJudgeIds,
       avoidPreviousJudges: input.payload.avoidPreviousJudges,
+      count: Math.max(1, requestedJudgeIds.length || standardJudgeIds.length || 3),
     }))
     const jobId = await createEvaluationJob({
       db: input.db,
@@ -590,7 +618,10 @@ export async function startEvaluationJob(input: {
       },
       settings,
       selectedJudgeIds: judges.map((judge) => judge.judge_id),
-      profileSnapshot: profileRuntime?.snapshot,
+      profileSnapshot: {
+        ...(profileRuntime?.snapshot || {}),
+        standard_run: input.payload.standardRun || null,
+      },
       materialContentType: deck.content_type ?? 'pdf',
     })
 
@@ -698,7 +729,7 @@ async function runEvaluationJobInner(input: {
     }))
     const liveSettings = profileRuntime?.settings
       ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
-    const settings = {
+    const settings = metricsForStandardRun({
       ...liveSettings,
       evaluation_metrics: Array.isArray(job.rubric_snapshot?.metrics) && job.rubric_snapshot.metrics.length > 0
         ? job.rubric_snapshot.metrics
@@ -707,7 +738,7 @@ async function runEvaluationJobInner(input: {
         ? job.rubric_snapshot.rejection_reasons
         : liveSettings.rejection_reasons,
       evaluation_prompt_template: job.prompt_snapshot || liveSettings.evaluation_prompt_template,
-    }
+    }, job.standard_run)
     const judges = await withOpikSpan({
       name: 'evaluation.load_selected_judges',
       type: 'tool',
@@ -721,7 +752,10 @@ async function runEvaluationJobInner(input: {
         judge_ids: loadedJudges.map((judge) => judge.judge_id),
         judge_names: loadedJudges.map((judge) => judge.name),
       }),
-    }, () => getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids))
+    }, async () => repeatJudges(
+      await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, job.selected_judge_ids),
+      job.standard_run?.repetitions || 1,
+    ))
 
     await updateJobProgress({
       db: input.db,
@@ -836,6 +870,7 @@ async function runEvaluationJobInner(input: {
         judges,
         evaluationDepth: job.evaluation_depth,
         settings,
+        concurrency: job.standard_run?.concurrency,
       }))
       directLabResult = directRun.result
       reviewerEvaluations = directRun.reviewerEvaluations
@@ -859,6 +894,7 @@ async function runEvaluationJobInner(input: {
         evidence: sanitizedEvidence,
         settings,
         evaluationDepth: job.evaluation_depth,
+        concurrency: job.standard_run?.concurrency,
       }))
       summary = aggregateReviewerReports({
         reviewerEvaluations,

@@ -3,6 +3,7 @@ import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-a
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
+import { normalizeStandardEvaluationRun } from '@/lib/evaluation-agent/standard-profile'
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
@@ -58,6 +59,8 @@ export async function POST(
         requestedJudgeIds: stringArray(body.judge_ids),
         avoidPreviousJudges: Boolean(body.avoid_previous_judges),
         userNotes: typeof body.user_notes === 'string' ? body.user_notes.trim() : null,
+        evaluationProfileId: typeof body.evaluation_profile_id === 'string' ? body.evaluation_profile_id : null,
+        standardRun: normalizeStandardEvaluationRun(body.standard_run),
       },
     })
 

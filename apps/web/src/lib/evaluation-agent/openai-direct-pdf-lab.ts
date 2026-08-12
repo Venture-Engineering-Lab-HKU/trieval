@@ -374,6 +374,7 @@ export async function runOpenAIDirectPdfLab(input: {
   rubrics?: GeminiDirectRubric[]
   judges?: GeminiDirectJudge[]
   guidancePrompt?: string
+  concurrency?: number
 }): Promise<GeminiDirectLabResult> {
   const startedAt = performance.now()
   const mimeType = input.mimeType || 'application/pdf'
@@ -403,7 +404,9 @@ export async function runOpenAIDirectPdfLab(input: {
   const rows: GeminiDirectReviewRow[] = []
 
   if (runMode === 'fast') {
-    const concurrency = requestedConcurrency(judges.length)
+    const concurrency = input.concurrency
+      ? Math.min(judges.length, Math.max(1, Math.round(input.concurrency)))
+      : requestedConcurrency(judges.length)
     console.info(`[openai-direct-pdf-lab] starting ${judges.length} fast judge batches with concurrency ${concurrency}`)
     const judgeRowGroups = await mapWithConcurrency(judges, concurrency, async (judge) => {
       try {
@@ -434,7 +437,9 @@ export async function runOpenAIDirectPdfLab(input: {
     rows.push(...judgeRowGroups.flat())
   } else {
     const cells = judges.flatMap((judge) => rubrics.map((rubric) => ({ judge, rubric })))
-    const concurrency = requestedConcurrency(cells.length)
+    const concurrency = input.concurrency
+      ? Math.min(cells.length, Math.max(1, Math.round(input.concurrency)))
+      : requestedConcurrency(cells.length)
     console.info(`[openai-direct-pdf-lab] starting ${cells.length} full judge/rubric cells with concurrency ${concurrency}`)
     const fullRows = await mapWithConcurrency(cells, concurrency, async ({ judge, rubric }) => {
       try {
@@ -466,7 +471,9 @@ export async function runOpenAIDirectPdfLab(input: {
   })
 
   if (incompleteRows.length) {
-    const concurrency = requestedConcurrency(incompleteRows.length)
+  const concurrency = input.concurrency
+    ? Math.min(incompleteRows.length, Math.max(1, Math.round(input.concurrency)))
+    : requestedConcurrency(incompleteRows.length)
     console.warn(`[openai-direct-pdf-lab] retrying ${incompleteRows.length} incomplete cells with concurrency ${concurrency}`)
     await mapWithConcurrency(incompleteRows, concurrency, async (incompleteRow) => {
       const rubric = rubrics.find((candidate) => candidate.id === incompleteRow.rubric_id)

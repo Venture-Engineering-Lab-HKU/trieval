@@ -741,9 +741,12 @@ export async function runGeminiProductionReviewerPanel(input: {
   settings: EffectiveEvaluationSettings
   evaluationDepth: EvaluationDepth
   material?: GeminiProductionReviewMaterial
+  concurrency?: number
 }): Promise<ReviewerEvaluationResult[]> {
   const model = resolveGeminiProductionReviewerModel()
-  const concurrency = productionReviewerConcurrency(input.judges.length)
+  const concurrency = input.concurrency
+    ? Math.min(input.judges.length, Math.max(1, Math.round(input.concurrency)))
+    : productionReviewerConcurrency(input.judges.length)
   console.info(`[evaluation-agent] starting ${input.judges.length} Gemini production reviewer jobs with concurrency ${concurrency} (${input.evaluationDepth})`)
 
   const uploaded = input.material ? await withRetries('upload production review material to Gemini', () => uploadGeminiMaterial(input.material as GeminiProductionReviewMaterial)) : undefined

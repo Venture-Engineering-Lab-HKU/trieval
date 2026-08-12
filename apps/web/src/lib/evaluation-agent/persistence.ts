@@ -64,7 +64,10 @@ export async function createEvaluationJob(input: {
       avoid_previous_judges: input.payload.avoidPreviousJudges,
       user_notes: input.payload.userNotes || null,
       evaluation_profile_id: input.payload.evaluationProfileId || null,
-      evaluation_profile_snapshot: input.profileSnapshot || {},
+      evaluation_profile_snapshot: {
+        ...(input.profileSnapshot || {}),
+        standard_run: input.payload.standardRun || null,
+      },
       rubric_snapshot: {
         metrics: input.settings.evaluation_metrics,
         rejection_reasons: input.settings.rejection_reasons,
@@ -137,6 +140,7 @@ export async function getEvaluationJob(db: SupabaseClient, jobId: string): Promi
     evaluation_profile_id: data.evaluation_profile_id,
     evaluation_profile_snapshot: jsonObject(data.evaluation_profile_snapshot),
     rubric_snapshot: data.rubric_snapshot,
+    standard_run: jsonObject(data.evaluation_profile_snapshot).standard_run as EvaluationJobSnapshot['standard_run'] || null,
   }
 }
 

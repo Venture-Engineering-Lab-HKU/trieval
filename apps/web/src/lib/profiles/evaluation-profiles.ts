@@ -8,6 +8,7 @@ import {
 import { DEFAULT_LLM_PROVIDER } from '@/lib/llm/llm-providers'
 import type { EvaluationMetric, EvaluationProfile } from '@/lib/types'
 import type { ReviewerSelectionMode } from '@/lib/evaluation-agent/types'
+import { normalizeStandardProfileConfig, type StoredEvaluationProfileConfig } from '@/lib/evaluation-agent/standard-profile'
 
 export const SYSTEM_EVALUATION_PROFILE_ID = 'venture-pitch-review'
 
@@ -30,6 +31,7 @@ export type EvaluationProfileSummary = {
   is_default: boolean
   source_profile_id?: string | null
   source_type: 'system' | 'custom'
+  profile_config: StoredEvaluationProfileConfig
   created_at: string
   updated_at: string
 }
@@ -66,6 +68,17 @@ export function getVirtualSystemEvaluationProfile(): EvaluationProfileSummary {
     is_default: true,
     source_profile_id: null,
     source_type: 'system',
+    profile_config: {
+      version: 1,
+      read_only: true,
+      default_output_fields: ['score'],
+      evaluator_instructions: '',
+      guidance: '',
+      assumptions: [],
+      preferred_model: null,
+      preferred_reasoning_effort: null,
+      source_pack_id: null,
+    },
     created_at: '',
     updated_at: '',
   }
@@ -86,6 +99,7 @@ function normalizeProfile(row: ProfileRow): EvaluationProfileSummary {
     is_default: Boolean(row.is_default),
     source_profile_id: row.source_profile_id,
     source_type: 'custom',
+    profile_config: normalizeStandardProfileConfig(row.profile_config),
     created_at: row.created_at,
     updated_at: row.updated_at,
   }
@@ -259,6 +273,7 @@ export async function resolveEvaluationProfileRuntime(input: {
       default_system_judge_ids: profile.default_system_judge_ids,
       default_custom_judge_ids: profile.default_custom_judge_ids,
       candidate_judge_ids: candidateJudgeIds,
+      profile_config: profile.profile_config,
     },
   }
 }

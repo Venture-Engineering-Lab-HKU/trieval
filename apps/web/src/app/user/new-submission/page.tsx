@@ -23,6 +23,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
+import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
 
 type JudgeOption = {
   reviewer_id: string
@@ -53,6 +54,7 @@ type EvaluationJobPayload = {
   status: 'queued' | 'running' | 'completed' | 'failed' | 'partial'
   current_step: string
   error_message?: string | null
+  standard_run?: unknown
 }
 
 type Phase = 'form' | 'setup' | 'progress'
@@ -79,6 +81,8 @@ type EvaluationProfileOption = {
   default_system_judge_ids: string[]
   default_custom_judge_ids: string[]
   source_type: 'system' | 'custom'
+  rubric_version_id?: string | null
+  prompt_version_id?: string | null
 }
 
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
@@ -129,6 +133,7 @@ export default function UserNewSubmissionPage() {
   const [teamContextsError, setTeamContextsError] = useState<string | null>(null)
   const [selectedTeamId, setSelectedTeamId] = useState<string>('independent')
   const [profiles, setProfiles] = useState<EvaluationProfileOption[]>([DEFAULT_PROFILE_OPTION])
+  const [standardProfiles, setStandardProfiles] = useState<StandardEvaluationProfile[]>([])
   const [selectedProfileId, setSelectedProfileId] = useState(SYSTEM_PROFILE_ID)
 
   // IDs from created submission(s)
@@ -143,6 +148,14 @@ export default function UserNewSubmissionPage() {
   const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
   const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
+  const [selectedDimensionIds, setSelectedDimensionIds] = useState<string[]>([])
+  const [repetitions, setRepetitions] = useState(1)
+  const [evaluationMode, setEvaluationMode] = useState<StandardEvaluationMode>('efficient')
+  const [requestedOutputFields, setRequestedOutputFields] = useState<string[]>(['score'])
+  const [customOutputInstruction, setCustomOutputInstruction] = useState('')
+  const [concurrency, setConcurrency] = useState(1)
+  const [documentRepresentation, setDocumentRepresentation] = useState<DocumentRepresentation>('hybrid_text_plus_images')
+  const [executionEngine, setExecutionEngine] = useState<ExecutionEngine>('Codex')
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
 
@@ -159,6 +172,10 @@ export default function UserNewSubmissionPage() {
   const selectedProfile = useMemo(
     () => profiles.find((profile) => profile.profile_id === selectedProfileId) || profiles[0] || DEFAULT_PROFILE_OPTION,
     [profiles, selectedProfileId]
+  )
+  const selectedStandardProfile = useMemo(
+    () => standardProfiles.find((profile) => profile.profile_id === selectedProfile.profile_id) || null,
+    [selectedProfile.profile_id, standardProfiles]
   )
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
   const independentJudgePool = useMemo(() => {
@@ -252,9 +269,24 @@ export default function UserNewSubmissionPage() {
       .then((payload) => {
         const nextProfiles = (payload.profiles || []) as EvaluationProfileOption[]
         setProfiles(nextProfiles.length ? nextProfiles : [DEFAULT_PROFILE_OPTION])
+        setStandardProfiles((payload.standardProfiles || []) as StandardEvaluationProfile[])
       })
       .catch(() => setProfiles([DEFAULT_PROFILE_OPTION]))
   }, [authLoading, userId])
+
+  useEffect(() => {
+    if (!selectedStandardProfile) return
+    setSelectedDimensionIds(selectedStandardProfile.dimensions.map((dimension) => dimension.dimension_id))
+    setRequestedOutputFields(
+      selectedStandardProfile.default_output_fields.length
+        ? selectedStandardProfile.default_output_fields
+        : ['score']
+    )
+    setEvaluationMode('efficient')
+    setEvaluationDepth('fast')
+    setRepetitions(1)
+    setConcurrency(1)
+  }, [selectedStandardProfile])
 
   useEffect(() => {
     if (lockedMode) {
@@ -268,7 +300,7 @@ export default function UserNewSubmissionPage() {
 
     if (selectedProfileJudgeIds.length > 0) {
       setJudgeSelection('manual')
-      setSelectedJudgeIds(selectedProfileJudgeIds.slice(0, 3))
+      setSelectedJudgeIds(selectedProfileJudgeIds)
       return
     }
 
@@ -451,15 +483,15 @@ export default function UserNewSubmissionPage() {
   const toggleJudge = (id: string) => {
     if (selectedJudgeIds.includes(id)) {
       setSelectedJudgeIds(selectedJudgeIds.filter((j) => j !== id))
-    } else if (selectedJudgeIds.length < 3) {
+    } else {
       setSelectedJudgeIds([...selectedJudgeIds, id])
     }
   }
 
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
-    if (judgeSelection === 'manual' && selectedJudgeIds.length !== 3) {
-      toast.error('Choose exactly 3 judges')
+    if (judgeSelection === 'manual' && selectedJudgeIds.length === 0) {
+      toast.error('Choose at least one judge')
       return
     }
 
@@ -473,6 +505,19 @@ export default function UserNewSubmissionPage() {
         avoid_previous_judges: false,
         user_notes: evaluationNotes.trim() || null,
         evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
+        standard_run: {
+          protocol_kind: 'standard',
+          profile_version_id: selectedProfile.profile_id,
+          execution_engine: executionEngine,
+          selected_dimension_ids: selectedDimensionIds,
+          selected_judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+          repetitions,
+          evaluation_mode: evaluationMode,
+          requested_output_fields: requestedOutputFields,
+          custom_output_instruction: customOutputInstruction.trim() || null,
+          concurrency,
+          document_representation: documentRepresentation,
+        },
       }
 
       // Fire all deck evaluations in parallel
@@ -564,7 +609,7 @@ export default function UserNewSubmissionPage() {
     >
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-[#454745]">
-          {selectedJudgeIds.length}/3 selected
+          {selectedJudgeIds.length} selected
         </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -574,7 +619,7 @@ export default function UserNewSubmissionPage() {
           </div>
         ) : availableJudges.map((judge) => {
           const selected = selectedJudgeIds.includes(judge.reviewer_id)
-          const disabled = !selected && selectedJudgeIds.length >= 3
+          const disabled = false
           const expertiseTags = judge.expertise
             ? judge.expertise.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3)
             : []
@@ -883,9 +928,76 @@ export default function UserNewSubmissionPage() {
                     </SubmissionFormSection>
 
                     <SubmissionFormSection
+                      title="Dimensions"
+                      description="Select the scored dimensions exactly as in the desktop standard experiment."
+                    >
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {(selectedStandardProfile?.dimensions || []).map((dimension) => {
+                          const selected = selectedDimensionIds.includes(dimension.dimension_id)
+                          return (
+                            <button
+                              key={dimension.dimension_id}
+                              type="button"
+                              onClick={() => setSelectedDimensionIds((current) => selected
+                                ? current.filter((id) => id !== dimension.dimension_id)
+                                : [...current, dimension.dimension_id])}
+                              className={`rounded-[18px] border p-4 text-left transition ${selected
+                                ? 'border-[#163300] bg-[#e2f6d5]'
+                                : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870]'}`}
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <span className="font-black">{dimension.name}</span>
+                                <span className="text-xs font-black text-[#454745]">{dimension.weight}%</span>
+                              </div>
+                              <p className="mt-2 text-xs font-semibold leading-5 text-[#454745]">{dimension.description}</p>
+                            </button>
+                          )
+                        })}
+                      </div>
+                      {selectedStandardProfile?.dimensions.length ? (
+                        <p className="mt-3 text-xs font-black uppercase tracking-wide text-[#6b6f69]">
+                          {selectedDimensionIds.length} of {selectedStandardProfile.dimensions.length} dimensions selected
+                        </p>
+                      ) : null}
+                    </SubmissionFormSection>
+
+                    <SubmissionFormSection
+                      title="Experiment defaults"
+                      description="These settings are saved with the run so the hosted evaluation has the same reproducible configuration as desktop."
+                    >
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <label className="grid gap-1.5">
+                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Execution engine</span>
+                          <select value={executionEngine} onChange={(event) => setExecutionEngine(event.target.value as ExecutionEngine)} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black">
+                            <option value="Codex">Codex · server worker</option>
+                            <option value="Claude">Claude Code · server worker</option>
+                            <option value="Antigravity">Antigravity · server worker</option>
+                          </select>
+                        </label>
+                        <label className="grid gap-1.5">
+                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Represent PDFs as</span>
+                          <select value={documentRepresentation} onChange={(event) => setDocumentRepresentation(event.target.value as DocumentRepresentation)} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black">
+                            <option value="hybrid_text_plus_images">Text + page images</option>
+                            <option value="text_linear">Linear text</option>
+                            <option value="page_images">Page images</option>
+                            <option value="provider_native_pdf">Provider-native PDF</option>
+                          </select>
+                        </label>
+                        <label className="grid gap-1.5">
+                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Repetitions</span>
+                          <input type="number" min={1} max={20} value={repetitions} onChange={(event) => setRepetitions(Math.min(20, Math.max(1, Number(event.target.value) || 1)))} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black" />
+                        </label>
+                        <label className="grid gap-1.5">
+                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Concurrency</span>
+                          <input type="number" min={1} max={20} value={concurrency} onChange={(event) => setConcurrency(Math.min(20, Math.max(1, Number(event.target.value) || 1)))} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black" />
+                        </label>
+                      </div>
+                    </SubmissionFormSection>
+
+                    <SubmissionFormSection
                       title="Judge selection"
                       description={selectedProfileJudgeIds.length > 0
-                        ? 'Choose whether to auto-select from the profile pool or pick the exact three judges yourself.'
+                        ? 'Choose whether to auto-select from the profile pool or pick the exact panel yourself.'
                         : 'Choose whether the system should balance the panel automatically or let you pick the reviewers.'}
                     >
                       <SubmissionOptionCards
@@ -895,7 +1007,7 @@ export default function UserNewSubmissionPage() {
                         options={[
                           {
                             value: 'random',
-                            label: selectedProfileJudgeIds.length > 0 ? 'Auto-select 3 from profile' : 'Auto-select 3 judges',
+                            label: selectedProfileJudgeIds.length > 0 ? 'Auto-select panel from profile' : 'Auto-select panel',
                             description: selectedProfileJudgeIds.length > 0
                               ? 'Balanced selection from the judges saved in this profile.'
                               : 'Balanced selection with workload awareness.',
@@ -904,8 +1016,8 @@ export default function UserNewSubmissionPage() {
                             value: 'manual',
                             label: 'Choose judges',
                             description: selectedProfileJudgeIds.length > 0
-                              ? 'Pick exactly 3 judges from the profile pool.'
-                              : 'Pick exactly 3 judges from the available panel.',
+                              ? 'Pick the judges from the profile pool.'
+                              : 'Pick the judges from the available panel.',
                           },
                         ]}
                       />
@@ -914,8 +1026,8 @@ export default function UserNewSubmissionPage() {
                     {judgeSelection === 'manual' ? renderManualJudgePicker(
                       independentJudgePool,
                       selectedProfileJudgeIds.length > 0
-                        ? 'Pick exactly three judges from the selected profile.'
-                        : 'Pick exactly three judges from the available panel.',
+                        ? 'Pick the panel from the selected profile.'
+                        : 'Pick the panel from the available reviewers.',
                       selectedProfileJudgeIds.length > 0
                         ? 'This profile does not have any available judges right now. Update the profile or choose another profile.'
                         : 'Judges are not available right now. Use auto-select or try again.'
@@ -934,13 +1046,13 @@ export default function UserNewSubmissionPage() {
                         options={[
                           {
                             value: 'random',
-                            label: 'Auto-select 3 judges',
+                            label: 'Auto-select panel',
                             description: 'Balanced selection with workload awareness.',
                           },
                           {
                             value: 'manual',
                             label: 'Choose judges',
-                            description: 'Pick exactly 3 judges from the panel.',
+                            description: 'Pick the panel from the available reviewers.',
                           },
                         ]}
                       />
@@ -948,20 +1060,24 @@ export default function UserNewSubmissionPage() {
 
                     {judgeSelection === 'manual' ? renderManualJudgePicker(
                       judges,
-                      'Pick exactly three judges from the available panel.',
+                      'Pick the panel from the available reviewers.',
                       'Judges are not available right now. Use auto-select or try again.'
                     ) : null}
                   </>
                 )}
 
-                {/* Evaluation depth */}
+                {/* Evaluation mode */}
                 <SubmissionFormSection
-                  title="Evaluation depth"
-                  description="Choose this before running. Fast returns the required scores and concise feedback. Detailed asks the same judges for deeper reasoning."
+                  title="Evaluation mode"
+                  description="The mode is part of the standard run snapshot and controls the amount of reasoning requested from each judge."
                 >
                   <SubmissionOptionCards
                     value={evaluationDepth}
-                    onChange={setEvaluationDepth}
+                    onChange={(value) => {
+                      const next = value as EvaluationDepth
+                      setEvaluationDepth(next)
+                      setEvaluationMode(next === 'detailed' ? 'detailed' : 'efficient')
+                    }}
                     columnsClassName="md:grid-cols-2"
                     options={[
                       {
@@ -975,6 +1091,37 @@ export default function UserNewSubmissionPage() {
                         description: 'Same scores with fuller judge reasoning and recommendations.',
                       },
                     ]}
+                  />
+                </SubmissionFormSection>
+
+                <SubmissionFormSection
+                  title="Requested output"
+                  description="Choose the fields the desktop experiment requests from the judges. Scores remain required."
+                >
+                  <div className="flex flex-wrap gap-2">
+                    {['score', 'reasoning', 'evidence', 'recommendations', 'risks'].map((field) => {
+                      const selected = requestedOutputFields.includes(field)
+                      return (
+                        <button
+                          key={field}
+                          type="button"
+                          onClick={() => {
+                            if (field === 'score') return
+                            setRequestedOutputFields((current) => selected ? current.filter((item) => item !== field) : [...current, field])
+                          }}
+                          className={`rounded-full px-4 py-2 text-sm font-black ${selected ? 'bg-[#0e0f0c] text-white' : 'bg-[#eef3e9] text-[#454745]'}`}
+                        >
+                          {field}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <Textarea
+                    value={customOutputInstruction}
+                    onChange={(event) => setCustomOutputInstruction(event.target.value)}
+                    placeholder="Optional output instruction for this run."
+                    rows={3}
+                    className="mt-3 rounded-[18px] px-4 py-3 text-sm font-semibold"
                   />
                 </SubmissionFormSection>
 
@@ -998,7 +1145,7 @@ export default function UserNewSubmissionPage() {
                   <Button
                     type="button"
                     onClick={handleStartEvaluation}
-                    disabled={starting || (judgeSelection === 'manual' && selectedJudgeIds.length !== 3)}
+                    disabled={starting || selectedDimensionIds.length === 0 || (judgeSelection === 'manual' && selectedJudgeIds.length === 0)}
                     className="h-14 px-8 text-base"
                   >
                     {starting ? 'Starting...' : 'Start evaluation'}
