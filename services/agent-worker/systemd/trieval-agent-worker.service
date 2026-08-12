@@ -1,0 +1,28 @@
+[Unit]
+Description=Trieval hosted provider agent worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trieval-worker
+Group=trieval-worker
+WorkingDirectory=/opt/trieval
+EnvironmentFile=/etc/trieval-worker/worker.env
+ExecStart=/usr/bin/node --experimental-strip-types /opt/trieval/services/agent-worker/src/main.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/trieval-worker
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+LimitNOFILE=4096
+LimitNPROC=256
+
+[Install]
+WantedBy=multi-user.target

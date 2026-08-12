@@ -10,6 +10,8 @@
     "lint:web": "pnpm --dir apps/web run lint",
     "build:web": "pnpm --dir apps/web run build",
     "build:desktop": "pnpm --dir apps/desktop run build",
+    "check:worker": "pnpm --dir services/agent-worker run check",
+    "start:worker": "pnpm --dir services/agent-worker run start",
     "test:desktop:rust": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml",
     "validate:structure": "node tooling/validate-structure.mjs",
     "research:build-catalog": "node tooling/build-research-catalog.mjs",

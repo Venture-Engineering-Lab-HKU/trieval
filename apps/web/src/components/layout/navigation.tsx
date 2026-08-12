@@ -23,6 +23,8 @@ const superAdminNavItems: readonly NavItem[] = [
   { href: '/admin/teams', label: 'Teams', group: 'admin' },
   { href: '/admin/comparison-groups', label: 'Review Groups', group: 'admin' },
   { href: '/admin/users', label: 'Users', group: 'admin' },
+  { href: '/admin/providers', label: 'Provider Control', group: 'admin' },
+  { href: '/admin/providers/limits', label: 'Provider Limits', group: 'admin' },
   { href: '/admin/judges', label: 'Judges', group: 'admin' },
   { href: '/admin/human-assignments', label: 'Human Review', group: 'admin' },
   { href: '/admin/analytics', label: 'Analytics', group: 'admin' },
