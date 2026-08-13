@@ -31,10 +31,12 @@ export function detectPromptInjectionSignals(text: string): PromptInjectionFindi
 
 export function buildSanitizedEvidencePackage(input: {
   deckEvidence: DeckEvidence
+  controlledSourceText?: string | null
   researchEvidence?: ResearchEvidence | null
   userNotes?: string | null
 }): SanitizedEvidencePackage {
   const deckText = formatDeckEvidence(input.deckEvidence)
+  const controlledSourceText = input.controlledSourceText?.trim()
   const notes = input.userNotes?.trim()
   const researchText = input.researchEvidence?.evidence_text?.trim()
   const combinedUntrustedText = [deckText, researchText, notes].filter(Boolean).join('\n\n')
@@ -45,12 +47,14 @@ export function buildSanitizedEvidencePackage(input: {
     '',
     'Pitch deck evidence:',
     deckText,
+    controlledSourceText ? `\nSelected controlled document text:\n${controlledSourceText}` : '',
     researchText ? `\nInternet research evidence:\n${researchText}` : '',
     notes ? `\nAdditional user notes:\n${notes}` : '',
   ].filter(Boolean).join('\n').slice(0, EVALUATION_TEXT_LIMIT)
 
   return {
     text,
+    controlled_source_text: controlledSourceText || null,
     deckEvidence: input.deckEvidence,
     researchEvidence: input.researchEvidence || null,
     userNotes: notes || null,

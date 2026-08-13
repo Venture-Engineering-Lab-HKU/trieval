@@ -198,8 +198,26 @@ fn codex_representation_input(
                 page_paths: page_paths.clone(),
             })
         }
+        RepresentationPayload::OcrTextPlusImages {
+            text_path,
+            page_paths,
+            ..
+        } => {
+            let text = fs::read_to_string(text_path)
+                .map_err(|error| format!("Could not read the ocr_text_plus_images artifact: {error}"))?;
+            Ok(CodexRepresentationInput {
+                text_available: true,
+                text,
+                was_truncated: matches!(
+                    artifact.metadata.truncation_status,
+                    representation::TruncationStatus::Truncated
+                ),
+                page_count: artifact.metadata.page_count,
+                page_paths: page_paths.clone(),
+            })
+        }
         RepresentationPayload::ProviderNativePdf { .. } => Err(
-            "Codex does not support provider_native_pdf; choose text_linear, page_images, or hybrid_text_plus_images."
+            "provider_native_pdf is a legacy representation and cannot be used for a new evaluation task."
                 .to_string(),
         ),
     }

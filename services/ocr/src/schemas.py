@@ -11,6 +11,11 @@ class ParsePdfRequest(BaseModel):
     max_pages: int | None = Field(default=40, ge=1, le=120)
 
 
+class ParseImageRequest(BaseModel):
+    deck_id: str
+    file_url: HttpUrl
+
+
 class OcrPageResult(BaseModel):
     page_number: int
     ocr_markdown: str

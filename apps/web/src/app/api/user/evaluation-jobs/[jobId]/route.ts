@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
-import { requireAuth } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { formatVersionName } from '@/lib/versions/version-format'
 import { normalizeAppRole } from '@/lib/auth'
 
@@ -84,6 +84,42 @@ export async function GET(
       .eq('job_id', jobId)
       .maybeSingle()
 
+    const bundleDb = createServiceRoleClient() || db
+    const { data: inputBundle } = await bundleDb
+      .from('evaluation_input_bundles')
+      .select('*')
+      .eq('evaluation_job_id', jobId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    let inputInspector: Record<string, unknown> | null = null
+    if (inputBundle) {
+      const signedStorageUrl = async (storagePath: string | null) => {
+        if (!storagePath) return null
+        const { data: signed } = await bundleDb.storage.from('evaluation-inputs').createSignedUrl(storagePath, 600)
+        return signed?.signedUrl || null
+      }
+      const { data: pages } = await bundleDb
+        .from('deck_representation_pages')
+        .select('page_number, text, text_sha256, image_storage_path, image_sha256, image_width, image_height, ocr_markdown, ocr_raw_storage_path, ocr_metadata')
+        .eq('artifact_id', inputBundle.artifact_id)
+        .order('page_number', { ascending: true })
+      const signedPages = await Promise.all((pages || []).map(async (page) => {
+        return {
+          ...page,
+          image_url: await signedStorageUrl(page.image_storage_path),
+          ocr_raw_url: await signedStorageUrl(page.ocr_raw_storage_path),
+        }
+      }))
+      inputInspector = {
+        ...inputBundle,
+        prompt_url: await signedStorageUrl(inputBundle.prompt_storage_path),
+        schema_url: await signedStorageUrl(inputBundle.schema_storage_path),
+        manifest_url: await signedStorageUrl(inputBundle.manifest_storage_path),
+        pages: signedPages,
+      }
+    }
+
     return NextResponse.json({
       job: {
         job_id: job.job_id,
@@ -105,6 +141,7 @@ export async function GET(
       },
       events: events || [],
       report: report || null,
+      input_bundle: inputInspector,
     })
   } catch {
     return NextResponse.json({ error: 'Failed to load evaluation job' }, { status: 500 })

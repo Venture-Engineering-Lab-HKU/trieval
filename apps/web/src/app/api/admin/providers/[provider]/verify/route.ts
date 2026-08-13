@@ -14,15 +14,28 @@ export async function POST(
   if (!db) return NextResponse.json({ error: 'Server Supabase configuration is incomplete' }, { status: 500 })
 
   try {
+    const { data: existingConnection, error: connectionError } = await db
+      .from('provider_connections')
+      .select('default_model')
+      .eq('provider', provider)
+      .maybeSingle()
+    if (connectionError) throw connectionError
+
     const result = await workerRequest(`/verify/${provider}`, { method: 'POST', body: '{}' })
     const ready = Boolean(result.authenticated && result.installed && result.supported)
+    const availableModels = Array.isArray(result.available_models)
+      ? result.available_models.filter((value: unknown): value is string => typeof value === 'string')
+      : []
+    const defaultModel = existingConnection?.default_model && availableModels.includes(existingConnection.default_model)
+      ? existingConnection.default_model
+      : result.default_model || null
     await db.from('provider_connections').update({
       status: ready ? 'ready' : 'degraded',
       enabled: ready,
       auth_mode: result.auth_mode || undefined,
       account_label: result.account_label || null,
-      default_model: result.default_model || null,
-      allowed_models: result.available_models || [],
+      default_model: defaultModel,
+      allowed_models: availableModels,
       last_verified_at: new Date().toISOString(),
       last_error_code: ready ? null : 'PROVIDER_NOT_READY',
       last_error_message: result.message || null,

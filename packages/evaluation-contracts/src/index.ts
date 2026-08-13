@@ -15,7 +15,28 @@ export type DocumentRepresentation =
   | "text_linear"
   | "page_images"
   | "hybrid_text_plus_images"
-  | "provider_native_pdf";
+  | "ocr_text_plus_images";
+
+/**
+ * A historical representation that can still occur in saved desktop/web
+ * records. It is intentionally not part of DocumentRepresentation because it
+ * cannot be selected for a new run.
+ */
+export type LegacyDocumentRepresentation = "provider_native_pdf";
+
+export const CONTROLLED_DOCUMENT_REPRESENTATIONS = [
+  "text_linear",
+  "page_images",
+  "hybrid_text_plus_images",
+  "ocr_text_plus_images",
+] as const satisfies readonly DocumentRepresentation[];
+
+export function isControlledDocumentRepresentation(
+  value: unknown,
+): value is DocumentRepresentation {
+  return typeof value === "string" &&
+    (CONTROLLED_DOCUMENT_REPRESENTATIONS as readonly string[]).includes(value);
+}
 
 export type ProfileSubcriterion = {
   subcriterion_id: string;

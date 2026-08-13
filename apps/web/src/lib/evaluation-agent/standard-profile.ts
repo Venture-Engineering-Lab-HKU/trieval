@@ -194,7 +194,7 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
   const evaluationMode = input.evaluation_mode === 'detailed' ? 'detailed' : 'efficient'
   const documentRepresentation = input.document_representation === 'text_linear'
     || input.document_representation === 'page_images'
-    || input.document_representation === 'provider_native_pdf'
+    || input.document_representation === 'ocr_text_plus_images'
     ? input.document_representation
     : 'hybrid_text_plus_images'
   const positiveInteger = (candidate: unknown, fallback: number, max: number) => {

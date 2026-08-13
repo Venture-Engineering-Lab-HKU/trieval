@@ -103,6 +103,59 @@ async function execute(job: WorkerJob) {
   throw new Error(`${job.provider} is not enabled on this worker`)
 }
 
+async function processOneRepresentationJob() {
+  if (!config.webBaseUrl) return false
+  const { data, error } = await db.rpc('claim_deck_representation_job', {
+    p_worker_name: config.workerName,
+    p_lease_seconds: config.leaseSeconds,
+  })
+  if (error) throw error
+  const job = (data?.[0] || data) as {
+    preparation_job_id?: string
+    status?: string
+  } | null
+  if (!job?.preparation_job_id) return false
+
+  const jobHeartbeatTimer = setInterval(() => {
+    void db.rpc('heartbeat_deck_representation_job', {
+      p_preparation_job_id: job.preparation_job_id,
+      p_worker_name: config.workerName,
+      p_lease_seconds: config.leaseSeconds,
+    })
+  }, Math.max(config.leaseSeconds * 500, 30_000))
+  try {
+    const response = await fetch(`${config.webBaseUrl.replace(/\/$/, '')}/api/internal/representations/prepare`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.controlSecret}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ preparation_job_id: job.preparation_job_id }),
+    })
+    const payload = await response.json().catch(() => ({})) as { artifact_id?: string; error?: string }
+    if (!response.ok || !payload.artifact_id) throw new Error(payload.error || `Representation preparation returned ${response.status}`)
+    const { error: finalizeError } = await db.rpc('finalize_deck_representation_job', {
+      p_preparation_job_id: job.preparation_job_id,
+      p_worker_name: config.workerName,
+      p_status: 'completed',
+      p_artifact_id: payload.artifact_id,
+      p_error_message: null,
+    })
+    if (finalizeError) throw finalizeError
+  } catch (error) {
+    await db.rpc('finalize_deck_representation_job', {
+      p_preparation_job_id: job.preparation_job_id,
+      p_worker_name: config.workerName,
+      p_status: 'failed',
+      p_artifact_id: null,
+      p_error_message: error instanceof Error ? error.message : 'Representation preparation failed',
+    })
+  } finally {
+    clearInterval(jobHeartbeatTimer)
+  }
+  return true
+}
+
 async function processOne() {
   const { data, error } = await db.rpc('claim_provider_job', {
     p_worker_name: config.workerName,
@@ -159,7 +212,7 @@ async function loop() {
   }, 30_000)
   while (!stopping) {
     try {
-      const processed = await processOne()
+      const processed = await processOneRepresentationJob() || await processOne()
       if (!processed) await new Promise((resolve) => setTimeout(resolve, config.pollMs))
     } catch (error) {
       console.error('[agent-worker]', error instanceof Error ? error.message : error)

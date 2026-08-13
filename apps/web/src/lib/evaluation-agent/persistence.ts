@@ -2,10 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EffectiveEvaluationSettings } from '@/lib/profiles/settings-manager'
 import { INTERNAL_VISION_MODEL } from './constants'
 import { resolveGeminiDirectModel } from './gemini-direct-pdf-lab'
-import {
-  OPENAI_DIRECT_PDF_MODEL,
-  OPENAI_DIRECT_PDF_REASONING_EFFORT,
-} from './openai-direct-pdf-lab'
 import { resolveProductionReviewerEngine } from './reviewer-engine'
 import { resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
 import type {
@@ -47,9 +43,11 @@ export async function createEvaluationJob(input: {
   const reviewerProvider = resolveReviewerProvider(input.settings.default_llm_provider)
   const reviewerEngine = resolveProductionReviewerEngine()
   const useGeminiReviewer = reviewerEngine === 'gemini-strict'
-  const useOpenAIPdfReviewer = (input.materialContentType ?? 'pdf') === 'pdf'
-  const useGeminiImageReviewer = input.materialContentType === 'image'
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
+  const requestedRepresentation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
+  if ((requestedRepresentation as string) === 'provider_native_pdf') {
+    throw new Error('provider_native_pdf is a legacy representation and cannot be used for a new evaluation')
+  }
 
   const { data, error } = await input.db
     .from('evaluation_jobs')
@@ -74,29 +72,14 @@ export async function createEvaluationJob(input: {
       },
       prompt_snapshot: input.settings.evaluation_prompt_template,
       model_snapshot: {
-        deck_reader: useOpenAIPdfReviewer
-          ? 'bypassed_for_direct_openai_pdf_review'
-          : useGeminiImageReviewer
-            ? 'bypassed_for_direct_gemini_image_review'
-            : INTERNAL_VISION_MODEL,
+        deck_reader: `controlled_${requestedRepresentation}`,
         configured_reviewer_provider: input.settings.default_llm_provider,
-        reviewer_engine: useOpenAIPdfReviewer || useGeminiImageReviewer
-          ? 'direct-original-material'
-          : useGeminiReviewer
-            ? reviewerEngine
-            : 'legacy',
+        reviewer_engine: useGeminiReviewer ? reviewerEngine : 'legacy',
         evaluation_depth: evaluationDepth,
-        reviewer_provider: useOpenAIPdfReviewer
-          ? 'openai-direct-pdf-lab'
-          : useGeminiImageReviewer || useGeminiReviewer
-            ? 'gemini-direct-pdf-lab'
-            : reviewerProvider,
-        reviewer: useOpenAIPdfReviewer
-          ? OPENAI_DIRECT_PDF_MODEL
-          : useGeminiImageReviewer || useGeminiReviewer
-            ? resolveGeminiDirectModel()
-            : resolveReviewerModel(reviewerProvider),
-        reasoning_effort: useOpenAIPdfReviewer ? OPENAI_DIRECT_PDF_REASONING_EFFORT : null,
+        reviewer_provider: useGeminiReviewer ? 'gemini-controlled-representation' : reviewerProvider,
+        reviewer: useGeminiReviewer ? resolveGeminiDirectModel() : resolveReviewerModel(reviewerProvider),
+        reasoning_effort: 'medium',
+        document_representation: requestedRepresentation,
         legacy_reviewer_provider: reviewerProvider,
         legacy_reviewer: resolveReviewerModel(reviewerProvider),
         legacy_deck_reader: INTERNAL_VISION_MODEL,

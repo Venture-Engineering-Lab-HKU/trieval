@@ -4,6 +4,7 @@ import type { ProviderCapabilities, ProviderUsage, WorkerJob, WorkerResult } fro
 import { config } from '../config.ts'
 
 type Json = Record<string, unknown>
+const CODEX_REASONING_EFFORT = 'medium'
 
 export class CodexAppServer {
   private child: ReturnType<typeof spawn> | null = null
@@ -156,10 +157,30 @@ function normalizedUsage(raw: unknown, durationMs: number): ProviderUsage {
   }
 }
 
+function validateControlledInput(job: WorkerJob) {
+  const input = job.input_reference
+  const forbidden = ['file_url', 'original_file_url', 'source_url', 'pdf_url']
+  if (forbidden.some((key) => key in input)) {
+    throw new Error('Provider jobs may not receive original document URLs; use a controlled input bundle.')
+  }
+  if (!job.evaluation_job_id) return
+  const representation = input.representation_id
+  if (typeof input.input_bundle_id !== 'string' || typeof input.artifact_id !== 'string' || typeof input.artifact_sha256 !== 'string') {
+    throw new Error('Evaluation provider job is missing its controlled input bundle metadata.')
+  }
+  if (typeof representation !== 'string' || representation === 'provider_native_pdf') {
+    throw new Error('Provider-native PDF is not accepted by the Codex worker.')
+  }
+  if (!['text_linear', 'page_images', 'hybrid_text_plus_images', 'ocr_text_plus_images'].includes(representation)) {
+    throw new Error(`Unsupported controlled representation: ${representation}`)
+  }
+}
+
 export async function executeCodex(job: WorkerJob): Promise<WorkerResult> {
   const session = new CodexAppServer()
   const startedAt = Date.now()
   try {
+    validateControlledInput(job)
     await session.start()
     const account = await session.request('account/read', { refreshToken: false })
     if (!account.account) throw new Error('Codex is signed out')
@@ -183,7 +204,7 @@ export async function executeCodex(job: WorkerJob): Promise<WorkerResult> {
       threadId,
       input: [{ type: 'text', text: prompt }],
       ...(model ? { model } : {}),
-      effort: 'medium',
+      effort: CODEX_REASONING_EFFORT,
       summary: 'none',
       approvalPolicy: 'never',
       sandboxPolicy: { type: 'readOnly' },

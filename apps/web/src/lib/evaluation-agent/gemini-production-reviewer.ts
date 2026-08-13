@@ -24,17 +24,25 @@ type GeminiReviewerResponse = {
 }
 
 export type GeminiProductionReviewMaterial = {
-  fileUrl: string
+  representationId: string
   fileName: string
-  mimeType: string
+  text: string
+  pageImages: Array<{
+    fileName: string
+    bytes: Uint8Array
+    mimeType: 'image/png' | 'image/jpeg' | 'image/webp'
+  }>
 }
 
 type UploadedGeminiMaterial = {
-  uri: string
-  name: string
-  state: string
-  mimeType: string
-  fileName: string
+  representationId: string
+  files: Array<{
+    uri: string
+    name: string
+    state: string
+    mimeType: string
+    fileName: string
+  }>
 }
 
 const DEFAULT_GEMINI_REVIEWER_MODEL = 'gemini-3-flash-preview'
@@ -54,17 +62,12 @@ function getGeminiApiKey() {
   return apiKey
 }
 
-async function fetchMaterialBytes(fileUrl: string): Promise<Uint8Array> {
-  const response = await fetch(fileUrl)
-  if (!response.ok) {
-    throw new Error(`Failed to download review material: ${response.status}`)
-  }
-  return new Uint8Array(await response.arrayBuffer())
-}
-
-async function uploadGeminiMaterial(input: GeminiProductionReviewMaterial): Promise<UploadedGeminiMaterial> {
+async function uploadGeminiBytes(input: {
+  bytes: Uint8Array
+  fileName: string
+  mimeType: string
+}): Promise<UploadedGeminiMaterial['files'][number]> {
   const apiKey = getGeminiApiKey()
-  const fileBytes = await fetchMaterialBytes(input.fileUrl)
   const boundary = `----GeminiReviewerBoundary${Date.now()}`
   const metadata = JSON.stringify({ file: { display_name: input.fileName } })
   const enc = new TextEncoder()
@@ -72,10 +75,10 @@ async function uploadGeminiMaterial(input: GeminiProductionReviewMaterial): Prom
     `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n--${boundary}\r\nContent-Type: ${input.mimeType}\r\n\r\n`
   )
   const postamble = enc.encode(`\r\n--${boundary}--`)
-  const body = new Uint8Array(preamble.length + fileBytes.length + postamble.length)
+  const body = new Uint8Array(preamble.length + input.bytes.length + postamble.length)
   body.set(preamble, 0)
-  body.set(fileBytes, preamble.length)
-  body.set(postamble, preamble.length + fileBytes.length)
+  body.set(input.bytes, preamble.length)
+  body.set(postamble, preamble.length + input.bytes.length)
 
   const response = await fetch(
     `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${apiKey}`,
@@ -107,6 +110,14 @@ async function uploadGeminiMaterial(input: GeminiProductionReviewMaterial): Prom
     mimeType: input.mimeType,
     fileName: input.fileName,
   }
+}
+
+async function uploadGeminiMaterial(input: GeminiProductionReviewMaterial): Promise<UploadedGeminiMaterial> {
+  const files = await Promise.all(input.pageImages.map((page) => withRetries(
+    `upload controlled page ${page.fileName}`,
+    () => uploadGeminiBytes(page),
+  )))
+  return { representationId: input.representationId, files }
 }
 
 async function waitForGeminiMaterial(fileName: string): Promise<void> {
@@ -301,8 +312,8 @@ async function callGeminiJson(input: {
         input: {
           label,
           prompt,
-          has_material: Boolean(input.material),
-          material_mime_type: input.material?.mimeType || null,
+          has_material: Boolean(input.material?.files.length),
+          material_mime_type: input.material?.files.map((file) => file.mimeType) || [],
           response_schema: responseSchema ? 'provided' : null,
           temperature,
           max_output_tokens: maxOutputTokens,
@@ -310,8 +321,8 @@ async function callGeminiJson(input: {
         metadata: {
           label,
           attempt,
-          has_material: Boolean(input.material),
-          material_file_name: input.material?.fileName || null,
+          has_material: Boolean(input.material?.files.length),
+          material_file_names: input.material?.files.map((file) => file.fileName) || [],
         },
         output: (parsed) => ({
           label,
@@ -321,15 +332,15 @@ async function callGeminiJson(input: {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${input.model}:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                ...(input.material ? [{
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                ...(input.material?.files || []).map((file) => ({
                   file_data: {
-                    mime_type: input.material.mimeType,
-                    file_uri: input.material.uri,
+                    mime_type: file.mimeType,
+                    file_uri: file.uri,
                   },
-                }] : []),
+                })),
                 { text: prompt },
               ],
             }],
@@ -470,6 +481,7 @@ function buildReviewerPrompt(input: {
   settings: EffectiveEvaluationSettings
   evaluationDepth: EvaluationDepth
   material?: UploadedGeminiMaterial
+  requestedOutputFields?: string[]
 }) {
   const metrics = input.settings.evaluation_metrics.map(metricText).join('\n\n')
   const rejectionReasons = input.settings.rejection_reasons.length
@@ -478,8 +490,8 @@ function buildReviewerPrompt(input: {
 
   const deckContentForTemplate = input.material
     ? [
-        '[Original uploaded asset attached directly to this Gemini request.]',
-        'Use the attached asset as the primary source. Supporting extracted text appears later in this prompt.',
+        `[Controlled ${input.material.representationId} representation attached as ordered page images when available.]`,
+        'Use only the supplied controlled page images and selected extracted text. The original PDF is not available to this reviewer.',
       ].join('\n')
     : input.evidence.text
   const configuredPrompt = generatePromptFromTemplate(
@@ -493,9 +505,8 @@ function buildReviewerPrompt(input: {
   const submissionContext = input.material
     ? [
         'Submission material:',
-        `The original uploaded asset is attached directly to this Gemini request as ${input.material.fileName}.`,
-        'Evaluate the real artifact directly: visible slide/page text, visuals, charts, screenshots, diagrams, layout hierarchy, sequencing, density, and design quality.',
-        'The extracted/supporting text below is secondary context only. If it conflicts with the attached asset, trust the attached asset.',
+        `The selected controlled representation is ${input.material.representationId}.`,
+        'Evaluate only the supplied ordered page images and selected extracted text. Do not infer access to the source PDF.',
       ].join('\n')
     : [
         'Submission evidence:',
@@ -516,11 +527,10 @@ function buildReviewerPrompt(input: {
         '- pros, cons, and recommendations should each contain 1-2 specific items.',
         '- Do not include extra analysis sections or a standalone evidence_ledger object.',
       ].join('\n')
+  const requestedFields = Array.from(new Set(['score', ...(input.requestedOutputFields || [])]))
 
-  const extractedEvidence = input.material
-    ? `Supporting extracted evidence:
+  const extractedEvidence = `Selected extracted evidence:
 ${input.evidence.text}`
-    : 'The deck content inside the configured evaluation prompt above is the extracted submission evidence.'
 
   return `${configuredPrompt}
 
@@ -556,6 +566,8 @@ Production output override:
 - If the configured prompt above includes an older or broader JSON example, ignore that example for this production run.
 - Return one JSON object only.
 - Do not include markdown, prose before JSON, or extra top-level analysis sections.
+- Requested output fields for this run: ${requestedFields.join(', ')}.
+- Keep the requested fields concise and omit optional sections that were not requested when the result contract allows it.
 
 Return JSON only with this shape:
 {
@@ -685,6 +697,7 @@ async function runGeminiReviewer(input: {
   model: string
   evaluationDepth: EvaluationDepth
   material?: UploadedGeminiMaterial
+  requestedOutputFields?: string[]
 }) {
   const prompt = buildReviewerPrompt({
     judge: input.judge,
@@ -692,6 +705,7 @@ async function runGeminiReviewer(input: {
     settings: input.settings,
     evaluationDepth: input.evaluationDepth,
     material: input.material,
+    requestedOutputFields: input.requestedOutputFields,
   })
   let raw = await callGeminiJson({
     model: input.model,
@@ -742,6 +756,7 @@ export async function runGeminiProductionReviewerPanel(input: {
   evaluationDepth: EvaluationDepth
   material?: GeminiProductionReviewMaterial
   concurrency?: number
+  requestedOutputFields?: string[]
 }): Promise<ReviewerEvaluationResult[]> {
   const model = resolveGeminiProductionReviewerModel()
   const concurrency = input.concurrency
@@ -749,10 +764,14 @@ export async function runGeminiProductionReviewerPanel(input: {
     : productionReviewerConcurrency(input.judges.length)
   console.info(`[evaluation-agent] starting ${input.judges.length} Gemini production reviewer jobs with concurrency ${concurrency} (${input.evaluationDepth})`)
 
-  const uploaded = input.material ? await withRetries('upload production review material to Gemini', () => uploadGeminiMaterial(input.material as GeminiProductionReviewMaterial)) : undefined
+  const uploaded = input.material ? await withRetries('upload controlled page images to Gemini', () => uploadGeminiMaterial(input.material as GeminiProductionReviewMaterial)) : undefined
 
   try {
-    if (uploaded && uploaded.state !== 'ACTIVE') await waitForGeminiMaterial(uploaded.name)
+    if (uploaded) {
+      for (const file of uploaded.files) {
+        if (file.state !== 'ACTIVE') await waitForGeminiMaterial(file.name)
+      }
+    }
 
     return await mapWithConcurrency(input.judges, concurrency, (judge) =>
       runGeminiReviewer({
@@ -762,9 +781,10 @@ export async function runGeminiProductionReviewerPanel(input: {
         model,
         evaluationDepth: input.evaluationDepth,
         material: uploaded,
+        requestedOutputFields: input.requestedOutputFields,
       })
     )
   } finally {
-    if (uploaded) void deleteGeminiMaterial(uploaded.name)
+    if (uploaded) void Promise.all(uploaded.files.map((file) => deleteGeminiMaterial(file.name)))
   }
 }

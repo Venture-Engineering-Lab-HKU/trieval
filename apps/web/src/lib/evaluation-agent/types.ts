@@ -81,6 +81,7 @@ export type PromptInjectionFinding = {
 
 export type SanitizedEvidencePackage = {
   text: string
+  controlled_source_text?: string | null
   deckEvidence: DeckEvidence
   researchEvidence?: ResearchEvidence | null
   userNotes?: string | null

@@ -203,16 +203,24 @@ fn prepare_gemini_input(
                 artifact_note: "This controlled run exposes only the canonical text embedded above and the canonical ordered page-image artifacts referenced below. No source PDF is available.",
             })
         }
-        RepresentationPayload::ProviderNativePdf { source_pdf } => {
-            let destination = workspace.join("document.pdf");
-            copy_readonly(source_pdf, &destination, "validated source PDF")?;
+        RepresentationPayload::OcrTextPlusImages {
+            text_path,
+            page_paths,
+            ..
+        } => {
+            let text = fs::read_to_string(text_path)
+                .map_err(|error| format!("Could not read the ocr_text_plus_images artifact: {error}"))?;
+            let references = copy_page_artifacts(page_paths, &workspace.join("pages"))?;
             Ok(GeminiRepresentationInput {
-                references: vec!["@[document.pdf]".to_string()],
-                text: String::new(),
-                was_truncated: false,
-                artifact_note: "This controlled run exposes only the original validated PDF via @document.pdf. No separately extracted text or rendered images are available; use provider-native PDF processing.",
+                references,
+                text,
+                was_truncated,
+                artifact_note: "This controlled run exposes only the selected OCR text embedded above and the canonical ordered page-image artifacts referenced below. No source PDF is available.",
             })
         }
+        RepresentationPayload::ProviderNativePdf { .. } => Err(
+            "provider_native_pdf is a legacy representation and cannot be rerun.".to_string(),
+        ),
     }
 }
 

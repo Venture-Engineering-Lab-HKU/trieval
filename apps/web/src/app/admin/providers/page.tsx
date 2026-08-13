@@ -229,7 +229,23 @@ export default function ProviderControlPage() {
                 </div>
                 <div className="mt-5 grid gap-2 text-sm">
                   <div className="flex justify-between gap-4"><span className="font-semibold text-[#71756f]">Account</span><span className="font-black">{connection.account_label || 'Not connected'}</span></div>
-                  <div className="flex justify-between gap-4"><span className="font-semibold text-[#71756f]">Default model</span><span className="font-black">{connection.default_model || 'Not verified'}</span></div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <label className="font-semibold text-[#71756f]" htmlFor={`default-model-${connection.provider}`}>Default model</label>
+                    <select
+                      id={`default-model-${connection.provider}`}
+                      value={connection.default_model || ''}
+                      onChange={(event) => void action(connection.provider, `/api/admin/providers/${connection.provider}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ default_model: event.target.value }),
+                      })}
+                      disabled={isBusy || connection.allowed_models.length === 0}
+                      className="min-w-48 rounded-xl border border-[#d9ded5] bg-white px-3 py-2 text-right text-sm font-black text-[#20231f] outline-none transition focus:border-[#6e9f52] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {!connection.default_model ? <option value="">Select a model</option> : null}
+                      {connection.allowed_models.map((model) => <option key={model} value={model}>{model}</option>)}
+                    </select>
+                  </div>
+                  <div className="flex justify-between gap-4"><span className="font-semibold text-[#71756f]">Reasoning effort</span><span className="font-black">Medium</span></div>
                   <div className="flex justify-between gap-4"><span className="font-semibold text-[#71756f]">Last verified</span><span className="font-black">{connection.last_verified_at ? new Date(connection.last_verified_at).toLocaleString() : 'Never'}</span></div>
                 </div>
                 {connection.last_error_message ? <p className="mt-4 rounded-xl bg-[#feeceb] p-3 text-sm font-semibold text-[#8a211c]">{connection.last_error_message}</p> : null}

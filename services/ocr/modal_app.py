@@ -11,7 +11,7 @@ from fastapi import FastAPI, Header, HTTPException
 from src.deepseek_ocr import DEFAULT_MODEL_ID, load_ocr_model, run_deepseek_ocr
 from src.normalize import clean_deepseek_markdown, combine_pages
 from src.pdf_render import render_pdf_pages
-from src.schemas import OcrPageResult, ParsePdfRequest, ParsePdfResponse
+from src.schemas import OcrPageResult, ParseImageRequest, ParsePdfRequest, ParsePdfResponse
 
 
 APP_NAME = "vcdeck-deepseek-ocr"
@@ -142,6 +142,39 @@ def _parse_pdf_payload(payload: dict) -> dict:
         return result.model_dump()
 
 
+def _parse_image_payload(payload: dict) -> dict:
+    request = ParseImageRequest.model_validate(payload)
+    model_dir = _model_dir()
+    if model_dir.exists():
+        os.environ["DEEPSEEK_OCR_MODEL_DIR"] = str(model_dir)
+    _, _, model_id = load_ocr_model(os.environ.get("DEEPSEEK_OCR_MODEL_DIR"))
+
+    with tempfile.TemporaryDirectory(prefix="vcdeck-ocr-image-") as tmp:
+        tmp_dir = Path(tmp)
+        image_path = tmp_dir / "input-image"
+        output_dir = tmp_dir / "output"
+        response = requests.get(str(request.file_url), timeout=120)
+        response.raise_for_status()
+        image_path.write_bytes(response.content)
+        ocr_result = run_deepseek_ocr(image_path, output_dir=output_dir)
+        raw_markdown = ocr_result["markdown"]
+        page = OcrPageResult(
+            page_number=1,
+            ocr_markdown=clean_deepseek_markdown(raw_markdown),
+            raw_output={**ocr_result["raw_output"], "raw_markdown": raw_markdown},
+            confidence=ocr_result.get("confidence"),
+            image_metadata={"source_type": "image"},
+        )
+        return ParsePdfResponse(
+            provider=PROVIDER,
+            model=model_id,
+            deck_id=request.deck_id,
+            page_count=1,
+            combined_markdown=combine_pages([page]),
+            pages=[page],
+        ).model_dump()
+
+
 @app.function(
     image=image,
     gpu=os.getenv("MODAL_OCR_GPU", "L40S"),
@@ -161,5 +194,12 @@ def web() -> FastAPI:
             raise HTTPException(status_code=401, detail="Unauthorized")
 
         return _parse_pdf_payload(payload)
+
+    @api.post("/parse-image")
+    def parse_image(payload: dict, authorization: str | None = Header(default=None)) -> dict:
+        expected_secret = os.getenv("OCR_CALLBACK_SECRET")
+        if expected_secret and authorization != f"Bearer {expected_secret}":
+            raise HTTPException(status_code=401, detail="Unauthorized")
+        return _parse_image_payload(payload)
 
     return api

@@ -268,18 +268,28 @@ fn prepare_claude_input(
                 can_read: true,
             })
         }
-        RepresentationPayload::ProviderNativePdf { source_pdf } => {
-            let local_pdf = workspace.join("document.pdf");
-            copy_readonly(source_pdf, &local_pdf, "validated source PDF")?;
+        RepresentationPayload::OcrTextPlusImages {
+            text_path,
+            page_paths,
+            ..
+        } => {
+            copy_page_artifacts(page_paths, &workspace.join("pages"))?;
             Ok(ClaudeRepresentationInput {
-                text: String::new(),
-                was_truncated: false,
-                artifact_note: "This controlled run exposes only the original validated PDF as document.pdf. No separately extracted text or rendered images are available. Use Claude Code's native document/PDF processing."
+                text: fs::read_to_string(text_path)
+                    .map_err(|error| format!("Could not read the ocr_text_plus_images artifact: {error}"))?,
+                was_truncated: matches!(
+                    artifact.metadata.truncation_status,
+                    representation::TruncationStatus::Truncated
+                ),
+                artifact_note: "This controlled run exposes only OCR text and ordered page images in pages/. There is no source PDF. Read every page image in order and treat OCR text as the selected text representation."
                     .to_string(),
-                file_instruction: "The only permitted file action is reading document.pdf using provider-native PDF processing.",
+                file_instruction: "The only permitted file action is reading the canonical page images in pages/.",
                 can_read: true,
             })
         }
+        RepresentationPayload::ProviderNativePdf { .. } => Err(
+            "provider_native_pdf is a legacy representation and cannot be rerun.".to_string(),
+        ),
     }
 }
 

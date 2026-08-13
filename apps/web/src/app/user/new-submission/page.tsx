@@ -980,8 +980,11 @@ export default function UserNewSubmissionPage() {
                             <option value="hybrid_text_plus_images">Text + page images</option>
                             <option value="text_linear">Linear text</option>
                             <option value="page_images">Page images</option>
-                            <option value="provider_native_pdf">Provider-native PDF</option>
+                            <option value="ocr_text_plus_images">OCR text + page images</option>
                           </select>
+                          <span className="text-xs font-semibold leading-5 text-[#6b6f69]">
+                            The selected text and ordered page images are prepared and hashed before the evaluation starts. OCR may take longer and fails the run if preparation fails.
+                          </span>
                         </label>
                         <label className="grid gap-1.5">
                           <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Repetitions</span>

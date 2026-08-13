@@ -24,6 +24,7 @@ export const config = {
   controlHost: process.env.TRIEVAL_WORKER_CONTROL_HOST || '127.0.0.1',
   controlPort: Number(process.env.TRIEVAL_WORKER_CONTROL_PORT || 8787),
   controlSecret: process.env.TRIEVAL_WORKER_CONTROL_SECRET || '',
+  webBaseUrl: process.env.TRIEVAL_WEB_BASE_URL || '',
   supportedProviders: csv(process.env.TRIEVAL_WORKER_PROVIDERS, ['codex']),
   codexBin: process.env.TRIEVAL_CODEX_BIN || 'codex',
   claudeBin: process.env.TRIEVAL_CLAUDE_BIN || 'claude',
