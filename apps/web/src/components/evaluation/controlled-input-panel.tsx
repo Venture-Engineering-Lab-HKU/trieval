@@ -299,6 +299,76 @@ export function ControlledInputPreview({ versionId, requestBody }: { versionId: 
   )
 }
 
+type ControlledPreviewTarget = {
+  versionId: string
+  label: string
+}
+
+export function ControlledInputPreviewGroup({ targets, requestBody }: { targets: ControlledPreviewTarget[]; requestBody: Record<string, unknown> }) {
+  const [chooserOpen, setChooserOpen] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [preview, setPreview] = useState<ControlledPreview | null>(null)
+  const [selectedTarget, setSelectedTarget] = useState<ControlledPreviewTarget | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const open = async (target: ControlledPreviewTarget) => {
+    setChooserOpen(false)
+    setSelectedTarget(target)
+    setLoading(true)
+    setError(null)
+    try {
+      setPreview(await fetchControlledPreview(target.versionId, requestBody))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not prepare input preview')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <>
+      <Button type="button" variant="outline" onClick={() => setChooserOpen(true)} disabled={loading} className="h-14 px-6 text-base">
+        {loading ? <Loader2 className="size-4 animate-spin" /> : <Eye className="size-4" />}
+        {loading ? 'Preparing preview…' : 'Preview AI input'}
+      </Button>
+      {error ? <p className="basis-full text-sm font-bold text-[#8a1f1f]">{error}</p> : null}
+
+      {chooserOpen ? (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0e0f0c]/55 p-4">
+          <div className="w-full max-w-2xl rounded-[28px] bg-[#fbfcf8] p-5 shadow-2xl sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-black uppercase tracking-[0.16em] text-[#6b6f69]">Batch preview</div>
+                <h2 className="mt-1 text-2xl font-black text-[#163300]">Choose a deck to inspect</h2>
+                <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+                  Each deck has its own extracted text, pages, prompt, and output schema.
+                </p>
+              </div>
+              <Button type="button" variant="outline" size="icon" onClick={() => setChooserOpen(false)} aria-label="Close deck selector">
+                <X className="size-4" />
+              </Button>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {targets.map((target, index) => (
+                <button
+                  key={target.versionId}
+                  type="button"
+                  onClick={() => void open(target)}
+                  className="rounded-[18px] border border-[rgba(14,15,12,0.12)] bg-white p-4 text-left transition hover:border-[#163300] hover:bg-[#f2fde8]"
+                >
+                  <div className="text-xs font-black uppercase tracking-wide text-[#6b6f69]">Deck {index + 1}</div>
+                  <div className="mt-1 font-black text-[#163300]">{target.label}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {preview ? <Panel preview={preview} title={`${selectedTarget?.label || 'Deck'} · AI input preview`} onClose={() => setPreview(null)} /> : null}
+    </>
+  )
+}
+
 export function ControlledPayloadInspector({ jobId, onClose }: { jobId: string; onClose: () => void }) {
   const [loading, setLoading] = useState(true)
   const [preview, setPreview] = useState<ControlledPreview | null>(null)
