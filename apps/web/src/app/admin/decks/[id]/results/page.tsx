@@ -9,6 +9,7 @@ import {
   Braces,
   Copy,
   Download,
+  Eye,
   FileText,
   Layers3,
   Plus,
@@ -46,6 +47,7 @@ import {
   SubmissionDetailFooter,
   SubmissionDetailModal,
 } from '@/components/submissions/submission-detail'
+import { ControlledPayloadInspector } from '@/components/evaluation/controlled-input-panel'
 import {
   SubmissionFormSection,
   SubmissionOptionCards,
@@ -161,9 +163,11 @@ type AgentReport = {
   average_score?: number
   decision?: 'recommended' | 'not_recommended' | 'partial'
   evaluation_jobs?: {
+    job_id?: string
     evaluation_depth?: 'fast' | 'detailed' | null
     evaluation_profile_id?: string | null
   } | Array<{
+    job_id?: string
     evaluation_depth?: 'fast' | 'detailed' | null
     evaluation_profile_id?: string | null
   }> | null
@@ -471,6 +475,7 @@ function makeVersionReportFromAgent(report: AgentReport): EvaluationReport | nul
   const job = asOne(report.evaluation_jobs)
   return {
     evaluation_id: report.report_id,
+    evaluation_job_id: job?.job_id || null,
     overall_score: report.average_score,
     pass_fail: report.decision === 'recommended',
     recommend_vote: report.decision === 'recommended' ? 'Y' : 'N',
@@ -541,6 +546,9 @@ function RawDataModal({
   evaluations: EvaluationWithJudge[]
   onClose: () => void
 }) {
+  const [showPayload, setShowPayload] = useState(false)
+  const selectedVersion = versions.find((version) => version.branch_id === deck.deck_id)
+  const evaluationJobId = selectedVersion?.latest_report?.evaluation_job_id || null
   const payload = {
     deck: {
       deck_id: deck.deck_id,
@@ -566,6 +574,7 @@ function RawDataModal({
     })),
     selected_version_reports: reports,
     selected_version_source_rows: evaluations,
+    evaluation_job_id: evaluationJobId,
   }
   const json = JSON.stringify(payload, null, 2)
 
@@ -582,10 +591,10 @@ function RawDataModal({
               Technical payload for the selected version. This stays out of the main report.
             </p>
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}>
-            <Copy className="size-4" />
-            Copy
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {evaluationJobId ? <Button type="button" variant="outline" size="sm" onClick={() => setShowPayload(true)}><Eye className="size-4" /> View AI input</Button> : null}
+            <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}><Copy className="size-4" /> Copy</Button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
           <div className="grid gap-3 md:grid-cols-3">
@@ -607,6 +616,7 @@ function RawDataModal({
           </pre>
         </div>
       </div>
+      {showPayload && evaluationJobId ? <ControlledPayloadInspector jobId={evaluationJobId} onClose={() => setShowPayload(false)} /> : null}
     </SubmissionDetailModal>
   )
 }
@@ -915,6 +925,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
             decision,
             created_at,
             evaluation_jobs (
+              job_id,
               evaluation_depth,
               evaluation_profile_id
             )
@@ -970,6 +981,7 @@ export default function ResultsPage({ params }: { params: Promise<{ id: string }
           report_id,
           created_at,
           evaluation_jobs (
+            job_id,
             evaluation_depth,
             evaluation_profile_id
           ),

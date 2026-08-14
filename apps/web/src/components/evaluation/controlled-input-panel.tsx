@@ -1,0 +1,197 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { Braces, Eye, FileText, Image as ImageIcon, Loader2, X } from 'lucide-react'
+import { authFetch } from '@/lib/api-client'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+type PagePreview = {
+  page_number: number
+  text: string
+  text_sha256: string
+  image_sha256: string | null
+  image_width: number | null
+  image_height: number | null
+  ocr_markdown?: string | null
+  image_url?: string | null
+}
+
+type ControlledPreview = {
+  representation_id: string
+  representation_version: string
+  source_sha256: string
+  artifact_sha256: string
+  text: string
+  pages: PagePreview[]
+  prompts?: Array<{ judge_id: string; judge_name: string; prompt: string }>
+  output_schema?: unknown
+  note?: string
+}
+
+function Panel({ preview, title, onClose }: { preview: ControlledPreview; title: string; onClose: () => void }) {
+  const [showText, setShowText] = useState(true)
+  return (
+    <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#0e0f0c]/55 p-3 sm:p-8">
+      <div className="my-2 flex max-h-[94vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-[28px] bg-[#fbfcf8] shadow-2xl sm:my-0 sm:rounded-[36px]">
+        <div className="flex items-start justify-between gap-4 border-b border-[rgba(14,15,12,0.12)] bg-white p-5 sm:p-7">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Eye className="size-5" />
+              <h2 className="text-xl font-black sm:text-2xl">{title}</h2>
+              <Badge variant="outline">{preview.representation_id}</Badge>
+            </div>
+            <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#454745]">
+              {preview.note || 'Only this controlled representation is available to the provider.'}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-black uppercase tracking-wide text-[#6b6f69]">
+              <span>Representation v{preview.representation_version}</span>
+              <span>Source {preview.source_sha256.slice(0, 12)}…</span>
+              <span>Artifact {preview.artifact_sha256.slice(0, 12)}…</span>
+            </div>
+          </div>
+          <Button type="button" variant="outline" size="icon" onClick={onClose} aria-label="Close payload preview">
+            <X className="size-4" />
+          </Button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-7">
+          {preview.prompts?.length ? (
+            <section>
+              <div className="flex items-center gap-2">
+                <FileText className="size-4" />
+                <h3 className="text-lg font-black">Prompt sent to Codex</h3>
+              </div>
+              <div className="mt-3 space-y-3">
+                {preview.prompts.map((item) => (
+                  <details key={item.judge_id} className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-white">
+                    <summary className="cursor-pointer px-4 py-3 text-sm font-black">{item.judge_name} · {item.judge_id}</summary>
+                    <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap border-t border-[rgba(14,15,12,0.10)] bg-[#0e0f0c] p-4 text-xs font-medium leading-6 text-white/85">{item.prompt}</pre>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {preview.output_schema ? (
+            <details className="mt-6 overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-white">
+              <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-black"><Braces className="size-4" /> Output schema</summary>
+              <pre className="max-h-[360px] overflow-auto border-t border-[rgba(14,15,12,0.10)] bg-[#0e0f0c] p-4 text-xs leading-6 text-white/85">{JSON.stringify(preview.output_schema, null, 2)}</pre>
+            </details>
+          ) : null}
+
+          <section className="mt-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2"><FileText className="size-4" /><h3 className="text-lg font-black">Selected text</h3></div>
+              <Button type="button" variant="outline" size="sm" onClick={() => setShowText((value) => !value)}>{showText ? 'Hide text' : 'Show text'}</Button>
+            </div>
+            {showText ? <pre className="mt-3 max-h-[460px] overflow-auto whitespace-pre-wrap rounded-[20px] bg-white p-4 text-xs font-medium leading-6 shadow-[rgba(14,15,12,0.08)_0_0_0_1px]">{preview.text || 'No text is included in this representation.'}</pre> : null}
+          </section>
+
+          <section className="mt-6">
+            <div className="flex items-center gap-2"><ImageIcon className="size-4" /><h3 className="text-lg font-black">Ordered page images</h3></div>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {preview.pages.map((page) => (
+                <div key={page.page_number} className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.12)] bg-white">
+                  {page.image_url ? (
+                    // Signed Supabase URLs are intentionally rendered directly; Next Image cannot optimize this private bucket.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img crossOrigin="anonymous" src={page.image_url} alt={`Page ${page.page_number}`} className="aspect-[11/8] w-full object-contain bg-[#eef3e9]" />
+                  ) : <div className="grid aspect-[11/8] place-items-center bg-[#eef3e9] text-xs font-black text-[#6b6f69]">No image selected</div>}
+                  <div className="p-3 text-xs font-semibold text-[#454745]">
+                    <div className="font-black text-[#0e0f0c]">Page {page.page_number}</div>
+                    <div className="mt-1">Text {page.text_sha256.slice(0, 10)}…</div>
+                    {page.image_sha256 ? <div>Image {page.image_sha256.slice(0, 10)}…</div> : null}
+                    {page.ocr_markdown ? <div className="mt-2 rounded-lg bg-[#f2fde8] p-2">OCR cleaned text retained</div> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ControlledInputPreview({ versionId, requestBody }: { versionId: string; requestBody: Record<string, unknown> }) {
+  const [loading, setLoading] = useState(false)
+  const [preview, setPreview] = useState<ControlledPreview | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const open = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const response = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Could not prepare input preview')
+      setPreview(payload.preview)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not prepare input preview')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <>
+      <Button type="button" variant="outline" onClick={open} disabled={loading} className="h-14 px-6 text-base">
+        {loading ? <Loader2 className="size-4 animate-spin" /> : <Eye className="size-4" />}
+        {loading ? 'Preparing preview…' : 'Preview AI input'}
+      </Button>
+      {error ? <p className="basis-full text-sm font-bold text-[#8a1f1f]">{error}</p> : null}
+      {preview ? <Panel preview={preview} title="AI input preview" onClose={() => setPreview(null)} /> : null}
+    </>
+  )
+}
+
+export function ControlledPayloadInspector({ jobId, onClose }: { jobId: string; onClose: () => void }) {
+  const [loading, setLoading] = useState(true)
+  const [preview, setPreview] = useState<ControlledPreview | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    authFetch(`/api/user/evaluation-jobs/${jobId}`)
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(payload.error || 'Could not load evaluation payload')
+        const bundle = payload.input_bundle
+        if (!bundle) throw new Error('This evaluation does not have a controlled input bundle.')
+        const promptResponse = bundle.prompt_url ? await fetch(bundle.prompt_url) : null
+        const schemaResponse = bundle.schema_url ? await fetch(bundle.schema_url) : null
+        const promptPayload = promptResponse ? await promptResponse.json().catch(() => null) : null
+        const schemaPayload = schemaResponse ? await schemaResponse.json().catch(() => null) : null
+        if (cancelled) return
+        setPreview({
+          representation_id: bundle.representation_id,
+          representation_version: bundle.representation_version,
+          source_sha256: bundle.source_sha256,
+          artifact_sha256: bundle.artifact_sha256,
+          text: (bundle.pages || []).map((page: PagePreview) => page.text || '').join('\n\n\f\n\n'),
+          pages: bundle.pages || [],
+          prompts: Array.isArray(promptPayload?.prompts) ? promptPayload.prompts.flatMap((item: unknown, index: number) => {
+            if (typeof item === 'string') return [{ judge_id: `reviewer-${index + 1}`, judge_name: `Reviewer ${index + 1}`, prompt: item }]
+            if (item && typeof item === 'object' && typeof (item as { prompt?: unknown }).prompt === 'string') {
+              const recorded = item as { judge_id?: unknown; judge_name?: unknown; prompt: string }
+              return [{ judge_id: typeof recorded.judge_id === 'string' ? recorded.judge_id : `reviewer-${index + 1}`, judge_name: typeof recorded.judge_name === 'string' ? recorded.judge_name : `Reviewer ${index + 1}`, prompt: recorded.prompt }]
+            }
+            return []
+          }) : [],
+          output_schema: schemaPayload,
+          note: `Recorded provider payload · ${bundle.provider || 'unknown provider'} · model ${bundle.model || 'not resolved'}`,
+        })
+      })
+      .catch((cause) => { if (!cancelled) setError(cause instanceof Error ? cause.message : 'Could not load evaluation payload') })
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [jobId])
+
+  if (loading) return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#0e0f0c]/55"><Loader2 className="size-8 animate-spin text-white" /></div>
+  if (error) return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#0e0f0c]/55 p-5"><div className="rounded-[24px] bg-white p-6"><p className="font-bold text-[#8a1f1f]">{error}</p><Button className="mt-4" onClick={onClose}>Close</Button></div></div>
+  return preview ? <Panel preview={preview} title="Recorded AI payload" onClose={onClose} /> : null
+}

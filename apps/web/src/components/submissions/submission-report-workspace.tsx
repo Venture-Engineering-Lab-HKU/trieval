@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Braces, Copy, Download, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
+import { ArrowUpRight, Braces, Copy, Download, Eye, FileText, Image as ImageIcon, Layers3, Trash2, UsersRound, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -17,11 +17,14 @@ import {
   SubmissionDetailWorkspace,
 } from '@/components/submissions/submission-detail'
 import { EvaluationResultsView } from '@/components/evaluation/evaluation-results-view'
+import { authFetch } from '@/lib/api-client'
+import { ControlledPayloadInspector } from '@/components/evaluation/controlled-input-panel'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 export type EvaluationReport = {
   evaluation_id: string
+  evaluation_job_id?: string | null
   overall_score: number
   pass_fail: boolean
   recommend_vote?: 'Y' | 'N' | null
@@ -39,6 +42,7 @@ export type EvaluationReport = {
   judge_id?: string | null
   evaluation_depth?: 'fast' | 'detailed' | null
   reviewer_model?: string | null
+  document_representation?: string | null
   judge_title?: string | null
   judge_firm?: string | null
   judge_expertise?: string | null
@@ -459,6 +463,7 @@ export function OverallScorePanel({ report }: { report: EvaluationReport }) {
           {getReportReviewer(report)}
         </div>
         {report.panel_name ? <div>{report.panel_name}</div> : null}
+        {report.document_representation ? <div>Input: {report.document_representation.replaceAll('_', ' ')}</div> : null}
       </div>
     </div>
   )
@@ -799,6 +804,24 @@ export function SubmissionRawDataModal({
   selectedReport: EvaluationReport | null
   onClose: () => void
 }) {
+  const [inputBundle, setInputBundle] = useState<unknown>(null)
+  const [inputLoading, setInputLoading] = useState(Boolean(selectedReport?.evaluation_job_id))
+  const [showControlledPayload, setShowControlledPayload] = useState(false)
+  useEffect(() => {
+    const jobId = selectedReport?.evaluation_job_id
+    if (!jobId) {
+      setInputLoading(false)
+      return
+    }
+    let cancelled = false
+    authFetch(`/api/user/evaluation-jobs/${jobId}`)
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Could not load recorded AI payload')))
+      .then((payload) => { if (!cancelled) setInputBundle(payload.input_bundle || null) })
+      .catch(() => { if (!cancelled) setInputBundle(null) })
+      .finally(() => { if (!cancelled) setInputLoading(false) })
+    return () => { cancelled = true }
+  }, [selectedReport?.evaluation_job_id])
+
   const payload = {
     submission: {
       title,
@@ -812,6 +835,7 @@ export function SubmissionRawDataModal({
     },
     selected_report: selectedReport,
     reports: branch.reports,
+    recorded_input_bundle: inputBundle,
   }
   const json = JSON.stringify(payload, null, 2)
 
@@ -825,13 +849,16 @@ export function SubmissionRawDataModal({
               <h2 className="text-2xl font-black">Raw data</h2>
             </div>
             <p className="mt-1 text-sm font-semibold text-[#454745]">
-              Technical payload for the selected version. It stays out of the main report.
+              Technical payload for the selected version, including the controlled input sent to the provider.
             </p>
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}>
-            <Copy className="size-4" />
-            Copy
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {selectedReport?.evaluation_job_id ? <Button type="button" variant="outline" size="sm" onClick={() => setShowControlledPayload(true)}><Eye className="size-4" /> View AI input</Button> : null}
+            <Button type="button" variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(json)}>
+              <Copy className="size-4" />
+              Copy
+            </Button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
           <div className="grid gap-3 md:grid-cols-3">
@@ -848,11 +875,16 @@ export function SubmissionRawDataModal({
               <div className="mt-1 text-xl font-black capitalize">{branch.status.replace(/_/g, ' ')}</div>
             </div>
           </div>
+          <div className="mt-4 rounded-[24px] border border-[rgba(14,15,12,0.12)] bg-white p-4">
+            <div className="flex items-center gap-2 text-sm font-black"><FileText className="size-4" /> Recorded AI input</div>
+            <p className="mt-1 text-xs font-semibold text-[#454745]">{inputLoading ? 'Loading the exact representation, prompt, and schema…' : inputBundle ? 'The exact controlled payload is included below.' : 'No controlled input bundle is attached to this report.'}</p>
+          </div>
           <pre className="mt-4 max-h-[520px] overflow-auto rounded-[24px] bg-[#0e0f0c] p-5 text-xs font-semibold leading-relaxed text-white/80">
             {json}
           </pre>
         </div>
       </div>
+      {showControlledPayload && selectedReport?.evaluation_job_id ? <ControlledPayloadInspector jobId={selectedReport.evaluation_job_id} onClose={() => setShowControlledPayload(false)} /> : null}
     </SubmissionDetailModal>
   )
 }

@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, RefObject } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, Braces, CheckCircle2, Download, FileText, Layers3, MoreHorizontal, Plus, RefreshCw, RotateCcw } from 'lucide-react'
+import { ArrowLeft, Braces, CheckCircle2, Download, Eye, FileText, Layers3, MoreHorizontal, Plus, RefreshCw, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -42,6 +42,7 @@ import {
   safeFilePart,
   SubmissionRawDataModal,
 } from '@/components/submissions/submission-report-workspace'
+import { ControlledPayloadInspector } from '@/components/evaluation/controlled-input-panel'
 import type { BranchPayload } from '@/components/submissions/submission-report-workspace'
 
 type ReviewerOption = {
@@ -119,6 +120,7 @@ export default function UserSubmissionDetailsPage({
   const [showDeckPanel, setShowDeckPanel] = useState(false)
   const [showBranchesPanel, setShowBranchesPanel] = useState(false)
   const [showRawData, setShowRawData] = useState(false)
+  const [showControlledPayload, setShowControlledPayload] = useState(false)
   const [showEvaluationPanel, setShowEvaluationPanel] = useState(false)
   const [reviewers, setReviewers] = useState<ReviewerOption[]>([])
   const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
@@ -545,6 +547,12 @@ export default function UserSubmissionDetailsPage({
                 <FileText className="size-4" />
                 {isVideoUrl(selectedBranch) ? 'Video' : 'Material'}
               </Button>
+              {selectedReport?.evaluation_job_id ? (
+                <Button type="button" variant="outline" onClick={() => setShowControlledPayload(true)}>
+                  <Eye className="size-4" />
+                  View AI input
+                </Button>
+              ) : null}
               <Button type="button" variant="outline" onClick={() => setShowBranchesPanel(true)}>
                 <Layers3 className="size-4" />
                 Versions
@@ -600,6 +608,12 @@ export default function UserSubmissionDetailsPage({
                 <Layers3 className="size-4" />
                 Versions
               </Button>
+              {selectedReport?.evaluation_job_id ? (
+                <Button type="button" variant="outline" className="col-span-3 h-11" onClick={() => setShowControlledPayload(true)}>
+                  <Eye className="size-4" />
+                  View original AI input
+                </Button>
+              ) : null}
               {selectedBranch && selectedBranch.requested_evaluation_mode !== 'human' ? (
                 <Button
                   type="button"
@@ -717,6 +731,13 @@ export default function UserSubmissionDetailsPage({
             branch={selectedBranch}
             selectedReport={selectedReport}
             onClose={() => setShowRawData(false)}
+          />
+        ) : null}
+
+        {showControlledPayload && selectedReport?.evaluation_job_id ? (
+          <ControlledPayloadInspector
+            jobId={selectedReport.evaluation_job_id}
+            onClose={() => setShowControlledPayload(false)}
           />
         ) : null}
       </div>

@@ -23,6 +23,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
+import { ControlledInputPreview } from '@/components/evaluation/controlled-input-panel'
 import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
 
 type JudgeOption = {
@@ -177,6 +178,11 @@ export default function UserNewSubmissionPage() {
     () => standardProfiles.find((profile) => profile.profile_id === selectedProfile.profile_id) || null,
     [selectedProfile.profile_id, standardProfiles]
   )
+  const hasImageOnlyMaterial = useMemo(() => shelfItems.some((item) => (
+    item.kind === 'image-file' ||
+    (item.kind === 'drive' && item.contentType === 'image') ||
+    (item.kind === 'example' && item.contentType === 'image')
+  )), [shelfItems])
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
   const independentJudgePool = useMemo(() => {
     if (selectedTeamId !== 'independent' || selectedProfileJudgeIds.length === 0) return judges
@@ -287,6 +293,12 @@ export default function UserNewSubmissionPage() {
     setRepetitions(1)
     setConcurrency(1)
   }, [selectedStandardProfile])
+
+  useEffect(() => {
+    if (hasImageOnlyMaterial && (documentRepresentation === 'text_linear' || documentRepresentation === 'hybrid_text_plus_images')) {
+      setDocumentRepresentation('page_images')
+    }
+  }, [documentRepresentation, hasImageOnlyMaterial])
 
   useEffect(() => {
     if (lockedMode) {
@@ -488,6 +500,29 @@ export default function UserNewSubmissionPage() {
     }
   }
 
+  const evaluationRequestBody = () => ({
+    mode: 'standard',
+    evaluation_depth: evaluationDepth,
+    reviewer_selection: judgeSelection,
+    judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+    avoid_previous_judges: false,
+    user_notes: evaluationNotes.trim() || null,
+    evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
+    standard_run: {
+      protocol_kind: 'standard',
+      profile_version_id: selectedProfile.profile_id,
+      execution_engine: executionEngine,
+      selected_dimension_ids: selectedDimensionIds,
+      selected_judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+      repetitions,
+      evaluation_mode: evaluationMode,
+      requested_output_fields: requestedOutputFields,
+      custom_output_instruction: customOutputInstruction.trim() || null,
+      concurrency,
+      document_representation: documentRepresentation,
+    },
+  })
+
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
     if (judgeSelection === 'manual' && selectedJudgeIds.length === 0) {
@@ -497,28 +532,7 @@ export default function UserNewSubmissionPage() {
 
     setStarting(true)
     try {
-      const body = {
-        mode: 'standard',
-        evaluation_depth: evaluationDepth,
-        reviewer_selection: judgeSelection,
-        judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
-        avoid_previous_judges: false,
-        user_notes: evaluationNotes.trim() || null,
-        evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
-        standard_run: {
-          protocol_kind: 'standard',
-          profile_version_id: selectedProfile.profile_id,
-          execution_engine: executionEngine,
-          selected_dimension_ids: selectedDimensionIds,
-          selected_judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
-          repetitions,
-          evaluation_mode: evaluationMode,
-          requested_output_fields: requestedOutputFields,
-          custom_output_instruction: customOutputInstruction.trim() || null,
-          concurrency,
-          document_representation: documentRepresentation,
-        },
-      }
+      const body = evaluationRequestBody()
 
       // Fire all deck evaluations in parallel
       const results = await Promise.allSettled(
@@ -970,20 +984,22 @@ export default function UserNewSubmissionPage() {
                           <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Execution engine</span>
                           <select value={executionEngine} onChange={(event) => setExecutionEngine(event.target.value as ExecutionEngine)} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black">
                             <option value="Codex">Codex · server worker</option>
-                            <option value="Claude">Claude Code · server worker</option>
-                            <option value="Antigravity">Antigravity · server worker</option>
+                            <option value="Claude" disabled>Claude Code · coming later</option>
+                            <option value="Antigravity" disabled>Antigravity · coming later</option>
                           </select>
                         </label>
                         <label className="grid gap-1.5">
-                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Represent PDFs as</span>
+                          <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Represent documents as</span>
                           <select value={documentRepresentation} onChange={(event) => setDocumentRepresentation(event.target.value as DocumentRepresentation)} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black">
-                            <option value="hybrid_text_plus_images">Text + page images</option>
-                            <option value="text_linear">Linear text</option>
+                            <option value="hybrid_text_plus_images" disabled={hasImageOnlyMaterial}>Text + page images</option>
+                            <option value="text_linear" disabled={hasImageOnlyMaterial}>Linear text</option>
                             <option value="page_images">Page images</option>
                             <option value="ocr_text_plus_images">OCR text + page images</option>
                           </select>
                           <span className="text-xs font-semibold leading-5 text-[#6b6f69]">
-                            The selected text and ordered page images are prepared and hashed before the evaluation starts. OCR may take longer and fails the run if preparation fails.
+                            {hasImageOnlyMaterial
+                              ? 'Image-only uploads expose page images and OCR text + page images; native text modes are unavailable.'
+                              : 'The selected text and ordered page images are prepared and hashed before the evaluation starts. OCR may take longer and fails the run if preparation fails.'}
                           </span>
                         </label>
                         <label className="grid gap-1.5">
@@ -1145,6 +1161,7 @@ export default function UserNewSubmissionPage() {
 
                 {/* Actions */}
                 <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
+                  {branchIds[0] ? <ControlledInputPreview versionId={branchIds[0]} requestBody={evaluationRequestBody()} /> : null}
                   <Button
                     type="button"
                     onClick={handleStartEvaluation}

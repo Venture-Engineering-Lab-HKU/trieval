@@ -1,0 +1,30 @@
+# The deployment is rooted at apps/web; keep only the app and shared contracts.
+**/node_modules
+**/.next
+**/.vercel
+/apps/desktop/
+/services/
+/research/
+/data/
+/docs/
+/infra/
+/tooling/
+.github
+Makefile
+README.md
+AGENTS.md
+*.zip
+apps/web/output
+apps/web/reports
+apps/web/tsconfig.tsbuildinfo
+apps/web/pnpm-lock.yaml
+trieval-codex-worker-bundle.zip
+
+# Never upload local credentials or generated local state.
+**/.env*
+**/*.sqlite*
+**/target
+**/.venv
+**/__pycache__
+**/coverage
+**/dist

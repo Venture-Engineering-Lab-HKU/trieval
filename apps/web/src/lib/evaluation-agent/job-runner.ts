@@ -24,8 +24,11 @@ import { updateJobProgress } from './progress'
 import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
 import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
+import { runCodexProductionReviewerPanel } from './codex-reviewer'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
-import { loadControlledRepresentationArtifact, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
+import { loadControlledRepresentationArtifact, prepareControlledRepresentation, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
+import { buildCodexOutputSchema } from './codex-reviewer'
+import { buildCodexReviewerPrompt } from './gemini-production-reviewer'
 import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
 
 type DeckRow = {
@@ -209,7 +212,7 @@ async function persistExactReviewerPrompts(input: {
   db: SupabaseClient
   inputBundleId: string
   storagePrefix: string
-  prompts: string[]
+  prompts: Array<{ judge_id: string; judge_name: string; prompt: string }>
 }) {
   const promptStoragePath = `${input.storagePrefix}/exact-prompts.json`
   const serialized = JSON.stringify({ prompts: input.prompts }, null, 2)
@@ -261,7 +264,7 @@ async function persistEvaluationInputBundle(input: {
       prompt_sha256: hashJson(input.job.prompt_snapshot),
       output_schema_sha256: hashJson(input.standardRun?.requested_output_fields || ['score']),
       profile_snapshot_sha256: hashJson(input.job.evaluation_profile_snapshot),
-      provider: input.standardRun?.execution_engine || null,
+      provider: input.standardRun?.execution_engine === 'Codex' ? 'codex' : input.standardRun?.execution_engine || null,
       model: null,
       reasoning_effort: 'medium',
       generation_settings: {
@@ -511,6 +514,74 @@ export async function startEvaluationJob(input: {
 
     return jobId
   })
+}
+
+export async function buildEvaluationPreview(input: {
+  db: SupabaseClient
+  payload: StartEvaluationInput
+}) {
+  const deck = await getDeckForEvaluation(input.db, input.payload.deckId)
+  const profileRuntime = await resolveEvaluationProfileRuntime({
+    db: input.db,
+    ownerUserId: deck.submitted_by_user_id,
+    teamId: deck.team_id,
+    cohortId: deck.cohort_id,
+    explicitProfileId: input.payload.evaluationProfileId,
+  })
+  const liveSettings = profileRuntime?.settings
+    ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
+  const settings = metricsForStandardRun(liveSettings, input.payload.standardRun)
+  const representation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
+  const artifact = await prepareControlledRepresentation({
+    db: input.db,
+    deckId: deck.deck_id,
+    requestedByUserId: input.payload.createdByUserId,
+    representation,
+  })
+  const requestedJudgeIds = input.payload.standardRun?.selected_judge_ids?.length
+    ? input.payload.standardRun.selected_judge_ids
+    : input.payload.requestedJudgeIds
+  const judges = requestedJudgeIds.length > 0
+    ? await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, requestedJudgeIds)
+    : await selectReviewers({
+      db: input.db,
+      teamId: deck.team_id,
+      cohortId: deck.cohort_id ?? null,
+      mode: 'random',
+      requestedJudgeIds: [],
+      count: 3,
+    })
+  const deckRead = buildControlledMaterialDeckRead(deck, artifact)
+  const evidence = buildSanitizedEvidencePackage({
+    deckEvidence: deckRead.evidence,
+    controlledSourceText: artifact.text,
+    userNotes: input.payload.userNotes,
+  })
+  const evaluationDepth = input.payload.evaluationDepth || 'fast'
+  return {
+    deck_id: deck.deck_id,
+    representation_id: artifact.representation_id,
+    representation_version: artifact.representation_version,
+    source_sha256: artifact.source_sha256,
+    artifact_sha256: artifact.artifact_sha256,
+    manifest: artifact.manifest,
+    text: artifact.text,
+    pages: artifact.pages,
+    prompts: judges.map((judge) => ({
+      judge_id: judge.judge_id,
+      judge_name: judge.name,
+      prompt: buildCodexReviewerPrompt({
+        judge,
+        evidence,
+        settings,
+        evaluationDepth,
+        representationId: artifact.representation_id,
+        requestedOutputFields: input.payload.standardRun?.requested_output_fields,
+        customOutputInstruction: input.payload.standardRun?.custom_output_instruction,
+      }),
+    })),
+    output_schema: buildCodexOutputSchema(settings, input.payload.standardRun?.requested_output_fields),
+  }
 }
 
 export async function runEvaluationJob(input: {
@@ -774,21 +845,47 @@ async function runEvaluationJobInner(input: {
         scores: evaluations.map((evaluation) => evaluation.overall_score),
         pass_count: evaluations.filter((evaluation) => evaluation.pass_fail).length,
       }),
-    }, () => runProductionReviewerPanel({
-      judges,
-      evidence: sanitizedEvidence,
-      settings,
-      evaluationDepth: job.evaluation_depth,
-      material: controlledMaterial,
-      concurrency: job.standard_run?.concurrency,
-      requestedOutputFields: job.standard_run?.requested_output_fields,
-    }))
+    }, async () => {
+      if (controlledArtifact) {
+        if ((job.standard_run?.execution_engine || 'Codex') !== 'Codex') {
+          throw new Error('This controlled evaluation is currently available through the Codex worker only.')
+        }
+        if (!inputBundleId) throw new Error('Controlled evaluation input bundle was not persisted.')
+        return runCodexProductionReviewerPanel({
+          db: input.db,
+          jobId: input.jobId,
+          userId: job.created_by_user_id,
+          judges,
+          evidence: sanitizedEvidence,
+          settings,
+          evaluationDepth: job.evaluation_depth,
+          artifact: controlledArtifact,
+          inputBundleId,
+          concurrency: job.standard_run?.concurrency,
+          requestedOutputFields: job.standard_run?.requested_output_fields,
+          customOutputInstruction: job.standard_run?.custom_output_instruction,
+        })
+      }
+      return runProductionReviewerPanel({
+        judges,
+        evidence: sanitizedEvidence,
+        settings,
+        evaluationDepth: job.evaluation_depth,
+        material: controlledMaterial,
+        concurrency: job.standard_run?.concurrency,
+        requestedOutputFields: job.standard_run?.requested_output_fields,
+      })
+    })
     if (controlledArtifact && inputBundleId) {
       await persistExactReviewerPrompts({
         db: input.db,
         inputBundleId,
         storagePrefix: `evaluation-jobs/${input.jobId}/${controlledArtifact.artifact_id}`,
-        prompts: reviewerEvaluations.map((evaluation) => evaluation.prompt_used),
+        prompts: reviewerEvaluations.map((evaluation) => ({
+          judge_id: evaluation.judge.judge_id,
+          judge_name: evaluation.judge.name,
+          prompt: evaluation.prompt_used,
+        })),
       })
     }
     const summary: EvaluationReportSummary = aggregateReviewerReports({

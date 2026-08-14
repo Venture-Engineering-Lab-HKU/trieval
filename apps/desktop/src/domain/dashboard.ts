@@ -179,6 +179,7 @@ export type DocumentRepresentation =
   | "text_linear"
   | "page_images"
   | "hybrid_text_plus_images"
+  | "ocr_text_plus_images"
   | "provider_native_pdf";
 
 export type ExperimentSummary = {

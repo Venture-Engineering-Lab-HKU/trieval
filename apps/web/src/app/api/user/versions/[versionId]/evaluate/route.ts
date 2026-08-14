@@ -22,6 +22,9 @@ export async function POST(
   try {
     const { versionId } = await params
     const body = await request.json().catch(() => ({}))
+    if ((body as { standard_run?: { document_representation?: unknown } }).standard_run?.document_representation === 'provider_native_pdf') {
+      return NextResponse.json({ error: 'provider_native_pdf is a legacy representation and cannot be used for a new evaluation' }, { status: 400 })
+    }
 
     const { data: deck, error: deckError } = await db
       .from('decks')

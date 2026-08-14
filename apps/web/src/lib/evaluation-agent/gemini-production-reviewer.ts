@@ -266,6 +266,10 @@ function extractJson(text: string): unknown {
   }
 }
 
+export function parseProductionReviewerJson(text: string): unknown {
+  return extractJson(text)
+}
+
 function shouldRetryJsonGeneration(message: string) {
   const lower = message.toLowerCase()
   return (
@@ -528,6 +532,17 @@ function buildReviewerPrompt(input: {
         '- Do not include extra analysis sections or a standalone evidence_ledger object.',
       ].join('\n')
   const requestedFields = Array.from(new Set(['score', ...(input.requestedOutputFields || [])]))
+  const requestedFieldSet = new Set(requestedFields)
+  const outputShape = [
+    '  "scores": { "metric_id": number },',
+    requestedFieldSet.has('reasoning') ? '  "criterion_reasoning": { "metric_id": "one concise reason grounded in evidence" },' : null,
+    requestedFieldSet.has('evidence') ? '  "pros": ["specific strength"],\n  "cons": ["specific concern"],' : null,
+    requestedFieldSet.has('recommendations') ? '  "recommendations": ["specific recommendation"],' : null,
+    requestedFieldSet.has('risks') ? '  "rejection_reasons": ["configured rejection reason if applicable"],' : null,
+    requestedFieldSet.size > 1 ? '  "comments": "judge-specific overall read",' : null,
+    '  "decision": "pass|fail",',
+    '  "recommend_vote": "Y|N"',
+  ].filter(Boolean).join('\n')
 
   const extractedEvidence = `Selected extracted evidence:
 ${input.evidence.text}`
@@ -571,15 +586,7 @@ Production output override:
 
 Return JSON only with this shape:
 {
-  "scores": { "metric_id": number },
-  "criterion_reasoning": { "metric_id": "one concise reason grounded in evidence" },
-  "comments": "judge-specific overall read",
-  "rejection_reasons": ["configured rejection reason if applicable"],
-  "pros": ["specific strength"],
-  "cons": ["specific concern"],
-  "recommendations": ["specific recommendation"],
-  "decision": "pass|fail",
-  "recommend_vote": "Y|N"
+${outputShape}
 }`
 }
 
@@ -646,6 +653,8 @@ function buildReviewerResult(input: {
   model: string
   evaluationDepth: EvaluationDepth
   missingFields?: string[]
+  provider?: string
+  pipeline?: string
 }): ReviewerEvaluationResult {
   const parsed = (input.raw && typeof input.raw === 'object' ? input.raw : {}) as GeminiReviewerResponse
   const rawScores = parsed.scores && typeof parsed.scores === 'object' ? parsed.scores : {}
@@ -672,22 +681,60 @@ function buildReviewerResult(input: {
     criterion_reasoning: criterionReasoning,
     comments: typeof parsed.comments === 'string' && parsed.comments.trim()
       ? parsed.comments.trim()
-      : `${input.judge.name} reviewed the submission through a Gemini multimodal evidence pipeline.`,
+      : `${input.judge.name} reviewed the submission through a controlled ${input.provider || 'Gemini'} evidence pipeline.`,
     rejection_reasons: passFail ? [] : stringArray(parsed.rejection_reasons),
     pros,
     cons,
     recommendations,
     prompt_used: input.prompt,
     raw_response: {
-      provider: 'gemini',
+      provider: input.provider || 'gemini',
       model: input.model,
-      pipeline: 'production_gemini_multimodal_reviewer',
+      pipeline: input.pipeline || 'production_gemini_multimodal_reviewer',
       evaluation_depth: input.evaluationDepth,
       missing_fields_after_retry: input.missingFields || [],
       response: input.raw,
       computed_scores: criterionScores,
     },
   }
+}
+
+export function buildCodexReviewerPrompt(input: {
+  judge: Judge
+  evidence: SanitizedEvidencePackage
+  settings: EffectiveEvaluationSettings
+  evaluationDepth: EvaluationDepth
+  representationId: string
+  requestedOutputFields?: string[]
+  customOutputInstruction?: string | null
+}) {
+  const prompt = buildReviewerPrompt({
+    judge: input.judge,
+    evidence: input.evidence,
+    settings: input.settings,
+    evaluationDepth: input.evaluationDepth,
+    material: { representationId: input.representationId, files: [] },
+    requestedOutputFields: input.requestedOutputFields,
+  })
+  return input.customOutputInstruction
+    ? `${prompt}\n\nCustom output instruction for this run:\n${input.customOutputInstruction}`
+    : prompt
+}
+
+export function buildCodexReviewerResult(input: {
+  judge: Judge
+  settings: EffectiveEvaluationSettings
+  prompt: string
+  raw: unknown
+  model: string
+  evaluationDepth: EvaluationDepth
+}) {
+  return buildReviewerResult({
+    ...input,
+    missingFields: missingReviewerFields(input.raw, input.settings.evaluation_metrics),
+    provider: 'codex',
+    pipeline: 'production_codex_controlled_reviewer',
+  })
 }
 
 async function runGeminiReviewer(input: {

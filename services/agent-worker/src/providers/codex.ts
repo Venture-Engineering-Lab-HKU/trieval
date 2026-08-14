@@ -1,5 +1,9 @@
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
+import { promises as fs } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { createClient } from '@supabase/supabase-js'
 import type { ProviderCapabilities, ProviderUsage, WorkerJob, WorkerResult } from '@trieval/provider-contracts'
 import { config } from '../config.ts'
 
@@ -174,13 +178,49 @@ function validateControlledInput(job: WorkerJob) {
   if (!['text_linear', 'page_images', 'hybrid_text_plus_images', 'ocr_text_plus_images'].includes(representation)) {
     throw new Error(`Unsupported controlled representation: ${representation}`)
   }
+  const pagePaths = input.page_storage_paths
+  if (representation !== 'text_linear' && (!Array.isArray(pagePaths) || pagePaths.length === 0)) {
+    throw new Error(`The ${representation} input bundle has no page images.`)
+  }
+}
+
+async function materializeControlledPages(job: WorkerJob, workspace: string): Promise<string[]> {
+  const input = job.input_reference
+  const representation = String(input.representation_id || '')
+  if (representation === 'text_linear') return []
+  const deckId = typeof input.deck_id === 'string' ? input.deck_id : ''
+  const storagePrefix = typeof input.storage_prefix === 'string' ? input.storage_prefix : ''
+  const pagePaths = Array.isArray(input.page_storage_paths)
+    ? input.page_storage_paths.filter((value): value is string => typeof value === 'string')
+    : []
+  if (!deckId || !storagePrefix || pagePaths.length === 0) throw new Error('Controlled page inputs are incomplete.')
+  const db = createClient(config.supabaseUrl, config.serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  })
+  const pageDirectory = path.join(workspace, 'pages')
+  await fs.mkdir(pageDirectory, { recursive: true })
+  const localPaths: string[] = []
+  for (const [index, storagePath] of pagePaths.entries()) {
+    if (storagePath.includes('..') || storagePath.includes('\\') || !storagePath.startsWith(`${storagePrefix}/pages/`) || !storagePath.startsWith(`decks/${deckId}/`)) {
+      throw new Error('The controlled input bundle contains an unrecognized storage path.')
+    }
+    const { data, error } = await db.storage.from('evaluation-inputs').download(storagePath)
+    if (error || !data) throw new Error(`Could not load controlled page ${index + 1}: ${error?.message || 'missing artifact'}`)
+    const extension = path.extname(storagePath).toLowerCase() || '.png'
+    const localPath = path.join(pageDirectory, `page-${String(index + 1).padStart(4, '0')}${extension}`)
+    await fs.writeFile(localPath, new Uint8Array(await data.arrayBuffer()))
+    localPaths.push(localPath)
+  }
+  return localPaths
 }
 
 export async function executeCodex(job: WorkerJob): Promise<WorkerResult> {
   const session = new CodexAppServer()
   const startedAt = Date.now()
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'trieval-codex-job-'))
   try {
     validateControlledInput(job)
+    const pagePaths = await materializeControlledPages(job, workspace)
     await session.start()
     const account = await session.request('account/read', { refreshToken: false })
     if (!account.account) throw new Error('Codex is signed out')
@@ -189,25 +229,34 @@ export async function executeCodex(job: WorkerJob): Promise<WorkerResult> {
     const prompt = typeof job.input_reference.prompt === 'string'
       ? job.input_reference.prompt
       : 'Reply with exactly TRIEVAL_CONNECTED.'
+    const turnInput: Json[] = [{ type: 'text', text: prompt }]
+    pagePaths.forEach((pagePath, index) => {
+      turnInput.push({ type: 'text', text: `CONTROLLED DOCUMENT — page ${index + 1} of ${pagePaths.length}. The next image is this page.` })
+      turnInput.push({ type: 'localImage', path: pagePath })
+    })
+    const outputSchema = job.input_reference.output_schema && typeof job.input_reference.output_schema === 'object'
+      ? job.input_reference.output_schema as Json
+      : undefined
     const thread = await session.request('thread/start', {
       ...(model ? { model } : {}),
-      cwd: process.cwd(),
+      cwd: workspace,
       approvalPolicy: 'never',
       sandbox: 'read-only',
       ephemeral: true,
       serviceName: 'trieval-agent-worker',
-      developerInstructions: 'Do not use tools or access the network. Return only the requested response.',
+      developerInstructions: 'Do not use tools or access the network. Use only the selected controlled text and ordered page images supplied in this turn. Return only the requested response.',
     })
     const threadId = typeof (thread.thread as Json | undefined)?.id === 'string' ? (thread.thread as Json).id as string : null
     if (!threadId) throw new Error('Codex did not return a thread ID')
     const turn = await session.request('turn/start', {
       threadId,
-      input: [{ type: 'text', text: prompt }],
+      input: turnInput,
       ...(model ? { model } : {}),
       effort: CODEX_REASONING_EFFORT,
       summary: 'none',
       approvalPolicy: 'never',
       sandboxPolicy: { type: 'readOnly' },
+      ...(outputSchema ? { outputSchema } : {}),
     })
     const turnId = typeof (turn.turn as Json | undefined)?.id === 'string' ? (turn.turn as Json).id as string : null
     if (!turnId) throw new Error('Codex did not return a turn ID')
@@ -248,5 +297,6 @@ export async function executeCodex(job: WorkerJob): Promise<WorkerResult> {
     }
   } finally {
     session.stop()
+    await fs.rm(workspace, { recursive: true, force: true }).catch(() => undefined)
   }
 }

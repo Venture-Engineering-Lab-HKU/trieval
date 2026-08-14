@@ -1630,17 +1630,13 @@ function NewExperimentView({
                 ["text_linear", "Text only", "Deterministic extracted text with page boundaries; no OCR, PDF, or images."],
                 ["page_images", "Page images only", "Ordered PDFKit page images at the fixed 1100px render width."],
                 ["hybrid_text_plus_images", "Text + page images", "The exact canonical text_linear and page_images artifacts together."],
-                ["provider_native_pdf", "Provider-native PDF", "The original validated PDF only; available to Claude Code and Antigravity CLI."],
               ] as const).map(([value, label, description]) => (
                 <label className="choice-card" key={value}>
                   <input
                     type="radio"
                     name="document-representation"
                     checked={documentRepresentation === value}
-                    disabled={
-                      protocolKind === "blind-a5-a8" ||
-                      (value === "provider_native_pdf" && executionEngine === "Codex")
-                    }
+                    disabled={protocolKind === "blind-a5-a8"}
                     onChange={() => setDocumentRepresentation(value)}
                   />
                   <span>

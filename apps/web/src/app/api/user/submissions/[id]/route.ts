@@ -95,10 +95,12 @@ type AgentReportRow = {
   reviewer_count: number
   created_at: string
   evaluation_jobs?: {
+    job_id?: string
     rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
     evaluation_depth?: 'fast' | 'detailed' | null
     model_snapshot?: Record<string, unknown> | null
   } | Array<{
+    job_id?: string
     rubric_snapshot?: { metrics?: EvaluationMetric[] } | null
     evaluation_depth?: 'fast' | 'detailed' | null
     model_snapshot?: Record<string, unknown> | null
@@ -338,8 +340,9 @@ export async function GET(
             recommendations,
             reviewer_count,
             created_at,
-            evaluation_jobs (
-              rubric_snapshot,
+          evaluation_jobs (
+            job_id,
+            rubric_snapshot,
               evaluation_depth,
               model_snapshot
             ),
@@ -444,6 +447,7 @@ export async function GET(
         const agentMetrics = agentJob?.rubric_snapshot?.metrics ?? null
         const agentDepth = agentJob?.evaluation_depth ?? null
         const agentModel = typeof agentJob?.model_snapshot?.reviewer === 'string' ? agentJob.model_snapshot.reviewer : null
+        const agentRepresentation = typeof agentJob?.model_snapshot?.document_representation === 'string' ? agentJob.model_snapshot.document_representation : null
         const agentReviewerReports = latestAgentReport?.reviewer_evaluations?.map((reviewer) => {
           const judge = asOne(reviewer.judges)
           const judgeName = judge
@@ -456,6 +460,7 @@ export async function GET(
 
           return {
             evaluation_id: reviewer.reviewer_evaluation_id,
+            evaluation_job_id: agentJob?.job_id || null,
             overall_score: reviewer.overall_score,
             pass_fail: reviewer.pass_fail,
             recommend_vote: reviewer.recommend_vote,
@@ -469,6 +474,7 @@ export async function GET(
             metrics_config: agentMetrics,
             evaluation_depth: agentDepth,
             reviewer_model: agentModel,
+            document_representation: agentRepresentation,
             visual_evidence: visualEvidence,
             raw_response: reviewer.raw_response,
             assignment_type: 'ai' as const,
@@ -517,6 +523,7 @@ export async function GET(
         const latestReport = latestAgentReport
           ? {
               evaluation_id: latestAgentReport.report_id,
+              evaluation_job_id: agentJob?.job_id || null,
               overall_score: latestAgentReport.average_score,
               pass_fail: latestAgentReport.decision === 'recommended',
               recommend_vote: latestAgentReport.decision === 'recommended' ? 'Y' as const : 'N' as const,
@@ -528,6 +535,7 @@ export async function GET(
               metrics_config: agentMetrics,
               evaluation_depth: agentDepth,
               reviewer_model: agentModel,
+              document_representation: agentRepresentation,
               assignment_type: 'ai' as const,
               panel_name: `${latestAgentReport.reviewer_count} reviewers`,
               judge_id: null,
