@@ -85,9 +85,11 @@ async function fetchRubricGroup(
 export function normalizeEvaluationMetrics(metrics: EvaluationMetric[]): EvaluationMetric[] {
   return metrics.map((metric) => ({
     ...metric,
-    min_score: 1,
-    max_score: 10,
-    score_step: 0.1,
+    min_score: Number.isFinite(metric.min_score) ? metric.min_score : 1,
+    max_score: Number.isFinite(metric.max_score) ? metric.max_score : 10,
+    score_step: Number.isFinite(metric.score_step)
+      ? metric.score_step
+      : (Number(metric.max_score ?? 10) <= 5 ? 1 : 0.1),
   }))
 }
 
@@ -277,7 +279,7 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
   }
 
   if (isLegacyEvaluationMetrics(metrics)) {
-    errors.push('This rubric uses the retired 4-criterion setup. Use the 5-part Venture Pitch Review rubric instead.')
+    errors.push('This rubric uses a retired default setup. Use the current Startup Event Admission rubric or create a custom rubric.')
   }
 
   // Check maximum length
@@ -357,6 +359,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
       } else if (metric.score_anchors.length > 12) {
         errors.push(`Metric ${index + 1}: Maximum 12 score anchors allowed`)
       } else {
+        const minScore = Number.isFinite(Number(metric.min_score)) ? Number(metric.min_score) : 1
+        const maxScore = Number.isFinite(Number(metric.max_score)) ? Number(metric.max_score) : 10
         metric.score_anchors.forEach((anchor, anchorIndex) => {
           if (!anchor.label || anchor.label.trim() === '') {
             errors.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Label is required`)
@@ -365,8 +369,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
             warnings.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Description is recommended`)
           }
           const score = Number(anchor.score)
-          if (!Number.isFinite(score) || score < 1 || score > 10) {
-            errors.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Score must be between 1 and 10`)
+          if (!Number.isFinite(score) || score < minScore || score > maxScore) {
+            errors.push(`Metric ${index + 1}, score anchor ${anchorIndex + 1}: Score must be between ${minScore} and ${maxScore}`)
           }
         })
       }
@@ -378,6 +382,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
       } else if (metric.calibration_examples.length > 24) {
         errors.push(`Metric ${index + 1}: Maximum 24 calibration examples allowed`)
       } else {
+        const minScore = Number.isFinite(Number(metric.min_score)) ? Number(metric.min_score) : 1
+        const maxScore = Number.isFinite(Number(metric.max_score)) ? Number(metric.max_score) : 10
         const exampleIds = new Set<string>()
         metric.calibration_examples.forEach((example, exampleIndex) => {
           if (!example.id || example.id.trim() === '') {
@@ -394,8 +400,8 @@ export function validateMetrics(metrics: EvaluationMetric[]): ValidationResult {
             errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Summary is required`)
           }
           const score = Number(example.score)
-          if (!Number.isFinite(score) || score < 1 || score > 10) {
-            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Score must be between 1 and 10`)
+          if (!Number.isFinite(score) || score < minScore || score > maxScore) {
+            errors.push(`Metric ${index + 1}, calibration example ${exampleIndex + 1}: Score must be between ${minScore} and ${maxScore}`)
           }
         })
       }
@@ -483,7 +489,7 @@ export function validateVisualPromptTemplate(template: string): ValidationResult
 export function getDefaultSettings(): Omit<UserSettings, 'id' | 'team_id' | 'created_at' | 'updated_at'> {
   return {
     evaluation_metrics: getVenturePitchReviewMetrics(),
-    evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} evaluating the submitted pitch material.
+    evaluation_prompt_template: `You are {{judge_name}}, a {{judge_title}} evaluating a startup submission for a program or event.
 
 Your expertise: {{judge_expertise}}
 Your personality: {{judge_personality}}
@@ -492,9 +498,9 @@ Your investment focus: {{judge_investment_strategy}}
 Your judge-specific instruction:
 {{judge_prompt}}
 
-Evaluate the real submitted artifact directly when it is attached. Use visible slide/page evidence, charts, screenshots, diagrams, layout hierarchy, sequencing, and user notes.
+Evaluate the real submitted artifact directly when it is attached. Use visible slide/page evidence, charts, screenshots, diagrams, layout hierarchy, sequencing, and user notes. Judge evidence relative to the startup's stage and distinguish missing evidence from weak or contradicted evidence.
 
-Selected Venture Pitch Review rubric groups:
+Selected Startup Event Admission rubric groups:
 
 {{criteria_list}}
 
@@ -508,14 +514,15 @@ Return a structured evaluation using this JSON shape:
 {{example_scores_json}}
 
 Important:
-- Score each rubric group independently using its criteria.
+- Score each rubric group independently using its criteria and the configured 1–5 anchors.
 - Use the exact metric IDs shown in the example.
 - Do not invent facts.
 - Cite visible evidence when it affects the score.
+- Do not let presentation polish substitute for team, problem, solution, evidence, market, or execution quality.
 - Keep feedback concise and useful for the report.`,
     visual_analysis_prompt_template: '',
     default_llm_provider: DEFAULT_LLM_PROVIDER,
-    guidance_prompt: '',
+    guidance_prompt: 'Evaluate startup potential for the stated program or event. Use stage-appropriate evidence. Separate eligibility or missing-information flags from the quality score. Treat communication quality as a small supporting dimension, not a proxy for venture quality.',
   }
 }
 

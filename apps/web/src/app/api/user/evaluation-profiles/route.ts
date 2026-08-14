@@ -423,7 +423,7 @@ export async function POST(request: NextRequest) {
       owner_user_id: auth.user.id,
       name: typeof body.name === 'string' && body.name.trim()
         ? body.name.trim()
-        : action === 'duplicate-system' ? 'Venture Pitch Review copy' : 'Untitled profile',
+        : action === 'duplicate-system' ? 'Startup Event Admission copy' : 'Untitled profile',
       description: typeof body.description === 'string' ? body.description.trim() || null : null,
       purpose: typeof body.purpose === 'string'
         ? body.purpose.trim() || null

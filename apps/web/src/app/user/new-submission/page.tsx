@@ -90,8 +90,8 @@ type EvaluationProfileOption = {
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
   profile_id: SYSTEM_PROFILE_ID,
   name: 'General Evaluation',
-  description: 'A flexible review setup for documents, images, videos, and other submitted material.',
-  purpose: 'Evaluate evidence quality, clarity, reasoning, completeness, and execution risk.',
+  description: 'A simple startup screening setup for event and program submissions.',
+  purpose: 'Evaluate startup potential using stage-appropriate evidence and program fit.',
   judge_selection: 'random',
   default_system_judge_ids: [],
   default_custom_judge_ids: [],

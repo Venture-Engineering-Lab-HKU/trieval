@@ -208,7 +208,7 @@ export function buildJudgeCalibrationAddendum(input: {
       : variabilityMultiplier <= 0.85
         ? 'You are consistent, but consistency means applying your bar precisely, not giving every criterion the same score.'
       : 'Use clear distinctions when the evidence differs by criterion.'
-  const scoreMax = Math.max(...input.metrics.map((metric) => metric.max_score ?? 10), 10)
+  const scoreMax = Math.max(...input.metrics.map((metric) => metric.max_score ?? 10), 1)
   const meaningfulGap = scoreMax >= 10 ? '2 or more points' : 'more than one point'
   const focusAreas = formatList(input.judge.traits?.industry_focus)
   const authoringMode = input.judge.traits?.authoring_mode === 'prompt' ? 'prompt mode' : 'form mode'

@@ -122,7 +122,7 @@ function shouldRetryCompressedScores(
   const maxScore = Math.max(...values)
   const averageScore = values.reduce((sum, value) => sum + value, 0) / values.length
   const roundedUniqueValues = new Set(values.map((value) => Math.round(value)))
-  const scoreMax = Math.max(...metrics.map((metric) => metric.max_score ?? 10), 10)
+  const scoreMax = Math.max(...metrics.map((metric) => metric.max_score ?? 10), 1)
   const compressedGap = scoreMax >= 10 ? 1.5 : 1
 
   return maxScore - minScore <= compressedGap && roundedUniqueValues.size <= 2 && averageScore >= 3.5 && averageScore <= 8
@@ -133,7 +133,7 @@ function buildCompressionRetryPrompt(input: {
   judge: Judge
   metrics: EvaluationMetric[]
 }): string {
-  const scoreMax = Math.max(...input.metrics.map((metric) => metric.max_score ?? 10), 10)
+  const scoreMax = Math.max(...input.metrics.map((metric) => metric.max_score ?? 10), 1)
   const meaningfulGap = scoreMax >= 10 ? 'at least 2 points' : 'more than one point'
   const criteria = input.metrics
     .map((metric) => `- ${metric.id}: ${metric.name} (${metric.description})`)

@@ -66,8 +66,15 @@ type RubricView = {
 }
 
 const RUBRIC_ORDER = [
-  'investor_readiness',
+  'team_founder_strength',
+  'problem_customer_insight',
+  'solution_differentiation',
   'evidence_traction',
+  'market_business_viability',
+  'execution_next_steps',
+  'event_program_fit',
+  'communication_deck_quality',
+  'investor_readiness',
   'narrative_emotion',
   'risk_execution',
   'visual_deck_quality',

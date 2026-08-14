@@ -1613,7 +1613,7 @@ export default function EvaluationProfilesPage() {
             <ModalChoice
               icon={<FileText className="size-5" />}
               title="Start from default"
-              description="Copy Venture Pitch Review with 5 rubric metrics, one evaluator prompt, and the 10 ready-made judges."
+              description="Copy Startup Event Admission with 8 rubric metrics, one evaluator prompt, and the 10 ready-made judges."
               onClick={() => {
                 if (systemProfile) copyProfile(systemProfile)
               }}

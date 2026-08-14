@@ -15,17 +15,18 @@ type RubricJsonImporterProps = {
 const examplePayload = {
   metrics: [
     {
-      id: 'investor_readiness',
-      name: 'Investor Readiness',
-      description: 'Would an investor understand the opportunity, proof, business model, team, and ask?',
-      weight: 20,
+      id: 'team_founder_strength',
+      name: 'Team & Founder Strength',
+      description: 'Capabilities, founder-problem fit, demonstrated execution, commitment, and complementary skills.',
+      weight: 15,
+      min_score: 1,
+      max_score: 5,
+      score_step: 1,
       subcriteria: [
-        { id: 'market_scale', name: 'Market scale', description: 'Market size, segment clarity, beachhead, and venture-scale potential.', weight: 18 },
-        { id: 'traction_validation', name: 'Traction / validation', description: 'Revenue, pilots, customers, LOIs, growth, retention, or demand proof.', weight: 24 },
-        { id: 'business_model', name: 'Business model', description: 'Pricing, monetization, margins, sales model, and commercial logic.', weight: 18 },
-        { id: 'team_execution', name: 'Team execution', description: 'Founder-market fit, team capability, relevant experience, and execution credibility.', weight: 16 },
-        { id: 'fundraising_ask', name: 'Fundraising ask', description: 'Round, use of funds, milestones, and financing logic.', weight: 14 },
-        { id: 'moat_competition', name: 'Moat / competition', description: 'Competitive differentiation, defensibility, IP, data advantage, or switching costs.', weight: 10 },
+        { id: 'founder_problem_fit', name: 'Founder-problem fit', description: 'Relevant lived experience, expertise, access, or insight into the problem.', weight: 25 },
+        { id: 'execution_credibility', name: 'Execution credibility', description: 'Evidence that the team can learn quickly and deliver the next milestone.', weight: 25 },
+        { id: 'commitment', name: 'Commitment', description: 'Time, ownership, persistence, and clarity about who is doing the work.', weight: 25 },
+        { id: 'complementary_skills', name: 'Complementary skills', description: 'Coverage of the capabilities needed for the current stage, or a credible plan to add them.', weight: 25 },
       ],
     },
   ],
@@ -116,9 +117,9 @@ function normalizeMetric(value: unknown, index: number): EvaluationMetric {
       : `Evaluate ${name} using visible evidence.`,
     weight,
     order: Number.isFinite(Number(metric.order)) ? Number(metric.order) : index + 1,
-    min_score: 1,
-    max_score: 10,
-    score_step: 0.1,
+    min_score: Number.isFinite(Number(metric.min_score)) ? Number(metric.min_score) : 1,
+    max_score: Number.isFinite(Number(metric.max_score)) ? Number(metric.max_score) : 10,
+    score_step: Number.isFinite(Number(metric.score_step)) ? Number(metric.score_step) : 0.1,
     subcriteria,
     evidence_requirements: Array.isArray(metric.evidence_requirements)
       ? metric.evidence_requirements.filter((item): item is string => typeof item === 'string')

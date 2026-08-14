@@ -28,8 +28,15 @@ interface FlatRow {
   pass_fail: string
   recommend_vote: string
   duration_sec: number | ''
+  score_team_founder_strength: number | ''
+  score_problem_customer_insight: number | ''
+  score_solution_differentiation: number | ''
   score_investor_readiness: number | ''
   score_evidence_traction: number | ''
+  score_market_business_viability: number | ''
+  score_execution_next_steps: number | ''
+  score_event_program_fit: number | ''
+  score_communication_deck_quality: number | ''
   score_narrative_emotion: number | ''
   score_risk_execution: number | ''
   score_visual_deck_quality: number | ''
@@ -272,8 +279,15 @@ export async function GET(request: NextRequest) {
         pass_fail: row.pass_fail ? 'PASS' : 'FAIL',
         recommend_vote: row.recommend_vote || (row.pass_fail ? 'Y' : 'N'),
         duration_sec: row.duration_sec || '',
+        score_team_founder_strength: scoreFrom(criteria, 'team_founder_strength'),
+        score_problem_customer_insight: scoreFrom(criteria, 'problem_customer_insight'),
+        score_solution_differentiation: scoreFrom(criteria, 'solution_differentiation'),
         score_investor_readiness: scoreFrom(criteria, 'investor_readiness'),
         score_evidence_traction: scoreFrom(criteria, 'evidence_traction'),
+        score_market_business_viability: scoreFrom(criteria, 'market_business_viability'),
+        score_execution_next_steps: scoreFrom(criteria, 'execution_next_steps'),
+        score_event_program_fit: scoreFrom(criteria, 'event_program_fit'),
+        score_communication_deck_quality: scoreFrom(criteria, 'communication_deck_quality'),
         score_narrative_emotion: scoreFrom(criteria, 'narrative_emotion'),
         score_risk_execution: scoreFrom(criteria, 'risk_execution'),
         score_visual_deck_quality: scoreFrom(criteria, 'visual_deck_quality'),
@@ -403,8 +417,15 @@ export async function GET(request: NextRequest) {
           pass_fail: reviewer.pass_fail ? 'PASS' : 'FAIL',
           recommend_vote: reviewer.recommend_vote || (reviewer.pass_fail ? 'Y' : 'N'),
           duration_sec: '',
+          score_team_founder_strength: scoreFrom(criteria, 'team_founder_strength'),
+          score_problem_customer_insight: scoreFrom(criteria, 'problem_customer_insight'),
+          score_solution_differentiation: scoreFrom(criteria, 'solution_differentiation'),
           score_investor_readiness: scoreFrom(criteria, 'investor_readiness'),
           score_evidence_traction: scoreFrom(criteria, 'evidence_traction'),
+          score_market_business_viability: scoreFrom(criteria, 'market_business_viability'),
+          score_execution_next_steps: scoreFrom(criteria, 'execution_next_steps'),
+          score_event_program_fit: scoreFrom(criteria, 'event_program_fit'),
+          score_communication_deck_quality: scoreFrom(criteria, 'communication_deck_quality'),
           score_narrative_emotion: scoreFrom(criteria, 'narrative_emotion'),
           score_risk_execution: scoreFrom(criteria, 'risk_execution'),
           score_visual_deck_quality: scoreFrom(criteria, 'visual_deck_quality'),
@@ -447,8 +468,15 @@ export async function GET(request: NextRequest) {
       'pass_fail',
       'recommend_vote',
       'duration_sec',
+      'score_team_founder_strength',
+      'score_problem_customer_insight',
+      'score_solution_differentiation',
       'score_investor_readiness',
       'score_evidence_traction',
+      'score_market_business_viability',
+      'score_execution_next_steps',
+      'score_event_program_fit',
+      'score_communication_deck_quality',
       'score_narrative_emotion',
       'score_risk_execution',
       'score_visual_deck_quality',

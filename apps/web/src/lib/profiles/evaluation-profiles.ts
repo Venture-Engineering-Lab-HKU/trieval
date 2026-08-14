@@ -56,9 +56,9 @@ function isUuid(value: string | null | undefined): value is string {
 export function getVirtualSystemEvaluationProfile(): EvaluationProfileSummary {
   return {
     profile_id: SYSTEM_EVALUATION_PROFILE_ID,
-    name: 'Venture Pitch Review',
-    description: 'Default review setup for startup pitch decks.',
-    purpose: 'Evaluate investor readiness, evidence, narrative, execution risk, and deck quality.',
+    name: 'Startup Event Admission',
+    description: 'Default review setup for startup event and program screening.',
+    purpose: 'Evaluate team strength, customer insight, solution quality, evidence, viability, execution, fit, and communication.',
     rubric_version_id: null,
     prompt_version_id: null,
     judge_selection: 'random',

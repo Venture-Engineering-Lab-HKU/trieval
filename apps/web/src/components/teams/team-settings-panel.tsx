@@ -74,7 +74,7 @@ type EvaluationProfileOption = {
 
 const DEFAULT_PROFILE_OPTION: EvaluationProfileOption = {
   profile_id: SYSTEM_PROFILE_ID,
-  name: 'Venture Pitch Review',
+  name: 'Startup Event Admission',
   description: 'Default review setup for submitted materials.',
   purpose: 'Evaluate readiness, evidence quality, communication, execution risk, and overall strength.',
   rubric_version_id: null,
@@ -822,7 +822,7 @@ export function TeamSettingsPanel({
                   Evaluation profile
                 </div>
                 <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
-                  {activeProfile?.name || 'Venture Pitch Review'}
+                  {activeProfile?.name || 'Startup Event Admission'}
                 </h3>
                 <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-white/65">
                   Team submissions use this fixed profile. Create or edit profiles in Evaluation Profiles, then assign one here.
@@ -863,7 +863,7 @@ export function TeamSettingsPanel({
               <div className="min-w-0 rounded-[14px] bg-white/10 px-2.5 py-3 sm:rounded-[18px] sm:px-4">
                 <span className="block text-[11px] font-black uppercase tracking-[0.12em] text-white/50">Rubric</span>
                 <span className="mt-1 block text-xs font-black leading-4 sm:text-lg">
-                  {activeProfile?.rubric_version_id ? 'Custom rubric' : 'Venture Pitch Review'}
+                  {activeProfile?.rubric_version_id ? 'Custom rubric' : 'Startup Event Admission'}
                 </span>
               </div>
               <div className="min-w-0 rounded-[14px] bg-white/10 px-2.5 py-3 sm:rounded-[18px] sm:px-4">
