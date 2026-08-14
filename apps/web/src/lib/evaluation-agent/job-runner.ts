@@ -26,7 +26,7 @@ import { aggregateReviewerReports } from './report-aggregator'
 import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
 import { runCodexProductionReviewerPanel } from './codex-reviewer'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
-import { loadControlledRepresentationArtifact, prepareControlledRepresentation, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
+import { loadControlledRepresentationArtifact, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
 import { buildCodexOutputSchema } from './codex-reviewer'
 import { buildCodexReviewerPrompt } from './gemini-production-reviewer'
 import { estimateEvaluationUsage } from './usage-estimate'
@@ -168,7 +168,6 @@ function hashJson(value: unknown): string {
 async function waitForControlledRepresentation(input: {
   db: SupabaseClient
   deckId: string
-  jobId: string
   representation: StandardEvaluationRun['document_representation']
 }): Promise<ControlledRepresentationArtifact> {
   const deadline = Date.now() + 15 * 60 * 1000
@@ -184,7 +183,6 @@ async function waitForControlledRepresentation(input: {
       .select('status, error_message')
       .eq('deck_id', input.deckId)
       .eq('representation_id', input.representation)
-      .contains('input_reference', { evaluation_job_id: input.jobId })
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle()
@@ -308,8 +306,7 @@ async function completeQueuedRepresentationPreparation(input: {
     })
     .eq('deck_id', input.deckId)
     .eq('representation_id', input.representation)
-    .eq('status', 'queued')
-    .contains('input_reference', { evaluation_job_id: input.jobId })
+    .in('status', ['queued', 'leased', 'running'])
 }
 
 async function readEvidenceForDeck(db: SupabaseClient, deck: DeckRow): Promise<DeckReadResult> {
@@ -497,18 +494,29 @@ export async function startEvaluationJob(input: {
 
     const requestedRepresentation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
     if ((deck.content_type || 'pdf') !== 'video') {
-      const { error: preparationError } = await input.db
+      const idempotencyKey = `deck:${deck.deck_id}:${requestedRepresentation}:v1`
+      const { data: existingPreparation, error: existingPreparationError } = await input.db
         .from('deck_representation_jobs')
-        .upsert({
-          deck_id: deck.deck_id,
-          requested_by_user_id: input.payload.createdByUserId,
-          representation_id: requestedRepresentation,
-          representation_version: '1',
-          status: 'queued',
-          idempotency_key: `${jobId}:${requestedRepresentation}:v1`,
-          input_reference: { evaluation_job_id: jobId },
-        }, { onConflict: 'idempotency_key' })
-      if (preparationError) throw new Error(`Could not queue representation preparation: ${preparationError.message}`)
+        .select('preparation_job_id, status')
+        .eq('idempotency_key', idempotencyKey)
+        .maybeSingle()
+      if (existingPreparationError) throw new Error(`Could not inspect representation preparation: ${existingPreparationError.message}`)
+      if (!existingPreparation || ['failed', 'cancelled'].includes(existingPreparation.status)) {
+        const { error: preparationError } = await input.db
+          .from('deck_representation_jobs')
+          .upsert({
+            deck_id: deck.deck_id,
+            requested_by_user_id: input.payload.createdByUserId,
+            representation_id: requestedRepresentation,
+            representation_version: '1',
+            status: 'queued',
+            idempotency_key: idempotencyKey,
+            input_reference: { evaluation_job_id: jobId },
+          }, { onConflict: 'idempotency_key' })
+        if (preparationError) throw new Error(`Could not queue representation preparation: ${preparationError.message}`)
+      } else {
+        await input.db.from('deck_representation_jobs').update({ input_reference: { evaluation_job_id: jobId } }).eq('preparation_job_id', existingPreparation.preparation_job_id)
+      }
     }
 
     await incrementReviewerWorkloads(input.db, judges)
@@ -533,12 +541,14 @@ export async function buildEvaluationPreview(input: {
     ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
   const settings = metricsForStandardRun(liveSettings, input.payload.standardRun)
   const representation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
-  const artifact = await prepareControlledRepresentation({
+  const artifact = await loadControlledRepresentationArtifact({
     db: input.db,
     deckId: deck.deck_id,
-    requestedByUserId: input.payload.createdByUserId,
     representation,
   })
+  if (!artifact) {
+    throw new Error(`Controlled representation is not ready: ${representation}`)
+  }
   const requestedJudgeIds = input.payload.standardRun?.selected_judge_ids?.length
     ? input.payload.standardRun.selected_judge_ids
     : input.payload.requestedJudgeIds
@@ -730,7 +740,6 @@ async function runEvaluationJobInner(input: {
       ? await waitForControlledRepresentation({
         db: input.db,
         deckId: deck.deck_id,
-        jobId: input.jobId,
         representation: job.standard_run?.document_representation || 'hybrid_text_plus_images',
       })
       : null

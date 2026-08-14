@@ -31,6 +31,24 @@ type ControlledPreview = {
   note?: string
 }
 
+async function fetchControlledPreview(versionId: string, requestBody: Record<string, unknown>) {
+  const body = JSON.stringify(requestBody)
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const response = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    })
+    const payload = await response.json().catch(() => ({}))
+    if (response.status !== 202) {
+      if (!response.ok) throw new Error(payload.error || 'Could not prepare input preview')
+      return payload.preview as ControlledPreview
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 1500))
+  }
+  throw new Error('The Linux worker did not finish preparing the controlled input in time.')
+}
+
 export function EstimatedUsageSection({ estimate, loading = false, error = null }: {
   estimate?: EvaluationUsageEstimate | null
   loading?: boolean
@@ -161,15 +179,9 @@ export function ControlledUsageEstimate({ versionId, requestBody }: { versionId:
     setLoading(true)
     setError(null)
     const timer = window.setTimeout(() => {
-      authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: requestKey,
-      })
-        .then(async (response) => {
-          const payload = await response.json().catch(() => ({}))
-          if (!response.ok) throw new Error(payload.error || 'Could not calculate estimate')
-          if (!cancelled) setEstimate(payload.preview?.estimate || null)
+      fetchControlledPreview(versionId, JSON.parse(requestKey) as Record<string, unknown>)
+        .then((preview) => {
+          if (!cancelled) setEstimate(preview.estimate || null)
         })
         .catch((cause) => {
           if (!cancelled) setError(cause instanceof Error ? cause.message : 'Could not calculate estimate')
@@ -197,14 +209,7 @@ export function ControlledInputPreview({ versionId, requestBody }: { versionId: 
     setLoading(true)
     setError(null)
     try {
-      const response = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(requestBody),
-      })
-      const payload = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(payload.error || 'Could not prepare input preview')
-      setPreview(payload.preview)
+      setPreview(await fetchControlledPreview(versionId, requestBody))
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not prepare input preview')
     } finally {

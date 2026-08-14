@@ -31,6 +31,13 @@ headless device-code login without a GUI on the Linux host. Claude Code, Gemini 
 Antigravity are represented in the control plane but remain disabled until
 their Linux headless credential path is provisioned and verified.
 
+Representation preparation runs locally on the Linux worker. The worker must
+have Poppler installed (`pdftoppm` and `pdftotext`, normally provided by the
+`poppler-utils` package). Set `MODAL_OCR_ENDPOINT` and `MODAL_OCR_SECRET` on
+the worker when OCR representations are enabled. `TRIEVAL_WEB_BASE_URL` is no
+longer required for preparation; it is retained only for compatibility with
+older worker bundles.
+
 ## Linux installation
 
 Run the worker as a dedicated unprivileged user. Keep the Supabase service key,

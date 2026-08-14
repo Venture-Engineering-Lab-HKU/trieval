@@ -89,6 +89,52 @@ separately because provider image tokenization varies by model. A configured
 price table may return a dollar estimate; hosted Codex returns a null cost with
 an explanatory label.
 
+#### Initial API pricing guidance
+
+For direct API adapters, estimate cost with:
+
+```text
+cost = (input_tokens / 1,000,000 * input_price)
+      + (output_tokens / 1,000,000 * output_price)
+```
+
+As a planning baseline, the current published list prices are approximately:
+
+| Model family | Input / 1M tokens | Output / 1M tokens |
+| --- | ---: | ---: |
+| GPT-5.6 Luna | $1.00 | $6.00 |
+| DeepSeek V4 Flash | $0.14 | $0.28 |
+| Claude Sonnet 4.6 | $3.00 | $15.00 |
+| Gemini 2.5 Flash | $0.30 | $2.50 |
+| Gemini 3.5 Flash | $1.50 | $9.00 |
+| Kimi K3 | $3.00 | $15.00 |
+
+These values are planning inputs, not permanent application constants. The
+pricing registry must be versioned and updated from the provider pricing pages
+before relying on it for billing or user limits. Cache-hit input prices can be
+substantially lower for some providers.
+
+For a representative 15-page deck with three judges, one repetition, roughly
+10,000 text input tokens per judge, approximately 1,500 image tokens per page
+per judge, and 900 output tokens per judge, the total is about 97,500 input
+tokens plus 2,700 output tokens. The rough API cost is then:
+
+| Model family | Approximate cost per evaluation |
+| --- | ---: |
+| DeepSeek V4 Flash | $0.01–$0.02 |
+| Gemini 2.5 Flash | $0.04 |
+| GPT-5.6 Luna | $0.11 |
+| Gemini 3.5 Flash | $0.17 |
+| Claude Sonnet 4.6 | $0.33 |
+| Kimi K3 | $0.33 |
+
+The estimate scales with judge count and repetitions. Actual reasoning tokens,
+retries, OCR, tool calls, caching, and provider-specific image tokenization can
+change the result. The UI must label this as an estimate and show the actual
+recorded usage after completion. For hosted Codex, Claude Code, or other
+subscription-backed workers, show token usage and quota/worker accounting
+instead of presenting the API list price as the user's actual charge.
+
 ## Acceptance criteria
 
 - Adding a PDF creates a saved version before the user leaves the upload step.

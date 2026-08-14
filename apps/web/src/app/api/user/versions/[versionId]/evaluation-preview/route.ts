@@ -83,6 +83,40 @@ export async function POST(
       },
     })
   } catch (error) {
+    if (error instanceof Error && error.message.startsWith('Controlled representation is not ready:')) {
+      const representation = standardRun?.document_representation || 'hybrid_text_plus_images'
+      const idempotencyKey = `deck:${versionId}:${representation}:v1`
+      const { data: existingJob, error: existingJobError } = await db
+        .from('deck_representation_jobs')
+        .select('preparation_job_id, status')
+        .eq('idempotency_key', idempotencyKey)
+        .maybeSingle()
+      if (existingJobError) return NextResponse.json({ error: existingJobError.message }, { status: 500 })
+      const { data: preparationJob, error: queueError } = existingJob && ['queued', 'leased', 'running'].includes(existingJob.status)
+        ? { data: existingJob, error: null }
+        : await db
+          .from('deck_representation_jobs')
+          .upsert({
+            deck_id: versionId,
+            requested_by_user_id: auth.user.id,
+            representation_id: representation,
+            representation_version: '1',
+            status: 'queued',
+            idempotency_key: idempotencyKey,
+            input_reference: { preview: true },
+          }, { onConflict: 'idempotency_key' })
+          .select('preparation_job_id, status')
+          .single()
+      if (queueError || !preparationJob) {
+        return NextResponse.json({ error: queueError?.message || 'Could not queue representation preparation' }, { status: 500 })
+      }
+      return NextResponse.json({
+        status: 'preparing',
+        preparation_job_id: preparationJob.preparation_job_id,
+        representation,
+        message: 'The Linux worker is preparing the controlled evaluation input.',
+      }, { status: 202 })
+    }
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Could not prepare evaluation preview' }, { status: 422 })
   }
 }

@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import type { Provider, ProviderCapabilities, WorkerJob } from '@trieval/provider-contracts'
 import { config } from './config.ts'
 import { CodexAppServer, executeCodex, verifyCodex } from './providers/codex.ts'
+import { prepareRepresentationJob } from './representation-preparation.ts'
 
 const db = createClient(config.supabaseUrl, config.serviceRoleKey, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -104,7 +105,6 @@ async function execute(job: WorkerJob) {
 }
 
 async function processOneRepresentationJob() {
-  if (!config.webBaseUrl) return false
   const { data, error } = await db.rpc('claim_deck_representation_job', {
     p_worker_name: config.workerName,
     p_lease_seconds: config.leaseSeconds,
@@ -124,21 +124,12 @@ async function processOneRepresentationJob() {
     })
   }, Math.max(config.leaseSeconds * 500, 30_000))
   try {
-    const response = await fetch(`${config.webBaseUrl.replace(/\/$/, '')}/api/internal/representations/prepare`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.controlSecret}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ preparation_job_id: job.preparation_job_id }),
-    })
-    const payload = await response.json().catch(() => ({})) as { artifact_id?: string; error?: string }
-    if (!response.ok || !payload.artifact_id) throw new Error(payload.error || `Representation preparation returned ${response.status}`)
+    const artifactId = await prepareRepresentationJob(db, job.preparation_job_id)
     const { error: finalizeError } = await db.rpc('finalize_deck_representation_job', {
       p_preparation_job_id: job.preparation_job_id,
       p_worker_name: config.workerName,
       p_status: 'completed',
-      p_artifact_id: payload.artifact_id,
+      p_artifact_id: artifactId,
       p_error_message: null,
     })
     if (finalizeError) throw finalizeError
