@@ -23,7 +23,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
-import { ControlledInputPreview, ControlledUsageEstimate } from '@/components/evaluation/controlled-input-panel'
+import { ControlledInputPreview, ControlledUsageEstimateGroup } from '@/components/evaluation/controlled-input-panel'
 import { EvaluationRubricPreview } from '@/components/evaluation/evaluation-rubric-preview'
 import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
 
@@ -1155,10 +1155,10 @@ export default function UserNewSubmissionPage() {
                     </div>
                     {branchPreviewItems.length > 0 ? (
                       <div className="space-y-3">
+                        <ControlledUsageEstimateGroup versionIds={branchPreviewItems.map((item) => item.versionId)} requestBody={evaluationRequestBody()} />
                         {branchPreviewItems.map((item) => (
                           <div key={item.versionId} className="space-y-3">
                             <div className="text-sm font-black text-[#163300]">{item.label}</div>
-                            <ControlledUsageEstimate versionId={item.versionId} requestBody={evaluationRequestBody()} />
                             <ControlledInputPreview versionId={item.versionId} requestBody={evaluationRequestBody()} />
                           </div>
                         ))}
@@ -1428,14 +1428,17 @@ export default function UserNewSubmissionPage() {
                 {/* Actions */}
                 <div className="space-y-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
                   {branchPreviewItems.length > 0 ? (
-                    <div className="grid gap-3 lg:grid-cols-2">
-                      {branchPreviewItems.map((item) => (
-                        <div key={item.versionId} className="flex flex-wrap items-center gap-3 rounded-[18px] bg-[#fbfcf8] p-3">
-                          <div className="min-w-0 flex-1 text-sm font-black text-[#163300]">{item.label}</div>
-                          <ControlledInputPreview versionId={item.versionId} requestBody={evaluationRequestBody()} />
-                        </div>
-                      ))}
-                    </div>
+                    <>
+                      <ControlledUsageEstimateGroup versionIds={branchPreviewItems.map((item) => item.versionId)} requestBody={evaluationRequestBody()} />
+                      <div className="grid gap-3 lg:grid-cols-2">
+                        {branchPreviewItems.map((item) => (
+                          <div key={item.versionId} className="flex flex-wrap items-center gap-3 rounded-[18px] bg-[#fbfcf8] p-3">
+                            <div className="min-w-0 flex-1 text-sm font-black text-[#163300]">{item.label}</div>
+                            <ControlledInputPreview versionId={item.versionId} requestBody={evaluationRequestBody()} />
+                          </div>
+                        ))}
+                      </div>
+                    </>
                   ) : null}
                   <div className="flex flex-wrap gap-4">
                     <Button

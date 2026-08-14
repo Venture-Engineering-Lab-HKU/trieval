@@ -49,10 +49,11 @@ async function fetchControlledPreview(versionId: string, requestBody: Record<str
   throw new Error('The Linux worker did not finish preparing the controlled input in time.')
 }
 
-export function EstimatedUsageSection({ estimate, loading = false, error = null }: {
+export function EstimatedUsageSection({ estimate, loading = false, error = null, batchLabel }: {
   estimate?: EvaluationUsageEstimate | null
   loading?: boolean
   error?: string | null
+  batchLabel?: string
 }) {
   return (
     <section className="rounded-[22px] border border-[#b7d99e] bg-[#f2fde8] p-5">
@@ -75,7 +76,7 @@ export function EstimatedUsageSection({ estimate, loading = false, error = null 
           <span>Text: {estimate.input_text_tokens.toLocaleString()}</span>
           <span>Images: {estimate.image_tokens.toLocaleString()}</span>
           <span>Output: {estimate.output_tokens.toLocaleString()}</span>
-          <span>{estimate.judge_count} judge{estimate.judge_count === 1 ? '' : 's'} × {estimate.repetitions} run{estimate.repetitions === 1 ? '' : 's'}</span>
+          <span>{batchLabel || `${estimate.judge_count} judge${estimate.judge_count === 1 ? '' : 's'} × ${estimate.repetitions} run${estimate.repetitions === 1 ? '' : 's'}`}</span>
         </div>
       ) : error ? (
         <p className="mt-3 text-xs font-bold text-[#8a1f1f]">{error}</p>
@@ -198,6 +199,75 @@ export function ControlledUsageEstimate({ versionId, requestBody }: { versionId:
   }, [requestKey, versionId])
 
   return <EstimatedUsageSection estimate={estimate} loading={loading} error={error} />
+}
+
+export function ControlledUsageEstimateGroup({ versionIds, requestBody }: { versionIds: string[]; requestBody: Record<string, unknown> }) {
+  const [estimate, setEstimate] = useState<EvaluationUsageEstimate | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const requestKey = JSON.stringify(requestBody)
+  const versionKey = versionIds.join(',')
+
+  useEffect(() => {
+    let cancelled = false
+    const versionIdsForRequest = versionKey ? versionKey.split(',') : []
+    setLoading(true)
+    setError(null)
+    setEstimate(null)
+
+    const calculate = async () => {
+      const previews: ControlledPreview[] = []
+      const batchSize = 4
+      for (let start = 0; start < versionIdsForRequest.length; start += batchSize) {
+        const batch = await Promise.all(versionIdsForRequest.slice(start, start + batchSize).map((versionId) => (
+          fetchControlledPreview(versionId, JSON.parse(requestKey) as Record<string, unknown>)
+        )))
+        previews.push(...batch)
+      }
+      const estimates = previews
+        .map((preview) => preview.estimate)
+        .filter((value): value is EvaluationUsageEstimate => Boolean(value))
+      if (estimates.length === 0) throw new Error('No usage estimate was returned')
+
+      const first = estimates[0]
+      const aggregated: EvaluationUsageEstimate = {
+        ...first,
+        page_count: estimates.reduce((sum, item) => sum + item.page_count, 0),
+        input_text_tokens: estimates.reduce((sum, item) => sum + item.input_text_tokens, 0),
+        image_tokens: estimates.reduce((sum, item) => sum + item.image_tokens, 0),
+        output_tokens: estimates.reduce((sum, item) => sum + item.output_tokens, 0),
+        total_tokens: estimates.reduce((sum, item) => sum + item.total_tokens, 0),
+        assumptions: Array.from(new Set(estimates.flatMap((item) => item.assumptions))),
+      }
+      if (!cancelled) setEstimate(aggregated)
+    }
+
+    if (versionIdsForRequest.length === 0) {
+      setLoading(false)
+      return () => { cancelled = true }
+    }
+
+    const timer = window.setTimeout(() => {
+      calculate()
+        .catch((cause) => {
+          if (!cancelled) setError(cause instanceof Error ? cause.message : 'Could not calculate estimate')
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false)
+        })
+    }, 350)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [requestKey, versionKey])
+
+  const repetitions = estimate?.repetitions || 1
+  const evaluatorCount = estimate?.judge_count || 1
+  const batchLabel = `${evaluatorCount} evaluator${evaluatorCount === 1 ? '' : 's'} × ${versionIds.length} deck${versionIds.length === 1 ? '' : 's'} × ${repetitions} run${repetitions === 1 ? '' : 's'}`
+
+  return <EstimatedUsageSection estimate={estimate} loading={loading} error={error} batchLabel={batchLabel} />
 }
 
 export function ControlledInputPreview({ versionId, requestBody }: { versionId: string; requestBody: Record<string, unknown> }) {
