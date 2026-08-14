@@ -4,8 +4,6 @@ import {
   createOrUpdateCustomJudge,
   createPromptVersion,
   createRubricVersion,
-  getVirtualSystemPrompt,
-  getVirtualSystemRubric,
   listUserEvaluationConfiguration,
   SYSTEM_PROMPT_ID,
   SYSTEM_RUBRIC_ID,
@@ -82,7 +80,12 @@ export async function POST(request: NextRequest) {
       }
 
       if (action === 'duplicate-default') {
-        const system = getVirtualSystemRubric(auth.user.id)
+        const config = await listUserEvaluationConfiguration({
+          db: auth.supabase,
+          ownerUserId: auth.user.id,
+        })
+        const system = config.rubrics.find((rubric) => rubric.rubric_version_id === SYSTEM_RUBRIC_ID)
+        if (!system) throw new Error('System rubric is unavailable')
         await createRubricVersion({
           db: auth.supabase,
           ownerUserId: auth.user.id,
@@ -137,7 +140,12 @@ export async function POST(request: NextRequest) {
       }
 
       if (action === 'duplicate-default') {
-        const system = getVirtualSystemPrompt(auth.user.id)
+        const config = await listUserEvaluationConfiguration({
+          db: auth.supabase,
+          ownerUserId: auth.user.id,
+        })
+        const system = config.prompts.find((prompt) => prompt.prompt_version_id === SYSTEM_PROMPT_ID)
+        if (!system) throw new Error('System prompt is unavailable')
         await createPromptVersion({
           db: auth.supabase,
           ownerUserId: auth.user.id,

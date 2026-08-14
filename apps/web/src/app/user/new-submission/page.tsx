@@ -24,6 +24,7 @@ import {
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
 import { ControlledInputPreview, ControlledUsageEstimate } from '@/components/evaluation/controlled-input-panel'
+import { EvaluationRubricPreview } from '@/components/evaluation/evaluation-rubric-preview'
 import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
 
 type JudgeOption = {
@@ -1147,6 +1148,7 @@ export default function UserNewSubmissionPage() {
                     {branchIds[0] ? (
                       <ControlledUsageEstimate versionId={branchIds[0]} requestBody={evaluationRequestBody()} />
                     ) : null}
+                    <EvaluationRubricPreview profile={selectedStandardProfile} />
                   </SubmissionFormSection>
                 ) : null}
 
@@ -1181,6 +1183,7 @@ export default function UserNewSubmissionPage() {
                               : 'No fixed profile pool; use the available evaluator pool.'}
                           </p>
                         </div>
+                        <EvaluationRubricPreview profile={selectedStandardProfile} />
                         <Button asChild variant="outline" className="w-fit rounded-full font-black">
                           <Link href="/user/evaluation-profiles">Manage profiles</Link>
                         </Button>

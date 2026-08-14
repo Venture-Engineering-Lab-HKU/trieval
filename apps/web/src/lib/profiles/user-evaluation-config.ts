@@ -100,8 +100,8 @@ function defaultPreferences(ownerUserId: string): EvaluationPreferences {
   }
 }
 
-export function getVirtualSystemRubric(ownerUserId: string): RubricVersion {
-  const defaults = getDefaultSettings()
+export function getVirtualSystemRubric(ownerUserId: string, settings?: EffectiveEvaluationSettings): RubricVersion {
+  const defaults = settings || getDefaultSettings()
   return {
     rubric_version_id: SYSTEM_RUBRIC_ID,
     owner_user_id: ownerUserId,
@@ -110,7 +110,7 @@ export function getVirtualSystemRubric(ownerUserId: string): RubricVersion {
     name: 'Startup Event Admission rubric',
     description: 'Default startup event and program screening rubric maintained by the platform.',
     metrics: defaults.evaluation_metrics,
-    rejection_reasons: [],
+    rejection_reasons: settings?.rejection_reasons || [],
     status: 'active',
     is_default: true,
     created_at: '',
@@ -118,8 +118,8 @@ export function getVirtualSystemRubric(ownerUserId: string): RubricVersion {
   }
 }
 
-export function getVirtualSystemPrompt(ownerUserId: string): PromptVersion {
-  const defaults = getDefaultSettings()
+export function getVirtualSystemPrompt(ownerUserId: string, settings?: EffectiveEvaluationSettings): PromptVersion {
+  const defaults = settings || getDefaultSettings()
   return {
     prompt_version_id: SYSTEM_PROMPT_ID,
     owner_user_id: ownerUserId,
@@ -141,7 +141,7 @@ export async function listUserEvaluationConfiguration(input: {
   db: SupabaseClient
   ownerUserId: string
 }) {
-  const [rubrics, prompts, customJudges, systemJudges] = await Promise.all([
+  const [rubrics, prompts, customJudges, systemJudges, systemSettings] = await Promise.all([
     input.db
       .from('evaluation_rubric_versions')
       .select('*')
@@ -170,6 +170,7 @@ export async function listUserEvaluationConfiguration(input: {
       .eq('is_default_pool', true)
       .order('display_order', { ascending: true, nullsFirst: false })
       .order('judge_id', { ascending: true }),
+    getEffectiveEvaluationSettings(undefined, input.db),
   ])
 
   if (rubrics.error) throw new Error(rubrics.error.message)
@@ -192,11 +193,11 @@ export async function listUserEvaluationConfiguration(input: {
   return {
     preferences: resolvedPreferences,
     rubrics: [
-      getVirtualSystemRubric(input.ownerUserId),
+      getVirtualSystemRubric(input.ownerUserId, systemSettings),
       ...rubricRows,
     ],
     prompts: [
-      getVirtualSystemPrompt(input.ownerUserId),
+      getVirtualSystemPrompt(input.ownerUserId, systemSettings),
       ...promptRows,
     ],
     customJudges: (customJudges.data || []) as CustomJudge[],

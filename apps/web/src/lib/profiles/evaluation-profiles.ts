@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
-  getDefaultSettings,
   getEffectiveCohortEvaluationSettings,
   getEffectiveEvaluationSettings,
   type EffectiveEvaluationSettings,
@@ -170,15 +169,10 @@ async function profileSettings(input: {
   fallback: EffectiveEvaluationSettings
 }): Promise<EffectiveEvaluationSettings> {
   if (input.profile.source_type === 'system') {
-    const defaults = getDefaultSettings()
-    return {
-      evaluation_metrics: defaults.evaluation_metrics,
-      evaluation_prompt_template: defaults.evaluation_prompt_template,
-      visual_analysis_prompt_template: defaults.visual_analysis_prompt_template,
-      default_llm_provider: input.fallback.default_llm_provider || DEFAULT_LLM_PROVIDER,
-      guidance_prompt: defaults.guidance_prompt || '',
-      rejection_reasons: [],
-    }
+    // The system profile is intentionally virtual, but its contents are not.
+    // Use the current Supabase-backed settings so admin rubric edits apply to
+    // new runs without rebuilding or redeploying the web app.
+    return input.fallback
   }
 
   const [rubricResult, promptResult] = await Promise.all([
