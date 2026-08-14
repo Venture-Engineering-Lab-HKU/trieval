@@ -14,7 +14,7 @@ export function EvaluationRubricPreview({ profile }: EvaluationRubricPreviewProp
   const maxScore = Math.max(...dimensions.map((dimension) => dimension.score_max))
 
   return (
-    <details open className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-white">
+    <details className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-white">
       <summary className="cursor-pointer list-none px-5 py-4 marker:hidden">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
