@@ -1153,12 +1153,6 @@ export default function UserNewSubmissionPage() {
                         </div>
                       ))}
                     </div>
-                    {branchPreviewItems.length > 0 ? (
-                      <div className="space-y-3">
-                        <ControlledUsageEstimateGroup versionIds={branchPreviewItems.map((item) => item.versionId)} requestBody={evaluationRequestBody()} />
-                        <ControlledInputPreviewGroup targets={branchPreviewItems} requestBody={evaluationRequestBody()} />
-                      </div>
-                    ) : null}
                     <EvaluationRubricPreview profile={selectedStandardProfile} />
                   </SubmissionFormSection>
                 ) : null}
