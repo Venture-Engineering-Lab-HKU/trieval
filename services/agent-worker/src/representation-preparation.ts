@@ -81,7 +81,11 @@ async function renderPdfPages(sourcePath: string, directory: string) {
 
 async function requestOcr(input: { deckId: string; fileUrl: string; isPdf: boolean }) {
   if (!config.modalOcrEndpoint) throw new Error('MODAL_OCR_ENDPOINT is not configured on the Linux worker')
-  const endpoint = `${config.modalOcrEndpoint.replace(/\/+$/, '')}/${input.isPdf ? 'parse-pdf' : 'parse-image'}`
+  const operation = input.isPdf ? 'parse-pdf' : 'parse-image'
+  const configuredEndpoint = config.modalOcrEndpoint.replace(/\/+$/, '')
+  const endpoint = configuredEndpoint.endsWith(`/${operation}`)
+    ? configuredEndpoint
+    : `${configuredEndpoint}/${operation}`
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
