@@ -29,6 +29,7 @@ import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import { loadControlledRepresentationArtifact, prepareControlledRepresentation, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
 import { buildCodexOutputSchema } from './codex-reviewer'
 import { buildCodexReviewerPrompt } from './gemini-production-reviewer'
+import { estimateEvaluationUsage } from './usage-estimate'
 import type { DeckEvidence, EvaluationDepth, EvaluationReportSummary, ReviewerEvaluationResult, SanitizedEvidencePackage, StartEvaluationInput } from './types'
 
 type DeckRow = {
@@ -558,6 +559,15 @@ export async function buildEvaluationPreview(input: {
     userNotes: input.payload.userNotes,
   })
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
+  const prompts = judges.map((judge) => buildCodexReviewerPrompt({
+    judge,
+    evidence,
+    settings,
+    evaluationDepth,
+    representationId: artifact.representation_id,
+    requestedOutputFields: input.payload.standardRun?.requested_output_fields,
+    customOutputInstruction: input.payload.standardRun?.custom_output_instruction,
+  }))
   return {
     deck_id: deck.deck_id,
     representation_id: artifact.representation_id,
@@ -567,20 +577,20 @@ export async function buildEvaluationPreview(input: {
     manifest: artifact.manifest,
     text: artifact.text,
     pages: artifact.pages,
-    prompts: judges.map((judge) => ({
+    prompts: judges.map((judge, index) => ({
       judge_id: judge.judge_id,
       judge_name: judge.name,
-      prompt: buildCodexReviewerPrompt({
-        judge,
-        evidence,
-        settings,
-        evaluationDepth,
-        representationId: artifact.representation_id,
-        requestedOutputFields: input.payload.standardRun?.requested_output_fields,
-        customOutputInstruction: input.payload.standardRun?.custom_output_instruction,
-      }),
+      prompt: prompts[index],
     })),
     output_schema: buildCodexOutputSchema(settings, input.payload.standardRun?.requested_output_fields),
+    estimate: estimateEvaluationUsage({
+      prompts,
+      pageCount: artifact.pages.length,
+      hasImages: artifact.pages.some((page) => Boolean(page.image_storage_path)),
+      representation: artifact.representation_id,
+      repetitions: input.payload.standardRun?.repetitions || 1,
+      provider: 'codex',
+    }),
   }
 }
 

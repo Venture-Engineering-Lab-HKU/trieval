@@ -5,6 +5,7 @@ import { Braces, Eye, FileText, Image as ImageIcon, Loader2, X } from 'lucide-re
 import { authFetch } from '@/lib/api-client'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import type { EvaluationUsageEstimate } from '@/lib/evaluation-agent/usage-estimate'
 
 type PagePreview = {
   page_number: number
@@ -26,6 +27,7 @@ type ControlledPreview = {
   pages: PagePreview[]
   prompts?: Array<{ judge_id: string; judge_name: string; prompt: string }>
   output_schema?: unknown
+  estimate?: EvaluationUsageEstimate
   note?: string
 }
 
@@ -54,6 +56,26 @@ function Panel({ preview, title, onClose }: { preview: ControlledPreview; title:
             <X className="size-4" />
           </Button>
         </div>
+        {preview.estimate ? (
+          <section className="border-b border-[rgba(14,15,12,0.12)] bg-[#f2fde8] px-5 py-4 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-black uppercase tracking-wide text-[#163300]">Estimated usage</h3>
+                <p className="mt-1 text-xs font-semibold text-[#454745]">Preflight estimate; recorded provider usage is authoritative.</p>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-black text-[#163300]">{preview.estimate.total_tokens.toLocaleString()} tokens</div>
+                <div className="text-xs font-black text-[#454745]">{preview.estimate.cost_label}</div>
+              </div>
+            </div>
+            <div className="mt-3 grid gap-2 text-xs font-bold text-[#454745] sm:grid-cols-4">
+              <span>Text: {preview.estimate.input_text_tokens.toLocaleString()}</span>
+              <span>Images: {preview.estimate.image_tokens.toLocaleString()}</span>
+              <span>Output: {preview.estimate.output_tokens.toLocaleString()}</span>
+              <span>{preview.estimate.judge_count} judge{preview.estimate.judge_count === 1 ? '' : 's'} × {preview.estimate.repetitions} run{preview.estimate.repetitions === 1 ? '' : 's'}</span>
+            </div>
+          </section>
+        ) : null}
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-7">
           {preview.prompts?.length ? (
             <section>

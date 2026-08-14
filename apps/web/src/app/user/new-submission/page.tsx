@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
@@ -60,6 +60,7 @@ type EvaluationJobPayload = {
 
 type Phase = 'form' | 'setup' | 'progress'
 type EvaluationDepth = 'fast' | 'detailed'
+type SetupExperience = 'quick' | 'advanced'
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 
 type TeamContext = {
@@ -128,6 +129,11 @@ export default function UserNewSubmissionPage() {
   // Form state
   const [shelfItems, setShelfItems] = useState<ShelfItem[]>([])
   const [shelfPreparing, setShelfPreparing] = useState(false)
+  const [shelfPersisting, setShelfPersisting] = useState(false)
+  const [restoredShelf, setRestoredShelf] = useState(false)
+  const [setupExperience, setSetupExperience] = useState<SetupExperience>('quick')
+  const persistedByItemRef = useRef<Record<string, ShelfItem['persisted']>>({})
+  const persistingItemIds = useRef(new Set<string>())
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [teamContextsLoading, setTeamContextsLoading] = useState(true)
@@ -182,6 +188,10 @@ export default function UserNewSubmissionPage() {
     item.kind === 'image-file' ||
     (item.kind === 'drive' && item.contentType === 'image') ||
     (item.kind === 'example' && item.contentType === 'image')
+  )), [shelfItems])
+  const shelfNotReady = useMemo(() => shelfItems.some((item) => (
+    item.persisted?.status === 'saving' ||
+    (item.kind === 'drive' && item.status !== 'ready')
   )), [shelfItems])
   const selectedProfileJudgeIds = useMemo(() => profileJudgeIds(selectedProfile), [selectedProfile])
   const independentJudgePool = useMemo(() => {
@@ -294,6 +304,188 @@ export default function UserNewSubmissionPage() {
     setConcurrency(1)
   }, [selectedStandardProfile])
 
+  const updateShelfPersistence = (itemId: string, persisted: NonNullable<ShelfItem['persisted']>) => {
+    persistedByItemRef.current = { ...persistedByItemRef.current, [itemId]: persisted }
+    setShelfItems((current) => current.map((item) => item.id === itemId ? { ...item, persisted } : item))
+  }
+
+  const rememberPersistedRecord = (record: { submissionId: string; branchId: string }) => {
+    try {
+      const key = `trieval:new-submission:${userId}`
+      const existing = JSON.parse(window.localStorage.getItem(key) || '[]') as Array<{ submissionId: string; branchId: string }>
+      const next = [...existing.filter((item) => item.branchId !== record.branchId), record].slice(-20)
+      window.localStorage.setItem(key, JSON.stringify(next))
+    } catch {
+      // Browser storage is a convenience for resume; Supabase remains authoritative.
+    }
+  }
+
+  const persistShelfItem = async (item: ShelfItem) => {
+    if (item.kind === 'saved' && item.persisted?.status === 'saved') return item.persisted
+
+    const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
+    const common = {
+      team_name: getShelfItemName(item),
+      branch_name: 'Initial version',
+      cohort_id: cohortId,
+      requested_evaluation_mode: lockedMode || evaluationType,
+      request_notes: null,
+    }
+
+    let submissionId: string | null = null
+    let branchId: string | null = null
+    let fileUrl = ''
+
+    if (item.kind === 'pdf-file' || item.kind === 'image-file') {
+      const contentType = resolveFileContentType(item.file)
+      const ext = item.file.name.split('.').pop() || 'pdf'
+      const base = item.file.name.replace(`.${ext}`, '')
+      const fileName = `customer-submissions/${contentType}s/${Date.now()}-${safeFilePart(base)}.${ext}`
+      const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(fileName, item.file)
+      if (uploadError) throw new Error(uploadError.message || 'Upload failed')
+      fileUrl = supabase.storage.from('pitch-decks').getPublicUrl(fileName).data.publicUrl
+      const res = await authFetch('/api/user/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...common, file_url: fileUrl, content_type: contentType }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Could not save submission')
+      submissionId = payload.submission_id
+      branchId = payload.branch_id || payload.version_id
+    } else if (item.kind === 'drive') {
+      if (item.status !== 'ready' || !item.fileUrl || !item.contentType) return null
+      fileUrl = item.fileUrl
+      const res = await authFetch('/api/user/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...common, file_url: fileUrl, content_type: item.contentType }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Could not save Drive submission')
+      submissionId = payload.submission_id
+      branchId = payload.branch_id || payload.version_id
+    } else if (item.kind === 'example') {
+      fileUrl = item.fileUrl.startsWith('http') ? item.fileUrl : `${window.location.origin}${item.fileUrl}`
+      const res = await authFetch(item.contentType === 'video' ? '/api/user/submissions/video' : '/api/user/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: item.contentType === 'video'
+          ? JSON.stringify({ source: 'url', video_url: fileUrl, ...common })
+          : JSON.stringify({ ...common, file_url: fileUrl, content_type: item.contentType }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Could not save example submission')
+      submissionId = payload.submission_id
+      branchId = payload.branch_id || payload.version_id
+    } else if (item.kind === 'url') {
+      const res = await authFetch('/api/user/submissions/video', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: 'url', video_url: item.url, ...common }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Could not save video submission')
+      submissionId = payload.submission_id
+      branchId = payload.branch_id || payload.version_id
+      fileUrl = item.url
+    } else if (item.kind === 'video-file') {
+      const ext = item.file.name.split('.').pop()?.toLowerCase() || 'mp4'
+      const videoPath = `customer-submissions/videos/${Date.now()}-${safeFilePart(item.file.name)}.${ext}`
+      const { error: uploadError } = await supabase.storage.from('pitch-decks').upload(videoPath, item.file)
+      if (uploadError) throw new Error(uploadError.message || 'Video upload failed')
+      const res = await authFetch('/api/user/submissions/video', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: 'file', storage_path: videoPath, storage_bucket: 'pitch-decks', original_filename: item.file.name, mime_type: item.file.type || 'video/mp4', size_bytes: item.file.size, ...common }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(payload.error || 'Could not save video submission')
+      submissionId = payload.submission_id
+      branchId = payload.branch_id || payload.version_id
+      fileUrl = videoPath
+    }
+
+    if (!submissionId || !branchId) throw new Error('The saved submission did not return a version ID')
+    const persisted = {
+      submissionId,
+      versionId: branchId,
+      fileUrl,
+      savedAt: new Date().toISOString(),
+      status: 'saved' as const,
+    }
+    rememberPersistedRecord({ submissionId, branchId })
+    setSubmissionId((current) => current || submissionId)
+    setBranchIds((current) => current.includes(branchId) ? current : [...current, branchId])
+    return persisted
+  }
+
+  useEffect(() => {
+    if (phase !== 'form' || !userId || shelfItems.length === 0) return
+    const pending = shelfItems.filter((item) => {
+      const isReady = item.kind === 'drive' ? item.status === 'ready' : item.kind !== 'saved'
+      return isReady && item.persisted?.status !== 'saved' && !persistingItemIds.current.has(item.id)
+    })
+    setShelfPersisting(pending.length > 0 || shelfItems.some((item) => item.persisted?.status === 'saving'))
+    for (const item of pending) {
+      persistingItemIds.current.add(item.id)
+      updateShelfPersistence(item.id, { submissionId: '', versionId: '', fileUrl: '', savedAt: new Date().toISOString(), status: 'saving' })
+      void persistShelfItem(item)
+        .then((persisted) => {
+          if (persisted) updateShelfPersistence(item.id, persisted)
+        })
+        .catch((error) => updateShelfPersistence(item.id, {
+          submissionId: '', versionId: '', fileUrl: '', savedAt: new Date().toISOString(), status: 'error',
+          error: error instanceof Error ? error.message : 'Could not save this item',
+        }))
+        .finally(() => {
+          persistingItemIds.current.delete(item.id)
+          setShelfPersisting(persistingItemIds.current.size > 0)
+        })
+    }
+  }, [phase, shelfItems, userId, selectedTeamId, evaluationType, lockedMode])
+
+  useEffect(() => {
+    if (authLoading || !userId || phase !== 'form' || restoredShelf) return
+    setRestoredShelf(true)
+    try {
+      const key = `trieval:new-submission:${userId}`
+      const records = JSON.parse(window.localStorage.getItem(key) || '[]') as Array<{ submissionId: string; branchId: string }>
+      if (records.length === 0) return
+      void Promise.all(records.slice(-10).map(async (record) => {
+        const response = await authFetch(`/api/user/submissions/${record.submissionId}`)
+        if (!response.ok) return []
+        const payload = await response.json() as { branches?: Array<{ branch_id?: string; file_url?: string; content_type?: 'pdf' | 'image' | 'video'; branch_name?: string }> }
+        return (payload.branches || []).filter((branch) => branch.file_url && branch.branch_id).map((branch) => ({
+          kind: 'saved' as const,
+          id: branch.branch_id || crypto.randomUUID(),
+          name: branch.branch_name || 'Saved submission',
+          fileUrl: branch.file_url || '',
+          contentType: branch.content_type || 'pdf',
+          submissionId: record.submissionId,
+          versionId: branch.branch_id || '',
+          persisted: {
+            submissionId: record.submissionId,
+            versionId: branch.branch_id || '',
+            fileUrl: branch.file_url || '',
+            savedAt: new Date().toISOString(),
+            status: 'saved' as const,
+          },
+        }))
+      })).then((groups) => {
+        const restored = groups.flat().filter((item) => item.versionId)
+        if (restored.length === 0) return
+        persistedByItemRef.current = Object.fromEntries(restored.map((item) => [item.id, item.persisted]))
+        setShelfItems(restored)
+        setSubmissionId(restored[0].submissionId)
+        setBranchIds(restored.map((item) => item.versionId))
+        toast.info('Restored your saved submission from this browser.')
+      })
+    } catch {
+      // Ignore malformed local resume state.
+    }
+  }, [authLoading, phase, restoredShelf, userId])
+
   useEffect(() => {
     if (hasImageOnlyMaterial && (documentRepresentation === 'text_linear' || documentRepresentation === 'hybrid_text_plus_images')) {
       setDocumentRepresentation('page_images')
@@ -331,6 +523,12 @@ export default function UserNewSubmissionPage() {
 
     try {
       for (const item of shelfItems) {
+        const persisted = persistedByItemRef.current[item.id]
+        if (persisted?.status === 'saved' && persisted.versionId) {
+          if (!firstSubmissionId) firstSubmissionId = persisted.submissionId
+          collectedBranchIds.push(persisted.versionId)
+          continue
+        }
         const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
         const common = {
           team_name: getShelfItemName(item),
@@ -810,10 +1008,10 @@ export default function UserNewSubmissionPage() {
             <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-1 flex flex-nowrap items-center gap-2 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:-mb-6 sm:mt-2 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4 md:-mx-7 md:-mb-7 md:px-7 md:py-5 xl:-mx-8 xl:-mb-8 xl:px-8">
               <Button
                 type="submit"
-                disabled={submitting || shelfPreparing}
+                disabled={submitting || shelfPreparing || shelfPersisting || shelfNotReady}
                 className="h-11 min-w-0 flex-1 px-4 text-sm sm:h-12 sm:flex-none sm:px-8 sm:text-base"
               >
-                {submitting ? 'Uploading...' : shelfPreparing ? 'Preparing...' : (
+                {submitting ? 'Saving...' : shelfPreparing || shelfPersisting ? 'Saving material...' : shelfNotReady ? 'Resolve item issue' : (
                   <>
                     <span className="sm:hidden">Continue</span>
                     <span className="hidden sm:inline">Continue to evaluation setup</span>
@@ -905,6 +1103,54 @@ export default function UserNewSubmissionPage() {
           description={`Evaluating ${shelfItems.length} submission${shelfItems.length !== 1 ? 's' : ''}`}
         >
               <div className="space-y-8">
+                <SubmissionFormSection
+                  title="How much do you want to configure?"
+                  description="Quick evaluation is the recommended path. Advanced setup is available when you need to reproduce a specific desktop experiment."
+                >
+                  <SubmissionOptionCards
+                    value={setupExperience}
+                    onChange={(value) => setSetupExperience(value as SetupExperience)}
+                    columnsClassName="md:grid-cols-2"
+                    options={[
+                      {
+                        value: 'quick',
+                        label: 'Quick evaluation',
+                        description: 'Use the standard profile and sensible defaults. Best for most submissions.',
+                      },
+                      {
+                        value: 'advanced',
+                        label: 'Advanced setup',
+                        description: 'Choose profiles, dimensions, representations, judges, and run shape.',
+                      },
+                    ]}
+                  />
+                </SubmissionFormSection>
+
+                {setupExperience === 'quick' ? (
+                  <SubmissionFormSection
+                    title="Ready to review"
+                    description="Trieval will choose the standard rubric, all available dimensions, an automatic Codex panel, and controlled text + page images. Nothing else needs to be configured."
+                  >
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {[
+                        ['Rubric', selectedProfile.name],
+                        ['Review style', 'Fast, concise evaluation'],
+                        ['Input', 'Text + page images'],
+                        ['Runs', '1 evaluation · automatic panel'],
+                      ].map(([label, value]) => (
+                        <div key={label} className="rounded-[18px] bg-[#f2fde8] p-4">
+                          <div className="text-xs font-black uppercase tracking-wide text-[#6b6f69]">{label}</div>
+                          <div className="mt-1 text-sm font-black text-[#163300]">{value}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 text-sm font-semibold leading-6 text-[#454745]">
+                      Use <span className="font-black text-[#163300]">Preview AI input</span> below to inspect the exact extracted text, page images, prompt, schema, and estimated usage before starting.
+                    </p>
+                  </SubmissionFormSection>
+                ) : null}
+
+                <div className={setupExperience === 'advanced' ? 'space-y-8' : 'hidden'}>
                 {selectedTeamId === 'independent' ? (
                   <>
                     <SubmissionFormSection
@@ -1158,6 +1404,7 @@ export default function UserNewSubmissionPage() {
                     className="rounded-[24px] px-5 py-4 text-base font-semibold"
                   />
                 </SubmissionFormSection>
+                </div>
 
                 {/* Actions */}
                 <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">

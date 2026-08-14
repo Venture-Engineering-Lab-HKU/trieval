@@ -10,23 +10,38 @@ import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspac
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type ShelfItem =
-  | { kind: 'pdf-file'; id: string; file: File }
-  | { kind: 'image-file'; id: string; file: File }
-  | { kind: 'video-file'; id: string; file: File; audioBlob: Blob | null }
-  | { kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string }
-  | {
-      kind: 'drive'
-      id: string
-      url: string
-      status: 'importing' | 'ready' | 'error'
-      name?: string
-      fileUrl?: string
-      contentType?: 'pdf' | 'image'
-      sizeBytes?: number
-      error?: string
-    }
-  | { kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'image' | 'video' }
+type PersistedShelfItem = {
+  submissionId: string
+  versionId: string
+  fileUrl: string
+  savedAt: string
+  status: 'saving' | 'saved' | 'error'
+  error?: string
+}
+
+export type ShelfItem = ({
+  kind: 'pdf-file'; id: string; file: File
+} | {
+  kind: 'image-file'; id: string; file: File
+} | {
+  kind: 'video-file'; id: string; file: File; audioBlob: Blob | null
+} | {
+  kind: 'url'; id: string; url: string; provider: 'youtube' | 'loom' | 'direct'; resolvedTitle?: string
+} | {
+  kind: 'drive'
+  id: string
+  url: string
+  status: 'importing' | 'ready' | 'error'
+  name?: string
+  fileUrl?: string
+  contentType?: 'pdf' | 'image'
+  sizeBytes?: number
+  error?: string
+} | {
+  kind: 'example'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'image' | 'video'
+} | {
+  kind: 'saved'; id: string; name: string; fileUrl: string; contentType: 'pdf' | 'image' | 'video'; submissionId: string; versionId: string
+}) & { persisted?: PersistedShelfItem }
 
 type ExtractionState =
   | { phase: 'idle' }
@@ -71,6 +86,9 @@ export function getShelfItemName(item: ShelfItem): string {
     return sanitizeTeamName(item.name || 'Google Drive file')
   }
   if (item.kind === 'example') {
+    return item.name
+  }
+  if (item.kind === 'saved') {
     return item.name
   }
   // url kind
@@ -215,8 +233,10 @@ function ShelfItemCard({
       )
     label = item.name
     sub = item.fileUrl
-    badgeLabel = item.contentType === 'image' ? 'Image example' : 'Example'
-    badgeClass = 'bg-amber-50 text-amber-700'
+    badgeLabel = item.kind === 'saved'
+      ? 'Saved'
+      : item.contentType === 'image' ? 'Image example' : 'Example'
+    badgeClass = item.kind === 'saved' ? 'bg-[#e2f6d5] text-[#163300]' : 'bg-amber-50 text-amber-700'
   }
 
   return (
@@ -257,6 +277,15 @@ function ShelfItemCard({
           <p className="mt-0.5 text-xs font-semibold text-red-500">
             Audio extraction failed — visual-only
           </p>
+        )}
+        {item.persisted?.status === 'saving' && (
+          <p className="mt-0.5 text-xs font-black text-[#6b6f69]">Saving so you can come back to it…</p>
+        )}
+        {item.persisted?.status === 'saved' && (
+          <p className="mt-0.5 text-xs font-black text-[#163300]">Saved · safe to leave this page</p>
+        )}
+        {item.persisted?.status === 'error' && (
+          <p className="mt-0.5 text-xs font-black text-red-700">{item.persisted.error || 'Could not save this item.'}</p>
         )}
       </div>
 
