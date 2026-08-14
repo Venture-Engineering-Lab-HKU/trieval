@@ -124,6 +124,7 @@ export type StandardEvaluationRun = {
   execution_engine: ExecutionEngine;
   selected_dimension_ids: string[];
   selected_judge_ids: string[];
+  reviewer_count?: number;
   repetitions: number;
   evaluation_mode: EvaluationMode;
   requested_output_fields: OutputField[];

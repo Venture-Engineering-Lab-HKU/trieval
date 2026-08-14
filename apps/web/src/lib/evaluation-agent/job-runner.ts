@@ -447,6 +447,7 @@ export async function startEvaluationJob(input: {
         ? input.payload.requestedJudgeIds
         : standardJudgeIds
       : profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
+    const configuredReviewerCount = input.payload.standardRun?.reviewer_count || 3
     const judges = await withOpikSpan({
       name: 'evaluation.start.select_reviewers',
       type: 'tool',
@@ -471,7 +472,7 @@ export async function startEvaluationJob(input: {
       requestedJudgeIds,
       candidateJudgeIds: profileRuntime?.candidateJudgeIds,
       avoidPreviousJudges: input.payload.avoidPreviousJudges,
-      count: Math.max(1, requestedJudgeIds.length || standardJudgeIds.length || 3),
+      count: Math.max(1, requestedJudgeIds.length || standardJudgeIds.length || configuredReviewerCount),
     }))
     const jobId = await createEvaluationJob({
       db: input.db,
@@ -552,6 +553,7 @@ export async function buildEvaluationPreview(input: {
   const requestedJudgeIds = input.payload.standardRun?.selected_judge_ids?.length
     ? input.payload.standardRun.selected_judge_ids
     : input.payload.requestedJudgeIds
+  const reviewerCount = input.payload.standardRun?.reviewer_count || 3
   const judges = requestedJudgeIds.length > 0
     ? await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, requestedJudgeIds)
     : await selectReviewers({
@@ -560,7 +562,7 @@ export async function buildEvaluationPreview(input: {
       cohortId: deck.cohort_id ?? null,
       mode: 'random',
       requestedJudgeIds: [],
-      count: 3,
+      count: reviewerCount,
     })
   const deckRead = buildControlledMaterialDeckRead(deck, artifact)
   const evidence = buildSanitizedEvidencePackage({

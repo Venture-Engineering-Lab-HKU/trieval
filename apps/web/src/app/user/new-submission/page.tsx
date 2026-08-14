@@ -185,6 +185,13 @@ export default function UserNewSubmissionPage() {
     () => standardProfiles.find((profile) => profile.profile_id === selectedProfile.profile_id) || null,
     [selectedProfile.profile_id, standardProfiles]
   )
+  const branchPreviewItems = useMemo(() => branchIds.map((versionId, index) => {
+    const item = shelfItems.find((shelfItem) => shelfItem.persisted?.versionId === versionId) || shelfItems[index]
+    return {
+      versionId,
+      label: item ? getShelfItemName(item) : `Submission ${index + 1}`,
+    }
+  }), [branchIds, shelfItems])
   const hasImageOnlyMaterial = useMemo(() => shelfItems.some((item) => (
     item.kind === 'image-file' ||
     (item.kind === 'drive' && item.contentType === 'image') ||
@@ -713,6 +720,7 @@ export default function UserNewSubmissionPage() {
       execution_engine: executionEngine,
       selected_dimension_ids: selectedDimensionIds,
       selected_judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
+      reviewer_count: setupExperience === 'quick' ? 1 : 3,
       repetitions,
       evaluation_mode: evaluationMode,
       requested_output_fields: requestedOutputFields,
@@ -1130,14 +1138,14 @@ export default function UserNewSubmissionPage() {
                 {setupExperience === 'quick' ? (
                   <SubmissionFormSection
                     title="Ready to review"
-                    description="Trieval will choose the standard rubric, all available dimensions, an automatic Codex panel, and controlled text + page images. Nothing else needs to be configured."
+                    description="Trieval will use the standard rubric, all available dimensions, one canonical Codex evaluator, and controlled text + page images. Nothing else needs to be configured."
                   >
                     <div className="grid gap-3 sm:grid-cols-2">
                       {[
                         ['Rubric', selectedProfile.name],
                         ['Review style', 'Fast, concise evaluation'],
                         ['Input', 'Text + page images'],
-                        ['Runs', '1 evaluation · automatic panel'],
+                        ['Runs', '1 evaluation · one evaluator'],
                       ].map(([label, value]) => (
                         <div key={label} className="rounded-[18px] bg-[#f2fde8] p-4">
                           <div className="text-xs font-black uppercase tracking-wide text-[#6b6f69]">{label}</div>
@@ -1145,8 +1153,16 @@ export default function UserNewSubmissionPage() {
                         </div>
                       ))}
                     </div>
-                    {branchIds[0] ? (
-                      <ControlledUsageEstimate versionId={branchIds[0]} requestBody={evaluationRequestBody()} />
+                    {branchPreviewItems.length > 0 ? (
+                      <div className="space-y-3">
+                        {branchPreviewItems.map((item) => (
+                          <div key={item.versionId} className="space-y-3">
+                            <div className="text-sm font-black text-[#163300]">{item.label}</div>
+                            <ControlledUsageEstimate versionId={item.versionId} requestBody={evaluationRequestBody()} />
+                            <ControlledInputPreview versionId={item.versionId} requestBody={evaluationRequestBody()} />
+                          </div>
+                        ))}
+                      </div>
                     ) : null}
                     <EvaluationRubricPreview profile={selectedStandardProfile} />
                   </SubmissionFormSection>
@@ -1410,24 +1426,35 @@ export default function UserNewSubmissionPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
-                  {branchIds[0] ? <ControlledInputPreview versionId={branchIds[0]} requestBody={evaluationRequestBody()} /> : null}
-                  <Button
-                    type="button"
-                    onClick={handleStartEvaluation}
-                    disabled={starting || selectedDimensionIds.length === 0 || (judgeSelection === 'manual' && selectedJudgeIds.length === 0)}
-                    className="h-14 px-8 text-base"
-                  >
-                    {starting ? 'Starting...' : 'Start evaluation'}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={goToSubmission}
-                    className="h-14 px-8 text-base"
-                  >
-                    Skip for now
-                  </Button>
+                <div className="space-y-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
+                  {branchPreviewItems.length > 0 ? (
+                    <div className="grid gap-3 lg:grid-cols-2">
+                      {branchPreviewItems.map((item) => (
+                        <div key={item.versionId} className="flex flex-wrap items-center gap-3 rounded-[18px] bg-[#fbfcf8] p-3">
+                          <div className="min-w-0 flex-1 text-sm font-black text-[#163300]">{item.label}</div>
+                          <ControlledInputPreview versionId={item.versionId} requestBody={evaluationRequestBody()} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  <div className="flex flex-wrap gap-4">
+                    <Button
+                      type="button"
+                      onClick={handleStartEvaluation}
+                      disabled={starting || selectedDimensionIds.length === 0 || (judgeSelection === 'manual' && selectedJudgeIds.length === 0)}
+                      className="h-14 px-8 text-base"
+                    >
+                      {starting ? 'Starting...' : 'Start evaluation'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={goToSubmission}
+                      className="h-14 px-8 text-base"
+                    >
+                      Skip for now
+                    </Button>
+                  </div>
                 </div>
               </div>
         </SubmissionWizardSurface>

@@ -112,27 +112,36 @@ async function admitCodexReviewerJob(input: {
     output_schema_sha256: hashJson(input.schema),
     reasoning_effort: 'medium',
   }
-  const { data, error } = await input.db.rpc('admit_provider_job', {
-    p_user_id: input.userId,
-    p_provider: 'codex',
-    p_connection_id: input.connectionId,
-    p_evaluation_job_id: input.jobId,
-    p_model: input.model,
-    p_estimated_tokens: Math.max(2500, Math.ceil(input.prompt.length / 3)),
-    p_idempotency_key: `evaluation:${input.jobId}:codex:${input.index}:${input.judge.judge_id}`,
-    p_input_reference: inputReference,
-    p_metadata: {
-      pipeline: 'controlled_codex_reviewer',
-      judge_id: input.judge.judge_id,
-      representation_id: input.artifact.representation_id,
-    },
-  })
-  if (error) throw new Error(`Could not queue Codex reviewer: ${error.message}`)
-  const admission = (Array.isArray(data) ? data[0] : data) as { provider_job_id?: string; job_status?: string; error_code?: string } | null
-  if (!admission?.provider_job_id || admission.job_status !== 'queued') {
+  const deadline = Date.now() + 30 * 60 * 1000
+  for (;;) {
+    const { data, error } = await input.db.rpc('admit_provider_job', {
+      p_user_id: input.userId,
+      p_provider: 'codex',
+      p_connection_id: input.connectionId,
+      p_evaluation_job_id: input.jobId,
+      p_model: input.model,
+      p_estimated_tokens: Math.max(2500, Math.ceil(input.prompt.length / 3)),
+      p_idempotency_key: `evaluation:${input.jobId}:codex:${input.index}:${input.judge.judge_id}`,
+      p_input_reference: inputReference,
+      p_metadata: {
+        pipeline: 'controlled_codex_reviewer',
+        judge_id: input.judge.judge_id,
+        representation_id: input.artifact.representation_id,
+      },
+    })
+    if (error) throw new Error(`Could not queue Codex reviewer: ${error.message}`)
+    const admission = (Array.isArray(data) ? data[0] : data) as { provider_job_id?: string; job_status?: string; error_code?: string } | null
+    if (admission?.provider_job_id && admission.job_status === 'queued') return admission.provider_job_id
+
+    // The control plane deliberately rejects rather than queues over-limit
+    // admissions. Wait here so multiple uploaded decks can share the worker
+    // without one failing simply because another deck is currently running.
+    if (admission?.error_code === 'CONCURRENCY_LIMIT' && Date.now() < deadline) {
+      await sleep(1500)
+      continue
+    }
     throw new Error(admission?.error_code || 'Codex reviewer job was rejected by the provider control plane.')
   }
-  return admission.provider_job_id
 }
 
 async function waitForCodexJob(db: SupabaseClient, providerJobId: string): Promise<{ text: string; model: string | null; usage: unknown }> {

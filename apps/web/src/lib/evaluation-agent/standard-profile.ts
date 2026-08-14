@@ -208,6 +208,7 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
     execution_engine: executionEngine,
     selected_dimension_ids: stringArray(input.selected_dimension_ids),
     selected_judge_ids: stringArray(input.selected_judge_ids),
+    reviewer_count: positiveInteger(input.reviewer_count, 3, 20),
     repetitions: positiveInteger(input.repetitions, 1, 20),
     evaluation_mode: evaluationMode,
     requested_output_fields: stringArray(input.requested_output_fields).length > 0
