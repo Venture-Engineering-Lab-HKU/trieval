@@ -31,6 +31,41 @@ type ControlledPreview = {
   note?: string
 }
 
+export function EstimatedUsageSection({ estimate, loading = false, error = null }: {
+  estimate?: EvaluationUsageEstimate | null
+  loading?: boolean
+  error?: string | null
+}) {
+  return (
+    <section className="rounded-[22px] border border-[#b7d99e] bg-[#f2fde8] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-black uppercase tracking-wide text-[#163300]">Estimated usage</h3>
+          <p className="mt-1 text-xs font-semibold text-[#454745]">Preflight estimate; recorded provider usage is authoritative.</p>
+        </div>
+        {loading ? (
+          <div className="text-sm font-black text-[#6b6f69]">Calculating…</div>
+        ) : estimate ? (
+          <div className="text-right">
+            <div className="text-lg font-black text-[#163300]">{estimate.total_tokens.toLocaleString()} tokens</div>
+            <div className="max-w-[280px] text-xs font-black text-[#454745]">{estimate.cost_label}</div>
+          </div>
+        ) : null}
+      </div>
+      {estimate ? (
+        <div className="mt-3 grid gap-2 text-xs font-bold text-[#454745] sm:grid-cols-4">
+          <span>Text: {estimate.input_text_tokens.toLocaleString()}</span>
+          <span>Images: {estimate.image_tokens.toLocaleString()}</span>
+          <span>Output: {estimate.output_tokens.toLocaleString()}</span>
+          <span>{estimate.judge_count} judge{estimate.judge_count === 1 ? '' : 's'} × {estimate.repetitions} run{estimate.repetitions === 1 ? '' : 's'}</span>
+        </div>
+      ) : error ? (
+        <p className="mt-3 text-xs font-bold text-[#8a1f1f]">{error}</p>
+      ) : null}
+    </section>
+  )
+}
+
 function Panel({ preview, title, onClose }: { preview: ControlledPreview; title: string; onClose: () => void }) {
   const [showText, setShowText] = useState(true)
   return (
@@ -56,26 +91,6 @@ function Panel({ preview, title, onClose }: { preview: ControlledPreview; title:
             <X className="size-4" />
           </Button>
         </div>
-        {preview.estimate ? (
-          <section className="border-b border-[rgba(14,15,12,0.12)] bg-[#f2fde8] px-5 py-4 sm:px-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="text-sm font-black uppercase tracking-wide text-[#163300]">Estimated usage</h3>
-                <p className="mt-1 text-xs font-semibold text-[#454745]">Preflight estimate; recorded provider usage is authoritative.</p>
-              </div>
-              <div className="text-right">
-                <div className="text-lg font-black text-[#163300]">{preview.estimate.total_tokens.toLocaleString()} tokens</div>
-                <div className="text-xs font-black text-[#454745]">{preview.estimate.cost_label}</div>
-              </div>
-            </div>
-            <div className="mt-3 grid gap-2 text-xs font-bold text-[#454745] sm:grid-cols-4">
-              <span>Text: {preview.estimate.input_text_tokens.toLocaleString()}</span>
-              <span>Images: {preview.estimate.image_tokens.toLocaleString()}</span>
-              <span>Output: {preview.estimate.output_tokens.toLocaleString()}</span>
-              <span>{preview.estimate.judge_count} judge{preview.estimate.judge_count === 1 ? '' : 's'} × {preview.estimate.repetitions} run{preview.estimate.repetitions === 1 ? '' : 's'}</span>
-            </div>
-          </section>
-        ) : null}
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-7">
           {preview.prompts?.length ? (
             <section>
@@ -133,6 +148,44 @@ function Panel({ preview, title, onClose }: { preview: ControlledPreview; title:
       </div>
     </div>
   )
+}
+
+export function ControlledUsageEstimate({ versionId, requestBody }: { versionId: string; requestBody: Record<string, unknown> }) {
+  const [estimate, setEstimate] = useState<EvaluationUsageEstimate | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const requestKey = JSON.stringify(requestBody)
+
+  useEffect(() => {
+    let cancelled = false
+    setLoading(true)
+    setError(null)
+    const timer = window.setTimeout(() => {
+      authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: requestKey,
+      })
+        .then(async (response) => {
+          const payload = await response.json().catch(() => ({}))
+          if (!response.ok) throw new Error(payload.error || 'Could not calculate estimate')
+          if (!cancelled) setEstimate(payload.preview?.estimate || null)
+        })
+        .catch((cause) => {
+          if (!cancelled) setError(cause instanceof Error ? cause.message : 'Could not calculate estimate')
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false)
+        })
+    }, 350)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [requestKey, versionId])
+
+  return <EstimatedUsageSection estimate={estimate} loading={loading} error={error} />
 }
 
 export function ControlledInputPreview({ versionId, requestBody }: { versionId: string; requestBody: Record<string, unknown> }) {

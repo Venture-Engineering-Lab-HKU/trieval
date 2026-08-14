@@ -23,7 +23,7 @@ import {
   SubmissionWizardSurface,
 } from '@/components/submissions/submission-wizard'
 import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/submissions/pitch-input-shelf'
-import { ControlledInputPreview } from '@/components/evaluation/controlled-input-panel'
+import { ControlledInputPreview, ControlledUsageEstimate } from '@/components/evaluation/controlled-input-panel'
 import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
 
 type JudgeOption = {
@@ -1144,9 +1144,9 @@ export default function UserNewSubmissionPage() {
                         </div>
                       ))}
                     </div>
-                    <p className="mt-4 text-sm font-semibold leading-6 text-[#454745]">
-                      Use <span className="font-black text-[#163300]">Preview AI input</span> below to inspect the exact extracted text, page images, prompt, schema, and estimated usage before starting.
-                    </p>
+                    {branchIds[0] ? (
+                      <ControlledUsageEstimate versionId={branchIds[0]} requestBody={evaluationRequestBody()} />
+                    ) : null}
                   </SubmissionFormSection>
                 ) : null}
 
