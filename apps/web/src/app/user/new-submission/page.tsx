@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { AlertTriangle, CheckCircle2, RotateCcw } from 'lucide-react'
+import { AlertTriangle, Check, CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/components/layout/auth-provider'
@@ -63,6 +63,34 @@ type Phase = 'form' | 'setup' | 'progress'
 type EvaluationDepth = 'fast' | 'detailed'
 type SetupExperience = 'quick' | 'advanced'
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
+
+const REQUESTED_OUTPUT_OPTIONS = [
+  {
+    value: 'score',
+    label: 'Score',
+    description: 'A score for every selected rubric dimension. Always included.',
+  },
+  {
+    value: 'reasoning',
+    label: 'Reasoning',
+    description: 'A concise explanation for each dimension score.',
+  },
+  {
+    value: 'evidence',
+    label: 'Evidence',
+    description: 'Specific strengths and concerns found in the submission.',
+  },
+  {
+    value: 'recommendations',
+    label: 'Recommendations',
+    description: 'Practical actions for improving the submission.',
+  },
+  {
+    value: 'risks',
+    label: 'Risks',
+    description: 'Configured rejection reasons that apply to the submission.',
+  },
+] as const
 
 type TeamContext = {
   team_id: string
@@ -301,11 +329,12 @@ export default function UserNewSubmissionPage() {
   useEffect(() => {
     if (!selectedStandardProfile) return
     setSelectedDimensionIds(selectedStandardProfile.dimensions.map((dimension) => dimension.dimension_id))
-    setRequestedOutputFields(
-      selectedStandardProfile.default_output_fields.length
+    setRequestedOutputFields(Array.from(new Set([
+      'score',
+      ...(selectedStandardProfile.default_output_fields.length
         ? selectedStandardProfile.default_output_fields
-        : ['score']
-    )
+        : []),
+    ])))
     setEvaluationMode('efficient')
     setEvaluationDepth('fast')
     setRepetitions(1)
@@ -1157,6 +1186,56 @@ export default function UserNewSubmissionPage() {
                   </SubmissionFormSection>
                 ) : null}
 
+                <SubmissionFormSection
+                  title="What should the evaluator return?"
+                  description="Scores are always included. Select any additional feedback you want in the report; selecting more fields uses more tokens."
+                >
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {REQUESTED_OUTPUT_OPTIONS.map((option) => {
+                      const selected = requestedOutputFields.includes(option.value)
+                      const locked = option.value === 'score'
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          onClick={() => {
+                            if (locked) return
+                            setRequestedOutputFields((current) => selected
+                              ? current.filter((item) => item !== option.value)
+                              : [...current, option.value])
+                          }}
+                          aria-pressed={selected}
+                          className={`rounded-[20px] border p-4 text-left transition ${selected
+                            ? 'border-[#79ad68] bg-[#e2f6d5] text-[#163300]'
+                            : 'border-[rgba(14,15,12,0.12)] bg-white text-[#454745] hover:border-[#9bc58b]'} ${locked ? 'cursor-default' : ''}`}
+                        >
+                          <div className="flex items-start gap-3">
+                            <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${selected
+                              ? 'border-[#163300] bg-[#163300] text-white'
+                              : 'border-[#9ba29a] bg-white'}`}>
+                              {selected ? <Check className="size-3.5" strokeWidth={3} /> : null}
+                            </span>
+                            <span>
+                              <span className="block text-sm font-black">{option.label}{locked ? ' · required' : ''}</span>
+                              <span className="mt-1 block text-xs font-semibold leading-5 text-[#6b6f69]">{option.description}</span>
+                            </span>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <div className="mt-3 rounded-[16px] bg-[#f2fde8] px-4 py-3 text-xs font-bold text-[#454745]">
+                    Selected: {REQUESTED_OUTPUT_OPTIONS.filter((option) => requestedOutputFields.includes(option.value)).map((option) => option.label).join(', ')}
+                  </div>
+                  <Textarea
+                    value={customOutputInstruction}
+                    onChange={(event) => setCustomOutputInstruction(event.target.value)}
+                    placeholder="Optional instruction for the selected feedback fields."
+                    rows={3}
+                    className="mt-3 rounded-[18px] px-4 py-3 text-sm font-semibold"
+                  />
+                </SubmissionFormSection>
+
                 <div className={setupExperience === 'advanced' ? 'space-y-8' : 'hidden'}>
                 {selectedTeamId === 'independent' ? (
                   <>
@@ -1364,37 +1443,6 @@ export default function UserNewSubmissionPage() {
                         description: 'Same scores with fuller judge reasoning and recommendations.',
                       },
                     ]}
-                  />
-                </SubmissionFormSection>
-
-                <SubmissionFormSection
-                  title="Requested output"
-                  description="Choose the fields the desktop experiment requests from the judges. Scores remain required."
-                >
-                  <div className="flex flex-wrap gap-2">
-                    {['score', 'reasoning', 'evidence', 'recommendations', 'risks'].map((field) => {
-                      const selected = requestedOutputFields.includes(field)
-                      return (
-                        <button
-                          key={field}
-                          type="button"
-                          onClick={() => {
-                            if (field === 'score') return
-                            setRequestedOutputFields((current) => selected ? current.filter((item) => item !== field) : [...current, field])
-                          }}
-                          className={`rounded-full px-4 py-2 text-sm font-black ${selected ? 'bg-[#0e0f0c] text-white' : 'bg-[#eef3e9] text-[#454745]'}`}
-                        >
-                          {field}
-                        </button>
-                      )
-                    })}
-                  </div>
-                  <Textarea
-                    value={customOutputInstruction}
-                    onChange={(event) => setCustomOutputInstruction(event.target.value)}
-                    placeholder="Optional output instruction for this run."
-                    rows={3}
-                    className="mt-3 rounded-[18px] px-4 py-3 text-sm font-semibold"
                   />
                 </SubmissionFormSection>
 

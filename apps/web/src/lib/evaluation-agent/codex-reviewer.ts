@@ -248,6 +248,7 @@ export async function runCodexProductionReviewerPanel(input: {
         raw: parsed,
         model: completed.model || connection.default_model || 'codex-default',
         evaluationDepth: input.evaluationDepth,
+        requestedOutputFields: input.requestedOutputFields,
       }))
     }
   }

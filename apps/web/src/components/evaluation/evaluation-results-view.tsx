@@ -84,6 +84,44 @@ function arrayText(value?: string[] | null) {
   return Array.isArray(value) ? value.filter(Boolean) : []
 }
 
+function objectRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
+}
+
+function textArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+    : []
+}
+
+function textRecord(value: unknown): Record<string, string> {
+  const record = objectRecord(value)
+  return Object.fromEntries(Object.entries(record).filter(([, item]) => typeof item === 'string' && item.trim().length > 0)) as Record<string, string>
+}
+
+function reviewerResponse(report: EvaluationResultsReport): Record<string, unknown> {
+  const raw = objectRecord(report.raw_response)
+  const nested = objectRecord(raw.response)
+  return Object.keys(nested).length > 0 ? nested : raw
+}
+
+function meaningfulNarrative(value: unknown): boolean {
+  return typeof value === 'string'
+    && value.trim().length > 0
+    && !value.toLowerCase().includes('no criterion-specific reasoning returned')
+}
+
+function reportHasNarrative(report: EvaluationResultsReport): boolean {
+  if (Array.isArray(report.visual_evidence) && report.visual_evidence.length > 0) return true
+  const response = reviewerResponse(report)
+  const reasoning = textRecord(response.criterion_reasoning)
+  return Object.values(reasoning).some(meaningfulNarrative)
+    || textArray(response.pros).length > 0
+    || textArray(response.cons).length > 0
+    || textArray(response.recommendations).length > 0
+    || meaningfulNarrative(response.comments)
+}
+
 function uniqueText(values: Array<string | null | undefined>, limit = 4) {
   const seen = new Set<string>()
   const output: string[] = []
@@ -224,18 +262,22 @@ function reportRubrics(report: EvaluationResultsReport): RubricView[] {
     }))
   }
 
+  const response = reviewerResponse(report)
+  const criterionReasoning = Object.fromEntries(
+    Object.entries(textRecord(response.criterion_reasoning)).filter(([, value]) => meaningfulNarrative(value)),
+  )
   return sortRubrics(Object.entries(report.criterion_scores || {}).map(([id, score]) => ({
     id,
     name: humanizeKey(id),
     score,
     recommendation: null,
-    takeaway: 'Criterion score returned without a rubric narrative.',
+    takeaway: criterionReasoning[id] || '',
     strengths: [],
     concerns: [],
     actions: [],
     visualGrounding: null,
     criterionScores: { [id]: score },
-    criterionReasoning: {},
+    criterionReasoning,
     slideReferences: [],
   })))
 }
@@ -291,6 +333,7 @@ function rubricActionItems(rubric: RubricView) {
 }
 
 function reportStrengthItems(report: EvaluationResultsReport) {
+  if (!reportHasNarrative(report)) return []
   const explicit = splitText(report.feedback_pros)
   if (explicit.length) return explicit
 
@@ -308,6 +351,7 @@ function reportStrengthItems(report: EvaluationResultsReport) {
 }
 
 function reportConcernItems(report: EvaluationResultsReport) {
+  if (!reportHasNarrative(report)) return []
   const explicit = splitText(report.feedback_cons)
   if (explicit.length) return explicit
 
@@ -322,6 +366,7 @@ function reportConcernItems(report: EvaluationResultsReport) {
 }
 
 function reportActionItems(report: EvaluationResultsReport) {
+  if (!reportHasNarrative(report)) return []
   const explicit = splitText(report.feedback_recommendations)
   if (explicit.length) return explicit
 
@@ -621,9 +666,11 @@ function RubricCard({
         </div>
         <ScoreRing score={rubric.score} size="size-16" />
       </div>
-      <p className={cn('mt-3 line-clamp-3 text-xs font-semibold leading-5 sm:text-sm xl:mt-4 xl:leading-6', selected ? 'text-white/65' : 'text-[#454745]')}>
-        {compactText(rubric.takeaway, 150)}
-      </p>
+      {rubric.takeaway ? (
+        <p className={cn('mt-3 line-clamp-3 text-xs font-semibold leading-5 sm:text-sm xl:mt-4 xl:leading-6', selected ? 'text-white/65' : 'text-[#454745]')}>
+          {compactText(rubric.takeaway, 150)}
+        </p>
+      ) : null}
     </button>
   )
 }
@@ -633,13 +680,16 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
   const strengths = rubricStrengthItems(rubric)
   const concerns = rubricConcernItems(rubric)
   const actions = rubricActionItems(rubric)
+  const hasCriterionNarrative = Boolean(rubric.takeaway || rubric.visualGrounding || strengths.length || concerns.length || actions.length || Object.keys(rubric.criterionReasoning).length)
 
   return (
     <div className="mt-3 min-w-0 overflow-hidden rounded-[20px] bg-[#fbfcf8] p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:mt-4 sm:rounded-[26px] sm:p-4 xl:rounded-[30px]">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-black leading-tight sm:text-2xl xl:text-3xl xl:leading-[0.9]">{rubric.name}</h2>
-          <p className="mt-2 break-words text-sm font-semibold leading-6 text-[#0e0f0c] sm:mt-3 sm:font-black sm:leading-7">{rubric.takeaway}</p>
+          {rubric.takeaway ? (
+            <p className="mt-2 break-words text-sm font-semibold leading-6 text-[#0e0f0c] sm:mt-3 sm:font-black sm:leading-7">{rubric.takeaway}</p>
+          ) : null}
           {rubric.visualGrounding ? (
             <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{rubric.visualGrounding}</p>
           ) : null}
@@ -647,17 +697,23 @@ function RubricDetail({ rubric }: { rubric: RubricView }) {
         <ScoreRing score={rubric.score} size="size-24" />
       </div>
 
-      <div className="-mx-1 mt-4 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
-        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-          <TextList title="Strengths" items={strengths} empty="No strength returned." titleClassName="text-[#163300]" />
+      {hasCriterionNarrative ? (
+        <div className="-mx-1 mt-4 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+          <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+            <TextList title="Strengths" items={strengths} empty="No strength returned." titleClassName="text-[#163300]" />
+          </div>
+          <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+            <TextList title="Concerns" items={concerns} empty="No concern returned." titleClassName="text-[#5f4200]" />
+          </div>
+          <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+            <TextList title="Actions" items={actions} empty="No action returned." action />
+          </div>
         </div>
-        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-          <TextList title="Concerns" items={concerns} empty="No concern returned." titleClassName="text-[#5f4200]" />
+      ) : (
+        <div className="mt-4 rounded-[20px] bg-[#f2fde8] p-4 text-sm font-semibold leading-6 text-[#454745]">
+          This run requested scores only, so written feedback was not generated. Select Reasoning, Evidence, or Recommendations before the next run to receive it here.
         </div>
-        <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-          <TextList title="Actions" items={actions} empty="No action returned." action />
-        </div>
-      </div>
+      )}
 
       <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="rounded-[24px] bg-white p-4 shadow-[rgba(14,15,12,0.12)_0_0_0_1px]">
@@ -946,21 +1002,25 @@ export function EvaluationResultsView({
             <div className="mt-3 rounded-[18px] bg-[#fbfcf8] p-3.5 shadow-[rgba(14,15,12,0.12)_0_0_0_1px] sm:mt-4 sm:rounded-[24px] sm:p-4 xl:rounded-[30px]">
               <div className="text-xs font-black uppercase text-[#454745]">Judge comment</div>
               <p className="mt-2 max-w-[1180px] break-words text-sm font-semibold leading-6 text-[#0e0f0c] sm:text-base sm:font-black sm:leading-7">
-                {selectedReport.comments || selectedReport.feedback_cons || selectedReport.feedback_pros || 'No comment returned.'}
+                {reportHasNarrative(selectedReport)
+                  ? selectedReport.comments || selectedReport.feedback_cons || selectedReport.feedback_pros || 'No comment returned.'
+                  : 'No written feedback was requested for this run.'}
               </p>
             </div>
 
-            <div className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-4 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
-              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-                <TextList title="Strengths" items={reportStrengthItems(selectedReport).slice(0, 2)} titleClassName="text-[#163300]" />
+            {reportHasNarrative(selectedReport) ? (
+              <div className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-4 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+                <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+                  <TextList title="Strengths" items={reportStrengthItems(selectedReport).slice(0, 2)} titleClassName="text-[#163300]" />
+                </div>
+                <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+                  <TextList title="Concerns" items={reportConcernItems(selectedReport).slice(0, 2)} titleClassName="text-[#5f4200]" />
+                </div>
+                <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
+                  <TextList title="Actions" items={reportActionItems(selectedReport).slice(0, 2)} action />
+                </div>
               </div>
-              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-                <TextList title="Concerns" items={reportConcernItems(selectedReport).slice(0, 2)} titleClassName="text-[#5f4200]" />
-              </div>
-              <div className="min-w-[82%] snap-start rounded-[18px] bg-white p-3.5 shadow-[rgba(14,15,12,0.10)_0_0_0_1px] sm:min-w-[48%] lg:min-w-0 lg:rounded-[24px] lg:p-4">
-                <TextList title="Actions" items={reportActionItems(selectedReport).slice(0, 2)} action />
-              </div>
-            </div>
+            ) : null}
           </>
         ) : null}
       </section>

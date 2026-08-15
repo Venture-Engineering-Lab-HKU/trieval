@@ -201,6 +201,7 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
     const parsed = Number(candidate)
     return Number.isFinite(parsed) ? Math.min(max, Math.max(1, Math.round(parsed))) : fallback
   }
+  const requestedOutputFields = stringArray(input.requested_output_fields)
 
   return {
     protocol_kind: 'standard',
@@ -211,9 +212,7 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
     reviewer_count: positiveInteger(input.reviewer_count, 3, 20),
     repetitions: positiveInteger(input.repetitions, 1, 20),
     evaluation_mode: evaluationMode,
-    requested_output_fields: stringArray(input.requested_output_fields).length > 0
-      ? stringArray(input.requested_output_fields)
-      : ['score'],
+    requested_output_fields: Array.from(new Set(['score', ...requestedOutputFields])),
     custom_output_instruction: typeof input.custom_output_instruction === 'string'
       ? input.custom_output_instruction.trim() || null
       : null,

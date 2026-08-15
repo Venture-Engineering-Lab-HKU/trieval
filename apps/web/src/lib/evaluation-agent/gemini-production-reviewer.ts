@@ -590,11 +590,12 @@ ${outputShape}
 }`
 }
 
-function missingReviewerFields(raw: unknown, metrics: EvaluationMetric[]): string[] {
+function missingReviewerFields(raw: unknown, metrics: EvaluationMetric[], requestedOutputFields: string[] = ['score']): string[] {
   const missing: string[] = []
   const parsed = raw && typeof raw === 'object' ? raw as GeminiReviewerResponse : {}
   const scores = parsed.scores && typeof parsed.scores === 'object' ? parsed.scores : null
   const reasoning = parsed.criterion_reasoning && typeof parsed.criterion_reasoning === 'object' ? parsed.criterion_reasoning : null
+  const requested = new Set(['score', ...requestedOutputFields])
 
   if (!scores) {
     missing.push('scores')
@@ -604,21 +605,27 @@ function missingReviewerFields(raw: unknown, metrics: EvaluationMetric[]): strin
     })
   }
 
-  if (!reasoning) {
-    missing.push('criterion_reasoning')
-  } else {
-    metrics.forEach((metric) => {
-      if (typeof reasoning[metric.id] !== 'string' || !String(reasoning[metric.id]).trim()) {
-        missing.push(`criterion_reasoning.${metric.id}`)
-      }
-    })
+  if (requested.has('reasoning')) {
+    if (!reasoning) {
+      missing.push('criterion_reasoning')
+    } else {
+      metrics.forEach((metric) => {
+        if (typeof reasoning[metric.id] !== 'string' || !String(reasoning[metric.id]).trim()) {
+          missing.push(`criterion_reasoning.${metric.id}`)
+        }
+      })
+    }
   }
 
-  if (typeof parsed.comments !== 'string' || !parsed.comments.trim()) missing.push('comments')
-  if (!Array.isArray(parsed.rejection_reasons)) missing.push('rejection_reasons')
-  if (!Array.isArray(parsed.pros)) missing.push('pros')
-  if (!Array.isArray(parsed.cons)) missing.push('cons')
-  if (!Array.isArray(parsed.recommendations)) missing.push('recommendations')
+  if (requested.has('reasoning') || requested.has('evidence') || requested.has('recommendations') || requested.has('risks')) {
+    if (typeof parsed.comments !== 'string' || !parsed.comments.trim()) missing.push('comments')
+  }
+  if (requested.has('risks') && !Array.isArray(parsed.rejection_reasons)) missing.push('rejection_reasons')
+  if (requested.has('evidence')) {
+    if (!Array.isArray(parsed.pros)) missing.push('pros')
+    if (!Array.isArray(parsed.cons)) missing.push('cons')
+  }
+  if (requested.has('recommendations') && !Array.isArray(parsed.recommendations)) missing.push('recommendations')
   if (typeof parsed.decision !== 'string' || !parsed.decision.trim()) missing.push('decision')
   if (typeof parsed.recommend_vote !== 'string' || !parsed.recommend_vote.trim()) missing.push('recommend_vote')
 
@@ -728,10 +735,11 @@ export function buildCodexReviewerResult(input: {
   raw: unknown
   model: string
   evaluationDepth: EvaluationDepth
+  requestedOutputFields?: string[]
 }) {
   return buildReviewerResult({
     ...input,
-    missingFields: missingReviewerFields(input.raw, input.settings.evaluation_metrics),
+    missingFields: missingReviewerFields(input.raw, input.settings.evaluation_metrics, input.requestedOutputFields),
     provider: 'codex',
     pipeline: 'production_codex_controlled_reviewer',
   })
@@ -764,7 +772,7 @@ async function runGeminiReviewer(input: {
       ? Math.max(4200, input.settings.evaluation_metrics.length * 700)
       : Math.max(2200, input.settings.evaluation_metrics.length * 360),
   })
-  let missing = missingReviewerFields(raw, input.settings.evaluation_metrics)
+  let missing = missingReviewerFields(raw, input.settings.evaluation_metrics, input.requestedOutputFields)
   if (missing.length > 0) {
     console.warn(`[evaluation-agent] production reviewer ${input.judge.judge_id}: retrying incomplete JSON shape (${missing.join(', ')})`)
     raw = await callGeminiJson({
@@ -782,7 +790,7 @@ async function runGeminiReviewer(input: {
         ? Math.max(4200, input.settings.evaluation_metrics.length * 700)
         : Math.max(2200, input.settings.evaluation_metrics.length * 360),
     })
-    missing = missingReviewerFields(raw, input.settings.evaluation_metrics)
+    missing = missingReviewerFields(raw, input.settings.evaluation_metrics, input.requestedOutputFields)
   }
 
   return buildReviewerResult({

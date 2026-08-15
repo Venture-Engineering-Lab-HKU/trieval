@@ -17,7 +17,13 @@ export type EvaluationUsageEstimate = {
 
 const CHARS_PER_TOKEN = 4
 const IMAGE_TOKENS_PER_PAGE = 1_500
-const OUTPUT_TOKENS_PER_JUDGE = 900
+const OUTPUT_TOKENS_BY_FIELD: Record<string, number> = {
+  score: 180,
+  reasoning: 300,
+  evidence: 220,
+  recommendations: 200,
+  risks: 120,
+}
 
 function ceilTokens(text: string): number {
   return Math.max(1, Math.ceil(text.length / CHARS_PER_TOKEN))
@@ -31,12 +37,18 @@ export function estimateEvaluationUsage(input: {
   repetitions: number
   provider?: string
   model?: string | null
+  requestedOutputFields?: string[]
 }): EvaluationUsageEstimate {
   const judgeCount = Math.max(1, input.prompts.length)
   const repetitions = Math.max(1, input.repetitions)
+  const requestedFields = Array.from(new Set(['score', ...(input.requestedOutputFields || [])]))
+  const outputTokensPerJudge = requestedFields.reduce(
+    (sum, field) => sum + (OUTPUT_TOKENS_BY_FIELD[field] || 0),
+    0,
+  )
   const inputTextTokens = input.prompts.reduce((sum, prompt) => sum + ceilTokens(prompt), 0) * repetitions
   const imageTokens = input.hasImages ? input.pageCount * IMAGE_TOKENS_PER_PAGE * judgeCount * repetitions : 0
-  const outputTokens = judgeCount * repetitions * OUTPUT_TOKENS_PER_JUDGE
+  const outputTokens = judgeCount * repetitions * outputTokensPerJudge
 
   return {
     estimate_version: 'v1',
@@ -55,7 +67,7 @@ export function estimateEvaluationUsage(input: {
     assumptions: [
       `Text uses an approximate ${CHARS_PER_TOKEN} characters per token conversion.`,
       `Images use an approximate ${IMAGE_TOKENS_PER_PAGE.toLocaleString()} tokens per page.`,
-      `Output is budgeted at ${OUTPUT_TOKENS_PER_JUDGE.toLocaleString()} tokens per judge and repetition.`,
+      `Output is budgeted at approximately ${outputTokensPerJudge.toLocaleString()} tokens per judge and repetition for: ${requestedFields.join(', ')}.`,
       'Actual provider usage recorded after the run is authoritative.',
     ],
   }

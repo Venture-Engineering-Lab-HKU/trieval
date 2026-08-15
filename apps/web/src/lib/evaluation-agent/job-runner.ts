@@ -602,6 +602,7 @@ export async function buildEvaluationPreview(input: {
       representation: artifact.representation_id,
       repetitions: input.payload.standardRun?.repetitions || 1,
       provider: 'codex',
+      requestedOutputFields: input.payload.standardRun?.requested_output_fields,
     }),
   }
 }
