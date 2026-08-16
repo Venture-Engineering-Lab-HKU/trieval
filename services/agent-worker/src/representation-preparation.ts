@@ -39,6 +39,28 @@ function cleanText(value: string): string {
   return value.replace(/\u0000/g, ' ').trim()
 }
 
+function resolveWorkerSourceUrl(fileUrl: string): string {
+  let parsed: URL
+  try {
+    parsed = new URL(fileUrl)
+  } catch {
+    return fileUrl
+  }
+
+  const isLoopback = parsed.hostname === 'localhost'
+    || parsed.hostname === '127.0.0.1'
+    || parsed.hostname === '[::1]'
+    || parsed.hostname === '::1'
+  if (!isLoopback) return fileUrl
+
+  if (!config.webBaseUrl) {
+    throw new Error('Source material uses a loopback URL, but TRIEVAL_WEB_BASE_URL is not configured on the worker')
+  }
+
+  const base = new URL(config.webBaseUrl)
+  return new URL(`${parsed.pathname}${parsed.search}`, base).toString()
+}
+
 async function upload(db: SupabaseClient, storagePath: string, bytes: Uint8Array, contentType: string) {
   const { error } = await db.storage.from(STORAGE_BUCKET).upload(storagePath, bytes, { contentType, upsert: false })
   if (error && !error.message.toLowerCase().includes('already exists')) {
@@ -119,7 +141,13 @@ export async function prepareRepresentationJob(db: SupabaseClient, preparationJo
     .single()
   if (deckError || !deck) throw new Error(deckError?.message || 'Deck not found')
 
-  const response = await fetch(deck.file_url)
+  const sourceUrl = resolveWorkerSourceUrl(deck.file_url)
+  let response: Response
+  try {
+    response = await fetch(sourceUrl)
+  } catch {
+    throw new Error(`Could not fetch source material from ${new URL(sourceUrl).origin}`)
+  }
   if (!response.ok) throw new Error(`Could not download source material: ${response.status}`)
   const sourceBytes = new Uint8Array(await response.arrayBuffer())
   const sourceSha = sha256(sourceBytes)

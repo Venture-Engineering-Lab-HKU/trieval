@@ -26,6 +26,7 @@ import { PitchInputShelf, getShelfItemName, type ShelfItem } from '@/components/
 import { ControlledInputPreviewGroup, ControlledUsageEstimateGroup } from '@/components/evaluation/controlled-input-panel'
 import { EvaluationRubricPreview } from '@/components/evaluation/evaluation-rubric-preview'
 import type { EvaluationMode as StandardEvaluationMode, EvaluationProfile as StandardEvaluationProfile, ExecutionEngine, DocumentRepresentation } from '@trieval/evaluation-contracts'
+import { EXECUTION_ENGINE_OPTIONS } from '@/lib/evaluation-agent/execution-engines'
 
 type JudgeOption = {
   reviewer_id: string
@@ -62,6 +63,7 @@ type EvaluationJobPayload = {
 type Phase = 'form' | 'setup' | 'progress'
 type EvaluationDepth = 'fast' | 'detailed'
 type SetupExperience = 'quick' | 'advanced'
+type ExecutionProviderOption = (typeof EXECUTION_ENGINE_OPTIONS)[number] & { configured: boolean }
 const SYSTEM_PROFILE_ID = 'venture-pitch-review'
 
 const REQUESTED_OUTPUT_OPTIONS = [
@@ -163,6 +165,7 @@ export default function UserNewSubmissionPage() {
   const [setupExperience, setSetupExperience] = useState<SetupExperience>('quick')
   const persistedByItemRef = useRef<Record<string, ShelfItem['persisted']>>({})
   const persistingItemIds = useRef(new Set<string>())
+  const removedShelfItemIdsRef = useRef(new Set<string>())
   const [submitting, setSubmitting] = useState(false)
   const [teamContexts, setTeamContexts] = useState<TeamContext[]>([])
   const [teamContextsLoading, setTeamContextsLoading] = useState(true)
@@ -181,7 +184,7 @@ export default function UserNewSubmissionPage() {
 
   // Setup state
   const [judges, setJudges] = useState<JudgeOption[]>([])
-  const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual'>('random')
+  const [judgeSelection, setJudgeSelection] = useState<'random' | 'manual' | 'none'>('random')
   const [selectedJudgeIds, setSelectedJudgeIds] = useState<string[]>([])
   const [evaluationDepth, setEvaluationDepth] = useState<EvaluationDepth>('fast')
   const [selectedDimensionIds, setSelectedDimensionIds] = useState<string[]>([])
@@ -192,6 +195,7 @@ export default function UserNewSubmissionPage() {
   const [concurrency, setConcurrency] = useState(1)
   const [documentRepresentation, setDocumentRepresentation] = useState<DocumentRepresentation>('hybrid_text_plus_images')
   const [executionEngine, setExecutionEngine] = useState<ExecutionEngine>('Codex')
+  const [executionProviders, setExecutionProviders] = useState<ExecutionProviderOption[]>([])
   const [evaluationNotes, setEvaluationNotes] = useState('')
   const [starting, setStarting] = useState(false)
 
@@ -256,6 +260,21 @@ export default function UserNewSubmissionPage() {
       })
       .catch(() => setJudges([]))
   }, [phase, selectedProfileId, selectedTeamId, userId])
+
+  useEffect(() => {
+    if (!userId) return
+    authFetch('/api/user/evaluation-providers')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
+      .then((payload) => setExecutionProviders(payload.data || []))
+      .catch(() => setExecutionProviders([]))
+  }, [userId])
+
+  useEffect(() => {
+    if (executionProviders.length === 0) return
+    if (!executionProviders.some((provider) => provider.value === executionEngine && provider.configured)) {
+      setExecutionEngine('Codex')
+    }
+  }, [executionEngine, executionProviders])
 
   useEffect(() => {
     if (!activeJobId || !activeJobStatus) return
@@ -357,6 +376,40 @@ export default function UserNewSubmissionPage() {
     }
   }
 
+  const forgetPersistedRecord = (record: { submissionId: string; branchId: string }) => {
+    try {
+      const key = `trieval:new-submission:${userId}`
+      const existing = JSON.parse(window.localStorage.getItem(key) || '[]') as Array<{ submissionId: string; branchId: string }>
+      const next = existing.filter((item) => item.branchId !== record.branchId)
+      if (next.length > 0) window.localStorage.setItem(key, JSON.stringify(next))
+      else window.localStorage.removeItem(key)
+    } catch {
+      // Browser storage is a convenience for resume; Supabase remains authoritative.
+    }
+  }
+
+  const handleShelfItemRemove = (item: ShelfItem) => {
+    // Removing from this form should not destroy submission history. It should,
+    // however, keep the item from being silently restored into a future form.
+    removedShelfItemIdsRef.current.add(item.id)
+    if (item.persisted?.versionId) {
+      forgetPersistedRecord({
+        submissionId: item.persisted.submissionId,
+        branchId: item.persisted.versionId,
+      })
+    }
+    setBranchIds((current) => current.filter((branchId) => branchId !== item.persisted?.versionId))
+  }
+
+  const handleShelfItemsChange = (items: ShelfItem[]) => {
+    setShelfItems(items)
+    const nextBranchIds = branchIds.filter((branchId) => (
+      items.some((item) => item.persisted?.versionId === branchId)
+    ))
+    setBranchIds(nextBranchIds)
+    if (nextBranchIds.length === 0) setSubmissionId(null)
+  }
+
   const persistShelfItem = async (item: ShelfItem) => {
     if (item.kind === 'saved' && item.persisted?.status === 'saved') return item.persisted
 
@@ -451,9 +504,11 @@ export default function UserNewSubmissionPage() {
       savedAt: new Date().toISOString(),
       status: 'saved' as const,
     }
-    rememberPersistedRecord({ submissionId, branchId })
-    setSubmissionId((current) => current || submissionId)
-    setBranchIds((current) => current.includes(branchId) ? current : [...current, branchId])
+    if (!removedShelfItemIdsRef.current.has(item.id)) {
+      rememberPersistedRecord({ submissionId, branchId })
+      setSubmissionId((current) => current || submissionId)
+      setBranchIds((current) => current.includes(branchId) ? current : [...current, branchId])
+    }
     return persisted
   }
 
@@ -491,26 +546,41 @@ export default function UserNewSubmissionPage() {
       if (records.length === 0) return
       void Promise.all(records.slice(-10).map(async (record) => {
         const response = await authFetch(`/api/user/submissions/${record.submissionId}`)
-        if (!response.ok) return []
+        if (!response.ok) return { record, item: null }
         const payload = await response.json() as { branches?: Array<{ branch_id?: string; file_url?: string; content_type?: 'pdf' | 'image' | 'video'; branch_name?: string }> }
-        return (payload.branches || []).filter((branch) => branch.file_url && branch.branch_id).map((branch) => ({
+        const branch = (payload.branches || []).find((candidate) => candidate.branch_id === record.branchId)
+        if (!branch?.file_url || !branch.branch_id) return { record, item: null }
+        return { record, item: {
           kind: 'saved' as const,
-          id: branch.branch_id || crypto.randomUUID(),
+          id: branch.branch_id,
           name: branch.branch_name || 'Saved submission',
-          fileUrl: branch.file_url || '',
+          fileUrl: branch.file_url,
           contentType: branch.content_type || 'pdf',
           submissionId: record.submissionId,
-          versionId: branch.branch_id || '',
+          versionId: branch.branch_id,
           persisted: {
             submissionId: record.submissionId,
-            versionId: branch.branch_id || '',
-            fileUrl: branch.file_url || '',
+            versionId: branch.branch_id,
+            fileUrl: branch.file_url,
             savedAt: new Date().toISOString(),
             status: 'saved' as const,
           },
-        }))
+        } }
       })).then((groups) => {
-        const restored = groups.flat().filter((item) => item.versionId)
+        const validGroups = groups.filter((group) => group.item)
+        const restored = validGroups.flatMap((group) => group.item ? [group.item] : [])
+        const validKeys = new Set(validGroups.map((group) => `${group.record.submissionId}:${group.record.branchId}`))
+        const checkedKeys = new Set(records.slice(-10).map((record) => `${record.submissionId}:${record.branchId}`))
+        const validRecords = records.filter((record) => {
+          const key = `${record.submissionId}:${record.branchId}`
+          return !checkedKeys.has(key) || validKeys.has(key)
+        })
+        try {
+          if (validRecords.length > 0) window.localStorage.setItem(key, JSON.stringify(validRecords.slice(-20)))
+          else window.localStorage.removeItem(key)
+        } catch {
+          // Ignore malformed or unavailable browser storage.
+        }
         if (restored.length === 0) return
         persistedByItemRef.current = Object.fromEntries(restored.map((item) => [item.id, item.persisted]))
         setShelfItems(restored)
@@ -735,29 +805,42 @@ export default function UserNewSubmissionPage() {
     }
   }
 
-  const evaluationRequestBody = () => ({
-    mode: 'standard',
-    evaluation_depth: evaluationDepth,
-    reviewer_selection: judgeSelection,
-    judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
-    avoid_previous_judges: false,
-    user_notes: evaluationNotes.trim() || null,
-    evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
-    standard_run: {
-      protocol_kind: 'standard',
-      profile_version_id: selectedProfile.profile_id,
-      execution_engine: executionEngine,
-      selected_dimension_ids: selectedDimensionIds,
-      selected_judge_ids: judgeSelection === 'manual' ? selectedJudgeIds : [],
-      reviewer_count: setupExperience === 'quick' ? 1 : 3,
-      repetitions,
-      evaluation_mode: evaluationMode,
-      requested_output_fields: requestedOutputFields,
-      custom_output_instruction: customOutputInstruction.trim() || null,
-      concurrency,
-      document_representation: documentRepresentation,
-    },
-  })
+  const evaluationRequestBody = () => {
+    const effectiveJudgeSelection = setupExperience === 'advanced' ? judgeSelection : 'random'
+    const noJudges = effectiveJudgeSelection === 'none'
+
+    return {
+      // "No judges" is an advanced-only mode. The API represents it as an
+      // explicit manual selection with zero reviewers.
+      reviewer_selection: noJudges ? 'manual' : effectiveJudgeSelection,
+      mode: 'standard',
+      evaluation_depth: evaluationDepth,
+      judge_ids: effectiveJudgeSelection === 'manual' ? selectedJudgeIds : [],
+      avoid_previous_judges: false,
+      user_notes: evaluationNotes.trim() || null,
+      evaluation_profile_id: selectedTeamId === 'independent' ? selectedProfile.profile_id : null,
+      standard_run: {
+        protocol_kind: 'standard',
+        profile_version_id: selectedProfile.profile_id,
+        execution_engine: executionEngine,
+        selected_dimension_ids: selectedDimensionIds,
+        selected_judge_ids: effectiveJudgeSelection === 'manual' ? selectedJudgeIds : [],
+        reviewer_count: setupExperience === 'quick'
+          ? 1
+          : noJudges
+            ? 0
+            : effectiveJudgeSelection === 'manual'
+              ? selectedJudgeIds.length
+              : 3,
+        repetitions,
+        evaluation_mode: evaluationMode,
+        requested_output_fields: requestedOutputFields,
+        custom_output_instruction: customOutputInstruction.trim() || null,
+        concurrency,
+        document_representation: documentRepresentation,
+      },
+    }
+  }
 
   const handleStartEvaluation = async () => {
     if (branchIds.length === 0) { toast.error('No version found'); return }
@@ -1037,7 +1120,8 @@ export default function UserNewSubmissionPage() {
               </div>
               <PitchInputShelf
                 items={shelfItems}
-                onChange={setShelfItems}
+                onChange={handleShelfItemsChange}
+                onRemove={handleShelfItemRemove}
                 onExtractingChange={setShelfPreparing}
                 enableGoogleDrive
               />
@@ -1316,9 +1400,14 @@ export default function UserNewSubmissionPage() {
                         <label className="grid gap-1.5">
                           <span className="text-xs font-black uppercase tracking-wide text-[#454745]">Execution engine</span>
                           <select value={executionEngine} onChange={(event) => setExecutionEngine(event.target.value as ExecutionEngine)} className="h-11 rounded-xl border border-[rgba(14,15,12,0.14)] bg-white px-3 text-sm font-black">
-                            <option value="Codex">Codex · server worker</option>
-                            <option value="Claude" disabled>Claude Code · coming later</option>
-                            <option value="Antigravity" disabled>Antigravity · coming later</option>
+                            {(executionProviders.length > 0
+                              ? executionProviders
+                              : EXECUTION_ENGINE_OPTIONS.filter((option) => option.value === 'Codex').map((option) => ({ ...option, configured: true }))
+                            ).map((provider) => (
+                              <option key={provider.value} value={provider.value} disabled={!provider.configured}>
+                                {provider.label}{provider.configured ? '' : ' · not configured'}
+                              </option>
+                            ))}
                           </select>
                         </label>
                         <label className="grid gap-1.5">
@@ -1371,6 +1460,11 @@ export default function UserNewSubmissionPage() {
                               ? 'Pick the judges from the profile pool.'
                               : 'Pick the judges from the available panel.',
                           },
+                          {
+                            value: 'none',
+                            label: 'No judges',
+                            description: 'Run the advanced evaluation without a reviewer panel.',
+                          },
                         ]}
                       />
                     </SubmissionFormSection>
@@ -1405,6 +1499,11 @@ export default function UserNewSubmissionPage() {
                             value: 'manual',
                             label: 'Choose judges',
                             description: 'Pick the panel from the available reviewers.',
+                          },
+                          {
+                            value: 'none',
+                            label: 'No judges',
+                            description: 'Run the advanced evaluation without a reviewer panel.',
                           },
                         ]}
                       />

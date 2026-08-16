@@ -34,9 +34,10 @@ their Linux headless credential path is provisioned and verified.
 Representation preparation runs locally on the Linux worker. The worker must
 have Poppler installed (`pdftoppm` and `pdftotext`, normally provided by the
 `poppler-utils` package). Set `MODAL_OCR_ENDPOINT` and `MODAL_OCR_SECRET` on
-the worker when OCR representations are enabled. `TRIEVAL_WEB_BASE_URL` is no
-longer required for preparation; it is retained only for compatibility with
-older worker bundles.
+the worker when OCR representations are enabled. If existing submissions can
+contain loopback source URLs such as `http://localhost:3000/examples/...`, set
+`TRIEVAL_WEB_BASE_URL` to a worker-reachable web origin so those URLs can be
+resolved before download.
 
 ## Linux installation
 

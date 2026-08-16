@@ -186,11 +186,19 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
   const profileVersionId = text(input.profile_version_id)
   if (!profileVersionId) return null
 
-  const executionEngine = input.execution_engine === 'Claude'
-    ? 'Claude'
-    : input.execution_engine === 'Antigravity'
-      ? 'Antigravity'
-      : 'Codex'
+  const executionEngine = input.execution_engine === 'OpenAI'
+    ? 'OpenAI'
+    : input.execution_engine === 'DeepSeek'
+      ? 'DeepSeek'
+      : input.execution_engine === 'Groq'
+        ? 'Groq'
+        : input.execution_engine === 'Gemini'
+          ? 'Gemini'
+          : input.execution_engine === 'Claude'
+            ? 'Claude'
+            : input.execution_engine === 'Antigravity'
+              ? 'Antigravity'
+              : 'Codex'
   const evaluationMode = input.evaluation_mode === 'detailed' ? 'detailed' : 'efficient'
   const documentRepresentation = input.document_representation === 'text_linear'
     || input.document_representation === 'page_images'
@@ -201,6 +209,10 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
     const parsed = Number(candidate)
     return Number.isFinite(parsed) ? Math.min(max, Math.max(1, Math.round(parsed))) : fallback
   }
+  const nonNegativeInteger = (candidate: unknown, fallback: number, max: number) => {
+    const parsed = Number(candidate)
+    return Number.isFinite(parsed) ? Math.min(max, Math.max(0, Math.round(parsed))) : fallback
+  }
   const requestedOutputFields = stringArray(input.requested_output_fields)
 
   return {
@@ -209,7 +221,7 @@ export function normalizeStandardEvaluationRun(value: unknown): StandardEvaluati
     execution_engine: executionEngine,
     selected_dimension_ids: stringArray(input.selected_dimension_ids),
     selected_judge_ids: stringArray(input.selected_judge_ids),
-    reviewer_count: positiveInteger(input.reviewer_count, 3, 20),
+    reviewer_count: nonNegativeInteger(input.reviewer_count, 3, 20),
     repetitions: positiveInteger(input.repetitions, 1, 20),
     evaluation_mode: evaluationMode,
     requested_output_fields: Array.from(new Set(['score', ...requestedOutputFields])),

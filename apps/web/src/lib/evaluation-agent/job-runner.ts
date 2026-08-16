@@ -25,6 +25,8 @@ import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
 import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
 import { runCodexProductionReviewerPanel } from './codex-reviewer'
+import { runDirectExecutionReviewerPanel } from './direct-execution-reviewer'
+import { isDirectExecutionEngine, resolveExecutionEngineModel, resolveExecutionProvider } from './execution-provider'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import { loadControlledRepresentationArtifact, type ControlledRepresentationArtifact } from '@/lib/media/controlled-representations'
 import { buildCodexOutputSchema } from './codex-reviewer'
@@ -263,8 +265,12 @@ async function persistEvaluationInputBundle(input: {
       prompt_sha256: hashJson(input.job.prompt_snapshot),
       output_schema_sha256: hashJson(input.standardRun?.requested_output_fields || ['score']),
       profile_snapshot_sha256: hashJson(input.job.evaluation_profile_snapshot),
-      provider: input.standardRun?.execution_engine === 'Codex' ? 'codex' : input.standardRun?.execution_engine || null,
-      model: null,
+      provider: input.standardRun?.execution_engine
+        ? resolveExecutionProvider(input.standardRun.execution_engine)
+        : null,
+      model: input.standardRun?.execution_engine
+        ? resolveExecutionEngineModel(input.standardRun.execution_engine)
+        : null,
       reasoning_effort: 'medium',
       generation_settings: {
         evaluation_mode: input.standardRun?.evaluation_mode || null,
@@ -436,9 +442,11 @@ export async function startEvaluationJob(input: {
       ?? await getAgentEvaluationSettings(deck.submitted_by_user_id, deck.team_id, deck.cohort_id, input.db)
       , input.payload.standardRun)
     const standardJudgeIds = input.payload.standardRun?.selected_judge_ids || []
+    const configuredReviewerCount = input.payload.standardRun?.reviewer_count ?? 3
+    const explicitNoJudgeSelection = input.payload.reviewerSelection === 'manual' && configuredReviewerCount === 0
     const hasManualPayloadSelection =
       input.payload.reviewerSelection === 'manual' &&
-      (input.payload.requestedJudgeIds.length > 0 || standardJudgeIds.length > 0)
+      (input.payload.requestedJudgeIds.length > 0 || standardJudgeIds.length > 0 || explicitNoJudgeSelection)
     const reviewerSelection = hasManualPayloadSelection
       ? input.payload.reviewerSelection
       : profileRuntime?.reviewerSelection ?? input.payload.reviewerSelection
@@ -447,7 +455,6 @@ export async function startEvaluationJob(input: {
         ? input.payload.requestedJudgeIds
         : standardJudgeIds
       : profileRuntime?.requestedJudgeIds ?? input.payload.requestedJudgeIds
-    const configuredReviewerCount = input.payload.standardRun?.reviewer_count || 3
     const judges = await withOpikSpan({
       name: 'evaluation.start.select_reviewers',
       type: 'tool',
@@ -472,7 +479,9 @@ export async function startEvaluationJob(input: {
       requestedJudgeIds,
       candidateJudgeIds: profileRuntime?.candidateJudgeIds,
       avoidPreviousJudges: input.payload.avoidPreviousJudges,
-      count: Math.max(1, requestedJudgeIds.length || standardJudgeIds.length || configuredReviewerCount),
+      count: explicitNoJudgeSelection
+        ? 0
+        : Math.max(1, requestedJudgeIds.length || standardJudgeIds.length || configuredReviewerCount),
     }))
     const jobId = await createEvaluationJob({
       db: input.db,
@@ -498,11 +507,18 @@ export async function startEvaluationJob(input: {
       const idempotencyKey = `deck:${deck.deck_id}:${requestedRepresentation}:v1`
       const { data: existingPreparation, error: existingPreparationError } = await input.db
         .from('deck_representation_jobs')
-        .select('preparation_job_id, status')
+        .select('preparation_job_id, status, attempt_count, max_attempts')
         .eq('idempotency_key', idempotencyKey)
         .maybeSingle()
       if (existingPreparationError) throw new Error(`Could not inspect representation preparation: ${existingPreparationError.message}`)
-      if (!existingPreparation || ['failed', 'cancelled'].includes(existingPreparation.status)) {
+      const retryExhaustedQueuedPreparation = existingPreparation
+        && existingPreparation.status === 'queued'
+        && Number(existingPreparation.attempt_count || 0) >= Number(existingPreparation.max_attempts || 0)
+      const retryablePreparation = existingPreparation && (
+        ['failed', 'cancelled'].includes(existingPreparation.status)
+        || retryExhaustedQueuedPreparation
+      )
+      if (!existingPreparation || retryablePreparation) {
         const { error: preparationError } = await input.db
           .from('deck_representation_jobs')
           .upsert({
@@ -513,6 +529,14 @@ export async function startEvaluationJob(input: {
             status: 'queued',
             idempotency_key: idempotencyKey,
             input_reference: { evaluation_job_id: jobId },
+            attempt_count: 0,
+            error_message: null,
+            artifact_id: null,
+            lease_owner: null,
+            lease_expires_at: null,
+            started_at: null,
+            completed_at: null,
+            last_heartbeat_at: null,
           }, { onConflict: 'idempotency_key' })
         if (preparationError) throw new Error(`Could not queue representation preparation: ${preparationError.message}`)
       } else {
@@ -553,8 +577,10 @@ export async function buildEvaluationPreview(input: {
   const requestedJudgeIds = input.payload.standardRun?.selected_judge_ids?.length
     ? input.payload.standardRun.selected_judge_ids
     : input.payload.requestedJudgeIds
-  const reviewerCount = input.payload.standardRun?.reviewer_count || 3
-  const judges = requestedJudgeIds.length > 0
+  const reviewerCount = input.payload.standardRun?.reviewer_count ?? 3
+  const judges = reviewerCount === 0
+    ? []
+    : requestedJudgeIds.length > 0
     ? await getJudgesByIdsForDeck(input.db, deck.team_id, deck.cohort_id, requestedJudgeIds)
     : await selectReviewers({
       db: input.db,
@@ -571,6 +597,7 @@ export async function buildEvaluationPreview(input: {
     userNotes: input.payload.userNotes,
   })
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
+  const executionEngine = input.payload.standardRun?.execution_engine || 'Codex'
   const prompts = judges.map((judge) => buildCodexReviewerPrompt({
     judge,
     evidence,
@@ -598,12 +625,17 @@ export async function buildEvaluationPreview(input: {
     estimate: estimateEvaluationUsage({
       prompts,
       pageCount: artifact.pages.length,
-      hasImages: artifact.pages.some((page) => Boolean(page.image_storage_path)),
       representation: artifact.representation_id,
       repetitions: input.payload.standardRun?.repetitions || 1,
-      provider: 'codex',
+      provider: executionEngine,
+      model: resolveExecutionEngineModel(executionEngine),
+      hasImages: (executionEngine === 'Codex' || executionEngine === 'Gemini')
+        && artifact.pages.some((page) => Boolean(page.image_storage_path)),
       requestedOutputFields: input.payload.standardRun?.requested_output_fields,
     }),
+    execution_engine: executionEngine,
+    execution_provider: resolveExecutionProvider(executionEngine),
+    execution_model: resolveExecutionEngineModel(executionEngine),
   }
 }
 
@@ -853,6 +885,7 @@ async function runEvaluationJobInner(input: {
       status: 'running',
     })
 
+    const executionEngine = job.standard_run?.execution_engine || 'Codex'
     const reviewerEvaluations: ReviewerEvaluationResult[] = await withOpikSpan({
       name: 'evaluation.production_reviewer_panel',
       type: 'tool',
@@ -860,6 +893,7 @@ async function runEvaluationJobInner(input: {
         judge_count: judges.length,
         metric_count: settings.evaluation_metrics.length,
         evaluation_depth: job.evaluation_depth,
+        execution_engine: executionEngine,
         representation: controlledArtifact?.representation_id || 'video_evidence',
       },
       output: (evaluations) => ({
@@ -868,10 +902,7 @@ async function runEvaluationJobInner(input: {
         pass_count: evaluations.filter((evaluation) => evaluation.pass_fail).length,
       }),
     }, async () => {
-      if (controlledArtifact) {
-        if ((job.standard_run?.execution_engine || 'Codex') !== 'Codex') {
-          throw new Error('This controlled evaluation is currently available through the Codex worker only.')
-        }
+      if (executionEngine === 'Codex' && controlledArtifact) {
         if (!inputBundleId) throw new Error('Controlled evaluation input bundle was not persisted.')
         return runCodexProductionReviewerPanel({
           db: input.db,
@@ -883,6 +914,30 @@ async function runEvaluationJobInner(input: {
           evaluationDepth: job.evaluation_depth,
           artifact: controlledArtifact,
           inputBundleId,
+          concurrency: job.standard_run?.concurrency,
+          requestedOutputFields: job.standard_run?.requested_output_fields,
+          customOutputInstruction: job.standard_run?.custom_output_instruction,
+        })
+      }
+      if (executionEngine === 'Gemini') {
+        return runProductionReviewerPanel({
+          judges,
+          evidence: sanitizedEvidence,
+          settings,
+          evaluationDepth: job.evaluation_depth,
+          material: controlledMaterial,
+          concurrency: job.standard_run?.concurrency,
+          requestedOutputFields: job.standard_run?.requested_output_fields,
+        })
+      }
+      if (isDirectExecutionEngine(executionEngine)) {
+        return runDirectExecutionReviewerPanel({
+          engine: executionEngine,
+          judges,
+          evidence: sanitizedEvidence,
+          settings,
+          evaluationDepth: job.evaluation_depth,
+          representationId: controlledArtifact?.representation_id || 'video_evidence',
           concurrency: job.standard_run?.concurrency,
           requestedOutputFields: job.standard_run?.requested_output_fields,
           customOutputInstruction: job.standard_run?.custom_output_instruction,

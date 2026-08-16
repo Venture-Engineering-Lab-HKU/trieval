@@ -4,6 +4,7 @@ import { INTERNAL_VISION_MODEL } from './constants'
 import { resolveGeminiDirectModel } from './gemini-direct-pdf-lab'
 import { resolveProductionReviewerEngine } from './reviewer-engine'
 import { resolveReviewerModel, resolveReviewerProvider } from './reviewer-model'
+import { isDirectExecutionEngine, resolveExecutionEngineModel, resolveExecutionProvider } from './execution-provider'
 import type {
   DeckEvidence,
   EvaluationJobSnapshot,
@@ -46,6 +47,8 @@ export async function createEvaluationJob(input: {
   const evaluationDepth = input.payload.evaluationDepth || 'fast'
   const requestedRepresentation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
   const requestedExecutionEngine = input.payload.standardRun?.execution_engine || 'Codex'
+  const executionProvider = resolveExecutionProvider(requestedExecutionEngine)
+  const executionModel = resolveExecutionEngineModel(requestedExecutionEngine)
   if ((requestedRepresentation as string) === 'provider_native_pdf') {
     throw new Error('provider_native_pdf is a legacy representation and cannot be used for a new evaluation')
   }
@@ -76,10 +79,16 @@ export async function createEvaluationJob(input: {
         deck_reader: `controlled_${requestedRepresentation}`,
         execution_engine: requestedExecutionEngine,
         configured_reviewer_provider: input.settings.default_llm_provider,
-        reviewer_engine: requestedExecutionEngine === 'Codex' ? 'codex-worker' : useGeminiReviewer ? reviewerEngine : 'legacy',
+        reviewer_engine: requestedExecutionEngine === 'Codex'
+          ? 'codex-worker'
+          : requestedExecutionEngine === 'Gemini'
+            ? 'gemini-controlled-representation'
+            : isDirectExecutionEngine(requestedExecutionEngine)
+              ? 'direct-api'
+              : useGeminiReviewer ? reviewerEngine : 'legacy',
         evaluation_depth: evaluationDepth,
-        reviewer_provider: requestedExecutionEngine === 'Codex' ? 'codex' : useGeminiReviewer ? 'gemini-controlled-representation' : reviewerProvider,
-        reviewer: requestedExecutionEngine === 'Codex' ? 'codex-worker-default' : useGeminiReviewer ? resolveGeminiDirectModel() : resolveReviewerModel(reviewerProvider),
+        reviewer_provider: executionProvider,
+        reviewer: executionModel || (useGeminiReviewer ? resolveGeminiDirectModel() : resolveReviewerModel(reviewerProvider)),
         reasoning_effort: 'medium',
         document_representation: requestedRepresentation,
         legacy_reviewer_provider: reviewerProvider,

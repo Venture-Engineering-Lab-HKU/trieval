@@ -88,10 +88,10 @@ export async function GET() {
     prompt_variants: GEMINI_DIRECT_PROMPT_VARIANTS,
     example: {
       file_path: 'downloads/assignment-list-drive-v1/cohort_1-_a5/example.pdf',
-      model: 'gemini-3-flash-preview',
+      model: 'gemini-3.7-flash',
       run_mode: 'fast',
       prompt_variant: 'p3_structured',
-      experiment_id: 'model-gemini-3-flash-preview',
+      experiment_id: 'model-gemini-3.7-flash',
     },
   })
 }

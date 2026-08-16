@@ -79,7 +79,7 @@ export async function POST(
       preview: {
         ...preview,
         pages: signedPages,
-        note: 'This is the controlled Codex input. The original PDF or image URL is not sent to the provider.',
+        note: `This is the controlled ${preview.execution_engine || 'Codex'} input. The original PDF or image URL is not sent to the provider.`,
       },
     })
   } catch (error) {
@@ -88,11 +88,18 @@ export async function POST(
       const idempotencyKey = `deck:${versionId}:${representation}:v1`
       const { data: existingJob, error: existingJobError } = await db
         .from('deck_representation_jobs')
-        .select('preparation_job_id, status')
+        .select('preparation_job_id, status, attempt_count, max_attempts')
         .eq('idempotency_key', idempotencyKey)
         .maybeSingle()
       if (existingJobError) return NextResponse.json({ error: existingJobError.message }, { status: 500 })
-      const { data: preparationJob, error: queueError } = existingJob && ['queued', 'leased', 'running'].includes(existingJob.status)
+      const retryExhaustedQueuedJob = existingJob
+        && existingJob.status === 'queued'
+        && Number(existingJob.attempt_count || 0) >= Number(existingJob.max_attempts || 0)
+      const retryableJob = existingJob && (
+        ['failed', 'cancelled'].includes(existingJob.status)
+        || retryExhaustedQueuedJob
+      )
+      const { data: preparationJob, error: queueError } = existingJob && !retryableJob && ['queued', 'leased', 'running'].includes(existingJob.status)
         ? { data: existingJob, error: null }
         : await db
           .from('deck_representation_jobs')
@@ -104,6 +111,14 @@ export async function POST(
             status: 'queued',
             idempotency_key: idempotencyKey,
             input_reference: { preview: true },
+            attempt_count: 0,
+            error_message: null,
+            artifact_id: null,
+            lease_owner: null,
+            lease_expires_at: null,
+            started_at: null,
+            completed_at: null,
+            last_heartbeat_at: null,
           }, { onConflict: 'idempotency_key' })
           .select('preparation_job_id, status')
           .single()

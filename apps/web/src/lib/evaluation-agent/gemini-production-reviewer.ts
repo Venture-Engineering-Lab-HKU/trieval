@@ -45,7 +45,7 @@ type UploadedGeminiMaterial = {
   }>
 }
 
-const DEFAULT_GEMINI_REVIEWER_MODEL = 'gemini-3-flash-preview'
+const DEFAULT_GEMINI_REVIEWER_MODEL = 'gemini-3.7-flash'
 
 export function resolveGeminiProductionReviewerModel() {
   return normalizeGeminiModel(
@@ -150,6 +150,7 @@ function normalizeGeminiModel(model: string) {
     'gemini-3-flash': 'gemini-3-flash-preview',
     'gemini 3.0 flash': 'gemini-3-flash-preview',
     'gemini 3 flash': 'gemini-3-flash-preview',
+    'gemini 3.7 flash': 'gemini-3.7-flash',
   }
 
   return aliases[normalized] || model.trim()
@@ -736,12 +737,14 @@ export function buildCodexReviewerResult(input: {
   model: string
   evaluationDepth: EvaluationDepth
   requestedOutputFields?: string[]
+  provider?: string
+  pipeline?: string
 }) {
   return buildReviewerResult({
     ...input,
     missingFields: missingReviewerFields(input.raw, input.settings.evaluation_metrics, input.requestedOutputFields),
-    provider: 'codex',
-    pipeline: 'production_codex_controlled_reviewer',
+    provider: input.provider || 'codex',
+    pipeline: input.pipeline || 'production_codex_controlled_reviewer',
   })
 }
 
@@ -813,6 +816,7 @@ export async function runGeminiProductionReviewerPanel(input: {
   concurrency?: number
   requestedOutputFields?: string[]
 }): Promise<ReviewerEvaluationResult[]> {
+  if (input.judges.length === 0) return []
   const model = resolveGeminiProductionReviewerModel()
   const concurrency = input.concurrency
     ? Math.min(input.judges.length, Math.max(1, Math.round(input.concurrency)))

@@ -231,7 +231,7 @@ export async function selectReviewers(input: {
   avoidPreviousJudges?: boolean
   count?: number
 }): Promise<Judge[]> {
-  const count = input.count || DEFAULT_REVIEWER_COUNT
+  const count = input.count == null ? DEFAULT_REVIEWER_COUNT : Math.max(0, input.count)
   const requestedJudgeIds = Array.from(new Set(input.requestedJudgeIds || [])).filter(Boolean)
   const candidateJudgeIds = Array.from(new Set(input.candidateJudgeIds || [])).filter(Boolean)
 

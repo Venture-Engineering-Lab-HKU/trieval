@@ -19,6 +19,8 @@ type PagePreview = {
 }
 
 type ControlledPreview = {
+  execution_engine?: string
+  execution_model?: string | null
   representation_id: string
   representation_version: string
   source_sha256: string
@@ -59,23 +61,24 @@ export function EstimatedUsageSection({ estimate, loading = false, error = null,
     <section className="rounded-[22px] border border-[#b7d99e] bg-[#f2fde8] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-wide text-[#163300]">Estimated usage</h3>
+          <h3 className="text-sm font-black uppercase tracking-wide text-[#163300]">Estimated cost</h3>
           <p className="mt-1 text-xs font-semibold text-[#454745]">Preflight estimate; recorded provider usage is authoritative.</p>
         </div>
         {loading ? (
           <div className="text-sm font-black text-[#6b6f69]">Calculating…</div>
         ) : estimate ? (
           <div className="text-right">
-            <div className="text-lg font-black text-[#163300]">{estimate.total_tokens.toLocaleString()} tokens</div>
+            <div className="text-lg font-black text-[#163300]">
+              {estimate.estimated_cost_usd === null ? 'Cost unavailable' : `$${estimate.estimated_cost_usd.toFixed(4)}`}
+            </div>
             <div className="max-w-[280px] text-xs font-black text-[#454745]">{estimate.cost_label}</div>
           </div>
         ) : null}
       </div>
       {estimate ? (
-        <div className="mt-3 grid gap-2 text-xs font-bold text-[#454745] sm:grid-cols-4">
-          <span>Text: {estimate.input_text_tokens.toLocaleString()}</span>
-          <span>Images: {estimate.image_tokens.toLocaleString()}</span>
-          <span>Output: {estimate.output_tokens.toLocaleString()}</span>
+        <div className="mt-3 grid gap-2 text-xs font-bold text-[#454745] sm:grid-cols-3">
+          <span>Provider: {estimate.provider}</span>
+          <span>Model: {estimate.model || 'provider default'}</span>
           <span>{batchLabel || `${estimate.judge_count} judge${estimate.judge_count === 1 ? '' : 's'} × ${estimate.repetitions} run${estimate.repetitions === 1 ? '' : 's'}`}</span>
         </div>
       ) : error ? (
@@ -115,7 +118,7 @@ function Panel({ preview, title, onClose }: { preview: ControlledPreview; title:
             <section>
               <div className="flex items-center gap-2">
                 <FileText className="size-4" />
-                <h3 className="text-lg font-black">Prompt sent to Codex</h3>
+                <h3 className="text-lg font-black">Prompt sent to {preview.execution_engine || 'provider'}</h3>
               </div>
               <div className="mt-3 space-y-3">
                 {preview.prompts.map((item) => (
@@ -230,6 +233,9 @@ export function ControlledUsageEstimateGroup({ versionIds, requestBody }: { vers
       if (estimates.length === 0) throw new Error('No usage estimate was returned')
 
       const first = estimates[0]
+      const estimatedCost = estimates.every((item) => item.estimated_cost_usd !== null)
+        ? estimates.reduce((sum, item) => sum + (item.estimated_cost_usd || 0), 0)
+        : null
       const aggregated: EvaluationUsageEstimate = {
         ...first,
         page_count: estimates.reduce((sum, item) => sum + item.page_count, 0),
@@ -237,6 +243,7 @@ export function ControlledUsageEstimateGroup({ versionIds, requestBody }: { vers
         image_tokens: estimates.reduce((sum, item) => sum + item.image_tokens, 0),
         output_tokens: estimates.reduce((sum, item) => sum + item.output_tokens, 0),
         total_tokens: estimates.reduce((sum, item) => sum + item.total_tokens, 0),
+        estimated_cost_usd: estimatedCost,
         assumptions: Array.from(new Set(estimates.flatMap((item) => item.assumptions))),
       }
       if (!cancelled) setEstimate(aggregated)

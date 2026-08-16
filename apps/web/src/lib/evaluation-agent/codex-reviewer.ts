@@ -191,6 +191,7 @@ export async function runCodexProductionReviewerPanel(input: {
   requestedOutputFields?: string[]
   customOutputInstruction?: string | null
 }): Promise<ReviewerEvaluationResult[]> {
+  if (input.judges.length === 0) return []
   const connection = await getCodexConnection(input.db)
   const schema = buildCodexOutputSchema(input.settings, input.requestedOutputFields)
   const schemaStoragePath = `evaluation-jobs/${input.jobId}/${input.artifact.artifact_id}/output-schema.json`

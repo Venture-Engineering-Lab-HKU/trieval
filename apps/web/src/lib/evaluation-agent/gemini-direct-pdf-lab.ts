@@ -215,7 +215,7 @@ export const GEMINI_DIRECT_JUDGES: GeminiDirectJudge[] = [
   },
 ]
 
-const DEFAULT_GEMINI_DIRECT_MODEL = 'gemini-3-flash-preview'
+const DEFAULT_GEMINI_DIRECT_MODEL = 'gemini-3.7-flash'
 
 function getGeminiApiKey() {
   const apiKey = process.env.GEMINI_API_KEY
@@ -232,6 +232,7 @@ function normalizeGeminiModel(model: string) {
     'gemini-3-flash': 'gemini-3-flash-preview',
     'gemini 3.0 flash': 'gemini-3-flash-preview',
     'gemini 3 flash': 'gemini-3-flash-preview',
+    'gemini 3.7 flash': 'gemini-3.7-flash',
   }
 
   return aliases[normalized] || model.trim()
@@ -262,7 +263,7 @@ function generationConfigForModel(input: {
   temperature?: number
   maxOutputTokens: number
 }) {
-  const omitLegacySampling = /^gemini-(?:3\.5|3\.6)(?:-|$)/i.test(input.model)
+  const omitLegacySampling = /^gemini-(?:3\.5|3\.6|3\.7)(?:-|$)/i.test(input.model)
   return {
     responseMimeType: 'application/json',
     responseSchema: input.responseSchema,

@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from 'react'
 import { Film, Link2, UploadCloud, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { EXAMPLE_STARTERS, exampleAssetUrl, type ExampleGroup, type ExampleSource, type ExampleStarter } from '@/lib/examples/catalog'
+import { ExampleLibrary } from './example-library'
 
 type WizardStep = {
   label: string
@@ -314,30 +316,6 @@ export function SubmissionHelperCard({
   )
 }
 
-type ExampleDeck = {
-  label: string
-  description: string
-  filename: string
-}
-
-const EXAMPLE_DECKS: ExampleDeck[] = [
-  {
-    label: 'BlossomTech',
-    description: 'Seed-stage consumer app pitch deck',
-    filename: 'blossomtech.pdf',
-  },
-  {
-    label: 'Abraham Grace Agency',
-    description: 'Co-ideation programme — seed × ideation stage',
-    filename: 'abraham-grace-agency.pdf',
-  },
-  {
-    label: 'Example Pitch',
-    description: 'Full-length investor-ready pitch deck',
-    filename: 'example-pitch-1.pdf',
-  },
-]
-
 export function PitchSourceSelector({
   file,
   onSelect,
@@ -350,25 +328,39 @@ export function PitchSourceSelector({
   const [tab, setTab] = useState<'upload' | 'example'>('upload')
   const [loadingExample, setLoadingExample] = useState<string | null>(null)
 
-  const handleExampleSelect = async (deck: ExampleDeck) => {
+  const handleExampleSelect = async (source: ExampleSource, group: ExampleGroup) => {
     if (loadingExample) return
-    setLoadingExample(deck.filename)
+    const fileUrl = exampleAssetUrl(group.id, source.slot, group.sources[source.slot].indexOf(source))
+    setLoadingExample(`${group.id}:${source.slot}:${source.fileId}`)
     try {
-      const res = await fetch(`/examples/${deck.filename}`)
+      const res = await fetch(fileUrl)
       if (!res.ok) throw new Error('Could not load example')
       const blob = await res.blob()
-      const f = new File([blob], deck.filename, { type: 'application/pdf' })
+      const f = new File([blob], source.filename, { type: 'application/pdf' })
       onSelect(f)
     } catch {
-      // silently fall back
+      // The selector remains usable if a remote Drive file is unavailable.
     } finally {
       setLoadingExample(null)
     }
   }
 
-  const selectedExample = file
-    ? EXAMPLE_DECKS.find((d) => d.filename === file.name) ?? null
-    : null
+  const handleStarterSelect = async (example: ExampleStarter) => {
+    if (loadingExample) return
+    setLoadingExample(example.id)
+    try {
+      const res = await fetch(example.fileUrl)
+      if (!res.ok) throw new Error('Could not load example')
+      const blob = await res.blob()
+      onSelect(new File([blob], example.fileUrl.split('/').pop() || `${example.id}.pdf`, { type: 'application/pdf' }))
+    } catch {
+      // The selector remains usable if a local starter file is unavailable.
+    } finally {
+      setLoadingExample(null)
+    }
+  }
+
+  const selectedExample = file?.name ?? null
 
   return (
     <div className="space-y-3">
@@ -426,61 +418,16 @@ export function PitchSourceSelector({
 
       {/* Example tab */}
       {tab === 'example' && (
-        <div className="space-y-2">
-          {EXAMPLE_DECKS.map((deck) => {
-            const isSelected = file?.name === deck.filename
-            const isLoading = loadingExample === deck.filename
-            return (
-              <div
-                key={deck.filename}
-                className={cn(
-                  'flex items-center gap-4 rounded-[22px] border px-5 py-3.5 transition',
-                  isSelected
-                    ? 'border-[#163300] bg-[#9fe870]'
-                    : 'border-[rgba(14,15,12,0.12)] bg-white'
-                )}
-              >
-                <div className="min-w-0 flex-1">
-                  <p className={cn('text-sm font-black', isSelected ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
-                    {deck.label}
-                  </p>
-                  <p className={cn('text-xs font-semibold', isSelected ? 'text-[#163300]/70' : 'text-[#454745]')}>
-                    {deck.description}
-                  </p>
-                </div>
-
-                <a
-                  href={`/examples/${deck.filename}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className={cn(
-                    'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-black transition',
-                    isSelected
-                      ? 'border-[#163300]/20 text-[#163300] hover:bg-[#163300]/10'
-                      : 'border-[rgba(14,15,12,0.12)] text-[#454745] hover:border-[#163300] hover:text-[#163300]'
-                  )}
-                >
-                  Preview
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => handleExampleSelect(deck)}
-                  disabled={!!loadingExample}
-                  className={cn(
-                    'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition',
-                    isSelected
-                      ? 'bg-[#163300] text-[#9fe870]'
-                      : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
-                  )}
-                >
-                  {isLoading ? 'Loading…' : isSelected ? '✓ Selected' : 'Use this'}
-                </button>
-              </div>
-            )
-          })}
-        </div>
+        <ExampleLibrary
+          actionLabel={loadingExample ? 'Loading…' : 'Use this'}
+          busy={Boolean(loadingExample)}
+          mode="single"
+          onAction={handleExampleSelect}
+          onPreview={(url) => window.open(url, '_blank', 'noopener,noreferrer')}
+          onStarterAction={handleStarterSelect}
+          selectedFilename={selectedExample}
+          starterExamples={EXAMPLE_STARTERS}
+        />
       )}
     </div>
   )

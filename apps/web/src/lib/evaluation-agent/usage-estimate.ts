@@ -1,3 +1,5 @@
+import { estimateExecutionCost } from './execution-provider'
+
 export type EvaluationUsageEstimate = {
   estimate_version: 'v1'
   provider: string
@@ -39,7 +41,7 @@ export function estimateEvaluationUsage(input: {
   model?: string | null
   requestedOutputFields?: string[]
 }): EvaluationUsageEstimate {
-  const judgeCount = Math.max(1, input.prompts.length)
+  const judgeCount = Math.max(0, input.prompts.length)
   const repetitions = Math.max(1, input.repetitions)
   const requestedFields = Array.from(new Set(['score', ...(input.requestedOutputFields || [])]))
   const outputTokensPerJudge = requestedFields.reduce(
@@ -49,6 +51,12 @@ export function estimateEvaluationUsage(input: {
   const inputTextTokens = input.prompts.reduce((sum, prompt) => sum + ceilTokens(prompt), 0) * repetitions
   const imageTokens = input.hasImages ? input.pageCount * IMAGE_TOKENS_PER_PAGE * judgeCount * repetitions : 0
   const outputTokens = judgeCount * repetitions * outputTokensPerJudge
+  const totalTokens = inputTextTokens + imageTokens + outputTokens
+  const cost = estimateExecutionCost({
+    engine: input.provider,
+    inputTokens: inputTextTokens + imageTokens,
+    outputTokens,
+  })
 
   return {
     estimate_version: 'v1',
@@ -61,9 +69,9 @@ export function estimateEvaluationUsage(input: {
     input_text_tokens: inputTextTokens,
     image_tokens: imageTokens,
     output_tokens: outputTokens,
-    total_tokens: inputTextTokens + imageTokens + outputTokens,
-    estimated_cost_usd: null,
-    cost_label: 'Tracked by the hosted Codex worker; no API dollar price is applied.',
+    total_tokens: totalTokens,
+    estimated_cost_usd: cost.amountUsd,
+    cost_label: cost.label,
     assumptions: [
       `Text uses an approximate ${CHARS_PER_TOKEN} characters per token conversion.`,
       `Images use an approximate ${IMAGE_TOKENS_PER_PAGE.toLocaleString()} tokens per page.`,

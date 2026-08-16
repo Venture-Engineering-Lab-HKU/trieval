@@ -1,12 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
+import { Cloud, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
 import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
+import { EXAMPLE_STARTERS, exampleAssetUrl, type ExampleGroup, type ExampleSource, type ExampleStarter } from '@/lib/examples/catalog'
+import { ExampleLibrary } from './example-library'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -54,6 +56,7 @@ type ExtractionState =
 type PitchInputShelfProps = {
   items: ShelfItem[]
   onChange: (items: ShelfItem[]) => void
+  onRemove?: (item: ShelfItem) => void
   onExtractingChange?: (extracting: boolean) => void
   enableGoogleDrive?: boolean
 }
@@ -118,32 +121,6 @@ function detectProvider(url: string): 'youtube' | 'loom' | 'google-drive' | 'dir
   } catch { /* ignore */ }
   return 'direct'
 }
-
-// ─── Example data ─────────────────────────────────────────────────────────────
-
-const EXAMPLE_ITEMS = [
-  {
-    key: 'ex-pitch-1',
-    name: 'Example pitch deck',
-    description: 'A sample pitch deck to get started quickly',
-    fileUrl: '/examples/example-pitch-1.pdf',
-    contentType: 'pdf' as const,
-  },
-  {
-    key: 'ex-abraham-grace',
-    name: 'Abraham Grace Agency',
-    description: 'Agency pitch deck example',
-    fileUrl: '/examples/abraham-grace-agency.pdf',
-    contentType: 'pdf' as const,
-  },
-  {
-    key: 'ex-blossomtech',
-    name: 'BlossomTech',
-    description: 'Tech startup pitch deck example',
-    fileUrl: '/examples/blossomtech.pdf',
-    contentType: 'pdf' as const,
-  },
-]
 
 // ─── Shelf item card ──────────────────────────────────────────────────────────
 
@@ -298,7 +275,8 @@ function ShelfItemCard({
         onClick={onRemove}
         disabled={!!isExtracting}
         className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.10)] hover:text-[#0e0f0c] disabled:opacity-30 sm:static sm:mt-0.5 sm:size-8 sm:translate-y-0"
-        aria-label="Remove"
+        aria-label="Remove from this submission"
+        title="Remove from this submission"
       >
         <X className="size-3.5" />
       </button>
@@ -311,6 +289,7 @@ function ShelfItemCard({
 export function PitchInputShelf({
   items,
   onChange,
+  onRemove,
   onExtractingChange,
   enableGoogleDrive = false,
 }: PitchInputShelfProps) {
@@ -354,6 +333,8 @@ export function PitchInputShelf({
   }
 
   const removeItem = (id: string) => {
+    const item = items.find((candidate) => candidate.id === id)
+    if (item) onRemove?.(item)
     onChange(items.filter((i) => i.id !== id))
     setExtractionStates((prev) => {
       const next = { ...prev }
@@ -499,13 +480,29 @@ export function PitchInputShelf({
     }
   }
 
-  const handleAddExample = (example: (typeof EXAMPLE_ITEMS)[0]) => {
-    if (items.some((i) => i.kind === 'example' && i.fileUrl === example.fileUrl)) return
-    const id = uid()
+  const handleAddExample = (source: ExampleSource, group: ExampleGroup) => {
+    const fileUrl = exampleAssetUrl(group.id, source.slot, group.sources[source.slot].indexOf(source))
+    if (items.some((item) => item.kind === 'example' && item.fileUrl === fileUrl)) return
     onChange([
       ...items,
-      { kind: 'example', id, name: example.name, fileUrl: example.fileUrl, contentType: example.contentType },
+      { kind: 'example', id: uid(), name: `${group.displayName} · ${source.slot.toUpperCase()}`, fileUrl, contentType: 'pdf' },
     ])
+  }
+
+  const handleAddExamplePair = (group: ExampleGroup) => {
+    const additions = (['a5', 'a8'] as const).map((slot) => {
+      const source = group.sources[slot][0]
+      if (!source) return null
+      const fileUrl = exampleAssetUrl(group.id, slot)
+      if (items.some((item) => item.kind === 'example' && item.fileUrl === fileUrl)) return null
+      return { kind: 'example' as const, id: uid(), name: `${group.displayName} · ${slot.toUpperCase()}`, fileUrl, contentType: 'pdf' as const }
+    }).filter((item): item is NonNullable<typeof item> => item !== null)
+    if (additions.length > 0) onChange([...items, ...additions])
+  }
+
+  const handleAddStarter = (example: ExampleStarter) => {
+    if (items.some((item) => item.kind === 'example' && item.fileUrl === example.fileUrl)) return
+    onChange([...items, { kind: 'example', id: uid(), name: example.name, fileUrl: example.fileUrl, contentType: 'pdf' }])
   }
 
   const handleDrop = (e: React.DragEvent) => {
@@ -681,61 +678,16 @@ export function PitchInputShelf({
 
           {/* ── Example tab ── */}
           {activeTab === 'example' && (
-            <div className="space-y-2">
-              {EXAMPLE_ITEMS.map((example) => {
-                const isAdded = items.some(
-                  (i) => i.kind === 'example' && i.fileUrl === example.fileUrl
-                )
-                return (
-                  <div
-                    key={example.key}
-                    className={cn(
-                      'flex items-center gap-3 rounded-[22px] border px-4 py-3 transition',
-                      isAdded
-                        ? 'border-[#163300] bg-[#9fe870]'
-                        : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]'
-                    )}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className={cn('text-sm font-black', isAdded ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
-                        {example.name}
-                      </p>
-                      <p className={cn('text-xs font-semibold', isAdded ? 'text-[#163300]/70' : 'text-[#454745]')}>
-                        {example.description}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => { setPreviewName(example.name); setPreviewUrl(example.fileUrl) }}
-                        className={cn(
-                          'grid size-8 place-items-center rounded-full transition',
-                          isAdded
-                            ? 'text-[#163300]/70 hover:bg-[#163300]/10'
-                            : 'text-[#454745] hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]'
-                        )}
-                        aria-label={`Preview ${example.name}`}
-                      >
-                        <Eye className="size-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleAddExample(example)}
-                        disabled={isAdded}
-                        className={cn(
-                          'rounded-full px-3.5 py-1.5 text-xs font-black transition',
-                          isAdded
-                            ? 'cursor-default bg-[#163300] text-[#9fe870]'
-                            : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
-                        )}
-                      >
-                        {isAdded ? '✓ Added' : 'Add'}
-                      </button>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
+            <ExampleLibrary
+              actionLabel="Add"
+              addedUrls={items.filter((item) => item.kind === 'example').map((item) => item.fileUrl)}
+              mode="shelf"
+              onAction={handleAddExample}
+              onAddPair={handleAddExamplePair}
+              onPreview={(url, name) => { setPreviewName(name); setPreviewUrl(url) }}
+              onStarterAction={handleAddStarter}
+              starterExamples={EXAMPLE_STARTERS}
+            />
           )}
         </div>
       </div>

@@ -15,6 +15,7 @@ async function getOpenAIClient() {
 
 type OpenAIOptions = {
   schemaName?: string
+  reasoningEffort?: 'low' | 'medium' | 'high'
 }
 
 function supportsJsonResponseFormat(model: string): boolean {
@@ -152,6 +153,7 @@ export async function evaluateWithOpenAI(
   const openai = await getOpenAIClient()
   const canUseStructuredOutputs = Boolean(schema && supportsStructuredOutputs(model))
   const canUseJsonResponseFormat = supportsJsonResponseFormat(model)
+  const isReasoningModel = /^gpt-5|^o[134]/i.test(model)
 
   const completionParams: any = {
     model,
@@ -165,8 +167,13 @@ export async function evaluateWithOpenAI(
         content: prompt
       }
     ],
-    temperature: 0.7,
-    max_tokens: getMaxCompletionTokens(model)
+    ...(isReasoningModel ? {
+      max_completion_tokens: getMaxCompletionTokens(model),
+      reasoning_effort: options.reasoningEffort || 'low',
+    } : {
+      temperature: 0.7,
+      max_tokens: getMaxCompletionTokens(model),
+    }),
   }
 
   if (schema && canUseStructuredOutputs) {

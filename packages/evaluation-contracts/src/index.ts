@@ -8,7 +8,14 @@
 
 export type ExperimentProtocol = "standard" | "blind-a5-a8";
 export type EvaluationMode = "efficient" | "detailed";
-export type ExecutionEngine = "Codex" | "Claude" | "Antigravity";
+export type ExecutionEngine =
+  | "Codex"
+  | "OpenAI"
+  | "DeepSeek"
+  | "Groq"
+  | "Gemini"
+  | "Claude"
+  | "Antigravity";
 export type OutputField = string;
 
 export type DocumentRepresentation =

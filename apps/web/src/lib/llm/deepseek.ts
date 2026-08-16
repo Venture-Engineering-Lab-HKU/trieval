@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // DeepSeek API integration (fallback)
 // NOTE: DeepSeek only supports {type: 'json_object'}, NOT json_schema
-export async function evaluateWithDeepSeek(prompt: string, _schema?: any): Promise<string> {
+export async function evaluateWithDeepSeek(prompt: string, _schema?: any, model = 'deepseek-v4-flash'): Promise<any> {
   try {
     const requestBody: any = {
-      model: 'deepseek-chat',
+      model,
       messages: [
         {
           role: "system",
