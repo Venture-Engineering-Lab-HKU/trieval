@@ -115,9 +115,6 @@ async function extractPdfPages(bytes: Uint8Array): Promise<string[]> {
     },
   })
 
-  if (pages.length === 0 || pages.every((page) => page.length === 0)) {
-    throw new Error('Native text extraction found no machine-readable PDF text.')
-  }
   return pages
 }
 
@@ -279,7 +276,7 @@ export async function prepareControlledRepresentation(input: {
     }
 
     const combinedText = pageRows.map((page) => page.text).join(TEXT_PAGE_BOUNDARY).trim()
-    if ((input.representation === 'text_linear' || input.representation === 'hybrid_text_plus_images') && !combinedText) {
+    if (input.representation === 'text_linear' && !combinedText) {
       throw new Error('Native text extraction found no machine-readable PDF text.')
     }
     const wasTruncated = combinedText.length > MAX_EXTRACTED_CHARACTERS

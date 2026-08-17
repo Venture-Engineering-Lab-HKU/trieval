@@ -195,9 +195,103 @@ async function processOne() {
   return true
 }
 
+async function processOneEvaluationOrchestrationJob() {
+  if (!config.webBaseUrl || !config.controlSecret) return false
+
+  const { data, error } = await db.rpc('claim_evaluation_orchestration_job', {
+    p_worker_name: config.workerName,
+    p_lease_seconds: config.leaseSeconds,
+  })
+  if (error) throw error
+  const job = (data?.[0] || data) as { job_id?: string } | null
+  if (!job?.job_id) return false
+
+  const heartbeatTimer = setInterval(() => {
+    void db.rpc('heartbeat_evaluation_orchestration_job', {
+      p_job_id: job.job_id,
+      p_worker_name: config.workerName,
+      p_lease_seconds: config.leaseSeconds,
+    }).then(({ error: heartbeatError }) => {
+      if (heartbeatError) console.error('[agent-worker] evaluation heartbeat failed:', heartbeatError)
+    })
+  }, Math.max(config.leaseSeconds * 500, 30_000))
+
+  try {
+    const baseUrl = config.webBaseUrl.replace(/\/$/, '')
+    const response = await fetch(`${baseUrl}/api/internal/evaluation-jobs/run`, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${config.controlSecret}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ job_id: job.job_id }),
+      signal: AbortSignal.timeout(config.evaluationRequestTimeoutMs),
+    })
+    const payload = await response.json().catch(() => ({})) as { status?: string; error?: string; retry_after_seconds?: number }
+    if (response.status === 202 || payload.status === 'waiting_for_representation') {
+      // A 202 is an expected durable wait while the representation worker is
+      // preparing Poppler/OCR artifacts. Do not spend an orchestration attempt
+      // or record this as a failed evaluation request.
+      const { error: deferError } = await db.rpc('defer_evaluation_orchestration_job', {
+        p_job_id: job.job_id,
+        p_worker_name: config.workerName,
+        p_error_message: payload.error || 'Waiting for controlled representation preparation',
+        p_delay_seconds: payload.retry_after_seconds || 10,
+      })
+      if (deferError) throw deferError
+    } else if (response.ok && ['completed', 'failed', 'partial'].includes(payload.status || '')) {
+      await db.rpc('finalize_evaluation_orchestration_job', {
+        p_job_id: job.job_id,
+        p_worker_name: config.workerName,
+        p_status: 'completed',
+        p_error_message: payload.status === 'failed' ? payload.error || 'Evaluation failed' : null,
+      })
+    } else {
+      await db.rpc('release_evaluation_orchestration_job', {
+        p_job_id: job.job_id,
+        p_worker_name: config.workerName,
+        p_error_message: payload.error || `Evaluation endpoint returned HTTP ${response.status}`,
+        p_delay_seconds: response.status === 409 ? 30 : 5,
+      })
+    }
+  } catch (error) {
+    // A timed-out Vercel attempt may have been killed while the provider job
+    // remained durable. Release the parent for an idempotent retry; existing
+    // provider idempotency keys prevent duplicate Codex work.
+    await db.rpc('release_evaluation_orchestration_job', {
+      p_job_id: job.job_id,
+      p_worker_name: config.workerName,
+      p_error_message: error instanceof Error ? error.message : 'Evaluation endpoint request failed',
+      p_delay_seconds: 5,
+    }).then(({ error: releaseError }) => {
+      if (releaseError) console.error('[agent-worker] evaluation release failed:', releaseError)
+    })
+  } finally {
+    clearInterval(heartbeatTimer)
+  }
+  return true
+}
+
+async function orchestrationLoop() {
+  if (!config.webBaseUrl || !config.controlSecret) {
+    console.warn('[agent-worker] durable evaluation orchestration disabled: TRIEVAL_WEB_BASE_URL and TRIEVAL_WORKER_CONTROL_SECRET are required')
+    return
+  }
+  while (!stopping) {
+    try {
+      const processed = await processOneEvaluationOrchestrationJob()
+      if (!processed) await new Promise((resolve) => setTimeout(resolve, config.pollMs))
+    } catch (error) {
+      console.error('[agent-worker] evaluation orchestration error:', error instanceof Error ? error.message : error)
+      await new Promise((resolve) => setTimeout(resolve, Math.max(config.pollMs, 3000)))
+    }
+  }
+}
+
 async function loop() {
   await heartbeat('starting')
   await heartbeat('healthy')
+  void orchestrationLoop()
   workerHeartbeatTimer = setInterval(() => {
     void heartbeat().catch((error) => console.error('[agent-worker] heartbeat failed:', error))
   }, 30_000)

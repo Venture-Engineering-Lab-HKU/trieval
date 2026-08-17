@@ -13,8 +13,14 @@ const CODEX_REASONING_EFFORT = 'medium'
 export class CodexAppServer {
   private child: ReturnType<typeof spawn> | null = null
   private nextId = 0
-  private pending = new Map<number, (value: Json) => void>()
+  private pending = new Map<number, {
+    resolve: (value: Json) => void
+    reject: (error: Error) => void
+    timer: ReturnType<typeof setTimeout>
+  }>()
   private messages: Json[] = []
+  private processError: Error | null = null
+  private stderr = ''
   private waiters: Array<{
     predicate: (message: Json) => boolean
     resolve: (message: Json) => void
@@ -22,18 +28,38 @@ export class CodexAppServer {
   }> = []
 
   async start() {
-    this.child = spawn(config.codexBin, ['app-server', '--stdio'], {
+    this.processError = null
+    this.stderr = ''
+    const child = spawn(config.codexBin, ['app-server', '--stdio'], {
       stdio: ['pipe', 'pipe', 'pipe'],
       env: { ...process.env },
     })
-    const stdout = this.child.stdout
-    if (!stdout || !this.child.stdin) throw new Error('Codex app-server pipes unavailable')
+    this.child = child
+    child.once('error', (error) => {
+      const processError = error as NodeJS.ErrnoException
+      const message = processError.code === 'ENOENT'
+        ? `Codex executable was not found at ${config.codexBin}`
+        : `Codex app-server process error: ${error.message}`
+      this.fail(new Error(message))
+    })
+    child.once('exit', (code, signal) => {
+      if (this.child !== child) return
+      const diagnostic = this.stderr.trim().slice(-1000)
+      const suffix = diagnostic ? `: ${diagnostic}` : ''
+      this.fail(new Error(`Codex app-server exited before responding (code=${code ?? 'null'}, signal=${signal ?? 'none'})${suffix}`))
+    })
+    child.stderr?.on('data', (chunk: Buffer | string) => {
+      this.stderr = `${this.stderr}${String(chunk)}`.slice(-4000)
+    })
+    const stdout = child.stdout
+    const stdin = child.stdin
+    if (!stdout || !stdin) throw new Error('Codex app-server pipes unavailable')
     createInterface({ input: stdout }).on('line', (line) => {
       try {
         const message = JSON.parse(line) as Json
         const id = typeof message.id === 'number' ? message.id : null
         if (id !== null && this.pending.has(id)) {
-          this.pending.get(id)?.(message)
+          this.pending.get(id)?.resolve(message)
           this.pending.delete(id)
           return
         }
@@ -52,7 +78,7 @@ export class CodexAppServer {
       clientInfo: { name: 'trieval-agent-worker', title: 'Trieval Agent Worker', version: config.workerVersion },
       capabilities: { optOutNotificationMethods: ['item/agentMessage/delta', 'item/reasoning/summaryTextDelta'] },
     })
-    this.child.stdin.write(`${JSON.stringify({ method: 'initialized', params: {} })}\n`)
+    stdin.write(`${JSON.stringify({ method: 'initialized', params: {} })}\n`)
   }
 
   async waitForMessage(predicate: (message: Json) => boolean, timeoutMs = 300_000): Promise<Json> {
@@ -81,29 +107,56 @@ export class CodexAppServer {
   }
 
   async request(method: string, params: Json): Promise<Json> {
+    if (this.processError) throw this.processError
     if (!this.child?.stdin) throw new Error('Codex app-server is not running')
     const id = ++this.nextId
     const response = new Promise<Json>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id)
-        reject(new Error(`Codex did not answer ${method} in time`))
+        const diagnostic = this.stderr.trim().slice(-1000)
+        reject(new Error(`Codex did not answer ${method} in time${diagnostic ? `: ${diagnostic}` : ''}`))
       }, 30_000)
-      this.pending.set(id, (value) => {
-        clearTimeout(timer)
-        if (value.error) reject(new Error(String((value.error as Json).message || 'Codex request failed')))
-        else resolve((value.result as Json) || {})
+      this.pending.set(id, {
+        timer,
+        resolve: (value) => {
+          clearTimeout(timer)
+          if (value.error) reject(new Error(String((value.error as Json).message || 'Codex request failed')))
+          else resolve((value.result as Json) || {})
+        },
+        reject: (error) => {
+          clearTimeout(timer)
+          reject(error)
+        },
       })
     })
-    this.child.stdin.write(`${JSON.stringify({ method, id, params })}\n`)
+    try {
+      this.child.stdin.write(`${JSON.stringify({ method, id, params })}\n`)
+    } catch (error) {
+      const pending = this.pending.get(id)
+      this.pending.delete(id)
+      pending?.reject(error instanceof Error ? error : new Error('Could not write to Codex app-server'))
+    }
     return response
   }
 
+  private fail(error: Error) {
+    this.processError = error
+    for (const [id, pending] of this.pending.entries()) {
+      clearTimeout(pending.timer)
+      pending.reject(error)
+      this.pending.delete(id)
+    }
+    for (const waiter of this.waiters.splice(0)) waiter.reject(error)
+  }
+
   stop() {
-    this.child?.kill()
+    const child = this.child
     this.child = null
-    this.pending.clear()
+    child?.kill()
+    this.fail(new Error('Codex session stopped'))
     this.messages = []
-    for (const waiter of this.waiters.splice(0)) waiter.reject(new Error('Codex session stopped'))
+    this.processError = null
+    this.stderr = ''
   }
 }
 

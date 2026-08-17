@@ -101,6 +101,17 @@ export async function GET(request: NextRequest) {
 
     const branchRows = (decks || []) as DeckRow[]
     const deckIds = branchRows.map((deck) => deck.deck_id)
+    const { data: evaluationJobs } = deckIds.length > 0
+      ? await db
+        .from('evaluation_jobs')
+        .select('deck_id, status, created_at')
+        .in('deck_id', deckIds)
+        .order('created_at', { ascending: false })
+      : { data: [] }
+    const latestJobByDeckId = new Map<string, string>()
+    for (const job of evaluationJobs || []) {
+      if (!latestJobByDeckId.has(job.deck_id)) latestJobByDeckId.set(job.deck_id, job.status)
+    }
     const scoreSummaries = await fetchAdminDeckEvaluationSummaries(db, deckIds)
 
     const submissionMap = new Map<string, {
@@ -132,12 +143,20 @@ export async function GET(request: NextRequest) {
       const cohort = asOne(deck.cohorts)
       const submissionId = deck.team_id
       const scoreSummary = scoreSummaries.get(deck.deck_id)
+      const latestJobStatus = latestJobByDeckId.get(deck.deck_id)
+      const displayStatus = latestJobStatus === 'queued' || latestJobStatus === 'running'
+        ? 'evaluating'
+        : latestJobStatus === 'completed' || latestJobStatus === 'partial'
+          ? 'completed'
+          : latestJobStatus === 'failed'
+            ? 'failed'
+            : deck.status
       const existing = submissionMap.get(submissionId)
       const branch = {
         branch_id: deck.deck_id,
         branch_name: formatVersionName(deck.branch_name, deck.branch_order),
         branch_order: deck.branch_order || 1,
-        status: deck.status,
+        status: displayStatus,
         latest_score: scoreSummary?.average_score ?? null,
         created_at: deck.created_at,
       }
@@ -153,7 +172,7 @@ export async function GET(request: NextRequest) {
             evaluation_mode_policy: cohort.evaluation_mode_policy,
             locked_evaluation_mode: cohort.locked_evaluation_mode,
           } : null,
-          latest_status: deck.status,
+          latest_status: displayStatus,
           latest_score: scoreSummary?.average_score ?? null,
           latest_score_at: scoreSummary?.latest_created_at ?? null,
           updated_at: deck.created_at,
@@ -164,7 +183,7 @@ export async function GET(request: NextRequest) {
 
       existing.branches.push(branch)
       if (new Date(deck.created_at).getTime() > new Date(existing.updated_at).getTime()) {
-        existing.latest_status = deck.status
+        existing.latest_status = displayStatus
         existing.updated_at = deck.created_at
       }
       if (

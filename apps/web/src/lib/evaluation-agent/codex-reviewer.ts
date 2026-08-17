@@ -131,7 +131,15 @@ async function admitCodexReviewerJob(input: {
     })
     if (error) throw new Error(`Could not queue Codex reviewer: ${error.message}`)
     const admission = (Array.isArray(data) ? data[0] : data) as { provider_job_id?: string; job_status?: string; error_code?: string } | null
-    if (admission?.provider_job_id && admission.job_status === 'queued') return admission.provider_job_id
+    if (
+      admission?.provider_job_id
+      && ['queued', 'leased', 'running', 'succeeded'].includes(admission.job_status || '')
+    ) {
+      // A parent evaluation may be resumed after Vercel terminates its
+      // request. Reuse the durable provider job instead of treating the
+      // existing idempotency key as a new admission.
+      return admission.provider_job_id
+    }
 
     // The control plane deliberately rejects rather than queues over-limit
     // admissions. Wait here so multiple uploaded decks can share the worker

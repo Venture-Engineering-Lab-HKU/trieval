@@ -160,6 +160,17 @@ export async function GET(request: NextRequest) {
     }
 
     const rows = (decks ?? []) as DeckApiRow[]
+    const { data: evaluationJobs } = rows.length > 0
+      ? await db
+        .from('evaluation_jobs')
+        .select('job_id, deck_id, status, current_step, created_at')
+        .in('deck_id', rows.map((deck) => deck.deck_id))
+        .order('created_at', { ascending: false })
+      : { data: [] }
+    const latestJobByDeckId = new Map<string, { job_id: string; status: string; current_step: string | null }>()
+    for (const job of evaluationJobs || []) {
+      if (!latestJobByDeckId.has(job.deck_id)) latestJobByDeckId.set(job.deck_id, job)
+    }
     const summaries = await fetchAdminDeckEvaluationSummaries(db, rows.map((deck) => deck.deck_id))
 
     const enriched = rows.map((deck) => {
@@ -167,12 +178,24 @@ export async function GET(request: NextRequest) {
       const cohort = asSingle(deck.cohorts)
       const videoAsset = asSingle(deck.video_assets)
       const summary = summaries.get(deck.deck_id)
+      const latestJob = latestJobByDeckId.get(deck.deck_id)
+      const displayStatus = latestJob?.status === 'queued' || latestJob?.status === 'running'
+        ? 'evaluating'
+        : latestJob?.status === 'completed' || latestJob?.status === 'partial'
+          ? 'completed'
+          : latestJob?.status === 'failed'
+            ? 'failed'
+            : deck.status
       const pitchVideoUrl =
         videoAsset?.source_url ||
         (deck.content_type === 'video' && deck.source_type === 'external_url' ? deck.file_url : null)
 
       return {
         ...deck,
+        status: displayStatus,
+        evaluation_job_id: latestJob?.job_id ?? null,
+        evaluation_job_status: latestJob?.status ?? null,
+        evaluation_job_step: latestJob?.current_step ?? null,
         cohort_name: cohort?.name ?? null,
         team_name: team?.team_name ?? null,
         pitch_video_url: pitchVideoUrl,

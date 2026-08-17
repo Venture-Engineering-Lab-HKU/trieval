@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
-import { requireAuth } from '@/lib/server-auth'
+import { createServiceRoleClient, requireAuth } from '@/lib/server-auth'
 import { retryEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeAppRole } from '@/lib/auth'
 
@@ -16,7 +16,7 @@ export async function POST(
     const { jobId } = await params
     const { data: job, error } = await db
       .from('evaluation_jobs')
-      .select('job_id, deck_id, cohort_id, created_by_user_id, status')
+      .select('job_id, deck_id, cohort_id, created_by_user_id, status, model_snapshot, document_representation')
       .eq('job_id', jobId)
       .single()
 
@@ -57,9 +57,34 @@ export async function POST(
       return NextResponse.json({ error: 'Evaluation is already running' }, { status: 409 })
     }
 
-    retryEvaluationJob({ db, jobId }).catch((caughtError) => {
-      console.error('[evaluation-agent] Background retry failed:', caughtError)
-    })
+    const jobDb = createServiceRoleClient() || db
+    const isHostedCodex = job.model_snapshot?.execution_engine === 'Codex' && Boolean(
+      job.document_representation || job.model_snapshot?.document_representation,
+    )
+    if (isHostedCodex) {
+      await jobDb.from('evaluation_jobs').update({
+        status: 'queued',
+        current_step: 'preparing',
+        error_message: null,
+        completed_at: null,
+        updated_at: new Date().toISOString(),
+      }).eq('job_id', jobId)
+      await jobDb.from('decks').update({ status: 'evaluating' }).eq('deck_id', job.deck_id)
+      await jobDb.from('evaluation_orchestration_jobs').upsert({
+        job_id: jobId,
+        status: 'queued',
+        lease_owner: null,
+        lease_expires_at: null,
+        next_attempt_at: new Date().toISOString(),
+        last_error: null,
+        completed_at: null,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'job_id' })
+    } else {
+      retryEvaluationJob({ db: jobDb, jobId }).catch((caughtError) => {
+        console.error('[evaluation-agent] Background retry failed:', caughtError)
+      })
+    }
 
     return NextResponse.json({
       success: true,

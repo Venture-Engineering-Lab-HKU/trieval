@@ -302,6 +302,17 @@ export async function GET(
     }
 
     const deckIds = (branches || []).map((b) => b.deck_id)
+    const { data: evaluationJobs } = deckIds.length > 0
+      ? await db
+        .from('evaluation_jobs')
+        .select('deck_id, status, created_at')
+        .in('deck_id', deckIds)
+        .order('created_at', { ascending: false })
+      : { data: [] }
+    const latestJobByDeckId = new Map<string, string>()
+    for (const job of evaluationJobs || []) {
+      if (!latestJobByDeckId.has(job.deck_id)) latestJobByDeckId.set(job.deck_id, job.status)
+    }
     let evaluationsByDeckId = new Map<string, EvaluationRow[]>()
     let agentReportsByDeckId = new Map<string, AgentReportRow[]>()
 
@@ -455,6 +466,14 @@ export async function GET(
       },
       branches: (branches || []).map((branch) => {
         const latestAgentReport = agentReportsByDeckId.get(branch.deck_id)?.[0] || null
+        const latestJobStatus = latestJobByDeckId.get(branch.deck_id)
+        const displayStatus = latestJobStatus === 'queued' || latestJobStatus === 'running'
+          ? 'evaluating'
+          : latestJobStatus === 'completed' || latestJobStatus === 'partial'
+            ? 'completed'
+            : latestJobStatus === 'failed'
+              ? 'failed'
+              : branch.status
         const agentJob = asOne(latestAgentReport?.evaluation_jobs)
         const agentMetrics = agentJob?.rubric_snapshot?.metrics ?? null
         const agentDepth = agentJob?.evaluation_depth ?? null
@@ -562,7 +581,7 @@ export async function GET(
           branch_notes: branch.branch_notes,
           branch_order: branch.branch_order || 1,
           branch_created_from_deck_id: branch.branch_created_from_deck_id,
-          status: branch.status,
+          status: displayStatus,
           file_url: branch.file_url,
           cohort_id: branch.cohort_id,
           requested_evaluation_mode: branch.requested_evaluation_mode,

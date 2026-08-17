@@ -1,8 +1,8 @@
 # Trieval agent worker
 
 This is the Linux execution service for server-side provider connections. It
-uses the Supabase service role only from the worker host, claims durable jobs
-through the provider-control SQL functions, and keeps provider credentials in
+uses the Supabase service role only from the worker host, claims durable
+evaluation and provider jobs through Supabase SQL functions, and keeps provider credentials in
 the worker's local environment/configuration directory.
 
 ## Local start
@@ -38,6 +38,21 @@ the worker when OCR representations are enabled. If existing submissions can
 contain loopback source URLs such as `http://localhost:3000/examples/...`, set
 `TRIEVAL_WEB_BASE_URL` to a worker-reachable web origin so those URLs can be
 resolved before download.
+
+Controlled Codex evaluations are also orchestrated by this worker. The web
+application only creates the evaluation row; this process claims the parent
+evaluation lease, calls the authenticated internal evaluator endpoint, and
+retries interrupted attempts. Existing provider idempotency keys allow a retry
+to reuse Codex work that already succeeded. The deployed web origin must have
+the matching `TRIEVAL_WORKER_CONTROL_SECRET` configured, and the worker must
+set `TRIEVAL_WEB_BASE_URL` to that origin. The web application must be
+redeployed with the durable-evaluation changes before restarting this worker.
+
+The evaluator endpoint is synchronous for one resumable attempt. The worker
+keeps provider execution in its own loop so an evaluator attempt can wait for
+Codex without blocking the provider queue. `TRIEVAL_EVALUATION_REQUEST_TIMEOUT_MS`
+defaults to 330 seconds and should remain below the deployed web function's
+maximum execution time plus a small network margin.
 
 ## Linux installation
 

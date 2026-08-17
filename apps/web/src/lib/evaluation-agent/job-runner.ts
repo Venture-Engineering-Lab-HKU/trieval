@@ -502,6 +502,15 @@ export async function startEvaluationJob(input: {
       materialContentType: deck.content_type ?? 'pdf',
     })
 
+    // The durable worker owns the queued evaluation from this point onward.
+    // Update the deck immediately so list views do not continue showing a
+    // stale uploaded/failed status while preparation is in progress.
+    const { error: deckStatusError } = await input.db
+      .from('decks')
+      .update({ status: 'evaluating' })
+      .eq('deck_id', deck.deck_id)
+    if (deckStatusError) throw new Error(`Could not mark deck as evaluating: ${deckStatusError.message}`)
+
     const requestedRepresentation = input.payload.standardRun?.document_representation || 'hybrid_text_plus_images'
     if ((deck.content_type || 'pdf') !== 'video') {
       const idempotencyKey = `deck:${deck.deck_id}:${requestedRepresentation}:v1`
@@ -691,6 +700,35 @@ async function runEvaluationJobInner(input: {
       evaluation_profile_id: loadedJob.evaluation_profile_id || null,
     }),
   }, () => getEvaluationJob(input.db, input.jobId))
+
+  // If a previous attempt saved the complete report but was interrupted before
+  // writing the final parent status, repair only the status and avoid rerunning
+  // Codex. If output was only partially written, clear it before resuming so
+  // the retry remains idempotent.
+  const { data: existingReport } = await input.db
+    .from('evaluation_reports')
+    .select('report_id')
+    .eq('job_id', input.jobId)
+    .maybeSingle()
+  if (existingReport?.report_id) {
+    const { count: reviewerCount } = await input.db
+      .from('reviewer_evaluations')
+      .select('reviewer_evaluation_id', { count: 'exact', head: true })
+      .eq('job_id', input.jobId)
+    if ((reviewerCount || 0) >= job.selected_judge_ids.length) {
+      await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', job.deck_id)
+      await updateJobProgress({
+        db: input.db,
+        jobId: input.jobId,
+        step: 'completed',
+        status: 'completed',
+        eventStatus: 'completed',
+        message: 'Recovered a completed report after an interrupted worker attempt.',
+      })
+      return
+    }
+    await clearEvaluationJobArtifacts(input.db, input.jobId)
+  }
 
   try {
     await updateJobProgress({

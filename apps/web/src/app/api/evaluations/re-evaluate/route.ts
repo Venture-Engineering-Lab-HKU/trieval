@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
 import { SYSTEM_EVALUATION_PROFILE_ID } from '@/lib/profiles/evaluation-profiles'
@@ -132,15 +132,11 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    runEvaluationJob({ db: jobDb, jobId }).catch((error) => {
-      console.error('Background re-evaluation failed:', error)
-    })
-
     return NextResponse.json({
       success: true,
       message: shouldReuseJudges && selectedJudgeIds.length > 0
-        ? 'Re-evaluation started with the previous judge panel'
-        : 'Re-evaluation started with the active judge pool',
+        ? 'Re-evaluation queued with the previous judge panel'
+        : 'Re-evaluation queued with the active judge pool',
       reviewer_engine: resolveProductionReviewerEngine(),
       job_id: jobId,
       new_judges: reviewerSelection !== 'manual',

@@ -17,7 +17,6 @@ AGENTS.md
 apps/web/output
 apps/web/reports
 apps/web/tsconfig.tsbuildinfo
-apps/web/pnpm-lock.yaml
 trieval-codex-worker-bundle.zip
 
 # Never upload local credentials or generated local state.

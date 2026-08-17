@@ -35,16 +35,36 @@ type ControlledPreview = {
 
 async function fetchControlledPreview(versionId: string, requestBody: Record<string, unknown>) {
   const body = JSON.stringify(requestBody)
+  const response = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body,
+  })
+  const payload = await response.json().catch(() => ({}))
+  if (response.status !== 202) {
+    if (!response.ok) throw new Error(payload.error || 'Could not prepare input preview')
+    return payload.preview as ControlledPreview
+  }
+
+  const representation = typeof (requestBody.standard_run as { document_representation?: unknown } | undefined)?.document_representation === 'string'
+    ? (requestBody.standard_run as { document_representation: string }).document_representation
+    : 'hybrid_text_plus_images'
   for (let attempt = 0; attempt < 120; attempt += 1) {
-    const response = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body,
-    })
-    const payload = await response.json().catch(() => ({}))
-    if (response.status !== 202) {
-      if (!response.ok) throw new Error(payload.error || 'Could not prepare input preview')
-      return payload.preview as ControlledPreview
+    const statusResponse = await authFetch(`/api/user/versions/${versionId}/evaluation-preview/status?representation=${encodeURIComponent(representation)}`)
+    const statusPayload = await statusResponse.json().catch(() => ({})) as { status?: string; error?: string }
+    if (!statusResponse.ok) throw new Error(statusPayload.error || 'Could not load preview preparation status')
+    if (statusPayload.status === 'failed' || statusPayload.status === 'cancelled') {
+      throw new Error(statusPayload.error || 'Controlled input preparation failed')
+    }
+    if (statusPayload.status === 'completed') {
+      const readyResponse = await authFetch(`/api/user/versions/${versionId}/evaluation-preview`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      })
+      const readyPayload = await readyResponse.json().catch(() => ({}))
+      if (!readyResponse.ok) throw new Error(readyPayload.error || 'Could not load prepared input preview')
+      return readyPayload.preview as ControlledPreview
     }
     await new Promise((resolve) => window.setTimeout(resolve, 1500))
   }

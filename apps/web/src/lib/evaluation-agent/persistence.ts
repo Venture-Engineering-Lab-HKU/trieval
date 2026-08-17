@@ -148,6 +148,10 @@ export async function saveEvaluationEvidence(input: {
   promptInjectionFindings: unknown[]
   rawModelOutput: unknown
 }) {
+  // A durable worker may resume an attempt after the Vercel request that
+  // created this evidence was terminated. Keep one canonical evidence row per
+  // evaluation job rather than accumulating duplicates on every retry.
+  await input.db.from('evaluation_evidence').delete().eq('job_id', input.jobId)
   const { error } = await input.db
     .from('evaluation_evidence')
     .insert({

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth, normalizeEvaluationMode, normalizeReviewerSelection } from '@/lib/evaluation-agent/persistence'
 import { normalizeStandardEvaluationRun } from '@/lib/evaluation-agent/standard-profile'
 
@@ -64,15 +64,11 @@ export async function POST(
       },
     })
 
-    runEvaluationJob({ db: createServiceRoleClient() || db, jobId }).catch((error) => {
-      console.error('[evaluation-agent] Background evaluation failed:', error)
-    })
-
     return NextResponse.json({
       success: true,
       job_id: jobId,
       status: 'queued',
-      message: 'Evaluation started. This usually takes about a minute.',
+      message: 'Evaluation queued for the hosted Linux worker.',
     }, { status: 202 })
   } catch (error) {
     return NextResponse.json(

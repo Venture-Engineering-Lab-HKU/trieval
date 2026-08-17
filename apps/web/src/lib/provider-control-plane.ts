@@ -69,15 +69,24 @@ export async function workerRequest(path: string, init: RequestInit = {}) {
   if (!baseUrl || !secret) {
     throw new Error('The Linux provider worker control endpoint is not configured.')
   }
-  const response = await fetch(`${baseUrl.replace(/\/$/, '')}${path}`, {
-    ...init,
-    headers: {
-      ...(init.headers || {}),
-      Authorization: `Bearer ${secret}`,
-      'Content-Type': 'application/json',
-    },
-    cache: 'no-store',
-  })
+  let response: Response
+  try {
+    response = await fetch(`${baseUrl.replace(/\/$/, '')}${path}`, {
+      ...init,
+      headers: {
+        ...(init.headers || {}),
+        Authorization: `Bearer ${secret}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+      signal: init.signal || AbortSignal.timeout(15_000),
+    })
+  } catch (error) {
+    if (error instanceof Error && error.name === 'TimeoutError') {
+      throw new Error('The Linux provider worker did not respond within 15 seconds.')
+    }
+    throw error
+  }
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) {
     throw new Error(typeof payload.error === 'string' ? payload.error : `Provider worker returned ${response.status}`)

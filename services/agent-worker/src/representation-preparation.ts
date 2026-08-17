@@ -221,7 +221,9 @@ export async function prepareRepresentationJob(db: SupabaseClient, preparationJo
     }
 
     const combined = pageRows.map((page) => String(page.text || '')).join(TEXT_PAGE_BOUNDARY).trim()
-    if ((representation === 'text_linear' || representation === 'hybrid_text_plus_images') && !combined) throw new Error('Native text extraction found no machine-readable PDF text.')
+    // Hybrid keeps page images as the source of truth when a scanned PDF has
+    // no native text. Only text-only mode requires machine-readable text.
+    if (representation === 'text_linear' && !combined) throw new Error('Native text extraction found no machine-readable PDF text.')
     const truncated = combined.length > MAX_EXTRACTED_CHARACTERS
     const text = truncated ? Array.from(combined).slice(0, MAX_EXTRACTED_CHARACTERS).join('') : combined
     const artifactSha = orderedHash([...componentHashes, representation, REPRESENTATION_VERSION, JSON.stringify({ renderer: 'pdftoppm', width: RENDER_WIDTH, extractor: 'pdftotext' })])
