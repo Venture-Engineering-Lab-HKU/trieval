@@ -3,7 +3,7 @@ import { createServiceRoleClient } from '@/lib/server-auth'
 import { runEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 
 export const runtime = 'nodejs'
-export const maxDuration = 300
+export const maxDuration = 60
 
 function authorized(request: NextRequest): boolean {
   const secret = process.env.TRIEVAL_WORKER_CONTROL_SECRET
@@ -21,6 +21,8 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({})) as { job_id?: unknown }
   const jobId = typeof body.job_id === 'string' ? body.job_id : null
   if (!jobId) return NextResponse.json({ error: 'job_id is required' }, { status: 400 })
+  const startedAt = Date.now()
+  console.info('[evaluation-orchestration] attempt started', { job_id: jobId })
 
   const db = createServiceRoleClient()
   if (!db) return NextResponse.json({ error: 'Server Supabase configuration is incomplete' }, { status: 500 })
@@ -84,7 +86,36 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await runEvaluationJob({ db, jobId })
+    const outcome = await runEvaluationJob({ db, jobId })
+    const durationMs = Date.now() - startedAt
+    console.info('[evaluation-orchestration] attempt finished', {
+      job_id: jobId,
+      status: outcome.status,
+      duration_ms: durationMs,
+      provider_job_count: 'provider_job_ids' in outcome ? outcome.provider_job_ids?.length || 0 : 0,
+    })
+    if (
+      outcome.status === 'waiting_for_representation'
+      || outcome.status === 'waiting_for_provider_capacity'
+      || outcome.status === 'waiting_for_provider'
+    ) {
+      return NextResponse.json({
+        job_id: jobId,
+        status: outcome.status,
+        retry_after_seconds: outcome.retry_after_seconds,
+        provider_job_ids: outcome.provider_job_ids || [],
+        error: outcome.status === 'waiting_for_representation'
+          ? 'Waiting for controlled representation preparation.'
+          : outcome.status === 'waiting_for_provider_capacity'
+            ? 'Waiting for available Codex worker capacity.'
+            : 'Codex reviewer job is queued or running.',
+      }, { status: 202 })
+    }
+    return NextResponse.json({
+      job_id: jobId,
+      status: outcome.status,
+      error: 'error' in outcome ? outcome.error || null : null,
+    })
   } catch (error) {
     // runEvaluationJob persists failed parent state itself. Returning the
     // persisted state lets the worker distinguish a terminal evaluation
@@ -95,22 +126,21 @@ export async function POST(request: NextRequest) {
       .eq('job_id', jobId)
       .maybeSingle()
     if (failedJob?.status === 'failed') {
+      console.error('[evaluation-orchestration] attempt failed', {
+        job_id: jobId,
+        duration_ms: Date.now() - startedAt,
+        error: failedJob.error_message || 'Evaluation failed',
+      })
       return NextResponse.json({ job_id: jobId, status: 'failed', error: failedJob.error_message || null })
     }
+    console.error('[evaluation-orchestration] attempt interrupted', {
+      job_id: jobId,
+      duration_ms: Date.now() - startedAt,
+      error: error instanceof Error ? error.message : 'Evaluation attempt interrupted',
+    })
     return NextResponse.json({
       error: error instanceof Error ? error.message : 'Evaluation attempt interrupted',
       retryable: true,
     }, { status: 503 })
   }
-
-  const { data: completedJob } = await db
-    .from('evaluation_jobs')
-    .select('status, error_message')
-    .eq('job_id', jobId)
-    .single()
-  return NextResponse.json({
-    job_id: jobId,
-    status: completedJob?.status || 'running',
-    error: completedJob?.error_message || null,
-  })
 }

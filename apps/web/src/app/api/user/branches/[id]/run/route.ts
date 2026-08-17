@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 
 export async function POST(
@@ -53,13 +53,11 @@ export async function POST(
         userNotes: typeof body.user_notes === 'string' ? body.user_notes.trim() : null,
       },
     })
-    await runEvaluationJob({ db: jobDb, jobId })
-
     return NextResponse.json({
       success: true,
-      message: 'Evaluation completed.',
+      message: 'Evaluation queued.',
       job_id: jobId,
-    })
+    }, { status: 202 })
   } catch (error) {
     console.error('Customer branch evaluation failed:', error)
     const message = error instanceof Error ? error.message : 'Failed to run evaluation'

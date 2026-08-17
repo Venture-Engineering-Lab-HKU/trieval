@@ -25,7 +25,7 @@ export const config = {
   controlPort: Number(process.env.TRIEVAL_WORKER_CONTROL_PORT || 8787),
   controlSecret: process.env.TRIEVAL_WORKER_CONTROL_SECRET || '',
   webBaseUrl: process.env.TRIEVAL_WEB_BASE_URL || '',
-  evaluationRequestTimeoutMs: Number(process.env.TRIEVAL_EVALUATION_REQUEST_TIMEOUT_MS || 330_000),
+  evaluationRequestTimeoutMs: Number(process.env.TRIEVAL_EVALUATION_REQUEST_TIMEOUT_MS || 75_000),
   pdftoppmBin: process.env.TRIEVAL_PDFTOPPM_BIN || 'pdftoppm',
   pdftotextBin: process.env.TRIEVAL_PDFTOTEXT_BIN || 'pdftotext',
   modalOcrEndpoint: process.env.MODAL_OCR_ENDPOINT || '',

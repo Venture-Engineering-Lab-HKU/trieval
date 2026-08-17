@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { LLMProvider } from '@/lib/types'
 import { createServiceRoleClient, requireRole, superAdminOnly } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import {
   getPanelName,
@@ -458,48 +458,38 @@ export async function POST(
     const evaluationDepth = normalizeEvaluationDepth(body?.evaluation_depth)
     const fixedJudgePanel = (judgeAssignmentMode === 'fixed' || judgeAssignmentMode === 'all') && groupJudgeIds.length > 0
 
-    void (async () => {
-      const results = await Promise.allSettled(
-        deckIdsToGenerate.map(async (deckId) => {
-          const deck = deckById.get(deckId)
-          if (!deck) throw new Error(`Deck not found for comparison run: ${deckId}`)
+    const queueResults = await Promise.allSettled(
+      deckIdsToGenerate.map(async (deckId) => {
+        const deck = deckById.get(deckId)
+        if (!deck) throw new Error(`Deck not found for comparison run: ${deckId}`)
 
-          const jobId = await startEvaluationJob({
-            db: jobDb,
-            payload: {
-              deckId,
-              teamId: deck.team_id,
-              cohortId: deck.cohort_id ?? null,
-              createdByUserId: auth.user.id,
-              mode: 'standard',
-              evaluationDepth,
-              reviewerSelection: fixedJudgePanel ? 'manual' : 'random',
-              requestedJudgeIds: fixedJudgePanel ? groupJudgeIds : [],
-              avoidPreviousJudges: false,
-              userNotes: `Comparison group ${id}`,
-            },
-          })
-
-          await runEvaluationJob({ db: jobDb, jobId })
+        return startEvaluationJob({
+          db: jobDb,
+          payload: {
+            deckId,
+            teamId: deck.team_id,
+            cohortId: deck.cohort_id ?? null,
+            createdByUserId: auth.user.id,
+            mode: 'standard',
+            evaluationDepth,
+            reviewerSelection: fixedJudgePanel ? 'manual' : 'random',
+            requestedJudgeIds: fixedJudgePanel ? groupJudgeIds : [],
+            avoidPreviousJudges: false,
+            userNotes: `Comparison group ${id}`,
+          },
         })
-      )
-      const failedCount = results.filter((r) => r.status === 'rejected').length
-      results.forEach((r, i) => {
-        if (r.status === 'rejected') {
-          console.error(`[comparison-run] deck failed ${deckIdsToGenerate[i]}:`, r.reason)
-        }
       })
-
-      await db
-        .from('comparison_groups')
-        .update({
-          status: failedCount > 0 ? 'failed' : 'completed',
-          completed_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        })
-        .eq('group_id', id)
-    })().catch(async (error) => {
-      console.error('Comparison group run failed:', error)
+    )
+    const failedDeckIds = queueResults.flatMap((result, index) => {
+      if (result.status === 'fulfilled') return []
+      const deckId = deckIdsToGenerate[index]
+      console.error(`[comparison-run] failed to queue deck ${deckId}:`, result.reason)
+      return [deckId]
+    })
+    if (failedDeckIds.length > 0) {
+      await db.from('decks').update({ status: 'failed' }).in('deck_id', failedDeckIds)
+    }
+    if (failedDeckIds.length === deckIdsToGenerate.length) {
       await db
         .from('comparison_groups')
         .update({
@@ -508,7 +498,7 @@ export async function POST(
           updated_at: new Date().toISOString(),
         })
         .eq('group_id', id)
-    })
+    }
 
     const modeLabel =
       judgeAssignmentMode === 'all'
@@ -533,11 +523,12 @@ export async function POST(
       skipped_video_analysis_count: skippedVideoDecks,
       llm_provider: llmProvider,
       judge_assignment_mode: judgeAssignmentMode,
+      queue_failure_count: failedDeckIds.length,
       message:
         skippedVideoDecks > 0
           ? `${baseMessage}. ${skippedVideoDecks} video submission${skippedVideoDecks === 1 ? '' : 's'} still need analysis.`
           : baseMessage,
-    })
+    }, { status: failedDeckIds.length === deckIdsToGenerate.length ? 500 : 202 })
   } catch (error) {
     console.error('Failed to run comparison group:', error)
     return NextResponse.json({ error: 'Failed to run comparison group' }, { status: 500 })

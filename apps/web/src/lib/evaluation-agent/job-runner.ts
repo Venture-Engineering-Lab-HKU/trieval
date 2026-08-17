@@ -24,7 +24,7 @@ import { updateJobProgress } from './progress'
 import { runResearchAgent } from './research-agent'
 import { aggregateReviewerReports } from './report-aggregator'
 import { runGeminiProductionReviewerPanel, type GeminiProductionReviewMaterial } from './gemini-production-reviewer'
-import { runCodexProductionReviewerPanel } from './codex-reviewer'
+import { runCodexProductionReviewerPanel, type CodexReviewerPanelOutcome } from './codex-reviewer'
 import { runDirectExecutionReviewerPanel } from './direct-execution-reviewer'
 import { isDirectExecutionEngine, resolveExecutionEngineModel, resolveExecutionProvider } from './execution-provider'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
@@ -43,7 +43,19 @@ type DeckRow = {
   status: string
   content_type?: string | null
   submitted_by_user_id?: string | null
+  comparison_group_id?: string | null
 }
+
+export type EvaluationAttemptOutcome =
+  | {
+      status: 'waiting_for_representation' | 'waiting_for_provider_capacity' | 'waiting_for_provider'
+      retry_after_seconds: number
+      provider_job_ids?: string[]
+    }
+  | {
+      status: 'completed' | 'failed' | 'partial'
+      error?: string | null
+    }
 
 function getStoredDisplayName(fileUrl: string): string | null {
   try {
@@ -117,7 +129,7 @@ function repeatJudges(judges: Judge[], repetitions: number): Judge[] {
 async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise<DeckRow> {
   const { data, error } = await db
     .from('decks')
-    .select('deck_id, team_id, cohort_id, file_url, status, content_type, submitted_by_user_id, teams(team_name)')
+    .select('deck_id, team_id, cohort_id, file_url, status, content_type, submitted_by_user_id, comparison_group_id, teams(team_name)')
     .eq('deck_id', deckId)
     .single()
 
@@ -129,6 +141,62 @@ async function getDeckForEvaluation(db: SupabaseClient, deckId: string): Promise
   const teamName = (raw.teams as { team_name?: string } | null)?.team_name ?? 'Unknown'
 
   return { ...raw, team_name: teamName } as DeckRow
+}
+
+async function reconcileComparisonGroupStatus(
+  db: SupabaseClient,
+  comparisonGroupId: string | null | undefined,
+): Promise<void> {
+  if (!comparisonGroupId) return
+
+  const { data: decks, error } = await db
+    .from('decks')
+    .select('status')
+    .eq('comparison_group_id', comparisonGroupId)
+  if (error) {
+    console.error('[evaluation] failed to reconcile comparison group decks', {
+      comparison_group_id: comparisonGroupId,
+      error: error.message,
+    })
+    return
+  }
+
+  const statuses = (decks || []).map((deck) => String(deck.status || ''))
+  if (statuses.some((status) => status === 'assigned' || status === 'evaluating')) return
+  if (!statuses.some((status) => status === 'completed' || status === 'failed')) return
+
+  const now = new Date().toISOString()
+  const groupStatus = statuses.some((status) => status === 'failed') ? 'failed' : 'completed'
+  const { error: updateError } = await db
+    .from('comparison_groups')
+    .update({ status: groupStatus, completed_at: now, updated_at: now })
+    .eq('group_id', comparisonGroupId)
+    .eq('status', 'running')
+  if (updateError) {
+    console.error('[evaluation] failed to reconcile comparison group status', {
+      comparison_group_id: comparisonGroupId,
+      error: updateError.message,
+    })
+  }
+}
+
+async function reconcileComparisonGroupForDeck(db: SupabaseClient, deckId: string): Promise<void> {
+  const { data, error } = await db
+    .from('decks')
+    .select('comparison_group_id')
+    .eq('deck_id', deckId)
+    .maybeSingle()
+  if (error) {
+    console.error('[evaluation] failed to resolve comparison group for deck', {
+      deck_id: deckId,
+      error: error.message,
+    })
+    return
+  }
+  await reconcileComparisonGroupStatus(
+    db,
+    (data as { comparison_group_id?: string | null } | null)?.comparison_group_id,
+  )
 }
 
 type DeckReadResult = { evidence: DeckEvidence; model: string; durationMs: number; rawOutput: unknown }
@@ -145,7 +213,7 @@ function buildControlledMaterialDeckRead(
     evidence: normalizeDeckEvidence({
       startup_name: deck.team_name,
       summary: artifact.text || 'The selected controlled representation contains no extracted text.',
-      visual_quality: artifact.page_images.length > 0
+      visual_quality: artifact.pages.some((page) => Boolean(page.image_storage_path))
         ? 'Review the supplied ordered page images for visual quality.'
         : 'No page images were selected for this representation.',
       chart_quality: 'Review the supplied controlled document evidence.',
@@ -167,35 +235,61 @@ function hashJson(value: unknown): string {
   return createHash('sha256').update(JSON.stringify(value ?? null)).digest('hex')
 }
 
-async function waitForControlledRepresentation(input: {
+async function terminalOutcomeIfInactive(
+  db: SupabaseClient,
+  jobId: string,
+): Promise<Extract<EvaluationAttemptOutcome, { status: 'completed' | 'failed' | 'partial' }> | null> {
+  const { data, error } = await db
+    .from('evaluation_jobs')
+    .select('status, error_message')
+    .eq('job_id', jobId)
+    .single()
+  if (error || !data) throw new Error(error?.message || 'Evaluation job not found')
+  if (data.status === 'queued' || data.status === 'running') return null
+  if (data.status === 'completed' || data.status === 'failed' || data.status === 'partial') {
+    return { status: data.status, error: data.error_message || null }
+  }
+  throw new Error(`Unsupported evaluation job status: ${data.status}`)
+}
+
+async function getProviderRunId(db: SupabaseClient, jobId: string): Promise<string> {
+  const { data, error } = await db
+    .from('evaluation_orchestration_jobs')
+    .select('started_at')
+    .eq('job_id', jobId)
+    .maybeSingle()
+  if (error) throw new Error(`Could not resolve provider run identity: ${error.message}`)
+  return data?.started_at || 'initial'
+}
+
+async function loadControlledRepresentationForAttempt(input: {
   db: SupabaseClient
   deckId: string
   representation: StandardEvaluationRun['document_representation']
-}): Promise<ControlledRepresentationArtifact> {
-  const deadline = Date.now() + 15 * 60 * 1000
-  for (;;) {
-    const artifact = await loadControlledRepresentationArtifact({
-      db: input.db,
-      deckId: input.deckId,
-      representation: input.representation,
-    })
-    if (artifact) return artifact
-    const { data: preparationJob } = await input.db
-      .from('deck_representation_jobs')
-      .select('status, error_message')
-      .eq('deck_id', input.deckId)
-      .eq('representation_id', input.representation)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-    if (preparationJob?.status === 'failed' || preparationJob?.status === 'cancelled') {
-      throw new Error(preparationJob.error_message || `Controlled ${input.representation} preparation failed.`)
-    }
-    if (Date.now() >= deadline) {
-      throw new Error(`Timed out waiting for the controlled ${input.representation} representation worker.`)
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+  includeImageBytes: boolean
+}): Promise<
+  | { status: 'ready'; artifact: ControlledRepresentationArtifact }
+  | { status: 'waiting_for_representation'; retry_after_seconds: number }
+> {
+  const artifact = await loadControlledRepresentationArtifact({
+    db: input.db,
+    deckId: input.deckId,
+    representation: input.representation,
+    includeImageBytes: input.includeImageBytes,
+  })
+  if (artifact) return { status: 'ready', artifact }
+  const { data: preparationJob } = await input.db
+    .from('deck_representation_jobs')
+    .select('status, error_message')
+    .eq('deck_id', input.deckId)
+    .eq('representation_id', input.representation)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  if (preparationJob?.status === 'failed' || preparationJob?.status === 'cancelled') {
+    throw new Error(preparationJob.error_message || `Controlled ${input.representation} preparation failed.`)
   }
+  return { status: 'waiting_for_representation', retry_after_seconds: 10 }
 }
 
 async function storeInputPayload(db: SupabaseClient, storagePath: string, value: string, contentType: string) {
@@ -652,7 +746,7 @@ export async function runEvaluationJob(input: {
   db: SupabaseClient
   jobId: string
   resetArtifacts?: boolean
-}): Promise<void> {
+}): Promise<EvaluationAttemptOutcome> {
   return withOpikTrace({
     project: 'trieval-evaluation-agent',
     name: 'evaluation_agent.job',
@@ -666,9 +760,9 @@ export async function runEvaluationJob(input: {
       job_id: input.jobId,
       reset_artifacts: Boolean(input.resetArtifacts),
     },
-    output: () => ({
+    output: (outcome) => ({
       job_id: input.jobId,
-      status: 'completed',
+      status: outcome.status,
     }),
   }, () => runEvaluationJobInner(input))
 }
@@ -677,7 +771,7 @@ async function runEvaluationJobInner(input: {
   db: SupabaseClient
   jobId: string
   resetArtifacts?: boolean
-}): Promise<void> {
+}): Promise<EvaluationAttemptOutcome> {
   if (input.resetArtifacts) {
     await withOpikSpan({
       name: 'evaluation.clear_artifacts',
@@ -701,6 +795,10 @@ async function runEvaluationJobInner(input: {
     }),
   }, () => getEvaluationJob(input.db, input.jobId))
 
+  if (job.status === 'completed' || job.status === 'failed' || job.status === 'partial') {
+    return { status: job.status }
+  }
+
   // If a previous attempt saved the complete report but was interrupted before
   // writing the final parent status, repair only the status and avoid rerunning
   // Codex. If output was only partially written, clear it before resuming so
@@ -715,9 +813,10 @@ async function runEvaluationJobInner(input: {
       .from('reviewer_evaluations')
       .select('reviewer_evaluation_id', { count: 'exact', head: true })
       .eq('job_id', input.jobId)
-    if ((reviewerCount || 0) >= job.selected_judge_ids.length) {
-      await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', job.deck_id)
-      await updateJobProgress({
+    const expectedReviewerCount = job.selected_judge_ids.length
+      * Math.max(1, Math.min(20, Math.round(job.standard_run?.repetitions || 1)))
+    if ((reviewerCount || 0) >= expectedReviewerCount) {
+      const recovered = await updateJobProgress({
         db: input.db,
         jobId: input.jobId,
         step: 'completed',
@@ -725,18 +824,25 @@ async function runEvaluationJobInner(input: {
         eventStatus: 'completed',
         message: 'Recovered a completed report after an interrupted worker attempt.',
       })
-      return
+      if (!recovered) {
+        return (await terminalOutcomeIfInactive(input.db, input.jobId)) || { status: 'failed' }
+      }
+      await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', job.deck_id)
+      await reconcileComparisonGroupForDeck(input.db, job.deck_id)
+      return { status: 'completed' }
     }
     await clearEvaluationJobArtifacts(input.db, input.jobId)
   }
 
   try {
-    await updateJobProgress({
-      db: input.db,
-      jobId: input.jobId,
-      step: 'preparing',
-      status: 'running',
-    })
+    if (job.status === 'queued') {
+      await updateJobProgress({
+        db: input.db,
+        jobId: input.jobId,
+        step: 'preparing',
+        status: 'running',
+      })
+    }
 
     const deck = await withOpikSpan({
       name: 'evaluation.load_deck',
@@ -803,18 +909,28 @@ async function runEvaluationJobInner(input: {
       job.standard_run?.repetitions || 1,
     ))
 
-    await updateJobProgress({
-      db: input.db,
-      jobId: input.jobId,
-      step: 'reading_deck',
-      status: 'running',
-    })
-    const controlledArtifact = shouldReviewOriginalMaterialDirectly(deck)
-      ? await waitForControlledRepresentation({
+    if (job.current_step !== 'reviewing' && job.current_step !== 'building_report') {
+      await updateJobProgress({
+        db: input.db,
+        jobId: input.jobId,
+        step: 'reading_deck',
+        status: 'running',
+      })
+    }
+    const executionEngine = job.standard_run?.execution_engine || 'Codex'
+    const controlledRepresentation = shouldReviewOriginalMaterialDirectly(deck)
+      ? await loadControlledRepresentationForAttempt({
         db: input.db,
         deckId: deck.deck_id,
         representation: job.standard_run?.document_representation || 'hybrid_text_plus_images',
+        includeImageBytes: executionEngine !== 'Codex',
       })
+      : null
+    if (controlledRepresentation?.status === 'waiting_for_representation') {
+      return controlledRepresentation
+    }
+    const controlledArtifact = controlledRepresentation?.status === 'ready'
+      ? controlledRepresentation.artifact
       : null
     const controlledMaterial: GeminiProductionReviewMaterial | undefined = controlledArtifact
       ? {
@@ -916,15 +1032,10 @@ async function runEvaluationJobInner(input: {
       userNotes: job.user_notes,
     })
 
-    await updateJobProgress({
-      db: input.db,
-      jobId: input.jobId,
-      step: 'reviewing',
-      status: 'running',
-    })
+    const terminalBeforeReview = await terminalOutcomeIfInactive(input.db, input.jobId)
+    if (terminalBeforeReview) return terminalBeforeReview
 
-    const executionEngine = job.standard_run?.execution_engine || 'Codex'
-    const reviewerEvaluations: ReviewerEvaluationResult[] = await withOpikSpan({
+    const reviewerPanel: CodexReviewerPanelOutcome = await withOpikSpan({
       name: 'evaluation.production_reviewer_panel',
       type: 'tool',
       input: {
@@ -934,17 +1045,22 @@ async function runEvaluationJobInner(input: {
         execution_engine: executionEngine,
         representation: controlledArtifact?.representation_id || 'video_evidence',
       },
-      output: (evaluations) => ({
-        reviewer_count: evaluations.length,
-        scores: evaluations.map((evaluation) => evaluation.overall_score),
-        pass_count: evaluations.filter((evaluation) => evaluation.pass_fail).length,
-      }),
+      output: (outcome: CodexReviewerPanelOutcome) => {
+        const evaluations = 'evaluations' in outcome ? outcome.evaluations : []
+        return {
+          status: outcome.status,
+          reviewer_count: evaluations.length,
+          scores: evaluations.map((evaluation) => evaluation.overall_score),
+          pass_count: evaluations.filter((evaluation) => evaluation.pass_fail).length,
+        }
+      },
     }, async () => {
       if (executionEngine === 'Codex' && controlledArtifact) {
         if (!inputBundleId) throw new Error('Controlled evaluation input bundle was not persisted.')
         return runCodexProductionReviewerPanel({
           db: input.db,
           jobId: input.jobId,
+          providerRunId: await getProviderRunId(input.db, input.jobId),
           userId: job.created_by_user_id,
           judges,
           evidence: sanitizedEvidence,
@@ -957,8 +1073,16 @@ async function runEvaluationJobInner(input: {
           customOutputInstruction: job.standard_run?.custom_output_instruction,
         })
       }
+      await updateJobProgress({
+        db: input.db,
+        jobId: input.jobId,
+        step: 'reviewing',
+        status: 'running',
+      })
       if (executionEngine === 'Gemini') {
-        return runProductionReviewerPanel({
+        return {
+          status: 'completed' as const,
+          evaluations: await runProductionReviewerPanel({
           judges,
           evidence: sanitizedEvidence,
           settings,
@@ -966,10 +1090,14 @@ async function runEvaluationJobInner(input: {
           material: controlledMaterial,
           concurrency: job.standard_run?.concurrency,
           requestedOutputFields: job.standard_run?.requested_output_fields,
-        })
+          }),
+          provider_job_ids: [],
+        }
       }
       if (isDirectExecutionEngine(executionEngine)) {
-        return runDirectExecutionReviewerPanel({
+        return {
+          status: 'completed' as const,
+          evaluations: await runDirectExecutionReviewerPanel({
           engine: executionEngine,
           judges,
           evidence: sanitizedEvidence,
@@ -979,18 +1107,41 @@ async function runEvaluationJobInner(input: {
           concurrency: job.standard_run?.concurrency,
           requestedOutputFields: job.standard_run?.requested_output_fields,
           customOutputInstruction: job.standard_run?.custom_output_instruction,
+          }),
+          provider_job_ids: [],
+        }
+      }
+      return {
+        status: 'completed' as const,
+        evaluations: await runProductionReviewerPanel({
+          judges,
+          evidence: sanitizedEvidence,
+          settings,
+          evaluationDepth: job.evaluation_depth,
+          material: controlledMaterial,
+          concurrency: job.standard_run?.concurrency,
+          requestedOutputFields: job.standard_run?.requested_output_fields,
+        }),
+        provider_job_ids: [],
+      }
+    })
+    if (!('evaluations' in reviewerPanel)) {
+      if (job.current_step !== 'reviewing') {
+        await updateJobProgress({
+          db: input.db,
+          jobId: input.jobId,
+          step: 'reviewing',
+          status: 'running',
+          message: reviewerPanel.status === 'waiting_for_provider_capacity'
+            ? 'Waiting for available Codex worker capacity.'
+            : 'Codex reviewer job is queued or running.',
         })
       }
-      return runProductionReviewerPanel({
-        judges,
-        evidence: sanitizedEvidence,
-        settings,
-        evaluationDepth: job.evaluation_depth,
-        material: controlledMaterial,
-        concurrency: job.standard_run?.concurrency,
-        requestedOutputFields: job.standard_run?.requested_output_fields,
-      })
-    })
+      return reviewerPanel
+    }
+    const reviewerEvaluations = reviewerPanel.evaluations
+    const terminalBeforePersistence = await terminalOutcomeIfInactive(input.db, input.jobId)
+    if (terminalBeforePersistence) return terminalBeforePersistence
     if (controlledArtifact && inputBundleId) {
       await persistExactReviewerPrompts({
         db: input.db,
@@ -1070,18 +1221,22 @@ async function runEvaluationJobInner(input: {
       reviewerEvaluations,
     }))
 
-    await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', deck.deck_id)
-    await updateJobProgress({
+    const markedCompleted = await updateJobProgress({
       db: input.db,
       jobId: input.jobId,
       step: 'completed',
       status: 'completed',
       eventStatus: 'completed',
     })
+    if (!markedCompleted) {
+      return (await terminalOutcomeIfInactive(input.db, input.jobId)) || { status: 'failed' }
+    }
+    await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', deck.deck_id)
+    await reconcileComparisonGroupStatus(input.db, deck.comparison_group_id)
+    return { status: 'completed' }
   } catch (error) {
     const message = getSafeErrorMessage(error)
-    await input.db.from('decks').update({ status: 'failed' }).eq('deck_id', job.deck_id)
-    await updateJobProgress({
+    const markedFailed = await updateJobProgress({
       db: input.db,
       jobId: input.jobId,
       step: 'failed',
@@ -1090,6 +1245,10 @@ async function runEvaluationJobInner(input: {
       message,
       errorMessage: message,
     })
+    if (markedFailed) {
+      await input.db.from('decks').update({ status: 'failed' }).eq('deck_id', job.deck_id)
+      await reconcileComparisonGroupForDeck(input.db, job.deck_id)
+    }
     throw error
   }
 }

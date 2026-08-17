@@ -12,12 +12,30 @@ import {
 
 type Json = Record<string, unknown>
 
-function hashJson(value: unknown): string {
-  return createHash('sha256').update(JSON.stringify(value ?? null)).digest('hex')
+type CodexProviderResult = {
+  status: 'pending' | 'completed'
+  text?: string
+  model?: string | null
 }
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+type CodexAdmissionResult =
+  | { status: 'admitted'; providerJobId: string }
+  | { status: 'waiting_for_provider_capacity' }
+
+export type CodexReviewerPanelOutcome =
+  | {
+      status: 'waiting_for_provider_capacity' | 'waiting_for_provider'
+      retry_after_seconds: number
+      provider_job_ids: string[]
+    }
+  | {
+      status: 'completed'
+      evaluations: ReviewerEvaluationResult[]
+      provider_job_ids: string[]
+    }
+
+function hashJson(value: unknown): string {
+  return createHash('sha256').update(JSON.stringify(value ?? null)).digest('hex')
 }
 
 export function buildCodexOutputSchema(settings: EffectiveEvaluationSettings, requestedOutputFields: string[] = ['score']) {
@@ -85,6 +103,7 @@ function pageStoragePaths(artifact: ControlledRepresentationArtifact): string[] 
 async function admitCodexReviewerJob(input: {
   db: SupabaseClient
   jobId: string
+  providerRunId: string
   userId: string
   connectionId: string
   inputBundleId: string
@@ -94,7 +113,7 @@ async function admitCodexReviewerJob(input: {
   prompt: string
   schema: Json
   artifact: ControlledRepresentationArtifact
-}) {
+}): Promise<CodexAdmissionResult> {
   const inputReference = {
     kind: 'controlled_evaluation_reviewer',
     deck_id: input.artifact.deck_id,
@@ -112,82 +131,72 @@ async function admitCodexReviewerJob(input: {
     output_schema_sha256: hashJson(input.schema),
     reasoning_effort: 'medium',
   }
-  const deadline = Date.now() + 30 * 60 * 1000
-  for (;;) {
-    const { data, error } = await input.db.rpc('admit_provider_job', {
-      p_user_id: input.userId,
-      p_provider: 'codex',
-      p_connection_id: input.connectionId,
-      p_evaluation_job_id: input.jobId,
-      p_model: input.model,
-      p_estimated_tokens: Math.max(2500, Math.ceil(input.prompt.length / 3)),
-      p_idempotency_key: `evaluation:${input.jobId}:codex:${input.index}:${input.judge.judge_id}`,
-      p_input_reference: inputReference,
-      p_metadata: {
-        pipeline: 'controlled_codex_reviewer',
-        judge_id: input.judge.judge_id,
-        representation_id: input.artifact.representation_id,
-      },
-    })
-    if (error) throw new Error(`Could not queue Codex reviewer: ${error.message}`)
-    const admission = (Array.isArray(data) ? data[0] : data) as { provider_job_id?: string; job_status?: string; error_code?: string } | null
-    if (
-      admission?.provider_job_id
-      && ['queued', 'leased', 'running', 'succeeded'].includes(admission.job_status || '')
-    ) {
-      // A parent evaluation may be resumed after Vercel terminates its
-      // request. Reuse the durable provider job instead of treating the
-      // existing idempotency key as a new admission.
-      return admission.provider_job_id
-    }
-
-    // The control plane deliberately rejects rather than queues over-limit
-    // admissions. Wait here so multiple uploaded decks can share the worker
-    // without one failing simply because another deck is currently running.
-    if (admission?.error_code === 'CONCURRENCY_LIMIT' && Date.now() < deadline) {
-      await sleep(1500)
-      continue
-    }
-    throw new Error(admission?.error_code || 'Codex reviewer job was rejected by the provider control plane.')
+  const { data, error } = await input.db.rpc('admit_provider_job', {
+    p_user_id: input.userId,
+    p_provider: 'codex',
+    p_connection_id: input.connectionId,
+    p_evaluation_job_id: input.jobId,
+    p_model: input.model,
+    p_estimated_tokens: Math.max(2500, Math.ceil(input.prompt.length / 3)),
+    p_idempotency_key: `evaluation:${input.jobId}:run:${input.providerRunId}:codex:${input.index}:${input.judge.judge_id}`,
+    p_input_reference: inputReference,
+    p_metadata: {
+      pipeline: 'controlled_codex_reviewer',
+      judge_id: input.judge.judge_id,
+      judge_index: input.index,
+      provider_run_id: input.providerRunId,
+      representation_id: input.artifact.representation_id,
+    },
+  })
+  if (error) throw new Error(`Could not queue Codex reviewer: ${error.message}`)
+  const admission = (Array.isArray(data) ? data[0] : data) as {
+    provider_job_id?: string
+    job_status?: string
+    error_code?: string
+  } | null
+  if (admission?.provider_job_id) {
+    return { status: 'admitted', providerJobId: admission.provider_job_id }
   }
+  if (admission?.error_code === 'CONCURRENCY_LIMIT') {
+    return { status: 'waiting_for_provider_capacity' }
+  }
+  throw new Error(admission?.error_code || 'Codex reviewer job was rejected by the provider control plane.')
 }
 
-async function waitForCodexJob(db: SupabaseClient, providerJobId: string): Promise<{ text: string; model: string | null; usage: unknown }> {
-  const deadline = Date.now() + 30 * 60 * 1000
-  for (;;) {
-    const { data: job, error } = await db
-      .from('provider_jobs')
-      .select('status, model_requested, model_resolved, redacted_error_message')
-      .eq('provider_job_id', providerJobId)
-      .single()
-    if (error) throw new Error(`Could not read Codex job status: ${error.message}`)
-    if (job.status === 'failed' || job.status === 'cancelled' || job.status === 'expired') {
-      throw new Error(job.redacted_error_message || `Codex job ${job.status}`)
-    }
-    if (job.status === 'succeeded') {
-      const { data: usage, error: usageError } = await db
-        .from('provider_usage_events')
-        .select('raw_usage')
-        .eq('provider_job_id', providerJobId)
-        .maybeSingle()
-      if (usageError) throw new Error(`Could not load Codex output: ${usageError.message}`)
-      const rawUsage = usage?.raw_usage && typeof usage.raw_usage === 'object' ? usage.raw_usage as Json : {}
-      const result = rawUsage.result && typeof rawUsage.result === 'object' ? rawUsage.result as Json : {}
-      if (typeof result.text !== 'string') throw new Error('Codex completed without a reviewer response.')
-      return {
-        text: result.text,
-        model: typeof job.model_resolved === 'string' ? job.model_resolved : typeof job.model_requested === 'string' ? job.model_requested : null,
-        usage: rawUsage,
-      }
-    }
-    if (Date.now() >= deadline) throw new Error('Timed out waiting for Codex reviewer jobs.')
-    await sleep(1500)
+async function readCodexJobOnce(db: SupabaseClient, providerJobId: string): Promise<CodexProviderResult> {
+  const { data: job, error } = await db
+    .from('provider_jobs')
+    .select('status, model_requested, model_resolved, redacted_error_message')
+    .eq('provider_job_id', providerJobId)
+    .single()
+  if (error) throw new Error(`Could not read Codex job status: ${error.message}`)
+  if (job.status === 'failed' || job.status === 'cancelled' || job.status === 'expired') {
+    throw new Error(job.redacted_error_message || `Codex job ${job.status}`)
+  }
+  if (job.status !== 'succeeded') return { status: 'pending' }
+
+  const { data: usage, error: usageError } = await db
+    .from('provider_usage_events')
+    .select('raw_usage')
+    .eq('provider_job_id', providerJobId)
+    .maybeSingle()
+  if (usageError) throw new Error(`Could not load Codex output: ${usageError.message}`)
+  const rawUsage = usage?.raw_usage && typeof usage.raw_usage === 'object' ? usage.raw_usage as Json : {}
+  const result = rawUsage.result && typeof rawUsage.result === 'object' ? rawUsage.result as Json : {}
+  if (typeof result.text !== 'string') throw new Error('Codex completed without a reviewer response.')
+  return {
+    status: 'completed',
+    text: result.text,
+    model: typeof job.model_resolved === 'string'
+      ? job.model_resolved
+      : typeof job.model_requested === 'string' ? job.model_requested : null,
   }
 }
 
 export async function runCodexProductionReviewerPanel(input: {
   db: SupabaseClient
   jobId: string
+  providerRunId: string
   userId: string
   judges: Judge[]
   evidence: SanitizedEvidencePackage
@@ -198,68 +207,114 @@ export async function runCodexProductionReviewerPanel(input: {
   concurrency?: number
   requestedOutputFields?: string[]
   customOutputInstruction?: string | null
-}): Promise<ReviewerEvaluationResult[]> {
-  if (input.judges.length === 0) return []
+}): Promise<CodexReviewerPanelOutcome> {
+  if (input.judges.length === 0) {
+    return { status: 'completed', evaluations: [], provider_job_ids: [] }
+  }
   const connection = await getCodexConnection(input.db)
   const schema = buildCodexOutputSchema(input.settings, input.requestedOutputFields)
   const schemaStoragePath = `evaluation-jobs/${input.jobId}/${input.artifact.artifact_id}/output-schema.json`
-  const { error: schemaStorageError } = await input.db.storage.from('evaluation-inputs').upload(
-    schemaStoragePath,
-    new TextEncoder().encode(JSON.stringify(schema, null, 2)),
-    { contentType: 'application/json', upsert: true },
-  )
-  if (schemaStorageError) throw new Error(`Could not store Codex output schema: ${schemaStorageError.message}`)
+  const promptStoragePath = `evaluation-jobs/${input.jobId}/${input.artifact.artifact_id}/exact-prompts.json`
+  const promptItems = input.judges.map((judge, index) => ({
+    judge,
+    index,
+    prompt: buildCodexReviewerPrompt({
+      judge,
+      evidence: input.evidence,
+      settings: input.settings,
+      evaluationDepth: input.evaluationDepth,
+      representationId: input.artifact.representation_id,
+      requestedOutputFields: input.requestedOutputFields,
+      customOutputInstruction: input.customOutputInstruction,
+    }),
+  }))
+  const storedPrompts = promptItems.map(({ judge, prompt }) => ({
+    judge_id: judge.judge_id,
+    judge_name: judge.name,
+    prompt,
+  }))
+  const [schemaUpload, promptUpload] = await Promise.all([
+    input.db.storage.from('evaluation-inputs').upload(
+      schemaStoragePath,
+      new TextEncoder().encode(JSON.stringify(schema, null, 2)),
+      { contentType: 'application/json', upsert: true },
+    ),
+    input.db.storage.from('evaluation-inputs').upload(
+      promptStoragePath,
+      new TextEncoder().encode(JSON.stringify({ prompts: storedPrompts }, null, 2)),
+      { contentType: 'application/json', upsert: true },
+    ),
+  ])
+  if (schemaUpload.error) throw new Error(`Could not store Codex output schema: ${schemaUpload.error.message}`)
+  if (promptUpload.error) throw new Error(`Could not store Codex reviewer prompts: ${promptUpload.error.message}`)
   await input.db.from('evaluation_input_bundles').update({
     schema_storage_path: schemaStoragePath,
     output_schema_sha256: hashJson(schema),
+    prompt_storage_path: promptStoragePath,
+    prompt_sha256: hashJson(storedPrompts),
+    provider: 'codex',
+    model: connection.default_model,
+    reasoning_effort: 'medium',
+    generation_settings: {
+      provider: 'codex',
+      concurrency: input.concurrency || 1,
+      expected_provider_jobs: promptItems.length,
+      output_schema: schema,
+    },
   }).eq('input_bundle_id', input.inputBundleId)
+
+  const admitted: Array<{
+    judge: Judge
+    prompt: string
+    providerJobId: string
+  }> = []
+  for (const item of promptItems) {
+    const admission = await admitCodexReviewerJob({
+      db: input.db,
+      jobId: input.jobId,
+      providerRunId: input.providerRunId,
+      userId: input.userId,
+      inputBundleId: input.inputBundleId,
+      judge: item.judge,
+      index: item.index,
+      connectionId: connection.connection_id,
+      model: connection.default_model,
+      prompt: item.prompt,
+      schema,
+      artifact: input.artifact,
+    })
+    if (admission.status === 'waiting_for_provider_capacity') {
+      return {
+        status: 'waiting_for_provider_capacity',
+        retry_after_seconds: 10,
+        provider_job_ids: admitted.map((entry) => entry.providerJobId),
+      }
+    }
+    admitted.push({ judge: item.judge, prompt: item.prompt, providerJobId: admission.providerJobId })
+  }
+
   const results: ReviewerEvaluationResult[] = []
   let resolvedModel: string | null = null
-  const batchSize = Math.max(1, Math.min(input.concurrency || 1, input.judges.length || 1))
-  for (let start = 0; start < input.judges.length; start += batchSize) {
-    const batch = await Promise.all(input.judges.slice(start, start + batchSize).map(async (judge, offset) => {
-      const index = start + offset
-      const prompt = buildCodexReviewerPrompt({
-        judge,
-        evidence: input.evidence,
-        settings: input.settings,
-        evaluationDepth: input.evaluationDepth,
-        representationId: input.artifact.representation_id,
-        requestedOutputFields: input.requestedOutputFields,
-        customOutputInstruction: input.customOutputInstruction,
-      })
-      const providerJobId = await admitCodexReviewerJob({
-        db: input.db,
-        jobId: input.jobId,
-        userId: input.userId,
-        inputBundleId: input.inputBundleId,
-        judge,
-        index,
-        connectionId: connection.connection_id,
-        model: connection.default_model,
-        prompt,
-        schema,
-        artifact: input.artifact,
-      })
-      return { judge, prompt, providerJobId }
-    }))
-    const completedBatch = await Promise.all(batch.map(async (item) => ({
-      item,
-      completed: await waitForCodexJob(input.db, item.providerJobId),
-    })))
-    for (const { item, completed } of completedBatch) {
-      resolvedModel = resolvedModel || completed.model
-      const parsed = parseProductionReviewerJson(completed.text)
-      results.push(buildCodexReviewerResult({
-        judge: item.judge,
-        settings: input.settings,
-        prompt: item.prompt,
-        raw: parsed,
-        model: completed.model || connection.default_model || 'codex-default',
-        evaluationDepth: input.evaluationDepth,
-        requestedOutputFields: input.requestedOutputFields,
-      }))
+  for (const item of admitted) {
+    const completed = await readCodexJobOnce(input.db, item.providerJobId)
+    if (completed.status === 'pending') {
+      return {
+        status: 'waiting_for_provider',
+        retry_after_seconds: 5,
+        provider_job_ids: admitted.map((entry) => entry.providerJobId),
+      }
     }
+    resolvedModel = resolvedModel || completed.model || null
+    const parsed = parseProductionReviewerJson(completed.text as string)
+    results.push(buildCodexReviewerResult({
+      judge: item.judge,
+      settings: input.settings,
+      prompt: item.prompt,
+      raw: parsed,
+      model: completed.model || connection.default_model || 'codex-default',
+      evaluationDepth: input.evaluationDepth,
+      requestedOutputFields: input.requestedOutputFields,
+    }))
   }
 
   await input.db.from('evaluation_input_bundles').update({
@@ -273,5 +328,9 @@ export async function runCodexProductionReviewerPanel(input: {
     },
   }).eq('input_bundle_id', input.inputBundleId)
 
-  return results
+  return {
+    status: 'completed',
+    evaluations: results,
+    provider_job_ids: admitted.map((entry) => entry.providerJobId),
+  }
 }

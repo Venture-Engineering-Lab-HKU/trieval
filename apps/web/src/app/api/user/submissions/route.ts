@@ -10,6 +10,7 @@ type RequestMode = 'ai' | 'human' | 'hybrid'
 type DeckRow = {
   deck_id: string
   team_id: string
+  submission_group_id?: string | null
   cohort_id?: string | null
   status: string
   file_url?: string | null
@@ -68,6 +69,7 @@ export async function GET(request: NextRequest) {
       .select(`
         deck_id,
         team_id,
+        submission_group_id,
         cohort_id,
         status,
         file_url,
@@ -101,6 +103,16 @@ export async function GET(request: NextRequest) {
 
     const branchRows = (decks || []) as DeckRow[]
     const deckIds = branchRows.map((deck) => deck.deck_id)
+    const groupIds = Array.from(new Set(
+      branchRows.map((deck) => deck.submission_group_id).filter((value): value is string => Boolean(value))
+    ))
+    const { data: submissionGroups } = groupIds.length > 0
+      ? await db
+        .from('submission_groups')
+        .select('submission_group_id, title, cohort_id, submission_method, created_at, updated_at')
+        .in('submission_group_id', groupIds)
+      : { data: [] }
+    const groupById = new Map((submissionGroups || []).map((group) => [group.submission_group_id, group]))
     const { data: evaluationJobs } = deckIds.length > 0
       ? await db
         .from('evaluation_jobs')
@@ -206,7 +218,76 @@ export async function GET(request: NextRequest) {
       }))
       .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
 
-    return NextResponse.json({ data: submissions })
+    type SubmissionGroup = {
+      submission_group_id: string
+      title: string
+      cohort_id: string | null
+      submission_method: string
+      created_at: string
+      updated_at: string
+      submission_count: number
+      completed_count: number
+      failed_count: number
+      active_count: number
+      average_score: number | null
+      submissions: typeof submissions
+    }
+
+    const grouped = new Map<string, SubmissionGroup>()
+    for (const deck of branchRows) {
+      const groupId = deck.submission_group_id
+      if (!groupId || !groupById.has(groupId)) continue
+      const group = groupById.get(groupId)!
+      const submission = submissions.find((candidate) => candidate.submission_id === deck.team_id)
+      if (!submission) continue
+      const existing = grouped.get(groupId)
+      if (existing) {
+        if (!existing.submissions.some((candidate) => candidate.submission_id === submission.submission_id)) {
+          existing.submissions.push(submission)
+          existing.submission_count += 1
+        }
+        continue
+      }
+      grouped.set(groupId, {
+        submission_group_id: groupId,
+        title: group.title,
+        cohort_id: group.cohort_id,
+        submission_method: group.submission_method,
+        created_at: group.created_at,
+        updated_at: group.updated_at,
+        submission_count: 1,
+        completed_count: 0,
+        failed_count: 0,
+        active_count: 0,
+        average_score: null,
+        submissions: [submission],
+      })
+    }
+
+    for (const group of grouped.values()) {
+      const scores: number[] = []
+      for (const submission of group.submissions) {
+        if (submission.latest_score !== null) scores.push(submission.latest_score)
+        if (submission.latest_status === 'completed') group.completed_count += 1
+        else if (submission.latest_status === 'failed') group.failed_count += 1
+        else if (submission.latest_status === 'evaluating' || submission.latest_status === 'uploaded') group.active_count += 1
+      }
+      group.average_score = scores.length > 0
+        ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+        : null
+      group.submissions.sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
+    }
+
+    const groupedSubmissions = Array.from(grouped.values())
+      .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
+    const groupedDeckIds = new Set(branchRows.filter((deck) => deck.submission_group_id).map((deck) => deck.team_id))
+    const ungroupedSubmissions = submissions.filter((submission) => !groupedDeckIds.has(submission.submission_id))
+
+    return NextResponse.json({
+      data: submissions,
+      groups: groupedSubmissions,
+      ungrouped: ungroupedSubmissions,
+    })
   } catch {
     return NextResponse.json({ error: 'Failed to fetch submissions' }, { status: 500 })
   }
@@ -232,6 +313,9 @@ export async function POST(request: NextRequest) {
     const notes = typeof body?.request_notes === 'string' && body.request_notes.trim()
       ? body.request_notes.trim()
       : null
+    const submissionGroupId = typeof body?.submission_group_id === 'string' && body.submission_group_id.trim()
+      ? body.submission_group_id.trim()
+      : null
 
     if (!title) {
       return NextResponse.json({ error: 'Submission title is required' }, { status: 400 })
@@ -239,6 +323,16 @@ export async function POST(request: NextRequest) {
 
     if (!fileUrl) {
       return NextResponse.json({ error: 'File URL is required' }, { status: 400 })
+    }
+
+    if (submissionGroupId) {
+      const { data: group } = await db
+        .from('submission_groups')
+        .select('submission_group_id')
+        .eq('submission_group_id', submissionGroupId)
+        .eq('owner_user_id', auth.user.id)
+        .maybeSingle()
+      if (!group) return NextResponse.json({ error: 'Submission group not found' }, { status: 404 })
     }
 
     let resolvedRequestMode = requestMode
@@ -335,6 +429,7 @@ export async function POST(request: NextRequest) {
         content_type: contentType === 'video' ? 'pdf' : contentType,
         source_type: 'upload',
         cohort_id: cohortId,
+        submission_group_id: submissionGroupId,
       })
       .select('deck_id')
       .single()

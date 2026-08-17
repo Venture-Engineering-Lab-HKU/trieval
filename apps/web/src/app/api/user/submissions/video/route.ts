@@ -37,8 +37,21 @@ export async function POST(request: NextRequest) {
     const requestMode = isRequestMode(body?.requested_evaluation_mode) ? body.requested_evaluation_mode : 'ai'
     const branchName = normalizeBranchName(body?.branch_name, DEFAULT_BRANCH_NAME)
     const notes = typeof body?.request_notes === 'string' && body.request_notes.trim() ? body.request_notes.trim() : null
+    const submissionGroupId = typeof body?.submission_group_id === 'string' && body.submission_group_id.trim()
+      ? body.submission_group_id.trim()
+      : null
 
     if (!title) return NextResponse.json({ error: 'Submission title is required' }, { status: 400 })
+
+    if (submissionGroupId) {
+      const { data: group } = await db
+        .from('submission_groups')
+        .select('submission_group_id')
+        .eq('submission_group_id', submissionGroupId)
+        .eq('owner_user_id', auth.user.id)
+        .maybeSingle()
+      if (!group) return NextResponse.json({ error: 'Submission group not found' }, { status: 404 })
+    }
 
     // ── Resolve video source ──────────────────────────────────────────────────
     let fileUrl: string
@@ -178,6 +191,7 @@ export async function POST(request: NextRequest) {
         content_type: 'video',
         source_type: deckSourceType,
         cohort_id: cohortId,
+        submission_group_id: submissionGroupId,
       })
       .select('deck_id')
       .single()

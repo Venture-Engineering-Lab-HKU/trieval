@@ -75,8 +75,10 @@ export async function POST(
         status: 'queued',
         lease_owner: null,
         lease_expires_at: null,
+        attempt_count: 0,
         next_attempt_at: new Date().toISOString(),
         last_error: null,
+        started_at: null,
         completed_at: null,
         updated_at: new Date().toISOString(),
       }, { onConflict: 'job_id' })

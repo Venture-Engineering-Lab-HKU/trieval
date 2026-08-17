@@ -164,6 +164,8 @@ export default function UserNewSubmissionPage() {
   const [restoredShelf, setRestoredShelf] = useState(false)
   const [setupExperience, setSetupExperience] = useState<SetupExperience>('quick')
   const persistedByItemRef = useRef<Record<string, ShelfItem['persisted']>>({})
+  const submissionGroupIdRef = useRef<string | null>(null)
+  const submissionGroupPromiseRef = useRef<Promise<string> | null>(null)
   const persistingItemIds = useRef(new Set<string>())
   const removedShelfItemIdsRef = useRef(new Set<string>())
   const [submitting, setSubmitting] = useState(false)
@@ -410,8 +412,38 @@ export default function UserNewSubmissionPage() {
     if (nextBranchIds.length === 0) setSubmissionId(null)
   }
 
+  const ensureSubmissionGroup = async (): Promise<string> => {
+    if (submissionGroupIdRef.current) return submissionGroupIdRef.current
+    if (submissionGroupPromiseRef.current) return submissionGroupPromiseRef.current
+
+    const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
+    const promise = authFetch('/api/user/submission-groups', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: `Submission batch · ${new Date().toLocaleDateString()}`,
+        cohort_id: cohortId,
+        submission_method: 'web_shelf',
+      }),
+    }).then(async (response) => {
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok || !payload.group?.submission_group_id) {
+        throw new Error(payload.error || 'Could not create submission group')
+      }
+      submissionGroupIdRef.current = payload.group.submission_group_id as string
+      return submissionGroupIdRef.current
+    }).finally(() => {
+      submissionGroupPromiseRef.current = null
+    })
+
+    submissionGroupPromiseRef.current = promise
+    return promise
+  }
+
   const persistShelfItem = async (item: ShelfItem) => {
     if (item.kind === 'saved' && item.persisted?.status === 'saved') return item.persisted
+
+    const submissionGroupId = await ensureSubmissionGroup()
 
     const cohortId = selectedTeamId === 'independent' ? null : selectedTeamId
     const common = {
@@ -420,6 +452,7 @@ export default function UserNewSubmissionPage() {
       cohort_id: cohortId,
       requested_evaluation_mode: lockedMode || evaluationType,
       request_notes: null,
+      submission_group_id: submissionGroupId,
     }
 
     let submissionId: string | null = null
@@ -629,6 +662,7 @@ export default function UserNewSubmissionPage() {
     const requestedMode = lockedMode || evaluationType
 
     try {
+      const submissionGroupId = await ensureSubmissionGroup()
       for (const item of shelfItems) {
         const persisted = persistedByItemRef.current[item.id]
         if (persisted?.status === 'saved' && persisted.versionId) {
@@ -643,6 +677,7 @@ export default function UserNewSubmissionPage() {
           cohort_id: cohortId,
           requested_evaluation_mode: requestedMode,
           request_notes: null,
+          submission_group_id: submissionGroupId,
         }
 
         if (item.kind === 'pdf-file' || item.kind === 'image-file') {
@@ -764,6 +799,20 @@ export default function UserNewSubmissionPage() {
             const deckId = p.branch_id || p.version_id
             if (deckId) { collectedBranchIds.push(deckId); authFetch(`/api/decks/${deckId}/analyze-video`, { method: 'POST' }).catch(() => {}) }
           }
+        }
+      }
+
+      // Browser-restored items may have been created before batch grouping was
+      // introduced. Attach them to this submit action without duplicating rows.
+      if (collectedBranchIds.length > 0) {
+        const attachResponse = await authFetch(`/api/user/submission-groups/${submissionGroupId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deck_ids: collectedBranchIds }),
+        })
+        if (!attachResponse.ok) {
+          const payload = await attachResponse.json().catch(() => ({}))
+          throw new Error(payload.error || 'Could not attach submissions to the batch')
         }
       }
 

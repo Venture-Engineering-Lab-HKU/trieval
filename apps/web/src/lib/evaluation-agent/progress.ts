@@ -19,7 +19,7 @@ export async function updateJobProgress(input: {
   eventStatus?: 'pending' | 'running' | 'completed' | 'failed'
   message?: string
   errorMessage?: string | null
-}) {
+}): Promise<boolean> {
   const status = input.status || 'running'
   const updatePayload: Record<string, unknown> = {
     status,
@@ -44,12 +44,18 @@ export async function updateJobProgress(input: {
     updatePayload.completed_at = new Date().toISOString()
   }
 
-  await input.db
+  const { data: updatedJob, error: updateError } = await input.db
     .from('evaluation_jobs')
     .update(updatePayload)
     .eq('job_id', input.jobId)
+    .in('status', ['queued', 'running'])
+    .select('job_id')
+    .maybeSingle()
 
-  await input.db
+  if (updateError) throw new Error(`Could not update evaluation progress: ${updateError.message}`)
+  if (!updatedJob) return false
+
+  const { error: eventError } = await input.db
     .from('evaluation_job_events')
     .insert({
       job_id: input.jobId,
@@ -57,4 +63,6 @@ export async function updateJobProgress(input: {
       status: input.eventStatus || (status === 'failed' ? 'failed' : status === 'completed' ? 'completed' : 'running'),
       message: input.message || STEP_MESSAGES[input.step],
     })
+  if (eventError) throw new Error(`Could not record evaluation progress: ${eventError.message}`)
+  return true
 }

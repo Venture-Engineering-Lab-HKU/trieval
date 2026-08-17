@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient, requireRole, adminRoles } from '@/lib/server-auth'
-import { runEvaluationJob, startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
+import { startEvaluationJob } from '@/lib/evaluation-agent/job-runner'
 import { normalizeEvaluationDepth } from '@/lib/evaluation-agent/persistence'
 import { resolveProductionReviewerEngine } from '@/lib/evaluation-agent/reviewer-engine'
 
@@ -69,14 +69,12 @@ export async function POST(request: NextRequest) {
         userNotes: null,
       },
     })
-    await runEvaluationJob({ db: jobDb, jobId })
-
     return NextResponse.json({
       success: true,
-      message: 'Evaluations generated successfully',
+      message: 'Evaluation queued successfully',
       reviewer_engine: resolveProductionReviewerEngine(),
       job_id: jobId,
-    })
+    }, { status: 202 })
   } catch (error) {
     console.error('Evaluation generation error:', error)
     const message = error instanceof Error ? error.message : 'Failed to generate evaluations'

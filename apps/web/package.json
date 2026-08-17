@@ -35,6 +35,7 @@
     "trieval:report": "node --experimental-loader ./scripts/ts-path-loader.mjs ../../research/studies/model-reliability/pipelines/core/build-trieval-experiment-report.mjs",
     "assistant:scenarios": "node scripts/run-workspace-assistant-scenarios.mjs",
     "assistant:guardrails": "node --experimental-strip-types --test scripts/profile-assistant-guardrails.test.mjs",
+    "test:durable-codex": "node --test scripts/durable-codex-workflow.test.mjs",
     "opik:scout:playground": "node scripts/run-opik-scout-playground.mjs",
     "validate:evaluation-architecture": "node --experimental-loader ./scripts/ts-path-loader.mjs ../../research/studies/model-reliability/pipelines/architecture-validation/validate-evaluation-architecture.mjs"
   },

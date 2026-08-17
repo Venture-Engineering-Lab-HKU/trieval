@@ -256,6 +256,7 @@ export async function GET(
       .from('decks')
       .select(`
         deck_id,
+        submission_group_id,
         status,
         file_url,
         requested_evaluation_mode,
@@ -564,6 +565,7 @@ export async function GET(
 
         return {
           branch_id: branch.deck_id,
+          submission_group_id: branch.submission_group_id || null,
           branch_name: formatVersionName(branch.branch_name, branch.branch_order),
           branch_notes: branch.branch_notes,
           branch_order: branch.branch_order || 1,

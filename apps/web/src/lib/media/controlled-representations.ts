@@ -367,7 +367,11 @@ export async function prepareControlledRepresentation(input: {
   }
 }
 
-async function hydrateArtifact(db: SupabaseClient, row: Record<string, unknown>): Promise<ControlledRepresentationArtifact> {
+async function hydrateArtifact(
+  db: SupabaseClient,
+  row: Record<string, unknown>,
+  options: { includeImageBytes?: boolean } = {},
+): Promise<ControlledRepresentationArtifact> {
   const { data: pages, error } = await db
     .from('deck_representation_pages')
     .select('page_number, text, image_storage_path, image_sha256, image_width, image_height, ocr_markdown, ocr_raw_storage_path, text_sha256')
@@ -377,17 +381,19 @@ async function hydrateArtifact(db: SupabaseClient, row: Record<string, unknown>)
   const manifest = (row.manifest_json && typeof row.manifest_json === 'object' ? row.manifest_json : {}) as Record<string, unknown>
   const text = (pages || []).map((page) => page.text || '').join(TEXT_PAGE_BOUNDARY).trim()
   const pageImages: ControlledRepresentationArtifact['page_images'] = []
-  for (const page of pages || []) {
-    if (!page.image_storage_path) continue
-    const { data, error: downloadError } = await db.storage.from(STORAGE_BUCKET).download(page.image_storage_path)
-    if (downloadError || !data) throw new Error(downloadError?.message || 'Could not load stored page image')
-    pageImages.push({
-      file_name: path.basename(page.image_storage_path),
-      bytes: new Uint8Array(await data.arrayBuffer()),
-      mime_type: page.image_storage_path.toLowerCase().endsWith('.jpg') || page.image_storage_path.toLowerCase().endsWith('.jpeg')
-        ? 'image/jpeg'
-        : page.image_storage_path.toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/png',
-    })
+  if (options.includeImageBytes !== false) {
+    for (const page of pages || []) {
+      if (!page.image_storage_path) continue
+      const { data, error: downloadError } = await db.storage.from(STORAGE_BUCKET).download(page.image_storage_path)
+      if (downloadError || !data) throw new Error(downloadError?.message || 'Could not load stored page image')
+      pageImages.push({
+        file_name: path.basename(page.image_storage_path),
+        bytes: new Uint8Array(await data.arrayBuffer()),
+        mime_type: page.image_storage_path.toLowerCase().endsWith('.jpg') || page.image_storage_path.toLowerCase().endsWith('.jpeg')
+          ? 'image/jpeg'
+          : page.image_storage_path.toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/png',
+      })
+    }
   }
   return {
     artifact_id: String(row.artifact_id),
@@ -411,6 +417,7 @@ export async function loadControlledRepresentationArtifact(input: {
   db: SupabaseClient
   deckId: string
   representation: DocumentRepresentation
+  includeImageBytes?: boolean
 }): Promise<ControlledRepresentationArtifact | null> {
   const { data: row, error } = await input.db
     .from('deck_representation_artifacts')
@@ -422,5 +429,7 @@ export async function loadControlledRepresentationArtifact(input: {
     .limit(1)
     .maybeSingle()
   if (error) throw new Error(error.message)
-  return row ? hydrateArtifact(input.db, row as Record<string, unknown>) : null
+  return row
+    ? hydrateArtifact(input.db, row as Record<string, unknown>, { includeImageBytes: input.includeImageBytes })
+    : null
 }

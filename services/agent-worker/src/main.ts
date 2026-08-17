@@ -227,11 +227,22 @@ async function processOneEvaluationOrchestrationJob() {
       body: JSON.stringify({ job_id: job.job_id }),
       signal: AbortSignal.timeout(config.evaluationRequestTimeoutMs),
     })
-    const payload = await response.json().catch(() => ({})) as { status?: string; error?: string; retry_after_seconds?: number }
+    const payload = await response.json().catch(() => ({})) as {
+      status?: string
+      error?: string
+      retry_after_seconds?: number
+      provider_job_ids?: string[]
+    }
     if (response.status === 202 || payload.status === 'waiting_for_representation') {
-      // A 202 is an expected durable wait while the representation worker is
-      // preparing Poppler/OCR artifacts. Do not spend an orchestration attempt
-      // or record this as a failed evaluation request.
+      // A 202 is an expected durable wait for representation preparation,
+      // provider capacity, or provider execution. Do not spend an
+      // orchestration attempt for normal background progress.
+      console.info('[agent-worker] evaluation deferred', {
+        job_id: job.job_id,
+        status: payload.status || 'accepted',
+        provider_job_count: payload.provider_job_ids?.length || 0,
+        retry_after_seconds: payload.retry_after_seconds || 10,
+      })
       const { error: deferError } = await db.rpc('defer_evaluation_orchestration_job', {
         p_job_id: job.job_id,
         p_worker_name: config.workerName,
@@ -243,7 +254,7 @@ async function processOneEvaluationOrchestrationJob() {
       await db.rpc('finalize_evaluation_orchestration_job', {
         p_job_id: job.job_id,
         p_worker_name: config.workerName,
-        p_status: 'completed',
+        p_status: payload.status === 'failed' ? 'failed' : 'completed',
         p_error_message: payload.status === 'failed' ? payload.error || 'Evaluation failed' : null,
       })
     } else {
