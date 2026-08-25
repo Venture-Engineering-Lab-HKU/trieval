@@ -1940,6 +1940,47 @@ dd {
   padding: 14px;
 }
 
+.team-audit-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.team-audit-metrics .metric {
+  min-height: 78px;
+  padding: 12px;
+}
+
+.team-audit-status-row {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.team-audit-person-groups {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 12px;
+}
+
+.team-audit-person-groups .judge-result-body {
+  padding: 14px;
+}
+
+.team-audit-person-groups h4 {
+  margin: 0 0 8px;
+  color: var(--deep-green);
+  font-size: 11px;
+}
+
+.team-audit-person .task-counts {
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.team-audit-person p {
+  margin: 6px 0 0;
+}
+
 .judge-result-card {
   border-radius: 12px;
 }

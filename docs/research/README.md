@@ -5,8 +5,9 @@
 The scientific history is not represented by folder names alone. It has three
 linked layers:
 
-1. `research/catalog/experiments.json` — canonical structured register of 102
-   recovered activities, including one retained planned protocol with zero calls.
+1. `research/catalog/experiments.json` — canonical structured register of 104
+   activities, including three retained planned protocols with zero completed
+   observations or calls.
 2. `research/EXPERIMENT_REGISTER.md` — generated detailed chronological record,
    including design, sample, completion, results, limitations, code, and evidence.
 3. `data/manifests/artifact-inventory.json` — SHA-256 inventory of every tracked
@@ -20,8 +21,8 @@ The portable human-facing audit is
 
 | Era | Activities | Content |
 |---|---:|---|
-| Dataset construction and foundational studies | 31 | 744-file extraction audits, Drive acquisition, pair readiness, Gemini codebooks, final 159-row merge, five-pair structured comparison, 500-record manual multi-model pilot, workbook reconciliation, blind dataset builds, and the unexecuted crossed re-scoring protocol |
-| A5/A8 coding and calibration | 18 | Manual coding, deterministic proxies, judge/prompt algorithms, provider benchmarks, and multimodal/direct-PDF tests |
+| Dataset construction and foundational studies | 32 | 744-file extraction audits, Drive acquisition, pair readiness, Gemini codebooks, final 159-row merge, five-pair structured comparison, 500-record manual multi-model pilot, workbook reconciliation, blind dataset builds, the unexecuted crossed re-scoring protocol, and the planned Thai/English OCR re-extraction |
+| A5/A8 coding and calibration | 19 | Manual coding, deterministic proxies, judge/prompt algorithms, provider benchmarks, multimodal/direct-PDF tests, and the planned team-page human-machine reliability study |
 | Model reliability and sensitivity | 41 | Provider, prompt, persona, representation, memory, counterfactual, rubric-mode, and model-tier studies |
 | Cohort scale evaluation and provenance | 5 | Pilot, full cohort run, quality audit, isolated rerun, and provenance reconciliation |
 | Desktop blind-review study | 7 | Two- and ten-pair pilots, concurrency stress, compatibility, full 162-pair run, AI-human analysis, and sequence analysis |

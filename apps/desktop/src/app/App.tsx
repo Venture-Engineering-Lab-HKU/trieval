@@ -19,6 +19,7 @@ import type {
   SaveProfileOutcome,
   ScoutAttachmentSelection,
   ScoutSessionSnapshot,
+  TeamAuditPerson,
   ViewId,
 } from "../domain/dashboard";
 import {
@@ -902,18 +903,27 @@ function NewExperimentView({
   const blindProfileVersionId = profiles.find(
     (candidate) => candidate.profileId === "blind-a5-a8-review",
   )?.profileVersionId;
-  const initialProtocol: ExperimentProtocol = blindProfileVersionId
-    ? "blind-a5-a8"
-    : "standard";
+  const teamAuditProfileVersionId = profiles.find(
+    (candidate) => candidate.profileId === "team-composition-audit",
+  )?.profileVersionId;
+  const initialProtocol: ExperimentProtocol = teamAuditProfileVersionId
+    ? "team-composition"
+    : blindProfileVersionId
+      ? "blind-a5-a8"
+      : "standard";
   const [step, setStep] = useState(1);
   const [protocolKind, setProtocolKind] = useState<ExperimentProtocol>(initialProtocol);
   const [profileVersionId, setProfileVersionId] = useState(
-    blindProfileVersionId ?? profiles[0]?.profileVersionId ?? "",
+    teamAuditProfileVersionId ?? blindProfileVersionId ?? profiles[0]?.profileVersionId ?? "",
   );
   const [profile, setProfile] = useState<EvaluationProfile | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [name, setName] = useState(
-    blindProfileVersionId ? "AI blind A5/A8 pilot" : "Pitch deck evidence experiment",
+    teamAuditProfileVersionId
+      ? "Codex team composition audit"
+      : blindProfileVersionId
+        ? "AI blind A5/A8 pilot"
+        : "Pitch deck evidence experiment",
   );
   const [documents, setDocuments] = useState<DocumentCandidate[]>([]);
   const [documentIssues, setDocumentIssues] = useState<string[]>([]);
@@ -923,9 +933,9 @@ function NewExperimentView({
   const [selectedJudges, setSelectedJudges] = useState<string[]>([]);
   const [repetitions, setRepetitions] = useState(1);
   const [mode, setMode] = useState<"efficient" | "detailed">(
-    blindProfileVersionId ? "detailed" : "efficient",
+    teamAuditProfileVersionId || blindProfileVersionId ? "detailed" : "efficient",
   );
-  const [concurrency, setConcurrency] = useState(blindProfileVersionId ? 20 : 1);
+  const [concurrency, setConcurrency] = useState(teamAuditProfileVersionId ? 4 : blindProfileVersionId ? 20 : 1);
   const [fields, setFields] = useState<OutputField[]>(["score"]);
   const [formats, setFormats] = useState<ExportFormat[]>(["xlsx", "csv", "json", "pdf"]);
   const [customInstruction, setCustomInstruction] = useState("");
@@ -961,9 +971,18 @@ function NewExperimentView({
       setRepetitions(1);
       setConcurrency(20);
       setName("AI blind A5/A8 pilot");
+    } else if (next === "team-composition") {
+      if (teamAuditProfileVersionId) setProfileVersionId(teamAuditProfileVersionId);
+      setExecutionEngine("Codex");
+      setMode("detailed");
+      setRepetitions(1);
+      setConcurrency(4);
+      setName("Codex team composition audit");
     } else {
       const standardProfile = profiles.find(
-        (candidate) => candidate.profileId !== "blind-a5-a8-review",
+        (candidate) =>
+          candidate.profileId !== "blind-a5-a8-review" &&
+          candidate.profileId !== "team-composition-audit",
       );
       if (standardProfile) setProfileVersionId(standardProfile.profileVersionId);
       setName("Pitch deck evidence experiment");
@@ -979,12 +998,13 @@ function NewExperimentView({
   }, [profiles, profileVersionId]);
 
   useEffect(() => {
+    if (protocolKind !== "standard") return;
     const selected = executionEngine === "Codex" ? codex : claude;
     const alternative = executionEngine === "Codex" ? claude : codex;
     if (selected?.status !== "ready" && alternative?.status === "ready") {
       setExecutionEngine(executionEngine === "Codex" ? "Claude" : "Codex");
     }
-  }, [claude, codex, executionEngine]);
+  }, [claude, codex, executionEngine, protocolKind]);
 
   const addDocuments = async (source: "local-files" | "folder") => {
     setDocumentBusy(true);
@@ -1050,7 +1070,9 @@ function NewExperimentView({
 
   const blindPairs = inspectBlindPairs(documents);
   const taskCount =
-    protocolKind === "blind-a5-a8"
+    protocolKind === "team-composition"
+      ? documents.length
+      : protocolKind === "blind-a5-a8"
       ? blindPairs.pairCount * 9
       : documents.length *
         selectedJudges.length *
@@ -1089,7 +1111,7 @@ function NewExperimentView({
       requestedOutputFields: fields,
       customOutputInstruction: customInstruction.trim() || null,
       concurrency,
-      protocolKind,
+      protocolKind: protocolKind === "team-composition" ? "standard" : protocolKind,
     });
 
   return (
@@ -1153,6 +1175,24 @@ function NewExperimentView({
           <h2>Choose the experiment protocol</h2>
           <div className="profile-choice-list">
             <button
+              className={`selection-card ${protocolKind === "team-composition" ? "selected" : ""}`}
+              type="button"
+              disabled={!teamAuditProfileVersionId}
+              onClick={() => chooseProtocol("team-composition")}
+            >
+              <div className="selection-icon"><Icon name="profile" /></div>
+              <div>
+                <span className="small-badge">Evidence-first · independently verified</span>
+                <h3>Team Composition Audit</h3>
+                <p>
+                  Codex reads every rendered page twice in fresh threads. A third fresh thread
+                  adjudicates disagreements before anything is exported.
+                </p>
+                <small>1 queued task per PDF · 2–3 visual Codex passes · no false-zero fallback</small>
+              </div>
+              {protocolKind === "team-composition" ? <Icon name="check" /> : null}
+            </button>
+            <button
               className={`selection-card ${protocolKind === "blind-a5-a8" ? "selected" : ""}`}
               type="button"
               disabled={!blindProfileVersionId}
@@ -1186,11 +1226,13 @@ function NewExperimentView({
           </div>
           <div className="config-heading">
             <div>
-              <h3>{protocolKind === "blind-a5-a8" ? "Locked review profile" : "Evaluation profile"}</h3>
+              <h3>{protocolKind === "standard" ? "Evaluation profile" : "Locked review profile"}</h3>
               <p>
                 {protocolKind === "blind-a5-a8"
                   ? "This reproduces the official human-review rubric without persona variation."
-                  : "Choose the reusable scoring setup for this experiment."}
+                  : protocolKind === "team-composition"
+                    ? "The count definitions, evidence rules, model, and independent-pass structure are locked."
+                    : "Choose the reusable scoring setup for this experiment."}
               </p>
             </div>
           </div>
@@ -1199,7 +1241,10 @@ function NewExperimentView({
               .filter((candidate) =>
                 protocolKind === "blind-a5-a8"
                   ? candidate.profileId === "blind-a5-a8-review"
-                  : candidate.profileId !== "blind-a5-a8-review",
+                  : protocolKind === "team-composition"
+                    ? candidate.profileId === "team-composition-audit"
+                    : candidate.profileId !== "blind-a5-a8-review" &&
+                      candidate.profileId !== "team-composition-audit",
               )
               .map((candidate) => (
               <button
@@ -1208,7 +1253,7 @@ function NewExperimentView({
                 }`}
                 key={candidate.profileVersionId}
                 type="button"
-                disabled={protocolKind === "blind-a5-a8"}
+                disabled={protocolKind !== "standard"}
                 onClick={() => setProfileVersionId(candidate.profileVersionId)}
               >
                 <div className="selection-icon">
@@ -1235,6 +1280,12 @@ function NewExperimentView({
                 X/Y filenames are neutral. The app never imports the A5/A8 truth key during
                 evaluation, and classification receives no rubric results.
               </span>
+            ) : protocolKind === "team-composition" ? (
+              <span>
+                The old OCR/vision guesses are not imported. This workflow starts from the original
+                PDF pages and records names, printed titles, categories, page citations, uncertainty,
+                and independent-pass agreement.
+              </span>
             ) : (
               <span>
                 The selected profile version stays attached to this experiment.{" "}
@@ -1254,6 +1305,8 @@ function NewExperimentView({
           <p className="section-copy">
             {protocolKind === "blind-a5-a8"
               ? "Choose a pilot subset or the official deck folder. Files must form complete P###-X.pdf / P###-Y.pdf pairs."
+              : protocolKind === "team-composition"
+                ? "Choose the original pitch decks. Each PDF becomes one evidence-locked composition audit; prior machine outputs are never supplied to Codex."
               : "Add PDFs from this Mac or paste a Google Drive folder shared with Anyone with the link."}{" "}
             Every PDF is validated, fingerprinted, and copied into managed read-only storage.
           </p>
@@ -1355,6 +1408,12 @@ function NewExperimentView({
               </Message>
             )
           ) : null}
+          {protocolKind === "team-composition" && documents.length ? (
+            <Message kind="success">
+              {documents.length} deck{documents.length === 1 ? "" : "s"} ready · two independent
+              full-deck Codex passes per PDF, with adjudication only where core fields disagree.
+            </Message>
+          ) : null}
           {documentIssues.map((issue) => (
             <Message kind="warning" key={issue}>
               {issue}
@@ -1373,6 +1432,12 @@ function NewExperimentView({
               each rubric, and a separate score-blind classification phase. Concurrency changes
               throughput only; it does not share context.
             </Message>
+          ) : protocolKind === "team-composition" ? (
+            <Message kind="info">
+              Protocol-locked: Codex visual input, all PDF pages, two independent fresh threads,
+              strict evidence/count reconciliation, and a third fresh adjudication thread on disagreement.
+              Concurrency changes throughput only.
+            </Message>
           ) : null}
           <div className="config-section">
             <div className="config-heading">
@@ -1385,7 +1450,7 @@ function NewExperimentView({
                 onClick={() =>
                   setSelectedDimensions(profile.dimensions.map((dimension) => dimension.dimension_id))
                 }
-                disabled={protocolKind === "blind-a5-a8"}
+                disabled={protocolKind !== "standard"}
               >
                 Select all
               </button>
@@ -1397,7 +1462,7 @@ function NewExperimentView({
                     <input
                       type="checkbox"
                       checked={selectedDimensions.includes(dimension.dimension_id)}
-                      disabled={protocolKind === "blind-a5-a8"}
+                      disabled={protocolKind !== "standard"}
                       onChange={() =>
                         toggle(selectedDimensions, dimension.dimension_id, setSelectedDimensions)
                       }
@@ -1422,7 +1487,7 @@ function NewExperimentView({
               </div>
               <button
                 type="button"
-                disabled={protocolKind === "blind-a5-a8"}
+                disabled={protocolKind !== "standard"}
                 onClick={() => setSelectedJudges(profile.judges.map((judge) => judge.judge_id))}
               >
                 Select all
@@ -1434,7 +1499,7 @@ function NewExperimentView({
                   <input
                     type="checkbox"
                     checked={selectedJudges.includes(judge.judge_id)}
-                    disabled={protocolKind === "blind-a5-a8"}
+                    disabled={protocolKind !== "standard"}
                     onChange={() => toggle(selectedJudges, judge.judge_id, setSelectedJudges)}
                   />
                   <span>
@@ -1461,7 +1526,7 @@ function NewExperimentView({
                   className={`engine-choice ${executionEngine === engine ? "selected" : ""}`}
                   key={engine}
                   type="button"
-                  disabled={protocolKind === "blind-a5-a8" && engine !== "Codex"}
+                  disabled={protocolKind !== "standard" && engine !== "Codex"}
                   onClick={() => setExecutionEngine(engine)}
                 >
                   <span className={`provider-mark ${engine === "Codex" ? "codex-mark" : "claude-mark"}`}>
@@ -1485,7 +1550,7 @@ function NewExperimentView({
                 Evaluation mode
                 <select
                   value={mode}
-                  disabled={protocolKind === "blind-a5-a8"}
+                  disabled={protocolKind !== "standard"}
                   onChange={(event) => setMode(event.target.value as typeof mode)}
                 >
                   <option value="efficient">Efficient — all selected dimensions together</option>
@@ -1499,7 +1564,7 @@ function NewExperimentView({
                   min={1}
                   max={20}
                   value={repetitions}
-                  disabled={protocolKind === "blind-a5-a8"}
+                  disabled={protocolKind !== "standard"}
                   onChange={(event) => setRepetitions(clamp(Number(event.target.value), 1, 20))}
                 />
               </label>
@@ -1518,31 +1583,42 @@ function NewExperimentView({
                 <small>Choose 1–20. Higher values use more provider capacity.</small>
               </label>
             </div>
-            <div className="config-section compact">
-              <h3>Profile result fields</h3>
-              {Array.from(new Set<OutputField>(["score", ...profile.default_output_fields])).map(
-                (field) => (
-                  <label className="inline-check" key={field}>
-                    <input
-                      type="checkbox"
-                      checked={fields.includes(field)}
-                      disabled={field === "score"}
-                      onChange={() => toggle(fields, field, (next) => setFields(next as OutputField[]))}
-                    />
-                    <span>{titleCase(field)}</span>
-                  </label>
-                ),
-              )}
-              <label className="field-label">
-                Optional instruction
-                <textarea
-                  rows={3}
-                  value={customInstruction}
-                  onChange={(event) => setCustomInstruction(event.target.value)}
-                  placeholder="For example: focus on dated customer evidence."
-                />
-              </label>
-            </div>
+            {protocolKind === "team-composition" ? (
+              <div className="config-section compact">
+                <h3>Locked result contract</h3>
+                <p>
+                  Team/advisor pages, total team count, explicit founders, printed titles,
+                  C-suite, female presentation, page evidence, confidence, and verification status.
+                </p>
+                <small>No score is generated and no prior extraction is shown to Codex.</small>
+              </div>
+            ) : (
+              <div className="config-section compact">
+                <h3>Profile result fields</h3>
+                {Array.from(new Set<OutputField>(["score", ...profile.default_output_fields])).map(
+                  (field) => (
+                    <label className="inline-check" key={field}>
+                      <input
+                        type="checkbox"
+                        checked={fields.includes(field)}
+                        disabled={field === "score"}
+                        onChange={() => toggle(fields, field, (next) => setFields(next as OutputField[]))}
+                      />
+                      <span>{titleCase(field)}</span>
+                    </label>
+                  ),
+                )}
+                <label className="field-label">
+                  Optional instruction
+                  <textarea
+                    rows={3}
+                    value={customInstruction}
+                    onChange={(event) => setCustomInstruction(event.target.value)}
+                    placeholder="For example: focus on dated customer evidence."
+                  />
+                </label>
+              </div>
+            )}
             <div className="config-section compact">
               <h3>Report formats</h3>
               {(["xlsx", "csv", "json", "pdf"] as ExportFormat[]).map((format) => (
@@ -1575,9 +1651,19 @@ function NewExperimentView({
               label={protocolKind === "blind-a5-a8" ? "Pairs" : "PDFs"}
               value={protocolKind === "blind-a5-a8" ? blindPairs.pairCount : documents.length}
             />
-            <Metric label="Dimensions" value={selectedDimensions.length} />
-            <Metric label="Judges" value={selectedJudges.length} />
-            <Metric label="Repetitions" value={repetitions} />
+            {protocolKind === "team-composition" ? (
+              <>
+                <Metric label="Independent passes" value={2} />
+                <Metric label="Adjudication" value="On disagreement" />
+                <Metric label="Prior guesses supplied" value={0} />
+              </>
+            ) : (
+              <>
+                <Metric label="Dimensions" value={selectedDimensions.length} />
+                <Metric label="Judges" value={selectedJudges.length} />
+                <Metric label="Repetitions" value={repetitions} />
+              </>
+            )}
             <Metric label="Evaluation tasks" value={taskCount} />
           </div>
           <dl className="confirm-list">
@@ -1586,7 +1672,9 @@ function NewExperimentView({
               <dd>
                 {protocolKind === "blind-a5-a8"
                   ? "Blind A5/A8 · rubric phase → score-blind classification phase"
-                  : "Standard evaluation"}
+                  : protocolKind === "team-composition"
+                    ? "Team Composition Audit · two independent passes → disagreement adjudication"
+                    : "Standard evaluation"}
               </dd>
             </div>
             <div>
@@ -1595,7 +1683,11 @@ function NewExperimentView({
             </div>
             <div>
               <dt>Execution</dt>
-              <dd>{selectedEngineName} · {titleCase(mode)} · {concurrency} concurrent</dd>
+              <dd>
+                {protocolKind === "team-composition"
+                  ? `${selectedEngineName} · evidence audit · ${concurrency} concurrent PDFs`
+                  : `${selectedEngineName} · ${titleCase(mode)} · ${concurrency} concurrent`}
+              </dd>
             </div>
             <div>
               <dt>Connection</dt>
@@ -1610,7 +1702,9 @@ function NewExperimentView({
               <dd>
                 {executionEngine === "Claude"
                   ? "Read-only local PDF with extracted text"
-                  : "Every page rendered in source order at 1100 px, plus extracted text"}
+                  : protocolKind === "team-composition"
+                    ? "Every page rendered in source order at 1100 px and reviewed independently 2–3 times, plus extracted text"
+                    : "Every page rendered in source order at 1100 px, plus extracted text"}
               </dd>
             </div>
             <div>
@@ -1792,6 +1886,7 @@ function ExperimentDetailView({
   onExport: (id: string, format: ExportFormat) => Promise<void>;
 }) {
   const { experiment } = detail;
+  const isTeamCompositionAudit = detail.profile.profile_id === "team-composition-audit";
   const dimensionNames = new Map(
     detail.profile.dimensions.map((dimension) => [dimension.dimension_id, dimension.name]),
   );
@@ -1805,7 +1900,7 @@ function ExperimentDetailView({
     const completedTasks = tasks.filter((task) => task.result);
     const failedTasks = tasks.filter((task) => task.status === "failed");
     const runningTasks = tasks.filter((task) => task.status === "running");
-    const averageScore = completedTasks.length
+    const averageScore = !isTeamCompositionAudit && completedTasks.length
       ? completedTasks.reduce((total, task) => total + (task.result?.overall_score ?? 0), 0) /
         completedTasks.length
       : null;
@@ -1827,10 +1922,13 @@ function ExperimentDetailView({
     };
   });
   const completedResults = rubricTasks.filter((task) => task.result);
-  const overallAverage = completedResults.length
+  const overallAverage = !isTeamCompositionAudit && completedResults.length
     ? completedResults.reduce((total, task) => total + (task.result?.overall_score ?? 0), 0) /
       completedResults.length
     : null;
+  const teamAuditsNeedingReview = isTeamCompositionAudit
+    ? completedResults.filter((task) => task.result?.requires_human_review).length
+    : 0;
   const settledDocumentCount = documentSummaries.filter(
     ({ tasks }) =>
       tasks.length > 0 &&
@@ -1938,8 +2036,14 @@ function ExperimentDetailView({
           <span>Need attention</span>
         </div>
         <div>
-          <strong>{overallAverage === null ? "—" : overallAverage.toFixed(1)}</strong>
-          <span>Average score</span>
+          <strong>
+            {isTeamCompositionAudit
+              ? teamAuditsNeedingReview
+              : overallAverage === null
+                ? "—"
+                : overallAverage.toFixed(1)}
+          </strong>
+          <span>{isTeamCompositionAudit ? "Manual review flags" : "Average score"}</span>
         </div>
       </section>
 
@@ -2037,7 +2141,139 @@ function ExperimentDetailView({
         </section>
       ) : null}
 
-      <section className="detail-section document-results-section">
+      {isTeamCompositionAudit ? (
+        <section className="detail-section document-results-section">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">Evidence-first Codex audit</p>
+              <h3>Founding team, C-suite, advisors, and female-presenting members</h3>
+            </div>
+            <span>
+              {completedResults.length} of {rubricTasks.length} decks complete
+            </span>
+          </div>
+          <p className="section-help">
+            Each deck is read twice in independent fresh Codex threads. Disagreements are
+            adjudicated in a third fresh thread and remain visibly flagged for review.
+          </p>
+          <div className="document-result-list">
+            {rubricTasks.map((task) => {
+              const result = task.result;
+              const members = result?.team_members ?? [];
+              const advisors = result?.advisors ?? [];
+              return (
+                <details className="document-result-card" key={task.taskId}>
+                  <summary>
+                    <span className="document-summary-copy">
+                      <strong>{task.documentName}</strong>
+                      <small>
+                        {result
+                          ? `${titleCase(result.team_page_status ?? "uncertain")} team page · ${result.source_pages_reviewed ?? "—"} pages reviewed`
+                          : task.errorMessage ?? task.progressMessage ?? "Waiting for Codex"}
+                      </small>
+                    </span>
+                    <span className="document-summary-score">
+                      <small>Founding team</small>
+                      <strong>{formatAuditCount(result?.founding_team_count)}</strong>
+                    </span>
+                    <StatusBadge status={task.status} />
+                    <Icon name="arrow" />
+                  </summary>
+                  <div className="document-result-body">
+                    {result ? (
+                      <>
+                        <div className="team-audit-metrics">
+                          <Metric
+                            label="All team members"
+                            value={formatAuditCount(result.total_team_member_count)}
+                          />
+                          <Metric
+                            label="Founding team"
+                            value={formatAuditCount(result.founding_team_count)}
+                          />
+                          <Metric label="C-suite" value={formatAuditCount(result.c_suite_count)} />
+                          <Metric label="Advisors" value={formatAuditCount(result.advisor_count)} />
+                          <Metric
+                            label="Female-presenting team"
+                            value={formatAuditCount(result.female_presenting_team_member_count)}
+                          />
+                        </div>
+                        <div className="task-counts team-audit-status-row">
+                          <span>Team pages: {formatPageNumbers(result.team_page_numbers)}</span>
+                          <span>Advisor pages: {formatPageNumbers(result.advisor_page_numbers)}</span>
+                          <span>Confidence: {titleCase(result.confidence ?? "unknown")}</span>
+                          <span>
+                            Verification: {formatTeamAuditVerification(result.verification?.agreement)}
+                          </span>
+                        </div>
+                        {result.requires_human_review ? (
+                          <Message kind="warning">
+                            Manual review required:{" "}
+                            {(result.review_reasons ?? []).join("; ") ||
+                              "Codex marked this result uncertain."}
+                          </Message>
+                        ) : (
+                          <Message kind="success">
+                            No manual review flag. All counts reconcile to named people and page
+                            evidence.
+                          </Message>
+                        )}
+                        <div className="judge-result-list team-audit-person-groups">
+                          <div className="judge-result-card">
+                            <div className="judge-result-body">
+                              <h4>Team members ({members.length})</h4>
+                              {members.length ? (
+                                members.map((person, index) => (
+                                  <TeamAuditPersonResult
+                                    key={`${person.name_as_printed}-${person.page_number}-${index}`}
+                                    person={person}
+                                  />
+                                ))
+                              ) : (
+                                <div className="inline-empty">
+                                  No team roster was verified. This is reported as unknown, never
+                                  as a zero count.
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="judge-result-card">
+                            <div className="judge-result-body">
+                              <h4>Advisors ({advisors.length})</h4>
+                              {advisors.length ? (
+                                advisors.map((person, index) => (
+                                  <TeamAuditPersonResult
+                                    key={`${person.name_as_printed}-${person.page_number}-${index}`}
+                                    person={person}
+                                  />
+                                ))
+                              ) : (
+                                <div className="inline-empty">No advisor roster was verified.</div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        {result.notes ? (
+                          <div className="document-output-field">
+                            <strong>Codex notes</strong>
+                            <p>{result.notes}</p>
+                          </div>
+                        ) : null}
+                      </>
+                    ) : (
+                      <div className="inline-empty">
+                        {task.errorMessage ?? task.progressMessage ?? "Waiting for Codex to begin."}
+                      </div>
+                    )}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {!isTeamCompositionAudit ? <section className="detail-section document-results-section">
         <div className="section-title">
           <div>
             <p className="eyebrow">Document results</p>
@@ -2078,12 +2314,12 @@ function ExperimentDetailView({
                               <small>Repetition {task.repetition}</small>
                             </span>
                             <span className="score-pill">
-                              {task.result?.overall_score.toFixed(1)}
+                              {task.result?.overall_score?.toFixed(1) ?? "—"}
                             </span>
                             <Icon name="arrow" />
                           </summary>
                           <div className="judge-result-body">
-                            {task.result?.dimension_results.map((result) => (
+                            {task.result?.dimension_results?.map((result) => (
                               <div className="dimension-result" key={result.dimension_id}>
                                 <div>
                                   <strong>
@@ -2170,7 +2406,7 @@ function ExperimentDetailView({
         {!documentSummaries.length ? (
           <div className="inline-empty">No documents are attached to this experiment.</div>
         ) : null}
-      </section>
+      </section> : null}
 
       <details className="technical-details">
         <summary>
@@ -4114,6 +4350,52 @@ function CalibrationExampleEditor({
   );
 }
 
+function TeamAuditPersonResult({ person }: { person: TeamAuditPerson }) {
+  return (
+    <div className="dimension-result team-audit-person">
+      <div>
+        <strong>{person.name_as_printed}</strong>
+        <span>{person.title_as_printed || "No title printed"}</span>
+      </div>
+      <div className="task-counts">
+        <span>{titleCase(person.category)}</span>
+        <span>{person.founding_team_member ? "Founding team" : "Not founding team"}</span>
+        <span>{person.c_suite_title ?? "No explicit C-suite title"}</span>
+        <span>Page {person.page_number}</span>
+      </div>
+      <p>
+        <b>Membership basis:</b> {person.membership_basis}
+      </p>
+      <p>
+        <b>Female presentation:</b> {titleCase(person.female_presentation)} —{" "}
+        {person.female_presentation_basis}
+      </p>
+      <p>
+        <b>Evidence:</b> {person.evidence}
+      </p>
+      <p>
+        <b>Classification:</b> {person.classification_reason}
+      </p>
+    </div>
+  );
+}
+
+function formatAuditCount(value: number | null | undefined) {
+  return value === null || value === undefined ? "Unknown" : value;
+}
+
+function formatPageNumbers(value: number[] | undefined) {
+  return value?.length ? value.join(", ") : "None verified";
+}
+
+function formatTeamAuditVerification(
+  value: "independent-exact-match" | "adjudicated-disagreement" | undefined,
+) {
+  if (value === "independent-exact-match") return "Two independent passes matched";
+  if (value === "adjudicated-disagreement") return "Third-pass adjudication; review flagged";
+  return "Pending";
+}
+
 function StatusBadge({ status }: { status: string }) {
   return <span className={`status-badge status-${status}`}>{titleCase(status)}</span>;
 }
@@ -4140,7 +4422,7 @@ function Metric({
   tone,
 }: {
   label: string;
-  value: number;
+  value: React.ReactNode;
   tone?: "danger";
 }) {
   return (

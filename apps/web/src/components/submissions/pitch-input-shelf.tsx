@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
-import { isGoogleDriveLink } from '@/lib/google-drive'
+import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
 import { cn } from '@/lib/utils'
 import { sanitizeTeamName } from '@/lib/workspace/comparison-group-submissions'
 import { SUBMISSION_UPLOAD_ACCEPT, resolveFileContentType } from '@/lib/workspace/materials'
+import { GoogleDriveBrowser, type DriveBrowserFile } from '@/components/submissions/google-drive-browser'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -289,6 +290,7 @@ export function PitchInputShelf({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [previewName, setPreviewName] = useState<string>('')
   const [urlInput, setUrlInput] = useState('')
+  const [driveBrowserUrl, setDriveBrowserUrl] = useState<string | null>(null)
   const [extractionStates, setExtractionStates] = useState<Record<string, ExtractionState>>({})
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -446,6 +448,11 @@ export function PitchInputShelf({
     const provider = detectProvider(url)
 
     if (enableGoogleDrive && provider === 'google-drive') {
+      if (parseGoogleDriveFolderId(url)) {
+        setUrlInput('')
+        setDriveBrowserUrl(url)
+        return
+      }
       const nextItems: ShelfItem[] = [...items, { kind: 'drive', id, url, status: 'importing' }]
       itemsRef.current = nextItems
       onChange(nextItems)
@@ -470,6 +477,39 @@ export function PitchInputShelf({
     }
   }
 
+  const handleDriveBrowserConfirm = (files: DriveBrowserFile[]) => {
+    const existingUrls = new Set(
+      itemsRef.current.flatMap((item) => item.kind === 'drive' ? [item.url] : [])
+    )
+    const additions: ShelfItem[] = files
+      .filter((file) => !existingUrls.has(file.url))
+      .map((file) => ({
+        kind: 'drive' as const,
+        id: uid(),
+        url: file.url,
+        status: 'importing' as const,
+        name: file.name,
+        sizeBytes: file.size_bytes,
+      }))
+
+    setDriveBrowserUrl(null)
+    if (additions.length === 0) return
+
+    const nextItems = [...itemsRef.current, ...additions]
+    itemsRef.current = nextItems
+    onChangeRef.current(nextItems)
+
+    // Keep bulk imports bounded so a large folder does not flood the server or browser.
+    let cursor = 0
+    const runWorker = async () => {
+      while (cursor < additions.length) {
+        const item = additions[cursor++]
+        if (item.kind === 'drive') await importDriveItem(item.id, item.url)
+      }
+    }
+    void Promise.all(Array.from({ length: Math.min(3, additions.length) }, runWorker))
+  }
+
   const handleAddExample = (example: (typeof EXAMPLE_ITEMS)[0]) => {
     if (items.some((i) => i.kind === 'example' && i.fileUrl === example.fileUrl)) return
     const id = uid()
@@ -492,6 +532,14 @@ export function PitchInputShelf({
           to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
+
+      {driveBrowserUrl ? (
+        <GoogleDriveBrowser
+          initialUrl={driveBrowserUrl}
+          onClose={() => setDriveBrowserUrl(null)}
+          onConfirm={handleDriveBrowserConfirm}
+        />
+      ) : null}
 
       {/* File preview modal */}
       {previewUrl && (
@@ -644,7 +692,7 @@ export function PitchInputShelf({
               </div>
               {enableGoogleDrive ? (
                 <p className="px-1 text-xs font-semibold leading-5 text-[#454745]">
-                  Drive files must use “Anyone with the link” access. Google Slides are imported as PDF.
+                  Paste a file or folder link. Browse folders and select any mix of folders and PDFs. Drive content must use “Anyone with the link” access.
                 </p>
               ) : null}
             </div>

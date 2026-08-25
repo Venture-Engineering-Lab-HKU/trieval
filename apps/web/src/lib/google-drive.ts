@@ -13,6 +13,10 @@ const GOOGLE_DRIVE_HOSTS = new Set([
 
 const FILE_ID_PATTERN = /^[a-zA-Z0-9_-]{10,}$/
 
+export const GOOGLE_DRIVE_FOLDER_MIME_TYPE = 'application/vnd.google-apps.folder'
+export const GOOGLE_DRIVE_PRESENTATION_MIME_TYPE = 'application/vnd.google-apps.presentation'
+export const GOOGLE_DRIVE_DOCUMENT_MIME_TYPE = 'application/vnd.google-apps.document'
+
 function normalizedHostname(url: URL): string {
   return url.hostname.toLowerCase().replace(/^www\./, '')
 }
@@ -59,6 +63,35 @@ export function parseGoogleDriveResource(input: string): GoogleDriveResource | n
   }
 
   return null
+}
+
+export function parseGoogleDriveFolderId(input: string): string | null {
+  let url: URL
+  try {
+    url = new URL(input)
+  } catch {
+    return null
+  }
+
+  if (url.protocol !== 'https:' || !GOOGLE_DRIVE_HOSTS.has(normalizedHostname(url))) {
+    return null
+  }
+
+  const pathMatch = url.pathname.match(/^\/drive(?:\/u\/\d+)?\/folders\/([^/]+)/i)
+  if (!pathMatch?.[1]) return null
+  const folderId = decodeURIComponent(pathMatch[1])
+  return FILE_ID_PATTERN.test(folderId) ? folderId : null
+}
+
+export function googleDriveResourceUrl(fileId: string, mimeType: string): string {
+  const encodedId = encodeURIComponent(fileId)
+  if (mimeType === GOOGLE_DRIVE_PRESENTATION_MIME_TYPE) {
+    return `https://docs.google.com/presentation/d/${encodedId}/edit`
+  }
+  if (mimeType === GOOGLE_DRIVE_DOCUMENT_MIME_TYPE) {
+    return `https://docs.google.com/document/d/${encodedId}/edit`
+  }
+  return `https://drive.google.com/file/d/${encodedId}/view`
 }
 
 export function googleDriveDownloadUrl(resource: GoogleDriveResource): string {

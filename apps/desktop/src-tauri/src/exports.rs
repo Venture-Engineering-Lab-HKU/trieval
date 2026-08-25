@@ -99,7 +99,9 @@ fn write_json(path: &Path, data: &ExportData) -> Result<(), String> {
 fn write_csv(path: &Path, data: &ExportData) -> Result<(), String> {
     let mut file =
         File::create(path).map_err(|error| format!("Could not create the CSV export: {error}"))?;
-    let rows = if data.protocol_kind == "blind-a5-a8" {
+    let rows = if is_team_composition_audit(data) {
+        team_composition_table(data)
+    } else if data.protocol_kind == "blind-a5-a8" {
         blind_review_table(data)
     } else {
         result_table(data)
@@ -120,6 +122,16 @@ fn write_csv(path: &Path, data: &ExportData) -> Result<(), String> {
 }
 
 fn write_xlsx(path: &Path, data: &ExportData) -> Result<(), String> {
+    if is_team_composition_audit(data) {
+        let summary = team_composition_table(data);
+        let people = team_composition_people_table(data);
+        let sheets = [
+            ("Team audit", sheet_xml(&summary)),
+            ("People evidence", sheet_xml(&people)),
+        ];
+        let files = workbook_files(&sheets);
+        return write_store_zip(path, &files);
+    }
     let results = if data.protocol_kind == "blind-a5-a8" {
         blind_review_table(data)
     } else {
@@ -198,6 +210,9 @@ pub(crate) fn write_test_balanced_profile_xlsx(path: &Path) {
 }
 
 fn write_pdf(path: &Path, data: &ExportData) -> Result<(), String> {
+    if is_team_composition_audit(data) {
+        return write_team_composition_pdf(path, data);
+    }
     if data.protocol_kind == "blind-a5-a8" {
         return write_blind_review_pdf(path, data);
     }
@@ -241,6 +256,86 @@ fn write_pdf(path: &Path, data: &ExportData) -> Result<(), String> {
             lines.extend(wrap_text(&format!("Error: {}", row.error), 92));
         }
         lines.push(String::new());
+    }
+    create_text_pdf(path, &lines)
+}
+
+fn is_team_composition_audit(data: &ExportData) -> bool {
+    data.selected_dimensions.len() == 1
+        && data.selected_dimensions[0].dimension_id == "team_composition_audit"
+}
+
+fn write_team_composition_pdf(path: &Path, data: &ExportData) -> Result<(), String> {
+    let mut lines = vec![
+        "TriEval Codex Team Composition Audit".to_string(),
+        String::new(),
+        format!("Experiment: {}", data.experiment_name),
+        format!(
+            "Engine: {} / {} / medium reasoning",
+            data.engine,
+            data.model.as_deref().unwrap_or("model not recorded")
+        ),
+        format!("Document representation: {}", data.document_representation),
+        "Protocol: two independent full-page Codex passes; a third fresh-thread adjudication on disagreement.".to_string(),
+        "Unknown or unverified team presence is reported as unknown, never zero.".to_string(),
+        String::new(),
+        "Deck results".to_string(),
+    ];
+
+    for task in &data.tasks {
+        lines.push(String::new());
+        lines.push(format!("{} | status {}", task.document_name, task.status));
+        let Some(result) = task.result.as_ref() else {
+            if let Some(error) = task.error_message.as_deref() {
+                lines.extend(wrap_text(&format!("Error: {error}"), 92));
+            }
+            continue;
+        };
+        lines.push(format!(
+            "Team page {} (pages {}) | total {} | founding {} | C-suite {} | female-presenting {}",
+            value_text(result.get("team_page_status")),
+            json_array_text(result.get("team_page_numbers")),
+            nullable_number_text(result.get("total_team_member_count")),
+            nullable_number_text(result.get("founding_team_count")),
+            nullable_number_text(result.get("c_suite_count")),
+            nullable_number_text(result.get("female_presenting_team_member_count")),
+        ));
+        lines.push(format!(
+            "Advisor page {} (pages {}) | advisors {} | confidence {} | review required {}",
+            value_text(result.get("advisor_page_status")),
+            json_array_text(result.get("advisor_page_numbers")),
+            nullable_number_text(result.get("advisor_count")),
+            value_text(result.get("confidence")),
+            value_text(result.get("requires_human_review")),
+        ));
+        if let Some(reasons) = result.get("review_reasons") {
+            lines.extend(wrap_text(
+                &format!("Review reasons: {}", json_array_text(Some(reasons))),
+                92,
+            ));
+        }
+        for (label, field) in [("Team", "team_members"), ("Advisor", "advisors")] {
+            if let Some(people) = result.get(field).and_then(Value::as_array) {
+                for person in people {
+                    let name = value_text(person.get("name_as_printed"));
+                    let title = value_text(person.get("title_as_printed"));
+                    let page = nullable_number_text(person.get("page_number"));
+                    let category = value_text(person.get("category"));
+                    let c_suite = value_text(person.get("c_suite_title"));
+                    let female = value_text(person.get("female_presentation"));
+                    lines.extend(wrap_text(
+                        &format!(
+                            "  {label}: {name} | {title} | {category} | C-suite {c_suite} | female presentation {female} | page {page}"
+                        ),
+                        92,
+                    ));
+                    lines.extend(wrap_text(
+                        &format!("    Evidence: {}", value_text(person.get("evidence"))),
+                        92,
+                    ));
+                }
+            }
+        }
     }
     create_text_pdf(path, &lines)
 }
@@ -506,6 +601,216 @@ fn blind_review_table(data: &ExportData) -> Vec<Vec<Cell>> {
         }
     }
     table
+}
+
+fn team_composition_table(data: &ExportData) -> Vec<Vec<Cell>> {
+    let headers = [
+        "document",
+        "task_status",
+        "team_page_status",
+        "team_page_numbers",
+        "total_team_member_count",
+        "founding_team_count",
+        "team_members_and_titles",
+        "founding_team_members_and_titles",
+        "c_suite_count",
+        "c_suite_members_and_titles",
+        "advisor_page_status",
+        "advisor_page_numbers",
+        "advisor_count",
+        "advisors_and_titles",
+        "female_presenting_team_member_count",
+        "female_presenting_team_members_and_titles",
+        "confidence",
+        "requires_human_review",
+        "review_reasons",
+        "verification",
+        "source_pages_reviewed",
+        "all_pages_reviewed",
+        "audit_protocol_version",
+        "model",
+        "document_representation",
+        "notes",
+        "error",
+    ];
+    let mut table = vec![headers.into_iter().map(Cell::text).collect::<Vec<_>>()];
+    for task in &data.tasks {
+        let result = task.result.as_ref();
+        let team_members = result
+            .and_then(|value| value.get("team_members"))
+            .and_then(Value::as_array);
+        let advisors = result
+            .and_then(|value| value.get("advisors"))
+            .and_then(Value::as_array);
+        let verification = result
+            .and_then(|value| value.get("verification"))
+            .and_then(|value| value.get("agreement"));
+        table.push(vec![
+            Cell::text(&task.document_name),
+            Cell::text(&task.status),
+            Cell::text(value_text(
+                result.and_then(|value| value.get("team_page_status")),
+            )),
+            Cell::text(json_array_text(
+                result.and_then(|value| value.get("team_page_numbers")),
+            )),
+            nullable_number_cell(result.and_then(|value| value.get("total_team_member_count"))),
+            nullable_number_cell(result.and_then(|value| value.get("founding_team_count"))),
+            Cell::text(people_text(team_members, |_| true)),
+            Cell::text(people_text(team_members, |person| {
+                person
+                    .get("founding_team_member")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false)
+            })),
+            nullable_number_cell(result.and_then(|value| value.get("c_suite_count"))),
+            Cell::text(people_text(team_members, |person| {
+                person
+                    .get("c_suite_title")
+                    .and_then(Value::as_str)
+                    .is_some_and(|value| !value.trim().is_empty())
+            })),
+            Cell::text(value_text(
+                result.and_then(|value| value.get("advisor_page_status")),
+            )),
+            Cell::text(json_array_text(
+                result.and_then(|value| value.get("advisor_page_numbers")),
+            )),
+            nullable_number_cell(result.and_then(|value| value.get("advisor_count"))),
+            Cell::text(people_text(advisors, |_| true)),
+            nullable_number_cell(
+                result.and_then(|value| value.get("female_presenting_team_member_count")),
+            ),
+            Cell::text(people_text(team_members, |person| {
+                person.get("female_presentation").and_then(Value::as_str) == Some("yes")
+            })),
+            Cell::text(value_text(result.and_then(|value| value.get("confidence")))),
+            Cell::text(value_text(
+                result.and_then(|value| value.get("requires_human_review")),
+            )),
+            Cell::text(json_array_text(
+                result.and_then(|value| value.get("review_reasons")),
+            )),
+            Cell::text(value_text(verification)),
+            nullable_number_cell(result.and_then(|value| value.get("source_pages_reviewed"))),
+            Cell::text(value_text(
+                result.and_then(|value| value.get("all_pages_reviewed")),
+            )),
+            Cell::text(value_text(
+                result.and_then(|value| value.get("audit_protocol_version")),
+            )),
+            Cell::text(data.model.as_deref().unwrap_or("")),
+            Cell::text(&data.document_representation),
+            Cell::text(value_text(result.and_then(|value| value.get("notes")))),
+            Cell::text(task.error_message.as_deref().unwrap_or("")),
+        ]);
+    }
+    table
+}
+
+fn team_composition_people_table(data: &ExportData) -> Vec<Vec<Cell>> {
+    let headers = [
+        "document",
+        "group",
+        "name_as_printed",
+        "title_as_printed",
+        "category",
+        "founding_team_member",
+        "membership_basis",
+        "c_suite_title",
+        "female_presentation",
+        "female_presentation_basis",
+        "page_number",
+        "evidence",
+        "classification_reason",
+        "requires_human_review",
+        "verification",
+    ];
+    let mut table = vec![headers.into_iter().map(Cell::text).collect::<Vec<_>>()];
+    for task in &data.tasks {
+        let Some(result) = task.result.as_ref() else {
+            continue;
+        };
+        let review = value_text(result.get("requires_human_review"));
+        let verification = value_text(
+            result
+                .get("verification")
+                .and_then(|value| value.get("agreement")),
+        );
+        for (group, field) in [("team", "team_members"), ("advisor", "advisors")] {
+            let Some(people) = result.get(field).and_then(Value::as_array) else {
+                continue;
+            };
+            for person in people {
+                table.push(vec![
+                    Cell::text(&task.document_name),
+                    Cell::text(group),
+                    Cell::text(value_text(person.get("name_as_printed"))),
+                    Cell::text(value_text(person.get("title_as_printed"))),
+                    Cell::text(value_text(person.get("category"))),
+                    Cell::text(value_text(person.get("founding_team_member"))),
+                    Cell::text(value_text(person.get("membership_basis"))),
+                    Cell::text(value_text(person.get("c_suite_title"))),
+                    Cell::text(value_text(person.get("female_presentation"))),
+                    Cell::text(value_text(person.get("female_presentation_basis"))),
+                    nullable_number_cell(person.get("page_number")),
+                    Cell::text(value_text(person.get("evidence"))),
+                    Cell::text(value_text(person.get("classification_reason"))),
+                    Cell::text(&review),
+                    Cell::text(&verification),
+                ]);
+            }
+        }
+    }
+    table
+}
+
+fn nullable_number_cell(value: Option<&Value>) -> Cell {
+    value
+        .and_then(Value::as_f64)
+        .map(Cell::number)
+        .unwrap_or_else(|| Cell::text(""))
+}
+
+fn nullable_number_text(value: Option<&Value>) -> String {
+    value
+        .and_then(Value::as_i64)
+        .map(|number| number.to_string())
+        .unwrap_or_else(|| "unknown".to_string())
+}
+
+fn json_array_text(value: Option<&Value>) -> String {
+    value
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .map(|item| value_text(Some(item)))
+                .collect::<Vec<_>>()
+                .join("; ")
+        })
+        .unwrap_or_default()
+}
+
+fn people_text<F>(people: Option<&Vec<Value>>, include: F) -> String
+where
+    F: Fn(&Value) -> bool,
+{
+    people
+        .into_iter()
+        .flatten()
+        .filter(|person| include(person))
+        .map(|person| {
+            let name = value_text(person.get("name_as_printed"));
+            let title = value_text(person.get("title_as_printed"));
+            if title.trim().is_empty() {
+                name
+            } else {
+                format!("{name} — {title}")
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
 }
 
 impl Cell {
@@ -868,6 +1173,7 @@ fn optional_field_values(
 fn value_text(value: Option<&Value>) -> String {
     match value {
         Some(Value::String(text)) => text.clone(),
+        Some(Value::Null) => String::new(),
         Some(value) => value.to_string(),
         None => String::new(),
     }
@@ -1231,6 +1537,93 @@ mod tests {
         }
     }
 
+    fn team_export_fixture() -> ExportData {
+        let mut data = export_fixture();
+        data.experiment_name = "Team evidence audit".to_string();
+        data.profile_name = "Team Composition Audit".to_string();
+        data.evaluation_mode = "detailed".to_string();
+        data.document_representation = "ordered-rendered-pages-plus-extracted-text".to_string();
+        data.selected_dimensions = vec![ExportDimension {
+            dimension_id: "team_composition_audit".to_string(),
+            name: "Team Composition Audit".to_string(),
+            weight: 100.0,
+            subcriteria: Vec::new(),
+        }];
+        data.selected_judges = vec!["Codex Team Auditor".to_string()];
+        data.requested_output_fields = vec!["score".to_string()];
+        data.tasks[0].judge_id = "codex_team_auditor".to_string();
+        data.tasks[0].judge_name = "Codex Team Auditor".to_string();
+        data.tasks[0].dimension_ids = vec!["team_composition_audit".to_string()];
+        data.tasks[0].result = Some(json!({
+            "audit_protocol_version": "team-composition-codex-v1",
+            "document_id": "document-1",
+            "document_name": "Company.pdf",
+            "source_pages_reviewed": 8,
+            "all_pages_reviewed": true,
+            "team_page_status": "present",
+            "team_page_numbers": [6],
+            "advisor_page_status": "present",
+            "advisor_page_numbers": [7],
+            "total_team_member_count": 2,
+            "founding_team_count": 1,
+            "c_suite_count": 1,
+            "advisor_count": 1,
+            "female_presenting_team_member_count": 1,
+            "team_members": [
+                {
+                    "name_as_printed": "Ada Lee",
+                    "title_as_printed": "Co-Founder & CEO",
+                    "category": "co-founder",
+                    "founding_team_member": true,
+                    "membership_basis": "explicit-founder-title",
+                    "c_suite_title": "CEO",
+                    "female_presentation": "yes",
+                    "female_presentation_basis": "visible-presentation",
+                    "page_number": 6,
+                    "evidence": "Ada Lee — Co-Founder & CEO",
+                    "classification_reason": "Explicit startup title."
+                },
+                {
+                    "name_as_printed": "Ben Wong",
+                    "title_as_printed": "Engineering Lead",
+                    "category": "team-member",
+                    "founding_team_member": false,
+                    "membership_basis": "team-page-placement",
+                    "c_suite_title": null,
+                    "female_presentation": "no",
+                    "female_presentation_basis": "visible-presentation",
+                    "page_number": 6,
+                    "evidence": "Ben Wong — Engineering Lead",
+                    "classification_reason": "Listed on the team page."
+                }
+            ],
+            "advisors": [{
+                "name_as_printed": "Cara Ng",
+                "title_as_printed": "Advisor; CEO at OtherCo",
+                "category": "advisor",
+                "founding_team_member": false,
+                "membership_basis": "explicit-advisor-title",
+                "c_suite_title": null,
+                "female_presentation": "yes",
+                "female_presentation_basis": "visible-presentation",
+                "page_number": 7,
+                "evidence": "Cara Ng — Advisor",
+                "classification_reason": "Advisor only."
+            }],
+            "confidence": "medium",
+            "requires_human_review": true,
+            "review_reasons": ["Independent passes disagreed."],
+            "notes": "Review page 7.",
+            "verification": {
+                "agreement": "adjudicated-disagreement",
+                "independentPasses": 2,
+                "adjudicationPasses": 1,
+                "coreFieldsMatchedBeforeAdjudication": false
+            }
+        }));
+        data
+    }
+
     #[test]
     fn creates_valid_excel_zip_and_pdf_files() {
         let directory =
@@ -1307,6 +1700,43 @@ mod tests {
             table[1][5].as_text(),
             "Promising, but validate willingness to pay."
         );
+    }
+
+    #[test]
+    fn team_audit_exports_summary_and_person_level_evidence_without_scores() {
+        let data = team_export_fixture();
+        let summary = team_composition_table(&data);
+        let headers = summary[0].iter().map(Cell::as_text).collect::<Vec<_>>();
+        assert!(headers.contains(&"founding_team_count".to_string()));
+        assert!(headers.contains(&"c_suite_members_and_titles".to_string()));
+        assert!(headers.contains(&"female_presenting_team_members_and_titles".to_string()));
+        assert!(!headers.contains(&"Overall score".to_string()));
+        assert!(summary[1]
+            .iter()
+            .map(Cell::as_text)
+            .any(|value| value.contains("Ada Lee — Co-Founder & CEO")));
+
+        let people = team_composition_people_table(&data);
+        assert_eq!(people.len(), 4);
+        let advisor = people
+            .iter()
+            .find(|row| row.iter().any(|cell| cell.as_text() == "Cara Ng"))
+            .expect("advisor row should be exported");
+        assert_eq!(advisor[7].as_text(), "");
+
+        let directory =
+            std::env::temp_dir().join(format!("trieval-team-export-test-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&directory).expect("test directory should exist");
+        let xlsx = directory.join("team.xlsx");
+        write_xlsx(&xlsx, &data).expect("team workbook should save");
+        let bytes = fs::read(&xlsx).expect("team workbook should read");
+        assert!(bytes
+            .windows(b"People evidence".len())
+            .any(|window| window == b"People evidence"));
+        let pdf = directory.join("team.pdf");
+        write_pdf(&pdf, &data).expect("team PDF should save");
+        Document::load(&pdf).expect("team PDF should open");
+        fs::remove_dir_all(directory).expect("test directory should be removed");
     }
 
     #[test]

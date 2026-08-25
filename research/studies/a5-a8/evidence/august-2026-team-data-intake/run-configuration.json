@@ -1,0 +1,39 @@
+{
+  "run_date": "2026-08-11",
+  "privacy_mode": "local_only",
+  "source_frame": {
+    "raw_manifest": "Cohorts/raw_text_pairs/manifest.csv",
+    "official_pair_key": "data/processed/a5-a8/working-analysis/blind-review-official-v1/admin-pair-key.csv",
+    "scored_roster": "docs_team/team_roster_166_scored.csv",
+    "source_pdfs": 340,
+    "target_decks": 313,
+    "target_a5": 156,
+    "target_a8": 157
+  },
+  "ocr": {
+    "engine": "Tesseract 5.5.2",
+    "languages": "tha+eng",
+    "thai_traineddata_family": "tessdata_fast",
+    "thai_traineddata_source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/tha.traineddata",
+    "thai_traineddata_sha256": "294227cc2d1292b0acb28d61d4115c88252b96d466ca90b417cf4cf0c67bf07c",
+    "page_segmentation_mode": 6,
+    "render_width_px": 1600,
+    "native_and_ocr_text_separate": true,
+    "resumable_cache": true
+  },
+  "team_page_machine_coder": {
+    "version": "local_bilingual_ocr_title_heuristic_v1",
+    "external_provider_calls": 0,
+    "page_selection": "bilingual heading and explicit-role score",
+    "person_extraction": "explicit printed role plus same/adjacent OCR line",
+    "c_suite_rule": "explicit Chief ... Officer or approved CxO abbreviation",
+    "gender_rule": "female only when an explicit female honorific appears in slide text; no name/photo inference",
+    "review_required": "all 313 decks"
+  },
+  "manual_review": {
+    "required_message_pilot": "deterministic 10 A8 decks",
+    "full_queue": 313,
+    "storage": "browser localStorage plus reviewer-triggered CSV/JSON export",
+    "agreement_gate": "85% exact agreement on founding-team count"
+  }
+}

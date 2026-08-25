@@ -10,8 +10,8 @@ but they must not treat an experiment output as production configuration.
 - [`EXPERIMENT_REGISTER.md`](EXPERIMENT_REGISTER.md) is the detailed, chronological
   human-readable inventory.
 - [`catalog/experiments.json`](catalog/experiments.json) is the canonical structured
-  source for all 102 recovered activities, including one clearly labeled planned
-  protocol with no completed run.
+  source for all 104 activities, including three clearly labeled planned
+  protocols with no completed run.
 - [`reports/experiment-history/report.html`](reports/experiment-history/report.html)
   is the self-contained audit report.
 - [`catalog/experiments.csv`](catalog/experiments.csv) is the spreadsheet-friendly
@@ -61,7 +61,7 @@ reconciled experiment, run, artifact, and link counts.
 
 | Study | What it contains | Current evidence status |
 |---|---|---|
-| [`studies/a5-a8`](studies/a5-a8/README.md) | May/June extraction and acquisition audits, paired-deck codebooks, manual multi-model pilot, calibration, cohort evaluation, and provenance audits | Mixed: complete datasets and valid pilots/calibration; full cohort batch invalidated |
+| [`studies/a5-a8`](studies/a5-a8/README.md) | May/June extraction and acquisition audits, paired-deck codebooks, manual multi-model pilot, calibration, cohort evaluation, provenance audits, and the planned August team-page/OCR follow-ups | Mixed: complete datasets and valid pilots/calibration; full cohort batch invalidated; August follow-ups not yet run |
 | [`studies/model-reliability`](studies/model-reliability/README.md) | July provider, prompt, persona, memory, representation, counterfactual, rubric, and model-tier tests | Core completed research suite; limited to seven primary decks and no human truth set |
 | [`studies/blind-review`](studies/blind-review/README.md) | August desktop pilots, stress tests, 162-pair study, AI-human and sequence analyses | Execution/classification evidence complete; scoring-reliability replication required |
 | [`literature`](literature/README.md) | Five recovered literature PDFs, checksummed index, and internal synthesis | Research foundation only; not counted as local experiments |

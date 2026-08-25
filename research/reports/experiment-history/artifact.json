@@ -5,7 +5,7 @@
     "surface": "report",
     "title": "Trieval experiment history and evidence audit",
     "description": "Canonical history of recovered Trieval research activities, results, limitations, and evidence status.",
-    "generatedAt": "2026-08-05T00:00:00.000Z",
+    "generatedAt": "2026-08-11T00:00:00.000Z",
     "cards": [
       {
         "id": "total-activities",
@@ -541,7 +541,7 @@
         "type": "markdown",
         "layout": "full",
         "sourceId": "experiment-register",
-        "body": "## The experiments survived, but their evidentiary strength is uneven\n\nThe recovery identified **102 research activities** across five eras, **192 curated evidence files**, and **3259 tracked research artifacts**. The recovered foundation now includes the early PDF audits, source acquisition, paired-deck codebooks, the 500-record manual multi-model pilot, and official blind-dataset construction. The strongest controlled body is the July reliability suite. The most serious exception is the 39-team cohort archive: it completed structurally but is **invalidated as an independent three-judge result** because the audit found copied rationales and implausibly low judge independence."
+        "body": "## The experiments survived, but their evidentiary strength is uneven\n\nThe recovery identified **109 research activities** across five eras, **195 curated evidence files**, and **3298 tracked research artifacts**. The recovered foundation now includes the early PDF audits, source acquisition, paired-deck codebooks, the 500-record manual multi-model pilot, and official blind-dataset construction. The strongest controlled body is the July reliability suite. The most serious exception is the 39-team cohort archive: it completed structurally but is **invalidated as an independent three-judge result** because the audit found copied rationales and implausibly low judge independence."
       },
       {
         "id": "metrics",
@@ -672,35 +672,35 @@
   },
   "snapshot": {
     "version": 1,
-    "generatedAt": "2026-08-05T00:00:00.000Z",
+    "generatedAt": "2026-08-11T00:00:00.000Z",
     "status": "ready",
     "datasets": {
       "headline": [
         {
-          "total_activities": 102,
-          "completed_activities": 86,
-          "unresolved_activities": 15,
-          "invalidated_activities": 1,
-          "evidence_files": 192,
-          "artifact_files": 3259
+          "total_activities": 109,
+          "completed_activities": 89,
+          "unresolved_activities": 17,
+          "invalidated_activities": 3,
+          "evidence_files": 195,
+          "artifact_files": 3298
         }
       ],
       "era_summary": [
         {
           "order": 1,
           "era": "Dataset construction and foundational studies",
-          "activities": 31,
-          "completed": 25,
-          "unresolved": 6,
+          "activities": 33,
+          "completed": 26,
+          "unresolved": 7,
           "invalidated": 0
         },
         {
           "order": 2,
           "era": "A5/A8 coding and calibration",
-          "activities": 18,
-          "completed": 16,
-          "unresolved": 2,
-          "invalidated": 0
+          "activities": 23,
+          "completed": 18,
+          "unresolved": 3,
+          "invalidated": 2
         },
         {
           "order": 3,
@@ -1099,6 +1099,30 @@
           "completed": 318,
           "result": "All 318 neutral files were reused and assigned to 159 pairs with a fixed seed.",
           "limitation": "As with the official build, filename neutralization was not full document-content or metadata redaction."
+        },
+        {
+          "id": "PLAN-003",
+          "date": "2026-08-09",
+          "name": "Thai/English slide-text OCR re-extraction",
+          "type": "planned_protocol",
+          "status": "planned",
+          "sample": "Planned 340 PDFs and approximately 6,834 slide rows",
+          "planned": 6834,
+          "completed": 0,
+          "result": "No compliant re-run is recorded. The existing 340-file English-only snapshot remains useful provenance but merges native and OCR text and lacks the required page-level confidence and long-table fields.",
+          "limitation": "The referenced prior workbook and machine-coded comparison file are absent; expected page count must be reconciled against selected-version provenance before final delivery."
+        },
+        {
+          "id": "DATA-016",
+          "date": "2026-08-11",
+          "name": "Complete Thai/English slide-level OCR reprocessing",
+          "type": "data_quality_audit",
+          "status": "complete_with_caveats",
+          "sample": "340 source PDF rows; 338 unique contents; 6,834 pages",
+          "planned": 6834,
+          "completed": 6834,
+          "result": "340/340 PDFs and 6,834/6,834 pages completed with zero failures; 5,295 pages contained Thai OCR, 398 pages were recovered by OCR alone, 858 native-sparse pages gained substantive OCR, and mean valid-word confidence was 81.0.",
+          "limitation": "OCR remains imperfect on low-resolution and mixed-layout slides; 146 pages had confidence below 50, and the missing legacy workbook prevented exact old-versus-new row comparison."
         }
       ],
       "a5a8_rows": [
@@ -1317,6 +1341,66 @@
           "completed": 5,
           "result": "5/5 cases and proofs passed.",
           "limitation": "Software-control validation, not an LLM scoring-accuracy experiment."
+        },
+        {
+          "id": "PLAN-002",
+          "date": "2026-08-09",
+          "name": "Team-page visual coding and human-machine validation",
+          "type": "planned_protocol",
+          "status": "planned",
+          "sample": "Planned 313 deck rows; 20-deck human-machine pilot; 30-deck independent second-coder sample",
+          "planned": 313,
+          "completed": 0,
+          "result": "No coding run is recorded. The protocol preserves the deck-level codebook, adds an auditable person-level table for named C-suite analysis, and makes the unresolved gender construct and 10-versus-20 pilot conflict explicit.",
+          "limitation": "The old machine team-information file is absent; model identity, pilot sample, gender rule, and C-suite dictionary still require confirmation before empirical coding."
+        },
+        {
+          "id": "A5A8-018",
+          "date": "2026-08-11",
+          "name": "Local full-frame team-page composition preprocessing",
+          "type": "full_corpus_analysis",
+          "status": "invalidated",
+          "sample": "313 target decks across 157 teams; 10-A8 manual comparison pilot prepared",
+          "planned": 313,
+          "completed": 313,
+          "result": "The run was structurally complete but failed semantic review. A reviewer found founding-team counts wrong in all three decks checked (0/3 exact), including false zeros and a case where advisors were detected while the founding team was missed. All composition counts and aggregates are withdrawn.",
+          "limitation": "Flattened OCR lost slide layout and card context; the review UI also prefilled unvalidated guesses. The OCR/source inventory remains valid, but no team-page, founder, advisor, C-suite, female, or aggregate composition value from this run may be used."
+        },
+        {
+          "id": "A5A8-019",
+          "date": "2026-08-11",
+          "name": "Local rendered-page team composition recovery candidate",
+          "type": "full_corpus_analysis",
+          "status": "invalidated",
+          "sample": "313 target decks; 1,847 rendered pages; candidate withdrawn before the planned 10-A8 semantic gate",
+          "planned": 313,
+          "completed": 313,
+          "result": "The candidate produced 129 high-confidence and 70 medium-confidence parser dispositions and 114 abstentions without zero emissions, but the reviewer reported that the replacement was still a failure and rejected non-LLM interpretation as untrustworthy. Every composition field remains withdrawn.",
+          "limitation": "The candidate never passed a semantic accuracy gate. Development spot checks cannot establish corpus validity, and no team-page, founder, advisor, C-suite, female-presentation, or aggregate composition value from this run may be used."
+        },
+        {
+          "id": "A5A8-020",
+          "date": "2026-08-11",
+          "name": "Codex Team Composition Audit desktop workflow validation",
+          "type": "software_validation",
+          "status": "complete_with_caveats",
+          "sample": "One synthetic queue-planning fixture, four targeted team-audit validator/schema tests, one evidence-export test, and the full 71-test Rust suite",
+          "planned": 6,
+          "completed": 6,
+          "result": "The desktop workflow now rejects numeric zero for absent teams, rejects advisor C-suite promotion, verifies exact page coverage and count reconciliation, compares independent structured passes, flags adjudicated disagreement, and exports deck-level plus person-level evidence. All 53 runnable Rust tests passed; 18 provider/private-data tests remained intentionally ignored.",
+          "limitation": "This validates software controls, not extraction accuracy on the private deck corpus. No trusted team-composition dataset or aggregate finding exists until the provider-backed run is executed and its disagreement flags are reviewed."
+        },
+        {
+          "id": "A5A8-021",
+          "date": "2026-08-11",
+          "name": "Full A8 Codex visual team composition audit",
+          "type": "full_corpus_analysis",
+          "status": "complete_with_caveats",
+          "sample": "157 A8 PDFs; every rendered page reviewed; 157 completed deck audits; 0 failed tasks",
+          "planned": 157,
+          "completed": 157,
+          "result": "The run completed 157/157 decks with zero failed tasks. It identified 151 decks with a team page, 5 without a team page, and 1 uncertain roster; 695 team members, 129 founding-team members, 348 startup C-suite members, 80 advisors, and 263 female-presenting team members were recorded. Eighty-nine decks matched exactly across the first two passes, 68 required third-pass adjudication, and 70 total decks remain in the manual-review queue.",
+          "limitation": "The 70 review-flagged decks remain provisional until manual confirmation, including all third-pass adjudications and visible but unreadable rosters. Female-presentation is an observational deck code rather than gender identity. The corpus contains 157 locally available A8 PDFs rather than 162, so five teams have no A8 PDF in this source set."
         }
       ],
       "model_rows": [

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-08-11T07:33:24.519Z",
+  "scope": "all PDF sources in the immutable raw_text_pairs manifest",
+  "source_pdfs_expected": 340,
+  "source_pdfs_processed": 340,
+  "unique_source_contents": 338,
+  "byte_identical_duplicate_rows": 2,
+  "source_pdfs_failed": 0,
+  "source_pdfs_not_run": 0,
+  "pages_expected": 6834,
+  "pages_processed": 6834,
+  "selected_official_pdfs_processed": 324,
+  "pages_with_native_text": 6427,
+  "pages_with_ocr_text": 6805,
+  "pages_with_thai_ocr": 5295,
+  "pages_recovered_by_ocr_only": 398,
+  "pages_native_sparse_ocr_substantive": 858,
+  "mean_ocr_confidence": 81,
+  "ocr_confidence_bands": {
+    "below_50": 146,
+    "50_to_69_9": 1112,
+    "70_to_84_9": 2422,
+    "85_plus": 3125
+  },
+  "low_word_pages": {
+    "below_5_ocr_words": 293,
+    "below_10_ocr_words": 591,
+    "below_5_native_words": 841,
+    "below_10_native_words": 1353
+  },
+  "layout_text_markers": {
+    "native_pages_with_line_breaks": 5982,
+    "native_pages_with_tabs": 2111,
+    "ocr_pages_with_line_breaks": 6568
+  },
+  "mixed_script_token_proxy": {
+    "mixed_thai_latin_tokens": 0,
+    "total_ocr_tokens": 661570,
+    "rate": 0
+  },
+  "exemplar_decks": [
+    {
+      "exemplar": "primo",
+      "source_pdfs": 2,
+      "pages": 34,
+      "pages_with_thai_ocr": 29
+    },
+    {
+      "exemplar": "theomelet",
+      "source_pdfs": 2,
+      "pages": 66,
+      "pages_with_thai_ocr": 59
+    },
+    {
+      "exemplar": "nabsolute",
+      "source_pdfs": 2,
+      "pages": 41,
+      "pages_with_thai_ocr": 29
+    },
+    {
+      "exemplar": "healthtag",
+      "source_pdfs": 2,
+      "pages": 41,
+      "pages_with_thai_ocr": 33
+    },
+    {
+      "exemplar": "ev",
+      "source_pdfs": 2,
+      "pages": 26,
+      "pages_with_thai_ocr": 23
+    }
+  ],
+  "extraction_contract": {
+    "native_and_ocr_kept_separate": true,
+    "ocr_languages": "tha+eng",
+    "renderer_width": 1600,
+    "raw_pdf_mutated": false,
+    "cache_directory": "data/interim/a5-a8/slide-text-ocr-2026-08/pdf-results",
+    "page_text_directory": "data/interim/a5-a8/slide-text-ocr-2026-08",
+    "thai_traineddata_source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/tha.traineddata",
+    "generating_command": "pnpm research:a5-a8:slide-ocr -- --concurrency 5 --width 1600"
+  }
+}

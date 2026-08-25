@@ -32,6 +32,8 @@ const BLIND_REVIEW_PROTOCOL_MIGRATION: &str =
     include_str!("../migrations/0007_blind_review_protocol.sql");
 const DEFAULT_PROFILE: &str = include_str!("../resources/default-venture-profile.json");
 const BLIND_A5_A8_PROFILE: &str = include_str!("../resources/blind-a5-a8-profile.json");
+const TEAM_COMPOSITION_AUDIT_PROFILE: &str =
+    include_str!("../resources/team-composition-audit-profile.json");
 const CURRENT_SCHEMA_VERSION: i64 = 7;
 const MAX_REPETITIONS: i64 = 20;
 const MAX_CONCURRENCY: i64 = 20;
@@ -1765,6 +1767,35 @@ fn seed_initial_data(connection: &mut Connection) -> Result<(), String> {
             params![BLIND_A5_A8_PROFILE, now],
         )
         .map_err(|error| format!("Could not seed the blind-review profile version: {error}"))?;
+    transaction
+        .execute(
+            r#"
+            INSERT OR IGNORE INTO profiles (
+                profile_id, name, purpose, is_system, created_at, updated_at
+            ) VALUES (
+                'team-composition-audit', 'Team Composition Audit',
+                'Recover team composition through independent Codex visual passes, page evidence, and disagreement adjudication.',
+                1, ?1, ?1
+            )
+            "#,
+            params![now],
+        )
+        .map_err(|error| format!("Could not seed the team-composition audit profile: {error}"))?;
+    transaction
+        .execute(
+            r#"
+            INSERT OR IGNORE INTO profile_versions (
+                profile_version_id, profile_id, version, dimension_count,
+                judge_count, snapshot_json, created_at
+            ) VALUES (
+                'team-composition-audit-v1', 'team-composition-audit', 1, 1, 1, ?1, ?2
+            )
+            "#,
+            params![TEAM_COMPOSITION_AUDIT_PROFILE, now],
+        )
+        .map_err(|error| {
+            format!("Could not seed the team-composition audit profile version: {error}")
+        })?;
 
     for (id, provider, auth) in [
         ("codex", "Codex", "ChatGPT account"),
@@ -1894,6 +1925,19 @@ fn validate_create_input(input: &CreateExperimentInput) -> Result<(), String> {
                     .to_string(),
             );
         }
+    }
+    if input.profile_version_id == "team-composition-audit-v1"
+        && (input.protocol_kind != "standard"
+            || input.execution_engine != "Codex"
+            || input.evaluation_mode != "detailed"
+            || input.repetitions != 1
+            || input.selected_judge_ids.as_slice() != ["codex_team_auditor"]
+            || input.selected_dimension_ids.as_slice() != ["team_composition_audit"])
+    {
+        return Err(
+            "Team Composition Audit requires Codex, the locked audit profile, one auditor, Detailed mode, and one pass per queued document. Codex performs the independent replication and adjudication inside that task."
+                .to_string(),
+        );
     }
     if !matches!(
         input.source_type.as_str(),
@@ -2545,6 +2589,50 @@ mod tests {
             validate_create_input(&input),
             Err("Concurrency must be between 1 and 20.".to_string())
         );
+    }
+
+    #[test]
+    fn team_composition_profile_plans_one_locked_codex_audit_per_document() {
+        let directory = temporary_database_directory();
+        fs::create_dir_all(&directory).expect("temporary database directory should exist");
+        let pdf_path = directory.join("team-deck.pdf");
+        crate::documents::write_test_pdf(&pdf_path, "Team page");
+        let state = initialize_database(&directory).expect("database should initialize");
+        let snapshot = state.snapshot().expect("profiles should load");
+        assert!(snapshot.profiles.iter().any(|profile| {
+            profile.profile_id == "team-composition-audit"
+                && profile.profile_version_id == "team-composition-audit-v1"
+                && profile.is_system
+        }));
+
+        let mut input = input_for(&pdf_path);
+        input.name = "Codex team audit".to_string();
+        input.profile_version_id = "team-composition-audit-v1".to_string();
+        input.execution_engine = "Codex".to_string();
+        input.selected_dimension_ids = vec!["team_composition_audit".to_string()];
+        input.selected_judge_ids = vec!["codex_team_auditor".to_string()];
+        input.evaluation_mode = "detailed".to_string();
+        input.repetitions = 1;
+        input.protocol_kind = "standard".to_string();
+        input.concurrency = 4;
+
+        let experiment_id = state
+            .create_experiment(&input)
+            .expect("team audit should be created");
+        let detail = state
+            .experiment_detail(&experiment_id)
+            .expect("team audit should load");
+        assert_eq!(detail.profile.profile_id, "team-composition-audit");
+        assert_eq!(detail.tasks.len(), 1);
+        assert_eq!(detail.tasks[0].judge_id, "codex_team_auditor");
+        assert_eq!(
+            detail.tasks[0].dimension_ids.as_slice(),
+            ["team_composition_audit"]
+        );
+
+        input.execution_engine = "Claude".to_string();
+        assert!(validate_create_input(&input).is_err());
+        let _ = fs::remove_dir_all(directory);
     }
 
     #[test]

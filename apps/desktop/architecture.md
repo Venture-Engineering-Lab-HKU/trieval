@@ -221,6 +221,31 @@ validation_status
 
 Fields not requested by the user may be omitted.
 
+### TeamCompositionAuditResult
+
+The locked Team Composition Audit uses the shared task queue but replaces the scoring result with
+an evidence contract:
+
+```text
+document_id
+source_pages_reviewed
+all_pages_reviewed
+team_page_status + team_page_numbers[]
+advisor_page_status + advisor_page_numbers[]
+nullable reconciled counts
+team_members[]
+advisors[]
+confidence
+requires_human_review + review_reasons[]
+verification
+```
+
+Each person record contains the name and title exactly as printed, category, founding-team basis,
+explicit startup C-suite title or `null`, female-presentation code and basis, source page, evidence,
+and classification reason. The validator rejects a numeric zero for an absent or uncertain team,
+count/array mismatches, uncited people, duplicate names, unsupported C-suite titles, and advisor
+promotion into startup team fields.
+
 ## Profile compilation
 
 The profile compiler converts the selected profile into a self-contained evaluation package.
@@ -307,6 +332,13 @@ The application must not:
 - provide arbitrary shell execution.
 
 Codex document representation is recorded as rendered pages plus extracted text.
+
+For the locked Team Composition Audit, the adapter starts two independent ephemeral threads and
+sends the complete ordered rendered-page set to both. It compares only core structured fields;
+wording differences in evidence prose do not trigger adjudication. Any structured disagreement
+starts a third independent thread with the source pages and both candidate objects. The adjudicated
+result is always marked `requires_human_review`, and metadata retains all pass results, thread IDs,
+turn IDs, duration, usage, page count, and model. No prior OCR/team guess is included in any prompt.
 
 The first verified execution slice records `extracted-text`. Until a page renderer is added, the
 Visual Deck Quality dimension is excluded in the UI and scanned PDFs fail with a direct recovery

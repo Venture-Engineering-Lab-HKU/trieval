@@ -1,0 +1,663 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "A5/A8 team composition: two invalidations and the Codex replacement",
+    "description": "Authoritative withdrawal of both non-LLM composition outputs and implementation status of the evidence-first Codex replacement.",
+    "generatedAt": "2026-08-11T15:00:05.812Z",
+    "sources": [
+      {
+        "id": "ocr",
+        "label": "Thai+English OCR QA",
+        "path": "data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json')",
+          "description": "Corpus and page-level extraction completeness.",
+          "tables_used": [
+            "data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json"
+          ],
+          "filters": [],
+          "metric_definitions": [
+            "PDF/page counts describe document processing, not semantic team accuracy."
+          ]
+        }
+      },
+      {
+        "id": "invalidation",
+        "label": "Invalidated composition summary",
+        "path": "data/processed/a5-a8/team-page-coding-2026-08/summary.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/summary.json')",
+          "description": "Withdrawal decision and the reviewer-reported semantic spot check.",
+          "tables_used": [
+            "data/processed/a5-a8/team-page-coding-2026-08/summary.json"
+          ],
+          "filters": [],
+          "metric_definitions": [
+            "Invalidated values are audit history only and must not be cited as results."
+          ]
+        }
+      },
+      {
+        "id": "validation",
+        "label": "Semantic validation decision",
+        "path": "data/processed/a5-a8/team-page-coding-2026-08/validation.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/validation.json')",
+          "description": "Structural checks, failed semantic checks, root cause, and required remediation.",
+          "tables_used": [
+            "data/processed/a5-a8/team-page-coding-2026-08/validation.json"
+          ],
+          "filters": [],
+          "metric_definitions": [
+            "A passed structural check does not imply semantic accuracy."
+          ]
+        }
+      },
+      {
+        "id": "vision",
+        "label": "Invalidated visual candidate summary",
+        "path": "data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json')",
+          "description": "Coverage and parser-disposition statistics for the rejected local rendered-page candidate.",
+          "tables_used": [
+            "data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json"
+          ],
+          "filters": [],
+          "metric_definitions": [
+            "High/medium confidence were workflow labels, not validated accuracy.",
+            "Every candidate composition field is withdrawn.",
+            "A disposition chart is intentionally omitted because visualizing invalid labels as analytical evidence would be misleading."
+          ]
+        }
+      },
+      {
+        "id": "codex",
+        "label": "Codex Team Composition Audit implementation",
+        "path": "apps/desktop/src-tauri/src/codex.rs",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM (VALUES ('Required independent passes', 2), ('Maximum conditional adjudication', 1), ('Prior machine guesses supplied', 0)) AS controls(control, turns)",
+          "description": "Materialize the three locked per-deck workflow counts implemented in the Codex adapter.",
+          "tables_used": [],
+          "filters": [
+            "Team Composition Audit tasks only."
+          ],
+          "metric_definitions": [
+            "Required independent passes: two fresh Codex threads per deck.",
+            "Conditional adjudication: one additional fresh thread when core structured fields differ.",
+            "Prior machine guesses supplied: zero; rejected OCR and visual-parser outputs are excluded from prompts."
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "layout": "full",
+        "body": "# A5/A8 team composition: two invalidations and the Codex replacement"
+      },
+      {
+        "id": "decision",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "validation",
+        "body": "## Do not use either non-LLM composition output\n\nThe text-only result failed semantic review and is **invalidated**. The reviewer found the founding-team count wrong in all three decks checked (0/3 exact), including false zeros and a deck where advisors were detected while founders were missed. The subsequent rendered-page Apple Vision/layout candidate was also rejected by the reviewer as still unreliable without LLM interpretation. All team-page, founder, advisor, C-suite, female-presentation, and aggregate composition values from both runs are withdrawn."
+      },
+      {
+        "id": "headline",
+        "type": "metric-strip",
+        "layout": "full",
+        "cardIds": [
+          "source-pdfs",
+          "target-decks",
+          "rendered-pages",
+          "high-candidates",
+          "abstentions",
+          "zeros"
+        ]
+      },
+      {
+        "id": "retained",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "ocr",
+        "body": "## What remains valid\n\nThe source and OCR layer remains intact: **340/340 PDFs** and **6,834/6,834 pages** reconciled with zero OCR failures. This proves coverage and text recovery only; it does not establish team composition."
+      },
+      {
+        "id": "vision-invalidated",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "vision",
+        "body": "## The rendered-page candidate is also invalidated\n\nThe local replacement inspected **1,847 pages** and avoided numeric zero for missing evidence, but those controls did not establish semantic accuracy. Its 129 high, 70 medium, and 114 abstained labels are parser dispositions only and must not be interpreted as composition data."
+      },
+      {
+        "id": "codex-replacement",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "codex",
+        "body": "## The active replacement uses independent Codex evidence passes\n\nTrieval Desktop’s locked Team Composition Audit runs **two required fresh LLM reviews** of every rendered page, allows **one conditional fresh-thread adjudication** on structured disagreement, and supplies **zero prior non-LLM guesses**. The result must reconcile named people and printed titles to page evidence, preserve uncertain absence as null, and keep advisors outside startup team and C-suite counts. This is an implemented control design; a provider-backed private-corpus run is still pending."
+      },
+      {
+        "id": "codex-controls-chart",
+        "type": "chart",
+        "layout": "full",
+        "chartId": "codex-control-counts"
+      },
+      {
+        "id": "root-cause",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "validation",
+        "body": "## Root cause and corrective controls\n\n- Flattened OCR destroyed card-level relationships among photos, names, titles, and section headings.\n- Nearby role tokens were misread as people, and advisor-page context did not control classification.\n- Missing evidence was converted to zero instead of an abstention.\n- Structural QA passed even though no semantic accuracy check had passed.\n- The local visual/layout replacement remained a non-LLM heuristic and did not earn reviewer trust.\n\nThe Codex workflow receives complete ordered pages, independently replicates the extraction, adjudicates structured disagreement, rejects unreconciled counts, and exposes every named person, printed title, page, and classification reason."
+      },
+      {
+        "id": "checks-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Validation record\n\nStructural completeness is retained, while the failed semantic checks remain explicit."
+      },
+      {
+        "id": "checks",
+        "type": "table",
+        "layout": "full",
+        "tableId": "checks"
+      },
+      {
+        "id": "outputs-heading",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Active deliverables\n\nUse the Team Composition Audit option in Trieval Desktop for the provider-backed rerun. The desktop result page and exports show all evidence and isolate only uncertain or adjudicated cases. The historical manual-review HTML and non-LLM candidates remain audit artifacts."
+      },
+      {
+        "id": "outputs",
+        "type": "table",
+        "layout": "full",
+        "tableId": "outputs"
+      }
+    ],
+    "cards": [
+      {
+        "id": "source-pdfs",
+        "dataset": "headline",
+        "description": "Corpus files processed locally.",
+        "sourceId": "ocr",
+        "metrics": [
+          {
+            "label": "Source PDFs",
+            "field": "source_pdfs",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "target-decks",
+        "dataset": "headline",
+        "description": "A5/A8 composition frame.",
+        "sourceId": "invalidation",
+        "metrics": [
+          {
+            "label": "Target decks",
+            "field": "target_decks",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "rendered-pages",
+        "dataset": "headline",
+        "description": "Local visual candidate pages.",
+        "sourceId": "vision",
+        "metrics": [
+          {
+            "label": "Rendered pages inspected",
+            "field": "rendered_pages",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "high-candidates",
+        "dataset": "headline",
+        "description": "Parser dispositions only; withdrawn.",
+        "sourceId": "vision",
+        "metrics": [
+          {
+            "label": "Invalidated high labels",
+            "field": "high_confidence_candidates",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "abstentions",
+        "dataset": "headline",
+        "description": "Parser dispositions only; withdrawn.",
+        "sourceId": "vision",
+        "metrics": [
+          {
+            "label": "Invalidated abstentions",
+            "field": "abstained_candidates",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "zeros",
+        "dataset": "headline",
+        "description": "Zero is never used for missing evidence.",
+        "sourceId": "vision",
+        "metrics": [
+          {
+            "label": "Zero counts emitted",
+            "field": "emitted_zero_counts",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "codex-control-counts",
+        "title": "Codex audit control counts",
+        "subtitle": "Per deck: 2 required fresh threads, up to 1 adjudication thread, and 0 prior machine guesses",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "How many Codex turns or prior machine guesses are allowed by the locked per-deck workflow?",
+        "rationale": "A single-series bar chart makes the independent replication and no-prior-guess boundary immediately auditable.",
+        "comparisonContext": {
+          "denominator": "One audited pitch deck",
+          "grain": "Protocol control",
+          "unit": "Count"
+        },
+        "type": "bar",
+        "dataset": "codex_controls",
+        "sourceId": "codex",
+        "encodings": {
+          "x": {
+            "field": "control",
+            "type": "ordinal",
+            "label": "Protocol control"
+          },
+          "y": {
+            "field": "turns",
+            "type": "quantitative",
+            "format": "number",
+            "label": "Count"
+          },
+          "tooltip": [
+            {
+              "field": "control",
+              "type": "ordinal",
+              "label": "Protocol control"
+            },
+            {
+              "field": "turns",
+              "type": "quantitative",
+              "label": "Count"
+            }
+          ]
+        },
+        "xAxisTitle": "Protocol control",
+        "yAxisTitle": "Count",
+        "valueFormat": "number",
+        "layout": "full",
+        "maxRows": 3,
+        "palette": {
+          "kind": "single",
+          "name": "blue"
+        },
+        "settings": {
+          "showValues": true,
+          "sort": "none"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "checks",
+        "title": "Structural and semantic checks",
+        "dataset": "checks",
+        "sourceId": "validation",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "check",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "check",
+            "label": "Check",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "Status",
+            "type": "text"
+          },
+          {
+            "field": "severity",
+            "label": "Severity",
+            "type": "text"
+          },
+          {
+            "field": "details",
+            "label": "Details",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "outputs",
+        "title": "Current deliverables",
+        "dataset": "outputs",
+        "sourceId": "validation",
+        "layout": "full",
+        "density": "dense",
+        "defaultSort": {
+          "field": "deliverable",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "deliverable",
+            "label": "Deliverable",
+            "type": "text"
+          },
+          {
+            "field": "path",
+            "label": "Path",
+            "type": "text"
+          },
+          {
+            "field": "state",
+            "label": "State",
+            "type": "text"
+          },
+          {
+            "field": "purpose",
+            "label": "Purpose",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-11T15:00:05.812Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "source_pdfs": 340,
+          "target_decks": 313,
+          "rendered_pages": 1847,
+          "high_confidence_candidates": 129,
+          "abstained_candidates": 114,
+          "emitted_zero_counts": 0
+        }
+      ],
+      "disposition": [
+        {
+          "disposition": "High-confidence candidate",
+          "decks": 129
+        },
+        {
+          "disposition": "Medium-confidence candidate",
+          "decks": 70
+        },
+        {
+          "disposition": "Abstained",
+          "decks": 114
+        }
+      ],
+      "codex_controls": [
+        {
+          "control": "Required independent passes",
+          "turns": 2
+        },
+        {
+          "control": "Maximum conditional adjudication",
+          "turns": 1
+        },
+        {
+          "control": "Prior machine guesses supplied",
+          "turns": 0
+        }
+      ],
+      "checks": [
+        {
+          "check": "OCR source completeness",
+          "status": "passed",
+          "severity": "",
+          "details": "340/340 PDFs; 0 failed"
+        },
+        {
+          "check": "OCR page reconciliation",
+          "status": "passed",
+          "severity": "",
+          "details": "6834/6834 pages"
+        },
+        {
+          "check": "Target source frame",
+          "status": "passed",
+          "severity": "",
+          "details": "313 decks; A5 156; A8 157; errors 0"
+        },
+        {
+          "check": "Target checksums unique",
+          "status": "passed",
+          "severity": "",
+          "details": "313/313 unique SHA-256 values"
+        },
+        {
+          "check": "Old semantic output quarantined",
+          "status": "passed",
+          "severity": "critical",
+          "details": "validity_status=invalidated"
+        },
+        {
+          "check": "Failed reviewer spot check recorded",
+          "status": "passed",
+          "severity": "critical",
+          "details": "0/3 founding-team counts exact in the reviewer-reported spot check"
+        },
+        {
+          "check": "Visual candidate coverage",
+          "status": "passed",
+          "severity": "",
+          "details": "313/313 decks; 1847 rendered pages"
+        },
+        {
+          "check": "Zero-as-absence safety",
+          "status": "passed",
+          "severity": "critical",
+          "details": "0 zero founding counts; uncertainty is null"
+        },
+        {
+          "check": "Female inference disabled",
+          "status": "passed",
+          "severity": "",
+          "details": "0 machine-coded female fields; manual visual review required"
+        },
+        {
+          "check": "Review confirmation-bias controls",
+          "status": "passed",
+          "severity": "critical",
+          "details": "Old output withdrawn; blank human fields; no machine-approval action"
+        },
+        {
+          "check": "Manual review package",
+          "status": "passed",
+          "severity": "",
+          "details": "313 PDFs; 1847 rendered evidence pages"
+        },
+        {
+          "check": "Rendered-page semantic candidate",
+          "status": "failed",
+          "severity": "critical",
+          "details": "Reviewer rejected the non-LLM visual/layout interpretation as still unreliable; candidate withdrawn before publication"
+        }
+      ],
+      "outputs": [
+        {
+          "deliverable": "Codex Team Composition Audit",
+          "path": "apps/desktop/src-tauri/src/codex.rs",
+          "state": "implemented; provider run pending",
+          "purpose": "Two independent full-page LLM passes, disagreement adjudication, strict evidence validation, and pass-level provenance."
+        },
+        {
+          "deliverable": "Manual visual review",
+          "path": "data/interim/a5-a8/team-page-coding-2026-08/manual-review.html",
+          "state": "audit artifact only",
+          "purpose": "Retained rendered evidence and blank human fields; no longer the active extraction path."
+        },
+        {
+          "deliverable": "Invalidation notice",
+          "path": "data/processed/a5-a8/team-page-coding-2026-08/INVALIDATED.md",
+          "state": "authoritative",
+          "purpose": "Prevents use of either withdrawn non-LLM output."
+        },
+        {
+          "deliverable": "Visual deck candidates",
+          "path": "data/interim/a5-a8/team-page-coding-2026-08/team_page_codes_vision_candidate.csv",
+          "state": "invalidated; private",
+          "purpose": "Retained for audit provenance only; not data."
+        },
+        {
+          "deliverable": "Visual person candidates",
+          "path": "data/interim/a5-a8/team-page-coding-2026-08/team_people_vision_candidate.csv",
+          "state": "invalidated; private",
+          "purpose": "Retained for audit provenance only; not data."
+        },
+        {
+          "deliverable": "Comparison command",
+          "path": "research/studies/a5-a8/pipelines/team-page-coding/compare-human-machine.mjs",
+          "state": "retired for candidate",
+          "purpose": "Historical gate utility for the invalidated local visual candidate."
+        },
+        {
+          "deliverable": "Bilingual page OCR",
+          "path": "data/interim/a5-a8/slide-text-ocr-2026-08/slide_text_long.csv",
+          "state": "valid; private",
+          "purpose": "Separate native and Thai+English OCR text for 6,834 pages."
+        }
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [
+    {
+      "id": "ocr",
+      "label": "Thai+English OCR QA",
+      "path": "data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json')",
+        "description": "Corpus and page-level extraction completeness.",
+        "tables_used": [
+          "data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json"
+        ],
+        "filters": [],
+        "metric_definitions": [
+          "PDF/page counts describe document processing, not semantic team accuracy."
+        ]
+      }
+    },
+    {
+      "id": "invalidation",
+      "label": "Invalidated composition summary",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/summary.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/summary.json')",
+        "description": "Withdrawal decision and the reviewer-reported semantic spot check.",
+        "tables_used": [
+          "data/processed/a5-a8/team-page-coding-2026-08/summary.json"
+        ],
+        "filters": [],
+        "metric_definitions": [
+          "Invalidated values are audit history only and must not be cited as results."
+        ]
+      }
+    },
+    {
+      "id": "validation",
+      "label": "Semantic validation decision",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/validation.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/validation.json')",
+        "description": "Structural checks, failed semantic checks, root cause, and required remediation.",
+        "tables_used": [
+          "data/processed/a5-a8/team-page-coding-2026-08/validation.json"
+        ],
+        "filters": [],
+        "metric_definitions": [
+          "A passed structural check does not imply semantic accuracy."
+        ]
+      }
+    },
+    {
+      "id": "vision",
+      "label": "Invalidated visual candidate summary",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json')",
+        "description": "Coverage and parser-disposition statistics for the rejected local rendered-page candidate.",
+        "tables_used": [
+          "data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json"
+        ],
+        "filters": [],
+        "metric_definitions": [
+          "High/medium confidence were workflow labels, not validated accuracy.",
+          "Every candidate composition field is withdrawn.",
+          "A disposition chart is intentionally omitted because visualizing invalid labels as analytical evidence would be misleading."
+        ]
+      }
+    },
+    {
+      "id": "codex",
+      "label": "Codex Team Composition Audit implementation",
+      "path": "apps/desktop/src-tauri/src/codex.rs",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM (VALUES ('Required independent passes', 2), ('Maximum conditional adjudication', 1), ('Prior machine guesses supplied', 0)) AS controls(control, turns)",
+        "description": "Materialize the three locked per-deck workflow counts implemented in the Codex adapter.",
+        "tables_used": [],
+        "filters": [
+          "Team Composition Audit tasks only."
+        ],
+        "metric_definitions": [
+          "Required independent passes: two fresh Codex threads per deck.",
+          "Conditional adjudication: one additional fresh thread when core structured fields differ.",
+          "Prior machine guesses supplied: zero; rejected OCR and visual-parser outputs are excluded from prompts."
+        ]
+      }
+    }
+  ]
+}

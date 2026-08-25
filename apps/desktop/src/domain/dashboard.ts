@@ -9,7 +9,7 @@ export type ExperimentStatus =
 
 export type LocalDocumentSource = "local-files" | "folder" | "drive";
 export type EvaluationMode = "efficient" | "detailed";
-export type ExperimentProtocol = "standard" | "blind-a5-a8";
+export type ExperimentProtocol = "standard" | "blind-a5-a8" | "team-composition";
 export type ExportFormat = "xlsx" | "csv" | "json" | "pdf";
 export type OutputField = string;
 
@@ -340,9 +340,10 @@ export type EvaluationTaskDetail = {
   errorMessage: string | null;
   result: {
     document_id: string;
-    judge_id: string;
-    repetition: number;
-    dimension_results: Array<{
+    document_name?: string;
+    judge_id?: string;
+    repetition?: number;
+    dimension_results?: Array<{
       dimension_id: string;
       score: number;
       subcriterion_results?: Array<{
@@ -354,7 +355,7 @@ export type EvaluationTaskDetail = {
       recommendations?: string;
       [field: string]: unknown;
     }>;
-    overall_score: number;
+    overall_score?: number;
     pair_id?: string;
     guessed_a8_deck_slot?: "X" | "Y";
     guessed_a5_deck_slot?: "X" | "Y";
@@ -363,6 +364,30 @@ export type EvaluationTaskDetail = {
     rationale?: string;
     evidence_x?: string;
     evidence_y?: string;
+    audit_protocol_version?: string;
+    source_pages_reviewed?: number;
+    all_pages_reviewed?: boolean;
+    team_page_status?: "present" | "absent" | "uncertain";
+    team_page_numbers?: number[];
+    advisor_page_status?: "present" | "absent" | "uncertain";
+    advisor_page_numbers?: number[];
+    total_team_member_count?: number | null;
+    founding_team_count?: number | null;
+    c_suite_count?: number | null;
+    advisor_count?: number | null;
+    female_presenting_team_member_count?: number | null;
+    team_members?: TeamAuditPerson[];
+    advisors?: TeamAuditPerson[];
+    confidence?: "high" | "medium" | "low";
+    requires_human_review?: boolean;
+    review_reasons?: string[];
+    notes?: string;
+    verification?: {
+      agreement: "independent-exact-match" | "adjudicated-disagreement";
+      independentPasses: number;
+      adjudicationPasses: number;
+      coreFieldsMatchedBeforeAdjudication: boolean;
+    };
     [field: string]: unknown;
   } | null;
   engineMetadata: Record<string, unknown> | null;
@@ -370,6 +395,20 @@ export type EvaluationTaskDetail = {
   phase: 1 | 2;
   pairId: string | null;
   blindSlot: "X" | "Y" | null;
+};
+
+export type TeamAuditPerson = {
+  name_as_printed: string;
+  title_as_printed: string;
+  category: "founder" | "co-founder" | "executive" | "team-member" | "advisor" | "unclear";
+  founding_team_member: boolean;
+  membership_basis: string;
+  c_suite_title: string | null;
+  female_presentation: "yes" | "no" | "unclear";
+  female_presentation_basis: string;
+  page_number: number;
+  evidence: string;
+  classification_reason: string;
 };
 
 export type ExportSummary = {

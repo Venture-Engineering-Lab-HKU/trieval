@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-08-11T08:30:00.000Z",
+  "validity_status": "invalidated",
+  "method": "local_bilingual_ocr_title_heuristic_v1",
+  "privacy": "No deck or derived deck content was sent to an external provider in this run.",
+  "source_frame": {
+    "target_decks": 313,
+    "target_teams": 157,
+    "a5_decks": 156,
+    "a8_decks": 157,
+    "ready": 313,
+    "errors": 0
+  },
+  "valid_components": [
+    "source inventory",
+    "SHA-256 source reconciliation",
+    "PDF/page counts",
+    "native text extraction",
+    "Thai+English OCR corpus"
+  ],
+  "withdrawn_components": [
+    "team-page presence",
+    "founding-team count",
+    "founding-team people and titles",
+    "advisor count and titles",
+    "C-suite people and titles",
+    "female count and titles",
+    "all aggregate composition totals"
+  ],
+  "semantic_spot_check": {
+    "source": "reviewer report on 2026-08-11",
+    "decks_checked": 3,
+    "founding_count_exact": 0,
+    "founding_count_exact_rate": 0,
+    "observed_failure_modes": [
+      "false zero team/count outputs",
+      "founding team missed while advisors were detected",
+      "advisor and operating-team semantics conflated"
+    ]
+  },
+  "invalidated_machine_output_retained_for_audit_only": {
+    "attempted": 313,
+    "successful_processing": 313,
+    "reported_team_page_present": 278,
+    "reported_team_page_absent": 35,
+    "reported_founding_people": 619,
+    "reported_advisors": 64,
+    "reported_c_suite_people": 330,
+    "warning": "These values are withdrawn and must not be cited or interpreted as data. A reported zero is not evidence of absence."
+  },
+  "replacement_gate": {
+    "status": "non_llm_candidates_invalidated; codex_run_pending",
+    "founding_count_exact_agreement_required": 0.85,
+    "rule": "No replacement aggregate may be published until the evidence-first Codex output is evaluated against a semantic reference set. Uncertain outputs must be null, never zero.",
+    "active_protocol": "team-composition-codex-v1",
+    "active_implementation": "apps/desktop/src-tauri/src/codex.rs"
+  }
+}

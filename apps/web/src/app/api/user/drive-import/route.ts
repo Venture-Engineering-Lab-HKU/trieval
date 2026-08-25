@@ -4,6 +4,7 @@ import {
   googleDriveDownloadUrl,
   isGoogleDriveLink,
   parseGoogleDriveResource,
+  parseGoogleDriveFolderId,
   type GoogleDriveResource,
 } from '@/lib/google-drive'
 
@@ -206,7 +207,11 @@ export async function POST(request: NextRequest) {
     const resource = parseGoogleDriveResource(sourceUrl)
     if (!resource) {
       return NextResponse.json(
-        { error: 'Use a link to one Drive file, Google Slides deck, or Google Doc. Folder links are not supported.' },
+        {
+          error: parseGoogleDriveFolderId(sourceUrl)
+            ? 'Choose PDFs from this folder in the Drive browser before importing.'
+            : 'Use a link to one Drive file, Google Slides deck, Google Doc, or shared folder.',
+        },
         { status: 400 }
       )
     }

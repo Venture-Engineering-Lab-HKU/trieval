@@ -102,6 +102,32 @@ The experiment runner now uses the engine selected by the user instead of forcin
 - a real synthetic PDF → GPT-5.6 Terra medium → SQLite → XLSX/CSV/JSON/PDF integration check
   passed with the current provider-owned ChatGPT sign-in.
 
+### Implementation checkpoint — 2026-08-11 (Codex Team Composition Audit)
+
+A locked, non-scoring team-composition workflow replaces both rejected non-LLM parsers:
+
+- **Team Composition Audit** is a first-class experiment option backed by a read-only system
+  profile and Codex only;
+- one queued task per PDF runs two independent fresh app-server threads over all ordered rendered
+  pages plus extracted text;
+- a third fresh thread adjudicates whenever core structured findings differ, and the final record
+  remains flagged for human review;
+- strict validation requires named people, printed titles, page numbers, evidence, and counts that
+  reconcile to the person arrays;
+- absent or uncertain team evidence uses `null`, never numeric zero;
+- advisor-only people cannot be promoted into the startup founding team or startup C-suite, even
+  when their biographies include external CEO or CTO titles;
+- female presentation is stored with an explicit visual/textual basis as an observational deck
+  code, not as gender identity;
+- the result screen exposes every person and page citation, while Excel adds separate deck-summary
+  and person-evidence sheets; CSV, JSON, and PDF use the same evidence contract;
+- raw independent/adjudication results and thread metadata are checkpointed in SQLite for audit.
+
+The local test checkpoint passed all 53 runnable Rust tests; 18 live-provider/private-data tests
+remained intentionally ignored. This establishes the software controls, not extraction accuracy on
+the private pitch-deck corpus. No aggregate composition result is valid until a real Codex run is
+completed and review flags are resolved.
+
 ## Problem statement
 
 Dr. Li needs to run evaluation experiments herself without:

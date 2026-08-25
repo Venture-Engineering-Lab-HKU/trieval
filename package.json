@@ -20,6 +20,13 @@
     "research:publish:dry-run": "node tooling/publish-research-catalog.mjs --dry-run",
     "research:model-reliability": "pnpm --dir apps/web run trieval:analyze-full",
     "research:a5-a8:plan": "pnpm --dir apps/web run cohort:a5-a8",
+    "research:a5-a8:team-pages": "node research/studies/a5-a8/pipelines/team-page-coding/run-team-page-coding-local.mjs",
+    "research:a5-a8:team-vision": "node research/studies/a5-a8/pipelines/team-page-coding/run-team-page-vision-local.mjs",
+    "research:a5-a8:slide-ocr": "node research/studies/a5-a8/pipelines/slide-text-ocr/run-slide-text-ocr.mjs",
+    "research:a5-a8:team-review": "node research/studies/a5-a8/pipelines/team-page-coding/build-manual-review.mjs",
+    "research:a5-a8:team-validate": "node research/studies/a5-a8/pipelines/team-page-coding/validate-team-data.mjs",
+    "research:a5-a8:team-compare": "node research/studies/a5-a8/pipelines/team-page-coding/compare-human-machine.mjs",
+    "research:a5-a8:team-report": "node research/studies/a5-a8/reports/team-page-coding-2026-08/build-report.mjs",
     "research:architecture": "pnpm --dir apps/web run validate:evaluation-architecture"
   },
   "devDependencies": {

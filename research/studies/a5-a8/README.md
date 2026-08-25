@@ -3,7 +3,8 @@
 This study contains the earliest Trieval research: corpus extraction and source
 audits, paired-deck codebooks, manual and multi-model comparisons, deterministic
 scoring proxies, live judge/prompt calibration tests, direct-PDF pipeline tests,
-and the later 39-team cohort evaluation and audits.
+the later 39-team cohort evaluation and audits, and the August local team-page
+preprocessing and Thai/English OCR re-extraction.
 
 ## What was recovered
 
@@ -27,9 +28,22 @@ and the later 39-team cohort evaluation and audits.
 - The Davoy two-PDF/three-judge cohort pilot.
 - The 39-team/78-PDF batch, its independent quality audit, the unfinished
   isolated rerun, and the later provenance reconciliation.
+- The complete 340-PDF / 6,834-page local Thai+English OCR reprocessing, two
+  invalidated non-LLM composition passes, and the evidence-first Codex Team
+  Composition Audit implemented in Trieval Desktop.
 
 Every activity is listed separately in
 [`../../EXPERIMENT_REGISTER.md`](../../EXPERIMENT_REGISTER.md).
+
+## August team-data reprocessing
+
+The August intake is summarized in
+[`evidence/august-2026-team-data-intake/README.md`](evidence/august-2026-team-data-intake/README.md).
+It separates the completed slide-text/OCR data-quality run from both invalidated
+non-LLM composition outputs and the implemented, provider-run-pending Codex
+replacement. The
+execution result is in
+[`evidence/august-2026-team-data-intake/execution-summary.md`](evidence/august-2026-team-data-intake/execution-summary.md).
 
 ## Layout
 
@@ -38,6 +52,8 @@ pipelines/
   legacy-calibration/  June scoring, calibration, provider, and PDF experiments
   cohort-evaluation/   cohort planning, execution, isolated rerun, and audits
   dataset-and-review/  source-dataset construction and blind-review preparation
+  slide-text-ocr/      local bilingual page extraction and QA
+  team-page-coding/    two invalidated non-LLM passes retained for provenance
 evidence/
   legacy-calibration/  reviewed summaries and aggregate outputs
   cohort-evaluation/   plans, audits, validation summaries, and pilot evidence
@@ -45,6 +61,7 @@ reports/
   legacy-pitch-workspace/ complete surviving June report tree
   manual-llm-pilot/       500-record pilot inputs, outputs, summaries, and memo
   web-cohort/              cohort run plans, results, and audits
+  team-page-coding-2026-08/ technical report builder
 ```
 
 The structured source and processed analysis trees are retained under

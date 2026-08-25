@@ -462,7 +462,7 @@ const artifactFiles = (
   ].map((directory) => countFiles(path.join(ROOT, directory))))
 ).reduce((total, count) => total + count, 0)
 const summary = {
-  generated_at: '2026-08-05T00:00:00.000Z',
+  generated_at: '2026-08-11T00:00:00.000Z',
   total_activities: records.length,
   completed_activities: records.filter((record) => ['complete', 'complete_with_caveats'].includes(record.status)).length,
   unresolved_activities: records.filter((record) => ['planned', 'partial', 'blocked'].includes(record.status)).length,

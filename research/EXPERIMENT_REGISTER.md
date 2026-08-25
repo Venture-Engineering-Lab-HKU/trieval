@@ -1,6 +1,6 @@
 # Trieval experiment register
 
-This is the canonical chronological inventory of the **102 recovered research activities** found across the former VC Deck, pitch-deck workspace, and Trieval desktop workspaces. It intentionally includes failed and partial work; status is part of the evidence.
+This is the canonical chronological inventory of the **109 recovered research activities** found across the former VC Deck, pitch-deck workspace, and Trieval desktop workspaces. It intentionally includes failed and partial work; status is part of the evidence.
 
 Generated from [research/catalog/experiments.json](catalog/experiments.json). Rebuild with `pnpm research:build-catalog` and validate with `pnpm research:validate`.
 
@@ -13,13 +13,13 @@ Generated from [research/catalog/experiments.json](catalog/experiments.json). Re
 - `blocked`: the planned empirical run did not produce a usable result.
 - `invalidated`: outputs exist, but a later quality audit found that they must not be used as valid findings.
 
-Counts: `blocked` 3 · `complete` 5 · `complete_with_caveats` 81 · `invalidated` 1 · `partial` 11 · `planned` 1
+Counts: `blocked` 3 · `complete` 5 · `complete_with_caveats` 84 · `invalidated` 3 · `partial` 11 · `planned` 3
 
 The activity type also matters. Deterministic proxies, smoke tests, compatibility checks, audits, and derived analyses are not presented as equivalent to live scoring experiments.
 
 ## Dataset construction and foundational studies
 
-31 recovered activities.
+33 recovered activities.
 
 ### DATA-001 — 744-file PDF text-extraction audit
 
@@ -517,9 +517,41 @@ The activity type also matters. Deterministic proxies, smoke tests, compatibilit
 - Pipeline: [research/studies/a5-a8/pipelines/dataset-and-review/build-blind-review-sample.mjs](studies/a5-a8/pipelines/dataset-and-review/build-blind-review-sample.mjs)
 - Evidence: [data/processed/a5-a8/working-analysis/blind-review-sample/build-summary.json](../data/processed/a5-a8/working-analysis/blind-review-sample/build-summary.json)
 
+### PLAN-003 — Thai/English slide-text OCR re-extraction
+
+- Date: 2026-08-09
+- Study: `a5-a8`
+- Type: `planned_protocol`
+- Status: `planned`
+- Question: Can the 340-deck corpus be re-exported as an auditable slide-level table that separates native and OCR text and recovers Thai image-borne content?
+- Design: Planned extraction of every source page with preserved native text, separate Thai/English OCR, page-level method and character counts, OCR confidence, canonical roster keys, exact source filenames and checksums, blank-page rows, and explicit duplicate-version provenance.
+- Provider/model: Deterministic PDF text extraction plus Thai/English OCR; no LLM required
+- Sample: Planned 340 PDFs and approximately 6,834 slide rows
+- Planned/completed: 6834/0
+- Result: No compliant re-run is recorded. The existing 340-file English-only snapshot remains useful provenance but merges native and OCR text and lacks the required page-level confidence and long-table fields.
+- Limitation: The referenced prior workbook and machine-coded comparison file are absent; expected page count must be reconciled against selected-version provenance before final delivery.
+- Pipeline: [research/protocols/a5-a8-slide-text-ocr-rerun.md](protocols/a5-a8-slide-text-ocr-rerun.md)
+- Evidence: [research/studies/a5-a8/evidence/august-2026-team-data-intake/README.md](studies/a5-a8/evidence/august-2026-team-data-intake/README.md)
+
+### DATA-016 — Complete Thai/English slide-level OCR reprocessing
+
+- Date: 2026-08-11
+- Study: `a5-a8`
+- Type: `data_quality_audit`
+- Status: `complete_with_caveats`
+- Question: Can every source slide be re-extracted locally with separate native and Thai/English OCR text, page confidence, and version provenance?
+- Design: All 340 raw-manifest PDFs were checksum-verified, rendered page by page at 1,600 px, processed with local Tesseract tha+eng, cached per PDF, and aggregated without merging native and OCR text.
+- Provider/model: Tesseract 5.5.2 with tessdata_fast Thai plus system English; no LLM
+- Sample: 340 source PDF rows; 338 unique contents; 6,834 pages
+- Planned/completed: 6834/6834
+- Result: 340/340 PDFs and 6,834/6,834 pages completed with zero failures; 5,295 pages contained Thai OCR, 398 pages were recovered by OCR alone, 858 native-sparse pages gained substantive OCR, and mean valid-word confidence was 81.0.
+- Limitation: OCR remains imperfect on low-resolution and mixed-layout slides; 146 pages had confidence below 50, and the missing legacy workbook prevented exact old-versus-new row comparison.
+- Pipeline: [research/studies/a5-a8/pipelines/slide-text-ocr/run-slide-text-ocr.mjs](studies/a5-a8/pipelines/slide-text-ocr/run-slide-text-ocr.mjs)
+- Evidence: [research/studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md](studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md)
+
 ## A5/A8 coding and calibration
 
-18 recovered activities.
+23 recovered activities.
 
 ### A5A8-001 — Lenkila A5/A8 35-variable coding
 
@@ -808,6 +840,86 @@ The activity type also matters. Deterministic proxies, smoke tests, compatibilit
 - Limitation: Software-control validation, not an LLM scoring-accuracy experiment.
 - Pipeline: [research/studies/model-reliability/pipelines/architecture-validation/validate-evaluation-architecture.mjs](studies/model-reliability/pipelines/architecture-validation/validate-evaluation-architecture.mjs)
 - Evidence: [apps/web/reports/evaluation-architecture-validation](../apps/web/reports/evaluation-architecture-validation)
+
+### PLAN-002 — Team-page visual coding and human-machine validation
+
+- Date: 2026-08-09
+- Study: `a5-a8`
+- Type: `planned_protocol`
+- Status: `planned`
+- Question: Can founding-team, advisor, title, and C-suite composition be coded reliably from rendered A5/A8 team pages, including image-only pages?
+- Design: Planned 20-deck human reference pilot across four cohorts with at least three image-only pages, followed by the same 20 decks under a stateless multimodal model, an 85% exact-agreement gate on founding-team count, a 313-deck full frame after approval, and a seeded 30-deck second-human reliability sample.
+- Provider/model: Human coding plus one planned multimodal model; exact provider model and returned version are not yet locked
+- Sample: Planned 313 deck rows; 20-deck human-machine pilot; 30-deck independent second-coder sample
+- Planned/completed: 313/0
+- Result: No coding run is recorded. The protocol preserves the deck-level codebook, adds an auditable person-level table for named C-suite analysis, and makes the unresolved gender construct and 10-versus-20 pilot conflict explicit.
+- Limitation: The old machine team-information file is absent; model identity, pilot sample, gender rule, and C-suite dictionary still require confirmation before empirical coding.
+- Pipeline: [research/protocols/a5-a8-team-page-coding.md](protocols/a5-a8-team-page-coding.md)
+- Evidence: [research/studies/a5-a8/evidence/august-2026-team-data-intake/README.md](studies/a5-a8/evidence/august-2026-team-data-intake/README.md)
+
+### A5A8-018 — Local full-frame team-page composition preprocessing
+
+- Date: 2026-08-11
+- Study: `a5-a8`
+- Type: `full_corpus_analysis`
+- Status: `invalidated`
+- Question: What provisional team-page, founding-team, advisor, printed-title, and explicit C-suite structure can be recovered across the 313 target decks without uploading private decks?
+- Design: A checksum-backed 156-A5/157-A8 frame was processed with a deterministic bilingual OCR/title heuristic; all rows were reconciled to person records and packaged with the original PDFs in a local manual-review application, including a deterministic 10-A8 comparison pilot.
+- Provider/model: Local bilingual OCR/title heuristic v1; no external model calls
+- Sample: 313 target decks across 157 teams; 10-A8 manual comparison pilot prepared
+- Planned/completed: 313/313
+- Result: The run was structurally complete but failed semantic review. A reviewer found founding-team counts wrong in all three decks checked (0/3 exact), including false zeros and a case where advisors were detected while the founding team was missed. All composition counts and aggregates are withdrawn.
+- Limitation: Flattened OCR lost slide layout and card context; the review UI also prefilled unvalidated guesses. The OCR/source inventory remains valid, but no team-page, founder, advisor, C-suite, female, or aggregate composition value from this run may be used.
+- Pipeline: [research/studies/a5-a8/pipelines/team-page-coding/run-team-page-coding-local.mjs](studies/a5-a8/pipelines/team-page-coding/run-team-page-coding-local.mjs)
+- Evidence: [research/studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md](studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md)
+
+### A5A8-019 — Local rendered-page team composition recovery candidate
+
+- Date: 2026-08-11
+- Study: `a5-a8`
+- Type: `full_corpus_analysis`
+- Status: `invalidated`
+- Question: Can rendered-slide layout, local text boxes, face rectangles, and heading context recover team composition without repeating false-zero and advisor/founder errors?
+- Design: All 313 target decks were revisited across 1,847 rendered candidate pages using local Apple Vision OCR/face rectangles, spatial name-title binding, page-heading classification, explicit advisor overrides, and null abstentions. Prior visual page analyses supplied page-location hints for 202 decks, while every page of the deterministic 10-A8 gate decks was rendered; all resulting evidence pages are packaged in a blank-field manual review HTML.
+- Provider/model: Apple Vision on-device text recognition and face rectangles plus deterministic spatial parser; no external calls
+- Sample: 313 target decks; 1,847 rendered pages; candidate withdrawn before the planned 10-A8 semantic gate
+- Planned/completed: 313/313
+- Result: The candidate produced 129 high-confidence and 70 medium-confidence parser dispositions and 114 abstentions without zero emissions, but the reviewer reported that the replacement was still a failure and rejected non-LLM interpretation as untrustworthy. Every composition field remains withdrawn.
+- Limitation: The candidate never passed a semantic accuracy gate. Development spot checks cannot establish corpus validity, and no team-page, founder, advisor, C-suite, female-presentation, or aggregate composition value from this run may be used.
+- Pipeline: [research/studies/a5-a8/pipelines/team-page-coding/run-team-page-vision-local.mjs](studies/a5-a8/pipelines/team-page-coding/run-team-page-vision-local.mjs)
+- Evidence: [research/studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md](studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md)
+
+### A5A8-020 — Codex Team Composition Audit desktop workflow validation
+
+- Date: 2026-08-11
+- Study: `a5-a8`
+- Type: `software_validation`
+- Status: `complete_with_caveats`
+- Question: Can Trieval Desktop enforce an LLM-only, evidence-bound team-composition workflow that prevents false-zero absence and advisor-to-founder or advisor-to-C-suite promotion?
+- Design: A locked system profile queues one audit per PDF. Each audit performs two independent fresh Codex app-server threads over every ordered rendered page plus extracted text; core disagreement triggers a third fresh-thread adjudication. Strict structured-output and application validators require page-linked people, printed titles, reconciled counts, null absence, advisor separation, uncertainty flags, and pass-level provenance. Queue, validator, schema, and export behavior were covered by local automated tests.
+- Provider/model: Codex app-server workflow configured for gpt-5.6-terra with medium reasoning; implementation checkpoint used no live provider calls
+- Sample: One synthetic queue-planning fixture, four targeted team-audit validator/schema tests, one evidence-export test, and the full 71-test Rust suite
+- Planned/completed: 6/6
+- Result: The desktop workflow now rejects numeric zero for absent teams, rejects advisor C-suite promotion, verifies exact page coverage and count reconciliation, compares independent structured passes, flags adjudicated disagreement, and exports deck-level plus person-level evidence. All 53 runnable Rust tests passed; 18 provider/private-data tests remained intentionally ignored.
+- Limitation: This validates software controls, not extraction accuracy on the private deck corpus. No trusted team-composition dataset or aggregate finding exists until the provider-backed run is executed and its disagreement flags are reviewed.
+- Pipeline: [apps/desktop/src-tauri/src/codex.rs](../apps/desktop/src-tauri/src/codex.rs)
+- Evidence: [apps/desktop/plan.md](../apps/desktop/plan.md)
+
+### A5A8-021 — Full A8 Codex visual team composition audit
+
+- Date: 2026-08-11
+- Study: `a5-a8`
+- Type: `full_corpus_analysis`
+- Status: `complete_with_caveats`
+- Question: What team, founding-team, printed-title, C-suite, advisor, and female-presentation composition is shown across every locally available A8 pitch deck when the complete page images are interpreted by independent LLM passes?
+- Design: All 157 locally available A8 PDFs were rendered page by page at 1,100 px and processed by two independent fresh Codex threads over every ordered page image plus extracted text. Structured disagreement triggered a third fresh-thread visual adjudication. Application validators enforced page-linked named rosters, printed titles, roster-derived counts, null rather than false-zero absence, advisor separation, and explicit review flags. Thirteen initially rejected structured outputs were rerun after deterministic normalization of empty absence counts, repeated cards, expanded C-suite wording, and roster-derived totals.
+- Provider/model: Codex app-server; gpt-5.6-terra; medium reasoning; 2 independent visual passes per PDF plus 1 adjudication pass on disagreement
+- Sample: 157 A8 PDFs; every rendered page reviewed; 157 completed deck audits; 0 failed tasks
+- Planned/completed: 157/157
+- Result: The run completed 157/157 decks with zero failed tasks. It identified 151 decks with a team page, 5 without a team page, and 1 uncertain roster; 695 team members, 129 founding-team members, 348 startup C-suite members, 80 advisors, and 263 female-presenting team members were recorded. Eighty-nine decks matched exactly across the first two passes, 68 required third-pass adjudication, and 70 total decks remain in the manual-review queue.
+- Limitation: The 70 review-flagged decks remain provisional until manual confirmation, including all third-pass adjudications and visible but unreadable rosters. Female-presentation is an observational deck code rather than gender identity. The corpus contains 157 locally available A8 PDFs rather than 162, so five teams have no A8 PDF in this source set.
+- Pipeline: [apps/desktop/src-tauri/src/codex.rs](../apps/desktop/src-tauri/src/codex.rs)
+- Evidence: [research/reports/team-composition-a8-visual-audit/report.html](reports/team-composition-a8-visual-audit/report.html)
 
 ## Model reliability and sensitivity
 

@@ -10,37 +10,37 @@
   ],
   "totals": {
     "collections": 15,
-    "files": 3259,
-    "bytes": 169537317
+    "files": 3298,
+    "bytes": 183661344
   },
   "collections": [
     {
       "id": "research-protocols",
       "directory": "research/protocols",
       "classification": "research-protocol",
-      "files": 1,
-      "bytes": 18892
+      "files": 3,
+      "bytes": 34002
     },
     {
       "id": "a5-a8-pipelines",
       "directory": "research/studies/a5-a8/pipelines",
       "classification": "research-code",
-      "files": 49,
-      "bytes": 883783
+      "files": 60,
+      "bytes": 992955
     },
     {
       "id": "a5-a8-evidence",
       "directory": "research/studies/a5-a8/evidence",
       "classification": "curated-evidence",
-      "files": 47,
-      "bytes": 1091981
+      "files": 50,
+      "bytes": 1103821
     },
     {
       "id": "a5-a8-reports",
       "directory": "research/studies/a5-a8/reports",
       "classification": "research-report",
-      "files": 160,
-      "bytes": 25971369
+      "files": 161,
+      "bytes": 25985287
     },
     {
       "id": "model-reliability-pipelines",
@@ -102,15 +102,15 @@
       "id": "processed-data",
       "directory": "data/processed",
       "classification": "processed-data",
-      "files": 2422,
-      "bytes": 51219702
+      "files": 2430,
+      "bytes": 51702705
     },
     {
       "id": "research-exports",
       "directory": "data/exports",
       "classification": "export",
-      "files": 11,
-      "bytes": 18632403
+      "files": 25,
+      "bytes": 32123387
     },
     {
       "id": "legacy-documentation",
@@ -194,9 +194,107 @@
     {
       "collection": "research-exports",
       "classification": "export",
+      "path": "data/exports/a5-a8/team-page-coding-2026-08/artifact.json",
+      "bytes": 24424,
+      "sha256": "3b400dce116d4fe72237dca9a7d1bbe1db3649cbacd5eb0f48d4b3f3d3fddd1b"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
       "path": "data/exports/model-reliability/csv/trieval-reproducibility-inventory.csv",
       "bytes": 15457639,
       "sha256": "d75d36dec0e8531880243c5fb6835e113dc366155c7fe4fd35e94b3efba6b6b1"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results-2.csv",
+      "bytes": 127688,
+      "sha256": "4359d3166f442040638bd63838608f106131a0ba5014e42bb6fe6b60ac22dfa4"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results-2.json",
+      "bytes": 3071050,
+      "sha256": "52b6f52b63c4fd267229de8b5d7af32e394ed50c251b7a95bbb47f438935fae9"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results-2.pdf",
+      "bytes": 72443,
+      "sha256": "a4a4357f98029fc6ad7c2d1242d62afda05773cdda6bdac9bb5aecb433103d7e"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results-2.xlsx",
+      "bytes": 1351287,
+      "sha256": "fab3229e40854536c565ed851b2755efc9cb1dd215a0d1c557625e7170ed2050"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.csv",
+      "bytes": 116856,
+      "sha256": "1f2d710c2fe0704640df2c96eabfb64a36f64e33bcbdf38d952549be3ffb8676"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.json",
+      "bytes": 2779565,
+      "sha256": "fa7407043af94e451efe76307a0cc22a8286db6491544a2db927584d25d219d4"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.pdf",
+      "bytes": 65797,
+      "sha256": "ec2b3e632ead94ecb3c7cb6b0345eae1dff3a72436b702637f6998ddc3031b2a"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/all-a8-codex-visual-team-composition-audit-results.xlsx",
+      "bytes": 1258124,
+      "sha256": "b059c281cc2fd3f887ecdae428d90f3d02653d21e2c88c5aa1d7d82b9433e5e7"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/final/a8-team-composition-final.csv",
+      "bytes": 127688,
+      "sha256": "4359d3166f442040638bd63838608f106131a0ba5014e42bb6fe6b60ac22dfa4"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/final/a8-team-composition-final.json",
+      "bytes": 3071050,
+      "sha256": "52b6f52b63c4fd267229de8b5d7af32e394ed50c251b7a95bbb47f438935fae9"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/final/a8-team-composition-final.pdf",
+      "bytes": 72443,
+      "sha256": "a4a4357f98029fc6ad7c2d1242d62afda05773cdda6bdac9bb5aecb433103d7e"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/final/a8-team-composition-final.xlsx",
+      "bytes": 1351287,
+      "sha256": "fab3229e40854536c565ed851b2755efc9cb1dd215a0d1c557625e7170ed2050"
+    },
+    {
+      "collection": "research-exports",
+      "classification": "export",
+      "path": "data/exports/team-composition-codex-full-2026-08-11/final/README.md",
+      "bytes": 1282,
+      "sha256": "c67ddbaf300c2491a42b8dab0c622453f284d7b6b884af57e9c3a7b079e8ef1b"
     },
     {
       "collection": "processed-data",
@@ -204,6 +302,62 @@
       "path": "data/processed/.gitkeep",
       "bytes": 1,
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/slide-text-ocr-2026-08/qa_summary.json",
+      "bytes": 2291,
+      "sha256": "01d05d448e4bd7bab71060a74274d2d410429d453ff876f76cfd375c718ec2e1"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/slide-text-ocr-2026-08/source_version_manifest.csv",
+      "bytes": 99058,
+      "sha256": "ea6cd16d0b3bff4de650cbb0425464f8a5643f0a90b26164e0c6864d5be077de"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/INVALIDATED.md",
+      "bytes": 1979,
+      "sha256": "ef65d8adc9855928f9894e88c21d47fe5b55420872c163f870b450740753ca3f"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/source_coverage.csv",
+      "bytes": 111821,
+      "sha256": "b2d0b2920728163ade761e4f4cddfaf3a433a3ef5a4739d473c1fe7cc6ecd9ed"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/source_coverage.json",
+      "bytes": 261414,
+      "sha256": "629f01ba76bd606b6ec99eeaf7e4d59fbc5159a0b057bcffdfabd599ef497459"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/summary.json",
+      "bytes": 2063,
+      "sha256": "75b6d402535653d8403225bb21a0dde4da94c82e7814dd8146a065c44e3fdfeb"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/validation.json",
+      "bytes": 3296,
+      "sha256": "10e7196939ec9f8bed6930073b088d20ef1838a63739c3ae51f7f93f618aabe5"
+    },
+    {
+      "collection": "processed-data",
+      "classification": "processed-data",
+      "path": "data/processed/a5-a8/team-page-coding-2026-08/vision_candidate_summary.json",
+      "bytes": 1081,
+      "sha256": "d473b2dbdc7efbb38359697f25ec34f15431bcd6db2a441b6b743cee43777876"
     },
     {
       "collection": "processed-data",
@@ -18191,9 +18345,44 @@
     {
       "collection": "research-protocols",
       "classification": "research-protocol",
+      "path": "research/protocols/a5-a8-slide-text-ocr-rerun.md",
+      "bytes": 5905,
+      "sha256": "896df03e48f3e097fe44ecb1b7e20144e29ea4270a7fc04d8d5a24310b26f595"
+    },
+    {
+      "collection": "research-protocols",
+      "classification": "research-protocol",
+      "path": "research/protocols/a5-a8-team-page-coding.md",
+      "bytes": 9205,
+      "sha256": "11b2afa7ec4b657b6d28c7af6a9fce28c03b2cdf9f0b1ff7aeca98fff46feae4"
+    },
+    {
+      "collection": "research-protocols",
+      "classification": "research-protocol",
       "path": "research/protocols/ai-evaluator-rescoring-pilot.md",
       "bytes": 18892,
       "sha256": "3202603447973ecefb53fc3bd64f2128e5c472ce22627889f8fce722ecc5b5ab"
+    },
+    {
+      "collection": "a5-a8-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/a5-a8/evidence/august-2026-team-data-intake/execution-summary.md",
+      "bytes": 5258,
+      "sha256": "b15855871a561c0adecef11fe80a157c91a509e7f63b95905da9cc988a7e2ffe"
+    },
+    {
+      "collection": "a5-a8-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/a5-a8/evidence/august-2026-team-data-intake/README.md",
+      "bytes": 4629,
+      "sha256": "19152fc7be123c7af3777af4f6675660d9c5138343258ddc575124ad88d1714f"
+    },
+    {
+      "collection": "a5-a8-evidence",
+      "classification": "curated-evidence",
+      "path": "research/studies/a5-a8/evidence/august-2026-team-data-intake/run-configuration.json",
+      "bytes": 1642,
+      "sha256": "0176b1126e54bae230ac9b262534b146f0623df4dd1064ac898586571aff823a"
     },
     {
       "collection": "a5-a8-evidence",
@@ -18521,8 +18710,8 @@
       "collection": "a5-a8-evidence",
       "classification": "curated-evidence",
       "path": "research/studies/a5-a8/evidence/README.md",
-      "bytes": 692,
-      "sha256": "0d6f47d07866873ceb254ae12867de7405b1e7e87c992d8865fe2fec7263fe39"
+      "bytes": 1003,
+      "sha256": "124570e77eac31fb66302ff1d62685103c9120a66747addf55b31ba3d5794f8c"
     },
     {
       "collection": "a5-a8-pipelines",
@@ -18866,6 +19055,83 @@
       "path": "research/studies/a5-a8/pipelines/legacy-calibration/openai_distribution_bakeoff.mjs",
       "bytes": 37167,
       "sha256": "0a503a62d9f76f244c8dbacc2f289645e3e34b8f5c72d664e55f318e1c7e948e"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/slide-text-ocr/README.md",
+      "bytes": 706,
+      "sha256": "d724a7b0c1519957af3485d0eedb5e301f25abb460520183039ac0fe51b09a16"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/slide-text-ocr/run-slide-text-ocr.mjs",
+      "bytes": 24449,
+      "sha256": "d607de3fba60a42595ed9907067556b3c4044c14c80c445a2bc3c0a1ab5f757e"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/build-manual-review.mjs",
+      "bytes": 20746,
+      "sha256": "ef0e270b549aad8d3763fb8024509b9c1ac5f60e3049fdc60fbcda7789cf6cc3"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/compare-human-machine.mjs",
+      "bytes": 8158,
+      "sha256": "6882598ed7e46577a3c88b26a5a67a997d5cdf0b123f8814ef5f8d4b1103d935"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/README.md",
+      "bytes": 1295,
+      "sha256": "662496b77355ea717a46d33cc7ee353833f76825d89fc46b2c62347a1e1bcc03"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/render-review-page.mjs",
+      "bytes": 1234,
+      "sha256": "376318ea3ebedaa78e2a5653155c8fada8c4a6ae94aebc966613cca57d0dbe24"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/run-team-page-coding-local.mjs",
+      "bytes": 18800,
+      "sha256": "be26affc5a28c13a9c1b26b0134f1778a82ef8b6d71450d8b82bcd9e3553acc1"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/run-team-page-vision-local.mjs",
+      "bytes": 23457,
+      "sha256": "ca22de7938ff4e69a7f4b2e10beeef86eba567c4ffd2582478bc421c231f276a"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/validate-team-data.mjs",
+      "bytes": 5101,
+      "sha256": "85764c421f12572e345987086c6064dc385cef2dfc3011a62851716b11581ec4"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/vision-layout.m",
+      "bytes": 3354,
+      "sha256": "6fc5176c73c03f93a28e39f3f54c31322ac6017d8d7f7947c37661f9f86d53c9"
+    },
+    {
+      "collection": "a5-a8-pipelines",
+      "classification": "research-code",
+      "path": "research/studies/a5-a8/pipelines/team-page-coding/vision-layout.swift",
+      "bytes": 1872,
+      "sha256": "7e8b894d0eea6824f05b9e6385ed7f0b55cc1fed7a471608da7f73ac2ad7703b"
     },
     {
       "collection": "a5-a8-reports",
@@ -19804,6 +20070,13 @@
       "path": "research/studies/a5-a8/reports/manual-llm-pilot/UPLOAD_BATCH_2/03_rubric.md",
       "bytes": 468,
       "sha256": "d4691b7f04890897f62fa9e89d9b8b465aa347bbd201b5ce100e591b0c789348"
+    },
+    {
+      "collection": "a5-a8-reports",
+      "classification": "research-report",
+      "path": "research/studies/a5-a8/reports/team-page-coding-2026-08/build-report.mjs",
+      "bytes": 13918,
+      "sha256": "9409c95eeb1f5d33c6a0ec44ad39bca983d83b4a42cc2646fe5355441b894c82"
     },
     {
       "collection": "a5-a8-reports",

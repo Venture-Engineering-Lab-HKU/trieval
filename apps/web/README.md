@@ -104,6 +104,10 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) to access the application.
 
+Google Drive files and folders must use **Anyone with the link** access. Public
+folder browsing does not require Google sign-in, API credentials, or additional
+environment variables.
+
 ## Usage Flow
 
 1. **Upload Deck**: Go to `/upload` and submit a PDF pitch deck

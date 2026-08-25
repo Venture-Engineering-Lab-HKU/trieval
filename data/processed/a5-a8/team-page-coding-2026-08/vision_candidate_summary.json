@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-08-11T10:43:18.725Z",
+  "method": "local_rendered_page_apple_vision_layout_v1",
+  "validity_status": "invalidated_non_llm_method",
+  "privacy": "All rendering, OCR, face rectangle detection, and parsing ran locally. No deck content was uploaded.",
+  "decks": 313,
+  "pages_rendered_and_inspected": 1847,
+  "legacy_visual_page_hints_available": 202,
+  "high_confidence_founding_counts": 129,
+  "medium_confidence_founding_counts": 70,
+  "abstained_founding_counts": 114,
+  "zero_counts_emitted": 0,
+  "female_fields_machine_coded": 0,
+  "publication_gate": "failed by reviewer rejection; do not publish, aggregate, or use candidate counts",
+  "invalidation": {
+    "date": "2026-08-11",
+    "source": "reviewer feedback",
+    "reason": "The reviewer rejected the non-LLM visual/layout interpretation as still unreliable and stated that outputs without LLM review are not trusted.",
+    "replacement": "Trieval Desktop locked Codex Team Composition Audit: two independent full-page LLM passes plus third-pass adjudication on structured disagreement."
+  }
+}

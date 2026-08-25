@@ -12,3 +12,8 @@ defaults documented in the study README.
 The `cohort-evaluation/independent-audit` verdict controls use of the 39-team
 batch: its scores are retained for forensic analysis but are invalid as final
 independent three-judge evaluations.
+
+`august-2026-team-data-intake` contains the supplied team-page and slide-text
+requirements, run configuration, complete local OCR and provisional machine
+coding result, privacy choices, validation summary, and the outstanding human
+agreement gate. Private page/person data remain under ignored `data/interim`.

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-08-05T00:00:00.000Z",
-  "total_activities": 102,
-  "completed_activities": 86,
-  "unresolved_activities": 15,
-  "evidence_files": 192,
-  "artifact_files": 3259,
+  "generated_at": "2026-08-11T00:00:00.000Z",
+  "total_activities": 109,
+  "completed_activities": 89,
+  "unresolved_activities": 17,
+  "evidence_files": 195,
+  "artifact_files": 3298,
   "by_era": {
-    "Dataset construction and foundational studies": 31,
-    "A5/A8 coding and calibration": 18,
+    "Dataset construction and foundational studies": 33,
+    "A5/A8 coding and calibration": 23,
     "Model reliability and sensitivity": 41,
     "Cohort scale evaluation and provenance": 5,
     "Desktop blind-review study": 7
@@ -15,10 +15,10 @@
   "by_status": {
     "blocked": 3,
     "complete": 5,
-    "complete_with_caveats": 81,
-    "invalidated": 1,
+    "complete_with_caveats": 84,
+    "invalidated": 3,
     "partial": 11,
-    "planned": 1
+    "planned": 3
   },
   "by_activity_type": {
     "audit": 2,
@@ -32,12 +32,12 @@
     "confirmation_experiment": 9,
     "counterfactual_experiment": 1,
     "data_preparation": 1,
-    "data_quality_audit": 2,
+    "data_quality_audit": 3,
     "dataset_construction": 1,
     "dataset_merge": 1,
     "derived_analysis": 7,
     "full_codebook_run": 1,
-    "full_corpus_analysis": 2,
+    "full_corpus_analysis": 5,
     "full_study": 1,
     "live_experiment": 13,
     "manual_case_study": 1,
@@ -47,7 +47,7 @@
     "offline_validation": 1,
     "pairing_audit": 2,
     "pilot_experiment": 6,
-    "planned_protocol": 1,
+    "planned_protocol": 3,
     "provider_test": 7,
     "reconciliation_audit": 1,
     "representation_test": 7,
@@ -55,6 +55,7 @@
     "rubric_test": 1,
     "screening_experiment": 1,
     "smoke_test": 1,
+    "software_validation": 1,
     "source_archive_audit": 1,
     "source_inventory": 3,
     "source_mapping_audit": 1,
@@ -65,7 +66,7 @@
     "supplemental_coding": 1
   },
   "by_study": {
-    "a5-a8": 47,
+    "a5-a8": 54,
     "ai-human-rescoring": 1,
     "blind-review": 12,
     "model-reliability": 42

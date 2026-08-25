@@ -1,0 +1,82 @@
+{
+  "profile_id": "team-composition-audit",
+  "name": "Team Composition Audit",
+  "purpose": "Recover team-page composition from pitch decks through independent Codex visual reviews with page-level evidence and disagreement adjudication.",
+  "version": 1,
+  "read_only": true,
+  "dimensions": [
+    {
+      "dimension_id": "team_composition_audit",
+      "name": "Team composition",
+      "description": "Identify team pages, total team members, explicit founders, C-suite titles, advisors, and female-presenting members with printed names, titles, and page evidence.",
+      "weight": 100,
+      "score_min": 1,
+      "score_max": 2,
+      "score_step": 1,
+      "subcriteria": [],
+      "evidence_requirements": [
+        "Inspect every rendered page before deciding that a team or advisor page is absent.",
+        "Cite the page number and printed name/title evidence for every person.",
+        "Keep advisors separate even when an advisor card contains a CEO or CTO title.",
+        "Use null rather than zero when a team page is absent or uncertain."
+      ],
+      "score_anchors": [
+        {
+          "score": 1,
+          "label": "Review required",
+          "description": "Evidence is incomplete, ambiguous, or disputed between independent passes."
+        },
+        {
+          "score": 2,
+          "label": "Evidence reconciled",
+          "description": "All counts reconcile to cited people and pages after independent review."
+        }
+      ],
+      "order": 1,
+      "calibration_examples": []
+    }
+  ],
+  "judges": [
+    {
+      "judge_id": "codex_team_auditor",
+      "name": "Codex Team Auditor",
+      "role": "Evidence-first pitch-deck composition auditor",
+      "expertise": "Visual pitch-deck review, team-card layout interpretation, founder/advisor separation, and page-level evidence reconciliation",
+      "personality": "Careful, literal, skeptical of missing evidence, and willing to abstain",
+      "strictness": 5,
+      "risk_tolerance": 1,
+      "title": "Independent document auditor",
+      "firm": "TriEval",
+      "years_experience": "Protocol-defined",
+      "investment_strategy": "No inference without page evidence",
+      "industry_focus": "Sector agnostic",
+      "experience_level": 5,
+      "prompt_override": "Inspect every page. Never turn missing evidence into zero. Keep advisors and the startup team separate.",
+      "role_label": "Team auditor",
+      "authoring_mode": "form"
+    }
+  ],
+  "evaluator_instructions": "Use the locked Team Composition Audit protocol. Two independent fresh Codex threads inspect every ordered page. If their structured results differ, a third fresh thread adjudicates from the source pages. Return only page-supported names, printed titles, categories, and counts.",
+  "default_output_fields": [
+    "score"
+  ],
+  "description": "System-locked evidence-first extraction workflow. Its result contract is not a scoring rubric despite using the shared experiment queue.",
+  "guidance": "Counts must reconcile to arrays. Team absence is null, never zero. Female presentation is an observational coding field, not a claim about gender identity.",
+  "assumptions": [
+    "A team member is a distinct person shown on an explicit team, founders, management, or leadership page.",
+    "A founding-team member is explicitly labelled founder/co-founder or appears on a page explicitly labelled Founding Team or Founders.",
+    "A C-suite member requires an explicit CEO/CTO/COO/CFO/CMO/CPO/CIO/CSO/CRO/CHRO/CLO/CDO or Chief … Officer title on the startup team page.",
+    "Advisor-only cards are excluded from startup team and C-suite counts even when their printed biography contains an executive title."
+  ],
+  "preferred_model": "gpt-5.6-terra",
+  "preferred_reasoning_effort": "medium",
+  "source_pack_id": null,
+  "rubric_name": "Team composition evidence contract",
+  "rubric_description": "Independent visual extraction, independent replication, and disagreement adjudication.",
+  "rejection_reasons": [],
+  "prompt_name": "Three-pass visual team audit",
+  "prompt_description": "Two independent full-deck passes; a third adjudication pass only when core results differ.",
+  "prompt_template": "",
+  "visual_prompt_template": "",
+  "guidance_prompt": ""
+}

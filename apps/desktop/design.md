@@ -159,6 +159,26 @@ The user must confirm before running.
 
 Warnings must use plain language and explain the consequence.
 
+### Team Composition Audit protocol
+
+The New Experiment screen includes a dedicated **Team Composition Audit** card. Selecting it locks
+the system profile, Codex, Detailed mode, one queued task per PDF, and the evidence fields needed
+for the audit. The workload summary explains that each task contains two independent full-deck
+passes and a conditional third adjudication pass; it must not present this as a score experiment.
+
+Completed deck cards show:
+
+- verified team and advisor page numbers;
+- nullable total-team, founding-team, startup C-suite, advisor, and female-presenting-team counts;
+- every printed name and title, category, basis, page, evidence, and classification reason;
+- whether two independent passes matched or a third pass adjudicated;
+- confidence and prominent manual-review reasons.
+
+Unknown is displayed as **Unknown**, never `0`. Advisors appear in a visually separate group. An
+adjudicated disagreement cannot display a success state without its review warning. Excel exports
+contain a deck summary and a person-level evidence sheet so the visible detail is not lost on
+download.
+
 ## Screen 3: Scout Profile Builder
 
 Scout uses a split workspace:
