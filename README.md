@@ -35,6 +35,7 @@ not make either application a runtime dependency of the other.
 
 ```bash
 make help
+make dev-web
 make check
 make desktop-installer
 make deploy-web

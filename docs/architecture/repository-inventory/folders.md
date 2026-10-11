@@ -1,6 +1,6 @@
 # Complete repository folder tree
 
-Source snapshot: 2026-10-11T11:29:35.946Z. See [scope and definitions](README.md#scope-and-counting-rules).
+Source snapshot: 2026-10-11T17:13:35.669Z. See [scope and definitions](README.md#scope-and-counting-rules).
 Each folder shows recursive included-file count and exact bytes, not disk usage.
 Empty or ignored-content-only in-scope folders have zero included files.
 Generated inventory outputs themselves are excluded.
@@ -9,7 +9,7 @@ Generated inventory outputs themselves are excluded.
 trieval/
 ├── .github/ [1 files; 1529 bytes]
 │   └── workflows/ [1 files; 1529 bytes]
-├── apps/ [752 files; 28215409 bytes]
+├── apps/ [752 files; 28213602 bytes]
 │   ├── desktop/ [106 files; 1435380 bytes]
 │   │   ├── scripts/ [1 files; 848 bytes]
 │   │   ├── src/ [6 files; 255754 bytes]
@@ -33,12 +33,12 @@ trieval/
 │   │       ├── private/ [1 files; 347 bytes]
 │   │       ├── resources/ [5 files; 23420 bytes]
 │   │       └── src/ [16 files; 601204 bytes]
-│   └── web/ [646 files; 26780029 bytes]
+│   └── web/ [646 files; 26778222 bytes]
 │       ├── data/ [3 files; 144932 bytes]
 │       │   └── imports/ [3 files; 144932 bytes]
 │       │       └── hku/ [3 files; 144932 bytes]
-│       ├── docs/ [61 files; 817783 bytes]
-│       │   ├── architecture/ [30 files; 357864 bytes]
+│       ├── docs/ [61 files; 816370 bytes]
+│       │   ├── architecture/ [30 files; 356451 bytes]
 │       │   ├── archive/ [1 files; 627 bytes]
 │       │   ├── assets/ [1 files; 98963 bytes]
 │       │   ├── opik/ [1 files; 4499 bytes]
@@ -379,14 +379,14 @@ trieval/
 │   │           │   └── per_pair_markdown/ [5 files; 45058 bytes]
 │   │           └── stray_files/ [2 files; 1391 bytes]
 │   └── samples/ [1 files; 176 bytes]
-├── docs/ [17 files; 101399 bytes]
+├── docs/ [17 files; 100934 bytes]
 │   ├── architecture/ [1 files; 2032 bytes]
 │   ├── archive/ [8 files; 48407 bytes]
 │   │   └── legacy-vcdeck/ [8 files; 48407 bytes]
 │   ├── decisions/ [1 files; 1188 bytes]
 │   ├── migration/ [1 files; 4239 bytes]
 │   ├── operations/ [1 files; 2590 bytes]
-│   ├── product/ [3 files; 34216 bytes]
+│   ├── product/ [3 files; 33909 bytes]
 │   └── research/ [1 files; 6497 bytes]
 ├── infra/ [72 files; 326111 bytes]
 │   └── supabase/ [72 files; 326111 bytes]
@@ -395,10 +395,11 @@ trieval/
 ├── packages/ [4 files; 1074 bytes]
 │   ├── brand-tokens/ [1 files; 235 bytes]
 │   └── evaluation-contracts/ [3 files; 839 bytes]
-├── research/ [715 files; 95100719 bytes]
+├── research/ [723 files; 99940976 bytes]
 │   ├── catalog/ [3 files; 189138 bytes]
 │   ├── literature/ [7 files; 13924835 bytes]
 │   │   └── papers/ [5 files; 13922995 bytes]
+│   ├── notebooks/ [8 files; 4840257 bytes]
 │   ├── protocols/ [3 files; 34002 bytes]
 │   ├── reports/ [5 files; 1930283 bytes]
 │   │   ├── experiment-history/ [2 files; 691376 bytes]
@@ -650,6 +651,7 @@ trieval/
 │                   └── smoke-approved/ [2 files; 20105 bytes]
 ├── services/ [10 files; 653991 bytes]
 │   └── ocr/ [10 files; 653991 bytes]
-│       └── src/ [5 files; 5681 bytes]
+│       ├── src/ [5 files; 5681 bytes]
+│       └── tests/ [0 files; 0 bytes]
 └── tooling/ [7 files; 83973 bytes]
 ```

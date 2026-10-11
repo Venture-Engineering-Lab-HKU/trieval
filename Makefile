@@ -5,7 +5,7 @@ PNPM ?= pnpm
 DESKTOP_VERSION := $(shell node -p "require('./apps/desktop/package.json').version")
 DESKTOP_TAG ?= desktop-v$(DESKTOP_VERSION)
 
-.PHONY: help install check check-code check-research build build-web build-desktop \
+.PHONY: help install dev-web check check-code check-research build build-web build-desktop \
 	desktop-installer release-desktop vercel-link vercel-env deploy-web
 
 help: ## List the repository automation commands.
@@ -13,6 +13,9 @@ help: ## List the repository automation commands.
 
 install: ## Install all pnpm workspace dependencies.
 	$(PNPM) install --frozen-lockfile
+
+dev-web: ## Start the web development server (localhost:3000 by default).
+	$(PNPM) --dir apps/web run dev
 
 check: check-code check-research ## Run product, structure, and research checks.
 
