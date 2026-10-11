@@ -6,6 +6,8 @@ how the monorepo fits together.
 
 ## Product and system guides
 
+- [`../design.md`](../design.md) — earlier web design, required preservation
+  philosophy and explicit owner approval before visual changes or restoration.
 - [`../apps/web/docs/architecture/README.md`](../apps/web/docs/architecture/README.md)
   — current web implementation contracts, styling and feature responsibility maps.
 - [`architecture/repository-inventory/README.md`](architecture/repository-inventory/README.md)

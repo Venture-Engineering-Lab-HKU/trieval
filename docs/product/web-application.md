@@ -28,6 +28,11 @@ results happen in server routes or server-only modules.
 
 ## Shared website foundation
 
+The following describes implemented code, not approved visual direction. The
+owner rejected the restructuring's design changes, including the global sidebar.
+Read the [design preservation contract](../../design.md) before future UI work;
+any visible change or restoration requires explicit owner approval.
+
 The web app now has one root main landmark, actor-driven grouped navigation,
 desktop rail/small-screen drawer, contextual mobile-footer policy and shared
 page-frame/header/state primitives. Existing feature-shell exports delegate to

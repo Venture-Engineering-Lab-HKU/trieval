@@ -5,6 +5,12 @@ This is the current non-agent implementation contract, checked against source on
 [latest closeout](production-boundary-closeout.md) with it. Existing source is
 preserved; this documentation does not authorize another refactor or rollout.
 
+Visual intent and approval are governed by [design.md](../../../../design.md).
+The owner rejected the restructuring's visual changes; existing shared UI
+patterns are not automatically approved design. Preserve the documented earlier
+language and obtain approval before any visible change or restoration. Technical
+phase, refactor or feature approval does not authorize surrounding-screen redesign.
+
 ## Repository ownership
 
 | Location | Responsibility | Boundary |

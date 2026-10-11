@@ -5,6 +5,11 @@ application-specific rules.
 
 ## Current architecture and future work
 
+- Read `design.md` before web UI work, including refactors. It records the
+  pre-restructuring design and owner-required preservation/approval rules.
+  The current sidebar/geometry/style implementation is not an approved redesign.
+  Do not change visible design or restore older UI without explicit owner approval;
+  phase/cleanup/component-consolidation approval is not redesign permission.
 - Start with `docs/architecture/monorepo.md` for repository boundaries.
 - Before changing the web app, read `apps/web/docs/architecture/README.md`,
   `feature-development-contracts.md`, `styling-system.md` and

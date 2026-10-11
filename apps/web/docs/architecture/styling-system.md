@@ -1,5 +1,11 @@
 # Web styling system
 
+This is an implementation map, not the approved visual design. The owner has
+rejected the restructuring's visual changes, including the global sidebar.
+Read [design.md](../../../../design.md) for the earlier design and mandatory
+preservation/approval rules before using these styles as a new feature's target.
+Do not implement a redesign or restoration without explicit owner approval.
+
 The actual styling chain is:
 
 ```text

@@ -3,6 +3,11 @@
 Read this index before building a feature. These documents describe implemented
 source contracts, not a claim that the hosted application has passed acceptance.
 
+Read the repository [design preservation contract](../../../../design.md) first.
+The owner rejected the restructuring's visual changes. Existing styles, the
+desktop rail and historical layout maps are not approval for further redesign
+or for an automatic rollback. Explicit owner-approved visual scope is required.
+
 1. [Feature development contracts](feature-development-contracts.md): owners,
    routes, controllers, data, authorization, writes, exports and verification.
 2. [Styling system](styling-system.md): actual token, layout, primitive, form,

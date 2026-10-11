@@ -1,5 +1,10 @@
 # Shared navigation, layout and interaction foundation
 
+Historical implementation record, not owner-approved visual direction. The
+owner rejected the resulting design, including the replacement global sidebar.
+[design.md](../../../../design.md) governs future preservation and approval;
+the visual changes described below must not be inferred to have been accepted.
+
 This is the seventh structure/contract-preserving implementation slice. It adds
 one application shell and navigation model, shared page framing/header/state
 primitives, defined design tokens, and an owned native-dialog lifecycle. It does

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T11:07:06.637Z",
-  "source_fingerprint": "ac967948cc68159ed17381f3478512d273ee92ab1fef3d277fe961377f752dc6",
+  "generated_at": "2026-10-11T11:29:35.946Z",
+  "source_fingerprint": "4f411b287cf44ea6a4e2b14fde95c8aa9d2651e2d2c5c8a58a7bee99966335b4",
   "cloc_version": "2.06",
   "scope": "Current tracked plus non-ignored untracked working-tree files, including versioned research/data; output reports excluded.",
   "exclusions": [
@@ -17,11 +17,11 @@
     "bytes": "File content bytes; symbolic links use lstat size and are never followed."
   },
   "totals": {
-    "files": 4184,
+    "files": 4185,
     "folders": 645,
-    "bytes": 217210706,
-    "text_files": 4030,
-    "text_lines": 1459444,
+    "bytes": 217227233,
+    "text_files": 4031,
+    "text_lines": 1459703,
     "source_files": 819,
     "code_lines": 217876
   },
@@ -34,10 +34,10 @@
   "folders": [
     {
       "path": ".",
-      "files": 4184,
-      "direct_files": 9,
-      "bytes": 217210706,
-      "text_lines": 1459444,
+      "files": 4185,
+      "direct_files": 10,
+      "bytes": 217227233,
+      "text_lines": 1459703,
       "code_lines": 217876
     },
     {
@@ -60,8 +60,8 @@
       "path": "apps",
       "files": 752,
       "direct_files": 0,
-      "bytes": 28213602,
-      "text_lines": 141884,
+      "bytes": 28215409,
+      "text_lines": 141912,
       "code_lines": 100312
     },
     {
@@ -252,8 +252,8 @@
       "path": "apps/web",
       "files": 646,
       "direct_files": 13,
-      "bytes": 26778222,
-      "text_lines": 106882,
+      "bytes": 26780029,
+      "text_lines": 106910,
       "code_lines": 76245
     },
     {
@@ -284,16 +284,16 @@
       "path": "apps/web/docs",
       "files": 61,
       "direct_files": 23,
-      "bytes": 816370,
-      "text_lines": 13454,
+      "bytes": 817783,
+      "text_lines": 13476,
       "code_lines": 0
     },
     {
       "path": "apps/web/docs/architecture",
       "files": 30,
       "direct_files": 30,
-      "bytes": 356451,
-      "text_lines": 5028,
+      "bytes": 357864,
+      "text_lines": 5050,
       "code_lines": 0
     },
     {
@@ -3020,8 +3020,8 @@
       "path": "docs",
       "files": 17,
       "direct_files": 1,
-      "bytes": 100934,
-      "text_lines": 2708,
+      "bytes": 101399,
+      "text_lines": 2715,
       "code_lines": 0
     },
     {
@@ -3076,8 +3076,8 @@
       "path": "docs/product",
       "files": 3,
       "direct_files": 3,
-      "bytes": 33909,
-      "text_lines": 642,
+      "bytes": 34216,
+      "text_lines": 647,
       "code_lines": 0
     },
     {
@@ -14293,6 +14293,19 @@
       "blank_lines": null
     },
     {
+      "path": "docs/product/web-application.md",
+      "category": "documentation/instructions",
+      "bytes": 25328,
+      "kind": "text",
+      "lines": 445,
+      "nonblank_lines": 368,
+      "sha256": "23586ece60715c35bdcc8bda0023cf380b7c2df2bbb9eed26cac76bf5acd45dc",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/pdf-text/texts/osseolabs_w8_before_ed680e5e-88c7-4ddc-8aa8-8442fd6aa4bc.txt",
       "category": "versioned data/processed",
       "bytes": 20445,
@@ -14365,19 +14378,6 @@
       "lines": 441,
       "nonblank_lines": 441,
       "sha256": "009e1ed1ccf92888ff9ebbc0a52b6237ae54cc57028feb92a609aa3853ad5122",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "docs/product/web-application.md",
-      "category": "documentation/instructions",
-      "bytes": 25021,
-      "kind": "text",
-      "lines": 440,
-      "nonblank_lines": 364,
-      "sha256": "87c556d60efbdb41090b120c5a544d41a666688e0649e044ca769b634de92bd6",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -18323,6 +18323,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/layout-foundation.md",
+      "category": "documentation/instructions",
+      "bytes": 16473,
+      "kind": "text",
+      "lines": 246,
+      "nonblank_lines": 208,
+      "sha256": "364b911c6c5d1bfa282835aa1448569888216bec4a6cf7bced6f3c206691de16",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/model-reliability/evidence/cross-model/anthropic-prompt/plain-vs-engineered/plan.json",
       "category": "curated research evidence",
       "bytes": 8138,
@@ -18570,19 +18583,6 @@
       "blank_lines": 79
     },
     {
-      "path": "apps/web/docs/architecture/layout-foundation.md",
-      "category": "documentation/instructions",
-      "bytes": 16162,
-      "kind": "text",
-      "lines": 241,
-      "nonblank_lines": 204,
-      "sha256": "d033f99c3a88dd02535f622bb191630b4f8de7e99aed90663c726c45b3ec225b",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "research/studies/a5-a8/reports/web-cohort/evaluation-profile.md",
       "category": "published research report/artifact",
       "bytes": 13525,
@@ -18765,6 +18765,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/feature-development-contracts.md",
+      "category": "documentation/instructions",
+      "bytes": 18214,
+      "kind": "text",
+      "lines": 235,
+      "nonblank_lines": 203,
+      "sha256": "64fb46fe8e9b92ba6bf1c222ad4d2b1d3b566f8380e482c16ba535dcaeccfa97",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "research/studies/a5-a8/pipelines/dataset-and-review/build_strict_assignment_source_mapping.py",
       "category": "research pipeline",
       "bytes": 8603,
@@ -18854,19 +18867,6 @@
       "code_lines": 206,
       "comment_lines": 16,
       "blank_lines": 7
-    },
-    {
-      "path": "apps/web/docs/architecture/feature-development-contracts.md",
-      "category": "documentation/instructions",
-      "bytes": 17815,
-      "kind": "text",
-      "lines": 229,
-      "nonblank_lines": 198,
-      "sha256": "9263e38cc1a180932ff38867f210a22452ca98e065077d608e49ada360cd644b",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "apps/web/docs/architecture/platform-analytics-patterns.md",
@@ -19036,6 +19036,19 @@
       "code_lines": 209,
       "comment_lines": 0,
       "blank_lines": 12
+    },
+    {
+      "path": "design.md",
+      "category": "documentation/instructions",
+      "bytes": 13863,
+      "kind": "text",
+      "lines": 219,
+      "nonblank_lines": 183,
+      "sha256": "db21abffb9667b2827dbf53b4e6b406254db06c39f73c9d09440d55a472139cb",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
     },
     {
       "path": "data/processed/a5-a8/working-analysis/vcdeck_analysis/gemini-pdf-sample-v2/page_results.csv",
@@ -19935,6 +19948,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/docs/architecture/styling-system.md",
+      "category": "documentation/instructions",
+      "bytes": 10603,
+      "kind": "text",
+      "lines": 192,
+      "nonblank_lines": 159,
+      "sha256": "ebedb3eb8b34f190921a5cfa03cb2f874b5f66b5fbcdcf023a287097b8ddacf6",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/lib/workspace/comparison/contracts.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 4498,
@@ -20050,19 +20076,6 @@
       "code_lines": 175,
       "comment_lines": 0,
       "blank_lines": 12
-    },
-    {
-      "path": "apps/web/docs/architecture/styling-system.md",
-      "category": "documentation/instructions",
-      "bytes": 10216,
-      "kind": "text",
-      "lines": 186,
-      "nonblank_lines": 154,
-      "sha256": "d5c495bad5c9abdf5d39400902b5e5e572c6287842c9e84c981150436dc3eae2",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
     },
     {
       "path": "infra/supabase/manual/phase4_apply_human_evaluator_schema.sql",
@@ -22678,6 +22691,19 @@
       "blank_lines": null
     },
     {
+      "path": "apps/web/AGENTS.md",
+      "category": "documentation/instructions",
+      "bytes": 6984,
+      "kind": "text",
+      "lines": 132,
+      "nonblank_lines": 105,
+      "sha256": "6d6196ef6c25f2ef322085763fb3856f9237dc64dab78433034fdd28dfbe04cb",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/components/settings/profiles/profile-editor-parts.tsx",
       "category": "web feature presentation",
       "bytes": 4499,
@@ -22971,19 +22997,6 @@
       "lines": 126,
       "nonblank_lines": 113,
       "sha256": "9677dfedabe03a48054ef9ae9afe886800d278ba0fac3a43dcbfe3c1a02dba81",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "apps/web/AGENTS.md",
-      "category": "documentation/instructions",
-      "bytes": 6590,
-      "kind": "text",
-      "lines": 126,
-      "nonblank_lines": 100,
-      "sha256": "8c8ef893525ebafc350029bc3bae7986d86007d1297c0b8bfcd798f581725b5f",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -26585,6 +26598,19 @@
       "lines": 71,
       "nonblank_lines": 60,
       "sha256": "f07a4368a25bb7699812f776dd86f9580c82bd506e68e89edbc95e3eaeacae44",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "documentation/instructions",
+      "bytes": 3411,
+      "kind": "text",
+      "lines": 71,
+      "nonblank_lines": 57,
+      "sha256": "6112b3ca5acdc31a1d4c21e868014afe9a0c4c1ba6bc154d2a09ff3092690834",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -31596,19 +31622,6 @@
       "blank_lines": 8
     },
     {
-      "path": "AGENTS.md",
-      "category": "documentation/instructions",
-      "bytes": 3019,
-      "kind": "text",
-      "lines": 66,
-      "nonblank_lines": 52,
-      "sha256": "1a7662c15a5bb7bb1bd147edd40454a09c5a2fe28689d12becb69edc8950c9ec",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/web/src/app/api/admin/experiments/[id]/artifacts/[artifactId]/route.ts",
       "category": "web API handler",
       "bytes": 2415,
@@ -36432,6 +36445,19 @@
       "blank_lines": 7
     },
     {
+      "path": "apps/web/docs/architecture/README.md",
+      "category": "documentation/instructions",
+      "bytes": 3421,
+      "kind": "text",
+      "lines": 42,
+      "nonblank_lines": 36,
+      "sha256": "2e3bc0384e9437b0606ea34186cc6f69a3e60f64673e21de4fbc472b9f1b8443",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
       "path": "apps/web/src/lib/workspace/write-command.ts",
       "category": "web domain/infrastructure logic",
       "bytes": 2713,
@@ -36621,6 +36647,19 @@
       "lines": 40,
       "nonblank_lines": 40,
       "sha256": "a97ffd8d9a8af70995e2367ed0bd82a7bfa28825c48c1be0666ee28899af2221",
+      "language": null,
+      "code_lines": null,
+      "comment_lines": null,
+      "blank_lines": null
+    },
+    {
+      "path": "docs/README.md",
+      "category": "documentation/instructions",
+      "bytes": 2230,
+      "kind": "text",
+      "lines": 40,
+      "nonblank_lines": 33,
+      "sha256": "3264428f299bbdd87ed6dfdfe4cc073d898a31ff356fc4ed2289ede0202e6a53",
       "language": null,
       "code_lines": null,
       "comment_lines": null,
@@ -36900,19 +36939,6 @@
       "blank_lines": null
     },
     {
-      "path": "docs/README.md",
-      "category": "documentation/instructions",
-      "bytes": 2072,
-      "kind": "text",
-      "lines": 38,
-      "nonblank_lines": 31,
-      "sha256": "82ccb71d87a9a476e6128b69a7e2d63a78e7d8acc6bb41d5e18b7d4b0f4a6979",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
       "path": "apps/web/src/components/ui/field.tsx",
       "category": "shared UI primitive",
       "bytes": 1471,
@@ -36985,19 +37011,6 @@
       "lines": 37,
       "nonblank_lines": 37,
       "sha256": "7eb4509ae138b23dd22b98f14fcdeb6d51350f5d02fd82c609f809d2b891a2c9",
-      "language": null,
-      "code_lines": null,
-      "comment_lines": null,
-      "blank_lines": null
-    },
-    {
-      "path": "apps/web/docs/architecture/README.md",
-      "category": "documentation/instructions",
-      "bytes": 3105,
-      "kind": "text",
-      "lines": 37,
-      "nonblank_lines": 32,
-      "sha256": "1a891eef2317c4338f9dcd9ec3137cdf58f5f2422b541821281819994fdee285",
       "language": null,
       "code_lines": null,
       "comment_lines": null,

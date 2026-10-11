@@ -1,0 +1,219 @@
+# TriEval web design: preservation and approval contract
+
+## Authority and scope
+
+This document records the earlier web design and the required direction for
+future work. It is not permission to redesign, restore, or otherwise change the
+UI. The owner requested this documentation after rejecting the deployed visual
+changes from the restructuring session. No UI implementation is changed here.
+
+The original request was to organize responsibilities, remove duplication and
+make the existing application consistent. Common components and production
+readiness did not authorize a new visual language, a global navigation redesign,
+or moving the navbar into a sidebar. Approval of implementation phases did not
+constitute approval of those unpresented design changes. List-specific changes
+must stay within their approved scope; they are not website-wide permission.
+
+For web visual decisions, this contract takes precedence over descriptions of
+the current styling and historical slice plans. Those documents describe code,
+not owner acceptance. Explicit subsequent owner decisions can amend this
+contract; an agent's preference cannot. The desktop product has its own
+[design document](apps/desktop/design.md); do not apply it to the web app.
+
+## Evidence and limits
+
+- Earlier source baseline: commit
+  [`ad796c5e0dfef3abc8577f7297d219fbcde07098`](https://github.com/Harsimran-19/trieval/tree/ad796c5e0dfef3abc8577f7297d219fbcde07098),
+  immediately before the session's consolidated restructuring commit.
+- Changed implementation: commit
+  [`0950e280ccac8ed75a5e82e777f11ec4edbdd710`](https://github.com/Harsimran-19/trieval/commit/0950e280ccac8ed75a5e82e777f11ec4edbdd710),
+  merged into `main` by `44fbe764c71681378047c0e613e02b915ae900e7`.
+- This is a reconstruction from versioned CSS, components and page composition,
+  not an original designer-authored specification or a screenshot audit. The
+  owner reports that the deployed result is unacceptable. No browser was used
+  and no production rendering or historical deployment identity is certified.
+- Existing [UI history](apps/web/docs/UI_CONSISTENCY_REFACTOR_TRACKER.md) and
+  [pitch-input proposal](apps/web/docs/plans/PITCH_INPUT_REDESIGN.md) provide
+  context, not blanket redesign approval. A feature-local settings sidebar is
+  not evidence of approval for replacing the global horizontal navbar.
+
+## Earlier design philosophy
+
+The following principles are inferred from the baseline implementation. Preserve
+their concrete visual and interaction expression; do not substitute a generic
+dashboard style merely because its components are reusable.
+
+### Identity: confident evaluation, approachable presentation
+
+The landing message was **“Evaluations you can defend.”** Its large, heavy
+display typography, dark evaluation-preview surface and lime accents expressed
+confidence. The product narrative was **Upload → Review → Decide**, with AI,
+human and hybrid evaluation presented as evidence-backed decisions.
+
+Warm off-white backgrounds, white surfaces, generous rounded corners and
+green-tinted supporting areas softened the dense evaluation workflow. The
+public landing used distinct mobile/tablet and desktop compositions; the
+desktop hero was a roughly 58%/42% split, not an application navigation rail.
+See the [baseline landing source][landing].
+
+### Palette and surfaces
+
+| Baseline value | Role |
+|---|---|
+| `#fbfcf8` | Warm off-white page background |
+| `#0e0f0c` | Near-black primary text and dark emphasis surfaces |
+| `#ffffff` | Cards, inputs and panels |
+| `#9fe870` / `#163300` | Lime primary actions with deep-green text |
+| `#e2f6d5` | Soft-green secondary and selected surfaces |
+| `#cdffad` | Brighter accent |
+| `#454745` | Supporting text |
+| `rgba(14,15,12,0.12)` | Subtle structural borders |
+
+The stylesheet also defined soft radial/linear page backgrounds and dark/light
+header variants. These were contextual treatments, not a certified global dark
+mode. Some shared palette values survived restructuring; the problem is not
+accurately described as every brand colour having been removed.
+
+### Typography, shapes and feedback
+
+- Baseline body CSS used an `Inter`-first fallback stack and weight 500.
+  `.trieval-display` referenced `"Wise Sans"`, then Inter/system fallbacks,
+  at weight 900 and line-height 0.9. These references do not prove that either
+  named font was downloaded or available on a user's device.
+- Workspace headers and many section titles used `font-black`, compact
+  hierarchy and uppercase supporting labels. Marketing display sizes and
+  dense-workspace headings were intentionally different.
+- Shared buttons and status badges were pill-shaped. Cards and shared hero
+  panels commonly used 30px corners; submission sections used responsive
+  22px/28px corners. Inputs used 10px corners. A shared component does not mean
+  every kind of element should have the same radius.
+- Button hover/press feedback included scale 1.05/0.95 with 150ms transitions;
+  link variants opted out. White panels used thin borders and restrained
+  shadows. Preserve recognizability; any motion/accessibility adjustment must
+  have an explicit, limited rationale and approval if it changes appearance.
+
+See [baseline CSS][css], [buttons][buttons], [cards][cards],
+[inputs][inputs] and [page headers][headers].
+
+### Navigation and task hierarchy
+
+- At `xl` / 1280px and above, global destinations appeared horizontally in a
+  sticky top navbar, alongside the TriEval wordmark and account actions.
+  Active destinations used a dark filled treatment; inactive items used muted
+  text with soft-green hover feedback. There was no fixed global desktop rail
+  consuming the content's left edge.
+- Personal navigation separated **Work** and **Configure**. Administrative
+  destinations had their own role-dependent set. Visibility never replaced
+  server/database authorization.
+- Below `xl`, navigation used a menu/overlay adaptation. Eligible personal
+  mobile routes below `md` / 768px had a five-position bottom bar: **Home,
+  Submissions, prominent central New submission, Reviews, More**. It did not
+  appear for every role or on the new-submission route.
+- Landing and public authentication surfaces remained distinct from the
+  authenticated workspace shell. Local team/editor/settings navigation was
+  subordinate to global navigation, not its replacement.
+
+See [baseline navigation][navigation] and [shell][shell].
+
+### Page composition and density
+
+Workspace pages used a clear header, visible contextual actions, supporting
+stat tiles and task-specific cards, lists or tables. Shared submission shells
+kept generous working widths, commonly 1680px and 1720px depending on the page,
+without subtracting a permanent global rail. Header titles, statistics and
+actions could align in one responsive grid rather than always stack.
+
+Consistency meant related screens felt like the same product. It did not mean
+all workflows should have identical spacing, the same content width, or an
+automatic card-to-table conversion. See [baseline submission patterns][submissions]
+and [workspace composition][workspace].
+
+## Changes that departed from the baseline
+
+These are source-confirmed changes, not a complete visual audit. Their presence
+in existing code/tests does not make them an approved design direction.
+
+| Concern | Earlier baseline | Restructured implementation |
+|---|---|---|
+| Global desktop navigation | Horizontal sticky top navbar | Fixed 240px left rail at 1280px; main content receives a left offset |
+| Mobile primary action | Five-position bottom bar with a central lime creation action | Four-position bar without that central action; creation is offered elsewhere |
+| Typography | Inter-first body at 500; heavy workspace headings | System-only body at 400; shared page titles at 700 |
+| Buttons | Pill corners; hover/press scale feedback | 12px corners; colour transitions instead of shared scale feedback |
+| Shared card/header geometry | Common 30px panels and responsive header grids | Shared 24px panel token and different header/action/stat composition |
+| Widths and gutters | Feature-specific working widths, including 1680px/1720px | Named caps map those widths to 1600px, alongside new gutters and rail offset |
+| Focus treatment | Lime theme ring | Deep-green theme ring; different primitive focus rules |
+| Core light palette | Off-white, near-black and green pairs above | Core pairs largely retained; retention alone does not preserve the design |
+
+Technical extraction and visual replacement were combined. That scope error
+must not be repeated. Source, SQL, type and lint tests cannot establish that
+these visual changes are acceptable to the owner.
+
+## Required design philosophy going forward
+
+1. **Preserve identity and spatial familiarity.** The earlier design is the
+   preservation reference: top-navbar orientation, prominent task actions,
+   bold hierarchy, soft surfaces, pill actions and the established palette.
+   Do not invent a replacement brand or navigation philosophy in this document.
+2. **Consolidate implementation, not visual intent.** Extract shared controls,
+   tokens and owners while reproducing each approved consumer's appearance,
+   task order and interaction. A component migration is not permission to
+   change its radius, typography, width, action placement or responsive behavior.
+3. **Keep task-specific hierarchy.** Creation, review, evidence and decision
+   should be discoverable in their existing contexts. Do not hide an important
+   action, regroup destinations, replace a familiar list, or flatten a dense
+   editor solely to fit a generic layout component.
+4. **Maintain production correctness without cosmetic scope creep.** Keep
+   authorization, RLS, transaction acknowledgements, export safety, truthful
+   unavailable states and scientific score provenance. Accessible labels,
+   keyboard operation and reduced-motion support must coexist with the visual
+   language; disclose any needed visible change instead of silently redesigning.
+5. **Owner approval is the visual acceptance gate.** A deployed build, successful
+   tests or a published architecture note is not design approval. The owner's
+   rejection is an unresolved acceptance failure, not a completed design phase.
+
+The current implementation is not automatically the approved future target.
+Nor does this file authorize an immediate rollback: any restoration or new
+visual direction requires a separately approved scope. In particular, do not
+revert an entire old commit and discard independent reliability/security work.
+
+## Mandatory change-control rules
+
+Before a visible change, present the affected screens/components, the current
+and proposed treatment, the reason, responsive implications and what will stay
+unchanged. Obtain explicit owner approval before implementation. This includes
+navigation orientation/grouping, CTA placement, page geometry, typography,
+palette, radii, shadows, motion, chart presentation and card/list/table changes.
+For a new feature, obtain approval for its visible composition rather than
+interpreting feature authorization as permission to redesign surrounding screens.
+
+Refactoring, cleanup, deduplication, shared buttons, performance improvement,
+production readiness and approval to continue a coding phase are not substitutes
+for that approval. If preserving the existing design is difficult, report the
+specific constraint; do not silently choose another design. Approved local
+exceptions must identify their scope and must not become global defaults.
+
+For future approved UI work:
+
+- Read this file before the [current architecture index](apps/web/docs/architecture/README.md)
+  and [styling implementation map](apps/web/docs/architecture/styling-system.md).
+  Reconcile divergence before treating current primitives as approved design.
+- Separate behavior-preserving extraction from approved visual changes, with
+  reviewable diffs and explicit affected-consumer lists.
+- Compare the relevant baseline and proposed views at desktop, tablet and
+  mobile sizes, including long content, forms, tables, loading/error states and
+  keyboard interaction, only when that validation access is authorized.
+- If browser/screenshots are not authorized, record visual acceptance as
+  unverified. Do not claim static tests prove appearance or accessibility.
+- Record the owner's decision and reference before declaring design complete.
+  No future redesign or restoration decision has been granted by this request.
+
+[landing]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/app/page.tsx
+[css]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/app/globals.css
+[buttons]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/ui/button.tsx
+[cards]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/ui/card.tsx
+[inputs]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/ui/input.tsx
+[headers]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/layout/user-page-header.tsx
+[navigation]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/layout/navigation.tsx
+[shell]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/layout/app-shell.tsx
+[submissions]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/components/submissions/submissions-overview.tsx
+[workspace]: https://github.com/Harsimran-19/trieval/blob/ad796c5e0dfef3abc8577f7297d219fbcde07098/apps/web/src/app/user/page.tsx
