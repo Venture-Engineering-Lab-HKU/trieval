@@ -3,12 +3,12 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
 export const RESEARCH_STATUS_COLORS: Record<ResearchStatus, string> = {
-  complete: '#79c84a',
-  complete_with_caveats: '#e6b800',
-  partial: '#e98b2a',
-  planned: '#a7ada5',
-  blocked: '#d76565',
-  invalidated: '#0e0f0c',
+  complete: 'var(--success)',
+  complete_with_caveats: 'var(--warning)',
+  partial: 'var(--chart-5)',
+  planned: 'var(--muted-foreground)',
+  blocked: 'var(--destructive)',
+  invalidated: 'var(--foreground)',
 }
 
 export function researchStatusLabel(status: ResearchStatus) {
@@ -17,12 +17,12 @@ export function researchStatusLabel(status: ResearchStatus) {
 }
 
 export function researchStatusClasses(status: ResearchStatus) {
-  if (status === 'complete') return 'border-[#b6df9c] bg-[#e2f6d5] text-[#163300]'
-  if (status === 'complete_with_caveats') return 'border-[#ead16b] bg-[#fff4c7] text-[#5a4700]'
-  if (status === 'partial') return 'border-[#efb982] bg-[#ffe8d2] text-[#713909]'
-  if (status === 'blocked') return 'border-[#e9aaaa] bg-[#ffe2e2] text-[#741d1d]'
-  if (status === 'invalidated') return 'border-[#0e0f0c] bg-[#0e0f0c] text-white'
-  return 'border-[#cfd3cd] bg-[#eef0ec] text-[#454745]'
+  if (status === 'complete') return 'border-border bg-success-surface text-success'
+  if (status === 'complete_with_caveats') return 'border-border bg-warning/20 text-warning-foreground'
+  if (status === 'partial') return 'border-border bg-warning/20 text-warning-foreground'
+  if (status === 'blocked') return 'border-border bg-danger-surface text-destructive'
+  if (status === 'invalidated') return 'border-primary bg-primary text-primary-foreground'
+  return 'border-border bg-muted text-muted-foreground'
 }
 
 export function ResearchStatusBadge({
@@ -33,7 +33,7 @@ export function ResearchStatusBadge({
   className?: string
 }) {
   return (
-    <Badge variant="outline" className={cn('font-black', researchStatusClasses(status), className)}>
+    <Badge variant="outline" className={cn('font-semibold', researchStatusClasses(status), className)}>
       {researchStatusLabel(status)}
     </Badge>
   )

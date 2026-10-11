@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { normalizeVideoUrl, detectVideoProvider } from '@/lib/media/video-utils'
 
+import { workspaceCommand, workspaceRequestBody, workspaceWriteFailure } from '@/lib/workspace/write-command'
+
 export const runtime = 'nodejs'
 
 /**
@@ -21,43 +23,16 @@ export async function POST(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const body = await request.json()
+    const body = await workspaceRequestBody(request)
     const { source, submission_name, cohort_id } = body
 
-    if (!submission_name?.trim()) {
+    if (typeof submission_name !== 'string' || !submission_name.trim()) {
       return NextResponse.json({ error: 'submission_name is required' }, { status: 400 })
-    }
-
-    // ── Resolve or create team ────────────────────────────────────────────────
-    const teamName = submission_name.trim()
-
-    const { data: existingTeam } = await db
-      .from('teams')
-      .select('team_id')
-      .eq('team_name', teamName)
-      .maybeSingle()
-
-    let teamId: string
-
-    if (existingTeam?.team_id) {
-      teamId = existingTeam.team_id
-    } else {
-      const { data: newTeam, error: teamError } = await db
-        .from('teams')
-        .insert({ team_name: teamName })
-        .select('team_id')
-        .single()
-
-      if (teamError || !newTeam?.team_id) {
-        return NextResponse.json({ error: 'Could not create team' }, { status: 500 })
-      }
-      teamId = newTeam.team_id
     }
 
     // ── Resolve source details ────────────────────────────────────────────────
     let fileUrl: string
     let deckSourceType: 'upload' | 'external_url'
-    let videoAssetSourceType: 'upload' | 'external_url'
     let normalizedSourceUrl: string
     let videoProvider: string
     let storagePath: string | null = null
@@ -71,7 +46,7 @@ export async function POST(request: NextRequest) {
     if (source === 'url') {
       const { video_url } = body
 
-      if (!video_url?.trim()) {
+      if (typeof video_url !== 'string' || !video_url.trim()) {
         return NextResponse.json({ error: 'video_url is required for source=url' }, { status: 400 })
       }
 
@@ -86,11 +61,10 @@ export async function POST(request: NextRequest) {
       videoProvider = detectVideoProvider(normalized)
       fileUrl = normalized
       deckSourceType = 'external_url'
-      videoAssetSourceType = 'external_url'
     } else if (source === 'upload') {
       const { storage_path, storage_bucket, original_filename, mime_type, size_bytes } = body
 
-      if (!storage_path || !storage_bucket) {
+      if (typeof storage_path !== 'string' || !storage_path || typeof storage_bucket !== 'string' || !storage_bucket) {
         return NextResponse.json({ error: 'storage_path and storage_bucket are required for source=upload' }, { status: 400 })
       }
 
@@ -99,74 +73,31 @@ export async function POST(request: NextRequest) {
       normalizedSourceUrl = fileUrl
       videoProvider = 'direct'
       deckSourceType = 'upload'
-      videoAssetSourceType = 'upload'
-      storagePath = storage_path
-      storageBucket = storage_bucket
-      audioStoragePath = body.audio_storage_path ?? null
-      audioStorageBucket = body.audio_storage_bucket ?? null
-      originalFilename = original_filename ?? null
-      mimeType = mime_type ?? null
+      storagePath = typeof storage_path === 'string' ? storage_path : null
+      storageBucket = typeof storage_bucket === 'string' ? storage_bucket : null
+      audioStoragePath = typeof body.audio_storage_path === 'string' ? body.audio_storage_path : null
+      audioStorageBucket = typeof body.audio_storage_bucket === 'string' ? body.audio_storage_bucket : null
+      originalFilename = typeof original_filename === 'string' ? original_filename : null
+      mimeType = typeof mime_type === 'string' ? mime_type : null
       sizeBytes = typeof size_bytes === 'number' ? size_bytes : null
     } else {
       return NextResponse.json({ error: 'source must be "url" or "upload"' }, { status: 400 })
     }
 
-    // ── Determine next version ────────────────────────────────────────────────
-    const { count } = await db
-      .from('decks')
-      .select('deck_id', { count: 'exact', head: true })
-      .eq('team_id', teamId)
-
-    const branchOrder = (count || 0) + 1
-
-    // ── Create deck ───────────────────────────────────────────────────────────
-    const { data: deck, error: deckError } = await db
-      .from('decks')
-      .insert({
-        team_id: teamId,
-        version: branchOrder === 1 ? 'before' : 'after',
-        branch_name: branchOrder === 1 ? 'Main branch' : `Branch ${branchOrder}`,
-        branch_order: branchOrder,
-        file_url: fileUrl,
-        status: 'uploaded',
-        content_type: 'video',
-        source_type: deckSourceType,
-        cohort_id: cohort_id ?? null,
-      })
-      .select('deck_id')
-      .single()
-
-    if (deckError || !deck?.deck_id) {
-      return NextResponse.json({ error: deckError?.message || 'Could not create deck' }, { status: 500 })
-    }
-
-    // ── Create video_assets ───────────────────────────────────────────────────
-    const { error: assetError } = await db.from('video_assets').insert({
-      deck_id: deck.deck_id,
-      source_type: videoAssetSourceType,
-      source_url: fileUrl,
-      normalized_source_url: normalizedSourceUrl,
-      storage_bucket: storageBucket,
-      storage_path: storagePath,
-      audio_storage_path: audioStoragePath,
-      audio_storage_bucket: audioStorageBucket,
-      original_filename: originalFilename,
-      mime_type: mimeType,
-      size_bytes: sizeBytes,
-      provider: videoProvider,
-    })
-
-    if (assetError) {
-      // Roll back deck
-      await db.from('decks').delete().eq('deck_id', deck.deck_id)
-      return NextResponse.json({ error: assetError.message }, { status: 500 })
-    }
-
-    return NextResponse.json({ deck_id: deck.deck_id, team_id: teamId })
+    const result = await workspaceCommand(db, 'create_workspace_material', { p_command: {
+      kind: 'managed', title: submission_name.trim(),
+      cohort_id: typeof cohort_id === 'string' ? cohort_id : null,
+      file_url: fileUrl, content_type: 'video', source_type: deckSourceType,
+      video_asset: {
+        normalized_source_url: normalizedSourceUrl, provider: videoProvider,
+        storage_path: storagePath, storage_bucket: storageBucket,
+        audio_storage_path: audioStoragePath, audio_storage_bucket: audioStorageBucket,
+        original_filename: originalFilename, mime_type: mimeType, size_bytes: sizeBytes,
+      },
+    } }, 'deck_id')
+    return NextResponse.json({ deck_id: result.deck_id, team_id: result.team_id })
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Internal server error' },
-      { status: 500 }
-    )
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
 }

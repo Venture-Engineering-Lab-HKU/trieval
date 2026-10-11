@@ -7,12 +7,16 @@ import { authFetch } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { Field } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
+import { ContentState } from '@/components/layout/content-state'
 import {
   EmptyState,
   MetricTile,
   Panel,
   SectionHeader,
   StatePill,
+  TeamDataError,
   TeamDetailShell,
   TeamManagerOnly,
   TeamNotFound,
@@ -39,6 +43,10 @@ export default function TeamMembersPage() {
     members,
     invitations,
     membersLoading,
+    membersError,
+    invitationsError,
+    membersReady,
+    invitationsReady,
     loadCohort,
     loadMembers,
   } = useTeamWorkspace()
@@ -46,6 +54,7 @@ export default function TeamMembersPage() {
   const [inviteRole, setInviteRole] = useState<'entrepreneur' | 'evaluator'>('entrepreneur')
   const [inviting, setInviting] = useState(false)
   const [query, setQuery] = useState('')
+  const [inviteError, setInviteError] = useState<string | null>(null)
 
   useEffect(() => {
     if (cohort?.can_manage) void loadMembers()
@@ -60,6 +69,7 @@ export default function TeamMembersPage() {
     }
 
     setInviting(true)
+    setInviteError(null)
     try {
       const res = await authFetch(`/api/cohorts/${cohortId}/invitations`, {
         method: 'POST',
@@ -77,7 +87,9 @@ export default function TeamMembersPage() {
       setInviteEmails('')
       await loadMembers(true)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to send invitations')
+      const message = error instanceof Error ? error.message : 'Failed to send invitations'
+      setInviteError(message)
+      toast.error(message)
     } finally {
       setInviting(false)
     }
@@ -108,82 +120,90 @@ export default function TeamMembersPage() {
   return (
     <TeamDetailShell cohort={cohort} active="members">
       <SectionHeader title="People" description="Submitters and evaluators assigned to this team." />
-      {membersLoading && members.length === 0 ? <EmptyState message="Loading people..." /> : null}
+      {membersLoading && membersReady ? <ContentState kind="loading" description="Refreshing people and invitations…" /> : null}
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {membersReady && !membersError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricTile label="People" value={summary.total} detail="Active team roster" tone="accent" />
         <MetricTile label="Submitters" value={summary.entrepreneurs} detail="Submission owners" />
         <MetricTile label="Evaluators" value={summary.evaluators} detail="Assigned reviewers" />
-        <MetricTile label="Pending invites" value={summary.pendingInvites} detail="Awaiting signup" />
-      </section>
+        <MetricTile label="Pending invites" value={invitationsReady && !invitationsError ? summary.pendingInvites : '—'} detail="Awaiting signup" />
+      </section> : null}
 
       <Panel title="Invite people" description="Add submitters or evaluators by email. Multiple emails are supported.">
-        <form onSubmit={inviteMembers} className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_180px_auto]">
-          <Textarea
-            value={inviteEmails}
-            onChange={(event) => setInviteEmails(event.target.value)}
-            placeholder="email@example.com, second@example.com"
-            className="min-h-[44px] rounded-[18px] bg-white py-3 text-sm font-semibold"
-            disabled={inviting}
-            required
-          />
-          <select
-            value={inviteRole}
-            onChange={(event) => setInviteRole(event.target.value as typeof inviteRole)}
-            className="h-11 rounded-full border border-[rgba(14,15,12,0.14)] bg-white px-4 text-sm font-black text-[#0e0f0c]"
-            disabled={inviting}
-          >
-            <option value="entrepreneur">Submitter</option>
-            <option value="evaluator">Evaluator</option>
-          </select>
-          <Button type="submit" className="w-full lg:w-auto" disabled={inviting || parseEmails(inviteEmails).length === 0}>
+        <form onSubmit={inviteMembers} aria-busy={inviting} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_180px_auto] lg:items-start">
+          <Field label="Email addresses" required hint="Separate multiple emails with spaces, commas or semicolons.">
+            {control => <Textarea {...control}
+              value={inviteEmails}
+              onChange={(event) => setInviteEmails(event.target.value)}
+              placeholder="email@example.com, second@example.com"
+              className="min-h-11"
+              disabled={inviting}
+            />}
+          </Field>
+          <Field label="Team role">
+            {control => <NativeSelect {...control}
+              value={inviteRole}
+              onChange={(event) => setInviteRole(event.target.value as typeof inviteRole)}
+              disabled={inviting}
+            >
+              <option value="entrepreneur">Submitter</option>
+              <option value="evaluator">Evaluator</option>
+            </NativeSelect>}
+          </Field>
+          <Button type="submit" className="min-h-11 w-full lg:mt-7 lg:w-auto" disabled={inviting || parseEmails(inviteEmails).length === 0}>
             {inviting ? 'Sending...' : 'Send invite'}
           </Button>
         </form>
+        {inviteError ? <ContentState kind="error" description={inviteError} className="mt-4" /> : null}
       </Panel>
 
       <Panel
         title="Member list"
-        description={`${filteredMembers.length} visible member${filteredMembers.length === 1 ? '' : 's'}`}
+        description={membersReady ? `${filteredMembers.length} visible member${filteredMembers.length === 1 ? '' : 's'}` : 'Team roster'}
         actions={
-          <div className="relative w-full sm:w-auto">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#545752]" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search members"
-              className="h-11 w-full rounded-full pl-10 font-semibold sm:w-[220px]"
-            />
-          </div>
+          <Field label="Search members">
+            {control => <div className="relative w-full sm:w-auto">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input {...control}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search members"
+                className="h-11 w-full pl-10 sm:w-[220px]"
+              />
+            </div>}
+          </Field>
         }
       >
-        {filteredMembers.length === 0 ? (
-          <EmptyState message="No members match this view." />
+        {membersError ? <TeamDataError message={members.length ? `${membersError}. Previously loaded people may be out of date.` : membersError} onRetry={() => void loadMembers(true)} /> : null}
+        {membersError && members.length === 0 ? null : !membersReady ? (
+          <ContentState kind="loading" description="Loading people…" />
+        ) : filteredMembers.length === 0 ? (
+          <ContentState kind={query.trim() ? 'no-matches' : 'empty'} description={query.trim() ? 'No members match this search.' : 'No members yet. Invite submitters or evaluators to this team.'} />
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
             {filteredMembers.map((member) => (
-              <article key={member.member_id} className="rounded-[18px] bg-[#fbfcf8] p-4">
+              <article key={member.member_id} className="rounded-[var(--radius)] bg-muted/40 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-black">
+                    <h4 className="break-words text-sm font-semibold">
                       {member.profiles?.full_name || member.profiles?.email || 'Team member'}
-                    </h3>
+                    </h4>
                     {member.profiles?.full_name ? (
-                      <p className="mt-1 truncate text-xs font-semibold text-[#454745]">
+                      <p className="mt-1 break-words text-xs font-semibold text-muted-foreground">
                         {member.profiles?.email || 'Email unavailable'}
                       </p>
                     ) : null}
                   </div>
                   <StatePill tone={member.role === 'evaluator' ? 'neutral' : 'good'}>{roleLabel(member.role)}</StatePill>
                 </div>
-                <div className="mt-4 grid grid-cols-2 gap-3 text-xs font-semibold text-[#454745]">
+                <div className="mt-4 grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground">
                   <div>
-                    <div className="font-black uppercase tracking-wide">Organization</div>
-                    <div className="mt-1 text-[#0e0f0c]">{member.profiles?.organization || 'Not provided'}</div>
+                    <div className="font-semibold uppercase tracking-wide">Organization</div>
+                    <div className="mt-1 text-foreground">{member.profiles?.organization || 'Not provided'}</div>
                   </div>
                   <div>
-                    <div className="font-black uppercase tracking-wide">Joined</div>
-                    <div className="mt-1 text-[#0e0f0c]">{formatDate(member.joined_at)}</div>
+                    <div className="font-semibold uppercase tracking-wide">Joined</div>
+                    <div className="mt-1 text-foreground">{formatDate(member.joined_at)}</div>
                   </div>
                 </div>
               </article>
@@ -193,16 +213,17 @@ export default function TeamMembersPage() {
       </Panel>
 
       <Panel title="Pending invitations">
-        {invitations.length === 0 ? (
+        {invitationsError ? <TeamDataError message={invitations.length ? `${invitationsError}. Previously loaded invitations may be out of date.` : invitationsError} onRetry={() => void loadMembers(true)} /> : null}
+        {invitationsError && invitations.length === 0 ? null : !invitationsReady ? <ContentState kind="loading" description="Loading invitations…" /> : invitations.length === 0 ? (
           <EmptyState message="No pending invitations." />
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
             {invitations.map((invite) => (
-              <article key={invite.invitation_id} className="rounded-[18px] bg-[#fbfcf8] p-4">
+              <article key={invite.invitation_id} className="rounded-[var(--radius)] bg-muted/40 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-black">{invite.email}</h3>
-                    <p className="mt-1 text-xs font-semibold text-[#454745]">
+                    <h4 className="break-words text-sm font-semibold">{invite.email}</h4>
+                    <p className="mt-1 text-xs font-semibold text-muted-foreground">
                       {roleLabel(invite.invited_role)} · Invited {formatDate(invite.created_at)}
                     </p>
                   </div>

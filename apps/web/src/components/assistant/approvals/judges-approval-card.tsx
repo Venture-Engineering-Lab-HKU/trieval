@@ -9,11 +9,11 @@ export function JudgesApprovalCard({ request }: { request: ApprovalRequest }) {
       : []
 
   return (
-    <div className="mt-3 grid gap-2">
+    <div className="mt-3 grid min-w-0 gap-2">
       {judges.map((judge, index) => (
-        <div key={`${judge.name}-${index}`} className="rounded-[8px] bg-white p-2 shadow-[rgba(14,15,12,0.08)_0_0_0_1px]">
-          <div className="text-sm font-black leading-tight text-[#0e0f0c]">{judge.name}</div>
-          <div className="mt-1 text-xs font-semibold leading-5 text-[#454745]">
+        <div key={`${judge.name}-${index}`} className="rounded-[var(--radius-control)] bg-card p-2 shadow-sm">
+          <div className="text-sm font-semibold leading-tight text-foreground">{judge.name}</div>
+          <div className="mt-1 text-xs font-semibold leading-5 text-muted-foreground">
             {judge.role_label || judge.title || judge.expertise || 'Reviewer'}
           </div>
         </div>

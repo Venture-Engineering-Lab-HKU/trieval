@@ -1,38 +1,33 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { toast } from 'sonner'
-import { Plus, Trash2, Search, Users, UserCheck } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { supabase } from '@/lib/supabase'
-import type { CohortMember } from '@/lib/types'
-import { TeamManagementEmptyState, TeamRoleBadge } from '@/components/teams/team-management'
+import { TeamMemberManagementScreen } from '@/components/teams/admin/team-member-management-screen'
+import { readTeamMembers, readMembershipCandidates } from '@/lib/workspace/team-management/read'
+import type { AdminTeamMember, MembershipCandidate, MembershipRole, TeamReadState } from '@/lib/workspace/team-management/contracts'
 
-interface Profile {
-  user_id: string
-  full_name: string | null
-  organization?: string | null
-  expertise?: string | null
-  role: string
-}
+interface CohortMemberTableProps { cohortId: string }
+type Tab = MembershipRole
 
-interface CohortMemberTableProps {
-  cohortId: string
-}
-
-type Tab = 'entrepreneur' | 'evaluator'
-
+// Embedded command owner. The admin-team route and the unchanged APIs own access;
+// personal invitation management remains a separate workflow.
 export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
   const [activeTab, setActiveTab] = useState<Tab>('entrepreneur')
-  const [members, setMembers] = useState<CohortMember[]>([])
-  const [allUsers, setAllUsers] = useState<Profile[]>([])
-  const [loadingMembers, setLoadingMembers] = useState(true)
+  const [memberRows, setMembers] = useState<AdminTeamMember[]>([])
+  const [usersByRole, setUsersByRole] = useState<Record<Tab, MembershipCandidate[]>>({ entrepreneur: [], evaluator: [] })
+  const [membersState, setMembersState] = useState<TeamReadState>('loading')
+  const [memberReadCohortId, setMemberReadCohortId] = useState(cohortId)
+  const [usersState, setUsersState] = useState<Record<Tab, TeamReadState>>({ entrepreneur: 'loading', evaluator: 'loading' })
   const [addingUserId, setAddingUserId] = useState<string | null>(null)
   const [removingId, setRemovingId] = useState<string | null>(null)
   const [memberSearch, setMemberSearch] = useState('')
   const [userSearch, setUserSearch] = useState('')
   const [showAddPanel, setShowAddPanel] = useState(false)
+  const readGeneration = useRef({ members: 0, entrepreneur: 0, evaluator: 0 })
+  const readsMounted = useRef(false)
+  const currentCohortId = useRef(cohortId)
+  currentCohortId.current = cohortId
 
   const token = async () => {
     const { data } = await supabase.auth.getSession()
@@ -40,42 +35,56 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
   }
 
   const fetchMembers = useCallback(async () => {
-    setLoadingMembers(true)
+    if (!readsMounted.current || cohortId !== currentCohortId.current) return
+    const generation = ++readGeneration.current.members
+    setMemberReadCohortId(cohortId)
+    setMembersState('loading')
     try {
       const t = await token()
-      const res = await fetch(`/api/cohorts/${cohortId}/members`, {
-        headers: { Authorization: `Bearer ${t}` },
-      })
-      if (!res.ok) throw new Error(await res.text())
-      const { members: data } = await res.json()
-      setMembers(data)
+      const rows = await readTeamMembers(cohortId, t)
+      if (generation !== readGeneration.current.members || cohortId !== currentCohortId.current) return
+      setMembers(rows)
+      setMembersState('ready')
     } catch {
+      if (generation !== readGeneration.current.members || cohortId !== currentCohortId.current) return
+      setMembersState('unavailable')
       toast.error('Failed to load members')
-    } finally {
-      setLoadingMembers(false)
     }
   }, [cohortId])
 
-  const fetchUsers = useCallback(async () => {
+  const fetchUsers = useCallback(async (role: Tab) => {
+    if (!readsMounted.current) return
+    const generation = ++readGeneration.current[role]
+    setUsersState(current => ({ ...current, [role]: 'loading' }))
     try {
       const t = await token()
-      // Fetch entrepreneurs AND evaluators from the platform
-      const [entRes, evalRes] = await Promise.all([
-        fetch('/api/admin/users?role=entrepreneur', { headers: { Authorization: `Bearer ${t}` } }),
-        fetch('/api/admin/users?role=evaluator', { headers: { Authorization: `Bearer ${t}` } }),
-      ])
-      const entData = entRes.ok ? (await entRes.json()).users : []
-      const evalData = evalRes.ok ? (await evalRes.json()).users : []
-      setAllUsers([...entData, ...evalData])
+      const rows = await readMembershipCandidates(role, t)
+      if (generation !== readGeneration.current[role]) return
+      setUsersByRole(current => ({ ...current, [role]: rows }))
+      setUsersState(current => ({ ...current, [role]: 'ready' }))
     } catch {
-      // silently fail; users list is just for the add panel
+      if (generation !== readGeneration.current[role]) return
+      setUsersState(current => ({ ...current, [role]: 'unavailable' }))
     }
   }, [])
 
   useEffect(() => {
+    const generations = readGeneration.current
+    const mounted = readsMounted
+    mounted.current = true
     void fetchMembers()
-    void fetchUsers()
-  }, [fetchMembers, fetchUsers])
+    return () => { mounted.current = false; generations.members++ }
+  }, [fetchMembers])
+
+  useEffect(() => {
+    const generations = readGeneration.current
+    void fetchUsers('entrepreneur')
+    void fetchUsers('evaluator')
+    return () => {
+      generations.entrepreneur++
+      generations.evaluator++
+    }
+  }, [fetchUsers])
 
   const handleAdd = async (userId: string, role: Tab) => {
     setAddingUserId(userId)
@@ -117,6 +126,9 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
     }
   }
 
+  const currentMembersState = memberReadCohortId === cohortId ? membersState : 'loading'
+  const members = currentMembersState === 'ready' ? memberRows : []
+  const allUsers = [...usersByRole.entrepreneur, ...usersByRole.evaluator]
   const tabMembers = members
     .filter((m) => m.role === activeTab)
     .filter((m) => {
@@ -136,153 +148,13 @@ export function CohortMemberTable({ cohortId }: CohortMemberTableProps) {
       return (u.full_name ?? '').toLowerCase().includes(q) || (u.organization ?? '').toLowerCase().includes(q)
     })
 
-  const tabs: { key: Tab; label: string; icon: React.ElementType }[] = [
-    { key: 'entrepreneur', label: 'Entrepreneurs', icon: Users },
-    { key: 'evaluator', label: 'Evaluators', icon: UserCheck },
-  ]
-
-  return (
-    <div className="space-y-4">
-      {/* Tabs */}
-      <div className="flex items-center gap-2">
-        {tabs.map(({ key, label, icon: Icon }) => {
-          const count = members.filter((m) => m.role === key).length
-          const active = activeTab === key
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => { setActiveTab(key); setShowAddPanel(false); setMemberSearch('') }}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-black transition ${
-                active
-                  ? 'bg-[#0e0f0c] text-white'
-                  : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-              }`}
-            >
-              <Icon className="size-4" />
-              {label}
-              <span className={`rounded-full px-2 py-0.5 text-xs font-black ${active ? 'bg-white/20' : 'bg-[#e2f6d5] text-[#163300]'}`}>
-                {count}
-              </span>
-            </button>
-          )
-        })}
-
-        <div className="ml-auto">
-          <Button
-            size="sm"
-            onClick={() => setShowAddPanel((prev) => !prev)}
-            className="rounded-full font-black"
-          >
-            <Plus className="size-4" />
-            Add {activeTab === 'entrepreneur' ? 'Entrepreneur' : 'Evaluator'}
-          </Button>
-        </div>
-      </div>
-
-      {/* Add panel */}
-      {showAddPanel && (
-        <div className="rounded-[20px] border border-[#9fe870] bg-[#f2fde8] p-4">
-          <p className="text-sm font-black text-[#163300]">
-            Add a platform {activeTab} to this team
-          </p>
-          <div className="relative mt-3">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-            <Input
-              placeholder="Search by name or org…"
-              value={userSearch}
-              onChange={(e) => setUserSearch(e.target.value)}
-              className="pl-10 font-semibold"
-            />
-          </div>
-          <div className="mt-3 max-h-48 overflow-y-auto space-y-2">
-            {eligibleUsers.length === 0 ? (
-              <p className="py-4 text-center text-sm font-semibold text-[#454745]">
-                {userSearch ? 'No matches found' : 'All eligible users are already members'}
-              </p>
-            ) : (
-              eligibleUsers.map((u) => (
-                <div key={u.user_id} className="flex items-center justify-between gap-3 rounded-[14px] bg-white px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-black">{u.full_name ?? u.user_id}</p>
-                    {u.organization && (
-                      <p className="truncate text-xs font-semibold text-[#454745]">{u.organization}</p>
-                    )}
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={addingUserId === u.user_id}
-                    onClick={() => handleAdd(u.user_id, activeTab)}
-                    className="shrink-0 rounded-full font-black"
-                  >
-                    {addingUserId === u.user_id ? 'Adding…' : 'Add'}
-                  </Button>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Member search */}
-      {tabMembers.length > 5 && (
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-          <Input
-            placeholder={`Search ${activeTab}s…`}
-            value={memberSearch}
-            onChange={(e) => setMemberSearch(e.target.value)}
-            className="h-11 rounded-full pl-11 font-semibold"
-          />
-        </div>
-      )}
-
-      {/* Member list */}
-      {loadingMembers ? (
-        <div className="rounded-[20px] bg-[#fbfcf8] px-6 py-10 text-center text-sm font-semibold text-[#454745]">
-          Loading members…
-        </div>
-      ) : tabMembers.length === 0 ? (
-        <TeamManagementEmptyState
-          title={memberSearch ? 'No members match your search' : `No ${activeTab}s in this team yet`}
-          description="Use the Add button above to bring platform users into this team."
-        />
-      ) : (
-        <div className="divide-y divide-[rgba(14,15,12,0.06)] rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-white overflow-hidden">
-          {tabMembers.map((member) => (
-            <div key={member.cohort_member_id} className="flex items-center gap-4 px-5 py-4">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e2f6d5] text-sm font-black text-[#163300]">
-                {(member.profile?.full_name ?? '?')[0]?.toUpperCase()}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-black">{member.profile?.full_name ?? member.user_id}</p>
-                {member.role_mismatch ? (
-                  <p className="truncate text-xs font-bold text-[#8a1f1f]">
-                    Account role is {member.account_role ?? member.profile?.role ?? 'unknown'}; remove this mismatched membership.
-                  </p>
-                ) : null}
-                {member.profile?.organization && (
-                  <p className="truncate text-xs font-semibold text-[#454745]">{member.profile.organization}</p>
-                )}
-                {member.profile?.expertise && (
-                  <p className="truncate text-xs font-semibold text-[#9fe870]">{member.profile.expertise}</p>
-                )}
-              </div>
-              <TeamRoleBadge role={member.role} />
-              <button
-                type="button"
-                disabled={removingId === member.cohort_member_id}
-                onClick={() => handleRemove(member.cohort_member_id)}
-                aria-label={`Remove ${member.profile?.full_name ?? member.user_id}`}
-                className="shrink-0 grid size-8 place-items-center rounded-full border border-[rgba(14,15,12,0.12)] text-[#454745] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
-              >
-                <Trash2 className="size-4" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
+  return <TeamMemberManagementScreen activeTab={activeTab} members={members} tabMembers={tabMembers}
+    eligibleUsers={eligibleUsers} membersState={currentMembersState} usersState={usersState[activeTab]}
+    memberSearch={memberSearch} userSearch={userSearch} showAddPanel={showAddPanel}
+    addingUserId={addingUserId} removingId={removingId}
+    onTabChange={key => { setActiveTab(key); setShowAddPanel(false); setMemberSearch('') }}
+    onToggleAddPanel={() => setShowAddPanel(previous => !previous)}
+    onMemberSearchChange={setMemberSearch} onUserSearchChange={setUserSearch}
+    onAdd={handleAdd} onRemove={handleRemove} onRetryMembers={() => void fetchMembers()}
+    onRetryUsers={() => void fetchUsers(activeTab)} />
 }

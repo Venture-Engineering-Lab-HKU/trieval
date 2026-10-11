@@ -74,7 +74,7 @@ export default function LoginPage() {
         footer={(
           <p>
             New to TriEval?{' '}
-            <Link href="/auth/signup" className="font-black text-[#163300] underline-offset-4 hover:underline">
+            <Link href="/auth/signup" className="font-semibold text-success underline-offset-4 hover:underline">
               Create an account
             </Link>
           </p>
@@ -82,16 +82,16 @@ export default function LoginPage() {
       >
         <form className="space-y-4 sm:space-y-5" onSubmit={handleLogin} aria-describedby={errorMessage ? 'login-error' : undefined}>
           {errorMessage ? (
-            <div id="login-error" role="alert" className="flex gap-3 rounded-[18px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
+            <div id="login-error" role="alert" className="flex gap-3 rounded-[var(--radius-control)] border border-border bg-danger-surface p-4 text-sm font-semibold text-destructive">
               <AlertCircle className="mt-0.5 size-5 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           ) : null}
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="font-black text-[#454745]">Email address</Label>
+            <Label htmlFor="email" className="font-semibold text-muted-foreground">Email address</Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#71756f]" />
+              <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
@@ -101,7 +101,7 @@ export default function LoginPage() {
                 autoCapitalize="none"
                 inputMode="email"
                 placeholder="you@example.com"
-                className="h-12 rounded-[16px] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[18px]"
+                className="h-12 rounded-[var(--radius-control)] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[var(--radius-control)]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />
@@ -109,9 +109,9 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="font-black text-[#454745]">Password</Label>
+            <Label htmlFor="password" className="font-semibold text-muted-foreground">Password</Label>
             <div className="relative">
-              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#71756f]" />
+              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
@@ -119,19 +119,19 @@ export default function LoginPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                className="h-12 rounded-[16px] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[18px]"
+                className="h-12 rounded-[var(--radius-control)] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[var(--radius-control)]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />
-              <button
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowPassword((visible) => !visible)}
-                className="absolute right-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#545752] transition hover:bg-[#e2f6d5] hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe870]"
+                className="inline-block h-auto min-w-0 whitespace-normal absolute right-2 top-1/2 grid min-w-0 size-10 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-success-surface hover:text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
               >
                 {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-              </button>
+              </Button>
             </div>
           </div>
 

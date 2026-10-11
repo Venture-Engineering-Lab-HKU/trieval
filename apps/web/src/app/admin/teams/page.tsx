@@ -1,81 +1,58 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
-import Link from 'next/link'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { toast } from 'sonner'
-import { Plus, Search, Archive, ExternalLink, Users } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { PageLoader } from '@/components/layout/page-loader'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
-import type { Cohort, ProgramType } from '@/lib/types'
-import {
-  TeamManagementEmptyState,
-  TeamManagementHero,
-  TeamManagementSection,
-  TeamManagementShell,
-  TeamManagementStats,
-} from '@/components/teams/team-management'
-
-const PROGRAM_TYPE_LABELS: Record<ProgramType, string> = {
-  incubator: 'Incubator',
-  course: 'Course',
-  accelerator: 'Accelerator',
-  competition: 'Competition',
-  other: 'Other',
-}
-
-const PROGRAM_TYPE_COLORS: Record<ProgramType, string> = {
-  incubator: 'bg-blue-50 text-blue-700 border-blue-200',
-  course: 'bg-purple-50 text-purple-700 border-purple-200',
-  accelerator: 'bg-orange-50 text-orange-700 border-orange-200',
-  competition: 'bg-pink-50 text-pink-700 border-pink-200',
-  other: 'bg-[#fbfcf8] text-[#454745] border-[rgba(14,15,12,0.12)]',
-}
-
-interface CohortRow extends Omit<Cohort, 'admin_profile'> {
-  admin_profile?: { full_name: string | null; user_id: string } | null
-  member_count: number
-}
+import { TeamDirectoryScreen } from '@/components/teams/admin/team-directory-screen'
+import { readTeamDirectory } from '@/lib/workspace/team-management/read'
+import type { AdminTeamRow as CohortRow, TeamReadState, TeamStatusFilter } from '@/lib/workspace/team-management/contracts'
 
 export default function TeamsPage() {
   const { checking, authorized } = useRequireRole(['super_admin'])
   const [cohorts, setCohorts] = useState<CohortRow[]>([])
-  const [loading, setLoading] = useState(true)
+  const [readState, setReadState] = useState<TeamReadState>('loading')
+  const [readStatus, setReadStatus] = useState<TeamStatusFilter>('active')
   const [searchTerm, setSearchTerm] = useState('')
-  const [statusFilter, setStatusFilter] = useState<'active' | 'archived' | 'all'>('active')
+  const [statusFilter, setStatusFilter] = useState<TeamStatusFilter>('active')
   const [archiving, setArchiving] = useState<string | null>(null)
+  const readGeneration = useRef(0)
+  const readsMounted = useRef(false)
+  const currentStatus = useRef(statusFilter)
+  currentStatus.current = statusFilter
 
   const fetchCohorts = useCallback(async () => {
-    setLoading(true)
+    // A command from an older filter must not invalidate the current read.
+    if (!readsMounted.current || statusFilter !== currentStatus.current) return
+    const generation = ++readGeneration.current
+    setReadStatus(statusFilter)
+    setReadState('loading')
     try {
       const { data: sessionData } = await supabase.auth.getSession()
-      const token = sessionData.session?.access_token
-      if (!token) return
-
-      const res = await fetch(`/api/cohorts?status=${statusFilter}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      if (!res.ok) {
-        toast.error('Failed to load teams')
-        return
-      }
-      const { cohorts: data } = await res.json()
-      setCohorts(data ?? [])
-    } finally {
-      setLoading(false)
+      const token = sessionData.session?.access_token ?? ''
+      const rows = await readTeamDirectory(statusFilter, token)
+      if (generation !== readGeneration.current || statusFilter !== currentStatus.current) return
+      setCohorts(rows)
+      setReadState('ready')
+    } catch {
+      if (generation !== readGeneration.current || statusFilter !== currentStatus.current) return
+      setReadState('unavailable')
+      toast.error('Failed to load teams')
     }
   }, [statusFilter])
 
   useEffect(() => {
     if (!authorized) return
+    const reads = readGeneration
+    const mounted = readsMounted
+    mounted.current = true
     void fetchCohorts()
+    return () => { mounted.current = false; reads.current++ }
   }, [authorized, fetchCohorts])
 
   const handleArchive = async (cohortId: string, name: string) => {
-    if (!confirm(`Archive "${name}"? It will become read-only.`)) return
+    if (!confirm(`Archive "${name}"? It will leave the active team directory. Existing memberships and submissions are kept.`)) return
     setArchiving(cohortId)
     try {
       const { data: sessionData } = await supabase.auth.getSession()
@@ -114,192 +91,9 @@ export default function TeamsPage() {
 
   if (checking) return <PageLoader label="Opening Teams" />
   if (!authorized) return null
-
-  return (
-    <TeamManagementShell maxWidthClassName="max-w-[1760px]">
-      <TeamManagementHero
-        eyebrow="Super Admin"
-        title="Teams"
-        description="Manage programs, leads, and member counts across the workspace."
-        actions={
-          <Link href="/admin/teams/new">
-            <Button className="h-12 rounded-full px-5 font-black">
-              <Plus className="size-4" />
-              New team
-            </Button>
-          </Link>
-        }
-      >
-        <div className="grid gap-4 xl:grid-cols-[minmax(200px,0.7fr)_minmax(300px,1fr)_auto] xl:items-center">
-            <div>
-              <p className="text-sm font-semibold text-[#454745]">
-                Review active and archived teams from one consistent management surface.
-              </p>
-            </div>
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-              <Input
-                placeholder="Search teams, leads…"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="h-12 rounded-full pl-11 font-semibold"
-                id="teams-search"
-              />
-            </div>
-            <div className="flex gap-2">
-              {(['active', 'archived', 'all'] as const).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setStatusFilter(s)}
-                  className={`rounded-full px-4 py-2 text-sm font-black transition ${
-                    statusFilter === s
-                      ? 'bg-[#0e0f0c] text-white'
-                      : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5]'
-                  }`}
-                >
-                  {s.charAt(0).toUpperCase() + s.slice(1)}
-                </button>
-              ))}
-            </div>
-          </div>
-        <div className="mt-4">
-          <TeamManagementStats
-            items={[
-              { label: 'Teams', value: stats.total },
-              { label: 'Active', value: stats.active, tone: 'success' },
-              { label: 'Members', value: stats.totalMembers },
-              { label: 'Program types', value: stats.types },
-            ]}
-            columnsClassName="sm:grid-cols-2 xl:grid-cols-4"
-          />
-        </div>
-      </TeamManagementHero>
-
-      <TeamManagementSection
-        title="Team directory"
-        description="Open a team to manage members, settings, and assigned leads."
-      >
-        <div className="overflow-hidden rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white">
-          {loading ? (
-            <div className="grid min-h-[320px] place-items-center">
-              <p className="text-sm font-semibold text-[#454745]">Loading teams…</p>
-            </div>
-          ) : filteredCohorts.length === 0 ? (
-            <div className="p-6">
-              <TeamManagementEmptyState
-                title={searchTerm ? 'No teams match your search' : 'No teams yet'}
-                description={
-                  searchTerm
-                    ? 'Try a different search term.'
-                    : 'Create your first team to start organising your programs.'
-                }
-                action={
-                  !searchTerm ? (
-                    <Link href="/admin/teams/new" className="inline-block">
-                      <Button className="rounded-full font-black">
-                        <Plus className="size-4" />
-                        Create first team
-                      </Button>
-                    </Link>
-                  ) : null
-                }
-              />
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-[rgba(14,15,12,0.08)]">
-                    <th className="px-6 py-4 text-left text-xs font-black uppercase text-[#454745]">Team</th>
-                    <th className="px-6 py-4 text-left text-xs font-black uppercase text-[#454745]">Type</th>
-                    <th className="px-6 py-4 text-left text-xs font-black uppercase text-[#454745]">Program Lead</th>
-                    <th className="px-6 py-4 text-left text-xs font-black uppercase text-[#454745]">Members</th>
-                    <th className="px-6 py-4 text-left text-xs font-black uppercase text-[#454745]">Status</th>
-                    <th className="px-6 py-4 text-right text-xs font-black uppercase text-[#454745]">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[rgba(14,15,12,0.06)]">
-                  {filteredCohorts.map((cohort) => (
-                    <tr key={cohort.cohort_id} className="group transition hover:bg-[#fbfcf8]">
-                      <td className="px-6 py-4">
-                        <div className="font-black">{cohort.name}</div>
-                        {cohort.description && (
-                          <div className="mt-0.5 max-w-xs truncate text-xs font-semibold text-[#454745]">
-                            {cohort.description}
-                          </div>
-                        )}
-                      </td>
-                      <td className="px-6 py-4">
-                        {cohort.program_type ? (
-                          <span
-                            className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-black ${
-                              PROGRAM_TYPE_COLORS[cohort.program_type]
-                            }`}
-                          >
-                            {PROGRAM_TYPE_LABELS[cohort.program_type]}
-                          </span>
-                        ) : (
-                          <span className="text-xs text-[#454745]">—</span>
-                        )}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="font-semibold">
-                          {cohort.admin_profile?.full_name ?? (
-                            <span className="text-[#454745]">Unassigned</span>
-                          )}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1.5 font-black">
-                          <Users className="size-3.5 text-[#454745]" />
-                          {cohort.member_count ?? 0}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4">
-                        <Badge
-                          variant={cohort.status === 'active' ? 'default' : 'secondary'}
-                          className="rounded-full px-2.5 py-1 font-black"
-                        >
-                          {cohort.status}
-                        </Badge>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center justify-end gap-2">
-                          <Link href={`/admin/teams/${cohort.cohort_id}`}>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="rounded-full font-black"
-                              aria-label={`Open ${cohort.name}`}
-                            >
-                              <ExternalLink className="size-3.5" />
-                              Open
-                            </Button>
-                          </Link>
-                          {cohort.status === 'active' && (
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              disabled={archiving === cohort.cohort_id}
-                              onClick={() => handleArchive(cohort.cohort_id, cohort.name)}
-                              className="rounded-full font-black text-[#454745] hover:bg-red-50 hover:text-red-600"
-                              aria-label={`Archive ${cohort.name}`}
-                            >
-                              <Archive className="size-3.5" />
-                              {archiving === cohort.cohort_id ? '…' : 'Archive'}
-                            </Button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </TeamManagementSection>
-    </TeamManagementShell>
-  )
+  const currentReadState = readStatus === statusFilter ? readState : 'loading'
+  return <TeamDirectoryScreen cohorts={cohorts} filteredCohorts={filteredCohorts} stats={stats}
+    readState={currentReadState} search={searchTerm} statusFilter={statusFilter} archiving={archiving}
+    onSearchChange={setSearchTerm} onStatusFilterChange={setStatusFilter} onArchive={handleArchive}
+    onRetry={() => void fetchCohorts()} />
 }

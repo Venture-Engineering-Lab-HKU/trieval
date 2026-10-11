@@ -1,6 +1,7 @@
 'use client'
 
-import { TeamSettingsPanel, type TeamSettingsCohort } from '@/components/teams/team-settings-panel'
+import { TeamSettingsPanel } from '@/components/teams/team-settings-panel'
+import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 import {
   Panel,
   SectionHeader,

@@ -1,8 +1,11 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
+
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { ScoutPanel } from '@/components/assistant/scout-panel'
+import { ScoutDrawer } from '@/components/assistant/scout-drawer'
 import { authFetch } from '@/lib/api-client'
 import type { Message, RunResponse, SurfaceContext } from '@/lib/assistant/runtime/state'
 
@@ -103,8 +106,7 @@ export function DashboardScoutPanel({ open, visibleState, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 flex w-full justify-end bg-black/20 backdrop-blur-[1px] md:w-auto md:min-w-[420px]">
-      <div className="h-full w-full bg-[#fbfcf8] shadow-[rgba(14,15,12,0.22)_-18px_0_48px] md:w-[460px] xl:w-[520px]">
+    <ScoutDrawer label="Dashboard guide" onClose={onClose}>
         <ScoutPanel
           title="Dashboard guide"
           subtitle="Ask where to go next, how to start an evaluation, or where to manage profiles and teams."
@@ -133,8 +135,7 @@ export function DashboardScoutPanel({ open, visibleState, onClose }: Props) {
           }}
           />}
         />
-      </div>
-    </div>
+    </ScoutDrawer>
   )
 }
 
@@ -149,21 +150,21 @@ function DashboardScoutEmptyState({ onSelectPrompt }: { onSelectPrompt: (prompt:
   return (
     <div className="mx-auto flex min-h-full w-full max-w-[420px] flex-col justify-end gap-4 py-8">
       <div>
-        <h3 className="text-xl font-black leading-tight text-[#0e0f0c]">Ask Scout where to go</h3>
-        <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+        <h3 className="text-xl font-semibold leading-tight text-foreground">Ask Scout where to go</h3>
+        <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
           Scout can point you to submissions, reviews, teams, profile setup, and account pages.
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
         {actions.map(([label, prompt]) => (
-          <button
+          <Button variant="ghost" size="sm"
             key={label}
             type="button"
             onClick={() => onSelectPrompt(prompt)}
-            className="rounded-[8px] bg-white px-3 py-2 text-left text-xs font-black text-[#0e0f0c] shadow-[rgba(14,15,12,0.10)_0_0_0_1px] transition hover:bg-[#e2f6d5] focus:outline-none focus:ring-2 focus:ring-[#0e0f0c]/15"
+            className="inline-block h-auto min-w-0 whitespace-normal rounded-[var(--radius-control)] bg-card px-3 py-2 text-left text-xs font-semibold text-foreground shadow-sm transition hover:bg-success-surface focus:outline-none focus:ring-2 focus:ring-ring/15"
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

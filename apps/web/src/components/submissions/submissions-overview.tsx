@@ -1,26 +1,17 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, FileText } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { UserPageHeader, UserPageHeaderStats } from '@/components/layout/user-page-header'
+import { PageFrame } from '@/components/layout/page-frame'
+import { SectionHeading } from '@/components/layout/section-heading'
+import { ContentState } from '@/components/layout/content-state'
 import { cn } from '@/lib/utils'
 
-export function SubmissionsPageShell({
-  children,
-  maxWidthClassName = 'max-w-[1680px]',
-}: {
-  children: ReactNode
-  maxWidthClassName?: string
-}) {
-  return (
-    <div className="min-h-screen bg-[#fbfcf8] px-3 py-3 text-[#0e0f0c] sm:px-6 sm:py-5 lg:px-10">
-      <div className={cn('mx-auto w-full space-y-4', maxWidthClassName)}>
-        {children}
-      </div>
-    </div>
-  )
+export function SubmissionsPageShell({ children, maxWidthClassName }: { children: ReactNode; maxWidthClassName?: string }) {
+  return <PageFrame width="wide" maxWidthClassName={maxWidthClassName}>{children}</PageFrame>
 }
 
 export function SubmissionsHero({
@@ -77,17 +68,9 @@ export function SubmissionsSection({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-4 sm:rounded-[28px] sm:p-5 md:p-7">
-      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <div>
-          <h2 className="text-lg font-black tracking-normal sm:text-xl md:text-2xl">{title}</h2>
-          {description ? (
-            <p className="mt-1 text-sm font-semibold text-[#454745]">{description}</p>
-          ) : null}
-        </div>
-        {actions}
-      </div>
-      <div className="mt-5">{children}</div>
+    <section className="@container min-w-0 rounded-[var(--radius-panel)] border border-border bg-card">
+      <SectionHeading title={title} description={description} actions={actions} className="border-b border-border px-5 py-4 md:px-6" />
+      <div className="min-w-0 p-5 md:p-6">{children}</div>
     </section>
   )
 }
@@ -101,16 +84,7 @@ export function SubmissionsEmptyState({
   description: string
   action?: ReactNode
 }) {
-  return (
-    <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] px-4 py-8 text-center sm:rounded-[24px] sm:px-6 sm:py-12">
-      <div className="mx-auto grid size-12 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
-        <FileText className="size-6" />
-      </div>
-      <h3 className="mt-4 text-xl font-black">{title}</h3>
-      <p className="mt-1.5 text-sm font-semibold text-[#454745]">{description}</p>
-      {action ? <div className="mt-5">{action}</div> : null}
-    </div>
-  )
+  return <ContentState kind="empty" title={title} description={description} action={action} />
 }
 
 export function SubmissionStatusBadge({
@@ -123,7 +97,7 @@ export function SubmissionStatusBadge({
   return (
     <Badge
       variant="outline"
-      className={cn('rounded-full px-2.5 py-0.5 text-xs font-black', toneClassName)}
+      className={cn('rounded-full px-2.5 py-0.5 text-xs font-semibold', toneClassName)}
     >
       {label}
     </Badge>
@@ -151,45 +125,29 @@ export function SubmissionCard({
   updatedAt: string
   contextLabel?: string
 }) {
+  const id = useId()
   return (
-    <Link href={href} className="group block">
-      <article className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white transition group-hover:-translate-y-0.5 group-hover:shadow-lg sm:rounded-[28px]">
-        <div className="grid gap-3 p-4 sm:gap-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(330px,0.8fr)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)_auto] lg:items-center">
+    <Link href={href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-details ${id}-facts`}
+      className="@container group block min-w-0 rounded-[var(--radius-panel)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+      <article className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card text-card-foreground transition group-hover:border-primary/50 group-hover:shadow-sm">
+        <div className="grid min-w-0 gap-4 p-4 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @3xl:items-start">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate text-base font-black sm:text-lg lg:text-xl">{title}</h3>
-              {track ? <Badge variant="outline">{track}</Badge> : null}
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <h3 id={`${id}-title`} className="min-w-0 break-words text-lg font-semibold">{title}</h3>
+              {track ? <Badge variant="outline" className="max-w-full whitespace-normal break-words">{track}</Badge> : null}
+              <ArrowUpRight aria-hidden="true" className="ml-auto size-4 shrink-0 text-primary" />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-[#454745]">
-              <span className="inline-flex items-center gap-1">
-                <FileText className="size-4" />
-                {versionCount} {versionCount === 1 ? 'version' : 'versions'}
-              </span>
-              {latestVersionLabel ? <span>Latest version: {latestVersionLabel}</span> : null}
-              {contextLabel ? <span>{contextLabel}</span> : null}
+            <div id={`${id}-details`} className="mt-2 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1"><FileText aria-hidden="true" className="size-4" />{versionCount} {versionCount === 1 ? 'version' : 'versions'}</span>
+              {latestVersionLabel ? <span className="break-words">Latest version: {latestVersionLabel}</span> : null}
+              {contextLabel ? <span className="break-words">{contextLabel}</span> : null}
             </div>
           </div>
-
-          <div className="grid grid-cols-3 gap-1.5 rounded-[16px] bg-[#fbfcf8] p-2.5 sm:gap-3 sm:rounded-[18px] sm:p-3">
-            <div>
-              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Status</div>
-              <div className="mt-1 text-sm font-black">{statusLabel}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Score</div>
-              <div className="mt-1 text-sm font-black">{scoreLabel}</div>
-            </div>
-            <div>
-              <div className="text-[10px] font-bold uppercase text-[#6b6f68]">Updated</div>
-              <div className="mt-1 text-sm font-black">{updatedAt}</div>
-            </div>
-          </div>
-
-          <div className="hidden justify-self-end lg:block">
-            <div className="grid size-11 place-items-center rounded-full bg-[#9fe870] text-[#163300]">
-              <ArrowUpRight className="size-5" />
-            </div>
-          </div>
+          <dl id={`${id}-facts`} className="grid min-w-0 gap-3 rounded-[var(--radius-control)] bg-muted/40 p-3 @sm:grid-cols-3">
+            {[['Status', statusLabel], ['Score', scoreLabel], ['Updated', updatedAt]].map(([label, value]) => (
+              <div key={label} className="min-w-0"><dt className="text-xs font-semibold text-muted-foreground">{label}</dt><dd className="mt-1 break-words text-sm font-semibold">{value}</dd></div>
+            ))}
+          </dl>
         </div>
       </article>
     </Link>

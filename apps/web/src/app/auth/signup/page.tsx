@@ -82,7 +82,7 @@ function SignupForm() {
         footer={(
           <p>
             Already have an account?{' '}
-            <Link href="/auth/login" className="font-black text-[#163300] underline-offset-4 hover:underline">
+            <Link href="/auth/login" className="font-semibold text-success underline-offset-4 hover:underline">
               Sign in
             </Link>
           </p>
@@ -90,7 +90,7 @@ function SignupForm() {
       >
         <form className="space-y-4 sm:space-y-5" onSubmit={handleSignup} aria-describedby={errorMessage ? 'signup-error' : undefined}>
           {errorMessage ? (
-            <div id="signup-error" role="alert" className="flex gap-3 rounded-[18px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
+            <div id="signup-error" role="alert" className="flex gap-3 rounded-[var(--radius-control)] border border-border bg-danger-surface p-4 text-sm font-semibold text-destructive">
               <AlertCircle className="mt-0.5 size-5 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -121,9 +121,9 @@ function SignupForm() {
           />
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="font-black text-[#454745]">Password</Label>
+            <Label htmlFor="password" className="font-semibold text-muted-foreground">Password</Label>
             <div className="relative">
-              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#71756f]" />
+              <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
@@ -132,21 +132,21 @@ function SignupForm() {
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
                 minLength={8}
-                className="h-12 rounded-[16px] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[18px]"
+                className="h-12 rounded-[var(--radius-control)] pl-12 pr-14 text-base font-semibold sm:h-14 sm:rounded-[var(--radius-control)]"
                 aria-invalid={Boolean(errorMessage)}
                 required
               />
-              <button
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowPassword((visible) => !visible)}
-                className="absolute right-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#545752] transition hover:bg-[#e2f6d5] hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe870]"
+                className="inline-block h-auto min-w-0 whitespace-normal absolute right-2 top-1/2 grid min-w-0 size-10 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-success-surface hover:text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
               >
                 {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-              </button>
+              </Button>
             </div>
-            <p className="text-xs font-semibold text-[#71756f]">Use eight or more characters.</p>
+            <p className="text-xs font-semibold text-muted-foreground">Use eight or more characters.</p>
           </div>
 
           <Button type="submit" size="lg" className="mt-2 w-full" disabled={submitting}>
@@ -182,9 +182,9 @@ function AuthInput({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="font-black text-[#454745]">{label}</Label>
+      <Label htmlFor={id} className="font-semibold text-muted-foreground">{label}</Label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71756f]">{icon}</span>
+        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">{icon}</span>
         <Input
           id={id}
           type={type}
@@ -194,7 +194,7 @@ function AuthInput({
           autoCapitalize={type === 'email' ? 'none' : undefined}
           inputMode={type === 'email' ? 'email' : undefined}
           placeholder={placeholder}
-          className="h-12 rounded-[16px] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[18px]"
+          className="h-12 rounded-[var(--radius-control)] pl-12 pr-4 text-base font-semibold sm:h-14 sm:rounded-[var(--radius-control)]"
           aria-invalid={invalid}
           required
         />

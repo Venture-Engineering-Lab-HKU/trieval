@@ -5,13 +5,8 @@ import { Plus, Trash2, Loader2, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Field } from '@/components/ui/field'
+import { NativeSelect } from '@/components/ui/native-select'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import type { RubricGroup, EvaluationMetric } from '@/lib/types'
@@ -134,158 +129,56 @@ export function RubricGroupSelector({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2">
-        <BookOpen className="h-4 w-4 text-[#163300] shrink-0" />
-        <span className="text-sm font-semibold text-[#0e0f0c]">
-          {cohortId ? 'Team rubric' : 'Rubric Group'}
-        </span>
-        {activeGroup && (
-          <Badge
-            variant="outline"
-            className="text-xs border-[#163300] text-[#163300] bg-[#e2f6d5]"
-          >
-            Active
-          </Badge>
-        )}
+    <section className="@container min-w-0 space-y-4">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <BookOpen className="size-4 shrink-0 text-success" />
+        <h3 className="text-sm font-semibold">{cohortId ? 'Team rubric' : 'Rubric Group'}</h3>
+        {activeGroup ? <Badge variant="outline" className="bg-success-surface text-success">Active</Badge> : null}
       </div>
-
-      {cohortId && groups.length === 0 ? (
-        <p className="rounded-[14px] border border-[rgba(14,15,12,0.08)] bg-[#fbfcf8] px-3 py-2 text-xs font-semibold text-[#454745]">
-          This team is using the system default rubric. Edit the criteria below and save to create a team-owned rubric.
-        </p>
-      ) : null}
-
-      <div className="flex items-center gap-2">
-        {/* Group switcher */}
-        <Select
-          value={activeGroupId || ''}
-          onValueChange={handleActivate}
-          disabled={switching !== null}
-        >
-          <SelectTrigger className="flex-1 border-gray-200 focus:ring-[#163300]">
-            {switching ? (
-              <span className="flex items-center gap-2 text-gray-500">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                Switching...
-              </span>
-            ) : (
-              <SelectValue placeholder="Select a rubric group" />
-            )}
-          </SelectTrigger>
-          <SelectContent>
-            {groups.map((g) => (
-              <SelectItem key={g.group_id} value={g.group_id}>
-                <span className="flex items-center gap-2">
-                  {g.name}
-                  {g.is_active && (
-                    <span className="text-xs text-[#163300] font-medium">(active)</span>
-                  )}
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        {/* Delete active group is prevented; show delete for non-active when selected via list */}
-        {activeGroup && !activeGroup.is_active && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleDelete(activeGroup)}
-            disabled={deleting !== null}
-            className="h-10 px-3 border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-          >
-            {deleting === activeGroup.group_id ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Trash2 className="h-4 w-4" />
-            )}
-          </Button>
-        )}
-
-        {/* New group button */}
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setShowNewInput(!showNewInput)}
-          className="h-10 px-3 border-gray-200 text-gray-600 hover:border-[#163300] hover:text-[#0e0f0c]"
-        >
-          <Plus className="h-4 w-4 mr-1" />
-          New
-        </Button>
+      {cohortId && groups.length === 0 ? <p className="rounded-[var(--radius-control)] border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
+        This team is using the system default rubric. Edit the criteria below and save to create a team-owned rubric.
+      </p> : null}
+      <div className="grid min-w-0 gap-3 @sm:grid-cols-[minmax(0,1fr)_auto] @sm:items-start" aria-busy={switching !== null}>
+        <Field label={cohortId ? 'Active team rubric group' : 'Active rubric group'} hint="Choosing a group activates it immediately.">
+          {(control) => <NativeSelect {...control} value={activeGroupId || ''} disabled={switching !== null}
+            onChange={event => void handleActivate(event.target.value)}>
+            <option value="" disabled>{switching ? 'Switching...' : 'Select a rubric group'}</option>
+            {groups.map(group => <option key={group.group_id} value={group.group_id}>{group.name}{group.is_active ? ' (active)' : ''}</option>)}
+          </NativeSelect>}
+        </Field>
+        <div className="flex flex-wrap gap-2 @sm:pt-7">
+          {activeGroup && !activeGroup.is_active ? <Button type="button" variant="outline" size="icon"
+            aria-label={`Delete ${activeGroup.name}`} onClick={() => handleDelete(activeGroup)} disabled={deleting !== null}
+            className="text-destructive hover:bg-danger-surface hover:text-destructive">
+            {deleting === activeGroup.group_id ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+          </Button> : null}
+          <Button type="button" variant="outline" onClick={() => setShowNewInput(!showNewInput)} aria-expanded={showNewInput}><Plus className="size-4" />New</Button>
+        </div>
       </div>
-
-      {/* Delete any group from the list */}
-      {groups.filter((g) => !g.is_active).length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {groups
-            .filter((g) => !g.is_active)
-            .map((g) => (
-              <span
-                key={g.group_id}
-                className="inline-flex items-center gap-1 text-xs bg-gray-100 text-gray-600 rounded px-2 py-0.5"
-              >
-                {g.name}
-                <button
-                  onClick={() => handleDelete(g)}
-                  disabled={deleting === g.group_id}
-                  className="ml-0.5 hover:text-red-600 transition-colors"
-                  aria-label={`Delete ${g.name}`}
-                >
-                  {deleting === g.group_id ? (
-                    <Loader2 className="h-3 w-3 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-3 w-3" />
-                  )}
-                </button>
-              </span>
-            ))}
-        </div>
-      )}
-
-      {/* Inline new group creation */}
-      {showNewInput && (
-        <div className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-          <Input
-            value={newGroupName}
-            onChange={(e) => setNewGroupName(e.target.value)}
-            placeholder="e.g. HKU X HKSTP 2027"
-            className="flex-1 h-9 text-sm border-gray-200 focus-visible:ring-[#163300]"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') handleCreate()
-              if (e.key === 'Escape') {
-                setShowNewInput(false)
-                setNewGroupName('')
-              }
-            }}
-            autoFocus
-          />
-          <Button
-            size="sm"
-            onClick={handleCreate}
-            disabled={creating || !newGroupName.trim()}
-            className="h-9 bg-[#163300] hover:bg-[#0e0f0c] text-white text-sm"
-          >
-            {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Create'}
+      {groups.filter(group => !group.is_active).length ? <ul aria-label="Inactive rubric groups" className="flex min-w-0 flex-wrap gap-2">
+        {groups.filter(group => !group.is_active).map(group => <li key={group.group_id} className="flex min-w-0 max-w-full items-center gap-2 rounded-[var(--radius-control)] bg-muted/40 pl-3 text-sm">
+          <span className="min-w-0 break-words">{group.name}</span>
+          <Button type="button" variant="ghost" size="icon" onClick={() => handleDelete(group)} disabled={deleting === group.group_id}
+            aria-label={`Delete ${group.name}`} className="shrink-0 text-destructive hover:bg-danger-surface hover:text-destructive">
+            {deleting === group.group_id ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
           </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              setShowNewInput(false)
-              setNewGroupName('')
-            }}
-            className="h-9 text-gray-500"
-          >
-            Cancel
-          </Button>
+        </li>)}
+      </ul> : null}
+      {showNewInput ? <div className="min-w-0 space-y-3 rounded-[var(--radius-control)] border border-dashed border-border bg-muted/40 p-4" aria-busy={creating}>
+        <Field label="New rubric group name" hint="The new group starts with the current metrics. Creating it does not activate it.">
+          {(control) => <Input {...control} value={newGroupName} onChange={event => setNewGroupName(event.target.value)}
+            placeholder="e.g. HKU X HKSTP 2027" autoFocus
+            onKeyDown={event => {
+              if (event.key === 'Enter') handleCreate()
+              if (event.key === 'Escape') { setShowNewInput(false); setNewGroupName('') }
+            }} />}
+        </Field>
+        <div className="flex flex-wrap gap-3">
+          <Button type="button" onClick={handleCreate} disabled={creating || !newGroupName.trim()}>{creating ? <Loader2 className="size-4 animate-spin" /> : 'Create'}</Button>
+          <Button type="button" variant="outline" onClick={() => { setShowNewInput(false); setNewGroupName('') }}>Cancel</Button>
         </div>
-      )}
-
-      {activeGroup?.description && (
-        <p className="text-xs text-gray-500 italic">{activeGroup.description}</p>
-      )}
-    </div>
+      </div> : null}
+      {activeGroup?.description ? <p className="break-words text-sm text-muted-foreground">{activeGroup.description}</p> : null}
+    </section>
   )
 }

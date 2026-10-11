@@ -12,6 +12,7 @@ import { getSafeErrorMessage } from './errors'
 import { incrementReviewerWorkloads, selectReviewers } from './judge-selection'
 import {
   clearEvaluationJobArtifacts,
+  claimEvaluationJob,
   createEvaluationJob,
   getEvaluationJob,
   saveEvaluationEvidence,
@@ -594,7 +595,16 @@ export async function startEvaluationJob(input: {
       materialContentType: deck.content_type ?? 'pdf',
     })
 
-    await incrementReviewerWorkloads(input.db, judges)
+    try {
+      await incrementReviewerWorkloads(input.db, judges)
+    } catch (error) {
+      try {
+        await updateJobProgress({ db: input.db, jobId, step: 'failed', status: 'failed', errorMessage: getSafeErrorMessage(error) })
+      } catch (recoveryError) {
+        console.error('[evaluation-agent] Failed to record startup failure:', recoveryError)
+      }
+      throw error
+    }
 
     return jobId
   })
@@ -604,8 +614,9 @@ export async function runEvaluationJob(input: {
   db: SupabaseClient
   jobId: string
   resetArtifacts?: boolean
+  claimed?: boolean
 }): Promise<void> {
-  return withOpikTrace({
+  await withOpikTrace({
     project: 'trieval-evaluation-agent',
     name: 'evaluation_agent.job',
     threadId: input.jobId,
@@ -618,9 +629,9 @@ export async function runEvaluationJob(input: {
       job_id: input.jobId,
       reset_artifacts: Boolean(input.resetArtifacts),
     },
-    output: () => ({
+    output: (executed) => ({
       job_id: input.jobId,
-      status: 'completed',
+      status: executed ? 'completed' : 'not_claimed',
     }),
   }, () => runEvaluationJobInner(input))
 }
@@ -629,31 +640,36 @@ async function runEvaluationJobInner(input: {
   db: SupabaseClient
   jobId: string
   resetArtifacts?: boolean
-}): Promise<void> {
-  if (input.resetArtifacts) {
-    await withOpikSpan({
-      name: 'evaluation.clear_artifacts',
+  claimed?: boolean
+}): Promise<boolean> {
+  if (!input.claimed && !await claimEvaluationJob(input.db, input.jobId, input.resetArtifacts ? 'failed' : 'queued')) return false
+  let deckId: string | null = null
+  try {
+    const job = await withOpikSpan({
+      name: 'evaluation.load_job',
       type: 'tool',
       input: { job_id: input.jobId },
-      output: () => ({ cleared: true }),
-    }, () => clearEvaluationJobArtifacts(input.db, input.jobId))
-  }
+      output: (loadedJob) => ({
+        job_id: loadedJob.job_id,
+        deck_id: loadedJob.deck_id,
+        mode: loadedJob.mode,
+        evaluation_depth: loadedJob.evaluation_depth,
+        selected_judge_count: loadedJob.selected_judge_ids.length,
+        evaluation_profile_id: loadedJob.evaluation_profile_id || null,
+      }),
+    }, () => getEvaluationJob(input.db, input.jobId))
+    if (job.status !== 'running') return false
+    deckId = job.deck_id
 
-  const job = await withOpikSpan({
-    name: 'evaluation.load_job',
-    type: 'tool',
-    input: { job_id: input.jobId },
-    output: (loadedJob) => ({
-      job_id: loadedJob.job_id,
-      deck_id: loadedJob.deck_id,
-      mode: loadedJob.mode,
-      evaluation_depth: loadedJob.evaluation_depth,
-      selected_judge_count: loadedJob.selected_judge_ids.length,
-      evaluation_profile_id: loadedJob.evaluation_profile_id || null,
-    }),
-  }, () => getEvaluationJob(input.db, input.jobId))
+    if (input.resetArtifacts) {
+      await withOpikSpan({
+        name: 'evaluation.clear_artifacts',
+        type: 'tool',
+        input: { job_id: input.jobId },
+        output: () => ({ cleared: true }),
+      }, () => clearEvaluationJobArtifacts(input.db, input.jobId))
+    }
 
-  try {
     await updateJobProgress({
       db: input.db,
       jobId: input.jobId,
@@ -673,7 +689,7 @@ async function runEvaluationJobInner(input: {
         content_type: row.content_type || null,
       }),
     }, () => getDeckForEvaluation(input.db, job.deck_id))
-    await input.db.from('decks').update({ status: 'evaluating' }).eq('deck_id', deck.deck_id)
+    await setDeckEvaluationStatus(input.db, deck.deck_id, 'evaluating')
     const profileRuntime = await withOpikSpan({
       name: 'evaluation.resolve_profile_runtime',
       type: 'tool',
@@ -919,7 +935,7 @@ async function runEvaluationJobInner(input: {
       reviewerEvaluations,
     }))
 
-    await input.db.from('decks').update({ status: 'completed' }).eq('deck_id', deck.deck_id)
+    await setDeckEvaluationStatus(input.db, deck.deck_id, 'completed')
     await updateJobProgress({
       db: input.db,
       jobId: input.jobId,
@@ -927,10 +943,15 @@ async function runEvaluationJobInner(input: {
       status: 'completed',
       eventStatus: 'completed',
     })
+    return true
   } catch (error) {
     const message = getSafeErrorMessage(error)
-    await input.db.from('decks').update({ status: 'failed' }).eq('deck_id', job.deck_id)
-    await updateJobProgress({
+    if (deckId) {
+      try { await setDeckEvaluationStatus(input.db, deckId, 'failed') } catch (recoveryError) {
+        console.error('[evaluation-agent] Failed to persist deck failure:', recoveryError)
+      }
+    }
+    try { await updateJobProgress({
       db: input.db,
       jobId: input.jobId,
       step: 'failed',
@@ -938,18 +959,27 @@ async function runEvaluationJobInner(input: {
       eventStatus: 'failed',
       message,
       errorMessage: message,
-    })
+    }) } catch (recoveryError) {
+      console.error('[evaluation-agent] Failed to persist job failure:', recoveryError)
+    }
     throw error
   }
+}
+
+async function setDeckEvaluationStatus(db: SupabaseClient, deckId: string, status: 'evaluating' | 'completed' | 'failed') {
+  const { data, error } = await db.from('decks').update({ status }).eq('deck_id', deckId).select('deck_id').maybeSingle()
+  if (error || !data) throw new Error('Unable to save version evaluation status')
 }
 
 export async function retryEvaluationJob(input: {
   db: SupabaseClient
   jobId: string
+  claimed?: boolean
 }): Promise<void> {
   await runEvaluationJob({
     db: input.db,
     jobId: input.jobId,
     resetArtifacts: true,
+    claimed: input.claimed,
   })
 }

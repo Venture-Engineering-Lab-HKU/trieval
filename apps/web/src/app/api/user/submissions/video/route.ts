@@ -2,16 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/server-auth'
 import { DEFAULT_BRANCH_NAME, normalizeBranchName } from '@/lib/workspace/branches'
 import { normalizeVideoUrl, detectVideoProvider } from '@/lib/media/video-utils'
-import { getNextVersionName } from '@/lib/versions/version-format'
+import { workspaceCommand, workspaceRequestBody, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type RequestMode = 'ai' | 'human' | 'hybrid'
 
 function isRequestMode(value: unknown): value is RequestMode {
   return value === 'ai' || value === 'human' || value === 'hybrid'
-}
-
-function resolveLegacyVersion(count: number): 'before' | 'after' {
-  return count === 0 ? 'before' : 'after'
 }
 
 /**
@@ -30,7 +26,7 @@ export async function POST(request: NextRequest) {
   const db = auth.supabase
 
   try {
-    const body = await request.json()
+    const body = await workspaceRequestBody(request)
     const source: 'url' | 'file' = body?.source === 'file' ? 'file' : 'url'
     const title = typeof body?.team_name === 'string' ? body.team_name.trim() : ''
     const cohortId = typeof body?.cohort_id === 'string' && body.cohort_id.trim() ? body.cohort_id.trim() : null
@@ -71,7 +67,7 @@ export async function POST(request: NextRequest) {
     } else {
       const sp = body?.storage_path
       const sb = body?.storage_bucket
-      if (!sp || !sb) return NextResponse.json({ error: 'storage_path and storage_bucket are required' }, { status: 400 })
+      if (typeof sp !== 'string' || !sp || typeof sb !== 'string' || !sb) return NextResponse.json({ error: 'storage_path and storage_bucket are required' }, { status: 400 })
 
       const { data: urlData } = db.storage.from(sb).getPublicUrl(sp)
       fileUrl = urlData.publicUrl
@@ -87,133 +83,21 @@ export async function POST(request: NextRequest) {
       sizeBytes = typeof body?.size_bytes === 'number' ? body.size_bytes : null
     }
 
-    // ── Validate cohort membership + resolve mode ─────────────────────────────
-    let resolvedRequestMode = requestMode
-    if (cohortId) {
-      const { data: membership } = await db
-        .from('cohort_members')
-        .select('cohort_member_id')
-        .eq('cohort_id', cohortId)
-        .eq('user_id', auth.user.id)
-        .eq('role', 'entrepreneur')
-        .maybeSingle()
-
-      const { data: adminMembership } = await db
-        .from('cohort_admins')
-        .select('cohort_admin_id')
-        .eq('cohort_id', cohortId)
-        .eq('user_id', auth.user.id)
-        .maybeSingle()
-
-      if (!membership && !adminMembership) {
-        return NextResponse.json({ error: 'You are not a member of this team' }, { status: 403 })
-      }
-
-      const { data: cohort } = await db
-        .from('cohorts')
-        .select('evaluation_mode_policy, locked_evaluation_mode, submission_opens_at, submission_closes_at')
-        .eq('cohort_id', cohortId)
-        .single()
-
-      if (cohort?.submission_opens_at && new Date(cohort.submission_opens_at).getTime() > Date.now()) {
-        return NextResponse.json({ error: 'This team submission window is not open yet' }, { status: 400 })
-      }
-      if (cohort?.submission_closes_at && new Date(cohort.submission_closes_at).getTime() < Date.now()) {
-        return NextResponse.json({ error: 'This team submission window has closed' }, { status: 400 })
-      }
-      if (cohort?.evaluation_mode_policy === 'locked' && isRequestMode(cohort.locked_evaluation_mode)) {
-        resolvedRequestMode = cohort.locked_evaluation_mode
-      }
-    }
-
-    // ── Resolve or create team ────────────────────────────────────────────────
-    const { data: existingTeam } = await db
-      .from('teams')
-      .select('team_id')
-      .eq('team_name', title)
-      .eq('owner_user_id', auth.user.id)
-      .maybeSingle()
-
-    let teamId = existingTeam?.team_id
-    if (!teamId) {
-      const { data: team, error: teamError } = await db
-        .from('teams')
-        .insert({ team_name: title, owner_user_id: auth.user.id })
-        .select('team_id')
-        .single()
-
-      if (teamError || !team?.team_id) {
-        return NextResponse.json({ error: 'Failed to create submission' }, { status: 500 })
-      }
-      teamId = team.team_id
-    }
-
-    // ── Determine branch order ────────────────────────────────────────────────
-    const { count } = await db
-      .from('decks')
-      .select('deck_id', { count: 'exact', head: true })
-      .eq('team_id', teamId)
-      .eq('submitted_by_user_id', auth.user.id)
-
-    const branchCount = count || 0
-    const versionName = branchCount > 0 && branchName === DEFAULT_BRANCH_NAME
-      ? getNextVersionName(branchCount)
-      : branchName
-
-    // ── Create deck ───────────────────────────────────────────────────────────
-    const { data: deck, error: deckError } = await db
-      .from('decks')
-      .insert({
-        team_id: teamId,
-        version: resolveLegacyVersion(branchCount),
-        file_url: fileUrl,
-        status: 'uploaded',
-        submitted_by_user_id: auth.user.id,
-        requested_evaluation_mode: resolvedRequestMode,
-        request_notes: notes,
-        requested_at: new Date().toISOString(),
-        branch_name: versionName,
-        branch_notes: notes,
-        branch_order: branchCount + 1,
-        content_type: 'video',
-        source_type: deckSourceType,
-        cohort_id: cohortId,
-      })
-      .select('deck_id')
-      .single()
-
-    if (deckError || !deck?.deck_id) {
-      return NextResponse.json({ error: 'Failed to create submission' }, { status: 500 })
-    }
-
-    // ── Create video_assets ───────────────────────────────────────────────────
-    const { error: assetError } = await db.from('video_assets').insert({
-      deck_id: deck.deck_id,
-      source_type: deckSourceType,
-      source_url: fileUrl,
-      normalized_source_url: normalizedSourceUrl,
-      storage_bucket: storageBucket,
-      storage_path: storagePath,
-      audio_storage_path: audioStoragePath,
-      audio_storage_bucket: audioStorageBucket,
-      original_filename: originalFilename,
-      mime_type: mimeType,
-      size_bytes: sizeBytes,
-      provider: videoProvider,
-    })
-
-    if (assetError) {
-      await db.from('decks').delete().eq('deck_id', deck.deck_id)
-      return NextResponse.json({ error: assetError.message }, { status: 500 })
-    }
-
-    return NextResponse.json({
-      success: true,
-      submission_id: teamId,
-      branch_id: deck.deck_id,
-      version_id: deck.deck_id,
-    }, { status: 201 })
-  } catch {
-    return NextResponse.json({ error: 'Failed to create video submission' }, { status: 500 })
+    const result = await workspaceCommand(db, 'create_workspace_material', { p_command: {
+      kind: 'personal', title: title,
+      cohort_id: cohortId,
+      version_name: branchName, notes, requested_evaluation_mode: requestMode,
+      file_url: fileUrl, content_type: 'video', source_type: deckSourceType,
+      video_asset: {
+        normalized_source_url: normalizedSourceUrl, provider: videoProvider,
+        storage_path: storagePath, storage_bucket: storageBucket,
+        audio_storage_path: audioStoragePath, audio_storage_bucket: audioStorageBucket,
+        original_filename: originalFilename, mime_type: mimeType, size_bytes: sizeBytes,
+      },
+    } }, 'deck_id')
+    return NextResponse.json({ success: true, submission_id: result.submission_id, branch_id: result.branch_id, version_id: result.version_id }, { status: 201 })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
 }

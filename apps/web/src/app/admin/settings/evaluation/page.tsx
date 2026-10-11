@@ -1,48 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import type { ReactNode } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { MetricCard } from '@/components/settings/metric-card'
-import { WeightValidator } from '@/components/settings/weight-validator'
-import { PromptEditor } from '@/components/settings/prompt-editor'
-import { RubricGroupSelector } from '@/components/settings/rubric-group-selector'
-import { RubricJsonImporter } from '@/components/settings/rubric-json-importer'
-import { Textarea } from '@/components/ui/textarea'
-import { EvaluationMetric, RubricGroup } from '@/lib/types'
-import { authFetch } from '@/lib/api-client'
-import { formatJudgeDisplayName, formatJudgeSubtitle } from '@/lib/evaluation/judge-utils'
-import { useRequireRole } from '@/hooks/use-require-role'
+import { PageState } from '@/components/layout/page-state'
 import { PageLoader } from '@/components/layout/page-loader'
-import {
-  SettingsHero,
-  SettingsPageShell,
-  SettingsSectionHeader,
-  SettingsSidebar,
-  SettingsSidebarButton,
-  SettingsSurface,
-  SettingsWorkspace,
-} from '@/components/settings/settings-shell'
+import { SystemEvaluationSettingsScreen } from '@/components/settings/system-evaluation-settings-screen'
+import type { EvaluationMetric, RubricGroup } from '@/lib/types'
+import type { SystemSettingsTab as Tab, SystemJudgePoolRow as JudgePoolRow } from '@/lib/profiles/system-settings-contracts'
+import { authFetch } from '@/lib/api-client'
+import { useRequireRole } from '@/hooks/use-require-role'
 import { toast } from 'sonner'
-import { FileText, Loader2, Plus, RotateCcw, Save, Shield, SlidersHorizontal, UsersRound } from 'lucide-react'
-
-type Tab = 'rubric' | 'judges' | 'prompts' | 'guidance'
-
-type JudgePoolRow = {
-  judge_id: string
-  name: string
-  role_label?: string | null
-  title?: string | null
-  firm?: string | null
-  expertise?: string | null
-  personality?: string | null
-  investment_strategy?: string | null
-  status?: 'active' | 'archived'
-  is_default_pool?: boolean
-  display_order?: number | null
-  persona_type?: string | null
-}
 
 export default function EvaluationSettingsPage() {
   const { checking, authorized } = useRequireRole(['super_admin'])
@@ -57,39 +24,73 @@ export default function EvaluationSettingsPage() {
   const [judgePool, setJudgePool] = useState<JudgePoolRow[]>([])
   const [reviewerEngine, setReviewerEngine] = useState('legacy')
 
-  useEffect(() => {
-    if (authorized) loadSettings()
-  }, [authorized])
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [groupsState, setGroupsState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const settingsGeneration = useRef(0)
+  const rubricGeneration = useRef(0)
 
-  const loadSettings = async () => {
+  const receiveRubricGroups = useCallback(async (response: Response, generation: number) => {
+    try {
+      if (!response.ok) throw new Error('Failed to load rubric groups')
+      const data = await response.json()
+      if (!Array.isArray(data.groups)) throw new Error('Invalid rubric group response')
+      if (generation !== rubricGeneration.current) return
+      setRubricGroups(data.groups)
+      setGroupsState('ready')
+    } catch {
+      if (generation !== rubricGeneration.current) return
+      setGroupsState('unavailable')
+    }
+  }, [])
+
+  const loadRubricGroups = async () => {
+    const generation = ++rubricGeneration.current
+    setGroupsState('loading')
+    try {
+      await receiveRubricGroups(await authFetch('/api/rubric-groups'), generation)
+    } catch {
+      if (generation === rubricGeneration.current) setGroupsState('unavailable')
+    }
+  }
+
+  const loadSettings = useCallback(async () => {
+    const generation = ++settingsGeneration.current
+    const groupsGeneration = ++rubricGeneration.current
     setLoading(true)
+    setLoadError(null)
+    setGroupsState('loading')
     try {
       const [settingsRes, groupsRes] = await Promise.all([
         authFetch('/api/settings/evaluation'),
         authFetch('/api/rubric-groups'),
       ])
-
       if (!settingsRes.ok) throw new Error('Failed to load settings')
-
       const data = await settingsRes.json()
-      setMetrics(data.metrics || [])
+      if (!data || !Array.isArray(data.metrics) || !Array.isArray(data.judgePool)) throw new Error('Invalid evaluation settings response')
+      if (generation !== settingsGeneration.current) return
+      setMetrics(data.metrics)
       setPromptTemplate(data.promptTemplate || '')
       setGuidancePrompt(data.guidancePrompt || '')
       setActiveRubricGroupId(data.activeRubricGroupId || null)
-      setJudgePool(data.judgePool || [])
+      setJudgePool(data.judgePool)
       setReviewerEngine(data.reviewerEngine || 'legacy')
-
-      if (groupsRes.ok) {
-        const groupsData = await groupsRes.json()
-        setRubricGroups(groupsData.groups || [])
-      }
+      await receiveRubricGroups(groupsRes, groupsGeneration)
     } catch (error) {
+      if (generation !== settingsGeneration.current) return
+      setLoadError(error instanceof Error ? error.message : 'Failed to load settings')
       console.error('Error loading settings:', error)
       toast.error('Failed to load settings')
     } finally {
-      setLoading(false)
+      if (generation === settingsGeneration.current) setLoading(false)
     }
-  }
+  }, [receiveRubricGroups])
+
+  useEffect(() => {
+    if (authorized) void loadSettings()
+    const settingsReads = settingsGeneration
+    const groupReads = rubricGeneration
+    return () => { settingsReads.current++; groupReads.current++ }
+  }, [authorized, loadSettings])
 
   const callSave = async (payload: Record<string, unknown>, successMsg: string) => {
     setSaving(true)
@@ -227,286 +228,15 @@ export default function EvaluationSettingsPage() {
   if (!authorized) return null
   if (loading) return <PageLoader label="Loading settings" />
 
-  return (
-    <SettingsPageShell>
-      <SettingsHero
-        eyebrow="Super Admin"
-        title="System defaults"
-        description="Manage the default rubric, evaluation prompts, and global guidance that users inherit when they start a new evaluation or create custom copies."
-        actions={
-          <Button
-            variant="outline"
-            onClick={resetToDefaults}
-            disabled={saving}
-            className="h-11 shrink-0 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:bg-[#fbfcf8] hover:text-[#0e0f0c]"
-          >
-            <RotateCcw className="size-4" />
-            Reset to defaults
-          </Button>
-        }
-      />
+  if (loadError) return <PageState kind="error" title="System settings unavailable" description={loadError}
+    action={<Button type="button" variant="outline" onClick={() => void loadSettings()}>Retry settings</Button>} />
 
-      <SettingsWorkspace
-        sidebar={
-          <SettingsSidebar>
-            <NavButton
-              active={tab === 'rubric'}
-              icon={<SlidersHorizontal className="size-4" />}
-              label="Default Rubric"
-              description="Scoring criteria and weights"
-              onClick={() => setTab('rubric')}
-            />
-            <NavButton
-              active={tab === 'judges'}
-              icon={<UsersRound className="size-4" />}
-              label="Judge Pool"
-              description="Default named reviewers"
-              onClick={() => setTab('judges')}
-            />
-            <NavButton
-              active={tab === 'prompts'}
-              icon={<FileText className="size-4" />}
-              label="Default Prompts"
-              description="Evaluation and visual prompts"
-              onClick={() => setTab('prompts')}
-            />
-            <NavButton
-              active={tab === 'guidance'}
-              icon={<Shield className="size-4" />}
-              label="Guidance"
-              description="Global evaluation standards"
-              onClick={() => setTab('guidance')}
-            />
-          </SettingsSidebar>
-        }
-      >
-        <SettingsSurface>
-
-            {/* Default Rubric */}
-            {tab === 'rubric' && (
-              <div className="space-y-6">
-                <SectionHeader
-                  title="Default Rubric"
-                  subtitle="The system rubric all users see by default. Users can copy it to create their own custom version."
-                />
-                <RubricGroupSelector
-                  groups={rubricGroups}
-                  activeGroupId={activeRubricGroupId}
-                  currentMetrics={metrics}
-                  onGroupsChange={setRubricGroups}
-                  onActiveGroupChange={(groupId, newMetrics) => {
-                    setActiveRubricGroupId(groupId)
-                    setMetrics(newMetrics)
-                  }}
-                />
-                <WeightValidator metrics={metrics} />
-                <RubricJsonImporter metrics={metrics} onImport={setMetrics} />
-                <div className="space-y-3">
-                  {metrics.map((metric, index) => (
-                    <MetricCard
-                      key={metric.id}
-                      metric={metric}
-                      onUpdate={(updated) => updateMetric(index, updated)}
-                      onDelete={() => deleteMetric(index)}
-                      onMoveUp={() => moveMetric(index, 'up')}
-                      onMoveDown={() => moveMetric(index, 'down')}
-                      canMoveUp={index > 0}
-                      canMoveDown={index < metrics.length - 1}
-                    />
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-3 pt-2 border-t border-[rgba(14,15,12,0.08)]">
-                  <Button
-                    variant="outline"
-                    onClick={addMetric}
-                    disabled={metrics.length >= 15}
-                    className="border-dashed border-2 border-[rgba(14,15,12,0.14)] font-semibold text-[#454745] hover:border-[#163300] hover:text-[#0e0f0c]"
-                  >
-                    <Plus className="size-4" />
-                    Add metric{metrics.length >= 15 ? ' (max)' : ''}
-                  </Button>
-                  <Button
-                    onClick={saveRubric}
-                    disabled={saving}
-                    className="text-white font-semibold"
-                    style={{ backgroundColor: '#163300' }}
-                  >
-                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-                    Save rubric
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Judge Pool */}
-            {tab === 'judges' && (
-              <div className="space-y-6">
-                <SectionHeader
-                  title="Judge Pool"
-                  subtitle="Controls which system judges appear in user auto-selection and manual judge selection. Existing legacy judges stay available in Admin / Judges."
-                />
-                <div className="grid gap-3 md:grid-cols-3">
-                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
-                    <div className="text-xs font-black uppercase text-[#454745]">Default active</div>
-                    <div className="mt-2 text-3xl font-black">{judgePool.filter((judge) => judge.status !== 'archived' && judge.is_default_pool).length}</div>
-                  </div>
-                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
-                    <div className="text-xs font-black uppercase text-[#454745]">Total system judges</div>
-                    <div className="mt-2 text-3xl font-black">{judgePool.length}</div>
-                  </div>
-                  <div className="rounded-[22px] bg-[#fbfcf8] p-5">
-                    <div className="text-xs font-black uppercase text-[#454745]">Reviewer engine</div>
-                    <div className="mt-2 text-xl font-black capitalize">{reviewerEngine}</div>
-                    <p className="mt-1 text-xs font-semibold text-[#454745]">
-                      {reviewerEngine === 'gemini-strict'
-                        ? 'Production final judging is using Gemini strict mode.'
-                        : 'Production final judging is using the legacy provider stack. Set EVALUATION_AGENT_REVIEWER_ENGINE=gemini-strict to use Gemini.'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  {judgePool.map((judge, index) => (
-                    <div key={judge.judge_id} className="rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white p-5">
-                      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px_160px] lg:items-center">
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="truncate text-lg font-black">{formatJudgeDisplayName(judge)}</h3>
-                            {judge.persona_type ? (
-                              <span className="rounded-full bg-[#fbfcf8] px-2.5 py-1 text-xs font-black capitalize text-[#454745]">
-                                {judge.persona_type}
-                              </span>
-                            ) : null}
-                          </div>
-                          <p className="mt-1 text-sm font-semibold text-[#454745]">{formatJudgeSubtitle(judge)}</p>
-                          {judge.expertise ? (
-                            <p className="mt-2 line-clamp-2 text-xs font-semibold leading-5 text-[#454745]">{judge.expertise}</p>
-                          ) : null}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          <Button
-                            type="button"
-                            variant={judge.is_default_pool ? 'default' : 'outline'}
-                            onClick={() => updateJudgePoolRow(judge.judge_id, { is_default_pool: !judge.is_default_pool })}
-                            className="rounded-full font-black"
-                          >
-                            {judge.is_default_pool ? 'Default' : 'Hidden'}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant={judge.status === 'archived' ? 'outline' : 'default'}
-                            onClick={() => updateJudgePoolRow(judge.judge_id, { status: judge.status === 'archived' ? 'active' : 'archived' })}
-                            className="rounded-full font-black"
-                          >
-                            {judge.status === 'archived' ? 'Archived' : 'Active'}
-                          </Button>
-                        </div>
-                        <Input
-                          aria-label={`Display order for ${judge.name}`}
-                          value={judge.display_order ?? index + 1}
-                          onChange={(event) => updateJudgePoolRow(judge.judge_id, {
-                            display_order: Number.isFinite(Number(event.target.value)) ? Number(event.target.value) : null,
-                          })}
-                          className="rounded-full font-semibold"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex justify-end border-t border-[rgba(14,15,12,0.08)] pt-2">
-                  <Button
-                    onClick={saveJudgePool}
-                    disabled={saving}
-                    className="text-white font-semibold"
-                    style={{ backgroundColor: '#163300' }}
-                  >
-                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-                    Save judge pool
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Default Prompts */}
-            {tab === 'prompts' && (
-              <div className="space-y-6">
-                <SectionHeader
-                  title="Default Prompts"
-                  subtitle="System prompt templates users copy when creating their own. Required variables must remain present."
-                />
-                <div>
-                  <h3 className="mb-3 text-base font-black">Evaluation Prompt</h3>
-                  <PromptEditor
-                    value={promptTemplate}
-                    onChange={setPromptTemplate}
-                  />
-                </div>
-                <div className="pt-2 border-t border-[rgba(14,15,12,0.08)]">
-                  <Button
-                    onClick={savePrompts}
-                    disabled={saving}
-                    className="text-white font-semibold"
-                    style={{ backgroundColor: '#163300' }}
-                  >
-                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-                    Save prompts
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Guidance */}
-            {tab === 'guidance' && (
-              <div className="space-y-6">
-                <SectionHeader
-                  title="Guidance"
-                  subtitle="Global enforcement standards applied across all judge evaluations. Sets tone, rigor, and evidence expectations."
-                />
-                <Textarea
-                  value={guidancePrompt}
-                  onChange={(e) => setGuidancePrompt(e.target.value)}
-                  rows={14}
-                  className="min-h-[320px] rounded-[22px] font-mono text-sm"
-                  placeholder="Example: Be strict about evidence quality. Penalize claims not supported by traction, customer proof, or a credible go-to-market plan."
-                />
-                <div className="flex items-center justify-between pt-2 border-t border-[rgba(14,15,12,0.08)]">
-                  <p className="text-xs font-semibold text-[#454745]">{guidancePrompt.length} characters</p>
-                  <Button
-                    onClick={saveGuidance}
-                    disabled={saving}
-                    className="text-white font-semibold"
-                    style={{ backgroundColor: '#163300' }}
-                  >
-                    {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-                    Save guidance
-                  </Button>
-                </div>
-              </div>
-            )}
-
-        </SettingsSurface>
-      </SettingsWorkspace>
-    </SettingsPageShell>
-  )
-}
-
-function NavButton({
-  active,
-  icon,
-  label,
-  description,
-  onClick,
-}: {
-  active: boolean
-  icon: ReactNode
-  label: string
-  description: string
-  onClick: () => void
-}) {
-  return <SettingsSidebarButton active={active} icon={icon} label={label} description={description} onClick={onClick} />
-}
-
-function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
-  return <SettingsSectionHeader title={title} subtitle={subtitle} />
+  return <SystemEvaluationSettingsScreen tab={tab} metrics={metrics} promptTemplate={promptTemplate} guidancePrompt={guidancePrompt}
+    saving={saving} rubricGroups={rubricGroups} activeRubricGroupId={activeRubricGroupId} judgePool={judgePool}
+    reviewerEngine={reviewerEngine} groupsState={groupsState} onTabChange={setTab} onMetricsChange={setMetrics}
+    onPromptChange={setPromptTemplate} onGuidanceChange={setGuidancePrompt} onGroupsChange={setRubricGroups}
+    onActiveGroupChange={(groupId, newMetrics) => { setActiveRubricGroupId(groupId); setMetrics(newMetrics) }}
+    onAddMetric={addMetric} onUpdateMetric={updateMetric} onDeleteMetric={deleteMetric} onMoveMetric={moveMetric}
+    onJudgePoolRowChange={updateJudgePoolRow} onSaveRubric={saveRubric} onSavePrompts={savePrompts}
+    onSaveGuidance={saveGuidance} onSaveJudgePool={saveJudgePool} onReset={resetToDefaults} onRetryGroups={() => void loadRubricGroups()} />
 }

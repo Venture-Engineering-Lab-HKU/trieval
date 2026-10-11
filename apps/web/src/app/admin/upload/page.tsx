@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { ListChecks, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Field } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { supabase } from '@/lib/supabase'
@@ -15,7 +15,7 @@ import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/layout/page-loader'
 import { CohortSelector } from '@/components/teams/cohort-selector'
 import { useAuth } from '@/components/layout/auth-provider'
-import { getNextVersionName } from '@/lib/versions/version-format'
+import { createUploadAttempt, persistUploadedMaterial } from '@/lib/workspace/uploads'
 import { DOCUMENT_UPLOAD_ACCEPT, materialTitle, resolveFileContentType } from '@/lib/workspace/materials'
 import type { DeckContentType } from '@/lib/types'
 import {
@@ -60,10 +60,10 @@ function formatFileSize(file: File) {
   return `${(file.size / 1024 / 1024).toFixed(2)} MB`
 }
 
-function buildStoragePath(teamId: string, item: PdfQueueItem, index: number, versionOrder: number) {
+function buildStoragePath(item: PdfQueueItem, index: number) {
   const extension = item.file.name.split('.').pop()?.toLowerCase() || (item.contentType === 'image' ? 'png' : 'pdf')
   const baseName = item.file.name.replace(/\.[^.]+$/, '')
-  return `admin-uploads/${item.contentType}s/${teamId}-v${versionOrder}-${Date.now()}-${index}-${safeFilePart(baseName)}.${extension}`
+  return `admin-uploads/${item.contentType}s/${Date.now()}-${index}-${safeFilePart(baseName)}.${extension}`
 }
 
 export default function UploadPage() {
@@ -73,6 +73,7 @@ export default function UploadPage() {
   const uploadScopeLabel = isSuperAdmin ? 'Admin intake' : 'Team intake'
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
+  const submissionInFlight = useRef(false)
 
   const [queue, setQueue] = useState<PdfQueueItem[]>([])
   const [defaultNotes, setDefaultNotes] = useState('')
@@ -96,7 +97,7 @@ export default function UploadPage() {
   }, [cohortId, isSuperAdmin])
 
   const queueSummary = useMemo(() => {
-    const ready = queue.filter((item) => item.status !== 'failed' && item.submissionName.trim()).length
+    const ready = queue.filter((item) => item.status === 'pending' && item.submissionName.trim()).length
     const failed = queue.filter((item) => item.status === 'failed').length
     const created = queue.filter((item) => item.status === 'success').length
 
@@ -154,9 +155,9 @@ export default function UploadPage() {
       current.map((item) =>
         item.id === id
           ? {
-              ...item,
-              ...patch,
-            }
+            ...item,
+            ...patch,
+          }
           : item
       )
     )
@@ -176,114 +177,23 @@ export default function UploadPage() {
     }
   }
 
-  const createOrGetTeamId = async (submissionName: string): Promise<string> => {
-    const { data: existingTeam, error: existingError } = await supabase
-      .from('teams')
-      .select('team_id')
-      .eq('team_name', submissionName)
-      .single()
-
-    if (existingTeam?.team_id) {
-      return existingTeam.team_id
-    }
-
-    if (existingError && existingError.code !== 'PGRST116') {
-      throw new Error(`Could not look up ${submissionName}`)
-    }
-
-    const { data: newTeam, error: teamError } = await supabase
-      .from('teams')
-      .insert({ team_name: submissionName })
-      .select('team_id')
-      .single()
-
-    if (teamError || !newTeam?.team_id) {
-      throw new Error(`Could not create ${submissionName}`)
-    }
-
-    return newTeam.team_id
-  }
-
-  const getNextVersionMetadata = async (teamId: string) => {
-    const { count, error } = await supabase
-      .from('decks')
-      .select('deck_id', { count: 'exact', head: true })
-      .eq('team_id', teamId)
-
-    if (error) {
-      throw new Error(error.message || 'Could not prepare version')
-    }
-
-    const existingCount = count || 0
-    const branchOrder = existingCount + 1
-
-    return {
-      branchName: getNextVersionName(existingCount),
-      branchOrder,
-      legacyVersion: branchOrder === 1 ? 'before' : 'after',
-    }
-  }
-
-  const createSubmission = async (
-    item: PdfQueueItem,
-    index: number,
-    teamCache: Map<string, string>
-  ) => {
+  const createSubmission = async (item: PdfQueueItem, index: number, teamCache: Map<string, string>) => {
     const submissionName = item.submissionName.trim()
-    if (!submissionName) {
-      throw new Error('Submission name is required')
-    }
-
-    const cachedTeamId = teamCache.get(submissionName)
-    const teamId = cachedTeamId || (await createOrGetTeamId(submissionName))
-    teamCache.set(submissionName, teamId)
-
-    const versionMetadata = await getNextVersionMetadata(teamId)
-    const storagePath = buildStoragePath(teamId, item, index, versionMetadata.branchOrder)
-
-    const { error: uploadError } = await supabase.storage
-      .from('pitch-decks')
-      .upload(storagePath, item.file)
-
-    if (uploadError) {
-      throw new Error(uploadError.message || 'Storage upload failed')
-    }
-
-    const { data: urlData } = supabase.storage
-      .from('pitch-decks')
-      .getPublicUrl(storagePath)
-
-    const { data: deck, error: deckError } = await supabase
-      .from('decks')
-      .insert({
-        team_id: teamId,
-        version: versionMetadata.legacyVersion,
-        branch_name: versionMetadata.branchName,
-        branch_order: versionMetadata.branchOrder,
-        branch_notes: defaultNotes.trim() || null,
-        file_url: urlData.publicUrl,
-        status: 'uploaded',
-        requested_evaluation_mode: 'ai',
-        enable_visual_analysis: false,
-        content_type: item.contentType,
-        source_type: 'upload',
-        cohort_id: cohortId ?? null,
-      })
-      .select('deck_id')
-      .single()
-
-    if (deckError || !deck?.deck_id) {
-      throw new Error(deckError?.message || 'Could not create submission')
-    }
-
+    if (!submissionName) throw new Error('Submission name is required')
+    const uploads = createUploadAttempt(supabase.storage.from('pitch-decks'))
+    const storagePath = await uploads.upload(buildStoragePath(item, index), item.file)
+    const { data: urlData } = supabase.storage.from('pitch-decks').getPublicUrl(storagePath)
+    const deck = await persistUploadedMaterial(supabase, uploads, {
+      kind: 'managed', title: submissionName, cohort_id: cohortId,
+      notes: defaultNotes.trim() || null, file_url: urlData.publicUrl,
+      content_type: item.contentType, source_type: 'upload', requested_evaluation_mode: 'ai',
+    })
+    teamCache.set(submissionName, deck.team_id)
     if (item.contentType === 'pdf') {
-      authFetch(`/api/decks/${deck.deck_id}/extract-text`, {
-        method: 'POST',
-      }).catch((error) => {
+      authFetch(`/api/decks/${deck.deck_id}/extract-text`, { method: 'POST' }).catch((error) => {
         console.error(`Background extraction failed for ${deck.deck_id}:`, error)
       })
     }
-
     return deck.deck_id
   }
 
@@ -304,20 +214,23 @@ export default function UploadPage() {
       toast.error('Create or select a team before uploading files')
       return
     }
-
+    if (submissionInFlight.current) return
+    submissionInFlight.current = true
     setUploading(true)
 
     try {
       const teamCache = new Map<string, string>()
       let firstSuccessfulDeckId: string | null = null
       let successCount = 0
+      let failureCount = 0
 
       for (let index = 0; index < queue.length; index += 1) {
         const item = queue[index]
 
-        if (item.status === 'failed') continue
+        if (item.status !== 'pending') continue
 
         if (!item.submissionName.trim()) {
+          failureCount += 1
           updateQueueItem(item.id, { status: 'failed', error: 'Submission name is required' })
           continue
         }
@@ -330,6 +243,7 @@ export default function UploadPage() {
           successCount += 1
           updateQueueItem(item.id, { status: 'success', deckId })
         } catch (error) {
+          failureCount += 1
           updateQueueItem(item.id, {
             status: 'failed',
             error: error instanceof Error ? error.message : 'Could not create submission',
@@ -344,11 +258,16 @@ export default function UploadPage() {
 
       if (successCount > 0) {
         toast.success(`Created ${successCount} submission${successCount === 1 ? '' : 's'}`)
+        if (failureCount > 0) {
+          toast.error(`${failureCount} submission${failureCount === 1 ? '' : 's'} failed. Review the errors before retrying; saved items will not be resubmitted.`)
+          return
+        }
         router.push(isSuperAdmin ? '/admin/submissions' : '/user/team-submissions')
       } else {
         toast.error('No submissions were created')
       }
     } finally {
+      submissionInFlight.current = false
       setUploading(false)
     }
   }
@@ -398,165 +317,161 @@ export default function UploadPage() {
           />
         }
       >
-        <form className="space-y-8" onSubmit={handleSubmit}>
-              <input
-                ref={inputRef}
-                type="file"
-                accept={DOCUMENT_UPLOAD_ACCEPT}
-                multiple
-                className="hidden"
-                onChange={(event) => appendFiles(event.target.files)}
-              />
+        <form className="space-y-8" onSubmit={handleSubmit} aria-busy={uploading}>
+          <input
+            ref={inputRef}
+            type="file"
+            accept={DOCUMENT_UPLOAD_ACCEPT}
+            multiple
+            className="hidden"
+            onChange={(event) => appendFiles(event.target.files)}
+          />
 
-              <SubmissionUploadDropzone
-                title="Choose files"
-                description="Select one PDF/image for a test upload or multiple files for an admin intake batch."
-                onClick={() => inputRef.current?.click()}
-              />
+          <SubmissionUploadDropzone
+            title="Choose files"
+            description="Select one PDF/image for a test upload or multiple files for an admin intake batch."
+            actionLabel="Choose files"
+            onClick={() => inputRef.current?.click()}
+          />
 
-              {(isSuperAdmin || profile?.role === 'admin' || profile?.role === 'team_admin') && (
-                <SubmissionFormSection
-                  title="Assign to Team"
-                  description={
-                    isSuperAdmin
-                      ? 'Select a team to scope these submissions to a specific program cohort.'
-                      : 'Team admin uploads must be assigned to one of your managed teams.'
-                  }
-                >
-                  <CohortSelector
-                    value={cohortId}
-                    onChange={setCohortId}
-                    placeholder={isSuperAdmin ? 'No team assignment' : 'Select team'}
-                    includeAll={isSuperAdmin}
-                    className="w-full"
-                  />
-                </SubmissionFormSection>
-              )}
+          {(isSuperAdmin || profile?.role === 'admin' || profile?.role === 'team_admin') && (
+            <SubmissionFormSection
+              title="Assign to Team"
+              description={
+                isSuperAdmin
+                  ? 'Select a team to scope these submissions to a specific program cohort.'
+                  : 'Team admin uploads must be assigned to one of your managed teams.'
+              }
+            >
+              <Field label="Assign to team">
+                {(control) => <CohortSelector {...control}
+                  value={cohortId}
+                  onChange={setCohortId}
+                  placeholder={isSuperAdmin ? 'No team assignment' : 'Select team'}
+                  includeAll={isSuperAdmin}
+                  className="w-full"
+                />}
+              </Field>
+            </SubmissionFormSection>
+          )}
 
-              <SubmissionFormSection
-                title="Admin notes"
-                description="Optional internal context for these uploaded files."
-              >
-                <Textarea
-                  id="admin-notes"
-                  value={defaultNotes}
-                  onChange={(event) => setDefaultNotes(event.target.value)}
-                  placeholder="Optional internal context for these uploaded files."
-                  aria-label="Admin notes"
-                  rows={3}
-                  className="rounded-[24px] px-5 py-4 text-base font-semibold"
-                />
-              </SubmissionFormSection>
+          <SubmissionFormSection
+            title="Admin notes"
+            description="Optional internal context for these uploaded files."
+          >
+            <Field id="admin-notes" label="Admin notes (optional)">
+              {(control) => <Textarea
+                {...control}
+                value={defaultNotes}
+                onChange={(event) => setDefaultNotes(event.target.value)}
+                placeholder="Optional internal context for these uploaded files."
+                rows={3}
+              />}
+            </Field>
+          </SubmissionFormSection>
 
-              {queue.length > 0 && (
-                <section className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="grid size-10 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
-                        <ListChecks className="size-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-black">Upload queue</h3>
-                        <p className="text-sm font-semibold text-[#454745]">
-                          Confirm names before creating submissions.
-                        </p>
-                      </div>
-                    </div>
-                    <Button type="button" variant="outline" onClick={clearQueue} disabled={uploading}>
-                      Clear queue
-                    </Button>
+          {queue.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="grid size-10 place-items-center rounded-full bg-success-surface text-success">
+                    <ListChecks className="size-5" />
                   </div>
-
-                  <div className="space-y-3">
-                    {queue.map((item) => (
-                      <div
-                        key={item.id}
-                        className="grid gap-4 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 lg:grid-cols-[minmax(0,1fr)_220px_110px]"
-                      >
-                        <div className="space-y-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <Badge variant="outline" className="rounded-full px-3 py-1 font-black">
-                              {materialTitle(item.contentType)}
-                            </Badge>
-                            <span className="truncate text-sm font-bold text-[#454745]">
-                              {item.sourceLabel} · {formatFileSize(item.file)}
-                            </span>
-                          </div>
-                          <div className="space-y-2">
-                            <Label className="text-sm font-black">Submission name</Label>
-                            <Input
-                              value={item.submissionName}
-                              disabled={uploading}
-                              onChange={(event) =>
-                                updateQueueItem(item.id, {
-                                  submissionName: event.target.value,
-                                  status: 'pending',
-                                  error: undefined,
-                                })
-                              }
-                              placeholder="Company or project name"
-                              className="h-12 rounded-2xl px-4 font-semibold"
-                            />
-                          </div>
-                          {item.error && (
-                            <p className="text-sm font-bold text-red-600">{item.error}</p>
-                          )}
-                        </div>
-
-                        <div className="rounded-[18px] bg-white p-4">
-                          <div className="text-xs font-black uppercase text-[#545752]">Version</div>
-                          <div className="mt-2 text-lg font-black">Automatic</div>
-                          <p className="mt-1 text-xs font-semibold leading-5 text-[#454745]">
-                            Existing submission names receive the next version.
-                          </p>
-                        </div>
-
-                        <div className="flex items-start justify-between gap-3 lg:flex-col lg:items-end">
-                          <Badge
-                            variant={item.status === 'failed' ? 'destructive' : item.status === 'success' ? 'default' : 'outline'}
-                            className="rounded-full px-3 py-1 font-black"
-                          >
-                            {item.status === 'uploading' ? 'creating' : item.status}
-                          </Badge>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => removeQueueItem(item.id)}
-                            disabled={uploading}
-                            aria-label={`Remove ${item.sourceLabel}`}
-                          >
-                            <X className="size-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
+                  <div>
+                    <h3 className="text-xl font-semibold">Upload queue</h3>
+                    <p className="text-sm font-semibold text-muted-foreground">
+                      Confirm names before creating submissions.
+                    </p>
                   </div>
-                </section>
-              )}
-
-              <div className="flex flex-wrap gap-4 border-t border-[rgba(14,15,12,0.12)] pt-8">
-                <Button
-                  type="submit"
-                  disabled={uploading || queue.length === 0 || queueSummary.ready === 0}
-                  className="h-14 px-8 text-base"
-                >
-                  {uploading
-                    ? 'Creating submissions...'
-                    : queue.length === 1
-                      ? 'Create and assign'
-                      : 'Create submissions'}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => router.push('/admin/submissions')}
-                  className="h-14 px-8 text-base"
-                >
-                  View submissions
+                </div>
+                <Button type="button" variant="outline" onClick={clearQueue} disabled={uploading}>
+                  Clear queue
                 </Button>
               </div>
-            </form>
+
+              <div className="space-y-3">
+                {queue.map((item) => (
+                  <div
+                    key={item.id}
+                    className="grid gap-4 rounded-[var(--radius-panel)] border border-border bg-muted/40 p-4 min-w-0 @2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Badge variant="outline" className="rounded-full px-3 py-1 font-semibold">
+                          {materialTitle(item.contentType)}
+                        </Badge>
+                        <span className="break-words text-sm font-semibold text-muted-foreground">
+                          {item.sourceLabel} · {formatFileSize(item.file)}
+                        </span>
+                      </div>
+                      <Field label={`Submission name for ${item.sourceLabel}`} error={item.error}>
+                        {(control) => <Input {...control}
+                          value={item.submissionName}
+                          disabled={uploading || item.status === 'success'}
+                          onChange={(event) =>
+                            updateQueueItem(item.id, {
+                              submissionName: event.target.value,
+                              status: 'pending',
+                              error: undefined,
+                            })
+                          }
+                          placeholder="Company or project name"
+                        />}
+                      </Field>
+                    </div>
+
+                    <div className="rounded-[var(--radius-control)] bg-card p-4">
+                      <div className="text-xs font-semibold uppercase text-muted-foreground">Version</div>
+                      <div className="mt-2 text-lg font-semibold">Automatic</div>
+                      <p className="mt-1 text-xs font-semibold leading-5 text-muted-foreground">
+                        Existing submission names receive the next version.
+                      </p>
+                    </div>
+
+                    <div className="flex items-start justify-between gap-3 @2xl:col-span-2">
+                      <Badge
+                        variant={item.status === 'failed' ? 'destructive' : item.status === 'success' ? 'default' : 'outline'}
+                        className="rounded-full px-3 py-1 font-semibold"
+                      >
+                        {item.status === 'uploading' ? 'creating' : item.status}
+                      </Badge>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => removeQueueItem(item.id)}
+                        disabled={uploading}
+                        aria-label={`Remove ${item.sourceLabel}`}
+                      >
+                        <X className="size-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className="flex flex-wrap gap-4 border-t border-border pt-8">
+            <Button
+              type="submit"
+              disabled={uploading || queue.length === 0 || queueSummary.ready === 0}
+            >
+              {uploading
+                ? 'Creating submissions...'
+                : queue.length === 1
+                  ? 'Create and assign'
+                  : 'Create submissions'}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => router.push('/admin/submissions')}
+            >
+              View submissions
+            </Button>
+          </div>
+        </form>
       </SubmissionWizardSurface>
     </SubmissionWizardPage>
   )

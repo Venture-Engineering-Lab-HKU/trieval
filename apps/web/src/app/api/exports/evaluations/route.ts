@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { formatVersionName } from '@/lib/versions/version-format'
+import { csvCell, csvHeader } from '@/lib/exports/csv'
+import { readExportPages } from '@/lib/exports/read-pages'
 
 interface FlatRow {
   result_source: string
@@ -88,6 +90,7 @@ type AgentReviewerRow = {
 }
 
 type AgentReportRow = {
+  reviewer_count: number
   report_id: string
   created_at: string
   deck_id: string
@@ -146,11 +149,6 @@ type AgentReportRow = {
   }[] | null
 }
 
-function csvEscape(value: unknown): string {
-  const str = value == null ? '' : String(value)
-  return `"${str.replace(/"/g, '""')}"`
-}
-
 function asSingle<T>(value: T | T[] | null | undefined): T | null {
   if (!value) return null
   return Array.isArray(value) ? (value[0] || null) : value
@@ -183,6 +181,9 @@ export async function GET(request: NextRequest) {
 
   try {
     const cohortId = new URL(request.url).searchParams.get('cohort_id')
+    if (auth.role !== 'super_admin' && !cohortId) {
+      return NextResponse.json({ error: 'cohort_id is required' }, { status: 400 })
+    }
     if (cohortId && auth.role !== 'super_admin') {
       const owned = await assertCohortOwnership(cohortId, auth.user.id, db)
       if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
@@ -226,18 +227,15 @@ export async function GET(request: NextRequest) {
             )
           )
         )
-      `)
+      `, { count: 'exact' })
       .order('created_at', { ascending: false })
+      .order('evaluation_id', { ascending: false })
 
     if (cohortId) {
-      legacyQuery = legacyQuery.eq('assignments.cohort_id', cohortId)
+      legacyQuery = legacyQuery.eq('assignments.decks.cohort_id', cohortId)
     }
 
-    const { data, error } = await legacyQuery
-
-    if (error || !data) {
-      return NextResponse.json({ error: error?.message || 'Failed to fetch export rows' }, { status: 500 })
-    }
+    const data = await readExportPages<NonNullable<Awaited<typeof legacyQuery>['data']>[number]>((from, to) => legacyQuery.range(from, to), 'evaluation_id')
 
     const legacyRows: FlatRow[] = data.map((row) => {
       const assignment = asSingle(row.assignments)
@@ -291,8 +289,10 @@ export async function GET(request: NextRequest) {
         created_at,
         deck_id,
         average_score,
+        reviewer_count,
         decision,
-        evaluation_jobs (
+        evaluation_jobs!inner (
+          status,
           model_snapshot,
           rubric_snapshot
         ),
@@ -346,26 +346,32 @@ export async function GET(request: NextRequest) {
             name
           )
         )
-      `)
+      `, { count: 'exact' })
       .order('created_at', { ascending: false })
+      .order('report_id', { ascending: false })
+      .eq('evaluation_jobs.status', 'completed')
 
     if (cohortId) {
       agentQuery = agentQuery.eq('decks.cohort_id', cohortId)
     }
 
-    const { data: agentData, error: agentError } = await agentQuery
-
-    if (agentError) {
-      return NextResponse.json({ error: agentError.message || 'Failed to fetch agent export rows' }, { status: 500 })
-    }
+    const agentData = await readExportPages<AgentReportRow>((from, to) => agentQuery.range(from, to), 'report_id')
 
     const agentRows: FlatRow[] = []
-    for (const report of ((agentData || []) as AgentReportRow[])) {
+    const reviewerIds = new Set<string>()
+    for (const report of agentData) {
       const deck = asSingle(report.decks)
       const team = asSingle(deck?.teams)
       const job = asSingle(report.evaluation_jobs)
       const metrics = job?.rubric_snapshot?.metrics
       const reviewers = report.reviewer_evaluations || []
+      if (!Number.isSafeInteger(report.reviewer_count) || report.reviewer_count < 0 || !Array.isArray(reviewers) || reviewers.length !== report.reviewer_count) {
+        throw new Error('Reviewer export coverage unavailable')
+      }
+      for (const reviewer of reviewers) {
+        if (!reviewer.reviewer_evaluation_id || reviewerIds.has(reviewer.reviewer_evaluation_id)) throw new Error('Reviewer export rows overlap')
+        reviewerIds.add(reviewer.reviewer_evaluation_id)
+      }
       const label = versionLabel(deck?.branch_name, deck?.branch_order, deck?.version)
 
       for (const reviewer of reviewers) {
@@ -461,10 +467,10 @@ export async function GET(request: NextRequest) {
     ]
 
     const csv = [
-      headers.join(','),
+      headers.map(csvHeader).join(','),
       ...rows.map((row) =>
         headers
-          .map((key) => csvEscape((row as unknown as Record<string, unknown>)[key]))
+          .map(key => csvCell((row as unknown as Record<string, unknown>)[key]))
           .join(',')
       ),
     ].join('\n')
@@ -479,6 +485,6 @@ export async function GET(request: NextRequest) {
     })
   } catch (error: unknown) {
     console.error('Bulk export failed:', error)
-    return NextResponse.json({ error: 'Failed to export evaluations' }, { status: 500 })
+    return NextResponse.json({ error: 'Export unavailable or incomplete. Retry or narrow the selection.' }, { status: 503 })
   }
 }

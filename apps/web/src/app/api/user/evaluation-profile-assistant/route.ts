@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { requireRole } from '@/lib/server-auth'
+import { createServiceRoleClient, requireRole } from '@/lib/server-auth'
 import { runAssistant } from '@/lib/assistant/runtime/runner'
+import { ApprovalError, assistantSessionId, claimApprovalDecision, ensureOwnedAssistantSession, finishApprovalDecision, persistPendingApprovals } from '@/lib/assistant/approvals/persistence'
 import { detectPromptInjectionSignals } from '@/lib/evaluation-agent/prompt-security'
 import { withOpikSpan, withOpikTrace } from '@/lib/observability/opik'
 import type {
@@ -181,6 +182,7 @@ async function collectSources(formData: FormData): Promise<SourceSummary[]> {
 
 async function persistAssistantRun(input: {
   db: SupabaseClient
+  ledgerDb: SupabaseClient | null
   ownerUserId: string
   sessionId: string
   userMessage: string
@@ -189,17 +191,7 @@ async function persistAssistantRun(input: {
   sources: SourceSummary[]
 }) {
   try {
-    await input.db
-      .from('agent_sessions')
-      .upsert({
-        session_id: input.sessionId,
-        owner_user_id: input.ownerUserId,
-        context_type: 'profiles',
-        status: 'active',
-        updated_at: new Date().toISOString(),
-      }, { onConflict: 'session_id' })
-
-    await input.db
+    const { error: messageError } = await input.db
       .from('agent_messages')
       .insert([
         {
@@ -214,9 +206,10 @@ async function persistAssistantRun(input: {
           tags: message.tags || [],
         })),
       ])
+    if (messageError) throw new Error('Unable to persist assistant messages')
 
     if (input.sources.length) {
-      await input.db
+      const { error: sourceError } = await input.db
         .from('agent_sources')
         .upsert(input.sources.map((source) => ({
           source_id: source.id,
@@ -227,21 +220,25 @@ async function persistAssistantRun(input: {
           text_excerpt: source.text_excerpt || null,
           risk_tags: source.risk_tags,
         })), { onConflict: 'source_id' })
+      if (sourceError) throw new Error('Unable to persist assistant sources')
     }
 
     if (input.toolEvents.length) {
-      await input.db
+      if (!input.ledgerDb) throw new Error('Server tool-call ledger is not configured')
+      const { error: toolError } = await input.ledgerDb
         .from('agent_tool_calls')
         .insert(input.toolEvents.map((event) => ({
           session_id: input.sessionId,
           tool_name: event.name,
-          result_status: event.status,
+          result_status: event.status === 'interrupted' ? 'pending' : event.status,
           arguments_summary: event.detail || event.label,
         })))
+      if (toolError) throw new Error('Unable to persist assistant tool events')
     }
-
+    return true
   } catch (error) {
     console.warn('[evaluation-profile-assistant] persistence skipped or failed', error)
+    return false
   }
 }
 
@@ -252,23 +249,43 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData()
     const message = text(formData.get('message'))
-    const history = safeJson<HistoryItem[]>(formData.get('history'), [])
+    const rawHistory = safeJson<unknown>(formData.get('history'), [])
+    if (!Array.isArray(rawHistory)) return NextResponse.json({ error: 'History must be an array' }, { status: 400 })
+    const history = (rawHistory as HistoryItem[])
       .filter((item) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string')
       .slice(-12)
-    const sessionId = text(formData.get('session_id'), crypto.randomUUID())
+    const sessionId = assistantSessionId(formData.get('session_id'))
+    if (!sessionId) return NextResponse.json({ error: 'Valid session id is required' }, { status: 400 })
     const knownSources = sanitizeKnownSources(safeJson<unknown>(formData.get('known_sources'), []))
-    const approvalDecision = safeJson<ApprovalDecision | null>(formData.get('approval_decision'), null)
+    const rawDecision = safeJson<unknown>(formData.get('approval_decision'), null)
     const surfaceContext = safeJson<SurfaceContext>(formData.get('surface_context'), {
       surface: 'profile-editor',
     })
+    if (!surfaceContext || (surfaceContext.surface !== 'profile-editor' && surfaceContext.surface !== 'team-judges')) {
+      return NextResponse.json({ error: 'Unsupported assistant surface' }, { status: 400 })
+    }
+    if (formData.has('approval_decision') && !rawDecision) return NextResponse.json({ error: 'Invalid approval decision' }, { status: 400 })
 
     const fileCount = formData.getAll('files').filter((item): item is File => item instanceof File && item.size > 0).length
-    const linkCount = safeJson<Array<{ url: string; name?: string }>>(formData.get('links'), []).length
-    const exampleCount = safeJson<Array<{ name: string; fileUrl: string; contentType?: string }>>(formData.get('examples'), []).length
+    const links = safeJson<unknown>(formData.get('links'), [])
+    const examples = safeJson<unknown>(formData.get('examples'), [])
+    if (!Array.isArray(links) || !Array.isArray(examples)) return NextResponse.json({ error: 'Attached links and examples must be arrays' }, { status: 400 })
+    const linkCount = links.length
+    const exampleCount = examples.length
 
-    if (!message && fileCount === 0 && linkCount === 0 && exampleCount === 0 && !approvalDecision) {
+    if (!message && fileCount === 0 && linkCount === 0 && exampleCount === 0 && !rawDecision) {
       return NextResponse.json({ error: 'Message or material is required' }, { status: 400 })
     }
+
+    if (rawDecision && (fileCount || linkCount || exampleCount)) return NextResponse.json({ error: 'Approve the existing proposal separately from new attachments' }, { status: 400 })
+    await ensureOwnedAssistantSession(auth.supabase, auth.user.id, sessionId, !rawDecision)
+    const ledgerDb = createServiceRoleClient()
+    const approvalLedger = () => {
+      if (!ledgerDb) throw new ApprovalError('Server approval persistence is not configured', 503)
+      return ledgerDb
+    }
+    const approvalDecision: ApprovalDecision | null = rawDecision
+      ? await claimApprovalDecision(approvalLedger(), sessionId, surfaceContext, rawDecision) : null
 
     const response = await withOpikTrace({
       project: 'trieval-scout',
@@ -335,6 +352,12 @@ export async function POST(request: NextRequest) {
         approvalDecision,
       })
 
+      if (approvalDecision) {
+        await finishApprovalDecision(approvalLedger(), sessionId, approvalDecision, assistantResponse.status === 'Applied')
+      } else if (assistantResponse.approval_requests.some(request => request.status === 'pending')) {
+        await persistPendingApprovals(approvalLedger(), sessionId, surfaceContext, assistantResponse.approval_requests.filter(request => request.status === 'pending'))
+      }
+
       await withOpikSpan({
         name: 'assistant.persist_run',
         type: 'tool',
@@ -345,9 +368,10 @@ export async function POST(request: NextRequest) {
           source_count: assistantResponse.sources.length,
           approval_count: assistantResponse.approval_requests.length,
         },
-        output: () => ({ persisted: true }),
+        output: (persisted) => ({ persisted }),
       }, () => persistAssistantRun({
         db: auth.supabase,
+        ledgerDb,
         ownerUserId: auth.user.id,
         sessionId,
         userMessage: message || (approvalDecision ? `[approval:${approvalDecision.decision}]` : '[attached material]'),
@@ -363,7 +387,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Assistant run failed' },
-      { status: 500 }
+      { status: error instanceof ApprovalError ? error.status : 500 }
     )
   }
 }

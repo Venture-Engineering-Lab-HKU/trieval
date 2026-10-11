@@ -10,10 +10,10 @@ export function PageLoader({
   className?: string
 }) {
   return (
-    <div className={cn('flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#fbfcf8] px-6', className)}>
+    <div role="status" aria-live="polite" aria-busy="true" className={cn('flex min-h-[var(--app-content-height,100dvh)] items-center justify-center bg-background px-6', className)}>
       <div className="flex flex-col items-center gap-5">
         <BranchLoaderIcon />
-        <p className="text-sm font-black text-[#0e0f0c]">{label}</p>
+        <p className="text-sm font-semibold text-foreground">{label}</p>
       </div>
     </div>
   )
@@ -21,8 +21,8 @@ export function PageLoader({
 
 export function InlineLoader({ label = 'Loading' }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#454745]">
-      <span className="grid size-5 place-items-center">
+    <span role="status" aria-live="polite" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+      <span className="grid min-w-0 size-5 place-items-center">
         <BranchLoaderIcon sizeClassName="size-5" />
       </span>
       {label}
@@ -32,7 +32,7 @@ export function InlineLoader({ label = 'Loading' }: { label?: string }) {
 
 export function BranchLoaderIcon({ sizeClassName = 'size-24' }: { sizeClassName?: string }) {
   return (
-    <svg className={cn('trieval-loader', sizeClassName)} width={240} height={240} viewBox="0 0 240 240" role="status" aria-label="Loading">
+    <svg className={cn('trieval-loader', sizeClassName)} width={240} height={240} viewBox="0 0 240 240" aria-hidden="true" focusable="false">
       <circle className="trieval-loader__ring trieval-loader__ring--a" cx={120} cy={120} r={105} fill="none" stroke="currentColor" strokeWidth={20} strokeDasharray="0 660" strokeDashoffset={-330} strokeLinecap="round" />
       <circle className="trieval-loader__ring trieval-loader__ring--b" cx={120} cy={120} r={35} fill="none" stroke="currentColor" strokeWidth={20} strokeDasharray="0 220" strokeDashoffset={-110} strokeLinecap="round" />
       <circle className="trieval-loader__ring trieval-loader__ring--c" cx={85} cy={120} r={70} fill="none" stroke="currentColor" strokeWidth={20} strokeDasharray="0 440" strokeDashoffset={0} strokeLinecap="round" />

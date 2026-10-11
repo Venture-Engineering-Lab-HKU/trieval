@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
+import { profileCanJoinWorkspaceAs, readWorkspaceEmailDirectory } from '@/lib/workspace/membership'
 type InviteRole = 'entrepreneur' | 'evaluator' | 'team_admin'
 
 function normalizeInviteRole(value: unknown): InviteRole | null {
@@ -25,26 +26,15 @@ function roleLabel(role: InviteRole): string {
   return role.charAt(0).toUpperCase() + role.slice(1)
 }
 
-function profileCanJoinAs(profile: { role: unknown }, invitedRole: InviteRole): boolean {
-  if (invitedRole === 'team_admin') {
-    return profile.role === 'team_admin' || profile.role === 'admin'
-  }
-
-  return profile.role === invitedRole
-}
-
-async function findUserIdByEmail(email: string): Promise<string | null> {
+async function emailDirectory(): Promise<Map<string, string>> {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  if (!serviceRoleKey || !supabaseUrl) return null
+  if (!serviceRoleKey || !supabaseUrl) return new Map()
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   })
-  const { data, error } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
-  if (error) return null
-
-  return data.users.find((user) => user.email?.toLowerCase() === email)?.id ?? null
+  return readWorkspaceEmailDirectory((page, perPage) => adminClient.auth.admin.listUsers({ page, perPage }))
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -78,7 +68,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (!owned) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
-  const body = await request.json().catch(() => ({}))
+  const body = await request.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Invitation details must be an object' }, { status: 400 })
   const emails = normalizeEmails((body as { emails?: unknown; email?: unknown }).emails ?? (body as { email?: unknown }).email)
   const invitedRole = normalizeInviteRole((body as { role?: unknown; invited_role?: unknown }).role ?? (body as { invited_role?: unknown }).invited_role)
 
@@ -88,6 +79,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
   if (!invitedRole) {
     return NextResponse.json({ error: 'role must be entrepreneur, evaluator, or team_admin' }, { status: 400 })
+  }
+
+  let usersByEmail: Map<string, string>
+  try { usersByEmail = await emailDirectory() } catch {
+    return NextResponse.json({ error: 'Account directory unavailable. Retry before sending invitations.' }, { status: 503 })
   }
 
   const results: Array<{
@@ -100,16 +96,21 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   }> = []
 
   for (const email of emails) {
-    const userId = await findUserIdByEmail(email)
+    const userId = usersByEmail.get(email)
 
     if (userId) {
-      const { data: profile } = await auth.supabase
-        .from('profiles')
-        .select('role')
-        .eq('user_id', userId)
-        .maybeSingle()
+      const { data: profile, error: profileError } = await auth.supabase
+        .rpc('workspace_cohort_profile_eligibility', { p_cohort_id: id, p_user_id: userId })
 
-      if (!profile || !profileCanJoinAs(profile, invitedRole)) {
+      if (profileError) {
+        results.push({ email, status: 'failed', error: 'Account permissions unavailable' })
+        continue
+      }
+      if (profile && profile.is_active !== true) {
+        results.push({ email, status: 'failed', user_id: userId, error: 'Only active accounts can join a team.' })
+        continue
+      }
+      if (!profile || !profileCanJoinWorkspaceAs(profile, invitedRole)) {
         results.push({
           email,
           status: 'role_mismatch',
@@ -119,17 +120,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         continue
       }
 
-      if (invitedRole === 'team_admin') {
-        await auth.supabase
+      const membership = invitedRole === 'team_admin'
+        ? await auth.supabase
           .from('cohort_admins')
           .upsert({ cohort_id: id, user_id: userId, created_by: auth.user.id }, { onConflict: 'cohort_id,user_id' })
-      } else {
-        await auth.supabase
+          .select('cohort_id, user_id').single()
+        : await auth.supabase
           .from('cohort_members')
           .upsert({ cohort_id: id, user_id: userId, role: invitedRole }, { onConflict: 'cohort_id,user_id,role' })
-      }
+          .select('cohort_id, user_id').single()
 
-      results.push({ email, status: 'joined', user_id: userId })
+      if (membership.error || membership.data?.user_id !== userId || membership.data?.cohort_id !== id) {
+        results.push({ email, status: 'failed', user_id: userId, error: 'Membership acknowledgement unavailable. Reload members before retrying.' })
+      } else results.push({ email, status: 'joined', user_id: userId })
       continue
     }
 

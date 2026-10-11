@@ -4,23 +4,17 @@ import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
 import { ArrowRight, BarChart3, FilePlus2, Settings2, UsersRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { formatVersionName } from '@/lib/versions/version-format'
+import { ContentState } from '@/components/layout/content-state'
+import { TeamSubmissionRow } from '@/components/teams/workspace/team-submission-row'
 import { formatEvaluationMode } from '@/lib/workspace/branches'
 import {
-  EmptyState,
   MetricTile,
   Panel,
   SectionHeader,
-  StatePill,
   TeamDataError,
   TeamDetailShell,
   TeamNotFound,
   TeamPageSkeleton,
-  deckMaterialLabel,
-  deckTeamName,
-  formatDate,
-  submissionStatusLabel,
-  submissionStatusTone,
 } from './_components/team-detail-ui'
 import { useTeamWorkspace } from './_components/team-workspace-provider'
 
@@ -38,6 +32,7 @@ export default function UserTeamOverviewPage() {
     submissions,
     submissionsLoading,
     submissionsError,
+    submissionsReady,
     loadCohort,
     loadSubmissions,
   } = useTeamWorkspace()
@@ -82,18 +77,20 @@ export default function UserTeamOverviewPage() {
         description="The quickest view of this team’s submissions and current work."
       />
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {submissionsReady && !submissionsError ? <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricTile label="Submissions" value={summary.total} detail="All team materials" tone="accent" />
         <MetricTile label="In progress" value={summary.inProgress} detail="Assigned or evaluating" />
         <MetricTile label="Reports ready" value={summary.reports} detail="Results available" />
         <MetricTile label="Needs attention" value={summary.needsAttention} detail="Failed evaluations" />
-      </section>
+      </section> : null}
+
+      {submissionsLoading && submissionsReady ? <ContentState kind="loading" description="Refreshing submissions…" /> : null}
 
       {submissionsError ? (
-        <TeamDataError message={submissionsError} onRetry={() => void loadSubmissions(true)} />
+        <TeamDataError message={submissions.length ? `${submissionsError}. Previously loaded submissions may be out of date.` : submissionsError} onRetry={() => void loadSubmissions(true)} />
       ) : null}
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
+      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <Panel
           title="Recent submissions"
           description="Latest materials added to this team."
@@ -106,42 +103,25 @@ export default function UserTeamOverviewPage() {
             </Button>
           }
         >
-          {submissionsLoading && submissions.length === 0 ? (
-            <EmptyState message="Loading submissions…" />
+          {submissionsError && submissions.length === 0 ? null : !submissionsReady ? (
+            <ContentState kind="loading" description="Loading submissions…" />
           ) : submissions.length === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] p-6 text-center">
-              <h3 className="text-lg font-black">No submissions yet</h3>
-              <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-6 text-[#454745]">
-                Add a document, image, video, or other supported material to begin an evaluation.
-              </p>
-              <Button asChild className="mt-4">
-                <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
-                  <FilePlus2 className="size-4" />
-                  New submission
-                </Link>
-              </Button>
-            </div>
+            <ContentState
+              kind="empty"
+              title="No submissions yet"
+              description="Add a document, image, video, or other supported material to begin an evaluation."
+              action={
+                <Button asChild>
+                  <Link href={`/user/new-submission?team_id=${encodeURIComponent(cohort.cohort_id)}`}>
+                    <FilePlus2 className="size-4" />
+                    New submission
+                  </Link>
+                </Button>
+              }
+            />
           ) : (
             <div className="grid gap-3">
-              {submissions.slice(0, 5).map((submission) => (
-                <Link
-                  key={submission.deck_id}
-                  href={`/user/teams/${cohort.cohort_id}/submissions/${submission.deck_id}`}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-[18px] bg-[#fbfcf8] p-3.5 transition hover:bg-[#f2f4ee] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-4"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-black">{deckTeamName(submission)}</div>
-                    <div className="mt-1 text-xs font-semibold text-[#454745]">
-                      {deckMaterialLabel(submission)} · {formatVersionName(submission.branch_name, submission.branch_order)}
-                      <span className="sm:hidden"> · {formatDate(submission.created_at)}</span>
-                    </div>
-                  </div>
-                  <StatePill tone={submissionStatusTone(submission.status)}>
-                    {submissionStatusLabel(submission.status)}
-                  </StatePill>
-                  <span className="hidden text-xs font-bold text-[#454745] sm:block">{formatDate(submission.created_at)}</span>
-                </Link>
-              ))}
+              {submissions.slice(0, 5).map(submission => <TeamSubmissionRow key={submission.deck_id} cohortId={cohort.cohort_id} submission={submission} compact />)}
             </div>
           )}
         </Panel>
@@ -149,13 +129,13 @@ export default function UserTeamOverviewPage() {
         <div className="grid content-start gap-4">
           <Panel title="Team workflow" description="Rules applied when new materials are submitted.">
             <dl className="grid gap-3">
-              <div className="rounded-[16px] bg-[#fbfcf8] p-3">
-                <dt className="text-[11px] font-black uppercase tracking-wide text-[#6b6f68]">Evaluation mode</dt>
-                <dd className="mt-1 text-sm font-black">{reviewMode}</dd>
+              <div className="rounded-[var(--radius)] bg-muted/40 p-3">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Evaluation mode</dt>
+                <dd className="mt-1 text-sm font-semibold">{reviewMode}</dd>
               </div>
-              <div className="rounded-[16px] bg-[#fbfcf8] p-3">
-                <dt className="text-[11px] font-black uppercase tracking-wide text-[#6b6f68]">People</dt>
-                <dd className="mt-1 text-sm font-black">{cohort.member_count ?? 0} team members</dd>
+              <div className="rounded-[var(--radius)] bg-muted/40 p-3">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">People</dt>
+                <dd className="mt-1 text-sm font-semibold">{cohort.member_count ?? '—'} team members</dd>
               </div>
             </dl>
           </Panel>
@@ -185,7 +165,7 @@ export default function UserTeamOverviewPage() {
             </Panel>
           ) : (
             <Panel title="Your team access">
-              <p className="text-sm font-semibold leading-6 text-[#454745]">{accessDescription(cohort.access_role)}</p>
+              <p className="text-sm font-semibold leading-6 text-muted-foreground">{accessDescription(cohort.access_role)}</p>
             </Panel>
           )}
         </div>

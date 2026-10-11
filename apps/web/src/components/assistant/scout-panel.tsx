@@ -63,26 +63,26 @@ export function ScoutPanel({
 }: Props) {
   return (
     <aside
-      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-l border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] animate-in slide-in-from-right-8 duration-300"
+      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-l border-border bg-muted/40 animate-in slide-in-from-right-8 duration-300"
       aria-label="Trieval Scout"
     >
       <header className="shrink-0 px-4 py-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[11px] font-black uppercase tracking-[0.22em] text-[#454745]">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
               Trieval Scout
             </div>
-            <h2 className="mt-1 truncate text-2xl font-black leading-none text-[#0e0f0c]">{title}</h2>
-            <p className="mt-1 max-w-[36rem] text-xs font-semibold leading-5 text-[#454745]">{subtitle}</p>
+            <h2 className="mt-1 break-words text-2xl font-semibold leading-none text-foreground">{title}</h2>
+            <p className="mt-1 max-w-[36rem] text-xs font-semibold leading-5 text-muted-foreground">{subtitle}</p>
           </div>
-          <button
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={onClose}
-            className="grid size-9 shrink-0 place-items-center rounded-[8px] bg-white text-[#454745] shadow-[rgba(14,15,12,0.12)_0_0_0_1px] transition hover:bg-[#eef3e9] hover:text-[#0e0f0c]"
+            className="inline-block h-auto min-w-0 whitespace-normal grid min-w-0 size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-card text-muted-foreground shadow-sm transition hover:bg-secondary hover:text-foreground"
             aria-label="Close assistant"
           >
             <X className="size-4" />
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -99,7 +99,7 @@ export function ScoutPanel({
               />
             ))}
             {running ? (
-              <div className="mr-auto flex items-center gap-2 rounded-[8px] border border-[rgba(14,15,12,0.10)] bg-white px-4 py-3 text-sm font-black text-[#454745] shadow-sm">
+              <div role="status" className="mr-auto flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-4 py-3 text-sm font-semibold text-muted-foreground shadow-sm">
                 <Loader2 className="size-4 animate-spin" />
                 Scout is working
               </div>
@@ -109,7 +109,7 @@ export function ScoutPanel({
         </div>
 
         <form
-          className="shrink-0 border-t border-[rgba(14,15,12,0.08)] bg-white/70 p-3 backdrop-blur"
+          className="shrink-0 border-t border-border bg-card/70 p-3 backdrop-blur"
           onSubmit={(event) => {
             event.preventDefault()
             onSubmit()
@@ -129,7 +129,7 @@ export function ScoutPanel({
             />
           ) : null}
 
-          <div className="mx-auto max-w-4xl rounded-[8px] bg-white p-2 shadow-[rgba(14,15,12,0.12)_0_0_0_1px,rgba(14,15,12,0.06)_0_12px_32px]">
+          <div className="mx-auto max-w-4xl rounded-[var(--radius-control)] bg-card p-2 shadow-sm">
             {attachedFiles.length ? (
               <div className="mb-2 flex flex-wrap gap-2 px-1">
                 {attachedFiles.map((item) => (
@@ -139,23 +139,24 @@ export function ScoutPanel({
             ) : null}
             <div className="flex items-end gap-2">
               {attachmentsEnabled ? (
-                <button
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={running}
-                  className={cn(
-                    'grid size-10 shrink-0 place-items-center rounded-[8px] transition',
+                  className={["inline-block h-auto min-w-0 whitespace-normal", cn(
+                    'grid min-w-0 size-10 shrink-0 place-items-center rounded-[var(--radius-control)] transition',
                     attachedFiles.length
-                      ? 'bg-[#e2f6d5] text-[#163300]'
-                      : 'bg-[#f4f7f0] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#163300]'
-                  )}
+                      ? 'bg-success-surface text-success'
+                      : 'bg-muted text-muted-foreground hover:bg-success-surface hover:text-success'
+                  )].join(" ")}
                   aria-label="Attach file"
                 >
                   <Paperclip className="size-4" />
-                </button>
+                </Button>
               ) : null}
               <Textarea
                 ref={inputRef}
+                aria-label="Message to Scout"
                 value={input}
                 onChange={(event) => onInputChange(event.target.value)}
                 onKeyDown={(event) => {
@@ -168,20 +169,20 @@ export function ScoutPanel({
                 disabled={running}
                 className="max-h-32 min-h-11 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm font-semibold shadow-none focus-visible:ring-0"
               />
-              <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="rounded-[8px]">
+              <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="rounded-[var(--radius-control)]">
                 {running ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
               </Button>
             </div>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-semibold text-[#454745]">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-semibold text-muted-foreground">
               <span>{attachedFiles.length ? `${attachedFiles.length} file${attachedFiles.length === 1 ? '' : 's'} attached` : 'Enter to send · Shift+Enter for a new line'}</span>
-              <button
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={onReset}
                 disabled={running}
-                className="rounded-[8px] px-3 py-1 font-black text-[#454745] transition hover:bg-[#f4f7f0] hover:text-[#0e0f0c] disabled:opacity-40"
+                className="inline-block h-auto min-w-0 whitespace-normal rounded-[var(--radius-control)] px-3 py-1 font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
               >
                 Reset
-              </button>
+              </Button>
             </div>
           </div>
         </form>
@@ -207,16 +208,16 @@ function ChatBubble({
     <article className={cn('flex w-full', isUser ? 'justify-end' : 'justify-start')}>
       <div className={cn('flex max-w-[86%] items-start sm:max-w-[720px]', isUser ? 'justify-end' : 'justify-start')}>
         <div className={cn(
-          'min-w-0 rounded-[8px] px-4 py-3',
+          'min-w-0 rounded-[var(--radius-control)] px-4 py-3',
           isUser
-            ? 'rounded-br-md bg-[#0e0f0c] text-white'
-            : 'rounded-bl-md bg-white text-[#0e0f0c] shadow-[rgba(14,15,12,0.10)_0_0_0_1px]'
+            ? 'rounded-br-md bg-primary text-primary-foreground'
+            : 'rounded-bl-md bg-card text-foreground shadow-sm'
         )}
         >
           <div className="space-y-3">
             {parts.map((part, index) => (
               part.type === 'text' ? (
-                <p key={`text-${index}`} className={cn('whitespace-pre-line text-sm font-semibold leading-6', isUser ? 'text-white' : 'text-[#2f312f]')}>
+                <p key={`text-${index}`} className={cn('whitespace-pre-line text-sm font-semibold leading-6', isUser ? 'text-primary-foreground' : 'text-foreground')}>
                   {part.text}
                 </p>
               ) : (
@@ -243,8 +244,8 @@ function ChatBubble({
                 <span
                   key={tag}
                   className={cn(
-                    'rounded-[8px] px-2.5 py-1 text-[10px] font-black uppercase',
-                    isUser ? 'bg-white/10 text-white' : 'bg-[#fbfcf8] text-[#454745]'
+                    'rounded-[var(--radius-control)] px-2.5 py-1 text-[10px] font-semibold uppercase',
+                    isUser ? 'bg-card/10 text-primary-foreground' : 'bg-muted/40 text-muted-foreground'
                   )}
                 >
                   {tag}
@@ -267,17 +268,17 @@ function AttachedFileChip({
 }) {
   const Icon = item.kind === 'image' ? ImageIcon : item.kind === 'video' ? Film : FileText
   return (
-    <span className="inline-flex max-w-full items-center gap-2 rounded-[8px] bg-[#f4f7f0] px-2.5 py-1.5 text-xs font-black text-[#454745]">
+    <span className="inline-flex max-w-full items-center gap-2 rounded-[var(--radius-control)] bg-muted px-2.5 py-1.5 text-xs font-semibold text-muted-foreground">
       <Icon className="size-3.5 shrink-0" />
-      <span className="max-w-[220px] truncate">{item.file.name}</span>
-      <button
+      <span className="max-w-[220px] break-words">{item.file.name}</span>
+      <Button variant="ghost" size="sm"
         type="button"
         onClick={() => onRemove(item.id)}
-        className="grid size-5 shrink-0 place-items-center rounded-[6px] text-[#777b75] transition hover:bg-white hover:text-[#0e0f0c]"
+        className="inline-block h-auto min-w-0 whitespace-normal grid min-w-0 size-5 shrink-0 place-items-center rounded-[6px] text-muted-foreground transition hover:bg-card hover:text-foreground"
         aria-label={`Remove ${item.file.name}`}
       >
         <X className="size-3.5" />
-      </button>
+      </Button>
     </span>
   )
 }
@@ -300,10 +301,10 @@ function MessageAttachmentPill({
           : Paperclip
 
   return (
-    <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-xs font-black', inverted ? 'bg-white/10 text-white' : 'bg-[#f4f7f0] text-[#454745]')}>
+    <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 text-xs font-semibold', inverted ? 'bg-card/10 text-primary-foreground' : 'bg-muted text-muted-foreground')}>
       <Icon className="size-3.5 shrink-0" />
-      <span className="max-w-[220px] truncate">{attachment.name}</span>
-      <span className={cn('uppercase', inverted ? 'text-white/70' : 'text-[#687068]')}>{attachment.kind}</span>
+      <span className="max-w-[220px] break-words">{attachment.name}</span>
+      <span className={cn('uppercase', inverted ? 'text-primary-foreground/70' : 'text-muted-foreground')}>{attachment.kind}</span>
     </span>
   )
 }

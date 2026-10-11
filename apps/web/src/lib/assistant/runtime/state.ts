@@ -1,4 +1,5 @@
 import type { EvaluationMetric } from '@/lib/types'
+import type { ProfileJudgeDraft } from '@/lib/profiles/editor-contracts'
 
 export type Role = 'user' | 'assistant'
 
@@ -107,24 +108,8 @@ export type ProfilePatch = {
   judges?: ProfileJudge[]
 }
 
-export type ProfileJudge = {
-  custom_judge_id?: string | null
-  source_judge_id?: string | null
-  name: string
-  role_label: string
-  title: string
-  firm: string
-  expertise: string
-  years_in_vc: string
-  investment_strategy: string
-  personality: string
-  strictness: string
-  risk_tolerance: string
-  experience_level: string
-  industry_focus: string
-  authoring_mode: 'form' | 'prompt'
-  prompt_override: string
-}
+// Compatibility name; profile draft values have one domain-owned definition.
+export type ProfileJudge = ProfileJudgeDraft
 
 export type RunInput = {
   sessionId: string

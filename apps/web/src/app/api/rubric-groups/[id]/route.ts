@@ -3,6 +3,7 @@ import { requireRole, adminRoles } from '@/lib/server-auth'
 import { assertCohortOwnership } from '@/lib/workspace/cohort-utils'
 import { normalizeEvaluationMetrics, validateMetrics } from '@/lib/profiles/settings-manager'
 import type { EvaluationMetric } from '@/lib/types'
+import { workspaceCommand, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -77,50 +78,16 @@ export async function PUT(request: NextRequest, { params }: Params) {
     updates.rejection_reasons = rejection_reasons as string[]
   }
 
-  const { data, error } = await db
-    .from('rubric_groups')
-    .update(updates)
-    .eq('group_id', id)
-    .select()
-    .single()
 
-  if (error) {
-    if (error.code === '23505') {
-      return NextResponse.json({ error: 'A rubric group with this name already exists' }, { status: 409 })
-    }
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  try {
+    const result = await workspaceCommand(db, 'write_workspace_rubric', {
+      p_command: { action: 'update', group_id: id, ...updates, activate: body.activate === true },
+    }, 'group')
+    return NextResponse.json({ group: result.group })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  if (!data) {
-    return NextResponse.json({ error: 'Rubric group not found' }, { status: 404 })
-  }
-
-  // If this active group was updated, sync the matching settings row.
-  if (data.is_active && metrics !== undefined) {
-    if (data.cohort_id) {
-      await db
-        .from('cohort_evaluation_settings')
-        .upsert(
-          {
-            cohort_id: data.cohort_id,
-            evaluation_metrics: updates.metrics,
-            active_rubric_group_id: data.group_id,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'cohort_id' }
-        )
-    } else {
-      await db
-        .from('admin_evaluation_settings')
-        .update({
-          evaluation_metrics: updates.metrics,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('settings_key', 'default')
-    }
-  }
-
-  return NextResponse.json({ group: data })
 }
 
 /**

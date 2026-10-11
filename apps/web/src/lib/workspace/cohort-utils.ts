@@ -41,6 +41,7 @@ export async function getAdminCohortId(
       .maybeSingle(),
   ])
 
+  if (ownedResult.error || adminMembershipsResult.error) throw new Error('Team permissions unavailable')
   const { data: owned } = ownedResult
 
   if (owned?.cohort_id) return owned.cohort_id
@@ -76,6 +77,7 @@ export async function getAdminCohortIds(
       .eq('cohorts.status', 'active'),
   ])
 
+  if (ownedResult.error || adminMembershipsResult.error) throw new Error('Team permissions unavailable')
   const { data: owned } = ownedResult
 
   for (const row of owned ?? []) {
@@ -101,22 +103,24 @@ export async function assertCohortOwnership(
   adminUserId: string,
   db: SupabaseClient
 ): Promise<boolean> {
-  const { data: owned } = await db
+  const { data: owned, error: ownershipError } = await db
     .from('cohorts')
     .select('cohort_id')
     .eq('cohort_id', cohortId)
     .or(`admin_user_id.eq.${adminUserId},created_by.eq.${adminUserId}`)
     .maybeSingle()
 
+  if (ownershipError) throw new Error('Team permissions unavailable')
   if (owned) return true
 
-  const { data: adminMembership } = await db
+  const { data: adminMembership, error: membershipError } = await db
     .from('cohort_admins')
     .select('cohort_admin_id')
     .eq('cohort_id', cohortId)
     .eq('user_id', adminUserId)
     .maybeSingle()
 
+  if (membershipError) throw new Error('Team permissions unavailable')
   return !!adminMembership
 }
 
@@ -150,6 +154,7 @@ export async function getCohortUserAccess(
       .maybeSingle(),
   ])
 
+  if (membershipResult.error) throw new Error('Team permissions unavailable')
   if (canManage) {
     return { canRead: true, canManage: true, role: 'team_admin' }
   }
@@ -229,18 +234,20 @@ export async function getEffectiveCohortSettings(
   db: SupabaseClient
 ): Promise<EffectiveSettings> {
   // 1. Try cohort-specific settings
-  const { data: cohortSettings } = await db
+  const { data: cohortSettings, error: cohortError } = await db
     .from('cohort_evaluation_settings')
     .select('*')
     .eq('cohort_id', cohortId)
     .maybeSingle()
 
   // 2. Always fetch system defaults as the fallback
-  const { data: systemSettings } = await db
+  const { data: systemSettings, error: systemError } = await db
     .from('admin_evaluation_settings')
     .select('*')
     .eq('settings_key', 'default')
     .maybeSingle()
+
+  if (cohortError || systemError) throw new Error('Evaluation settings unavailable')
 
   const sys = systemSettings as AdminEvaluationSettings | null
   const coh = cohortSettings as CohortEvaluationSettings | null

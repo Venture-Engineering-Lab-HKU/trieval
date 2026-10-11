@@ -1,10 +1,11 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { Braces, Check, Eraser, FileJson, MousePointer2, WandSparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { Field } from '@/components/ui/field'
 import type { EvaluationMetric } from '@/lib/types'
 
 type RubricJsonImporterProps = {
@@ -18,7 +19,7 @@ const examplePayload = {
       id: 'investor_readiness',
       name: 'Investor Readiness',
       description: 'Would an investor understand the opportunity, proof, business model, team, and ask?',
-      weight: 20,
+      weight: 100,
       subcriteria: [
         { id: 'market_scale', name: 'Market scale', description: 'Market size, segment clarity, beachhead, and venture-scale potential.', weight: 18 },
         { id: 'traction_validation', name: 'Traction / validation', description: 'Revenue, pilots, customers, LOIs, growth, retention, or demand proof.', weight: 24 },
@@ -155,6 +156,7 @@ function parseRubricJson(value: string): EvaluationMetric[] {
 }
 
 export function RubricJsonImporter({ metrics: currentMetrics, onImport }: RubricJsonImporterProps) {
+  const editorId = useId()
   const [open, setOpen] = useState(false)
   const [json, setJson] = useState('')
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -204,56 +206,58 @@ export function RubricJsonImporter({ metrics: currentMetrics, onImport }: Rubric
   const lineCount = json ? json.split('\n').length : 0
 
   return (
-    <div className="rounded-[18px] border border-dashed border-[rgba(14,15,12,0.16)] bg-[#fbfcf8] p-4">
+    <div className="rounded-[var(--radius-control)] border border-dashed border-border bg-muted/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-black text-[#0e0f0c]">Rubric JSON import</h3>
-          <p className="mt-1 text-xs font-semibold text-[#454745]">
+          <h3 className="text-sm font-semibold text-foreground">Rubric JSON import</h3>
+          <p className="mt-1 text-xs font-semibold text-muted-foreground">
             Paste a metrics array or an object with metrics. This replaces the unsaved rubric draft.
           </p>
         </div>
-        <Button variant="outline" onClick={toggleOpen} className="rounded-full font-black">
+        <Button type="button" variant="outline" onClick={toggleOpen} aria-expanded={open} aria-controls={editorId}>
           {open ? <X className="size-4" /> : <Braces className="size-4" />}
           {open ? 'Close JSON' : 'Import JSON'}
         </Button>
       </div>
 
       {open ? (
-        <div className="mt-4 space-y-3">
+        <div id={editorId} className="mt-4 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-2">
-              <Button type="button" variant="outline" onClick={selectAllJson} className="h-9 rounded-full px-3 text-xs font-black">
+              <Button type="button" variant="outline" onClick={selectAllJson}>
                 <MousePointer2 className="size-3.5" />
                 Select all
               </Button>
-              <Button type="button" variant="outline" onClick={formatJson} disabled={!json.trim()} className="h-9 rounded-full px-3 text-xs font-black">
+              <Button type="button" variant="outline" onClick={formatJson} disabled={!json.trim()}>
                 <WandSparkles className="size-3.5" />
                 Format
               </Button>
-              <Button type="button" variant="outline" onClick={resetToCurrentRubric} className="h-9 rounded-full px-3 text-xs font-black">
+              <Button type="button" variant="outline" onClick={resetToCurrentRubric}>
                 <FileJson className="size-3.5" />
                 Current rubric
               </Button>
-              <Button type="button" variant="outline" onClick={() => setJson('')} disabled={!json} className="h-9 rounded-full px-3 text-xs font-black">
+              <Button type="button" variant="outline" onClick={() => setJson('')} disabled={!json}>
                 <Eraser className="size-3.5" />
                 Clear
               </Button>
             </div>
-            <p className="text-xs font-semibold text-[#454745]">
+            <p className="text-xs font-semibold text-muted-foreground">
               {lineCount.toLocaleString()} lines · {json.length.toLocaleString()} characters
             </p>
           </div>
-          <Textarea
-            ref={textareaRef}
-            value={json}
-            onChange={(event) => setJson(event.target.value)}
-            placeholder={jsonString(examplePayload)}
-            spellCheck={false}
-            wrap="off"
-            rows={24}
-            className="h-[min(70vh,760px)] min-h-[420px] resize-y overflow-auto rounded-[16px] bg-white font-mono text-[13px] leading-5 text-[#0e0f0c] placeholder:text-[#777b75]"
-          />
-          <Button onClick={importJson} disabled={!json.trim()} className="rounded-full font-black">
+          <Field label="Rubric JSON" hint="Import replaces only the local draft. Use the surrounding settings' save action to persist it.">
+            {(control) => <Textarea {...control}
+              ref={textareaRef}
+              value={json}
+              onChange={(event) => setJson(event.target.value)}
+              placeholder={jsonString(examplePayload)}
+              spellCheck={false}
+              wrap="off"
+              rows={24}
+              className="h-[min(65dvh,640px)] min-h-64 resize-y overflow-auto font-mono text-sm leading-5"
+            />}
+          </Field>
+          <Button type="button" onClick={importJson} disabled={!json.trim()}>
             <Check className="size-4" />
             Use this JSON
           </Button>

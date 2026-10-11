@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {
   getEffectiveEvaluationSettings,
-  resetAdminEvaluationSettingsToDefaults,
+  getDefaultSettings,
 } from '@/lib/profiles/settings-manager'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { workspaceCommand, WorkspaceWriteError, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 /**
  * POST /api/settings/evaluation/reset
@@ -16,26 +17,12 @@ export async function POST(request: NextRequest) {
   }
   const db = auth.supabase
 
+  let committed = false
   try {
-    const result = await resetAdminEvaluationSettingsToDefaults(db)
-
-    if (!result.success) {
-      return NextResponse.json(
-        { error: result.error },
-        { status: 400 }
-      )
-    }
-
-    // Clear the active rubric group link so default metrics aren't synced back into a group
-    await db
-      .from('admin_evaluation_settings')
-      .update({ active_rubric_group_id: null, updated_at: new Date().toISOString() })
-      .eq('settings_key', 'default')
-
-    await db
-      .from('rubric_groups')
-      .update({ is_active: false, updated_at: new Date().toISOString() })
-      .eq('is_active', true)
+    await workspaceCommand(db, 'write_workspace_system_settings', {
+      p_command: { settings: getDefaultSettings(), reset: true },
+    }, 'settings')
+    committed = true
 
     // Fetch updated settings
     const settings = await getEffectiveEvaluationSettings(undefined, db)
@@ -50,10 +37,7 @@ export async function POST(request: NextRequest) {
       activeRubricGroupId: null,
     })
   } catch (error) {
-    console.error('Error resetting settings:', error)
-    return NextResponse.json(
-      { error: 'Failed to reset settings' },
-      { status: 500 }
-    )
+    const failure = workspaceWriteFailure(committed ? new WorkspaceWriteError('Settings reset, but refresh failed. Reload settings before retrying.', 503, true) : error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
 }

@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { canAccessDeck } from '@/lib/workspace/cohort-utils'
 import { requireAuth } from '@/lib/server-auth'
 import { formatVersionName } from '@/lib/versions/version-format'
-import { normalizeAppRole } from '@/lib/auth'
 
 export async function GET(
   request: NextRequest,
@@ -35,30 +34,24 @@ export async function GET(
         completed_at
       `)
       .eq('job_id', jobId)
-      .single()
+      .maybeSingle()
 
-    if (jobError || !job) {
+    if (jobError) return NextResponse.json({ error: 'Evaluation job unavailable' }, { status: 503 })
+    if (!job) {
       return NextResponse.json({ error: 'Evaluation job not found' }, { status: 404 })
     }
 
-    const { data: deck } = await db
+    const { data: deck, error: deckError } = await db
       .from('decks')
       .select('deck_id, branch_name, branch_order, submitted_by_user_id, cohort_id')
       .eq('deck_id', job.deck_id)
       .maybeSingle()
 
-    const { data: profile, error: profileError } = await db
-      .from('profiles')
-      .select('role, is_active')
-      .eq('user_id', auth.user.id)
-      .single()
-
-    if (profileError || !profile?.is_active) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
+    if (deckError) return NextResponse.json({ error: 'Version unavailable' }, { status: 503 })
+    if (!deck) return NextResponse.json({ error: 'Version not found' }, { status: 404 })
 
     const allowed = await canAccessDeck({
-      authRole: normalizeAppRole(profile.role),
+      authRole: auth.profile.roles.includes('super_admin') ? 'super_admin' : auth.profile.role,
       authUserId: auth.user.id,
       submittedByUserId: deck?.submitted_by_user_id,
       actingUserId: job.created_by_user_id,
@@ -70,17 +63,21 @@ export async function GET(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    const { data: events } = await db
+    const { data: events, error: eventsError } = await db
       .from('evaluation_job_events')
       .select('event_id, step, status, message, created_at')
       .eq('job_id', jobId)
       .order('created_at', { ascending: true })
 
-    const { data: report } = await db
+    const { data: report, error: reportError } = await db
       .from('evaluation_reports')
       .select('report_id, average_score, pass_count, reviewer_count, pass_rate, decision, created_at')
       .eq('job_id', jobId)
       .maybeSingle()
+
+    if (eventsError || reportError || ((job.status === 'completed' || job.status === 'partial') && !report)) {
+      return NextResponse.json({ error: 'Evaluation result unavailable' }, { status: 503 })
+    }
 
     return NextResponse.json({
       job: {
@@ -100,7 +97,7 @@ export async function GET(
         } : null,
       },
       events: events || [],
-      report: report || null,
+      report: job.status === 'completed' || job.status === 'partial' ? report : null,
     })
   } catch {
     return NextResponse.json({ error: 'Failed to load evaluation job' }, { status: 500 })

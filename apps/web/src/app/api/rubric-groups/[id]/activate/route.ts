@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRole, superAdminOnly } from '@/lib/server-auth'
+import { workspaceCommand, workspaceWriteFailure } from '@/lib/workspace/write-command'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -33,43 +34,13 @@ export async function POST(request: NextRequest, { params }: Params) {
     )
   }
 
-  // Deactivate system groups only. Team-owned active flags are cohort-local.
-  const { error: deactivateError } = await db
-    .from('rubric_groups')
-    .update({ is_active: false, updated_at: new Date().toISOString() })
-    .is('cohort_id', null)
-    .neq('group_id', id)
-
-  if (deactivateError) {
-    return NextResponse.json({ error: deactivateError.message }, { status: 500 })
+  try {
+    const result = await workspaceCommand(db, 'write_workspace_rubric', {
+      p_command: { action: 'activate', group_id: id, cohort_id: null },
+    }, 'group')
+    return NextResponse.json({ success: true, group: result.group })
+  } catch (error) {
+    const failure = workspaceWriteFailure(error)
+    return NextResponse.json(failure.body, { status: failure.status })
   }
-
-  // Activate the target group
-  const { error: activateError } = await db
-    .from('rubric_groups')
-    .update({ is_active: true, updated_at: new Date().toISOString() })
-    .eq('group_id', id)
-
-  if (activateError) {
-    return NextResponse.json({ error: activateError.message }, { status: 500 })
-  }
-
-  // Sync to admin_evaluation_settings
-  const { error: settingsError } = await db
-    .from('admin_evaluation_settings')
-    .upsert(
-      {
-        settings_key: 'default',
-        evaluation_metrics: group.metrics,
-        active_rubric_group_id: id,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'settings_key' }
-    )
-
-  if (settingsError) {
-    return NextResponse.json({ error: settingsError.message }, { status: 500 })
-  }
-
-  return NextResponse.json({ success: true, group })
 }

@@ -1,89 +1,55 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+import { csvTable } from '@/lib/exports/csv'
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { authFetch } from '@/lib/api-client'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/layout/page-loader'
-import {
-  AdminOperationsHero,
-  AdminOperationsSection,
-  AdminOperationsShell,
-  AdminOperationsStats,
-} from '@/components/admin/admin-operations'
-
-type ShortlistRow = {
-  team_id: string
-  team_name: string
-  track: string
-  deck_id: string
-  deck_version: 'before' | 'after'
-  yes_votes: number
-  no_votes: number
-  total_votes: number
-  average_score: number
-  evaluations_count: number
-  tier: 0 | 1 | 2 | 3
-  selected: boolean
-  rank: number | null
-}
-
-type ShortlistResponse = {
-  quota: number
-  track?: string | null
-  rows: ShortlistRow[]
-  totals: {
-    applications: number
-    tier1: number
-    tier2: number
-    tier3: number
-    selected: number
-  }
-}
+import { ShortlistDirectoryScreen } from '@/components/admin/shortlist/shortlist-directory-screen'
+import { readShortlistDirectory } from '@/lib/workspace/submissions/directory-read'
+import type { DirectoryReadState, ShortlistResponse } from '@/lib/workspace/submissions/directory-contracts'
 
 export default function ShortlistPage() {
   const { checking, authorized } = useRequireRole(['super_admin', 'admin'])
-  const [loading, setLoading] = useState(true)
   const [quotaInput, setQuotaInput] = useState('30')
   const [trackInput, setTrackInput] = useState('')
-  const [data, setData] = useState<ShortlistResponse | null>(null)
+  const key = JSON.stringify([quotaInput, trackInput])
+  const [read, setRead] = useState<{ key: string; state: DirectoryReadState; data: ShortlistResponse | null }>({ key, state: 'loading', data: null })
+  const generation = useRef(0)
+  const readActive = useRef(false)
+  const scope = useRef(key)
+  scope.current = key
 
   const fetchShortlist = useCallback(async () => {
-    setLoading(true)
+    if (!readActive.current || scope.current !== key) return
+    const requestId = ++generation.current
+    setRead({ key, state: 'loading', data: null })
+    const current = () => readActive.current && requestId === generation.current && scope.current === key
     try {
-      const quota = Math.max(1, Number(quotaInput) || 30)
-      const params = new URLSearchParams({ quota: String(quota) })
-      if (trackInput.trim()) {
-        params.set('track', trackInput.trim())
-      }
-
-      const response = await authFetch(`/api/shortlist?${params.toString()}`)
-      if (!response.ok) throw new Error('Failed to load shortlist')
-      const payload = (await response.json()) as ShortlistResponse
-      setData(payload)
+      const data = await readShortlistDirectory(authFetch, quotaInput, trackInput)
+      if (!current()) return
+      setRead({ key, state: 'ready', data })
     } catch (error) {
+      if (!current()) return
       console.error(error)
       toast.error('Failed to generate shortlist')
-    } finally {
-      setLoading(false)
+      setRead({ key, state: 'unavailable', data: null })
     }
-  }, [quotaInput, trackInput])
+  }, [key, quotaInput, trackInput])
 
   useEffect(() => {
     if (!authorized) return
+    const active = readActive
+    const reads = generation
+    active.current = true
     void fetchShortlist()
+    return () => { active.current = false; reads.current++ }
   }, [authorized, fetchShortlist])
+
+  const readState = read.key === key ? read.state : 'loading'
+  const data = readState === 'ready' ? read.data : null
 
   const selectedCount = useMemo(
     () => data?.rows.filter((row) => row.selected).length || 0,
@@ -120,7 +86,7 @@ export default function ShortlistPage() {
       row.average_score,
       row.evaluations_count,
     ])
-    const csv = [headers.join(','), ...rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))].join('\n')
+    const csv = csvTable(headers, rows)
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
@@ -130,108 +96,13 @@ export default function ShortlistPage() {
     URL.revokeObjectURL(url)
   }
 
-  if (checking) {
-    return <PageLoader label="Opening shortlist" />
-  }
+  if (checking) return <PageLoader label="Opening shortlist" />
+  if (!authorized) return null
 
-  if (!authorized) {
-    return null
-  }
-
-  if (loading && !data) {
-    return <PageLoader label="Loading shortlist" />
-  }
-
-  return (
-    <AdminOperationsShell maxWidthClassName="max-w-7xl">
-      <AdminOperationsHero
-        eyebrow="Admin shortlist"
-        title="Stage 2 shortlist"
-        description="Recommendation-first ranking using 3Y, 2Y, and 1Y tier rules."
-      >
-        <AdminOperationsStats
-          items={[
-            { label: 'Applications', value: data?.totals.applications || 0 },
-            { label: 'Tier 1', value: data?.totals.tier1 || 0, tone: 'success' },
-            { label: 'Tier 2', value: data?.totals.tier2 || 0 },
-            { label: 'Selected', value: selectedCount, tone: 'warning' },
-          ]}
-        />
-      </AdminOperationsHero>
-
-      <AdminOperationsSection
-        title="Selection controls"
-        description="Recompute the shortlist using a new quota or an optional track filter."
-      >
-        <div className="flex flex-col gap-3 md:flex-row">
-            <div className="w-full md:w-40">
-              <Input
-                type="number"
-                min="1"
-                value={quotaInput}
-                onChange={(event) => setQuotaInput(event.target.value)}
-                placeholder="Quota"
-              />
-            </div>
-            <div className="w-full md:w-64">
-              <Input
-                value={trackInput}
-                onChange={(event) => setTrackInput(event.target.value)}
-                placeholder="Track (optional)"
-              />
-            </div>
-            <Button onClick={fetchShortlist} className="text-white" style={{ backgroundColor: '#163300' }}>
-              Recompute
-            </Button>
-            <Button onClick={exportCsv} variant="outline">
-              Export CSV
-            </Button>
-        </div>
-      </AdminOperationsSection>
-
-      <AdminOperationsSection
-        title="Ranked teams"
-        description="Shortlist output ordered by selection rules, vote pattern, and average score."
-      >
-        <div className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.10)]">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Rank</TableHead>
-                  <TableHead>Selected</TableHead>
-                  <TableHead>Team</TableHead>
-                  <TableHead>Track</TableHead>
-                  <TableHead>Tier</TableHead>
-                  <TableHead>Votes</TableHead>
-                  <TableHead>Avg Score</TableHead>
-                  <TableHead>Evaluations</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(data?.rows || []).map((row) => (
-                  <TableRow key={row.deck_id}>
-                    <TableCell>{row.rank ?? '-'}</TableCell>
-                    <TableCell>
-                      {row.selected ? (
-                        <Badge className="bg-emerald-600">Y</Badge>
-                      ) : (
-                        <Badge variant="secondary">N</Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="font-medium">{row.team_name}</TableCell>
-                    <TableCell>{row.track}</TableCell>
-                    <TableCell>
-                      {row.tier === 0 ? <Badge variant="secondary">Not Qualified</Badge> : <Badge>Tier {row.tier}</Badge>}
-                    </TableCell>
-                    <TableCell>{row.yes_votes}Y / {row.no_votes}N</TableCell>
-                    <TableCell>{row.average_score.toFixed(2)}</TableCell>
-                    <TableCell>{row.evaluations_count}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-        </div>
-      </AdminOperationsSection>
-    </AdminOperationsShell>
-  )
+  return <ShortlistDirectoryScreen
+    readState={readState} data={data} selectedCount={selectedCount}
+    quotaInput={quotaInput} trackInput={trackInput}
+    onQuotaChange={setQuotaInput} onTrackChange={setTrackInput}
+    onRecompute={() => void fetchShortlist()} onExport={exportCsv}
+  />
 }

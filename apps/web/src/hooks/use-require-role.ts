@@ -16,9 +16,9 @@ export function useRequireRole(allowedRoles: AppRole[]): RoleGateState {
   const { loading, user, profile, profileError } = useAuth()
 
   const authorized = useMemo(() => {
-    if (!user || !profile?.role) return false
+    if (loading || profileError || !user || !profile?.role || profile.user_id !== user.id || profile.is_active !== true) return false
     return allowedRoles.some((role) => profileHasRole(profile, role))
-  }, [allowedRoles, profile, user])
+  }, [allowedRoles, loading, profile, profileError, user])
 
   useEffect(() => {
     if (loading) return

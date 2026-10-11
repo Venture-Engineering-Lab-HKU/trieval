@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback, use } from 'react'
+import { useEffect, useState, useCallback, useRef, use } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -10,18 +10,16 @@ import {
   Settings,
   BarChart2,
   LayoutDashboard,
-  Save,
-  ChevronDown,
   SlidersHorizontal,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { PageLoader } from '@/components/layout/page-loader'
+import { PageState } from '@/components/layout/page-state'
+import { TeamMetadataForm } from '@/components/teams/admin/team-metadata-form'
 import { CohortMemberTable } from '@/components/teams/cohort-member-table'
-import { TeamSettingsPanel, type TeamSettingsCohort } from '@/components/teams/team-settings-panel'
+import { TeamSettingsPanel } from '@/components/teams/team-settings-panel'
+import type { TeamSettingsCohort } from '@/lib/workspace/team-settings/contracts'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { supabase } from '@/lib/supabase'
 import type { Cohort, ProgramType } from '@/lib/types'
@@ -40,15 +38,6 @@ const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: 'setup', label: 'Setup', icon: SlidersHorizontal },
   { key: 'settings', label: 'Settings', icon: Settings },
   { key: 'activity', label: 'Activity', icon: BarChart2 },
-]
-
-const PROGRAM_TYPE_OPTIONS: { value: ProgramType | ''; label: string }[] = [
-  { value: '', label: 'No type selected' },
-  { value: 'incubator', label: 'Incubator' },
-  { value: 'course', label: 'Course' },
-  { value: 'accelerator', label: 'Accelerator' },
-  { value: 'competition', label: 'Competition' },
-  { value: 'other', label: 'Other' },
 ]
 
 interface Profile {
@@ -84,6 +73,11 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
   const [cohort, setCohort] = useState<CohortDetail | null>(null)
   const [adminUsers, setAdminUsers] = useState<Profile[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [notFound, setNotFound] = useState(false)
+  const [leadsState, setLeadsState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const cohortGeneration = useRef(0)
+  const leadsGeneration = useRef(0)
   const [activeTab, setActiveTab] = useState<Tab>('overview')
 
   // Settings form state
@@ -94,39 +88,62 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
   const [saving, setSaving] = useState(false)
 
   const fetchCohort = useCallback(async () => {
+    const generation = ++cohortGeneration.current
+    const current = () => generation === cohortGeneration.current
     setLoading(true)
+    setLoadError(null)
+    setNotFound(false)
     try {
       const token = await getToken()
+      if (!token) throw new Error('Sign in to load this team')
       const res = await fetch(`/api/cohorts/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
-      if (!res.ok) {
-        toast.error('Failed to load team')
+      if (!current()) return
+      if (res.status === 404) {
+        setCohort(null)
+        setNotFound(true)
         return
       }
+      if (!res.ok) throw new Error('Failed to load team')
       const { cohort: data } = await res.json()
+      if (!data || typeof data.cohort_id !== 'string' || typeof data.name !== 'string' ||
+        !['active', 'archived'].includes(data.status)) throw new Error('Invalid team response')
+      if (!current()) return
       setCohort(data)
       setEditName(data.name)
       setEditDescription(data.description ?? '')
       setEditProgramType(data.program_type ?? '')
       setEditAdminUserId(data.admin_user_id ?? '')
+    } catch (error) {
+      if (!current()) return
+      setLoadError(error instanceof Error ? error.message : 'Failed to load team')
+      console.error('Team metadata read failed:', error)
+      toast.error('Failed to load team')
     } finally {
-      setLoading(false)
+      if (current()) setLoading(false)
     }
   }, [id])
 
   const fetchAdminUsers = useCallback(async () => {
+    const generation = ++leadsGeneration.current
+    const current = () => generation === leadsGeneration.current
+    setLeadsState('loading')
     try {
       const token = await getToken()
+      if (!token) throw new Error('Sign in to load program leads')
       const res = await fetch('/api/admin/users?role=admin', {
         headers: { Authorization: `Bearer ${token}` },
       })
-      if (res.ok) {
-        const { users } = await res.json()
-        setAdminUsers(users ?? [])
-      }
+      if (!res.ok) throw new Error('Failed to load program leads')
+      const { users } = await res.json()
+      if (!Array.isArray(users) || users.some(user => !user || typeof user.user_id !== 'string' ||
+        (user.full_name !== null && typeof user.full_name !== 'string'))) throw new Error('Invalid program lead response')
+      if (!current()) return
+      setAdminUsers(users)
+      setLeadsState('ready')
     } catch {
-      // non-critical
+      if (current()) setLeadsState('unavailable')
     }
   }, [])
 
@@ -134,6 +151,9 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
     if (!authorized) return
     void fetchCohort()
     void fetchAdminUsers()
+    const cohortReads = cohortGeneration
+    const leadReads = leadsGeneration
+    return () => { cohortReads.current++; leadReads.current++ }
   }, [authorized, fetchCohort, fetchAdminUsers])
 
   useEffect(() => {
@@ -180,18 +200,11 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
   if (checking) return <PageLoader label="Opening team…" />
   if (!authorized) return null
   if (loading) return <PageLoader label="Loading team…" />
-  if (!cohort) {
-    return (
-      <div className="grid min-h-screen place-items-center bg-[#fbfcf8]">
-        <div className="text-center">
-          <h1 className="text-2xl font-black">Team not found</h1>
-          <Link href="/admin/teams" className="mt-4 inline-block text-sm font-black text-[#454745] hover:text-[#0e0f0c]">
-            ← Back to Teams
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  if (loadError) return <PageState kind="error" title="Team unavailable" description={loadError}
+    action={<><Button type="button" variant="outline" onClick={fetchCohort}>Retry team</Button>
+      <Button asChild variant="outline"><Link href="/admin/teams">Back to teams</Link></Button></>} />
+  if (notFound || !cohort) return <PageState kind="empty" title="Team not found" description="This team may have been removed."
+    action={<Button asChild variant="outline"><Link href="/admin/teams">Back to teams</Link></Button>} />
 
   const isArchived = cohort.status === 'archived'
   const stats = [
@@ -209,7 +222,7 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
 
         <Link
           href="/admin/teams"
-          className="inline-flex items-center gap-2 text-sm font-black text-[#454745] transition hover:text-[#0e0f0c]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           All Teams
@@ -223,18 +236,18 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
             <div className="flex flex-wrap items-center gap-2">
               <Badge
                 variant={isArchived ? 'secondary' : 'default'}
-                className="rounded-full px-2.5 py-1 font-black"
+                className="rounded-full px-2.5 py-1 font-semibold"
               >
                 {cohort.status}
               </Badge>
               {cohort.program_type && (
-                <Badge variant="outline" className="rounded-full px-2.5 py-1 font-black">
+                <Badge variant="outline" className="rounded-full px-2.5 py-1 font-semibold">
                   {cohort.program_type}
                 </Badge>
               )}
             </div>
             {cohort.description ? (
-              <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-[#454745]">
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-muted-foreground">
                 {cohort.description}
               </p>
             ) : null}
@@ -242,12 +255,12 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
         }
       >
         <div className="flex items-start gap-4">
-              <div className="grid size-14 shrink-0 place-items-center rounded-full bg-[#e2f6d5]">
-                <Users className="size-7 text-[#163300]" />
+              <div className="grid size-14 shrink-0 place-items-center rounded-full bg-success-surface">
+                <Users className="size-7 text-success" />
               </div>
           <div>
-            <p className="text-sm font-black uppercase tracking-wider text-[#454745]">Team workspace</p>
-            <p className="mt-1 text-sm font-semibold text-[#454745]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Team workspace</p>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               Manage people, setup, and lead ownership from a single team detail view.
             </p>
           </div>
@@ -255,21 +268,18 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
         <div className="mt-6">
           <TeamManagementStats items={stats} columnsClassName="grid-cols-2 sm:grid-cols-4" />
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div role="group" aria-label="Team management sections" className="mt-6 flex flex-wrap gap-2">
             {TABS.map(({ key, label, icon: Icon }) => (
-              <button
+              <Button
                 key={key}
                 type="button"
+                aria-pressed={activeTab === key}
+                variant={activeTab === key ? 'secondary' : 'outline'}
                 onClick={() => setActiveTab(key)}
-                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-black transition ${
-                  activeTab === key
-                    ? 'bg-[#0e0f0c] text-white'
-                    : 'bg-[#fbfcf8] text-[#454745] hover:bg-[#e2f6d5] hover:text-[#0e0f0c]'
-                }`}
               >
                 <Icon className="size-4" />
                 {label}
-              </button>
+              </Button>
             ))}
         </div>
       </TeamManagementHero>
@@ -278,37 +288,36 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
           <TeamManagementSection title="Overview" description="Core team information and the quickest admin actions.">
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[20px] bg-[#fbfcf8] p-5">
-                <h3 className="text-sm font-black uppercase text-[#454745]">Team name</h3>
-                <p className="mt-2 text-lg font-black">{cohort.name}</p>
+              <div className="rounded-[var(--radius-control)] bg-muted/40 p-5">
+                <h3 className="text-sm font-semibold uppercase text-muted-foreground">Team name</h3>
+                <p className="mt-2 text-lg font-semibold">{cohort.name}</p>
               </div>
-              <div className="rounded-[20px] bg-[#fbfcf8] p-5">
-                <h3 className="text-sm font-black uppercase text-[#454745]">Program lead</h3>
-                <p className="mt-2 text-lg font-black">
+              <div className="rounded-[var(--radius-control)] bg-muted/40 p-5">
+                <h3 className="text-sm font-semibold uppercase text-muted-foreground">Program lead</h3>
+                <p className="mt-2 text-lg font-semibold">
                   {cohort.admin_profile?.full_name ?? (
-                    <span className="text-[#454745]">Not assigned yet</span>
+                    <span className="text-muted-foreground">Not assigned yet</span>
                   )}
                 </p>
               </div>
-              <div className="rounded-[20px] bg-[#fbfcf8] p-5">
-                <h3 className="text-sm font-black uppercase text-[#454745]">Program type</h3>
-                <p className="mt-2 text-lg font-black">{cohort.program_type ?? '—'}</p>
+              <div className="rounded-[var(--radius-control)] bg-muted/40 p-5">
+                <h3 className="text-sm font-semibold uppercase text-muted-foreground">Program type</h3>
+                <p className="mt-2 text-lg font-semibold">{cohort.program_type ?? '—'}</p>
               </div>
-              <div className="rounded-[20px] bg-[#fbfcf8] p-5">
-                <h3 className="text-sm font-black uppercase text-[#454745]">Description</h3>
+              <div className="rounded-[var(--radius-control)] bg-muted/40 p-5">
+                <h3 className="text-sm font-semibold uppercase text-muted-foreground">Description</h3>
                 <p className="mt-2 text-sm font-semibold leading-6">
-                  {cohort.description ?? <span className="text-[#454745]">No description set</span>}
+                  {cohort.description ?? <span className="text-muted-foreground">No description set</span>}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-[20px] bg-[#0e0f0c] p-5 text-white">
-              <h3 className="text-lg font-black">Quick actions</h3>
+            <div className="rounded-[var(--radius-control)] bg-muted/40 p-5">
+              <h3 className="text-lg font-semibold">Quick actions</h3>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button
                   variant="outline"
                   onClick={() => setActiveTab('people')}
-                  className="rounded-full border-white/20 font-black text-white hover:bg-white/10"
                 >
                   <Users className="size-4" />
                   Manage people
@@ -316,7 +325,6 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
                 <Button
                   variant="outline"
                   onClick={() => setActiveTab('setup')}
-                  className="rounded-full border-white/20 font-black text-white hover:bg-white/10"
                 >
                   <SlidersHorizontal className="size-4" />
                   Configure setup
@@ -340,7 +348,7 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
             title="Setup"
             description="Choose the evaluation profile and submission rules for this team."
           >
-            <div className="min-w-0 rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-white p-4">
+            <div className="min-w-0 rounded-[var(--radius-panel)] border border-border bg-card p-4">
               <TeamSettingsPanel
                 cohort={cohort}
                 onCohortUpdate={handleCohortSettingsUpdate}
@@ -354,107 +362,21 @@ export default function TeamDetailPage({ params }: { params: Promise<{ id: strin
         {activeTab === 'settings' && (
           <TeamManagementSection title="Settings" description="Edit team identity, type, and assigned program lead.">
 
-            <div className="space-y-2">
-              <Label htmlFor="edit-name" className="text-sm font-black">
-                Team name <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="edit-name"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-                className="h-12 max-w-lg font-semibold"
-                disabled={isArchived}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="edit-desc" className="text-sm font-black">
-                Description
-              </Label>
-              <Textarea
-                id="edit-desc"
-                value={editDescription}
-                onChange={(e) => setEditDescription(e.target.value)}
-                rows={3}
-                className="max-w-lg font-semibold"
-                disabled={isArchived}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="edit-type" className="text-sm font-black">
-                Program type
-              </Label>
-              <div className="relative max-w-lg">
-                <select
-                  id="edit-type"
-                  value={editProgramType}
-                  onChange={(e) => setEditProgramType(e.target.value as ProgramType | '')}
-                  disabled={isArchived}
-                  className="h-12 w-full appearance-none rounded-xl border border-[rgba(14,15,12,0.14)] bg-white pl-4 pr-10 font-semibold text-[#0e0f0c] focus:outline-none focus:ring-2 focus:ring-[#9fe870] disabled:opacity-60"
-                >
-                  {PROGRAM_TYPE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="edit-lead" className="text-sm font-black">
-                Program lead
-              </Label>
-              <div className="relative max-w-lg">
-                <select
-                  id="edit-lead"
-                  value={editAdminUserId}
-                  onChange={(e) => setEditAdminUserId(e.target.value)}
-                  disabled={isArchived}
-                  className="h-12 w-full appearance-none rounded-xl border border-[rgba(14,15,12,0.14)] bg-white pl-4 pr-10 font-semibold text-[#0e0f0c] focus:outline-none focus:ring-2 focus:ring-[#9fe870] disabled:opacity-60"
-                >
-                  <option value="">— No lead assigned —</option>
-                  {adminUsers.map((u) => (
-                    <option key={u.user_id} value={u.user_id}>
-                      {u.full_name ?? u.user_id}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#454745]" />
-              </div>
-              <p className="text-xs font-semibold text-[#454745]">
-                Only users with the Program Lead role appear here.
-              </p>
-            </div>
-
-            {!isArchived && (
-              <Button
-                onClick={handleSaveSettings}
-                disabled={saving}
-                className="h-12 rounded-full px-6 font-black"
-              >
-                <Save className="size-4" />
-                {saving ? 'Saving…' : 'Save settings'}
-              </Button>
-            )}
-
-            {isArchived && (
-              <div className="rounded-[16px] border border-orange-200 bg-orange-50 px-5 py-4 text-sm font-semibold text-orange-800">
-                This team is archived. Settings are read-only.
-              </div>
-            )}
+            <TeamMetadataForm name={editName} description={editDescription} programType={editProgramType}
+              adminUserId={editAdminUserId} currentLeadName={cohort.admin_profile?.full_name ?? null}
+              adminUsers={adminUsers} leadsState={leadsState} archived={isArchived} saving={saving}
+              onNameChange={setEditName} onDescriptionChange={setEditDescription} onProgramTypeChange={setEditProgramType}
+              onAdminUserIdChange={setEditAdminUserId} onSave={handleSaveSettings} onRetryLeads={fetchAdminUsers} />
           </TeamManagementSection>
         )}
 
         {activeTab === 'activity' && (
           <TeamManagementSection title="Activity" description="Recent actions and changes for this team.">
-            <div className="mt-8 grid min-h-[200px] place-items-center rounded-[20px] bg-[#fbfcf8]">
+            <div className="mt-8 grid min-h-[200px] place-items-center rounded-[var(--radius-control)] bg-muted/40">
               <div className="text-center">
-                <BarChart2 className="mx-auto size-10 text-[#454745]" />
-                <p className="mt-3 text-sm font-black text-[#454745]">No activity recorded yet</p>
-                <p className="mt-1 text-xs font-semibold text-[#454745]">
+                <BarChart2 className="mx-auto size-10 text-muted-foreground" />
+                <p className="mt-3 text-sm font-semibold text-muted-foreground">No activity recorded yet</p>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground">
                   Member joins, rubric changes, and evaluation events will appear here once they occur.
                 </p>
               </div>

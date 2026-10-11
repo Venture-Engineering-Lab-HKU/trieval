@@ -6,8 +6,10 @@ import { toast } from 'sonner'
 import { Film, Link2, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Field } from '@/components/ui/field'
 import { supabase } from '@/lib/supabase'
 import { authFetch } from '@/lib/api-client'
+import { createUploadAttempt } from '@/lib/workspace/uploads'
 import { useRequireRole } from '@/hooks/use-require-role'
 import { PageLoader } from '@/components/layout/page-loader'
 import {
@@ -57,6 +59,7 @@ export default function UploadVideoPage() {
   const [audioPhase, setAudioPhase] = useState<AudioPhase>('idle')
   const [audioProgress, setAudioProgress] = useState(0)
   const [submitting, setSubmitting] = useState(false)
+  const submissionInFlight = useRef(false)
 
   const urlProvider = detectUrlProvider(videoUrl)
 
@@ -112,8 +115,10 @@ export default function UploadVideoPage() {
       toast.error('Choose a video file')
       return
     }
-
+    if (submissionInFlight.current) return
+    submissionInFlight.current = true
     setSubmitting(true)
+    const uploads = createUploadAttempt(supabase.storage.from('pitch-decks'))
 
     try {
       let body: Record<string, unknown>
@@ -127,28 +132,19 @@ export default function UploadVideoPage() {
       } else {
         // Upload video to Supabase Storage
         const ext = videoFile!.name.split('.').pop()?.toLowerCase() || 'mp4'
-        const videoPath = `admin-uploads/videos/${Date.now()}-${safeFilePart(videoFile!.name)}.${ext}`
-
         toast.info('Uploading video...')
-        const { error: videoUploadError } = await supabase.storage
-          .from('pitch-decks')
-          .upload(videoPath, videoFile!)
-
-        if (videoUploadError) throw new Error(videoUploadError.message)
+        const videoPath = await uploads.upload(`admin-uploads/videos/${Date.now()}-${safeFilePart(videoFile!.name)}.${ext}`, videoFile!)
 
         // Upload extracted audio if available
         let audioStoragePath: string | null = null
         const audioStorageBucket = 'pitch-decks'
 
         if (audioBlob) {
-          const audioPath = `admin-uploads/audio/${Date.now()}-${safeFilePart(videoFile!.name)}.mp3`
           toast.info('Uploading audio for transcription...')
-          const { error: audioUploadError } = await supabase.storage
-            .from('pitch-decks')
-            .upload(audioPath, audioBlob, { contentType: 'audio/mpeg' })
-
-          if (!audioUploadError) {
-            audioStoragePath = audioPath
+          try {
+            audioStoragePath = await uploads.upload(`admin-uploads/audio/${Date.now()}-${safeFilePart(videoFile!.name)}.mp3`, audioBlob, { contentType: 'audio/mpeg' }, false)
+          } catch {
+            toast.warning('Audio upload unavailable; continuing with the video only.')
           }
         }
 
@@ -165,26 +161,25 @@ export default function UploadVideoPage() {
         }
       }
 
-      const res = await authFetch('/api/decks/video', {
+      const payload = await uploads.persist<{ deck_id: string }>(() => authFetch('/api/decks/video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
-      })
-
-      const payload = await res.json().catch(() => ({}))
-
-      if (!res.ok) throw new Error(payload.error || 'Could not create submission')
+      }), 'deck_id', 'Could not create submission')
 
       const { deck_id } = payload
 
       // Kick off the video analysis pipeline in the background
-      authFetch(`/api/decks/${deck_id}/analyze-video`, { method: 'POST' }).catch(() => {})
+      authFetch(`/api/decks/${deck_id}/analyze-video`, { method: 'POST' }).catch(() => { })
 
       toast.success('Video submission created — analysis started')
       router.push(`/admin/decks/${deck_id}/assign`)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Could not create submission')
+      let failure = error
+      try { await uploads.fail(error) } catch (cleanupError) { failure = cleanupError }
+      toast.error(failure instanceof Error ? failure.message : 'Could not create submission')
     } finally {
+      submissionInFlight.current = false
       setSubmitting(false)
     }
   }
@@ -213,32 +208,32 @@ export default function UploadVideoPage() {
         title="Upload video pitch"
         description="Supports YouTube, Loom, and direct video file uploads."
       >
-        <form className="space-y-8" onSubmit={handleSubmit}>
+        <form className="space-y-8" onSubmit={handleSubmit} aria-busy={submitting}>
 
           {/* Submission name */}
           <SubmissionFormSection title="Submission name">
-            <Input
-              value={submissionName}
-              onChange={(e) => setSubmissionName(e.target.value)}
-              placeholder="Company or project name"
-              required
-              className="h-14 rounded-2xl px-5 text-base font-semibold"
-            />
+            <Field label="Submission name" required>
+              {(control) => <Input {...control}
+                value={submissionName}
+                onChange={(e) => setSubmissionName(e.target.value)}
+                placeholder="Company or project name"
+              />}
+            </Field>
           </SubmissionFormSection>
 
           {/* Source selector */}
           <SubmissionFormSection title="Video source">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div role="group" aria-label="Video source" className="grid min-w-0 gap-3 @@sm:grid-cols-2">
               {(['url', 'file'] as const).map((option) => (
-                <button
+                <Button variant="outline"
                   key={option}
                   type="button"
                   onClick={() => setVideoSource(option)}
-                  className={`flex items-center gap-4 rounded-[22px] border p-5 text-left transition ${
-                    videoSource === option
-                      ? 'border-[#163300] bg-[#9fe870]'
-                      : 'border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] hover:border-[#9fe870] hover:bg-[#f2fde8]'
-                  }`}
+                  aria-pressed={videoSource === option}
+                  className={`h-auto min-h-11 max-w-full items-start justify-start gap-4 whitespace-normal break-words rounded-[var(--radius-control)] p-4 text-left ${videoSource === option
+                    ? 'border-primary bg-primary'
+                    : 'border-border bg-muted/40 hover:border-primary hover:bg-success-surface'
+                    }`}
                 >
                   {option === 'url' ? (
                     <Link2 className="size-6 shrink-0" />
@@ -246,16 +241,16 @@ export default function UploadVideoPage() {
                     <Upload className="size-6 shrink-0" />
                   )}
                   <div>
-                    <div className="text-base font-black">
+                    <div className="text-base font-semibold">
                       {option === 'url' ? 'YouTube / Loom URL' : 'Upload file'}
                     </div>
-                    <div className="mt-0.5 text-sm font-semibold text-[#454745]">
+                    <div className="mt-0.5 text-sm font-semibold text-muted-foreground">
                       {option === 'url'
                         ? 'Paste a public video URL'
                         : 'mp4, mov, or webm — audio extracted in browser'}
                     </div>
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           </SubmissionFormSection>
@@ -274,13 +269,14 @@ export default function UploadVideoPage() {
                       : 'Paste a YouTube, Loom, or direct video URL.'
               }
             >
-              <Input
-                value={videoUrl}
-                onChange={(e) => setVideoUrl(e.target.value)}
-                placeholder="https://www.youtube.com/watch?v=... or https://www.loom.com/share/..."
-                type="url"
-                className="h-14 rounded-2xl px-5 font-mono text-sm"
-              />
+              <Field label="Video URL">
+                {(control) => <Input {...control}
+                  value={videoUrl}
+                  onChange={(e) => setVideoUrl(e.target.value)}
+                  placeholder="https://www.youtube.com/watch?v=... or https://www.loom.com/share/..."
+                  type="url"
+                />}
+              </Field>
             </SubmissionFormSection>
           )}
 
@@ -288,7 +284,7 @@ export default function UploadVideoPage() {
           {videoSource === 'file' && (
             <SubmissionFormSection
               title="Video file"
-              description="The audio track is extracted in your browser before upload. No video processing happens on the server."
+              description="The browser prepares the audio track before upload. The stored video is used by the existing analysis pipeline."
             >
               <input
                 ref={fileInputRef}
@@ -302,18 +298,18 @@ export default function UploadVideoPage() {
               />
 
               {videoFile ? (
-                <div className="rounded-[22px] border border-[rgba(14,15,12,0.12)] bg-[#fbfcf8] p-5">
+                <div className="rounded-[var(--radius-panel)] border border-border bg-muted/40 p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <Film className="size-6 shrink-0 text-[#454745]" />
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <Film className="size-6 shrink-0 text-muted-foreground" />
                       <div>
-                        <div className="font-black">{videoFile.name}</div>
-                        <div className="mt-0.5 text-sm font-semibold text-[#454745]">
+                        <div className="break-words font-semibold">{videoFile.name}</div>
+                        <div className="mt-0.5 text-sm font-semibold text-muted-foreground">
                           {(videoFile.size / 1024 / 1024).toFixed(1)} MB
                         </div>
                       </div>
                     </div>
-                    <button
+                    <Button variant="outline"
                       type="button"
                       onClick={() => {
                         setVideoFile(null)
@@ -321,25 +317,25 @@ export default function UploadVideoPage() {
                         setAudioPhase('idle')
                         if (fileInputRef.current) fileInputRef.current.value = ''
                       }}
-                      className="text-[#454745] hover:text-[#0e0f0c]"
-                      aria-label="Remove file"
+                      className="shrink-0"
+                      aria-label={`Remove ${videoFile.name}`}
+                      size="icon"
                     >
                       <X className="size-5" />
-                    </button>
+                    </Button>
                   </div>
 
                   {/* Audio extraction status */}
-                  <div className="mt-4 rounded-[16px] bg-white p-4">
+                  <div role="status" aria-live="polite" className="mt-4 rounded-[var(--radius-control)] bg-card p-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-black">Audio extraction</span>
+                      <span className="text-sm font-semibold">Audio extraction</span>
                       <span
-                        className={`text-xs font-black uppercase ${
-                          audioPhase === 'done'
-                            ? 'text-[#163300]'
-                            : audioPhase === 'error'
-                              ? 'text-red-500'
-                              : 'text-[#454745]'
-                        }`}
+                        className={`text-xs font-semibold uppercase ${audioPhase === 'done'
+                          ? 'text-success'
+                          : audioPhase === 'error'
+                            ? 'text-destructive'
+                            : 'text-muted-foreground'
+                          }`}
                       >
                         {audioPhase === 'idle'
                           ? 'Pending'
@@ -353,43 +349,42 @@ export default function UploadVideoPage() {
                       </span>
                     </div>
                     {audioPhase === 'extracting' && (
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#e2e8e0]">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                         <div
-                          className="h-full rounded-full bg-[#9fe870] transition-all"
+                          className="h-full rounded-full bg-primary transition-all"
                           style={{ width: `${audioProgress}%` }}
                         />
                       </div>
                     )}
                     {audioPhase === 'error' && (
-                      <p className="mt-2 text-xs font-semibold text-[#454745]">
+                      <p className="mt-2 text-xs font-semibold text-muted-foreground">
                         Audio extraction failed. The video will still be analyzed visually by Gemini.
                       </p>
                     )}
                   </div>
                 </div>
               ) : (
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex w-full flex-col items-center justify-center gap-3 rounded-[22px] border-2 border-dashed border-[rgba(14,15,12,0.18)] bg-[#fbfcf8] p-10 transition hover:border-[#9fe870] hover:bg-[#f2fde8]"
+                  className="h-auto min-h-28 w-full flex-col whitespace-normal border-dashed p-5 text-center"
                 >
-                  <Upload className="size-8 text-[#454745]" />
-                  <span className="text-base font-black">Click to choose a video file</span>
-                  <span className="text-sm font-semibold text-[#454745]">mp4, mov, webm — max 2 GB</span>
-                </button>
+                  <Upload className="size-8 text-muted-foreground" />
+                  <span className="text-base font-semibold">Click to choose a video file</span>
+                  <span className="text-sm font-semibold text-muted-foreground">mp4, mov, webm</span>
+                </Button>
               )}
             </SubmissionFormSection>
           )}
 
           {/* Submit */}
-          <div className="sticky bottom-0 z-10 -mx-7 -mb-7 mt-2 flex flex-wrap items-center gap-3 border-t border-[rgba(14,15,12,0.10)] bg-white px-7 py-5 md:-mx-10 md:-mb-10 md:px-10 xl:-mx-12 xl:-mb-12 xl:px-12">
+          <div className="flex min-w-0 flex-wrap items-center gap-3 border-t border-border pt-4">
             <Button
               type="submit"
               disabled={
                 submitting ||
                 (videoSource === 'file' && (!videoFile || audioPhase === 'extracting' || audioPhase === 'loading-ffmpeg'))
               }
-              className="h-12 px-8 text-base"
             >
               {submitting ? 'Creating...' : 'Create submission'}
             </Button>
@@ -397,12 +392,11 @@ export default function UploadVideoPage() {
               type="button"
               variant="outline"
               onClick={() => router.push('/admin/submissions')}
-              className="h-12 px-8 text-base"
             >
               Cancel
             </Button>
             {videoSource === 'file' && audioPhase === 'extracting' && (
-              <span className="text-sm font-semibold text-[#454745]">
+              <span className="text-sm font-semibold text-muted-foreground">
                 Extracting audio… {audioProgress}%
               </span>
             )}

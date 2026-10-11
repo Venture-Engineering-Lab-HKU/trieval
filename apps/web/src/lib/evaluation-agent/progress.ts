@@ -29,11 +29,13 @@ export async function updateJobProgress(input: {
   }
 
   if (status === 'running') {
-    const { data: existingJob } = await input.db
+    const { data: existingJob, error: readError } = await input.db
       .from('evaluation_jobs')
       .select('started_at')
       .eq('job_id', input.jobId)
       .maybeSingle()
+
+    if (readError || !existingJob) throw new Error('Unable to read evaluation progress')
 
     if (!existingJob?.started_at) {
       updatePayload.started_at = new Date().toISOString()
@@ -44,12 +46,16 @@ export async function updateJobProgress(input: {
     updatePayload.completed_at = new Date().toISOString()
   }
 
-  await input.db
+  const { data: updatedJob, error: updateError } = await input.db
     .from('evaluation_jobs')
     .update(updatePayload)
     .eq('job_id', input.jobId)
+    .select('job_id')
+    .maybeSingle()
 
-  await input.db
+  if (updateError || !updatedJob) throw new Error('Unable to save evaluation progress')
+
+  const { error: eventError } = await input.db
     .from('evaluation_job_events')
     .insert({
       job_id: input.jobId,
@@ -57,4 +63,5 @@ export async function updateJobProgress(input: {
       status: input.eventStatus || (status === 'failed' ? 'failed' : status === 'completed' ? 'completed' : 'running'),
       message: input.message || STEP_MESSAGES[input.step],
     })
+  if (eventError) throw new Error('Unable to save evaluation event')
 }

@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/layout/auth-provider'
 import { PageLoader } from '@/components/layout/page-loader'
 import { PageLoadingSkeleton, SkeletonPanel } from '@/components/layout/page-loading-skeleton'
+import { PageState } from '@/components/layout/page-state'
+import { Button } from '@/components/ui/button'
 import { authFetch } from '@/lib/api-client'
 import { ReviewQueueCard } from '@/components/evaluation/review-workspace'
 import {
@@ -59,6 +61,9 @@ export default function EvaluatorPage() {
   const [loading, setLoading] = useState(true)
   const [assignments, setAssignments] = useState<EvaluatorAssignment[]>([])
 
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [reloadIndex, setReloadIndex] = useState(0)
+
   useEffect(() => {
     if (authLoading) return
     if (!user) {
@@ -66,21 +71,26 @@ export default function EvaluatorPage() {
       return
     }
 
+    let cancelled = false
     const load = async () => {
+      setLoading(true)
+      setLoadError(null)
       try {
         const response = await authFetch('/api/user/review-assignments')
         if (!response.ok) throw new Error('Failed to load assignments')
         const payload = await response.json()
-        setAssignments(payload.data || [])
-      } catch {
-        setAssignments([])
+        if (!Array.isArray(payload.data)) throw new Error('Invalid assignment response')
+        if (!cancelled) setAssignments(payload.data)
+      } catch (error) {
+        if (!cancelled) setLoadError(error instanceof Error ? error.message : 'Failed to load assignments')
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
-    load()
-  }, [authLoading, router, user])
+    void load()
+    return () => { cancelled = true }
+  }, [authLoading, router, user, reloadIndex])
 
   const stats = useMemo(() => {
     const pending = assignments.filter((assignment) => assignment.status === 'pending').length
@@ -114,6 +124,8 @@ export default function EvaluatorPage() {
       </PageLoadingSkeleton>
     )
   }
+
+  if (loadError) return <PageState kind="error" title="Review queue unavailable" description="Your assignments could not be loaded. This does not mean your queue is empty." action={<Button variant="outline" onClick={() => setReloadIndex(value => value + 1)}>Retry loading queue</Button>} />
 
   return (
     <SubmissionsPageShell maxWidthClassName="max-w-[1440px]">

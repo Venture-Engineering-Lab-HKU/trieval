@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
+
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { ScoutPanel } from '@/components/assistant/scout-panel'
@@ -63,6 +65,9 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const runningRef = useRef(false)
+  const generationRef = useRef(0)
+  const mountedRef = useRef(false)
+  const requestRef = useRef<AbortController | null>(null)
   const [sessionId, setSessionId] = useState(() => uid())
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -76,9 +81,22 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     messagesEndRef.current?.scrollIntoView({ block: 'end' })
   }, [messages, running, open])
 
+  useEffect(() => {
+    const mounted = mountedRef, generation = generationRef, request = requestRef, running = runningRef
+    mountedRef.current = open
+    return () => {
+      mounted.current = false
+      generation.current++
+      request.current?.abort()
+      running.current = false
+    }
+  }, [open])
+
   if (!open) return null
 
   const resetConversation = () => {
+    generationRef.current++
+    requestRef.current?.abort()
     setSessionId(uid())
     setMessages([])
     setInput('')
@@ -108,6 +126,9 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     approvalDecision?: ApprovalDecision,
     historyMessages = messages
   ) => {
+    const generation = generationRef.current
+    const controller = new AbortController()
+    requestRef.current = controller
     const formData = new FormData()
     formData.append('session_id', sessionId)
     formData.append('message', inputMessage)
@@ -120,9 +141,12 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     const res = await authFetch('/api/user/evaluation-profile-assistant', {
       method: 'POST',
       body: formData,
+      signal: controller.signal,
     })
     const data = await res.json().catch(() => ({} as Partial<RunResponse> & { error?: unknown }))
+    if (!mountedRef.current || generation !== generationRef.current || controller.signal.aborted) return
     if (!res.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Assistant failed')
+    if (data.session_id !== sessionId || !Array.isArray(data.messages) || !Array.isArray(data.approval_requests) || !Array.isArray(data.tool_events) || !Array.isArray(data.sources)) throw new Error('Invalid assistant response')
     appendResponse(data as RunResponse)
   }
 
@@ -143,10 +167,12 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     setInput('')
     setAttachedFiles([])
     setRunning(true)
+    const generation = generationRef.current
 
     try {
       await requestAssistant(messageText, outgoingFiles, undefined, [...messages, userMessage])
     } catch (error) {
+      if (!mountedRef.current || generation !== generationRef.current) return
       toast.error(error instanceof Error ? error.message : 'Assistant failed')
       setMessages((current) => [
         ...current,
@@ -158,8 +184,7 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
         },
       ])
     } finally {
-      runningRef.current = false
-      setRunning(false)
+      if (mountedRef.current && generation === generationRef.current) { runningRef.current = false; setRunning(false) }
     }
   }
 
@@ -167,13 +192,13 @@ export function ProfileScoutPanel({ open, mode, profileState, allowedTools, onAp
     if (runningRef.current || request.status !== 'pending') return
     runningRef.current = true
     setRunning(true)
+    const generation = generationRef.current
     try {
       await requestAssistant('', [], { requestId: request.id, request, decision })
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Assistant failed')
+      if (mountedRef.current && generation === generationRef.current) toast.error(error instanceof Error ? error.message : 'Assistant failed')
     } finally {
-      runningRef.current = false
-      setRunning(false)
+      if (mountedRef.current && generation === generationRef.current) { runningRef.current = false; setRunning(false) }
     }
   }
 
@@ -233,21 +258,21 @@ function ProfileScoutEmptyState({ onSelectPrompt }: { onSelectPrompt: (prompt: s
   return (
     <div className="mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-end gap-4 py-8">
       <div>
-        <h3 className="text-xl font-black leading-tight text-[#0e0f0c]">Ask Scout about this profile</h3>
-        <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">
+        <h3 className="text-xl font-semibold leading-tight text-foreground">Ask Scout about this profile</h3>
+        <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
           Ask for an opinion, or request a rubric, prompt, or judge change for approval.
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
         {actions.map(([label, prompt]) => (
-          <button
+          <Button variant="ghost" size="sm"
             key={label}
             type="button"
             onClick={() => onSelectPrompt(prompt)}
-            className="rounded-[8px] bg-white px-3 py-2 text-left text-xs font-black text-[#0e0f0c] shadow-[rgba(14,15,12,0.10)_0_0_0_1px] transition hover:bg-[#e2f6d5] focus:outline-none focus:ring-2 focus:ring-[#0e0f0c]/15"
+            className="inline-block h-auto min-w-0 whitespace-normal rounded-[var(--radius-control)] bg-card px-3 py-2 text-left text-xs font-semibold text-foreground shadow-sm transition hover:bg-success-surface focus:outline-none focus:ring-2 focus:ring-ring/15"
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

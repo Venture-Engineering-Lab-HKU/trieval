@@ -276,11 +276,20 @@ export async function saveEvaluationReport(input: {
 }
 
 export async function clearEvaluationJobArtifacts(db: SupabaseClient, jobId: string) {
-  await db.from('reviewer_rubric_evaluations').delete().eq('job_id', jobId)
-  await db.from('reviewer_evaluations').delete().eq('job_id', jobId)
-  await db.from('evaluation_reports').delete().eq('job_id', jobId)
-  await db.from('evaluation_evidence').delete().eq('job_id', jobId)
-  await db.from('evaluation_job_events').delete().eq('job_id', jobId)
+  for (const table of ['reviewer_rubric_evaluations', 'reviewer_evaluations', 'evaluation_reports', 'evaluation_evidence', 'evaluation_job_events']) {
+    const { error } = await db.from(table).delete().eq('job_id', jobId)
+    if (error) throw new Error(`Failed to clear ${table}`)
+  }
+}
+
+/** Conditional database write: only one runner may claim a queued/failed job. */
+export async function claimEvaluationJob(db: SupabaseClient, jobId: string, expectedStatus: 'queued' | 'failed') {
+  const { data, error } = await db.from('evaluation_jobs')
+    .update({ status: 'running', current_step: 'preparing', error_message: null,
+      started_at: new Date().toISOString(), completed_at: null, updated_at: new Date().toISOString() })
+    .eq('job_id', jobId).eq('status', expectedStatus).select('job_id').maybeSingle()
+  if (error) throw new Error('Unable to claim evaluation job')
+  return Boolean(data?.job_id)
 }
 
 export function normalizeReviewerSelection(value: unknown): ReviewerSelectionMode {

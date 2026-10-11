@@ -1,6 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Field } from '@/components/ui/field'
+import { Dialog } from '@/components/ui/dialog'
 import { Cloud, Eye, FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from 'lucide-react'
 import { authFetch } from '@/lib/api-client'
 import { isGoogleDriveLink, parseGoogleDriveFolderId } from '@/lib/google-drive'
@@ -153,25 +157,25 @@ function ShelfItemCard({
   let badgeClass: string
 
   if (item.kind === 'pdf-file') {
-    icon = <FileText className="size-4 text-[#163300]" />
+    icon = <FileText className="size-4 text-success" />
     label = item.file.name
     sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
     badgeLabel = 'PDF'
-    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+    badgeClass = 'bg-success-surface text-success'
   } else if (item.kind === 'image-file') {
-    icon = <ImageIcon className="size-4 text-[#163300]" />
+    icon = <ImageIcon className="size-4 text-success" />
     label = item.file.name
     sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
     badgeLabel = 'Image'
-    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+    badgeClass = 'bg-success-surface text-success'
   } else if (item.kind === 'video-file') {
-    icon = <Film className="size-4 text-[#163300]" />
+    icon = <Film className="size-4 text-success" />
     label = item.file.name
     sub = `${(item.file.size / 1024 / 1024).toFixed(1)} MB`
     badgeLabel = 'Video'
-    badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+    badgeClass = 'bg-success-surface text-success'
   } else if (item.kind === 'drive') {
-    icon = <Cloud className="size-4 text-[#1a73e8]" />
+    icon = <Cloud className="size-4 text-primary" />
     label = item.name || 'Google Drive file'
     sub = item.status === 'importing'
       ? 'Checking access and importing the file…'
@@ -180,10 +184,10 @@ function ShelfItemCard({
         : `${item.contentType === 'image' ? 'Image' : 'PDF'} · ${((item.sizeBytes || 0) / 1024 / 1024).toFixed(1)} MB · Ready`
     badgeLabel = item.status === 'error' ? 'Drive error' : 'Google Drive'
     badgeClass = item.status === 'error'
-      ? 'bg-red-50 text-red-700'
-      : 'bg-blue-50 text-blue-700'
+      ? 'bg-danger-surface text-destructive'
+      : 'bg-secondary text-secondary-foreground'
   } else if (item.kind === 'url') {
-    icon = <Link2 className="size-4 text-[#163300]" />
+    icon = <Link2 className="size-4 text-success" />
     if (item.resolvedTitle) {
       label = item.resolvedTitle
     } else {
@@ -197,83 +201,83 @@ function ShelfItemCard({
     sub = item.url
     if (item.provider === 'youtube') {
       badgeLabel = 'YouTube'
-      badgeClass = 'bg-red-50 text-red-700'
+      badgeClass = 'bg-danger-surface text-destructive'
     } else if (item.provider === 'loom') {
       badgeLabel = 'Loom'
       badgeClass = 'bg-violet-50 text-violet-700'
     } else {
       badgeLabel = 'Link'
-      badgeClass = 'bg-[#e2f6d5] text-[#163300]'
+      badgeClass = 'bg-success-surface text-success'
     }
   } else {
     icon =
       item.contentType === 'pdf' ? (
-        <FileText className="size-4 text-[#163300]" />
+        <FileText className="size-4 text-success" />
       ) : item.contentType === 'image' ? (
-        <ImageIcon className="size-4 text-[#163300]" />
+        <ImageIcon className="size-4 text-success" />
       ) : (
-        <Film className="size-4 text-[#163300]" />
+        <Film className="size-4 text-success" />
       )
     label = item.name
     sub = item.fileUrl
     badgeLabel = item.contentType === 'image' ? 'Image example' : 'Example'
-    badgeClass = 'bg-amber-50 text-amber-700'
+    badgeClass = 'bg-warning/20 text-warning-foreground'
   }
 
   return (
     <div
-      className="relative flex items-start gap-3 rounded-[16px] border border-[rgba(14,15,12,0.08)] bg-[#f4f7f0] py-3 pl-3 pr-12 sm:px-4"
-      style={{ animation: 'shelfSlideIn 0.22s ease-out' }}
+      className="flex min-w-0 flex-wrap items-start gap-3 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3"
     >
-      <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white shadow-sm">
+      <div className="mt-0.5 grid min-w-0 size-8 shrink-0 place-items-center rounded-full bg-card shadow-sm">
         {icon}
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-black text-[#0e0f0c]">{label}</p>
-        <p className="truncate text-xs font-semibold text-[#454745]">{sub}</p>
+        <p className="break-words text-sm font-semibold text-foreground">{label}</p>
+        <p className="break-words text-xs font-semibold text-muted-foreground">{sub}</p>
 
         {item.kind !== 'drive' && extraction?.phase === 'loading' && (
-          <p className="mt-0.5 text-xs font-semibold text-[#454745]">Loading ffmpeg…</p>
+          <p className="mt-0.5 text-xs font-semibold text-muted-foreground">Loading ffmpeg…</p>
         )}
         {item.kind !== 'drive' && extraction?.phase === 'extracting' && (
           <div className="mt-1.5">
-            <span className="text-xs font-semibold text-[#454745]">
+            <span className="text-xs font-semibold text-muted-foreground">
               Extracting audio… {extraction.progress}%
             </span>
-            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[rgba(14,15,12,0.10)]">
+            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-[#9fe870] transition-all duration-300"
+                className="h-full rounded-full bg-primary transition-all duration-300"
                 style={{ width: `${extraction.progress}%` }}
               />
             </div>
           </div>
         )}
         {item.kind !== 'drive' && extraction?.phase === 'done' && (
-          <p className="mt-0.5 text-xs font-semibold text-[#163300]">
+          <p className="mt-0.5 text-xs font-semibold text-success">
             Audio ready · {extraction.sizeKb} KB
           </p>
         )}
         {item.kind !== 'drive' && extraction?.phase === 'error' && (
-          <p className="mt-0.5 text-xs font-semibold text-red-500">
+          <p className="mt-0.5 text-xs font-semibold text-destructive">
             Audio extraction failed — visual-only
           </p>
         )}
       </div>
 
-      <span className={cn('mt-0.5 hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-black sm:inline-flex', badgeClass)}>
+      <span className={cn('mt-0.5 hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:inline-flex', badgeClass)}>
         {badgeLabel}
       </span>
 
-      <button
+      <Button variant="outline"
         type="button"
         onClick={onRemove}
         disabled={!!isExtracting}
-        className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.10)] hover:text-[#0e0f0c] disabled:opacity-30 sm:static sm:mt-0.5 sm:size-8 sm:translate-y-0"
-        aria-label="Remove"
+        size="icon"
+        className="shrink-0"
+        aria-label={`Remove ${label}`}
       >
         <X className="size-3.5" />
-      </button>
+      </Button>
     </div>
   )
 }
@@ -305,13 +309,13 @@ export function PitchInputShelf({
   const providerBadge = (() => {
     if (!urlInput.trim()) return null
     const p = detectProvider(urlInput.trim())
-    if (p === 'youtube') return { label: 'YouTube', className: 'bg-red-50 text-red-700' }
+    if (p === 'youtube') return { label: 'YouTube', className: 'bg-danger-surface text-destructive' }
     if (p === 'loom') return { label: 'Loom', className: 'bg-violet-50 text-violet-700' }
     if (enableGoogleDrive && p === 'google-drive') {
-      return { label: 'Google Drive', className: 'bg-blue-50 text-blue-700' }
+      return { label: 'Google Drive', className: 'bg-secondary text-secondary-foreground' }
     }
     if (urlInput.trim().startsWith('http'))
-      return { label: 'Direct URL', className: 'bg-[#e2f6d5] text-[#163300]' }
+      return { label: 'Direct URL', className: 'bg-success-surface text-success' }
     return null
   })()
 
@@ -526,13 +530,6 @@ export function PitchInputShelf({
 
   return (
     <>
-      <style>{`
-        @keyframes shelfSlideIn {
-          from { opacity: 0; transform: translateY(-6px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
-
       {driveBrowserUrl ? (
         <GoogleDriveBrowser
           initialUrl={driveBrowserUrl}
@@ -541,55 +538,30 @@ export function PitchInputShelf({
         />
       ) : null}
 
-      {/* File preview modal */}
+      {/* Preview modality, Escape and focus restoration share the dialog owner. */}
       {previewUrl && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 sm:p-4"
-          onClick={() => setPreviewUrl(null)}
-        >
-          <div
-            className="flex h-[calc(100dvh-1rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl sm:h-[85vh] sm:rounded-[24px]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[rgba(14,15,12,0.10)] px-4 py-3 sm:px-6 sm:py-4">
-              <div className="flex min-w-0 items-center gap-2">
-                {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
-                  <ImageIcon className="size-4 shrink-0 text-[#163300]" />
-                ) : (
-                  <FileText className="size-4 shrink-0 text-[#163300]" />
-                )}
-                <span className="truncate text-sm font-black text-[#0e0f0c]">{previewName}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewUrl(null)}
-                className="grid size-11 shrink-0 place-items-center rounded-full text-[#454745] transition hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]"
-                aria-label="Close preview"
-              >
-                <X className="size-4" />
-              </button>
+        <Dialog label={`Preview ${previewName}`} onClose={() => setPreviewUrl(null)} closeOnBackdrop
+          className="flex h-[min(85dvh,900px)] w-[min(896px,calc(100vw-1.5rem))] flex-col overflow-hidden">
+          <header className="flex min-w-0 items-center justify-between gap-3 border-b border-border p-4">
+            <h2 className="min-w-0 break-words text-base font-semibold">{previewName}</h2>
+            <Button type="button" variant="ghost" size="icon" onClick={() => setPreviewUrl(null)} aria-label="Close preview">
+              <X className="size-4" aria-hidden="true" />
+            </Button>
+          </header>
+          {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
+            <div className="flex min-h-0 flex-1 items-center justify-center bg-muted p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
             </div>
-            {previewUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/i) ? (
-              <div className="flex min-h-0 flex-1 items-center justify-center bg-[#0e0f0c] p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={previewUrl} alt={previewName} className="max-h-full max-w-full object-contain" />
-              </div>
-            ) : (
-              <iframe
-                src={previewUrl}
-                className="flex-1 w-full"
-                title={previewName}
-              />
-            )}
-          </div>
-        </div>
+          ) : <iframe src={previewUrl} className="min-h-0 w-full flex-1" title={previewName} />}
+        </Dialog>
       )}
 
-      <div className="overflow-hidden rounded-[22px] border border-[rgba(14,15,12,0.10)] bg-white">
+      <div className="overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card">
 
         {/* Stacked shelf items */}
         {items.length > 0 && (
-          <div className="space-y-1.5 border-b border-[rgba(14,15,12,0.08)] p-3">
+          <div className="space-y-1.5 border-b border-border p-3">
             {items.map((item) => (
               <ShelfItemCard
                 key={item.id}
@@ -602,17 +574,18 @@ export function PitchInputShelf({
         )}
 
         {/* Tab bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[rgba(14,15,12,0.08)] px-2 py-1.5 sm:gap-2 sm:px-3 sm:py-2.5">
+        <div role="group" aria-label="Material source" className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border p-3">
           {(['upload', 'links', 'example'] as const).map((tab) => (
-            <button
+            <Button variant="outline"
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
+              aria-pressed={activeTab === tab}
               className={cn(
-                'min-h-9 shrink-0 rounded-full border px-3 text-xs font-black transition sm:min-h-11 sm:px-4 sm:text-sm',
+                'h-auto min-h-11 max-w-full whitespace-normal break-words px-3 py-2 text-sm',
                 activeTab === tab
-                  ? 'border-[#163300] bg-[#9fe870] text-[#163300]'
-                  : 'border-[rgba(14,15,12,0.13)] bg-white text-[#454745] hover:border-[#9fe870] hover:bg-[#f2fde8] hover:text-[#0e0f0c]'
+                  ? 'border-primary bg-primary text-success'
+                  : 'border-border bg-card text-muted-foreground hover:border-primary hover:bg-success-surface hover:text-foreground'
               )}
             >
               {tab === 'upload'
@@ -620,7 +593,7 @@ export function PitchInputShelf({
                 : tab === 'links'
                   ? enableGoogleDrive ? 'Drive & links' : 'Links'
                   : 'Example'}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -643,55 +616,42 @@ export function PitchInputShelf({
                   }
                 }}
               />
-              <button
+              <Button variant="outline"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className="flex w-full items-center justify-start gap-3 rounded-[18px] border border-dashed border-[rgba(14,15,12,0.22)] bg-[#fbfcf8] px-3 py-3 text-left transition hover:border-[#9fe870] hover:bg-[#f2fde8] sm:rounded-[22px] sm:px-5 sm:py-4"
+                className="h-auto min-h-24 w-full flex-wrap items-center justify-start gap-3 whitespace-normal rounded-[var(--radius-panel)] border-dashed bg-muted/40 p-4 text-left"
               >
-                <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e2f6d5] sm:size-10">
-                  <UploadCloud className="size-4 text-[#163300] sm:size-5" />
+                <div className="grid min-w-0 size-9 shrink-0 place-items-center rounded-full bg-success-surface sm:size-10">
+                  <UploadCloud className="size-4 text-success sm:size-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-black text-[#0e0f0c] sm:text-sm">Choose files or drag them here</p>
-                  <p className="mt-0.5 truncate text-[10px] font-semibold text-[#454745] sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
+                  <p className="break-words text-xs font-semibold text-foreground sm:text-sm">Choose files or drag them here</p>
+                  <p className="mt-0.5 break-words text-[10px] font-semibold text-muted-foreground sm:text-xs">PDF · PNG · JPG · WEBP · MP4 · MOV · WEBM</p>
                 </div>
-              </button>
+              </Button>
             </>
           )}
 
           {/* ── Links tab ── */}
           {activeTab === 'links' && (
             <div className="space-y-2">
-              <div className="flex items-center gap-2 rounded-[22px] border border-[rgba(14,15,12,0.14)] bg-[#fbfcf8] px-4 py-3">
-                <Link2 className="size-4 shrink-0 text-[#454745]" />
-                <input
-                  type="url"
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); handleAddUrl() }
-                  }}
-                  placeholder={enableGoogleDrive ? 'Google Drive, YouTube, Loom, or direct video URL' : 'YouTube, Loom, or direct video URL'}
-                  className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0e0f0c] outline-none placeholder:text-[#454745]/60"
-                />
-                {providerBadge && (
-                  <span className={cn('hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-black sm:inline-flex', providerBadge.className)}>
-                    {providerBadge.label}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={handleAddUrl}
-                  disabled={!urlInput.trim()}
-                  className="shrink-0 rounded-full bg-[#9fe870] px-3.5 py-1.5 text-xs font-black text-[#163300] transition hover:bg-[#8fe060] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Add
-                </button>
-              </div>
+              <Field label={enableGoogleDrive ? 'Google Drive or video URL' : 'Video URL'}>
+                {(control) => <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <Input {...control} type="url" value={urlInput}
+                    onChange={(e) => setUrlInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') { e.preventDefault(); handleAddUrl() }
+                    }}
+                    placeholder={enableGoogleDrive ? 'Google Drive, YouTube, Loom, or direct video URL' : 'YouTube, Loom, or direct video URL'}
+                    className="min-w-0 flex-1" />
+                  {providerBadge ? <span className={cn('max-w-full break-words rounded-full px-2.5 py-1 text-xs font-semibold', providerBadge.className)}>{providerBadge.label}</span> : null}
+                  <Button type="button" onClick={handleAddUrl} disabled={!urlInput.trim()}>Add link</Button>
+                </div>}
+              </Field>
               {enableGoogleDrive ? (
-                <p className="px-1 text-xs font-semibold leading-5 text-[#454745]">
+                <p className="px-1 text-xs font-semibold leading-5 text-muted-foreground">
                   Paste a file or folder link. Browse folders and select any mix of folders and PDFs. Drive content must use “Anyone with the link” access.
                 </p>
               ) : null}
@@ -709,47 +669,47 @@ export function PitchInputShelf({
                   <div
                     key={example.key}
                     className={cn(
-                      'flex items-center gap-3 rounded-[22px] border px-4 py-3 transition',
+                      'flex min-w-0 flex-wrap items-center gap-3 rounded-[var(--radius-panel)] border px-4 py-3',
                       isAdded
-                        ? 'border-[#163300] bg-[#9fe870]'
-                        : 'border-[rgba(14,15,12,0.10)] bg-[#fbfcf8]'
+                        ? 'border-primary bg-primary'
+                        : 'border-border bg-muted/40'
                     )}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className={cn('text-sm font-black', isAdded ? 'text-[#163300]' : 'text-[#0e0f0c]')}>
+                      <p className={cn('text-sm font-semibold', isAdded ? 'text-success' : 'text-foreground')}>
                         {example.name}
                       </p>
-                      <p className={cn('text-xs font-semibold', isAdded ? 'text-[#163300]/70' : 'text-[#454745]')}>
+                      <p className={cn('text-xs font-semibold', isAdded ? 'text-success' : 'text-muted-foreground')}>
                         {example.description}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <button
+                      <Button variant="outline"
                         type="button"
                         onClick={() => { setPreviewName(example.name); setPreviewUrl(example.fileUrl) }}
                         className={cn(
-                          'grid size-8 place-items-center rounded-full transition',
+                          'size-11 shrink-0 rounded-[var(--radius-control)]',
                           isAdded
-                            ? 'text-[#163300]/70 hover:bg-[#163300]/10'
-                            : 'text-[#454745] hover:bg-[rgba(14,15,12,0.08)] hover:text-[#0e0f0c]'
+                            ? 'text-success hover:bg-success/10'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                         aria-label={`Preview ${example.name}`}
                       >
                         <Eye className="size-4" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="outline"
                         type="button"
                         onClick={() => handleAddExample(example)}
                         disabled={isAdded}
                         className={cn(
-                          'rounded-full px-3.5 py-1.5 text-xs font-black transition',
+                          'min-h-11 max-w-full whitespace-normal break-words px-3 py-2 text-sm font-semibold',
                           isAdded
-                            ? 'cursor-default bg-[#163300] text-[#9fe870]'
-                            : 'bg-[#e2f6d5] text-[#163300] hover:bg-[#9fe870]'
+                            ? 'cursor-default bg-success text-primary-foreground'
+                            : 'bg-success-surface text-success hover:bg-primary'
                         )}
                       >
                         {isAdded ? '✓ Added' : 'Add'}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )

@@ -5,6 +5,9 @@ import { supabase } from '@/lib/supabase'
 
 let cachedAccessToken: string | null = null
 let cachedExpiresAtMs = 0
+let sessionRevision = 0
+let authNotificationRevision = 0
+let sessionWasPrimed = false
 const responseCache = new Map<string, { expiresAt: number; response: Promise<Response> }>()
 const RESPONSE_CACHE_TTL_MS = 10_000
 const RESPONSE_CACHE_MAX_ENTRIES = 80
@@ -28,6 +31,7 @@ function clearResponseCache() {
 function setCachedSession(session: Session | null) {
   const nextAccessToken = session?.access_token ?? null
   if (nextAccessToken !== cachedAccessToken) {
+    sessionRevision += 1
     clearResponseCache()
   }
   cachedAccessToken = nextAccessToken
@@ -35,6 +39,9 @@ function setCachedSession(session: Session | null) {
 }
 
 export function primeAuthSession(session: Session | null) {
+  authNotificationRevision += 1
+  sessionWasPrimed = true
+  clearResponseCache()
   setCachedSession(session)
 }
 
@@ -47,7 +54,6 @@ function requestMethod(input: RequestInfo | URL, init: RequestInit) {
 function cacheKeyFor(input: RequestInfo | URL, init: RequestInit): string | null {
   if (
     requestMethod(input, init) !== 'GET' ||
-    init.cache === 'no-store' ||
     init.headers ||
     init.signal
   ) return null
@@ -87,58 +93,89 @@ function hasUsableCachedToken() {
 
 async function waitForAccessToken(): Promise<string | null> {
   if (hasUsableCachedToken()) return cachedAccessToken
+  // A known logout is authoritative; never resurrect it from an older read.
+  if (sessionWasPrimed && !cachedAccessToken) return null
 
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const { data } = await supabase.auth.getSession()
+    const revision = sessionRevision
+    const notificationRevision = authNotificationRevision
+    const { data, error } = await supabase.auth.getSession()
+    if (revision !== sessionRevision || notificationRevision !== authNotificationRevision) {
+      return hasUsableCachedToken() ? cachedAccessToken : null
+    }
+    if (error) throw new Error('Unable to resolve authentication session')
     setCachedSession(data.session)
     if (hasUsableCachedToken()) return cachedAccessToken
+    if (sessionWasPrimed && !cachedAccessToken) return null
 
     if (attempt < 4) {
       await new Promise((resolve) => setTimeout(resolve, 120))
     }
   }
 
-  const { data } = await supabase.auth.getSession()
-  setCachedSession(data.session)
-  return cachedAccessToken
+  return null
 }
 
 export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
+  const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+  const origin = typeof window !== 'undefined' ? window.location.origin : null
+  const target = new URL(rawUrl, origin ?? 'https://local.invalid')
+  const trusted = rawUrl.startsWith('/api/') && !rawUrl.startsWith('//') || !!origin && target.origin === origin && target.pathname.startsWith('/api/')
+  if (!trusted) throw new Error('Authenticated requests must target a same-origin API route')
+  const notificationRevision = authNotificationRevision
   const token = await waitForAccessToken()
+  if (notificationRevision !== authNotificationRevision || (token && token !== cachedAccessToken)) {
+    throw new Error('Authentication session changed during request')
+  }
+  const revision = sessionRevision
   const method = requestMethod(input, init)
 
-  const headers = new Headers(init.headers)
+  const headers = new Headers(init.headers ?? (typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined))
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
   }
 
-  if (method !== 'GET') {
-    clearResponseCache()
+  const mutation = method !== 'GET' && method !== 'HEAD'
+  if (mutation) clearResponseCache()
+
+  const performRequest = async () => {
+    try {
+      const response = await fetch(input, { ...init, headers })
+      if (revision !== sessionRevision) throw new Error('Authentication session changed during request')
+      return response
+    } finally {
+      // A read made while a write was pending must not survive its completion.
+      if (mutation) clearResponseCache()
+    }
   }
 
-  const cacheKey = cacheKeyFor(input, init)
-  if (!cacheKey) {
-    return fetch(input, {
-      ...init,
-      headers,
-    })
+  const pathKey = cacheKeyFor(input, init)
+  const cacheKey = pathKey ? `${revision}:${pathKey}` : null
+  if (init.cache === 'no-store') {
+    if (cacheKey) responseCache.delete(cacheKey)
+    try { return await performRequest() } finally {
+      if (cacheKey) responseCache.delete(cacheKey)
+    }
   }
+  if (!cacheKey || !token) return performRequest()
 
   const now = Date.now()
   const cached = responseCache.get(cacheKey)
   if (cached && cached.expiresAt > now) {
-    return (await cached.response).clone()
+    const response = await cached.response
+    if (revision !== sessionRevision) throw new Error('Authentication session changed during request')
+    return response.clone()
   }
 
   pruneResponseCache(now)
-  const responsePromise = fetch(input, {
-    ...init,
-    headers,
-  }).then((response) => {
-    if (!response.ok) responseCache.delete(cacheKey)
+  const evictOwnEntry = () => {
+    if (responseCache.get(cacheKey)?.response === responsePromise) responseCache.delete(cacheKey)
+  }
+  const responsePromise = performRequest().then((response) => {
+    if (!response.ok) evictOwnEntry()
     return response
   }).catch((error) => {
-    responseCache.delete(cacheKey)
+    evictOwnEntry()
     throw error
   })
 

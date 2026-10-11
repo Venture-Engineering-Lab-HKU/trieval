@@ -27,42 +27,42 @@ export function ReviewQueueCard({
   actionLabel: string
 }) {
   return (
-    <article className="overflow-hidden rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-white sm:rounded-[24px] lg:rounded-[28px]">
-      <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_150px_150px_170px_auto] lg:items-center">
+    <article className="@container min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-card sm:rounded-[var(--radius-panel)] lg:rounded-[var(--radius-panel)]">
+      <div className="grid gap-4 p-4 sm:p-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] @4xl:items-center">
         <div className="min-w-0">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+            <div className="grid size-11 shrink-0 place-items-center rounded-full bg-success-surface text-success">
               <ClipboardCheck className="size-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-base font-black sm:text-lg lg:text-xl">{title}</h3>
-              <p className="mt-1 truncate text-sm font-semibold text-[#454745]">{subtitle}</p>
+              <h3 className="break-words text-base font-semibold sm:text-lg lg:text-xl">{title}</h3>
+              <p className="mt-1 break-words text-sm font-semibold text-muted-foreground">{subtitle}</p>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 rounded-[18px] bg-[#fbfcf8] p-3 lg:contents">
+        <div className="grid grid-cols-3 gap-2 rounded-[var(--radius-control)] bg-muted/40 p-3 ">
           <div>
-            <div className="text-[10px] font-bold uppercase text-[#545752] lg:text-xs">Assignment</div>
+            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Assignment</div>
             <div className="mt-1">
-              <Badge variant="outline" className="max-w-full truncate rounded-full border-[rgba(14,15,12,0.14)] bg-white px-2.5 py-0.5 text-xs font-black capitalize text-[#0e0f0c] lg:bg-[#fbfcf8]">
+              <Badge variant="outline" className="max-w-full break-words rounded-full border-border bg-card px-2.5 py-0.5 text-xs font-semibold capitalize text-foreground lg:bg-muted/40">
                 {statusLabel}
               </Badge>
             </div>
           </div>
 
           <div>
-            <div className="text-[10px] font-bold uppercase text-[#545752] lg:text-xs">Material</div>
-            <div className="mt-1 text-sm font-black">{secondaryStatusLabel}</div>
+            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Material</div>
+            <div className="mt-1 text-sm font-semibold">{secondaryStatusLabel}</div>
           </div>
 
           <div>
-            <div className="text-[10px] font-bold uppercase text-[#545752] lg:text-xs">Review</div>
-            <div className="mt-1 text-sm font-black">{metricLabel}</div>
+            <div className="text-[10px] font-bold uppercase text-muted-foreground lg:text-xs">Review</div>
+            <div className="mt-1 text-sm font-semibold">{metricLabel}</div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-start lg:justify-end">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-start @4xl:justify-end">
           {fileUrl ? (
             <Button asChild size="sm" variant="outline" className="rounded-full">
               <a href={fileUrl} target="_blank" rel="noreferrer">
@@ -96,20 +96,20 @@ export function ReviewMetricCard({
   children: ReactNode
 }) {
   return (
-    <div className="rounded-[20px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-4 sm:rounded-[24px] sm:p-5">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+    <div className="@container min-w-0 rounded-[var(--radius-panel)] border border-border bg-muted/40 p-4 sm:p-5">
+      <div className="flex flex-col gap-3 @xl:flex-row @xl:items-start @xl:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-black">{title}</h3>
-            <Badge variant="outline" className="rounded-full bg-white">
+            <h3 className="text-lg font-semibold">{title}</h3>
+            <Badge variant="outline" className="rounded-full bg-card">
               {rangeLabel}
             </Badge>
           </div>
           {description ? (
-            <p className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{description}</p>
+            <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">{description}</p>
           ) : null}
         </div>
-        <div className="rounded-full bg-white px-3 py-1.5 text-xs font-black uppercase tracking-wide text-[#454745]">
+        <div className="rounded-full bg-card px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {weightLabel}
         </div>
       </div>
@@ -130,9 +130,9 @@ export function ReviewFieldBlock({
   return (
     <div className="space-y-3">
       <div>
-        <div className="text-base font-black">{title}</div>
+        <div className="text-base font-semibold">{title}</div>
         {description ? (
-          <p className="mt-1 text-sm font-semibold leading-6 text-[#454745]">{description}</p>
+          <p className="mt-1 text-sm font-semibold leading-6 text-muted-foreground">{description}</p>
         ) : null}
       </div>
       {children}
@@ -152,14 +152,14 @@ export function ReviewWorkspaceNote({
   const Icon = icon === 'deck' ? FileText : icon === 'decision' ? Scale : Sparkles
 
   return (
-    <div className="rounded-[24px] border border-[rgba(14,15,12,0.10)] bg-[#fbfcf8] p-5">
+    <div className="rounded-[var(--radius-panel)] border border-border bg-muted/40 p-5">
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-[#e2f6d5] text-[#163300]">
+        <div className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-success-surface text-success">
           <Icon className="size-5" />
         </div>
         <div>
-          <div className="text-sm font-black uppercase tracking-wide text-[#454745]">{title}</div>
-          <div className="mt-2 text-sm font-semibold leading-6 text-[#454745]">{body}</div>
+          <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</div>
+          <div className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">{body}</div>
         </div>
       </div>
     </div>
@@ -182,7 +182,7 @@ export function ReviewActionBar({
   submitted?: boolean
 }) {
   return (
-    <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-4 grid gap-2 border-t border-[rgba(14,15,12,0.10)] bg-white/95 px-4 pb-4 pt-3 backdrop-blur sm:static sm:mx-0 sm:mb-0 sm:flex sm:flex-row sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
+    <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-4 grid gap-2 border-t border-border bg-card/95 px-4 pb-4 pt-3 backdrop-blur sm:static sm:mx-0 sm:mb-0 sm:flex sm:flex-row sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
       {!submitted ? (
         <Button type="submit" disabled={primaryDisabled} className="h-12 rounded-full px-6 text-base">
           {submitting ? 'Submitting...' : primaryLabel}
